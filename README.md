@@ -302,6 +302,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Poolsuite Diffusion (M001603)](tianyi/models/poolsuite_diffusion/) | [infer.py](tianyi/models/poolsuite_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.656250 |
 | [Dark Victorian Artstyle (M001606)](tianyi/models/dark_victorian_artstyle/) | [infer.py](tianyi/models/dark_victorian_artstyle/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Luna Diffusion (M001610)](tianyi/models/luna_diffusion/) | [infer.py](tianyi/models/luna_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [LTX 2.3 Dev GGUF (M001633)](tianyi/models/ltx23_dev_gguf/) | [infer.py](tianyi/models/ltx23_dev_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.629118 |
 | [Kurzgesagt Style Finetune (M001657)](tianyi/models/kurzgesagt_style_finetune/) | [infer.py](tianyi/models/kurzgesagt_style_finetune/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Qwen Image Edit (M001660)](tianyi/models/qwen_image_edit/) | [infer.py](tianyi/models/qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
 | [Qwen Image Edit 2511 (M001662)](tianyi/models/qwen_image_edit_2511/) | [infer.py](tianyi/models/qwen_image_edit_2511/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
