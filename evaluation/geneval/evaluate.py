@@ -32,7 +32,7 @@ def load_prompts(count):
     return rows
 
 
-def write_requests(directory, prompts):
+def write_requests(directory, prompts, *, with_references=False):
     with (directory / "requests.jsonl").open("w") as requests:
         for index, metadata in enumerate(prompts):
             sample = Path("images") / f"{index:05d}"
@@ -45,6 +45,8 @@ def write_requests(directory, prompts):
                 "seed": 42 + index,
                 "output": str(Path("/outputs") / sample / "samples/00000.png"),
             }
+            if with_references:
+                request["image"] = str(Path("/outputs/references") / f"{index:05d}.png")
             requests.write(json.dumps(request) + "\n")
 
 
@@ -73,8 +75,25 @@ def summarize(results, prompts):
 def evaluate(model, directory, *, smoke=False):
     prompts = load_prompts(1 if smoke else 100)
     directory.mkdir(parents=True, exist_ok=True)
-    write_requests(directory, prompts)
+    config_path = ROOT / "tianyi/models" / model / "config.json"
+    config = json.loads(config_path.read_text()) if config_path.is_file() else {}
+    fixture = config.get("geneval_references")
+    write_requests(directory, prompts, with_references=bool(fixture))
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
+    if fixture:
+        subprocess.run(
+            [
+                ROOT / "scripts/run_a100.sh",
+                "a100-cu124-py310",
+                "python",
+                "-m",
+                "evaluation.geneval.coco_references",
+                Path("evaluation/geneval") / fixture,
+                "/outputs/requests.jsonl",
+            ],
+            check=True,
+            env=env,
+        )
     subprocess.run(
         [
             ROOT / "tianyi/models" / model / "run.sh",
