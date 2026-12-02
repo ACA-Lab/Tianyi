@@ -1,0 +1,12 @@
+{
+  "repo_id": "shi-labs/versatile-diffusion",
+  "revision": "2926f8e11ea526b562cd592b099fcf9c2985d0b7",
+  "sampling": {
+    "text_to_image_strength": 0.75,
+    "width": 512,
+    "height": 512,
+    "guidance_scale": 7.5,
+    "num_inference_steps": 50,
+    "eta": 0.0
+  }
+}

@@ -432,6 +432,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Midjourney Graffiti (M001825)](tianyi/models/midjourney_graffiti/) | [infer.py](tianyi/models/midjourney_graffiti/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [MidJourney PaperCut (M001826)](tianyi/models/midjourney_papercut/) | [infer.py](tianyi/models/midjourney_papercut/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5 |
 | [Midjourney v4 PaintArt (M001827)](tianyi/models/midjourney_paintart/) | [infer.py](tianyi/models/midjourney_paintart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
+| [Versatile Diffusion Dual Guided (M001852)](tianyi/models/versatile_diffusion_dual_guided/) | [infer.py](tianyi/models/versatile_diffusion_dual_guided/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [Waifu-Inpaint-XL (M001855)](tianyi/models/waifu_inpaint_xl/) | [infer.py](tianyi/models/waifu_inpaint_xl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.402 |
 | [LTX 2.3 Product Commercial (M001896)](tianyi/models/ltx23_product_commercial/) | [infer.py](tianyi/models/ltx23_product_commercial/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.54397 |
 | [SPO SDXL 4k-p 10ep (M001900)](tianyi/models/spo_sdxl_4k_10ep/) | [infer.py](tianyi/models/spo_sdxl_4k_10ep/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4625 |
