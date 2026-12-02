@@ -1,0 +1,43 @@
+{
+  "checkpoint": {
+    "repo_id": "segmind/SSD-1B",
+    "revision": "60987f37e94cd59c36b1cba832b9f97b57395a10"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.fp16.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.fp16.safetensors",
+    "text_encoder/config.json",
+    "text_encoder/model.fp16.safetensors",
+    "text_encoder_2/config.json",
+    "text_encoder_2/model.fp16.safetensors"
+  ],
+  "torch_dtype": "float16",
+  "cpu_threads": 8,
+  "load_options": {
+    "use_safetensors": true,
+    "variant": "fp16"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 9,
+    "negative_prompt": "ugly, blurry, poor quality",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  }
+}
