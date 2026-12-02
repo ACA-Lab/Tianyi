@@ -202,6 +202,7 @@ def run_image_workflow(
     prompt_node,
     format_prompt=str,
     center_crop=None,
+    prepare_image=None,
     prompt_key="text",
     seed_field="noise_seed",
     seed_nodes=("12",),
@@ -229,6 +230,8 @@ def run_image_workflow(
                         image = ImageOps.fit(
                             image, center_crop, method=Image.Resampling.LANCZOS
                         )
+                    if prepare_image:
+                        image = prepare_image(image, request)
                     image.save(work / "input" / name)
                 graph[image_node]["inputs"]["image"] = name
                 graph[prompt_node]["inputs"][prompt_key] = config.get(

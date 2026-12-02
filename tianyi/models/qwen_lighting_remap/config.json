@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "lightx2v/Qwen-Image-Edit-2511-Lightning",
+      "revision": "d74eba145674fd7e31b949324e148e21e7118abd",
+      "filename": "qwen_image_edit_2511_fp8_e4m3fn_scaled_lightning_comfyui_4steps_v1.0.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "zooeyy/Qwen-Edit-2511_LightingRemap_Alpha0.2",
+      "revision": "5388003a641e81e04956cfd429b6bcaad9741922",
+      "filename": "Qwen-编辑-2511_LightningRemap_Alpha0.2.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/vae/qwen_image_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image_ComfyUI",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    }
+  ],
+  "server_args": [
+    "--novram"
+  ],
+  "prompt_prefix": "根据图中是色块方向和颜色打光，并移除色块。 "
+}
