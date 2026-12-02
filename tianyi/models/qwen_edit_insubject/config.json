@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "peteromallet/Qwen-Image-Edit-InSubject",
+    "revision": "3d5f8a91cc7b0eaf8eee3648afd58e683b53d117",
+    "filename": "InSubject-0.5.safetensors"
+  },
+  "adapter_name": "insubject",
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "num_inference_steps": 50,
+    "num_images_per_prompt": 1
+  }
+}
