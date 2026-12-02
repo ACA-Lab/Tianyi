@@ -36,6 +36,13 @@ def write_video(frames, output, fps):
             writer.append_data(np.asarray(frame))
 
 
+def write_rounded_video(frames, output, fps):
+    import numpy as np
+
+    pixels = (np.rint(frame * 255).astype(np.uint8) for frame in frames)
+    write_video(pixels, output, fps)
+
+
 def read_requests(description, *, image_conditioned=False, image_only=False):
     parser = argparse.ArgumentParser(description=description)
     inputs = parser.add_mutually_exclusive_group(required=True)
