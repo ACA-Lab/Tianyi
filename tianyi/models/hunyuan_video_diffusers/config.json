@@ -1,0 +1,15 @@
+{
+  "generator_device": "cpu",
+  "fps": 15,
+  "sampling": {
+    "num_inference_steps": 30,
+    "num_frames": 61,
+    "height": 320,
+    "width": 512,
+    "guidance_scale": 6.0
+  },
+  "base": {
+    "pretrained_model_name_or_path": "hunyuanvideo-community/HunyuanVideo",
+    "revision": "e8c2aaa66fe3742a32c11a6766aecbf07c56e773"
+  }
+}

@@ -254,6 +254,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AniReal (M000826)](tianyi/models/anireal/) | [infer.py](tianyi/models/anireal/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [Baka Diffusion (M000827)](tianyi/models/baka_diffusion/) | [infer.py](tianyi/models/baka_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Hotshot SDXL-512 (M000829)](tianyi/models/hotshot_sdxl_512/) | [infer.py](tianyi/models/hotshot_sdxl_512/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
+| [HunyuanVideo Diffusers (M000871)](tianyi/models/hunyuan_video_diffusers/) | [infer.py](tianyi/models/hunyuan_video_diffusers/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.665729 |
 | [Taiyi Stable Diffusion 1B Anime Chinese v0.1 (M000880)](tianyi/models/taiyi_sd_1b_anime_chinese/) | [infer.py](tianyi/models/taiyi_sd_1b_anime_chinese/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.14375 |
 | [Taiyi Stable Diffusion 1B Chinese-EN v0.1 (M000881)](tianyi/models/taiyi_sd_1b_chinese_en/) | [infer.py](tianyi/models/taiyi_sd_1b_chinese_en/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.36875 |
 | [Taiyi Stable Diffusion 1B Chinese v0.1 (M000882)](tianyi/models/taiyi_sd_1b_chinese/) | [infer.py](tianyi/models/taiyi_sd_1b_chinese/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.26875 |
