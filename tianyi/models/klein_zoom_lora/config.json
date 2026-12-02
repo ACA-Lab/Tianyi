@@ -1,0 +1,14 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-4B",
+  "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "lora": {
+    "repo_id": "fal/flux-2-klein-4B-zoom-lora",
+    "revision": "319512a7563ffc17845414bd8ca93a0a462aa21b",
+    "weight_name": "aoqt0fLF25ymtU3S6pxrB_pytorch_lora_weights_comfy_converted.safetensors"
+  },
+  "prompt_prefix": "Zoom into the red highlighted area",
+  "sampling": {
+    "num_inference_steps": 8,
+    "guidance_scale": 1.0
+  }
+}

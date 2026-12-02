@@ -152,6 +152,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Klein 4B Object Remove LoRA (M000625)](tianyi/models/klein_object_remove_lora/) | [infer.py](tianyi/models/klein_object_remove_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.748 |
 | [Klein 4B Outpaint LoRA (M000626)](tianyi/models/klein_outpaint_lora/) | [infer.py](tianyi/models/klein_outpaint_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.704 |
 | [Klein Base 4B Spritesheet LoRA (M000627)](tianyi/models/klein_spritesheet_lora/) | [infer.py](tianyi/models/klein_spritesheet_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.482 |
+| [Klein 4B Zoom LoRA (M000628)](tianyi/models/klein_zoom_lora/) | [infer.py](tianyi/models/klein_zoom_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
 | [LTX 2.3 Audio Reactive v2 (M000632)](tianyi/models/fal_ltx_audio_reactive/) | [infer.py](tianyi/models/fal_ltx_audio_reactive/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.779366 |
 | [Plushie Kontext LoRA (M000633)](tianyi/models/plushie_kontext_lora/) | [infer.py](tianyi/models/plushie_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.496 |
 | [Realism Detailer Kontext LoRA (M000635)](tianyi/models/realism_detailer_kontext_lora/) | [infer.py](tianyi/models/realism_detailer_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
