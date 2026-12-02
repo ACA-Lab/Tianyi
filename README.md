@@ -145,6 +145,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Balloon Art Diffusion (M000657)](tianyi/models/balloon_art_diffusion/) | [infer.py](tianyi/models/balloon_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Microscopic Diffusion (M000658)](tianyi/models/microscopic_diffusion/) | [infer.py](tianyi/models/microscopic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.49375 |
 | [Paper Cut Diffusion (M000659)](tianyi/models/paper_cut_diffusion/) | [infer.py](tianyi/models/paper_cut_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
+| [Voxel Art Diffusion (M000660)](tianyi/models/voxel_art_diffusion/) | [infer.py](tianyi/models/voxel_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Kontext JPEG Compression Fix (M000679)](tianyi/models/kontext_jpeg_compression_fix/) | [infer.py](tianyi/models/kontext_jpeg_compression_fix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |
 | [Kontext Make Person Real (M000680)](tianyi/models/kontext_make_person_real/) | [infer.py](tianyi/models/kontext_make_person_real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
 | [Fuse It Kontext LoRA (M000726)](tianyi/models/fuse_it_kontext_lora/) | [infer.py](tianyi/models/fuse_it_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.684 |
