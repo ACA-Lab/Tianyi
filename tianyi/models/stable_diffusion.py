@@ -23,7 +23,7 @@ def load_pipeline(config, device="cuda:0"):
     ).to(device)
 
 
-def load_single_file(config, device="cuda:0", *, scheduler_class=None):
+def load_single_file(config, device="cuda:0", *, scheduler_class=None, **components):
     checkpoint = hf_hub_download(**config["checkpoint"])
     original_config = hf_hub_download(**config["original_config"])
     encoder = download_component(
@@ -54,6 +54,7 @@ def load_single_file(config, device="cuda:0", *, scheduler_class=None):
         local_files_only=True,
         safety_checker=None,
         feature_extractor=None,
+        **components,
     ).to(device)
     if scheduler_class is not None:
         pipe.scheduler = scheduler_class.from_config(config["scheduler"])
