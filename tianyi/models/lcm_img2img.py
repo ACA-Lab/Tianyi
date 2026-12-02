@@ -14,7 +14,6 @@ def load_sdxl(base, **components):
         variant="fp16",
         use_safetensors=True,
         add_watermarker=False,
-        local_files_only=True,
         **components,
     )
     pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
