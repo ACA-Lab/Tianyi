@@ -1,0 +1,13 @@
+{
+  "repo_id": "tenperformer/butterfly_gen_model_diffusion",
+  "revision": "2b0b7c1ce6783f45e8af9ba0a1f96a5084c64f81",
+  "component_layout": "flat",
+  "num_inference_steps": 1000,
+  "batch_size": 4,
+  "evaluation": {
+    "profile": "a100-cu117-eval",
+    "reference_resize": null,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}
