@@ -1,0 +1,37 @@
+{
+  "fps": 16,
+  "sampling": {
+    "width": 480,
+    "height": 768,
+    "num_frames": 81,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0,
+    "negative_prompt": "static image, changing person, extra limbs, distorted face, blur, flicker, poor quality",
+    "output_type": "np"
+  },
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-VACE-1.3B-diffusers",
+    "revision": "ec4d2cb062b548996b179d493fdd05340de702a1",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00003.safetensors",
+      "text_encoder/model-00002-of-00003.safetensors",
+      "text_encoder/model-00003-of-00003.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "last_frame_video": "https://raw.githubusercontent.com/ali-vilab/UniAnimate-DiT/61d882c25385042f0cf5bcdaf6853238d9756d68/data/videos/source_video.mp4",
+  "flow_shift": 3.0
+}
