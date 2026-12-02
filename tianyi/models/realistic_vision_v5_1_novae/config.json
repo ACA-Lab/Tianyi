@@ -1,0 +1,36 @@
+{
+  "checkpoint": {
+    "repo_id": "SG161222/Realistic_Vision_V5.1_noVAE",
+    "revision": "1e9f017a7b1eaefb63a1900ea6c5953d2739fd21"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "load_options": {
+    "use_safetensors": true,
+    "safety_checker": null,
+    "requires_safety_checker": false
+  },
+  "scheduler": {
+    "class": "EulerAncestralDiscreteScheduler",
+    "settings": {}
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "negative_prompt": "cgi, 3d render, cartoon, drawing, anime, blurry, low quality, jpeg artifacts, deformed",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0
+  }
+}
