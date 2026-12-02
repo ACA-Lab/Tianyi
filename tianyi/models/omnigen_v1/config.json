@@ -1,0 +1,20 @@
+{
+  "repo_id": "Shitao/OmniGen-v1",
+  "revision": "58e249c7c7634423c0ba41c34a774af79aa87889",
+  "allow_patterns": [
+    "config.json",
+    "model.safetensors",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 2.5,
+    "img_guidance_scale": 1.6
+  }
+}

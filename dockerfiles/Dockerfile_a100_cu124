@@ -79,6 +79,17 @@ RUN curl -fsSL "https://codeload.github.com/mv-lab/InstructIR/tar.gz/$INSTRUCTIR
     && PYTHONPATH=/opt/tianyi/instructir python -c "from models.instructir import create_model; from text.models import LMHead"
 LABEL io.github.aca-lab.tianyi.instructir=1
 
+# OmniGen's native Phi-3 sampler uses Transformers 4.45.2 from the PhyMotion environment.
+ARG OMNIGEN_REV=d4752019ae16741dc3801fd4989432aad4c81a4f
+RUN python -m pip install --no-deps --target /opt/tianyi/omnigen \
+        accelerate==0.26.1 diffusers==0.30.3 huggingface-hub==0.25.2 peft==0.13.2 timm==0.9.16 \
+    && curl -fsSL "https://codeload.github.com/VectorSpaceLab/OmniGen/tar.gz/$OMNIGEN_REV" -o /tmp/omnigen.tar.gz \
+    && tar -xzf /tmp/omnigen.tar.gz -C /opt/tianyi/omnigen --strip-components=1 \
+        "OmniGen-$OMNIGEN_REV/LICENSE" "OmniGen-$OMNIGEN_REV/OmniGen" \
+    && rm /tmp/omnigen.tar.gz \
+    && PYTHONPATH=/opt/tianyi/omnigen:/opt/tianyi/phymotion-env python -c "from OmniGen import OmniGenPipeline"
+LABEL io.github.aca-lab.tianyi.omnigen=1
+
 # Use the original Kolors inpainting implementation and the RMBG predictor's CPU dependencies.
 ARG KOLORS_REV=038818d244ed103056abd10f429729a26af4d239
 RUN python -m pip install --no-deps --target /opt/tianyi/kolors-inpaint kornia==0.7.4 kornia-rs==0.1.14 \

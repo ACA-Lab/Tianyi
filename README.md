@@ -517,6 +517,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Versatile Diffusion Dual Guided (M001852)](tianyi/models/versatile_diffusion_dual_guided/) | [infer.py](tianyi/models/versatile_diffusion_dual_guided/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [Realistic Skin Style (M001854)](tianyi/models/realistic_skin_style/) | [infer.py](tianyi/models/realistic_skin_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45625 |
 | [Waifu-Inpaint-XL (M001855)](tianyi/models/waifu_inpaint_xl/) | [infer.py](tianyi/models/waifu_inpaint_xl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.402 |
+| [OmniGen v1 (M001856)](tianyi/models/omnigen_v1/) | [infer.py](tianyi/models/omnigen_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
 | [OpenNiji (M001858)](tianyi/models/open_niji/) | [infer.py](tianyi/models/open_niji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [LCM Dreamshaper v7 (M001871)](tianyi/models/lcm_dreamshaper_v7/) | [infer.py](tianyi/models/lcm_dreamshaper_v7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [SD 1.5 DALLE-2 (M001895)](tianyi/models/sd15_dalle2/) | [infer.py](tianyi/models/sd15_dalle2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
