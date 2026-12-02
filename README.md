@@ -197,6 +197,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Sketch to Image Kontext LoRA (M000729)](tianyi/models/sketch_to_image_kontext_lora/) | [infer.py](tianyi/models/sketch_to_image_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.596 |
 | [Counterfeit v2.0 (M000762)](tianyi/models/counterfeit_v2_0/) | [infer.py](tianyi/models/counterfeit_v2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Counterfeit v2.5 (M000763)](tianyi/models/counterfeit_v2_5/) | [infer.py](tianyi/models/counterfeit_v2_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
+| [CounterfeitXL (M000765)](tianyi/models/counterfeit_xl/) | [infer.py](tianyi/models/counterfeit_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [AnimateDiff Motion Adapter v1.4 (M000773)](tianyi/models/animatediff_motion_v14/) | [infer.py](tianyi/models/animatediff_motion_v14/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.647012 |
 | [AnimateDiff Motion Adapter v1.5 (M000774)](tianyi/models/animatediff_motion_v15/) | [infer.py](tianyi/models/animatediff_motion_v15/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.728362 |
 | [AnimateDiff Motion Adapter v1.5-2 (M000775)](tianyi/models/animatediff_motion_v15_2/) | [infer.py](tianyi/models/animatediff_motion_v15_2/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.747763 |
