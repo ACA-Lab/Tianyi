@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "repo_id": "QuantStack/Wan2.1_T2V_14B_FusionX_VACE",
+      "revision": "600d23880cccace571c9f8d03bb884c3066890ea",
+      "filename": "Wan2.1_T2V_14B_FusionX_VACE-FP8_e4m3fn.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "d6258323e18f14c60d37899da97ca555f3118259",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Kijai/WanVideo_comfy",
+      "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+      "filename": "Wan2_1_VAE_bf16.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": []
+}
