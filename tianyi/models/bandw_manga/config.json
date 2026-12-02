@@ -1,0 +1,21 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "alvdansen/BandW-Manga",
+    "revision": "df3165d7a502f90668540ab1188a36e013cd5d0f",
+    "filename": "BW-000014.safetensors"
+  },
+  "adapter_name": "index_lora",
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "eta": 0.0
+  },
+  "load_options": {
+    "use_safetensors": true,
+    "safety_checker": null
+  }
+}
