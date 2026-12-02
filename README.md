@@ -295,6 +295,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Würstchen (M002225)](tianyi/models/wuerstchen/) | [infer.py](tianyi/models/wuerstchen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Würstchen Prior (M002226)](tianyi/models/wuerstchen_prior/) | [infer.py](tianyi/models/wuerstchen_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Analog Diffusion (M002231)](tianyi/models/analog_diffusion/) | [infer.py](tianyi/models/analog_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
+| [Portrait+ (M002232)](tianyi/models/portrait_plus/) | [infer.py](tianyi/models/portrait_plus/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [Timeless Diffusion (M002233)](tianyi/models/timeless_diffusion/) | [infer.py](tianyi/models/timeless_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [WavyFusion (M002234)](tianyi/models/wavyfusion/) | [infer.py](tianyi/models/wavyfusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |

@@ -11,18 +11,28 @@ from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.text_to_image import download_component
 
 
-def load_pipeline(config, device="cuda:0", **components):
+def load_pipeline(config, device="cuda:0", *, upcast_vae=False, **components):
     repo = config["checkpoint"]
     index = hf_hub_download(**repo, filename="model_index.json")
     for filename in config["component_files"]:
         hf_hub_download(**repo, filename=filename)
-    return StableDiffusionPipeline.from_pretrained(
-        Path(index).parent,
+    snapshot = Path(index).parent
+    dtype = getattr(torch, config.get("torch_dtype", "float16"))
+    if upcast_vae:
+        components["vae"] = Float32Decoder.from_pretrained(
+            snapshot, subfolder="vae", torch_dtype=dtype, local_files_only=True
+        )
+    pipe = StableDiffusionPipeline.from_pretrained(
+        snapshot,
         local_files_only=True,
-        torch_dtype=getattr(torch, config.get("torch_dtype", "float16")),
+        torch_dtype=dtype,
         **config["load_options"],
         **components,
     ).to(device)
+    if upcast_vae:
+        pipe.vae.float()
+        pipe.vae.register_to_config(force_upcast=False)
+    return pipe
 
 
 def load_single_file(
