@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "ostris/qwen_image_edit_inpainting",
+    "revision": "b01f12fa47ee422a81be9850c6571b0daea11ee2",
+    "filename": "qwen_image_edit_inpainting.safetensors"
+  },
+  "adapter_name": "m1488",
+  "adapter_weight": 1,
+  "sampling": {
+    "num_inference_steps": 16,
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "guidance_scale": 4.0,
+    "height": 512,
+    "width": 512
+  }
+}
