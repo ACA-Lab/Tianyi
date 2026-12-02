@@ -169,6 +169,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [GTA5 Artwork Diffusion (M000912)](tianyi/models/gta5_artwork_diffusion/) | [infer.py](tianyi/models/gta5_artwork_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Marvel What If Diffusion (M000913)](tianyi/models/marvel_what_if_diffusion/) | [infer.py](tianyi/models/marvel_what_if_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
 | [SynthwavePunk v2 (M000914)](tianyi/models/synthwave_punk_v2/) | [infer.py](tianyi/models/synthwave_punk_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
+| [Double Exposure Diffusion (M000952)](tianyi/models/double_exposure_diffusion/) | [infer.py](tianyi/models/double_exposure_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [LTX-2 Cakeify (M000981)](tianyi/models/ltx2_cakeify/) | [infer.py](tianyi/models/ltx2_cakeify/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7626499032868579 |
 | [LTX-2 Eat (M000982)](tianyi/models/ltx2_eat/) | [infer.py](tianyi/models/ltx2_eat/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.732558 |
 | [LTX-2 Hydraulic Press (M000983)](tianyi/models/ltx2_hydraulic_press/) | [infer.py](tianyi/models/ltx2_hydraulic_press/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.840442 |
