@@ -1,0 +1,45 @@
+{
+  "checkpoint": {
+    "repo_id": "NimVideo/mochi-1-transformer-42",
+    "revision": "91c1e1cdeb2c3975f77e3f596df6a709363dbc63",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model-00001-of-00004.safetensors",
+      "diffusion_pytorch_model-00002-of-00004.safetensors",
+      "diffusion_pytorch_model-00003-of-00004.safetensors",
+      "diffusion_pytorch_model-00004-of-00004.safetensors",
+      "diffusion_pytorch_model.safetensors.index.json"
+    ]
+  },
+  "generator_device": "cpu",
+  "fps": 30,
+  "sampling": {
+    "height": 480,
+    "width": 848,
+    "num_frames": 85,
+    "negative_prompt": "",
+    "guidance_scale": 4.5,
+    "num_inference_steps": 64,
+    "output_type": "pil"
+  },
+  "base": {
+    "repo_id": "FastVideo/FastMochi-diffusers",
+    "revision": "92d7fc43102e9ba52d47d49fbab23e79a0d7fdfa",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00004.safetensors",
+      "text_encoder/model-00002-of-00004.safetensors",
+      "text_encoder/model-00003-of-00004.safetensors",
+      "text_encoder/model-00004-of-00004.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  }
+}

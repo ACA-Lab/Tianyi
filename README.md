@@ -432,6 +432,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion Logo Fine-Tune (M001342)](tianyi/models/logo_finetune/) | [infer.py](tianyi/models/logo_finetune/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [Nilaier Waifu Diffusers (M001343)](tianyi/models/nilaier_waifu_diffusers/) | [infer.py](tianyi/models/nilaier_waifu_diffusers/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.631250 |
 | [CogVideoX1.5 Prompt Camera Motion (M001346)](tianyi/models/cogvideox_camera_motion/) | [infer.py](tianyi/models/cogvideox_camera_motion/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.781673 |
+| [Mochi 1 Transformer 42 (M001347)](tianyi/models/mochi_1_transformer_42/) | [infer.py](tianyi/models/mochi_1_transformer_42/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.600936 |
 | [Arcane Diffusion (M001350)](tianyi/models/arcane_diffusion/) | [infer.py](tianyi/models/arcane_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Archer Diffusion (M001351)](tianyi/models/archer_diffusion/) | [infer.py](tianyi/models/archer_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [Classic Animation Diffusion (M001352)](tianyi/models/classic_anim_diffusion/) | [infer.py](tianyi/models/classic_anim_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.581250 |
