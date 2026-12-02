@@ -7,6 +7,7 @@ from diffusers import StableDiffusionPipeline
 from huggingface_hub import hf_hub_download
 from transformers import CLIPTextModel, CLIPTokenizer
 
+from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.text_to_image import download_component
 
 
@@ -24,9 +25,19 @@ def load_pipeline(config, device="cuda:0", **components):
     ).to(device)
 
 
-def load_single_file(config, device="cuda:0", *, scheduler_class=None, **components):
+def load_single_file(
+    config, device="cuda:0", *, scheduler_class=None, upcast_vae=False, **components
+):
     checkpoint = hf_hub_download(**config["checkpoint"])
     original_config = hf_hub_download(**config["original_config"])
+    if upcast_vae:
+        components["vae"] = Float32Decoder.from_single_file(
+            checkpoint,
+            original_config=original_config,
+            subfolder="vae",
+            torch_dtype=torch.float16,
+            local_files_only=True,
+        )
     encoder = download_component(
         config["clip"], "text_encoder", ["config.json", "model.safetensors"]
     )
@@ -57,6 +68,9 @@ def load_single_file(config, device="cuda:0", *, scheduler_class=None, **compone
         feature_extractor=None,
         **components,
     ).to(device)
+    if upcast_vae:
+        pipe.vae.float()
+        pipe.vae.register_to_config(force_upcast=False)
     if scheduler_class is not None:
         pipe.scheduler = scheduler_class.from_config(config["scheduler"])
     return pipe
