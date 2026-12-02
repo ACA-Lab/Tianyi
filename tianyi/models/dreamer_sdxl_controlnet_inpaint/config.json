@@ -1,0 +1,19 @@
+{
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b"
+  },
+  "controlnet": {
+    "repo_id": "destitech/controlnet-inpaint-dreamer-sdxl",
+    "revision": "e37388101f7f551a0ed5a621c0d7da434f0e0124",
+    "subfolder": "v2"
+  },
+  "sampling": {
+    "width": 768,
+    "height": 1280,
+    "guidance_scale": 7.5,
+    "num_inference_steps": 30,
+    "controlnet_conditioning_scale": 1.0,
+    "negative_prompt": "blurry, low quality, watermark, text, deformed"
+  }
+}
