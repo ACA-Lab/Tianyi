@@ -1,0 +1,18 @@
+{
+  "lora": {
+    "repo_id": "joyfox/Qwen-Image-Edit-2509-photous",
+    "revision": "7d0d3594e6ef74d1c4c65d26f9879dc85e081a87",
+    "filename": "QwenEdit2509_photous_000010000.safetensors"
+  },
+  "adapter_name": "photous",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 40,
+    "guidance_scale": 1.0,
+    "num_images_per_prompt": 1
+  }
+}
