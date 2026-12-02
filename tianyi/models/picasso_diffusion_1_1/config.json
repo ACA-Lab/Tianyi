@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "aipicasso/picasso-diffusion-1-1",
+    "revision": "ed4e0139cf4ebac9314d423126320cae6d70bd71"
+  },
+  "component_files": [
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/special_tokens_map.json",
+    "scheduler/scheduler_config.json"
+  ],
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null,
+    "feature_extractor": null
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "eta": 0.0,
+    "negative_prompt": "deformed, blurry, bad anatomy, bad pupil, disfigured, poorly drawn face, mutation, mutated, extra limb, ugly, poorly drawn hands, bad hands, fused fingers, messy drawing, broken legs censor, low quality, mutated hands and fingers, long body, mutation, poorly drawn, bad eyes, ui, error, missing fingers, fused fingers, one hand with more than 5 fingers, one hand with less than 5 fingers, one hand with more than 5 digit, one hand with less than 5 digit, extra digit, fewer digits, fused digit, missing digit, bad digit, liquid digit, long body, uncoordinated body, unnatural body, lowres, jpeg artifacts, 3d, cg, text, japanese kanji"
+  }
+}
