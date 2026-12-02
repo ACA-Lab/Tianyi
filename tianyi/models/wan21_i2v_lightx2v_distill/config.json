@@ -1,0 +1,62 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-I2V-14B-480P",
+    "revision": "6b73f84e66371cdfe870c72acd6826e1d61cf279",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "config.json",
+      "diffusion_pytorch_model-00001-of-00007.safetensors",
+      "diffusion_pytorch_model-00002-of-00007.safetensors",
+      "diffusion_pytorch_model-00003-of-00007.safetensors",
+      "diffusion_pytorch_model-00004-of-00007.safetensors",
+      "diffusion_pytorch_model-00005-of-00007.safetensors",
+      "diffusion_pytorch_model-00006-of-00007.safetensors",
+      "diffusion_pytorch_model-00007-of-00007.safetensors",
+      "diffusion_pytorch_model.safetensors.index.json",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json",
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "xlm-roberta-large/sentencepiece.bpe.model",
+      "xlm-roberta-large/tokenizer.json",
+      "xlm-roberta-large/tokenizer_config.json"
+    ]
+  },
+  "pipeline": {
+    "model_cls": "wan2.1",
+    "task": "i2v",
+    "distill_method": "dmd2"
+  },
+  "offload": {
+    "cpu_offload": true,
+    "offload_granularity": "block",
+    "text_encoder_offload": true,
+    "image_encoder_offload": true,
+    "vae_offload": false
+  },
+  "sampling": {
+    "attn_mode": "torch_sdpa",
+    "infer_steps": 4,
+    "num_frames": 81,
+    "size": [
+      480,
+      832
+    ],
+    "guidance_scale": 1.0,
+    "sample_shift": 5.0
+  },
+  "loras": [
+    {
+      "checkpoint": {
+        "repo_id": "lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v",
+        "revision": "fef288b326f4fed6d2983b9800c35363da31fcfe",
+        "filename": "loras/Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors"
+      },
+      "settings": {
+        "strength": 1.0
+      }
+    }
+  ]
+}
