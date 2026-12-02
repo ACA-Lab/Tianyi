@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "peteromallet/Flux-Kontext-InScene",
+    "revision": "b49f4c12b2e5e28aab6c7283c1a4e1eced0e728a",
+    "weight_name": "InScene-v1.0.safetensors"
+  },
+  "prompt_prefix": "Make a shot in the same scene of",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
