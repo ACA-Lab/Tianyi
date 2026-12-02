@@ -87,6 +87,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Paragon V1.0 (M001806)](tianyi/models/paragon_v1_0/) | [infer.py](tianyi/models/paragon_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Realistic Vision V1.3 (M001807)](tianyi/models/realistic_vision_v1_3/) | [infer.py](tianyi/models/realistic_vision_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Realistic Vision V2.0 (M001809)](tianyi/models/realistic_vision_v2_0/) | [infer.py](tianyi/models/realistic_vision_v2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
+| [RealVisXL V2.0 (M001817)](tianyi/models/realvis_xl_v2_0/) | [infer.py](tianyi/models/realvis_xl_v2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [SD-Turbo img2img (M001904)](tianyi/models/sd_turbo_img2img/) | [infer.py](tianyi/models/sd_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.546 |
 | [SDXL-Turbo img2img (M001909)](tianyi/models/sdxl_turbo_img2img/) | [infer.py](tianyi/models/sdxl_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.586 |
 | [Stable Diffusion 1.5 Inpainting (M001937)](tianyi/models/sd15_inpainting/) | [infer.py](tianyi/models/sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.474 |
