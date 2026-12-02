@@ -1,0 +1,12 @@
+{
+  "repo_id": "instruction-tuning-sd/cartoonizer",
+  "revision": "94ae1467bb3a3b231cb444ab0acd4295836014f1",
+  "sampling": {
+    "num_inference_steps": 25,
+    "guidance_scale": 7.0,
+    "image_guidance_scale": 1.5
+  },
+  "loader_options": {
+    "use_safetensors": false
+  }
+}
