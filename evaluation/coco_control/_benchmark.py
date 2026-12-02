@@ -9,6 +9,7 @@ from urllib.request import urlopen
 from PIL import Image
 
 from . import canny, shuffle
+from .learned_lines import load_method
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = Path("/outputs")
@@ -74,7 +75,8 @@ if __name__ == "__main__":
     config = json.loads(
         (HERE.parents[1] / "tianyi/models" / model / "config.json").read_text()
     )
-    protocol = PROTOCOLS[config["coco_condition"]]
+    name = config["coco_condition"]
+    protocol = PROTOCOLS[name] if name in PROTOCOLS else load_method(name)
     if mode == "prepare":
         prepare(OUTPUT, protocol, json.loads((HERE / "samples.json").read_text()))
     else:
