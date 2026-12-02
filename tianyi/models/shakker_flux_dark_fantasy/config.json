@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "Shakker-Labs/FLUX.1-dev-LoRA-Dark-Fantasy",
+    "revision": "84d3cc06c5e0673655d593da39ed9f4be20de53c",
+    "filename": "FLUX.1-dev-lora-Dark-Fantasy.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5
+  }
+}
