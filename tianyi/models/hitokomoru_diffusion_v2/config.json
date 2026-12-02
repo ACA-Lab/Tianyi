@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "Linaqruf/hitokomoru-diffusion-v2",
+    "revision": "409f85492965294c11add87d630ce37d53a24e69"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "unet/config.json",
+    "vae/config.json",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "text_encoder/pytorch_model.bin",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "load_options": {
+    "safety_checker": null,
+    "use_safetensors": false,
+    "feature_extractor": null
+  },
+  "sampling": {
+    "generator_device": "cuda",
+    "width": 512,
+    "height": 728,
+    "num_inference_steps": 50,
+    "guidance_scale": 12,
+    "negative_prompt": "worst quality, low quality, medium quality, deleted, lowres, comic, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, jpeg artifacts, signature, watermark, username, blurry",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  }
+}
