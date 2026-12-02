@@ -482,6 +482,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MidJourney PaperCut (M001826)](tianyi/models/midjourney_papercut/) | [infer.py](tianyi/models/midjourney_papercut/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5 |
 | [Midjourney v4 PaintArt (M001827)](tianyi/models/midjourney_paintart/) | [infer.py](tianyi/models/midjourney_paintart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [Versatile Diffusion Dual Guided (M001852)](tianyi/models/versatile_diffusion_dual_guided/) | [infer.py](tianyi/models/versatile_diffusion_dual_guided/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
+| [Realistic Skin Style (M001854)](tianyi/models/realistic_skin_style/) | [infer.py](tianyi/models/realistic_skin_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45625 |
 | [Waifu-Inpaint-XL (M001855)](tianyi/models/waifu_inpaint_xl/) | [infer.py](tianyi/models/waifu_inpaint_xl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.402 |
 | [OpenNiji (M001858)](tianyi/models/open_niji/) | [infer.py](tianyi/models/open_niji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [LCM Dreamshaper v7 (M001871)](tianyi/models/lcm_dreamshaper_v7/) | [infer.py](tianyi/models/lcm_dreamshaper_v7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
