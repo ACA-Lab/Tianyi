@@ -1,0 +1,25 @@
+{
+  "adapter": {
+    "pretrained_model_name_or_path": "TencentARC/t2i-adapter-sketch-sdxl-1.0",
+    "revision": "cc3c4e3362296c6825c370b83838306723ece983"
+  },
+  "base": {
+    "pretrained_model_name_or_path": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c"
+  },
+  "geneval_references": "coco_val2014.jsonl",
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "negative_prompt": "blurry, low quality, distorted",
+    "adapter_conditioning_scale": 0.8,
+    "adapter_conditioning_factor": 1.0
+  },
+  "edge_detector": {
+    "repo_id": "lllyasviel/Annotators",
+    "revision": "982e7edaec38759d914a963c48c4726685de7d96",
+    "filename": "table5_pidinet.pth"
+  }
+}

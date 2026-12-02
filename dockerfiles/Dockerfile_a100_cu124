@@ -87,6 +87,15 @@ RUN /opt/sdxs/bin/python -m pip install --no-deps --target /opt/tianyi/kontext04
     && PYTHONPATH=/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from diffusers import FluxKontextPipeline; from peft import PeftModel"
 LABEL io.github.aca-lab.tianyi.kontext041=1
 
+# PiDiNet requires only its detector and image utilities from controlnet-aux.
+RUN python -m pip install --no-deps --target /tmp/pidinet controlnet-aux==0.0.9 \
+    && mkdir -p /opt/tianyi/pidinet/tianyi_pidinet \
+    && cp -r /tmp/pidinet/controlnet_aux/pidi /tmp/pidinet/controlnet_aux/util.py /opt/tianyi/pidinet/tianyi_pidinet/ \
+    && cp /tmp/pidinet/controlnet_aux-0.0.9.dist-info/LICENSE.txt /opt/tianyi/pidinet/ \
+    && rm -rf /tmp/pidinet \
+    && PYTHONPATH=/opt/tianyi/pidinet python -c "from tianyi_pidinet.pidi import PidiNetDetector"
+LABEL io.github.aca-lab.tianyi.pidinet=1
+
 # Enable the caption cleaner in the PixArt composite environment.
 RUN python -m pip install --target /opt/tianyi/pixart-caption beautifulsoup4==4.12.3 \
     && PYTHONPATH=/opt/tianyi/pixart-caption python -c "from diffusers.utils import is_bs4_available, is_ftfy_available; assert is_bs4_available() and is_ftfy_available()"
