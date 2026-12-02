@@ -219,6 +219,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Microscopic Diffusion (M000658)](tianyi/models/microscopic_diffusion/) | [infer.py](tianyi/models/microscopic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.49375 |
 | [Paper Cut Diffusion (M000659)](tianyi/models/paper_cut_diffusion/) | [infer.py](tianyi/models/paper_cut_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Voxel Art Diffusion (M000660)](tianyi/models/voxel_art_diffusion/) | [infer.py](tianyi/models/voxel_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
+| [FireRed Image Edit 1.0 (M000665)](tianyi/models/firered_image_edit_1/) | [infer.py](tianyi/models/firered_image_edit_1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.674 |
 | [Fluently XL Final (M000670)](tianyi/models/fluently_xl_final/) | [infer.py](tianyi/models/fluently_xl_final/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Fluently XL v4 (M000672)](tianyi/models/fluently_xl_v4/) | [infer.py](tianyi/models/fluently_xl_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
 | [FlyMyAI Qwen Edit 2509 InScene (M000674)](tianyi/models/qwen_edit_inscene_2509/) | [infer.py](tianyi/models/qwen_edit_inscene_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.752 |
