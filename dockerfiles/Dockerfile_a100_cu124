@@ -138,6 +138,8 @@ RUN . /opt/tianyi/video-sources.env \
 # ComfyUI's recorded Pydantic and python-dotenv differ from Krea's versions.
 # Its LTX plugin asks for the Transformers timm extra (<=1.0.11); the A100 run
 # had Transformers 4.51.3 and timm 1.0.12. Keep both published package versions.
+# Torch 2.6 requires typing.List in operator schemas. CPU image builds have no Triton driver.
+COPY comfy-kitchen-torch26.patch /tmp/comfy-kitchen-torch26.patch
 RUN python -m venv --without-pip --system-site-packages /opt/comfy \
     && sed 's/^transformers\[timm\]/transformers/' /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo/requirements.txt > /tmp/ltx-requirements.txt \
     && /opt/comfy/bin/python -m pip install -r /opt/ComfyUI/requirements.txt -r /tmp/ltx-requirements.txt \
@@ -145,7 +147,8 @@ RUN python -m venv --without-pip --system-site-packages /opt/comfy \
         tokenizers==0.21.4 timm==1.0.12 numpy==1.26.4 pillow==12.3.0 scipy==1.15.3 av==17.1.0 \
         pydantic==2.13.5 pydantic-settings==2.15.0 python-dotenv==1.2.3 \
         gguf==0.13.0 kornia==0.7.4 colour-science==0.4.6 openimageio==3.0.16.0 spandrel==0.4.2 \
-    && rm /tmp/ltx-requirements.txt \
+    && patch -d /opt/comfy/lib/python3.10/site-packages/comfy_kitchen -p1 < /tmp/comfy-kitchen-torch26.patch \
+    && rm /tmp/ltx-requirements.txt /tmp/comfy-kitchen-torch26.patch \
     && /opt/comfy/bin/python -m pip check \
     && /opt/comfy/bin/python -c "import torch, torchaudio, comfy_aimdo, comfy_kitchen, OpenImageIO; assert torch.__version__ == '2.6.0+cu124' and torchaudio.__version__ == '2.6.0+cu124'"
 
