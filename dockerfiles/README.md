@@ -14,4 +14,4 @@ To build locally from the repository root:
 docker build -f dockerfiles/Dockerfile_a100_cu124 -t tianyi:a100-cu124 dockerfiles/
 ```
 
-[Model index](models.csv) · [Recorded runtime versions](runtime-profiles.csv)
+[Model index](../docs/a100/models.csv) · [Recorded runtime versions](../docs/a100/runtime-profiles.csv)
