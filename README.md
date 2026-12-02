@@ -89,6 +89,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AltDiffusion (M000183)](tianyi/models/alt_diffusion/) | [infer.py](tianyi/models/alt_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [AltDiffusion-m9 (M000184)](tianyi/models/alt_diffusion_m9/) | [infer.py](tianyi/models/alt_diffusion_m9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45 |
 | [ERNIE Image (M000192)](tianyi/models/ernie_image/) | [infer.py](tianyi/models/ernie_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
+| [ERNIE Image Turbo (M000193)](tianyi/models/ernie_image_turbo/) | [infer.py](tianyi/models/ernie_image_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.94375 |
 | [Cinematic Diffusion (M000196)](tianyi/models/cinematic_diffusion/) | [infer.py](tianyi/models/cinematic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [SDXL Anime V5.2 (M000199)](tianyi/models/sdxl_anime_v52/) | [infer.py](tianyi/models/sdxl_anime_v52/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Benjamin Paine SD 1.5 image-to-image (M000200)](tianyi/models/benjamin_paine_sd15_img2img/) | [infer.py](tianyi/models/benjamin_paine_sd15_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |

@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repo_id": "baidu/ERNIE-Image-Turbo",
+    "revision": "bc68c81e2a1730a394d5fc9fae70713dee940140"
+  },
+  "component_files": [
+    "model_index.json",
+    "pe/chat_template.jinja",
+    "pe/config.json",
+    "pe/generation_config.json",
+    "pe/model.safetensors",
+    "pe/tokenizer.json",
+    "pe/tokenizer_config.json",
+    "pe_tokenizer/chat_template.jinja",
+    "pe_tokenizer/tokenizer.json",
+    "pe_tokenizer/tokenizer_config.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer_config.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+    "transformer/diffusion_pytorch_model.safetensors.index.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "width": 848,
+    "height": 1264,
+    "num_inference_steps": 8,
+    "guidance_scale": 1.0,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu",
+    "use_pe": true
+  }
+}
