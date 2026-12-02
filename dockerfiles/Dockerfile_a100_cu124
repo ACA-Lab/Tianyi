@@ -191,6 +191,9 @@ FROM geometry_source AS geometry_build
 COPY --from=toolkit /usr/local/cuda-12.4 /usr/local/cuda-12.4
 ENV PATH=/opt/python310/bin:/usr/local/cuda-12.4/bin:$PATH \
     CUDA_HOME=/usr/local/cuda-12.4 \
+    CC=gcc-10 \
+    CXX=g++-10 \
+    LDCXXSHARED="g++-10 -pthread -shared" \
     TORCH_CUDA_ARCH_LIST=8.0 \
     MAX_JOBS=2
 RUN /opt/python310/bin/python -m pip install 'setuptools>=64' wheel ninja \
