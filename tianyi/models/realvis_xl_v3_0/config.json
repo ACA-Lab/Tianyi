@@ -1,0 +1,23 @@
+{
+  "checkpoint": {
+    "repo_id": "SG161222/RealVisXL_V3.0",
+    "revision": "5dd66d6fe796ff7b5a31595e5d0ac2f6a39e7ad9",
+    "filename": "RealVisXL_V3.0.safetensors"
+  },
+  "torch_dtype": "float32",
+  "load_options": {
+    "use_safetensors": true
+  },
+  "scheduler": {
+    "class": "EulerAncestralDiscreteScheduler",
+    "settings": {}
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "negative_prompt": "",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.0
+  }
+}
