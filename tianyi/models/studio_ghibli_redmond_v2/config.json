@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "artificialguybr/StudioGhibli.Redmond-V2",
+    "revision": "303da5a04027e0a1095fcf088bed56d2c0e7314f",
+    "filename": "StudioGhibli.Redmond-StdGBRRedmAF-StudioGhibli.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "num_images_per_prompt": 1
+  }
+}
