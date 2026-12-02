@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "repo_id": "deadman44/SD_Anime_Merged_Models",
+    "revision": "796f79d30caa4b3b53b1f7014816fc0225376279",
+    "filename": "El Dorado.safetensors"
+  },
+  "original_config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "filename": "v1-inference.yaml"
+  },
+  "clip": {
+    "repo_id": "unsloth/FLUX.1-schnell",
+    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "eta": 0.0
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1,
+    "clip_sample": false
+  }
+}
