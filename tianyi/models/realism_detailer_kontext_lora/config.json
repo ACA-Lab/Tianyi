@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "fal/Realism-Detailer-Kontext-Dev-LoRA",
+    "revision": "27fd32f534bcbf0e9042edbda8ccf354f305c7f5",
+    "weight_name": "high_detail.safetensors"
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "width": 768,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 393216,
+    "_auto_resize": false
+  }
+}
