@@ -1,0 +1,25 @@
+{
+  "checkpoint": {
+    "repo_id": "0RisingStar0/LiveArcaMix",
+    "revision": "4be4e53b8f43b35864f1f3665f50261f9788629f",
+    "filename": "LiveArcaMix-fp16-no-ema.ckpt"
+  },
+  "original_config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "filename": "v1-inference.yaml"
+  },
+  "clip": {
+    "repo_id": "ostris/Flex.1-alpha",
+    "revision": "5dd0b1bc2a9421b891abcf7c9218993f696dd550"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "eta": 0.0,
+    "generator_device": "cpu",
+    "negative_prompt": ""
+  }
+}

@@ -5,6 +5,13 @@ import json
 from pathlib import Path
 
 import torch
+from huggingface_hub import hf_hub_download
+
+
+def download_component(repo, folder, filenames):
+    for filename in filenames:
+        path = hf_hub_download(**repo, subfolder=folder, filename=filename)
+    return Path(path).parent
 
 
 @torch.inference_mode()

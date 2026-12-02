@@ -7,14 +7,8 @@ from diffusers import StableDiffusionPipeline
 from huggingface_hub import hf_hub_download
 from transformers import CLIPTextModel, CLIPTokenizer
 
+from tianyi.models.text_to_image import download_component, run_cli
 from tianyi.models.text_to_image import generate_image as generate_image
-from tianyi.models.text_to_image import run_cli
-
-
-def download_component(repo, folder, filenames):
-    for filename in filenames:
-        path = hf_hub_download(**repo, subfolder=folder, filename=filename)
-    return Path(path).parent
 
 
 def load_pipeline(config, device="cuda:0"):
