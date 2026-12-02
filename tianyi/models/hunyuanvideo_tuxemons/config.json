@@ -1,0 +1,24 @@
+{
+  "base": {
+    "pretrained_model_name_or_path": "hunyuanvideo-community/HunyuanVideo",
+    "revision": "e8c2aaa66fe3742a32c11a6766aecbf07c56e773"
+  },
+  "lora": {
+    "repo_id": "a-r-r-o-w/HunyuanVideo-tuxemons",
+    "revision": "e61e5eae8ce135e203d102287691299bffa0d381",
+    "filename": "pytorch_lora_weights.safetensors"
+  },
+  "adapter_name": "hunyuanvideo-lora",
+  "adapter_scale": 1.2,
+  "prompt_prefix": "Style of snomexut, ",
+  "generator_device": "cpu",
+  "fps": 15,
+  "sampling": {
+    "height": 768,
+    "width": 768,
+    "num_frames": 33,
+    "num_inference_steps": 30
+  },
+  "vae_tiling": true,
+  "vbench_background_frame_batch": 1
+}
