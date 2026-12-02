@@ -1,4 +1,4 @@
-"""Evaluate an SD 1.5 ControlNet on the recorded COCO validation subset."""
+"""Evaluate an SD 1.5 ControlNet on its recorded condition-consistency benchmark."""
 
 import argparse
 import json
@@ -16,21 +16,22 @@ def main():
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
+    config = json.loads(
+        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
+    )
+    dataset = config.get("condition_dataset", "coco_control")
     output = (
-        args.output_dir or Path("outputs") / args.model / "coco_control25"
+        args.output_dir or Path("outputs") / args.model / f"{dataset}25"
     ).resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     launcher = ROOT / "scripts/run_a100.sh"
-    config = json.loads(
-        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
-    )
     benchmark = [
         launcher,
         config.get("condition_profile", "a100-cu124-py310"),
         "python",
         "-m",
-        "evaluation.coco_control._benchmark",
+        f"evaluation.{dataset}._benchmark",
     ]
     subprocess.run([*benchmark, "prepare", args.model], check=True, env=env)
     subprocess.run(

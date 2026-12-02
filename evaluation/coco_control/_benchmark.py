@@ -45,21 +45,27 @@ def load_protocol(name):
     return ConditionImage(PROTOCOLS[name] if name in PROTOCOLS else load_method(name))
 
 
-def prepare(output, protocol, fixtures):
-    sources, conditions = output / "sources", output / "conditions"
+def coco_sources(output, fixtures):
+    sources = output / "sources"
     sources.mkdir(parents=True, exist_ok=True)
+    for item in fixtures:
+        name = f"COCO_val2014_{item['image_id']:012d}.jpg"
+        source = sources / name
+        if not source.exists():
+            url = f"https://s3.amazonaws.com/images.cocodataset.org/val2014/{name}"
+            with urlopen(url) as response:
+                data = response.read()
+            if hashlib.sha256(data).hexdigest() != item["source_sha256"]:
+                raise ValueError(f"COCO source digest differs for {name}")
+            source.write_bytes(data)
+        yield item, source
+
+
+def write_requests(output, protocol, sources):
+    conditions = output / "conditions"
     conditions.mkdir(parents=True, exist_ok=True)
     with (output / "requests.jsonl").open("w") as requests:
-        for item in fixtures:
-            name = f"COCO_val2014_{item['image_id']:012d}.jpg"
-            source = sources / name
-            if not source.exists():
-                url = f"https://s3.amazonaws.com/images.cocodataset.org/val2014/{name}"
-                with urlopen(url) as response:
-                    data = response.read()
-                if hashlib.sha256(data).hexdigest() != item["source_sha256"]:
-                    raise ValueError(f"COCO source digest differs for {name}")
-                source.write_bytes(data)
+        for item, source in sources:
             position = item["sample_index"]
             condition = conditions / f"{position:03d}.png"
             with Image.open(source) as image:
@@ -100,6 +106,7 @@ if __name__ == "__main__":
     )
     protocol = load_protocol(config["coco_condition"])
     if mode == "prepare":
-        prepare(OUTPUT, protocol, json.loads((HERE / "samples.json").read_text()))
+        fixtures = json.loads((HERE / "samples.json").read_text())
+        write_requests(OUTPUT, protocol, coco_sources(OUTPUT, fixtures))
     else:
         score(OUTPUT, protocol)
