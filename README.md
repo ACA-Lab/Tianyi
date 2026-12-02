@@ -468,6 +468,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit 2511 Object Remover (M001583)](tianyi/models/qwen_edit_2511_object_remover/) | [infer.py](tianyi/models/qwen_edit_2511_object_remover/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.722 |
 | [Qwen Edit 2511 Ultra-Realistic Portrait (M001584)](tianyi/models/qwen_edit_2511_ultra_realistic_portrait/) | [infer.py](tianyi/models/qwen_edit_2511_ultra_realistic_portrait/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
 | [Qwen Edit 2511 Unblur Upscale (M001585)](tianyi/models/qwen_edit_2511_unblur_upscale/) | [infer.py](tianyi/models/qwen_edit_2511_unblur_upscale/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.678 |
+| [360 Diffusion LoRA (M001595)](tianyi/models/panorama_360_diffusion_lora/) | [infer.py](tianyi/models/panorama_360_diffusion_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.50625 |
 | [Openjourney (M001600)](tianyi/models/openjourney/) | [infer.py](tianyi/models/openjourney/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Openjourney LoRA (M001601)](tianyi/models/openjourney_lora/) | [infer.py](tianyi/models/openjourney_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65625 |
 | [Openjourney v4 (M001602)](tianyi/models/openjourney_v4/) | [infer.py](tianyi/models/openjourney_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |

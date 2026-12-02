@@ -1,0 +1,43 @@
+{
+  "base": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+  },
+  "checkpoint_file": "v1-5-pruned-emaonly.safetensors",
+  "original_config_file": "v1-inference.yaml",
+  "component_files": [
+    "model_index.json",
+    "text_encoder/config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/vocab.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/special_tokens_map.json"
+  ],
+  "adapter": {
+    "repo_id": "ProGamerGov/360-Diffusion-LoRA-sd-v1-5",
+    "revision": "7e572bfa4b8590327ce6afca2dd41fa054ee7025",
+    "filename": "360Diffusion_v1.safetensors"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "clip_skip": 2,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
