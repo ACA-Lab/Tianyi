@@ -1,0 +1,20 @@
+{
+  "book_lora": {
+    "repo_id": "tarn59/book_flatten_and_crop_qwen_image_edit_2509",
+    "revision": "535ab6cf275c41b544253757e9a7e404615eb024",
+    "filename": "book_flatten_qwen.safetensors"
+  },
+  "lightning_lora": {
+    "repo_id": "Osrivers/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+    "revision": "f5f9b8e9e492f4168e3f51fc03f5298ed81ffa74",
+    "filename": "Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors"
+  },
+  "sampling": {
+    "negative_prompt": " ",
+    "width": 1280,
+    "height": 864,
+    "true_cfg_scale": 1.0,
+    "num_inference_steps": 4,
+    "num_images_per_prompt": 1
+  }
+}
