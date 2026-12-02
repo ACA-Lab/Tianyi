@@ -6,7 +6,16 @@ shift
 root=$(cd "$(dirname "$0")/.." && pwd)
 image="tianyi:$profile"
 if ! docker image inspect "$image" >/dev/null 2>&1; then
-    docker build -f "$root/dockerfiles/Dockerfile_${profile//-/_}" -t "$image" "$root/dockerfiles" >&2
+    dockerfile="Dockerfile_${profile//-/_}"
+    target=()
+    case "$profile" in
+        a100-cu124-py310) target=(--target inference) ;;
+        a100-cu124-imgedit-eval)
+            dockerfile=Dockerfile_a100_cu124_py310
+            target=(--target imgedit_eval)
+            ;;
+    esac
+    docker build "${target[@]}" -f "$root/dockerfiles/$dockerfile" -t "$image" "$root/dockerfiles" >&2
 fi
 
 exec docker run --rm --gpus "device=${GPU_ID:-0}" \

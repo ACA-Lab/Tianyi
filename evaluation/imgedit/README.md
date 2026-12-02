@@ -1,0 +1,11 @@
+# ImgEdit Judge on the fixed 50-image subset
+
+```bash
+python3 evaluation/imgedit/evaluate.py --model qwen_image_edit_2511_fp8
+```
+
+The command retrieves the public benchmark archive, generates one image per instruction, and scores each edited image together with its source. The fixed single-turn subset covers nine edit categories. Sample order is frozen in [samples.json](samples.json), with seed 42 for the first image and one increment per position. Inputs, requests, edited images, raw Judge responses and metrics are saved in `outputs/<model>/imgedit50/`. [Pinned benchmark and Judge](https://huggingface.co/datasets/sysuyy/ImgEdit/tree/f8de753484a2b6bd37f135fd20d308b66b09a523)
+
+The Judge is the authors' Qwen2.5-VL checkpoint from the dataset's `ImgEdit_Judge` directory. It uses FlashAttention 2, bfloat16, greedy decoding and at most 2,048 new tokens. The rubric for each category comes from the public archive. Two response-format additions reproduce the frozen prompts used for the historical scores.
+
+Each response must contain all three named integer ratings from 1 to 5. Their mean is rounded to two decimals for each example. The dataset score averages those rounded means, rounds to two decimals and divides by five. An ordering violation is recorded whenever rating two or three exceeds rating one under a rubric that requests this constraint. The raw ratings are retained. If the three required scores cannot be parsed, the response is recorded and the run stops without publishing a final score.

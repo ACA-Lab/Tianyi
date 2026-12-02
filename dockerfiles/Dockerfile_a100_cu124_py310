@@ -1,4 +1,4 @@
-FROM python:3.10.21-slim-bookworm
+FROM python:3.10.21-slim-bookworm AS inference
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
@@ -14,3 +14,14 @@ RUN python -m pip install --upgrade pip==26.2.1 \
 RUN python -m pip install ftfy==6.3.1 regex==2026.9.10 \
     && python -m pip check \
     && python -c "import torch, torchvision; from torch.serialization import safe_globals; from diffusers import StableDiffusionPipeline, DDIMScheduler; assert torch.__version__ == '2.6.0+cu124' and torchvision.__version__ == '0.21.0+cu124' and torchvision.extension._has_ops()"
+
+FROM inference AS imgedit_eval
+ARG FLASH_ATTN_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+# The release filename contains the ABI variant. Its wheel metadata reports 2.7.4.post1.
+RUN python -c "import urllib.request; urllib.request.urlretrieve('${FLASH_ATTN_WHEEL}', '/tmp/flash_attn-2.7.4.post1-cp310-cp310-linux_x86_64.whl')" \
+    && python -m pip install qwen-vl-utils==0.0.14 av==17.1.0 einops==0.8.2 /tmp/flash_attn-2.7.4.post1-cp310-cp310-linux_x86_64.whl \
+    && rm /tmp/flash_attn-2.7.4.post1-cp310-cp310-linux_x86_64.whl \
+    && python -m pip check \
+    && python -c "import flash_attn, flash_attn_2_cuda; from qwen_vl_utils import process_vision_info"
+
+FROM inference

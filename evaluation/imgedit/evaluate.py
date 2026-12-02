@@ -1,0 +1,66 @@
+"""Run Tianyi's fixed 50-image subset of the ImgEdit single-turn benchmark."""
+
+import argparse
+import os
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--model",
+        required=True,
+        help="Image-editing model directory under tianyi/models",
+    )
+    p.add_argument("--output-dir", type=Path)
+    p.add_argument(
+        "--smoke",
+        action="store_true",
+        help="Run the first source image and its Judge assessment",
+    )
+    args = p.parse_args()
+    directory = (args.output_dir or Path("outputs") / args.model) / (
+        "imgedit-smoke" if args.smoke else "imgedit50"
+    )
+    directory.mkdir(parents=True, exist_ok=True)
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
+    launcher = ROOT / "scripts/run_a100.sh"
+    subprocess.run(
+        [
+            launcher,
+            "a100-cu124-py310",
+            "python",
+            "-m",
+            "evaluation.imgedit._benchmark",
+            "1" if args.smoke else "50",
+        ],
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [
+            ROOT / "tianyi/models" / args.model / "run.sh",
+            "--requests",
+            "/outputs/requests.jsonl",
+        ],
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [
+            launcher,
+            "a100-cu124-imgedit-eval",
+            "python",
+            "-m",
+            "evaluation.imgedit._judge",
+        ],
+        env=env,
+        check=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

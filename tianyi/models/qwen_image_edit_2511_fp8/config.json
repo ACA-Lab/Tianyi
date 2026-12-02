@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "1038lab/Qwen-Image-Edit-2511-FP8",
+    "revision": "f0487a2fd231fbf91b5267650cde228aeb4441b4",
+    "filename": "Qwen-Image-Edit-2511-FP8_e4m3fn.safetensors"
+  },
+  "base": {
+    "repo_id": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9"
+  },
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 40,
+    "true_cfg_scale": 4.0,
+    "guidance_scale": 1.0,
+    "negative_prompt": " "
+  }
+}
