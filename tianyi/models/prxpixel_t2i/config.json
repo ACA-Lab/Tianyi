@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "repo_id": "Photoroom/prxpixel-t2i",
+    "revision": "bcd5e63f072257a220c5d0ba039c97657398b1c2"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/added_tokens.json",
+    "tokenizer/chat_template.jinja",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+    "transformer/diffusion_pytorch_model.safetensors.index.json"
+  ],
+  "sampling": {
+    "guidance_scale": 5.0,
+    "width": 1024,
+    "num_inference_steps": 28,
+    "height": 1024,
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda"
+  }
+}
