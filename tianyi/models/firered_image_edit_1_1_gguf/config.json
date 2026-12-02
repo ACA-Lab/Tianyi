@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "repo_id": "vantagewithai/FireRed-Image-Edit-1.1-GGUF",
+      "revision": "6882be7fafd594a3655d9fbcf5474ef141c34a86",
+      "filename": "FireRed-Image-Edit-1.1-Q4_K_M.gguf",
+      "folder": "unet"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/vae/qwen_image_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image_ComfyUI",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    }
+  ],
+  "server_args": []
+}
