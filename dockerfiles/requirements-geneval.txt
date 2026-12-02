@@ -1,0 +1,14 @@
+clip-benchmark==1.6.2
+huggingface-hub==0.36.2
+mmcv-full @ https://download.openmmlab.com/mmcv/dist/cu117/torch2.0.0/mmcv_full-1.7.2-cp310-cp310-manylinux1_x86_64.whl
+mmdet==2.28.2
+numpy==1.26.4
+open-clip-torch==3.3.0
+opencv-python==4.11.0.86
+pandas==2.3.3
+pillow==12.3.0
+pycocotools==2.0.11
+setuptools==79.0.1
+timm==1.0.17
+tokenizers==0.13.3
+transformers==4.33.2

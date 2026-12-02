@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -eu
+
+profile=$1
+shift
+root=$(cd "$(dirname "$0")/.." && pwd)
+image="tianyi:$profile"
+if ! docker image inspect "$image" >/dev/null 2>&1; then
+    docker build -f "$root/dockerfiles/Dockerfile_${profile//-/_}" -t "$image" "$root/dockerfiles"
+fi
+
+exec docker run --rm --gpus "device=${GPU_ID:-0}" \
+    -v "$root:/workspace" -w /workspace \
+    -v "${HF_HOME:-$HOME/.cache/huggingface}:/root/.cache/huggingface" \
+    -v "${TORCH_HOME:-$HOME/.cache/torch}:/root/.cache/torch" \
+    "$image" "$@"

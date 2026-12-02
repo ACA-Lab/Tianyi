@@ -1,0 +1,25 @@
+FROM python:3.10.21-slim-bookworm
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+ARG DEBIAN_MIRROR=https://deb.debian.org
+RUN sed -i "s|http://deb.debian.org|$DEBIAN_MIRROR|g" /etc/apt/sources.list.d/debian.sources \
+    && apt-get update && apt-get install -y --no-install-recommends \
+        libgl1 libglib2.0-0 libsm6 libxext6 libxrender1 \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG GENEVAL_COMMIT=af4902f24d3ca90ebbb446dd9891a59e0f82725f
+RUN python -c "import urllib.request; urllib.request.urlretrieve('https://codeload.github.com/djghosh13/geneval/tar.gz/${GENEVAL_COMMIT}', '/tmp/geneval.tar.gz')" \
+    && mkdir /opt/geneval && tar -xzf /tmp/geneval.tar.gz --strip-components=1 -C /opt/geneval \
+    && rm /tmp/geneval.tar.gz
+
+COPY requirements-geneval.txt /opt/geneval/requirements-tianyi.txt
+ARG PIP_INDEX_URL=https://pypi.org/simple
+# The Linux x86_64 PyPI wheels for these versions are the CUDA 11.7 builds.
+RUN python -m pip install --upgrade pip==26.2.1 \
+    && python -m pip install torch==2.0.1 torchvision==0.15.2 -r /opt/geneval/requirements-tianyi.txt \
+    && python -m pip check \
+    && python -c "import torch, torchvision; from mmcv.ops import get_compiling_cuda_version; from mmdet.apis import inference_detector; from clip_benchmark.metrics import zeroshot_classification; import open_clip; assert torch.__version__ == '2.0.1+cu117' and torchvision.__version__ == '0.15.2+cu117' and torchvision.extension._has_ops() and get_compiling_cuda_version().startswith('11.7')"
+
+WORKDIR /workspace
