@@ -24,7 +24,7 @@ mv /tmp/ecomid/table_euler /opt/tianyi/ecomid-nodes/
 python -m venv --without-pip --system-site-packages /opt/ecomid
 echo /opt/comfy/lib/python3.10/site-packages > /opt/ecomid/lib/python3.10/site-packages/comfy.pth
 /opt/ecomid/bin/python -m pip install cython==3.3.0
-/opt/ecomid/bin/python -m pip install --no-build-isolation \
+CC=gcc-10 CXX=g++-10 /opt/ecomid/bin/python -m pip install --no-build-isolation \
     torch==2.6.0 torchvision==0.21.0 numpy==1.26.4 pillow==12.3.0 scipy==1.15.3 \
     opencv-python==4.11.0.86 opencv-python-headless==4.11.0.86 \
     facexlib==0.3.0 insightface==0.7.3 onnxruntime==1.18.0 \
