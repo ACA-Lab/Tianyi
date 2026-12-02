@@ -5,9 +5,10 @@ from pathlib import Path
 import torch
 from diffusers import StableDiffusionPipeline
 from huggingface_hub import hf_hub_download
-from transformers import CLIPTextModel, CLIPTokenizer
+from transformers import CLIPImageProcessor, CLIPTextModel, CLIPTokenizer
 
 from tianyi.models.autoencoder import Float32Decoder
+from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import download_component
 
 
@@ -83,4 +84,33 @@ def load_single_file(
         pipe.vae.register_to_config(force_upcast=False)
     if scheduler_class is not None:
         pipe.scheduler = scheduler_class.from_config(config["scheduler"])
+    return pipe
+
+
+def load_embedded_single_file(config, *, scheduler_class):
+    """Load the checkpoint's own CLIP, UNet and VAE using an external Diffusers config."""
+    checkpoint = hf_hub_download(**config["checkpoint"])
+    base = download_files(**config["pipeline_config"])
+    vae = Float32Decoder.from_single_file(
+        checkpoint,
+        config=base,
+        subfolder="vae",
+        torch_dtype=torch.float16,
+        local_files_only=True,
+    )
+    processor = CLIPImageProcessor.from_pretrained(
+        base, subfolder="feature_extractor", local_files_only=True
+    )
+    pipe = StableDiffusionPipeline.from_single_file(
+        checkpoint,
+        config=base,
+        vae=vae,
+        scheduler=scheduler_class.from_config(config["scheduler"]),
+        feature_extractor=processor,
+        safety_checker=None,
+        torch_dtype=torch.float16,
+        local_files_only=True,
+    ).to("cuda:0")
+    pipe.vae.float()
+    pipe.vae.register_to_config(force_upcast=False)
     return pipe
