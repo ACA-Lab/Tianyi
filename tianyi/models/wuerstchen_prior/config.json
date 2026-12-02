@@ -1,0 +1,49 @@
+{
+  "prior": {
+    "repo_id": "warp-ai/wuerstchen-prior",
+    "revision": "c41be6339e1b93f95ece99825327cdf9f4abc436",
+    "allow_patterns": [
+      "model_index.json",
+      "prior/config.json",
+      "prior/diffusion_pytorch_model.safetensors",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json"
+    ]
+  },
+  "decoder": {
+    "repo_id": "warp-ai/wuerstchen",
+    "revision": "c3da41406ddd4d9c48c49aa93981a82354351b83",
+    "allow_patterns": [
+      "model_index.json",
+      "decoder/config.json",
+      "decoder/diffusion_pytorch_model.safetensors",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "vqgan/config.json",
+      "vqgan/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu",
+    "prior_num_inference_steps": 50,
+    "prior_guidance_scale": 7.5,
+    "num_inference_steps": 12,
+    "decoder_guidance_scale": 0.0
+  }
+}
