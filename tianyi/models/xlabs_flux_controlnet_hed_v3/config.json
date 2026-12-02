@@ -1,0 +1,24 @@
+{
+  "controlnet": {
+    "repo_id": "XLabs-AI/flux-controlnet-hed-v3",
+    "revision": "d1f0a6313e162212e8e9271ff41ebaa1d42f49f7",
+    "filename": "flux-hed-controlnet-v3.safetensors"
+  },
+  "condition": "hed",
+  "geneval_references": "coco_val2014.jsonl",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_steps": 12,
+    "guidance": 4,
+    "control_weight": 0.8,
+    "true_gs": 3,
+    "neg_prompt": "",
+    "timestep_to_start_cfg": 0
+  },
+  "hed_detector": {
+    "repo_id": "lllyasviel/Annotators",
+    "revision": "982e7edaec38759d914a963c48c4726685de7d96",
+    "filename": "ControlNetHED.pth"
+  }
+}
