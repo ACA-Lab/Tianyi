@@ -577,6 +577,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Clandestine XL 1.0 (M002311)](tianyi/models/clandestine_xl_1_0/) | [infer.py](tianyi/models/clandestine_xl_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Holodayo XL 2.1 (M002312)](tianyi/models/holodayo_xl_2_1/) | [infer.py](tianyi/models/holodayo_xl_2_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Kivotos XL 2.0 (M002313)](tianyi/models/kivotos_xl_2_0/) | [infer.py](tianyi/models/kivotos_xl_2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
+| [Yulet1de HentaiDiffusion (M002317)](tianyi/models/yulet1de_hentaidiffusion/) | [infer.py](tianyi/models/yulet1de_hentaidiffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Zai CogVideoX-2B (M002321)](tianyi/models/zai_cogvideox_2b/) | [infer.py](tianyi/models/zai_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.698462 |
 | [Zai CogVideoX-5B (M002322)](tianyi/models/zai_cogvideox_5b/) | [infer.py](tianyi/models/zai_cogvideox_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.638845 |
 | [Zai CogVideoX-5B I2V (M002323)](tianyi/models/zai_cogvideox_5b_i2v/) | [infer.py](tianyi/models/zai_cogvideox_5b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8685817960260603 |
