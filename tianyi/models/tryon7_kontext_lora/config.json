@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "xuminglong/kontext-tryon7",
+    "revision": "11c4a2fa9eb82acad8005aa8c1d6e1c5c13adc3d",
+    "weight_name": "my_kontext_tryon7_000001250.safetensors"
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "width": 512,
+    "height": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 393216,
+    "_auto_resize": false
+  }
+}
