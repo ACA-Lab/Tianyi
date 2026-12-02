@@ -2,11 +2,11 @@
 
 Tianyi publishes A100 inference code and the evaluations used to measure each model. Each model has its own directory with its inference code, configuration and launch script.
 
-| Model | Task | Evaluation | Score |
-| --- | --- | --- | ---: |
-| [HighRiseMixV2 (M000001)](tianyi/models/highrise_mix/) | Text to image | GenEval, first 100 prompts | 0.68125 |
+| Model | Inference code | Run inference | Score generated images | GenEval (100 prompts) |
+| --- | --- | --- | --- | ---: |
+| [HighRiseMixV2 (M000001)](tianyi/models/highrise_mix/) | [infer.py](tianyi/models/highrise_mix/infer.py) | [run.sh](tianyi/models/highrise_mix/run.sh) | [score.sh](evaluation/geneval/score.sh) | 0.68125 |
 
-## Run HighRiseMixV2
+## Inference
 
 From the repository root on an NVIDIA GPU host with Docker and NVIDIA Container Toolkit:
 
@@ -15,6 +15,10 @@ bash tianyi/models/highrise_mix/run.sh
 ```
 
 The first run builds the inference image and downloads the weights from Hugging Face. The example writes `outputs/highrise_mix/bench.png`.
+
+## Evaluation
+
+The [GenEval generation script](evaluation/geneval/generate.sh) runs inference on the benchmark prompts. The [scoring script](evaluation/geneval/score.sh) reads those images and writes per-image results and the aggregate score. [Evaluation commands](evaluation/geneval/README.md)
 
 ## Repository layout
 
