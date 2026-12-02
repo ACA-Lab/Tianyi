@@ -1,0 +1,60 @@
+{
+  "base": {
+    "repo_id": "SG161222/Realistic_Vision_V5.1_noVAE",
+    "revision": "1e9f017a7b1eaefb63a1900ea6c5953d2739fd21",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "motion": {
+    "repo_id": "guoyww/animatediff-motion-adapter-v1-5-2",
+    "revision": "6167b88ffe39b4441fdf2113e77b99a6f56b7906",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "motion_variant": "fp16",
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-mse",
+    "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "lora": {
+    "repo_id": "guoyww/animatediff-motion-lora-pan-right",
+    "revision": "cbca17e1fc506ace6b9d943d4a3371d1270f6479",
+    "filename": "diffusion_pytorch_model.safetensors"
+  },
+  "adapter_name": "indexed_motion",
+  "adapter_scale": 1.0,
+  "dtype": "float16",
+  "scheduler_options": {
+    "clip_sample": false,
+    "timestep_spacing": "linspace",
+    "steps_offset": 1,
+    "beta_schedule": "linear"
+  },
+  "placement": "model",
+  "generator_device": "cpu",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_frames": 16,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.5,
+    "negative_prompt": "blur, haze, deformed iris, deformed pupils, semi-realistic, cgi, 3d, render, sketch, cartoon, drawing, anime, mutated hands and fingers, deformed, distorted, disfigured, poorly drawn, bad anatomy, wrong anatomy, extra limb, missing limb, floating limbs, disconnected limbs, mutation, mutated, ugly, disgusting, amputation"
+  },
+  "fps": 8
+}
