@@ -1,0 +1,14 @@
+{
+  "models": [
+    {
+      "repo_id": "Manojb/stable-diffusion-2-1-base",
+      "revision": "0094d483a120f3f33dafbd187ea4aa60d10de75c",
+      "filename": "v2-1_512-ema-pruned.ckpt",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-all-custom-nodes"
+  ]
+}
