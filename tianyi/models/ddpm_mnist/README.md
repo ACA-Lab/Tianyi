@@ -8,4 +8,4 @@ From the repository root on an A100 Docker host:
 bash tianyi/models/ddpm_mnist/run.sh --seed 42 --count 1 --output-dir outputs/ddpm_mnist
 ```
 
-The image is saved as `seed-42.png`. The archived evaluation used seeds 42 through 141 and scored **62.85943368** on the custom MNIST feature KID. [Evaluation script](../../../evaluation/mnist_kid/evaluate.py)
+The image is saved as `seed-42.png`. The archived evaluation used seeds 42 through 141 and scored **62.8594336770474** on the custom MNIST feature KID. [Evaluation script](../../../evaluation/mnist_kid/evaluate.py)

@@ -9,7 +9,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Dungeons-and-Diffusion (M000003)](tianyi/models/dungeons_and_diffusion/) | [infer.py](tianyi/models/dungeons_and_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [LTX 2.3 Audio Reactive (M000004)](tianyi/models/ltx_audio_reactive/) | [infer.py](tianyi/models/ltx_audio_reactive/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.78671 |
 | [Qwen-Image-Edit-2511-FP8 (M000005)](tianyi/models/qwen_image_edit_2511_fp8/) | [infer.py](tianyi/models/qwen_image_edit_2511_fp8/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.594 |
-| [DDPM MNIST (M000006)](tianyi/models/ddpm_mnist/) | [infer.py](tianyi/models/ddpm_mnist/infer.py) | [evaluate.py · MNIST feature KID](evaluation/mnist_kid/evaluate.py) | 62.85943368 |
+| [DDPM MNIST (M000006)](tianyi/models/ddpm_mnist/) | [infer.py](tianyi/models/ddpm_mnist/infer.py) | [evaluate.py · MNIST feature KID](evaluation/mnist_kid/evaluate.py) | 62.8594336770474 |
 | [Vintedois Diffusion v0.1 (M000007)](tianyi/models/vintedois_diffusion_v0_1/) | [infer.py](tianyi/models/vintedois_diffusion_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [Vintedois Diffusion v0.2 (M000008)](tianyi/models/vintedois_diffusion_v0_2/) | [infer.py](tianyi/models/vintedois_diffusion_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5375 |
 | [3DTopia-XL (M000012)](tianyi/models/threedtopia_xl/) | [infer.py](tianyi/models/threedtopia_xl/infer.py) | [evaluate.py · GSO 5-object Chamfer-L2](evaluation/gso_geometry/evaluate.py) | 0.13387304688387253 |
