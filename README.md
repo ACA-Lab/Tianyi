@@ -297,6 +297,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Basil Mix (M001386)](tianyi/models/basil_mix/) | [infer.py](tianyi/models/basil_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
 | [AmbientMix (M001441)](tianyi/models/ambientmix/) | [infer.py](tianyi/models/ambientmix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [AniFlatMix v2 (M001442)](tianyi/models/aniflatmix_v2/) | [infer.py](tianyi/models/aniflatmix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
+| [AniMix (M001443)](tianyi/models/animix/) | [infer.py](tianyi/models/animix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Small Stable Diffusion v0 (M001444)](tianyi/models/small_stable_diffusion_v0/) | [infer.py](tianyi/models/small_stable_diffusion_v0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5375 |
 | [Comic Diffusion (M001445)](tianyi/models/comic_diffusion/) | [infer.py](tianyi/models/comic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Illustration Diffusion (M001446)](tianyi/models/illustration_diffusion/) | [infer.py](tianyi/models/illustration_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
