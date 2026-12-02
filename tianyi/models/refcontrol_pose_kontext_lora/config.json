@@ -1,0 +1,124 @@
+{
+  "lora": {
+    "repo_id": "thedeoxen/refcontrol-flux-kontext-reference-pose-lora",
+    "revision": "34dbf37679158c536eb89ad822b2780bb418c1bb",
+    "weight_name": "refcontrol_pose.safetensors",
+    "adapter_name": "refpose",
+    "weight": 1.0
+  },
+  "sampling": {
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 524288,
+    "_auto_resize": false,
+    "height": 720,
+    "width": 720
+  },
+  "prompt_prefix": "",
+  "pose": {
+    "points": {
+      "head": [
+        256,
+        80
+      ],
+      "neck": [
+        256,
+        143
+      ],
+      "left_shoulder": [
+        202,
+        165
+      ],
+      "right_shoulder": [
+        310,
+        165
+      ],
+      "left_elbow": [
+        166,
+        225
+      ],
+      "right_elbow": [
+        349,
+        115
+      ],
+      "left_wrist": [
+        175,
+        285
+      ],
+      "right_wrist": [
+        390,
+        65
+      ],
+      "hip": [
+        256,
+        305
+      ],
+      "left_knee": [
+        220,
+        395
+      ],
+      "right_knee": [
+        305,
+        390
+      ],
+      "left_ankle": [
+        185,
+        478
+      ],
+      "right_ankle": [
+        340,
+        475
+      ]
+    },
+    "edges": [
+      [
+        "head",
+        "neck"
+      ],
+      [
+        "neck",
+        "left_shoulder"
+      ],
+      [
+        "neck",
+        "right_shoulder"
+      ],
+      [
+        "left_shoulder",
+        "left_elbow"
+      ],
+      [
+        "left_elbow",
+        "left_wrist"
+      ],
+      [
+        "right_shoulder",
+        "right_elbow"
+      ],
+      [
+        "right_elbow",
+        "right_wrist"
+      ],
+      [
+        "neck",
+        "hip"
+      ],
+      [
+        "hip",
+        "left_knee"
+      ],
+      [
+        "hip",
+        "right_knee"
+      ],
+      [
+        "left_knee",
+        "left_ankle"
+      ],
+      [
+        "right_knee",
+        "right_ankle"
+      ]
+    ]
+  }
+}

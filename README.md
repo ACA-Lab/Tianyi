@@ -227,6 +227,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HunyuanDiT v1.2 (M002010)](tianyi/models/hunyuandit_v1_2/) | [infer.py](tianyi/models/hunyuandit_v1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9624999999999999 |
 | [TensorArt Stable Diffusion 3.5 Medium Turbo (M002058)](tianyi/models/sd_3_5_medium_turbo/) | [infer.py](tianyi/models/sd_3_5_medium_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Depth Reference Fusion Kontext LoRA (M002063)](tianyi/models/depth_reference_fusion_kontext_lora/) | [infer.py](tianyi/models/depth_reference_fusion_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.724 |
+| [RefControl Pose Kontext LoRA (M002065)](tianyi/models/refcontrol_pose_kontext_lora/) | [infer.py](tianyi/models/refcontrol_pose_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.686 |
 | [THUDM CogVideoX-2B (M002081)](tianyi/models/thudm_cogvideox_2b/) | [infer.py](tianyi/models/thudm_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.704237 |
 | [InstructPix2Pix (M002086)](tianyi/models/instruct_pix2pix/) | [infer.py](tianyi/models/instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [LTX 2.3 90s Animation (M002176)](tianyi/models/ltx23_90s_animation/) | [infer.py](tianyi/models/ltx23_90s_animation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.617616 |
