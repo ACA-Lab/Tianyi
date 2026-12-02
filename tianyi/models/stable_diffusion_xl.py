@@ -7,6 +7,8 @@ import torch
 from diffusers import StableDiffusionXLPipeline
 from huggingface_hub import hf_hub_download, snapshot_download
 
+from tianyi.models.autoencoder import Float32Decoder
+
 # Single-file checkpoints share the SDXL base configuration and CLIP dependencies.
 BASE_CONFIG = {
     "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -32,7 +34,7 @@ BASE_CONFIG = {
 }
 
 
-def load_pipeline(config, device="cuda:0"):
+def load_pipeline(config, device="cuda:0", *, upcast_vae=False):
     cpu_threads = config.get("cpu_threads", 4)
     if cpu_threads is not None:
         torch.set_num_threads(cpu_threads)
@@ -51,7 +53,14 @@ def load_pipeline(config, device="cuda:0"):
     else:
         checkpoint = snapshot_download(**repo, allow_patterns=config["component_files"])
         pipeline_dir = Path(checkpoint) / config.get("subfolder", "")
+        if upcast_vae:
+            options["vae"] = Float32Decoder.from_pretrained(
+                pipeline_dir, subfolder="vae", **options
+            )
         pipe = StableDiffusionXLPipeline.from_pretrained(pipeline_dir, **options)
+        if upcast_vae:
+            pipe.vae.float()
+            pipe.vae.register_to_config(force_upcast=False)
     pipe = pipe.to(device)
     if "scheduler" in config:
         scheduler = config["scheduler"]
