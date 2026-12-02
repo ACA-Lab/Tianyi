@@ -179,6 +179,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Plushie Kontext LoRA (M000633)](tianyi/models/plushie_kontext_lora/) | [infer.py](tianyi/models/plushie_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.496 |
 | [Qwen Edit 2511 Multiple Angles (M000634)](tianyi/models/qwen_edit_2511_multiple_angles/) | [infer.py](tianyi/models/qwen_edit_2511_multiple_angles/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.772 |
 | [Realism Detailer Kontext LoRA (M000635)](tianyi/models/realism_detailer_kontext_lora/) | [infer.py](tianyi/models/realism_detailer_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
+| [FLUX.2 Klein Virtual Tryoff (M000636)](tianyi/models/klein_virtual_tryoff/) | [infer.py](tianyi/models/klein_virtual_tryoff/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
 | [Wojak Kontext LoRA (M000637)](tianyi/models/wojak_kontext_lora/) | [infer.py](tianyi/models/wojak_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.59 |
 | [YouTube Thumbnails Kontext LoRA (M000638)](tianyi/models/youtube_thumbnails_kontext_lora/) | [infer.py](tianyi/models/youtube_thumbnails_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.572 |
 | [El Risitas (M000656)](tianyi/models/el_risitas/) | [infer.py](tianyi/models/el_risitas/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |

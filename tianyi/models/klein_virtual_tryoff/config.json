@@ -1,0 +1,18 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+  "revision": "32773329fbe7e81a90ef971740e8ba4b0364ecf3",
+  "lora": {
+    "repo_id": "fal/virtual-tryoff-lora",
+    "revision": "3a950e5d5977558195da846418b34b2bfa5c7090",
+    "weight_name": "virtual-tryoff-lora_diffusers.safetensors",
+    "adapter_name": "vtoff",
+    "weight": 1.0
+  },
+  "sampling": {
+    "width": 768,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 5.0,
+    "max_sequence_length": 512
+  }
+}
