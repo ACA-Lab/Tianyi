@@ -45,6 +45,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AnimeBackgroundGAN-Shinkai (M000066)](tianyi/models/anime_background_gan_shinkai/) | [infer.py](tianyi/models/anime_background_gan_shinkai/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.398 |
 | [SD Anime Futuristic Armor (M000067)](tianyi/models/sd_anime_futuristic_armor/) | [infer.py](tianyi/models/sd_anime_futuristic_armor/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.29375 |
 | [Ghibli Characters FLUX LoRA (M000118)](tianyi/models/ghibli_characters_flux_lora/) | [infer.py](tianyi/models/ghibli_characters_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
+| [Enna Sketch Style (M000121)](tianyi/models/enna_sketch_style/) | [infer.py](tianyi/models/enna_sketch_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [RPG v4 (M000141)](tianyi/models/rpg_v4/) | [infer.py](tianyi/models/rpg_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Kukicha (M000144)](tianyi/models/kukicha/) | [infer.py](tianyi/models/kukicha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Biriyani Food (M000170)](tianyi/models/biriyani_food/) | [infer.py](tianyi/models/biriyani_food/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |

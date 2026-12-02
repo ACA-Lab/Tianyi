@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "alvdansen/enna-sketch-style",
+    "revision": "f120eac0e62de08243931b1e53c220f8077c8cf4",
+    "filename": "enna_sketch_style_araminta_k.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256,
+    "num_images_per_prompt": 1
+  }
+}
