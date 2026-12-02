@@ -1,0 +1,25 @@
+{
+  "base": {
+    "repo_id": "AI-ModelScope/stable-diffusion-v1-5",
+    "revision": "1da7e88f8131250f694a8cbeaf0999d34c580318",
+    "files": {
+      "v1-5-pruned-emaonly.safetensors": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+      "v1-inference.yaml": "20b7f0acae54d1f88384a6ca15b5d62c0ee4fbbca07ff72f3761fe936083210d"
+    }
+  },
+  "config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "vae/config.json"
+    ]
+  }
+}

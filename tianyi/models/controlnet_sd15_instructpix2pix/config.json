@@ -1,0 +1,11 @@
+{
+  "repo_id": "lllyasviel/control_v11e_sd15_ip2p",
+  "revision": "1fed6ebb905c61929a60514830eb05b039969d6d",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "controlnet_conditioning_scale": 1.0
+  }
+}
