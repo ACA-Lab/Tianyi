@@ -284,6 +284,16 @@ RUN . /opt/tianyi/lumina-next.env \
     && PYTHONPATH=/opt/tianyi/lumina-next:/opt/tianyi/flash-attn python -c "from lumina_next_t2i.utils.cli import inference, load_model"
 LABEL io.github.aca-lab.tianyi.lumina-next=1
 
+# Boogu 0.1 uses its native FlowMatch pipeline and CUDA attention implementation.
+COPY boogu.env /opt/tianyi/boogu.env
+RUN . /opt/tianyi/boogu.env \
+    && mkdir -p /opt/tianyi/boogu \
+    && curl -fsSL "https://codeload.github.com/boogu-project/Boogu-Image/tar.gz/$BOOGU_REVISION" -o /tmp/boogu.tgz \
+    && tar -xzf /tmp/boogu.tgz --strip-components=1 -C /opt/tianyi/boogu --wildcards '*/boogu' '*/LICENSE' \
+    && rm /tmp/boogu.tgz \
+    && PYTHONPATH=/opt/tianyi/boogu:/opt/tianyi/transformers457:/opt/tianyi/flash-attn python -c "from boogu.pipelines.boogu.pipeline_boogu_turbo import BooguImageTurboPipeline"
+LABEL io.github.aca-lab.tianyi.boogu=1
+
 COPY video-sources.env /opt/tianyi/video-sources.env
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \
