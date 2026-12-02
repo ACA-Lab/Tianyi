@@ -49,6 +49,19 @@ RUN python -m pip install --no-deps --target /opt/tianyi/transformers-4.56 trans
     && python -m pip install --no-deps --target /opt/tianyi/phymotion-env \
         transformers==4.45.2 tokenizers==0.20.3 peft==0.10.0 diffusers==0.33.1 huggingface-hub==0.29.1 accelerate==1.4.0
 
+# DeciDiffusion v1 ships a custom UNet written for Diffusers' previous module layout.
+COPY deci-v1.env /opt/tianyi/deci-v1.env
+RUN . /opt/tianyi/deci-v1.env \
+    && release="https://huggingface.co/Deci/DeciDiffusion-v1-0/resolve/$DECI_V1_REVISION" \
+    && mkdir -p /opt/tianyi/deci-v1 \
+    && curl -fsSL "$release/pipeline.py" -o /opt/tianyi/deci-v1/deci_v1.py \
+    && sed -i '1i# Modified by Tianyi: update the Transformer2DModelOutput import for Diffusers 0.36.' /opt/tianyi/deci-v1/deci_v1.py \
+    && sed -i 's/from diffusers.models.transformer_2d import/from diffusers.models.transformers.transformer_2d import/' /opt/tianyi/deci-v1/deci_v1.py \
+    && curl -fsSL "$release/LICENSE-MODEL.md" -o /opt/tianyi/deci-v1/LICENSE-MODEL.md \
+    && cp /usr/share/common-licenses/Apache-2.0 /opt/tianyi/deci-v1/LICENSE \
+    && PYTHONPATH=/opt/tianyi/deci-v1 python -c "from deci_v1 import FlexibleUNet2DConditionModel"
+LABEL io.github.aca-lab.tianyi.deci-v1=1
+
 # SDXS uses Qwen 3.5 through its own Transformers environment.
 RUN python -m venv --without-pip --system-site-packages /opt/sdxs \
     && /opt/sdxs/bin/python -m pip install transformers==5.8.1 tokenizers==0.22.1 huggingface-hub==1.32.0 \

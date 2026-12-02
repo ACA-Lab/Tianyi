@@ -1,0 +1,50 @@
+{
+  "checkpoint": {
+    "repo_id": "Deci/DeciDiffusion-v1-0",
+    "revision": "99d0c312e8e00e1bfb1aa89ad52b2a34f5829c2d"
+  },
+  "component_files": [
+    "flexible_unet/diffusion_pytorch_model.safetensors",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors",
+    "scheduler/scheduler_config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/vocab.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/special_tokens_map.json"
+  ],
+  "load_options": {
+    "use_safetensors": true,
+    "safety_checker": null,
+    "feature_extractor": null
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "beta_schedule": "squaredcos_cap_v2",
+    "trained_betas": null,
+    "clip_sample": false,
+    "set_alpha_to_one": false,
+    "steps_offset": 1,
+    "prediction_type": "v_prediction",
+    "thresholding": false,
+    "dynamic_thresholding_ratio": 0.995,
+    "clip_sample_range": 1.0,
+    "sample_max_value": 1.0,
+    "timestep_spacing": "trailing",
+    "rescale_betas_zero_snr": true
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu",
+    "guidance_rescale": 0.7
+  }
+}
