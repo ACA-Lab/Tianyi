@@ -408,6 +408,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Waifu Diffusion 1.5 Beta (M002189)](tianyi/models/wd_1_5_beta/) | [infer.py](tianyi/models/wd_1_5_beta/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [Waifu Diffusion 1.5 Beta 2 (M002190)](tianyi/models/wd_1_5_beta2/) | [infer.py](tianyi/models/wd_1_5_beta2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Waifu Diffusion 1.5 Beta 3 (M002191)](tianyi/models/wd_1_5_beta3/) | [infer.py](tianyi/models/wd_1_5_beta3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [Qwen Edit 2511 Anything to Real Characters (M002222)](tianyi/models/qwen_edit_2511_real_characters/) | [infer.py](tianyi/models/qwen_edit_2511_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [Würstchen (M002225)](tianyi/models/wuerstchen/) | [infer.py](tianyi/models/wuerstchen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Würstchen Prior (M002226)](tianyi/models/wuerstchen_prior/) | [infer.py](tianyi/models/wuerstchen_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [AnimateDiff SDXL Motion Adapter Beta (M002230)](tianyi/models/animatediff_motion_sdxl_beta/) | [infer.py](tianyi/models/animatediff_motion_sdxl_beta/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.588515 |
