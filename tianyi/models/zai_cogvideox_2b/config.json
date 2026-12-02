@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "zai-org/CogVideoX-2b",
+    "revision": "1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "float16",
+  "vae_tiling": true,
+  "vae_slicing": true,
+  "placement": "cuda",
+  "sampling": {
+    "num_inference_steps": 50,
+    "num_frames": 49,
+    "guidance_scale": 6,
+    "width": 720,
+    "height": 480
+  },
+  "generator_device": "cuda:0",
+  "fps": 8
+}
