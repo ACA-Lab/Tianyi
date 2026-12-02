@@ -204,6 +204,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX-2 Camera Control Dolly Right (M001100)](tianyi/models/ltx2_camera_dolly_right/) | [infer.py](tianyi/models/ltx2_camera_dolly_right/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.677307 |
 | [LTX-2 Camera Control Jib Down (M001101)](tianyi/models/ltx2_camera_jib_down/) | [infer.py](tianyi/models/ltx2_camera_jib_down/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.637869 |
 | [LTX-2 Camera Control Static (M001102)](tianyi/models/ltx2_camera_static/) | [infer.py](tianyi/models/ltx2_camera_static/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.650268 |
+| [Hitokomoru Diffusion (M001151)](tianyi/models/hitokomoru_diffusion/) | [infer.py](tianyi/models/hitokomoru_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [ControlNet SD 1.5 InstructPix2Pix (M001165)](tianyi/models/controlnet_sd15_instructpix2pix/) | [infer.py](tianyi/models/controlnet_sd15_instructpix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
 | [ControlNet SD 1.5 Inpaint (M001170)](tianyi/models/controlnet_sd15_inpaint/) | [infer.py](tianyi/models/controlnet_sd15_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
 | [DreamShaper 7 (M001220)](tianyi/models/dreamshaper_7/) | [infer.py](tianyi/models/dreamshaper_7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
