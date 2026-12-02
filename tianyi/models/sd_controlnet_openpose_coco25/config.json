@@ -1,0 +1,12 @@
+{
+  "repo_id": "lllyasviel/sd-controlnet-openpose",
+  "revision": "df796456519d1ac5dbe674caa0653fcc9673bca8",
+  "coco_condition": "coco_pose",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  },
+  "condition_dataset": "coco_pose_retrieval"
+}
