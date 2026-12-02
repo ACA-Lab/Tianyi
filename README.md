@@ -149,6 +149,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Voxel Art Diffusion (M000660)](tianyi/models/voxel_art_diffusion/) | [infer.py](tianyi/models/voxel_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Kontext JPEG Compression Fix (M000679)](tianyi/models/kontext_jpeg_compression_fix/) | [infer.py](tianyi/models/kontext_jpeg_compression_fix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |
 | [Kontext Make Person Real (M000680)](tianyi/models/kontext_make_person_real/) | [infer.py](tianyi/models/kontext_make_person_real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
+| [Paint Journey v2 (M000693)](tianyi/models/paint_journey_v2/) | [infer.py](tianyi/models/paint_journey_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Fuse It Kontext LoRA (M000726)](tianyi/models/fuse_it_kontext_lora/) | [infer.py](tianyi/models/fuse_it_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.684 |
 | [Light Fix Kontext LoRA (M000728)](tianyi/models/light_fix_kontext_lora/) | [infer.py](tianyi/models/light_fix_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.686 |
 | [Sketch to Image Kontext LoRA (M000729)](tianyi/models/sketch_to_image_kontext_lora/) | [infer.py](tianyi/models/sketch_to_image_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.596 |
