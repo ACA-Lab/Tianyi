@@ -465,6 +465,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit 2511 Ultra-Realistic Portrait (M001584)](tianyi/models/qwen_edit_2511_ultra_realistic_portrait/) | [infer.py](tianyi/models/qwen_edit_2511_ultra_realistic_portrait/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
 | [Qwen Edit 2511 Unblur Upscale (M001585)](tianyi/models/qwen_edit_2511_unblur_upscale/) | [infer.py](tianyi/models/qwen_edit_2511_unblur_upscale/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.678 |
 | [Openjourney (M001600)](tianyi/models/openjourney/) | [infer.py](tianyi/models/openjourney/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
+| [Openjourney LoRA (M001601)](tianyi/models/openjourney_lora/) | [infer.py](tianyi/models/openjourney_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65625 |
 | [Openjourney v4 (M001602)](tianyi/models/openjourney_v4/) | [infer.py](tianyi/models/openjourney_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Poolsuite Diffusion (M001603)](tianyi/models/poolsuite_diffusion/) | [infer.py](tianyi/models/poolsuite_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.656250 |
 | [Dark Victorian Artstyle (M001606)](tianyi/models/dark_victorian_artstyle/) | [infer.py](tianyi/models/dark_victorian_artstyle/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
