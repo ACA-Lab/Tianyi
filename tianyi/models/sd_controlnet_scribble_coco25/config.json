@@ -1,0 +1,12 @@
+{
+  "repo_id": "lllyasviel/sd-controlnet-scribble",
+  "revision": "864edcd5ccc6ee2695eeebea5b4512100c83e7b3",
+  "coco_condition": "scribble",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  },
+  "condition_profile": "a100-cu124-controlnet-aux010"
+}
