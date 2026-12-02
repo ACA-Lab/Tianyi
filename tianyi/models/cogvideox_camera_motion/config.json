@@ -1,0 +1,48 @@
+{
+  "checkpoint": {
+    "repo_id": "zai-org/CogVideoX1.5-5B-I2V",
+    "revision": "46c90528707aebbe69066390b4fe7e7d24c9c2a4",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00004.safetensors",
+      "text_encoder/model-00002-of-00004.safetensors",
+      "text_encoder/model-00003-of-00004.safetensors",
+      "text_encoder/model-00004-of-00004.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "bfloat16",
+  "vae_slicing": true,
+  "vae_tiling": true,
+  "placement": "sequential",
+  "generator_device": "cpu",
+  "fps": 8,
+  "sampling": {
+    "num_inference_steps": 50,
+    "width": 1360,
+    "num_frames": 81,
+    "height": 768,
+    "guidance_scale": 6.0
+  },
+  "lora": {
+    "repo_id": "NimVideo/cogvideox1.5-5b-prompt-camera-motion",
+    "revision": "9e2172c0d6fe58d209b65dc81da485061d9a078c",
+    "filename": "pytorch_lora_weights.safetensors"
+  },
+  "adapter_name": "camera_motion",
+  "adapter_scale": 1.0,
+  "resize_condition_image": true
+}
