@@ -10,7 +10,7 @@ def edges(image):
     return cv2.Canny(gray, 100, 200)
 
 
-def make_condition(source):
+def make_condition(source, _seed):
     return Image.fromarray(edges(source)).convert("RGB")
 
 

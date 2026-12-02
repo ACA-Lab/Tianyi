@@ -1,6 +1,7 @@
 """Evaluate an SD 1.5 ControlNet on the recorded COCO validation subset."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -21,9 +22,12 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     launcher = ROOT / "scripts/run_a100.sh"
+    config = json.loads(
+        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
+    )
     benchmark = [
         launcher,
-        "a100-cu124-py310",
+        config.get("condition_profile", "a100-cu124-py310"),
         "python",
         "-m",
         "evaluation.coco_control._benchmark",

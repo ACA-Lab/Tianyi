@@ -1,0 +1,13 @@
+{
+  "repo_id": "lllyasviel/control_v11e_sd15_shuffle",
+  "revision": "8cf275970f984acf5cc0fdfa537db8be098936a3",
+  "coco_condition": "shuffle",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  },
+  "variant": "fp16",
+  "condition_profile": "a100-cu124-controlnet-aux010"
+}

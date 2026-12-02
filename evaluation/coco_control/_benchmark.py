@@ -8,11 +8,11 @@ from urllib.request import urlopen
 
 from PIL import Image
 
-from . import canny
+from . import canny, shuffle
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = Path("/outputs")
-PROTOCOLS = {"canny": canny}
+PROTOCOLS = {"canny": canny, "shuffle": shuffle}
 
 
 def prepare(output, protocol, fixtures):
@@ -33,7 +33,9 @@ def prepare(output, protocol, fixtures):
             position = item["sample_index"]
             condition = conditions / f"{position:03d}.png"
             with Image.open(source) as image:
-                protocol.make_condition(image.convert("RGB")).save(condition)
+                protocol.make_condition(image.convert("RGB"), 42 + position).save(
+                    condition
+                )
             request = {
                 "sample_index": position,
                 "image_id": item["image_id"],
