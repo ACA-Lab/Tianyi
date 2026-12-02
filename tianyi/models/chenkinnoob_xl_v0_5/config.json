@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "ChenkinLab/ChenkinNoob-XL-V0.5",
+    "revision": "2912f4675d7a07eace98725dd93e382330c30a72",
+    "filename": "ChenkinNoob-XL-V0.5.safetensors"
+  },
+  "torch_dtype": "float16",
+  "load_options": {
+    "use_safetensors": true
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "negative_prompt": "low quality, blurry, watermark, text",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 5.5
+  }
+}
