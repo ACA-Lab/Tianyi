@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "repo_id": "city96/Wan2.1-FLF2V-14B-720P-gguf",
+      "revision": "0fef557a0a13cbe66000526d2161436e693de93a",
+      "filename": "wan2.1-flf2v-14b-720p-Q3_K_S.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6"
+  ]
+}
