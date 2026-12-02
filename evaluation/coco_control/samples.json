@@ -1,0 +1,177 @@
+[
+  {
+    "sample_index": 0,
+    "image_id": 136,
+    "caption_id": 261999,
+    "caption": "Two giraffes in a room with people looking at them.",
+    "source_sha256": "db678804a652fc15ab7fbdbe5432dd54b1a6856ee07f3e35ff3792c5c97a63de"
+  },
+  {
+    "sample_index": 4,
+    "image_id": 22085,
+    "caption_id": 613023,
+    "caption": "some males a playing with a white frisbee",
+    "source_sha256": "05982bc0e73c109e5e7aff1b0908923f26bad6f2b405515bdff19b515639a407"
+  },
+  {
+    "sample_index": 8,
+    "image_id": 46252,
+    "caption_id": 552994,
+    "caption": "A batter ready to swing at home plate with an umpire and catcher behind him ",
+    "source_sha256": "2ee9e8fa409776fed080bb30f32f51d7d459b2edb606d88dbe86b98a69a4d5ed"
+  },
+  {
+    "sample_index": 12,
+    "image_id": 70921,
+    "caption_id": 392082,
+    "caption": "Woman adjusting man's tie in occupied room with others.",
+    "source_sha256": "324e99c3dfab5718eb31294e6eb44b3508c8b98597ccfbdf1418794934daf6ef"
+  },
+  {
+    "sample_index": 16,
+    "image_id": 94846,
+    "caption_id": 801920,
+    "caption": "A man is typing at his laptop computer.",
+    "source_sha256": "a2d45db6c8ad91bc09b6aaf9d7dd17c46255e0afe861d51323369230820ceb58"
+  },
+  {
+    "sample_index": 20,
+    "image_id": 118606,
+    "caption_id": 731241,
+    "caption": "A man riding skis on top of a rail.",
+    "source_sha256": "792960f0e4a5b6f56549c7fc34292f613b40ce20850bdc9840e02cd5f5e31dd0"
+  },
+  {
+    "sample_index": 24,
+    "image_id": 142971,
+    "caption_id": 732949,
+    "caption": "A man riding on the back of a surfboard next to kids.",
+    "source_sha256": "837a1b9788dc54393ec3cc7e8522e12e4202b83abc0e7f66b9d3f9954e3707bd"
+  },
+  {
+    "sample_index": 28,
+    "image_id": 165174,
+    "caption_id": 60355,
+    "caption": "Two men holding skis standing on a ski slope.",
+    "source_sha256": "20e54f00bf696f2fa3db96bf591b9af0256cddee8022765a26478ea51bb71485"
+  },
+  {
+    "sample_index": 32,
+    "image_id": 189136,
+    "caption_id": 312374,
+    "caption": "a little girl eating pizza and playing with a fake aquarium ",
+    "source_sha256": "f1ce403b31deef6b50ccc6bd87a289a0944ce205db6b2e6e00fe79cb6405f77a"
+  },
+  {
+    "sample_index": 36,
+    "image_id": 211882,
+    "caption_id": 86146,
+    "caption": "A person standing in front of a counter at a restaurant.",
+    "source_sha256": "9a666655ade08985ca517028d99e7684fd8ef3ad1cb4204f3e86975965b5cfe3"
+  },
+  {
+    "sample_index": 40,
+    "image_id": 235621,
+    "caption_id": 320863,
+    "caption": "A person sitting on rocks near the water holding a surfboard.",
+    "source_sha256": "77475f728e3230b75c4d86d7fa1c195c6d75d2eb40326dff9f3cc173fa94b877"
+  },
+  {
+    "sample_index": 44,
+    "image_id": 259465,
+    "caption_id": 758564,
+    "caption": "A litte girl in a blue jacket holding a carrot.",
+    "source_sha256": "6d014382be98e6e4264e15de49454485d342cfce3060a8464f78105cd8d1b27b"
+  },
+  {
+    "sample_index": 48,
+    "image_id": 283186,
+    "caption_id": 85074,
+    "caption": "A helmeted and goggled skier leans to get around an obstacle.",
+    "source_sha256": "8d2a97c705eded983f47accead1e1e0928e5f5f77dd127a9702b27270f12f012"
+  },
+  {
+    "sample_index": 52,
+    "image_id": 305799,
+    "caption_id": 17871,
+    "caption": "A teenager on a blue skateboard has his arm in the air.",
+    "source_sha256": "6d238b48cec08921098f2f6f2b31eb0be6cf7b94e3c03a0fc1d906ca0b222407"
+  },
+  {
+    "sample_index": 56,
+    "image_id": 330204,
+    "caption_id": 81737,
+    "caption": "a public transit bus parked with its doors open",
+    "source_sha256": "38a5163ac5bcd82b4a88c4f08905b045c4b67b816b5fbf174e62c92c070bc751"
+  },
+  {
+    "sample_index": 60,
+    "image_id": 354174,
+    "caption_id": 353363,
+    "caption": "A tennis player looking up for the ball preparing to hit it.",
+    "source_sha256": "5e3b764b04a83be2806132d7e9d215988c7908fcc6356ce9ba8e2586bce9228f"
+  },
+  {
+    "sample_index": 64,
+    "image_id": 376450,
+    "caption_id": 67822,
+    "caption": "While in a restaurant a young man is playing with his phone.",
+    "source_sha256": "47f403a7926346725341ae9dbe2626c87dcbc989d4700517de5395edd7b8387a"
+  },
+  {
+    "sample_index": 68,
+    "image_id": 400044,
+    "caption_id": 150088,
+    "caption": "A person riding a snowboard into the air next to a tall building.",
+    "source_sha256": "1ce72fe605a2e1fa219fa4307d59c77841d21bbb8c5048e406e398c4339cc573"
+  },
+  {
+    "sample_index": 72,
+    "image_id": 422676,
+    "caption_id": 522890,
+    "caption": "black kids lying on a bench posing on a photo",
+    "source_sha256": "6a18ae46cf111f5190a4b5d628d605d94c7aca31615e41a38da5191cd52a0fa2"
+  },
+  {
+    "sample_index": 76,
+    "image_id": 445505,
+    "caption_id": 777969,
+    "caption": "A surfer kicking up spray on a wave, riding his board.",
+    "source_sha256": "e0e6ed9d25ca54a472f08acc4cdf474d3d2cd464c6dc02f4efdb842e0f58c51d"
+  },
+  {
+    "sample_index": 80,
+    "image_id": 468866,
+    "caption_id": 136206,
+    "caption": "A desert pastry with a filling in the middle.",
+    "source_sha256": "9258bd1fb59c65307386e70c1ebde6b8c6a3e56a4294a41faa3280ddafd8d650"
+  },
+  {
+    "sample_index": 84,
+    "image_id": 492608,
+    "caption_id": 386,
+    "caption": "A surfer catches a wave in the ocean.",
+    "source_sha256": "c399b650b378c0c71c9547848a012a497ffe39cfe713697ed91abf7a40953381"
+  },
+  {
+    "sample_index": 88,
+    "image_id": 515785,
+    "caption_id": 587136,
+    "caption": "A young man is playing frisbee in the park.",
+    "source_sha256": "9f19c48acaafad96834ffeba07459cbb9554084f3a6862cf995e169dc93bcc53"
+  },
+  {
+    "sample_index": 92,
+    "image_id": 540209,
+    "caption_id": 720101,
+    "caption": "A man standing in a kitchen preparing food.",
+    "source_sha256": "fc8fe4e2aafa77acde003d401914a518a428c24ca2f872a24ff4d1ec1c1adf01"
+  },
+  {
+    "sample_index": 96,
+    "image_id": 563723,
+    "caption_id": 222118,
+    "caption": "A man sitting in a chair eating food with a kitten on his lap.",
+    "source_sha256": "d8176927954044ad7942e4411a3dd036e28b542cf14719827b2e9ca0bed1efb7"
+  }
+]

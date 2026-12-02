@@ -1,0 +1,12 @@
+{
+  "repo_id": "lllyasviel/control_v11p_sd15_canny",
+  "revision": "115a470d547982438f70198e353a921996e2e819",
+  "coco_condition": "canny",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  },
+  "variant": "fp16"
+}
