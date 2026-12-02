@@ -1,0 +1,269 @@
+{
+  "revision": "fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490",
+  "annotation_url": "https://raw.githubusercontent.com/Vchitect/VBench/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench2_beta_i2v/vbench2_i2v_full_info.json",
+  "annotation_sha256": "8cf4d34dc11779a336c216a1a71d482927cfa24a1bf736ab5c92425609f129f8",
+  "crop_zip_url": "https://drive.google.com/uc?export=download&id=1Y_JnYnyJ3a6QhiranoX0MQVZFcTDPekZ",
+  "crop_zip_sha256": "4a7c9011d84494b946ef6c3a519b87475cfd4004d1c3b7540b3d2cb674542adb",
+  "fixtures": [
+    {
+      "fixture_id": "vbench-i2v-15-000",
+      "source_manifest_row": 872,
+      "image_name": "a brown bear in the water with a fish in its mouth.jpg",
+      "image_sha256": "d1fe52dd03fd6b4898cdbc9a888cc9151f46e4d26dbe797ee789e1c88ea6cbef",
+      "image_bytes": 170698,
+      "image_archive_member": "crop/1-1/a brown bear in the water with a fish in its mouth.jpg",
+      "photo_source": "https://pixabay.com/zh/photos/brown-bear-predator-wild-beast-2514853",
+      "prompt": "a brown bear in the water with a fish in its mouth",
+      "seed": 42,
+      "dimensions": [
+        "i2v_subject",
+        "subject_consistency",
+        "motion_smoothness",
+        "dynamic_degree",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-001",
+      "source_manifest_row": 873,
+      "image_name": "a close-up of a hippopotamus eating grass in a field.jpg",
+      "image_sha256": "17ac72838ffcd4bdc472638c9bcf53912345545c0440378e4d17c17e756100f4",
+      "image_bytes": 557484,
+      "image_archive_member": "crop/1-1/a close-up of a hippopotamus eating grass in a field.jpg",
+      "photo_source": "https://www.pexels.com/photo/animal-on-green-grass-field-4003495",
+      "prompt": "a close-up of a hippopotamus eating grass in a field",
+      "seed": 43,
+      "dimensions": [
+        "i2v_subject",
+        "subject_consistency",
+        "motion_smoothness",
+        "dynamic_degree",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-002",
+      "source_manifest_row": 874,
+      "image_name": "a sea turtle swimming in the ocean under the water.jpg",
+      "image_sha256": "fabd35fe19868e7bf144ba6e51425e4a2d55faba45d72e3740e1f7f97b5d936c",
+      "image_bytes": 778884,
+      "image_archive_member": "crop/1-1/a sea turtle swimming in the ocean under the water.jpg",
+      "photo_source": "https://www.pexels.com/photo/baby-turtle-swimming-underwater-12026138",
+      "prompt": "a sea turtle swimming in the ocean under the water",
+      "seed": 44,
+      "dimensions": [
+        "i2v_subject",
+        "subject_consistency",
+        "motion_smoothness",
+        "dynamic_degree",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-003",
+      "source_manifest_row": 875,
+      "image_name": "two bees are flying over a lavender plant.jpg",
+      "image_sha256": "b4e76ab7b5b9ae7e541c66eadd803f79b21a14684d9386f7688c8014a255419b",
+      "image_bytes": 321485,
+      "image_archive_member": "crop/1-1/two bees are flying over a lavender plant.jpg",
+      "photo_source": "https://www.pexels.com/photo/bees-on-purple-flower-164470",
+      "prompt": "two bees are flying over a lavender plant",
+      "seed": 45,
+      "dimensions": [
+        "i2v_subject",
+        "subject_consistency",
+        "motion_smoothness",
+        "dynamic_degree",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-004",
+      "source_manifest_row": 876,
+      "image_name": "the otter is standing in the water.jpg",
+      "image_sha256": "afbf725c3c392ff6dcbca314a9f7216f139e9d2159acbf1b5aa0c4e8febf911e",
+      "image_bytes": 1006215,
+      "image_archive_member": "crop/1-1/the otter is standing in the water.jpg",
+      "photo_source": "https://www.pexels.com/photo/black-and-gray-rodent-about-to-dive-before-body-of-water-146010",
+      "prompt": "the otter is standing in the water",
+      "seed": 46,
+      "dimensions": [
+        "i2v_subject",
+        "subject_consistency",
+        "motion_smoothness",
+        "dynamic_degree",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-005",
+      "source_manifest_row": 0,
+      "image_name": "a close up of a blue and orange liquid.jpg",
+      "image_sha256": "b85ae4efa498b7dadde74fe9b676d68f8a6a0c247682a0f7d3837bcb74e0be3a",
+      "image_bytes": 1376906,
+      "image_archive_member": "crop/1-1/a close up of a blue and orange liquid.jpg",
+      "photo_source": "https://www.pexels.com/photo/abstract-background-with-swirls-multicolor-splashes-of-paints-3844788",
+      "prompt": "a close up of a blue and orange liquid",
+      "seed": 47,
+      "dimensions": [
+        "i2v_background",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-006",
+      "source_manifest_row": 8,
+      "image_name": "A black and white abstract video featuring mesmerizing bubbles.jpg",
+      "image_sha256": "c1f86a21f672960de173a03bb6b81136d9680c57ce5f8b6806cc561426aecc46",
+      "image_bytes": 1081000,
+      "image_archive_member": "crop/1-1/A black and white abstract video featuring mesmerizing bubbles.jpg",
+      "photo_source": "https://www.pexels.com/photo/black-abstract-painting-3705929",
+      "prompt": "A black and white abstract video featuring mesmerizing bubbles",
+      "seed": 48,
+      "dimensions": [
+        "i2v_background",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-007",
+      "source_manifest_row": 16,
+      "image_name": "a blue and white smoke is swirly in the dark.jpg",
+      "image_sha256": "18bd0acbc2f25078a0f57b1958546aadf1e08ad9ba30d19281ec97e40daf19b9",
+      "image_bytes": 557274,
+      "image_archive_member": "crop/1-1/a blue and white smoke is swirly in the dark.jpg",
+      "photo_source": "https://www.pexels.com/photo/blue-and-white-smoke-digital-wallpaper-604684",
+      "prompt": "a blue and white smoke is swirly in the dark",
+      "seed": 49,
+      "dimensions": [
+        "i2v_background",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-008",
+      "source_manifest_row": 24,
+      "image_name": "a close-up view of a sea fan in the water.jpg",
+      "image_sha256": "ba27d1aa7e99fd25bef08cbcfad4a0f176773941f49a402ec0a15e4dd90320da",
+      "image_bytes": 391896,
+      "image_archive_member": "crop/1-1/a close-up view of a sea fan in the water.jpg",
+      "photo_source": "https://www.pexels.com/photo/close-up-photo-of-painting-3753031",
+      "prompt": "a close-up view of a sea fan in the water",
+      "seed": 50,
+      "dimensions": [
+        "i2v_background",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-009",
+      "source_manifest_row": 32,
+      "image_name": "a visually captivating abstract video, rich in color, set against a dramatic black background.jpg",
+      "image_sha256": "386a49800109b44337fa6d409d08e224fbc3c456176110b5cae55d30ea178a6e",
+      "image_bytes": 1580396,
+      "image_archive_member": "crop/1-1/a visually captivating abstract video, rich in color, set against a dramatic black background.jpg",
+      "photo_source": "https://www.pexels.com/photo/colorful-mix-of-neon-paints-swirling-on-black-surface-4585185",
+      "prompt": "a visually captivating abstract video, rich in color, set against a dramatic black background",
+      "seed": 51,
+      "dimensions": [
+        "i2v_background",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-010",
+      "source_manifest_row": 137,
+      "image_name": "a castle on top of a hill covered in snow.jpg",
+      "image_sha256": "ee05459a2b1f9e5cde772fdf78dfc712f33186150eb052f2a3e4679ffe6d46b3",
+      "image_bytes": 329883,
+      "image_archive_member": "crop/1-1/a castle on top of a hill covered in snow.jpg",
+      "photo_source": "https://www.pexels.com/photo/castle-on-cliff-301469",
+      "prompt": "a castle on top of a hill covered in snow, camera pans left",
+      "seed": 52,
+      "dimensions": [
+        "camera_motion"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-011",
+      "source_manifest_row": 145,
+      "image_name": "an aerial view of big ben and the houses of parliament in london.jpg",
+      "image_sha256": "9fede883a7810fd12b105ef424329dead14574224881f073ee491578d4721b48",
+      "image_bytes": 276056,
+      "image_archive_member": "crop/1-1/an aerial view of big ben and the houses of parliament in london.jpg",
+      "photo_source": "https://www.pexels.com/photo/city-view-at-london-672532",
+      "prompt": "an aerial view of big ben and the houses of parliament in london, camera pans left",
+      "seed": 53,
+      "dimensions": [
+        "camera_motion"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-012",
+      "source_manifest_row": 153,
+      "image_name": "a beach with a lot of buildings on the side of a cliff.jpg",
+      "image_sha256": "206a18d8f5221fd918eaa578cdbf8ed4961db92ef5f577f72ae521672a93ffed",
+      "image_bytes": 4738238,
+      "image_archive_member": "crop/1-1/a beach with a lot of buildings on the side of a cliff.jpg",
+      "photo_source": "https://www.pexels.com/photo/colorful-cliffside-village-3225528",
+      "prompt": "a beach with a lot of buildings on the side of a cliff, camera pans left",
+      "seed": 54,
+      "dimensions": [
+        "camera_motion"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-013",
+      "source_manifest_row": 161,
+      "image_name": "an alley way in an old european city.jpg",
+      "image_sha256": "c35c795bd326634696965cc2df86f133a15c09007c28c4767e5010eedc8f223e",
+      "image_bytes": 1996699,
+      "image_archive_member": "crop/1-1/an alley way in an old european city.jpg",
+      "photo_source": "https://www.pexels.com/photo/concrete-houses-covered-with-leaves-210017",
+      "prompt": "an alley way in an old european city, camera pans left",
+      "seed": 55,
+      "dimensions": [
+        "camera_motion"
+      ]
+    },
+    {
+      "fixture_id": "vbench-i2v-15-014",
+      "source_manifest_row": 169,
+      "image_name": "the golden gate bridge in san franscisco is lit up by the setting sun.jpg",
+      "image_sha256": "f4e7615085a06b6bc7f55289d72274b21b09f7c703511f4f5e8235f1d66554c6",
+      "image_bytes": 869796,
+      "image_archive_member": "crop/1-1/the golden gate bridge in san franscisco is lit up by the setting sun.jpg",
+      "photo_source": "https://www.pexels.com/photo/golden-gate-bridge-san-francisco-california-1141853",
+      "prompt": "the golden gate bridge in san franscisco is lit up by the setting sun, camera pans left",
+      "seed": 56,
+      "dimensions": [
+        "camera_motion"
+      ]
+    }
+  ]
+}

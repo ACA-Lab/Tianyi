@@ -1,0 +1,120 @@
+"""Run all ten official VBench-I2V judges on the 15 frozen image/video pairs."""
+
+import json
+import math
+import os
+from collections import Counter
+from pathlib import Path
+
+from ._judge_assets import prepare_judges
+
+DIMENSIONS = (
+    "i2v_subject",
+    "i2v_background",
+    "camera_motion",
+    "subject_consistency",
+    "background_consistency",
+    "aesthetic_quality",
+    "imaging_quality",
+    "temporal_flickering",
+    "motion_smoothness",
+    "dynamic_degree",
+)
+
+
+def decode_all_frames(video):
+    import decord
+
+    reader = decord.VideoReader(str(video), num_threads=1)
+    if not len(reader):
+        raise ValueError(f"No frames in {video}")
+    for start in range(0, len(reader), 8):
+        batch = list(range(start, min(start + 8, len(reader))))
+        if len(reader.get_batch(batch).asnumpy()) != len(batch):
+            raise ValueError(f"Incomplete frame batch in {video}")
+
+
+def summarize(raw, annotations):
+    scores = {}
+    counts = {}
+    for name in DIMENSIONS:
+        expected = Counter(
+            Path(row["video_list"][0]).name
+            for row in annotations
+            if name in row["dimension"]
+        )
+        score = float(raw[name][0])
+        # Camera motion also returns an intermediate breakdown by camera direction.
+        actual = Counter(Path(row["video_path"]).name for row in raw[name][-1])
+        if actual != expected or not expected or not math.isfinite(score):
+            raise ValueError(f"Incomplete VBench-I2V result for {name}")
+        scores[f"vbench_{name}"] = score
+        counts[name] = len(expected)
+    scores["vbench_i2v_macro_mean_10"] = sum(scores.values()) / len(DIMENSIONS)
+    return {**scores, "dimension_sample_counts": counts}
+
+
+def main():
+    import torch
+
+    outputs = Path("/outputs")
+    work = outputs / "vbench"
+    videos = work / "official_videos"
+    videos.mkdir(parents=True, exist_ok=True)
+    fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())[
+        "fixtures"
+    ]
+    annotations = json.loads((outputs / "annotations.json").read_text())
+    if len(fixtures) != 15 or len(annotations) != 15:
+        raise ValueError("VBench-I2V requires 15 condition images and annotations")
+    for fixture, annotation in zip(fixtures, annotations):
+        if (
+            annotation["prompt_en"],
+            annotation["image_name"],
+            annotation["dimension"],
+        ) != (fixture["prompt"], fixture["image_name"], fixture["dimensions"]):
+            raise ValueError(
+                f"Annotation differs from frozen row {fixture['source_manifest_row']}"
+            )
+        video = outputs / "videos" / (fixture["fixture_id"] + ".mp4")
+        decode_all_frames(video)
+        alias = videos / (fixture["prompt"] + "-0.mp4")
+        if not alias.is_symlink():
+            alias.symlink_to(video)
+        annotation["video_list"] = [str(alias)]
+    selected = work / "vbench_i2v_full_info.json"
+    selected.write_text(json.dumps(annotations, ensure_ascii=False, indent=2) + "\n")
+    # VBench resolves its 1:1 crops and DreamSim ensemble relative to the process cwd.
+    os.chdir(work)
+    crop_dir = work / "vbench2_beta_i2v/data/crop/1-1"
+    crop_dir.parent.mkdir(parents=True, exist_ok=True)
+    if not crop_dir.is_symlink():
+        crop_dir.symlink_to(outputs / "inputs", target_is_directory=True)
+    torch.set_num_threads(8)
+    with prepare_judges(work):
+        from vbench2_beta_i2v import VBenchI2V
+
+        class FrozenVBenchI2V(VBenchI2V):
+            def build_full_info_json(self, *args, **kwargs):
+                return self.full_info_dir
+
+        evaluator = FrozenVBenchI2V("cuda", str(selected), str(work))
+        evaluator.evaluate(
+            str(videos),
+            name="vbench_i2v",
+            dimension_list=DIMENSIONS,
+            local=True,
+            resolution="1-1",
+        )
+    raw = json.loads((work / "vbench_i2v_eval_results.json").read_text())
+    metrics = {
+        **summarize(raw, annotations),
+        "decodable_rate": 1.0,
+        "videos": len(fixtures),
+    }
+    (outputs / "vbench_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    print(json.dumps(metrics))
+
+
+if __name__ == "__main__":
+    main()

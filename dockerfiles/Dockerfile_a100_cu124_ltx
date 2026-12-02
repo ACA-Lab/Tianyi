@@ -1,0 +1,31 @@
+FROM python:3.10.21-slim-bookworm
+
+COPY video-sources.env /opt/tianyi/video-sources.env
+
+ENV PIP_NO_CACHE_DIR=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        git ffmpeg libgl1 libglib2.0-0 libgomp1 libsm6 libxext6 libxrender1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN . /opt/tianyi/video-sources.env \
+    && git init /opt/ComfyUI \
+    && git -C /opt/ComfyUI fetch --depth 1 https://github.com/Comfy-Org/ComfyUI.git "$COMFYUI_REVISION" \
+    && git -C /opt/ComfyUI checkout --detach FETCH_HEAD \
+    && git init /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo \
+    && git -C /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo fetch --depth 1 https://github.com/Lightricks/ComfyUI-LTXVideo.git "$LTXVIDEO_REVISION" \
+    && git -C /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo checkout --detach FETCH_HEAD
+
+RUN python -m pip install --index-url https://download.pytorch.org/whl/cu124 \
+        torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0
+RUN python -m pip install \
+        -r /opt/ComfyUI/requirements.txt \
+        -r /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo/requirements.txt \
+        torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 \
+        diffusers==0.36.0 transformers==4.51.3 huggingface-hub==0.36.2 \
+        av==17.1.0 pillow==12.3.0 numpy==1.26.4 scipy==1.15.3 \
+        colour-science==0.4.6 kornia==0.7.4 openimageio==3.0.16.0 \
+    && python -m pip check
+
+WORKDIR /workspace

@@ -7,6 +7,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HighRiseMixV2 (M000001)](tianyi/models/highrise_mix/) | [infer.py](tianyi/models/highrise_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [LiveArcaMix (M000002)](tianyi/models/live_arca_mix/) | [infer.py](tianyi/models/live_arca_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60000 |
 | [Dungeons-and-Diffusion (M000003)](tianyi/models/dungeons_and_diffusion/) | [infer.py](tianyi/models/dungeons_and_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
+| [LTX 2.3 Audio Reactive (M000004)](tianyi/models/ltx_audio_reactive/) | [infer.py](tianyi/models/ltx_audio_reactive/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.78671 |
 | [Qwen-Image-Edit-2511-FP8 (M000005)](tianyi/models/qwen_image_edit_2511_fp8/) | [infer.py](tianyi/models/qwen_image_edit_2511_fp8/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.594 |
 | [DDPM MNIST (M000006)](tianyi/models/ddpm_mnist/) | [infer.py](tianyi/models/ddpm_mnist/infer.py) | [evaluate.py · MNIST feature KID](evaluation/mnist_kid/evaluate.py) | 62.85943368 |
 | [Vintedois Diffusion v0.1 (M000007)](tianyi/models/vintedois_diffusion_v0_1/) | [infer.py](tianyi/models/vintedois_diffusion_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |

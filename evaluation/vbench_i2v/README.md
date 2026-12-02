@@ -1,0 +1,26 @@
+# VBench image-to-video evaluation on A100
+
+From the repository root, generate and evaluate the frozen 15 image-conditioned videos with one A100.
+
+```sh
+python3 evaluation/vbench_i2v/evaluate.py --model ltx_audio_reactive
+```
+
+The launcher downloads the official 1:1 condition images, runs the model once for each of the 15 requests, then decodes every frame. The official VBench 0.1.5 judges use each prompt's annotated dimensions. The final metric is the arithmetic mean of the ten dimension scores. The raw judge outputs are in `outputs/ltx_audio_reactive/vbench-i2v15/vbench/vbench_i2v_eval_results.json`, and the summary is in `vbench_metrics.json` one directory above. [VBench-I2V](https://github.com/Vchitect/VBench/tree/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench2_beta_i2v)
+
+The `a100-cu117-vbench` evaluator uses Python 3.10, PyTorch 2.0.1 with CUDA 11.7, DreamSim 0.2.1, DINO ViT-B/16, and CoTracker2. The first evaluation fetches the selected weights into the Hugging Face cache. The mirror contains the same weights used by the individual judges, including the five DreamSim ensemble files. CoTracker is supplied under its upstream non-commercial terms. [Frozen judge weights](https://huggingface.co/dc-ai/vbench_pretrained_models/tree/d6ddad44430e861088ae49409dac073d04dc7e12) · [DreamSim](https://github.com/ssundaram21/dreamsim/releases/tag/v0.2.0-checkpoints) · [CoTracker license](https://github.com/facebookresearch/co-tracker/blob/82e02e8029753ad4ef13cf06be7f4fc5facdda4d/LICENSE.md)
+
+The archived A100 run for `ltx_audio_reactive` decoded all 15 videos and scored **0.7867098641173498**. Each row below is the archived aggregate from the official judge. VBench evaluates the subjects, backgrounds, and camera prompts on different subsets.
+
+| Dimension | Videos | Score |
+| --- | ---: | ---: |
+| I2V subject | 5 | 0.943199 |
+| I2V background | 5 | 0.939078 |
+| Camera motion | 5 | 0.400000 |
+| Subject consistency | 5 | 0.900228 |
+| Background consistency | 5 | 0.929834 |
+| Aesthetic quality | 10 | 0.532620 |
+| Imaging quality | 10 | 0.675959 |
+| Temporal flickering | 10 | 0.960247 |
+| Motion smoothness | 5 | 0.985934 |
+| Dynamic degree | 5 | 0.600000 |

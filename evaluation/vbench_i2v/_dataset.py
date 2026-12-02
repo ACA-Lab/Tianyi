@@ -1,0 +1,57 @@
+"""Prepare the 15 official VBench I2V condition images and their inference requests."""
+
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+import gdown
+
+HERE = Path(__file__).resolve().parent
+
+
+def prepare(crop_zip, annotations, fixtures, output):
+    inputs = output / "inputs"
+    inputs.mkdir(parents=True, exist_ok=True)
+    selected = []
+    with (
+        ZipFile(crop_zip) as archive,
+        (output / "requests.jsonl").open("w") as requests,
+    ):
+        for fixture in fixtures:
+            row = annotations[fixture["source_manifest_row"]]
+            image = inputs / row["image_name"]
+            image.write_bytes(archive.read(fixture["image_archive_member"]))
+            request = {
+                "image": str(image),
+                "prompt": row["prompt_en"],
+                "seed": fixture["seed"],
+                "output": str(output / "videos" / (fixture["fixture_id"] + ".mp4")),
+            }
+            requests.write(json.dumps(request) + "\n")
+            selected.append(row)
+    (output / "annotations.json").write_text(json.dumps(selected, indent=2) + "\n")
+
+
+def main():
+    spec = json.loads((HERE / "fixtures.json").read_text())
+    cache = Path.home() / ".cache/torch/vbench-i2v" / spec["revision"]
+    crop_zip = gdown.cached_download(
+        spec["crop_zip_url"],
+        path=str(cache / "crop.zip"),
+        hash="sha256:" + spec["crop_zip_sha256"],
+    )
+    annotations = gdown.cached_download(
+        spec["annotation_url"],
+        path=str(cache / "annotations.json"),
+        hash="sha256:" + spec["annotation_sha256"],
+    )
+    prepare(
+        crop_zip,
+        json.loads(Path(annotations).read_text()),
+        spec["fixtures"],
+        Path("/outputs"),
+    )
+
+
+if __name__ == "__main__":
+    main()

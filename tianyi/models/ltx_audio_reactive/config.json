@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "repo_id": "100percentrobot/LTX-2.3-Audio-Reactive-LORA",
+      "revision": "e4d82b5cdb4d59f4de70698aaf53424d186c9b04",
+      "filename": "LTX2.3_AudioReactiveV1.safetensors",
+      "folder": "loras",
+      "sha256": "0e47878de24901273e28107256e3ba52b155f07889ddd219eff8cdd47af8be24"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+      "folder": "loras",
+      "sha256": "f5d4953f3386197a4b4f5abdb17616ff256171e8075c111d6e7d2dfa6e823b3a"
+    }
+  ],
+  "reference_audio": "reference_beat.wav",
+  "reference_audio_sha256": "79ec348fd47c1b482783925281893c50f59d5740cafb7eedd8a90d325ee2b971"
+}
