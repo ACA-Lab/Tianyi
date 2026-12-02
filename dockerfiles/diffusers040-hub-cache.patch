@@ -1,0 +1,22 @@
+--- a/diffusers/pipelines/pipeline_utils.py
++++ b/diffusers/pipelines/pipeline_utils.py
+@@ -36 +35,0 @@
+-    get_cached_repo_tree,
+@@ -42 +40,0 @@
+-from huggingface_hub.errors import CachedRepoTreeNotFoundError
+@@ -1667,6 +1665 @@
+-            # We are offline (either the user asked for `local_files_only` or the `model_info` call above
+-            # failed), so the repo's file listing needed to compute the allow/ignore patterns below cannot be
+-            # fetched from the Hub. Read it from the local cache with `get_cached_repo_tree` instead: it returns
+-            # the file listing that a previous online call cached, so both code paths compute the same patterns.
+-            # If nothing is cached for this repo, skip straight to `snapshot_download` below, which raises the
+-            # appropriate offline not-found error.
++            # Hub 0.36 stores each downloaded revision in its own snapshot directory.
+@@ -1682,4 +1675,3 @@
+-                filenames = {
+-                    f.path for f in get_cached_repo_tree(pretrained_model_name, revision=revision, cache_dir=cache_dir)
+-                }
+-            except (LocalEntryNotFoundError, CachedRepoTreeNotFoundError):
++                snapshot = Path(config_file).parent
++                filenames = {p.relative_to(snapshot).as_posix() for p in snapshot.rglob("*") if p.is_file()}
++            except LocalEntryNotFoundError:

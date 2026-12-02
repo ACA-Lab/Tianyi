@@ -245,6 +245,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Zai CogVideoX-2B (M002321)](tianyi/models/zai_cogvideox_2b/) | [infer.py](tianyi/models/zai_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.698462 |
 | [Zai CogVideoX-5B (M002322)](tianyi/models/zai_cogvideox_5b/) | [infer.py](tianyi/models/zai_cogvideox_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.638845 |
 | [Zai CogVideoX-5B I2V (M002323)](tianyi/models/zai_cogvideox_5b_i2v/) | [infer.py](tianyi/models/zai_cogvideox_5b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8685817960260603 |
+| [CogVideoX1.5-5B (M002324)](tianyi/models/zai_cogvideox_15_5b/) | [infer.py](tianyi/models/zai_cogvideox_15_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.566706 |
 
 ## Inference
 

@@ -70,6 +70,14 @@ RUN python -m pip install --no-deps --target /opt/tianyi/transformers457 transfo
     && PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline; from transformers import T5EncoderModel"
 LABEL io.github.aca-lab.tianyi.cogvideox039=1
 
+# CogVideoX 1.5 uses Diffusers 0.40 with the same T5 encoder and Hub 0.36 cache.
+COPY diffusers040-hub-cache.patch /tmp/diffusers040-hub-cache.patch
+RUN python -m pip install --no-deps --target /opt/tianyi/diffusers040 diffusers==0.40.0 \
+    && patch -d /opt/tianyi/diffusers040 -p1 < /tmp/diffusers040-hub-cache.patch \
+    && rm /tmp/diffusers040-hub-cache.patch \
+    && PYTHONPATH=/opt/tianyi/diffusers040:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline, CogVideoXImageToVideoPipeline; from transformers import T5EncoderModel"
+LABEL io.github.aca-lab.tianyi.cogvideox040=1
+
 # Install the CUDA 12.4 extension used by the SD 1.5 brightness ControlNet.
 ARG XFORMERS029P2_WHEEL=https://download.pytorch.org/whl/cu124/xformers-0.0.29.post2-cp310-cp310-manylinux_2_28_x86_64.whl
 RUN python -m pip install --no-deps --target /opt/tianyi/xformers-029p2 "$XFORMERS029P2_WHEEL" \
