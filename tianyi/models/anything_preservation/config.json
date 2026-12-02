@@ -1,0 +1,30 @@
+{
+  "checkpoint": {
+    "repo_id": "AdamOswald1/Anything-Preservation",
+    "revision": "cfdfefe3a6f357c1a47b5e9c49d551ea1fc49596"
+  },
+  "component_files": [
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/special_tokens_map.json",
+    "scheduler/scheduler_config.json"
+  ],
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null
+  },
+  "sampling": {
+    "width": 512,
+    "height": 640,
+    "num_inference_steps": 50,
+    "guidance_scale": 12.0,
+    "negative_prompt": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry, artist name"
+  }
+}
