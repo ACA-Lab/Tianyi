@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "lovis93/next-scene-qwen-image-lora-2509",
+    "revision": "9b9da698b8a5370efd875f18b1727cc1119f3863",
+    "filename": "next-scene_lora-v2-3000.safetensors"
+  },
+  "adapter_name": "next_scene_v2",
+  "adapter_weight": 0.75,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "num_images_per_prompt": 1
+  }
+}
