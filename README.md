@@ -118,6 +118,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion v1.2 (M000396)](tianyi/models/stable_diffusion_v1_2/) | [infer.py](tianyi/models/stable_diffusion_v1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Stable Diffusion v1.3 (M000397)](tianyi/models/stable_diffusion_v1_3/) | [infer.py](tianyi/models/stable_diffusion_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Stable Diffusion v1.4 (M000398)](tianyi/models/stable_diffusion_v1_4/) | [infer.py](tianyi/models/stable_diffusion_v1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
+| [Complex Lineart (M000404)](tianyi/models/complex_lineart/) | [infer.py](tianyi/models/complex_lineart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.375000 |
 | [seek.art MEGA (M000411)](tianyi/models/seek_art_mega/) | [infer.py](tianyi/models/seek_art_mega/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [SketchStyle (M000416)](tianyi/models/sketchstyle_cutesexyrobutts/) | [infer.py](tianyi/models/sketchstyle_cutesexyrobutts/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.425 |
 | [BPModel (M000418)](tianyi/models/bp_model/) | [infer.py](tianyi/models/bp_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
