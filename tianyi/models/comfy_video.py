@@ -20,7 +20,12 @@ API = "http://127.0.0.1:8188"
 
 
 def download_weight(spec):
-    return hf_hub_download(spec["repo_id"], spec["filename"], revision=spec["revision"])
+    return hf_hub_download(
+        spec["repo_id"],
+        spec["filename"],
+        revision=spec["revision"],
+        repo_type=spec.get("repo_type"),
+    )
 
 
 def prepare_workspace(work, models, resolve=download_weight, *, custom_nodes=None):
@@ -115,14 +120,16 @@ def save_clip(server, work, graph, output, save_node="21", output_key="images"):
     shutil.copyfile(work / "output" / video["subfolder"] / video["filename"], dest)
 
 
-def run_text_to_video(
+def run_text_workflow(
     model_dir,
     prompt_node,
     description,
     prepare_adapter=None,
     *,
     seed_nodes=("12",),
+    seed_field="noise_seed",
     save_node="21",
+    output_prefix="video",
 ):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -153,9 +160,14 @@ def run_text_to_video(
                     config.get("prompt_prefix", "") + request["prompt"]
                 )
                 for node in seed_nodes:
-                    graph[node]["inputs"]["noise_seed"] = request["seed"]
-                graph[save_node]["inputs"]["filename_prefix"] = f"video-{index:03d}"
+                    graph[node]["inputs"][seed_field] = request["seed"]
+                graph[save_node]["inputs"]["filename_prefix"] = (
+                    f"{output_prefix}-{index:03d}"
+                )
                 save_clip(server, work, graph, request["output"], save_node)
+
+
+run_text_to_video = run_text_workflow
 
 
 def image_requests(description):

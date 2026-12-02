@@ -1,0 +1,22 @@
+{
+  "models": [
+    {
+      "repo_id": "Lucetepolis/FuzzyHazel",
+      "revision": "450a24bad773672b92943d805ac2c8e30a4684b6",
+      "filename": "FuzzyHazel.safetensors",
+      "folder": "checkpoints"
+    },
+    {
+      "repo_type": "dataset",
+      "repo_id": "gsdf/EasyNegative",
+      "revision": "60067b257337df8d7879142d870944fe4c6ab20d",
+      "filename": "EasyNegative.safetensors",
+      "folder": "embeddings"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc"
+  ]
+}
