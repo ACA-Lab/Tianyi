@@ -1,0 +1,9 @@
+{
+  "repo_id": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+  "revision": "115134f363124c53c7d878647567d04daf26e41e",
+  "sampling": {
+    "num_inference_steps": 20,
+    "guidance_scale": 8.0,
+    "strength": 0.99
+  }
+}
