@@ -1,0 +1,54 @@
+--- a/src/flux/xflux_pipeline.py
++++ b/src/flux/xflux_pipeline.py
+@@ -34 +34 @@
+-    def __init__(self, model_type, device, offload: bool = False):
++    def __init__(self, model_type, device, offload: bool = False, *, clip=None, t5=None):
+@@ -39,2 +39,2 @@
+-        self.clip = load_clip(self.device)
+-        self.t5 = load_t5(self.device, max_length=512)
++        self.clip = load_clip(self.device) if clip is None else clip
++        self.t5 = load_t5(self.device, max_length=512) if t5 is None else t5
+@@ -134 +134 @@
+-    def set_controlnet(self, control_type: str, local_path: str = None, repo_id: str = None, name: str = None):
++    def set_controlnet(self, control_type: str, local_path: str = None, repo_id: str = None, name: str = None, *, annotator=None):
+@@ -140 +140 @@
+-        self.annotator = Annotator(control_type, self.device)
++        self.annotator = Annotator(control_type, self.device) if annotator is None else annotator
+--- a/src/flux/util.py
++++ b/src/flux/util.py
+@@ -13 +12,0 @@
+-from optimum.quanto import requantize
+@@ -19,2 +17,0 @@
+-from .annotator.dwpose import DWposeDetector
+-from .annotator.mlsd import MLSDdetector
+@@ -22 +18,0 @@
+-from .annotator.midas import MidasDetector
+@@ -24,2 +19,0 @@
+-from .annotator.tile import TileDetector
+-from .annotator.zoe import ZoeDetector
+@@ -115 +109 @@
+-    def __init__(self, name: str, device: str):
++    def __init__(self, name: str, device: str, *, hed_checkpoint=None):
+@@ -118,0 +113 @@
++            from .annotator.dwpose import DWposeDetector
+@@ -120,0 +116 @@
++            from .annotator.midas import MidasDetector
+@@ -123 +119 @@
+-            processor = HEDdetector()
++            processor = HEDdetector(hed_checkpoint)
+@@ -124,0 +121 @@
++            from .annotator.mlsd import MLSDdetector
+@@ -126,0 +124 @@
++            from .annotator.tile import TileDetector
+@@ -128,0 +127 @@
++            from .annotator.zoe import ZoeDetector
+@@ -351,0 +351 @@
++    from optimum.quanto import requantize
+--- a/src/flux/annotator/hed/__init__.py
++++ b/src/flux/annotator/hed/__init__.py
+@@ -58,2 +58,3 @@
+-    def __init__(self):
+-        modelpath = os.path.join(annotator_ckpts_path, "ControlNetHED.pth")
++    def __init__(self, modelpath=None):
++        if modelpath is None:
++            modelpath = os.path.join(annotator_ckpts_path, "ControlNetHED.pth")
