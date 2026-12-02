@@ -508,6 +508,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SDXL DPO Turbo (M002078)](tianyi/models/sdxl_dpo_turbo/) | [infer.py](tianyi/models/sdxl_dpo_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8125 |
 | [THUDM CogVideoX-2B (M002081)](tianyi/models/thudm_cogvideox_2b/) | [infer.py](tianyi/models/thudm_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.704237 |
 | [THUDM CogVideoX-5B I2V (M002082)](tianyi/models/thudm_cogvideox_5b_i2v/) | [infer.py](tianyi/models/thudm_cogvideox_5b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.86897 |
+| [China Chic Illustration (M002085)](tianyi/models/china_chic_illustration/) | [infer.py](tianyi/models/china_chic_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [InstructPix2Pix (M002086)](tianyi/models/instruct_pix2pix/) | [infer.py](tianyi/models/instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [Qwen Edit Skin (M002088)](tianyi/models/qwen_edit_skin/) | [infer.py](tianyi/models/qwen_edit_skin/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.692 |
 | [Qwen Edit 2509 Flat Log Color (M002089)](tianyi/models/qwen_edit_flat_log_color/) | [infer.py](tianyi/models/qwen_edit_flat_log_color/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.594 |
