@@ -1,0 +1,9 @@
+{
+  "repo_id": "stabilityai/stable-diffusion-3-medium-diffusers",
+  "revision": "ea42f8cef0f178587cf766dc8129abd379c90671",
+  "sampling": {
+    "num_inference_steps": 50,
+    "strength": 0.95,
+    "guidance_scale": 7.5
+  }
+}
