@@ -8,6 +8,12 @@
 -        self.t5 = load_t5(self.device, max_length=512)
 +        self.clip = load_clip(self.device) if clip is None else clip
 +        self.t5 = load_t5(self.device, max_length=512) if t5 is None else t5
+@@ -55 +55 @@
+-    def set_ip(self, local_path: str = None, repo_id = None, name: str = None):
++    def set_ip(self, local_path: str = None, repo_id = None, name: str = None, *, num_tokens=4):
+@@ -77 +77 @@
+-        self.improj = ImageProjModel(4096, 768, 4)
++        self.improj = ImageProjModel(4096, 768, num_tokens)
 @@ -134 +134 @@
 -    def set_controlnet(self, control_type: str, local_path: str = None, repo_id: str = None, name: str = None):
 +    def set_controlnet(self, control_type: str, local_path: str = None, repo_id: str = None, name: str = None, *, annotator=None):

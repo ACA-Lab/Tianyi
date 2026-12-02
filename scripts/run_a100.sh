@@ -256,7 +256,7 @@ case "$profile" in
                 ;;
             a100-cu124-xflux)
                 required_label=io.github.aca-lab.tianyi.xflux
-                required_value=1
+                required_value=2
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/xflux -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false)
                 ;;
             a100-cu124-coco-caption)

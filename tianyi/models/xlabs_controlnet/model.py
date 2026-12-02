@@ -36,7 +36,7 @@ class TextEncoder(nn.Module):
         )[self.output_key]
 
 
-def load_pipeline(config, *, annotator=None):
+def load_base():
     torch.set_num_threads(4)
     base = json.loads(Path(__file__).with_name("base.json").read_text())
     text = download_files(**base["text"])
@@ -59,7 +59,11 @@ def load_pipeline(config, *, annotator=None):
         512,
         "last_hidden_state",
     ).to("cuda")
-    pipe = XFluxPipeline("flux-dev", "cuda", offload=True, clip=clip, t5=t5)
+    return XFluxPipeline("flux-dev", "cuda", offload=True, clip=clip, t5=t5)
+
+
+def load_pipeline(config, *, annotator=None):
+    pipe = load_base()
     detector = annotator(config) if annotator else None
     pipe.set_controlnet(
         config["condition"],

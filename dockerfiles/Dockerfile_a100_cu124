@@ -395,7 +395,7 @@ RUN . /opt/tianyi/video-sources.env \
     && patch -d /opt/tianyi/xflux -p1 < /tmp/xflux.patch \
     && rm /tmp/xflux.tgz /tmp/xflux.patch \
     && PYTHONPATH=/opt/tianyi/xflux /opt/python310/bin/python -c "from src.flux.xflux_pipeline import XFluxPipeline"
-LABEL io.github.aca-lab.tianyi.xflux=1
+LABEL io.github.aca-lab.tianyi.xflux=2
 
 # The Pony V7 graph runs on ComfyUI v0.18.5 and its recorded A100 kernels.
 RUN . /opt/tianyi/video-sources.env \
