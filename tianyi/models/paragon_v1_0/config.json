@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "SG161222/Paragon_V1.0",
+    "revision": "a14527663e4c65e4af9095008a9973db1b23d2f5"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "load_options": {
+    "use_safetensors": true,
+    "safety_checker": null,
+    "feature_extractor": null
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.0,
+    "clip_skip": 2
+  }
+}
