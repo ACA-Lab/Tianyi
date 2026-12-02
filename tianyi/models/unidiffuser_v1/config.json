@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repo_id": "thu-ml/unidiffuser-v1",
+    "revision": "c70d4103763c0852ede8b83d9c5893e9846be7a2"
+  },
+  "component_files": [
+    "model_index.json",
+    "clip_image_processor/preprocessor_config.json",
+    "clip_tokenizer/merges.txt",
+    "clip_tokenizer/special_tokens_map.json",
+    "clip_tokenizer/tokenizer_config.json",
+    "clip_tokenizer/vocab.json",
+    "image_encoder/config.json",
+    "image_encoder/pytorch_model.bin",
+    "scheduler/scheduler_config.json",
+    "text_decoder/config.json",
+    "text_decoder/diffusion_pytorch_model.bin",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "text_tokenizer/added_tokens.json",
+    "text_tokenizer/merges.txt",
+    "text_tokenizer/special_tokens_map.json",
+    "text_tokenizer/tokenizer_config.json",
+    "text_tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}

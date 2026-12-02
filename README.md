@@ -601,6 +601,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HRRZG Style (M002073)](tianyi/models/hrrzg_style/) | [infer.py](tianyi/models/hrrzg_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Papercut SDXL (M002074)](tianyi/models/papercut_sdxl/) | [infer.py](tianyi/models/papercut_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.650000 |
 | [SDXL DPO Turbo (M002078)](tianyi/models/sdxl_dpo_turbo/) | [infer.py](tianyi/models/sdxl_dpo_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8125 |
+| [UniDiffuser v1 (M002080)](tianyi/models/unidiffuser_v1/) | [infer.py](tianyi/models/unidiffuser_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [THUDM CogVideoX-2B (M002081)](tianyi/models/thudm_cogvideox_2b/) | [infer.py](tianyi/models/thudm_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.704237 |
 | [THUDM CogVideoX-5B I2V (M002082)](tianyi/models/thudm_cogvideox_5b_i2v/) | [infer.py](tianyi/models/thudm_cogvideox_5b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.86897 |
 | [China Chic Illustration (M002085)](tianyi/models/china_chic_illustration/) | [infer.py](tianyi/models/china_chic_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
