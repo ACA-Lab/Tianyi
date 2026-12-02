@@ -1,0 +1,49 @@
+{
+  "fps": 16,
+  "sampling": {
+    "guidance_scale": 5.0,
+    "num_frames": 81,
+    "num_inference_steps": 50,
+    "width": 832,
+    "negative_prompt": "blurry, low quality, static, deformed, flicker, subtitles",
+    "height": 480,
+    "output_type": "np"
+  },
+  "generator_device": "cpu",
+  "placement": "model",
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-VACE-14B-diffusers",
+    "revision": "db79b90c60bbb45ceec9e41b9d5a4df934538ac4",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00003.safetensors",
+      "text_encoder/model-00002-of-00003.safetensors",
+      "text_encoder/model-00003-of-00003.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00004-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00005-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00006-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00007-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00008-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00009-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00010-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00011-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00012-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model-00013-of-00013.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "group_size": 128
+}

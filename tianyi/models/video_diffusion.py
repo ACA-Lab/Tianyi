@@ -36,6 +36,13 @@ def write_video(frames, output, fps):
             writer.append_data(np.asarray(frame))
 
 
+def write_truncated_video(frames, output, fps):
+    import numpy as np
+
+    pixels = ((np.clip(frame, 0, 1) * 255).astype(np.uint8) for frame in frames)
+    write_video(pixels, output, fps)
+
+
 def write_rounded_video(frames, output, fps):
     import numpy as np
 
