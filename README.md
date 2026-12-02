@@ -191,6 +191,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Relighting Kontext LoRA V3 (M001026)](tianyi/models/relighting_kontext_lora_v3/) | [infer.py](tianyi/models/relighting_kontext_lora_v3/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.7 |
 | [Ghibli Kontext LoRA (M001027)](tianyi/models/ghibli_kontext_lora/) | [infer.py](tianyi/models/ghibli_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.674 |
 | [Kolors (M001046)](tianyi/models/kolors/) | [infer.py](tianyi/models/kolors/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
+| [DreamBooth Avatar (M001057)](tianyi/models/dreambooth_avatar/) | [infer.py](tianyi/models/dreambooth_avatar/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [LCM LoRA SD 1.5 (M001065)](tianyi/models/lcm_lora_sd15/) | [infer.py](tianyi/models/lcm_lora_sd15/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [LCM LoRA SDXL (M001066)](tianyi/models/lcm_lora_sdxl/) | [infer.py](tianyi/models/lcm_lora_sdxl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.526 |
 | [LCM LoRA SSD-1B (M001067)](tianyi/models/lcm_lora_ssd_1b/) | [infer.py](tianyi/models/lcm_lora_ssd_1b/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.54 |
