@@ -1,0 +1,49 @@
+{
+  "checkpoint": {
+    "repo_id": "Skywork/SkyReels-V2-T2V-14B-720P-Diffusers",
+    "revision": "b07940972bf0efad02694755022931e469430e96",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00005.safetensors",
+      "text_encoder/model-00002-of-00005.safetensors",
+      "text_encoder/model-00003-of-00005.safetensors",
+      "text_encoder/model-00004-of-00005.safetensors",
+      "text_encoder/model-00005-of-00005.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00004-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00005-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00006-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00007-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00008-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00009-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00010-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00011-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00012-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "generator_device": "cpu",
+  "fps": 24,
+  "sampling": {
+    "height": 720,
+    "width": 1280,
+    "num_frames": 121,
+    "negative_prompt": null,
+    "guidance_scale": 6.0,
+    "num_inference_steps": 50,
+    "output_type": "np"
+  },
+  "placement": "manual"
+}
