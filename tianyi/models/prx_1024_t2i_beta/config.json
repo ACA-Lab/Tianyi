@@ -1,0 +1,28 @@
+{
+  "checkpoint": {
+    "repo_id": "Photoroom/prx-1024-t2i-beta",
+    "revision": "0370504b9a433fbdff814b8fcba9da03bf72a7a3"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer.model",
+    "tokenizer/tokenizer_config.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "default_sample_size": 1024,
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_images_per_prompt": 1,
+    "num_inference_steps": 28,
+    "guidance_scale": 5.0,
+    "generator_device": "cuda"
+  }
+}
