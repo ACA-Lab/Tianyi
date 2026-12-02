@@ -50,6 +50,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Film Foto (M000123)](tianyi/models/flux_film_foto/) | [infer.py](tianyi/models/flux_film_foto/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7749999999999999 |
 | [Frosting Lane FLUX (M000124)](tianyi/models/frosting_lane_flux/) | [infer.py](tianyi/models/frosting_lane_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8375 |
 | [Haunted Linework FLUX (M000125)](tianyi/models/haunted_linework_flux/) | [infer.py](tianyi/models/haunted_linework_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
+| [Pola Photo FLUX (M000131)](tianyi/models/pola_photo_flux/) | [infer.py](tianyi/models/pola_photo_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [RPG v4 (M000141)](tianyi/models/rpg_v4/) | [infer.py](tianyi/models/rpg_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Kukicha (M000144)](tianyi/models/kukicha/) | [infer.py](tianyi/models/kukicha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Biriyani Food (M000170)](tianyi/models/biriyani_food/) | [infer.py](tianyi/models/biriyani_food/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
