@@ -1,0 +1,11 @@
+{
+  "repo_id": "diffusers/sdxl-instructpix2pix-768",
+  "revision": "06653d47f8d22f2c2205a5884d6a24c5e76d2ca7",
+  "sampling": {
+    "height": 768,
+    "width": 768,
+    "guidance_scale": 3.0,
+    "image_guidance_scale": 1.5,
+    "num_inference_steps": 30
+  }
+}
