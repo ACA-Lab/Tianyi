@@ -1,0 +1,11 @@
+{
+  "repo_id": "stabilityai/stable-diffusion-xl-refiner-1.0",
+  "revision": "5d4cfe854c9a9a87939ff3653551c2b3c99a4356",
+  "sampling": {
+    "num_inference_steps": 50,
+    "strength": 0.3,
+    "guidance_scale": 5.0,
+    "aesthetic_score": 6.0,
+    "negative_aesthetic_score": 2.5
+  }
+}

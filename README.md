@@ -199,6 +199,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Cascade (M001912)](tianyi/models/stable_cascade/) | [infer.py](tianyi/models/stable_cascade/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Stable Diffusion 3 Medium img2img (M001915)](tianyi/models/sd3_medium_img2img/) | [infer.py](tianyi/models/sd3_medium_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.474 |
 | [SDXL Base 1.0 img2img (M001925)](tianyi/models/sdxl_base_1_img2img/) | [infer.py](tianyi/models/sdxl_base_1_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.512 |
+| [SDXL Refiner 1.0 image-to-image (M001927)](tianyi/models/sdxl_refiner_1_img2img/) | [infer.py](tianyi/models/sdxl_refiner_1_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.524 |
 | [Stable Diffusion 1.5 Inpainting (M001937)](tianyi/models/sd15_inpainting/) | [infer.py](tianyi/models/sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.474 |
 | [Stable Diffusion 1.5 Diffusers img2img (M001938)](tianyi/models/sd15_diffusers_img2img/) | [infer.py](tianyi/models/sd15_diffusers_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [iOS Emoji Kontext LoRA (M001952)](tianyi/models/ios_emoji_kontext_lora/) | [infer.py](tianyi/models/ios_emoji_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.458 |
