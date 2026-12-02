@@ -1,0 +1,7 @@
+{
+  "repo_id": "huggingnft/nftrex",
+  "revision": "9100d0f5f3c0f29f5b516e521394ac52598b080a",
+  "batch_size": 1,
+  "feature_raster": 256,
+  "blas_threads": 4
+}
