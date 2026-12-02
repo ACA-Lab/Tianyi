@@ -454,6 +454,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion 1.5 Inpainting (M001937)](tianyi/models/sd15_inpainting/) | [infer.py](tianyi/models/sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.474 |
 | [Stable Diffusion 1.5 Diffusers img2img (M001938)](tianyi/models/sd15_diffusers_img2img/) | [infer.py](tianyi/models/sd15_diffusers_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [Disney Pixar Cartoon (M001944)](tianyi/models/disney_pixar_cartoon/) | [infer.py](tianyi/models/disney_pixar_cartoon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
+| [MKLAN XXX NSFW Pony (M001946)](tianyi/models/mklan_xxx_nsfw_pony/) | [infer.py](tianyi/models/mklan_xxx_nsfw_pony/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [OmniGenXL NSFW/SFW (M001947)](tianyi/models/omnigenxl_nsfw_sfw/) | [infer.py](tianyi/models/omnigenxl_nsfw_sfw/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Realistic Vision v5.1 (M001948)](tianyi/models/realistic_vision_v51/) | [infer.py](tianyi/models/realistic_vision_v51/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [iOS Emoji Kontext LoRA (M001952)](tianyi/models/ios_emoji_kontext_lora/) | [infer.py](tianyi/models/ios_emoji_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.458 |
