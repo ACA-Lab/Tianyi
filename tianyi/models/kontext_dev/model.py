@@ -17,13 +17,28 @@ def load_base():
     )
 
 
+def apply_lora(pipe, lora):
+    pipe.load_lora_weights(
+        lora["repo_id"],
+        revision=lora["revision"],
+        weight_name=lora["weight_name"],
+        adapter_name=lora.get("adapter_name"),
+    )
+    if "weight" in lora:
+        pipe.set_adapters([lora["adapter_name"]], adapter_weights=[lora["weight"]])
+
+
 def load_pipeline(config):
     pipe = load_base()
     pipe.enable_model_cpu_offload()
-    lora = config["lora"]
-    pipe.load_lora_weights(
-        lora["repo_id"], revision=lora["revision"], weight_name=lora["weight_name"]
-    )
+    apply_lora(pipe, config["lora"])
+    return pipe, config["prompt_prefix"]
+
+
+def load_then_offload(config):
+    pipe = load_base()
+    apply_lora(pipe, config["lora"])
+    pipe.enable_model_cpu_offload()
     return pipe, config["prompt_prefix"]
 
 
