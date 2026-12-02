@@ -28,6 +28,10 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     launcher = ROOT / "scripts/run_a100.sh"
+    benchmark_args = ["1" if args.smoke else "50"]
+    task_file = Path("tianyi/models") / args.model / "imgedit_instructions.json"
+    if (ROOT / task_file).is_file():
+        benchmark_args.append(str(task_file))
     subprocess.run(
         [
             launcher,
@@ -35,7 +39,7 @@ def main():
             "python",
             "-m",
             "evaluation.imgedit._benchmark",
-            "1" if args.smoke else "50",
+            *benchmark_args,
         ],
         env=env,
         check=True,

@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "starsfriday/Kontext-Remover-General-LoRA",
+    "revision": "c3a545596e31939077bfa7782e71cffdeac8e324",
+    "weight_name": "kontext_remove.safetensors"
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 2.5,
+    "max_area": 1048576,
+    "_auto_resize": true
+  }
+}

@@ -34,7 +34,7 @@ def judge_prompt(original, schema):
     }
 
 
-def prepare(archive, output, ids):
+def prepare(archive, output, ids, instructions=None):
     schema = json.loads((ROOT / "response_schema.json").read_text())
     output.mkdir(parents=True, exist_ok=True)
     (output / "inputs").mkdir(exist_ok=True)
@@ -51,10 +51,11 @@ def prepare(archive, output, ids):
                 row = annotations[str(sample_id)]
                 image = data.extractfile(f"{MEMBERS}/{row['id']}").read()
                 (output / "inputs" / f"{sample_id}.jpg").write_bytes(image)
+                task = row if instructions is None else instructions[str(sample_id)]
                 request = {
                     "sample_id": str(sample_id),
-                    "edit_type": row["edit_type"],
-                    "prompt": row["prompt"],
+                    "edit_type": task["edit_type"],
+                    "prompt": task["prompt"],
                     "image": f"/outputs/inputs/{sample_id}.jpg",
                     "seed": 42 + index,
                     "source_sha256": hashlib.sha256(image).hexdigest(),
@@ -68,4 +69,7 @@ if __name__ == "__main__":
 
     archive = hf_hub_download(**DATASET, filename="Benchmark.tar")
     ids = json.loads((ROOT / "samples.json").read_text())
-    prepare(archive, Path("/outputs"), ids[: int(sys.argv[1])])
+    instructions = (
+        json.loads(Path(sys.argv[2]).read_text()) if len(sys.argv) > 2 else None
+    )
+    prepare(archive, Path("/outputs"), ids[: int(sys.argv[1])], instructions)
