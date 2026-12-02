@@ -230,6 +230,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SynthwavePunk v2 (M000914)](tianyi/models/synthwave_punk_v2/) | [infer.py](tianyi/models/synthwave_punk_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [Double Exposure Diffusion (M000952)](tianyi/models/double_exposure_diffusion/) | [infer.py](tianyi/models/double_exposure_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Anything Midjourney v4.1 (M000955)](tianyi/models/anything_midjourney_v4_1/) | [infer.py](tianyi/models/anything_midjourney_v4_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
+| [WAI Illustrious v8.0 (M000956)](tianyi/models/wai_illustrious_v80/) | [infer.py](tianyi/models/wai_illustrious_v80/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Epic Diffusion (M000957)](tianyi/models/epic_diffusion/) | [infer.py](tianyi/models/epic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Epic Diffusion v1.1 (M000958)](tianyi/models/epic_diffusion_v1_1/) | [infer.py](tianyi/models/epic_diffusion_v1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [Qwen Edit 2509 Photous (M000967)](tianyi/models/qwen_edit_2509_photous/) | [infer.py](tianyi/models/qwen_edit_2509_photous/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.76 |
