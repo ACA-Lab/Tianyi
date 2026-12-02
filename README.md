@@ -97,6 +97,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SketchStyle (M000416)](tianyi/models/sketchstyle_cutesexyrobutts/) | [infer.py](tianyi/models/sketchstyle_cutesexyrobutts/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.425 |
 | [BPModel (M000418)](tianyi/models/bp_model/) | [infer.py](tianyi/models/bp_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
 | [Arcane Jinx LTX 2.3 (M000420)](tianyi/models/arcane_jinx_ltx/) | [infer.py](tianyi/models/arcane_jinx_ltx/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.626386 |
+| [LTXV Arcane Style (M000422)](tianyi/models/ltxv_arcane_style/) | [infer.py](tianyi/models/ltxv_arcane_style/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.545716 |
 | [CyberRealistic Pony (M000431)](tianyi/models/cyberrealistic_pony/) | [infer.py](tianyi/models/cyberrealistic_pony/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [CyberRealistic XL (M000432)](tianyi/models/cyberrealistic_xl/) | [infer.py](tianyi/models/cyberrealistic_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Cats Musical Diffusion (M000437)](tianyi/models/cats_musical_diffusion/) | [infer.py](tianyi/models/cats_musical_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.58125 |
