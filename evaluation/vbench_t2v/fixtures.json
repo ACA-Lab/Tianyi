@@ -1,0 +1,92 @@
+[
+  {
+    "fixture_id": "vbench-15-000",
+    "source_index": 257,
+    "prompt": "a person swimming in ocean",
+    "seed": 42
+  },
+  {
+    "fixture_id": "vbench-15-001",
+    "source_index": 0,
+    "prompt": "In a still frame, a stop sign",
+    "seed": 43
+  },
+  {
+    "fixture_id": "vbench-15-002",
+    "source_index": 329,
+    "prompt": "a person",
+    "seed": 44
+  },
+  {
+    "fixture_id": "vbench-15-003",
+    "source_index": 75,
+    "prompt": "a bird and a cat",
+    "seed": 45
+  },
+  {
+    "fixture_id": "vbench-15-004",
+    "source_index": 408,
+    "prompt": "a red bicycle",
+    "seed": 46
+  },
+  {
+    "fixture_id": "vbench-15-005",
+    "source_index": 776,
+    "prompt": "alley",
+    "seed": 47
+  },
+  {
+    "fixture_id": "vbench-15-006",
+    "source_index": 493,
+    "prompt": "A beautiful coastal beach in spring, waves lapping on sand, Van Gogh style",
+    "seed": 48
+  },
+  {
+    "fixture_id": "vbench-15-007",
+    "source_index": 683,
+    "prompt": "Close up of grapes on a rotating table.",
+    "seed": 49
+  },
+  {
+    "fixture_id": "vbench-15-008",
+    "source_index": 862,
+    "prompt": "a bicycle on the left of a car, front view",
+    "seed": 50
+  },
+  {
+    "fixture_id": "vbench-15-009",
+    "source_index": 157,
+    "prompt": "A person is riding a bike",
+    "seed": 51
+  },
+  {
+    "fixture_id": "vbench-15-010",
+    "source_index": 583,
+    "prompt": "A beautiful coastal beach in spring, waves lapping on sand, in super slow motion",
+    "seed": 52
+  },
+  {
+    "fixture_id": "vbench-15-011",
+    "source_index": 258,
+    "prompt": "a person giving a presentation to a room full of colleagues",
+    "seed": 53
+  },
+  {
+    "fixture_id": "vbench-15-012",
+    "source_index": 1,
+    "prompt": "a toilet, frozen in time",
+    "seed": 54
+  },
+  {
+    "fixture_id": "vbench-15-013",
+    "source_index": 330,
+    "prompt": "a bicycle",
+    "seed": 55
+  },
+  {
+    "fixture_id": "vbench-15-014",
+    "source_index": 76,
+    "prompt": "a cat and a dog",
+    "seed": 56
+  }
+]

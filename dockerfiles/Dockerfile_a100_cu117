@@ -50,6 +50,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends gcc-11 g++-11 n
     && rm -rf /var/lib/apt/lists/* \
     && curl -fsSL https://codeload.github.com/facebookresearch/detectron2/tar.gz/refs/tags/v0.6 -o /tmp/detectron2.tar.gz \
     && mkdir /tmp/detectron2 && tar -xzf /tmp/detectron2.tar.gz -C /tmp/detectron2 --strip-components=1 \
+    && sed -i 's/interp=Image.LINEAR/interp=Image.Resampling.BILINEAR/' /tmp/detectron2/detectron2/data/transforms/transform.py \
     && CUDA_HOME=/usr/local/cuda-11.7 TORCH_CUDA_ARCH_LIST=8.0 FORCE_CUDA=1 CC=gcc-11 CXX=g++-11 MAX_JOBS=2 \
         /opt/vbench/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels /tmp/detectron2
 
@@ -58,6 +59,6 @@ COPY --from=detectron_build /opt/wheels /tmp/wheels
 # Detectron2 v0.6 declares iopath <0.1.10. The archived VBench runtime uses 0.1.10.
 RUN /opt/vbench/bin/python -m pip install --no-deps /tmp/wheels/detectron2-*.whl \
     && rm -rf /tmp/wheels \
-    && /opt/vbench/bin/python -c "import torch; from PIL import Image; Image.LINEAR = Image.Resampling.BILINEAR; from detectron2 import _C; from vbench import object_class, scene, human_action, overall_consistency; assert _C.get_cuda_version().startswith('CUDA 11.7')"
+    && /opt/vbench/bin/python -c "import torch; from detectron2 import _C; from vbench import object_class, scene, human_action, overall_consistency; assert _C.get_cuda_version().startswith('CUDA 11.7')"
 
 WORKDIR /workspace

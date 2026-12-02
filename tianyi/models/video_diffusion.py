@@ -1,0 +1,73 @@
+"""Generate CogVideoX and HunyuanVideo LoRA clips from single or JSONL requests."""
+
+import argparse
+import json
+from pathlib import Path
+
+
+def load_cogvideox(config):
+    import torch
+    from diffusers import CogVideoXPipeline
+
+    pipe = CogVideoXPipeline.from_pretrained(
+        **config["base"], torch_dtype=torch.bfloat16
+    )
+    if config["vae_tiling"]:
+        pipe.vae.enable_tiling()
+        pipe.vae.enable_slicing()
+    return pipe
+
+
+def write_video(frames, output, fps):
+    import imageio.v2 as imageio
+    import numpy as np
+
+    with imageio.get_writer(
+        str(output),
+        fps=fps,
+        codec="libx264",
+        quality=8,
+        macro_block_size=None,
+    ) as writer:
+        for frame in frames:
+            writer.append_data(np.asarray(frame.convert("RGB")))
+
+
+def run_cli(load_pipeline, config_path, save_video=write_video):
+    parser = argparse.ArgumentParser(description=__doc__)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--prompt")
+    inputs.add_argument("--requests", type=Path)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.requests:
+        requests = [json.loads(row) for row in args.requests.read_text().splitlines()]
+    elif args.output:
+        requests = [vars(args)]
+    else:
+        parser.error("--prompt requires --output")
+    import torch
+    from huggingface_hub import hf_hub_download
+
+    config = json.loads(config_path.read_text())
+    pipe = load_pipeline(config)
+    lora = Path(hf_hub_download(**config["lora"]))
+    pipe.load_lora_weights(
+        str(lora.parent), weight_name=lora.name, adapter_name=config["adapter_name"]
+    )
+    pipe.set_adapters([config["adapter_name"]], [config["adapter_scale"]])
+    pipe.enable_model_cpu_offload()
+    with torch.inference_mode():
+        for row in requests:
+            generator = torch.Generator(device=config["generator_device"]).manual_seed(
+                row["seed"]
+            )
+            frames = pipe(
+                prompt=config["prompt_prefix"] + row["prompt"],
+                generator=generator,
+                **config["sampling"],
+            ).frames[0]
+            output = Path(row["output"])
+            output.parent.mkdir(parents=True, exist_ok=True)
+            save_video(frames, str(output), fps=config["fps"])

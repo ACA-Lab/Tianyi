@@ -13,6 +13,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Vintedois Diffusion v0.1 (M000007)](tianyi/models/vintedois_diffusion_v0_1/) | [infer.py](tianyi/models/vintedois_diffusion_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [Vintedois Diffusion v0.2 (M000008)](tianyi/models/vintedois_diffusion_v0_2/) | [infer.py](tianyi/models/vintedois_diffusion_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5375 |
 | [FLUX.1 Kontext Dev FP8 (M000013)](tianyi/models/flux1_kontext_dev_fp8/) | [infer.py](tianyi/models/flux1_kontext_dev_fp8/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
+| [CogVideoX Disney 3000 (M000016)](tianyi/models/cogvideox_disney_3000/) | [infer.py](tianyi/models/cogvideox_disney_3000/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.650829 |
 | [Biriyani Food (M000170)](tianyi/models/biriyani_food/) | [infer.py](tianyi/models/biriyani_food/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [Shiba Dog (M000171)](tianyi/models/shiba_dog/) | [infer.py](tianyi/models/shiba_dog/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [Pony Diffusion (M000172)](tianyi/models/pony_diffusion/) | [infer.py](tianyi/models/pony_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |

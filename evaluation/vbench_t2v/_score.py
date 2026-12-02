@@ -1,0 +1,156 @@
+"""Score the frozen T2V clips with each official judge and its auxiliary annotations."""
+
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+
+from evaluation.vbench_i2v._judge_assets import REPO, REVISION, VBENCH_FILES, link
+from evaluation.vbench_i2v._score import decode_all_frames
+
+GRIT = {"object_class", "multiple_objects", "color", "spatial_relationship"}
+EXTRA_FILES = (
+    "ViCLIP/ViClip-InternVid-10M-FLT.pth",
+    "ViCLIP/bpe_simple_vocab_16e6.txt.gz",
+    "caption_model/tag2text_swin_14m.pth",
+    "grit_model/grit_b_densecap_objectdet.pth",
+    "umt_model/l16_ptk710_ftk710_ftk400_f16_res224.pth",
+)
+
+
+def judges(work):
+    import torch
+    from huggingface_hub import snapshot_download
+
+    cache = work / "judge_cache"
+    files = [*VBENCH_FILES, *EXTRA_FILES]
+    snapshot = Path(snapshot_download(REPO, revision=REVISION, allow_patterns=files))
+    os.environ["VBENCH_CACHE_DIR"] = str(cache)
+    for name in files:
+        link(snapshot / name, cache / name)
+    link(Path("/opt/dino"), cache / "dino_model/facebookresearch_dino_main")
+    torch.hub.set_dir(str(cache))
+    link(
+        snapshot / "dino_model/dino_vitbase16_pretrain.pth",
+        cache / "checkpoints/dino_vitbase16_pretrain.pth",
+    )
+    bert = snapshot_download(
+        "google-bert/bert-base-uncased",
+        revision="86b5e0934494bd15c9632b12f734a8a67f723594",
+        allow_patterns=[
+            "model.safetensors",
+            "config.json",
+            "tokenizer_config.json",
+            "vocab.txt",
+        ],
+    )
+    # Both GRIT and Tag2Text resolve their upstream literal 'bert-base-uncased'.
+    link(Path(bert), work / "bert-base-uncased")
+
+
+def annotations(fixtures, full_info):
+    groups = {}
+    for fixture in fixtures:
+        row = full_info[fixture["source_index"]]
+        if row["prompt_en"] != fixture["prompt"]:
+            raise ValueError(
+                f"VBench annotation does not match {fixture['fixture_id']}"
+            )
+        for dim in row["dimension"]:
+            groups.setdefault(dim, []).append((fixture, row))
+    return groups
+
+
+def framewise_background():
+    import torch
+    from vbench import background_consistency as module
+
+    score = module.background_consistency
+
+    class FrameEncoder:
+        def __init__(self, model):
+            self.model = model
+
+        @torch.no_grad()
+        def encode_image(self, frames):
+            return torch.cat([self.model.encode_image(frame[None]) for frame in frames])
+
+    def chunked(model, preprocess, video_list, device, read_frame):
+        return score(FrameEncoder(model), preprocess, video_list, device, read_frame)
+
+    module.background_consistency = chunked
+
+
+def main():
+    import torch
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--framewise-background", action="store_true")
+    args = parser.parse_args()
+    output = Path("/outputs")
+    work = output / "vbench"
+    work.mkdir(exist_ok=True)
+    fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
+    for row in fixtures:
+        decode_all_frames(output / "videos" / (row["fixture_id"] + ".mp4"))
+    os.chdir(work)
+    judges(work)
+    import vbench
+    from vbench import VBench
+
+    if args.framewise_background:
+        framewise_background()
+    full_info = json.loads(
+        Path(vbench.__file__).with_name("VBench_full_info.json").read_text()
+    )
+    groups = annotations(fixtures, full_info)
+    scores = {}
+    for dim, pairs in groups.items():
+        folder = work / dim
+        folder.mkdir(exist_ok=True)
+        rows = []
+        for fixture, row in pairs:
+            alias = folder / (row["prompt_en"] + "-0.mp4")
+            link(output / "videos" / (fixture["fixture_id"] + ".mp4"), alias)
+            rows.append({**row, "video_list": [str(alias)]})
+        info = work / (dim + "_official_info.json")
+        info.write_text(json.dumps(rows, indent=2) + "\n")
+        dest = work / ("out_" + dim)
+        judge = VBench(
+            torch.device("cuda") if dim in GRIT else "cuda", str(info), str(dest)
+        )
+        try:
+            judge.evaluate(
+                str(folder),
+                name=dim,
+                dimension_list=[dim],
+                mode="vbench_standard",
+                local=True,
+            )
+        except ZeroDivisionError:
+            if dim != "color":
+                raise
+            # The official color score divides by the count of clips with a target detection.
+            score = 0.0
+        else:
+            raw = json.loads((dest / (dim + "_eval_results.json")).read_text())
+            score = float(raw[dim][0])
+        if not math.isfinite(score):
+            raise ValueError(f"Non-finite VBench score for {dim}")
+        scores[dim] = score
+    if len(scores) != 16 or len(fixtures) != 15:
+        raise ValueError("The frozen protocol requires 15 clips and 16 dimensions")
+    metrics = {
+        **{"vbench_" + k: v for k, v in scores.items()},
+        "vbench_macro_mean_16": sum(scores.values()) / 16,
+        "videos": len(fixtures),
+        "decodable_rate": 1.0,
+        "dimension_sample_counts": {dim: len(rows) for dim, rows in groups.items()},
+    }
+    (output / "vbench_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    print(json.dumps(metrics))
+
+
+if __name__ == "__main__":
+    main()

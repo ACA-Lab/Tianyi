@@ -15,6 +15,13 @@ RUN python -m pip install ftfy==6.3.1 regex==2026.9.10 \
     && python -m pip check \
     && python -c "import torch, torchvision; from torch.serialization import safe_globals; from diffusers import StableDiffusionPipeline, DDIMScheduler; assert torch.__version__ == '2.6.0+cu124' and torchvision.__version__ == '0.21.0+cu124' and torchvision.extension._has_ops()"
 
+# CogVideoX and HunyuanVideo share this environment; the 4000-step CogVideoX
+# LoRA uses a separate Transformers/tokenizers pair from its archived A100 run.
+RUN python -m pip install peft==0.21.0 sentencepiece==0.2.2 protobuf==7.36.1 imageio==2.37.4 imageio-ffmpeg==0.6.0 \
+    && python -m pip install --no-deps --target /opt/tianyi/transformers-4.56 transformers==4.56.0 tokenizers==0.22.1 \
+    && python -c "from diffusers import CogVideoXPipeline, HunyuanVideoPipeline; from peft import PeftModel" \
+    && PYTHONPATH=/opt/tianyi/transformers-4.56 python -c "from diffusers import CogVideoXPipeline; from peft import PeftModel"
+
 FROM inference AS imgedit_eval
 ARG FLASH_ATTN_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
 # The release filename contains the ABI variant. Its wheel metadata reports 2.7.4.post1.
