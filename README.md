@@ -1,31 +1,29 @@
 # Tianyi
 
-Tianyi publishes A100 inference code and the evaluations used to measure each model. Each model has its own directory with its inference code, configuration and launch script.
+Tianyi provides A100 inference code and reproducible evaluations for generative models. Model-specific code lives under `tianyi/models/`. Benchmarks live under `evaluation/`.
 
-| Model | Inference code | Run inference | Score generated images | GenEval (100 prompts) |
-| --- | --- | --- | --- | ---: |
-| [HighRiseMixV2 (M000001)](tianyi/models/highrise_mix/) | [infer.py](tianyi/models/highrise_mix/infer.py) | [run.sh](tianyi/models/highrise_mix/run.sh) | [score.sh](evaluation/geneval/score.sh) | 0.68125 |
+| Model | Inference | Evaluation | Archived score |
+| --- | --- | --- | ---: |
+| [HighRiseMixV2 (M000001)](tianyi/models/highrise_mix/) | [infer.py](tianyi/models/highrise_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 
 ## Inference
 
-From the repository root on an NVIDIA GPU host with Docker and NVIDIA Container Toolkit:
+From the repository root inside the A100 inference image:
 
 ```bash
-bash tianyi/models/highrise_mix/run.sh
+python3 -m tianyi.models.highrise_mix.infer --prompt 'a photo of a bench' --seed 42 --output outputs/highrise_mix/bench.png
 ```
 
-The first run builds the inference image and downloads the weights from Hugging Face. The example writes `outputs/highrise_mix/bench.png`.
+On an NVIDIA Docker host, [run.sh](tianyi/models/highrise_mix/run.sh) builds the image on first use and runs the same Python entry point.
 
 ## Evaluation
 
-The [GenEval generation script](evaluation/geneval/generate.sh) runs inference on the benchmark prompts. The [scoring script](evaluation/geneval/score.sh) reads those images and writes per-image results and the aggregate score. [Evaluation commands](evaluation/geneval/README.md)
+Run the complete 100-prompt benchmark and compute the GenEval score:
 
-## Repository layout
+```bash
+python3 evaluation/geneval/evaluate.py --model highrise_mix
+```
 
-| Directory | Contents |
-| --- | --- |
-| [tianyi/models/](tianyi/models/) | One directory per model, with a runnable example |
-| [evaluation/](evaluation/) | Benchmark inputs, generation and scoring commands |
-| [dockerfiles/](dockerfiles/) | A100 image definitions and software dependencies |
-| [scripts/](scripts/) | Shared Docker launcher |
-| [docs/a100/](docs/a100/) | Historical model inventory and runtime versions |
+The evaluator prepares the frozen prompts and seeds, calls the model's inference entry point, then scores the images with the official GenEval detector. Results are written to `outputs/highrise_mix/geneval100/`. [Evaluation protocol](evaluation/geneval/README.md)
+
+[Docker images](dockerfiles/) · [A100 model inventory](docs/a100/models.csv)

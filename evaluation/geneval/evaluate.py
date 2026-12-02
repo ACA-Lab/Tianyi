@@ -1,0 +1,128 @@
+"""Run the A100 GenEval100 protocol, from benchmark prompts to the final score."""
+
+import argparse
+import json
+import os
+import statistics
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PROMPTS = "/opt/geneval/prompts/evaluation_metadata.jsonl"
+
+
+def load_prompts(count):
+    result = subprocess.run(
+        [
+            ROOT / "scripts/run_a100.sh",
+            "a100-cu117-eval",
+            "head",
+            "-n",
+            str(count),
+            PROMPTS,
+        ],
+        stdout=subprocess.PIPE,
+        text=True,
+        check=True,
+    )
+    rows = [json.loads(line) for line in result.stdout.splitlines()]
+    if len(rows) != count:
+        raise ValueError(f"Expected {count} GenEval prompts, found {len(rows)}")
+    return rows
+
+
+def write_requests(directory, prompts):
+    with (directory / "requests.jsonl").open("w") as requests:
+        for index, metadata in enumerate(prompts):
+            sample = Path("images") / f"{index:05d}"
+            (directory / sample).mkdir(parents=True, exist_ok=True)
+            (directory / sample / "metadata.jsonl").write_text(
+                json.dumps(metadata) + "\n"
+            )
+            request = {
+                "prompt": metadata["prompt"],
+                "seed": 42 + index,
+                "output": str(Path("/outputs") / sample / "samples/00000.png"),
+            }
+            requests.write(json.dumps(request) + "\n")
+
+
+def summarize(results, prompts):
+    rows = [json.loads(line) for line in results.read_text().splitlines()]
+    rows.sort(key=lambda row: int(Path(row["filename"]).parents[1].name))
+    positions = [int(Path(row["filename"]).parents[1].name) for row in rows]
+    if (
+        positions != list(range(len(prompts)))
+        or [json.loads(row["metadata"]) for row in rows] != prompts
+    ):
+        raise ValueError(
+            "GenEval results must cover each requested prompt exactly once"
+        )
+    by_category = defaultdict(list)
+    for row in rows:
+        by_category[row["tag"]].append(row["correct"])
+    accuracy = {tag: statistics.mean(values) for tag, values in by_category.items()}
+    return {
+        "geneval_records": len(rows),
+        "accuracy_by_category": accuracy,
+        "geneval_overall": statistics.mean(accuracy.values()),
+    }
+
+
+def evaluate(model, directory, *, smoke=False):
+    prompts = load_prompts(1 if smoke else 100)
+    directory.mkdir(parents=True, exist_ok=True)
+    write_requests(directory, prompts)
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
+    subprocess.run(
+        [
+            ROOT / "tianyi/models" / model / "run.sh",
+            "--requests",
+            "/outputs/requests.jsonl",
+        ],
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [
+            ROOT / "scripts/run_a100.sh",
+            "a100-cu117-eval",
+            "python",
+            "-m",
+            "evaluation.geneval._detect",
+            "/outputs/images",
+            "/outputs/geneval_results.jsonl",
+        ],
+        env=env,
+        check=True,
+    )
+    metrics = summarize(directory / "geneval_results.jsonl", prompts)
+    (directory / "geneval_metrics.json").write_text(
+        json.dumps(metrics, indent=2) + "\n"
+    )
+    return metrics
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--model", required=True, help="Model directory under tianyi/models"
+    )
+    parser.add_argument("--output-dir", type=Path, help="Parent directory for the run")
+    parser.add_argument(
+        "--smoke",
+        action="store_true",
+        help="Check the first image in a separate smoke directory",
+    )
+    args = parser.parse_args()
+    base = args.output_dir or Path("outputs") / args.model
+    directory = base / ("geneval-smoke" if args.smoke else "geneval100")
+    metrics = evaluate(args.model, directory, smoke=args.smoke)
+    print(
+        f"GenEval ({metrics['geneval_records']} images): {metrics['geneval_overall']:.5f} · {directory}"
+    )
+
+
+if __name__ == "__main__":
+    main()

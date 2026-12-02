@@ -1,13 +1,14 @@
 """Run HighRiseMixV2 on a CUDA GPU."""
 
-import argparse
-import json
 from pathlib import Path
 
 import torch
 from diffusers import StableDiffusionPipeline
 from huggingface_hub import hf_hub_download
 from transformers import CLIPTextModel, CLIPTokenizer
+
+from tianyi.models.text_to_image import generate_image as generate_image
+from tianyi.models.text_to_image import run_cli
 
 
 def download_component(repo, folder, filenames):
@@ -50,24 +51,8 @@ def load_pipeline(config, device="cuda:0"):
     ).to(device)
 
 
-@torch.inference_mode()
-def generate_image(pipe, prompt, *, seed, generator_device="cuda", **sampling):
-    generator = torch.Generator(device=generator_device).manual_seed(seed)
-    return pipe(prompt=prompt, generator=generator, **sampling).images[0]
-
-
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--prompt", required=True)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-
-    config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
-    image = generate_image(pipe, args.prompt, seed=args.seed, **config["sampling"])
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    image.save(args.output)
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
 
 
 if __name__ == "__main__":

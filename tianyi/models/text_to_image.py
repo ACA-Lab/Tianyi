@@ -1,0 +1,54 @@
+"""Run single-image or JSONL batch requests on a Diffusers text-to-image pipeline."""
+
+import argparse
+import json
+from pathlib import Path
+
+import torch
+
+
+@torch.inference_mode()
+def generate_image(pipe, prompt, *, seed, generator_device="cuda", **sampling):
+    generator = torch.Generator(device=generator_device).manual_seed(seed)
+    return pipe(prompt=prompt, generator=generator, **sampling).images[0]
+
+
+def run_cli(load_pipeline, config_path, description):
+    parser = argparse.ArgumentParser(description=description)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--prompt", help="Generate a single image from this prompt.")
+    source.add_argument(
+        "--requests",
+        type=Path,
+        help="JSONL file with one prompt, seed and output path per line.",
+    )
+    parser.add_argument(
+        "--seed", type=int, help="Seed for a single image (default 42)."
+    )
+    parser.add_argument("--output", type=Path, help="Output path for a single image.")
+    args = parser.parse_args()
+
+    if args.requests is None:
+        if args.output is None:
+            parser.error("--prompt requires --output")
+        seed = 42 if args.seed is None else args.seed
+        requests = [{"prompt": args.prompt, "seed": seed, "output": args.output}]
+    else:
+        if args.seed is not None or args.output is not None:
+            parser.error(
+                "Set seed and output in each JSONL record when using --requests"
+            )
+        with args.requests.open(encoding="utf-8") as file:
+            requests = [json.loads(line) for line in file]
+        if not requests:
+            parser.error("--requests must contain at least one record")
+
+    config = json.loads(config_path.read_text())
+    pipe = load_pipeline(config)
+    for request in requests:
+        image = generate_image(
+            pipe, request["prompt"], seed=request["seed"], **config["sampling"]
+        )
+        output = Path(request["output"])
+        output.parent.mkdir(parents=True, exist_ok=True)
+        image.save(output)
