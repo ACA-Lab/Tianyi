@@ -173,6 +173,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Anything Midjourney v4.1 (M000955)](tianyi/models/anything_midjourney_v4_1/) | [infer.py](tianyi/models/anything_midjourney_v4_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [Epic Diffusion (M000957)](tianyi/models/epic_diffusion/) | [infer.py](tianyi/models/epic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Epic Diffusion v1.1 (M000958)](tianyi/models/epic_diffusion_v1_1/) | [infer.py](tianyi/models/epic_diffusion_v1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
+| [Pokémon Stable Diffusion (M000980)](tianyi/models/pokemon_stable_diffusion/) | [infer.py](tianyi/models/pokemon_stable_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.11875 |
 | [LTX-2 Cakeify (M000981)](tianyi/models/ltx2_cakeify/) | [infer.py](tianyi/models/ltx2_cakeify/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7626499032868579 |
 | [LTX-2 Eat (M000982)](tianyi/models/ltx2_eat/) | [infer.py](tianyi/models/ltx2_eat/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.732558 |
 | [LTX-2 Hydraulic Press (M000983)](tianyi/models/ltx2_hydraulic_press/) | [infer.py](tianyi/models/ltx2_hydraulic_press/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.840442 |
