@@ -1,0 +1,16 @@
+{
+  "repo_id": "PAIR/text2video-zero-controlnet-canny-gta5",
+  "revision": "b999ecc5368f96d57e8b612b8cde0b50673e306d",
+  "sampling": {
+    "height": 256,
+    "width": 256,
+    "video_length": 4,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "motion_field_strength_x": 12.0,
+    "motion_field_strength_y": 12.0,
+    "t0": 44,
+    "t1": 47
+  },
+  "fps": 4
+}

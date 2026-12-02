@@ -546,6 +546,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Text2Video-Zero Anime (M001520)](tianyi/models/text2video_zero_anime/) | [infer.py](tianyi/models/text2video_zero_anime/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.605544 |
 | [Text2Video-Zero Arcane (M001521)](tianyi/models/text2video_zero_arcane/) | [infer.py](tianyi/models/text2video_zero_arcane/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.732785 |
 | [Text2Video-Zero Avatar (M001522)](tianyi/models/text2video_zero_avatar/) | [infer.py](tianyi/models/text2video_zero_avatar/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.716808 |
+| [Text2Video-Zero GTA5 (M001523)](tianyi/models/text2video_zero_gta5/) | [infer.py](tianyi/models/text2video_zero_gta5/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.416406 |
 | [Texture2Albedo v2 (M001524)](tianyi/models/texture2albedo_v2/) | [infer.py](tianyi/models/texture2albedo_v2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.768 |
 | [InScene Kontext LoRA (M001531)](tianyi/models/inscene_kontext_lora/) | [infer.py](tianyi/models/inscene_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.69 |
 | [Qwen Image Edit InStyle (M001533)](tianyi/models/qwen_edit_instyle/) | [infer.py](tianyi/models/qwen_edit_instyle/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.62 |
