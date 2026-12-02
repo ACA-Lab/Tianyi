@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "repo_id": "city96/LTX-Video-0.9.6-distilled-gguf",
+      "revision": "f5ccd5ad1821ff03addbb1bc97a9f0829adc1026",
+      "filename": "ltxv-2b-0.9.6-distilled-04-25-Q4_K_M.gguf",
+      "folder": "diffusion_models",
+      "sha256": "edf8444dff7a15108c4e6a4e1184f5cab89fb1d5fd4a93f13b38da9b4110630c"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors",
+      "folder": "text_encoders",
+      "sha256": "6e480b09fae049a72d2a8c5fbccb8d3e92febeb233bbe9dfe7256958a9167635"
+    },
+    {
+      "repo_id": "city96/LTX-Video-0.9.6-distilled-gguf",
+      "revision": "f5ccd5ad1821ff03addbb1bc97a9f0829adc1026",
+      "filename": "LTX-Video-0.9.6-VAE-BF16.safetensors",
+      "folder": "vae",
+      "sha256": "ee5ddcebc0b92d81b8aed9ee43445b7a4e66df1acf180678c5aa40e82f898dc5"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6"
+  ]
+}
