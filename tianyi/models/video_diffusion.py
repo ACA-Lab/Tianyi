@@ -81,7 +81,11 @@ def run_cli(
                 from PIL import Image
 
                 with Image.open(row["image"]) as source:
-                    inputs["image"] = source.convert("RGB")
+                    image = source.convert("RGB")
+                if config.get("resize_condition_image"):
+                    size = (config["sampling"]["width"], config["sampling"]["height"])
+                    image = image.resize(size, Image.Resampling.LANCZOS)
+                inputs["image"] = image
             frames = pipe(
                 prompt=config.get("prompt_prefix", "") + row["prompt"],
                 generator=generator,
