@@ -137,7 +137,9 @@ def run_text_to_video(model_dir, prompt_node, description, prepare_adapter=None)
             prepare_adapter(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for index, request in enumerate(requests):
-                graph[prompt_node]["inputs"]["text"] = request["prompt"]
+                graph[prompt_node]["inputs"]["text"] = (
+                    config.get("prompt_prefix", "") + request["prompt"]
+                )
                 graph["12"]["inputs"]["noise_seed"] = request["seed"]
                 graph["21"]["inputs"]["filename_prefix"] = f"video-{index:03d}"
                 save_clip(server, work, graph, request["output"])
