@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "tori29umai/QwenImageEdit2511_LoRA",
+    "revision": "3ca05a1ece5606d4de68ebc564d46713fd77e549",
+    "filename": "QIE2511_3Dstyle_V2_dim1_1e-3-000035.safetensors"
+  },
+  "adapter_name": "3d_style",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 1.0,
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "num_images_per_prompt": 1
+  }
+}

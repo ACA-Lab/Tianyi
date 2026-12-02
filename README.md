@@ -392,6 +392,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [InstructPix2Pix (M002086)](tianyi/models/instruct_pix2pix/) | [infer.py](tianyi/models/instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [Qwen Edit Skin (M002088)](tianyi/models/qwen_edit_skin/) | [infer.py](tianyi/models/qwen_edit_skin/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.692 |
 | [Qwen Edit 2509 Flat Log Color (M002089)](tianyi/models/qwen_edit_flat_log_color/) | [infer.py](tianyi/models/qwen_edit_flat_log_color/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.594 |
+| [Qwen Edit 2511 3D Style (M002094)](tianyi/models/qwen_edit_2511_3d_style/) | [infer.py](tianyi/models/qwen_edit_2511_3d_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.676 |
 | [CloneDiffusion (M002097)](tianyi/models/clone_diffusion/) | [infer.py](tianyi/models/clone_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [LTX 2.3 10Eros v1.2 GGUF (M002146)](tianyi/models/ltx_10eros_v1_2_gguf/) | [infer.py](tianyi/models/ltx_10eros_v1_2_gguf/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.776457 |
 | [LTX 2.3 10Eros v1 GGUF (M002148)](tianyi/models/ltx_10eros_v1_gguf/) | [infer.py](tianyi/models/ltx_10eros_v1_gguf/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.773117645513437 |
