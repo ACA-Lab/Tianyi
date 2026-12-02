@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "folder": "unet",
+      "repo_id": "unsloth/FLUX.1-Kontext-dev-GGUF",
+      "revision": "3cd0dacb2f0b25df14be82287abc5e3c21a5928c",
+      "filename": "flux1-kontext-dev-Q4_K_M.gguf"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "clip_l.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors"
+    },
+    {
+      "folder": "vae",
+      "repo_id": "black-forest-labs/FLUX.1-Kontext-dev",
+      "revision": "5b73edc910e96f4bf9588a4708e2b9a6d0755123",
+      "filename": "ae.safetensors"
+    }
+  ],
+  "server_args": []
+}

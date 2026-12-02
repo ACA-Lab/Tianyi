@@ -1,0 +1,9 @@
+# Unsloth FLUX.1 Kontext Q4_K_M
+
+```sh
+python3 evaluation/imgedit/evaluate.py --model unsloth_kontext_gguf
+```
+
+This route loads the publisher’s Q4_K_M UNet with the ComfyUI-GGUF loader, CLIP-L, FP16 T5 and the FLUX VAE. Native Kontext image scaling and reference encoding condition a fresh 1024 × 1024 latent. The sampler uses Euler, the simple schedule, 28 steps, Flux guidance 2.5, CFG 1 and CPU-seeded noise. The graph receives the fixture’s original instruction. Use a Hugging Face account with access to the gated components. [Model](https://huggingface.co/unsloth/FLUX.1-Kontext-dev-GGUF/tree/3cd0dacb2f0b25df14be82287abc5e3c21a5928c) · [Text encoders](https://huggingface.co/comfyanonymous/flux_text_encoders/tree/6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5) · [VAE](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/tree/5b73edc910e96f4bf9588a4708e2b9a6d0755123)
+
+Run `M002118-edit-04` scored all 50 edits generated on one A100. The ImgEdit Judge mean was **3.46/5 (0.692)**. The 17 responses that violated the rubric’s ordering constraint retained their original scores. [ImgEdit evaluation](../../../evaluation/imgedit/README.md)

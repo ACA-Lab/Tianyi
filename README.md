@@ -615,6 +615,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit 2511 3D Style (M002094)](tianyi/models/qwen_edit_2511_3d_style/) | [infer.py](tianyi/models/qwen_edit_2511_3d_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.676 |
 | [CloneDiffusion (M002097)](tianyi/models/clone_diffusion/) | [infer.py](tianyi/models/clone_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Supermarionation (M002107)](tianyi/models/supermarionation/) | [infer.py](tianyi/models/supermarionation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
+| [Unsloth FLUX.1 Kontext Q4_K_M (M002118)](tianyi/models/unsloth_kontext_gguf/) | [infer.py](tianyi/models/unsloth_kontext_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.692 |
 | [FLUX.2 Klein Base 9B Distillation LoRA (M002136)](tianyi/models/klein_base_9b_distill_lora/) | [infer.py](tianyi/models/klein_base_9b_distill_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.752 |
 | [Emoji Diffusion (M002138)](tianyi/models/emoji_diffusion/) | [infer.py](tianyi/models/emoji_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675000 |
 | [SD WikiArt v2 (M002139)](tianyi/models/sd_wikiart_v2/) | [infer.py](tianyi/models/sd_wikiart_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.631250 |
