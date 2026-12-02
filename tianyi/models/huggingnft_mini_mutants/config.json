@@ -1,0 +1,6 @@
+{
+  "repo_id": "huggingnft/mini-mutants",
+  "revision": "10e5e05cc8317b67f31080ecf6775c58b751d872",
+  "batch_size": 32,
+  "feature_raster": 256
+}
