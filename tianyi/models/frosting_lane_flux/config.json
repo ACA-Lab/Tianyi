@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "alvdansen/frosting_lane_flux",
+    "revision": "46f22b984e7f492304006d9e75fbf570a2e29320",
+    "filename": "flux_dev_frostinglane_araminta_k.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256,
+    "num_images_per_prompt": 1
+  }
+}
