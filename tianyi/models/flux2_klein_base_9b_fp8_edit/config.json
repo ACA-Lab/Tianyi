@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "black-forest-labs/FLUX.2-klein-base-9b-fp8",
+    "revision": "5fe9c6fba7d9726cf82304f4986c51144ae5c2d7",
+    "filename": "flux-2-klein-base-9b-fp8.safetensors"
+  },
+  "base": {
+    "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+    "revision": "32773329fbe7e81a90ef971740e8ba4b0364ecf3"
+  },
+  "base_checkpoint": true,
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0
+  }
+}
