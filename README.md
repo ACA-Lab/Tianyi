@@ -268,6 +268,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX 2.3 Image to Video (M001103)](tianyi/models/ltx23_image_to_video/) | [infer.py](tianyi/models/ltx23_image_to_video/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8618371369477693 |
 | [LTX-Video 0.9.1 (M001113)](tianyi/models/ltx_video_091/) | [infer.py](tianyi/models/ltx_video_091/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.588358 |
 | [LTX-Video 0.9.5 (M001114)](tianyi/models/ltx_video_095/) | [infer.py](tianyi/models/ltx_video_095/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.609635 |
+| [Animagine XL (M001146)](tianyi/models/animagine_xl/) | [infer.py](tianyi/models/animagine_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Hitokomoru Diffusion (M001151)](tianyi/models/hitokomoru_diffusion/) | [infer.py](tianyi/models/hitokomoru_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Hitokomoru Diffusion v2 (M001152)](tianyi/models/hitokomoru_diffusion_v2/) | [infer.py](tianyi/models/hitokomoru_diffusion_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325 |
 | [ControlNet SD 1.5 InstructPix2Pix (M001165)](tianyi/models/controlnet_sd15_instructpix2pix/) | [infer.py](tianyi/models/controlnet_sd15_instructpix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
