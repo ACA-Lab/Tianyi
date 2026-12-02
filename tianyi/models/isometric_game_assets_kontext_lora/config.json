@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "fal/3D-Game-Assets-Kontext-Dev-LoRA",
+    "revision": "9051b7576e64adbb0c7ec8c53321de580bdda2de",
+    "weight_name": "MnzfOWwLjl1CL_0qu7F6E_adapter_model_comfy_converted.safetensors"
+  },
+  "prompt_prefix": "Create 3D game asset, isometric view version",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
