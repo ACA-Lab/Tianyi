@@ -1,13 +1,13 @@
 """Prepare the COCO validation requests and score their generated images."""
 
-import hashlib
 import json
 import sys
 from pathlib import Path
-from urllib.request import urlopen
 
 import numpy as np
 from PIL import Image
+
+from evaluation.coco_images import coco_sources
 
 from . import canny, shuffle
 from .learned_lines import load_method
@@ -48,22 +48,6 @@ def load_protocol(name):
 
         return ConditionImage(NormalBae())
     return ConditionImage(PROTOCOLS[name] if name in PROTOCOLS else load_method(name))
-
-
-def coco_sources(output, fixtures):
-    sources = output / "sources"
-    sources.mkdir(parents=True, exist_ok=True)
-    for item in fixtures:
-        name = f"COCO_val2014_{item['image_id']:012d}.jpg"
-        source = sources / name
-        if not source.exists():
-            url = f"https://s3.amazonaws.com/images.cocodataset.org/val2014/{name}"
-            with urlopen(url) as response:
-                data = response.read()
-            if hashlib.sha256(data).hexdigest() != item["source_sha256"]:
-                raise ValueError(f"COCO source digest differs for {name}")
-            source.write_bytes(data)
-        yield item, source
 
 
 def write_requests(output, protocol, sources):

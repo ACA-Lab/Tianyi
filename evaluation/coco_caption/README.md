@@ -1,0 +1,9 @@
+# COCO captioning
+
+Generate one caption for each of 25 COCO val2014 images using greedy decoding, a 512-token limit and seeds 42 through 66. Each image has five human captions, except image 179869, which has six. The evaluator downloads the original JPEGs, uses every reference for that image and writes corpus and per-image scores to `metrics.json`. [COCO dataset](https://cocodataset.org/#download) · [Frozen samples](samples.json)
+
+The A100 runs lowercased captions, normalized curly apostrophes and extracted alphanumeric words with internal apostrophes. CIDEr-D uses 1–4-grams, sigma 6 and document frequencies from these 25 images. BLEU-1 through BLEU-4 use closest-reference lengths. Compare scores within this subset and tokenizer. [Scoring code](https://github.com/salaniz/pycocoevalcap/tree/a24f74c408c918f1f4ec34e9514bc8a76ce41ffd)
+
+```bash
+python3 evaluation/coco_caption/evaluate.py --model qwen25_vl_3b_instruct
+```

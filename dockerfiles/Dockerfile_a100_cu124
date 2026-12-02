@@ -498,3 +498,13 @@ RUN /opt/python310/bin/python -m venv --without-pip --system-site-packages /opt/
 COPY lhm/fix_legacy_imports.py /tmp/fix_legacy_imports.py
 RUN /opt/lhm-env/bin/python /tmp/fix_legacy_imports.py && rm /tmp/fix_legacy_imports.py
 LABEL io.github.aca-lab.tianyi.lhm=1
+
+# COCO captioning uses the upstream BLEU and CIDEr scorers with regex tokenization.
+RUN . /opt/tianyi/video-sources.env \
+    && package=/opt/tianyi/coco-caption/pycocoevalcap \
+    && mkdir -p "$package/bleu" "$package/cider" \
+    && for file in license.txt bleu/bleu.py bleu/bleu_scorer.py cider/cider.py cider/cider_scorer.py; do \
+        curl -fsSL "https://raw.githubusercontent.com/salaniz/pycocoevalcap/$COCO_CAPTION_REVISION/$file" -o "$package/$file" || exit 1; \
+    done \
+    && PYTHONPATH=/opt/tianyi/coco-caption /opt/python310/bin/python -c "from pycocoevalcap.bleu.bleu import Bleu; from pycocoevalcap.cider.cider import Cider"
+LABEL io.github.aca-lab.tianyi.coco-caption=1

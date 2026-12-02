@@ -590,6 +590,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kurzgesagt Style Finetune (M001657)](tianyi/models/kurzgesagt_style_finetune/) | [infer.py](tianyi/models/kurzgesagt_style_finetune/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Qwen Image Edit (M001660)](tianyi/models/qwen_image_edit/) | [infer.py](tianyi/models/qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
 | [Qwen Image Edit 2511 (M001662)](tianyi/models/qwen_image_edit_2511/) | [infer.py](tianyi/models/qwen_image_edit_2511/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
+| [Qwen2.5-VL 3B Instruct (M001664)](tianyi/models/qwen25_vl_3b_instruct/) | [infer.py](tianyi/models/qwen25_vl_3b_instruct/infer.py) | [evaluate.py · COCO25 CIDEr-D](evaluation/coco_caption/evaluate.py) | 0.861716 |
 | [Radames InstructPix2Pix (M001670)](tianyi/models/radames_instruct_pix2pix/) | [infer.py](tianyi/models/radames_instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.512 |
 | [SD x4 Upscaler Img2Img (M001671)](tianyi/models/sd_x4_upscaler_img2img/) | [infer.py](tianyi/models/sd_x4_upscaler_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.416 |
 | [Rae Diffusion XL v2 (M001672)](tianyi/models/rae_diffusion_xl_v2/) | [infer.py](tianyi/models/rae_diffusion_xl_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48750000000000004 |
