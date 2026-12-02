@@ -228,6 +228,14 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH=/opt/tianyi/wan21:/opt/tianyi/flash-attn python -c "from wan import WanT2V; from wan.utils.utils import cache_video"
 LABEL io.github.aca-lab.tianyi.wan21=1
 
+RUN . /opt/tianyi/video-sources.env \
+    && python -m pip install --no-deps --target /opt/tianyi/lightx2v \
+        "https://codeload.github.com/ModelTC/LightX2V/tar.gz/${LIGHTX2V_REVISION}" \
+        gguf==0.13.0 loguru==0.7.3 pyzmq==26.2.1 prometheus-client==0.21.1 \
+    && SKIP_PLATFORM_CHECK=1 PYTHONPATH=/opt/tianyi/lightx2v:/opt/tianyi/diffusers038:/opt/tianyi/transformers457 \
+        python -c "from lightx2v import LightX2VPipeline; import gguf, prometheus_client, zmq"
+LABEL io.github.aca-lab.tianyi.lightx2v=1
+
 COPY krea-a100.patch /opt/tianyi/krea-a100.patch
 RUN . /opt/tianyi/video-sources.env \
     && mkdir /opt/phymotion /opt/krea /opt/ComfyUI \

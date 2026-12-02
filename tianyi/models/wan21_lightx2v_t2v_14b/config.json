@@ -1,0 +1,40 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+    "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "config.json",
+      "diffusion_pytorch_model-00001-of-00006.safetensors",
+      "diffusion_pytorch_model-00002-of-00006.safetensors",
+      "diffusion_pytorch_model-00003-of-00006.safetensors",
+      "diffusion_pytorch_model-00004-of-00006.safetensors",
+      "diffusion_pytorch_model-00005-of-00006.safetensors",
+      "diffusion_pytorch_model-00006-of-00006.safetensors",
+      "diffusion_pytorch_model.safetensors.index.json",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json",
+      "models_t5_umt5-xxl-enc-bf16.pth"
+    ]
+  },
+  "task": "t2v",
+  "offload": {
+    "cpu_offload": true,
+    "offload_granularity": "block",
+    "text_encoder_offload": true,
+    "vae_offload": false
+  },
+  "sampling": {
+    "attn_mode": "torch_sdpa",
+    "infer_steps": 50,
+    "num_frames": 81,
+    "size": [
+      480,
+      832
+    ],
+    "sample_shift": 5.0,
+    "guidance_scale": 5.0
+  }
+}
