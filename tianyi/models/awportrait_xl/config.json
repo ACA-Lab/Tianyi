@@ -1,0 +1,14 @@
+{
+  "checkpoint": {
+    "repo_id": "awplanet/AWPortraitXL",
+    "revision": "48bef88a7bfa7d318747f5194b8296128e864aef",
+    "filename": "AWPortrait_XL_ver1.1.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5
+  }
+}
