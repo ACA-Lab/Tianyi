@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "repo_id": "dx8152/Qwen-Image-Edit-2509-Fusion",
+      "revision": "d93a7ff71904f71fe6d9f1a5784f6643b76f8e66",
+      "filename": "\u6eb6\u56fe.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "lightx2v/Qwen-Image-Lightning",
+      "revision": "e74da8d4e71a54b341de86aa9f8d2509165aa513",
+      "filename": "Qwen-Image-Lightning-8steps-V1.1.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "aidiffuser/Qwen-Image-Edit-2509",
+      "revision": "24b201bef83f0818a0470650c653541a9721dd41",
+      "filename": "Qwen-Image-Edit-2509_fp8_e4m3fn.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/vae/qwen_image_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": []
+}
