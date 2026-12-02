@@ -39,6 +39,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Cool Japan Diffusion for Learning 2.0 (M000053)](tianyi/models/cool_japan_diffusion_for_learning_2_0/) | [infer.py](tianyi/models/cool_japan_diffusion_for_learning_2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.662500 |
 | [Emi (M000054)](tianyi/models/emi/) | [infer.py](tianyi/models/emi/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.600000 |
 | [Picasso Diffusion 1.1 (M000055)](tianyi/models/picasso_diffusion_1_1/) | [infer.py](tianyi/models/picasso_diffusion_1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2375 |
+| [FLUX.1 Lumière Alpha (M000061)](tianyi/models/flux_lumiere_alpha/) | [infer.py](tianyi/models/flux_lumiere_alpha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8875 |
 | [AnimeBackgroundGAN-Hosoda (M000064)](tianyi/models/anime_background_gan_hosoda/) | [infer.py](tianyi/models/anime_background_gan_hosoda/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.346 |
 | [AnimeBackgroundGAN-Miyazaki (M000065)](tianyi/models/anime_background_gan_miyazaki/) | [infer.py](tianyi/models/anime_background_gan_miyazaki/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.354 |
 | [AnimeBackgroundGAN-Shinkai (M000066)](tianyi/models/anime_background_gan_shinkai/) | [infer.py](tianyi/models/anime_background_gan_shinkai/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.398 |

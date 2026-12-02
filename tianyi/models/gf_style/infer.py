@@ -3,15 +3,11 @@
 from pathlib import Path
 
 import torch
-from diffusers import AutoencoderKL, DDIMScheduler
+from diffusers import DDIMScheduler
 
+from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.stable_diffusion import load_single_file
 from tianyi.models.text_to_image import run_cli
-
-
-class Float32Decoder(AutoencoderKL):
-    def decode(self, z, *args, **kwargs):
-        return super().decode(z.float(), *args, **kwargs)
 
 
 def load_pipeline(config):
