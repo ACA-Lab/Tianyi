@@ -1,0 +1,24 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-base-4B",
+  "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+  "lora": {
+    "repo_id": "nomadoor/flux-2-klein-4B-360-erp-outpaint-lora",
+    "revision": "124129f3ebce357c007ffca177d19567246f8bff",
+    "weight_name": "flux-2-klein-4B-360-erp-outpaint-lora_V1.safetensors",
+    "adapter_name": "erp",
+    "weight": 0.9
+  },
+  "prompt_prefix": "Fill the green spaces according to the image. Outpaint as a seamless 360 equirectangular panorama (2:1). Keep the horizon level. Match left and right edges.",
+  "projection": {
+    "yaw_deg": 23.81535997637195,
+    "pitch_deg": 3.0206081186353924,
+    "roll_deg": 0.0,
+    "horizontal_fov_deg": 77.9535441923935
+  },
+  "sampling": {
+    "width": 2048,
+    "height": 1024,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0
+  }
+}

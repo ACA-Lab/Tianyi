@@ -65,6 +65,18 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers037 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers037 python -c "from diffusers import Flux2KleinPipeline"
 LABEL io.github.aca-lab.tianyi.diffusers037=1
 
+# The 360-degree ERP editor uses the author's CPU projection and Diffusers 0.37.1.
+ARG PANORAMA_STICKERS_REV=732146a0f1dcbafe9ce331401e4465d95e42abe1
+RUN python -m pip install --no-deps --target /opt/tianyi/pano-erp diffusers==0.37.1 \
+    && curl -fsSL "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$PANORAMA_STICKERS_REV" -o /tmp/pano.tar.gz \
+    && tar -xzf /tmp/pano.tar.gz -C /opt/tianyi/pano-erp --strip-components=1 \
+        "ComfyUI-Panorama-Stickers-$PANORAMA_STICKERS_REV/LICENSE" \
+        "ComfyUI-Panorama-Stickers-$PANORAMA_STICKERS_REV/comfyui_pano_suite/__init__.py" \
+        "ComfyUI-Panorama-Stickers-$PANORAMA_STICKERS_REV/comfyui_pano_suite/core" \
+    && rm /tmp/pano.tar.gz \
+    && PYTHONPATH=/opt/tianyi/pano-erp python -c "from comfyui_pano_suite.core.render import Projection; from diffusers import Flux2KleinPipeline"
+LABEL io.github.aca-lab.tianyi.pano-erp=1
+
 # RefControl Depth uses the author's CPU Depth Anything V2 annotator.
 ARG CONTROLNET_AUX_REV=12f35647f0d510e03b45a47fb420fe1245a575df
 RUN curl -fsSL "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$CONTROLNET_AUX_REV" -o /tmp/controlnet-aux.tar.gz \

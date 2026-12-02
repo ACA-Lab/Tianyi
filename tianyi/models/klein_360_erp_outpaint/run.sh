@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+root=$(cd "$(dirname "$0")/../../.." && pwd)
+exec "$root/scripts/run_a100.sh" a100-cu124-pano-erp python -m tianyi.models.klein_360_erp_outpaint.infer "$@"
