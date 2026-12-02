@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "repo_id": "krea/aesthetic-controlnet",
+    "revision": "ed3b66ba613da7d04ac0f86eb1f313564ba68d70"
+  },
+  "component_files": [
+    "controlnet/config.json",
+    "controlnet/diffusion_pytorch_model.bin",
+    "feature_extractor/preprocessor_config.json",
+    "krea.jpg",
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "control_image": "krea.jpg",
+  "canny_thresholds": [
+    100,
+    200
+  ],
+  "sampling": {
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 4.0,
+    "controlnet_conditioning_scale": 1.0,
+    "generator_device": "cuda:0"
+  }
+}
