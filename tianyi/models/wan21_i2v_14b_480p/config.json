@@ -1,0 +1,51 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-I2V-14B-480P-Diffusers",
+    "revision": "b184e23a8a16b20f108f727c902e769e873ffc73",
+    "allow_patterns": [
+      "image_encoder/config.json",
+      "image_encoder/model.safetensors",
+      "image_processor/preprocessor_config.json",
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00005.safetensors",
+      "text_encoder/model-00002-of-00005.safetensors",
+      "text_encoder/model-00003-of-00005.safetensors",
+      "text_encoder/model-00004-of-00005.safetensors",
+      "text_encoder/model-00005-of-00005.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00004-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00005-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00006-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00007-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00008-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00009-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00010-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00011-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00012-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00013-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model-00014-of-00014.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "fps": 16,
+  "sampling": {
+    "num_inference_steps": 50,
+    "num_frames": 81,
+    "guidance_scale": 5.0,
+    "negative_prompt": "Bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards"
+  },
+  "max_area": 399360,
+  "offload": "model"
+}
