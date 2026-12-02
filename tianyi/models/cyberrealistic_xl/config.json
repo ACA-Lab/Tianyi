@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "cyberdelia/CyberRealisticXL",
+    "revision": "c04ae13b465d19763561a834d625a3d504a4f315",
+    "filename": "CyberRealisticXLPlay_V10.0_FP16.safetensors"
+  },
+  "torch_dtype": "float16",
+  "load_options": {
+    "use_safetensors": true
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  }
+}

@@ -68,6 +68,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SketchStyle (M000416)](tianyi/models/sketchstyle_cutesexyrobutts/) | [infer.py](tianyi/models/sketchstyle_cutesexyrobutts/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.425 |
 | [BPModel (M000418)](tianyi/models/bp_model/) | [infer.py](tianyi/models/bp_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
 | [CyberRealistic Pony (M000431)](tianyi/models/cyberrealistic_pony/) | [infer.py](tianyi/models/cyberrealistic_pony/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
+| [CyberRealistic XL (M000432)](tianyi/models/cyberrealistic_xl/) | [infer.py](tianyi/models/cyberrealistic_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Cats Musical Diffusion (M000437)](tianyi/models/cats_musical_diffusion/) | [infer.py](tianyi/models/cats_musical_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.58125 |
 | [Van Gogh Diffusion (M000440)](tianyi/models/van_gogh_diffusion/) | [infer.py](tianyi/models/van_gogh_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Protogen Nova (M000446)](tianyi/models/protogen_nova/) | [infer.py](tianyi/models/protogen_nova/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
