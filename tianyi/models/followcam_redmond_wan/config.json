@@ -1,0 +1,74 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+    "revision": "5be7df9619b54f4e2667b2755bc6a756675b5cd7",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00003.safetensors",
+      "text_encoder/model-00002-of-00003.safetensors",
+      "text_encoder/model-00003-of-00003.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00004-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00005-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00006-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00007-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00008-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00009-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00010-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00011-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00012-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "transformer_2/config.json",
+      "transformer_2/diffusion_pytorch_model-00001-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00002-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00003-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00004-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00005-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00006-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00007-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00008-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00009-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00010-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00011-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00012-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapters": {
+    "high": {
+      "repo_id": "artificialguybr/FollowCam-Redmond-WAN2-T2V-14B",
+      "revision": "b572fd620de638dd71ed33aef3f201a85c48f227",
+      "filename": "[WAN2.2]Followcam_Redmond_high_noise.safetensors"
+    },
+    "low": {
+      "repo_id": "artificialguybr/FollowCam-Redmond-WAN2-T2V-14B",
+      "revision": "b572fd620de638dd71ed33aef3f201a85c48f227",
+      "filename": "[WAN2.2]Followcam_Redmond_high_noise.safetensors"
+    }
+  },
+  "adapter_scale": 1.0,
+  "generator_device": "cpu",
+  "placement": "model",
+  "fps": 16,
+  "sampling": {
+    "height": 480,
+    "width": 832,
+    "num_frames": 81,
+    "guidance_scale": 5.0,
+    "negative_prompt": "blurry, deformed, static, text, watermark",
+    "num_inference_steps": 40,
+    "output_type": "np"
+  }
+}
