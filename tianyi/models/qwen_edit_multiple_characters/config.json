@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "YaoJiefu/multiple-characters",
+    "revision": "d006b0d4820fa887704f83e023a47dbc6b93854f",
+    "filename": "多模特-完成.safetensors"
+  },
+  "adapter_name": "multiple_characters",
+  "sampling": {
+    "negative_prompt": " ",
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 8,
+    "true_cfg_scale": 1.0,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  }
+}

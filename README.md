@@ -474,6 +474,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [HXHY Realistic Kontext LoRA (M002269)](tianyi/models/hxhy_realistic_kontext_lora/) | [infer.py](tianyi/models/hxhy_realistic_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.574 |
 | [TryOn7 Kontext LoRA (M002293)](tianyi/models/tryon7_kontext_lora/) | [infer.py](tianyi/models/tryon7_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
+| [Qwen Edit 2509 Multiple Characters (M002298)](tianyi/models/qwen_edit_multiple_characters/) | [infer.py](tianyi/models/qwen_edit_multiple_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.722 |
 | [Anime Pencil Diffusion (M002299)](tianyi/models/anime_pencil_diffusion/) | [infer.py](tianyi/models/anime_pencil_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
 | [Clandestine XL 1.0 (M002311)](tianyi/models/clandestine_xl_1_0/) | [infer.py](tianyi/models/clandestine_xl_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Holodayo XL 2.1 (M002312)](tianyi/models/holodayo_xl_2_1/) | [infer.py](tianyi/models/holodayo_xl_2_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
