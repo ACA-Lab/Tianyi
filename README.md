@@ -221,6 +221,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX-2 Camera Control Jib Down (M001101)](tianyi/models/ltx2_camera_jib_down/) | [infer.py](tianyi/models/ltx2_camera_jib_down/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.637869 |
 | [LTX-2 Camera Control Static (M001102)](tianyi/models/ltx2_camera_static/) | [infer.py](tianyi/models/ltx2_camera_static/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.650268 |
 | [LTX-Video 0.9.1 (M001113)](tianyi/models/ltx_video_091/) | [infer.py](tianyi/models/ltx_video_091/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.588358 |
+| [LTX-Video 0.9.5 (M001114)](tianyi/models/ltx_video_095/) | [infer.py](tianyi/models/ltx_video_095/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.609635 |
 | [Hitokomoru Diffusion (M001151)](tianyi/models/hitokomoru_diffusion/) | [infer.py](tianyi/models/hitokomoru_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Hitokomoru Diffusion v2 (M001152)](tianyi/models/hitokomoru_diffusion_v2/) | [infer.py](tianyi/models/hitokomoru_diffusion_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325 |
 | [ControlNet SD 1.5 InstructPix2Pix (M001165)](tianyi/models/controlnet_sd15_instructpix2pix/) | [infer.py](tianyi/models/controlnet_sd15_instructpix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |

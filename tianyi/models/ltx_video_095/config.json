@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "repo_id": "Lightricks/LTX-Video-0.9.5",
+    "revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00004.safetensors",
+      "text_encoder/model-00002-of-00004.safetensors",
+      "text_encoder/model-00003-of-00004.safetensors",
+      "text_encoder/model-00004-of-00004.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "bfloat16",
+  "vae_tiling": false,
+  "vae_slicing": false,
+  "placement": "model",
+  "sampling": {
+    "height": 480,
+    "negative_prompt": "worst quality, inconsistent motion, blurry, jittery, distorted",
+    "num_frames": 161,
+    "num_inference_steps": 50,
+    "width": 704
+  },
+  "generator_device": "cpu",
+  "fps": 24
+}
