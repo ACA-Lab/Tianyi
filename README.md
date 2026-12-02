@@ -119,6 +119,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [YouTube Thumbnails Kontext LoRA (M000638)](tianyi/models/youtube_thumbnails_kontext_lora/) | [infer.py](tianyi/models/youtube_thumbnails_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.572 |
 | [Kontext JPEG Compression Fix (M000679)](tianyi/models/kontext_jpeg_compression_fix/) | [infer.py](tianyi/models/kontext_jpeg_compression_fix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |
 | [Kontext Make Person Real (M000680)](tianyi/models/kontext_make_person_real/) | [infer.py](tianyi/models/kontext_make_person_real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
+| [Fuse It Kontext LoRA (M000726)](tianyi/models/fuse_it_kontext_lora/) | [infer.py](tianyi/models/fuse_it_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.684 |
 | [AniReal (M000826)](tianyi/models/anireal/) | [infer.py](tianyi/models/anireal/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [Glittering Portrait Kontext (M000891)](tianyi/models/glittering_portrait_kontext_lora/) | [infer.py](tianyi/models/glittering_portrait_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.604 |
 | [Instruct Cartoonizer (M000904)](tianyi/models/instruct_cartoonizer/) | [infer.py](tianyi/models/instruct_cartoonizer/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.454 |
