@@ -107,6 +107,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Protogen x5.8 (M000450)](tianyi/models/protogen_x5_8/) | [infer.py](tianyi/models/protogen_x5_8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [FLUX Synthetic Anime (M000454)](tianyi/models/flux_synthetic_anime/) | [infer.py](tianyi/models/flux_synthetic_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [OpenDalle v1.1 (M000457)](tianyi/models/open_dalle_v1_1/) | [infer.py](tianyi/models/open_dalle_v1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
+| [PixArt-Sigma 900M (M000458)](tianyi/models/pixart_sigma_900m/) | [infer.py](tianyi/models/pixart_sigma_900m/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Proteus V0.1 (M000460)](tianyi/models/proteus_v0_1/) | [infer.py](tianyi/models/proteus_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
 | [Shou Xin (M000465)](tianyi/models/shou_xin/) | [infer.py](tianyi/models/shou_xin/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Half Illustration (M000466)](tianyi/models/half_illustration/) | [infer.py](tianyi/models/half_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8812500000000001 |
