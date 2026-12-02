@@ -33,17 +33,23 @@ def write_video(frames, output, fps):
             writer.append_data(np.asarray(frame.convert("RGB")))
 
 
-def run_cli(load_pipeline, config_path, save_video=write_video):
+def run_cli(
+    load_pipeline, config_path, save_video=write_video, *, image_conditioned=False
+):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--prompt")
     inputs.add_argument("--requests", type=Path)
+    if image_conditioned:
+        parser.add_argument("--image", type=Path)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.requests:
         requests = [json.loads(row) for row in args.requests.read_text().splitlines()]
     elif args.output:
+        if image_conditioned and not args.image:
+            parser.error("--prompt requires --image for image-to-video generation")
         requests = [vars(args)]
     else:
         parser.error("--prompt requires --output")
@@ -58,15 +64,28 @@ def run_cli(load_pipeline, config_path, save_video=write_video):
             str(lora.parent), weight_name=lora.name, adapter_name=config["adapter_name"]
         )
         pipe.set_adapters([config["adapter_name"]], [config["adapter_scale"]])
-    pipe.enable_model_cpu_offload()
+    placement = config.get("placement", "model")
+    if placement in ("model", "model_then_sequential"):
+        pipe.enable_model_cpu_offload()
+    if placement in ("sequential", "model_then_sequential"):
+        pipe.enable_sequential_cpu_offload()
+    if placement == "cuda":
+        pipe.to("cuda:0")
     with torch.inference_mode():
         for row in requests:
             generator = torch.Generator(device=config["generator_device"]).manual_seed(
                 row["seed"]
             )
+            inputs = {}
+            if image_conditioned:
+                from PIL import Image
+
+                with Image.open(row["image"]) as source:
+                    inputs["image"] = source.convert("RGB")
             frames = pipe(
                 prompt=config.get("prompt_prefix", "") + row["prompt"],
                 generator=generator,
+                **inputs,
                 **config["sampling"],
             ).frames[0]
             output = Path(row["output"])
