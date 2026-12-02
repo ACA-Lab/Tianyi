@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "claudfuen/photorealistic-fuen-v1",
+    "revision": "24c8c97eec311b2cd5097b5be56e93dcc3a8f40a"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null,
+    "requires_safety_checker": false,
+    "feature_extractor": null
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5
+  }
+}
