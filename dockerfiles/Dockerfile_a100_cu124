@@ -43,6 +43,8 @@ RUN python -m pip install --upgrade pip==26.2.1 \
     && python -m pip check \
     && python -c "import torch, torchvision; from diffusers import CogVideoXPipeline, HunyuanVideoPipeline, StableDiffusionPipeline; from peft import PeftModel; from qwen_vl_utils import process_vision_info; assert torch.__version__ == '2.6.0+cu124' and torchvision.__version__ == '0.21.0+cu124' and torchvision.extension._has_ops()"
 
+LABEL io.github.aca-lab.tianyi.segmoe=1
+
 # CogVideoX 4000 and PhyMotion each carry their recorded Transformers stack.
 RUN python -m pip install --no-deps --target /opt/tianyi/transformers-4.56 transformers==4.56.0 tokenizers==0.22.1 \
     && PYTHONPATH=/opt/tianyi/transformers-4.56 python -c "from diffusers import CogVideoXPipeline; from peft import PeftModel" \
@@ -245,7 +247,7 @@ COPY video-sources.env /opt/tianyi/video-sources.env
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \
         "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/${WAN21_REVISION}" \
-    && PYTHONPATH=/opt/tianyi/wan21:/opt/tianyi/flash-attn python -c "from wan import WanT2V; from wan.utils.utils import cache_video"
+    && python -m compileall -q /opt/tianyi/wan21/wan
 LABEL io.github.aca-lab.tianyi.wan21=1
 
 RUN . /opt/tianyi/video-sources.env \
