@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import torch
-from diffusers import QwenImageEditPlusPipeline
+from diffusers import QwenImageEditPipeline, QwenImageEditPlusPipeline
 from huggingface_hub import hf_hub_download
 from PIL import Image, ImageOps
 
@@ -12,6 +12,10 @@ from tianyi.models.diffusers_img2img import sample_image
 EDIT_2509 = {
     "pretrained_model_name_or_path": "Qwen/Qwen-Image-Edit-2509",
     "revision": "d3968ef930e841f4c73640fb8afa3b306a78167e",
+}
+EDIT = {
+    "pretrained_model_name_or_path": "Qwen/Qwen-Image-Edit",
+    "revision": "ac7f9318f633fc4b5778c59367c8128225f1e3de",
 }
 LIGHTNING = {
     "repo_id": "lightx2v/Qwen-Image-Lightning",
@@ -56,4 +60,11 @@ def load_light_restoration(config):
     name = config["adapter_name"]
     _load_adapter(pipe, config["lora"], name)
     pipe.set_adapters([name], adapter_weights=[1.0])
+    return pipe
+
+
+def load_original(config):
+    pipe = _load_base(QwenImageEditPipeline, EDIT)
+    _load_adapter(pipe, config["lora"], config.get("adapter_name"))
+    pipe.enable_sequential_cpu_offload()
     return pipe
