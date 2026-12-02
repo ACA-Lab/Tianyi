@@ -1,0 +1,40 @@
+{
+  "checkpoint": {
+    "repo_id": "SG161222/Realistic_Vision_V6.0_B1_noVAE",
+    "revision": "9a857a696b9aabbf509073e0aa55ec8200b6ef7d"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin"
+  ],
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-mse",
+    "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493"
+  },
+  "load_options": {
+    "safety_checker": null,
+    "feature_extractor": null
+  },
+  "scheduler": {
+    "class": "DPMSolverMultistepScheduler",
+    "settings": {
+      "algorithm_type": "dpmsolver++",
+      "use_karras_sigmas": true
+    }
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "negative_prompt": "deformed iris, deformed pupils, semi-realistic, cgi, 3d, render, sketch, cartoon, anime, poorly drawn face, blurry, bad anatomy",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 32,
+    "guidance_scale": 7.0
+  }
+}
