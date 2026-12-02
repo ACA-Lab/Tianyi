@@ -1,0 +1,10 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-base-4B",
+  "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0
+  }
+}
