@@ -1,0 +1,6 @@
+--- a/src/flux/util.py
++++ b/src/flux/util.py
+@@ -14 +13,0 @@
+-from optimum.quanto import requantize
+@@ -221,0 +221 @@
++    from optimum.quanto import requantize

@@ -1,0 +1,46 @@
+{
+  "lora": {
+    "repo_id": "XLabs-AI/flux-RealismLora",
+    "revision": "1965e17d2e745fcbf8f4004bdbdf603421ef37a8",
+    "filename": "lora.safetensors"
+  },
+  "t5": {
+    "repo_id": "google/t5-v1_1-xxl",
+    "revision": "3db67ab1af984cf10548a73467f0e5bca2aaaeb2",
+    "allow_patterns": [
+      "config.json",
+      "generation_config.json",
+      "special_tokens_map.json",
+      "spiece.model",
+      "tokenizer_config.json",
+      "pytorch_model.bin"
+    ]
+  },
+  "clip": {
+    "repo_id": "black-forest-labs/FLUX.1-dev",
+    "revision": "7a2a78fe44f3a51c8ab95f1b6de4de8148def560",
+    "files": {
+      "text_encoder/config.json": "d79d5c8c6ce85112a923d621a5412886ddbbb0636210fc0f72f450582e675542",
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    }
+  },
+  "base": {
+    "repo_id": "AI-ModelScope/FLUX.1-dev",
+    "revision": "a23b462e3c4e0923fa80e4a077d0f60c42825316",
+    "files": {
+      "flux1-dev.safetensors": "4610115bb0c89560703c892c59ac2742fa821e60ef5871b33493ba544683abd7",
+      "ae.safetensors": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
+    }
+  },
+  "rank": 16,
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_steps": 20,
+    "guidance": 4
+  }
+}

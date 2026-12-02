@@ -412,6 +412,18 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH=/opt/tianyi/xflux /opt/python310/bin/python -c "from src.flux.xflux_pipeline import XFluxPipeline"
 LABEL io.github.aca-lab.tianyi.xflux=2
 
+# Realism uses the native LoRA processor from the original XLabs demo.
+COPY xflux/realism-bf16.patch /tmp/xflux-realism.patch
+RUN . /opt/tianyi/video-sources.env \
+    && mkdir -p /opt/tianyi/xflux-realism \
+    && curl -fsSL "https://codeload.github.com/XLabs-AI/x-flux/tar.gz/$XFLUX_REALISM_REVISION" -o /tmp/xflux-realism.tgz \
+    && tar -xzf /tmp/xflux-realism.tgz --strip-components=1 -C /opt/tianyi/xflux-realism \
+        "x-flux-$XFLUX_REALISM_REVISION/LICENSE" "x-flux-$XFLUX_REALISM_REVISION/src/flux" \
+    && patch -d /opt/tianyi/xflux-realism -p1 < /tmp/xflux-realism.patch \
+    && rm /tmp/xflux-realism.tgz /tmp/xflux-realism.patch \
+    && PYTHONPATH=/opt/tianyi/xflux-realism /opt/python310/bin/python -c "from src.flux.util import load_flow_model; from src.flux.modules.layers import DoubleStreamBlockLoraProcessor"
+LABEL io.github.aca-lab.tianyi.xflux-realism=1
+
 # The Pony V7 graph runs on ComfyUI v0.18.5 and its recorded A100 kernels.
 RUN . /opt/tianyi/video-sources.env \
     && mkdir -p /opt/tianyi/comfy0185 \
