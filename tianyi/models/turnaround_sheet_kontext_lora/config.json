@@ -1,0 +1,18 @@
+{
+  "lora": {
+    "repo_id": "reverentelusarca/kontext-turnaround-sheet-lora-v1",
+    "revision": "4604deeebcf69f30da0b785cda5ecd0337efb794",
+    "weight_name": "kontext-turnaround-sheet-v1.safetensors",
+    "adapter_name": "turnaround",
+    "weight": 1.0
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "width": 1024,
+    "height": 512,
+    "num_inference_steps": 25,
+    "guidance_scale": 3.5,
+    "max_area": 524288,
+    "_auto_resize": false
+  }
+}
