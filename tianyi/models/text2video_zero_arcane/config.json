@@ -1,0 +1,16 @@
+{
+  "repo_id": "PAIR/text2video-zero-controlnet-canny-arcane",
+  "revision": "4c6fbadefa116f086cd4eb510dcff42e9bcf9fe2",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "video_length": 4,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "motion_field_strength_x": 1.0,
+    "motion_field_strength_y": 0.0,
+    "t0": 44,
+    "t1": 47
+  },
+  "fps": 4
+}
