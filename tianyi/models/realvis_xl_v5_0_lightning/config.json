@@ -1,0 +1,47 @@
+{
+  "checkpoint": {
+    "repo_id": "SG161222/RealVisXL_V5.0_Lightning",
+    "revision": "f4454158cedaab9f0688c199561d6c92525f3a85"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.fp16.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.fp16.safetensors",
+    "text_encoder/config.json",
+    "text_encoder/model.fp16.safetensors",
+    "text_encoder_2/config.json",
+    "text_encoder_2/model.fp16.safetensors"
+  ],
+  "torch_dtype": "float16",
+  "cpu_threads": 4,
+  "load_options": {
+    "use_safetensors": true,
+    "variant": "fp16"
+  },
+  "scheduler": {
+    "class": "DPMSolverMultistepScheduler",
+    "settings": {
+      "algorithm_type": "sde-dpmsolver++",
+      "use_karras_sigmas": true
+    }
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 5,
+    "guidance_scale": 1.5,
+    "negative_prompt": ""
+  }
+}
