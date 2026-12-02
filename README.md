@@ -286,6 +286,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Watermark Remover Kontext LoRA (M001573)](tianyi/models/watermark_remover_kontext_lora/) | [infer.py](tianyi/models/watermark_remover_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
 | [Qwen Edit 2511 Anime (M001580)](tianyi/models/qwen_edit_2511_anime/) | [infer.py](tianyi/models/qwen_edit_2511_anime/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.574 |
 | [Qwen Edit 2511 Object Adder (M001582)](tianyi/models/qwen_edit_2511_object_adder/) | [infer.py](tianyi/models/qwen_edit_2511_object_adder/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.618 |
+| [Qwen Edit 2511 Object Remover (M001583)](tianyi/models/qwen_edit_2511_object_remover/) | [infer.py](tianyi/models/qwen_edit_2511_object_remover/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.722 |
 | [Openjourney (M001600)](tianyi/models/openjourney/) | [infer.py](tianyi/models/openjourney/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Openjourney v4 (M001602)](tianyi/models/openjourney_v4/) | [infer.py](tianyi/models/openjourney_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Poolsuite Diffusion (M001603)](tianyi/models/poolsuite_diffusion/) | [infer.py](tianyi/models/poolsuite_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.656250 |
