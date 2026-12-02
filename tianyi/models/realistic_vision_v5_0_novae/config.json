@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "repo_id": "SG161222/Realistic_Vision_V5.0_noVAE",
+    "revision": "1cc441aa09ff39008d47357101a3d4bea46c9d2e"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors"
+  ],
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-mse",
+    "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493"
+  },
+  "load_options": {
+    "use_safetensors": true,
+    "safety_checker": null
+  },
+  "scheduler": {
+    "class": "EulerAncestralDiscreteScheduler",
+    "settings": {}
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "negative_prompt": "(deformed iris, deformed pupils, semi-realistic, cgi, 3d, render, sketch, cartoon, drawing, anime:1.4), text, worst quality, low quality, extra fingers, poorly drawn face",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0
+  }
+}
