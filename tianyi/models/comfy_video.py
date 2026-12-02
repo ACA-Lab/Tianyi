@@ -137,6 +137,8 @@ def run_text_workflow(
     seed_field="noise_seed",
     save_node="21",
     output_prefix="video",
+    prompt_key="text",
+    encode=None,
 ):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -163,7 +165,7 @@ def run_text_workflow(
             prepare_adapter(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for index, request in enumerate(requests):
-                graph[prompt_node]["inputs"]["text"] = (
+                graph[prompt_node]["inputs"][prompt_key] = (
                     config.get("prompt_prefix", "") + request["prompt"]
                 )
                 for node in seed_nodes:
@@ -171,7 +173,9 @@ def run_text_workflow(
                 graph[save_node]["inputs"]["filename_prefix"] = (
                     f"{output_prefix}-{index:03d}"
                 )
-                save_output(server, work, graph, request["output"], save_node)
+                save_output(
+                    server, work, graph, request["output"], save_node, encode=encode
+                )
 
 
 run_text_to_video = run_text_workflow
