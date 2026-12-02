@@ -396,6 +396,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Illustration Diffusion (M001446)](tianyi/models/illustration_diffusion/) | [infer.py](tianyi/models/illustration_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Superhero Diffusion (M001447)](tianyi/models/superhero_diffusion/) | [infer.py](tianyi/models/superhero_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Anime Kawai Diffusion (M001449)](tianyi/models/anime_kawai_diffusion/) | [infer.py](tianyi/models/anime_kawai_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
+| [PaperCutCraft v1 (M001450)](tianyi/models/papercutcraft_v1/) | [infer.py](tianyi/models/papercutcraft_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
 | [SD PixelArt SpriteSheet Generator (M001454)](tianyi/models/pixelart_spritesheet_generator/) | [infer.py](tianyi/models/pixelart_spritesheet_generator/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35 |
 | [Product Photography Extract Clothes Kontext LoRA (M001508)](tianyi/models/extract_clothes_kontext_lora/) | [infer.py](tianyi/models/extract_clothes_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.446 |
 | [LTX-2 Squish (M001509)](tianyi/models/ltx2_squish/) | [infer.py](tianyi/models/ltx2_squish/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.797951 |
