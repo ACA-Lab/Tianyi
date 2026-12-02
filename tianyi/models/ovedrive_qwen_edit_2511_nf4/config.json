@@ -1,0 +1,9 @@
+{
+  "repo_id": "ovedrive/Qwen-Image-Edit-2511-4bit",
+  "revision": "ae6ddb7c6620c3a2e97e9ecccdd6cab8745c4806",
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "num_inference_steps": 20
+  }
+}
