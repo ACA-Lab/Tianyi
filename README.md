@@ -260,6 +260,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [F-Lite (M000695)](tianyi/models/f_lite/) | [infer.py](tianyi/models/f_lite/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Drawatoon v1 (M000700)](tianyi/models/drawatoon_v1/) | [infer.py](tianyi/models/drawatoon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [SSD-1B Anime v2 (M000702)](tianyi/models/ssd_1b_anime_v2/) | [infer.py](tianyi/models/ssd_1b_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
+| [Mochi 1 Preview (M000712)](tianyi/models/mochi_1_preview/) | [infer.py](tianyi/models/mochi_1_preview/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.68379 |
 | [Fuse It Kontext LoRA (M000726)](tianyi/models/fuse_it_kontext_lora/) | [infer.py](tianyi/models/fuse_it_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.684 |
 | [Light Fix Kontext LoRA (M000728)](tianyi/models/light_fix_kontext_lora/) | [infer.py](tianyi/models/light_fix_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.686 |
 | [Sketch to Image Kontext LoRA (M000729)](tianyi/models/sketch_to_image_kontext_lora/) | [infer.py](tianyi/models/sketch_to_image_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.596 |
