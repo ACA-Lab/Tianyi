@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "hassanblend/HassanBlend1.5.1.2",
+    "revision": "c03dc82fb1bda6becfeffbfbf70a6268a08169f4"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "unet/config.json",
+    "vae/config.json",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "feature_extractor/preprocessor_config.json",
+    "text_encoder/pytorch_model.bin",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "load_options": {
+    "safety_checker": null,
+    "use_safetensors": false
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  }
+}
