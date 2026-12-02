@@ -324,6 +324,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Nitro Diffusion (M001357)](tianyi/models/nitro_diffusion/) | [infer.py](tianyi/models/nitro_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Redshift Diffusion 768 (M001359)](tianyi/models/redshift_diffusion_768/) | [infer.py](tianyi/models/redshift_diffusion_768/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.512500 |
 | [Spider-Verse Diffusion (M001360)](tianyi/models/spider_verse_diffusion/) | [infer.py](tianyi/models/spider_verse_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
+| [SomethingV2 (M001364)](tianyi/models/something_v2/) | [infer.py](tianyi/models/something_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75 |
 | [FLUX.2 Klein Schematic Relative Depth (M001368)](tianyi/models/klein_schematic_depth/) | [infer.py](tianyi/models/klein_schematic_depth/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.61 |
 | [BK-SDM-Tiny (M001373)](tianyi/models/bk_sdm_tiny/) | [infer.py](tianyi/models/bk_sdm_tiny/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [Robo Diffusion (M001374)](tianyi/models/robo_diffusion/) | [infer.py](tianyi/models/robo_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65625 |
