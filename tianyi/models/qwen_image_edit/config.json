@@ -1,0 +1,10 @@
+{
+  "repo_id": "Qwen/Qwen-Image-Edit",
+  "revision": "ac7f9318f633fc4b5778c59367c8128225f1e3de",
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "num_inference_steps": 50,
+    "num_images_per_prompt": 1
+  }
+}
