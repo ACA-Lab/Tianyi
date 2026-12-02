@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "brushpenbob/flux-midjourney-anime",
+    "revision": "330ecc166d1383b6a6914c8f62ffcf57c50889e3",
+    "filename": "FLUX_MidJourney_Anime.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256,
+    "num_images_per_prompt": 1
+  }
+}
