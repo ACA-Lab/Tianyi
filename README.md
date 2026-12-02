@@ -739,6 +739,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Cute 3D Kawaii LoRA (M001971)](tianyi/models/strangerzone_flux_cute_3d_kawaii/) | [infer.py](tianyi/models/strangerzone_flux_cute_3d_kawaii/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [FLUX Ghibli Art LoRA (M001972)](tianyi/models/strangerzone_flux_ghibli_art/) | [infer.py](tianyi/models/strangerzone_flux_ghibli_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8875 |
 | [FLUX Icon Kit LoRA (M001973)](tianyi/models/strangerzone_flux_icon_kit/) | [infer.py](tianyi/models/strangerzone_flux_icon_kit/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8125 |
+| [FLUX Isometric 3D LoRA (M001974)](tianyi/models/strangerzone_flux_isometric_3d/) | [infer.py](tianyi/models/strangerzone_flux_isometric_3d/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9125 |
 | [Qwen Image Edit LoRA Collection (M001982)](tianyi/models/qwen_edit_lora_collection/) | [infer.py](tianyi/models/qwen_edit_lora_collection/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.748 |
 | [7th Test (M001995)](tianyi/models/seventh_test/) | [infer.py](tianyi/models/seventh_test/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Sygil Diffusion (M001998)](tianyi/models/sygil_diffusion/) | [infer.py](tianyi/models/sygil_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
