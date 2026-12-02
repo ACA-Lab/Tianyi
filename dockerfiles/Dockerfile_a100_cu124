@@ -305,7 +305,7 @@ RUN . /opt/tianyi/lumina-next.env \
         "Lumina-T2X-$LUMINA_NEXT_REVISION/lumina_next_t2i" "Lumina-T2X-$LUMINA_NEXT_REVISION/LICENSE" \
     && rm /tmp/lumina-next.tar.gz \
     && patch -d /opt/tianyi/lumina-next -p1 < /opt/tianyi/lumina-next-vae.patch \
-    && python -m pip install --no-build-isolation --no-deps --target /opt/tianyi/lumina-next fairscale==0.4.13 torchdiffeq==0.2.5 \
+    && python -m pip install --no-build-isolation --no-deps --target /opt/tianyi/lumina-next click==8.5.0 fairscale==0.4.13 torchdiffeq==0.2.5 \
     && PYTHONPATH=/opt/tianyi/lumina-next:/opt/tianyi/flash-attn python -c "from lumina_next_t2i.utils.cli import inference, load_model"
 LABEL io.github.aca-lab.tianyi.lumina-next=1
 
