@@ -1,0 +1,43 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+    "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00005.safetensors",
+      "text_encoder/model-00002-of-00005.safetensors",
+      "text_encoder/model-00003-of-00005.safetensors",
+      "text_encoder/model-00004-of-00005.safetensors",
+      "text_encoder/model-00005-of-00005.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "AlekseyCalvin/Wan1.3B_CausVid_LoRA_MisubiDiffusers_Conversion",
+    "revision": "76ce4e1749c9c732fe035e3df8dcda7f5d853fe3",
+    "filename": "Wan_1.3B_CausVid_LoRA_misubi_DiffusersConversion.safetensors"
+  },
+  "generator_device": "cpu",
+  "fps": 15,
+  "sampling": {
+    "width": 256,
+    "height": 256,
+    "num_frames": 17,
+    "guidance_scale": 1.0,
+    "num_inference_steps": 4,
+    "negative_prompt": "blurry, distorted, low quality",
+    "output_type": "np"
+  }
+}
