@@ -1,0 +1,23 @@
+{
+  "checkpoint": {
+    "repo_id": "cyberdelia/CyberRealisticPony",
+    "revision": "bf85880a58614199d0391c93151211be2832bb8c",
+    "filename": "CyberRealisticPony_V10.0_FP16.safetensors"
+  },
+  "torch_dtype": "float32",
+  "load_options": {
+    "use_safetensors": true
+  },
+  "scheduler": {
+    "class": "EulerAncestralDiscreteScheduler",
+    "settings": {}
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "negative_prompt": "",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.0
+  }
+}
