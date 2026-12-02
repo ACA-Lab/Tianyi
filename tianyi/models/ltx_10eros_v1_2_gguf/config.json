@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "vantagewithai/LTX2.3-10Eros-1.2-GGUF",
+      "revision": "daa86eb1fcff975dfb2ffb5a74336dd5c4858850",
+      "filename": "10Eros_v1.210Eros_v1.2-Q4_K_M.gguf",
+      "folder": "unet_gguf",
+      "sha256": "d5ae2c488312e91f09a9b4847947e86cd9df3a806d4a21efa920f4c6cf1b0430"
+    }
+  ],
+  "server_args": []
+}
