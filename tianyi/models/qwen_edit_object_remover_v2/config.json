@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "prithivMLmods/QIE-2511-Object-Remover-v2",
+    "revision": "f3782a831cd513148cc02512684e4602972649c9",
+    "filename": "Qwen-Image-Edit-2511-Object-Remover-v2-9200.safetensors"
+  },
+  "adapter_name": "object_remover_v2",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": "red basketball, ball, translucent object, ghost object",
+    "true_cfg_scale": 4.0,
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "num_images_per_prompt": 1
+  }
+}
