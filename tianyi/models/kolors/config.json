@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "Kwai-Kolors/Kolors",
+    "revision": "59e638b67119d3b8e74c3f4905c6572deb4dbfbc"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin.index.json",
+    "tokenizer/tokenizer.model",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.txt",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors",
+    "text_encoder/pytorch_model-00001-of-00007.bin",
+    "text_encoder/pytorch_model-00002-of-00007.bin",
+    "text_encoder/pytorch_model-00003-of-00007.bin",
+    "text_encoder/pytorch_model-00004-of-00007.bin",
+    "text_encoder/pytorch_model-00005-of-00007.bin",
+    "text_encoder/pytorch_model-00006-of-00007.bin",
+    "text_encoder/pytorch_model-00007-of-00007.bin"
+  ],
+  "sampling": {
+    "guidance_scale": 5.0,
+    "width": 512,
+    "num_inference_steps": 25,
+    "negative_prompt": "",
+    "height": 512,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
