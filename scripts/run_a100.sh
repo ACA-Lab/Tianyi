@@ -5,7 +5,8 @@ profile=$1
 shift
 root=$(cd "$(dirname "$0")/.." && pwd)
 runtime_env=()
-python310_required=false
+required_label=
+required_value=
 system_path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 case "$profile" in
     a100-cu117-eval) profile=a100-cu117 ;;
@@ -14,10 +15,16 @@ case "$profile" in
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
         ;;
-    a100-cu124-py310|a100-cu124-imgedit-eval|a100-cu124-ltx)
-        python310_required=true
+    a100-cu124-py310|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-3dtopia)
+        required_label=io.github.aca-lab.tianyi.python310
+        required_value=3.10.21
         bin=/opt/python310/bin
         case "$profile" in
+            a100-cu124-3dtopia)
+                required_label=io.github.aca-lab.tianyi.3dtopia-xl
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                ;;
             a100-cu124-ltx) bin="/opt/comfy/bin:$bin" ;;
             a100-cu124-imgedit-eval) runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn) ;;
         esac
@@ -26,9 +33,9 @@ case "$profile" in
         ;;
 esac
 image="tianyi:$profile"
-# A previously published a100-cu124 image contains only the Python 3.8 runtime.
-python310=$(docker image inspect -f '{{ with .Config.Labels }}{{ index . "io.github.aca-lab.tianyi.python310" }}{{ end }}' "$image" 2>/dev/null || echo missing)
-if [[ "$python310" == missing || ( "$python310_required" == true && "$python310" != 3.10.21 ) ]]; then
+# Older local images can be reused by the profiles they already support.
+installed=$(docker image inspect -f "{{ with .Config.Labels }}{{ index . \"$required_label\" }}{{ end }}" "$image" 2>/dev/null || echo missing)
+if [[ "$installed" == missing || ( -n "$required_label" && "$installed" != "$required_value" ) ]]; then
     docker build -f "$root/dockerfiles/Dockerfile_${profile//-/_}" -t "$image" "$root/dockerfiles" >&2
 fi
 

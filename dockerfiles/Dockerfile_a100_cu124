@@ -1,5 +1,6 @@
 # Public Ubuntu 20.04 image with the same linux/amd64 root filesystem as the A100 base.
-FROM ubuntu:20.04
+FROM nvidia/cuda:12.4.1-devel-ubuntu20.04 AS toolkit
+FROM ubuntu:20.04 AS inference
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV LANG=C.UTF-8 \
@@ -87,3 +88,35 @@ RUN python -m venv --without-pip --system-site-packages /opt/comfy \
 
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL io.github.aca-lab.tianyi.python310=3.10.21
+
+# 3DTopia-XL and the GSO vertex Chamfer evaluation share the CUDA 12.4 Torch runtime.
+FROM inference AS geometry_source
+ARG THREEDTOPIA_REVISION=4017e5bfbaab7f73632b47311a92a434abb9d2fc
+COPY 3dtopia-xl-a100.patch /opt/tianyi/3dtopia-xl-a100.patch
+RUN curl -fsSL "https://codeload.github.com/3DTopia/3DTopia-XL/tar.gz/${THREEDTOPIA_REVISION}" -o /tmp/3dtopia.tgz \
+    && mkdir /opt/3dtopia-xl && tar -xzf /tmp/3dtopia.tgz --strip-components=1 -C /opt/3dtopia-xl \
+    && patch -p1 -d /opt/3dtopia-xl < /opt/tianyi/3dtopia-xl-a100.patch \
+    && rm /tmp/3dtopia.tgz
+
+FROM geometry_source AS geometry_build
+COPY --from=toolkit /usr/local/cuda-12.4 /usr/local/cuda-12.4
+ENV PATH=/opt/python310/bin:/usr/local/cuda-12.4/bin:$PATH \
+    CUDA_HOME=/usr/local/cuda-12.4 \
+    TORCH_CUDA_ARCH_LIST=8.0 \
+    MAX_JOBS=2
+RUN /opt/python310/bin/python -m pip install 'setuptools>=64' wheel ninja \
+    && curl -fsSL https://codeload.github.com/NVlabs/nvdiffrast/tar.gz/refs/tags/v0.4.0 -o /tmp/nvdiffrast.tgz \
+    && mkdir /tmp/nvdiffrast && tar -xzf /tmp/nvdiffrast.tgz --strip-components=1 -C /tmp/nvdiffrast \
+    && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels \
+        /opt/3dtopia-xl/dva/mvp/extensions/mvpraymarch /opt/3dtopia-xl/dva/mvp/extensions/utils /tmp/nvdiffrast
+
+FROM geometry_source
+COPY --from=geometry_build /opt/wheels /tmp/geometry-wheels
+COPY requirements-3dtopia.txt /opt/tianyi/requirements-3dtopia.txt
+RUN apt-get update && apt-get install -y --no-install-recommends libglu1-mesa \
+    && rm -rf /var/lib/apt/lists/* \
+    && /opt/python310/bin/python -m venv --without-pip --system-site-packages /opt/3dtopia-env \
+    && /opt/3dtopia-env/bin/python -m pip install -r /opt/tianyi/requirements-3dtopia.txt /tmp/geometry-wheels/*.whl \
+    && rm -rf /tmp/geometry-wheels \
+    && /opt/3dtopia-env/bin/python -c "import torch, mvpraymarchlib, utilslib, nvdiffrast.torch; from xformers.ops import memory_efficient_attention"
+LABEL io.github.aca-lab.tianyi.3dtopia-xl=1

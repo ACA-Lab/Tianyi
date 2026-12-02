@@ -1,0 +1,31 @@
+--- a/inference.py
++++ b/inference.py
+@@ -10 +10,4 @@
+-import rembg
++try:
++    import rembg
++except ImportError:
++    rembg = None
+@@ -298 +301 @@
+-    rembg_session = rembg.new_session()
++    rembg_session = rembg.new_session() if rembg is not None else None
+--- a/models/primsdf.py
++++ b/models/primsdf.py
+@@ -5,2 +4,0 @@
+-from simple_knn._C import distCUDA2
+-from pytorch3d.ops import sample_farthest_points
+@@ -51,0 +50,2 @@
++        from simple_knn._C import distCUDA2
++        from pytorch3d.ops import sample_farthest_points
+--- a/dva/mvp/extensions/mvpraymarch/setup.py
++++ b/dva/mvp/extensions/mvpraymarch/setup.py
+@@ -22 +22 @@
+-                        "-arch=sm_70",
++                        "-arch=sm_80",
+--- a/dva/mvp/extensions/utils/setup.py
++++ b/dva/mvp/extensions/utils/setup.py
+@@ -21,2 +21,2 @@
+-                        "-arch=sm_70",
+-                        "-std=c++14",
++                        "-arch=sm_80",
++                        "-std=c++17",

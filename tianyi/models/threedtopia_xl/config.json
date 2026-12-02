@@ -1,0 +1,6 @@
+{
+  "repo_id": "3DTopia/3DTopia-XL",
+  "revision": "8a348b850d36d6354a26917d531eb8f2a5633515",
+  "dit_checkpoint": "model_sview_dit_fp16.pt",
+  "vae_checkpoint": "model_vae_fp16.pt"
+}
