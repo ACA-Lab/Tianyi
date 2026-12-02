@@ -1,0 +1,14 @@
+{
+  "repo_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+  "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "strength": 1.0
+  },
+  "loader_options": {
+    "safety_checker": null
+  }
+}

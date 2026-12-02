@@ -3,13 +3,27 @@
 from pathlib import Path
 
 import torch
+from diffusers import StableDiffusionInpaintPipeline
 from PIL import Image
 
 
+def load_sd_inpaint_fp16(config):
+    return StableDiffusionInpaintPipeline.from_pretrained(
+        config["repo_id"],
+        revision=config["revision"],
+        variant="fp16",
+        torch_dtype=torch.float16,
+        use_safetensors=True,
+        **config.get("loader_options", {}),
+    ).to("cuda:0")
+
+
 @torch.inference_mode()
-def edit_full_frame(pipe, request, sampling, *, size):
+def edit_full_frame(pipe, request, sampling, *, size=None):
     with Image.open(request["image"]) as original:
-        image = original.convert("RGB").resize((size, size))
+        image = original.convert("RGB")
+    if size is not None:
+        image = image.resize((size, size))
     mask = Image.new("L", image.size, 255)
     generator = torch.Generator("cuda:0").manual_seed(request["seed"])
     result = pipe(
