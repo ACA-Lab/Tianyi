@@ -329,6 +329,16 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/kj-nodes.tgz /tmp/video-helper.tgz
 LABEL io.github.aca-lab.tianyi.ltx-workflows=1
 
+COPY comfy-edit-plugins.env /opt/tianyi/comfy-edit-plugins.env
+RUN . /opt/tianyi/comfy-edit-plugins.env \
+    && mkdir -p /opt/tianyi/calcuis-nodes/calcuis-gguf /opt/tianyi/flux-kv-nodes \
+    && curl -fsSL "https://codeload.github.com/calcuis/gguf/tar.gz/${CALCUIS_GGUF_REVISION}" -o /tmp/calcuis-gguf.tgz \
+    && tar -xzf /tmp/calcuis-gguf.tgz -C /opt/tianyi/calcuis-nodes/calcuis-gguf --strip-components=1 \
+    && rm /tmp/calcuis-gguf.tgz \
+    && curl -fsSL "https://raw.githubusercontent.com/YarvixPA/ComfyUI-YarvixPA/${FLUX_KV_REVISION}/nodes/Flux/KV%20Cache/flux_kv_cache_gguf.py" -o /opt/tianyi/flux-kv-nodes/flux_kv_cache_gguf.py \
+    && curl -fsSL "https://raw.githubusercontent.com/YarvixPA/ComfyUI-YarvixPA/${FLUX_KV_REVISION}/LICENSE" -o /opt/tianyi/flux-kv-LICENSE
+LABEL io.github.aca-lab.tianyi.comfy-edit-plugins="1"
+
 # 3DTopia-XL and the GSO vertex Chamfer evaluation share the CUDA 12.4 Torch runtime.
 FROM inference AS geometry_source
 ARG THREEDTOPIA_REVISION=4017e5bfbaab7f73632b47311a92a434abb9d2fc
