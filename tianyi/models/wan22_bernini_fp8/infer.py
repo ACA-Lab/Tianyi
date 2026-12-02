@@ -1,6 +1,5 @@
 """Generate image-conditioned videos with the two Bernini FP8 experts."""
 
-import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -14,6 +13,7 @@ from torch.hub import get_dir
 from tianyi.models.comfy_video import (
     comfy_server,
     download_weight,
+    image_requests,
     prepare_workspace,
     run_graph,
 )
@@ -77,23 +77,5 @@ def generate(requests):
                 write_video(frames, output, config["fps"])
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--requests", type=Path)
-    group.add_argument("--image", type=Path)
-    parser.add_argument("--prompt")
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
-    if args.requests:
-        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
-    elif args.prompt and args.output:
-        requests = [vars(args)]
-    else:
-        parser.error("--image requires --prompt and --output")
-    generate(requests)
-
-
 if __name__ == "__main__":
-    main()
+    generate(image_requests(__doc__))

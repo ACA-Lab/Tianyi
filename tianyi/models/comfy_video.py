@@ -13,6 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from huggingface_hub import hf_hub_download
+from PIL import Image
 
 COMFY = Path("/opt/ComfyUI")
 API = "http://127.0.0.1:8188"
@@ -139,4 +140,46 @@ def run_text_to_video(model_dir, prompt_node, description, prepare_adapter=None)
                 graph[prompt_node]["inputs"]["text"] = request["prompt"]
                 graph["12"]["inputs"]["noise_seed"] = request["seed"]
                 graph["21"]["inputs"]["filename_prefix"] = f"video-{index:03d}"
+                save_clip(server, work, graph, request["output"])
+
+
+def image_requests(description):
+    parser = argparse.ArgumentParser(description=description)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--requests", type=Path)
+    group.add_argument("--image", type=Path)
+    parser.add_argument("--prompt")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.requests:
+        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
+    elif args.prompt and args.output:
+        requests = [vars(args)]
+    else:
+        parser.error("--image requires --prompt and --output")
+    return requests
+
+
+def run_image_to_video(
+    model_dir, description, *, image_node, prompt_node, format_prompt=str
+):
+    requests = image_requests(description)
+    config = json.loads((model_dir / "config.json").read_text())
+    graph = json.loads((model_dir / "workflow.json").read_text())
+    with TemporaryDirectory(prefix="ltx-") as tmp:
+        work = Path(tmp)
+        prepare_workspace(work, config["models"])
+        if "reference_audio" in config:
+            audio = config["reference_audio"]
+            (work / "input" / audio).symlink_to(model_dir / audio)
+        with comfy_server(work, config["server_args"]) as server:
+            for i, request in enumerate(requests):
+                name = f"input-{i:03d}.png"
+                with Image.open(request["image"]) as image:
+                    image.convert("RGB").save(work / "input" / name)
+                graph[image_node]["inputs"]["image"] = name
+                graph[prompt_node]["inputs"]["text"] = format_prompt(request["prompt"])
+                graph["12"]["inputs"]["noise_seed"] = request["seed"]
+                graph["21"]["inputs"]["filename_prefix"] = f"video-{i:03d}"
                 save_clip(server, work, graph, request["output"])
