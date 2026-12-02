@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "repo_id": "joyfox/Qwen-Image-Edit-MeiTu",
+      "revision": "511dbfc6e1f1a9cab8fbb46c710b9d493bd7036c",
+      "filename": "qwen_image_edit_meitu_fp8_e4m3fn.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/vae/qwen_image_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "lightx2v/Qwen-Image-Lightning",
+      "revision": "e74da8d4e71a54b341de86aa9f8d2509165aa513",
+      "filename": "Qwen-Image-Edit-Lightning-4steps-V1.0-bf16.safetensors",
+      "folder": "loras"
+    }
+  ],
+  "server_args": [],
+  "custom_nodes": "/opt/tianyi/layerstyle-nodes"
+}
