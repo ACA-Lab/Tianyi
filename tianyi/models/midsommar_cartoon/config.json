@@ -1,0 +1,21 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "alvdansen/midsommarcartoon",
+    "revision": "ee25b0353dae9bf19f5e3e733e651e7870020386",
+    "filename": "araminta_k_midsommar_cartoon.safetensors"
+  },
+  "adapter_name": "index_lora",
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "eta": 0.0
+  },
+  "load_options": {
+    "use_safetensors": true,
+    "safety_checker": null
+  }
+}
