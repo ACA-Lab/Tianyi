@@ -1,0 +1,45 @@
+{
+  "checkpoint": {
+    "repo_id": "dataautogpt3/OpenDalleV1.1",
+    "revision": "0156da6857f31bece76ff5a847fe51bce0f81e0a"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "text_encoder_2/config.json",
+    "text_encoder_2/model.safetensors",
+    "tokenizer/added_tokens.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/added_tokens.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "torch_dtype": "float16",
+  "cpu_threads": null,
+  "load_options": {
+    "use_safetensors": true
+  },
+  "scheduler": {
+    "class": "EulerAncestralDiscreteScheduler",
+    "settings": {}
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0,
+    "negative_prompt": "lowres, bad anatomy, text, watermark, blurry"
+  }
+}

@@ -31,7 +31,9 @@ BASE_CONFIG = {
 
 
 def load_pipeline(config, device="cuda:0"):
-    torch.set_num_threads(4)
+    cpu_threads = config.get("cpu_threads", 4)
+    if cpu_threads is not None:
+        torch.set_num_threads(cpu_threads)
     repo = config["checkpoint"]
     options = {
         "local_files_only": True,
