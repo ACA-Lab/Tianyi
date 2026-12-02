@@ -42,6 +42,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [EimisSemiRealistic v1.0 (M000577)](tianyi/models/eimis_semi_realistic/) | [infer.py](tianyi/models/eimis_semi_realistic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [AniReal (M000826)](tianyi/models/anireal/) | [infer.py](tianyi/models/anireal/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [MeinaMix V10 (M001250)](tianyi/models/meina_mix_v10/) | [infer.py](tianyi/models/meina_mix_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 
 ## Inference
 
