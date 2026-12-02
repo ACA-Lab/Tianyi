@@ -525,6 +525,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SeaArt Furry XL (M001790)](tianyi/models/seaart_furry_xl/) | [infer.py](tianyi/models/seaart_furry_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [Segmind Vega (M001799)](tianyi/models/segmind_vega/) | [infer.py](tianyi/models/segmind_vega/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Segmind VegaRT (M001800)](tianyi/models/segmind_vega_rt/) | [infer.py](tianyi/models/segmind_vega_rt/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
+| [SegMoE SD 4×2 v0 (M001801)](tianyi/models/segmoe_sd_4x2_v0/) | [infer.py](tianyi/models/segmoe_sd_4x2_v0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8187500000000001 |
 | [Small Stable Diffusion (M001802)](tianyi/models/small_sd/) | [infer.py](tianyi/models/small_sd/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.737500 |
 | [SSD-1B (M001803)](tianyi/models/ssd_1b/) | [infer.py](tianyi/models/ssd_1b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8187500000000001 |
 | [Segmind Tiny-SD (M001804)](tianyi/models/tiny_sd/) | [infer.py](tianyi/models/tiny_sd/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.687500 |
