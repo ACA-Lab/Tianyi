@@ -42,6 +42,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [isoCities (M000175)](tianyi/models/iso_cities/) | [infer.py](tianyi/models/iso_cities/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Knollingcase (M000181)](tianyi/models/knollingcase/) | [infer.py](tianyi/models/knollingcase/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Benjamin Paine SD 1.5 image-to-image (M000200)](tianyi/models/benjamin_paine_sd15_img2img/) | [infer.py](tianyi/models/benjamin_paine_sd15_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
+| [Benjamin Paine SD 1.5 Inpainting (M000201)](tianyi/models/benjamin_paine_sd15_inpainting/) | [infer.py](tianyi/models/benjamin_paine_sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
 | [Blue Pencil v9b (M000249)](tianyi/models/blue_pencil_v9b/) | [infer.py](tianyi/models/blue_pencil_v9b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Ligne Claire Anime Diffusion (M000261)](tianyi/models/ligne_claire_anime_diffusion/) | [infer.py](tianyi/models/ligne_claire_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
