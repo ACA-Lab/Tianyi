@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "Freepik/F-Lite",
+    "revision": "eea9761f32a09bad70d9caf103328bedb0dd3a29"
+  },
+  "component_files": [
+    "model_index.json",
+    "dit_model/config.json",
+    "dit_model/diffusion_pytorch_model-00001-of-00002.safetensors",
+    "dit_model/diffusion_pytorch_model-00002-of-00002.safetensors",
+    "dit_model/diffusion_pytorch_model.safetensors.index.json",
+    "text_encoder/config.json",
+    "text_encoder/model-00001-of-00002.safetensors",
+    "text_encoder/model-00002-of-00002.safetensors",
+    "text_encoder/model.safetensors.index.json",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/spiece.model",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer_config.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
