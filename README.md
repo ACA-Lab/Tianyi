@@ -120,6 +120,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [IterComp (M000389)](tianyi/models/itercomp/) | [infer.py](tianyi/models/itercomp/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [CommonCanvas XL-C (M000391)](tianyi/models/common_canvas_xl_c/) | [infer.py](tianyi/models/common_canvas_xl_c/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [CompVis LDM Text-to-Image Large 256 (M000393)](tianyi/models/ldm_text2im_large_256/) | [infer.py](tianyi/models/ldm_text2im_large_256/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
+| [Stable Diffusion v1.4 Original (M000394)](tianyi/models/sd_v1_4_original/) | [infer.py](tianyi/models/sd_v1_4_original/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Stable Diffusion v1.1 (M000395)](tianyi/models/stable_diffusion_v1_1/) | [infer.py](tianyi/models/stable_diffusion_v1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Stable Diffusion v1.2 (M000396)](tianyi/models/stable_diffusion_v1_2/) | [infer.py](tianyi/models/stable_diffusion_v1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Stable Diffusion v1.3 (M000397)](tianyi/models/stable_diffusion_v1_3/) | [infer.py](tianyi/models/stable_diffusion_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |

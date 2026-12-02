@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "repo_id": "CompVis/stable-diffusion-v-1-4-original",
+    "revision": "f0bb45b49990512c454cf2c5670b0952ef2f9c71",
+    "filename": "sd-v1-4.ckpt"
+  },
+  "original_config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "filename": "v1-inference.yaml"
+  },
+  "clip": {
+    "repo_id": "unsloth/FLUX.1-schnell",
+    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "linspace",
+    "steps_offset": 1
+  },
+  "sampling": {
+    "guidance_scale": 7.5,
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda:0"
+  }
+}
