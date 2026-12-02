@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "aipicasso/cool-japan-diffusion-2-1-0",
+    "revision": "7701952711bdd0823c159f04bf6ee8a147532442"
+  },
+  "component_files": [
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/special_tokens_map.json",
+    "scheduler/scheduler_config.json"
+  ],
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null,
+    "feature_extractor": null
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.0,
+    "eta": 0.0,
+    "negative_prompt": "low quality, bad face, bad anatomy, bad hand, lowres, jpeg artifacts, 2d, 3d, cg, text"
+  }
+}
