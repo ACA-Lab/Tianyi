@@ -378,6 +378,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Fantassified Icons (M001607)](tianyi/models/fantassified_icons/) | [infer.py](tianyi/models/fantassified_icons/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Kawaiinimal Icons (M001608)](tianyi/models/kawaiinimal_icons/) | [infer.py](tianyi/models/kawaiinimal_icons/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Luna Diffusion (M001610)](tianyi/models/luna_diffusion/) | [infer.py](tianyi/models/luna_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [All-In-One Pixel Model (M001612)](tianyi/models/all_in_one_pixel_model/) | [infer.py](tianyi/models/all_in_one_pixel_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [LTX 2.3 Dev GGUF (M001633)](tianyi/models/ltx23_dev_gguf/) | [infer.py](tianyi/models/ltx23_dev_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.629118 |
 | [Kurzgesagt Style Finetune (M001657)](tianyi/models/kurzgesagt_style_finetune/) | [infer.py](tianyi/models/kurzgesagt_style_finetune/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Qwen Image Edit (M001660)](tianyi/models/qwen_image_edit/) | [infer.py](tianyi/models/qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
