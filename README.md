@@ -59,6 +59,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [RPG v4 (M000141)](tianyi/models/rpg_v4/) | [infer.py](tianyi/models/rpg_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Kukicha (M000144)](tianyi/models/kukicha/) | [infer.py](tianyi/models/kukicha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Genshin Landscape Diffusion (M000147)](tianyi/models/genshin_landscape_diffusion/) | [infer.py](tianyi/models/genshin_landscape_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.737500 |
+| [Pattern Diffusion (M000159)](tianyi/models/pattern_diffusion/) | [infer.py](tianyi/models/pattern_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.056250 |
 | [ColoringBookRedmond V2 (M000160)](tianyi/models/coloringbook_redmond_v2/) | [infer.py](tianyi/models/coloringbook_redmond_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.40625 |
 | [LogoRedmond V2 (M000164)](tianyi/models/logo_redmond_v2/) | [infer.py](tianyi/models/logo_redmond_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [PixelArtRedmond (M000165)](tianyi/models/pixelart_redmond/) | [infer.py](tianyi/models/pixelart_redmond/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.0375 |
