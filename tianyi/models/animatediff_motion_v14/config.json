@@ -1,0 +1,51 @@
+{
+  "base": {
+    "repo_id": "SG161222/Realistic_Vision_V5.1_noVAE",
+    "revision": "1e9f017a7b1eaefb63a1900ea6c5953d2739fd21",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "motion": {
+    "repo_id": "guoyww/animatediff-motion-adapter-v1-4",
+    "revision": "f9c0aa6ac321d5b9de5ade83d37b58550ae197cf",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-ema",
+    "revision": "f04b2c4b98319346dad8c65879f680b1997b204a",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "float32",
+  "scheduler_options": {
+    "clip_sample": false,
+    "timestep_spacing": "linspace",
+    "steps_offset": 1
+  },
+  "placement": "model",
+  "generator_device": "cpu",
+  "sampling": {
+    "num_inference_steps": 25,
+    "width": 512,
+    "num_frames": 8,
+    "height": 512,
+    "negative_prompt": "bad quality, worse quality, watermark",
+    "guidance_scale": 7.5
+  },
+  "fps": 10
+}
