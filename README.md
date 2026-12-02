@@ -196,6 +196,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX.2 Klein Virtual Tryoff (M000636)](tianyi/models/klein_virtual_tryoff/) | [infer.py](tianyi/models/klein_virtual_tryoff/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
 | [Wojak Kontext LoRA (M000637)](tianyi/models/wojak_kontext_lora/) | [infer.py](tianyi/models/wojak_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.59 |
 | [YouTube Thumbnails Kontext LoRA (M000638)](tianyi/models/youtube_thumbnails_kontext_lora/) | [infer.py](tianyi/models/youtube_thumbnails_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.572 |
+| [FFusion XL DreamShaper LoRA (M000653)](tianyi/models/ffusion_xl_dreamshaper_lora/) | [infer.py](tianyi/models/ffusion_xl_dreamshaper_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [FFusionXL BASE (M000654)](tianyi/models/ffusion_xl_base/) | [infer.py](tianyi/models/ffusion_xl_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.893750 |
 | [El Risitas (M000656)](tianyi/models/el_risitas/) | [infer.py](tianyi/models/el_risitas/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [Balloon Art Diffusion (M000657)](tianyi/models/balloon_art_diffusion/) | [infer.py](tianyi/models/balloon_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |

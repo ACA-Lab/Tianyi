@@ -1,0 +1,41 @@
+{
+  "adapter": {
+    "repo_id": "FFusion/400GB-LoraXL",
+    "revision": "160b7ed14a92c995b5145c669b21d40d1c9b0b1f",
+    "filename": "FF.73.dreamshaperXL10_alpha2Xl10.lora.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 768,
+    "height": 768,
+    "guidance_scale": 5.0,
+    "num_inference_steps": 20,
+    "negative_prompt": "blurry, low quality, deformed"
+  },
+  "base_config": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder_2/config.json",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "unet/config.json",
+      "vae/config.json"
+    ]
+  },
+  "base": {
+    "repo_id": "FFusion/FFXL400",
+    "revision": "61df200bd2afb2a87a049b98f98584e9a02410b5",
+    "filename": "FFXL400-LoRA-XL-FFusion-v1.1.fp16.safetensors"
+  },
+  "adapter_scale": 0.8
+}
