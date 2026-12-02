@@ -1,0 +1,36 @@
+{
+  "adapter": {
+    "repo_id": "segmind/Segmind-VegaRT",
+    "revision": "3162e917016cef536fa040ceeeeadd9e09d93e7a",
+    "filename": "pytorch_lora_weights.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "guidance_scale": 0,
+    "num_inference_steps": 4
+  },
+  "base": {
+    "repo_id": "segmind/Segmind-Vega",
+    "revision": "7714c4363e5856ff974a4f4b068e8691f26d0b40",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.fp16.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.fp16.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  }
+}
