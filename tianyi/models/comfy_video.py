@@ -113,11 +113,17 @@ def run_graph(server, graph):
     return result["outputs"]
 
 
-def save_clip(server, work, graph, output, save_node="21", output_key="images"):
-    video = run_graph(server, graph)[save_node][output_key][0]
+def save_output(
+    server, work, graph, output, save_node="21", output_key="images", encode=None
+):
+    entries = run_graph(server, graph)[save_node][output_key]
+    files = [work / "output" / item["subfolder"] / item["filename"] for item in entries]
     dest = Path(output)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(work / "output" / video["subfolder"] / video["filename"], dest)
+    if encode:
+        encode(files, dest)
+    else:
+        shutil.copyfile(files[0], dest)
 
 
 def run_text_workflow(
@@ -164,7 +170,7 @@ def run_text_workflow(
                 graph[save_node]["inputs"]["filename_prefix"] = (
                     f"{output_prefix}-{index:03d}"
                 )
-                save_clip(server, work, graph, request["output"], save_node)
+                save_output(server, work, graph, request["output"], save_node)
 
 
 run_text_to_video = run_text_workflow
@@ -200,6 +206,7 @@ def run_image_to_video(
     seed_nodes=("12",),
     save_node="21",
     output_key="images",
+    encode=None,
 ):
     requests = image_requests(description)
     config = json.loads((model_dir / "config.json").read_text())
@@ -229,4 +236,12 @@ def run_image_to_video(
                 for node in seed_nodes:
                     graph[node]["inputs"]["noise_seed"] = request["seed"]
                 graph[save_node]["inputs"]["filename_prefix"] = f"video-{i:03d}"
-                save_clip(server, work, graph, request["output"], save_node, output_key)
+                save_output(
+                    server,
+                    work,
+                    graph,
+                    request["output"],
+                    save_node,
+                    output_key,
+                    encode,
+                )
