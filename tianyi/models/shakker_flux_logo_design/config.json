@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "Shakker-Labs/FLUX.1-dev-LoRA-Logo-Design",
+    "revision": "3c09a22c71712dabcaaa8decadf73283419c4705",
+    "filename": "FLUX-dev-lora-Logo-Design.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5
+  }
+}
