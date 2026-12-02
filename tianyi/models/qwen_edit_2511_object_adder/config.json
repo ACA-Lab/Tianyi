@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "prithivMLmods/Qwen-Image-Edit-2511-Object-Adder",
+    "revision": "b9ea9186aaf04011270165be06c4c5b22bc2b009",
+    "filename": "Qwen-Image-Edit-2511-Object-Adder.safetensors"
+  },
+  "adapter_name": "object_adder",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 1.0,
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "num_images_per_prompt": 1
+  }
+}
