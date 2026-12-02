@@ -1,0 +1,43 @@
+{
+  "checkpoint": {
+    "repo_id": "baidu/ERNIE-Image",
+    "revision": "5346b31d68c9c23758ba56ef8be5e9dc174c7f99"
+  },
+  "component_files": [
+    "model_index.json",
+    "pe/chat_template.jinja",
+    "pe/config.json",
+    "pe/generation_config.json",
+    "pe/model.safetensors",
+    "pe/tokenizer.json",
+    "pe/tokenizer_config.json",
+    "pe_tokenizer/chat_template.jinja",
+    "pe_tokenizer/tokenizer.json",
+    "pe_tokenizer/tokenizer_config.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer_config.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+    "transformer/diffusion_pytorch_model.safetensors.index.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "max_memory_per_gpu": [
+    "35GiB",
+    "35GiB"
+  ],
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda:0",
+    "use_pe": true
+  }
+}
