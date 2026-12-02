@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "repo_id": "unsloth/Qwen-Image-Edit-2509-GGUF",
+      "revision": "48752c5393a687d8db127a0a31367c54b8104296",
+      "filename": "qwen-image-edit-2509-Q4_K_M.gguf",
+      "folder": "unet"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/vae/qwen_image_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": []
+}
