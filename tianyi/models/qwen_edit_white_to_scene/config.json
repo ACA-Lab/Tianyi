@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "dx8152/Qwen-Image-Edit-2509-White_to_Scene",
+    "revision": "13cfd04ea8a360f3af35d5b296e1e6513312e315",
+    "filename": "白底图转场景.safetensors"
+  },
+  "adapter_name": "white_to_scene",
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 1.0,
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 8,
+    "num_images_per_prompt": 1
+  }
+}
