@@ -342,6 +342,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX 2.3 Pixar Toon (M002181)](tianyi/models/ltx23_pixar_toon/) | [infer.py](tianyi/models/ltx23_pixar_toon/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.670836 |
 | [LTX 2.3 Post-Apocalyptic (M002182)](tianyi/models/ltx23_post_apocalyptic/) | [infer.py](tianyi/models/ltx23_post_apocalyptic/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.696253 |
 | [LTX 2.3 Soft Enhance (M002183)](tianyi/models/ltx23_soft_enhance/) | [infer.py](tianyi/models/ltx23_soft_enhance/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.583035 |
+| [Waifu Diffusion 1.5 Beta 2 (M002190)](tianyi/models/wd_1_5_beta2/) | [infer.py](tianyi/models/wd_1_5_beta2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Würstchen (M002225)](tianyi/models/wuerstchen/) | [infer.py](tianyi/models/wuerstchen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Würstchen Prior (M002226)](tianyi/models/wuerstchen_prior/) | [infer.py](tianyi/models/wuerstchen_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Analog Diffusion (M002231)](tianyi/models/analog_diffusion/) | [infer.py](tianyi/models/analog_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
