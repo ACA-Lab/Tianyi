@@ -264,6 +264,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Turnaround Sheet Kontext LoRA (M001732)](tianyi/models/turnaround_sheet_kontext_lora/) | [infer.py](tianyi/models/turnaround_sheet_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.666 |
 | [Dreambox Mix (M001736)](tianyi/models/dreambox_mix/) | [infer.py](tianyi/models/dreambox_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.56875 |
 | [SemiRealMix (M001747)](tianyi/models/semi_real_mix/) | [infer.py](tianyi/models/semi_real_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
+| [Chilled Remix v2 (M001781)](tianyi/models/chilled_remix/) | [infer.py](tianyi/models/chilled_remix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Stable Diffusion 2 Inpainting (M001789)](tianyi/models/sd2_inpainting/) | [infer.py](tianyi/models/sd2_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.456 |
 | [Small Stable Diffusion (M001802)](tianyi/models/small_sd/) | [infer.py](tianyi/models/small_sd/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.737500 |
 | [Paragon V1.0 (M001806)](tianyi/models/paragon_v1_0/) | [infer.py](tianyi/models/paragon_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
