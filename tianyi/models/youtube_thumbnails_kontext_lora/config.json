@@ -1,0 +1,18 @@
+{
+  "lora": {
+    "repo_id": "fal/Youtube-Thumbnails-Kontext-Dev-LoRA",
+    "revision": "4a1d36755b323b4acb38244f36f6cd7a6af809c0",
+    "weight_name": "thumbnails_lora_rank_32.safetensors",
+    "adapter_name": "thumbnail",
+    "weight": 0.45
+  },
+  "prompt_prefix": "Generate youtube thumbnails using text \"Your text\"",
+  "sampling": {
+    "width": 768,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 393216,
+    "_auto_resize": false
+  }
+}
