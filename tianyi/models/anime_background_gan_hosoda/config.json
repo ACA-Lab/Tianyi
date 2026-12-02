@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "akiyamasho/AnimeBackgroundGAN-Hosoda",
+    "revision": "088b541fd09b113b286fbd032b3ed3a77f5953ca",
+    "filename": "hosoda_mamoru.pth"
+  },
+  "sampling": {
+    "max_dimension": 1280
+  }
+}
