@@ -385,6 +385,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.1 LongCat step 1000 (M001133)](tianyi/models/wan21_longcat_step1000/) | [infer.py](tianyi/models/wan21_longcat_step1000/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.684474 |
 | [Wan2.1 LongCat step 1500 (M001134)](tianyi/models/wan21_longcat_step1500/) | [infer.py](tianyi/models/wan21_longcat_step1500/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.685743 |
 | [Wan2.1 LongCat step 500 (M001135)](tianyi/models/wan21_longcat_step500/) | [infer.py](tianyi/models/wan21_longcat_step500/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.685008 |
+| [Wan2.1 T2V LightX2V Step Distill (M001138)](tianyi/models/wan21_t2v_lightx2v_distill/) | [infer.py](tianyi/models/wan21_t2v_lightx2v_distill/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.711687 |
 | [Animagine XL (M001146)](tianyi/models/animagine_xl/) | [infer.py](tianyi/models/animagine_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Anime Detailer XL LoRA (M001148)](tianyi/models/anime_detailer_xl_lora/) | [infer.py](tianyi/models/anime_detailer_xl_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Anything v3.1 (M001149)](tianyi/models/anything_v3_1/) | [infer.py](tianyi/models/anything_v3_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |

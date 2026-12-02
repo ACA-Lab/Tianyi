@@ -1,0 +1,40 @@
+{
+  "checkpoint": {
+    "repo_id": "lightx2v/Wan2.1-T2V-14B-StepDistill-CfgDistill-Lightx2v",
+    "revision": "14734f864b35505d8abf94dcca65b96642fa618f",
+    "allow_patterns": [
+      "distill_models/Wan2.1_VAE.pth",
+      "distill_models/config.json",
+      "distill_models/distill_model.safetensors",
+      "distill_models/google/umt5-xxl/special_tokens_map.json",
+      "distill_models/google/umt5-xxl/spiece.model",
+      "distill_models/google/umt5-xxl/tokenizer.json",
+      "distill_models/google/umt5-xxl/tokenizer_config.json",
+      "distill_models/models_t5_umt5-xxl-enc-bf16.pth"
+    ]
+  },
+  "pipeline": {
+    "model_cls": "wan2.1",
+    "task": "t2v",
+    "distill_method": "dmd2"
+  },
+  "offload": {
+    "cpu_offload": true,
+    "offload_granularity": "block",
+    "text_encoder_offload": true,
+    "vae_offload": false
+  },
+  "sampling": {
+    "attn_mode": "torch_sdpa",
+    "infer_steps": 4,
+    "num_frames": 81,
+    "size": [
+      480,
+      832
+    ],
+    "guidance_scale": 1.0,
+    "sample_shift": 5.0
+  },
+  "subfolder": "distill_models",
+  "denoiser": "distill_model.safetensors"
+}
