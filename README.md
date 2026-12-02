@@ -302,6 +302,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FlashSDXL (M000925)](tianyi/models/flash_sdxl/) | [infer.py](tianyi/models/flash_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
 | [JoyAI Image Edit (M000939)](tianyi/models/joyai_image_edit/) | [infer.py](tianyi/models/joyai_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.822 |
 | [Azzy (M000944)](tianyi/models/azzy/) | [infer.py](tianyi/models/azzy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.650000 |
+| [Sammod (M000949)](tianyi/models/sammod/) | [infer.py](tianyi/models/sammod/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [7th Heaven Izumi Abyssdiff (M000950)](tianyi/models/seventh_heaven_izumi_abyssdiff/) | [infer.py](tianyi/models/seventh_heaven_izumi_abyssdiff/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
 | [Double Exposure Diffusion (M000952)](tianyi/models/double_exposure_diffusion/) | [infer.py](tianyi/models/double_exposure_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Anything Midjourney v4.1 (M000955)](tianyi/models/anything_midjourney_v4_1/) | [infer.py](tianyi/models/anything_midjourney_v4_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
