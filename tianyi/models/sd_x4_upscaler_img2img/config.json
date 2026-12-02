@@ -1,0 +1,9 @@
+{
+  "repo_id": "radames/stable-diffusion-x4-upscaler-img2img",
+  "revision": "0d7f0c94fc46e6d3a9350a12463194c10381847c",
+  "sampling": {
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "noise_level": 20
+  }
+}
