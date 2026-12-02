@@ -1,0 +1,19 @@
+{
+  "base": {
+    "pretrained_model_name_or_path": "a-r-r-o-w/LTX-Video-0.9.1-diffusers",
+    "revision": "d1f5a9f462ff42bb3d5b0a4468c058ea4acd27bb"
+  },
+  "generator_device": "cpu",
+  "fps": 24,
+  "sampling": {
+    "height": 480,
+    "width": 704,
+    "num_frames": 161,
+    "frame_rate": 25,
+    "num_inference_steps": 50,
+    "negative_prompt": "worst quality, inconsistent motion, blurry, jittery, distorted",
+    "guidance_scale": 3,
+    "decode_timestep": 0.03,
+    "decode_noise_scale": 0.025
+  }
+}

@@ -1,4 +1,4 @@
-"""Generate CogVideoX and HunyuanVideo LoRA clips from single or JSONL requests."""
+"""Generate Diffusers video clips from single or JSONL requests."""
 
 import argparse
 import json
@@ -52,11 +52,12 @@ def run_cli(load_pipeline, config_path, save_video=write_video):
 
     config = json.loads(config_path.read_text())
     pipe = load_pipeline(config)
-    lora = Path(hf_hub_download(**config["lora"]))
-    pipe.load_lora_weights(
-        str(lora.parent), weight_name=lora.name, adapter_name=config["adapter_name"]
-    )
-    pipe.set_adapters([config["adapter_name"]], [config["adapter_scale"]])
+    if "lora" in config:
+        lora = Path(hf_hub_download(**config["lora"]))
+        pipe.load_lora_weights(
+            str(lora.parent), weight_name=lora.name, adapter_name=config["adapter_name"]
+        )
+        pipe.set_adapters([config["adapter_name"]], [config["adapter_scale"]])
     pipe.enable_model_cpu_offload()
     with torch.inference_mode():
         for row in requests:
@@ -64,7 +65,7 @@ def run_cli(load_pipeline, config_path, save_video=write_video):
                 row["seed"]
             )
             frames = pipe(
-                prompt=config["prompt_prefix"] + row["prompt"],
+                prompt=config.get("prompt_prefix", "") + row["prompt"],
                 generator=generator,
                 **config["sampling"],
             ).frames[0]
