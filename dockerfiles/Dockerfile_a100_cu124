@@ -65,6 +65,20 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers037 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers037 python -c "from diffusers import Flux2KleinPipeline"
 LABEL io.github.aca-lab.tianyi.diffusers037=1
 
+# RefControl Depth uses the author's CPU Depth Anything V2 annotator.
+ARG CONTROLNET_AUX_REV=12f35647f0d510e03b45a47fb420fe1245a575df
+RUN curl -fsSL "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$CONTROLNET_AUX_REV" -o /tmp/controlnet-aux.tar.gz \
+    && mkdir -p /opt/tianyi/controlnet-aux \
+    && tar -xzf /tmp/controlnet-aux.tar.gz -C /opt/tianyi/controlnet-aux --strip-components=1 \
+        "comfyui_controlnet_aux-$CONTROLNET_AUX_REV/LICENSE.txt" \
+        "comfyui_controlnet_aux-$CONTROLNET_AUX_REV/README.md" \
+        "comfyui_controlnet_aux-$CONTROLNET_AUX_REV/src/custom_controlnet_aux/__init__.py" \
+        "comfyui_controlnet_aux-$CONTROLNET_AUX_REV/src/custom_controlnet_aux/util.py" \
+        "comfyui_controlnet_aux-$CONTROLNET_AUX_REV/src/custom_controlnet_aux/depth_anything_v2" \
+    && rm /tmp/controlnet-aux.tar.gz \
+    && PYTHONPATH=/opt/tianyi/controlnet-aux/src python -c "from custom_controlnet_aux.depth_anything_v2 import DepthAnythingV2Detector"
+LABEL io.github.aca-lab.tianyi.refcontrol-depth=1
+
 # Stable Cascade loads the 0.39 implementation with the shared PyTorch and Transformers versions.
 RUN python -m pip install --no-deps --target /opt/tianyi/diffusers039 diffusers==0.39.0 \
     && PYTHONPATH=/opt/tianyi/diffusers039 python -c "from diffusers import StableCascadeDecoderPipeline, StableCascadePriorPipeline; from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel"
