@@ -1,0 +1,13 @@
+{
+  "repo_id": "lllyasviel/control_v11p_sd15_mlsd",
+  "revision": "f6d481b1e7346b5067de10288329e64cb4d39537",
+  "coco_condition": "mlsd",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  },
+  "variant": "fp16",
+  "condition_profile": "a100-cu124-controlnet-aux010"
+}
