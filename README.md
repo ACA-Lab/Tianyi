@@ -299,6 +299,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Ghibli Kontext LoRA (M001027)](tianyi/models/ghibli_kontext_lora/) | [infer.py](tianyi/models/ghibli_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.674 |
 | [Kolors (M001046)](tianyi/models/kolors/) | [infer.py](tianyi/models/kolors/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
 | [Kolors image-to-image (M001047)](tianyi/models/kolors_img2img/) | [infer.py](tianyi/models/kolors_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.552 |
+| [Kolors Inpainting (M001048)](tianyi/models/kolors_inpainting/) | [infer.py](tianyi/models/kolors_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.502 |
 | [DreamBooth Avatar (M001057)](tianyi/models/dreambooth_avatar/) | [infer.py](tianyi/models/dreambooth_avatar/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Stable Diffusion Naruto (M001059)](tianyi/models/sd_naruto/) | [infer.py](tianyi/models/sd_naruto/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Stable Diffusion Pokémon (M001060)](tianyi/models/sd_pokemon/) | [infer.py](tianyi/models/sd_pokemon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.11875 |

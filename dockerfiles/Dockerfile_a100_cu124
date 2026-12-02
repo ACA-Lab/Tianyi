@@ -65,6 +65,16 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers037 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers037 python -c "from diffusers import Flux2KleinPipeline"
 LABEL io.github.aca-lab.tianyi.diffusers037=1
 
+# Use the original Kolors inpainting implementation and the RMBG predictor's CPU dependencies.
+ARG KOLORS_REV=038818d244ed103056abd10f429729a26af4d239
+RUN python -m pip install --no-deps --target /opt/tianyi/kolors-inpaint kornia==0.7.4 kornia-rs==0.1.14 \
+    && curl -fsSL "https://codeload.github.com/Kwai-Kolors/Kolors/tar.gz/$KOLORS_REV" -o /tmp/kolors.tar.gz \
+    && tar -xzf /tmp/kolors.tar.gz -C /opt/tianyi/kolors-inpaint --strip-components=1 \
+        "Kolors-$KOLORS_REV/LICENSE" "Kolors-$KOLORS_REV/kolors" \
+    && rm /tmp/kolors.tar.gz \
+    && PYTHONPATH=/opt/tianyi/kolors-inpaint python -c "import kornia; from kolors.pipelines.pipeline_stable_diffusion_xl_chatglm_256_inpainting import StableDiffusionXLInpaintPipeline"
+LABEL io.github.aca-lab.tianyi.kolors-inpaint=1
+
 # The 360-degree ERP editor uses the author's CPU projection and Diffusers 0.37.1.
 ARG PANORAMA_STICKERS_REV=732146a0f1dcbafe9ce331401e4465d95e42abe1
 RUN python -m pip install --no-deps --target /opt/tianyi/pano-erp diffusers==0.37.1 \

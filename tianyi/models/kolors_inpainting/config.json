@@ -1,0 +1,12 @@
+{
+  "repo_id": "Kwai-Kolors/Kolors-Inpainting",
+  "revision": "3bb98b424c9aa02d11164bf78904a3e7fba17c09",
+  "sampling": {
+    "width": 768,
+    "height": 1024,
+    "num_inference_steps": 25,
+    "guidance_scale": 6.0,
+    "negative_prompt": "残缺的手指，畸形的手指，畸形的手，残肢，模糊，低质量",
+    "strength": 0.999
+  }
+}
