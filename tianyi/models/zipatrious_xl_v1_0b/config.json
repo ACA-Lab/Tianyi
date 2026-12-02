@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "deadman44/SDXL_Photoreal_Merged_Models",
+    "revision": "908b950d7f8e061c86aecf6adf8f0a59cc8ad829",
+    "filename": "Zipatrious_XL_v1.0b.safetensors"
+  },
+  "torch_dtype": "float16",
+  "cpu_threads": null,
+  "load_options": {},
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}

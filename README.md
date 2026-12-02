@@ -163,6 +163,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Uncanny Valley (M000467)](tianyi/models/uncanny_valley/) | [infer.py](tianyi/models/uncanny_valley/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [El Dorado (M000468)](tianyi/models/el_dorado/) | [infer.py](tianyi/models/el_dorado/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [El Zipang (M000469)](tianyi/models/el_zipang/) | [infer.py](tianyi/models/el_zipang/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
+| [Zipatrious XL v1.0b (M000470)](tianyi/models/zipatrious_xl_v1_0b/) | [infer.py](tianyi/models/zipatrious_xl_v1_0b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Haru no Sumi (M000484)](tianyi/models/haru_no_sumi/) | [infer.py](tianyi/models/haru_no_sumi/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.06250 |
 | [Dreamer SDXL ControlNet Inpaint (M000488)](tianyi/models/dreamer_sdxl_controlnet_inpaint/) | [infer.py](tianyi/models/dreamer_sdxl_controlnet_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.51 |
 | [FLUX.2 Klein Blueprint Wireframe (M000489)](tianyi/models/klein_blueprint_wireframe/) | [infer.py](tianyi/models/klein_blueprint_wireframe/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.81 |
