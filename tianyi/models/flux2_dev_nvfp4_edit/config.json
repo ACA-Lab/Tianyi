@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "repo_id": "Comfy-Org/flux2-dev",
+      "revision": "9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7",
+      "filename": "split_files/vae/flux2-vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "Comfy-Org/flux2-dev",
+      "revision": "9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7",
+      "filename": "split_files/text_encoders/mistral_3_small_flux2_fp8.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "black-forest-labs/FLUX.2-dev-NVFP4",
+      "revision": "142b87e70bc3006937b7093d89ff287b5f59f071",
+      "filename": "flux2-dev-nvfp4-mixed.safetensors",
+      "folder": "diffusion_models"
+    }
+  ],
+  "server_args": []
+}

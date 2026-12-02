@@ -96,6 +96,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Golf Course Generator (M000215)](tianyi/models/golf_course_generator/) | [infer.py](tianyi/models/golf_course_generator/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [FLUX.1 Fill Dev (M000224)](tianyi/models/flux1_fill_dev/) | [infer.py](tianyi/models/flux1_fill_dev/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.496 |
 | [FLUX.2 [dev] (M000229)](tianyi/models/flux2_dev/) | [infer.py](tianyi/models/flux2_dev/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
+| [black-forest-labs FLUX.2-dev-NVFP4 (M000230)](tianyi/models/flux2_dev_nvfp4_edit/) | [infer.py](tianyi/models/flux2_dev_nvfp4_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.79 |
 | [FLUX.2 Klein 4B image editing (M000231)](tianyi/models/flux2_klein_4b_edit/) | [infer.py](tianyi/models/flux2_klein_4b_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.824 |
 | [FLUX.2 Klein 9B image editing (M000234)](tianyi/models/flux2_klein_9b_edit/) | [infer.py](tianyi/models/flux2_klein_9b_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.788 |
 | [FLUX.2 Klein 9B FP8 (M000235)](tianyi/models/flux2_klein_9b_fp8_edit/) | [infer.py](tianyi/models/flux2_klein_9b_fp8_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.79 |
