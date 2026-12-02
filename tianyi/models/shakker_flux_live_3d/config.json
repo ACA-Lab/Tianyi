@@ -9,7 +9,10 @@
     "width": 1024,
     "height": 1024,
     "num_inference_steps": 28,
-    "guidance_scale": 3.5
+    "guidance_scale": 3.5,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
   },
   "upcast_vae": true,
   "scheduler": {
