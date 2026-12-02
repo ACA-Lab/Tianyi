@@ -1,0 +1,23 @@
+{
+  "controlnet": {
+    "repo_id": "XLabs-AI/flux-controlnet-depth-v3",
+    "revision": "d946476a271141641dd66159711a91c154317c70",
+    "filename": "flux-depth-controlnet-v3.safetensors"
+  },
+  "condition": "depth",
+  "geneval_references": "coco_val2014.jsonl",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_steps": 12,
+    "guidance": 4,
+    "control_weight": 0.8,
+    "true_gs": 3,
+    "neg_prompt": "",
+    "timestep_to_start_cfg": 0
+  },
+  "depth_estimator": {
+    "pretrained_model_name_or_path": "Intel/dpt-hybrid-midas",
+    "revision": "11eaf7a1cf4bd70740697dbc216f98980c0aeb03"
+  }
+}
