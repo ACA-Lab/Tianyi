@@ -1,0 +1,12 @@
+{
+  "repo_id": "OzzyGT/RealVisXL_V4.0_inpainting",
+  "revision": "d96a5d31bda33a1295cac59cae975b5ac4875339",
+  "sampling": {
+    "width": 768,
+    "height": 768,
+    "strength": 0.9999,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.0,
+    "negative_prompt": "blurry, deformed, duplicate hydrant, low quality"
+  }
+}
