@@ -78,6 +78,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Benjamin Paine SD 1.5 Inpainting (M000201)](tianyi/models/benjamin_paine_sd15_inpainting/) | [infer.py](tianyi/models/benjamin_paine_sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
 | [KoolCogVideoX-2B (M000208)](tianyi/models/kool_cogvideox_2b/) | [infer.py](tianyi/models/kool_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.658795 |
 | [Golf Course Generator (M000215)](tianyi/models/golf_course_generator/) | [infer.py](tianyi/models/golf_course_generator/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [FLUX.2 Klein 4B image editing (M000231)](tianyi/models/flux2_klein_4b_edit/) | [infer.py](tianyi/models/flux2_klein_4b_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.824 |
 | [Graphic Novel Illustration (M000246)](tianyi/models/graphic_novel_illustration/) | [infer.py](tianyi/models/graphic_novel_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Storyboard Sketch (M000247)](tianyi/models/storyboard_sketch/) | [infer.py](tianyi/models/storyboard_sketch/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.40625 |
 | [Blue Pencil v9b (M000249)](tianyi/models/blue_pencil_v9b/) | [infer.py](tianyi/models/blue_pencil_v9b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
