@@ -59,6 +59,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion v1.1 (M000395)](tianyi/models/stable_diffusion_v1_1/) | [infer.py](tianyi/models/stable_diffusion_v1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Stable Diffusion v1.2 (M000396)](tianyi/models/stable_diffusion_v1_2/) | [infer.py](tianyi/models/stable_diffusion_v1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Stable Diffusion v1.3 (M000397)](tianyi/models/stable_diffusion_v1_3/) | [infer.py](tianyi/models/stable_diffusion_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
+| [BPModel (M000418)](tianyi/models/bp_model/) | [infer.py](tianyi/models/bp_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
 | [Cats Musical Diffusion (M000437)](tianyi/models/cats_musical_diffusion/) | [infer.py](tianyi/models/cats_musical_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.58125 |
 | [Van Gogh Diffusion (M000440)](tianyi/models/van_gogh_diffusion/) | [infer.py](tianyi/models/van_gogh_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Protogen Nova (M000446)](tianyi/models/protogen_nova/) | [infer.py](tianyi/models/protogen_nova/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |

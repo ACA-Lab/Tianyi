@@ -18,7 +18,7 @@ def load_pipeline(config, device="cuda:0"):
     return StableDiffusionPipeline.from_pretrained(
         Path(index).parent,
         local_files_only=True,
-        torch_dtype=torch.float16,
+        torch_dtype=getattr(torch, config.get("torch_dtype", "float16")),
         **config["load_options"],
     ).to(device)
 
