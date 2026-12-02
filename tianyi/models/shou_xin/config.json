@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "Datou1111/shou_xin",
+    "filename": "shou_xin.safetensors",
+    "revision": "5b6bd7c1f0f3dc4beb60cacf2068c4cdb7ed6310"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256,
+    "num_images_per_prompt": 1
+  }
+}
