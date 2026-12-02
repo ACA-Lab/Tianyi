@@ -194,7 +194,7 @@ def image_requests(description):
     return requests
 
 
-def run_image_to_video(
+def run_image_workflow(
     model_dir,
     description,
     *,
@@ -203,6 +203,7 @@ def run_image_to_video(
     format_prompt=str,
     center_crop=None,
     prompt_key="text",
+    seed_field="noise_seed",
     seed_nodes=("12",),
     save_node="21",
     output_key="images",
@@ -234,7 +235,7 @@ def run_image_to_video(
                     "prompt_prefix", ""
                 ) + format_prompt(request["prompt"])
                 for node in seed_nodes:
-                    graph[node]["inputs"]["noise_seed"] = request["seed"]
+                    graph[node]["inputs"][seed_field] = request["seed"]
                 graph[save_node]["inputs"]["filename_prefix"] = f"video-{i:03d}"
                 save_output(
                     server,
@@ -245,3 +246,6 @@ def run_image_to_video(
                     output_key,
                     encode,
                 )
+
+
+run_image_to_video = run_image_workflow

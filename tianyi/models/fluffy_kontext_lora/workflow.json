@@ -1,0 +1,159 @@
+{
+  "124": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "187",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    }
+  },
+  "182": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "184",
+        0
+      ]
+    }
+  },
+  "180": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "precision",
+      "images": [
+        "177",
+        0
+      ]
+    }
+  },
+  "39": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "183": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux1-kontext-dev.safetensors",
+      "weight_dtype": "fp8_e4m3fn_fast"
+    }
+  },
+  "184": {
+    "class_type": "DualCLIPLoader",
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5xxl_fp8_e4m3fn.safetensors",
+      "type": "flux",
+      "device": "default"
+    }
+  },
+  "187": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "bicubic",
+      "megapixels": 1,
+      "image": [
+        "133",
+        0
+      ],
+      "resolution_steps": 1
+    }
+  },
+  "176": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "181",
+        0
+      ],
+      "latent": [
+        "124",
+        0
+      ]
+    }
+  },
+  "178": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 42,
+      "steps": 25,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "186",
+        0
+      ],
+      "positive": [
+        "179",
+        0
+      ],
+      "negative": [
+        "182",
+        0
+      ],
+      "latent_image": [
+        "124",
+        0
+      ]
+    }
+  },
+  "177": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "178",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    }
+  },
+  "186": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "fluffy-kontext-lora.safetensors",
+      "strength_model": 1.0000000000000002,
+      "model": [
+        "183",
+        0
+      ]
+    }
+  },
+  "133": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "frozen_condition.png"
+    }
+  },
+  "179": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "guidance": 2.5,
+      "conditioning": [
+        "176",
+        0
+      ]
+    }
+  },
+  "181": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "make this object fluffy",
+      "clip": [
+        "184",
+        0
+      ]
+    }
+  }
+}
