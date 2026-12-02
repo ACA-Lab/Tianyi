@@ -1,0 +1,9 @@
+{
+  "repo_id": "Lykon/dreamshaper-8-inpainting",
+  "revision": "a09e9d0bb9849aaf46c8fc59dfa604796da15a39",
+  "sampling": {
+    "num_inference_steps": 25,
+    "guidance_scale": 7.5,
+    "strength": 1.0
+  }
+}
