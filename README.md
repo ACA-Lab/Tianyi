@@ -364,6 +364,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [PixArt-XL/2 1024 MS (M001545)](tianyi/models/pixart_xl_2_1024_ms/) | [infer.py](tianyi/models/pixart_xl_2_1024_ms/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [PixArt-Sigma SDXL-VAE T5 (M001546)](tianyi/models/pixart_sigma_sdxlvae_t5/) | [infer.py](tianyi/models/pixart_sigma_sdxlvae_t5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Woolitize (M001555)](tianyi/models/woolitize/) | [infer.py](tianyi/models/woolitize/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
+| [Playground v2 1024px Aesthetic (M001556)](tianyi/models/playground_v2_1024px_aesthetic/) | [infer.py](tianyi/models/playground_v2_1024px_aesthetic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.38125000000000003 |
 | [Playground v2 512px Base (M001557)](tianyi/models/playground_v2_512px_base/) | [infer.py](tianyi/models/playground_v2_512px_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [Playground v2.5 (M001558)](tianyi/models/playground_v2_5/) | [infer.py](tianyi/models/playground_v2_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [Watermark Remover Kontext LoRA (M001573)](tianyi/models/watermark_remover_kontext_lora/) | [infer.py](tianyi/models/watermark_remover_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
