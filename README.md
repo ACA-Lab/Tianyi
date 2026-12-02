@@ -316,6 +316,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Portrait+ (M002232)](tianyi/models/portrait_plus/) | [infer.py](tianyi/models/portrait_plus/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [Timeless Diffusion (M002233)](tianyi/models/timeless_diffusion/) | [infer.py](tianyi/models/timeless_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [WavyFusion (M002234)](tianyi/models/wavyfusion/) | [infer.py](tianyi/models/wavyfusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [ChilloutMix (windwhinny) (M002250)](tianyi/models/chilloutmix_windwhinny/) | [infer.py](tianyi/models/chilloutmix_windwhinny/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [HXHY Realistic Kontext LoRA (M002269)](tianyi/models/hxhy_realistic_kontext_lora/) | [infer.py](tianyi/models/hxhy_realistic_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.574 |
 | [TryOn7 Kontext LoRA (M002293)](tianyi/models/tryon7_kontext_lora/) | [infer.py](tianyi/models/tryon7_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
