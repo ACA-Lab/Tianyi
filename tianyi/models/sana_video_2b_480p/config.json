@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repo_id": "Efficient-Large-Model/SANA-Video_2B_480p_diffusers",
+    "revision": "db5f398b13ca086d09a50ce156c20527773841b1",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/chat_template.jinja",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "generator_device": "cuda:0",
+  "fps": 16,
+  "sampling": {
+    "height": 480,
+    "width": 832,
+    "frames": 81,
+    "negative_prompt": "A chaotic sequence with misshapen, deformed limbs in heavy motion blur, sudden disappearance, jump cuts, jerky movements, rapid shot changes, frames out of sync, inconsistent character shapes, temporal artifacts, jitter, and ghosting effects, creating a disorienting visual experience.",
+    "guidance_scale": 6,
+    "num_inference_steps": 50,
+    "output_type": "pil",
+    "clean_caption": false,
+    "use_resolution_binning": true
+  },
+  "placement": "cuda"
+}
