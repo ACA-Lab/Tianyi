@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "flymy-ai/qwen-image-edit-2509-inscene-lora",
+    "revision": "7ea7771bc3deb9dac125efe2c0c036dbd685ec67",
+    "filename": "pytorch_lora_weights.safetensors"
+  },
+  "adapter_name": "inscene_2509",
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "num_inference_steps": 50,
+    "num_images_per_prompt": 1
+  }
+}
