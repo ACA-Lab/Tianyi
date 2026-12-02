@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "reverentelusarca/flux-kontext-zoom-out-lora",
+    "revision": "e1129d8098e60a7b8be3b4bfb7186fdafe8bc4d6",
+    "weight_name": "zoomout-fal-v1.safetensors"
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
