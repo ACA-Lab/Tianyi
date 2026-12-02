@@ -113,6 +113,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Half Illustration (M000466)](tianyi/models/half_illustration/) | [infer.py](tianyi/models/half_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8812500000000001 |
 | [Uncanny Valley (M000467)](tianyi/models/uncanny_valley/) | [infer.py](tianyi/models/uncanny_valley/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [El Dorado (M000468)](tianyi/models/el_dorado/) | [infer.py](tianyi/models/el_dorado/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
+| [El Zipang (M000469)](tianyi/models/el_zipang/) | [infer.py](tianyi/models/el_zipang/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Dreamer SDXL ControlNet Inpaint (M000488)](tianyi/models/dreamer_sdxl_controlnet_inpaint/) | [infer.py](tianyi/models/dreamer_sdxl_controlnet_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.51 |
 | [Cyberpunk Anime Diffusion (M000494)](tianyi/models/cyberpunk_anime_diffusion/) | [infer.py](tianyi/models/cyberpunk_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [DGSpitzer Art Diffusion (M000495)](tianyi/models/dgspitzer_art_diffusion/) | [infer.py](tianyi/models/dgspitzer_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.58125 |
