@@ -17,6 +17,10 @@ EDIT = {
     "pretrained_model_name_or_path": "Qwen/Qwen-Image-Edit",
     "revision": "ac7f9318f633fc4b5778c59367c8128225f1e3de",
 }
+EDIT_2511 = {
+    "pretrained_model_name_or_path": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+}
 LIGHTNING = {
     "repo_id": "lightx2v/Qwen-Image-Lightning",
     "revision": "e74da8d4e71a54b341de86aa9f8d2509165aa513",
@@ -44,11 +48,11 @@ def load_lightning(config):
     return pipe
 
 
-def edit_contained(pipe, request, sampling):
+def edit_contained(pipe, request, sampling, *, size=None):
     with Image.open(request["image"]) as source:
         image = ImageOps.contain(
             source.convert("RGB"),
-            (sampling["width"], sampling["height"]),
+            size or (sampling["width"], sampling["height"]),
             Image.Resampling.LANCZOS,
         )
     sample_image(pipe, request, sampling, image, generator_device="cpu")
@@ -63,8 +67,23 @@ def load_light_restoration(config):
     return pipe
 
 
-def load_original(config):
-    pipe = _load_base(QwenImageEditPipeline, EDIT)
-    _load_adapter(pipe, config["lora"], config.get("adapter_name"))
+def load_single(config, *, base=EDIT_2509, pipeline_class=QwenImageEditPlusPipeline):
+    pipe = _load_base(pipeline_class, base)
+    name = config.get("adapter_name")
+    _load_adapter(pipe, config["lora"], name)
+    if "adapter_weight" in config:
+        pipe.set_adapters([name], adapter_weights=[config["adapter_weight"]])
     pipe.enable_sequential_cpu_offload()
     return pipe
+
+
+def load_original(config):
+    return load_single(config, base=EDIT, pipeline_class=QwenImageEditPipeline)
+
+
+def edit_rgb(pipe, request, sampling, *, prompt_prefix=""):
+    with Image.open(request["image"]) as source:
+        image = source.convert("RGB")
+    if prompt_prefix:
+        request = {**request, "prompt": prompt_prefix + request["prompt"]}
+    sample_image(pipe, request, sampling, image, generator_device="cpu")
