@@ -1,0 +1,40 @@
+{
+  "unet": {
+    "repo_id": "Birchlabs/waifu-diffusion-xl-unofficial",
+    "revision": "e3e9ec8d0609b2f8f4e340644454ab95fe2a9fe8",
+    "allow_patterns": [
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.fp16.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.fp16.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}

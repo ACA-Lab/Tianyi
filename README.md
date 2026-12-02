@@ -264,6 +264,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Artstation Diffusion (M000790)](tianyi/models/artstation_diffusion/) | [infer.py](tianyi/models/artstation_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.50625 |
 | [Waifu Diffusion (M000791)](tianyi/models/waifu_diffusion/) | [infer.py](tianyi/models/waifu_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41250000000000003 |
 | [Waifu Diffusion v1.3 (M000792)](tianyi/models/waifu_diffusion_v1_3/) | [infer.py](tianyi/models/waifu_diffusion_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6 |
+| [Waifu Diffusion XL Aesthetic 0.9 (M000794)](tianyi/models/waifu_diffusion_xl/) | [infer.py](tianyi/models/waifu_diffusion_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.56875 |
 | [Evt V2 (M000798)](tianyi/models/evt_v2/) | [infer.py](tianyi/models/evt_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875000000000001 |
 | [Evt V3 (M000799)](tianyi/models/evt_v3/) | [infer.py](tianyi/models/evt_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Evt V4 Preview (M000800)](tianyi/models/evt_v4_preview/) | [infer.py](tianyi/models/evt_v4_preview/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
