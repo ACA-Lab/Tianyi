@@ -1,0 +1,10 @@
+{
+  "repo_id": "Kwai-Kolors/Kolors-diffusers",
+  "revision": "7e091c75199e910a26cd1b51ed52c28de5db3711",
+  "sampling": {
+    "strength": 0.3,
+    "negative_prompt": "",
+    "num_inference_steps": 50,
+    "guidance_scale": 5.0
+  }
+}
