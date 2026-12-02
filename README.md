@@ -257,6 +257,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Marvel What If Diffusion (M000913)](tianyi/models/marvel_what_if_diffusion/) | [infer.py](tianyi/models/marvel_what_if_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
 | [SynthwavePunk v2 (M000914)](tianyi/models/synthwave_punk_v2/) | [infer.py](tianyi/models/synthwave_punk_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [Grapefruit v3.1 (M000917)](tianyi/models/grapefruit_v3_1/) | [infer.py](tianyi/models/grapefruit_v3_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [Azzy (M000944)](tianyi/models/azzy/) | [infer.py](tianyi/models/azzy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.650000 |
 | [Double Exposure Diffusion (M000952)](tianyi/models/double_exposure_diffusion/) | [infer.py](tianyi/models/double_exposure_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Anything Midjourney v4.1 (M000955)](tianyi/models/anything_midjourney_v4_1/) | [infer.py](tianyi/models/anything_midjourney_v4_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [WAI Illustrious v8.0 (M000956)](tianyi/models/wai_illustrious_v80/) | [infer.py](tianyi/models/wai_illustrious_v80/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
