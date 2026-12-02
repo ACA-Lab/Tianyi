@@ -259,6 +259,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HassanBlend 1.5.1.2 (M000803)](tianyi/models/hassanblend_1_5_1_2/) | [infer.py](tianyi/models/hassanblend_1_5_1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [e621 Rising v3 (M000805)](tianyi/models/e621_rising_v3/) | [infer.py](tianyi/models/e621_rising_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2 |
 | [NSFW Uncensored (M000807)](tianyi/models/nsfw_uncensored/) | [infer.py](tianyi/models/nsfw_uncensored/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
+| [DateMix (M000808)](tianyi/models/datemix/) | [infer.py](tianyi/models/datemix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [LonganMix (M000809)](tianyi/models/longan_mix/) | [infer.py](tianyi/models/longan_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [RainierMix (M000810)](tianyi/models/rainier_mix/) | [infer.py](tianyi/models/rainier_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [FFXIV Cinematic Style v1.1 (M000812)](tianyi/models/ffxiv_cinematic_style/) | [infer.py](tianyi/models/ffxiv_cinematic_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
