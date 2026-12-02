@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "dataautogpt3/FLUX-SyntheticAnime",
+    "revision": "a304ded4dc9fc5e3bebe3df4e5f87582316b95a4",
+    "filename": "Flux_1_Dev_LoRA_syntheticanime.safetensors"
+  },
+  "adapter_name": "synthetic_anime",
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256
+  }
+}
