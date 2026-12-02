@@ -119,6 +119,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AuraFlow (M000620)](tianyi/models/aura_flow/) | [infer.py](tianyi/models/aura_flow/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [AuraFlow v0.2 (M000621)](tianyi/models/aura_flow_v0_2/) | [infer.py](tianyi/models/aura_flow_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [AuraFlow v0.3 (M000622)](tianyi/models/aura_flow_v0_3/) | [infer.py](tianyi/models/aura_flow_v0_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
+| [Plushie Kontext LoRA (M000633)](tianyi/models/plushie_kontext_lora/) | [infer.py](tianyi/models/plushie_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.496 |
 | [Realism Detailer Kontext LoRA (M000635)](tianyi/models/realism_detailer_kontext_lora/) | [infer.py](tianyi/models/realism_detailer_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [Wojak Kontext LoRA (M000637)](tianyi/models/wojak_kontext_lora/) | [infer.py](tianyi/models/wojak_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.59 |
 | [YouTube Thumbnails Kontext LoRA (M000638)](tianyi/models/youtube_thumbnails_kontext_lora/) | [infer.py](tianyi/models/youtube_thumbnails_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.572 |

@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "fal/Plushie-Kontext-Dev-LoRA",
+    "revision": "e0fd0c8adcac5e3d1a6b1e6276332fdf31bd2e45",
+    "weight_name": "plushie-kontext-dev-lora.safetensors"
+  },
+  "prompt_prefix": "Convert to plushie style",
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 2.5,
+    "max_area": 1048576,
+    "_auto_resize": true
+  }
+}
