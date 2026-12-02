@@ -1,0 +1,23 @@
+{
+  "controlnet": {
+    "pretrained_model_name_or_path": "xinsir/controlnet-depth-sdxl-1.0",
+    "revision": "961552fa2913e3aa82cdfb32cb51bf182d95207c"
+  },
+  "base": {
+    "pretrained_model_name_or_path": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c"
+  },
+  "geneval_references": "coco_val2014.jsonl",
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 20,
+    "guidance_scale": 6.5,
+    "controlnet_conditioning_scale": 0.8,
+    "negative_prompt": "blurry, low quality, distorted"
+  },
+  "depth_estimator": {
+    "pretrained_model_name_or_path": "Intel/dpt-hybrid-midas",
+    "revision": "11eaf7a1cf4bd70740697dbc216f98980c0aeb03"
+  }
+}
