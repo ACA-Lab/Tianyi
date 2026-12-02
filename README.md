@@ -303,6 +303,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [THUDM CogVideoX-5B I2V (M002082)](tianyi/models/thudm_cogvideox_5b_i2v/) | [infer.py](tianyi/models/thudm_cogvideox_5b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.86897 |
 | [InstructPix2Pix (M002086)](tianyi/models/instruct_pix2pix/) | [infer.py](tianyi/models/instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [CloneDiffusion (M002097)](tianyi/models/clone_diffusion/) | [infer.py](tianyi/models/clone_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
+| [Fantasy Card Diffusion (M002174)](tianyi/models/fantasy_card_diffusion/) | [infer.py](tianyi/models/fantasy_card_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75 |
 | [LTX 2.3 90s Animation (M002176)](tianyi/models/ltx23_90s_animation/) | [infer.py](tianyi/models/ltx23_90s_animation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.617616 |
 | [LTX 2.3 Claymation (M002177)](tianyi/models/ltx23_claymation/) | [infer.py](tianyi/models/ltx23_claymation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.565091 |
 | [LTX 2.3 Fantasy Realism (M002180)](tianyi/models/ltx23_fantasy_realism/) | [infer.py](tianyi/models/ltx23_fantasy_realism/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.679875 |
