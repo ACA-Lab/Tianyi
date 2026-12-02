@@ -1,0 +1,13 @@
+{
+  "repo_id": "lllyasviel/control_v11p_sd15_scribble",
+  "revision": "3564ec7b87dd706d5fc760d21c9e90bb160d1e9f",
+  "coco_condition": "scribble",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  },
+  "variant": "fp16",
+  "condition_profile": "a100-cu124-controlnet-aux010"
+}
