@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "artificialguybr/ColoringBookRedmond-V2",
+    "revision": "0e67e0de2b603db085e525e7f6194b24dc60033d",
+    "filename": "ColoringBookRedmond-ColoringBook-ColoringBookAF.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "num_images_per_prompt": 1
+  }
+}
