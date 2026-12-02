@@ -1,0 +1,41 @@
+{
+  "base": {
+    "repo_id": "Linaqruf/animagine-xl-2.0",
+    "revision": "6591f1e6747818b06e323f3f0ea3afea45edf2c8",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.fp16.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.fp16.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "Linaqruf/anime-detailer-xl-lora",
+    "revision": "0338a735b6076c636726b8c5701ed79832adfbde",
+    "filename": "anime-detailer-xl.safetensors"
+  },
+  "adapter_scale": 1.0,
+  "variant": "fp16",
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 12,
+    "negative_prompt": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry"
+  }
+}
