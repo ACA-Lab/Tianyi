@@ -292,6 +292,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Mitsua Diffusion One (M001285)](tianyi/models/mitsua_diffusion_one/) | [infer.py](tianyi/models/mitsua_diffusion_one/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41875 |
 | [Diffusion Fashion (M001295)](tianyi/models/diffusion_fashion/) | [infer.py](tianyi/models/diffusion_fashion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [LTX 2.3 Multi-Reference Character Storyboard (M001302)](tianyi/models/ltx23_character_storyboard/) | [infer.py](tianyi/models/ltx23_character_storyboard/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7871295060906514 |
+| [MyneFactory Base (M001310)](tianyi/models/mf_base/) | [infer.py](tianyi/models/mf_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [TrinArt Characters 19.2M (M001312)](tianyi/models/trinart_characters/) | [infer.py](tianyi/models/trinart_characters/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Stable Diffusion Logo Fine-Tune (M001342)](tianyi/models/logo_finetune/) | [infer.py](tianyi/models/logo_finetune/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [Arcane Diffusion (M001350)](tianyi/models/arcane_diffusion/) | [infer.py](tianyi/models/arcane_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
