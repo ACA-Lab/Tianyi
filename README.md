@@ -100,6 +100,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [KoolCogVideoX-2B (M000208)](tianyi/models/kool_cogvideox_2b/) | [infer.py](tianyi/models/kool_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.658795 |
 | [Helios-Base (M000211)](tianyi/models/helios_base/) | [infer.py](tianyi/models/helios_base/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.583533 |
 | [Helios-Distilled (M000212)](tianyi/models/helios_distilled/) | [infer.py](tianyi/models/helios_distilled/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.314385 |
+| [Helios-Mid (M000213)](tianyi/models/helios_mid/) | [infer.py](tianyi/models/helios_mid/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.302630 |
 | [Golf Course Generator (M000215)](tianyi/models/golf_course_generator/) | [infer.py](tianyi/models/golf_course_generator/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [FLUX.1 Fill Dev (M000224)](tianyi/models/flux1_fill_dev/) | [infer.py](tianyi/models/flux1_fill_dev/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.496 |
 | [FLUX.2 [dev] (M000229)](tianyi/models/flux2_dev/) | [infer.py](tianyi/models/flux2_dev/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
