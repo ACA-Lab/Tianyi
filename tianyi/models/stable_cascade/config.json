@@ -1,0 +1,52 @@
+{
+  "decoder": {
+    "repo_id": "stabilityai/stable-cascade",
+    "revision": "a89f66d459ae653e3b4d4f992a7c3789d0dc4d16",
+    "allow_patterns": [
+      "model_index.json",
+      "decoder/config.json",
+      "decoder/diffusion_pytorch_model.bf16.safetensors",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.bf16.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "vqgan/config.json",
+      "vqgan/diffusion_pytorch_model.bf16.safetensors"
+    ]
+  },
+  "prior": {
+    "repo_id": "stabilityai/stable-cascade-prior",
+    "revision": "7ca32c21c3b4d4e35bbb94fcfedfb4fa2259bd91",
+    "allow_patterns": [
+      "model_index.json",
+      "feature_extractor/preprocessor_config.json",
+      "image_encoder/config.json",
+      "image_encoder/model.bf16.safetensors",
+      "prior/config.json",
+      "prior/diffusion_pytorch_model.bf16.safetensors",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.bf16.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json"
+    ]
+  },
+  "sampling": {
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 20,
+    "guidance_scale": 4.0,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda",
+    "decoder_steps": 10,
+    "decoder_guidance_scale": 0.0
+  }
+}

@@ -60,6 +60,11 @@ RUN python -m pip install --target /opt/tianyi/pixart-caption beautifulsoup4==4.
     && PYTHONPATH=/opt/tianyi/pixart-caption python -c "from diffusers.utils import is_bs4_available, is_ftfy_available; assert is_bs4_available() and is_ftfy_available()"
 LABEL io.github.aca-lab.tianyi.pixart-caption=1
 
+# Stable Cascade loads the 0.39 implementation with the shared PyTorch and Transformers versions.
+RUN python -m pip install --no-deps --target /opt/tianyi/diffusers039 diffusers==0.39.0 \
+    && PYTHONPATH=/opt/tianyi/diffusers039 python -c "from diffusers import StableCascadeDecoderPipeline, StableCascadePriorPipeline; from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel"
+LABEL io.github.aca-lab.tianyi.diffusers039=1
+
 # Only the recorded FlashAttention consumers expose this extension on PYTHONPATH.
 ARG FLASH_ATTN_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
 RUN curl -fsSL "$FLASH_ATTN_WHEEL" -o /tmp/flash_attn-2.7.4.post1-cp310-cp310-linux_x86_64.whl \
