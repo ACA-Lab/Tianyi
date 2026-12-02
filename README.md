@@ -190,6 +190,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX 2.3 Claymation (M002177)](tianyi/models/ltx23_claymation/) | [infer.py](tianyi/models/ltx23_claymation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.565091 |
 | [LTX 2.3 Fantasy Realism (M002180)](tianyi/models/ltx23_fantasy_realism/) | [infer.py](tianyi/models/ltx23_fantasy_realism/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.679875 |
 | [LTX 2.3 Pixar Toon (M002181)](tianyi/models/ltx23_pixar_toon/) | [infer.py](tianyi/models/ltx23_pixar_toon/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.670836 |
+| [LTX 2.3 Post-Apocalyptic (M002182)](tianyi/models/ltx23_post_apocalyptic/) | [infer.py](tianyi/models/ltx23_post_apocalyptic/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.696253 |
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [HXHY Realistic Kontext LoRA (M002269)](tianyi/models/hxhy_realistic_kontext_lora/) | [infer.py](tianyi/models/hxhy_realistic_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.574 |
 | [TryOn7 Kontext LoRA (M002293)](tianyi/models/tryon7_kontext_lora/) | [infer.py](tianyi/models/tryon7_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
