@@ -1,0 +1,19 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+  "revision": "32773329fbe7e81a90ef971740e8ba4b0364ecf3",
+  "lora": {
+    "repo_id": "vafipas663/flux2-klein-base-9b-distill-lora",
+    "revision": "83dae95fef8b5bdd11fd503dab942e78d70c0931",
+    "weight_name": "flux-2-klein-9b_extracted_lora_rank_256-bf16.safetensors",
+    "adapter_name": "indexed",
+    "weight": 0.3
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  }
+}
