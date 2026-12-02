@@ -195,6 +195,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AnimateDiff Motion Adapter v1.5-3 (M000776)](tianyi/models/animatediff_motion_v15_3/) | [infer.py](tianyi/models/animatediff_motion_v15_3/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.652487 |
 | [Artstation Diffusion (M000790)](tianyi/models/artstation_diffusion/) | [infer.py](tianyi/models/artstation_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.50625 |
 | [Waifu Diffusion (M000791)](tianyi/models/waifu_diffusion/) | [infer.py](tianyi/models/waifu_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41250000000000003 |
+| [Evt V2 (M000798)](tianyi/models/evt_v2/) | [infer.py](tianyi/models/evt_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875000000000001 |
 | [HassanBlend 1.4 (M000802)](tianyi/models/hassanblend_1_4/) | [infer.py](tianyi/models/hassanblend_1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [HassanBlend 1.5.1.2 (M000803)](tianyi/models/hassanblend_1_5_1_2/) | [infer.py](tianyi/models/hassanblend_1_5_1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [FFXIV Cinematic Style v1.1 (M000812)](tianyi/models/ffxiv_cinematic_style/) | [infer.py](tianyi/models/ffxiv_cinematic_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
