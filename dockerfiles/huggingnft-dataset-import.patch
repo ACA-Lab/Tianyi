@@ -1,0 +1,8 @@
+--- a/huggingnft/lightweight_gan/lightweight_gan.py
++++ b/huggingnft/lightweight_gan/lightweight_gan.py
+@@ -31,2 +30,0 @@
+-
+-from datasets import load_dataset
+@@ -1113,0 +1112,2 @@
++        from datasets import load_dataset
++

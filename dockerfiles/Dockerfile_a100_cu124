@@ -520,3 +520,15 @@ RUN . /opt/tianyi/video-sources.env \
     done \
     && PYTHONPATH=/opt/tianyi/coco-caption /opt/python310/bin/python -c "from pycocoevalcap.bleu.bleu import Bleu; from pycocoevalcap.cider.cider import Cider"
 LABEL io.github.aca-lab.tianyi.coco-caption=1
+
+# HuggingNFT uses the inference interpreter and the existing Kornia 0.7.4 overlay.
+COPY huggingnft-dataset-import.patch /tmp/huggingnft-dataset-import.patch
+RUN . /opt/tianyi/video-sources.env \
+    && mkdir -p /opt/tianyi/huggingnft \
+    && curl -fsSL "https://codeload.github.com/AlekseyKorshuk/huggingnft/tar.gz/$HUGGINGNFT_REV" -o /tmp/huggingnft.tar.gz \
+    && tar -xzf /tmp/huggingnft.tar.gz -C /opt/tianyi/huggingnft --strip-components=1 "huggingnft-$HUGGINGNFT_REV/huggingnft" "huggingnft-$HUGGINGNFT_REV/LICENSE" \
+    && patch -d /opt/tianyi/huggingnft -p1 -i /tmp/huggingnft-dataset-import.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/huggingnft pyarrow==22.0.0 pytorch-fid==0.3.0 \
+    && PYTHONPATH=/opt/tianyi/huggingnft:/opt/tianyi/kolors-inpaint /opt/python310/bin/python -c 'from huggingnft.lightweight_gan.lightweight_gan import Generator; from pytorch_fid.inception import InceptionV3; import pyarrow.parquet' \
+    && rm /tmp/huggingnft.tar.gz /tmp/huggingnft-dataset-import.patch
+LABEL io.github.aca-lab.tianyi.huggingnft="1"
