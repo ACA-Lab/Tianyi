@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "Hemlok/RainierMix",
+    "revision": "46f8c7f9d4fc343ed31cc3411cca43c65b78f3d9"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null,
+    "feature_extractor": null
+  },
+  "sampling": {
+    "guidance_scale": 7.5,
+    "width": 512,
+    "num_inference_steps": 20,
+    "height": 512,
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda:0"
+  }
+}
