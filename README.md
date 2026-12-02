@@ -114,6 +114,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Van Gogh Diffusion (M000440)](tianyi/models/van_gogh_diffusion/) | [infer.py](tianyi/models/van_gogh_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Protogen Infinity (M000445)](tianyi/models/protogen_infinity/) | [infer.py](tianyi/models/protogen_infinity/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [Protogen Nova (M000446)](tianyi/models/protogen_nova/) | [infer.py](tianyi/models/protogen_nova/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
+| [Protogen v2.2 (M000447)](tianyi/models/protogen_v2_2/) | [infer.py](tianyi/models/protogen_v2_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Protogen x5.3 (M000449)](tianyi/models/protogen_x5_3/) | [infer.py](tianyi/models/protogen_x5_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Protogen x5.8 (M000450)](tianyi/models/protogen_x5_8/) | [infer.py](tianyi/models/protogen_x5_8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [FLUX Synthetic Anime (M000454)](tianyi/models/flux_synthetic_anime/) | [infer.py](tianyi/models/flux_synthetic_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
