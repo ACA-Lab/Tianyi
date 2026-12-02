@@ -1,0 +1,7 @@
+{
+  "repo_id": "huggingnft/boredapeyachtclub",
+  "revision": "0155d130b2951e3ed4889e4773d804a5979a8734",
+  "batch_size": 32,
+  "feature_raster": 256,
+  "blas_threads": 4
+}
