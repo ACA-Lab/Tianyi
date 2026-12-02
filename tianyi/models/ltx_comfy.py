@@ -1,0 +1,104 @@
+"""Run LTX video workflows through the ComfyUI server in the A100 image."""
+
+import json
+import shutil
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+from huggingface_hub import hf_hub_download
+
+COMFY = Path("/opt/ComfyUI")
+API = "http://127.0.0.1:8188"
+
+
+def prepare_workspace(work, models):
+    for folder in ("input", "output", "user", "temp"):
+        (work / folder).mkdir()
+    folders = {spec["folder"]: spec["folder"] for spec in models}
+    paths = {"tianyi": {"base_path": str(work / "models"), **folders}}
+    (work / "paths.yaml").write_text(json.dumps(paths))
+    for spec in models:
+        source = hf_hub_download(
+            spec["repo_id"], spec["filename"], revision=spec["revision"]
+        )
+        folder = work / "models" / spec["folder"]
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / Path(spec["filename"]).name).symlink_to(source)
+
+
+def api(path, payload=None):
+    request = Request(API + path)
+    if payload is not None:
+        request.add_header("Content-Type", "application/json")
+        request.data = json.dumps(payload).encode()
+    try:
+        with urlopen(request, timeout=60) as response:
+            return json.load(response)
+    except HTTPError as error:
+        raise RuntimeError(error.read().decode()) from error
+
+
+@contextmanager
+def comfy_server(work, args):
+    command = [
+        sys.executable,
+        COMFY / "main.py",
+        "--disable-auto-launch",
+        "--disable-api-nodes",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "8188",
+        "--user-directory",
+        work / "user",
+        "--input-directory",
+        work / "input",
+        "--output-directory",
+        work / "output",
+        "--temp-directory",
+        work / "temp",
+        "--extra-model-paths-config",
+        work / "paths.yaml",
+        "--database-url",
+        f"sqlite:///{work}/user/comfyui.db",
+        *args,
+    ]
+    with subprocess.Popen(command, cwd=COMFY) as server:
+        try:
+            while True:
+                if server.poll() is not None:
+                    raise RuntimeError(
+                        f"ComfyUI exited with status {server.returncode}"
+                    )
+                try:
+                    api("/system_stats")
+                except URLError:
+                    time.sleep(1)
+                else:
+                    break
+            yield server
+        finally:
+            server.terminate()
+
+
+def save_clip(server, work, graph, output):
+    identity = api("/prompt", {"prompt": graph})["prompt_id"]
+    while True:
+        if server.poll() is not None:
+            raise RuntimeError(f"ComfyUI exited with status {server.returncode}")
+        history = api(f"/history/{identity}")
+        if identity in history:
+            break
+        time.sleep(1)
+    result = history[identity]
+    if result["status"]["status_str"] != "success":
+        raise RuntimeError(json.dumps(result["status"]))
+    video = result["outputs"]["21"]["images"][0]
+    dest = Path(output)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(work / "output" / video["subfolder"] / video["filename"], dest)
