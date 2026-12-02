@@ -1,0 +1,11 @@
+{
+  "repo_id": "ShinoharaHare/Waifu-Inpaint-XL",
+  "revision": "a33e08f2ce957d0bd9974edddbe70fcd9b8f1680",
+  "sampling": {
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 28,
+    "strength": 0.9999,
+    "guidance_scale": 5.0
+  }
+}
