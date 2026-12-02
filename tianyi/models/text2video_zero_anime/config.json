@@ -1,0 +1,16 @@
+{
+  "repo_id": "PAIR/text2video-zero-controlnet-canny-anime",
+  "revision": "a899ef66873284213cc9f5f2eac3602166490b2e",
+  "sampling": {
+    "height": 256,
+    "width": 256,
+    "video_length": 4,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "motion_field_strength_x": 12,
+    "motion_field_strength_y": 12,
+    "t0": 44,
+    "t1": 47
+  },
+  "fps": 4
+}

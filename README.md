@@ -543,6 +543,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Plat Diffusion (M001516)](tianyi/models/plat_diffusion/) | [infer.py](tianyi/models/plat_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.25625000000000003 |
 | [PVC (M001517)](tianyi/models/pvc/) | [infer.py](tianyi/models/pvc/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.39375 |
 | [PVC v3 (M001518)](tianyi/models/pvc_v3/) | [infer.py](tianyi/models/pvc_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
+| [Text2Video-Zero Anime (M001520)](tianyi/models/text2video_zero_anime/) | [infer.py](tianyi/models/text2video_zero_anime/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.605544 |
 | [Texture2Albedo v2 (M001524)](tianyi/models/texture2albedo_v2/) | [infer.py](tianyi/models/texture2albedo_v2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.768 |
 | [InScene Kontext LoRA (M001531)](tianyi/models/inscene_kontext_lora/) | [infer.py](tianyi/models/inscene_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.69 |
 | [Qwen Image Edit InStyle (M001533)](tianyi/models/qwen_edit_instyle/) | [infer.py](tianyi/models/qwen_edit_instyle/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.62 |
