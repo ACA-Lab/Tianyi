@@ -26,7 +26,7 @@ case "$profile" in
                 ;;
             a100-cu124-meissonic)
                 required_label=io.github.aca-lab.tianyi.meissonic
-                required_value=1
+                required_value=2
                 ;;
             a100-cu124-drawatoon)
                 required_label=io.github.aca-lab.tianyi.drawatoon

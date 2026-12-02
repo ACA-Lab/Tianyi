@@ -472,6 +472,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [InstructIR (M001239)](tianyi/models/instructir/) | [infer.py](tianyi/models/instructir/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.434 |
 | [MeinaMix V10 (M001250)](tianyi/models/meina_mix_v10/) | [infer.py](tianyi/models/meina_mix_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [MeinaMix v11 (M001251)](tianyi/models/meina_mix_v11/) | [infer.py](tianyi/models/meina_mix_v11/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
+| [Meissonic (M001252)](tianyi/models/meissonic/) | [infer.py](tianyi/models/meissonic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48124999999999996 |
 | [LongCat-Image (M001253)](tianyi/models/longcat_image/) | [infer.py](tianyi/models/longcat_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [LongCat-Image-Dev (M001254)](tianyi/models/longcat_image_dev/) | [infer.py](tianyi/models/longcat_image_dev/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
 | [MagicalMix v2 (M001258)](tianyi/models/magical_mix_v2/) | [infer.py](tianyi/models/magical_mix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |

@@ -102,9 +102,12 @@ RUN . /opt/tianyi/meissonic.env \
     && mkdir -p "$package" && touch "$package/__init__.py" \
     && for file in pipeline.py transformer.py scheduler.py; do curl -fsSL "$release/src/$file" -o "$package/$file" || exit 1; done \
     && sed -i -e 's/^from src\.scheduler import/from .scheduler import/' -e 's/^from src\.transformer import/from .transformer import/' "$package/pipeline.py" \
+    && checkpoint="https://huggingface.co/MeissonFlow/Meissonic/resolve/$MEISSONIC_MODEL_REVISION" \
+    && curl -fsSL "$checkpoint/transformer/transformer.py" -o "$package/checkpoint_transformer.py" \
+    && curl -fsSL "$checkpoint/scheduler/scheduler.py" -o "$package/checkpoint_scheduler.py" \
     && curl -fsSL "$release/LICENSE" -o "$package/LICENSE" \
-    && python -c "from tianyi_meissonic.pipeline import Pipeline"
-LABEL io.github.aca-lab.tianyi.meissonic=1
+    && python -c "from tianyi_meissonic.pipeline import Pipeline; from tianyi_meissonic.checkpoint_transformer import Transformer2DModel; from tianyi_meissonic.checkpoint_scheduler import Scheduler"
+LABEL io.github.aca-lab.tianyi.meissonic=2
 
 # SDXS uses Qwen 3.5 through its own Transformers environment.
 RUN python -m venv --without-pip --system-site-packages /opt/sdxs \

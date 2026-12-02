@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "repo_id": "MeissonFlow/Meissonic",
+    "revision": "7ee5068bcebaaf6165e5d77c2969aa3b38e17b38"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model.safetensors",
+    "vqvae/config.json",
+    "vqvae/diffusion_pytorch_model.safetensors"
+  ],
+  "openclip": {
+    "repo_id": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c"
+  },
+  "openclip_weight": "open_clip_pytorch_model.bin",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "negative_prompt": "",
+    "generator_device": "cpu"
+  }
+}
