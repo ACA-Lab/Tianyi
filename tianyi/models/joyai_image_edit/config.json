@@ -1,0 +1,8 @@
+{
+  "repo_id": "jdopensource/JoyAI-Image-Edit-Diffusers",
+  "revision": "4b41fb25d961f37668750178ccbb380da326201c",
+  "sampling": {
+    "num_inference_steps": 40,
+    "guidance_scale": 4.0
+  }
+}
