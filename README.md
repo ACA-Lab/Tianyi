@@ -243,6 +243,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kandinsky 2.2 Composite (M000989)](tianyi/models/kandinsky_2_2_composite/) | [infer.py](tianyi/models/kandinsky_2_2_composite/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Kandinsky 2.2 Prior (M000991)](tianyi/models/kandinsky_2_2_prior/) | [infer.py](tianyi/models/kandinsky_2_2_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [Kandinsky 3 (M000992)](tianyi/models/kandinsky_3/) | [infer.py](tianyi/models/kandinsky_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
+| [Kohaku XL Delta (M001000)](tianyi/models/kohaku_xl_delta/) | [infer.py](tianyi/models/kohaku_xl_delta/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.20625 |
 | [Relighting Kontext LoRA V3 (M001026)](tianyi/models/relighting_kontext_lora_v3/) | [infer.py](tianyi/models/relighting_kontext_lora_v3/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.7 |
 | [Ghibli Kontext LoRA (M001027)](tianyi/models/ghibli_kontext_lora/) | [infer.py](tianyi/models/ghibli_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.674 |
 | [Kolors (M001046)](tianyi/models/kolors/) | [infer.py](tianyi/models/kolors/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
