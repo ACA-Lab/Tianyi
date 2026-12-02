@@ -385,6 +385,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Dark Victorian Artstyle (M001606)](tianyi/models/dark_victorian_artstyle/) | [infer.py](tianyi/models/dark_victorian_artstyle/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Fantassified Icons (M001607)](tianyi/models/fantassified_icons/) | [infer.py](tianyi/models/fantassified_icons/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Kawaiinimal Icons (M001608)](tianyi/models/kawaiinimal_icons/) | [infer.py](tianyi/models/kawaiinimal_icons/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
+| [Fantassified Icons v2 (M001609)](tianyi/models/fantassified_icons_v2/) | [infer.py](tianyi/models/fantassified_icons_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [Luna Diffusion (M001610)](tianyi/models/luna_diffusion/) | [infer.py](tianyi/models/luna_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [All-In-One Pixel Model (M001612)](tianyi/models/all_in_one_pixel_model/) | [infer.py](tianyi/models/all_in_one_pixel_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Borderlands (M001613)](tianyi/models/borderlands/) | [infer.py](tianyi/models/borderlands/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
