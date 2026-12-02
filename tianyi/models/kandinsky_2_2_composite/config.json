@@ -1,0 +1,60 @@
+{
+  "prior": {
+    "repo_id": "kandinsky-community/kandinsky-2-2-prior",
+    "revision": "9fc51ad5732afc5d031724219d22e6c42179c5a8",
+    "allow_patterns": [
+      "image_encoder/config.json",
+      "image_encoder/model.safetensors",
+      "image_processor/preprocessor_config.json",
+      "prior/config.json",
+      "prior/diffusion_pytorch_model.safetensors",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json"
+    ]
+  },
+  "decoder": {
+    "repo_id": "kandinsky-community/kandinsky-2-2-decoder",
+    "revision": "9ae140d347fed8ce6e8bb3005dcc1f48543bb8e3",
+    "allow_patterns": [
+      "movq/config.json",
+      "movq/diffusion_pytorch_model.safetensors",
+      "scheduler/scheduler_config.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "decoder_scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "linear",
+    "trained_betas": null,
+    "variance_type": "fixed_small",
+    "clip_sample": true,
+    "prediction_type": "epsilon",
+    "thresholding": false,
+    "dynamic_thresholding_ratio": 0.995,
+    "clip_sample_range": 1.0,
+    "sample_max_value": 1.0,
+    "timestep_spacing": "leading",
+    "steps_offset": 1,
+    "rescale_betas_zero_snr": false,
+    "set_alpha_to_one": false
+  },
+  "sampling": {
+    "prior_num_inference_steps": 25,
+    "prior_guidance_scale": 1.0,
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
