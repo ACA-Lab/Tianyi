@@ -595,6 +595,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Waifu Diffusion 1.5 Beta 3 (M002191)](tianyi/models/wd_1_5_beta3/) | [infer.py](tianyi/models/wd_1_5_beta3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Wan2.1 I2V 14B 480P Diffusers (M002194)](tianyi/models/wan21_i2v_14b_480p/) | [infer.py](tianyi/models/wan21_i2v_14b_480p/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.767572 |
 | [Wan2.1 I2V 14B 720P Diffusers (M002196)](tianyi/models/wan21_i2v_14b_720p/) | [infer.py](tianyi/models/wan21_i2v_14b_720p/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7830360994536399 |
+| [Wan2.2 TI2V 5B Diffusers (M002212)](tianyi/models/wan22_ti2v_5b/) | [infer.py](tianyi/models/wan22_ti2v_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.620395 |
 | [Qwen Edit 2511 Anything to Real Characters (M002222)](tianyi/models/qwen_edit_2511_real_characters/) | [infer.py](tianyi/models/qwen_edit_2511_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [FLUX.2 Klein Anything to Real Characters (M002223)](tianyi/models/klein_real_characters/) | [infer.py](tianyi/models/klein_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.778 |
 | [Würstchen (M002225)](tianyi/models/wuerstchen/) | [infer.py](tianyi/models/wuerstchen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
