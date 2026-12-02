@@ -360,6 +360,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX-Video 0.9.5 (M001114)](tianyi/models/ltx_video_095/) | [infer.py](tianyi/models/ltx_video_095/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.609635 |
 | [LTX-Video 0.9.7 Dev (M001115)](tianyi/models/ltx_video_097_dev/) | [infer.py](tianyi/models/ltx_video_097_dev/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.561228 |
 | [LTX-Video 0.9.7 Distilled (M001116)](tianyi/models/ltx_video_097_distilled/) | [infer.py](tianyi/models/ltx_video_097_distilled/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.699829 |
+| [LTX-Video 0.9.8 13B Distilled (M001117)](tianyi/models/ltx_video_098_13b_distilled/) | [infer.py](tianyi/models/ltx_video_098_13b_distilled/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.868801 |
 | [Qwen Image Edit 2511 Lightning 4-step BF16 (M001128)](tianyi/models/qwen_edit_2511_lightning_4step/) | [infer.py](tianyi/models/qwen_edit_2511_lightning_4step/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.798 |
 | [Animagine XL (M001146)](tianyi/models/animagine_xl/) | [infer.py](tianyi/models/animagine_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Anime Detailer XL LoRA (M001148)](tianyi/models/anime_detailer_xl_lora/) | [infer.py](tianyi/models/anime_detailer_xl_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
