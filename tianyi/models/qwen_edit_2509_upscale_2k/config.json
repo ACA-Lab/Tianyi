@@ -1,0 +1,17 @@
+{
+  "base": {
+    "repo_id": "Qwen/Qwen-Image-Edit-2509",
+    "revision": "d3968ef930e841f4c73640fb8afa3b306a78167e"
+  },
+  "lora": {
+    "repo_id": "starsfriday/Qwen-Image-Edit-2509-Upscale2K",
+    "revision": "d4f6074ae8cb7dada08ceaac3e5ef59110c1c0a5",
+    "weight_name": "qwen_image_edit_2509_upscale.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " ",
+    "num_images_per_prompt": 1
+  }
+}
