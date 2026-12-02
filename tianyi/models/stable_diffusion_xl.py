@@ -47,6 +47,10 @@ def load_pipeline(config, device="cuda:0", *, upcast_vae=False):
     if "filename" in repo:
         checkpoint = hf_hub_download(**repo)
         base = snapshot_download(**BASE_CONFIG)
+        if upcast_vae:
+            options["vae"] = Float32Decoder.from_single_file(
+                checkpoint, config=base, subfolder="vae", **options
+            )
         pipe = StableDiffusionXLPipeline.from_single_file(
             checkpoint, config=base, **options
         )
@@ -58,9 +62,9 @@ def load_pipeline(config, device="cuda:0", *, upcast_vae=False):
                 pipeline_dir, subfolder="vae", **options
             )
         pipe = StableDiffusionXLPipeline.from_pretrained(pipeline_dir, **options)
-        if upcast_vae:
-            pipe.vae.float()
-            pipe.vae.register_to_config(force_upcast=False)
+    if upcast_vae:
+        pipe.vae.float()
+        pipe.vae.register_to_config(force_upcast=False)
     pipe = pipe.to(device)
     if "scheduler" in config:
         scheduler = config["scheduler"]

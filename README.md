@@ -419,6 +419,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Anime Kawai Diffusion (M001449)](tianyi/models/anime_kawai_diffusion/) | [infer.py](tianyi/models/anime_kawai_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [PaperCutCraft v1 (M001450)](tianyi/models/papercutcraft_v1/) | [infer.py](tianyi/models/papercutcraft_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
 | [SD PixelArt SpriteSheet Generator (M001454)](tianyi/models/pixelart_spritesheet_generator/) | [infer.py](tianyi/models/pixelart_spritesheet_generator/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35 |
+| [Illustrious XL v0.1 (M001455)](tianyi/models/illustrious_xl_v0_1/) | [infer.py](tianyi/models/illustrious_xl_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.14375 |
 | [Ikea Instructions SDXL LoRA (M001483)](tianyi/models/ikea_instructions_xl/) | [infer.py](tianyi/models/ikea_instructions_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5125 |
 | [Ostris Qwen Green-Screen Inpainting (M001488)](tianyi/models/qwen_green_screen_inpainting/) | [infer.py](tianyi/models/qwen_green_screen_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.586 |
 | [Watercolor Style SDXL LoRA (M001491)](tianyi/models/watercolor_style_xl/) | [infer.py](tianyi/models/watercolor_style_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.0875 |

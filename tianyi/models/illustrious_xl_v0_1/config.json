@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "OnomaAIResearch/Illustrious-xl-early-release-v0",
+    "revision": "dca0dac303e6dc4b0c31d8001bc685b89b5d0204",
+    "filename": "Illustrious-XL-v0.1.safetensors"
+  },
+  "torch_dtype": "float16",
+  "load_options": {},
+  "cpu_threads": null,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
