@@ -1,0 +1,41 @@
+{
+  "base": {
+    "repo_id": "fluently/Fluently-XL-v2",
+    "revision": "44224fb05a9c7d346c4cf2fffe3d79a569256736",
+    "filename": "FluentlyXL-v2.safetensors"
+  },
+  "base_config": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+    "allow_patterns": [
+      "model_index.json",
+      "text_encoder/config.json",
+      "text_encoder_2/config.json",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "scheduler/scheduler_config.json",
+      "unet/config.json",
+      "vae/config.json"
+    ]
+  },
+  "adapter": {
+    "repo_id": "ehristoforu/dalle-3-xl-v2",
+    "revision": "34e6b1b7b8327ffd89930f9ec7ae5beb92b3d4d4",
+    "filename": "dalle-3-xl-lora-v2.safetensors"
+  },
+  "adapter_scale": 0.8,
+  "sampling": {
+    "generator_device": "cuda:0",
+    "negative_prompt": "blurry, low quality, distorted, malformed",
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 24,
+    "guidance_scale": 5.0
+  }
+}
