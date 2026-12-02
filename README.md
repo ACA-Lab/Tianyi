@@ -262,6 +262,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kolors (M001046)](tianyi/models/kolors/) | [infer.py](tianyi/models/kolors/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
 | [Kolors image-to-image (M001047)](tianyi/models/kolors_img2img/) | [infer.py](tianyi/models/kolors_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.552 |
 | [DreamBooth Avatar (M001057)](tianyi/models/dreambooth_avatar/) | [infer.py](tianyi/models/dreambooth_avatar/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
+| [Stable Diffusion Naruto (M001059)](tianyi/models/sd_naruto/) | [infer.py](tianyi/models/sd_naruto/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Guohua Diffusion (M001062)](tianyi/models/guohua_diffusion/) | [infer.py](tianyi/models/guohua_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [LCM LoRA SD 1.5 (M001065)](tianyi/models/lcm_lora_sd15/) | [infer.py](tianyi/models/lcm_lora_sd15/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [LCM LoRA SDXL (M001066)](tianyi/models/lcm_lora_sdxl/) | [infer.py](tianyi/models/lcm_lora_sdxl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.526 |
