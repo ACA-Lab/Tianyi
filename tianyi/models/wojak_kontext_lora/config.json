@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "fal/Wojak-Kontext-Dev-LoRA",
+    "revision": "d4c2df4d8af0f18650850361f8efe3c195a37f01",
+    "weight_name": "wojak-kontext-dev-lora.safetensors"
+  },
+  "prompt_prefix": "Convert to wojak style drawing",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
