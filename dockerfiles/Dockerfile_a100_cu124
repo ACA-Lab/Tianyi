@@ -116,8 +116,9 @@ RUN python -m venv --without-pip --system-site-packages /opt/sdxs \
 LABEL io.github.aca-lab.tianyi.sdxs=1
 
 # The Kontext Chinese Ink edit uses the pinned 0.41 development source with Transformers 5.8.1.
-ARG KONTEXT_DIFFUSERS_REV=1d5d056ecff3a8c1d887a7dd1aa66ca4a0323458
-RUN /opt/sdxs/bin/python -m pip install --no-deps --target /opt/tianyi/kontext041 \
+COPY model-sources.env /opt/tianyi/model-sources.env
+RUN . /opt/tianyi/model-sources.env \
+    && /opt/sdxs/bin/python -m pip install --no-deps --target /opt/tianyi/kontext041 \
         "diffusers @ https://codeload.github.com/huggingface/diffusers/tar.gz/$KONTEXT_DIFFUSERS_REV" \
         tokenizers==0.22.2 regex==2025.11.3 typer==0.20.0 \
     && PYTHONPATH=/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from diffusers import FluxKontextPipeline; from peft import PeftModel"
@@ -165,8 +166,8 @@ RUN python -m pip install --no-deps --target /opt/tianyi/flux-inpaint0302 diffus
 LABEL io.github.aca-lab.tianyi.alimama-flux=1
 
 # The InstructIR checkpoint uses the authors' restoration model and instruction head.
-ARG INSTRUCTIR_REV=3c0299ff6dc32cdd218ec02abbb92febab6fcfb2
-RUN curl -fsSL "https://codeload.github.com/mv-lab/InstructIR/tar.gz/$INSTRUCTIR_REV" -o /tmp/instructir.tar.gz \
+RUN . /opt/tianyi/model-sources.env \
+    && curl -fsSL "https://codeload.github.com/mv-lab/InstructIR/tar.gz/$INSTRUCTIR_REV" -o /tmp/instructir.tar.gz \
     && mkdir -p /opt/tianyi/instructir \
     && tar -xzf /tmp/instructir.tar.gz -C /opt/tianyi/instructir --strip-components=1 \
         "InstructIR-$INSTRUCTIR_REV/LICENSE" \
@@ -179,8 +180,8 @@ RUN curl -fsSL "https://codeload.github.com/mv-lab/InstructIR/tar.gz/$INSTRUCTIR
 LABEL io.github.aca-lab.tianyi.instructir=1
 
 # OmniGen's native Phi-3 sampler uses Transformers 4.45.2 from the PhyMotion environment.
-ARG OMNIGEN_REV=d4752019ae16741dc3801fd4989432aad4c81a4f
-RUN python -m pip install --no-deps --target /opt/tianyi/omnigen \
+RUN . /opt/tianyi/model-sources.env \
+    && python -m pip install --no-deps --target /opt/tianyi/omnigen \
         accelerate==0.26.1 diffusers==0.30.3 huggingface-hub==0.25.2 peft==0.13.2 timm==0.9.16 \
     && curl -fsSL "https://codeload.github.com/VectorSpaceLab/OmniGen/tar.gz/$OMNIGEN_REV" -o /tmp/omnigen.tar.gz \
     && tar -xzf /tmp/omnigen.tar.gz -C /opt/tianyi/omnigen --strip-components=1 \
@@ -190,8 +191,8 @@ RUN python -m pip install --no-deps --target /opt/tianyi/omnigen \
 LABEL io.github.aca-lab.tianyi.omnigen=1
 
 # Use the original Kolors inpainting implementation and the RMBG predictor's CPU dependencies.
-ARG KOLORS_REV=038818d244ed103056abd10f429729a26af4d239
-RUN python -m pip install --no-deps --target /opt/tianyi/kolors-inpaint kornia==0.7.4 kornia-rs==0.1.14 \
+RUN . /opt/tianyi/model-sources.env \
+    && python -m pip install --no-deps --target /opt/tianyi/kolors-inpaint kornia==0.7.4 kornia-rs==0.1.14 \
     && curl -fsSL "https://codeload.github.com/Kwai-Kolors/Kolors/tar.gz/$KOLORS_REV" -o /tmp/kolors.tar.gz \
     && tar -xzf /tmp/kolors.tar.gz -C /opt/tianyi/kolors-inpaint --strip-components=1 \
         "Kolors-$KOLORS_REV/LICENSE" "Kolors-$KOLORS_REV/kolors" \
@@ -207,8 +208,8 @@ RUN python -m pip install --no-deps --target /opt/tianyi/yahoo-background \
 LABEL io.github.aca-lab.tianyi.yahoo-background=1
 
 # The 360-degree ERP editor uses the author's CPU projection and Diffusers 0.37.1.
-ARG PANORAMA_STICKERS_REV=732146a0f1dcbafe9ce331401e4465d95e42abe1
-RUN python -m pip install --no-deps --target /opt/tianyi/pano-erp diffusers==0.37.1 \
+RUN . /opt/tianyi/model-sources.env \
+    && python -m pip install --no-deps --target /opt/tianyi/pano-erp diffusers==0.37.1 \
     && curl -fsSL "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$PANORAMA_STICKERS_REV" -o /tmp/pano.tar.gz \
     && tar -xzf /tmp/pano.tar.gz -C /opt/tianyi/pano-erp --strip-components=1 \
         "ComfyUI-Panorama-Stickers-$PANORAMA_STICKERS_REV/LICENSE" \
@@ -219,8 +220,8 @@ RUN python -m pip install --no-deps --target /opt/tianyi/pano-erp diffusers==0.3
 LABEL io.github.aca-lab.tianyi.pano-erp=1
 
 # RefControl Depth uses the author's CPU Depth Anything V2 annotator.
-ARG CONTROLNET_AUX_REV=12f35647f0d510e03b45a47fb420fe1245a575df
-RUN curl -fsSL "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$CONTROLNET_AUX_REV" -o /tmp/controlnet-aux.tar.gz \
+RUN . /opt/tianyi/model-sources.env \
+    && curl -fsSL "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$CONTROLNET_AUX_REV" -o /tmp/controlnet-aux.tar.gz \
     && mkdir -p /opt/tianyi/controlnet-aux \
     && tar -xzf /tmp/controlnet-aux.tar.gz -C /opt/tianyi/controlnet-aux --strip-components=1 \
         "comfyui_controlnet_aux-$CONTROLNET_AUX_REV/LICENSE.txt" \
@@ -285,8 +286,8 @@ RUN python -m pip install --no-deps --target /opt/tianyi/xformers-029p2 "$XFORME
 LABEL io.github.aca-lab.tianyi.xformers029p2=1
 
 # Use the ControlNet tile example from the scored Diffusers revision.
-ARG TILE_DIFFUSERS_REV=d791c5c024014784df4a8dac2601e19fb4d300fc
-RUN mkdir -p /opt/tianyi/controlnet-tile \
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/controlnet-tile \
     && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$TILE_DIFFUSERS_REV/examples/community/stable_diffusion_controlnet_img2img.py" \
         -o /opt/tianyi/controlnet-tile/stable_diffusion_controlnet_img2img.py \
     && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$TILE_DIFFUSERS_REV/LICENSE" -o /opt/tianyi/controlnet-tile/LICENSE \
@@ -481,9 +482,9 @@ LABEL io.github.aca-lab.tianyi.layerstyle-geometry="1"
 
 # 3DTopia-XL and the GSO vertex Chamfer evaluation share the CUDA 12.4 Torch runtime.
 FROM inference AS geometry_source
-ARG THREEDTOPIA_REVISION=4017e5bfbaab7f73632b47311a92a434abb9d2fc
 COPY 3dtopia-xl-a100.patch /opt/tianyi/3dtopia-xl-a100.patch
-RUN curl -fsSL "https://codeload.github.com/3DTopia/3DTopia-XL/tar.gz/${THREEDTOPIA_REVISION}" -o /tmp/3dtopia.tgz \
+RUN . /opt/tianyi/model-sources.env \
+    && curl -fsSL "https://codeload.github.com/3DTopia/3DTopia-XL/tar.gz/${THREEDTOPIA_REVISION}" -o /tmp/3dtopia.tgz \
     && mkdir /opt/3dtopia-xl && tar -xzf /tmp/3dtopia.tgz --strip-components=1 -C /opt/3dtopia-xl \
     && patch -p1 -d /opt/3dtopia-xl < /opt/tianyi/3dtopia-xl-a100.patch \
     && rm /tmp/3dtopia.tgz
