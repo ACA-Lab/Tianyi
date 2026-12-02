@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "repo_id": "unsloth/FLUX.2-klein-base-4B-GGUF",
+      "revision": "5fd6513800b1f13016fab83600b392a35f29d56d",
+      "filename": "flux-2-klein-base-4b-Q4_K_M.gguf",
+      "folder": "unet"
+    },
+    {
+      "repo_id": "Comfy-Org/Z-Image",
+      "revision": "94d47a468ec820d29a5dc09d4642539d76d49542",
+      "filename": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Flux-2-Klein-4B",
+      "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+      "filename": "split_files/vae/flux2-vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--bf16-unet"
+  ]
+}
