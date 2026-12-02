@@ -111,6 +111,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Shou Xin (M000465)](tianyi/models/shou_xin/) | [infer.py](tianyi/models/shou_xin/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Half Illustration (M000466)](tianyi/models/half_illustration/) | [infer.py](tianyi/models/half_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8812500000000001 |
 | [El Dorado (M000468)](tianyi/models/el_dorado/) | [infer.py](tianyi/models/el_dorado/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
+| [Cyberpunk Anime Diffusion (M000494)](tianyi/models/cyberpunk_anime_diffusion/) | [infer.py](tianyi/models/cyberpunk_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [SDXL InstructPix2Pix 768 (M000504)](tianyi/models/sdxl_instructpix2pix_768/) | [infer.py](tianyi/models/sdxl_instructpix2pix_768/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.526 |
 | [SDXL 1.0 Inpainting 0.1 (M000505)](tianyi/models/sdxl_inpainting_0_1/) | [infer.py](tianyi/models/sdxl_inpainting_0_1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.452 |
 | [Glass Prism Kontext LoRA (M000523)](tianyi/models/glass_prism_kontext_lora/) | [infer.py](tianyi/models/glass_prism_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
