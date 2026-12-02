@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "repo_id": "black-forest-labs/FLUX.2-klein-base-9b-nvfp4",
+      "revision": "29e5d8246f74ce0534c4f0fcaccae4fdf5016de8",
+      "filename": "flux-2-klein-base-9b-nvfp4.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/flux2-klein-9b",
+      "revision": "1138ce884c8e977cdacacbe779784fec4426bb3f",
+      "filename": "split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "black-forest-labs/FLUX.2-small-decoder",
+      "revision": "a3efc24f613ef42d9428af62fdbd6f5fd8856c4a",
+      "filename": "full_encoder_small_decoder.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": []
+}
