@@ -98,6 +98,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Benjamin Paine SD 1.5 image-to-image (M000200)](tianyi/models/benjamin_paine_sd15_img2img/) | [infer.py](tianyi/models/benjamin_paine_sd15_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [Benjamin Paine SD 1.5 Inpainting (M000201)](tianyi/models/benjamin_paine_sd15_inpainting/) | [infer.py](tianyi/models/benjamin_paine_sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
 | [KoolCogVideoX-2B (M000208)](tianyi/models/kool_cogvideox_2b/) | [infer.py](tianyi/models/kool_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.658795 |
+| [Helios-Base (M000211)](tianyi/models/helios_base/) | [infer.py](tianyi/models/helios_base/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.583533 |
 | [Golf Course Generator (M000215)](tianyi/models/golf_course_generator/) | [infer.py](tianyi/models/golf_course_generator/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [FLUX.1 Fill Dev (M000224)](tianyi/models/flux1_fill_dev/) | [infer.py](tianyi/models/flux1_fill_dev/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.496 |
 | [FLUX.2 [dev] (M000229)](tianyi/models/flux2_dev/) | [infer.py](tianyi/models/flux2_dev/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |

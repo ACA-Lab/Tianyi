@@ -1,0 +1,29 @@
+{
+  "checkpoint": {
+    "repo_id": "BestWishYsh/Helios-Base",
+    "revision": "5c50b6bc90eae9bd815d2a50b0c9877e3fd2cf88",
+    "allow_patterns": [
+      "model_index.json",
+      "vae/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "transformer/*",
+      "scheduler/*"
+    ]
+  },
+  "dtype": "bfloat16",
+  "vae_slicing": false,
+  "vae_tiling": false,
+  "placement": "sequential",
+  "generator_device": "cpu",
+  "fps": 16,
+  "sampling": {
+    "height": 256,
+    "width": 448,
+    "num_frames": 33,
+    "negative_prompt": "blur, deformation, text, watermark",
+    "guidance_scale": 4.0,
+    "output_type": "np",
+    "num_inference_steps": 4
+  }
+}
