@@ -1,0 +1,9 @@
+{
+  "repo_id": "benjamin-paine/stable-diffusion-v1-5",
+  "revision": "3ae886b8ac1eb511e51629a7551839d68ea5398a",
+  "sampling": {
+    "num_inference_steps": 50,
+    "strength": 0.75,
+    "guidance_scale": 7.5
+  }
+}
