@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "0xJustin/Dungeons-and-Diffusion",
+    "revision": "5f3dc2e54780002eba1ffe77a8868b31a506e4b3"
+  },
+  "component_files": [
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/special_tokens_map.json",
+    "scheduler/scheduler_config.json"
+  ],
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "eta": 0.0
+  }
+}
