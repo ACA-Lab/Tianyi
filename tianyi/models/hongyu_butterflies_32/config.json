@@ -1,0 +1,13 @@
+{
+  "repo_id": "Hongyu12123/sd-class-butterflies-32",
+  "revision": "5f1444f62ca8e25a79cade85232a84c957f36b75",
+  "component_layout": "flat",
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference_resize": 32,
+    "batch_size": 8,
+    "kid_seed": 0
+  }
+}
