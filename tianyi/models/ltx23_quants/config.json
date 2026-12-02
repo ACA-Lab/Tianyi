@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "repo_id": "Hippotes/LTX-2.3-quants",
+      "revision": "a33479850859ba43185520e6b05c36dee3f38dee",
+      "filename": "ltx-2.3-22b-dev-fp8.safetensors",
+      "folder": "checkpoints",
+      "sha256": "a1a3eef45463a37ba2aef1bce8beef75874498b7c1d1f58cd9e7685e1c9c31ba"
+    },
+    {
+      "repo_id": "Hippotes/LTX-2.3-quants",
+      "revision": "a33479850859ba43185520e6b05c36dee3f38dee",
+      "filename": "distilled-lora/ltx-2.3-22b-distilled-lora-r128.safetensors",
+      "folder": "loras",
+      "sha256": "50b5b2e8d2a6e7438fab585c62f1b4850190418ceab87ef6221ab42cac6e96f8"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}
