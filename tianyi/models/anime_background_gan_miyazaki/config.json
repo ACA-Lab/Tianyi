@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "akiyamasho/AnimeBackgroundGAN-Miyazaki",
+    "revision": "c93786c4e4766e43afd2949ca7314ccad61f1d79",
+    "filename": "miyazaki_hayao.pth"
+  },
+  "sampling": {
+    "max_dimension": 1280
+  }
+}

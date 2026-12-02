@@ -20,6 +20,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HunyuanVideo Tuxemons (M000018)](tianyi/models/hunyuanvideo_tuxemons/) | [infer.py](tianyi/models/hunyuanvideo_tuxemons/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.586066 |
 | [Stable Diffusion v1.5 Img2Img (M000044)](tianyi/models/stable_diffusion_v1_5_img2img/) | [infer.py](tianyi/models/stable_diffusion_v1_5_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.464 |
 | [AnimeBackgroundGAN-Hosoda (M000064)](tianyi/models/anime_background_gan_hosoda/) | [infer.py](tianyi/models/anime_background_gan_hosoda/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.346 |
+| [AnimeBackgroundGAN-Miyazaki (M000065)](tianyi/models/anime_background_gan_miyazaki/) | [infer.py](tianyi/models/anime_background_gan_miyazaki/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.354 |
 | [Biriyani Food (M000170)](tianyi/models/biriyani_food/) | [infer.py](tianyi/models/biriyani_food/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [Shiba Dog (M000171)](tianyi/models/shiba_dog/) | [infer.py](tianyi/models/shiba_dog/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [Pony Diffusion (M000172)](tianyi/models/pony_diffusion/) | [infer.py](tianyi/models/pony_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
