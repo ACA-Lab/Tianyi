@@ -546,6 +546,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.1 I2V FusionX Q6_K (M001643)](tianyi/models/wan21_i2v_fusionx_q6_k/) | [infer.py](tianyi/models/wan21_i2v_fusionx_q6_k/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7601207805704376 |
 | [Wan2.1 T2V FusionX Q6_K (M001644)](tianyi/models/wan21_t2v_fusionx_q6_k/) | [infer.py](tianyi/models/wan21_t2v_fusionx_q6_k/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.706651 |
 | [Wan2.1 FusionX VACE FP8 (M001645)](tianyi/models/wan21_fusionx_vace_fp8/) | [infer.py](tianyi/models/wan21_fusionx_vace_fp8/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.841624 |
+| [Wan2.2 Animate Q6_K (M001648)](tianyi/models/wan22_animate_q6_k/) | [infer.py](tianyi/models/wan22_animate_q6_k/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.747532451237077 |
 | [Kurzgesagt Style Finetune (M001657)](tianyi/models/kurzgesagt_style_finetune/) | [infer.py](tianyi/models/kurzgesagt_style_finetune/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Qwen Image Edit (M001660)](tianyi/models/qwen_image_edit/) | [infer.py](tianyi/models/qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
 | [Qwen Image Edit 2511 (M001662)](tianyi/models/qwen_image_edit_2511/) | [infer.py](tianyi/models/qwen_image_edit_2511/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
