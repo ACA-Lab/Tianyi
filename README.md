@@ -409,6 +409,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [ControlNet 1.1 Tile for SD 1.5 (M001167)](tianyi/models/controlnet_sd15_tile/) | [infer.py](tianyi/models/controlnet_sd15_tile/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.532 |
 | [ControlNet 1.1 SD 1.5 Canny (M001169)](tianyi/models/controlnet_v11p_sd15_canny/) | [infer.py](tianyi/models/controlnet_v11p_sd15_canny/infer.py) | [evaluate.py · COCO25 Canny F1](evaluation/coco_control/evaluate.py) | 0.7310567554 |
 | [ControlNet SD 1.5 Inpaint (M001170)](tianyi/models/controlnet_sd15_inpaint/) | [infer.py](tianyi/models/controlnet_sd15_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
+| [SD ControlNet Canny (M001180)](tianyi/models/sd_controlnet_canny_coco25/) | [infer.py](tianyi/models/sd_controlnet_canny_coco25/infer.py) | [evaluate.py · COCO25 Canny F1](evaluation/coco_control/evaluate.py) | 0.72784210 |
 | [moeFussion v3.0.0 (M001195)](tianyi/models/moefussion_v3/) | [infer.py](tianyi/models/moefussion_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8875 |
 | [LTX 2.3 CRT Animation (M001199)](tianyi/models/ltx23_crt_animation/) | [infer.py](tianyi/models/ltx23_crt_animation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.514528 |
 | [FLUX.2 Multi-Angles LoRA v2 (M001200)](tianyi/models/flux2_multi_angles_v2/) | [infer.py](tianyi/models/flux2_multi_angles_v2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.76 |
