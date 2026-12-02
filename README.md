@@ -176,6 +176,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Extract Clothes Kontext LoRA V2 (M002002)](tianyi/models/extract_clothes_v2_kontext_lora/) | [infer.py](tianyi/models/extract_clothes_v2_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.734 |
 | [InstructPix2Pix (M002086)](tianyi/models/instruct_pix2pix/) | [infer.py](tianyi/models/instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
+| [HXHY Realistic Kontext LoRA (M002269)](tianyi/models/hxhy_realistic_kontext_lora/) | [infer.py](tianyi/models/hxhy_realistic_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.574 |
 
 ## Inference
 

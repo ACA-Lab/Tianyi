@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "xiaolxl/HXHY-Asian-style-realism-Realistic-KontextLoRA",
+    "revision": "1d56c3a1ab87ee09de8a9860c85c58f5eb3559e4",
+    "weight_name": "幻象绘影HXHY亚洲风格写实-RealisticKontextLoRA1.5.safetensors"
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
