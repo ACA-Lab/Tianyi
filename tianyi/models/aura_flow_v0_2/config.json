@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "fal/AuraFlow-v0.2",
+    "revision": "ea13150f559b7f85d2c5959297f7de10325584b4"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/added_tokens.json",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer.model",
+    "tokenizer/tokenizer_config.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+    "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+    "transformer/diffusion_pytorch_model.safetensors.index.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "guidance_scale": 3.5,
+    "width": 512,
+    "num_inference_steps": 20,
+    "height": 512,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
