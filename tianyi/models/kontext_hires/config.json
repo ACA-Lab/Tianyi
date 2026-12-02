@@ -1,0 +1,15 @@
+{
+  "lora": {
+    "repo_id": "chflame163/kontext_hires",
+    "revision": "ecd382dba227d813105889c7a4ec9d628360b226",
+    "weight_name": "kontext_hires-25620.safetensors"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
