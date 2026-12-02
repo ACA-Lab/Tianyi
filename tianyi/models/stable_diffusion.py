@@ -23,7 +23,7 @@ def load_pipeline(config, device="cuda:0"):
     ).to(device)
 
 
-def load_single_file(config, device="cuda:0"):
+def load_single_file(config, device="cuda:0", *, scheduler_class=None):
     checkpoint = hf_hub_download(**config["checkpoint"])
     original_config = hf_hub_download(**config["original_config"])
     encoder = download_component(
@@ -43,7 +43,7 @@ def load_single_file(config, device="cuda:0"):
         encoder, torch_dtype=torch.float16, local_files_only=True
     )
     tokenizer = CLIPTokenizer.from_pretrained(tokens, local_files_only=True)
-    return StableDiffusionPipeline.from_single_file(
+    pipe = StableDiffusionPipeline.from_single_file(
         checkpoint,
         original_config_file=original_config,
         # Use the pinned YAML even if other pipeline configs are cached elsewhere on this machine.
@@ -55,3 +55,6 @@ def load_single_file(config, device="cuda:0"):
         safety_checker=None,
         feature_extractor=None,
     ).to(device)
+    if scheduler_class is not None:
+        pipe.scheduler = scheduler_class.from_config(config["scheduler"])
+    return pipe
