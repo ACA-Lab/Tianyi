@@ -26,3 +26,64 @@ RUN python3 -m pip install --upgrade pip==25.0.1 setuptools==75.3.4 wheel==0.45.
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["bash"]
+
+# Keep Focal's system Python 3.8 as the default. Newer routes select the same
+# standalone Python build as the recorded A100 Python 3.10 environment.
+ARG PYTHON310_URL=https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-3.10.21%2B20260825-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+RUN curl -fsSL "$PYTHON310_URL" -o /tmp/python310.tar.gz \
+    && mkdir /opt/python310 && tar -xzf /tmp/python310.tar.gz --strip-components=1 -C /opt/python310 \
+    && rm /tmp/python310.tar.gz
+ENV PATH=/opt/python310/bin:$PATH
+
+# Diffusers inference, ImgEdit Judge and video inference share PyTorch 2.6 / CUDA 12.4.
+COPY requirements-cu124-py310.txt /opt/tianyi/requirements-cu124-py310.txt
+RUN python -m pip install --upgrade pip==26.2.1 \
+    && python -m pip install -r /opt/tianyi/requirements-cu124-py310.txt \
+    && python -m pip check \
+    && python -c "import torch, torchvision; from diffusers import CogVideoXPipeline, HunyuanVideoPipeline, StableDiffusionPipeline; from peft import PeftModel; from qwen_vl_utils import process_vision_info; assert torch.__version__ == '2.6.0+cu124' and torchvision.__version__ == '0.21.0+cu124' and torchvision.extension._has_ops()"
+
+# CogVideoX 4000 and PhyMotion each carry their recorded Transformers stack.
+RUN python -m pip install --no-deps --target /opt/tianyi/transformers-4.56 transformers==4.56.0 tokenizers==0.22.1 \
+    && PYTHONPATH=/opt/tianyi/transformers-4.56 python -c "from diffusers import CogVideoXPipeline; from peft import PeftModel" \
+    && python -m pip install --no-deps --target /opt/tianyi/phymotion-env \
+        transformers==4.45.2 tokenizers==0.20.3 peft==0.10.0 diffusers==0.33.1 huggingface-hub==0.29.1 accelerate==1.4.0
+
+# Only the recorded FlashAttention consumers expose this extension on PYTHONPATH.
+ARG FLASH_ATTN_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+RUN curl -fsSL "$FLASH_ATTN_WHEEL" -o /tmp/flash_attn-2.7.4.post1-cp310-cp310-linux_x86_64.whl \
+    && python -m pip install --no-deps --target /opt/tianyi/flash-attn /tmp/flash_attn-2.7.4.post1-cp310-cp310-linux_x86_64.whl \
+    && rm /tmp/flash_attn-2.7.4.post1-cp310-cp310-linux_x86_64.whl \
+    && PYTHONPATH=/opt/tianyi/flash-attn python -c "import torch, flash_attn_2_cuda; from qwen_vl_utils import process_vision_info"
+
+COPY video-sources.env /opt/tianyi/video-sources.env
+COPY krea-a100.patch /opt/tianyi/krea-a100.patch
+RUN . /opt/tianyi/video-sources.env \
+    && mkdir /opt/phymotion /opt/krea /opt/ComfyUI \
+    && curl -fsSL "https://codeload.github.com/h6kplus/PhyMotion/tar.gz/${PHYMOTION_REVISION}" -o /tmp/phymotion.tgz \
+    && tar -xzf /tmp/phymotion.tgz -C /opt/phymotion --strip-components=1 \
+    && curl -fsSL "https://codeload.github.com/krea-ai/realtime-video/tar.gz/${KREA_REVISION}" -o /tmp/krea.tgz \
+    && tar -xzf /tmp/krea.tgz -C /opt/krea --exclude='*.whl' --strip-components=1 \
+    && patch -d /opt/krea -p1 < /opt/tianyi/krea-a100.patch \
+    && curl -fsSL "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/${COMFYUI_REVISION}" -o /tmp/comfy.tgz \
+    && tar -xzf /tmp/comfy.tgz -C /opt/ComfyUI --strip-components=1 \
+    && mkdir /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo \
+    && curl -fsSL "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/${LTXVIDEO_REVISION}" -o /tmp/ltx.tgz \
+    && tar -xzf /tmp/ltx.tgz -C /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo --strip-components=1 \
+    && rm /tmp/phymotion.tgz /tmp/krea.tgz /tmp/comfy.tgz /tmp/ltx.tgz
+
+# ComfyUI's recorded Pydantic and python-dotenv differ from Krea's versions.
+# Its LTX plugin asks for the Transformers timm extra (<=1.0.11); the A100 run
+# had Transformers 4.51.3 and timm 1.0.12. Keep both published package versions.
+RUN python -m venv --without-pip --system-site-packages /opt/comfy \
+    && sed 's/^transformers\[timm\]/transformers/' /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo/requirements.txt > /tmp/ltx-requirements.txt \
+    && /opt/comfy/bin/python -m pip install -r /opt/ComfyUI/requirements.txt -r /tmp/ltx-requirements.txt \
+        torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 diffusers==0.36.0 transformers==4.51.3 \
+        tokenizers==0.21.4 timm==1.0.12 numpy==1.26.4 pillow==12.3.0 scipy==1.15.3 av==17.1.0 \
+        pydantic==2.13.5 pydantic-settings==2.15.0 python-dotenv==1.2.3 \
+        kornia==0.7.4 colour-science==0.4.6 openimageio==3.0.16.0 spandrel==0.4.2 \
+    && rm /tmp/ltx-requirements.txt \
+    && /opt/comfy/bin/python -m pip check \
+    && /opt/comfy/bin/python -c "import torch, torchaudio, comfy_aimdo, comfy_kitchen, OpenImageIO; assert torch.__version__ == '2.6.0+cu124' and torchaudio.__version__ == '2.6.0+cu124'"
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+LABEL io.github.aca-lab.tianyi.python310=3.10.21
