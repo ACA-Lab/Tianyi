@@ -1,0 +1,12 @@
+{
+  "repo_id": "stabilityai/sdxl-turbo",
+  "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+  "loader_options": {
+    "variant": "fp16"
+  },
+  "sampling": {
+    "num_inference_steps": 2,
+    "strength": 0.5,
+    "guidance_scale": 0.0
+  }
+}
