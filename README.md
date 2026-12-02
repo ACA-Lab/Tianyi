@@ -588,6 +588,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OmniGen v1 (M001856)](tianyi/models/omnigen_v1/) | [infer.py](tianyi/models/omnigen_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
 | [OpenNiji (M001858)](tianyi/models/open_niji/) | [infer.py](tianyi/models/open_niji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [LCM Dreamshaper v7 (M001871)](tianyi/models/lcm_dreamshaper_v7/) | [infer.py](tianyi/models/lcm_dreamshaper_v7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
+| [SkyReels V2 DF 14B 540p (M001885)](tianyi/models/skyreels_v2_df_14b_540p/) | [infer.py](tianyi/models/skyreels_v2_df_14b_540p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.669347 |
 | [SD 1.5 DALLE-2 (M001895)](tianyi/models/sd15_dalle2/) | [infer.py](tianyi/models/sd15_dalle2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
 | [LTX 2.3 Product Commercial (M001896)](tianyi/models/ltx23_product_commercial/) | [infer.py](tianyi/models/ltx23_product_commercial/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.54397 |
 | [SPO SDXL 4k-p 10ep (M001900)](tianyi/models/spo_sdxl_4k_10ep/) | [infer.py](tianyi/models/spo_sdxl_4k_10ep/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4625 |
