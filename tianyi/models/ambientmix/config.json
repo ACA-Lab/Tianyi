@@ -1,0 +1,36 @@
+{
+  "checkpoint": {
+    "repo_id": "OedoSoldier/ambientmix",
+    "revision": "5d9b3c9b7e015133f37666e9ab516be16a3b3681",
+    "filename": "ambientmix-half.safetensors"
+  },
+  "original_config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "filename": "v1-inference.yaml"
+  },
+  "clip": {
+    "repo_id": "unsloth/FLUX.1-schnell",
+    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1
+  },
+  "sampling": {
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "height": 512,
+    "width": 512,
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda:0"
+  }
+}
