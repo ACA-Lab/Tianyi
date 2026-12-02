@@ -110,6 +110,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wojak Kontext LoRA (M000637)](tianyi/models/wojak_kontext_lora/) | [infer.py](tianyi/models/wojak_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.59 |
 | [Kontext Make Person Real (M000680)](tianyi/models/kontext_make_person_real/) | [infer.py](tianyi/models/kontext_make_person_real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
 | [AniReal (M000826)](tianyi/models/anireal/) | [infer.py](tianyi/models/anireal/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [Glittering Portrait Kontext (M000891)](tianyi/models/glittering_portrait_kontext_lora/) | [infer.py](tianyi/models/glittering_portrait_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.604 |
 | [Instruct Cartoonizer (M000904)](tianyi/models/instruct_cartoonizer/) | [infer.py](tianyi/models/instruct_cartoonizer/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.454 |
 | [LCM LoRA SD 1.5 (M001065)](tianyi/models/lcm_lora_sd15/) | [infer.py](tianyi/models/lcm_lora_sd15/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [LCM LoRA SDXL (M001066)](tianyi/models/lcm_lora_sdxl/) | [infer.py](tianyi/models/lcm_lora_sdxl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.526 |

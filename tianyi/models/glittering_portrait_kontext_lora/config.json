@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "ilkerzgi/Glittering-Portrait-Kontext-Dev-Lora",
+    "revision": "4f2b8c3abce05e0c631ac2247cd10a697ece0eba",
+    "weight_name": "Glittering-Portrait-Kontext-Dev-Lora.safetensors"
+  },
+  "prompt_prefix": "Glittering Portrait",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
