@@ -488,6 +488,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit 2509 Upscale2K (M001954)](tianyi/models/qwen_edit_2509_upscale_2k/) | [infer.py](tianyi/models/qwen_edit_2509_upscale_2k/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.404 |
 | [Qwen Edit 2511 Upscale2K (M001955)](tianyi/models/qwen_edit_2511_upscale_2k/) | [infer.py](tianyi/models/qwen_edit_2511_upscale_2k/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.37 |
 | [Qwen Edit General Remover (M001956)](tianyi/models/qwen_edit_general_remover/) | [infer.py](tianyi/models/qwen_edit_general_remover/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.64 |
+| [Norweigen Fjords (M001958)](tianyi/models/norweigen_fjords/) | [infer.py](tianyi/models/norweigen_fjords/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Qwen Image Edit LoRA Collection (M001982)](tianyi/models/qwen_edit_lora_collection/) | [infer.py](tianyi/models/qwen_edit_lora_collection/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.748 |
 | [7th Test (M001995)](tianyi/models/seventh_test/) | [infer.py](tianyi/models/seventh_test/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Sygil Diffusion (M001998)](tianyi/models/sygil_diffusion/) | [infer.py](tianyi/models/sygil_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
