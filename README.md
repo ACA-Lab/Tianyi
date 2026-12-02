@@ -14,6 +14,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Vintedois Diffusion v0.2 (M000008)](tianyi/models/vintedois_diffusion_v0_2/) | [infer.py](tianyi/models/vintedois_diffusion_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5375 |
 | [Biriyani Food (M000170)](tianyi/models/biriyani_food/) | [infer.py](tianyi/models/biriyani_food/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [Shiba Dog (M000171)](tianyi/models/shiba_dog/) | [infer.py](tianyi/models/shiba_dog/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
+| [Pony Diffusion (M000172)](tianyi/models/pony_diffusion/) | [infer.py](tianyi/models/pony_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Pony Diffusion v4 (M000174)](tianyi/models/pony_diffusion_v4/) | [infer.py](tianyi/models/pony_diffusion_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [isoCities (M000175)](tianyi/models/iso_cities/) | [infer.py](tianyi/models/iso_cities/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 
