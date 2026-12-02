@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "akiyamasho/AnimeBackgroundGAN-Shinkai",
+    "revision": "d162ca947aab5aa943c3586bda550812831d5cf4",
+    "filename": "shinkai_makoto.pth"
+  },
+  "sampling": {
+    "max_dimension": 1280
+  }
+}
