@@ -1,0 +1,17 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-9B",
+  "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216",
+  "lora": {
+    "repo_id": "DeverStyle/Flux.2-Klein-Loras",
+    "revision": "96237bf014e53e2baf24e3b756cdf20c4ca18953",
+    "weight_name": "dever_blueprint_wireframe_f2k_9b (dvr_wf_style).safetensors",
+    "adapter_name": "indexed",
+    "weight": 1.0
+  },
+  "sampling": {
+    "num_inference_steps": 4,
+    "guidance_scale": 1.0,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  }
+}

@@ -8,13 +8,18 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.kontext_dev.model import apply_lora
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, cpu_threads=None, sequential=False):
+    if cpu_threads is not None:
+        torch.set_num_threads(cpu_threads)
     pipe = Flux2KleinPipeline.from_pretrained(
         config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
     )
     if "lora" in config:
         apply_lora(pipe, config["lora"])
-    pipe.enable_model_cpu_offload()
+    if sequential:
+        pipe.enable_sequential_cpu_offload()
+    else:
+        pipe.enable_model_cpu_offload()
     return pipe
 
 
