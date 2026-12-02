@@ -345,6 +345,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [TrinArt Characters 19.2M (M001312)](tianyi/models/trinart_characters/) | [infer.py](tianyi/models/trinart_characters/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Trinart Stable Diffusion v2 (M001315)](tianyi/models/trinart_stable_diffusion_v2/) | [infer.py](tianyi/models/trinart_stable_diffusion_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Stable Diffusion Logo Fine-Tune (M001342)](tianyi/models/logo_finetune/) | [infer.py](tianyi/models/logo_finetune/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
+| [Nilaier Waifu Diffusers (M001343)](tianyi/models/nilaier_waifu_diffusers/) | [infer.py](tianyi/models/nilaier_waifu_diffusers/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.631250 |
 | [Arcane Diffusion (M001350)](tianyi/models/arcane_diffusion/) | [infer.py](tianyi/models/arcane_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Archer Diffusion (M001351)](tianyi/models/archer_diffusion/) | [infer.py](tianyi/models/archer_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [Classic Animation Diffusion (M001352)](tianyi/models/classic_anim_diffusion/) | [infer.py](tianyi/models/classic_anim_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.581250 |
