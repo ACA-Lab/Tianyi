@@ -27,6 +27,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX CineStill (M000034)](tianyi/models/flux_cinestill/) | [infer.py](tianyi/models/flux_cinestill/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [Anything v3.0 (M000035)](tianyi/models/anything_v3/) | [infer.py](tianyi/models/anything_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Stable Diffusion 2.1 Base (M000042)](tianyi/models/stable_diffusion_2_1_base/) | [infer.py](tianyi/models/stable_diffusion_2_1_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
+| [Stable Diffusion 3.5 Large (M000043)](tianyi/models/stable_diffusion_3_5_large/) | [infer.py](tianyi/models/stable_diffusion_3_5_large/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
 | [Stable Diffusion v1.5 Img2Img (M000044)](tianyi/models/stable_diffusion_v1_5_img2img/) | [infer.py](tianyi/models/stable_diffusion_v1_5_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.464 |
 | [MIX-Pro V4 (M000045)](tianyi/models/mix_pro_v4/) | [infer.py](tianyi/models/mix_pro_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [AB4.5 (M000051)](tianyi/models/ab4_5/) | [infer.py](tianyi/models/ab4_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7 |
