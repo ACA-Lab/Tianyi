@@ -105,6 +105,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [ChenkinNoob XL v0.1 (M000343)](tianyi/models/chenkinnoob_xl_v0_1/) | [infer.py](tianyi/models/chenkinnoob_xl_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.1625 |
 | [ChenkinNoob XL V0.2 (M000344)](tianyi/models/chenkinnoob_xl_v0_2/) | [infer.py](tianyi/models/chenkinnoob_xl_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5125 |
 | [ChenkinNoob XL V0.5 (M000345)](tianyi/models/chenkinnoob_xl_v0_5/) | [infer.py](tianyi/models/chenkinnoob_xl_v0_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45625 |
+| [LTXV 0.9.5 Q3_K_S (M000362)](tianyi/models/ltxv_095_q3_k_s/) | [infer.py](tianyi/models/ltxv_095_q3_k_s/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.821534 |
 | [Anything v4.5 (M000376)](tianyi/models/anything_v4_5/) | [infer.py](tianyi/models/anything_v4_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Photorealistic Fuen v1 (M000377)](tianyi/models/photorealistic_fuen_v1/) | [infer.py](tianyi/models/photorealistic_fuen_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [IterComp (M000389)](tianyi/models/itercomp/) | [infer.py](tianyi/models/itercomp/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
