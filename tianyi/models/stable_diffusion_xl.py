@@ -67,3 +67,10 @@ def load_pipeline(config, device="cuda:0", *, upcast_vae=False):
         cls = getattr(diffusers, scheduler["class"])
         pipe.scheduler = cls.from_config(pipe.scheduler.config, **scheduler["settings"])
     return pipe
+
+
+def load_lora_pipeline(config, device="cuda:0", *, upcast_vae=False):
+    pipe = load_pipeline(config, device="cpu", upcast_vae=upcast_vae)
+    adapter = Path(hf_hub_download(**config["adapter"]))
+    pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
+    return pipe.to(device)
