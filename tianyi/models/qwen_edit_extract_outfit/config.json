@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "prithivMLmods/QIE-2511-Extract-Outfit",
+    "revision": "cc7fa5def5805e776fafd5f934e2fbfe042d51a6",
+    "filename": "QIE-2511-Extract-Outfit-4200.safetensors"
+  },
+  "adapter_name": "outfit",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "num_inference_steps": 40,
+    "guidance_scale": 1.0,
+    "num_images_per_prompt": 1
+  }
+}
