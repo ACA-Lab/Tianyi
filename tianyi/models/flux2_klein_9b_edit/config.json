@@ -1,0 +1,10 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-9B",
+  "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216",
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 4,
+    "guidance_scale": 1.0
+  }
+}
