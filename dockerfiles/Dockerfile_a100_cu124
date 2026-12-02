@@ -199,6 +199,15 @@ RUN python -m pip install --no-deps --target /opt/tianyi/xformers-029p2 "$XFORME
     && PYTHONPATH=/opt/tianyi/xformers-029p2 python -c "from xformers import _cpp_lib; from xformers.ops import memory_efficient_attention; assert _cpp_lib._cpp_library_load_exception is None"
 LABEL io.github.aca-lab.tianyi.xformers029p2=1
 
+# Use the ControlNet tile example from the scored Diffusers revision.
+ARG TILE_DIFFUSERS_REV=d791c5c024014784df4a8dac2601e19fb4d300fc
+RUN mkdir -p /opt/tianyi/controlnet-tile \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$TILE_DIFFUSERS_REV/examples/community/stable_diffusion_controlnet_img2img.py" \
+        -o /opt/tianyi/controlnet-tile/stable_diffusion_controlnet_img2img.py \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$TILE_DIFFUSERS_REV/LICENSE" -o /opt/tianyi/controlnet-tile/LICENSE \
+    && PYTHONPATH=/opt/tianyi/controlnet-tile:/opt/tianyi/xformers-029p2 python -c "from stable_diffusion_controlnet_img2img import StableDiffusionControlNetImg2ImgPipeline"
+LABEL io.github.aca-lab.tianyi.controlnet-tile=1
+
 # The original Anime2 VAE checkpoint refers to Lightning's training callback class.
 RUN python -m pip install --no-deps --target /opt/tianyi/lightning19 \
         pytorch-lightning==1.9.5 lightning-utilities==0.15.2 torchmetrics==0.6.0 setuptools==79.0.1 \
