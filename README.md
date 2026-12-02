@@ -141,6 +141,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [EimisAnimeDiffusion img2img (M000576)](tianyi/models/eimis_anime_diffusion_img2img/) | [infer.py](tianyi/models/eimis_anime_diffusion_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.488 |
 | [EimisSemiRealistic v1.0 (M000577)](tianyi/models/eimis_semi_realistic/) | [infer.py](tianyi/models/eimis_semi_realistic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [AnyLORA (M000581)](tianyi/models/anylora/) | [infer.py](tianyi/models/anylora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.743750 |
+| [ChilloutMix (M000582)](tianyi/models/chilloutmix/) | [infer.py](tianyi/models/chilloutmix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.768750 |
 | [epiCRealism (M000583)](tianyi/models/epic_realism/) | [infer.py](tianyi/models/epic_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Inkpunk Diffusion (M000586)](tianyi/models/inkpunk_diffusion/) | [infer.py](tianyi/models/inkpunk_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Isometric Game Assets Kontext LoRA (M000619)](tianyi/models/isometric_game_assets_kontext_lora/) | [infer.py](tianyi/models/isometric_game_assets_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
