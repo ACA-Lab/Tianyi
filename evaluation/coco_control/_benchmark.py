@@ -42,6 +42,10 @@ def load_protocol(name):
         from .dpt_normals import DptNormals
 
         return ConditionImage(DptNormals())
+    if name == "normalbae":
+        from .normalbae import NormalBae
+
+        return ConditionImage(NormalBae())
     return ConditionImage(PROTOCOLS[name] if name in PROTOCOLS else load_method(name))
 
 

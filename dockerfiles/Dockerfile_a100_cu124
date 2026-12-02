@@ -127,6 +127,11 @@ RUN python -m pip install --no-deps --target /opt/tianyi/controlnet-aux010 contr
     && printf '__version__="0.0.10"\n' > /opt/tianyi/controlnet-aux010/controlnet_aux/__init__.py
 LABEL io.github.aca-lab.tianyi.controlnet-aux010="1"
 
+# Load annotators through the submodules used in the original COCO evaluations.
+RUN python -m pip install --no-deps --target /opt/tianyi/controlnet-aux003 controlnet-aux==0.0.3 \
+    && printf '__version__="0.0.3"\n' > /opt/tianyi/controlnet-aux003/controlnet_aux/__init__.py
+LABEL io.github.aca-lab.tianyi.controlnet-aux003="1"
+
 # The Klein 4B LoRA routes use the original Diffusers 0.37 implementation.
 RUN python -m pip install --no-deps --target /opt/tianyi/diffusers037 diffusers==0.37.0 \
     && PYTHONPATH=/opt/tianyi/diffusers037 python -c "from diffusers import Flux2KleinPipeline"

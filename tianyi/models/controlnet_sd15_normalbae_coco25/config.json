@@ -1,0 +1,16 @@
+{
+  "repo_id": "lllyasviel/control_v11p_sd15_normalbae",
+  "revision": "cb7296e6587a219068e9d65864e38729cd862aa8",
+  "variant": "fp16",
+  "coco_condition": "normalbae",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.0,
+    "controlnet_conditioning_scale": 1.0
+  },
+  "cpu_threads": 4,
+  "condition_profile": "a100-cu124-controlnet-aux003",
+  "numpy_mean": true
+}
