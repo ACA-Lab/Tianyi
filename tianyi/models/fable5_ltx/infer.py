@@ -4,7 +4,7 @@ from pathlib import Path
 
 from torch.hub import download_url_to_file, get_dir
 
-from tianyi.models.ltx_comfy import run_text_to_video
+from tianyi.models.comfy_video import run_text_to_video
 
 
 def prepare_style(work, config):

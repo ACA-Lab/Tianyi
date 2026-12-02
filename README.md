@@ -24,6 +24,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX-Video 0.9.1 (M000019)](tianyi/models/ltx_video_0_9_1/) | [infer.py](tianyi/models/ltx_video_0_9_1/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.592162 |
 | [Fable 5 LTX 2.3 (M000020)](tianyi/models/fable5_ltx/) | [infer.py](tianyi/models/fable5_ltx/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.707186 |
 | [LTX 2.3 Distilled Q6_K (M000022)](tianyi/models/ltx_distilled_gguf/) | [infer.py](tianyi/models/ltx_distilled_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.644847 |
+| [Wan 2.2 Bernini FP8 (M000025)](tianyi/models/wan22_bernini_fp8/) | [infer.py](tianyi/models/wan22_bernini_fp8/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.781802 |
 | [Anything-Preservation (M000032)](tianyi/models/anything_preservation/) | [infer.py](tianyi/models/anything_preservation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.62500 |
 | [FLUX CineStill (M000034)](tianyi/models/flux_cinestill/) | [infer.py](tianyi/models/flux_cinestill/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [Anything v3.0 (M000035)](tianyi/models/anything_v3/) | [infer.py](tianyi/models/anything_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |

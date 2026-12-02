@@ -1,4 +1,4 @@
-"""Run LTX video workflows through the ComfyUI server in the A100 image."""
+"""Run video workflows through the ComfyUI server in the A100 image."""
 
 import argparse
 import json
@@ -18,16 +18,18 @@ COMFY = Path("/opt/ComfyUI")
 API = "http://127.0.0.1:8188"
 
 
-def prepare_workspace(work, models):
+def download_weight(spec):
+    return hf_hub_download(spec["repo_id"], spec["filename"], revision=spec["revision"])
+
+
+def prepare_workspace(work, models, resolve=download_weight):
     for folder in ("input", "output", "user", "temp"):
         (work / folder).mkdir()
     folders = {spec["folder"]: spec["folder"] for spec in models}
     paths = {"tianyi": {"base_path": str(work / "models"), **folders}}
     (work / "paths.yaml").write_text(json.dumps(paths))
     for spec in models:
-        source = hf_hub_download(
-            spec["repo_id"], spec["filename"], revision=spec["revision"]
-        )
+        source = resolve(spec)
         folder = work / "models" / spec["folder"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / Path(spec["filename"]).name).symlink_to(source)
@@ -88,7 +90,7 @@ def comfy_server(work, args):
             server.terminate()
 
 
-def save_clip(server, work, graph, output):
+def run_graph(server, graph):
     identity = api("/prompt", {"prompt": graph})["prompt_id"]
     while True:
         if server.poll() is not None:
@@ -100,7 +102,11 @@ def save_clip(server, work, graph, output):
     result = history[identity]
     if result["status"]["status_str"] != "success":
         raise RuntimeError(json.dumps(result["status"]))
-    video = result["outputs"]["21"]["images"][0]
+    return result["outputs"]
+
+
+def save_clip(server, work, graph, output):
+    video = run_graph(server, graph)["21"]["images"][0]
     dest = Path(output)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(work / "output" / video["subfolder"] / video["filename"], dest)

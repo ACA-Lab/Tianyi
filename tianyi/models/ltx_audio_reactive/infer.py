@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from tianyi.models.ltx_comfy import comfy_server, prepare_workspace, save_clip
+from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_clip
 
 HERE = Path(__file__).resolve().parent
 
