@@ -1,0 +1,14 @@
+{
+  "models": [
+    {
+      "repo_id": "WarriorMama777/OrangeMixs",
+      "revision": "ec9df50045e9687fd7ea8116db84c4ad5c4a4358",
+      "filename": "Models/AbyssOrangeMix3/AOM3A1B_orangemixs.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6"
+  ]
+}

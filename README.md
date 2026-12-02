@@ -585,6 +585,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Würstchen (M002225)](tianyi/models/wuerstchen/) | [infer.py](tianyi/models/wuerstchen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Würstchen Prior (M002226)](tianyi/models/wuerstchen_prior/) | [infer.py](tianyi/models/wuerstchen_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [AbyssOrangeMix2 (M002227)](tianyi/models/abyss_orange_mix_2/) | [infer.py](tianyi/models/abyss_orange_mix_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.687500 |
+| [OrangeMixs AOM3A1B (M002229)](tianyi/models/orange_mixs_aom3a1b/) | [infer.py](tianyi/models/orange_mixs_aom3a1b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [AnimateDiff SDXL Motion Adapter Beta (M002230)](tianyi/models/animatediff_motion_sdxl_beta/) | [infer.py](tianyi/models/animatediff_motion_sdxl_beta/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.588515 |
 | [Analog Diffusion (M002231)](tianyi/models/analog_diffusion/) | [infer.py](tianyi/models/analog_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Portrait+ (M002232)](tianyi/models/portrait_plus/) | [infer.py](tianyi/models/portrait_plus/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
