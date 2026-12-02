@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "kontext-community/relighting-kontext-dev-lora-v3",
+    "revision": "8da7b17cb6b6e51be970b038d10e96a2539d7bd3",
+    "weight_name": "relighting-kontext-dev-lora-v3.safetensors"
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
