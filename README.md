@@ -237,6 +237,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Woolitize (M001555)](tianyi/models/woolitize/) | [infer.py](tianyi/models/woolitize/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Playground v2 512px Base (M001557)](tianyi/models/playground_v2_512px_base/) | [infer.py](tianyi/models/playground_v2_512px_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [Watermark Remover Kontext LoRA (M001573)](tianyi/models/watermark_remover_kontext_lora/) | [infer.py](tianyi/models/watermark_remover_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
+| [Openjourney (M001600)](tianyi/models/openjourney/) | [infer.py](tianyi/models/openjourney/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Dark Victorian Artstyle (M001606)](tianyi/models/dark_victorian_artstyle/) | [infer.py](tianyi/models/dark_victorian_artstyle/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Luna Diffusion (M001610)](tianyi/models/luna_diffusion/) | [infer.py](tianyi/models/luna_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Kurzgesagt Style Finetune (M001657)](tianyi/models/kurzgesagt_style_finetune/) | [infer.py](tianyi/models/kurzgesagt_style_finetune/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |

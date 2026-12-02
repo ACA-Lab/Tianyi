@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "prompthero/openjourney",
+    "revision": "f4572661b028c732b2b97c8fbdc32fa5db3afe03"
+  },
+  "component_files": [
+    "feature_extractor/preprocessor_config.json",
+    "safety_checker/config.json",
+    "safety_checker/model.safetensors",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "load_options": {
+    "use_safetensors": true
+  },
+  "torch_dtype": "float32",
+  "sampling": {
+    "negative_prompt": "",
+    "num_inference_steps": 50,
+    "height": 512,
+    "width": 512,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda:0"
+  }
+}
