@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "dx8152/Qwen-Image-Edit-2509-White_film_to_rendering",
+    "revision": "20cb339255bdaa3f86f180e478603e444265d396",
+    "filename": "白膜转材质.safetensors"
+  },
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 1.0,
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 8
+  }
+}
