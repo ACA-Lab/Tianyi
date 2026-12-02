@@ -1,0 +1,58 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+    "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00005.safetensors",
+      "text_encoder/model-00002-of-00005.safetensors",
+      "text_encoder/model-00003-of-00005.safetensors",
+      "text_encoder/model-00004-of-00005.safetensors",
+      "text_encoder/model-00005-of-00005.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "fps": 15,
+  "sampling": {
+    "height": 480,
+    "guidance_scale": 5.0,
+    "num_inference_steps": 50,
+    "num_frames": 81,
+    "negative_prompt": "Bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards",
+    "width": 832,
+    "output_type": "np"
+  },
+  "prompt_expander": {
+    "repo_id": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "allow_patterns": [
+      "config.json",
+      "generation_config.json",
+      "merges.txt",
+      "model-00001-of-00008.safetensors",
+      "model-00002-of-00008.safetensors",
+      "model-00003-of-00008.safetensors",
+      "model-00004-of-00008.safetensors",
+      "model-00005-of-00008.safetensors",
+      "model-00006-of-00008.safetensors",
+      "model-00007-of-00008.safetensors",
+      "model-00008-of-00008.safetensors",
+      "model.safetensors.index.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ]
+  }
+}
