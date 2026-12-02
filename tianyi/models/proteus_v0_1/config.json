@@ -1,0 +1,23 @@
+{
+  "checkpoint": {
+    "repo_id": "dataautogpt3/ProteusV0.1",
+    "revision": "df03cdcf9710582988b9ceb2bde3059a3f5401a9",
+    "filename": "ProteusV0.1.safetensors"
+  },
+  "torch_dtype": "float32",
+  "load_options": {
+    "use_safetensors": true
+  },
+  "scheduler": {
+    "class": "EulerAncestralDiscreteScheduler",
+    "settings": {}
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "negative_prompt": "",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.0
+  }
+}
