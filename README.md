@@ -166,6 +166,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AbsoluteReality v1.8.1 (M000508)](tianyi/models/absolute_reality_v1_8_1/) | [infer.py](tianyi/models/absolute_reality_v1_8_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [majicMIX realistic v6 (M000509)](tianyi/models/majicmix_realistic_v6/) | [infer.py](tianyi/models/majicmix_realistic_v6/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Photon v1 (M000510)](tianyi/models/photon_v1/) | [infer.py](tianyi/models/photon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
+| [Texture Synthesis SDXL LoRA (M000518)](tianyi/models/texture_synthesis_sdxl_lora/) | [infer.py](tianyi/models/texture_synthesis_sdxl_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35625 |
 | [Glass Prism Kontext LoRA (M000523)](tianyi/models/glass_prism_kontext_lora/) | [infer.py](tianyi/models/glass_prism_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
 | [Texture Diffusion (M000529)](tianyi/models/texture_diffusion/) | [infer.py](tianyi/models/texture_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.562500 |
 | [Dreamlike Anime 1.0 (M000530)](tianyi/models/dreamlike_anime_1_0/) | [infer.py](tianyi/models/dreamlike_anime_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
