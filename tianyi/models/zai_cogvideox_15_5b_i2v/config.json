@@ -1,0 +1,40 @@
+{
+  "checkpoint": {
+    "repo_id": "zai-org/CogVideoX1.5-5B-I2V",
+    "revision": "46c90528707aebbe69066390b4fe7e7d24c9c2a4",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00004.safetensors",
+      "text_encoder/model-00002-of-00004.safetensors",
+      "text_encoder/model-00003-of-00004.safetensors",
+      "text_encoder/model-00004-of-00004.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "bfloat16",
+  "vae_tiling": true,
+  "vae_slicing": true,
+  "placement": "sequential",
+  "sampling": {
+    "num_frames": 81,
+    "num_inference_steps": 50,
+    "guidance_scale": 6,
+    "height": 768,
+    "width": 1360
+  },
+  "generator_device": "cuda:0",
+  "fps": 8
+}
