@@ -1,0 +1,13 @@
+{
+  "repo_id": "black-forest-labs/FLUX.1-dev",
+  "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+  "transformer": {
+    "repo_id": "sayakpaul/FLUX.1-dev-edit-v0",
+    "revision": "13c5c2885f8fbe1b4943a1f7d3b9f78f5a06594c"
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "guidance_scale": 30.0,
+    "max_sequence_length": 512
+  }
+}

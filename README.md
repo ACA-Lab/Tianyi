@@ -419,6 +419,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [RuneXX LTX-2.3 Workflows (M001760)](tianyi/models/ltx23_runexx_workflows/) | [infer.py](tianyi/models/ltx23_runexx_workflows/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.844186 |
 | [Runware Qwen Image Edit (M001761)](tianyi/models/runware_qwen_image_edit/) | [infer.py](tianyi/models/runware_qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
 | [SamDoesArt v3 (M001773)](tianyi/models/samdoesart_v3/) | [infer.py](tianyi/models/samdoesart_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35624999999999996 |
+| [FLUX.1-dev Edit v0 (M001776)](tianyi/models/flux_dev_edit_v0/) | [infer.py](tianyi/models/flux_dev_edit_v0/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.52 |
 | [Chilled Remix v2 (M001781)](tianyi/models/chilled_remix/) | [infer.py](tianyi/models/chilled_remix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [SDXL Flash (M001786)](tianyi/models/sdxl_flash/) | [infer.py](tianyi/models/sdxl_flash/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Disco Diffusion Style (M001787)](tianyi/models/disco_diffusion_style/) | [infer.py](tianyi/models/disco_diffusion_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.643750 |
