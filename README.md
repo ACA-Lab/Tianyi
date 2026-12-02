@@ -234,6 +234,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Playground v2 512px Base (M001557)](tianyi/models/playground_v2_512px_base/) | [infer.py](tianyi/models/playground_v2_512px_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [Watermark Remover Kontext LoRA (M001573)](tianyi/models/watermark_remover_kontext_lora/) | [infer.py](tianyi/models/watermark_remover_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
 | [Dark Victorian Artstyle (M001606)](tianyi/models/dark_victorian_artstyle/) | [infer.py](tianyi/models/dark_victorian_artstyle/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
+| [Luna Diffusion (M001610)](tianyi/models/luna_diffusion/) | [infer.py](tianyi/models/luna_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Radames InstructPix2Pix (M001670)](tianyi/models/radames_instruct_pix2pix/) | [infer.py](tianyi/models/radames_instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.512 |
 | [SD x4 Upscaler Img2Img (M001671)](tianyi/models/sd_x4_upscaler_img2img/) | [infer.py](tianyi/models/sd_x4_upscaler_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.416 |
 | [Zoom Out Kontext LoRA (M001731)](tianyi/models/zoom_out_kontext_lora/) | [infer.py](tianyi/models/zoom_out_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.666 |
