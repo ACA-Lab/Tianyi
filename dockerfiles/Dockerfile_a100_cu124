@@ -166,6 +166,12 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers040 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers040:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline, CogVideoXImageToVideoPipeline; from transformers import T5EncoderModel"
 LABEL io.github.aca-lab.tianyi.cogvideox040=1
 
+# Nunchaku's INT4 SDXL UNet uses the PyTorch 2.6 CUDA extension.
+ARG NUNCHAKU_WHEEL=https://github.com/nunchux-ai/nunchaku/releases/download/v1.0.1/nunchaku-1.0.1%2Btorch2.6-cp310-cp310-linux_x86_64.whl
+RUN python -m pip install --no-deps --target /opt/tianyi/nunchaku "$NUNCHAKU_WHEEL" \
+    && PYTHONPATH=/opt/tianyi/nunchaku python -c "import torch; from nunchaku.models.unets.unet_sdxl import NunchakuSDXLUNet2DConditionModel"
+LABEL io.github.aca-lab.tianyi.nunchaku=1
+
 # Install the CUDA 12.4 extension used by the SD 1.5 brightness ControlNet.
 ARG XFORMERS029P2_WHEEL=https://download.pytorch.org/whl/cu124/xformers-0.0.29.post2-cp310-cp310-manylinux_2_28_x86_64.whl
 RUN python -m pip install --no-deps --target /opt/tianyi/xformers-029p2 "$XFORMERS029P2_WHEEL" \
