@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "paom/texture2albedo-v2",
+    "revision": "49ecbbf34468ebe2c943eeaec24b4f14c62f2d49",
+    "weight_name": "pytorch_lora_weights.safetensors",
+    "adapter_name": "albedo"
+  },
+  "sampling": {
+    "num_inference_steps": 4,
+    "guidance_scale": 1.0
+  },
+  "repo_id": "black-forest-labs/FLUX.2-klein-9B",
+  "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216"
+}
