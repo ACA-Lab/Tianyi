@@ -278,6 +278,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Comic Diffusion (M001445)](tianyi/models/comic_diffusion/) | [infer.py](tianyi/models/comic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Illustration Diffusion (M001446)](tianyi/models/illustration_diffusion/) | [infer.py](tianyi/models/illustration_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Superhero Diffusion (M001447)](tianyi/models/superhero_diffusion/) | [infer.py](tianyi/models/superhero_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
+| [Anime Kawai Diffusion (M001449)](tianyi/models/anime_kawai_diffusion/) | [infer.py](tianyi/models/anime_kawai_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Product Photography Extract Clothes Kontext LoRA (M001508)](tianyi/models/extract_clothes_kontext_lora/) | [infer.py](tianyi/models/extract_clothes_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.446 |
 | [RealVisXL V4 Inpainting (M001515)](tianyi/models/realvisxl_v4_inpainting/) | [infer.py](tianyi/models/realvisxl_v4_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.51 |
 | [Plat Diffusion (M001516)](tianyi/models/plat_diffusion/) | [infer.py](tianyi/models/plat_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.25625000000000003 |
