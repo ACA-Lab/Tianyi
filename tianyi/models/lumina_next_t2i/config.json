@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repo_id": "Alpha-VLLM/Lumina-Next-T2I",
+    "revision": "61b5a5d992e22c5ef85eea398845a41ceeab4841",
+    "files": [
+      "consolidated.00-of-01.safetensors",
+      "model_args.pth"
+    ]
+  },
+  "text_encoder": {
+    "repo_id": "google/gemma-2b",
+    "revision": "9cf48e52b224239de00d483ec8eb84fb8d0f3a3a",
+    "files": [
+      "config.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "model.safetensors.index.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer.model",
+      "tokenizer_config.json"
+    ]
+  },
+  "vae": {
+    "repo_id": "stabilityai/sdxl-vae",
+    "revision": "6f5909a7e596173e25d4e97b07fd19cdf9611c76",
+    "files": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 60,
+    "guidance_scale": 4.0,
+    "generator_device": "cuda"
+  }
+}
