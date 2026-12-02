@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "SG161222/RealVisXL_V3.0_Turbo",
+    "revision": "62e0db9120186c08f6e9f1b6bf91ec2964ecbc7a",
+    "filename": "RealVisXL_V3.0_Turbo.safetensors"
+  },
+  "torch_dtype": "float32",
+  "load_options": {
+    "use_safetensors": true
+  },
+  "scheduler": {
+    "class": "DPMSolverMultistepScheduler",
+    "settings": {
+      "algorithm_type": "sde-dpmsolver++",
+      "use_karras_sigmas": true
+    }
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "negative_prompt": "",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 5,
+    "guidance_scale": 2.0
+  }
+}
