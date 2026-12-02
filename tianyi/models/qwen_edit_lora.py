@@ -28,8 +28,9 @@ LIGHTNING = {
 }
 
 
-def _load_base(pipe_cls, base):
-    torch.set_num_threads(4)
+def _load_base(pipe_cls, base, cpu_threads=4):
+    if cpu_threads is not None:
+        torch.set_num_threads(cpu_threads)
     return pipe_cls.from_pretrained(**base, torch_dtype=torch.bfloat16)
 
 
@@ -67,8 +68,10 @@ def load_light_restoration(config):
     return pipe
 
 
-def load_single(config, *, base=EDIT_2509, pipeline_class=QwenImageEditPlusPipeline):
-    pipe = _load_base(pipeline_class, base)
+def load_single(
+    config, *, base=EDIT_2509, pipeline_class=QwenImageEditPlusPipeline, cpu_threads=4
+):
+    pipe = _load_base(pipeline_class, base, cpu_threads)
     name = config.get("adapter_name")
     _load_adapter(pipe, config["lora"], name)
     if "adapter_weight" in config:
@@ -81,9 +84,11 @@ def load_original(config):
     return load_single(config, base=EDIT, pipeline_class=QwenImageEditPipeline)
 
 
-def edit_rgb(pipe, request, sampling, *, prompt_prefix=""):
+def edit_rgb(pipe, request, sampling, *, prompt_prefix="", size=None):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
+    if size is not None:
+        image = image.resize(size)
     if prompt_prefix:
         request = {**request, "prompt": prompt_prefix + request["prompt"]}
     sample_image(pipe, request, sampling, image, generator_device="cpu")
