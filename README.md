@@ -18,6 +18,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [CogVideoX Disney 3000 (M000016)](tianyi/models/cogvideox_disney_3000/) | [infer.py](tianyi/models/cogvideox_disney_3000/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.650829 |
 | [CogVideoX Disney 4000 (M000017)](tianyi/models/cogvideox_disney_4000/) | [infer.py](tianyi/models/cogvideox_disney_4000/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.612226 |
 | [HunyuanVideo Tuxemons (M000018)](tianyi/models/hunyuanvideo_tuxemons/) | [infer.py](tianyi/models/hunyuanvideo_tuxemons/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.586066 |
+| [Anything v3.0 (M000035)](tianyi/models/anything_v3/) | [infer.py](tianyi/models/anything_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Stable Diffusion v1.5 Img2Img (M000044)](tianyi/models/stable_diffusion_v1_5_img2img/) | [infer.py](tianyi/models/stable_diffusion_v1_5_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.464 |
 | [AnimeBackgroundGAN-Hosoda (M000064)](tianyi/models/anime_background_gan_hosoda/) | [infer.py](tianyi/models/anime_background_gan_hosoda/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.346 |
 | [AnimeBackgroundGAN-Miyazaki (M000065)](tianyi/models/anime_background_gan_miyazaki/) | [infer.py](tianyi/models/anime_background_gan_miyazaki/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.354 |
