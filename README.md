@@ -183,6 +183,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion 1.5 Diffusers img2img (M001938)](tianyi/models/sd15_diffusers_img2img/) | [infer.py](tianyi/models/sd15_diffusers_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [iOS Emoji Kontext LoRA (M001952)](tianyi/models/ios_emoji_kontext_lora/) | [infer.py](tianyi/models/ios_emoji_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.458 |
 | [Extract Clothes Kontext LoRA V2 (M002002)](tianyi/models/extract_clothes_v2_kontext_lora/) | [infer.py](tianyi/models/extract_clothes_v2_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.734 |
+| [HunyuanDiT v1.2 (M002010)](tianyi/models/hunyuandit_v1_2/) | [infer.py](tianyi/models/hunyuandit_v1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9624999999999999 |
 | [Depth Reference Fusion Kontext LoRA (M002063)](tianyi/models/depth_reference_fusion_kontext_lora/) | [infer.py](tianyi/models/depth_reference_fusion_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.724 |
 | [InstructPix2Pix (M002086)](tianyi/models/instruct_pix2pix/) | [infer.py](tianyi/models/instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
