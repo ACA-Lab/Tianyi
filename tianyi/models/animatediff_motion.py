@@ -1,4 +1,4 @@
-"""Load a motion adapter with the Realistic Vision base and external VAE."""
+"""Load a motion adapter with its Stable Diffusion base and scheduler."""
 
 import torch
 from diffusers import AnimateDiffPipeline, AutoencoderKL, MotionAdapter
@@ -14,11 +14,13 @@ def load_pipeline(config, *, scheduler_class):
         torch_dtype=dtype,
         local_files_only=True,
     )
-    vae = AutoencoderKL.from_pretrained(
-        snapshot_download(**config["vae"]), torch_dtype=dtype, local_files_only=True
-    )
+    components = {"motion_adapter": motion}
+    if "vae" in config:
+        components["vae"] = AutoencoderKL.from_pretrained(
+            snapshot_download(**config["vae"]), torch_dtype=dtype, local_files_only=True
+        )
     pipe = AnimateDiffPipeline.from_pretrained(
-        base, motion_adapter=motion, vae=vae, torch_dtype=dtype, local_files_only=True
+        base, **components, torch_dtype=dtype, local_files_only=True
     )
     pipe.scheduler = scheduler_class.from_pretrained(
         base,

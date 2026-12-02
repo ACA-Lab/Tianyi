@@ -1,0 +1,53 @@
+{
+  "fps": 10,
+  "sampling": {
+    "guidance_scale": 2.0,
+    "num_inference_steps": 6,
+    "negative_prompt": "bad quality, worse quality, low resolution",
+    "num_frames": 16,
+    "width": 512,
+    "height": 512
+  },
+  "generator_device": "cpu",
+  "placement": "model",
+  "base": {
+    "repo_id": "emilianJR/epiCRealism",
+    "revision": "6522cf856b8c8e14638a0aaa7bd89b1b098aed17",
+    "allow_patterns": [
+      "feature_extractor/preprocessor_config.json",
+      "model_index.json",
+      "safety_checker/config.json",
+      "safety_checker/model.safetensors",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "motion": {
+    "repo_id": "wangfuyun/AnimateLCM",
+    "revision": "3d4d00fc113225e1040f4d3bec504b6ec750c10c",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "float16",
+  "scheduler_options": {
+    "beta_schedule": "linear"
+  },
+  "adapter_name": "lcm-lora",
+  "adapter_scale": 0.8,
+  "lora": {
+    "repo_id": "wangfuyun/AnimateLCM",
+    "revision": "3d4d00fc113225e1040f4d3bec504b6ec750c10c",
+    "filename": "AnimateLCM_sd15_t2v_lora.safetensors"
+  }
+}
