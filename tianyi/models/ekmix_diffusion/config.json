@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repo_id": "EK12317/Ekmix-Diffusion",
+    "revision": "5ea7742a08855c4a86f89167505b96e36b69ae99"
+  },
+  "component_files": [
+    "feature_extractor/preprocessor_config.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null
+  },
+  "tokenizer": {
+    "repo_id": "AI-ModelScope/stable-diffusion-v1-5",
+    "revision": "dc983240dd78d8251f6bbad75fd837e54006b3cc",
+    "files": {
+      "tokenizer/tokenizer_config.json": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882",
+      "tokenizer/special_tokens_map.json": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    }
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
