@@ -1,0 +1,15 @@
+{
+  "models": [
+    {
+      "repo_id": "LoliRimuru/moeFussion",
+      "revision": "dc6ff2298aeeb56ac7318eb3fde126b7e72428c8",
+      "filename": "moeFussionV3.0.0_uncond_0_fm.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc"
+  ]
+}
