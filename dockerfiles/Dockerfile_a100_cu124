@@ -138,6 +138,17 @@ RUN python -m venv --without-pip --system-site-packages /opt/comfy \
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL io.github.aca-lab.tianyi.python310=3.10.21 io.github.aca-lab.tianyi.gguf=1
 
+# The RuneXX workflow registers KJ resize nodes and the Video Helper Suite audio/video writer.
+RUN . /opt/tianyi/video-sources.env \
+    && nodes=/opt/tianyi/ltx-workflow-nodes \
+    && mkdir -p "$nodes/ComfyUI_KJNodes" "$nodes/ComfyUI_VideoHelperSuite" \
+    && curl -fsSL "https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/${KJ_NODES_REVISION}" -o /tmp/kj-nodes.tgz \
+    && tar -xzf /tmp/kj-nodes.tgz -C "$nodes/ComfyUI_KJNodes" --strip-components=1 \
+    && curl -fsSL "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/${VIDEO_HELPER_SUITE_REVISION}" -o /tmp/video-helper.tgz \
+    && tar -xzf /tmp/video-helper.tgz -C "$nodes/ComfyUI_VideoHelperSuite" --strip-components=1 \
+    && rm /tmp/kj-nodes.tgz /tmp/video-helper.tgz
+LABEL io.github.aca-lab.tianyi.ltx-workflows=1
+
 # 3DTopia-XL and the GSO vertex Chamfer evaluation share the CUDA 12.4 Torch runtime.
 FROM inference AS geometry_source
 ARG THREEDTOPIA_REVISION=4017e5bfbaab7f73632b47311a92a434abb9d2fc
