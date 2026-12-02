@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "repo_id": "purplesmartai/pony-v7-base",
+      "revision": "af688af595b3ed4d482e2997a0804250a06a9e8f",
+      "filename": "safetensor/pony-v7-base.safetensors",
+      "folder": "checkpoints"
+    },
+    {
+      "repo_id": "purplesmartai/pony-v7-base",
+      "revision": "af688af595b3ed4d482e2997a0804250a06a9e8f",
+      "filename": "text_encoder/model.fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "purplesmartai/pony-v7-base",
+      "revision": "af688af595b3ed4d482e2997a0804250a06a9e8f",
+      "filename": "vae/diffusion_pytorch_model.fp16.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-all-custom-nodes"
+  ]
+}

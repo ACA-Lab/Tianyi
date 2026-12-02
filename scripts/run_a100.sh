@@ -15,7 +15,7 @@ case "$profile" in
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
         ;;
-    a100-cu124-py310|a100-cu124-mochi-nf4|a100-cu124-drawatoon|a100-cu124-segmoe|a100-cu124-diffusers039-tr457|a100-cu124-diffusers039-tr581|a100-cu124-pidinet|a100-cu124-f-lite|a100-cu124-lightx2v|a100-cu124-controlnet-tile|a100-cu124-deci-v1|a100-cu124-diffusers0371-flash|a100-cu124-diffusers0371|a100-cu124-wan21|a100-cu124-yahoo-background|a100-cu124-alimama-flux|a100-cu124-wan-torchao|a100-cu124-omnigen|a100-cu124-instructir|a100-cu124-kolors-inpaint|a100-cu124-pano-erp|a100-cu124-refcontrol-depth|a100-cu124-lightning19|a100-cu124-diffusers037|a100-cu124-diffusers037-tr456|a100-cu124-diffusers038|a100-cu124-diffusers038-tr457|a100-cu124-cogvideox040|a100-cu124-cogvideox039|a100-cu124-nunchaku|a100-cu124-xformers029p2|a100-cu124-diffusers039-tr456|a100-cu124-diffusers039|a100-cu124-pixart-caption|a100-cu124-flash-attn|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-ltx-layerstyle|a100-cu124-ltx-edit-plugins|a100-cu124-ltx098|a100-cu124-ltx-gguf|a100-cu124-ltx-workflows|a100-cu124-svd040|a100-cu124-kontext041|a100-cu124-sdxs|a100-cu124-3dtopia|a100-cu124-lhm)
+    a100-cu124-py310|a100-cu124-mochi-nf4|a100-cu124-drawatoon|a100-cu124-segmoe|a100-cu124-diffusers039-tr457|a100-cu124-diffusers039-tr581|a100-cu124-pidinet|a100-cu124-f-lite|a100-cu124-lightx2v|a100-cu124-controlnet-tile|a100-cu124-deci-v1|a100-cu124-diffusers0371-flash|a100-cu124-diffusers0371|a100-cu124-wan21|a100-cu124-yahoo-background|a100-cu124-alimama-flux|a100-cu124-wan-torchao|a100-cu124-omnigen|a100-cu124-instructir|a100-cu124-kolors-inpaint|a100-cu124-pano-erp|a100-cu124-refcontrol-depth|a100-cu124-lightning19|a100-cu124-diffusers037|a100-cu124-diffusers037-tr456|a100-cu124-diffusers038|a100-cu124-diffusers038-tr457|a100-cu124-cogvideox040|a100-cu124-cogvideox039|a100-cu124-nunchaku|a100-cu124-xformers029p2|a100-cu124-diffusers039-tr456|a100-cu124-diffusers039|a100-cu124-pixart-caption|a100-cu124-flash-attn|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-comfy0185|a100-cu124-ltx-layerstyle|a100-cu124-ltx-edit-plugins|a100-cu124-ltx098|a100-cu124-ltx-gguf|a100-cu124-ltx-workflows|a100-cu124-svd040|a100-cu124-kontext041|a100-cu124-sdxs|a100-cu124-3dtopia|a100-cu124-lhm)
         required_label=io.github.aca-lab.tianyi.python310
         required_value=3.10.21
         bin=/opt/python310/bin
@@ -202,6 +202,12 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.3dtopia-xl
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
+                ;;
+            a100-cu124-comfy0185)
+                required_label=io.github.aca-lab.tianyi.comfy0185
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e TIANYI_COMFY_ROOT=/opt/tianyi/comfy0185 -e PYTHONPATH=/opt/tianyi/comfy0185/deps)
                 ;;
             a100-cu124-ltx098)
                 required_label=io.github.aca-lab.tianyi.ltx098

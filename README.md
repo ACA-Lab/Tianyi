@@ -523,6 +523,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Luna Diffusion (M001610)](tianyi/models/luna_diffusion/) | [infer.py](tianyi/models/luna_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [All-In-One Pixel Model (M001612)](tianyi/models/all_in_one_pixel_model/) | [infer.py](tianyi/models/all_in_one_pixel_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Borderlands (M001613)](tianyi/models/borderlands/) | [infer.py](tianyi/models/borderlands/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
+| [Pony V7 Base (M001614)](tianyi/models/pony_v7_base/) | [infer.py](tianyi/models/pony_v7_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [QuantStack FLUX.1 Kontext Q4_K_M (M001629)](tianyi/models/quantstack_kontext_gguf/) | [infer.py](tianyi/models/quantstack_kontext_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.706 |
 | [QuantStack Klein 9B KV GGUF (M001631)](tianyi/models/quantstack_klein_9b_kv_gguf/) | [infer.py](tianyi/models/quantstack_klein_9b_kv_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.772 |
 | [LTX 2.3 Dev GGUF (M001633)](tianyi/models/ltx23_dev_gguf/) | [infer.py](tianyi/models/ltx23_dev_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.629118 |

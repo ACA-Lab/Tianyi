@@ -301,7 +301,7 @@ RUN python -m venv --without-pip --system-site-packages /opt/comfy \
         pydantic==2.13.5 pydantic-settings==2.15.0 python-dotenv==1.2.3 \
         gguf==0.13.0 kornia==0.7.4 colour-science==0.4.6 openimageio==3.0.16.0 spandrel==0.4.2 \
     && patch -d /opt/comfy/lib/python3.10/site-packages/comfy_kitchen -p1 < /tmp/comfy-kitchen-torch26.patch \
-    && rm /tmp/ltx-requirements.txt /tmp/comfy-kitchen-torch26.patch \
+    && rm /tmp/ltx-requirements.txt \
     && /opt/comfy/bin/python -m pip check \
     && /opt/comfy/bin/python -c "import torch, torchaudio, comfy_aimdo, comfy_kitchen, OpenImageIO; assert torch.__version__ == '2.6.0+cu124' and torchaudio.__version__ == '2.6.0+cu124'"
 
@@ -317,6 +317,17 @@ RUN . /opt/tianyi/video-sources.env \
     && /opt/comfy/bin/python -m pip install --no-deps --target "$core/deps" color-matcher==0.6.0 mss==10.2.0 \
     && PYTHONPATH="$core:$core/deps" /opt/comfy/bin/python -c "from utils.extra_config import load_extra_path_config; import color_matcher, mss"
 LABEL io.github.aca-lab.tianyi.ltx098=1
+
+# The Pony V7 graph runs on ComfyUI v0.18.5 and its recorded A100 kernels.
+RUN . /opt/tianyi/video-sources.env \
+    && mkdir -p /opt/tianyi/comfy0185 \
+    && curl -fsSL "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFY0185_CORE_REVISION" | tar -xz --strip-components=1 -C /opt/tianyi/comfy0185 \
+    && /opt/comfy/bin/python -m pip install --no-deps --target /opt/tianyi/comfy0185/deps comfy-kitchen==0.2.35 comfy-aimdo==0.5.5 \
+    && patch -d /opt/tianyi/comfy0185/deps/comfy_kitchen -p1 < /tmp/comfy-kitchen-torch26.patch \
+    && rm /tmp/comfy-kitchen-torch26.patch \
+    && PYTHONPATH=/opt/tianyi/comfy0185:/opt/tianyi/comfy0185/deps /opt/comfy/bin/python -c "import comfy_kitchen, comfyui_version; assert comfyui_version.__version__ == '0.18.5'"
+LABEL io.github.aca-lab.tianyi.comfy0185=1
+
 
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL io.github.aca-lab.tianyi.python310=3.10.21 io.github.aca-lab.tianyi.gguf=1

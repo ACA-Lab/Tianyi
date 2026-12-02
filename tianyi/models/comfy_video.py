@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -15,7 +16,7 @@ from urllib.request import Request, urlopen
 from huggingface_hub import hf_hub_download
 from PIL import Image, ImageOps
 
-COMFY = Path("/opt/ComfyUI")
+COMFY = Path(os.environ.get("TIANYI_COMFY_ROOT", "/opt/ComfyUI"))
 API = "http://127.0.0.1:8188"
 
 
