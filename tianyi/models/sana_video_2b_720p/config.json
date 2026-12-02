@@ -1,0 +1,36 @@
+{
+  "checkpoint": {
+    "repo_id": "Efficient-Large-Model/SANA-Video_2B_720p_diffusers",
+    "revision": "82de0b2398cd16435d3f6621778f9e89ffa096cb",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/chat_template.jinja",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "generator_device": "cuda",
+  "fps": 16,
+  "sampling": {
+    "width": 1280,
+    "height": 704,
+    "frames": 81,
+    "guidance_scale": 6,
+    "num_inference_steps": 50,
+    "negative_prompt": "A chaotic sequence with misshapen, deformed limbs in heavy motion blur, sudden disappearance, jump cuts, jerky movements, rapid shot changes, frames out of sync, inconsistent character shapes, temporal artifacts, jitter, and ghosting effects, creating a disorienting visual experience."
+  },
+  "placement": "model"
+}
