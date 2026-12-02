@@ -1,0 +1,40 @@
+{
+  "pipeline": {
+    "repo_id": "multimodalart/sdxl_perturbed_attention_guidance",
+    "revision": "5c21c5cec8df3de648cc8699a4a4d837a8409c77",
+    "filename": "pipeline.py"
+  },
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c"
+  },
+  "base_files": [
+    "model_index.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "text_encoder_2/config.json",
+    "text_encoder_2/model.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json",
+    "scheduler/scheduler_config.json",
+    "unet/config.json",
+    "vae/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "generator_device": "cuda:0",
+    "num_inference_steps": 25,
+    "guidance_scale": 4.0,
+    "pag_scale": 3.0,
+    "pag_applied_layers": [
+      "mid"
+    ]
+  }
+}
