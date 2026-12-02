@@ -1,0 +1,29 @@
+{
+  "checkpoint": {
+    "repo_id": "stabilityai/japanese-stable-diffusion-xl",
+    "revision": "5291a0a7a26e5a20fed74ec37104e5519b77eb2a"
+  },
+  "component_files": [
+    "model_index.json",
+    "modeling_clipnull.py",
+    "pipeline_japanese_stable_diffusion_xl.py",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.fp16.safetensors",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/spiece.model",
+    "tokenizer/tokenizer_config.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.fp16.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.fp16.safetensors"
+  ],
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}

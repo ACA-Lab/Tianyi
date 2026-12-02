@@ -526,6 +526,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SD 1.5 DALLE-2 (M001895)](tianyi/models/sd15_dalle2/) | [infer.py](tianyi/models/sd15_dalle2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
 | [LTX 2.3 Product Commercial (M001896)](tianyi/models/ltx23_product_commercial/) | [infer.py](tianyi/models/ltx23_product_commercial/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.54397 |
 | [SPO SDXL 4k-p 10ep (M001900)](tianyi/models/spo_sdxl_4k_10ep/) | [infer.py](tianyi/models/spo_sdxl_4k_10ep/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4625 |
+| [Japanese Stable Diffusion XL (M001903)](tianyi/models/japanese_stable_diffusion_xl/) | [infer.py](tianyi/models/japanese_stable_diffusion_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.275 |
 | [SD-Turbo img2img (M001904)](tianyi/models/sd_turbo_img2img/) | [infer.py](tianyi/models/sd_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.546 |
 | [SDXL-Turbo img2img (M001909)](tianyi/models/sdxl_turbo_img2img/) | [infer.py](tianyi/models/sdxl_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.586 |
 | [Stable Cascade (M001912)](tianyi/models/stable_cascade/) | [infer.py](tianyi/models/stable_cascade/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
