@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "repo_id": "QuantStack/Qwen-Image-Edit-GGUF",
+      "revision": "acab6f9f09973bc8a128a1e04e809acb65784e1c",
+      "filename": "Qwen_Image_Edit-Q6_K.gguf",
+      "folder": "unet"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image_ComfyUI",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "QuantStack/Qwen-Image-Edit-GGUF",
+      "revision": "acab6f9f09973bc8a128a1e04e809acb65784e1c",
+      "filename": "VAE/Qwen_Image-VAE.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
