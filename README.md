@@ -45,6 +45,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AnimeBackgroundGAN-Shinkai (M000066)](tianyi/models/anime_background_gan_shinkai/) | [infer.py](tianyi/models/anime_background_gan_shinkai/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.398 |
 | [SD Anime Futuristic Armor (M000067)](tianyi/models/sd_anime_futuristic_armor/) | [infer.py](tianyi/models/sd_anime_futuristic_armor/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.29375 |
 | [Ghibli Characters FLUX LoRA (M000118)](tianyi/models/ghibli_characters_flux_lora/) | [infer.py](tianyi/models/ghibli_characters_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
+| [Archfey Anime (M000119)](tianyi/models/archfey_anime/) | [infer.py](tianyi/models/archfey_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [Enna Sketch Style (M000121)](tianyi/models/enna_sketch_style/) | [infer.py](tianyi/models/enna_sketch_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [FLUX Koda (M000122)](tianyi/models/flux_koda/) | [infer.py](tianyi/models/flux_koda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8125 |
 | [FLUX Film Foto (M000123)](tianyi/models/flux_film_foto/) | [infer.py](tianyi/models/flux_film_foto/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7749999999999999 |

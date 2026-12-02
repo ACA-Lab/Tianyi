@@ -1,0 +1,21 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "alvdansen/archfey_anime",
+    "revision": "d0781106c0b245de3527dfe63e73897c4672290b",
+    "filename": "araminta_k_archfey_anime.safetensors"
+  },
+  "adapter_name": "index_lora",
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "eta": 0.0
+  },
+  "load_options": {
+    "use_safetensors": true,
+    "safety_checker": null
+  }
+}

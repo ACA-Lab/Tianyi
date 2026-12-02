@@ -10,20 +10,43 @@ from huggingface_hub import hf_hub_download
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
-    torch.set_num_threads(4)
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = True
+def _load_base(config):
     bases = json.loads(Path(__file__).with_name("lora_bases.json").read_text())
     base = bases[config["base"]]
     model = download_files(**base["checkpoint"])
     pipe = DiffusionPipeline.from_pretrained(
-        model, torch_dtype=getattr(torch, base["torch_dtype"]), local_files_only=True
+        model,
+        torch_dtype=getattr(torch, base["torch_dtype"]),
+        local_files_only=True,
+        **config.get("load_options", {}),
     )
-    if base["cpu_offload"]:
+    return pipe, base["cpu_offload"]
+
+
+def load_pipeline(config):
+    torch.set_num_threads(4)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = True
+    pipe, cpu_offload = _load_base(config)
+    if cpu_offload:
         pipe.enable_model_cpu_offload()
     adapter = Path(hf_hub_download(**config["lora"]))
     pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
-    if not base["cpu_offload"]:
+    if not cpu_offload:
+        pipe.to("cuda:0")
+    return pipe
+
+
+def load_named_adapter(config):
+    pipe, cpu_offload = _load_base(config)
+    adapter = Path(hf_hub_download(**config["lora"]))
+    name = config["adapter_name"]
+    pipe.load_lora_weights(
+        str(adapter.parent), weight_name=adapter.name, adapter_name=name
+    )
+    pipe.set_adapters([name], adapter_weights=[1.0])
+    if cpu_offload:
+        pipe.enable_model_cpu_offload()
+    else:
         pipe.to("cuda:0")
     return pipe
