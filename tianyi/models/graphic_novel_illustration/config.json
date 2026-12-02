@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "blink7630/graphic-novel-illustration",
+    "revision": "1b7b5299e288d4b5984b7244a033b0649b01541a",
+    "filename": "Graphic_Novel_Illustration-000007.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "num_images_per_prompt": 1
+  }
+}
