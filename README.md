@@ -111,6 +111,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTXV 0.9 Q4_K_M (M000364)](tianyi/models/ltxv_09_q4_k_m/) | [infer.py](tianyi/models/ltxv_09_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.795413 |
 | [Anything v4.5 (M000376)](tianyi/models/anything_v4_5/) | [infer.py](tianyi/models/anything_v4_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Photorealistic Fuen v1 (M000377)](tianyi/models/photorealistic_fuen_v1/) | [infer.py](tianyi/models/photorealistic_fuen_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
+| [Vectorartz Diffusion (M000382)](tianyi/models/vectorartz_diffusion/) | [infer.py](tianyi/models/vectorartz_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [IterComp (M000389)](tianyi/models/itercomp/) | [infer.py](tianyi/models/itercomp/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [CommonCanvas XL-C (M000391)](tianyi/models/common_canvas_xl_c/) | [infer.py](tianyi/models/common_canvas_xl_c/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [CompVis LDM Text-to-Image Large 256 (M000393)](tianyi/models/ldm_text2im_large_256/) | [infer.py](tianyi/models/ldm_text2im_large_256/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
