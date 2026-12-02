@@ -1,0 +1,13 @@
+{
+  "repo_id": "lllyasviel/control_v11p_sd15_inpaint",
+  "revision": "c96e03a807e64135568ba8aecb66b3a306ec73bd",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "controlnet_conditioning_scale": 0.5,
+    "strength": 1.0,
+    "eta": 1.0
+  }
+}
