@@ -1,0 +1,60 @@
+{
+  "base": {
+    "repo_id": "SG161222/Realistic_Vision_V5.1_noVAE",
+    "revision": "1e9f017a7b1eaefb63a1900ea6c5953d2739fd21",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "motion": {
+    "repo_id": "guoyww/animatediff-motion-adapter-v1-5-3",
+    "revision": "2e8139b1d1269fd8a21deb96ad19455e187692eb",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "motion_variant": "fp16",
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-mse",
+    "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "lora": {
+    "repo_id": "guoyww/animatediff-motion-lora-v1-5-3",
+    "revision": "8b5ff2775000d82040bf595e66f14db7246c1534",
+    "filename": "diffusion_pytorch_model.safetensors"
+  },
+  "adapter_name": "indexed_motion",
+  "adapter_scale": 1.0,
+  "dtype": "float32",
+  "scheduler_options": {
+    "clip_sample": false,
+    "timestep_spacing": "linspace",
+    "steps_offset": 1,
+    "beta_schedule": "linear"
+  },
+  "placement": "model",
+  "generator_device": "cpu",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_frames": 16,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.5,
+    "negative_prompt": "bad quality, worse quality"
+  },
+  "fps": 6.25
+}
