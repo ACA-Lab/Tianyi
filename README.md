@@ -123,6 +123,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [majicMIX realistic v6 (M000509)](tianyi/models/majicmix_realistic_v6/) | [infer.py](tianyi/models/majicmix_realistic_v6/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Photon v1 (M000510)](tianyi/models/photon_v1/) | [infer.py](tianyi/models/photon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Glass Prism Kontext LoRA (M000523)](tianyi/models/glass_prism_kontext_lora/) | [infer.py](tianyi/models/glass_prism_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
+| [Dreamlike Anime 1.0 (M000530)](tianyi/models/dreamlike_anime_1_0/) | [infer.py](tianyi/models/dreamlike_anime_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [SANA-Sprint 0.6B Teacher (M000573)](tianyi/models/sana_sprint_0_6b_teacher/) | [infer.py](tianyi/models/sana_sprint_0_6b_teacher/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925000 |
 | [EimisAnimeDiffusion img2img (M000576)](tianyi/models/eimis_anime_diffusion_img2img/) | [infer.py](tianyi/models/eimis_anime_diffusion_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.488 |
 | [EimisSemiRealistic v1.0 (M000577)](tianyi/models/eimis_semi_realistic/) | [infer.py](tianyi/models/eimis_semi_realistic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
