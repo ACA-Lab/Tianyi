@@ -65,6 +65,11 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers039 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers039 python -c "from diffusers import StableCascadeDecoderPipeline, StableCascadePriorPipeline; from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel"
 LABEL io.github.aca-lab.tianyi.diffusers039=1
 
+# CogVideoX 2B uses the newer T5 encoder with the Diffusers 0.39 pipeline.
+RUN python -m pip install --no-deps --target /opt/tianyi/transformers457 transformers==4.57.1 tokenizers==0.22.1 huggingface-hub==0.36.0 \
+    && PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline; from transformers import T5EncoderModel"
+LABEL io.github.aca-lab.tianyi.cogvideox039=1
+
 # Install the CUDA 12.4 extension used by the SD 1.5 brightness ControlNet.
 ARG XFORMERS029P2_WHEEL=https://download.pytorch.org/whl/cu124/xformers-0.0.29.post2-cp310-cp310-manylinux_2_28_x86_64.whl
 RUN python -m pip install --no-deps --target /opt/tianyi/xformers-029p2 "$XFORMERS029P2_WHEEL" \
