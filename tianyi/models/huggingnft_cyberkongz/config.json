@@ -1,0 +1,7 @@
+{
+  "repo_id": "huggingnft/cyberkongz",
+  "revision": "87809a0e65e69a2d567f4a2041ad10b1278b09f6",
+  "batch_size": 32,
+  "feature_raster": 256,
+  "blas_threads": 4
+}
