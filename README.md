@@ -451,6 +451,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Segmind VegaRT (M001800)](tianyi/models/segmind_vega_rt/) | [infer.py](tianyi/models/segmind_vega_rt/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Small Stable Diffusion (M001802)](tianyi/models/small_sd/) | [infer.py](tianyi/models/small_sd/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.737500 |
 | [SSD-1B (M001803)](tianyi/models/ssd_1b/) | [infer.py](tianyi/models/ssd_1b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8187500000000001 |
+| [Segmind Tiny-SD (M001804)](tianyi/models/tiny_sd/) | [infer.py](tianyi/models/tiny_sd/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.687500 |
 | [Paragon V1.0 (M001806)](tianyi/models/paragon_v1_0/) | [infer.py](tianyi/models/paragon_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Realistic Vision V1.3 (M001807)](tianyi/models/realistic_vision_v1_3/) | [infer.py](tianyi/models/realistic_vision_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Realistic Vision v1.4 (M001808)](tianyi/models/realistic_vision_v1_4/) | [infer.py](tianyi/models/realistic_vision_v1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
