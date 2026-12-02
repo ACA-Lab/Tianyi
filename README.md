@@ -363,6 +363,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Juggernaut XL Lightning (M001757)](tianyi/models/juggernaut_xl_lightning/) | [infer.py](tianyi/models/juggernaut_xl_lightning/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [Chilled Remix v2 (M001781)](tianyi/models/chilled_remix/) | [infer.py](tianyi/models/chilled_remix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [SDXL Flash (M001786)](tianyi/models/sdxl_flash/) | [infer.py](tianyi/models/sdxl_flash/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
+| [Hergé Style (M001788)](tianyi/models/herge_style/) | [infer.py](tianyi/models/herge_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.743750 |
 | [Stable Diffusion 2 Inpainting (M001789)](tianyi/models/sd2_inpainting/) | [infer.py](tianyi/models/sd2_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.456 |
 | [Small Stable Diffusion (M001802)](tianyi/models/small_sd/) | [infer.py](tianyi/models/small_sd/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.737500 |
 | [Paragon V1.0 (M001806)](tianyi/models/paragon_v1_0/) | [infer.py](tianyi/models/paragon_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
