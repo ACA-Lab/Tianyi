@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "repo_id": "city96/HunyuanVideo-I2V-gguf",
+      "revision": "820c6e6c020c06b8f257443be74437dde24b1fb6",
+      "filename": "hunyuan-video-i2v-720p-Q4_1.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "calcuis/hunyuan-gguf",
+      "revision": "b7a7788d903c6b48265adc6f826e952b822c06ac",
+      "filename": "clip_l.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/hunyuan-gguf",
+      "revision": "b7a7788d903c6b48265adc6f826e952b822c06ac",
+      "filename": "llava_llama3_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Kijai/HunyuanVideo_comfy",
+      "revision": "b0bb3f4f83cbdce6d2c11c6db7d527749ae75c05",
+      "filename": "hunyuan_video_vae_bf16.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "Comfy-Org/Hunyuan-Video",
+      "revision": "533a43813f01517d9e624f9e824a85bb94094120",
+      "filename": "split_files/clip_vision/llava_llama3_vision.safetensors",
+      "folder": "clip_vision"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6"
+  ]
+}
