@@ -1,0 +1,18 @@
+{
+  "lora": {
+    "repo_id": "Kontext-Style/Ghibli_lora",
+    "revision": "84d8dc2bffcc6af507814c5b3c2e21cbb90438c0",
+    "weight_name": "Ghibli_lora_weights.safetensors",
+    "adapter_name": "lora",
+    "weight": 1.0
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 24,
+    "guidance_scale": 3.5,
+    "max_area": 1048576,
+    "_auto_resize": true
+  }
+}
