@@ -10,7 +10,7 @@ from transformers import CLIPTextModel, CLIPTokenizer
 from tianyi.models.text_to_image import download_component
 
 
-def load_pipeline(config, device="cuda:0"):
+def load_pipeline(config, device="cuda:0", **components):
     repo = config["checkpoint"]
     index = hf_hub_download(**repo, filename="model_index.json")
     for filename in config["component_files"]:
@@ -20,6 +20,7 @@ def load_pipeline(config, device="cuda:0"):
         local_files_only=True,
         torch_dtype=getattr(torch, config.get("torch_dtype", "float16")),
         **config["load_options"],
+        **components,
     ).to(device)
 
 
