@@ -1,0 +1,17 @@
+{
+  "base": {
+    "repo_id": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9"
+  },
+  "lora": {
+    "repo_id": "joyfox/Qwen-Image-Edit-2511-Upscale2K",
+    "revision": "f01d5271256b718321d5441e02615814550122e3",
+    "weight_name": "qwen_image_edit_2511_upscale.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " ",
+    "num_images_per_prompt": 1
+  }
+}
