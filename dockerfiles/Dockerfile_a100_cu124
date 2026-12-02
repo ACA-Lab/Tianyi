@@ -65,6 +65,11 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers037 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers037 python -c "from diffusers import Flux2KleinPipeline"
 LABEL io.github.aca-lab.tianyi.diffusers037=1
 
+# The Alimama FLUX ControlNet checkpoint uses the authors' Diffusers 0.30.2 APIs.
+RUN python -m pip install --no-deps --target /opt/tianyi/flux-inpaint0302 diffusers==0.30.2 \
+    && PYTHONPATH=/opt/tianyi/flux-inpaint0302 python -c "from diffusers.loaders import FluxLoraLoaderMixin; from diffusers.models.controlnet import zero_module"
+LABEL io.github.aca-lab.tianyi.alimama-flux=1
+
 # The InstructIR checkpoint uses the authors' restoration model and instruction head.
 ARG INSTRUCTIR_REV=3c0299ff6dc32cdd218ec02abbb92febab6fcfb2
 RUN curl -fsSL "https://codeload.github.com/mv-lab/InstructIR/tar.gz/$INSTRUCTIR_REV" -o /tmp/instructir.tar.gz \
