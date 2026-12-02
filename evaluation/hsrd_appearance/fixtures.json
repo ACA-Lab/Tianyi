@@ -1,0 +1,21 @@
+{
+  "dataset": "digitalrealitylab/HSRD-100",
+  "revision": "9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a",
+  "license": "CC-BY-4.0",
+  "subject": "HSR0027",
+  "image": {
+    "filename": "front_ymax.png",
+    "scan": "HSR0027-Body-006",
+    "sha256": "bd0ec6aaac453764e834fe6b9358d44a89b284ac89d25f74854849e7e7db8946",
+    "source_zip": "data/HSR0027/HSR0027-Body-006/scans/HSR0027-Body-006-Scan-LOD2.zip",
+    "obj": "HSR0027-Body-006_LOD2.obj",
+    "texture": "HSR0027-Body-006_LOD2_u0_v0_diffuse.png"
+  },
+  "reference": {
+    "filename": "HSR0027-Body-004-Square.jpg",
+    "scan": "HSR0027-Body-004",
+    "source_zip": "data/HSR0027/HSR0027-Body-004/scans/HSR0027-Body-004-Scan-LOD2.zip",
+    "sha256": "8efa4cb393b218864f661f30bfc0a36a660c935d5dbaac0e2e956812104bf6f2"
+  },
+  "seed": 42
+}

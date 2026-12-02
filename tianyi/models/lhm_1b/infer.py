@@ -1,0 +1,6 @@
+from pathlib import Path
+
+from tianyi.models.lhm import run_cli
+
+if __name__ == "__main__":
+    run_cli(Path(__file__).with_name("config.json"))

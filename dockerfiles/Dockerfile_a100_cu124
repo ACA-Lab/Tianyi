@@ -110,6 +110,10 @@ RUN /opt/python310/bin/python -m pip install 'setuptools>=64' wheel ninja \
     && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels \
         /opt/3dtopia-xl/dva/mvp/extensions/mvpraymarch /opt/3dtopia-xl/dva/mvp/extensions/utils /tmp/nvdiffrast
 
+FROM geometry_build AS lhm_build
+COPY lhm-sources.env build-lhm-wheels.sh /opt/tianyi/
+RUN sh /opt/tianyi/build-lhm-wheels.sh
+
 FROM geometry_source
 COPY --from=geometry_build /opt/wheels /tmp/geometry-wheels
 COPY requirements-3dtopia.txt /opt/tianyi/requirements-3dtopia.txt
@@ -120,3 +124,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends libglu1-mesa \
     && rm -rf /tmp/geometry-wheels \
     && /opt/3dtopia-env/bin/python -c "import torch, mvpraymarchlib, utilslib, nvdiffrast.torch; from xformers.ops import memory_efficient_attention"
 LABEL io.github.aca-lab.tianyi.3dtopia-xl=1
+
+COPY --from=lhm_build /opt/lhm-wheels /tmp/lhm-wheels
+COPY --from=lhm_build /opt/lhm-licenses /usr/share/doc/lhm-native
+# The archived runtime pairs plyfile 1.1.5 with NumPy 1.26.4 and GFPGAN with stable TensorBoard.
+COPY requirements-lhm.txt /opt/tianyi/requirements-lhm.txt
+RUN /opt/python310/bin/python -m venv --without-pip --system-site-packages /opt/lhm-env \
+    && printf '%s\n' /opt/3dtopia-env/lib/python3.10/site-packages > /opt/lhm-env/lib/python3.10/site-packages/geometry.pth \
+    && /opt/lhm-env/bin/python -m pip install -r /opt/tianyi/requirements-lhm.txt \
+        torch==2.6.0 torchvision==0.21.0 numpy==1.26.4 pillow==12.3.0 \
+    && /opt/lhm-env/bin/python -m pip install --no-deps --no-build-isolation \
+        chumpy==0.70 basicsr==1.4.2 gfpgan==1.3.8 plyfile==1.1.5 /tmp/lhm-wheels/*.whl \
+    && rm -rf /tmp/lhm-wheels
+COPY lhm/fix_legacy_imports.py /tmp/fix_legacy_imports.py
+RUN /opt/lhm-env/bin/python /tmp/fix_legacy_imports.py && rm /tmp/fix_legacy_imports.py
+LABEL io.github.aca-lab.tianyi.lhm=1

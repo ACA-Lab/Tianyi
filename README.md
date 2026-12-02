@@ -12,6 +12,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DDPM MNIST (M000006)](tianyi/models/ddpm_mnist/) | [infer.py](tianyi/models/ddpm_mnist/infer.py) | [evaluate.py · MNIST feature KID](evaluation/mnist_kid/evaluate.py) | 62.8594336770474 |
 | [Vintedois Diffusion v0.1 (M000007)](tianyi/models/vintedois_diffusion_v0_1/) | [infer.py](tianyi/models/vintedois_diffusion_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [Vintedois Diffusion v0.2 (M000008)](tianyi/models/vintedois_diffusion_v0_2/) | [infer.py](tianyi/models/vintedois_diffusion_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5375 |
+| [LHM-1B native (M000009)](tianyi/models/lhm_1b/) | [infer.py](tianyi/models/lhm_1b/infer.py) | [evaluate.py · HSRD front-view CLIP](evaluation/hsrd_appearance/evaluate.py) | 0.7159239649772644 |
 | [3DTopia-XL (M000012)](tianyi/models/threedtopia_xl/) | [infer.py](tianyi/models/threedtopia_xl/infer.py) | [evaluate.py · GSO 5-object Chamfer-L2](evaluation/gso_geometry/evaluate.py) | 0.13387304688387253 |
 | [FLUX.1 Kontext Dev FP8 (M000013)](tianyi/models/flux1_kontext_dev_fp8/) | [infer.py](tianyi/models/flux1_kontext_dev_fp8/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
 | [Krea Realtime Video FP8 (M000014)](tianyi/models/krea_realtime_video_fp8/) | [infer.py](tianyi/models/krea_realtime_video_fp8/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.709671 |

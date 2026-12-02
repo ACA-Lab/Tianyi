@@ -15,11 +15,19 @@ case "$profile" in
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
         ;;
-    a100-cu124-py310|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-3dtopia)
+    a100-cu124-py310|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-3dtopia|a100-cu124-lhm)
         required_label=io.github.aca-lab.tianyi.python310
         required_value=3.10.21
         bin=/opt/python310/bin
         case "$profile" in
+            a100-cu124-lhm)
+                required_label=io.github.aca-lab.tianyi.lhm
+                required_value=1
+                bin="/opt/lhm-env/bin:$bin"
+                lhm_source=/root/.cache/huggingface/tianyi/lhm/LHM
+                runtime_env=(-e LHM_SOURCE="$lhm_source" -e LHM_GFPGAN_WEIGHTS="$lhm_source/gfpgan/weights"
+                             -e PYTHONPATH="$lhm_source/.tianyi-python:$lhm_source:$lhm_source/engine/pose_estimation:/workspace")
+                ;;
             a100-cu124-3dtopia)
                 required_label=io.github.aca-lab.tianyi.3dtopia-xl
                 required_value=1

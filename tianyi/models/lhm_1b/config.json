@@ -1,0 +1,18 @@
+{
+  "name": "LHM-1B",
+  "repo": "3DAIGC/LHM",
+  "revision": "5730e2d4559091657c3cd3fe248ced49efb1607f",
+  "external_prefixes": [],
+  "members": {
+    "config.json": {
+      "offset": 2048,
+      "size": 1221,
+      "sha256": "facc8e29820aebc1e5ae8ecafead134472c4234cb71befa6c69a2b42809f91d7"
+    },
+    "model.safetensors": {
+      "offset": 4096,
+      "size": 11632075716,
+      "sha256": "3998a9a91c8b3b248b49eb94663f650ba244459309e710befd39a695e6f6d9a9"
+    }
+  }
+}
