@@ -264,6 +264,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [ControlNet SD 1.5 Inpaint (M001170)](tianyi/models/controlnet_sd15_inpaint/) | [infer.py](tianyi/models/controlnet_sd15_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
 | [LTX 2.3 CRT Animation (M001199)](tianyi/models/ltx23_crt_animation/) | [infer.py](tianyi/models/ltx23_crt_animation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.514528 |
 | [Qwen Edit 2509 Next Scene (M001202)](tianyi/models/qwen_edit_next_scene/) | [infer.py](tianyi/models/qwen_edit_next_scene/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.71 |
+| [Qwen Edit 2511 Anything2Real (M001203)](tianyi/models/qwen_edit_anything2real/) | [infer.py](tianyi/models/qwen_edit_anything2real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.726 |
 | [Qwen Edit Anything2Real Alpha (M001204)](tianyi/models/qwen_edit_anything_to_real/) | [infer.py](tianyi/models/qwen_edit_anything_to_real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.682 |
 | [Furry Diffusion (M001213)](tianyi/models/furry_diffusion/) | [infer.py](tianyi/models/furry_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.29375 |
 | [DreamShaper 7 (M001220)](tianyi/models/dreamshaper_7/) | [infer.py](tianyi/models/dreamshaper_7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |

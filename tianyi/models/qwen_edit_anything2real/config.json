@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "lrzjason/Anything2Real",
+    "revision": "b547e090d255ac10b190204c7868b03a61faf15e",
+    "filename": "anything2real_2601_A_final_patched.safetensors"
+  },
+  "adapter_name": "anything2real",
+  "adapter_weight": 0.8,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 12,
+    "num_images_per_prompt": 1
+  }
+}
