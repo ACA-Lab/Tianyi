@@ -1,0 +1,33 @@
+{
+  "target": {
+    "repo_id": "6chan/krea-realtime-video-fp8",
+    "revision": "f0c953ceb1b3201d67cf8e30d9ec072410410eab",
+    "filename": "krea-realtime-video-14b-fp8-e4m3fn.safetensors"
+  },
+  "transformer": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+    "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model*.safetensors*"
+    ]
+  },
+  "conditioning": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "sampling": {
+    "width": 832,
+    "height": 480,
+    "num_blocks": 9,
+    "num_denoising_steps": 5,
+    "kv_cache_num_frames": 3
+  },
+  "fps": 24,
+  "vbench_background_frame_batch": 1
+}

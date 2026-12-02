@@ -51,7 +51,9 @@ def main():
     ]
     if options.get("vbench_background_frame_batch") == 1:
         cmd.append("--framewise-background")
-    subprocess.run(cmd, env=env, check=True)
+    subprocess.run(
+        cmd, env={**env, "GPU_ID": env.get("GPU_ID", "0").split(",")[0]}, check=True
+    )
 
 
 if __name__ == "__main__":

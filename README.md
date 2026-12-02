@@ -13,6 +13,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Vintedois Diffusion v0.1 (M000007)](tianyi/models/vintedois_diffusion_v0_1/) | [infer.py](tianyi/models/vintedois_diffusion_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [Vintedois Diffusion v0.2 (M000008)](tianyi/models/vintedois_diffusion_v0_2/) | [infer.py](tianyi/models/vintedois_diffusion_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5375 |
 | [FLUX.1 Kontext Dev FP8 (M000013)](tianyi/models/flux1_kontext_dev_fp8/) | [infer.py](tianyi/models/flux1_kontext_dev_fp8/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
+| [Krea Realtime Video FP8 (M000014)](tianyi/models/krea_realtime_video_fp8/) | [infer.py](tianyi/models/krea_realtime_video_fp8/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.709671 |
 | [PhyMotion Causal Forcing (M000015)](tianyi/models/phymotion_causal_forcing/) | [infer.py](tianyi/models/phymotion_causal_forcing/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.726349 |
 | [CogVideoX Disney 3000 (M000016)](tianyi/models/cogvideox_disney_3000/) | [infer.py](tianyi/models/cogvideox_disney_3000/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.650829 |
 | [CogVideoX Disney 4000 (M000017)](tianyi/models/cogvideox_disney_4000/) | [infer.py](tianyi/models/cogvideox_disney_4000/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.612226 |

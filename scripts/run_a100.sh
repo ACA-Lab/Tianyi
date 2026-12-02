@@ -29,7 +29,7 @@ if ! docker image inspect "$image" >/dev/null 2>&1; then
     docker build "${target[@]}" -f "$root/dockerfiles/$dockerfile" -t "$image" "$root/dockerfiles" >&2
 fi
 
-exec docker run --rm --gpus "device=${GPU_ID:-0}" \
+exec docker run --rm --gpus "\"device=${GPU_ID:-0}\"" \
     "${judge_env[@]}" -e HF_ENDPOINT -e HF_HUB_OFFLINE \
     -v "$root:/workspace" -w /workspace \
     -v "${TIANYI_OUTPUT_DIR:-$root/outputs}:/outputs" \

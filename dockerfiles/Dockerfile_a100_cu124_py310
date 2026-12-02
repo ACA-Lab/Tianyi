@@ -44,6 +44,16 @@ RUN python -c "import urllib.request; urllib.request.urlretrieve('${FLASH_ATTN_W
 
 # Krea uses native PyTorch attention on A100. Its two-GPU changes apply to the
 # pinned CC-BY-NC-SA-4.0 source without enabling FlashAttention or SageAttention.
+COPY krea-a100.patch /opt/tianyi/krea-a100.patch
+RUN . /opt/tianyi/video-sources.env \
+    && mkdir /opt/krea \
+    && curl --fail --location https://codeload.github.com/krea-ai/realtime-video/tar.gz/${KREA_REVISION} -o /tmp/krea.tar.gz \
+    && tar xzf /tmp/krea.tar.gz --exclude='*.whl' --strip-components=1 -C /opt/krea \
+    && rm /tmp/krea.tar.gz \
+    && patch -d /opt/krea -p1 < /opt/tianyi/krea-a100.patch \
+    && python -m pip install fastapi==0.116.1 pydantic==2.10.6 python-dotenv==1.1.1 \
+        python-multipart==0.0.20 msgpack==1.1.1 opencv-python-headless==4.11.0.86 av==17.1.0
+
 FROM inference AS imgedit_eval
 ENV PYTHONPATH=/opt/tianyi/flash-attn
 RUN python -m pip install qwen-vl-utils==0.0.14 av==17.1.0 \

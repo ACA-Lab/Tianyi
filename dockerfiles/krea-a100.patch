@@ -1,0 +1,48 @@
+--- a/release_server.py
++++ b/release_server.py
+@@ -56 +56,2 @@
+-dynamo.config.recompile_limit = 32
++if hasattr(dynamo.config, "recompile_limit"):
++    dynamo.config.recompile_limit = 32
+@@ -160 +161,3 @@
+-    state_dict = load_file(checkpoint_path, device="cuda")
++    # Keep the FP8 source on CPU while constructing the 14B BF16 model to
++    # avoid holding both copies in A100 memory at once.
++    state_dict = load_file(checkpoint_path, device="cpu")
+@@ -543,0 +547,3 @@
++        # The author's server hardcodes 832x480 (1,560 latent tokens/frame).
++        # Size the cache for the actual requested resolution on A100.
++        models.pipeline.frame_seq_length = (self.height // 16) * (self.width // 16)
+@@ -545,0 +552 @@
++            block.self_attn.frame_seqlen = models.pipeline.frame_seq_length
+@@ -574 +581 @@
+-            first_frame_latent = encode_video_latent(models.vae_encoder, [None]*55, resample_to=16, max_frames=81, video_path_or_url=None, frames=self.frame_context_cache[0][0].half(), height=480, width=832, stream=False,)[0].transpose(0, 1)[None]
++            first_frame_latent = encode_video_latent(models.vae_encoder, [None]*55, resample_to=16, max_frames=81, video_path_or_url=None, frames=self.frame_context_cache[0][0].half(), height=self.height, width=self.width, stream=False,)[0].transpose(0, 1)[None]
+@@ -585 +592 @@
+-        latents = encode_video_latent(models.vae_encoder, [None]*55, resample_to=16, max_frames=81, video_path_or_url=None, frames=tensors, height=480, width=832, stream=False)[0].transpose(0, 1)[None]
++        latents = encode_video_latent(models.vae_encoder, [None]*55, resample_to=16, max_frames=81, video_path_or_url=None, frames=tensors, height=self.height, width=self.width, stream=False)[0].transpose(0, 1)[None]
+@@ -644 +651 @@
+-                self.conditional_dict[key] = value.to(dtype=torch.bfloat16).contiguous()
++                self.conditional_dict[key] = value.to(device=self.noise.device, dtype=torch.bfloat16).contiguous()
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -28 +28 @@
+-            device=torch.device('cuda')
++            device=torch.device(os.getenv('KREA_TEXT_DEVICE', 'cuda'))
+@@ -32 +32 @@
+-                       device='cuda')
++                       device=os.getenv('KREA_TEXT_DEVICE', 'cuda'))
+@@ -41 +41 @@
+-        return torch.cuda.current_device()
++        return torch.device(os.getenv('KREA_TEXT_DEVICE', 'cuda'))
+--- a/wan/modules/causal_model.py
++++ b/wan/modules/causal_model.py
+@@ -303 +303 @@
+-                )[:, :, :-padded_length].transpose(2, 1)
++                )[:, :, :-padded_length if padded_length else None].transpose(2, 1)
+@@ -348 +348 @@
+-                )[:, :, :-padded_length].transpose(2, 1)
++                )[:, :, :-padded_length if padded_length else None].transpose(2, 1)
+@@ -351 +351 @@
+-            frame_seqlen = 1560
++            frame_seqlen = getattr(self, "frame_seqlen", 1560)
