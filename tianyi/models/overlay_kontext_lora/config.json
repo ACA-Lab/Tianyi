@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "ilkerzgi/Overlay-Kontext-Dev-LoRA",
+    "revision": "5007cf5829cea5cad8ab4922633e320c1c2f0500",
+    "weight_name": "WVVtJFD90b8SsU6EzeGkO_adapter_model_comfy_converted.safetensors"
+  },
+  "prompt_prefix": "place it",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
