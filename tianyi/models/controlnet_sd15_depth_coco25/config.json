@@ -1,0 +1,14 @@
+{
+  "repo_id": "lllyasviel/control_v11f1p_sd15_depth",
+  "revision": "539f99181d33db39cf1af2e517cd8056785f0a87",
+  "variant": "fp16",
+  "coco_condition": "depth",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0,
+    "controlnet_conditioning_scale": 1.0
+  },
+  "cpu_threads": 4
+}

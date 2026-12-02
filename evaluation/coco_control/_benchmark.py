@@ -16,6 +16,27 @@ OUTPUT = Path("/outputs")
 PROTOCOLS = {"canny": canny, "shuffle": shuffle}
 
 
+class ConditionImage:
+    def __init__(self, method):
+        self.method = method
+
+    def prepare(self, image, seed, target):
+        self.method.make_condition(image, seed).save(target)
+
+    def score(self, path, generated):
+        with Image.open(path) as raw:
+            condition = raw.convert("RGB").resize((512, 512), Image.Resampling.NEAREST)
+        return self.method.score(condition, generated)
+
+
+def load_protocol(name):
+    if name == "depth":
+        from .depth import RelativeDepth
+
+        return RelativeDepth()
+    return ConditionImage(PROTOCOLS[name] if name in PROTOCOLS else load_method(name))
+
+
 def prepare(output, protocol, fixtures):
     sources, conditions = output / "sources", output / "conditions"
     sources.mkdir(parents=True, exist_ok=True)
@@ -34,9 +55,7 @@ def prepare(output, protocol, fixtures):
             position = item["sample_index"]
             condition = conditions / f"{position:03d}.png"
             with Image.open(source) as image:
-                protocol.make_condition(image.convert("RGB"), 42 + position).save(
-                    condition
-                )
+                protocol.prepare(image.convert("RGB"), 42 + position, condition)
             request = {
                 "sample_index": position,
                 "image_id": item["image_id"],
@@ -52,12 +71,8 @@ def score(output, protocol):
     results = []
     for line in (output / "requests.jsonl").read_text().splitlines():
         request = json.loads(line)
-        with (
-            Image.open(request["image"]) as raw,
-            Image.open(request["output"]) as generated,
-        ):
-            condition = raw.convert("RGB").resize((512, 512), Image.Resampling.NEAREST)
-            values = protocol.score(condition, generated.convert("RGB"))
+        with Image.open(request["output"]) as generated:
+            values = protocol.score(Path(request["image"]), generated.convert("RGB"))
         results.append(
             {"image_id": request["image_id"], "seed": request["seed"], **values}
         )
@@ -75,8 +90,7 @@ if __name__ == "__main__":
     config = json.loads(
         (HERE.parents[1] / "tianyi/models" / model / "config.json").read_text()
     )
-    name = config["coco_condition"]
-    protocol = PROTOCOLS[name] if name in PROTOCOLS else load_method(name)
+    protocol = load_protocol(config["coco_condition"])
     if mode == "prepare":
         prepare(OUTPUT, protocol, json.loads((HERE / "samples.json").read_text()))
     else:
