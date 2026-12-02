@@ -456,6 +456,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX.2 Klein RefControl Depth (M002067)](tianyi/models/klein_refcontrol_depth/) | [infer.py](tianyi/models/klein_refcontrol_depth/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [EveryJourney SDXL 0.9 (M002070)](tianyi/models/everyjourney_sdxl_0_9/) | [infer.py](tianyi/models/everyjourney_sdxl_0_9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [FantasyMix (M002071)](tianyi/models/fantasy_mix/) | [infer.py](tianyi/models/fantasy_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
+| [HARDblend (M002072)](tianyi/models/hardblend/) | [infer.py](tianyi/models/hardblend/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [HRRZG Style (M002073)](tianyi/models/hrrzg_style/) | [infer.py](tianyi/models/hrrzg_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [THUDM CogVideoX-2B (M002081)](tianyi/models/thudm_cogvideox_2b/) | [infer.py](tianyi/models/thudm_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.704237 |
 | [THUDM CogVideoX-5B I2V (M002082)](tianyi/models/thudm_cogvideox_5b_i2v/) | [infer.py](tianyi/models/thudm_cogvideox_5b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.86897 |
