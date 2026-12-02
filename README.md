@@ -480,6 +480,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Turnaround Sheet Kontext LoRA (M001732)](tianyi/models/turnaround_sheet_kontext_lora/) | [infer.py](tianyi/models/turnaround_sheet_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.666 |
 | [Dreambox Mix (M001736)](tianyi/models/dreambox_mix/) | [infer.py](tianyi/models/dreambox_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.56875 |
 | [Nail Set Diffuser (M001737)](tianyi/models/nail_set_diffuser/) | [infer.py](tianyi/models/nail_set_diffuser/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
+| [Japanese Stable Diffusion (M001738)](tianyi/models/japanese_stable_diffusion/) | [infer.py](tianyi/models/japanese_stable_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.13125 |
 | [ICEdit Normal LoRA (M001739)](tianyi/models/icedit_normal_lora/) | [infer.py](tianyi/models/icedit_normal_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.622 |
 | [SemiRealMix (M001747)](tianyi/models/semi_real_mix/) | [infer.py](tianyi/models/semi_real_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [Qwen Edit 2509 Chibi Style (M001752)](tianyi/models/qwen_edit_chibi_style/) | [infer.py](tianyi/models/qwen_edit_chibi_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.55 |
