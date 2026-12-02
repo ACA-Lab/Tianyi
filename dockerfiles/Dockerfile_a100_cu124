@@ -191,6 +191,15 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers039 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers039 python -c "from diffusers import StableCascadeDecoderPipeline, StableCascadePriorPipeline; from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel"
 LABEL io.github.aca-lab.tianyi.diffusers039=1
 
+# Drawatoon uses the author's layout-conditioned PixArt transformer with Diffusers 0.39.
+COPY drawatoon.env /opt/tianyi/drawatoon.env
+RUN . /opt/tianyi/drawatoon.env \
+    && release="https://huggingface.co/fumeisama/drawatoon-v1/resolve/$DRAWATOON_REVISION" \
+    && curl -fsSL "$release/transformer/pixart_transformer_modified.py" -o /opt/tianyi/diffusers039/drawatoon_transformer.py \
+    && cp /usr/share/common-licenses/Apache-2.0 /opt/tianyi/diffusers039/LICENSE.drawatoon \
+    && PYTHONPATH=/opt/tianyi/diffusers039 python -c "from drawatoon_transformer import PixArtTransformer2DModel"
+LABEL io.github.aca-lab.tianyi.drawatoon=1
+
 # CogVideoX 2B uses the newer T5 encoder with the Diffusers 0.39 pipeline.
 RUN python -m pip install --no-deps --target /opt/tianyi/transformers457 transformers==4.57.1 tokenizers==0.22.1 huggingface-hub==0.36.0 \
     && PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline; from transformers import T5EncoderModel"
