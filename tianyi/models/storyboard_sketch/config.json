@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "blink7630/storyboard-sketch",
+    "revision": "be328fecdfe3fb053a500376283013f34f99eebb",
+    "filename": "Storyboard_sketch.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "num_images_per_prompt": 1
+  }
+}
