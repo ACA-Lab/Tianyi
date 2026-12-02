@@ -1,0 +1,9 @@
+# The C500 model table records this site-local image tag. Supply its imported
+# equivalent with --build-arg METAX_IMAGE=... when the local tag differs.
+ARG METAX_IMAGE=mx-precision:maca3.5.3
+FROM ${METAX_IMAGE}
+
+ARG PYTHON=python3
+RUN "${PYTHON}" -c "import torch; print(torch.__version__)"
+
+WORKDIR /workspace

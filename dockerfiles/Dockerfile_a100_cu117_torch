@@ -1,0 +1,9 @@
+# Linux/amd64 framework core. See runtime-profiles.csv for matching Python and wheel versions.
+ARG PYTHON_IMAGE=python:3.8.10-slim-buster@sha256:dc50f1da4e2e0c8a6a53a342d11b7779bba81f0d668bdb2b9bbd68c647620fe4
+FROM ${PYTHON_IMAGE}
+
+ARG TORCH_VERSION=1.13.1+cu117
+COPY install-torch-core.sh /tmp/install-torch-core.sh
+RUN sh /tmp/install-torch-core.sh cu117 "${TORCH_VERSION}"
+
+WORKDIR /workspace

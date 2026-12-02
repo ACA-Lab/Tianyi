@@ -1,0 +1,28 @@
+# Public Ubuntu 20.04 image with the same linux/amd64 root filesystem as the A100 base.
+FROM ubuntu:20.04@sha256:c664f8f86ed5a386b0a340d981b8f81714e21a8b9c73f658c4bea56aa179d54a
+
+ARG DEBIAN_FRONTEND=noninteractive
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential ca-certificates curl ffmpeg g++-10 gcc-10 git git-lfs \
+        libasan5 libgl1 libglib2.0-0 libsm6 libssl-dev libubsan1 libxext6 libxrender1 \
+        python3-dev python3-pip python3-venv tini wget \
+    && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 100 \
+    && update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 100 \
+    && git lfs install --system \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+COPY requirements-cu124.txt /opt/tianyi/requirements-cu124.txt
+# The recorded environment pairs the cu124 Torch wheel with the PyPI torchvision wheel.
+RUN python3 -m pip install --upgrade pip==25.0.1 setuptools==75.3.4 wheel==0.45.1 \
+    && python3 -m pip install -r /opt/tianyi/requirements-cu124.txt \
+    && python3 -m pip check \
+    && python3 -c "import torch, torchvision; assert torch.__version__ == '2.4.1+cu124'; assert torchvision.__version__ == '0.19.1+cu121'; assert torchvision.extension._has_ops()"
+
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["bash"]

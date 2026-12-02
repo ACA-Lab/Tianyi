@@ -1,0 +1,14 @@
+# Tag the authorized vendor image locally, or pass BASE_IMAGE with its registry reference.
+ARG BASE_IMAGE=mlu_pytorch:26.02_u24.04_torch2.9.1_0405
+FROM ${BASE_IMAGE} AS runtime
+
+RUN /torch/venv3/pytorch_infer/bin/python -m pip install --no-cache-dir --disable-pip-version-check \
+        diffusers==0.36.0 peft==0.17.1 omegaconf==2.3.0 jaxtyping==0.2.31 trimesh==4.4.1
+WORKDIR /workspace
+
+# Two archived pipeline recipes also install the ComfyUI packages.
+FROM runtime AS comfy
+RUN /torch/venv3/pytorch_infer/bin/python -m pip install --no-cache-dir --disable-pip-version-check \
+        comfy-aimdo==0.4.15 comfy-kitchen==0.2.31
+
+FROM runtime AS default
