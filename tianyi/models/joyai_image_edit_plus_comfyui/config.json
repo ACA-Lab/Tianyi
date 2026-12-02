@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "repo_id": "jdopensource/JoyAI-Image-Edit-Plus-ComfyUI",
+      "revision": "d99f015974e9e5c720288e0c3c48343e71ebc036",
+      "filename": "diffusion_models/joyai_image_edit_plus_bf16.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "jdopensource/JoyAI-Image-Edit-Plus-ComfyUI",
+      "revision": "d99f015974e9e5c720288e0c3c48343e71ebc036",
+      "filename": "text_encoders/qwen3vl_8b_joyimage_edit_plus_bf16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "jdopensource/JoyAI-Image-Edit-Plus-ComfyUI",
+      "revision": "d99f015974e9e5c720288e0c3c48343e71ebc036",
+      "filename": "vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "3",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
