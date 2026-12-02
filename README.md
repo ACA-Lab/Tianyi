@@ -52,6 +52,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [ModelScope Text-to-Video 1.7B Legacy (M000076)](tianyi/models/modelscope_text_to_video_legacy/) | [infer.py](tianyi/models/modelscope_text_to_video_legacy/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.651203 |
 | [EcomXL ControlNet Inpaint (M000100)](tianyi/models/ecomxl_controlnet_inpaint/) | [infer.py](tianyi/models/ecomxl_controlnet_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
 | [Alimama FLUX.1-dev ControlNet Inpainting Beta (M000101)](tianyi/models/alimama_flux_controlnet_inpainting/) | [infer.py](tianyi/models/alimama_flux_controlnet_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.494 |
+| [SDXL EcomID (M000104)](tianyi/models/ecomid_sdxl/) | [infer.py](tianyi/models/ecomid_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2875 |
 | [Lumina Next SFT (M000115)](tianyi/models/lumina_next_sft/) | [infer.py](tianyi/models/lumina_next_sft/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Lumina Next T2I (M000116)](tianyi/models/lumina_next_t2i/) | [infer.py](tianyi/models/lumina_next_t2i/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Ghibli Characters FLUX LoRA (M000118)](tianyi/models/ghibli_characters_flux_lora/) | [infer.py](tianyi/models/ghibli_characters_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |

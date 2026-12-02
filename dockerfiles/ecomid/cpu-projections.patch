@@ -1,0 +1,121 @@
+--- a/EcomID.py
++++ b/EcomID.py
+@@ -33 +32,0 @@
+-INSIGHTFACE_DIR = os.path.join(folder_paths.models_dir, "insightface")
+@@ -39 +38,18 @@
+-INSIGHTFACE_DIR = os.path.join(folder_paths.models_dir, "insightface")
++
++
++def cache_pulid_projections(pulid_model, cond, uncond):
++    """Precompute static per-block K/V projections; retain outputs on CPU."""
++    result = {}
++    with torch.no_grad():
++        for key, layer in pulid_model.ip_layers.to_kvs.items():
++            module_key, projection = key.rsplit("_to_", 1)
++            if projection == "k_ip":
++                result.setdefault(module_key, {})["k_cond"] = layer(cond).detach().to("cpu")
++                result[module_key]["k_uncond"] = layer(uncond).detach().to("cpu")
++            elif projection == "v_ip":
++                result.setdefault(module_key, {})["v_cond"] = layer(cond).detach().to("cpu")
++                result[module_key]["v_uncond"] = layer(uncond).detach().to("cpu")
++    return result
++
++ASSETS = folder_paths.get_folder_paths("ecomid_assets")[0]
++INSIGHTFACE_DIR = os.path.join(ASSETS, "insightface")
+@@ -303 +319 @@
+-        model, _, _ = create_model_and_transforms('EVA02-CLIP-L-14-336', 'eva_clip', force_custom_clip=True)
++        model, _, _ = create_model_and_transforms('EVA02-CLIP-L-14-336', os.path.join(ASSETS, "EVA02_CLIP_L_336_psz14_s6B.pt"), force_custom_clip=True)
+@@ -440,0 +457,2 @@
++        self.instantid.to(comfy.model_management.intermediate_device(), dtype=self.dtype)
++        del clip_embed_zeroed
+@@ -452,2 +470,3 @@
+-        eva_clip.to(device, dtype=dtype)
+-        pulid_model = PulidModel(pulid).to(device, dtype=dtype)
++        aux_device = torch.device("cpu")
++        eva_clip.to(aux_device, dtype=dtype)
++        pulid_model = PulidModel(pulid).to(aux_device, dtype=dtype)
+@@ -487,0 +507 @@
++            model_rootpath=os.path.join(ASSETS, "facexlib"),
+@@ -491 +511,2 @@
+-        face_helper.face_parse = init_parsing_model(model_name='bisenet', device=device)
++        face_helper.face_parse = init_parsing_model(model_name='bisenet', device=aux_device,
++            model_rootpath=os.path.join(ASSETS, "facexlib"))
+@@ -506 +527 @@
+-                    iface_embeds = torch.from_numpy(face.embedding).unsqueeze(0).to(device, dtype=dtype)
++                    iface_embeds = torch.from_numpy(face.embedding).unsqueeze(0).to(aux_device, dtype=dtype)
+@@ -521 +542 @@
+-            face = image_to_tensor(face).unsqueeze(0).permute(0, 3, 1, 2).to(device)
++            face = image_to_tensor(face).unsqueeze(0).permute(0, 3, 1, 2 ).to(aux_device)
+@@ -529 +550 @@
+-                                                      T.InterpolationMode.BICUBIC).to(device, dtype=dtype)
++                                                      T.InterpolationMode.BICUBIC).to(aux_device, dtype=dtype)
+@@ -534 +555 @@
+-            id_cond_vit = id_cond_vit.to(device, dtype=dtype)
++            id_cond_vit = id_cond_vit.to(aux_device, dtype=dtype)
+@@ -536 +557 @@
+-                id_vit_hidden[idx] = id_vit_hidden[idx].to(device, dtype=dtype)
++                id_vit_hidden[idx] = id_vit_hidden[idx].to(aux_device, dtype=dtype)
+@@ -545 +566,3 @@
+-                id_uncond = torch.rand_like(id_cond) * noise
++                # Keep the original primary-device RNG stream when auxiliaries
++                # are offloaded; only move the resulting tensor afterward.
++                id_uncond = (torch.rand_like(id_cond.to(device)) * noise).to(aux_device)
+@@ -551 +574,2 @@
+-                    id_vit_hidden_uncond.append(torch.rand_like(id_vit_hidden[idx]) * noise)
++                    id_vit_hidden_uncond.append(
++                        (torch.rand_like(id_vit_hidden[idx].to(device)) * noise).to(aux_device))
+@@ -557,2 +581,2 @@
+-        cond = torch.cat(cond).to(device, dtype=dtype)
+-        uncond = torch.cat(uncond).to(device, dtype=dtype)
++        cond = torch.cat(cond).to(aux_device, dtype=dtype)
++        uncond = torch.cat(uncond).to(aux_device, dtype=dtype)
+@@ -565 +589 @@
+-                zero_tensor = torch.zeros((cond.size(0), num_zero, cond.size(-1)), dtype=dtype, device=device)
++                zero_tensor = torch.zeros((cond.size(0), num_zero, cond.size(-1)), dtype=dtype, device=device).to(aux_device)
+@@ -567 +591 @@
+-                zero_tensor = torch.rand((cond.size(0), num_zero, cond.size(-1)), dtype=dtype, device=device) * noise
++                zero_tensor = (torch.rand((cond.size(0), num_zero, cond.size(-1)), dtype=dtype, device=device) * noise).to(aux_device)
+@@ -570,0 +595,8 @@
++        # Projections are static for fixed conditioning and adapter weights.
++        pulid_kvs = cache_pulid_projections(pulid_model, cond, uncond)
++        eva_clip.to(comfy.model_management.intermediate_device())
++        if hasattr(face_helper.face_parse, "to"):
++            face_helper.face_parse.to(comfy.model_management.intermediate_device())
++        pulid_model.to(comfy.model_management.intermediate_device())
++        del pulid_model
++
+@@ -575 +607 @@
+-            "pulid": pulid_model,
++            "pulid_kvs": pulid_kvs,
+@@ -577,2 +608,0 @@
+-            "cond": cond,
+-            "uncond": uncond,
+--- a/CrossAttentionPatch.py
++++ b/CrossAttentionPatch.py
+@@ -30 +30 @@
+-def pulid_attention(out, q, k, v, extra_options, module_key='', pulid=None, cond=None, uncond=None, weight=1.0,
++def pulid_attention(out, q, k, v, extra_options, module_key='', pulid=None, pulid_kvs=None, cond=None, uncond=None, weight=1.0,
+@@ -48,4 +48,19 @@
+-    k_cond = pulid.ip_layers.to_kvs[k_key](cond).repeat(batch_prompt, 1, 1)
+-    k_uncond = pulid.ip_layers.to_kvs[k_key](uncond).repeat(batch_prompt, 1, 1)
+-    v_cond = pulid.ip_layers.to_kvs[v_key](cond).repeat(batch_prompt, 1, 1)
+-    v_uncond = pulid.ip_layers.to_kvs[v_key](uncond).repeat(batch_prompt, 1, 1)
++    if pulid_kvs is None:
++        # Backward-compatible path for original EcomID graphs.
++        k_cond = pulid.ip_layers.to_kvs[k_key](cond)
++        k_uncond = pulid.ip_layers.to_kvs[k_key](uncond)
++        v_cond = pulid.ip_layers.to_kvs[v_key](cond)
++        v_uncond = pulid.ip_layers.to_kvs[v_key](uncond)
++    else:
++        # The four projections depend only on fixed conditioning and weights,
++        # not on q/k/v, sigma, block index, or denoising step. Keep the exact
++        # batch repeat and cond/uncond interleave below in the original order.
++        cached = pulid_kvs[module_key]
++        k_cond = cached['k_cond'].to(device=q.device, dtype=q.dtype)
++        k_uncond = cached['k_uncond'].to(device=q.device, dtype=q.dtype)
++        v_cond = cached['v_cond'].to(device=q.device, dtype=q.dtype)
++        v_uncond = cached['v_uncond'].to(device=q.device, dtype=q.dtype)
++    k_cond = k_cond.repeat(batch_prompt, 1, 1)
++    k_uncond = k_uncond.repeat(batch_prompt, 1, 1)
++    v_cond = v_cond.repeat(batch_prompt, 1, 1)
++    v_uncond = v_uncond.repeat(batch_prompt, 1, 1)

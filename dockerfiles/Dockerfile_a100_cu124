@@ -357,6 +357,13 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$core:$core/deps" /opt/comfy/bin/python -c "from utils.extra_config import load_extra_path_config; import color_matcher, mss"
 LABEL io.github.aca-lab.tianyi.ltx098=1
 
+# SDXL EcomID uses the authors' face encoder nodes and the recorded CPU ONNX runtime.
+COPY ecomid /tmp/ecomid
+RUN . /opt/tianyi/video-sources.env \
+    && ECOMID_REVISION="$ECOMID_REVISION" bash /tmp/ecomid/install.sh \
+    && rm -rf /tmp/ecomid
+LABEL io.github.aca-lab.tianyi.ecomid=1
+
 # The Pony V7 graph runs on ComfyUI v0.18.5 and its recorded A100 kernels.
 RUN . /opt/tianyi/video-sources.env \
     && mkdir -p /opt/tianyi/comfy0185 \

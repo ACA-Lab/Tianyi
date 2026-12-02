@@ -1,0 +1,68 @@
+{
+  "models": [
+    {
+      "repo_id": "alimama-creative/SDXL-EcomID",
+      "revision": "53d3ef774c6482e73736d755cbcac13e502c8c53",
+      "filename": "diffusion_pytorch_model.safetensors",
+      "folder": "controlnet"
+    },
+    {
+      "repo_id": "InstantX/InstantID",
+      "revision": "57b32dfee076092ad2930c71fd6d439c2c3b1820",
+      "filename": "ip-adapter.bin",
+      "folder": "instantid"
+    },
+    {
+      "repo_id": "huchenlei/ipadapter_pulid",
+      "revision": "810eab2a6746efb73ed7f2502bf46b1c453d5cf1",
+      "filename": "ip-adapter_pulid_sdxl_fp16.safetensors",
+      "folder": "pulid"
+    }
+  ],
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+    "files": [
+      "model_index.json",
+      "unet/diffusion_pytorch_model.safetensors",
+      "vae/diffusion_pytorch_model.fp16.safetensors",
+      "text_encoder/model.safetensors",
+      "text_encoder_2/model.safetensors"
+    ]
+  },
+  "eva": {
+    "repo_id": "QuanSun/EVA-CLIP",
+    "revision": "11afd202f2ae80869d6cef18b1ec775e79bd8d12",
+    "filename": "EVA02_CLIP_L_336_psz14_s6B.pt"
+  },
+  "face_analysis": {
+    "repo_id": "vladmandic/insightface-faceanalysis",
+    "revision": "2a5ab1b5a9dd9d2d2b682a3950fb47b4aeb5a74d",
+    "filename": "antelopev2.zip"
+  },
+  "face_restoration": [
+    {
+      "url": "https://github.com/xinntao/facexlib/releases/download/v0.1.0/detection_Resnet50_Final.pth",
+      "sha256": "6d1de9c2944f2ccddca5f5e010ea5ae64a39845a86311af6fdf30841b0a5a16d"
+    },
+    {
+      "url": "https://github.com/xinntao/facexlib/releases/download/v0.2.0/parsing_bisenet.pth",
+      "sha256": "468e13ca13a9b43cc0881a9f99083a430e9c0a38abd935431d1c28ee94b26567"
+    },
+    {
+      "url": "https://github.com/xinntao/facexlib/releases/download/v0.2.2/parsing_parsenet.pth",
+      "sha256": "3d558d8d0e42c20224f13cf5a29c79eba2d59913419f945545d8cf7b72920de2"
+    }
+  ],
+  "reference": {
+    "repo_id": "alimama-creative/SDXL-EcomID",
+    "revision": "53d3ef774c6482e73736d755cbcac13e502c8c53",
+    "filename": "images/show_case/21.png"
+  },
+  "custom_nodes": "/opt/tianyi/ecomid-nodes",
+  "server_args": [
+    "--force-fp16",
+    "--fp16-text-enc",
+    "--fp32-vae"
+  ]
+}
