@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Kijai/WanVideo_comfy",
+      "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+      "filename": "Wan21_CausVid_14B_T2V_lora_rank32.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "QuantStack/Wan2.1_14B_VACE-GGUF",
+      "revision": "18432c8dcafd3170bc92ba933510b3bad440f3fe",
+      "filename": "Wan2.1_14B_VACE-Q6_K.gguf",
+      "folder": "diffusion_models"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}
