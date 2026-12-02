@@ -222,6 +222,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [TrinArt Characters 19.2M (M001312)](tianyi/models/trinart_characters/) | [infer.py](tianyi/models/trinart_characters/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Arcane Diffusion (M001350)](tianyi/models/arcane_diffusion/) | [infer.py](tianyi/models/arcane_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Archer Diffusion (M001351)](tianyi/models/archer_diffusion/) | [infer.py](tianyi/models/archer_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
+| [Classic Animation Diffusion (M001352)](tianyi/models/classic_anim_diffusion/) | [infer.py](tianyi/models/classic_anim_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.581250 |
 | [Elden Ring Diffusion (M001353)](tianyi/models/elden_ring_diffusion/) | [infer.py](tianyi/models/elden_ring_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [Future Diffusion (M001354)](tianyi/models/future_diffusion/) | [infer.py](tianyi/models/future_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [Ghibli Diffusion (M001355)](tianyi/models/ghibli_diffusion/) | [infer.py](tianyi/models/ghibli_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
