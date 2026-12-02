@@ -11,7 +11,7 @@ FIXTURE = "/outputs/inputs/front_ymax.png"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["lhm_1b"], required=True)
+    parser.add_argument("--model", choices=["lhm_1b", "lhm_1b_hf"], required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = (args.output_dir or ROOT / "outputs" / args.model) / "hsrd-appearance"

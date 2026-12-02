@@ -5,20 +5,23 @@ The input shows HSR0027, Body 006, with crossed arms. LHM reconstructs a canonic
 | Model | Input count | Archived front-view CLIP cosine |
 | --- | ---: | ---: |
 | LHM-1B native | 1 | 0.7159239649772644 |
+| LHM-1B-HF | 1 | 0.7188012599945068 |
 
 The archived PLY and front-view PNG hashes provide separate comparisons for reconstruction and rendering.
 
 | Model | Gaussian PLY SHA-256 | Front PNG SHA-256 |
 | --- | --- | --- |
 | LHM-1B native | `edc996c21b5be8f447c1e873768373a9d7e3296614de1ea8d35c2385d9080de2` | `cc83bfbd03efe635386f1e934d2029680f3fcf1446a8415dfb392b7b93b54ae9` |
+| LHM-1B-HF | `917341c1f7e5a8e18f3abe49ab843dc8c40556072c9e3159d5e14f9fadb80039` | `2f5cd37ebad95e632b5827483a708693bc08230f893969a264a73614b0497d6a` |
 
 From the repository root, after preparing the licensed inputs described in the model README, run the selected protocol.
 
 ```bash
 python3 evaluation/hsrd_appearance/evaluate.py --model lhm_1b
+python3 evaluation/hsrd_appearance/evaluate.py --model lhm_1b_hf
 ```
 
-The protocol uses seed 42 on one A100 and writes a 40,000-splat PLY, four 640 × 640 renders, masks, square foreground crops and `metrics.json` under `outputs/<model>/hsrd-appearance/`. The front, left, back and three-quarter cameras use a vertical field of view of 45°. BiRefNet predicts a mask at 1024 × 1024. The probability map is bilinearly resized to the image dimensions and thresholded at 0.30. The tight foreground box is composited on white and padded to a square. The six cropped images are embedded together with OpenAI CLIP ViT-L/14. The primary score is the dot product of the L2-normalized front-render and Body 004 reference embeddings. The remaining views and the input-to-reference comparison are saved as supplemental results. [CLIP snapshot](https://huggingface.co/openai/clip-vit-large-patch14/tree/32bd64288804d66eefd0ccbe215aa642df71cc41)
+Both commands use seed 42 on one A100. Each writes a 40,000-splat PLY, four 640 × 640 renders, masks, square foreground crops and `metrics.json` under `outputs/<model>/hsrd-appearance/`. The front, left, back and three-quarter cameras use a vertical field of view of 45°. BiRefNet predicts a mask at 1024 × 1024. The probability map is bilinearly resized to the image dimensions and thresholded at 0.30. The tight foreground box is composited on white and padded to a square. The six cropped images are embedded together with OpenAI CLIP ViT-L/14. The primary score is the dot product of the L2-normalized front-render and Body 004 reference embeddings. The remaining views and the input-to-reference comparison are saved as supplemental results. [CLIP snapshot](https://huggingface.co/openai/clip-vit-large-patch14/tree/32bd64288804d66eefd0ccbe215aa642df71cc41)
 
 ## Image attribution
 

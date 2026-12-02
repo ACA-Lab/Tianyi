@@ -1,0 +1,10 @@
+{
+  "name": "LHM-1B-HF",
+  "repo": "3DAIGC/LHM-1B-HF",
+  "revision": "92372582f660066b9f1b9513860744357265b3d5",
+  "external_prefixes": [
+    "fine_encoder.model.",
+    "id_face_net."
+  ],
+  "cuda_memory_fraction": 0.75
+}
