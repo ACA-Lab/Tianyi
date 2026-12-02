@@ -1,0 +1,45 @@
+{
+  "checkpoint": {
+    "repo_id": "Heartsync/NSFW-Uncensored",
+    "revision": "bb9557b6ffc57b1353ae94685e2650f307b4c19a"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "text_encoder_2/config.json",
+    "text_encoder_2/model.safetensors"
+  ],
+  "sampling": {
+    "generator_device": "cuda",
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0,
+    "negative_prompt": "lowres, bad anatomy, text, watermark, blurry",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  },
+  "vae_weights": {
+    "repo_id": "segmind/SSD-1B",
+    "revision": "60987f37e94cd59c36b1cba832b9f97b57395a10",
+    "filename": "vae/diffusion_pytorch_model.safetensors"
+  },
+  "scheduler": {
+    "class": "EulerDiscreteScheduler",
+    "settings": {}
+  }
+}
