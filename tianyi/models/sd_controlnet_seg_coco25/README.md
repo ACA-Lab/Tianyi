@@ -1,0 +1,11 @@
+# SD ControlNet Segmentation
+
+M001187 runs Stable Diffusion 1.5 with a dedicated ControlNet, the EMA checkpoint and CLIP text encoder. The A100 run used FP16, UniPC, 20 steps, CFG 7 and seeds from the frozen COCO validation subset. [ControlNet checkpoint](https://huggingface.co/lllyasviel/sd-controlnet-seg/tree/ecdcb5645b5099c9a7500a504fb9ab3f743c4d96)
+
+UperNet ConvNeXt Small assigns ADE20K labels to the resized source photograph. The palette in the ControlNet model card turns the labels into a 512 × 512 conditioning image. For each generated image the evaluator computes class IoUs over the union of labels present in source and output. It averages classes within an image, then gives all 25 images equal weight. This measures agreement between pseudo-labels. [UperNet model](https://huggingface.co/openmmlab/upernet-convnext-small/tree/550b68d291f9a7e4874065c6eec0676b2ba821e6) [ControlNet palette](https://huggingface.co/lllyasviel/control_v11p_sd15_seg/blob/210682041b41097834006a910b8773f423343900/README.md)
+
+```sh
+python3 evaluation/coco_control/evaluate.py --model sd_controlnet_seg_coco25
+```
+
+Archived COCO val25 UperNet同估计器语义分割mIoU（结构代理，越高越好） was **0.1001161360** over 25 images in `M001187-seg25-20261128`.

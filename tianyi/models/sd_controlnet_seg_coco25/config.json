@@ -1,0 +1,11 @@
+{
+  "repo_id": "lllyasviel/sd-controlnet-seg",
+  "revision": "ecdcb5645b5099c9a7500a504fb9ab3f743c4d96",
+  "coco_condition": "segmentation",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  }
+}
