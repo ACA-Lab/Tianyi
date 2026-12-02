@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "starsfriday/Kontext-Emoji-LoRA",
+    "revision": "3ac64e323d86ce5268b87676f5ae7e861e26f12f",
+    "weight_name": "kontext_emoji.safetensors"
+  },
+  "prompt_prefix": "Turn this image into the emoji style of Apple iOS system",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
