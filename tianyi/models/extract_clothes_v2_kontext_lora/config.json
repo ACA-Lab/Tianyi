@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "Tagbliton/kontext_extract_clothes_lora",
+    "revision": "0b2dad5a4d473bac7f3769c0710f01f094b94558",
+    "weight_name": "kontext_extract_clothes_V2.safetensors"
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
