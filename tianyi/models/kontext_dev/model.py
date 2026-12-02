@@ -37,9 +37,9 @@ def edit(
 ):
     pipe, prefix = model
     with Image.open(request["image"]) as source:
-        image = prepare_image(
-            source.convert("RGB"), (sampling["width"], sampling["height"])
-        )
+        image = source.convert("RGB")
+        if prepare_image is not None:
+            image = prepare_image(image, (sampling["width"], sampling["height"]))
     prompt = f"{prefix} {request['prompt']}" if prefix else request["prompt"]
     generator = torch.Generator(generator_device).manual_seed(request["seed"])
     result = pipe(prompt=prompt, image=image, generator=generator, **sampling).images[0]
