@@ -1,9 +1,0 @@
-# M000596 records this site-built Diffusers 0.39.0 image on MLU590-M9D.
-# Pass MLU_IMAGE and PYTHON for a run that uses a different image or interpreter.
-ARG MLU_IMAGE=batch01-mlu-diffusers:0.39.0
-FROM ${MLU_IMAGE}
-
-ARG PYTHON=/torch/venv3/pytorch/bin/python3
-RUN "${PYTHON}" -c "import importlib.util, torch; assert torch.__version__ == '2.9.1+cpu'; assert importlib.util.find_spec('torch_mlu')"
-
-WORKDIR /workspace
