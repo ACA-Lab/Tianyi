@@ -1,0 +1,13 @@
+{
+  "repo_id": "eimiss/EimisAnimeDiffusion_1.0v",
+  "revision": "e0ff075fad646119bbbdb8c2d5f6fbb41f5c34a8",
+  "loader_options": {
+    "safety_checker": null,
+    "requires_safety_checker": false
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "strength": 0.75,
+    "guidance_scale": 7.5
+  }
+}
