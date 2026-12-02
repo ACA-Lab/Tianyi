@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+      "folder": "loras",
+      "sha256": "f5d4953f3386197a4b4f5abdb17616ff256171e8075c111d6e7d2dfa6e823b3a"
+    },
+    {
+      "repo_id": "vrgamedevgirl84/LTX_2.3_90s_Animation_Style_LoRa",
+      "revision": "ae2db254afa656ce7843cacd0930d5e82ea03f0f",
+      "filename": "90sAnimationStyle.safetensors",
+      "folder": "loras",
+      "sha256": "512350b61a5271b8939fdb73ea7f5102b8ba6a08c3d438998ba8fdf742445d53"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6",
+    "--lowvram",
+    "--cpu-vae"
+  ]
+}
