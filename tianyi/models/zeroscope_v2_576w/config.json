@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "cerspense/zeroscope_v2_576w",
+    "revision": "6963642a64dbefa93663d1ecebb4ceda2d9ecb28",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin"
+    ]
+  },
+  "dtype": "float16",
+  "vae_tiling": false,
+  "vae_slicing": true,
+  "placement": "cuda",
+  "sampling": {
+    "guidance_scale": 7.5,
+    "width": 576,
+    "num_frames": 24,
+    "num_inference_steps": 40,
+    "height": 320
+  },
+  "generator_device": "cuda:0",
+  "fps": 8
+}
