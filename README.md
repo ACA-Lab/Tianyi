@@ -363,6 +363,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DreamShaper XL 1.0 (M001223)](tianyi/models/dreamshaper_xl_1_0/) | [infer.py](tianyi/models/dreamshaper_xl_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
 | [DreamShaper XL v2 Turbo (M001226)](tianyi/models/dreamshaper_xl_v2_turbo/) | [infer.py](tianyi/models/dreamshaper_xl_v2_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [NeverEnding Dream 1.22 (M001227)](tianyi/models/never_ending_dream_1_22/) | [infer.py](tianyi/models/never_ending_dream_1_22/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
+| [CharHelper (M001234)](tianyi/models/charhelper/) | [infer.py](tianyi/models/charhelper/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.312500 |
 | [Mann-E Dreams (M001235)](tianyi/models/mann_e_dreams/) | [infer.py](tianyi/models/mann_e_dreams/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [InstructIR (M001239)](tianyi/models/instructir/) | [infer.py](tianyi/models/instructir/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.434 |
 | [MeinaMix V10 (M001250)](tianyi/models/meina_mix_v10/) | [infer.py](tianyi/models/meina_mix_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
