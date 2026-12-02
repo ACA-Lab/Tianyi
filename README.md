@@ -120,6 +120,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [CoMPaSS FLUX.1 (M000251)](tianyi/models/compass_flux_1/) | [infer.py](tianyi/models/compass_flux_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
 | [Boogu Image 0.1 Base (M000254)](tianyi/models/boogu_image_01_base/) | [infer.py](tianyi/models/boogu_image_01_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [Boogu Image 0.1 Turbo (M000257)](tianyi/models/boogu_image_01_turbo/) | [infer.py](tianyi/models/boogu_image_01_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
+| [Boogu Image 0.1 Turbo FP8 (M000258)](tianyi/models/boogu_image_01_turbo_fp8/) | [infer.py](tianyi/models/boogu_image_01_turbo_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [Ligne Claire Anime Diffusion (M000261)](tianyi/models/ligne_claire_anime_diffusion/) | [infer.py](tianyi/models/ligne_claire_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Bria FIBO (M000262)](tianyi/models/bria_fibo/) | [infer.py](tianyi/models/bria_fibo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [FLUX Midjourney Anime (M000272)](tianyi/models/flux_midjourney_anime/) | [infer.py](tianyi/models/flux_midjourney_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |

@@ -284,6 +284,14 @@ RUN . /opt/tianyi/lumina-next.env \
     && PYTHONPATH=/opt/tianyi/lumina-next:/opt/tianyi/flash-attn python -c "from lumina_next_t2i.utils.cli import inference, load_model"
 LABEL io.github.aca-lab.tianyi.lumina-next=1
 
+# Reconstruct Boogu's FP8 state on SM80 using its original TorchAO serialization.
+COPY boogu-fp8-torch26.patch /tmp/boogu-fp8-torch26.patch
+RUN python -m pip install --no-deps --target /opt/tianyi/boogu-fp8 torchao==0.17.0 diffusers==0.36.0 \
+    && patch -d /opt/tianyi/boogu-fp8 -p1 < /tmp/boogu-fp8-torch26.patch \
+    && rm /tmp/boogu-fp8-torch26.patch \
+    && PYTHONPATH=/opt/tianyi/boogu-fp8:/opt/tianyi/transformers457 python -c "from torchao.quantization import Float8Tensor; from diffusers import AutoencoderKL"
+LABEL io.github.aca-lab.tianyi.boogu-fp8=1
+
 # Boogu 0.1 uses its native FlowMatch pipeline and CUDA attention implementation.
 COPY boogu.env /opt/tianyi/boogu.env
 RUN . /opt/tianyi/boogu.env \

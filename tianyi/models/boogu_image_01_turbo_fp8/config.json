@@ -1,0 +1,42 @@
+{
+  "checkpoint": {
+    "repo_id": "Boogu/Boogu-Image-0.1-Turbo-fp8",
+    "revision": "ef4a85f4476b0d2c748cff41ee8da56f09df8ec4"
+  },
+  "component_files": [
+    "mllm/config.json",
+    "mllm/generation_config.json",
+    "mllm/model-00001-of-00002.safetensors",
+    "mllm/model-00002-of-00002.safetensors",
+    "mllm/model.safetensors.index.json",
+    "processor/added_tokens.json",
+    "processor/chat_template.jinja",
+    "processor/merges.txt",
+    "processor/preprocessor_config.json",
+    "processor/special_tokens_map.json",
+    "processor/tokenizer.json",
+    "processor/tokenizer_config.json",
+    "processor/video_preprocessor_config.json",
+    "processor/vocab.json",
+    "scheduler/scheduler_config.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model-00001-of-00002.bin",
+    "transformer/diffusion_pytorch_model-00002-of-00002.bin",
+    "transformer/diffusion_pytorch_model.bin.index.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "negative_instruction": "",
+    "empty_instruction": "",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 4,
+    "text_guidance_scale": 1.0,
+    "image_guidance_scale": 1.0,
+    "empty_instruction_guidance_scale": 0.0,
+    "use_dmd_student_inference": true,
+    "dmd_conditioning_sigma": 0.001,
+    "generator_device": "cuda:0"
+  }
+}

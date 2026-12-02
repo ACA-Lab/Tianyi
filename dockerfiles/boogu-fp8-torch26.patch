@@ -1,0 +1,14 @@
+--- a/torchao/utils.py
++++ b/torchao/utils.py
+@@ -44 +44,3 @@
+-    torch.utils._pytree.register_constant(cls)
++    torch.utils._pytree.register_pytree_node(
++        cls, lambda obj: ([], obj), lambda children, context: context
++    )
+--- a/diffusers/quantizers/torchao/torchao_quantizer.py
++++ b/diffusers/quantizers/torchao/torchao_quantizer.py
+@@ -69,0 +70,2 @@
++logger = logging.get_logger(__name__)
++
+@@ -126 +127,0 @@
+-logger = logging.get_logger(__name__)
