@@ -1,0 +1,45 @@
+{
+  "models": [
+    {
+      "repo_id": "Lightricks/LTX-2",
+      "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+      "filename": "ltx-2-19b-dev-fp8.safetensors",
+      "folder": "checkpoints",
+      "sha256": "8a67e709b6d1adc061cb19921887a5c15754178199e45801a04310e9b522760d"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2-19b-LoRA-Camera-Control-Dolly-Left",
+      "revision": "75cdba2244db6e2934d06095dd8bb6efa33006f6",
+      "filename": "ltx-2-19b-lora-camera-control-dolly-left.safetensors",
+      "folder": "loras",
+      "sha256": "fdd28ee1a53e5413d74b90064c7ec0fe98b78457b5da06c0c9c4ea5810d1f5f6"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2",
+      "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+      "filename": "ltx-2-19b-distilled-lora-384.safetensors",
+      "folder": "loras",
+      "sha256": "2718f89582003cbb5b616635f18c091641917a3f3e5a2f2ad0fb3d5fdd153534"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2",
+      "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+      "filename": "ltx-2-spatial-upscaler-x2-1.0.safetensors",
+      "folder": "latent_upscale_models",
+      "sha256": "3160fabf8edf0bc4dd8de40353a180813b111ce586b655ad54af9a7b8c6736de"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--lowvram",
+    "--cpu-vae"
+  ]
+}

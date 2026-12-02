@@ -145,6 +145,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LCM LoRA SSD-1B (M001067)](tianyi/models/lcm_lora_ssd_1b/) | [infer.py](tianyi/models/lcm_lora_ssd_1b/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.54 |
 | [LCM SDXL (M001068)](tianyi/models/lcm_sdxl/) | [infer.py](tianyi/models/lcm_sdxl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.534 |
 | [LCM SSD-1B (M001069)](tianyi/models/lcm_ssd_1b/) | [infer.py](tianyi/models/lcm_ssd_1b/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.578 |
+| [LTX-2 Camera Control Dolly Left (M001098)](tianyi/models/ltx2_camera_dolly_left/) | [infer.py](tianyi/models/ltx2_camera_dolly_left/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.642156 |
 | [LTX-2 Camera Control Jib Down (M001101)](tianyi/models/ltx2_camera_jib_down/) | [infer.py](tianyi/models/ltx2_camera_jib_down/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.637869 |
 | [DreamShaper 8 Inpainting (M001222)](tianyi/models/dreamshaper_8_inpainting/) | [infer.py](tianyi/models/dreamshaper_8_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
 | [MeinaMix V10 (M001250)](tianyi/models/meina_mix_v10/) | [infer.py](tianyi/models/meina_mix_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |

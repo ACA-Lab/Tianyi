@@ -108,14 +108,22 @@ def run_graph(server, graph):
     return result["outputs"]
 
 
-def save_clip(server, work, graph, output):
-    video = run_graph(server, graph)["21"]["images"][0]
+def save_clip(server, work, graph, output, save_node="21"):
+    video = run_graph(server, graph)[save_node]["images"][0]
     dest = Path(output)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(work / "output" / video["subfolder"] / video["filename"], dest)
 
 
-def run_text_to_video(model_dir, prompt_node, description, prepare_adapter=None):
+def run_text_to_video(
+    model_dir,
+    prompt_node,
+    description,
+    prepare_adapter=None,
+    *,
+    seed_nodes=("12",),
+    save_node="21",
+):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--requests", type=Path)
@@ -144,9 +152,10 @@ def run_text_to_video(model_dir, prompt_node, description, prepare_adapter=None)
                 graph[prompt_node]["inputs"]["text"] = (
                     config.get("prompt_prefix", "") + request["prompt"]
                 )
-                graph["12"]["inputs"]["noise_seed"] = request["seed"]
-                graph["21"]["inputs"]["filename_prefix"] = f"video-{index:03d}"
-                save_clip(server, work, graph, request["output"])
+                for node in seed_nodes:
+                    graph[node]["inputs"]["noise_seed"] = request["seed"]
+                graph[save_node]["inputs"]["filename_prefix"] = f"video-{index:03d}"
+                save_clip(server, work, graph, request["output"], save_node)
 
 
 def image_requests(description):
