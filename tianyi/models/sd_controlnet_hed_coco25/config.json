@@ -1,0 +1,12 @@
+{
+  "repo_id": "lllyasviel/sd-controlnet-hed",
+  "revision": "04473d9334ab44908daa66107bbfb6f710aa056d",
+  "coco_condition": "hed",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  },
+  "condition_profile": "a100-cu124-controlnet-aux010"
+}
