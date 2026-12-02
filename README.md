@@ -262,6 +262,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [A Certain Thing (M000962)](tianyi/models/a_certain_thing/) | [infer.py](tianyi/models/a_certain_thing/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [A Certainty (M000963)](tianyi/models/a_certainty/) | [infer.py](tianyi/models/a_certainty/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Qwen Edit 2509 Photous (M000967)](tianyi/models/qwen_edit_2509_photous/) | [infer.py](tianyi/models/qwen_edit_2509_photous/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.76 |
+| [VOXO (M000977)](tianyi/models/voxo/) | [infer.py](tianyi/models/voxo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
 | [Pokémon Stable Diffusion (M000980)](tianyi/models/pokemon_stable_diffusion/) | [infer.py](tianyi/models/pokemon_stable_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.11875 |
 | [LTX-2 Cakeify (M000981)](tianyi/models/ltx2_cakeify/) | [infer.py](tianyi/models/ltx2_cakeify/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7626499032868579 |
 | [LTX-2 Eat (M000982)](tianyi/models/ltx2_eat/) | [infer.py](tianyi/models/ltx2_eat/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.732558 |
