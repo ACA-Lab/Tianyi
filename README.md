@@ -177,6 +177,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Klein 4B Zoom LoRA (M000628)](tianyi/models/klein_zoom_lora/) | [infer.py](tianyi/models/klein_zoom_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
 | [LTX 2.3 Audio Reactive v2 (M000632)](tianyi/models/fal_ltx_audio_reactive/) | [infer.py](tianyi/models/fal_ltx_audio_reactive/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.779366 |
 | [Plushie Kontext LoRA (M000633)](tianyi/models/plushie_kontext_lora/) | [infer.py](tianyi/models/plushie_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.496 |
+| [Qwen Edit 2511 Multiple Angles (M000634)](tianyi/models/qwen_edit_2511_multiple_angles/) | [infer.py](tianyi/models/qwen_edit_2511_multiple_angles/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.772 |
 | [Realism Detailer Kontext LoRA (M000635)](tianyi/models/realism_detailer_kontext_lora/) | [infer.py](tianyi/models/realism_detailer_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [Wojak Kontext LoRA (M000637)](tianyi/models/wojak_kontext_lora/) | [infer.py](tianyi/models/wojak_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.59 |
 | [YouTube Thumbnails Kontext LoRA (M000638)](tianyi/models/youtube_thumbnails_kontext_lora/) | [infer.py](tianyi/models/youtube_thumbnails_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.572 |

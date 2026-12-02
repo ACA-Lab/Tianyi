@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA",
+    "revision": "e3066224ab74263f4a5b6179cd1a3b0a15577e44",
+    "filename": "qwen-image-edit-2511-multiple-angles-lora.safetensors"
+  },
+  "adapter_name": "angles",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 1.0,
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "num_images_per_prompt": 1
+  }
+}
