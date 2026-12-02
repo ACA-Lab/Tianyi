@@ -1,0 +1,106 @@
+{
+  "components": {
+    "base": {
+      "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+      "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+      "allow_patterns": [
+        "model_index.json",
+        "scheduler/scheduler_config.json",
+        "text_encoder_2/config.json",
+        "text_encoder_2/model.safetensors",
+        "tokenizer_2/merges.txt",
+        "tokenizer_2/special_tokens_map.json",
+        "tokenizer_2/tokenizer_config.json",
+        "tokenizer_2/vocab.json",
+        "unet/config.json",
+        "vae/config.json",
+        "vae/diffusion_pytorch_model.safetensors"
+      ]
+    },
+    "japanese_clip": {
+      "repo_id": "stabilityai/japanese-stable-diffusion-xl",
+      "revision": "5291a0a7a26e5a20fed74ec37104e5519b77eb2a",
+      "allow_patterns": [
+        "text_encoder/config.json",
+        "text_encoder/model.fp16.safetensors",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/spiece.model",
+        "tokenizer/tokenizer_config.json"
+      ]
+    }
+  },
+  "initial_unets": [
+    {
+      "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+      "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "filename": "unet/diffusion_pytorch_model.fp16.safetensors"
+    },
+    {
+      "repo_id": "mhdang/dpo-sdxl-text2image-v1",
+      "revision": "7dfa0df6c53ee22f3ac2b01e409c61aaf6bb36e7",
+      "filename": "unet/diffusion_pytorch_model.safetensors"
+    },
+    {
+      "repo_id": "RunDiffusion/Juggernaut-XL-v9",
+      "revision": "cf419233522daa0b9ea36c3aff98fa2cab1fb0fb",
+      "filename": "unet/diffusion_pytorch_model.fp16.safetensors"
+    },
+    {
+      "repo_id": "stabilityai/japanese-stable-diffusion-xl",
+      "revision": "5291a0a7a26e5a20fed74ec37104e5519b77eb2a",
+      "filename": "unet/diffusion_pytorch_model.fp16.safetensors"
+    }
+  ],
+  "initial_mix": {
+    "convolution": [
+      0.15928833971605916,
+      0.1032449268871776,
+      0.6503217149752791,
+      0.08714501842148402
+    ],
+    "attention": [
+      0.1877279276437178,
+      0.20014114603909822,
+      0.3922685507065275,
+      0.2198623756106564
+    ]
+  },
+  "lora": {
+    "repo_id": "ByteDance/SDXL-Lightning",
+    "revision": "c9a24f48e1c025556787b0c58dd67a091ece2e44",
+    "filename": "sdxl_lightning_4step_lora.safetensors"
+  },
+  "lora_scale": 3.224682864579401,
+  "lightning_unets": [
+    {
+      "repo_id": "ByteDance/SDXL-Lightning",
+      "revision": "c9a24f48e1c025556787b0c58dd67a091ece2e44",
+      "filename": "sdxl_lightning_4step_unet.safetensors"
+    },
+    {
+      "repo_id": "RunDiffusion/Juggernaut-XL-Lightning",
+      "revision": "9c35e7ca1112b7e567ae7b24400b83935909916d",
+      "filename": "unet/diffusion_pytorch_model.bin"
+    }
+  ],
+  "lightning_mix": {
+    "convolution": [
+      0.47222002022088533,
+      0.48419531030361584,
+      0.04358466947549889
+    ],
+    "attention": [
+      0.023119324530758375,
+      0.04924981616469831,
+      0.9276308593045434
+    ]
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "negative_prompt": "",
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5
+  }
+}
