@@ -42,13 +42,17 @@ def run_cli(
     save_video=write_video,
     *,
     image_conditioned=False,
+    image_only=False,
     prepare_condition=None,
 ):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
-    inputs.add_argument("--prompt")
+    if image_only:
+        inputs.add_argument("--image", type=Path)
+    else:
+        inputs.add_argument("--prompt")
     inputs.add_argument("--requests", type=Path)
-    if image_conditioned:
+    if image_conditioned and not image_only:
         parser.add_argument("--image", type=Path)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path)
@@ -60,7 +64,7 @@ def run_cli(
             parser.error("--prompt requires --image for image-to-video generation")
         requests = [vars(args)]
     else:
-        parser.error("--prompt requires --output")
+        parser.error("a single request requires --output")
     import torch
     from huggingface_hub import hf_hub_download
 
@@ -85,7 +89,9 @@ def run_cli(
                 row["seed"]
             )
             inputs = {}
-            if image_conditioned:
+            if not image_only:
+                inputs["prompt"] = config.get("prompt_prefix", "") + row["prompt"]
+            if image_conditioned or image_only:
                 from PIL import Image
 
                 with Image.open(row["image"]) as source:
@@ -96,9 +102,8 @@ def run_cli(
                 if prepare_condition is None:
                     inputs["image"] = image
                 else:
-                    inputs = prepare_condition(image, config["sampling"])
+                    inputs.update(prepare_condition(image, config["sampling"]))
             frames = pipe(
-                prompt=config.get("prompt_prefix", "") + row["prompt"],
                 generator=generator,
                 **inputs,
                 **config["sampling"],
