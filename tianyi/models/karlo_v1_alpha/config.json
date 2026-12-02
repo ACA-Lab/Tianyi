@@ -1,0 +1,38 @@
+{
+  "checkpoint": {
+    "repo_id": "kakaobrain/karlo-v1-alpha",
+    "revision": "5ee45298e0956749e621bcb30c799a0b599afa83"
+  },
+  "component_files": [
+    "model_index.json",
+    "decoder/config.json",
+    "decoder/diffusion_pytorch_model.safetensors",
+    "decoder_scheduler/scheduler_config.json",
+    "prior/config.json",
+    "prior/diffusion_pytorch_model.safetensors",
+    "prior_scheduler/scheduler_config.json",
+    "super_res_first/config.json",
+    "super_res_first/diffusion_pytorch_model.safetensors",
+    "super_res_last/config.json",
+    "super_res_last/diffusion_pytorch_model.safetensors",
+    "super_res_scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "text_proj/config.json",
+    "text_proj/diffusion_pytorch_model.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json"
+  ],
+  "output_size": 512,
+  "sampling": {
+    "prior_num_inference_steps": 25,
+    "super_res_num_inference_steps": 7,
+    "prior_guidance_scale": 4.0,
+    "decoder_num_inference_steps": 50,
+    "decoder_guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
