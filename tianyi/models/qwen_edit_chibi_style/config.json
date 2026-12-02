@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "rsshekhawat/Qwen-Edit-3DChibi-LoRA",
+    "revision": "1fe8c8cf86e33a8f50e3a4abc9baf27dcb123a65",
+    "filename": "qwen_3d_chibi_lora_v1_000000820.safetensors"
+  },
+  "adapter_name": "chibi",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": "",
+    "true_cfg_scale": 5.0,
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 25,
+    "num_images_per_prompt": 1
+  }
+}
