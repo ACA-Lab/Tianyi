@@ -259,6 +259,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Taiyi Stable Diffusion 1B Chinese-EN v0.1 (M000881)](tianyi/models/taiyi_sd_1b_chinese_en/) | [infer.py](tianyi/models/taiyi_sd_1b_chinese_en/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.36875 |
 | [Taiyi Stable Diffusion 1B Chinese v0.1 (M000882)](tianyi/models/taiyi_sd_1b_chinese/) | [infer.py](tianyi/models/taiyi_sd_1b_chinese/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.26875 |
 | [Taiyi Stable Diffusion XL 3.5B (M000883)](tianyi/models/taiyi_sd_xl_3_5b/) | [infer.py](tianyi/models/taiyi_sd_xl_3_5b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.33125000000000004 |
+| [SDXS 512 v0.9 (M000886)](tianyi/models/sdxs_512_0_9/) | [infer.py](tianyi/models/sdxs_512_0_9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Glittering Portrait Kontext (M000891)](tianyi/models/glittering_portrait_kontext_lora/) | [infer.py](tianyi/models/glittering_portrait_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.604 |
 | [Overlay Kontext LoRA (M000892)](tianyi/models/overlay_kontext_lora/) | [infer.py](tianyi/models/overlay_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |
 | [Instruct Cartoonizer (M000904)](tianyi/models/instruct_cartoonizer/) | [infer.py](tianyi/models/instruct_cartoonizer/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.454 |
