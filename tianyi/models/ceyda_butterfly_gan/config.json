@@ -1,0 +1,10 @@
+{
+  "repo_id": "ceyda/butterfly_cropped_uniq1K_512",
+  "revision": "3de0a5868dd44dc17e98375ecdc79ca4b83be95d",
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference_resize": 512,
+    "batch_size": 8,
+    "kid_seed": 0
+  }
+}

@@ -138,6 +138,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hasbulla (M000332)](tianyi/models/hasbulla/) | [infer.py](tianyi/models/hasbulla/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Zeroscope v2 576w (M000336)](tianyi/models/zeroscope_v2_576w/) | [infer.py](tianyi/models/zeroscope_v2_576w/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.636595 |
+| [ceyda/butterfly_cropped_uniq1K_512 (M000338)](tianyi/models/ceyda_butterfly_gan/) | [infer.py](tianyi/models/ceyda_butterfly_gan/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 191.13469759004994 |
 | [NitroSD-Realism (M000342)](tianyi/models/nitrofusion_realism/) | [infer.py](tianyi/models/nitrofusion_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [ChenkinNoob XL v0.1 (M000343)](tianyi/models/chenkinnoob_xl_v0_1/) | [infer.py](tianyi/models/chenkinnoob_xl_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.1625 |
 | [ChenkinNoob XL V0.2 (M000344)](tianyi/models/chenkinnoob_xl_v0_2/) | [infer.py](tianyi/models/chenkinnoob_xl_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5125 |

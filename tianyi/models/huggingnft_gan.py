@@ -26,8 +26,9 @@ def load_generator(repo_id, revision):
     config_file = hf_hub_download(repo_id, "config.json", revision=revision)
     config = json.loads(Path(config_file).read_text())
     generator = Generator(**{key: config[key] for key in GENERATOR_KEYS}).eval()
-    checkpoint = hf_hub_download(repo_id, "model.pt", revision=revision)
-    state = torch.load(checkpoint, map_location="cpu", weights_only=True)["GAN"]
+    checkpoint_path = hf_hub_download(repo_id, "model.pt", revision=revision)
+    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+    state = checkpoint.get("GAN", checkpoint)
     generator.load_state_dict(
         {name[2:]: value for name, value in state.items() if name.startswith("G.")},
         strict=True,
