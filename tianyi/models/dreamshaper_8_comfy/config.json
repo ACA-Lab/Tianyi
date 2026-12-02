@@ -1,0 +1,15 @@
+{
+  "models": [
+    {
+      "repo_id": "Lykon/DreamShaper",
+      "revision": "228d79cb20811466f5c5710aa91f05dabd0b8a14",
+      "filename": "DreamShaper_8_pruned.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc"
+  ]
+}
