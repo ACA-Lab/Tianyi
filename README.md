@@ -162,6 +162,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HassanBlend 1.4 (M000802)](tianyi/models/hassanblend_1_4/) | [infer.py](tianyi/models/hassanblend_1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [HassanBlend 1.5.1.2 (M000803)](tianyi/models/hassanblend_1_5_1_2/) | [infer.py](tianyi/models/hassanblend_1_5_1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [AniReal (M000826)](tianyi/models/anireal/) | [infer.py](tianyi/models/anireal/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [Baka Diffusion (M000827)](tianyi/models/baka_diffusion/) | [infer.py](tianyi/models/baka_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Glittering Portrait Kontext (M000891)](tianyi/models/glittering_portrait_kontext_lora/) | [infer.py](tianyi/models/glittering_portrait_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.604 |
 | [Overlay Kontext LoRA (M000892)](tianyi/models/overlay_kontext_lora/) | [infer.py](tianyi/models/overlay_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |
 | [Instruct Cartoonizer (M000904)](tianyi/models/instruct_cartoonizer/) | [infer.py](tianyi/models/instruct_cartoonizer/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.454 |
