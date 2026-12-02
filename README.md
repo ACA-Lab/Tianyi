@@ -55,6 +55,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Blue Pencil v9b (M000249)](tianyi/models/blue_pencil_v9b/) | [infer.py](tianyi/models/blue_pencil_v9b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Ligne Claire Anime Diffusion (M000261)](tianyi/models/ligne_claire_anime_diffusion/) | [infer.py](tianyi/models/ligne_claire_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Animagine XL 3.0 Base (M000303)](tianyi/models/animagine_xl_3_0_base/) | [infer.py](tianyi/models/animagine_xl_3_0_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
+| [Animagine XL 4.0 (M000305)](tianyi/models/animagine_xl_4_0/) | [infer.py](tianyi/models/animagine_xl_4_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hasbulla (M000332)](tianyi/models/hasbulla/) | [infer.py](tianyi/models/hasbulla/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Anything v4.5 (M000376)](tianyi/models/anything_v4_5/) | [infer.py](tianyi/models/anything_v4_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
