@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "repo_id": "vdo/stable-video-diffusion-img2vid-xt-1-1",
+    "revision": "365cd94d4854b542059e410225a87dfe8dbcbcfb",
+    "allow_patterns": [
+      "feature_extractor/preprocessor_config.json",
+      "image_encoder/config.json",
+      "image_encoder/model.fp16.safetensors",
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "placement": "model",
+  "generator_device": "cpu",
+  "fps": 6,
+  "sampling": {
+    "height": 576,
+    "width": 1024,
+    "num_frames": 25,
+    "num_inference_steps": 25,
+    "fps": 6,
+    "motion_bucket_id": 127,
+    "noise_aug_strength": 0.02,
+    "decode_chunk_size": 8
+  },
+  "unet_forward_chunking": true
+}
