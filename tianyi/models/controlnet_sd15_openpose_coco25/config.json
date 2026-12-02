@@ -1,0 +1,13 @@
+{
+  "repo_id": "lllyasviel/control_v11p_sd15_openpose",
+  "revision": "9ae9f970358db89e211b87c915f9535c6686d5ba",
+  "coco_condition": "coco_pose",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  },
+  "condition_dataset": "coco_pose_retrieval",
+  "variant": "fp16"
+}
