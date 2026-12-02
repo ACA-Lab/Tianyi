@@ -1,0 +1,28 @@
+{
+  "checkpoint": {
+    "repo_id": "AI-ModelScope/stable-diffusion-v1-5",
+    "revision": "1da7e88f8131250f694a8cbeaf0999d34c580318",
+    "files": {
+      "v1-5-pruned-emaonly.safetensors": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+      "v1-inference.yaml": "20b7f0acae54d1f88384a6ca15b5d62c0ee4fbbca07ff72f3761fe936083210d"
+    }
+  },
+  "pipeline_config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
+  },
+  "lora": {
+    "repo_id": "latent-consistency/lcm-lora-sdv1-5",
+    "revision": "cf2fced511dbe7e26c8d1d397e728fbab875db4b",
+    "weight_name": "pytorch_lora_weights.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 4,
+    "strength": 0.6,
+    "guidance_scale": 1.0
+  }
+}
