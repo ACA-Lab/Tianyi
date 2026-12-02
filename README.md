@@ -94,6 +94,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Midjourney Anime (M000272)](tianyi/models/flux_midjourney_anime/) | [infer.py](tianyi/models/flux_midjourney_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Animagine XL 3.0 (M000302)](tianyi/models/animagine_xl_3_0/) | [infer.py](tianyi/models/animagine_xl_3_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Animagine XL 3.0 Base (M000303)](tianyi/models/animagine_xl_3_0_base/) | [infer.py](tianyi/models/animagine_xl_3_0_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
+| [Animagine XL 3.1 (M000304)](tianyi/models/animagine_xl_3_1/) | [infer.py](tianyi/models/animagine_xl_3_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8374999999999999 |
 | [Animagine XL 4.0 (M000305)](tianyi/models/animagine_xl_4_0/) | [infer.py](tianyi/models/animagine_xl_4_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hasbulla (M000332)](tianyi/models/hasbulla/) | [infer.py](tianyi/models/hasbulla/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
