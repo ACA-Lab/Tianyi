@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "repo_id": "calcuis/illustrious",
+      "revision": "869ad890d195b199a875a3db8951705ae61cb69e",
+      "filename": "illustrious_v110.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
