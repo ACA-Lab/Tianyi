@@ -438,6 +438,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Product Photography Extract Clothes Kontext LoRA (M001508)](tianyi/models/extract_clothes_kontext_lora/) | [infer.py](tianyi/models/extract_clothes_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.446 |
 | [LTX-2 Squish (M001509)](tianyi/models/ltx2_squish/) | [infer.py](tianyi/models/ltx2_squish/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.797951 |
 | [Virtual Try-On Kontext LoRA (M001511)](tianyi/models/virtual_tryon_kontext_lora/) | [infer.py](tianyi/models/virtual_tryon_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.686 |
+| [Kontext Chinese Ink (M001512)](tianyi/models/kontext_chinese_ink/) | [infer.py](tianyi/models/kontext_chinese_ink/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.724 |
 | [RealVisXL V4 Inpainting (M001515)](tianyi/models/realvisxl_v4_inpainting/) | [infer.py](tianyi/models/realvisxl_v4_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.51 |
 | [Plat Diffusion (M001516)](tianyi/models/plat_diffusion/) | [infer.py](tianyi/models/plat_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.25625000000000003 |
 | [PVC (M001517)](tianyi/models/pvc/) | [infer.py](tianyi/models/pvc/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.39375 |

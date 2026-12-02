@@ -55,6 +55,14 @@ RUN python -m venv --without-pip --system-site-packages /opt/sdxs \
     && /opt/sdxs/bin/python -c "from diffusers import DiffusionPipeline; from transformers import Qwen3_5ForConditionalGeneration, Qwen3_5Tokenizer, Qwen3VLProcessor"
 LABEL io.github.aca-lab.tianyi.sdxs=1
 
+# The Kontext Chinese Ink edit uses the pinned 0.41 development source with Transformers 5.8.1.
+ARG KONTEXT_DIFFUSERS_REV=1d5d056ecff3a8c1d887a7dd1aa66ca4a0323458
+RUN /opt/sdxs/bin/python -m pip install --no-deps --target /opt/tianyi/kontext041 \
+        "diffusers @ https://codeload.github.com/huggingface/diffusers/tar.gz/$KONTEXT_DIFFUSERS_REV" \
+        tokenizers==0.22.2 regex==2025.11.3 typer==0.20.0 \
+    && PYTHONPATH=/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from diffusers import FluxKontextPipeline; from peft import PeftModel"
+LABEL io.github.aca-lab.tianyi.kontext041=1
+
 # Enable the caption cleaner in the PixArt composite environment.
 RUN python -m pip install --target /opt/tianyi/pixart-caption beautifulsoup4==4.12.3 \
     && PYTHONPATH=/opt/tianyi/pixart-caption python -c "from diffusers.utils import is_bs4_available, is_ftfy_available; assert is_bs4_available() and is_ftfy_available()"

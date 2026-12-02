@@ -1,0 +1,18 @@
+{
+  "lora": {
+    "repo_id": "Owen777/Kontext-Style-Loras",
+    "revision": "c5ea0f0496e6bb8ddb23715b2c77ce9c171f14b2",
+    "weight_name": "Chinese_Ink_lora_weights.safetensors",
+    "adapter_name": "chinese_ink",
+    "weight": 1
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 24,
+    "guidance_scale": 3.5,
+    "max_area": 1048576,
+    "_auto_resize": false
+  }
+}
