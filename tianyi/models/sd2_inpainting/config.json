@@ -1,0 +1,11 @@
+{
+  "repo_id": "sd2-community/stable-diffusion-2-inpainting",
+  "revision": "5f74973cbb64c8568780732c17f43eb269d63a0d",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "strength": 1.0
+  }
+}
