@@ -1,0 +1,10 @@
+{
+  "repo_id": "Runware/Qwen-Image-Edit",
+  "revision": "0b71959872ea3bf4d106c578b7c480ebb133dba7",
+  "sampling": {
+    "num_inference_steps": 50,
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " ",
+    "num_images_per_prompt": 1
+  }
+}

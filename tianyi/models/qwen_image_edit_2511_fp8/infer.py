@@ -7,13 +7,9 @@ import torch
 from diffusers import QwenImageEditPlusPipeline
 from huggingface_hub import hf_hub_download, snapshot_download
 from PIL import Image
-from transformers import (
-    AutoConfig,
-    PretrainedConfig,
-    Qwen2_5_VLForConditionalGeneration,
-)
 
 from tianyi.models.image_to_image import run_cli
+from tianyi.models.qwen_edit_encoder import load_encoder
 
 
 def load_pipeline(config):
@@ -38,18 +34,7 @@ def load_pipeline(config):
         (view / "transformer/config.json").symlink_to(base / "transformer/config.json")
         (view / "transformer/diffusion_pytorch_model.safetensors").symlink_to(weights)
 
-        # Transformers 4.51 expects the 2511 encoder's nested text configuration to implement to_dict().
-        encoder_dir = base / "text_encoder"
-        encoder_config = AutoConfig.from_pretrained(encoder_dir, local_files_only=True)
-        encoder_config.text_config = PretrainedConfig.from_dict(
-            encoder_config.text_config
-        )
-        encoder = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-            encoder_dir,
-            config=encoder_config,
-            torch_dtype=torch.bfloat16,
-            local_files_only=True,
-        )
+        encoder = load_encoder(base / "text_encoder", local_files_only=True)
         pipe = QwenImageEditPlusPipeline.from_pretrained(
             view,
             text_encoder=encoder,
