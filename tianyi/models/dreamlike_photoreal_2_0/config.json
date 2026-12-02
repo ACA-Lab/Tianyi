@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "dreamlike-art/dreamlike-photoreal-2.0",
+    "revision": "d9e27ac81cfa72def39d74ca673219c349f0a0d5"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "unet/config.json",
+    "vae/config.json",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "text_encoder/model.safetensors",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "load_options": {
+    "safety_checker": null,
+    "use_safetensors": true,
+    "feature_extractor": null
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  }
+}
