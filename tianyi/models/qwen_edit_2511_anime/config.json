@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "prithivMLmods/Qwen-Image-Edit-2511-Anime",
+    "revision": "977f8c2ed22c8581c8750370bfce34058b253598",
+    "filename": "Qwen-Image-Edit-2511-Anime-2000.safetensors"
+  },
+  "adapter_name": "anime",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 1.0,
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 20,
+    "num_images_per_prompt": 1
+  }
+}
