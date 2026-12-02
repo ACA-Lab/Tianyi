@@ -1,0 +1,13 @@
+{
+  "lora": {
+    "repo_id": "ovi054/virtual-tryon-kontext-lora",
+    "revision": "b6a6fad949117db9a8eba3ece97ac6e53aa904bd",
+    "weight_name": "virtual-tryon-kontext-lora.safetensors",
+    "adapter_name": "author_task"
+  },
+  "prompt_prefix": "wear it ",
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 2.5
+  }
+}
