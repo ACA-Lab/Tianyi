@@ -1,0 +1,22 @@
+{
+  "ip_adapter": {
+    "repo_id": "XLabs-AI/flux-ip-adapter-v2",
+    "revision": "d1507fa7314df9f7dbe30a1e9659e5e634a58464",
+    "filename": "ip_adapter.safetensors"
+  },
+  "vision_encoder": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
+  },
+  "projection_tokens": 16,
+  "geneval_references": "coco_val2014.jsonl",
+  "sampling": {
+    "width": 768,
+    "height": 768,
+    "num_steps": 30,
+    "guidance": 4,
+    "ip_scale": 1.5,
+    "true_gs": 3,
+    "neg_prompt": ""
+  }
+}
