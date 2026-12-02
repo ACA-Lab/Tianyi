@@ -1,0 +1,9 @@
+{
+  "repo_id": "radames/instruct-pix2pix-img2img",
+  "revision": "d984c358e5297da5385b7b807d2af7bf7f86aed4",
+  "sampling": {
+    "num_inference_steps": 10,
+    "guidance_scale": 7.5,
+    "image_guidance_scale": 1.0
+  }
+}

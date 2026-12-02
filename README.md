@@ -85,6 +85,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DreamShaper 8 Inpainting (M001222)](tianyi/models/dreamshaper_8_inpainting/) | [infer.py](tianyi/models/dreamshaper_8_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
 | [MeinaMix V10 (M001250)](tianyi/models/meina_mix_v10/) | [infer.py](tianyi/models/meina_mix_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [RealVisXL V4 Inpainting (M001515)](tianyi/models/realvisxl_v4_inpainting/) | [infer.py](tianyi/models/realvisxl_v4_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.51 |
+| [Radames InstructPix2Pix (M001670)](tianyi/models/radames_instruct_pix2pix/) | [infer.py](tianyi/models/radames_instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.512 |
 | [Stable Diffusion 2 Inpainting (M001789)](tianyi/models/sd2_inpainting/) | [infer.py](tianyi/models/sd2_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.456 |
 | [Paragon V1.0 (M001806)](tianyi/models/paragon_v1_0/) | [infer.py](tianyi/models/paragon_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Realistic Vision V1.3 (M001807)](tianyi/models/realistic_vision_v1_3/) | [infer.py](tianyi/models/realistic_vision_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
