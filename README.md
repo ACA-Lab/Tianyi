@@ -141,6 +141,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Realism Detailer Kontext LoRA (M000635)](tianyi/models/realism_detailer_kontext_lora/) | [infer.py](tianyi/models/realism_detailer_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [Wojak Kontext LoRA (M000637)](tianyi/models/wojak_kontext_lora/) | [infer.py](tianyi/models/wojak_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.59 |
 | [YouTube Thumbnails Kontext LoRA (M000638)](tianyi/models/youtube_thumbnails_kontext_lora/) | [infer.py](tianyi/models/youtube_thumbnails_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.572 |
+| [El Risitas (M000656)](tianyi/models/el_risitas/) | [infer.py](tianyi/models/el_risitas/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [Kontext JPEG Compression Fix (M000679)](tianyi/models/kontext_jpeg_compression_fix/) | [infer.py](tianyi/models/kontext_jpeg_compression_fix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |
 | [Kontext Make Person Real (M000680)](tianyi/models/kontext_make_person_real/) | [infer.py](tianyi/models/kontext_make_person_real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
 | [Fuse It Kontext LoRA (M000726)](tianyi/models/fuse_it_kontext_lora/) | [infer.py](tianyi/models/fuse_it_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.684 |
