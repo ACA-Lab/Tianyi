@@ -9,12 +9,16 @@ from lightx2v import LightX2VPipeline
 from tianyi.models.video_diffusion import read_requests
 
 
-def generate(config_path):
+def generate(config_path, *, save_video=None):
     config = json.loads(config_path.read_text())
     image_conditioned = config["pipeline"]["task"] == "i2v"
     requests = read_requests(__doc__, image_conditioned=image_conditioned)
     root = Path(snapshot_download(**config["checkpoint"])) / config.get("subfolder", "")
-    pipe = LightX2VPipeline(model_path=str(root), **config["pipeline"])
+    denoisers = {
+        name: hf_hub_download(**spec)
+        for name, spec in config.get("denoisers", {}).items()
+    }
+    pipe = LightX2VPipeline(model_path=str(root), **config["pipeline"], **denoisers)
     pipe.enable_offload(**config["offload"])
     if "loras" in config:
         adapters = [
@@ -31,9 +35,10 @@ def generate(config_path):
         inputs = {"image_path": str(request["image"])} if image_conditioned else {}
         # The native scheduler seeds its CUDA generator only when it creates one.
         pipe.runner.scheduler.generator = None
-        pipe.generate(
-            prompt=request["prompt"],
-            seed=request["seed"],
-            save_result_path=str(output),
-            **inputs,
-        )
+        if save_video is None:
+            inputs["save_result_path"] = str(output)
+        else:
+            inputs["return_result_tensor"] = True
+        result = pipe.generate(prompt=request["prompt"], seed=request["seed"], **inputs)
+        if save_video is not None:
+            save_video(result["video"], output)
