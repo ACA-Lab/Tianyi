@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "repo_id": "calcuis/hunyuan-gguf",
+      "revision": "b7a7788d903c6b48265adc6f826e952b822c06ac",
+      "filename": "clip_l.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/hunyuan-gguf",
+      "revision": "b7a7788d903c6b48265adc6f826e952b822c06ac",
+      "filename": "llava_llama3_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/hunyuan-gguf",
+      "revision": "b7a7788d903c6b48265adc6f826e952b822c06ac",
+      "filename": "hunyuan-video-t2v-720p-q6_k.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "calcuis/hunyuan-gguf",
+      "revision": "b7a7788d903c6b48265adc6f826e952b822c06ac",
+      "filename": "hunyuan_video_vae_bf16.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}
