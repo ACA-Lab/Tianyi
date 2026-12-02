@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "repo_id": "22h/vintedois-diffusion-v0-2",
+    "revision": "20ca5b0d821f190652e41865fa4a2a5584e2ef33"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "vae/config.json",
+    "text_encoder/model.safetensors",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.5,
+    "eta": 0.0
+  },
+  "load_options": {
+    "use_safetensors": true,
+    "safety_checker": null,
+    "feature_extractor": null
+  }
+}
