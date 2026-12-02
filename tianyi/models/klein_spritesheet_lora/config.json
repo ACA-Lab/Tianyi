@@ -1,0 +1,16 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-base-4B",
+  "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+  "lora": {
+    "repo_id": "fal/flux-2-klein-4b-spritesheet-lora",
+    "revision": "6d3128f9223f585251ad3a02dd0d8082c9b5ca3f",
+    "weight_name": "flux-spritesheet-lora.safetensors"
+  },
+  "prompt_prefix": "2x2 sprite sheet",
+  "sampling": {
+    "num_inference_steps": 8,
+    "guidance_scale": 4.0,
+    "width": 512,
+    "height": 512
+  }
+}
