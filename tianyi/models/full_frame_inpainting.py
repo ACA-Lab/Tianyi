@@ -19,13 +19,15 @@ def load_sd_inpaint_fp16(config):
 
 
 @torch.inference_mode()
-def edit_full_frame(pipe, request, sampling, *, size=None):
+def edit_full_frame(
+    pipe, request, sampling, *, size=None, generator_device="cuda:0", mask_mode="L"
+):
     with Image.open(request["image"]) as original:
         image = original.convert("RGB")
     if size is not None:
         image = image.resize((size, size))
-    mask = Image.new("L", image.size, 255)
-    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+    mask = Image.new(mask_mode, image.size, "white")
+    generator = torch.Generator(generator_device).manual_seed(request["seed"])
     result = pipe(
         prompt=request["prompt"],
         image=image,

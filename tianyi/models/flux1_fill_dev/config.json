@@ -1,0 +1,12 @@
+{
+  "repo_id": "black-forest-labs/FLUX.1-Fill-dev",
+  "revision": "358293da0354175698b67ec8299acf928313a78a",
+  "weight_name": "flux1-fill-dev.safetensors",
+  "sampling": {
+    "width": 1232,
+    "height": 1632,
+    "guidance_scale": 30,
+    "num_inference_steps": 50,
+    "max_sequence_length": 512
+  }
+}
