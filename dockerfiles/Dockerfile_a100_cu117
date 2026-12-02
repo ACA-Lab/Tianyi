@@ -1,0 +1,63 @@
+FROM nvidia/cuda:11.7.1-devel-ubuntu22.04 AS toolkit
+FROM python:3.10.21-slim-bookworm AS judges
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+ARG DEBIAN_MIRROR=https://deb.debian.org
+RUN sed -i "s|http://deb.debian.org|$DEBIAN_MIRROR|g" /etc/apt/sources.list.d/debian.sources \
+    && apt-get update && apt-get install -y --no-install-recommends \
+        build-essential curl libgl1 libglib2.0-0 libsm6 libxext6 libxrender1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY evaluator-sources.env /opt/tianyi/evaluator-sources.env
+RUN . /opt/tianyi/evaluator-sources.env \
+    && curl -fsSL "https://codeload.github.com/djghosh13/geneval/tar.gz/${GENEVAL_COMMIT}" -o /tmp/geneval.tar.gz \
+    && mkdir /opt/geneval && tar -xzf /tmp/geneval.tar.gz --strip-components=1 -C /opt/geneval \
+    && rm /tmp/geneval.tar.gz
+
+# GenEval and VBench inherit this single copy of the CUDA 11.7 PyTorch libraries.
+COPY requirements-geneval.txt /opt/geneval/requirements-tianyi.txt
+ARG PIP_INDEX_URL=https://pypi.org/simple
+RUN python -m pip install --upgrade pip==26.2.1 \
+    && python -m pip install torch==2.0.1 torchvision==0.15.2 -r /opt/geneval/requirements-tianyi.txt \
+    && python -m pip check \
+    && python -c "import torch, torchvision, open_clip, timm; from mmcv.ops import get_compiling_cuda_version; from mmdet.apis import inference_detector; from clip_benchmark.metrics import zeroshot_classification; assert torch.__version__ == '2.0.1+cu117' and torchvision.__version__ == '0.15.2+cu117' and torchvision.extension._has_ops() and get_compiling_cuda_version().startswith('11.7') and timm.__version__ == '1.0.17'"
+
+RUN . /opt/tianyi/evaluator-sources.env \
+    && mkdir /opt/dino /opt/cotracker \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/dino/tar.gz/${DINO_REVISION}" -o /tmp/dino.tar.gz \
+    && tar -xf /tmp/dino.tar.gz -C /opt/dino --strip-components=1 --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/co-tracker/tar.gz/${COTRACKER_REVISION}" -o /tmp/cotracker.tar.gz \
+    && tar -xf /tmp/cotracker.tar.gz -C /opt/cotracker --strip-components=1 --wildcards '*/hubconf.py' '*/cotracker' '*/LICENSE.md' \
+    && rm /tmp/dino.tar.gz /tmp/cotracker.tar.gz
+
+# The recorded DreamSim ensemble uses OpenCLIP 3.3.0 with VBench's timm 1.0.12.
+# Install DreamSim alone after its dependencies so pip keeps that combination.
+COPY requirements-vbench.txt /opt/requirements-vbench.txt
+RUN python -m venv --without-pip --system-site-packages /opt/vbench \
+    && /opt/vbench/bin/python -m pip install -r /opt/requirements-vbench.txt \
+    && /opt/vbench/bin/python -m pip install --no-deps dreamsim==0.2.1 \
+    && third_party=/opt/vbench/lib/python3.10/site-packages/vbench2_beta_i2v/third_party \
+    && mkdir -p "$third_party" && ln -s /opt/cotracker/cotracker "$third_party/cotracker" \
+    && /opt/vbench/bin/python -c "import decord, dreamsim, gdown, timm, torch; from vbench2_beta_i2v import camera_motion; from vbench import imaging_quality, motion_smoothness; assert timm.__version__ == '1.0.12' and torch.__version__ == '2.0.1+cu117'" \
+    && test "$(/opt/vbench/bin/python -c 'import torch; print(torch.__file__)')" = "$(python -c 'import torch; print(torch.__file__)')"
+
+# T2V object, color and spatial judges use the Detectron2 CUDA extension.
+FROM judges AS detectron_build
+COPY --from=toolkit /usr/local/cuda-11.7 /usr/local/cuda-11.7
+RUN apt-get update && apt-get install -y --no-install-recommends gcc-11 g++-11 ninja-build \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -fsSL https://codeload.github.com/facebookresearch/detectron2/tar.gz/refs/tags/v0.6 -o /tmp/detectron2.tar.gz \
+    && mkdir /tmp/detectron2 && tar -xzf /tmp/detectron2.tar.gz -C /tmp/detectron2 --strip-components=1 \
+    && CUDA_HOME=/usr/local/cuda-11.7 TORCH_CUDA_ARCH_LIST=8.0 FORCE_CUDA=1 CC=gcc-11 CXX=g++-11 MAX_JOBS=2 \
+        /opt/vbench/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels /tmp/detectron2
+
+FROM judges
+COPY --from=detectron_build /opt/wheels /tmp/wheels
+# Detectron2 v0.6 declares iopath <0.1.10. The archived VBench runtime uses 0.1.10.
+RUN /opt/vbench/bin/python -m pip install --no-deps /tmp/wheels/detectron2-*.whl \
+    && rm -rf /tmp/wheels \
+    && /opt/vbench/bin/python -c "import torch; from PIL import Image; Image.LINEAR = Image.Resampling.BILINEAR; from detectron2 import _C; from vbench import object_class, scene, human_action, overall_consistency; assert _C.get_cuda_version().startswith('CUDA 11.7')"
+
+WORKDIR /workspace

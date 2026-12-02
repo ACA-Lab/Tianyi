@@ -4,6 +4,17 @@ set -eu
 profile=$1
 shift
 root=$(cd "$(dirname "$0")/.." && pwd)
+# Both official CUDA 11.7 judges share the same image. VBench uses its pinned timm.
+judge_env=()
+case "$profile" in
+    a100-cu117-eval) profile=a100-cu117 ;;
+    a100-cu117-vbench)
+        profile=a100-cu117
+        judge_env=(-e PATH=/opt/vbench/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+                   -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+                   -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
+        ;;
+esac
 image="tianyi:$profile"
 if ! docker image inspect "$image" >/dev/null 2>&1; then
     dockerfile="Dockerfile_${profile//-/_}"
@@ -19,7 +30,7 @@ if ! docker image inspect "$image" >/dev/null 2>&1; then
 fi
 
 exec docker run --rm --gpus "device=${GPU_ID:-0}" \
-    -e HF_ENDPOINT -e HF_HUB_OFFLINE \
+    "${judge_env[@]}" -e HF_ENDPOINT -e HF_HUB_OFFLINE \
     -v "$root:/workspace" -w /workspace \
     -v "${TIANYI_OUTPUT_DIR:-$root/outputs}:/outputs" \
     -v "${HF_HOME:-$HOME/.cache/huggingface}:/root/.cache/huggingface" \

@@ -6,8 +6,7 @@
 | [a100-cu124-py310](Dockerfile_a100_cu124_py310) | 3.10 | 2.6.0 | 12.4 | Diffusers 0.36 inference and [MNIST feature KID](../evaluation/mnist_kid/) |
 | [a100-cu124-ltx](Dockerfile_a100_cu124_ltx) | 3.10 | 2.6.0 | 12.4 | [LTX 2.3 Audio Reactive](../tianyi/models/ltx_audio_reactive/) |
 | [a100-cu124-imgedit-eval](Dockerfile_a100_cu124_py310) | 3.10 | 2.6.0 | 12.4 | [ImgEdit Judge](../evaluation/imgedit/) |
-| [a100-cu117-vbench](Dockerfile_a100_cu117_vbench) | 3.10 | 2.0.1 | 11.7 | [VBench I2V scoring](../evaluation/vbench_i2v/) |
-| [a100-cu117-eval](Dockerfile_a100_cu117_eval) | 3.10 | 2.0.1 | 11.7 | [GenEval scoring](../evaluation/geneval/) |
+| [a100-cu117](Dockerfile_a100_cu117) | 3.10 | 2.0.1 | 11.7 | [GenEval](../evaluation/geneval/) and [VBench I2V](../evaluation/vbench_i2v/) |
 
 The launch scripts build the corresponding image on first use. To build the images directly, run from the repository root:
 
@@ -15,7 +14,7 @@ The launch scripts build the corresponding image on first use. To build the imag
 docker build -f dockerfiles/Dockerfile_a100_cu124 -t tianyi:a100-cu124 dockerfiles/
 docker build -f dockerfiles/Dockerfile_a100_cu124_py310 -t tianyi:a100-cu124-py310 dockerfiles/
 docker build --target imgedit_eval -f dockerfiles/Dockerfile_a100_cu124_py310 -t tianyi:a100-cu124-imgedit-eval dockerfiles/
-docker build -f dockerfiles/Dockerfile_a100_cu117_eval -t tianyi:a100-cu117-eval dockerfiles/
+docker build -f dockerfiles/Dockerfile_a100_cu117 -t tianyi:a100-cu117 dockerfiles/
 ```
 
 The CUDA 12.4 inference image is also published as `ghcr.io/aca-lab/tianyi:a100-cu124`. [Image build and publication](https://github.com/ACA-Lab/Tianyi/actions/workflows/publish-a100.yml)
