@@ -552,6 +552,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [WavyFusion (M002234)](tianyi/models/wavyfusion/) | [infer.py](tianyi/models/wavyfusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [ChilloutMix (windwhinny) (M002250)](tianyi/models/chilloutmix_windwhinny/) | [infer.py](tianyi/models/chilloutmix_windwhinny/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [LTXV 0.9.7 Distilled Q4_K_M (M002254)](tianyi/models/ltxv_097_distilled_q4_k_m/) | [infer.py](tianyi/models/ltxv_097_distilled_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.812328048823798 |
+| [SRKay Man (M002263)](tianyi/models/srkay_man/) | [infer.py](tianyi/models/srkay_man/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.51875 |
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [HXHY Realistic Kontext LoRA (M002269)](tianyi/models/hxhy_realistic_kontext_lora/) | [infer.py](tianyi/models/hxhy_realistic_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.574 |
 | [TryOn7 Kontext LoRA (M002293)](tianyi/models/tryon7_kontext_lora/) | [infer.py](tianyi/models/tryon7_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
