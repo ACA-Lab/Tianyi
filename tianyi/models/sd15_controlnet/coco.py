@@ -10,6 +10,7 @@ from diffusers import (
     StableDiffusionControlNetPipeline,
     UniPCMultistepScheduler,
 )
+from huggingface_hub import snapshot_download
 from PIL import Image
 from transformers import CLIPTextModel, CLIPTokenizer
 
@@ -20,8 +21,12 @@ from tianyi.models.modelscope_files import download_files
 def load_pipeline(config):
     if "cpu_threads" in config:
         torch.set_num_threads(config["cpu_threads"])
-    base = download_files(
-        **json.loads(Path(__file__).with_name("base.json").read_text())["base"]
+    source = json.loads(Path(__file__).with_name("base.json").read_text())
+    base = download_files(**source["base"])
+    metadata = (
+        snapshot_download(**source["config"])
+        if config.get("use_base_pipeline_config")
+        else None
     )
     clip = download_files(
         **json.loads(Path(__file__).with_name("coco_clip.json").read_text())
@@ -48,6 +53,7 @@ def load_pipeline(config):
             feature_extractor=None,
             torch_dtype=torch.float16,
             cache_dir=config_cache,
+            config=metadata,
             local_files_only=True,
         ).to("cuda:0")
     pipeline.scheduler = UniPCMultistepScheduler.from_config(pipeline.scheduler.config)

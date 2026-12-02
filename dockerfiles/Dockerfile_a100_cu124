@@ -45,6 +45,14 @@ RUN python -m pip install --upgrade pip==26.2.1 \
 
 LABEL io.github.aca-lab.tianyi.segmoe=1
 
+# Reuse the base image's ABI3 OpenCV 4.10 wheel for the color-Canny preprocessing run.
+RUN system_cv="$(/usr/bin/python3 -c 'import cv2; from pathlib import Path; print(Path(cv2.__file__).parent)')" \
+    && mkdir -p /opt/tianyi/opencv410 \
+    && ln -s "$system_cv" /opt/tianyi/opencv410/cv2 \
+    && ln -s "$(dirname "$system_cv")/opencv_python_headless.libs" /opt/tianyi/opencv410/opencv_python_headless.libs \
+    && PYTHONPATH=/opt/tianyi/opencv410 python -c "import cv2; assert cv2.__version__ == '4.10.0'"
+LABEL io.github.aca-lab.tianyi.opencv410=1
+
 # CogVideoX 4000 and PhyMotion each carry their recorded Transformers stack.
 RUN python -m pip install --no-deps --target /opt/tianyi/transformers-4.56 transformers==4.56.0 tokenizers==0.22.1 \
     && PYTHONPATH=/opt/tianyi/transformers-4.56 python -c "from diffusers import CogVideoXPipeline; from peft import PeftModel" \

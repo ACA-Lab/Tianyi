@@ -1,0 +1,13 @@
+{
+  "repo_id": "ghoskno/Color-Canny-Controlnet-model",
+  "revision": "743370599a342b08747e4ed77285ca03719a95e4",
+  "geneval_references": "coco_val2014.jsonl",
+  "use_base_pipeline_config": true,
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.0,
+    "controlnet_conditioning_scale": 0.8
+  }
+}
