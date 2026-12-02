@@ -1,0 +1,7 @@
+{
+  "repo_id": "huggingnft/hapeprime",
+  "revision": "69cd7bb08beef1f509219010692481dc6e2cf4d4",
+  "batch_size": 32,
+  "feature_raster": 256,
+  "blas_threads": 4
+}
