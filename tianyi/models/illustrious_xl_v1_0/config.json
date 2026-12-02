@@ -1,0 +1,23 @@
+{
+  "checkpoint": {
+    "repo_id": "Liberata/illustrious-xl-v1.0",
+    "revision": "9b8fa105b8f6a83f90704e16533debd5026582ec",
+    "filename": "Illustrious-XL-v1.0.safetensors"
+  },
+  "torch_dtype": "float16",
+  "cpu_threads": null,
+  "load_options": {
+    "use_safetensors": true
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 30,
+    "guidance_scale": 7,
+    "negative_prompt": "low quality, blurry, watermark, text",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  }
+}
