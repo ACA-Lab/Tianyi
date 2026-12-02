@@ -1,0 +1,39 @@
+{
+  "models": [
+    {
+      "repo_id": "Lightricks/LTX-2",
+      "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+      "filename": "ltx-2-19b-dev-fp8.safetensors",
+      "folder": "checkpoints",
+      "sha256": "8a67e709b6d1adc061cb19921887a5c15754178199e45801a04310e9b522760d"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2",
+      "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+      "filename": "ltx-2-19b-distilled-lora-384.safetensors",
+      "folder": "loras",
+      "sha256": "2718f89582003cbb5b616635f18c091641917a3f3e5a2f2ad0fb3d5fdd153534"
+    },
+    {
+      "repo_id": "ovi054/LTX-2-19b-Squish-LoRA",
+      "revision": "70efbe5e6a3c87ff2dfe8f7ddea5d05185092c07",
+      "filename": "ltx-2-19b-squish-lora.safetensors",
+      "folder": "loras",
+      "sha256": "5ea13df1478ccc8cf6022a1e4671c7da4d3f503fd1dc25d887f827d6de527208"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--reserve-vram",
+    "8",
+    "--cpu-vae"
+  ],
+  "custom_nodes": "ltx19_nodes"
+}
