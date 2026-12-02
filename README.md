@@ -146,6 +146,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [PixArt-LCM-XL/2 1024 MS (M001543)](tianyi/models/pixart_lcm_xl_2_1024_ms/) | [infer.py](tianyi/models/pixart_lcm_xl_2_1024_ms/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [PixArt-Sigma XL/2 1024 MS (M001544)](tianyi/models/pixart_sigma_xl_2_1024_ms/) | [infer.py](tianyi/models/pixart_sigma_xl_2_1024_ms/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8187500000000001 |
 | [PixArt-XL/2 1024 MS (M001545)](tianyi/models/pixart_xl_2_1024_ms/) | [infer.py](tianyi/models/pixart_xl_2_1024_ms/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
+| [PixArt-Sigma SDXL-VAE T5 (M001546)](tianyi/models/pixart_sigma_sdxlvae_t5/) | [infer.py](tianyi/models/pixart_sigma_sdxlvae_t5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Radames InstructPix2Pix (M001670)](tianyi/models/radames_instruct_pix2pix/) | [infer.py](tianyi/models/radames_instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.512 |
 | [Stable Diffusion 2 Inpainting (M001789)](tianyi/models/sd2_inpainting/) | [infer.py](tianyi/models/sd2_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.456 |
 | [Paragon V1.0 (M001806)](tianyi/models/paragon_v1_0/) | [infer.py](tianyi/models/paragon_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
