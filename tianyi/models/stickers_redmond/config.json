@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "artificialguybr/StickersRedmond",
+    "revision": "014e8d6a07421c1f9f29c5f8c9ab91a31bb36ec6",
+    "filename": "StickersRedmond.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "num_images_per_prompt": 1
+  }
+}
