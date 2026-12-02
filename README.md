@@ -335,6 +335,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Realistic Vision v5.1 (M001948)](tianyi/models/realistic_vision_v51/) | [infer.py](tianyi/models/realistic_vision_v51/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [iOS Emoji Kontext LoRA (M001952)](tianyi/models/ios_emoji_kontext_lora/) | [infer.py](tianyi/models/ios_emoji_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.458 |
 | [General Remover Kontext LoRA (M001953)](tianyi/models/general_remover_kontext_lora/) | [infer.py](tianyi/models/general_remover_kontext_lora/infer.py) | [evaluate.py · ImgEdit Judge · object removal 50](evaluation/imgedit/evaluate.py) | 0.646 |
+| [Qwen Edit General Remover (M001956)](tianyi/models/qwen_edit_general_remover/) | [infer.py](tianyi/models/qwen_edit_general_remover/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.64 |
 | [Extract Clothes Kontext LoRA V2 (M002002)](tianyi/models/extract_clothes_v2_kontext_lora/) | [infer.py](tianyi/models/extract_clothes_v2_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.734 |
 | [Ranma Diffusion (M002008)](tianyi/models/ranma_diffusion/) | [infer.py](tianyi/models/ranma_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [HunyuanDiT v1.2 (M002010)](tianyi/models/hunyuandit_v1_2/) | [infer.py](tianyi/models/hunyuandit_v1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9624999999999999 |

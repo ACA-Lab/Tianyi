@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "starsfriday/Qwen-Image-Edit-Remover-General-LoRA",
+    "revision": "56f3e54794cfd0181ad18e40fe144cebff014708",
+    "filename": "qwen-edit-remover.safetensors"
+  },
+  "adapter_name": "indexed",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 50,
+    "num_images_per_prompt": 1
+  }
+}
