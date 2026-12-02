@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "repo_id": "Tenofas/ComfyUI",
+      "revision": "1df93950728143f9c270441e827869c1a6765eb5",
+      "filename": "checkpoints/illustrij_v17.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
