@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "chestnutlzj/Edit-R1-Qwen-Image-Edit-2509",
+    "revision": "6f58a70502ea6560da338c5af91d7a3d156077ee",
+    "filename": "adapter_model.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 40,
+    "true_cfg_scale": 4.0,
+    "guidance_scale": 1.0,
+    "negative_prompt": " ",
+    "num_images_per_prompt": 1
+  },
+  "adapter_name": "lora",
+  "adapter_weight": 1
+}
