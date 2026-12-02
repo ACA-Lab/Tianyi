@@ -57,11 +57,13 @@ if [[ "$installed" == missing || ( -n "$required_label" && "$installed" != "$req
     docker build -f "$root/dockerfiles/Dockerfile_${profile//-/_}" -t "$image" "$root/dockerfiles" >&2
 fi
 
+output_dir=${TIANYI_OUTPUT_DIR:-$root/outputs}
+
 # Docker parses --gpus as CSV. Quote its device field so 0,1 remains one list.
 exec docker run --rm --gpus "\"device=${GPU_ID:-0}\"" \
     "${runtime_env[@]}" -e HF_ENDPOINT -e HF_HUB_OFFLINE \
     -v "$root:/workspace" -w /workspace \
-    -v "${TIANYI_OUTPUT_DIR:-$root/outputs}:/outputs" \
+    -v "$output_dir:/outputs" -v "$output_dir:/workspace/outputs" \
     -v "${HF_HOME:-$HOME/.cache/huggingface}:/root/.cache/huggingface" \
     -v "${TORCH_HOME:-$HOME/.cache/torch}:/root/.cache/torch" \
     "$image" "$@"
