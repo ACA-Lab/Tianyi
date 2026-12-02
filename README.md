@@ -268,6 +268,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DreamShaper 8 (M001221)](tianyi/models/dreamshaper_8/) | [infer.py](tianyi/models/dreamshaper_8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [DreamShaper 8 Inpainting (M001222)](tianyi/models/dreamshaper_8_inpainting/) | [infer.py](tianyi/models/dreamshaper_8_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
 | [DreamShaper XL 1.0 (M001223)](tianyi/models/dreamshaper_xl_1_0/) | [infer.py](tianyi/models/dreamshaper_xl_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
+| [DreamShaper XL v2 Turbo (M001226)](tianyi/models/dreamshaper_xl_v2_turbo/) | [infer.py](tianyi/models/dreamshaper_xl_v2_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [NeverEnding Dream 1.22 (M001227)](tianyi/models/never_ending_dream_1_22/) | [infer.py](tianyi/models/never_ending_dream_1_22/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [MeinaMix V10 (M001250)](tianyi/models/meina_mix_v10/) | [infer.py](tianyi/models/meina_mix_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Mitsua Diffusion CC0 (M001284)](tianyi/models/mitsua_diffusion_cc0/) | [infer.py](tianyi/models/mitsua_diffusion_cc0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.40625 |
