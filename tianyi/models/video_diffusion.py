@@ -34,7 +34,12 @@ def write_video(frames, output, fps):
 
 
 def run_cli(
-    load_pipeline, config_path, save_video=write_video, *, image_conditioned=False
+    load_pipeline,
+    config_path,
+    save_video=write_video,
+    *,
+    image_conditioned=False,
+    prepare_condition=None,
 ):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
@@ -85,7 +90,10 @@ def run_cli(
                 if config.get("resize_condition_image"):
                     size = (config["sampling"]["width"], config["sampling"]["height"])
                     image = image.resize(size, Image.Resampling.LANCZOS)
-                inputs["image"] = image
+                if prepare_condition is None:
+                    inputs["image"] = image
+                else:
+                    inputs = prepare_condition(image, config["sampling"])
             frames = pipe(
                 prompt=config.get("prompt_prefix", "") + row["prompt"],
                 generator=generator,
