@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "prithivMLmods/Qwen-Image-Edit-2511-Unblur-Upscale",
+    "revision": "365faf9244e381bf5ac1a6d124eb2a1d1ed857ff",
+    "filename": "Qwen-Image-Edit-Unblur-Upscale_20.safetensors"
+  },
+  "adapter_name": "portrait",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 16,
+    "num_images_per_prompt": 1
+  }
+}
