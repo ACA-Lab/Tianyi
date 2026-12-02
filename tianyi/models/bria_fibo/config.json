@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "briaai/FIBO",
+    "revision": "7c7e00ca081f6cd24bbbd745d13cc214484c9199"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/generation_config.json",
+    "text_encoder/model-00001-of-00002.safetensors",
+    "text_encoder/model-00002-of-00002.safetensors",
+    "text_encoder/model.safetensors.index.json",
+    "tokenizer/chat_template.jinja",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer_config.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+    "transformer/diffusion_pytorch_model.safetensors.index.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "num_inference_steps": 50,
+    "negative_prompt": "",
+    "guidance_scale": 5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda"
+  }
+}

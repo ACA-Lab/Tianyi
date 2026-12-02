@@ -113,6 +113,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Blue Pencil v9b (M000249)](tianyi/models/blue_pencil_v9b/) | [infer.py](tianyi/models/blue_pencil_v9b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [CoMPaSS FLUX.1 (M000251)](tianyi/models/compass_flux_1/) | [infer.py](tianyi/models/compass_flux_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
 | [Ligne Claire Anime Diffusion (M000261)](tianyi/models/ligne_claire_anime_diffusion/) | [infer.py](tianyi/models/ligne_claire_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
+| [Bria FIBO (M000262)](tianyi/models/bria_fibo/) | [infer.py](tianyi/models/bria_fibo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [FLUX Midjourney Anime (M000272)](tianyi/models/flux_midjourney_anime/) | [infer.py](tianyi/models/flux_midjourney_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Bullerwins FLUX.1 Kontext Q4_K_M (M000273)](tianyi/models/bullerwins_kontext_gguf/) | [infer.py](tianyi/models/bullerwins_kontext_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.678 |
 | [AnimateDiff-Lightning 8-Step (M000287)](tianyi/models/animatediff_lightning_8step/) | [infer.py](tianyi/models/animatediff_lightning_8step/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.693581 |
