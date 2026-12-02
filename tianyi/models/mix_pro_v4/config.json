@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "AIARTCHAN/MIX-Pro-V4",
+    "revision": "82c019c1f7994e2ef40f9cb2863ff61398a489f6"
+  },
+  "component_files": [
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/special_tokens_map.json",
+    "scheduler/scheduler_config.json"
+  ],
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null,
+    "feature_extractor": null
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "eta": 0.0
+  }
+}
