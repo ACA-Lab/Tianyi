@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "Shakker-Labs/FLUX.1-dev-LoRA-Text-Poster",
+    "revision": "0be8bb508a393379cc3be31108b4767a925425d3",
+    "filename": "FLUX-dev-lora-Text-Poster.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5
+  }
+}
