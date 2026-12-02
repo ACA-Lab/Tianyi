@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "bdsqlsz/stable-diffusion-xl-anime-V5",
+    "revision": "094e4ca7b4a3ad6ba7a408a0fd347c53e5e49094",
+    "filename": "sd_xl_anime_V52.safetensors"
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.0,
+    "negative_prompt": "blurry, deformed, low quality",
+    "generator_device": "cuda:0"
+  }
+}
