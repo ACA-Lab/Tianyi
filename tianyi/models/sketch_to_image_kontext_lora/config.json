@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "gokaygokay/Sketch-to-Image-Kontext-Dev-LoRA",
+    "revision": "f26f0c59db539ee777915fae117799df53f43642",
+    "weight_name": "sketch_to_image.safetensors"
+  },
+  "prompt_prefix": "Convert this sketch into real life version,  follow exact structure",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false
+  }
+}
