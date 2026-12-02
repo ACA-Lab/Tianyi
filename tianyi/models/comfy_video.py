@@ -208,6 +208,7 @@ def run_image_workflow(
     format_prompt=str,
     center_crop=None,
     prepare_image=None,
+    copy_input=False,
     prompt_key="text",
     seed_field="noise_seed",
     seed_nodes=("12",),
@@ -228,16 +229,21 @@ def run_image_workflow(
             (work / "input" / audio).symlink_to(model_dir / audio)
         with comfy_server(work, config["server_args"]) as server:
             for i, request in enumerate(requests):
-                name = f"input-{i:03d}.png"
-                with Image.open(request["image"]) as image:
-                    image = image.convert("RGB")
-                    if center_crop:
-                        image = ImageOps.fit(
-                            image, center_crop, method=Image.Resampling.LANCZOS
-                        )
-                    if prepare_image:
-                        image = prepare_image(image, request)
-                    image.save(work / "input" / name)
+                if copy_input:
+                    source = Path(request["image"])
+                    name = f"input-{i:03d}{source.suffix}"
+                    shutil.copyfile(source, work / "input" / name)
+                else:
+                    name = f"input-{i:03d}.png"
+                    with Image.open(request["image"]) as image:
+                        image = image.convert("RGB")
+                        if center_crop:
+                            image = ImageOps.fit(
+                                image, center_crop, method=Image.Resampling.LANCZOS
+                            )
+                        if prepare_image:
+                            image = prepare_image(image, request)
+                        image.save(work / "input" / name)
                 graph[image_node]["inputs"]["image"] = name
                 graph[prompt_node]["inputs"][prompt_key] = config.get(
                     "prompt_prefix", ""
