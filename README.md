@@ -115,6 +115,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [EimisAnimeDiffusion img2img (M000576)](tianyi/models/eimis_anime_diffusion_img2img/) | [infer.py](tianyi/models/eimis_anime_diffusion_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.488 |
 | [EimisSemiRealistic v1.0 (M000577)](tianyi/models/eimis_semi_realistic/) | [infer.py](tianyi/models/eimis_semi_realistic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [Isometric Game Assets Kontext LoRA (M000619)](tianyi/models/isometric_game_assets_kontext_lora/) | [infer.py](tianyi/models/isometric_game_assets_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
+| [AuraFlow (M000620)](tianyi/models/aura_flow/) | [infer.py](tianyi/models/aura_flow/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [AuraFlow v0.2 (M000621)](tianyi/models/aura_flow_v0_2/) | [infer.py](tianyi/models/aura_flow_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [AuraFlow v0.3 (M000622)](tianyi/models/aura_flow_v0_3/) | [infer.py](tianyi/models/aura_flow_v0_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
 | [Wojak Kontext LoRA (M000637)](tianyi/models/wojak_kontext_lora/) | [infer.py](tianyi/models/wojak_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.59 |
