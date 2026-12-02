@@ -1,0 +1,11 @@
+# SD ControlNet Depth
+
+M001181 runs Stable Diffusion 1.5 with a dedicated ControlNet, the EMA checkpoint and CLIP text encoder. The A100 run used FP16, UniPC, 20 steps, CFG 7 and seeds from the frozen COCO validation subset. [ControlNet checkpoint](https://huggingface.co/lllyasviel/sd-controlnet-depth/tree/35e42a3ea49845b3c76f202f145f257b9fb1b7d4)
+
+Depth Anything V2 Large predicts relative depth on each original photo. Percentile-clipped 512 × 512 grayscale conditions guide generation. The scorer resizes the original, unquantized source and output depth maps directly to 128 × 128, then averages their per-image Spearman correlations. This evaluates relative depth agreement without ground-truth distances. The estimator weights are licensed CC BY-NC 4.0. [Depth Anything V2 Large](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf/tree/7581137eff8d4e94f6e796d3baea0e9fa79b22d2)
+
+```sh
+python3 evaluation/coco_control/evaluate.py --model sd_controlnet_depth_coco25
+```
+
+Archived COCO val25 mean Spearman rho of DAv2 relative-depth maps (depth-condition consistency proxy) was **0.9189660749** over 25 images in `M001181-depth-coco-val2014-25-20261128`.

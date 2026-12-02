@@ -1,0 +1,13 @@
+{
+  "repo_id": "lllyasviel/sd-controlnet-depth",
+  "revision": "35e42a3ea49845b3c76f202f145f257b9fb1b7d4",
+  "coco_condition": "depth",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0,
+    "controlnet_conditioning_scale": 1.0
+  },
+  "cpu_threads": 4
+}
