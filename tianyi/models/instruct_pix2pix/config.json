@@ -1,0 +1,9 @@
+{
+  "repo_id": "timbrooks/instruct-pix2pix",
+  "revision": "31519b5cb02a7fd89b906d88731cd4d6a7bbf88d",
+  "sampling": {
+    "num_inference_steps": 10,
+    "guidance_scale": 7.0,
+    "image_guidance_scale": 1.0
+  }
+}
