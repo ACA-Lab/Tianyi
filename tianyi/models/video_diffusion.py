@@ -21,6 +21,7 @@ def load_cogvideox(config):
 def write_video(frames, output, fps):
     import imageio.v2 as imageio
     import numpy as np
+    from PIL import Image
 
     with imageio.get_writer(
         str(output),
@@ -30,7 +31,9 @@ def write_video(frames, output, fps):
         macro_block_size=None,
     ) as writer:
         for frame in frames:
-            writer.append_data(np.asarray(frame.convert("RGB")))
+            if isinstance(frame, Image.Image):
+                frame = frame.convert("RGB")
+            writer.append_data(np.asarray(frame))
 
 
 def run_cli(

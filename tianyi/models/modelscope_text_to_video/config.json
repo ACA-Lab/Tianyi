@@ -1,0 +1,36 @@
+{
+  "checkpoint": {
+    "repo_id": "ali-vilab/text-to-video-ms-1.7b",
+    "revision": "8227dddca75a8561bf858d604cc5dae52b954d01",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "unet/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "float16",
+  "vae_slicing": true,
+  "vae_tiling": false,
+  "placement": "model",
+  "generator_device": "cuda:0",
+  "fps": 4,
+  "sampling": {
+    "num_inference_steps": 25,
+    "guidance_scale": 8.0,
+    "num_frames": 200,
+    "height": 320,
+    "width": 576
+  }
+}
