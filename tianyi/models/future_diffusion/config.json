@@ -1,0 +1,36 @@
+{
+  "checkpoint": {
+    "repo_id": "nitrosocke/Future-Diffusion",
+    "revision": "dd9e03cd81a14d8b23db10ecd66ac22c4e5bd064"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "unet/config.json",
+    "vae/config.json",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "text_encoder/pytorch_model.bin",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "load_options": {
+    "safety_checker": null,
+    "use_safetensors": false,
+    "feature_extractor": null,
+    "requires_safety_checker": false
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  }
+}
