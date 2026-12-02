@@ -1,0 +1,41 @@
+{
+  "transformer": {
+    "repo_id": "aidealab/AIdeaLab-VideoJP",
+    "revision": "3e102dbfb8c956f7c4bd5c8df1dfbcc02f3bc43f",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "text_encoder": {
+    "repo_id": "llm-jp/llm-jp-3-1.8b",
+    "revision": "60acda32e07c72b82ce5a73d60b21b3d65e0c810",
+    "allow_patterns": [
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "vae": {
+    "repo_id": "zai-org/CogVideoX-2b",
+    "revision": "1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01",
+    "allow_patterns": [
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "width": 256,
+  "height": 256,
+  "frames": 48,
+  "fps": 24,
+  "steps": 25,
+  "guidance": 2.5,
+  "max_length": 512,
+  "epsilon": 1.0,
+  "latent_channels": 16,
+  "temporal_compression": 4,
+  "spatial_compression": 8
+}
