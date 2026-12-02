@@ -1,5 +1,6 @@
 accelerate==1.15.0
 av==17.1.0
+clean-fid==0.1.35
 diffusers==0.36.0
 easydict==1.13
 einops==0.8.2

@@ -5,20 +5,8 @@ import json
 from pathlib import Path
 
 import torch
-from diffusers import DDPMPipeline, DDPMScheduler, UNet2DModel
 
-from tianyi.models.text_to_image import download_component
-
-
-def load_pipeline(repo_id, revision):
-    folder = download_component(
-        {"repo_id": repo_id, "revision": revision},
-        "",
-        ["config.json", "scheduler_config.json", "diffusion_pytorch_model.safetensors"],
-    )
-    unet = UNet2DModel.from_pretrained(folder, torch_dtype=torch.float32)
-    scheduler = DDPMScheduler.from_pretrained(folder)
-    return DDPMPipeline(unet=unet, scheduler=scheduler).to("cuda")
+from tianyi.models.unconditional_ddpm import load_flat_pipeline
 
 
 def main():
@@ -31,7 +19,7 @@ def main():
         parser.error("--count must be positive")
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config["repo_id"], config["revision"])
+    pipe = load_flat_pipeline(config["repo_id"], config["revision"])
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for seed in range(args.seed, args.seed + args.count):
         image = pipe(

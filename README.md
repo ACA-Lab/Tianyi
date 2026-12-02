@@ -262,6 +262,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FastMochi NF4 (M000646)](tianyi/models/fastmochi_nf4/) | [infer.py](tianyi/models/fastmochi_nf4/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.597691 |
 | [FFusion XL DreamShaper LoRA (M000653)](tianyi/models/ffusion_xl_dreamshaper_lora/) | [infer.py](tianyi/models/ffusion_xl_dreamshaper_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [FFusionXL BASE (M000654)](tianyi/models/ffusion_xl_base/) | [infer.py](tianyi/models/ffusion_xl_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.893750 |
+| [ffxxxx/sd-class-butterflies-32 (M000655)](tianyi/models/ffxxxx_butterflies_32/) | [infer.py](tianyi/models/ffxxxx_butterflies_32/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 336.8129052119012 |
 | [El Risitas (M000656)](tianyi/models/el_risitas/) | [infer.py](tianyi/models/el_risitas/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [Balloon Art Diffusion (M000657)](tianyi/models/balloon_art_diffusion/) | [infer.py](tianyi/models/balloon_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Microscopic Diffusion (M000658)](tianyi/models/microscopic_diffusion/) | [infer.py](tianyi/models/microscopic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.49375 |
