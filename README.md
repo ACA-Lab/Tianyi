@@ -316,6 +316,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [RainierMix (M000810)](tianyi/models/rainier_mix/) | [infer.py](tianyi/models/rainier_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [FFXIV Cinematic Style v1.1 (M000812)](tianyi/models/ffxiv_cinematic_style/) | [infer.py](tianyi/models/ffxiv_cinematic_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [LTX 2.3 FP8 Quants (M000821)](tianyi/models/ltx23_quants/) | [infer.py](tianyi/models/ltx23_quants/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.559336 |
+| [AOM3 HLL4 Final (M000824)](tianyi/models/aom3_hll4_final/) | [infer.py](tianyi/models/aom3_hll4_final/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [AniReal (M000826)](tianyi/models/anireal/) | [infer.py](tianyi/models/anireal/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [Baka Diffusion (M000827)](tianyi/models/baka_diffusion/) | [infer.py](tianyi/models/baka_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Hotshot SDXL-512 (M000829)](tianyi/models/hotshot_sdxl_512/) | [infer.py](tianyi/models/hotshot_sdxl_512/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
