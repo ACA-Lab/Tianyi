@@ -1,0 +1,17 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-9B",
+  "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216",
+  "lora": {
+    "repo_id": "dx8152/Flux2-Klein-9B-Consistency",
+    "revision": "8df0c7338cf68cfcd89ca7e461fe679905634607",
+    "weight_name": "Flux2-Klein-9B-consistency-V2.safetensors",
+    "adapter_name": "indexed",
+    "weight": 0.8
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 4,
+    "guidance_scale": 1.0
+  }
+}

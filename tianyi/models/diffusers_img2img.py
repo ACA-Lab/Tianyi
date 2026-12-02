@@ -22,8 +22,8 @@ def edit_resized(pipe, request, sampling, *, size):
 
 
 @torch.inference_mode()
-def sample_image(pipe, request, sampling, image):
-    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+def sample_image(pipe, request, sampling, image, *, generator_device="cuda:0"):
+    generator = torch.Generator(generator_device).manual_seed(request["seed"])
     result = pipe(
         prompt=request["prompt"], image=image, generator=generator, **sampling
     ).images[0]

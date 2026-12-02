@@ -5,17 +5,26 @@ from diffusers import Flux2KleinPipeline
 from PIL import Image
 
 from tianyi.models.diffusers_img2img import sample_image
+from tianyi.models.kontext_dev.model import apply_lora
 
 
 def load_pipeline(config):
     pipe = Flux2KleinPipeline.from_pretrained(
         config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
     )
+    if "lora" in config:
+        apply_lora(pipe, config["lora"])
     pipe.enable_model_cpu_offload()
     return pipe
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, image_list=True, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
-    sample_image(pipe, request, sampling, [image])
+    sample_image(
+        pipe,
+        request,
+        sampling,
+        [image] if image_list else image,
+        generator_device=generator_device,
+    )
