@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "thedeoxen/FLUX.1-Kontext-dev-reference-depth-fusion-LORA",
+    "revision": "aae28c900c9b1566a944253f054990b5fbb1e64f",
+    "weight_name": "LORA_flux_kontext_depth_reference_cotrol.safetensors"
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 2.5,
+    "max_area": 1048576,
+    "_auto_resize": true
+  }
+}
