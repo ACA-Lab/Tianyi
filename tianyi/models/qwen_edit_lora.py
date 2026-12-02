@@ -1,0 +1,50 @@
+"""Load the frozen Qwen Image Edit bases and LoRA weights used for ImgEdit50."""
+
+from pathlib import Path
+
+import torch
+from diffusers import QwenImageEditPlusPipeline
+from huggingface_hub import hf_hub_download
+from PIL import Image, ImageOps
+
+from tianyi.models.diffusers_img2img import sample_image
+
+EDIT_2509 = {
+    "pretrained_model_name_or_path": "Qwen/Qwen-Image-Edit-2509",
+    "revision": "d3968ef930e841f4c73640fb8afa3b306a78167e",
+}
+LIGHTNING = {
+    "repo_id": "lightx2v/Qwen-Image-Lightning",
+    "revision": "e74da8d4e71a54b341de86aa9f8d2509165aa513",
+    "filename": "Qwen-Image-Lightning-8steps-V1.1.safetensors",
+}
+
+
+def _load_base(pipe_cls, base):
+    torch.set_num_threads(4)
+    return pipe_cls.from_pretrained(**base, torch_dtype=torch.bfloat16)
+
+
+def _load_adapter(pipe, snapshot, name=None):
+    path = Path(hf_hub_download(**snapshot))
+    pipe.load_lora_weights(str(path.parent), weight_name=path.name, adapter_name=name)
+
+
+def load_lightning(config):
+    pipe = _load_base(QwenImageEditPlusPipeline, EDIT_2509)
+    name = config["adapter_name"]
+    _load_adapter(pipe, config["lora"], name)
+    _load_adapter(pipe, LIGHTNING, "lightning_v11")
+    pipe.set_adapters([name, "lightning_v11"], adapter_weights=[1.0, 1.0])
+    pipe.enable_sequential_cpu_offload()
+    return pipe
+
+
+def edit_contained(pipe, request, sampling):
+    with Image.open(request["image"]) as source:
+        image = ImageOps.contain(
+            source.convert("RGB"),
+            (sampling["width"], sampling["height"]),
+            Image.Resampling.LANCZOS,
+        )
+    sample_image(pipe, request, sampling, image, generator_device="cpu")

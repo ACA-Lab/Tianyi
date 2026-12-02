@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "dx8152/Qwen-Edit-2509-Multiple-angles",
+    "revision": "c342b0e746c3a3275af1a4a0c6ae78e0e4802531",
+    "filename": "镜头转换.safetensors"
+  },
+  "adapter_name": "multi_angles",
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 1.0,
+    "height": 512,
+    "width": 896,
+    "num_inference_steps": 8,
+    "num_images_per_prompt": 1
+  }
+}
