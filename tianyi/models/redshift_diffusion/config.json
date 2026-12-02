@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "nitrosocke/redshift-diffusion",
+    "revision": "80837fe18df05807861ab91c3bad3693c9342e4c"
+  },
+  "component_files": [
+    "feature_extractor/preprocessor_config.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null,
+    "requires_safety_checker": false
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "generator_device": "cpu",
+    "num_inference_steps": 50,
+    "height": 512,
+    "width": 512,
+    "guidance_scale": 7.5
+  }
+}

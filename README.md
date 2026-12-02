@@ -485,6 +485,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Ghibli Diffusion (M001355)](tianyi/models/ghibli_diffusion/) | [infer.py](tianyi/models/ghibli_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Modern Disney Diffusion (M001356)](tianyi/models/mo_di_diffusion/) | [infer.py](tianyi/models/mo_di_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [Nitro Diffusion (M001357)](tianyi/models/nitro_diffusion/) | [infer.py](tianyi/models/nitro_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
+| [Redshift Diffusion (M001358)](tianyi/models/redshift_diffusion/) | [infer.py](tianyi/models/redshift_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.656250 |
 | [Redshift Diffusion 768 (M001359)](tianyi/models/redshift_diffusion_768/) | [infer.py](tianyi/models/redshift_diffusion_768/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.512500 |
 | [Spider-Verse Diffusion (M001360)](tianyi/models/spider_verse_diffusion/) | [infer.py](tianyi/models/spider_verse_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [SomethingV2 (M001364)](tianyi/models/something_v2/) | [infer.py](tianyi/models/something_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75 |
