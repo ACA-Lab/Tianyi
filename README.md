@@ -808,6 +808,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Portrait+ (M002232)](tianyi/models/portrait_plus/) | [infer.py](tianyi/models/portrait_plus/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [Timeless Diffusion (M002233)](tianyi/models/timeless_diffusion/) | [infer.py](tianyi/models/timeless_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [WavyFusion (M002234)](tianyi/models/wavyfusion/) | [infer.py](tianyi/models/wavyfusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [whywexist111/whywexist111-buterfiles-32 (M002240)](tianyi/models/whywexist111_butterflies_32/) | [infer.py](tianyi/models/whywexist111_butterflies_32/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 365.1672497245498 |
 | [wikeeyang Flux2-Klein-9B-True-V1 (M002242)](tianyi/models/flux2_klein_9b_true_v1/) | [infer.py](tianyi/models/flux2_klein_9b_true_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.782 |
 | [ChilloutMix (windwhinny) (M002250)](tianyi/models/chilloutmix_windwhinny/) | [infer.py](tianyi/models/chilloutmix_windwhinny/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [LTXV 0.9.7 Distilled Q4_K_M (M002254)](tianyi/models/ltxv_097_distilled_q4_k_m/) | [infer.py](tianyi/models/ltxv_097_distilled_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.812328048823798 |

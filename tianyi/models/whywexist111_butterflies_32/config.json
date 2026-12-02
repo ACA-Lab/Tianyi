@@ -1,0 +1,13 @@
+{
+  "repo_id": "whywexist111/whywexist111-buterfiles-32",
+  "revision": "1a17ec0743742b3641261641cb555b0c1fe1f6d0",
+  "component_layout": "flat",
+  "num_inference_steps": 1000,
+  "batch_size": 4,
+  "evaluation": {
+    "profile": "a100-cu117-eval",
+    "reference_resize": null,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}
