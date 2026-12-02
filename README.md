@@ -362,6 +362,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Waifu Diffusion 1.5 Beta 3 (M002191)](tianyi/models/wd_1_5_beta3/) | [infer.py](tianyi/models/wd_1_5_beta3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Würstchen (M002225)](tianyi/models/wuerstchen/) | [infer.py](tianyi/models/wuerstchen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Würstchen Prior (M002226)](tianyi/models/wuerstchen_prior/) | [infer.py](tianyi/models/wuerstchen_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
+| [AnimateDiff SDXL Motion Adapter Beta (M002230)](tianyi/models/animatediff_motion_sdxl_beta/) | [infer.py](tianyi/models/animatediff_motion_sdxl_beta/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.588515 |
 | [Analog Diffusion (M002231)](tianyi/models/analog_diffusion/) | [infer.py](tianyi/models/analog_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Portrait+ (M002232)](tianyi/models/portrait_plus/) | [infer.py](tianyi/models/portrait_plus/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [Timeless Diffusion (M002233)](tianyi/models/timeless_diffusion/) | [infer.py](tianyi/models/timeless_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
