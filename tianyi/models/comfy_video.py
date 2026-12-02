@@ -23,10 +23,12 @@ def download_weight(spec):
     return hf_hub_download(spec["repo_id"], spec["filename"], revision=spec["revision"])
 
 
-def prepare_workspace(work, models, resolve=download_weight):
+def prepare_workspace(work, models, resolve=download_weight, *, custom_nodes=None):
     for folder in ("input", "output", "user", "temp"):
         (work / folder).mkdir()
     folders = {spec["folder"]: spec["folder"] for spec in models}
+    if custom_nodes:
+        folders["custom_nodes"] = str(Path(__file__).resolve().parent / custom_nodes)
     paths = {"tianyi": {"base_path": str(work / "models"), **folders}}
     (work / "paths.yaml").write_text(json.dumps(paths))
     for spec in models:
@@ -132,7 +134,9 @@ def run_text_to_video(model_dir, prompt_node, description, prepare_adapter=None)
     graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory(prefix="ltx-") as tmp:
         work = Path(tmp)
-        prepare_workspace(work, config["models"])
+        prepare_workspace(
+            work, config["models"], custom_nodes=config.get("custom_nodes")
+        )
         if prepare_adapter:
             prepare_adapter(work, config)
         with comfy_server(work, config["server_args"]) as server:
@@ -171,7 +175,9 @@ def run_image_to_video(
     graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory(prefix="ltx-") as tmp:
         work = Path(tmp)
-        prepare_workspace(work, config["models"])
+        prepare_workspace(
+            work, config["models"], custom_nodes=config.get("custom_nodes")
+        )
         if "reference_audio" in config:
             audio = config["reference_audio"]
             (work / "input" / audio).symlink_to(model_dir / audio)
@@ -181,7 +187,9 @@ def run_image_to_video(
                 with Image.open(request["image"]) as image:
                     image.convert("RGB").save(work / "input" / name)
                 graph[image_node]["inputs"]["image"] = name
-                graph[prompt_node]["inputs"]["text"] = format_prompt(request["prompt"])
+                graph[prompt_node]["inputs"]["text"] = config.get(
+                    "prompt_prefix", ""
+                ) + format_prompt(request["prompt"])
                 graph["12"]["inputs"]["noise_seed"] = request["seed"]
                 graph["21"]["inputs"]["filename_prefix"] = f"video-{i:03d}"
                 save_clip(server, work, graph, request["output"])
