@@ -610,6 +610,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SDXL depth Control-LoRA rank 128 (M001902)](tianyi/models/control_lora_depth_128_sdxl/) | [infer.py](tianyi/models/control_lora_depth_128_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Japanese Stable Diffusion XL (M001903)](tianyi/models/japanese_stable_diffusion_xl/) | [infer.py](tianyi/models/japanese_stable_diffusion_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.275 |
 | [SD-Turbo img2img (M001904)](tianyi/models/sd_turbo_img2img/) | [infer.py](tianyi/models/sd_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.546 |
+| [SD VAE FT EMA (M001906)](tianyi/models/sd_vae_ft_ema_original/) | [infer.py](tianyi/models/sd_vae_ft_ema_original/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [SDXL-Turbo img2img (M001909)](tianyi/models/sdxl_turbo_img2img/) | [infer.py](tianyi/models/sdxl_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.586 |
 | [Stable Cascade (M001912)](tianyi/models/stable_cascade/) | [infer.py](tianyi/models/stable_cascade/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Stable Diffusion 3 Medium img2img (M001915)](tianyi/models/sd3_medium_img2img/) | [infer.py](tianyi/models/sd3_medium_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.474 |
