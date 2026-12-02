@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "repo_id": "AI-ModelScope/stable-diffusion-v1-5",
+    "revision": "1da7e88f8131250f694a8cbeaf0999d34c580318",
+    "files": {
+      "v1-5-pruned-emaonly.safetensors": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+      "v1-inference.yaml": "20b7f0acae54d1f88384a6ca15b5d62c0ee4fbbca07ff72f3761fe936083210d"
+    }
+  },
+  "clip": {
+    "repo_id": "black-forest-labs/FLUX.1-dev",
+    "revision": "7a2a78fe44f3a51c8ab95f1b6de4de8148def560",
+    "files": {
+      "text_encoder/config.json": "d79d5c8c6ce85112a923d621a5412886ddbbb0636210fc0f72f450582e675542",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    }
+  },
+  "pipeline_config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+  },
+  "sampling": {
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "strength": 0.75
+  }
+}
