@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "DucHaiten/DucHaitenAIart",
+    "revision": "6610784a2ca1a19fc06479ce13853e4a7a3f2687"
+  },
+  "component_files": [
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "unet/config.json",
+    "vae/config.json",
+    "tokenizer/vocab.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "feature_extractor/preprocessor_config.json",
+    "text_encoder/model.safetensors",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "load_options": {
+    "safety_checker": null,
+    "use_safetensors": true
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "negative_prompt": "blurry, extra legs, deformed, watermark",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  }
+}

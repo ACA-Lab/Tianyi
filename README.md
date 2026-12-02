@@ -127,6 +127,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Dreamlike Diffusion 1.0 (M000531)](tianyi/models/dreamlike_diffusion_1_0/) | [infer.py](tianyi/models/dreamlike_diffusion_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [Dreamlike Photoreal 1.0 (M000532)](tianyi/models/dreamlike_photoreal_1_0/) | [infer.py](tianyi/models/dreamlike_photoreal_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5375 |
 | [Dreamlike Photoreal 2.0 (M000533)](tianyi/models/dreamlike_photoreal_2_0/) | [infer.py](tianyi/models/dreamlike_photoreal_2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
+| [DucHaiten AIart (M000538)](tianyi/models/duchaiten_aiart/) | [infer.py](tianyi/models/duchaiten_aiart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [SANA-Sprint 0.6B Teacher (M000573)](tianyi/models/sana_sprint_0_6b_teacher/) | [infer.py](tianyi/models/sana_sprint_0_6b_teacher/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925000 |
 | [EimisAnimeDiffusion img2img (M000576)](tianyi/models/eimis_anime_diffusion_img2img/) | [infer.py](tianyi/models/eimis_anime_diffusion_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.488 |
 | [EimisSemiRealistic v1.0 (M000577)](tianyi/models/eimis_semi_realistic/) | [infer.py](tianyi/models/eimis_semi_realistic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
