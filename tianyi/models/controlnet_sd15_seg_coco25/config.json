@@ -1,0 +1,12 @@
+{
+  "repo_id": "lllyasviel/control_v11p_sd15_seg",
+  "revision": "210682041b41097834006a910b8773f423343900",
+  "variant": "fp16",
+  "coco_condition": "segmentation",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  }
+}

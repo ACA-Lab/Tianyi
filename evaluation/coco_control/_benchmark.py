@@ -34,6 +34,10 @@ def load_protocol(name):
         from .depth import RelativeDepth
 
         return RelativeDepth()
+    if name == "segmentation":
+        from .segmentation import SemanticSegmentation
+
+        return SemanticSegmentation()
     return ConditionImage(PROTOCOLS[name] if name in PROTOCOLS else load_method(name))
 
 
