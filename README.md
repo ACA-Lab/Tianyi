@@ -236,6 +236,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX-2 Eat (M000982)](tianyi/models/ltx2_eat/) | [infer.py](tianyi/models/ltx2_eat/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.732558 |
 | [LTX-2 Hydraulic Press (M000983)](tianyi/models/ltx2_hydraulic_press/) | [infer.py](tianyi/models/ltx2_hydraulic_press/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.840442 |
 | [LTX-2 Inflate It (M000984)](tianyi/models/ltx2_inflate/) | [infer.py](tianyi/models/ltx2_inflate/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8003281078862221 |
+| [Kandinsky 2.1 image editing (M000987)](tianyi/models/kandinsky_2_1_img2img/) | [infer.py](tianyi/models/kandinsky_2_1_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
 | [Kandinsky 2.2 Composite (M000989)](tianyi/models/kandinsky_2_2_composite/) | [infer.py](tianyi/models/kandinsky_2_2_composite/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Kandinsky 2.2 Prior (M000991)](tianyi/models/kandinsky_2_2_prior/) | [infer.py](tianyi/models/kandinsky_2_2_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [Kandinsky 3 (M000992)](tianyi/models/kandinsky_3/) | [infer.py](tianyi/models/kandinsky_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
