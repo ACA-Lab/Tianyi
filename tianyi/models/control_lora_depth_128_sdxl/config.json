@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "folder": "controlnet",
+      "repo_id": "stabilityai/control-lora",
+      "revision": "75590eb0e7868d3d0f1581b5126d487b33c7fdb4",
+      "filename": "control-LoRAs-rank128/control-lora-depth-rank128.safetensors"
+    },
+    {
+      "folder": "diffusers",
+      "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+      "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+      "filename": "sdxl",
+      "files": [
+        "model_index.json",
+        "unet/diffusion_pytorch_model.safetensors",
+        "vae/diffusion_pytorch_model.fp16.safetensors",
+        "text_encoder/model.safetensors",
+        "text_encoder_2/model.safetensors"
+      ]
+    }
+  ],
+  "depth_estimator": {
+    "pretrained_model_name_or_path": "Intel/dpt-hybrid-midas",
+    "revision": "11eaf7a1cf4bd70740697dbc216f98980c0aeb03"
+  },
+  "geneval_references": "coco_val2014.jsonl",
+  "server_args": [
+    "--reserve-vram",
+    "4"
+  ]
+}
