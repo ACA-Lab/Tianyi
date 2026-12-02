@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "thehive/everyjourney-sdxl-0.9-finetuned",
+    "revision": "31d50441951d0012287d1045754115de4f7dd0ce",
+    "filename": "everyjourney-SDXL-Fp16.safetensors"
+  },
+  "torch_dtype": "float16",
+  "cpu_threads": null,
+  "load_options": {},
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.0,
+    "negative_prompt": "blurry, distorted, low quality",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  }
+}
