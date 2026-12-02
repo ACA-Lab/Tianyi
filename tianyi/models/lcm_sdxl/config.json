@@ -1,0 +1,15 @@
+{
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b"
+  },
+  "unet": {
+    "repo_id": "latent-consistency/lcm-sdxl",
+    "revision": "8b5d1b76b33abc5a5887c3f9ee8bffea2365dfe1"
+  },
+  "sampling": {
+    "num_inference_steps": 4,
+    "strength": 0.5,
+    "guidance_scale": 1.5
+  }
+}
