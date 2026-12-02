@@ -1,0 +1,8 @@
+{
+  "repo_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "dtype": "bfloat16",
+  "model_kwargs": {
+    "device_map": "cuda"
+  }
+}
