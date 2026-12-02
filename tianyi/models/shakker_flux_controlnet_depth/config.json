@@ -1,0 +1,18 @@
+{
+  "controlnet": {
+    "repo_id": "Shakker-Labs/FLUX.1-dev-ControlNet-Depth",
+    "revision": "2fdfbcf28432e544b41151b1064a1666fd0d5b47"
+  },
+  "depth_estimator": {
+    "pretrained_model_name_or_path": "Intel/dpt-hybrid-midas",
+    "revision": "11eaf7a1cf4bd70740697dbc216f98980c0aeb03"
+  },
+  "geneval_references": "coco_val2014.jsonl",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "controlnet_conditioning_scale": 0.5
+  }
+}
