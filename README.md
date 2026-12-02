@@ -187,6 +187,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Counterfeit v2.5 (M000763)](tianyi/models/counterfeit_v2_5/) | [infer.py](tianyi/models/counterfeit_v2_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [AnimateDiff Motion Adapter v1.5 (M000774)](tianyi/models/animatediff_motion_v15/) | [infer.py](tianyi/models/animatediff_motion_v15/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.728362 |
 | [AnimateDiff Motion Adapter v1.5-2 (M000775)](tianyi/models/animatediff_motion_v15_2/) | [infer.py](tianyi/models/animatediff_motion_v15_2/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.747763 |
+| [AnimateDiff Motion Adapter v1.5-3 (M000776)](tianyi/models/animatediff_motion_v15_3/) | [infer.py](tianyi/models/animatediff_motion_v15_3/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.652487 |
 | [Artstation Diffusion (M000790)](tianyi/models/artstation_diffusion/) | [infer.py](tianyi/models/artstation_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.50625 |
 | [Waifu Diffusion (M000791)](tianyi/models/waifu_diffusion/) | [infer.py](tianyi/models/waifu_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41250000000000003 |
 | [HassanBlend 1.4 (M000802)](tianyi/models/hassanblend_1_4/) | [infer.py](tianyi/models/hassanblend_1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
