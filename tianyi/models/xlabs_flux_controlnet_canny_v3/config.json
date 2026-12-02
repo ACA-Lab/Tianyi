@@ -1,0 +1,19 @@
+{
+  "controlnet": {
+    "repo_id": "XLabs-AI/flux-controlnet-canny-v3",
+    "revision": "89efcb0f8e15c8d0d0912d93a4ff313e20db5eb6",
+    "filename": "flux-canny-controlnet-v3.safetensors"
+  },
+  "condition": "canny",
+  "geneval_references": "coco_val2014.jsonl",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_steps": 12,
+    "guidance": 4,
+    "control_weight": 0.8,
+    "true_gs": 3,
+    "neg_prompt": "",
+    "timestep_to_start_cfg": 0
+  }
+}
