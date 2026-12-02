@@ -46,6 +46,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SD Anime Futuristic Armor (M000067)](tianyi/models/sd_anime_futuristic_armor/) | [infer.py](tianyi/models/sd_anime_futuristic_armor/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.29375 |
 | [I2VGen-XL (M000072)](tianyi/models/i2vgen_xl/) | [infer.py](tianyi/models/i2vgen_xl/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.754091 |
 | [ModelScope Text-to-Video 1.7B (M000075)](tianyi/models/modelscope_text_to_video/) | [infer.py](tianyi/models/modelscope_text_to_video/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.405836 |
+| [ModelScope Text-to-Video 1.7B Legacy (M000076)](tianyi/models/modelscope_text_to_video_legacy/) | [infer.py](tianyi/models/modelscope_text_to_video_legacy/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.651203 |
 | [Ghibli Characters FLUX LoRA (M000118)](tianyi/models/ghibli_characters_flux_lora/) | [infer.py](tianyi/models/ghibli_characters_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
 | [Archfey Anime (M000119)](tianyi/models/archfey_anime/) | [infer.py](tianyi/models/archfey_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [BandW Manga (M000120)](tianyi/models/bandw_manga/) | [infer.py](tianyi/models/bandw_manga/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875000000000001 |
