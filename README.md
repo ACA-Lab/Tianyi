@@ -614,6 +614,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Waifu Diffusion 1.5 Beta 3 (M002191)](tianyi/models/wd_1_5_beta3/) | [infer.py](tianyi/models/wd_1_5_beta3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Wan2.1 I2V 14B 480P Diffusers (M002194)](tianyi/models/wan21_i2v_14b_480p/) | [infer.py](tianyi/models/wan21_i2v_14b_480p/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.767572 |
 | [Wan2.1 I2V 14B 720P Diffusers (M002196)](tianyi/models/wan21_i2v_14b_720p/) | [infer.py](tianyi/models/wan21_i2v_14b_720p/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7830360994536399 |
+| [Wan2.1 Native T2V 1.3B (M002197)](tianyi/models/wan21_native_t2v_1_3b/) | [infer.py](tianyi/models/wan21_native_t2v_1_3b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.710797 |
 | [Wan2.1 T2V 1.3B Diffusers (M002198)](tianyi/models/wan21_t2v_1_3b/) | [infer.py](tianyi/models/wan21_t2v_1_3b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.766279 |
 | [Wan2.1 VACE 1.3B Diffusers (M002202)](tianyi/models/wan21_vace_1_3b/) | [infer.py](tianyi/models/wan21_vace_1_3b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.724739 |
 | [Wan2.1 VACE 14B Diffusers (M002204)](tianyi/models/wan21_vace_14b/) | [infer.py](tianyi/models/wan21_vace_14b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7806943015330547 |
