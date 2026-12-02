@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "Shakker-Labs/FLUX.1-dev-LoRA-AntiBlur",
+    "revision": "e9177c0e3a2e5f7bad2971529ee5e7672581b463",
+    "filename": "FLUX-dev-lora-AntiBlur.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5
+  }
+}

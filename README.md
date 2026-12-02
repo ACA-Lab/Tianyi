@@ -683,6 +683,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Midjourney v4 PaintArt (M001827)](tianyi/models/midjourney_paintart/) | [infer.py](tianyi/models/midjourney_paintart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [Shakker FLUX ControlNet Depth (M001834)](tianyi/models/shakker_flux_controlnet_depth/) | [infer.py](tianyi/models/shakker_flux_controlnet_depth/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
 | [Shakker FLUX Add Details (M001837)](tianyi/models/shakker_flux_add_details/) | [infer.py](tianyi/models/shakker_flux_add_details/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.893750 |
+| [Shakker FLUX AntiBlur (M001838)](tianyi/models/shakker_flux_antiblur/) | [infer.py](tianyi/models/shakker_flux_antiblur/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975000 |
 | [Versatile Diffusion Dual Guided (M001852)](tianyi/models/versatile_diffusion_dual_guided/) | [infer.py](tianyi/models/versatile_diffusion_dual_guided/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [MMD V1-18 Model Merge Alpha (M001853)](tianyi/models/mmd_v1_18_alpha/) | [infer.py](tianyi/models/mmd_v1_18_alpha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4625 |
 | [Realistic Skin Style (M001854)](tianyi/models/realistic_skin_style/) | [infer.py](tianyi/models/realistic_skin_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45625 |
