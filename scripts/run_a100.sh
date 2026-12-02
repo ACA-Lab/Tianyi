@@ -15,7 +15,7 @@ case "$profile" in
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
         ;;
-    a100-cu124-py310|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-3dtopia|a100-cu124-lhm)
+    a100-cu124-py310|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-ltx-gguf|a100-cu124-3dtopia|a100-cu124-lhm)
         required_label=io.github.aca-lab.tianyi.python310
         required_value=3.10.21
         bin=/opt/python310/bin
@@ -32,6 +32,11 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.3dtopia-xl
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
+                ;;
+            a100-cu124-ltx-gguf)
+                required_label=io.github.aca-lab.tianyi.gguf
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
                 ;;
             a100-cu124-ltx) bin="/opt/comfy/bin:$bin" ;;
             a100-cu124-imgedit-eval) runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn) ;;

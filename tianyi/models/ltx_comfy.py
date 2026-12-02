@@ -1,5 +1,6 @@
 """Run LTX video workflows through the ComfyUI server in the A100 image."""
 
+import argparse
 import json
 import shutil
 import subprocess
@@ -7,6 +8,7 @@ import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -102,3 +104,33 @@ def save_clip(server, work, graph, output):
     dest = Path(output)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(work / "output" / video["subfolder"] / video["filename"], dest)
+
+
+def run_text_to_video(model_dir, prompt_node, description, prepare_adapter=None):
+    parser = argparse.ArgumentParser(description=description)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--requests", type=Path)
+    source.add_argument("--prompt")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.requests:
+        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
+    elif args.output:
+        requests = [vars(args)]
+    else:
+        parser.error("--prompt requires --output")
+
+    config = json.loads((model_dir / "config.json").read_text())
+    graph = json.loads((model_dir / "workflow.json").read_text())
+    with TemporaryDirectory(prefix="ltx-") as tmp:
+        work = Path(tmp)
+        prepare_workspace(work, config["models"])
+        if prepare_adapter:
+            prepare_adapter(work, config)
+        with comfy_server(work, config["server_args"]) as server:
+            for index, request in enumerate(requests):
+                graph[prompt_node]["inputs"]["text"] = request["prompt"]
+                graph["12"]["inputs"]["noise_seed"] = request["seed"]
+                graph["21"]["inputs"]["filename_prefix"] = f"video-{index:03d}"
+                save_clip(server, work, graph, request["output"])

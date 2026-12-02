@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "repo_id": "Abiray/LTX-2.3-22B-DISTILLED-1.1-GGUF",
+      "revision": "4210fd6e7f91c71b7e1eb9d4feba9e4fda240df4",
+      "filename": "LTX-2.3-22B-distilled-1.1-Q6_K.gguf",
+      "folder": "diffusion_models",
+      "sha256": "c024aad45c89be1a42edeaa23d8c2815391a714b6b83ecbb142269ce594883dc"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-distilled-1.1.safetensors",
+      "folder": "checkpoints",
+      "sha256": "b33b7fe4bbfe084f484be4aaf90b0f1d95dca20d403ac4c0e037eb8c4f0af7cc"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": []
+}

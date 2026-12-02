@@ -70,7 +70,10 @@ RUN . /opt/tianyi/video-sources.env \
     && mkdir /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo \
     && curl -fsSL "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/${LTXVIDEO_REVISION}" -o /tmp/ltx.tgz \
     && tar -xzf /tmp/ltx.tgz -C /opt/ComfyUI/custom_nodes/ComfyUI-LTXVideo --strip-components=1 \
-    && rm /tmp/phymotion.tgz /tmp/krea.tgz /tmp/comfy.tgz /tmp/ltx.tgz
+    && mkdir /opt/ComfyUI/custom_nodes/ComfyUI-GGUF \
+    && curl -fsSL "https://codeload.github.com/city96/ComfyUI-GGUF/tar.gz/${GGUF_NODES_REVISION}" -o /tmp/gguf.tgz \
+    && tar -xzf /tmp/gguf.tgz -C /opt/ComfyUI/custom_nodes/ComfyUI-GGUF --strip-components=1 \
+    && rm /tmp/phymotion.tgz /tmp/krea.tgz /tmp/comfy.tgz /tmp/ltx.tgz /tmp/gguf.tgz
 
 # ComfyUI's recorded Pydantic and python-dotenv differ from Krea's versions.
 # Its LTX plugin asks for the Transformers timm extra (<=1.0.11); the A100 run
@@ -81,13 +84,13 @@ RUN python -m venv --without-pip --system-site-packages /opt/comfy \
         torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 diffusers==0.36.0 transformers==4.51.3 \
         tokenizers==0.21.4 timm==1.0.12 numpy==1.26.4 pillow==12.3.0 scipy==1.15.3 av==17.1.0 \
         pydantic==2.13.5 pydantic-settings==2.15.0 python-dotenv==1.2.3 \
-        kornia==0.7.4 colour-science==0.4.6 openimageio==3.0.16.0 spandrel==0.4.2 \
+        gguf==0.13.0 kornia==0.7.4 colour-science==0.4.6 openimageio==3.0.16.0 spandrel==0.4.2 \
     && rm /tmp/ltx-requirements.txt \
     && /opt/comfy/bin/python -m pip check \
     && /opt/comfy/bin/python -c "import torch, torchaudio, comfy_aimdo, comfy_kitchen, OpenImageIO; assert torch.__version__ == '2.6.0+cu124' and torchaudio.__version__ == '2.6.0+cu124'"
 
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-LABEL io.github.aca-lab.tianyi.python310=3.10.21
+LABEL io.github.aca-lab.tianyi.python310=3.10.21 io.github.aca-lab.tianyi.gguf=1
 
 # 3DTopia-XL and the GSO vertex Chamfer evaluation share the CUDA 12.4 Torch runtime.
 FROM inference AS geometry_source
