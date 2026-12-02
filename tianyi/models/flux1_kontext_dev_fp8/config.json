@@ -1,0 +1,25 @@
+{
+  "checkpoint": {
+    "repo_id": "6chan/flux1-kontext-dev-fp8",
+    "revision": "0f93f8921068e0136987d3e5dae1cd7fee2753d8",
+    "filename": "flux1-kontext-dev-fp8-e4m3fn.safetensors"
+  },
+  "base": {
+    "repo_id": "black-forest-labs/FLUX.1-Kontext-dev",
+    "revision": "5c690de7673c75afa6fa81d0f5f198216f088d33",
+    "files": {
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "text_encoder_2/model-00001-of-00002.safetensors": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e",
+      "text_encoder_2/model-00002-of-00002.safetensors": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00",
+      "vae/diffusion_pytorch_model.safetensors": "f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3"
+    }
+  },
+  "sampling": {
+    "guidance": 2.5,
+    "steps": 20,
+    "cfg": 1.0,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1.0
+  }
+}

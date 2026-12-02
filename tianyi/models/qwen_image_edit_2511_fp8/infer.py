@@ -1,7 +1,5 @@
 """Edit an image with the 1038lab FP8 checkpoint and Qwen's 2511 components."""
 
-import argparse
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -14,6 +12,8 @@ from transformers import (
     PretrainedConfig,
     Qwen2_5_VLForConditionalGeneration,
 )
+
+from tianyi.models.image_to_image import run_cli
 
 
 def load_pipeline(config):
@@ -73,30 +73,5 @@ def edit(pipe, request, sampling):
     image.convert("RGB").save(output)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--image", type=Path)
-    group.add_argument(
-        "--requests",
-        type=Path,
-        help="JSONL records with image, prompt, seed and output.",
-    )
-    parser.add_argument("--prompt")
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
-    if args.image is not None:
-        if not args.prompt or not args.output:
-            parser.error("--image requires --prompt and --output")
-        requests = [vars(args)]
-    else:
-        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
-    config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
-    for request in requests:
-        edit(pipe, request, config["sampling"])
-
-
 if __name__ == "__main__":
-    main()
+    run_cli(load_pipeline, edit, Path(__file__).with_name("config.json"), __doc__)
