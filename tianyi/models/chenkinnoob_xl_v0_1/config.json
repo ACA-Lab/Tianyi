@@ -1,0 +1,45 @@
+{
+  "checkpoint": {
+    "repo_id": "ChenkinLab/ChenkinNoob-XL-V0.1",
+    "revision": "865a3563e23e42eff1fbb766d553ef9f4fb631a0"
+  },
+  "component_files": [
+    "diffuser/model_index.json",
+    "diffuser/scheduler/scheduler_config.json",
+    "diffuser/tokenizer/merges.txt",
+    "diffuser/tokenizer/special_tokens_map.json",
+    "diffuser/tokenizer/tokenizer_config.json",
+    "diffuser/tokenizer/vocab.json",
+    "diffuser/tokenizer_2/merges.txt",
+    "diffuser/tokenizer_2/special_tokens_map.json",
+    "diffuser/tokenizer_2/tokenizer_config.json",
+    "diffuser/tokenizer_2/vocab.json",
+    "diffuser/unet/config.json",
+    "diffuser/unet/diffusion_pytorch_model.safetensors.index.json",
+    "diffuser/unet/diffusion_pytorch_model-00001-of-00002.safetensors",
+    "diffuser/unet/diffusion_pytorch_model-00002-of-00002.safetensors",
+    "diffuser/vae/config.json",
+    "diffuser/vae/diffusion_pytorch_model.safetensors",
+    "diffuser/text_encoder/config.json",
+    "diffuser/text_encoder/model.safetensors",
+    "diffuser/text_encoder_2/config.json",
+    "diffuser/text_encoder_2/model.safetensors"
+  ],
+  "torch_dtype": "float16",
+  "cpu_threads": null,
+  "load_options": {
+    "use_safetensors": true
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  },
+  "subfolder": "diffuser"
+}

@@ -1,5 +1,7 @@
 """Load a Diffusers SDXL pipeline from published components or a single checkpoint."""
 
+from pathlib import Path
+
 import diffusers
 import torch
 from diffusers import StableDiffusionXLPipeline
@@ -48,7 +50,8 @@ def load_pipeline(config, device="cuda:0"):
         )
     else:
         checkpoint = snapshot_download(**repo, allow_patterns=config["component_files"])
-        pipe = StableDiffusionXLPipeline.from_pretrained(checkpoint, **options)
+        pipeline_dir = Path(checkpoint) / config.get("subfolder", "")
+        pipe = StableDiffusionXLPipeline.from_pretrained(pipeline_dir, **options)
     pipe = pipe.to(device)
     if "scheduler" in config:
         scheduler = config["scheduler"]
