@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from urllib.request import urlopen
 
+import numpy as np
 from PIL import Image
 
 from . import canny, shuffle
@@ -85,7 +86,7 @@ def write_requests(output, protocol, sources):
             requests.write(json.dumps(request) + "\n")
 
 
-def score(output, protocol):
+def score(output, protocol, *, numpy_mean=False):
     results = []
     for line in (output / "requests.jsonl").read_text().splitlines():
         request = json.loads(line)
@@ -94,9 +95,10 @@ def score(output, protocol):
         results.append(
             {"image_id": request["image_id"], "seed": request["seed"], **values}
         )
+    scores = [row["score"] for row in results]
     result = {
         "sample_count": len(results),
-        "mean": sum(row["score"] for row in results) / len(results),
+        "mean": float(np.mean(scores)) if numpy_mean else sum(scores) / len(scores),
         "samples": results,
     }
     (output / "result.json").write_text(json.dumps(result, indent=2) + "\n")
@@ -113,4 +115,4 @@ if __name__ == "__main__":
         fixtures = json.loads((HERE / "samples.json").read_text())
         write_requests(OUTPUT, protocol, coco_sources(OUTPUT, fixtures))
     else:
-        score(OUTPUT, protocol)
+        score(OUTPUT, protocol, numpy_mean=config.get("numpy_mean", False))

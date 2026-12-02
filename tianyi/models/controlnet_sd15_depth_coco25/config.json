@@ -10,5 +10,6 @@
     "guidance_scale": 7.0,
     "controlnet_conditioning_scale": 1.0
   },
-  "cpu_threads": 4
+  "cpu_threads": 4,
+  "numpy_mean": true
 }
