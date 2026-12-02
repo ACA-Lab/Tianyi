@@ -1,0 +1,32 @@
+{
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json"
+  ],
+  "checkpoint": {
+    "repo_id": "waifu-diffusion/wd-1-5-beta",
+    "revision": "ec880c81e8b8e6c5a8385b277d4512ee49e068dc"
+  },
+  "vae": {
+    "repo_id": "hakurei/waifu-diffusion-v1-4",
+    "revision": "6b239e9a5f0cdeba45131cde0fade1753179da4f",
+    "filename": "vae/kl-f8-anime2.ckpt"
+  },
+  "sampling": {
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 40,
+    "guidance_scale": 7,
+    "negative_prompt": "low quality, blurry, malformed hands, extra limbs, text, watermark",
+    "generator_device": "cuda"
+  }
+}

@@ -89,6 +89,12 @@ RUN python -m pip install --no-deps --target /opt/tianyi/xformers-029p2 "$XFORME
     && PYTHONPATH=/opt/tianyi/xformers-029p2 python -c "from xformers import _cpp_lib; from xformers.ops import memory_efficient_attention; assert _cpp_lib._cpp_library_load_exception is None"
 LABEL io.github.aca-lab.tianyi.xformers029p2=1
 
+# The original Anime2 VAE checkpoint refers to Lightning's training callback class.
+RUN python -m pip install --no-deps --target /opt/tianyi/lightning19 \
+        pytorch-lightning==1.9.5 lightning-utilities==0.15.2 torchmetrics==0.6.0 setuptools==79.0.1 \
+    && PYTHONPATH=/opt/tianyi/lightning19 python -c "from pytorch_lightning.callbacks import ModelCheckpoint"
+LABEL io.github.aca-lab.tianyi.lightning19=1
+
 # Only the recorded FlashAttention consumers expose this extension on PYTHONPATH.
 ARG FLASH_ATTN_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
 RUN curl -fsSL "$FLASH_ATTN_WHEEL" -o /tmp/flash_attn-2.7.4.post1-cp310-cp310-linux_x86_64.whl \
