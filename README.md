@@ -390,6 +390,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [BK-SDM-Tiny (M001373)](tianyi/models/bk_sdm_tiny/) | [infer.py](tianyi/models/bk_sdm_tiny/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [Robo Diffusion (M001374)](tianyi/models/robo_diffusion/) | [infer.py](tianyi/models/robo_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65625 |
 | [Robo Diffusion 2 Base (M001375)](tianyi/models/robo_diffusion_2_base/) | [infer.py](tianyi/models/robo_diffusion_2_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [NAI Anime v1 Full (M001378)](tianyi/models/nai_anime_v1_full/) | [infer.py](tianyi/models/nai_anime_v1_full/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Basil Mix (M001386)](tianyi/models/basil_mix/) | [infer.py](tianyi/models/basil_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
 | [AmbientMix (M001441)](tianyi/models/ambientmix/) | [infer.py](tianyi/models/ambientmix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [AniFlatMix v2 (M001442)](tianyi/models/aniflatmix_v2/) | [infer.py](tianyi/models/aniflatmix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
