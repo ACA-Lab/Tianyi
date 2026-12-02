@@ -1,0 +1,27 @@
+{
+  "checkpoint": {
+    "repo_id": "BAAI/AltDiffusion",
+    "revision": "42b9d8b2c451594f05f720806af741b37e39ae8d"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "tokenizer/sentencepiece.bpe.model",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "sampling": {
+    "generator_device": "cpu",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5
+  },
+  "safety_checker": false
+}
