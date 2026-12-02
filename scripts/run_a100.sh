@@ -15,7 +15,7 @@ case "$profile" in
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
         ;;
-    a100-cu124-py310|a100-cu124-huggingnft|a100-cu124-meissonic|a100-cu124-coco-caption|a100-cu124-opencv410|a100-cu124-boogu|a100-cu124-boogu-fp8|a100-cu124-controlnet-aux003|a100-cu124-controlnet-aux010|a100-cu124-ip-adapter|a100-cu124-qwen-nf4|a100-cu124-lumina-next|a100-cu124-mochi-nf4|a100-cu124-drawatoon|a100-cu124-segmoe|a100-cu124-diffusers039-tr457|a100-cu124-diffusers040-tr581|a100-cu124-diffusers039-tr581|a100-cu124-pidinet|a100-cu124-f-lite|a100-cu124-lightx2v|a100-cu124-controlnet-tile|a100-cu124-deci-v1|a100-cu124-diffusers0371-flash|a100-cu124-diffusers0371|a100-cu124-wan21|a100-cu124-yahoo-background|a100-cu124-alimama-flux|a100-cu124-wan-torchao|a100-cu124-omnigen|a100-cu124-instructir|a100-cu124-kolors-inpaint|a100-cu124-pano-erp|a100-cu124-refcontrol-depth|a100-cu124-lightning19|a100-cu124-diffusers037|a100-cu124-diffusers037-tr456|a100-cu124-diffusers038|a100-cu124-diffusers038-tr457|a100-cu124-cogvideox040|a100-cu124-cogvideox039|a100-cu124-nunchaku|a100-cu124-xformers029p2|a100-cu124-diffusers039-tr456|a100-cu124-diffusers039|a100-cu124-pixart-caption|a100-cu124-flash-attn|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-comfy0185|a100-cu124-ltx-layerstyle|a100-cu124-ltx-edit-plugins|a100-cu124-ltx098|a100-cu124-ecomid|a100-cu124-xflux|a100-cu124-xflux-realism|a100-cu124-ltx-gguf|a100-cu124-ltx-workflows|a100-cu124-svd040|a100-cu124-kontext041|a100-cu124-sdxs|a100-cu124-3dtopia|a100-cu124-lhm)
+    a100-cu124-py310|a100-cu124-huggingnft|a100-cu124-meissonic|a100-cu124-coco-caption|a100-cu124-opencv410|a100-cu124-boogu|a100-cu124-boogu-fp8|a100-cu124-controlnet-aux003|a100-cu124-controlnet-aux010|a100-cu124-ip-adapter|a100-cu124-qwen-nf4|a100-cu124-lumina-next|a100-cu124-mochi-nf4|a100-cu124-drawatoon|a100-cu124-segmoe|a100-cu124-diffusers039-tr457|a100-cu124-diffusers040-tr581|a100-cu124-diffusers039-tr581|a100-cu124-pidinet|a100-cu124-f-lite|a100-cu124-lightx2v|a100-cu124-controlnet-tile|a100-cu124-deci-v1|a100-cu124-diffusers0371-flash|a100-cu124-diffusers0371|a100-cu124-wan21|a100-cu124-yahoo-background|a100-cu124-alimama-flux|a100-cu124-wan-torchao|a100-cu124-omnigen|a100-cu124-instructir|a100-cu124-kolors-inpaint|a100-cu124-pano-erp|a100-cu124-refcontrol-depth|a100-cu124-lightning19|a100-cu124-diffusers037|a100-cu124-diffusers037-tr456|a100-cu124-diffusers038|a100-cu124-diffusers038-tr457|a100-cu124-cogvideox040|a100-cu124-cogvideox039|a100-cu124-nunchaku|a100-cu124-xformers029p2|a100-cu124-diffusers039-tr456|a100-cu124-diffusers039|a100-cu124-pixart-caption|a100-cu124-flash-attn|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-comfy0185|a100-cu124-ltx-layerstyle|a100-cu124-ltx-edit-plugins|a100-cu124-ltx098|a100-cu124-ecomid|a100-cu124-xflux|a100-cu124-xflux-realism|a100-cu124-ltx-gguf|a100-cu124-ltx-workflows|a100-cu124-svd040|a100-cu124-nucleus|a100-cu124-kontext041|a100-cu124-sdxs|a100-cu124-3dtopia|a100-cu124-lhm)
         required_label=io.github.aca-lab.tianyi.python310
         required_value=3.10.21
         bin=/opt/python310/bin
@@ -228,6 +228,12 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.pixart-caption
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pixart-caption)
+                ;;
+            a100-cu124-nucleus)
+                required_label=io.github.aca-lab.tianyi.nucleus
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/kontext041)
                 ;;
             a100-cu124-kontext041)
                 required_label=io.github.aca-lab.tianyi.kontext041

@@ -1,0 +1,33 @@
+--- a/diffusers/models/transformers/transformer_nucleusmoe_image.py
++++ b/diffusers/models/transformers/transformer_nucleusmoe_image.py
+@@ -467,3 +467,3 @@
+-        This method is fully device-resident (no host-device sync) and is compatible with ``torch.compile``.
+-
+-        ``F.grouped_mm`` is called with *exclusive end* offsets: ``offsets[k]`` is the exclusive end index of expert
++        The A100 PyTorch 2.6 path uses padded batched matrix multiplication.
++
++        The batched projections use *exclusive end* offsets: ``offsets[k]`` is the exclusive end index of expert
+@@ -488,6 +488,17 @@
+-
+-        gate_up = F.grouped_mm(x, self.gate_up_proj, offs=offsets)
+-        gate, up = gate_up.chunk(2, dim=-1)
+-        out = F.grouped_mm(F.silu(gate) * up, self.down_proj, offs=offsets)
+-
+-        return out.type_as(x)
++        starts = torch.cat((offsets.new_zeros(1), offsets[:-1]))
++        counts = offsets - starts
++        tokens = x.shape[0]
++        experts = self.gate_up_proj.shape[0]
++        ids = torch.repeat_interleave(
++            torch.arange(experts, device=x.device), counts.long(), output_size=tokens
++        )
++        slots = torch.arange(tokens, device=x.device) - starts[ids]
++        width = int(counts.max().item())
++
++        def grouped_projection(values, weights):
++            padded = values.new_zeros((experts, width, values.shape[-1]))
++            padded[ids, slots] = values
++            return torch.bmm(padded, weights)[ids, slots]
++
++        gate, up = grouped_projection(x, self.gate_up_proj).chunk(2, dim=-1)
++        return grouped_projection(F.silu(gate) * up, self.down_proj).type_as(x)

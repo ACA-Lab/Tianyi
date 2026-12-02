@@ -123,6 +123,13 @@ RUN /opt/sdxs/bin/python -m pip install --no-deps --target /opt/tianyi/kontext04
     && PYTHONPATH=/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from diffusers import FluxKontextPipeline; from peft import PeftModel"
 LABEL io.github.aca-lab.tianyi.kontext041=1
 
+# Use the archived Torch 2.6 batched expert projections in Nucleus-Image.
+COPY nucleus-torch26.patch /tmp/nucleus-torch26.patch
+RUN patch -d /opt/tianyi/kontext041 -p1 < /tmp/nucleus-torch26.patch \
+    && rm /tmp/nucleus-torch26.patch \
+    && PYTHONPATH=/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from diffusers import NucleusMoEImagePipeline, TextKVCacheConfig"
+LABEL io.github.aca-lab.tianyi.nucleus=1
+
 # PiDiNet requires only its detector and image utilities from controlnet-aux.
 RUN python -m pip install --no-deps --target /tmp/pidinet controlnet-aux==0.0.9 \
     && mkdir -p /opt/tianyi/pidinet/tianyi_pidinet \

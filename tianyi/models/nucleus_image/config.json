@@ -1,0 +1,51 @@
+{
+  "checkpoint": {
+    "repo_id": "NucleusAI/Nucleus-Image",
+    "revision": "5e963db4fd0a65c7e4faf53ca2d4eca567c4dcfa"
+  },
+  "component_files": [
+    "model_index.json",
+    "processor/chat_template.json",
+    "processor/config.json",
+    "processor/merges.txt",
+    "processor/preprocessor_config.json",
+    "processor/tokenizer.json",
+    "processor/tokenizer_config.json",
+    "processor/video_preprocessor_config.json",
+    "processor/vocab.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/chat_template.json",
+    "text_encoder/config.json",
+    "text_encoder/generation_config.json",
+    "text_encoder/merges.txt",
+    "text_encoder/model-00001-of-00004.safetensors",
+    "text_encoder/model-00002-of-00004.safetensors",
+    "text_encoder/model-00003-of-00004.safetensors",
+    "text_encoder/model-00004-of-00004.safetensors",
+    "text_encoder/model.safetensors.index.json",
+    "text_encoder/preprocessor_config.json",
+    "text_encoder/tokenizer.json",
+    "text_encoder/tokenizer_config.json",
+    "text_encoder/video_preprocessor_config.json",
+    "text_encoder/vocab.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model-00001-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00003-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00004-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00005-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00006-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00007-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model.safetensors.index.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0,
+    "num_images_per_prompt": 1,
+    "generator_device": "cuda:0"
+  }
+}
