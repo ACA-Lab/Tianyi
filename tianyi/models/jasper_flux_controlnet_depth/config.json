@@ -1,0 +1,19 @@
+{
+  "controlnet": {
+    "repo_id": "jasperai/Flux.1-dev-Controlnet-Depth",
+    "revision": "b23eefe9b09316b0f9e287a79479fae30889cff6",
+    "filename": "diffusion_pytorch_model.safetensors"
+  },
+  "depth_estimator": {
+    "pretrained_model_name_or_path": "Intel/dpt-hybrid-midas",
+    "revision": "11eaf7a1cf4bd70740697dbc216f98980c0aeb03"
+  },
+  "geneval_references": "coco_val2014.jsonl",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "controlnet_conditioning_scale": 0.6
+  }
+}
