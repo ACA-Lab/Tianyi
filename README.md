@@ -25,6 +25,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Fable 5 LTX 2.3 (M000020)](tianyi/models/fable5_ltx/) | [infer.py](tianyi/models/fable5_ltx/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.707186 |
 | [Anything-Preservation (M000032)](tianyi/models/anything_preservation/) | [infer.py](tianyi/models/anything_preservation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.62500 |
 | [Anything v3.0 (M000035)](tianyi/models/anything_v3/) | [infer.py](tianyi/models/anything_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
+| [Stable Diffusion 2.1 Base (M000042)](tianyi/models/stable_diffusion_2_1_base/) | [infer.py](tianyi/models/stable_diffusion_2_1_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
 | [Stable Diffusion v1.5 Img2Img (M000044)](tianyi/models/stable_diffusion_v1_5_img2img/) | [infer.py](tianyi/models/stable_diffusion_v1_5_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.464 |
 | [AB4.5 (M000051)](tianyi/models/ab4_5/) | [infer.py](tianyi/models/ab4_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7 |
 | [AnimeBackgroundGAN-Hosoda (M000064)](tianyi/models/anime_background_gan_hosoda/) | [infer.py](tianyi/models/anime_background_gan_hosoda/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.346 |
