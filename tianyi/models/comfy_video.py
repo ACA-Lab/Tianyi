@@ -13,7 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from huggingface_hub import hf_hub_download
-from PIL import Image
+from PIL import Image, ImageOps
 
 COMFY = Path("/opt/ComfyUI")
 API = "http://127.0.0.1:8188"
@@ -177,7 +177,13 @@ def image_requests(description):
 
 
 def run_image_to_video(
-    model_dir, description, *, image_node, prompt_node, format_prompt=str
+    model_dir,
+    description,
+    *,
+    image_node,
+    prompt_node,
+    format_prompt=str,
+    center_crop=None,
 ):
     requests = image_requests(description)
     config = json.loads((model_dir / "config.json").read_text())
@@ -194,7 +200,12 @@ def run_image_to_video(
             for i, request in enumerate(requests):
                 name = f"input-{i:03d}.png"
                 with Image.open(request["image"]) as image:
-                    image.convert("RGB").save(work / "input" / name)
+                    image = image.convert("RGB")
+                    if center_crop:
+                        image = ImageOps.fit(
+                            image, center_crop, method=Image.Resampling.LANCZOS
+                        )
+                    image.save(work / "input" / name)
                 graph[image_node]["inputs"]["image"] = name
                 graph[prompt_node]["inputs"]["text"] = config.get(
                     "prompt_prefix", ""

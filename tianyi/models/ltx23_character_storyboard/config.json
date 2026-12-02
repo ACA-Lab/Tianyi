@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "repo_id": "Muapi/ltx_2.3_multi-ref-character-storyboard",
+      "revision": "2cf73bbfc28f26f81d656f7a0f1956a1ec9aae0d",
+      "filename": "ltx_2.3_multi-ref-character-storyboard.safetensors",
+      "folder": "loras",
+      "sha256": "2049db470dada55fdf869449ad9858e401a949a30ce3fa23a82549b04973f351"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-distilled-1.1.safetensors",
+      "folder": "checkpoints",
+      "sha256": "b33b7fe4bbfe084f484be4aaf90b0f1d95dca20d403ac4c0e037eb8c4f0af7cc"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "12"
+  ],
+  "custom_nodes": "ltx23_character_storyboard/nodes"
+}
