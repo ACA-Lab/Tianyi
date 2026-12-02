@@ -1,0 +1,46 @@
+{
+  "checkpoint": {
+    "repo_id": "dataautogpt3/ProteusV0.4",
+    "revision": "0dfa4101db540e7a4b2b6ba6f87d8d7219e84513"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin",
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "text_encoder_2/config.json",
+    "text_encoder_2/pytorch_model.bin"
+  ],
+  "torch_dtype": "float16",
+  "cpu_threads": null,
+  "load_options": {
+    "use_safetensors": false
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 20,
+    "guidance_scale": 4,
+    "negative_prompt": "nsfw, bad quality, bad anatomy, worst quality, low quality, low resolutions, extra fingers, blur, blurry, ugly, wrongs proportions, watermark, image artifacts, lowres, ugly, jpeg artifacts, deformed, noisy image",
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  },
+  "scheduler": {
+    "class": "KDPM2AncestralDiscreteScheduler",
+    "settings": {}
+  }
+}

@@ -136,6 +136,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Proteus V0.1 (M000460)](tianyi/models/proteus_v0_1/) | [infer.py](tianyi/models/proteus_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
 | [Proteus v0.2 (M000461)](tianyi/models/proteus_v0_2/) | [infer.py](tianyi/models/proteus_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
 | [Proteus v0.3 (M000462)](tianyi/models/proteus_v0_3/) | [infer.py](tianyi/models/proteus_v0_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
+| [Proteus v0.4 (M000463)](tianyi/models/proteus_v0_4/) | [infer.py](tianyi/models/proteus_v0_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Shou Xin (M000465)](tianyi/models/shou_xin/) | [infer.py](tianyi/models/shou_xin/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Half Illustration (M000466)](tianyi/models/half_illustration/) | [infer.py](tianyi/models/half_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8812500000000001 |
 | [Uncanny Valley (M000467)](tianyi/models/uncanny_valley/) | [infer.py](tianyi/models/uncanny_valley/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
