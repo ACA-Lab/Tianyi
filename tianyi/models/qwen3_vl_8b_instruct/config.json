@@ -1,0 +1,11 @@
+{
+  "repo_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "bfloat16",
+  "model_kwargs": {
+    "device_map": {
+      "": "cuda:0"
+    },
+    "attn_implementation": "sdpa"
+  }
+}
