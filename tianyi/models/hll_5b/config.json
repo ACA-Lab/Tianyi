@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "repo_id": "CluelessC/hll-test",
+    "revision": "36e5fcab88c60f92abf73d83e66456a4d8a488f0",
+    "filename": "old/hll-5b.safetensors"
+  },
+  "original_config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "filename": "v1-inference.yaml"
+  },
+  "clip": {
+    "repo_id": "unsloth/FLUX.1-schnell",
+    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "generator_device": "cuda:0"
+  }
+}
