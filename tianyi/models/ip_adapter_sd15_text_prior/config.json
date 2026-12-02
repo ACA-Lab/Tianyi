@@ -1,0 +1,73 @@
+{
+  "ip_adapter": {
+    "repo_id": "h94/IP-Adapter",
+    "revision": "018e402774aeeddd60609b4ecdb7e298259dc729",
+    "allow_patterns": [
+      "models/ip-adapter_sd15_vit-G.bin",
+      "sdxl_models/image_encoder/model.safetensors",
+      "sdxl_models/image_encoder/config.json"
+    ]
+  },
+  "prior": {
+    "repo_id": "kandinsky-community/kandinsky-2-2-prior",
+    "revision": "9fc51ad5732afc5d031724219d22e6c42179c5a8",
+    "allow_patterns": [
+      "image_encoder/config.json",
+      "image_encoder/model.safetensors",
+      "image_processor/preprocessor_config.json",
+      "model_index.json",
+      "prior/config.json",
+      "prior/diffusion_pytorch_model.safetensors",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json"
+    ]
+  },
+  "base": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "allow_patterns": [
+      "model_index.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-mse",
+    "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "weight": "models/ip-adapter_sd15_vit-G.bin",
+  "image_encoder": "sdxl_models/image_encoder",
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "clip_sample": false,
+    "set_alpha_to_one": false,
+    "steps_offset": 1
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_samples": 1,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "scale": 1.0,
+    "generator_device": "cuda:0"
+  }
+}

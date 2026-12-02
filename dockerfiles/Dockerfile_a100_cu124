@@ -75,6 +75,17 @@ RUN . /opt/tianyi/f-lite.env \
     && python -c "from f_lite import DiT, FLitePipeline"
 LABEL io.github.aca-lab.tianyi.f-lite=1
 
+# Tencent's ViT-G IP-Adapter runs the Kandinsky prior / SD1.5 route.
+COPY ip-adapter.env /opt/tianyi/ip-adapter.env
+RUN . /opt/tianyi/ip-adapter.env \
+    && release="https://raw.githubusercontent.com/tencent-ailab/IP-Adapter/$IP_ADAPTER_REVISION" \
+    && package="$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')/ip_adapter" \
+    && mkdir -p "$package" \
+    && for file in __init__.py ip_adapter.py utils.py attention_processor.py resampler.py; do curl -fsSL "$release/ip_adapter/$file" -o "$package/$file" || exit 1; done \
+    && curl -fsSL "$release/LICENSE" -o "$package/LICENSE" \
+    && python -c "from ip_adapter import IPAdapter"
+LABEL io.github.aca-lab.tianyi.ip-adapter=1
+
 # SDXS uses Qwen 3.5 through its own Transformers environment.
 RUN python -m venv --without-pip --system-site-packages /opt/sdxs \
     && /opt/sdxs/bin/python -m pip install transformers==5.8.1 tokenizers==0.22.1 huggingface-hub==1.32.0 \
