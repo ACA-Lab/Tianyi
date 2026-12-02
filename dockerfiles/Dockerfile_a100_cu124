@@ -105,6 +105,13 @@ RUN python -m pip install --no-deps --target /opt/tianyi/kolors-inpaint kornia==
     && PYTHONPATH=/opt/tianyi/kolors-inpaint python -c "import kornia; from kolors.pipelines.pipeline_stable_diffusion_xl_chatglm_256_inpainting import StableDiffusionXLInpaintPipeline"
 LABEL io.github.aca-lab.tianyi.kolors-inpaint=1
 
+# Yahoo's foreground predictor reuses the Kolors Kornia and PixArt Beautiful Soup layers.
+RUN python -m pip install --no-deps --target /opt/tianyi/yahoo-background \
+        transparent-background==1.2.12 gdown==5.2.0 wget==3.2 soupsieve==2.5 \
+    && PYTHONPATH=/opt/tianyi/yahoo-background:/opt/tianyi/kolors-inpaint:/opt/tianyi/pixart-caption \
+        python -c "from transparent_background import Remover"
+LABEL io.github.aca-lab.tianyi.yahoo-background=1
+
 # The 360-degree ERP editor uses the author's CPU projection and Diffusers 0.37.1.
 ARG PANORAMA_STICKERS_REV=732146a0f1dcbafe9ce331401e4465d95e42abe1
 RUN python -m pip install --no-deps --target /opt/tianyi/pano-erp diffusers==0.37.1 \
