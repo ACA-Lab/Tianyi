@@ -1,0 +1,31 @@
+{
+  "lora": {
+    "repo_id": "Shakker-Labs/FLUX.1-dev-LoRA-live-3D",
+    "revision": "5f487d6ff68d6b94ff41a90ff5c6ab7fd5c4a66b",
+    "filename": "FLUX-dev-lora-live_3D.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5
+  },
+  "upcast_vae": true,
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "shift": 3.0,
+    "use_dynamic_shifting": true,
+    "base_shift": 0.5,
+    "max_shift": 1.15,
+    "base_image_seq_len": 256,
+    "max_image_seq_len": 4096,
+    "invert_sigmas": false,
+    "shift_terminal": null,
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "time_shift_type": "exponential",
+    "stochastic_sampling": false
+  }
+}
