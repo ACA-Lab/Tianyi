@@ -158,6 +158,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Counterfeit v2.0 (M000762)](tianyi/models/counterfeit_v2_0/) | [infer.py](tianyi/models/counterfeit_v2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Counterfeit v2.5 (M000763)](tianyi/models/counterfeit_v2_5/) | [infer.py](tianyi/models/counterfeit_v2_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Artstation Diffusion (M000790)](tianyi/models/artstation_diffusion/) | [infer.py](tianyi/models/artstation_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.50625 |
+| [Waifu Diffusion (M000791)](tianyi/models/waifu_diffusion/) | [infer.py](tianyi/models/waifu_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41250000000000003 |
 | [HassanBlend 1.4 (M000802)](tianyi/models/hassanblend_1_4/) | [infer.py](tianyi/models/hassanblend_1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [HassanBlend 1.5.1.2 (M000803)](tianyi/models/hassanblend_1_5_1_2/) | [infer.py](tianyi/models/hassanblend_1_5_1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [AniReal (M000826)](tianyi/models/anireal/) | [infer.py](tianyi/models/anireal/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
