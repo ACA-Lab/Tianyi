@@ -1,0 +1,38 @@
+{
+  "unet": {
+    "repo_id": "furusu/SSD-1B-anime",
+    "revision": "90951664710d030d97a4eb14f272085b69f6fbad",
+    "filename": "ssd-1b-anime-v2.safetensors"
+  },
+  "base": {
+    "repo_id": "segmind/SSD-1B",
+    "revision": "60987f37e94cd59c36b1cba832b9f97b57395a10"
+  },
+  "base_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "unet/config.json",
+    "text_encoder/config.json",
+    "text_encoder_2/config.json",
+    "vae/config.json",
+    "text_encoder/model.fp16.safetensors",
+    "text_encoder_2/model.fp16.safetensors",
+    "vae/diffusion_pytorch_model.fp16.safetensors",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json"
+  ],
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.0,
+    "negative_prompt": "low quality, blurry, bad anatomy"
+  }
+}
