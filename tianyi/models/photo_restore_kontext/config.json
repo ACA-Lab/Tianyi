@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "prithivMLmods/Photo-Restore-i2i",
+    "revision": "27c4224579da0c3e522511a5808bd895b61ff7d3",
+    "weight_name": "Photo-Restore-i2i.safetensors"
+  },
+  "prompt_prefix": "",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_area": 262144,
+    "_auto_resize": false,
+    "max_sequence_length": 512
+  }
+}
