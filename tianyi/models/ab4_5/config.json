@@ -1,0 +1,41 @@
+{
+  "checkpoint": {
+    "repo_id": "aioe/AB4.5_AC0.2",
+    "revision": "eefa5b2fc8779beb5e225df8c3dec7785d99b30c",
+    "filename": "AB4.5-v1.0-fp16.safetensors"
+  },
+  "original_config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "filename": "v1-inference.yaml"
+  },
+  "clip": {
+    "repo_id": "unsloth/FLUX.1-schnell",
+    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 8.0,
+    "eta": 0,
+    "clip_skip": 1
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "use_karras_sigmas": true,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1,
+    "clip_sample": false,
+    "set_alpha_to_one": false,
+    "sample_max_value": 1.0,
+    "interpolation_type": "linear",
+    "skip_prk_steps": true
+  }
+}
