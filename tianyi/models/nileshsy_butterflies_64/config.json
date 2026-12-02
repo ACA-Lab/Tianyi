@@ -1,0 +1,13 @@
+{
+  "repo_id": "nileshsy/sd-class-butterflies-64_new",
+  "revision": "f7d0a4bb2c00005a850670240920911707422ebb",
+  "component_layout": "subfolders",
+  "num_inference_steps": 1000,
+  "batch_size": 4,
+  "evaluation": {
+    "profile": "a100-cu117-eval",
+    "reference_resize": null,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}
