@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "artificialguybr/LogoRedmond-LogoLoraForSDXL-V2",
+    "revision": "9ac7f809201877d5dd82e2fb6b6932f28bb41378",
+    "filename": "LogoRedmondV2-Logo-LogoRedmAF.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "num_images_per_prompt": 1
+  }
+}
