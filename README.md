@@ -478,6 +478,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Realistic Vision V5.0 noVAE (M001813)](tianyi/models/realistic_vision_v5_0_novae/) | [infer.py](tianyi/models/realistic_vision_v5_0_novae/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Realistic Vision V5.1 noVAE (M001814)](tianyi/models/realistic_vision_v5_1_novae/) | [infer.py](tianyi/models/realistic_vision_v5_1_novae/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75 |
 | [Realistic Vision V6.0 B1 noVAE (M001815)](tianyi/models/realistic_vision_v6_0_b1_novae/) | [infer.py](tianyi/models/realistic_vision_v6_0_b1_novae/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
+| [RealVisXL V1.0 (M001816)](tianyi/models/realvis_xl_v1_0/) | [infer.py](tianyi/models/realvis_xl_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
 | [RealVisXL V2.0 (M001817)](tianyi/models/realvis_xl_v2_0/) | [infer.py](tianyi/models/realvis_xl_v2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [RealVisXL V3.0 (M001818)](tianyi/models/realvis_xl_v3_0/) | [infer.py](tianyi/models/realvis_xl_v3_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [RealVisXL V3.0 Turbo (M001819)](tianyi/models/realvis_xl_v3_0_turbo/) | [infer.py](tianyi/models/realvis_xl_v3_0_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8187500000000001 |

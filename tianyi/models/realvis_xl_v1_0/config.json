@@ -1,0 +1,46 @@
+{
+  "checkpoint": {
+    "repo_id": "SG161222/RealVisXL_V1.0",
+    "revision": "9e0032b3fe49c69cad0c44068f44962436d0f5ed"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder_2/config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json",
+    "unet/config.json",
+    "vae/config.json",
+    "text_encoder/model.fp16.safetensors",
+    "text_encoder_2/model.fp16.safetensors",
+    "unet/diffusion_pytorch_model.fp16.safetensors",
+    "vae/diffusion_pytorch_model.fp16.safetensors"
+  ],
+  "torch_dtype": "float16",
+  "cpu_threads": null,
+  "load_options": {
+    "use_safetensors": true,
+    "variant": "fp16"
+  },
+  "scheduler": {
+    "class": "DPMSolverSDEScheduler",
+    "settings": {
+      "use_karras_sigmas": true
+    }
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "negative_prompt": "(worst quality, low quality, illustration, 3d, 2d, painting, cartoons, sketch), open mouth"
+  }
+}
