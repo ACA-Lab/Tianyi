@@ -1,0 +1,57 @@
+{
+  "checkpoint": {
+    "repo_id": "Lightricks/LTX-Video-0.9.7-dev",
+    "revision": "2101082f5eb5540770a2df43747feadb6f69b889",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00004.safetensors",
+      "text_encoder/model-00002-of-00004.safetensors",
+      "text_encoder/model-00003-of-00004.safetensors",
+      "text_encoder/model-00004-of-00004.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00006.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00006.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00006.safetensors",
+      "transformer/diffusion_pytorch_model-00004-of-00006.safetensors",
+      "transformer/diffusion_pytorch_model-00005-of-00006.safetensors",
+      "transformer/diffusion_pytorch_model-00006-of-00006.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "upscaler": {
+    "repo_id": "Lightricks/ltxv-spatial-upscaler-0.9.7",
+    "revision": "c96c168c2bd8bbc82c9fe8259e5f89f8b2ea293f",
+    "allow_patterns": [
+      "latent_upsampler/config.json",
+      "latent_upsampler/diffusion_pytorch_model.safetensors",
+      "model_index.json"
+    ]
+  },
+  "negative_prompt": "worst quality, inconsistent motion, blurry, jittery, distorted",
+  "num_frames": 121,
+  "width": 704,
+  "height": 512,
+  "fps": 24,
+  "first_pass": {
+    "width": 448,
+    "height": 320,
+    "num_inference_steps": 30
+  },
+  "second_pass": {
+    "width": 896,
+    "height": 640,
+    "denoise_strength": 0.4,
+    "num_inference_steps": 10,
+    "decode_timestep": 0.05,
+    "image_cond_noise_scale": 0.025
+  }
+}

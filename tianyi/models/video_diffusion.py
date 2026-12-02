@@ -36,16 +36,8 @@ def write_video(frames, output, fps):
             writer.append_data(np.asarray(frame))
 
 
-def run_cli(
-    load_pipeline,
-    config_path,
-    save_video=write_video,
-    *,
-    image_conditioned=False,
-    image_only=False,
-    prepare_condition=None,
-):
-    parser = argparse.ArgumentParser(description=__doc__)
+def read_requests(description, *, image_conditioned=False, image_only=False):
+    parser = argparse.ArgumentParser(description=description)
     inputs = parser.add_mutually_exclusive_group(required=True)
     if image_only:
         inputs.add_argument("--image", type=Path)
@@ -65,6 +57,21 @@ def run_cli(
         requests = [vars(args)]
     else:
         parser.error("a single request requires --output")
+    return requests
+
+
+def run_cli(
+    load_pipeline,
+    config_path,
+    save_video=write_video,
+    *,
+    image_conditioned=False,
+    image_only=False,
+    prepare_condition=None,
+):
+    requests = read_requests(
+        __doc__, image_conditioned=image_conditioned, image_only=image_only
+    )
     import torch
     from huggingface_hub import hf_hub_download
 
