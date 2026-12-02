@@ -48,3 +48,12 @@ def edit_contained(pipe, request, sampling):
             Image.Resampling.LANCZOS,
         )
     sample_image(pipe, request, sampling, image, generator_device="cpu")
+
+
+def load_light_restoration(config):
+    pipe = _load_base(QwenImageEditPlusPipeline, EDIT_2509)
+    pipe.enable_sequential_cpu_offload()
+    name = config["adapter_name"]
+    _load_adapter(pipe, config["lora"], name)
+    pipe.set_adapters([name], adapter_weights=[1.0])
+    return pipe

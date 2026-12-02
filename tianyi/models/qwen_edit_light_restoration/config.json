@@ -1,0 +1,15 @@
+{
+  "lora": {
+    "repo_id": "dx8152/Qwen-Image-Edit-2509-Light_restoration",
+    "revision": "ec37e0648c491f533456f801ac9aac936af3c3aa",
+    "filename": "移除光影V2.safetensors"
+  },
+  "adapter_name": "light_restoration",
+  "sampling": {
+    "negative_prompt": "harsh shadows, dramatic light patches, blown highlights",
+    "true_cfg_scale": 4.0,
+    "num_inference_steps": 20,
+    "guidance_scale": 1.0,
+    "num_images_per_prompt": 1
+  }
+}
