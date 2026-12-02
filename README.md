@@ -207,6 +207,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Hitokomoru Diffusion (M001151)](tianyi/models/hitokomoru_diffusion/) | [infer.py](tianyi/models/hitokomoru_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [ControlNet SD 1.5 InstructPix2Pix (M001165)](tianyi/models/controlnet_sd15_instructpix2pix/) | [infer.py](tianyi/models/controlnet_sd15_instructpix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
 | [ControlNet SD 1.5 Inpaint (M001170)](tianyi/models/controlnet_sd15_inpaint/) | [infer.py](tianyi/models/controlnet_sd15_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
+| [Furry Diffusion (M001213)](tianyi/models/furry_diffusion/) | [infer.py](tianyi/models/furry_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.29375 |
 | [DreamShaper 7 (M001220)](tianyi/models/dreamshaper_7/) | [infer.py](tianyi/models/dreamshaper_7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
 | [DreamShaper 8 (M001221)](tianyi/models/dreamshaper_8/) | [infer.py](tianyi/models/dreamshaper_8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [DreamShaper 8 Inpainting (M001222)](tianyi/models/dreamshaper_8_inpainting/) | [infer.py](tianyi/models/dreamshaper_8_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
