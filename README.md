@@ -31,6 +31,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion 3.5 Large (M000043)](tianyi/models/stable_diffusion_3_5_large/) | [infer.py](tianyi/models/stable_diffusion_3_5_large/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
 | [Stable Diffusion v1.5 Img2Img (M000044)](tianyi/models/stable_diffusion_v1_5_img2img/) | [infer.py](tianyi/models/stable_diffusion_v1_5_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.464 |
 | [MIX-Pro V4 (M000045)](tianyi/models/mix_pro_v4/) | [infer.py](tianyi/models/mix_pro_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [AiArtLab SDXS-1B (M000046)](tianyi/models/sdxs_1b/) | [infer.py](tianyi/models/sdxs_1b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
 | [AB4.5 (M000051)](tianyi/models/ab4_5/) | [infer.py](tianyi/models/ab4_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7 |
 | [Cool Japan Diffusion 2.1.0 (M000052)](tianyi/models/cool_japan_diffusion_2_1_0/) | [infer.py](tianyi/models/cool_japan_diffusion_2_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45 |
 | [Cool Japan Diffusion for Learning 2.0 (M000053)](tianyi/models/cool_japan_diffusion_for_learning_2_0/) | [infer.py](tianyi/models/cool_japan_diffusion_for_learning_2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.662500 |

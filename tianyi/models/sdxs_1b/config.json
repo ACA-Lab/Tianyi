@@ -1,0 +1,38 @@
+{
+  "checkpoint": {
+    "repo_id": "AiArtLab/sdxs-1b",
+    "revision": "8620c1fa44f0e539be67edecbe7802edf84a1105"
+  },
+  "component_files": [
+    "model_index.json",
+    "pipeline_sdxs.py",
+    "LICENSE",
+    "processor/chat_template.jinja",
+    "processor/processor_config.json",
+    "processor/tokenizer.json",
+    "processor/tokenizer_config.json",
+    "scheduler/scheduler_config.json",
+    "text_encoder/config.json",
+    "text_encoder/generation_config.json",
+    "text_encoder/model.safetensors",
+    "tokenizer/chat_template.jinja",
+    "tokenizer/merges.txt",
+    "tokenizer/preprocessor_config.json",
+    "tokenizer/processor_config.json",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "width": 1024,
+    "height": 1408,
+    "num_inference_steps": 40,
+    "guidance_scale": 5,
+    "negative_prompt": "bad quality grainy image with low details, incomplete text, despite numerous technical flaws and distorted figures",
+    "num_images_per_prompt": 1
+  }
+}
