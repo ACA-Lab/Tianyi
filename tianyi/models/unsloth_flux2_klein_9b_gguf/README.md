@@ -1,0 +1,9 @@
+# unsloth FLUX.2-klein-9B-GGUF
+
+```sh
+python3 evaluation/imgedit/evaluate.py --model unsloth_flux2_klein_9b_gguf
+```
+
+The scored weights use the **Q4_K_M** quantization. The reference is scaled to one megapixel with nearest-exact interpolation and encoded by the FLUX.2 VAE. The original instruction conditions the Klein UNet. The Flux2 scheduler and output latent use the graph’s recorded dimensions. Euler sampling uses 4 steps, CFG 1 and CPU-seeded noise. [GGUF checkpoint](https://huggingface.co/unsloth/FLUX.2-klein-9B-GGUF/tree/fde8634245fe6b749a221c25b34672b5b8fbd079) · [Text encoder](https://huggingface.co/Comfy-Org/Flux-2-Klein-9B/tree/1138ce884c8e977cdacacbe779784fec4426bb3f) · [VAE](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/tree/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965)
+
+Run `M002121-edit-05` scored 50 edits on one A100. The ImgEdit Judge mean was **4.03/5 (0.806)**. The 14 responses that violated the rubric’s ordering constraint retained their original scores. [ImgEdit evaluation](../../../evaluation/imgedit/README.md)
