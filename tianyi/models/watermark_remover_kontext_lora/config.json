@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "prithivMLmods/Kontext-Watermark-Remover",
+    "revision": "551779e04e9f40720824b99e70fee253682dc91d",
+    "weight_name": "Kontext-Watermark-Remover.safetensors",
+    "adapter_name": "watermark_remover",
+    "weight": 1.0
+  },
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 2.5,
+    "max_area": 1048576,
+    "_auto_resize": true
+  },
+  "prompt_prefix": "[photo content], remove any watermark text or logos from the image while preserving the background, texture, lighting, and overall realism. Ensure the edited areas blend seamlessly with surrounding details, leaving no visible traces of watermark removal."
+}
