@@ -1,0 +1,18 @@
+--- a/lumina_next_t2i/utils/cli.py
++++ b/lumina_next_t2i/utils/cli.py
+@@ -83,6 +83,7 @@
+     is_ema=False,
+     token: str | bool = False,
+     ckpt_lm=None,
++    ckpt_vae=None,
+ ):
+     # import here to avoid huggingface Tokenizer parallelism warnings
+     from diffusers.models import AutoencoderKL
+@@ -125,5 +126,6 @@
+     rank0_print(f"> Creating VAE model: {train_args.vae}")
+     vae = AutoencoderKL.from_pretrained(
+-        (f"stabilityai/sd-vae-ft-{train_args.vae}" if train_args.vae != "sdxl" else "stabilityai/sdxl-vae"),
++        ckpt_vae or (f"stabilityai/sd-vae-ft-{train_args.vae}" if train_args.vae != "sdxl" else "stabilityai/sdxl-vae"),
+         torch_dtype=torch.float32,
++        local_files_only=ckpt_vae is not None,
+     ).cuda()

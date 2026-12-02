@@ -255,6 +255,19 @@ RUN curl -fsSL "$FLASH_ATTN_WHEEL" -o /tmp/flash_attn-2.7.4.post1-cp310-cp310-li
     && rm /tmp/flash_attn-2.7.4.post1-cp310-cp310-linux_x86_64.whl \
     && PYTHONPATH=/opt/tianyi/flash-attn python -c "import torch, flash_attn_2_cuda; from qwen_vl_utils import process_vision_info"
 
+# Lumina-Next loads its non-EMA weights with the author's Euler sampler.
+COPY lumina-next.env lumina-next-vae.patch /opt/tianyi/
+RUN . /opt/tianyi/lumina-next.env \
+    && mkdir -p /opt/tianyi/lumina-next \
+    && curl -fsSL "https://codeload.github.com/Alpha-VLLM/Lumina-T2X/tar.gz/$LUMINA_NEXT_REVISION" -o /tmp/lumina-next.tar.gz \
+    && tar -xzf /tmp/lumina-next.tar.gz --strip-components=1 -C /opt/tianyi/lumina-next \
+        "Lumina-T2X-$LUMINA_NEXT_REVISION/lumina_next_t2i" "Lumina-T2X-$LUMINA_NEXT_REVISION/LICENSE" \
+    && rm /tmp/lumina-next.tar.gz \
+    && patch -d /opt/tianyi/lumina-next -p1 < /opt/tianyi/lumina-next-vae.patch \
+    && python -m pip install --no-build-isolation --no-deps --target /opt/tianyi/lumina-next fairscale==0.4.13 torchdiffeq==0.2.5 \
+    && PYTHONPATH=/opt/tianyi/lumina-next:/opt/tianyi/flash-attn python -c "from lumina_next_t2i.utils.cli import inference, load_model"
+LABEL io.github.aca-lab.tianyi.lumina-next=1
+
 COPY video-sources.env /opt/tianyi/video-sources.env
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \
