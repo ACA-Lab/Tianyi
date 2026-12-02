@@ -273,6 +273,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Redshift Diffusion 768 (M001359)](tianyi/models/redshift_diffusion_768/) | [infer.py](tianyi/models/redshift_diffusion_768/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.512500 |
 | [Spider-Verse Diffusion (M001360)](tianyi/models/spider_verse_diffusion/) | [infer.py](tianyi/models/spider_verse_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [Robo Diffusion (M001374)](tianyi/models/robo_diffusion/) | [infer.py](tianyi/models/robo_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65625 |
+| [Robo Diffusion 2 Base (M001375)](tianyi/models/robo_diffusion_2_base/) | [infer.py](tianyi/models/robo_diffusion_2_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Comic Diffusion (M001445)](tianyi/models/comic_diffusion/) | [infer.py](tianyi/models/comic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Illustration Diffusion (M001446)](tianyi/models/illustration_diffusion/) | [infer.py](tianyi/models/illustration_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Superhero Diffusion (M001447)](tianyi/models/superhero_diffusion/) | [infer.py](tianyi/models/superhero_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
