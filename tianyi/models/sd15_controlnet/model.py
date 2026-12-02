@@ -11,7 +11,7 @@ from PIL import Image
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config, *, pipeline_class, scheduler_class):
+def load_pipeline(config, *, pipeline_class, scheduler_class, configure_offload=None):
     source = json.loads(Path(__file__).with_name("base.json").read_text())
     base = download_files(**source["base"])
     metadata = snapshot_download(**source["config"])
@@ -32,14 +32,21 @@ def load_pipeline(config, *, pipeline_class, scheduler_class):
         local_files_only=True,
     )
     pipe.scheduler = scheduler_class.from_config(pipe.scheduler.config)
-    pipe.enable_model_cpu_offload()
+    if configure_offload is None:
+        pipe.enable_model_cpu_offload()
+    else:
+        configure_offload(pipe)
     return pipe
 
 
+def resized_rgb(image, sampling):
+    return image.convert("RGB").resize((sampling["width"], sampling["height"]))
+
+
 @torch.inference_mode()
-def edit(pipe, request, sampling, *, extra_inputs=None):
+def edit(pipe, request, sampling, *, extra_inputs=None, prepare_image=resized_rgb):
     with Image.open(request["image"]) as source:
-        image = source.convert("RGB").resize((sampling["width"], sampling["height"]))
+        image = prepare_image(source, sampling)
     controls = extra_inputs(image) if extra_inputs else {}
     generator = torch.Generator("cpu").manual_seed(request["seed"])
     result = pipe(

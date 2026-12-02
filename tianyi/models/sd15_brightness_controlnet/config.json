@@ -1,0 +1,12 @@
+{
+  "repo_id": "latentcat/control_v1p_sd15_brightness",
+  "revision": "8509361eb1ba89c03839040ed8c75e5f11bbd9c5",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0,
+    "negative_prompt": "",
+    "controlnet_conditioning_scale": 1.0
+  }
+}
