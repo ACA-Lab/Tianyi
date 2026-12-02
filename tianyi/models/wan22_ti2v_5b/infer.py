@@ -2,22 +2,8 @@
 
 from pathlib import Path
 
-import torch
-from diffusers import AutoencoderKLWan, WanPipeline
-from huggingface_hub import snapshot_download
-
 from tianyi.models.video_diffusion import run_cli, write_rounded_video
-
-
-def load_pipeline(config):
-    checkpoint = snapshot_download(**config["checkpoint"])
-    vae = AutoencoderKLWan.from_pretrained(
-        checkpoint, subfolder="vae", torch_dtype=torch.float32
-    )
-    return WanPipeline.from_pretrained(
-        checkpoint, vae=vae, torch_dtype=torch.bfloat16, local_files_only=True
-    )
-
+from tianyi.models.wan_text_to_video import load_pipeline
 
 if __name__ == "__main__":
     run_cli(

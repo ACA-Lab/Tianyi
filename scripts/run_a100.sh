@@ -15,7 +15,7 @@ case "$profile" in
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
         ;;
-    a100-cu124-py310|a100-cu124-omnigen|a100-cu124-instructir|a100-cu124-kolors-inpaint|a100-cu124-pano-erp|a100-cu124-refcontrol-depth|a100-cu124-lightning19|a100-cu124-diffusers037|a100-cu124-diffusers038|a100-cu124-diffusers038-tr457|a100-cu124-cogvideox040|a100-cu124-cogvideox039|a100-cu124-xformers029p2|a100-cu124-diffusers039-tr456|a100-cu124-diffusers039|a100-cu124-pixart-caption|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-ltx-gguf|a100-cu124-ltx-workflows|a100-cu124-svd040|a100-cu124-sdxs|a100-cu124-3dtopia|a100-cu124-lhm)
+    a100-cu124-py310|a100-cu124-wan-torchao|a100-cu124-omnigen|a100-cu124-instructir|a100-cu124-kolors-inpaint|a100-cu124-pano-erp|a100-cu124-refcontrol-depth|a100-cu124-lightning19|a100-cu124-diffusers037|a100-cu124-diffusers038|a100-cu124-diffusers038-tr457|a100-cu124-cogvideox040|a100-cu124-cogvideox039|a100-cu124-xformers029p2|a100-cu124-diffusers039-tr456|a100-cu124-diffusers039|a100-cu124-pixart-caption|a100-cu124-imgedit-eval|a100-cu124-ltx|a100-cu124-ltx-gguf|a100-cu124-ltx-workflows|a100-cu124-svd040|a100-cu124-sdxs|a100-cu124-3dtopia|a100-cu124-lhm)
         required_label=io.github.aca-lab.tianyi.python310
         required_value=3.10.21
         bin=/opt/python310/bin
@@ -24,6 +24,11 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.lightning19
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lightning19)
+                ;;
+            a100-cu124-wan-torchao)
+                required_label=io.github.aca-lab.tianyi.torchao015
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/torchao015:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
                 ;;
             a100-cu124-diffusers038-tr457)
                 required_label=io.github.aca-lab.tianyi.diffusers038

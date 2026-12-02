@@ -141,6 +141,11 @@ RUN python -m pip install --no-deps --target /opt/tianyi/transformers457 transfo
     && PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline; from transformers import T5EncoderModel"
 LABEL io.github.aca-lab.tianyi.cogvideox039=1
 
+# Wan2.2 A14B quantizes both transformers with the TorchAO 0.15 API.
+RUN python -m pip install --no-deps --target /opt/tianyi/torchao015 torchao==0.15.0 \
+    && PYTHONPATH=/opt/tianyi/torchao015:/opt/tianyi/diffusers038:/opt/tianyi/transformers457 python -c "from diffusers import PipelineQuantizationConfig, TorchAoConfig; from torchao.quantization import Int8WeightOnlyConfig"
+LABEL io.github.aca-lab.tianyi.torchao015=1
+
 # CogVideoX 1.5 uses Diffusers 0.40 with the same T5 encoder and Hub 0.36 cache.
 COPY diffusers040-hub-cache.patch /tmp/diffusers040-hub-cache.patch
 RUN python -m pip install --no-deps --target /opt/tianyi/diffusers040 diffusers==0.40.0 \

@@ -1,0 +1,25 @@
+"""Generate videos with the two Wan2.2 A14B denoisers."""
+
+from pathlib import Path
+
+from diffusers import PipelineQuantizationConfig, TorchAoConfig
+from torchao.quantization import Int8WeightOnlyConfig
+
+from tianyi.models.video_diffusion import run_cli, write_rounded_video
+from tianyi.models.wan_text_to_video import load_pipeline as load_wan
+
+
+def load_pipeline(config):
+    quant = TorchAoConfig(Int8WeightOnlyConfig(group_size=config["group_size"]))
+    transformers = PipelineQuantizationConfig(
+        quant_mapping={"transformer": quant, "transformer_2": quant}
+    )
+    return load_wan(config, quantization_config=transformers)
+
+
+if __name__ == "__main__":
+    run_cli(
+        load_pipeline,
+        Path(__file__).with_name("config.json"),
+        save_video=write_rounded_video,
+    )
