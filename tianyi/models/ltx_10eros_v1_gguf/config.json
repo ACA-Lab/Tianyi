@@ -1,0 +1,47 @@
+{
+  "models": [
+    {
+      "repo_id": "vantagewithai/LTX2.3-10Eros-GGUF",
+      "revision": "177b526189aedc6710cc5c270bd744ae16a655bd",
+      "filename": "10Eros_v1-Q4_K_M.gguf",
+      "folder": "diffusion_models",
+      "sha256": "08a79f10f4d66a94bbecfda4b76541f100da5ea3e2afd0692ec4d9a77a2ce1de"
+    },
+    {
+      "repo_id": "vantagewithai/LTX-2.3-Split",
+      "revision": "19b5cb852323093735bfe1081a037cdf0ccea71e",
+      "filename": "audio_vae/ltx-2-3-22b-audio_vae.safetensors",
+      "folder": "checkpoints",
+      "sha256": "221c0f8ab086e8d3cab62635233c920f56f5708f752ea63d7ae8e423f62fa2f4"
+    },
+    {
+      "repo_id": "vantagewithai/LTX-2.3-Split",
+      "revision": "19b5cb852323093735bfe1081a037cdf0ccea71e",
+      "filename": "text_encoder/ltx-2-3-22b-text_encoder.safetensors",
+      "folder": "checkpoints",
+      "sha256": "d62b5a471915caf733c55637cf29841a2780bb04965d2b4c00d08a8eade945de"
+    },
+    {
+      "repo_id": "vantagewithai/LTX-2.3-Split",
+      "revision": "19b5cb852323093735bfe1081a037cdf0ccea71e",
+      "filename": "vae/ltx-2-3-22b-VAE.safetensors",
+      "folder": "vae",
+      "sha256": "3c9a9cc4659fb2bdf3cfdb02af87c046fccd555f64323bc623b2661f79626988"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}

@@ -386,6 +386,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit 2509 Flat Log Color (M002089)](tianyi/models/qwen_edit_flat_log_color/) | [infer.py](tianyi/models/qwen_edit_flat_log_color/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.594 |
 | [CloneDiffusion (M002097)](tianyi/models/clone_diffusion/) | [infer.py](tianyi/models/clone_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [LTX 2.3 10Eros v1.2 GGUF (M002146)](tianyi/models/ltx_10eros_v1_2_gguf/) | [infer.py](tianyi/models/ltx_10eros_v1_2_gguf/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.776457 |
+| [LTX 2.3 10Eros v1 GGUF (M002148)](tianyi/models/ltx_10eros_v1_gguf/) | [infer.py](tianyi/models/ltx_10eros_v1_gguf/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.773117645513437 |
 | [Fantasy Card Diffusion (M002174)](tianyi/models/fantasy_card_diffusion/) | [infer.py](tianyi/models/fantasy_card_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75 |
 | [LTX 2.3 90s Animation (M002176)](tianyi/models/ltx23_90s_animation/) | [infer.py](tianyi/models/ltx23_90s_animation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.617616 |
 | [LTX 2.3 Claymation (M002177)](tianyi/models/ltx23_claymation/) | [infer.py](tianyi/models/ltx23_claymation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.565091 |
