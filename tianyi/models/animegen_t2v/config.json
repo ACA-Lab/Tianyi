@@ -1,0 +1,56 @@
+{
+  "fps": 16,
+  "sampling": {
+    "num_frames": 81,
+    "width": 832,
+    "height": 480,
+    "num_inference_steps": 8,
+    "guidance_scale": 1.0,
+    "negative_prompt": "3d, cg, photo, stop, wait",
+    "output_type": "np"
+  },
+  "checkpoint": {
+    "repo_id": "aidealab/AnimeGen-T2V",
+    "revision": "ea04305bca418d988e4924a92a1e8ff67cb29a68",
+    "allow_patterns": [
+      "high_noise.safetensors",
+      "low_noise.safetensors"
+    ]
+  },
+  "lightning": {
+    "repo_id": "lightx2v/Wan2.2-Lightning",
+    "revision": "18bccf8884ec0a078eed79785eb4ef13ea16ce1e",
+    "allow_patterns": [
+      "Wan2.2-T2V-A14B-4steps-lora-250928/high_noise_model.safetensors",
+      "Wan2.2-T2V-A14B-4steps-lora-250928/low_noise_model.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+    "revision": "5be7df9619b54f4e2667b2755bc6a756675b5cd7",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00003.safetensors",
+      "text_encoder/model-00002-of-00003.safetensors",
+      "text_encoder/model-00003-of-00003.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer_2/config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapter_scales": [
+    2.0,
+    1.0
+  ],
+  "shift": 3.0,
+  "generator_device": "cuda:0",
+  "placement": "model"
+}
