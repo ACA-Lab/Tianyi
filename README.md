@@ -357,6 +357,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Lowpoly World (M001277)](tianyi/models/lowpoly_world/) | [infer.py](tianyi/models/lowpoly_world/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Mitsua Diffusion CC0 (M001284)](tianyi/models/mitsua_diffusion_cc0/) | [infer.py](tianyi/models/mitsua_diffusion_cc0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.40625 |
 | [Mitsua Diffusion One (M001285)](tianyi/models/mitsua_diffusion_one/) | [infer.py](tianyi/models/mitsua_diffusion_one/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41875 |
+| [Model Hub Stable Video Diffusion XT (M001294)](tianyi/models/model_hub_svd_xt/) | [infer.py](tianyi/models/model_hub_svd_xt/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8238522814223348 |
 | [Diffusion Fashion (M001295)](tianyi/models/diffusion_fashion/) | [infer.py](tianyi/models/diffusion_fashion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [LTX 2.3 Multi-Reference Character Storyboard (M001302)](tianyi/models/ltx23_character_storyboard/) | [infer.py](tianyi/models/ltx23_character_storyboard/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7871295060906514 |
 | [MyneFactory Base (M001310)](tianyi/models/mf_base/) | [infer.py](tianyi/models/mf_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
