@@ -10,6 +10,7 @@ if ! docker image inspect "$image" >/dev/null 2>&1; then
 fi
 
 exec docker run --rm --gpus "device=${GPU_ID:-0}" \
+    -e HF_ENDPOINT -e HF_HUB_OFFLINE \
     -v "$root:/workspace" -w /workspace \
     -v "${TIANYI_OUTPUT_DIR:-$root/outputs}:/outputs" \
     -v "${HF_HOME:-$HOME/.cache/huggingface}:/root/.cache/huggingface" \

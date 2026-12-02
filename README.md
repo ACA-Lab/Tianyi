@@ -7,6 +7,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HighRiseMixV2 (M000001)](tianyi/models/highrise_mix/) | [infer.py](tianyi/models/highrise_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [LiveArcaMix (M000002)](tianyi/models/live_arca_mix/) | [infer.py](tianyi/models/live_arca_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60000 |
 | [Dungeons-and-Diffusion (M000003)](tianyi/models/dungeons_and_diffusion/) | [infer.py](tianyi/models/dungeons_and_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
+| [DDPM MNIST (M000006)](tianyi/models/ddpm_mnist/) | [infer.py](tianyi/models/ddpm_mnist/infer.py) | [evaluate.py · MNIST feature KID](evaluation/mnist_kid/evaluate.py) | 62.85943368 |
 
 ## Inference
 
