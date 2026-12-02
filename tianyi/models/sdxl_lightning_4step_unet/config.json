@@ -1,0 +1,41 @@
+{
+  "checkpoint": {
+    "repo_id": "ByteDance/SDXL-Lightning",
+    "revision": "c9a24f48e1c025556787b0c58dd67a091ece2e44",
+    "filename": "sdxl_lightning_4step_unet.safetensors"
+  },
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+    "allow_patterns": [
+      "model_index.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "scheduler/scheduler_config.json",
+      "unet/config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 4,
+    "guidance_scale": 0,
+    "negative_prompt": null,
+    "num_images_per_prompt": 1,
+    "eta": 0.0,
+    "guidance_rescale": 0.0
+  }
+}
