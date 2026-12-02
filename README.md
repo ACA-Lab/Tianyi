@@ -304,6 +304,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MeinaMix V10 (M001250)](tianyi/models/meina_mix_v10/) | [infer.py](tianyi/models/meina_mix_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Diffusion-DPO SD1.5 (M001263)](tianyi/models/dpo_sd15_text2image_v1/) | [infer.py](tianyi/models/dpo_sd15_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Diffusion-DPO SDXL (M001264)](tianyi/models/dpo_sdxl_text2image_v1/) | [infer.py](tianyi/models/dpo_sdxl_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
+| [Midu Chinese Style Stable Diffusion 2 v0.1 (M001271)](tianyi/models/chinese_style_sd2_v0_1/) | [infer.py](tianyi/models/chinese_style_sd2_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2875 |
 | [Mitsua Diffusion CC0 (M001284)](tianyi/models/mitsua_diffusion_cc0/) | [infer.py](tianyi/models/mitsua_diffusion_cc0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.40625 |
 | [Mitsua Diffusion One (M001285)](tianyi/models/mitsua_diffusion_one/) | [infer.py](tianyi/models/mitsua_diffusion_one/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41875 |
 | [Diffusion Fashion (M001295)](tianyi/models/diffusion_fashion/) | [infer.py](tianyi/models/diffusion_fashion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |

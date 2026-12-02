@@ -1,0 +1,47 @@
+{
+  "checkpoint": {
+    "repo_id": "Midu/chinese-style-stable-diffusion-2-v0.1",
+    "revision": "e72171a8be05efab9a0de8e48d06cc569cd37217"
+  },
+  "component_files": [
+    "text_encoder/config.json",
+    "text_encoder/pytorch_model.bin",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.bin",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.bin"
+  ],
+  "load_options": {
+    "use_safetensors": false,
+    "safety_checker": null,
+    "feature_extractor": null
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "prediction_type": "v_prediction",
+    "interpolation_type": "linear",
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "sigma_min": null,
+    "sigma_max": null,
+    "timestep_spacing": "linspace",
+    "timestep_type": "discrete",
+    "steps_offset": 1,
+    "rescale_betas_zero_snr": false,
+    "final_sigmas_type": "zero"
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
