@@ -1,0 +1,11 @@
+{
+  "repo_id": "lllyasviel/sd-controlnet-normal",
+  "revision": "1cbed9b3ca84422e4a2f23c14b9f5a114742b31d",
+  "coco_condition": "dpt_normals",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  }
+}

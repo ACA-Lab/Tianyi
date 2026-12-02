@@ -38,6 +38,10 @@ def load_protocol(name):
         from .segmentation import SemanticSegmentation
 
         return SemanticSegmentation()
+    if name == "dpt_normals":
+        from .dpt_normals import DptNormals
+
+        return ConditionImage(DptNormals())
     return ConditionImage(PROTOCOLS[name] if name in PROTOCOLS else load_method(name))
 
 
