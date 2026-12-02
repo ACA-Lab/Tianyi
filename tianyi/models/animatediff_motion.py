@@ -9,7 +9,10 @@ def load_pipeline(config, *, scheduler_class):
     dtype = getattr(torch, config["dtype"])
     base = snapshot_download(**config["base"])
     motion = MotionAdapter.from_pretrained(
-        snapshot_download(**config["motion"]), torch_dtype=dtype, local_files_only=True
+        snapshot_download(**config["motion"]),
+        variant=config.get("motion_variant"),
+        torch_dtype=dtype,
+        local_files_only=True,
     )
     vae = AutoencoderKL.from_pretrained(
         snapshot_download(**config["vae"]), torch_dtype=dtype, local_files_only=True
