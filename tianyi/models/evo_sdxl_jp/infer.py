@@ -10,32 +10,10 @@ from diffusers import (
 )
 from diffusers.loaders import LoraLoaderMixin
 from huggingface_hub import hf_hub_download, snapshot_download
-from safetensors.torch import load_file
 from transformers import AutoTokenizer, CLIPTextModel
 
+from tianyi.models.sdxl_merge import load_weights, merge_unets
 from tianyi.models.text_to_image import run_cli
-
-
-def load_weights(source):
-    path = hf_hub_download(**source)
-    if path.endswith(".safetensors"):
-        return load_file(path, device="cpu")
-    return torch.load(path, map_location="cpu", weights_only=True)
-
-
-def merge_unets(sources, mix):
-    coefficients = {group: torch.tensor(values) for group, values in mix.items()}
-    merged = {}
-    for key in list(sources[0]):
-        group = (
-            "attention"
-            if any(name in key for name in ("to_k", "to_q", "to_v", "to_out.0"))
-            else "convolution"
-        )
-        stacked = torch.stack([source.pop(key) for source in sources])
-        weights = coefficients[group].view((-1,) + (1,) * (stacked.ndim - 1))
-        merged[key] = (stacked * weights).sum(dim=0)
-    return merged
 
 
 def load_pipeline(config, device="cuda:0"):

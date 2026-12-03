@@ -751,6 +751,11 @@ case "$profile" in
                 bin="/opt/tianyi/vqgan-jax/bin:$bin"
                 runtime_env=(-e XLA_PYTHON_CLIENT_PREALLOCATE=false)
                 ;;
+            a100-cu124-sdxl029)
+                required_label=io.github.aca-lab.tianyi.sdxl029
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sdxl029)
+                ;;
             a100-cu124-parquet19)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1
