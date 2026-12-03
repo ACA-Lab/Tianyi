@@ -1102,6 +1102,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Portrait+ (M002232)](tianyi/models/portrait_plus/) | [infer.py](tianyi/models/portrait_plus/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [Timeless Diffusion (M002233)](tianyi/models/timeless_diffusion/) | [infer.py](tianyi/models/timeless_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5499999999999999 |
 | [WavyFusion (M002234)](tianyi/models/wavyfusion/) | [infer.py](tianyi/models/wavyfusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [Z-Image-Turbo DeJPEG Detailed (M002235)](tianyi/models/z_image_turbo_dejpeg/) | [infer.py](tianyi/models/z_image_turbo_dejpeg/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [whywexist111/whywexist111-buterfiles-32 (M002240)](tianyi/models/whywexist111_butterflies_32/) | [infer.py](tianyi/models/whywexist111_butterflies_32/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 365.1672497245498 |
 | [FLUX.1 Dev Dedistilled Mix Tuned FP8 (M002241)](tianyi/models/flux_dev_dedistilled_mix_fp8/) | [infer.py](tianyi/models/flux_dev_dedistilled_mix_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.887500 |
 | [wikeeyang Flux2-Klein-9B-True-V1 (M002242)](tianyi/models/flux2_klein_9b_true_v1/) | [infer.py](tianyi/models/flux2_klein_9b_true_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.782 |
