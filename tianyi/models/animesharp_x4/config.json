@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "Kim2091/AnimeSharp",
+    "revision": "7696d95ced82b0c1f2a41f6ac73336133f0a90e1",
+    "filename": "4x-AnimeSharp.safetensors"
+  },
+  "evaluation_profile": "a100-cu124-ltx"
+}
