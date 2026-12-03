@@ -1,4 +1,4 @@
-"""Shared Clean-FID 0.1.35 CPU scoring for the archived distribution tests."""
+"""Shared Clean-FID 0.1.35 scoring for the archived distribution tests."""
 
 from pathlib import Path
 
@@ -24,12 +24,12 @@ def prepare_inception():
         path.symlink_to(cache)
 
 
-def score_folders(generated, reference, *, batch_size, kid_seed):
+def score_folders(generated, reference, *, batch_size, kid_seed, device="cpu"):
     np.random.seed(kid_seed)
     kwargs = dict(
         fdir2=str(reference),
         mode="clean",
-        device=torch.device("cpu"),
+        device=torch.device(device),
         batch_size=batch_size,
         num_workers=0,
     )

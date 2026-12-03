@@ -101,7 +101,11 @@ def main():
                     f"Expected {protocol['reference_count']} reference images, got {count}"
                 )
             score, kid = score_folders(
-                generated, reference, batch_size=batch, kid_seed=protocol["kid_seed"]
+                generated,
+                reference,
+                batch_size=batch,
+                kid_seed=protocol["kid_seed"],
+                device=protocol.get("device", "cpu"),
             )
     result = {"fid": score, "kid": kid, "generated": 100, "reference": count}
     (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")

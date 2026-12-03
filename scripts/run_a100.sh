@@ -59,6 +59,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-ctm)
+                required_label=io.github.aca-lab.tianyi.ctm
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ctm/code:/opt/tianyi/ctm/deps:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-candle-video)
                 required_label=io.github.aca-lab.tianyi.candle-video
                 required_value=1

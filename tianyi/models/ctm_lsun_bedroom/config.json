@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "Sony/ctm-lsun-bedroom",
+    "revision": "a2f7bafc6c245a31bed9d45c6b1ce84c61ce3220",
+    "filename": "ctm_ckpt/031000/ema_0.999_031000.pt"
+  },
+  "model": {
+    "data_name": "bedroom",
+    "image_size": 256,
+    "num_channels": 256,
+    "num_res_blocks": 2,
+    "num_head_channels": 64,
+    "attention_resolutions": "32,16,8",
+    "resblock_updown": true,
+    "use_fp16": true,
+    "use_scale_shift_norm": false,
+    "class_cond": false,
+    "attention_type": "flash",
+    "training_mode": "ctm",
+    "sampler": "exact",
+    "sampling_steps": 1
+  },
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "device": "cuda",
+    "reference": "lsun_validation",
+    "category": "bedroom",
+    "reference_count": 300,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}

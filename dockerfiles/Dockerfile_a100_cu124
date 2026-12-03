@@ -2144,5 +2144,15 @@ COPY --from=turbowan13_build /opt/tianyi/turbowan13 /opt/tianyi/turbowan13
 LABEL io.github.aca-lab.tianyi.turbowan13=1
 
 
+# Sony's one-step LSUN sampler calls FlashAttention through its FP16 U-Net.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/ctm && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/sony/ctm/tar.gz/$SONY_CTM_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/code/LICENSE' '*/code/image_sample.py' '*/code/cm' '*/code/pg_modules/diffaug.py' \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" blobfile==3.1.0 pycryptodomex==3.23.0 lxml==6.1.3 \
+    && ln -s /opt/tianyi/live2diff/deps/xformers "$root/deps/xformers" \
+    && PYTHONPATH="$root/code:$root/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c "import image_sample; from cm.unet import QKVFlashAttention"
+LABEL io.github.aca-lab.tianyi.ctm=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
