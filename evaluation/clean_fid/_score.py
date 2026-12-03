@@ -96,6 +96,10 @@ def main():
                 count = anime_faces_zip(reference, protocol["reference_count"])
             elif dataset == "few_shot_anime_faces":
                 count = few_shot_anime_faces(reference, protocol["reference_size"])
+            elif dataset == "wikiart_paintings":
+                from evaluation.clean_fid.wikiart import wikiart_paintings
+
+                count = wikiart_paintings(reference)
             elif dataset == "hf_parquet_rgb":
                 count = hf_parquet_rgb(
                     reference, protocol["dataset"], protocol["reference_size"]

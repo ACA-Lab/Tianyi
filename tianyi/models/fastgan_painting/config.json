@@ -1,0 +1,12 @@
+{
+  "repo_id": "huggan/fastgan-few-shot-painting",
+  "revision": "ad09733cb9f5c862398ffb0f3af262cea4d45a47",
+  "evaluation": {
+    "profile": "a100-cu124-parquet19",
+    "reference": "wikiart_paintings",
+    "reference_count": 1000,
+    "generated_size": 256,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}
