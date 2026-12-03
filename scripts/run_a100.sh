@@ -69,10 +69,15 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lightning19)
                 ;;
+            a100-cu124-diffusers-gguf)
+                required_label=io.github.aca-lab.tianyi.diffusers-gguf
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/gguf)
+                ;;
             a100-cu124-lightx2v)
                 required_label=io.github.aca-lab.tianyi.lightx2v
                 required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/lightx2v:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/lightx2v:/opt/tianyi/gguf:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
                 ;;
             a100-cu124-wan21)
                 required_label=io.github.aca-lab.tianyi.wan21

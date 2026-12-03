@@ -437,11 +437,16 @@ RUN . /opt/tianyi/video-sources.env \
     && python -m compileall -q /opt/tianyi/wan21/wan
 LABEL io.github.aca-lab.tianyi.wan21=1
 
+# GGUF 0.13 requires SentencePiece 0.2.0 for the Wan and LightX2V loaders.
+RUN python -m pip install --no-deps --target /opt/tianyi/gguf gguf==0.13.0 sentencepiece==0.2.0 \
+    && PYTHONPATH=/opt/tianyi/gguf python -c "from gguf import GGUFReader; import sentencepiece"
+LABEL io.github.aca-lab.tianyi.diffusers-gguf=1
+
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/lightx2v \
         "https://codeload.github.com/ModelTC/LightX2V/tar.gz/${LIGHTX2V_REVISION}" \
         loguru==0.7.3 pyzmq==26.2.1 prometheus-client==0.21.1 \
-    && SKIP_PLATFORM_CHECK=1 PYTHONPATH=/opt/tianyi/lightx2v:/opt/tianyi/diffusers038:/opt/tianyi/transformers457 \
+    && SKIP_PLATFORM_CHECK=1 PYTHONPATH=/opt/tianyi/lightx2v:/opt/tianyi/gguf:/opt/tianyi/diffusers038:/opt/tianyi/transformers457 \
         python -c "from lightx2v import LightX2VPipeline; import gguf, prometheus_client, zmq"
 LABEL io.github.aca-lab.tianyi.lightx2v=1
 
