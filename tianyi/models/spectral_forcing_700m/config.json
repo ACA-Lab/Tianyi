@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "weepiess2383/Spectral_Forcing",
+    "revision": "e79fff1674b9d1dbee3ad61ceb16b5b7995dcd44",
+    "filename": "output_700M_linear_60ep/checkpoint-last.pth"
+  },
+  "denoiser": {
+    "model": "JiT-700M",
+    "img_size": 256,
+    "window_size": null,
+    "disable_dct_patchify": false,
+    "disable_dct_scale_schedule": false,
+    "dct_fixed_scale": 1.0,
+    "pred_param": "x",
+    "hybrid_x_weight_mode": "one_minus_t",
+    "hybrid_x_weight_power": 1.0,
+    "hybrid_x_weight_min": 0.0,
+    "hybrid_x_weight_max": 1.0,
+    "class_num": 1000,
+    "attn_dropout": 0.0,
+    "proj_dropout": 0.0,
+    "label_drop_prob": 0.1,
+    "P_mean": -0.8,
+    "P_std": 0.8,
+    "t_eps": 0.05,
+    "noise_scale": 1.0,
+    "ema_decay1": 0.9999,
+    "ema_decay2": 0.9996,
+    "sampling_method": "heun",
+    "num_sampling_steps": 50,
+    "cfg": 2.9,
+    "interval_min": 0.1,
+    "interval_max": 1.0
+  }
+}

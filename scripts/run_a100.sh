@@ -58,6 +58,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/deepfloyd-if:/opt/tianyi/unipic)
                 ;;
+            a100-cu124-spectral-forcing)
+                required_label=io.github.aca-lab.tianyi.spectral-forcing
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/spectral-forcing)
+                ;;
             a100-cu124-facm)
                 required_label=io.github.aca-lab.tianyi.facm
                 required_value=1

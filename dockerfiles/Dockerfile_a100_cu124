@@ -1443,6 +1443,14 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/facm.tgz
 LABEL io.github.aca-lab.tianyi.facm=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/spectral-forcing && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/WeichenFan/Spectral_Forcing/tar.gz/$SPECTRAL_FORCING_REVISION" -o /tmp/spectral-forcing.tgz \
+    && tar -xzf /tmp/spectral-forcing.tgz -C "$root" --strip-components=1 --wildcards '*/denoiser.py' '*/model_jit.py' '*/util/model_util.py' '*/LICENSE' \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from denoiser import Denoiser" \
+    && rm /tmp/spectral-forcing.tgz
+LABEL io.github.aca-lab.tianyi.spectral-forcing=1
+
 # HiDream O1's BF16 and FP8 storage checkpoints use different attention paths.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/hidream-o1 && fp8=/opt/tianyi/hidream-o1-fp8 \
