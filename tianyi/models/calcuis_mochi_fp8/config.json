@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "repo_id": "calcuis/mochi",
+      "revision": "54a99c5a80694efcb29b454cf2e1c731682b8a85",
+      "folder": "diffusion_models",
+      "filename": "mochi_fp8_e4m3fn.safetensors"
+    },
+    {
+      "repo_id": "calcuis/mochi",
+      "revision": "54a99c5a80694efcb29b454cf2e1c731682b8a85",
+      "folder": "text_encoders",
+      "filename": "t5xxl_fp8_e4m3fn.safetensors"
+    },
+    {
+      "repo_id": "calcuis/mochi",
+      "revision": "54a99c5a80694efcb29b454cf2e1c731682b8a85",
+      "folder": "vae",
+      "filename": "mochi_vae_fp8_e4m3fn.safetensors"
+    }
+  ],
+  "server_args": [
+    "--lowvram",
+    "--reserve-vram",
+    "6",
+    "--cpu-vae"
+  ],
+  "vbench_metric": "vbench_macro_mean_16dims_T2V_proxy_15prompts_25f_512sq_30step",
+  "vbench_decoded_frames": 25
+}
