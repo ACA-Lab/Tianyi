@@ -1,0 +1,20 @@
+{
+  "base": {
+    "repo_id": "Qwen/Qwen-Image-2512",
+    "revision": "25468b98e3276ca6700de15c6628e51b7de54a26"
+  },
+  "transformer": {
+    "repo_id": "QuantFunc/Nunchaku-Qwen-Image-2512",
+    "revision": "f83063730037351fdb02f1d4b91f0d66aed47659",
+    "filename": "nunchaku_qwen_image_2512_best_quality_int4.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1664,
+    "height": 928,
+    "num_inference_steps": 50,
+    "max_sequence_length": 512,
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0
+  }
+}
