@@ -1,0 +1,15 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+  "revision": "32773329fbe7e81a90ef971740e8ba4b0364ecf3",
+  "lora": {
+    "repo_id": "thedeoxen/FLUX.2-klein-9B-manga-colorization-by-reference-LORA",
+    "revision": "f12718f072b6f3d0067c5bccedc5a479bf518685",
+    "weight_name": "manga_colorization.safetensors"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0
+  }
+}
