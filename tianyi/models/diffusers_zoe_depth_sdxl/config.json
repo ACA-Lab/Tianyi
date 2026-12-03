@@ -1,0 +1,24 @@
+{
+  "base": {
+    "pretrained_model_name_or_path": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+    "add_watermarker": false
+  },
+  "controlnet": {
+    "pretrained_model_name_or_path": "diffusers/controlnet-zoe-depth-sdxl-1.0",
+    "revision": "da3ed44922f9d6a0281d514cac7cc11a7555b076"
+  },
+  "sampling": {
+    "width": 768,
+    "height": 576,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "controlnet_conditioning_scale": 0.55
+  },
+  "evaluation_profile": "a100-cu124-zoedepth",
+  "vae": {
+    "pretrained_model_name_or_path": "madebyollin/sdxl-vae-fp16-fix",
+    "revision": "207b116dae70ace3637169f1ddd2434b91b3a8cd"
+  },
+  "condition": "zoe"
+}

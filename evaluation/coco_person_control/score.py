@@ -93,6 +93,12 @@ def prepare_cases(directory, config, kind):
         from evaluation.coco_person_control.midas import Midas
 
         depth_map = Midas((config["sampling"]["height"], config["sampling"]["width"]))
+    elif kind == "zoe":
+        from evaluation.coco_person_control.zoe import ZoeDepth
+
+        depth_map = ZoeDepth(
+            (config["sampling"]["width"], config["sampling"]["height"])
+        )
     for index, (row, source) in enumerate(coco_sources(directory, records)):
         name = f"{index:03d}_{row['image_id']:012d}.png"
         condition = inputs / name
@@ -100,7 +106,7 @@ def prepare_cases(directory, config, kind):
             if kind == "openpose":
                 width = max(2, min(photo.size) // 180)
                 control = draw_pose(photo.size, row["keypoints"], line_width=width)
-            elif kind == "midas":
+            elif kind in ("midas", "zoe"):
                 control = depth_map(photo.convert("RGB"))
             else:
                 control = canny_map(photo.convert("RGB"))

@@ -2445,5 +2445,18 @@ RUN root=/opt/tianyi/michelangelo \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/lightning19:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from michelangelo.models.asl_diffusion.clip_asl_diffuser_pl_module import ClipASLDiffuser"
 LABEL io.github.aca-lab.tianyi.michelangelo=1
 
+# ZoeDepth supplies the depth conditions for the COCO ControlNet evaluation.
+COPY zoedepth-midas.patch /tmp/zoedepth-midas.patch
+RUN root=/opt/tianyi/zoedepth \
+    && mkdir -p "$root/zoe" "$root/midas" \
+    && curl -fsSL https://codeload.github.com/isl-org/ZoeDepth/tar.gz/d87f17b2f5fdcb174cf4fb115491f4a6c60de152 \
+        | tar xz -C "$root/zoe" --strip-components=1 --wildcards '*/zoedepth/*' '*/LICENSE' \
+    && curl -fsSL https://codeload.github.com/isl-org/MiDaS/tar.gz/454597711a62eabcbf7d1e89f3fb9f569051ac9b \
+        | tar xz -C "$root/midas" --strip-components=1 --wildcards '*/midas/*' '*/hubconf.py' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/zoedepth-midas.patch \
+    && /opt/python310/bin/python -m pip install matplotlib==3.10.9 \
+    && PYTHONPATH="$root/zoe" /opt/python310/bin/python -c "from zoedepth.models.builder import build_model; from zoedepth.utils.misc import colorize"
+LABEL io.github.aca-lab.tianyi.zoedepth=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

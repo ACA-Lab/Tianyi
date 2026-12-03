@@ -786,6 +786,11 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(--shm-size=12g -e PYTHONPATH=/opt/tianyi/michelangelo:/opt/tianyi/michelangelo/deps:/opt/tianyi/lightning19:/opt/tianyi/skimage025)
                 ;;
+            a100-cu124-zoedepth)
+                required_label=io.github.aca-lab.tianyi.zoedepth
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/zoedepth/zoe -e TIANYI_MIDAS_SOURCE=/opt/tianyi/zoedepth/midas)
+                ;;
             a100-cu124-parquet19)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1

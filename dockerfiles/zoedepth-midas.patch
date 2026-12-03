@@ -1,0 +1,31 @@
+--- a/midas/midas/backbones/beit.py
++++ b/midas/midas/backbones/beit.py
+@@ -99,2 +99,2 @@
+-        x = x + self.drop_path(self.attn(self.norm1(x), resolution, shared_rel_pos_bias=shared_rel_pos_bias))
+-        x = x + self.drop_path(self.mlp(self.norm2(x)))
++        x = x + self.drop_path1(self.attn(self.norm1(x), resolution, shared_rel_pos_bias=shared_rel_pos_bias))
++        x = x + self.drop_path2(self.mlp(self.norm2(x)))
+@@ -102 +102 @@
+-        x = x + self.drop_path(self.gamma_1 * self.attn(self.norm1(x), resolution,
++        x = x + self.drop_path1(self.gamma_1 * self.attn(self.norm1(x), resolution,
+@@ -104 +104 @@
+-        x = x + self.drop_path(self.gamma_2 * self.mlp(self.norm2(x)))
++        x = x + self.drop_path2(self.gamma_2 * self.mlp(self.norm2(x)))
+--- a/zoe/zoedepth/models/base_models/midas.py
++++ b/zoe/zoedepth/models/base_models/midas.py
+@@ -23,0 +24,2 @@
++
++import os
+@@ -341 +343 @@
+-        midas = torch.hub.load("intel-isl/MiDaS", midas_model_type,
++        midas = torch.hub.load(os.environ["TIANYI_MIDAS_SOURCE"], midas_model_type, source="local",
+--- a/zoe/zoedepth/models/model_io.py
++++ b/zoe/zoedepth/models/model_io.py
+@@ -40,0 +41,2 @@
++        if k.endswith("relative_position_index"):
++            continue
+--- a/zoe/zoedepth/utils/misc.py
++++ b/zoe/zoedepth/utils/misc.py
+@@ -135 +135 @@
+-    cmapper = matplotlib.cm.get_cmap(cmap)
++    cmapper = matplotlib.colormaps[cmap]
