@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "repo_id": "wikeeyang/Magic-Wan-Image-V2",
+      "revision": "6a9ebe6b929d78d5cb2f8bc6253be31a061963c3",
+      "filename": "Magic-Wan-Image-v2_fp8.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--reserve-vram",
+    "2",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
