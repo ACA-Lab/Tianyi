@@ -874,6 +874,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Midjourney Graffiti (M001825)](tianyi/models/midjourney_graffiti/) | [infer.py](tianyi/models/midjourney_graffiti/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [MidJourney PaperCut (M001826)](tianyi/models/midjourney_papercut/) | [infer.py](tianyi/models/midjourney_papercut/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5 |
 | [Midjourney v4 PaintArt (M001827)](tianyi/models/midjourney_paintart/) | [infer.py](tianyi/models/midjourney_paintart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
+| [Shakker AWPortrait-FL (M001828)](tianyi/models/shakker_awportrait_fl/) | [infer.py](tianyi/models/shakker_awportrait_fl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.90625 |
 | [Shakker AWPortrait-QW (M001829)](tianyi/models/shakker_awportrait_qw/) | [infer.py](tianyi/models/shakker_awportrait_qw/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
 | [Shakker AWPortrait-Z (M001830)](tianyi/models/shakker_awportrait_z/) | [infer.py](tianyi/models/shakker_awportrait_z/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [FLUX AWPortraitCN LoRA (M001831)](tianyi/models/shakker_awportrait_cn/) | [infer.py](tianyi/models/shakker_awportrait_cn/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |
