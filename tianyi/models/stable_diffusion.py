@@ -95,7 +95,7 @@ def load_embedded_single_file(config, *, scheduler_class):
     return _load_embedded_pipeline(checkpoint, base, scheduler)
 
 
-def load_sd15_single_file(config):
+def load_sd15_single_file(config, *, upcast_vae=True):
     """Use the original SD 1.5 Diffusers configuration with a merged checkpoint."""
     checkpoint = hf_hub_download(**config["checkpoint"])
     base = snapshot_download(
@@ -110,30 +110,32 @@ def load_sd15_single_file(config):
         ],
     )
     scheduler = PNDMScheduler.from_pretrained(base, subfolder="scheduler")
-    return _load_embedded_pipeline(checkpoint, base, scheduler)
+    return _load_embedded_pipeline(checkpoint, base, scheduler, upcast_vae=upcast_vae)
 
 
-def _load_embedded_pipeline(checkpoint, base, scheduler):
-    vae = Float32Decoder.from_single_file(
-        checkpoint,
-        config=base,
-        subfolder="vae",
-        torch_dtype=torch.float16,
-        local_files_only=True,
-    )
+def _load_embedded_pipeline(checkpoint, base, scheduler, *, upcast_vae=True):
     processor = CLIPImageProcessor.from_pretrained(
         base, subfolder="feature_extractor", local_files_only=True
     )
+    components = {"feature_extractor": processor}
+    if upcast_vae:
+        components["vae"] = Float32Decoder.from_single_file(
+            checkpoint,
+            config=base,
+            subfolder="vae",
+            torch_dtype=torch.float16,
+            local_files_only=True,
+        )
     pipe = StableDiffusionPipeline.from_single_file(
         checkpoint,
         config=base,
-        vae=vae,
         scheduler=scheduler,
-        feature_extractor=processor,
         safety_checker=None,
         torch_dtype=torch.float16,
         local_files_only=True,
+        **components,
     ).to("cuda:0")
-    pipe.vae.float()
-    pipe.vae.register_to_config(force_upcast=False)
+    if upcast_vae:
+        pipe.vae.float()
+        pipe.vae.register_to_config(force_upcast=False)
     return pipe

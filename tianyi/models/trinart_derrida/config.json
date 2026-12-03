@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "naclbit/trinart_derrida_characters_v2_stable_diffusion",
+    "revision": "8be0b8a638c17ed3820e5026928c26fa0d75f85e",
+    "filename": "derrida_final.ckpt"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}

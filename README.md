@@ -917,6 +917,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Vintage Ads LoRA (M001308)](tianyi/models/multimodalart_flux_vintage_ads/) | [infer.py](tianyi/models/multimodalart_flux_vintage_ads/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9624999999999999 |
 | [MyneFactory Base (M001310)](tianyi/models/mf_base/) | [infer.py](tianyi/models/mf_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [TrinArt Characters 19.2M (M001312)](tianyi/models/trinart_characters/) | [infer.py](tianyi/models/trinart_characters/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
+| [TrinArt Derrida Characters v2 (M001313)](tianyi/models/trinart_derrida/) | [infer.py](tianyi/models/trinart_derrida/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Trinart Stable Diffusion CUDA successor (M001314)](tianyi/models/trinart_cuda_successor/) | [infer.py](tianyi/models/trinart_cuda_successor/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4125 |
 | [Trinart Stable Diffusion v2 (M001315)](tianyi/models/trinart_stable_diffusion_v2/) | [infer.py](tianyi/models/trinart_stable_diffusion_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Nagayama Mistral 7B (M001316)](tianyi/models/nagayama_mistral/) | [infer.py](tianyi/models/nagayama_mistral/infer.py) | [evaluate.py · WikiText-2 token perplexity](evaluation/wikitext2_perplexity/evaluate.py) | 6.05860986613029 |
