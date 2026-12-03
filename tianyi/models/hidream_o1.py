@@ -13,8 +13,8 @@ from tianyi.models.video_diffusion import read_requests
 
 
 @torch.inference_mode()
-def run(config_path, description):
-    requests = read_requests(description)
+def run(config_path, description, *, editing=False):
+    requests = read_requests(description, image_conditioned=editing)
     config = json.loads(config_path.read_text())
     if config["fp8_checkpoint"]:
         torch.set_num_threads(8)
@@ -36,7 +36,7 @@ def run(config_path, description):
             model=model,
             processor=processor,
             prompt=request["prompt"],
-            ref_image_paths=[],
+            ref_image_paths=[str(request["image"])] if editing else [],
             seed=request["seed"],
             timesteps_list=timesteps,
             **sampling,
