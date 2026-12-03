@@ -1078,6 +1078,12 @@ case "$profile" in
                 runtime_env=(-e TIANYI_COMFY_ROOT=/opt/tianyi/sulphur-q4/ComfyUI)
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-turbodiffusion)
+                required_label=io.github.aca-lab.tianyi.turbodiffusion
+                required_value=1
+                bin="/opt/tianyi/turbodiffusion/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/turbodiffusion/src:/opt/tianyi/turbodiffusion/src/turbodiffusion)
+                ;;
             a100-cu124-ltx) bin="/opt/comfy/bin:$bin" ;;
             a100-cu124-flash-attn|a100-cu124-imgedit-eval) runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn) ;;
             *) required_label= ;;

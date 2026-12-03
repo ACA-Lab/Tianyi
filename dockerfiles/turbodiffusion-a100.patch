@@ -1,0 +1,16 @@
+--- a/setup.py
++++ b/setup.py
+@@ -43,7 +43 @@
+-cc_flag = [
+-    "-gencode", "arch=compute_120a,code=sm_120a",
+-    "-gencode", "arch=compute_100,code=sm_100",
+-    "-gencode", "arch=compute_90,code=sm_90",
+-    "-gencode", "arch=compute_89,code=sm_89",
+-    "-gencode", "arch=compute_80,code=sm_80"
+-]
++cc_flag = ["-gencode", "arch=compute_80,code=sm_80"]
+--- a/turbodiffusion/SLA/utils.py
++++ b/turbodiffusion/SLA/utils.py
+@@ -39 +39 @@
+-    x_mean = tl.sum(x, axis=0, dtype=tl.float32) / nx
++    x_mean = tl.sum(x.to(tl.float32), axis=0) / nx

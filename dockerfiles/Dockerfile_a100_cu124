@@ -1272,6 +1272,29 @@ RUN /opt/python310/bin/python -m pip install 'setuptools>=64' wheel ninja \
     && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels \
         /opt/3dtopia-xl/dva/mvp/extensions/mvpraymarch /opt/3dtopia-xl/dva/mvp/extensions/utils /tmp/nvdiffrast
 
+FROM geometry_build AS turbodiffusion_build
+COPY build-sm80-flash.sh /opt/tianyi/build-sm80-flash.sh
+COPY turbodiffusion-a100.patch /tmp/turbodiffusion-a100.patch
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/turbodiffusion && src="$root/src" && mkdir -p "$src" \
+    && /opt/python310/bin/python -m venv --system-site-packages "$root/env" && py="$root/env/bin/python" \
+    && "$py" -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu126 torch==2.8.0 torchvision==0.23.0 \
+    && "$py" -m pip install --no-cache-dir numpy==2.2.6 transformers==4.50.0 fvcore==0.1.5.post20221221 nvidia-ml-py==12.560.30 \
+        loguru==0.7.2 pandas==2.3.3 ninja==1.11.1.3 wheel==0.45.1 setuptools==80.9.0 packaging==25.0 \
+    && export CPATH="$("$py" -c 'import site; from pathlib import Path; print(":".join(str(p) for root in site.getsitepackages() for p in Path(root).glob("nvidia/*/include")))')" \
+    && /bin/bash /opt/tianyi/build-sm80-flash.sh "$py" "$CUDA_HOME" \
+    && curl -fsSL "https://codeload.github.com/thu-ml/TurboDiffusion/tar.gz/$TURBODIFFUSION_REVISION" -o /tmp/turbodiffusion.tgz \
+    && tar -xzf /tmp/turbodiffusion.tgz --strip-components=1 -C "$src" --wildcards --no-wildcards-match-slash \
+        '*/LICENSE' '*/README.md' '*/setup.py' '*/pyproject.toml' '*/turbodiffusion' \
+    && cutlass="$src/turbodiffusion/ops/cutlass" && mkdir -p "$cutlass" \
+    && curl -fsSL "https://codeload.github.com/NVIDIA/cutlass/tar.gz/$TURBODIFFUSION_CUTLASS_REVISION" -o /tmp/turbo-cutlass.tgz \
+    && tar -xzf /tmp/turbo-cutlass.tgz --strip-components=1 -C "$cutlass" --wildcards --no-wildcards-match-slash '*/LICENSE.txt' '*/include' '*/tools/util/include' \
+    && patch -l --fuzz=0 -d "$src" -p1 < /tmp/turbodiffusion-a100.patch \
+    && cd "$src" && PATH="$root/env/bin:$PATH" TORCH_CUDA_ARCH_LIST=8.0 MAX_JOBS=4 \
+        LIBRARY_PATH="$CUDA_HOME/targets/x86_64-linux/lib/stubs" "$py" setup.py build_ext --build-lib "$src" \
+    && "$py" -c "import torch, flash_attn_2_cuda, turbo_diffusion_ops" \
+    && rm -rf build "$cutlass/include" "$cutlass/tools" /tmp/turbo-cutlass.tgz /tmp/turbodiffusion.tgz /tmp/turbodiffusion-a100.patch
+
 FROM geometry_build AS flashvsr_build
 RUN . /opt/tianyi/model-sources.env \
     && src=/tmp/block-sparse-attention \
@@ -1786,7 +1809,7 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/spandrel.tgz
 LABEL io.github.aca-lab.tianyi.spandrel041=1
 
-COPY build-minisora-flash.sh /tmp/build-minisora-flash.sh
+COPY build-sm80-flash.sh /opt/tianyi/build-sm80-flash.sh
 ARG MINISORA_PYTHON=https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.11.18%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
 RUN . /opt/tianyi/video-sources.env \
     && root=/opt/tianyi/minisora && mkdir -p "$root" \
@@ -1799,10 +1822,14 @@ RUN . /opt/tianyi/video-sources.env \
     && "$py" -m pip install --no-cache-dir transformers==4.57.1 diffusers==0.35.2 peft==0.18.0 accelerate==1.11.0 \
         huggingface-hub==0.36.0 tokenizers==0.22.1 safetensors==0.6.2 einops==0.8.1 numpy==2.3.4 pillow==11.3.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 \
     && "$py" -m pip install --no-cache-dir ninja==1.11.1.3 wheel==0.45.1 setuptools==80.9.0 packaging==25.0 \
-    && /bin/bash /tmp/build-minisora-flash.sh "$py" \
+    && /bin/bash /opt/tianyi/build-sm80-flash.sh "$py" \
     && PYTHONPATH="$root/src" "$py" -c "import torch, flash_attn_2_cuda; from minisora.models import DiTPipeline" \
-    && rm /tmp/minisora-python.tgz /tmp/minisora.tgz /tmp/build-minisora-flash.sh
+    && rm /tmp/minisora-python.tgz /tmp/minisora.tgz
 LABEL io.github.aca-lab.tianyi.minisora=1
+
+COPY --from=turbodiffusion_build /opt/tianyi/turbodiffusion /opt/tianyi/turbodiffusion
+LABEL io.github.aca-lab.tianyi.turbodiffusion=1
+
 
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

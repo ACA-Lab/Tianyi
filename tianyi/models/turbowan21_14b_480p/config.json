@@ -1,0 +1,29 @@
+{
+  "model": {
+    "repo_id": "TurboDiffusion/TurboWan2.1-T2V-14B-480P",
+    "revision": "2efcbc4fcfa180404a03d1ea654dccf09bdb3560"
+  },
+  "checkpoints": {
+    "--dit_path": "TurboWan2.1-T2V-14B-480P-quant.pth"
+  },
+  "entrypoint": "wan2.1_t2v_infer.py",
+  "arguments": [
+    "--model",
+    "Wan2.1-14B",
+    "--resolution",
+    "480p",
+    "--num_frames",
+    "81",
+    "--num_samples",
+    "1",
+    "--num_steps",
+    "4",
+    "--attention_type",
+    "sla",
+    "--sla_topk",
+    "0.1",
+    "--quant_linear"
+  ],
+  "vbench_decoded_frames": 81,
+  "vbench_metric": "vbench_macro_mean_16"
+}
