@@ -1,0 +1,22 @@
+{
+  "repo_id": "yejunliang23/ShapeLLM-7B-omni",
+  "revision": "b9922e4feb9bfbffe5f1c9941146b8a8f1fb124e",
+  "allow_patterns": [
+    "added_tokens.json",
+    "chat_template.json",
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "model-00001-of-00004.safetensors",
+    "model-00002-of-00004.safetensors",
+    "model-00003-of-00004.safetensors",
+    "model-00004-of-00004.safetensors",
+    "model.safetensors.index.json",
+    "preprocessor_config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "trainer_state.json",
+    "vocab.json"
+  ]
+}
