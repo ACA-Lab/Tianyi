@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Painting",
+    "revision": "816525eec7e1681da436378c04cfa1a44e6b24f7",
+    "filename": "painting_50_epochs.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}
