@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "Anibaaal/Flux-Fusion-DS-merge-gguf-nf4-fp4-fp8-fp16",
+    "revision": "94fdba188396c46afd25e0ea8eb803f7b4b9fb4d",
+    "filename": "FluxFusionDS_v0_fp8-e4m3fn_clip_vae.safetensors"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "shift": 1.0,
+    "use_dynamic_shifting": false,
+    "base_shift": 0.5,
+    "max_shift": 1.15,
+    "base_image_seq_len": 256,
+    "max_image_seq_len": 4096,
+    "invert_sigmas": false,
+    "shift_terminal": null,
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "time_shift_type": "exponential",
+    "stochastic_sampling": false
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "height": 1024,
+    "width": 1024,
+    "guidance_scale": 3.5,
+    "num_inference_steps": 28,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  }
+}

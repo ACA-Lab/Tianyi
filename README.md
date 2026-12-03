@@ -77,6 +77,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX The Point LoRA (M000134)](tianyi/models/the_point_flux/) | [infer.py](tianyi/models/the_point_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [ThisPerson for Qwen Image Edit 2509 (M000140)](tianyi/models/qwen_edit_thisperson/) | [infer.py](tianyi/models/qwen_edit_thisperson/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.7 |
 | [RPG v4 (M000141)](tianyi/models/rpg_v4/) | [infer.py](tianyi/models/rpg_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
+| [FLUX Fusion DS v0 FP8 (M000143)](tianyi/models/flux_fusion_ds_v0_fp8/) | [infer.py](tianyi/models/flux_fusion_ds_v0_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85625 |
 | [Kukicha (M000144)](tianyi/models/kukicha/) | [infer.py](tianyi/models/kukicha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [FLUX.1-dev Abliterated (M000145)](tianyi/models/flux_1_dev_abliterated/) | [infer.py](tianyi/models/flux_1_dev_abliterated/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [FLUX.1-dev Abliterated v2 (M000146)](tianyi/models/flux_1_dev_abliterated_v2/) | [infer.py](tianyi/models/flux_1_dev_abliterated_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.03125 |
