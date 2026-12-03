@@ -1,7 +1,14 @@
-"""Load the FP16 SDXL ControlNet used for the COCO-conditioned GenEval runs."""
+"""Load the FP16 SDXL ControlNet for caption-conditioned generation."""
 
 import torch
-from diffusers import ControlNetModel, StableDiffusionXLControlNetPipeline
+from diffusers import (
+    ControlNetModel,
+    DPMSolverMultistepScheduler,
+    StableDiffusionXLControlNetPipeline,
+)
+from PIL import Image
+
+from tianyi.models.diffusers_img2img import sample_image
 
 
 def load_pipeline(config):
@@ -11,3 +18,17 @@ def load_pipeline(config):
     return StableDiffusionXLControlNetPipeline.from_pretrained(
         **config["base"], controlnet=controlnet, **options
     ).to("cuda:0")
+
+
+def load_dpm_pipeline(config):
+    pipe = load_pipeline(config)
+    pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config)
+    return pipe
+
+
+def generate_from_map(pipe, request, sampling):
+    with Image.open(request["image"]) as control:
+        image = control.convert("RGB").resize(
+            (sampling["width"], sampling["height"]), Image.Resampling.LANCZOS
+        )
+    sample_image(pipe, request, sampling, image)

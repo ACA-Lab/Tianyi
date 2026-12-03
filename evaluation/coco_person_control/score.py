@@ -1,0 +1,116 @@
+"""Score COCO caption alignment and one-pixel edge agreement for Canny ControlNets."""
+
+import argparse
+import json
+from importlib import import_module
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image
+from transformers import CLIPModel, CLIPProcessor
+
+from evaluation.coco_control.canny import edges
+from evaluation.coco_control.edge_f1 import tolerant_f1
+from evaluation.coco_images import coco_sources
+from evaluation.coco_person_rgbd.data import captions
+from evaluation.coco_person_rgbd.score import CLIP, REVISION
+
+
+def canny_f1(condition, output):
+    reference = (
+        np.asarray(condition.convert("L").resize(output.size, Image.Resampling.NEAREST))
+        > 127
+    )
+    predicted = edges(output) > 0
+    kernel = np.ones((3, 3), np.uint8)
+    return tolerant_f1(reference, predicted, kernel)["score"]
+
+
+@torch.inference_mode()
+def measure(cases, directory):
+    clip = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to("cuda")
+    processor = CLIPProcessor.from_pretrained(CLIP, revision=REVISION)
+    rows = []
+    for start in range(0, len(cases), 8):
+        batch = cases[start : start + 8]
+        images = []
+        for row in batch:
+            with Image.open(row["output"]) as image:
+                images.append(image.convert("RGB"))
+        data = processor(
+            text=[row["caption"] for row in batch],
+            images=images,
+            return_tensors="pt",
+            padding=True,
+            truncation=True,
+        )
+        result = clip(**data.to("cuda"))
+        text = torch.nn.functional.normalize(result.text_embeds.float(), dim=-1)
+        image = torch.nn.functional.normalize(result.image_embeds.float(), dim=-1)
+        for row, rgb, cosine in zip(
+            batch, images, (text * image).sum(-1).tolist(), strict=True
+        ):
+            with Image.open(row["condition"]) as condition:
+                f1 = canny_f1(condition, rgb)
+            rows.append(
+                {
+                    "image_id": row["image_id"],
+                    "seed": row["seed"],
+                    "clip_cosine": cosine,
+                    "canny_f1": f1,
+                }
+            )
+    (directory / "samples.jsonl").write_text(
+        "".join(json.dumps(row) + "\n" for row in rows)
+    )
+    values = [row["clip_cosine"] for row in rows]
+    return {
+        "count": len(rows),
+        "clip_text_image_cosine_mean": float(np.mean(values)),
+        "clip_text_image_cosine_std": float(np.std(values, ddof=1)),
+        "canny_edge_f1_tolerance_1px_mean": float(
+            np.mean([r["canny_f1"] for r in rows])
+        ),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--output-dir", required=True, type=Path)
+    args = parser.parse_args()
+    infer = import_module(f"tianyi.models.{args.model}.infer")
+    config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
+    sources = json.loads(Path(__file__).with_name("image_hashes.json").read_text())
+    records = [dict(r, source_sha256=sources[str(r["image_id"])]) for r in captions()]
+    inputs = args.output_dir / "conditions"
+    inputs.mkdir(parents=True, exist_ok=True)
+    cases = []
+    pipe = infer.load_dpm_pipeline(config)
+    for index, (row, source) in enumerate(coco_sources(args.output_dir, records)):
+        name = f"{index:03d}_{row['image_id']:012d}.png"
+        condition = inputs / name
+        with Image.open(source) as photo:
+            Image.fromarray(edges(photo.convert("RGB"))).convert("RGB").save(condition)
+        output = args.output_dir / "images" / name
+        seed = 42 + index
+        infer.generate_from_map(
+            pipe,
+            {
+                "image": condition,
+                "prompt": row["caption"],
+                "seed": seed,
+                "output": output,
+            },
+            config["sampling"],
+        )
+        cases.append(dict(row, condition=condition, output=output, seed=seed))
+    del pipe
+    result = measure(cases, args.output_dir)
+    (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()

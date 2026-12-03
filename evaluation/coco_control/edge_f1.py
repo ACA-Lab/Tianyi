@@ -1,11 +1,12 @@
-"""Compare two binary edge maps within the recorded two-pixel radius."""
+"""Compare two binary edge maps with a morphological tolerance."""
 
 import cv2
 import numpy as np
 
 
-def tolerant_f1(reference, prediction):
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+def tolerant_f1(reference, prediction, kernel=None):
+    if kernel is None:
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     near_reference = cv2.dilate(reference.astype(np.uint8), kernel) > 0
     near_prediction = cv2.dilate(prediction.astype(np.uint8), kernel) > 0
     precision = float((prediction & near_reference).sum() / max(1, prediction.sum()))
