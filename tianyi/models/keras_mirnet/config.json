@@ -1,0 +1,13 @@
+{
+  "snapshot": {
+    "repo_id": "keras-io/lowlight-enhance-mirnet",
+    "revision": "72a44b6c62f0a9dc46ca3eafae6489aa05a08172",
+    "allow_patterns": [
+      "saved_model.pb",
+      "variables/variables.data-00000-of-00001",
+      "variables/variables.index"
+    ]
+  },
+  "fixture_prefix": "m001005-timir-v2-4-",
+  "sampling": {}
+}
