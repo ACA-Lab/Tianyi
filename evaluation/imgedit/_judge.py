@@ -100,7 +100,11 @@ def judge(output):
                                 "min_pixels": MIN_PIXELS,
                                 "max_pixels": MAX_PIXELS,
                             }
-                            for path in [*sources, request["output"]]
+                            for path in [
+                                *sources,
+                                *request.get("judge_references", []),
+                                request["output"],
+                            ]
                         ],
                     ],
                 }

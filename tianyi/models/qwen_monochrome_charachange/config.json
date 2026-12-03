@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "nappa114514/Qwen-Image-Edit-2511-monochrome-charachange",
+    "revision": "e0100f9c5f67df0c2802b172cecc72f3a8c68b16",
+    "filename": "rch2_004.safetensors"
+  },
+  "adapter_name": "charachange",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "height": 768,
+    "width": 768,
+    "num_inference_steps": 16,
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " "
+  }
+}

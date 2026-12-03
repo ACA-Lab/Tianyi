@@ -1,0 +1,452 @@
+[
+  {
+    "sample_id": "stablellama:person_0001",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man wearing the white shirt with the blonde woman from the reference image while maintaining the cloths and every other aspect of the image.",
+    "sha256": [
+      "eb259474630152cd1d4b6e392da4210d9fd7efc89ffdb0e8777997cc4c6f0706",
+      "9791338cf10d5b9a6ae305772abe2eab6317789651caaac8976b445d504cca3e",
+      "6a5563e701de4f610041a11c12170dfb9e42f5a1cf91b0f1bf221e7beaa691c5"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0002",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman on the right with the pink blazer while maintaining the cloths and every other aspect of the image.",
+    "sha256": [
+      "05fc27f66822fdf72901f100bf88a60a52ec9b7868db7ef32fc932fa174feef5",
+      "e9631de346270aa0d50b9255d48904f6098f3c6bc20430c8010f78a4969690ff",
+      "b7aab597e21f1212f1b7b48443da18af7752a6d853561615b0ca8aacb7eec0dc"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0003",
+    "prompt": "Replace the character in image1 with the character in image2. Change the blonde woman in the middle with a red-haired woman from the reference image, keeping her original beige dress.",
+    "sha256": [
+      "d6d1c80beaab5fc8e1f8d0921469e79814451ae6b27872e55bb81d4e4b9ab09f",
+      "0b613ce18c1c966114768849abbc8e4070795bbcc97cdfa8d45eea77083329f7",
+      "4171f377f1c42f68212146dc61d6fd70c3efcbf48c7e0e87e3664318f23c0d01"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0004",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man on the right with the woman from the reference image, keeping the original grey shirt, blue sweater, jeans, and black sunglasses.",
+    "sha256": [
+      "7aff431e6c26cf71f553178f69e633a50c01e314b108613a4bbac425aa42f970",
+      "18832a21bc9c0102d70a3a10fe5dadc8ddceb60c6c4dda577def1f819a088658",
+      "5657dbd3310dcc6b5dd1396c47f1d178138fa8c1fa86164fabefd553ccb8f528"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0005",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man on the right with the blonde woman from the reference image, keeping his glasses, pinkish-brown blazer and white pants, while maintaining all other aspects of the original image.",
+    "sha256": [
+      "ef5b6afe47c12d225729b8d318a8503d726a99ca320a8c8a9f4e096ad2f08546",
+      "8975e95edbab03f4ba1b4c1ee12d3758a767b62ad81e17656b0a4728c494e01e",
+      "e89a1cfaa519ec19c89221f004d542240773cf2422c905a27200f06b50e723e2"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0006",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man with the man from the reference image, maintaining the white collared shirt from the source image and the dark background.",
+    "sha256": [
+      "ab396e9502e2e93098e01e2e8416cdf71878714531a3194c380f8444ae0294a4",
+      "81cf355e58bc36c9f75cea8f4736180cd1bf79f6909d94528dd5407058983515",
+      "e80cba7072cfb2b735f0e5e5119906bf83207f0ce4f75016e4a12f79399ea7bf"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0007",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman in the source image with the woman from the reference image, maintaining the white top and gold necklace from the source image.",
+    "sha256": [
+      "2039dd4bf775cb753720767d4d9d6daa03995bbeeae6e650a860957f7cddac35",
+      "b04d1c0432545650bb334965e0038282140232aafabcff80d6035db17cce47ee",
+      "83695a35d61a5ec1f5c2882c7c2ae8ea4a7c8c4a667ee990b5bcc0a4c836f840"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0008",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman in the source image with the woman from the reference image, while keeping the white button-down shirt and the dark teal background.",
+    "sha256": [
+      "4c2844a02cabd4cd32c984beb40833cccc55208bbfede678d3d6a94ae5e1120a",
+      "08aa27ebcedfad7aebff3cf1fa2d99c1dea2c853755ea5a678e24a7d21bd8edd",
+      "29f8912db6bced17232cd1dc18843bc73d10cd9479730de8a100438a64ef362e"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0009",
+    "prompt": "Replace the character in image1 with the character in image2. Replace the woman with the woman from the reference image, maintaining the black dress and staff from the original image.",
+    "sha256": [
+      "dc71c07e18b6aa96c6359f713a11309a326e19af5d2572dfdd141266a116d8b5",
+      "2e29dc50e6f2e20572fcbdda4ab2c4cb02977d2e25897fd738441296c48f453a",
+      "756b38895709ea240d01109b5379a2ba6927416d0b27bc442527a46814914b59"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0010",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man holding the cat with the woman from the reference image, keeping the source image clothes, and maintaining the cat and the composition.",
+    "sha256": [
+      "264b510c7d234348cfa556e250676ff7dd4c833c2ced85b0a45f8fc63a36fbee",
+      "4064742df8ccbd374008d01d096fe9d4f6d9821b8c268b308a4684fb32404462",
+      "7c2e8d9d0dcaf0879095f47d2096cb705cfca4884753710f5c06f0b3b20eb472"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0011",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man with the man from the reference image, wearing the source image's white t-shirt. Maintain the original pose, expression, and background.",
+    "sha256": [
+      "d7ffa876d922f43e190acf5f0829da6a5e5d2e2086890b67e1cb5cfe2cc5c375",
+      "631ee417e9276a90091331d711354bb06972875a0b777163240f319f85df2ce3",
+      "414ed0d875a48a399ab2c7d497f88e4bd3d397bfc289906beaf62255c03f25d2"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0012",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman in the source image with the man from the reference image, keeping the clothes worn by the woman and the original background, pose, and camera angle.",
+    "sha256": [
+      "27feafc164e0bfdbb70137b327420158bab8949dafe5b9e19a3403933da01bfb",
+      "65f5d401b08258b26f09939bdf3ef1faacf587904193b00cfbe9375c71e89796",
+      "12cdafde09eddb1d9379075bb0a8d5155c50dbc8a35e43aabbab3429a055f90d"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_0013",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman in the source image with the person from the reference image, maintaining her original clothing, pose, and background.",
+    "sha256": [
+      "6917019de7cacbe415a437314ebb455bad7cacb5486e0f96fd29dadd3c5ec79d",
+      "ea38018eac3f7e1c249bcb4266fa379e9dc7eedb541c26805d845b1c119cd085",
+      "b4962b33d7e4451cf6d6a29ba27fa02850b3740618a29069b1d86951dfd3bda4"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0001",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman with the reference image, maintaining the same pose and background.",
+    "sha256": [
+      "51c7ac73928801d367d1d7d37a6481854560002ec80483ad4f96bd5f0692232b",
+      "238cc70db464b7e532abf4d332f58442abeced33faf405b8e316b15e42f84e81",
+      "d331c88072b2588eaf45a0404437fccd9241e3e1760a182ff4b676a154f2731f"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0002",
+    "prompt": "Replace the character in image1 with the character in image2. Replace the person in the source image with the person from the reference image, keeping the exact same pose and background.",
+    "sha256": [
+      "38375924a024274af30259f11854a24ca07ba4c210d5c3a09391dd28a1bb3b55",
+      "1cb7d8387afee3026a41ea2688c21b0fe666d4f13ce658b4d4a7a5fc05e0c83a",
+      "4d46d3c8e4e548336f17acad19e3cddfb102287c91640757c93b654054e50fb5"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0003",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man in the source image with the woman from the reference image, maintaining the original pose and background.",
+    "sha256": [
+      "1f3f344cf561491705c09b7440e1475d7336b926b055fb33c40af71394335a7b",
+      "bbd85e194e937897fe3489de5f4e6b6333cfdc082e26e685cb74fb654bed50b0",
+      "0c7275e5905b26e4778fadc135c857ec207cc76a210d7fa8cb1ddf9066ec7dd8"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0004",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man in the source image with the woman from the reference image, maintaining the original pose and background.",
+    "sha256": [
+      "c7e526323a190b222225ef1559e0fe28bd503122fec5df0ade3e4071e786f5e9",
+      "78b12246f9652ae7dd3df1cac2b6be90d9935be6848debd0716ed3ba0de44ac8",
+      "ddb186617541483db9ff0a9b483fe405c51fab0742b65dd7a342f24d1b56268a"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0005",
+    "prompt": "Replace the character in image1 with the character in image2. Change the the woman holding the baby with the man from the reference image. Maintain the baby, chair, and background from the source image, keeping the original composition and framing.",
+    "sha256": [
+      "4eec6deb8059e969e711ad46b33562ab81c2a3d9d0e1a6ed91ad0b835b3dda7d",
+      "e4a8f5f41a23274beb45aa098a55c351dd0b40c52f6c639d636767c633464a95",
+      "a75f67b15f68a47043eefdb4b480393bdc451625e5e8ed02bd0b31cd7af69eda"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0006",
+    "prompt": "Replace the character in image1 with the character in image2. Replace the blonde woman on the left with woman from the reference image, while keeping the glass, man on the couch and the room's composition.",
+    "sha256": [
+      "ed9bbc5f1ef9928559bd376c1527648e50d971cfd3125c5ac059571e7fee3450",
+      "ee1c4dc4a0dbf75313d36a57a8f13974655af9f639b0e1727d54e1bc7450e39e",
+      "9193aac5d592c8509b53e5f03934f3625c791919a553e58fb0ddfc5dda0a0428"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0007",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman in the red dress with the woman from the reference image, including her green sequined dress and dreadlocks, while maintaining the man and his clothing from the source image.",
+    "sha256": [
+      "addfcbb8ecb3a2508df30f9a91efd1da418bc2f3b770a1d320471d162a45db48",
+      "9193aac5d592c8509b53e5f03934f3625c791919a553e58fb0ddfc5dda0a0428",
+      "809cb45f6ca65499e63d17c3345b9b7f4954ce12c155bcd7db1562b073795d8b"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0008",
+    "prompt": "Replace the character in image1 with the character in image2. Change the the man on the right. Maintain all other aspects of the original image.",
+    "sha256": [
+      "8e65d8bc6185c3a421b9b4dfc66cf2f62212b4be13fae9a484d49d9e203cc6dd",
+      "c398f0aecdac00d33a5ab7f04f3e62843e5a47ad59d840fd246e428a7c447cd4",
+      "e28b489f133e62bffc1a4b2daa8b02f42d45bc4fbba06396a62bb927663030a0"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0009",
+    "prompt": "Replace the character in image1 with the character in image2. Change the red-haired man on the left with the man and his cloths from the reference image, maintaining all other aspects of the original image.",
+    "sha256": [
+      "ce492ce66c90fb0f6deb64abee2075a94a3ec3fe0ea15c14257f166da3a59e82",
+      "f616d6667097152580e20c025e3391ffad8711e08048fce9bac9c58e58d3dde4",
+      "957d7f80065d4ebf78bf33d5a835faccebdd5426fe3982d06ff507f5319eab90"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0010",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man with the woman from the reference image, maintaining the background and the cupcake.",
+    "sha256": [
+      "f8efbe3642a6a095f04087b9ebd75c6ca1b2d2376c9ea34920754e273faf3f04",
+      "3ce97fdd5deb8367563c9ef5e7de6cf32eb2b37270d4fdb9664a82baf5d7153c",
+      "6430fd7b1fc918e8d5eb893e32b1d66a1345374e645521b6ab7c52e02ed6c044"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0011",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman on the left with the woman from the reference image, maintaining the yellow polka dot shirt and the plant.",
+    "sha256": [
+      "0247ff396ce13954a89e0ac1c284791b17fec438adf36b2ec1199a7f684eecbd",
+      "40195a8c78baf9b4d2c8758009e81fa7f4a96cdafae2bbc53f498d2026fd14d7",
+      "7ebc47307ef294327761096da97449d89ec5f0daf8788a604b498a5d6f55817f"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0012",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman on the left with the man from the reference image, wearing his beige suit, maintaining the same composition.",
+    "sha256": [
+      "86df895ed765493d0af122e069c0b195e95f2839b4c14b6e9829e7a1f60b8e29",
+      "29bcdba9eb8df89090bd8aae09d5bad82eac4a6193b7523a438259e60dcfbdb5",
+      "b54c2808d30405189f22e119b6b1ed95ab1780376ea1f1daf82020ed11c7923a"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0013",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman to the man from the reference image. Maintain the outdoor track environment.",
+    "sha256": [
+      "ab30047ae40717150ff4e78b66782a97282822295453d9ba84383253378ca851",
+      "397a32402990bcc396408b26fbd68f76656e57cff091a9a4f40cbafce1185eea",
+      "fd7ca7efba0315dfb9044610268d6eb8405ec19288a90bff723ca51abdedfefb"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0014",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man with the elderly woman from the reference image. Have her adopt the man's pose with the magnifying glass and book, wearing her navy blue polka dot shirt and pearl necklace from the reference image, while maintaining the source image's background, table, and composition.",
+    "sha256": [
+      "f01f5f8f9e4ae6f80e40387eeb72a31d9679c80b1cd966ca34c89b9de534dd0c",
+      "cf81f41c891b864000845a775598d9786353b84ffe3be7600476517bddfff741",
+      "17a68486fc1ed4695bb7d019cdabfe672b8152271059fc561f3c9c2232352a5d"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0015",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman on the right with the reference image person and clothes. Maintain the woman on the left and the original composition.",
+    "sha256": [
+      "b0652b7440d508b47e41f262991bdf58237f88fb264634a69d1b016e425e36c8",
+      "6bdcb5f14ef7754dcc5c63e200fdd95998b7299c4faeb4782c7eaa7017b6be11",
+      "8975e95edbab03f4ba1b4c1ee12d3758a767b62ad81e17656b0a4728c494e01e"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0016",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man with the person from the reference image.",
+    "sha256": [
+      "cf0e74ec1fbf6eba6bf2671f93bfdf8f1505dc15721973b855075fcd87d84904",
+      "bfab5779f82ed40f661ccfafd8696f6adec9b312de158c83348c9fc2b183eeaa",
+      "2e671f9b0791ae89a2a3855bfc585af09e0b1f88e727f36b7262f792bd882ecd"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0017",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man with the man from the left of the reference image, wearing the older man's dark blue shirt.",
+    "sha256": [
+      "05021d468a842b2601e8ff0d07d16a4c1a9ce37ab30979e7c59224a332f0e86d",
+      "5800bb6b5c9f92ea9d754d848a64d6e9380ec31efe424158b43713f1f5c84f7a",
+      "eed7d809a37d4f72f12d109552143efcf9d20429b728e0d304139453de272c8a"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0018",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man and clothes, while maintaining the original pose and background.",
+    "sha256": [
+      "2dfa164a54f8fd6a877de12a2f773d7ff49b7f447a8ba3ae5fc033197115c8d7",
+      "7cfcd8ac041aaccbdfae388b481242183a7527558749125a610db7ca16288a8b",
+      "35055683f33abeef7a655e404c6547ff3a78479e57248b24ee8b98503620f273"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0019",
+    "prompt": "Replace the character in image1 with the character in image2. Change the Black man on the right of the bearded man with the woman from the reference image, maintaining the bearded man's clothing and the background.",
+    "sha256": [
+      "3be69ab82d6ee4725abab3f36ad01bd84f8b77fa3df8f9843632550d5177507c",
+      "18f82b462f7efa56090205e586e483c4ada89250893ce3d2fb96f3f413c5cf8a",
+      "e1a11f9061710ee7e6ed946f5623fc6bf7688e3dec6bbaeb447026090300783f"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0020",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman and her clothing with the person from the reference image, keeping the parasol and background.",
+    "sha256": [
+      "923635ba7638885b06ed39e6de0f38a12f91180032165a5e8681c03dc384d85c",
+      "d42070703e7f1d2bfb8986eea26da04c98329d1cb9a34947a2aae02e185642ba",
+      "2d26e99b9185d79246256b7e1bb0143b0156d477ad32ced0f34489498dd9d79e"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0021",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman and her clothing in the source image with the woman from the reference image while maintaining her expression, and the exact camera angle, position, and framing.",
+    "sha256": [
+      "26c68e899578e30cdef681497a71b3a2e5cd71a75a2e035b47d46b071622f5f3",
+      "2d26e99b9185d79246256b7e1bb0143b0156d477ad32ced0f34489498dd9d79e",
+      "a5c008d5592b46817c599850ee28599f4d858aa37192266648d9135645fbae51"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0022",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman on the left wearing the purple top and holding the bicycle with the man from the reference image, keeping his white shirt and black pants from the reference image. Maintain the exact camera angle, position, and framing, and all other aspects of the original image.",
+    "sha256": [
+      "c087f59b1727d722723c88482a6226723e645c7e1e1afd0de62d7eb46be50745",
+      "a79e97c5da06cb493c223ca94a30e26d30ad48996e4403f3cfd42de996296309",
+      "435bf90063f189af6a9d712e72100a76385a77e63754d97f8b212088b9df91f9"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0023",
+    "prompt": "Replace the character in image1 with the character in image2. Chnge the man in the source image with the woman from the reference image, retaining her clothing from the reference image and the background from the source image.",
+    "sha256": [
+      "1bac90e93403a82bec9dde0e489f5a6655f758db347c9e9ff008589b8c1ddef1",
+      "145d54bdd71a187db7dc40fd40c28c5a10c7f6c112731a42a85ce77e72afb09d",
+      "e5aaeb2be27c639e0f8356d30b2b7a82c5298b22507b7242f0c172531acd17e6"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0024",
+    "prompt": "Replace the character in image1 with the character in image2. Change the man on the left with the man and his cloths from the reference image, maintaining all other aspects of the image.",
+    "sha256": [
+      "f080b8b0ce7294f9bb8435608732522bdf05cdd4f9b19120189f63716bf86e14",
+      "408c85ca066b24da547f879308ccd48419ed9e3e3f141722543abb4860c08c3d",
+      "5ef263b4b3fc8f2c7884bf3aaa1e35e2a389d805a9b6d21d31add8122b8f58fb"
+    ]
+  },
+  {
+    "sample_id": "stablellama:person_and_cloths_0025",
+    "prompt": "Replace the character in image1 with the character in image2. Change the woman in the source image with the man from the reference image, maintaining the man's clothes and the source image's pose and background.",
+    "sha256": [
+      "3625a3cd1a9c221cc8ec16ea1618affacd7b540a245dd83c0e259fbe0fbfe817",
+      "5ef263b4b3fc8f2c7884bf3aaa1e35e2a389d805a9b6d21d31add8122b8f58fb",
+      "2ad8afaa54846b137b642bcc28dfde776690a4aca154eab07de6f5bd845b2c3a"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS010",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "b2b996cdf0e2e6b3fe31eec55a70c17266aee5c8653d122514e271b6e687e879",
+      "3f429185dbaba3d6454bd14d43aea65a62760fb49d876d49888f7b3aa64e52f9",
+      "bdfbf997c247b36388bdf77fe0d35246793570e230dba03b6b38955abbb2d65c"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS015",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "a04e205c32c9e750ee195a60feeb2bdaebead65ef297ef6244c3f74daf6b566e",
+      "1c6890053ff7f8d5c01362c85497c35477d71b941c53896fcbefa2f1c258008e",
+      "1f29c6f4fb979d2a6e843ade8a768c2413b2fa5aa97ae033dcc2d5774629183c"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS020",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "2049c23fae76b17471202a7093852494363422812342b96b3b9144e0bd81aea0",
+      "4d94bd9f364e052ec14ff6ff459cb9dd2ea032bc3e1d87129f604a881249a259",
+      "529d3ed1246e161ccffcc2c190c83feb71119dfe993b33d503b8765ac5f47bfb"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS025",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "15e5b21e0e4a2f2d01368d3e0b020e7e8e091f744d3cac0c166250985ecb8eb7",
+      "e9cfd91abbbc1a3588a9216128aa6ec574f26ea7d7a9430c07ccc8d93321f5dd",
+      "fd86c38ad6c5cb996e686e9084008074646a120a22ed438c2b4c9a31d1efb559"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS030",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "eeee267d7ce46bc515f6add26fac6161debe4c87424ba91196bcc31ec23e712e",
+      "6815f35a00ccfbe13dcd08c4613438f5a36d841b81018b48f0c5727c387fb5ed",
+      "eea9ccd3e7d8263302c48373773d9f7e7ffee3b5bae24d97c162de11767e82f1"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS050",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "3dd5c3e8966faee4f6b9419404476f3975029d0360d2e27463cbf0ab2fa9bbdb",
+      "a948b4a5748227ce269d06a1e9dcc4e30f4d750cc89a5bdbe48fe1a39c22e332",
+      "0355badb8778650ac06725adedd47bd792b40e6949794171b713d9de5cd7aa3b"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS059",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "ecbafb3a94578801a7e5b7b98f44948bf9b3c8df3db257b531a1036173dd7b19",
+      "b857f4f90f2c479701705f1ad3713932062af92712a9336fa597cb894698891a",
+      "dc9e07efb9aa34b9404a2c1cc1dcfeeccdd98e79e5d3f8ee8c4c4761821d28a2"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS060",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "1c4b81f8b25c183be9b5de2d42605c958fbb14f3bc6b93027aa296abfe21e5fd",
+      "57d7b2c4cb108a356fa6a652f7f2b2725cb118554b7610babc4d35938bcedc0f",
+      "0c56a4c3f022290c68829761e9b72129e2b323b6f451ad9ca50bcc8b9de027ab"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS069",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "949b8de42934675890927787d359dee6db55ab816cca0660d2cf01fe134aff32",
+      "e87bccc0eb37df4b51c390790120b1f8146d7df423a47f8780fe4cdf689de683",
+      "583afa76d08c7f2abb51db4746741ef06a1b1ae0d81d2b8baaa78f9a9944cf77"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS070",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "3e18ec81ccc8927a8bcc20ff29e76ea8fea15457a3adf1e67e884bd5837d54f4",
+      "0065b185c801fe229f969303a610f40ce52c2b24429be9af3c5eddf6c6cbc0c5",
+      "a0854d68574a3de8975b39326c16f1fe50d68e43ad860c603de6d1519e6baad9"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS079",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "4026c28101b9b2fb7aee44bbb1003b027501135e444516edf633e25f767a4629",
+      "36f16e7fccfb92eb3582e970f8b2937399b742b306dd732dc89c63d7f4562fbf",
+      "14849cd69f0fce2b4b088f9da107a87801ae2c34c12fdc03f9f899d2b0dac82d"
+    ]
+  },
+  {
+    "sample_id": "h3_validation:CS089",
+    "prompt": "Replace the person in image1 with the character in image2.",
+    "sha256": [
+      "edc69e3270e5d564087ae64bbe1eb5047df1557027ebe3e53cce2d4aaee345b0",
+      "966a8d0841e26884be1af703c475e26a7e30bf8f859e30902b83a62edd2a3a1a",
+      "83541e4315f2053537866c2410f0307bcede1e410c49d7538af55704e72fb682"
+    ]
+  }
+]

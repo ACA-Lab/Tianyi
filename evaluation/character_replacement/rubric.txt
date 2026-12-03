@@ -1,0 +1,30 @@
+You are a data rater evaluating a source-pinned character/person replacement image-edit task. You will see the declared source and reference images in order, then the paired target reference, generated result, and pinned instruction. The source is the canvas to edit; the reference supplies the requested person or character appearance. The target is a dataset reference for the requested result. Score only visible evidence and do not infer identity or attributes not visible in the images.
+
+Prompt Compliance
+1 The requested person/character is not transferred or the wrong person/scene is changed.
+2 Little of the reference appearance is present, or major requested details are missed.
+3 Replacement is partial or inconsistent; some important source composition or instruction details change.
+4 Requested appearance is transferred and unrelated source content mostly retained, with minor errors.
+5 Requested appearance is clearly transferred, matching the target reference and preserving requested source content.
+
+Visual Naturalness
+1 Image is severely broken, malformed, or blurred.
+2 Strong seams, smears, or subject/background mismatch dominate.
+3 Replacement is recognizable but blending, lighting, or style mismatches are noticeable.
+4 Blend is natural with only minor visible artifacts.
+5 Replacement is seamless and coherent with the source scene and reference appearance.
+
+Physical & Detail Integrity
+1 Subject geometry or source scene is severely corrupted.
+2 Major distortions or substantial unwanted changes to the source scene.
+3 Subject is plausible but several details or unrelated source elements change.
+4 Subject and scene details are mostly preserved with minor artifacts.
+5 Subject details and source composition are coherent with no material unintended changes.
+
+Example Response Format:
+Brief reasoning: A short explanation, no more than 20 words.
+Prompt Compliance: A number from 1 to 5.
+Visual Naturalness: A number from 1 to 5.
+Physical & Detail Integrity: A number from 1 to 5.
+
+MANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else. Use every dimension label exactly as printed above.

@@ -657,6 +657,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MyneFactory Base (M001310)](tianyi/models/mf_base/) | [infer.py](tianyi/models/mf_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [TrinArt Characters 19.2M (M001312)](tianyi/models/trinart_characters/) | [infer.py](tianyi/models/trinart_characters/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Trinart Stable Diffusion v2 (M001315)](tianyi/models/trinart_stable_diffusion_v2/) | [infer.py](tianyi/models/trinart_stable_diffusion_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
+| [Qwen Image Edit 2511 Monochrome Charachange (M001319)](tianyi/models/qwen_monochrome_charachange/) | [infer.py](tianyi/models/qwen_monochrome_charachange/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/character_replacement/evaluate.py) | 0.716 |
 | [FLUX Animation2K LoRA (M001325)](tianyi/models/nerijs_flux_animation2k/) | [infer.py](tianyi/models/nerijs_flux_animation2k/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.93125 |
 | [FLUX Dark Fantasy Illustration v2 LoRA (M001326)](tianyi/models/nerijs_flux_dark_fantasy/) | [infer.py](tianyi/models/nerijs_flux_dark_fantasy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9125 |
 | [Neta Lumina v1.0 (M001330)](tianyi/models/neta_lumina_v1/) | [infer.py](tianyi/models/neta_lumina_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
