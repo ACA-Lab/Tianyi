@@ -1,0 +1,41 @@
+{
+  "checkpoint": {
+    "repo_id": "Skywork/SkyReels-V2-T2V-14B-720P",
+    "revision": "57bc84a2172b60f4307d8560b10b7f811f8bcaff",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "config.json",
+      "diffusion_pytorch_model-00001-of-00006.safetensors",
+      "diffusion_pytorch_model-00002-of-00006.safetensors",
+      "diffusion_pytorch_model-00003-of-00006.safetensors",
+      "diffusion_pytorch_model-00004-of-00006.safetensors",
+      "diffusion_pytorch_model-00005-of-00006.safetensors",
+      "diffusion_pytorch_model-00006-of-00006.safetensors",
+      "diffusion_pytorch_model.safetensors.index.json",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json",
+      "models_t5_umt5-xxl-enc-bf16.pth"
+    ]
+  },
+  "task": "t2v",
+  "entrypoint": "generate_video.py",
+  "ranks": 2,
+  "arguments": [
+    "--resolution",
+    "720P",
+    "--num_frames",
+    "121",
+    "--guidance_scale",
+    "6.0",
+    "--shift",
+    "8.0",
+    "--inference_steps",
+    "50",
+    "--fps",
+    "24",
+    "--offload",
+    "--use_usp"
+  ]
+}
