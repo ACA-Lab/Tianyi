@@ -1,0 +1,47 @@
+{
+  "models": [
+    {
+      "folder": "diffusion_models",
+      "repo_id": "Granddyser/flux-klein-9b-Biglove-Collection",
+      "revision": "6f20a399ba143d389eb3a84621294d1a1253d18f",
+      "filename": "BigLoveKlein1_fp8.safetensors"
+    },
+    {
+      "folder": "vae",
+      "repo_id": "Comfy-Org/Flux-2-Klein-4B",
+      "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+      "filename": "split_files/vae/flux2-vae.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+      "revision": "8e4154e4c94c6eb08644d0761d404e1c28d325c2",
+      "filename": "text_encoder/model-00001-of-00004.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+      "revision": "8e4154e4c94c6eb08644d0761d404e1c28d325c2",
+      "filename": "text_encoder/model-00002-of-00004.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+      "revision": "8e4154e4c94c6eb08644d0761d404e1c28d325c2",
+      "filename": "text_encoder/model-00003-of-00004.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+      "revision": "8e4154e4c94c6eb08644d0761d404e1c28d325c2",
+      "filename": "text_encoder/model-00004-of-00004.safetensors"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
