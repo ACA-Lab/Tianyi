@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "meituan-longcat/LongCat-Image-Edit-Turbo",
+    "revision": "6a7262de5549f0bf0ec54c08ef7d283ef41f3214"
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/*",
+    "text_encoder/*",
+    "text_processor/*",
+    "tokenizer/*",
+    "transformer/*",
+    "vae/*"
+  ],
+  "sampling": {
+    "num_inference_steps": 8,
+    "guidance_scale": 1,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1
+  }
+}
