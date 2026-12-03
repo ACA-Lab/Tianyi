@@ -587,6 +587,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AnimeSharp 4× (M001014)](tianyi/models/animesharp_x4/) | [infer.py](tianyi/models/animesharp_x4/infer.py) | [evaluate.py · Set14 luma PSNR](evaluation/set14_sr/evaluate.py) | 25.828908621567102 |
 | [ClearRealityV1 (M001015)](tianyi/models/clearreality_v1/) | [infer.py](tianyi/models/clearreality_v1/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/commons_portraits/evaluate.py) | 28.02531602128153 |
 | [UltraSharp (M001016)](tianyi/models/ultrasharp/) | [infer.py](tianyi/models/ultrasharp/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/commons_portraits/evaluate.py) | 27.224737196843787 |
+| [UltraSharpV2 (M001017)](tianyi/models/ultrasharp_v2/) | [infer.py](tianyi/models/ultrasharp_v2/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/commons_portraits/evaluate.py) | 30.261275 |
 | [Kohbanye Pixel Art Style (M001023)](tianyi/models/kohbanye_pixel_art_style/) | [infer.py](tianyi/models/kohbanye_pixel_art_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [PanelPainter V3 (M001024)](tianyi/models/panelpainter/) | [infer.py](tianyi/models/panelpainter/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.768 |
 | [2.5D Toonimies (M001025)](tianyi/models/toonimies_2_5d/) | [infer.py](tianyi/models/toonimies_2_5d/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6000000000000001 |
