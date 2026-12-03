@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "NoCrypt/cafe-instagram-unofficial",
+    "revision": "4454119a6414324eb84841e9ea7257c298c286e6",
+    "filename": "cafe-instagram-unofficial-test-epoch-9-140k-images-fp32.ckpt"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
