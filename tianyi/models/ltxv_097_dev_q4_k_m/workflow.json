@@ -1,0 +1,205 @@
+{
+  "1241": {
+    "class_type": "LTXVConditioning",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "frame_rate": 24.000000000000004
+    }
+  },
+  "1809": {
+    "class_type": "STGAdvancedPresets",
+    "inputs": {
+      "preset": "13b Dynamic"
+    }
+  },
+  "1875": {
+    "class_type": "Set VAE Decoder Noise",
+    "inputs": {
+      "vae": [
+        "1885",
+        0
+      ],
+      "timestep": 0.05,
+      "scale": 0.025,
+      "seed": 44731965495089
+    }
+  },
+  "1807": {
+    "class_type": "STGGuiderAdvanced",
+    "inputs": {
+      "positive": [
+        "1241",
+        0
+      ],
+      "negative": [
+        "1241",
+        1
+      ],
+      "preset": [
+        "1809",
+        0
+      ],
+      "model": [
+        "1888",
+        0
+      ],
+      "skip_steps_sigma_threshold": 0.9970000000000002,
+      "cfg_star_rescale": true,
+      "sigmas": "1.0, 0.9933, 0.9850, 0.9767, 0.9008, 0.6180",
+      "cfg_values": "1,16,8,8,4,1",
+      "stg_scale_values": "0, 4, 4, 2, 1, 1",
+      "stg_rescale_values": "1, 1, 1, 1, 1, 1",
+      "stg_layers_indices": "[35], [35], [35], [42], [42], [42]"
+    }
+  },
+  "1103": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "1888",
+        0
+      ],
+      "scheduler": "beta",
+      "steps": 30,
+      "denoise": 1
+    }
+  },
+  "73": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "1336": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "1335",
+        0
+      ],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "video",
+      "format": "video/precision_cpu_h264_bitrate-mp4.json",
+      "pix_fmt": "yuv420p",
+      "bitrate": 10,
+      "megabit": true,
+      "save_metadata": true,
+      "pingpong": false,
+      "save_output": true
+    }
+  },
+  "1335": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "1338",
+        0
+      ],
+      "vae": [
+        "1875",
+        0
+      ]
+    }
+  },
+  "1909": {
+    "class_type": "ClipLoaderGGUF",
+    "inputs": {
+      "clip_name": "t5xxl_fp16.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    }
+  },
+  "1888": {
+    "class_type": "UnetLoaderGGUF",
+    "inputs": {
+      "unet_name": "ltxv-13b-0.9.7-dev-Q4_K_M.gguf"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1909",
+        0
+      ],
+      "text": "low quality, worst quality, deformed, distorted, disfigured, motion smear, motion artifacts, fused fingers, bad anatomy, weird hand, ugly"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1909",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "1206": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.png"
+    }
+  },
+  "1885": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ltxv-13b-0.9.7-vae-BF16.safetensors"
+    }
+  },
+  "1507": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "1338": {
+    "class_type": "LTXVBaseSampler",
+    "inputs": {
+      "guider": [
+        "1807",
+        0
+      ],
+      "sampler": [
+        "73",
+        0
+      ],
+      "sigmas": [
+        "1103",
+        0
+      ],
+      "noise": [
+        "1507",
+        0
+      ],
+      "optional_cond_images": [
+        "1206",
+        0
+      ],
+      "model": [
+        "1888",
+        0
+      ],
+      "vae": [
+        "1885",
+        0
+      ],
+      "width": 768,
+      "height": 512,
+      "num_frames": 97,
+      "optional_cond_indices": "0",
+      "strength": 0.8,
+      "crop": "center",
+      "crf": 30,
+      "blur": 0
+    }
+  }
+}

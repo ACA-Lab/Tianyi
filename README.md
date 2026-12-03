@@ -1021,6 +1021,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [wikeeyang Flux2-Klein-9B-True-V1 (M002242)](tianyi/models/flux2_klein_9b_true_v1/) | [infer.py](tianyi/models/flux2_klein_9b_true_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.782 |
 | [FLUX.2 Klein 9B True V2 (M002243)](tianyi/models/flux2_klein_9b_true_v2/) | [infer.py](tianyi/models/flux2_klein_9b_true_v2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
 | [ChilloutMix (windwhinny) (M002250)](tianyi/models/chilloutmix_windwhinny/) | [infer.py](tianyi/models/chilloutmix_windwhinny/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
+| [LTX-Video 0.9.7 Dev Q4_K_M (M002253)](tianyi/models/ltxv_097_dev_q4_k_m/) | [infer.py](tianyi/models/ltxv_097_dev_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.81688 |
 | [LTXV 0.9.7 Distilled Q4_K_M (M002254)](tianyi/models/ltxv_097_distilled_q4_k_m/) | [infer.py](tianyi/models/ltxv_097_distilled_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.812328048823798 |
 | [SRKay Man (M002263)](tianyi/models/srkay_man/) | [infer.py](tianyi/models/srkay_man/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.51875 |
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |

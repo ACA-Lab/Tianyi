@@ -586,6 +586,20 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/ltx-distilled.tar.gz /tmp/ltx-kj.tar.gz /tmp/ltx-distilled-core.patch
 LABEL io.github.aca-lab.tianyi.ltx-distilled-gguf=1
 
+COPY ltx097-tricks.py /tmp/ltx097-tricks.py
+RUN . /opt/tianyi/video-sources.env \
+    && nodes=/opt/tianyi/ltx097-dev/custom_nodes \
+    && mkdir -p "$nodes/LTXVideo" "$nodes/calcuis_gguf" \
+    && curl -fsSL "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/$LTX097_DEV_NODES_REVISION" -o /tmp/ltx097.tgz \
+    && tar -xzf /tmp/ltx097.tgz --strip-components=1 -C "$nodes/LTXVideo" \
+    && mv /tmp/ltx097-tricks.py "$nodes/LTXVideo/tricks/__init__.py" \
+    && curl -fsSL "https://codeload.github.com/calcuis/gguf/tar.gz/$LTX097_CALCUIS_REVISION" -o /tmp/ltx097-gguf.tgz \
+    && tar -xzf /tmp/ltx097-gguf.tgz --strip-components=1 -C "$nodes/calcuis_gguf" \
+    && ln -s /opt/ComfyUI/custom_nodes/ComfyUI-GGUF "$nodes/GGUF" \
+    && ln -s /opt/tianyi/ltx-workflow-nodes/ComfyUI_VideoHelperSuite "$nodes/VideoHelperSuite" \
+    && rm /tmp/ltx097.tgz /tmp/ltx097-gguf.tgz
+LABEL io.github.aca-lab.tianyi.ltx097-dev=1
+
 COPY comfy-edit-plugins.env /opt/tianyi/comfy-edit-plugins.env
 RUN . /opt/tianyi/comfy-edit-plugins.env \
     && mkdir -p /opt/tianyi/calcuis-nodes/calcuis-gguf /opt/tianyi/flux-kv-nodes \
