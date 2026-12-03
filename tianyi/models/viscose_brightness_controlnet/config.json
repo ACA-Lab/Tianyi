@@ -1,0 +1,18 @@
+{
+  "controlnet": {
+    "repo_id": "ViscoseBean/control_v1p_sd15_brightness",
+    "revision": "90a1984d70fdc65eb13525d93e2f7252836998af",
+    "filename": "control_v1p_sd15_brightness.safetensors"
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
+  },
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 35,
+    "guidance_scale": 7.0,
+    "controlnet_conditioning_scale": 0.45
+  }
+}
