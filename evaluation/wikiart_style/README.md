@@ -2,6 +2,7 @@
 
 ```bash
 python -m evaluation.clean_fid.evaluate --model projected_gan_abstract_expressionism
+python -m evaluation.clean_fid.evaluate --model projected_gan_popart
 ```
 
 The evaluation uses 100 generated paintings and a frozen 100-image subset of
