@@ -1,0 +1,15 @@
+{
+  "adapter": {
+    "pretrained_model_name_or_path": "TencentARC/t2i-adapter-depth-zoe-sdxl-1.0",
+    "revision": "b1e696d5a87bf32f7cd6e8f4e85372f833769720"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "negative_prompt": "blurry, low quality, distorted",
+    "adapter_conditioning_scale": 0.8,
+    "adapter_conditioning_factor": 1.0
+  }
+}
