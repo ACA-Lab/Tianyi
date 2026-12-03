@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "brownvc/R3GAN-ImgNet-32x32",
+    "revision": "c45f51662d2456142dc609d6407c92cbbba18633",
+    "filename": "ImageNet-32x32.pkl"
+  },
+  "class_index": 207,
+  "evaluation": {
+    "profile": "a100-cu124-parquet19",
+    "reference": "imagenet_golden_retriever",
+    "reference_count": 50,
+    "batch_size": 8,
+    "kid_seed": 0,
+    "dataset": {
+      "repo_id": "benjamin-paine/imagenet-1k-32x32",
+      "revision": "1932ab041d31b7853f4b00033635c9220be5f622",
+      "filename": "data/validation-00000-of-00001.parquet",
+      "repo_type": "dataset"
+    }
+  }
+}

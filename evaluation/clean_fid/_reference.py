@@ -1,4 +1,4 @@
-"""Materialize the frozen CIFAR-10 or LSUN reference images for Clean-FID."""
+"""Materialize the frozen real-image references for Clean-FID."""
 
 import hashlib
 import pickle
@@ -97,3 +97,19 @@ def pokemon_artwork(directory):
             directory / f"{number:03d}.png"
         )
     return 151
+
+
+def golden_retriever(directory, source):
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+
+    parquet = pq.ParquetFile(hf_hub_download(**source))
+    first_row = count = 0
+    for batch in parquet.iter_batches(columns=["label", "image"], batch_size=512):
+        indices = pc.indices_nonzero(pc.equal(batch.column(0), 207)).to_pylist()
+        for i in indices:
+            jpeg = batch.column(1)[i].as_py()["bytes"]
+            (directory / f"val-row-{first_row + i:05d}.jpg").write_bytes(jpeg)
+        count += len(indices)
+        first_row += batch.num_rows
+    return count

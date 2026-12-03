@@ -1,6 +1,6 @@
 # Clean-FID distribution tests
 
-Generate 100 unconditional images using seeds 42 through 141, then compute Clean-FID 0.1.35 on CPU with NVIDIA's archived Inception network. Each model config selects its historical reference set and scoring batch size. The first run downloads the model, evaluator weights and required reference data. Results are written to `outputs/<model>/clean_fid/metrics.json`. [Clean-FID](https://github.com/GaParmar/clean-fid)
+Generate 100 images using seeds 42 through 141, then compute Clean-FID 0.1.35 on CPU with NVIDIA's archived Inception network. Each model config selects its historical reference set and scoring batch size. The first run downloads the model, evaluator weights and required reference data. Results are written to `outputs/<model>/clean_fid/metrics.json`. [Clean-FID](https://github.com/GaParmar/clean-fid)
 
 ```bash
 python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo
@@ -9,12 +9,13 @@ python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo
 | Reference | Frozen evaluation inputs | Reported metrics |
 | --- | --- | --- |
 | CIFAR-10 | The first 100 records per class from the official Python test batch. The decoder keeps the original 32 × 32 RGB pixels. [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) | FID and polynomial KID versus 1,000 real images |
+| ImageNet golden retriever | All 50 class-207 validation JPEGs from the 32 × 32 or 64 × 64 ImageNet-1k repack used by the model. [32 × 32 validation source](https://huggingface.co/datasets/benjamin-paine/imagenet-1k-32x32) · [64 × 64 validation source](https://huggingface.co/datasets/benjamin-paine/imagenet-1k-64x64) | FID and polynomial KID against 50 real images |
 | LSUN | The complete 300-image bedroom or outdoor-church validation split in archive key order. Each reference preserves its original JPEG bytes. The mirror has no declared image license. [Dataset snapshot](https://huggingface.co/datasets/RichardErkhov/LSUN/tree/1ee52c98c617f4222220fb124d761bef00ae5fbc/scenes) | FID and polynomial KID versus 300 real images |
 | iNaturalist domestic cats | 300 manually screened `Felis catus` photographs with user-reported observation dates from 2016–2026. The reference preserves the published large-image bytes and their individual SHA-256 values. [Photographer credits, licenses and source links](inaturalist_cats.csv) | FID and polynomial KID versus 300 real images |
 | FFHQ | Published Inception feature means and covariance from 70,000 FFHQ images at 256 × 256. [Reference statistics](https://www.cs.cmu.edu/~clean-fid/stats/ffhq_clean_trainval70k_256.npz) | FID against the stored statistics |
 | Commons 2025 portraits | 96 face-centered RGB crops from two 2025 WikiPortraits events. [Source records](../commons_portraits/README.md) | FID and KID |
 | First-generation Pokémon | Official artwork for Pokédex entries 1–151, composited onto white and resized to 64 × 64. [PokeAPI sprites](https://github.com/PokeAPI/sprites/tree/1b3b7c0a538dd2226ae08d0d2f8955125075bbd4/sprites/pokemon/other/official-artwork) | FID and KID |
 
-Folder-based KID uses 100 random subsets. The Commons portrait run uses 96 samples per subset with NumPy seed 42. The Pokémon run uses 100 per subset with seed 42. The remaining tests use 100 per subset with seed 0. The FFHQ reference contains summary statistics, so the KID field is null. These comparisons use only 100 generated images. The FFHQ scores describe a cross-dataset comparison for models trained on CelebA-HQ.
+Folder-based KID uses 100 random subsets. The Commons portrait run uses 96 samples per subset with NumPy seed 42. The Pokémon run uses 100 per subset with seed 42. The ImageNet runs use 50 per subset with seed 0. The remaining tests use 100 per subset with seed 0. The FFHQ reference contains summary statistics, so the KID field is null. These comparisons use only 100 generated images. The FFHQ scores describe a cross-dataset comparison for models trained on CelebA-HQ.
 
 The iNaturalist photos have 242 CC BY licenses and 58 CC0 declarations, as recorded by their contributors. Observation dates were not verified against EXIF capture times. Possible overlap with model training data and differences between the training and reference sources limit the interpretation of these cat scores.

@@ -1,4 +1,4 @@
-"""Score 100 unconditional images against the archived real-image subset or FFHQ statistics."""
+"""Score 100 generated images against the archived real-image subset or FFHQ statistics."""
 
 import argparse
 import json
@@ -9,7 +9,12 @@ import cleanfid
 import torch
 from cleanfid import fid
 
-from evaluation.clean_fid._reference import cifar_test, lsun_validation, pokemon_artwork
+from evaluation.clean_fid._reference import (
+    cifar_test,
+    golden_retriever,
+    lsun_validation,
+    pokemon_artwork,
+)
 from evaluation.clean_fid.inaturalist import cat_photos
 from evaluation.clean_fid.metrics import prepare_inception, score_folders
 from evaluation.commons_portraits.data import references
@@ -67,6 +72,8 @@ def main():
             reference.mkdir()
             if dataset == "cifar10_test":
                 count = cifar_test(reference)
+            elif dataset == "imagenet_golden_retriever":
+                count = golden_retriever(reference, protocol["dataset"])
             elif dataset == "pokeapi_first_generation":
                 count = pokemon_artwork(reference)
             elif dataset == "commons2025_portraits":

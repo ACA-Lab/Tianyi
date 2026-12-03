@@ -1,4 +1,4 @@
-"""Generate 100 unconditional images and evaluate their Clean-FID reference distribution."""
+"""Generate 100 images and evaluate their Clean-FID reference distribution."""
 
 import argparse
 import json
