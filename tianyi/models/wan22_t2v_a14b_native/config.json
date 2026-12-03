@@ -1,0 +1,46 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.2-T2V-A14B",
+    "revision": "c8c270b13ee05bfa474194ac9fb07a5868a97cea",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json",
+      "high_noise_model/config.json",
+      "high_noise_model/diffusion_pytorch_model-00001-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00002-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00003-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00004-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00005-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00006-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model.safetensors.index.json",
+      "low_noise_model/config.json",
+      "low_noise_model/diffusion_pytorch_model-00001-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00002-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00003-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00004-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00005-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00006-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model.safetensors.index.json",
+      "models_t5_umt5-xxl-enc-bf16.pth"
+    ]
+  },
+  "sampling": {
+    "size": [
+      832,
+      480
+    ],
+    "frame_num": 17,
+    "shift": 12.0,
+    "sample_solver": "unipc",
+    "sampling_steps": 40,
+    "guide_scale": [
+      3.0,
+      4.0
+    ],
+    "offload_model": true
+  },
+  "fps": 16
+}

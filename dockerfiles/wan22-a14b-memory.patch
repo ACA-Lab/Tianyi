@@ -1,0 +1,50 @@
+--- a/wan/text2video.py
++++ b/wan/text2video.py
+@@ -193,4 +193,12 @@
+-            if next(getattr(
+-                    self,
+-                    offload_model_name).parameters()).device.type == 'cuda':
+-                getattr(self, offload_model_name).to('cpu')
++            previous = getattr(self, offload_model_name, None)
++            if previous is not None:
++                if next(previous.parameters()).device.type == 'cuda':
++                    previous.to('cpu')
++                if offload_model_name == 'high_noise_model':
++                    # Timesteps descend monotonically. The high-noise DiT is
++                    # never used after this boundary, so release the FSDP
++                    # wrapper and its CUDA buffers before loading low noise.
++                    del previous
++                    delattr(self, 'high_noise_model')
++                    gc.collect()
++                torch.cuda.empty_cache()
+@@ -294,5 +301,0 @@
+-        no_sync_low_noise = getattr(self.low_noise_model, 'no_sync',
+-                                    noop_no_sync)
+-        no_sync_high_noise = getattr(self.high_noise_model, 'no_sync',
+-                                     noop_no_sync)
+-
+@@ -303,2 +305,0 @@
+-                no_sync_low_noise(),
+-                no_sync_high_noise(),
+@@ -340,0 +342,2 @@
++                if 'model' in locals():
++                    del model
+@@ -365 +368,17 @@
+-                self.high_noise_model.cpu()
++                if hasattr(self, 'high_noise_model'):
++                    self.high_noise_model.cpu()
++                # The scheduler is finished. Drop the conditioning and the
++                # last DiT outputs before the VAE's peak decode allocation.
++                model = None
++                noise_pred_cond = None
++                noise_pred_uncond = None
++                noise_pred = None
++                temp_x0 = None
++                latent_model_input = None
++                timestep = None
++                noise = None
++                context = None
++                context_null = None
++                arg_c = None
++                arg_null = None
++                gc.collect()

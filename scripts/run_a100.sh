@@ -25,6 +25,12 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-wan22-a14b)
+                required_label=io.github.aca-lab.tianyi.wan22-a14b
+                required_value=1
+                runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/wan22-torch25:/opt/tianyi/wan22-a14b:/opt/tianyi/diffusers038
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+                ;;
             a100-cu124-wan22-native)
                 required_label=io.github.aca-lab.tianyi.wan22-native
                 required_value=1

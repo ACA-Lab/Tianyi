@@ -549,6 +549,23 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" python -c "from wan.textimage2video import WanTI2V; from wan.text2video import WanT2V; from wan.modules.attention import FLASH_ATTN_2_AVAILABLE; assert FLASH_ATTN_2_AVAILABLE"
 LABEL io.github.aca-lab.tianyi.wan22-native=1
 
+# Wan2.2 A14B shards span five GPUs in the archived Torch 2.5.1 environment.
+# Both PyTorch cu124 releases pin identical versions of the CUDA libraries used here.
+ARG WAN22_FA25_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3%2Bcu12torch2.5cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+COPY wan22-a14b-memory.patch /tmp/wan22-a14b-memory.patch
+RUN target=/opt/tianyi/wan22-torch25 \
+    && root=/opt/tianyi/wan22-a14b \
+    && cp -a /opt/tianyi/wan22 "$root" \
+    && patch -p1 -d "$root" < /tmp/wan22-a14b-memory.patch \
+    && python -m pip install --no-deps --target "$target" --index-url https://download.pytorch.org/whl/cu124 torch==2.5.1+cu124 torchvision==0.20.1+cu124 \
+    && curl -fsSL --retry 3 "$WAN22_FA25_WHEEL" -o /tmp/flash_attn-2.7.3-cp310-cp310-linux_x86_64.whl \
+    && python -m pip install --no-deps --target "$target" /tmp/flash_attn-2.7.3-cp310-cp310-linux_x86_64.whl \
+        triton==3.1.0 accelerate==1.5.2 transformers==4.50.0 tokenizers==0.21.0 \
+    && rm /tmp/flash_attn-2.7.3-cp310-cp310-linux_x86_64.whl \
+    && ln -s /opt/python310/lib/python3.10/site-packages/nvidia "$target/nvidia" \
+    && PYTHONPATH="$target:$root:/opt/tianyi/diffusers038" python -c "from wan.text2video import WanT2V; from wan.distributed.ulysses import distributed_attention; import torch, torchvision, flash_attn; assert torch.__version__ == '2.5.1+cu124' and torchvision.extension._has_ops() and flash_attn.__version__ == '2.7.3'"
+LABEL io.github.aca-lab.tianyi.wan22-a14b=1
+
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \
         "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/${WAN21_REVISION}" \
