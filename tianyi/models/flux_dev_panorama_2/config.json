@@ -1,0 +1,16 @@
+{
+  "adapter_name": "index_lora",
+  "adapter_scale": 1.0,
+  "lora": {
+    "repo_id": "jbilcke-hf/flux-dev-panorama-lora-2",
+    "revision": "feb46ba450f16bcd8ea308e238e2201d980fedc1",
+    "filename": "flux_train_replicate.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5
+  }
+}
