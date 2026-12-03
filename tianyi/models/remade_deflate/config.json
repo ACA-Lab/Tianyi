@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Deflate",
+    "revision": "ff78a3a46e3bd9f028e50e6d79fbd7649a3036fc",
+    "filename": "deflate_20_epochs.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}
