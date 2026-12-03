@@ -953,6 +953,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Pixel Art XL (M001328)](tianyi/models/pixel_art_xl/) | [infer.py](tianyi/models/pixel_art_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.125000 |
 | [PixelCascade128 v0.1 (M001329)](tianyi/models/pixelcascade128/) | [infer.py](tianyi/models/pixelcascade128/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4125 |
 | [Neta Lumina v1.0 (M001330)](tianyi/models/neta_lumina_v1/) | [infer.py](tianyi/models/neta_lumina_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
+| [Netflix VOID (M001331)](tianyi/models/void_video_edit/) | [infer.py](tianyi/models/void_video_edit/infer.py) | [evaluate.py · Lime background PSNR](evaluation/void_lime/evaluate.py) | 36.48 |
 | [Bernini-R 1.3B (M001332)](tianyi/models/bernini_r_1_3b/) | [infer.py](tianyi/models/bernini_r_1_3b/infer.py) | [evaluate.py · VBench 16D](evaluation/vbench_t2v/evaluate.py) | 0.689251 |
 | [nhathoangfoto Flux.2-Klein-9B-Mannequin (M001336)](tianyi/models/flux2_klein_9b_mannequin/) | [infer.py](tianyi/models/flux2_klein_9b_mannequin/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.8 |
 | [nhathoangfoto/Flux.2-Klein-9B-MatchingPose (M001337)](tianyi/models/nhathoang_klein_9b_matching_pose/) | [infer.py](tianyi/models/nhathoang_klein_9b_matching_pose/infer.py) | [evaluate.py · Matching Pose](evaluation/matching_pose/evaluate.py) | 0.678 |

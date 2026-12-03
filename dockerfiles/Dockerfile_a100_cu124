@@ -2917,3 +2917,20 @@ RUN root=/opt/tianyi/lumen && mkdir -p "$root" \
     && PYTHONPATH="$root:/opt/tianyi/tooncomposer/deps:/opt/tianyi/swiftvr:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
         "from decord import VideoReader; from diffsynth import ModelManager, WanVideoPipeline; from diffsynth.models.wan_video_dit import FLASH_ATTN_2_AVAILABLE; assert FLASH_ATTN_2_AVAILABLE"
 LABEL io.github.aca-lab.tianyi.lumen=1
+
+# VOID pass 1 uses Netflix's CogVideoX pipeline and the recorded BF16 loader.
+ARG VOID_REVISION=e3914f8f551dd4b880661991fd6b28cd1699a97a
+COPY void-pass1.patch /tmp/void-pass1.patch
+RUN root=/opt/tianyi/void && mkdir -p "$root" \
+    && source="void-model-$VOID_REVISION" \
+    && curl -fsSL "https://codeload.github.com/netflix/void-model/tar.gz/$VOID_REVISION" -o /tmp/void.tgz \
+    && tar -xzf /tmp/void.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/config/quadmask_cogvideox.py" "$source/inference/cogvideox_fun/predict_v2v.py" "$source/videox_fun" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/void-pass1.patch \
+    && rm /tmp/void.tgz /tmp/void-pass1.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        ml-collections==1.1.0 absl-py==2.3.1 loguru==0.7.3 func-timeout==4.3.5 \
+        albumentations==2.0.8 albucore==0.0.24 simsimd==6.5.3 stringzilla==3.12.6 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/diffusers039:/opt/tianyi/transformers457:/opt/tianyi/swiftvr" \
+        /opt/tianyi/vincie/env/bin/python -c "from config.quadmask_cogvideox import get_config; from inference.cogvideox_fun.predict_v2v import load_pipeline, run_inference"
+LABEL io.github.aca-lab.tianyi.void=1
