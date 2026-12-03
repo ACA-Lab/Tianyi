@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/dvlt",
+    "revision": "20f919875a00ee3ab2e840f2f31580f4652b7c5e"
+  },
+  "evaluation_profile": "a100-cu124-dvlt",
+  "eth3d_depth_crop": {"longest_side": 504, "patch_size": 14}
+}

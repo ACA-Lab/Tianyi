@@ -46,6 +46,17 @@ def scene_scores(depths, references):
     return rows
 
 
+def crop_depth(target, longest_side, patch_size):
+    height, width = target.shape
+    size = [round(side * longest_side / max(height, width)) for side in (height, width)]
+    resized = torch.nn.functional.interpolate(
+        torch.from_numpy(target)[None, None], size=size, mode="nearest"
+    )[0, 0].numpy()
+    height, width = (side // patch_size * patch_size for side in size)
+    top, left = (size[0] - height) // 2, (size[1] - width) // 2
+    return resized[top : top + height, left : left + width]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
@@ -56,6 +67,8 @@ def main():
     np.random.seed(42)
     torch.manual_seed(42)
     inference = import_module(f"tianyi.models.{args.model}.infer")
+    config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
+    crop = config.get("eth3d_depth_crop")
     model = inference.load_model()
     results = []
     with (args.output_dir / "views.jsonl").open("w") as log:
@@ -63,6 +76,8 @@ def main():
             paths, targets = zip(*views, strict=True)
             arrays = inference.infer_scene(model, paths)
             np.savez_compressed(args.output_dir / f"{scene}.npz", **arrays)
+            if crop:
+                targets = [crop_depth(target, **crop) for target in targets]
             scores = scene_scores(inference.depth_maps(arrays), targets)
             for path, score in zip(paths, scores, strict=True):
                 log.write(

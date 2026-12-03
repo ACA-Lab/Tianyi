@@ -1426,6 +1426,17 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from dust3r.model import AsymmetricCroCo3DStereo; from dust3r.inference import inference"
 LABEL io.github.aca-lab.tianyi.monst3r=1
 
+COPY dvlt-geometry-imports.patch /tmp/dvlt-geometry-imports.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/dvlt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/nv-tlabs/dvlt/tar.gz/$DVLT_REVISION" -o /tmp/dvlt.tgz \
+    && tar -xzf /tmp/dvlt.tgz --strip-components=1 -C "$root" --wildcards '*/src' '*/LICENSE' '*/LICENSES' '*/THIRD_PARTY_LICENSES.md' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dvlt-geometry-imports.patch \
+    && rm /tmp/dvlt.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" hydra-core==1.3.2 omegaconf==2.3.1 \
+    && PYTHONPATH="$root:$root/src" /opt/python310/bin/python -c "from dvlt.model.dvlt.model import DVLT; from dvlt.util.preprocess import preprocess_images"
+LABEL io.github.aca-lab.tianyi.dvlt=1
+
 # The complete MapAnything weights include the DINO encoder.
 COPY mapanything-local-dino.patch /tmp/mapanything-local-dino.patch
 RUN . /opt/tianyi/model-sources.env \

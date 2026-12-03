@@ -1,0 +1,10 @@
+--- a/src/dvlt/common/geometry.py
++++ b/src/dvlt/common/geometry.py
+@@ -21 +20,0 @@
+-import open3d as o3d
+@@ -298,0 +298,2 @@
++    import open3d as o3d
++
+@@ -317,0 +319,2 @@
++    import open3d as o3d
++
