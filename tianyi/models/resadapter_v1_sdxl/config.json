@@ -1,0 +1,15 @@
+{
+  "adapter": {
+    "repo_id": "jiaxiangc/res-adapter",
+    "revision": "b690a9798e7a33369e4c6805127df4bb9df19c70",
+    "subfolder": "resadapter_v1_sdxl"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
