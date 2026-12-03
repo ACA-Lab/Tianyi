@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "repo_id": "Nurburgring/BEYOND_REALITY_Z_IMAGE",
+      "revision": "86c0558acf83072afa3183b10beecda083dece37",
+      "filename": "BEYOND REALITY SUPER Z IMAGE 3.0 淡妆浓抹 BF16.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Z-Image",
+      "revision": "94d47a468ec820d29a5dc09d4642539d76d49542",
+      "filename": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Tongyi-MAI/Z-Image-Turbo",
+      "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+      "filename": "vae/diffusion_pytorch_model.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
