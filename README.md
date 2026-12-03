@@ -1212,6 +1212,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.2 I2V Arcshot LoRA (M002218)](tianyi/models/wan22_i2v_arcshot/) | [infer.py](tianyi/models/wan22_i2v_arcshot/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8487014636636264 |
 | [Qwen Edit 2511 Anything to Real Characters (M002222)](tianyi/models/qwen_edit_2511_real_characters/) | [infer.py](tianyi/models/qwen_edit_2511_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [FLUX.2 Klein Anything to Real Characters (M002223)](tianyi/models/klein_real_characters/) | [infer.py](tianyi/models/klein_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.778 |
+| [Singularity LTX-2.3 OmniCine V1 (M002224)](tianyi/models/singularity_ltx23_omnicine/) | [infer.py](tianyi/models/singularity_ltx23_omnicine/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7527298102975799 |
 | [Würstchen (M002225)](tianyi/models/wuerstchen/) | [infer.py](tianyi/models/wuerstchen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Würstchen Prior (M002226)](tianyi/models/wuerstchen_prior/) | [infer.py](tianyi/models/wuerstchen_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [AbyssOrangeMix2 (M002227)](tianyi/models/abyss_orange_mix_2/) | [infer.py](tianyi/models/abyss_orange_mix_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.687500 |
