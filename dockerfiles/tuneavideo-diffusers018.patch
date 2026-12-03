@@ -1,0 +1,40 @@
+--- a/tuneavideo/models/unet.py
++++ b/tuneavideo/models/unet.py
+@@ -14 +14 @@
+-from diffusers.modeling_utils import ModelMixin
++from diffusers.models.modeling_utils import ModelMixin
+--- a/tuneavideo/pipelines/pipeline_tuneavideo.py
++++ b/tuneavideo/pipelines/pipeline_tuneavideo.py
+@@ -16 +16 @@
+-from diffusers.pipeline_utils import DiffusionPipeline
++from diffusers.pipelines.pipeline_utils import DiffusionPipeline
+--- a/tuneavideo/models/attention.py
++++ b/tuneavideo/models/attention.py
+@@ -11 +11 @@
+-from diffusers.modeling_utils import ModelMixin
++from diffusers.models.modeling_utils import ModelMixin
+@@ -14 +14,2 @@
+-from diffusers.models.attention import CrossAttention, FeedForward, AdaLayerNorm
++from diffusers.models.attention import FeedForward, AdaLayerNorm
++from diffusers.models.cross_attention import CrossAttention
+@@ -283 +284 @@
+-        query = self.reshape_heads_to_batch_dim(query)
++        query = self.head_to_batch_dim(query)
+@@ -303,2 +304,2 @@
+-        key = self.reshape_heads_to_batch_dim(key)
+-        value = self.reshape_heads_to_batch_dim(value)
++        key = self.head_to_batch_dim(key)
++        value = self.head_to_batch_dim(value)
+@@ -312,10 +313,2 @@
+-        # attention, what we cannot get enough of
+-        if self._use_memory_efficient_attention_xformers:
+-            hidden_states = self._memory_efficient_attention_xformers(query, key, value, attention_mask)
+-            # Some versions of xformers return output in fp32, cast it back to the dtype of the input
+-            hidden_states = hidden_states.to(query.dtype)
+-        else:
+-            if self._slice_size is None or query.shape[0] // self._slice_size == 1:
+-                hidden_states = self._attention(query, key, value, attention_mask)
+-            else:
+-                hidden_states = self._sliced_attention(query, key, value, sequence_length, dim, attention_mask)
++        scores = self.get_attention_scores(query, key, attention_mask)
++        hidden_states = self.batch_to_head_dim(torch.bmm(scores, value))

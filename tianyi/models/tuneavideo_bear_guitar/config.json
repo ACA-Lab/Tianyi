@@ -1,0 +1,28 @@
+{
+  "checkpoint": {
+    "repo_id": "Tune-A-Video-library/mo-di-bear-guitar",
+    "revision": "57f894eeae3a18a86958bfd34f7f5038e5e53231",
+    "allow_patterns": [
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin"
+    ]
+  },
+  "sampling": {
+    "video_length": 8,
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "output_type": "tensor"
+  },
+  "fps": 8
+}
