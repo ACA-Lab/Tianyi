@@ -780,6 +780,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Voice Crown Necklace LoRA (M001473)](tianyi/models/openfree_flux_voice_crown_necklace/) | [infer.py](tianyi/models/openfree_flux_voice_crown_necklace/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [FLUX Winslow Homer LoRA (M001474)](tianyi/models/openfree_flux_winslow_homer/) | [infer.py](tianyi/models/openfree_flux_winslow_homer/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |
 | [Qwen-Image-Edit-Pruning (M001476)](tianyi/models/qwen_image_edit_pruning/) | [infer.py](tianyi/models/qwen_image_edit_pruning/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.71 |
+| [Flex.1 Alpha (M001479)](tianyi/models/flex_1_alpha/) | [infer.py](tianyi/models/flex_1_alpha/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.7875 |
 | [Ikea Instructions SDXL LoRA (M001483)](tianyi/models/ikea_instructions_xl/) | [infer.py](tianyi/models/ikea_instructions_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5125 |
 | [Kontext Big Head LoRA (M001485)](tianyi/models/kontext_big_head_lora/) | [infer.py](tianyi/models/kontext_big_head_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.568 |
 | [OpenFLUX.1 FP8 (M001487)](tianyi/models/openflux_1_fp8/) | [infer.py](tianyi/models/openflux_1_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |

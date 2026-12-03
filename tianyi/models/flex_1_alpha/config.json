@@ -1,0 +1,15 @@
+{
+  "models": [
+    {
+      "repo_id": "ostris/Flex.1-alpha",
+      "revision": "5dd0b1bc2a9421b891abcf7c9218993f696dd550",
+      "filename": "Flex.1-alpha.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--disable-dynamic-vram",
+    "--disable-cuda-malloc"
+  ]
+}
