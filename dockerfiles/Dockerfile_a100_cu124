@@ -868,6 +868,15 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/tuneavideo/diffusers011" python -c "from animatelcm.pipelines.pipeline_animation import AnimationPipeline; from animatelcm.scheduler.lcm_scheduler import LCMScheduler"
 LABEL io.github.aca-lab.tianyi.animatelcm=1
 
+# Krea's modular block code is bundled separately from its transformer weights.
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/krea_modular \
+    && python -c 'import sys; from huggingface_hub import snapshot_download; snapshot_download("krea/krea-realtime-video", revision=sys.argv[1], local_dir=sys.argv[2], allow_patterns=["*.py", "modular_config.json", "modular_model_index.json", "README.md"])' "$KREA_MODULAR_REVISION" "$root" \
+    && rm -rf "$root/.cache" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && PYTHONPATH="$root" python -c "from transformer.causal_model import CausalWanModel; from diffusers import ModularPipeline"
+LABEL io.github.aca-lab.tianyi.krea-modular=1
+
 # FancyVideo uses a 2D reference pass followed by its 61-frame CV-VAE motion pass.
 COPY fancyvideo-t2v.patch /tmp/fancyvideo-t2v.patch
 RUN . /opt/tianyi/video-sources.env \

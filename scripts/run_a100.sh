@@ -35,6 +35,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-krea-modular)
+                required_label=io.github.aca-lab.tianyi.krea-modular
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/krea_modular)
+                ;;
             a100-cu124-deepfloyd-if)
                 required_label=io.github.aca-lab.tianyi.deepfloyd-if
                 required_value=1

@@ -1,0 +1,24 @@
+{
+  "transformer": {
+    "repo_id": "krea/krea-realtime-video",
+    "revision": "6b5d204f9d14c3c3a59608e49d1da7fad90daf8d",
+    "allow_patterns": [
+      "transformer/config.json",
+      "transformer/*.safetensors*"
+    ]
+  },
+  "conditioning": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-14B-Diffusers",
+    "revision": "38ec498cb3208fb688890f8cc7e94ede2cbd7f68",
+    "allow_patterns": [
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "vae/*"
+    ]
+  },
+  "num_blocks": 9,
+  "num_inference_steps": 6,
+  "fps": 24,
+  "vbench_decoded_frames": 105
+}
