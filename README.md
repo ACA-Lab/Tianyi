@@ -190,6 +190,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [CoMPaSS FLUX.1 (M000251)](tianyi/models/compass_flux_1/) | [infer.py](tianyi/models/compass_flux_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
 | [Vec2Face (M000253)](tianyi/models/vec2face/) | [infer.py](tianyi/models/vec2face/infer.py) | [evaluate.py · Clean-FID](evaluation/clean_fid/evaluate.py) | 222.622681 |
 | [Boogu Image 0.1 Base (M000254)](tianyi/models/boogu_image_01_base/) | [infer.py](tianyi/models/boogu_image_01_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
+| [Boogu Image 0.1 Edit (M000255)](tianyi/models/boogu_image_01_edit/) | [infer.py](tianyi/models/boogu_image_01_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.526 |
 | [Boogu Image 0.1 Turbo (M000257)](tianyi/models/boogu_image_01_turbo/) | [infer.py](tianyi/models/boogu_image_01_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [Boogu Image 0.1 Turbo FP8 (M000258)](tianyi/models/boogu_image_01_turbo_fp8/) | [infer.py](tianyi/models/boogu_image_01_turbo_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [Ligne Claire Anime Diffusion (M000261)](tianyi/models/ligne_claire_anime_diffusion/) | [infer.py](tianyi/models/ligne_claire_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |

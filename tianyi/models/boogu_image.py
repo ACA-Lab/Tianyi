@@ -9,6 +9,7 @@ from boogu.schedulers.scheduling_flow_match_euler_discrete_time_shifting import 
 )
 from diffusers import AutoencoderKL
 from huggingface_hub import snapshot_download
+from PIL import Image
 from transformers import Qwen3VLForConditionalGeneration, Qwen3VLProcessor
 
 
@@ -43,3 +44,19 @@ def load_pipeline(config, *, pipeline_class, prompt_list):
         )
 
     return generate
+
+
+def edit_image(generate, request, sampling):
+    with Image.open(request["image"]) as source:
+        condition = source.convert("RGB")
+    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+    image = generate(
+        request["prompt"],
+        input_images=[[condition]],
+        input_image_paths=[[str(request["image"])]],
+        generator=generator,
+        **sampling,
+    ).images[0]
+    output = Path(request["output"])
+    output.parent.mkdir(parents=True, exist_ok=True)
+    image.save(output)
