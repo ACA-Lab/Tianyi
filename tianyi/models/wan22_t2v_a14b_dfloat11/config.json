@@ -1,0 +1,70 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+    "revision": "5be7df9619b54f4e2667b2755bc6a756675b5cd7",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00003.safetensors",
+      "text_encoder/model-00002-of-00003.safetensors",
+      "text_encoder/model-00003-of-00003.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00004-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00005-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00006-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00007-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00008-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00009-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00010-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00011-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00012-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "transformer_2/config.json",
+      "transformer_2/diffusion_pytorch_model-00001-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00002-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00003-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00004-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00005-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00006-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00007-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00008-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00009-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00010-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00011-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00012-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "fps": 16,
+  "sampling": {
+    "num_inference_steps": 40,
+    "width": 1280,
+    "guidance_scale": 4.0,
+    "height": 720,
+    "num_frames": 81,
+    "negative_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+    "output_type": "np",
+    "guidance_scale_2": 3
+  },
+  "generator_device": "cpu",
+  "placement": "model",
+  "high_noise": {
+    "repo_id": "DFloat11/Wan2.2-T2V-A14B-DF11",
+    "revision": "93a563498020e21a87c615a0ce8ad6eddca1ea51"
+  },
+  "low_noise": {
+    "repo_id": "DFloat11/Wan2.2-T2V-A14B-2-DF11",
+    "revision": "7ef87452093e3d117d098b89af62e8ddc1924b12"
+  }
+}

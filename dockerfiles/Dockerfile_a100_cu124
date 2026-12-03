@@ -1432,6 +1432,15 @@ RUN . /opt/tianyi/model-sources.env \
     && cp /opt/trellis2-src/o-voxel/third_party/eigen/COPYING* /opt/trellis2-licenses/ \
     && rm -rf /opt/trellis2-src/o-voxel
 
+FROM geometry_build AS dfloat11_build
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/dfloat11 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/LeanModels/DFloat11/tar.gz/$DFLOAT11_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/dfloat11' '*/LICENSE' \
+    && cd "$root" && nvcc -O3 -ptx dfloat11/decode.cu -o dfloat11/decode.ptx \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/python" \
+        cupy-cuda12x==13.3.0 fastrlock==0.8.3 dahuffman==0.4.2 setuptools==79.0.1
+
 FROM geometry_build AS cubvh_build
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /tmp/cubvh/third_party/eigen \
@@ -1577,6 +1586,8 @@ RUN . /opt/tianyi/model-sources.env \
     && rm -rf /tmp/sd-build "$src"
 
 FROM geometry_source
+COPY --from=dfloat11_build /opt/tianyi/dfloat11 /opt/tianyi/dfloat11
+LABEL io.github.aca-lab.tianyi.dfloat11=1
 COPY --from=candle_video_build /opt/candle-video /opt/tianyi/candle-video
 LABEL io.github.aca-lab.tianyi.candle-video=1
 COPY --from=sageattention_build /opt/sage-wheels /tmp/sage-wheels

@@ -59,6 +59,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-dfloat11)
+                required_label=io.github.aca-lab.tianyi.dfloat11
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/dfloat11:/opt/tianyi/dfloat11/python)
+                ;;
             a100-cu124-dreamcube)
                 runtime_env=(-e OPENCV_IO_ENABLE_OPENEXR=1)
                 set -- bash /workspace/tianyi/models/dreamcube/author_source.sh "$@"
