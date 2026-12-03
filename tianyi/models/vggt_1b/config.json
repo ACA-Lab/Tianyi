@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "facebook/VGGT-1B",
+    "revision": "860abec7937da0a4c03c41d3c269c366e82abdf9",
+    "filename": "model.safetensors"
+  },
+  "evaluation_profile": "a100-cu124-vggt"
+}

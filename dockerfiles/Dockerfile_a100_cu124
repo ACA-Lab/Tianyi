@@ -2210,5 +2210,13 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root/code:$root/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c "import image_sample; from cm.unet import QKVFlashAttention"
 LABEL io.github.aca-lab.tianyi.ctm=1
 
+# VGGT multi-view camera estimation.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/vggt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/vggt/tar.gz/$VGGT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/vggt' '*/LICENSE.txt' \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from vggt.models.vggt import VGGT"
+LABEL io.github.aca-lab.tianyi.vggt=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
