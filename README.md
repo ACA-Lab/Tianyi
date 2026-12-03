@@ -677,6 +677,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Runware Qwen Image Edit (M001761)](tianyi/models/runware_qwen_image_edit/) | [infer.py](tianyi/models/runware_qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
 | [Runway Stable Diffusion v1.5 (M001762)](tianyi/models/runway_stable_diffusion_v1_5/) | [infer.py](tianyi/models/runway_stable_diffusion_v1_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [EvoSDXL-JP v1 (M001768)](tianyi/models/evo_sdxl_jp/) | [infer.py](tianyi/models/evo_sdxl_jp/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4 |
+| [Wan2.1 T2V 1.3B F16 GGUF (M001769)](tianyi/models/wan21_t2v_1_3b_f16_gguf/) | [infer.py](tianyi/models/wan21_t2v_1_3b_f16_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.722469 |
 | [SamDoesArt v3 (M001773)](tianyi/models/samdoesart_v3/) | [infer.py](tianyi/models/samdoesart_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35624999999999996 |
 | [FLUX.1-dev Edit v0 (M001776)](tianyi/models/flux_dev_edit_v0/) | [infer.py](tianyi/models/flux_dev_edit_v0/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.52 |
 | [Chilled Remix v2 (M001781)](tianyi/models/chilled_remix/) | [infer.py](tianyi/models/chilled_remix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
