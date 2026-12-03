@@ -745,6 +745,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DreamShaper 8 Inpainting (M001222)](tianyi/models/dreamshaper_8_inpainting/) | [infer.py](tianyi/models/dreamshaper_8_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.45 |
 | [DreamShaper XL 1.0 (M001223)](tianyi/models/dreamshaper_xl_1_0/) | [infer.py](tianyi/models/dreamshaper_xl_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
 | [DreamShaper XL Lightning (M001224)](tianyi/models/dreamshaper_xl_lightning/) | [infer.py](tianyi/models/dreamshaper_xl_lightning/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
+| [DreamShaper XL Turbo (M001225)](tianyi/models/dreamshaper_xl_turbo/) | [infer.py](tianyi/models/dreamshaper_xl_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [DreamShaper XL v2 Turbo (M001226)](tianyi/models/dreamshaper_xl_v2_turbo/) | [infer.py](tianyi/models/dreamshaper_xl_v2_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [NeverEnding Dream 1.22 (M001227)](tianyi/models/never_ending_dream_1_22/) | [infer.py](tianyi/models/never_ending_dream_1_22/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [Pony Diffusion V6 XL (M001228)](tianyi/models/pony_diffusion_v6_xl/) | [infer.py](tianyi/models/pony_diffusion_v6_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.49375 |
