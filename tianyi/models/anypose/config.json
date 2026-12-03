@@ -1,0 +1,24 @@
+{
+  "pose_adapters": {
+    "repo_id": "lilylilith/AnyPose",
+    "revision": "27c4b1f7688940d39767e652fe8d87faf44a0881",
+    "files": {
+      "pose_base": "2511-AnyPose-base-000006250.safetensors",
+      "pose_helper": "2511-AnyPose-helper-00006000.safetensors"
+    }
+  },
+  "lightning": {
+    "repo_id": "lightx2v/Qwen-Image-Edit-2511-Lightning",
+    "revision": "d74eba145674fd7e31b949324e148e21e7118abd",
+    "filename": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+  },
+  "adapter_weights": [
+    0.7,
+    0.7,
+    1.0
+  ],
+  "sampling": {
+    "num_inference_steps": 4,
+    "true_cfg_scale": 1.0
+  }
+}

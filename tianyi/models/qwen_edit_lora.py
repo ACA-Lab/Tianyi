@@ -94,10 +94,10 @@ def edit_rgb(pipe, request, sampling, *, prompt_prefix="", size=None):
     sample_image(pipe, request, sampling, image, generator_device="cpu")
 
 
-def edit_rgb_pair(pipe, request, sampling, *, size=None):
+def edit_rgb_pair(pipe, request, sampling, *, size=None, generator_device="cpu"):
     source_path, reference_path = request["image"]
     with Image.open(source_path) as source, Image.open(reference_path) as reference:
         images = [source.convert("RGB"), reference.convert("RGB")]
     if size is not None:
         images = [image.resize(size) for image in images]
-    sample_image(pipe, request, sampling, images, generator_device="cpu")
+    sample_image(pipe, request, sampling, images, generator_device=generator_device)
