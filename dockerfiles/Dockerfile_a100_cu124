@@ -359,6 +359,17 @@ RUN python -m pip install --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6 \
     && PYTHONPATH=/opt/tianyi/sdnq python -c "import sdnq; from diffusers import ZImagePipeline"
 LABEL io.github.aca-lab.tianyi.sdnq=1
 
+# Genfocus K=0 uses the author's conditional FLUX sampler and no-crop geometry.
+ARG GENFOCUS_REVISION
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/genfocus \
+    && mkdir -p "$root/Genfocus/pipeline" \
+    && for file in Genfocus/pipeline/flux.py Inference_deblurNet.py LICENSE; do \
+        curl -fsSL "https://raw.githubusercontent.com/rayray9999/Genfocus/$GENFOCUS_REVISION/$file" -o "$root/$file"; \
+    done \
+    && PYTHONPATH="$root" python -c "from Genfocus.pipeline.flux import Condition, generate; from Inference_deblurNet import resize_and_pad_image"
+LABEL io.github.aca-lab.tianyi.genfocus=1
+
 ARG LUMIPIC_REVISION
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /opt/tianyi/lumipic \

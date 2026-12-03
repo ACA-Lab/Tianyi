@@ -586,6 +586,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/motiondirector:/opt/tianyi/diffusers039)
                 ;;
+            a100-cu124-genfocus)
+                required_label=io.github.aca-lab.tianyi.genfocus
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/genfocus)
+                ;;
             a100-cu124-lumipic)
                 required_label=io.github.aca-lab.tianyi.lumipic
                 required_value=1

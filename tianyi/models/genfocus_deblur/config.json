@@ -1,0 +1,12 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "nycu-cplab/Genfocus-Model",
+    "revision": "65b5b024b1a429ee1beef5da31113a1ce53266db",
+    "filename": "deblurNet.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5
+  }
+}
