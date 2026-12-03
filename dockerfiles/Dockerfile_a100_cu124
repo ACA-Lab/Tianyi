@@ -1507,6 +1507,8 @@ RUN . /opt/tianyi/video-sources.env \
     && cp /tmp/sageattention/LICENSE /opt/sage-wheels/LICENSE
 
 FROM geometry_build AS candle_video_build
+RUN apt-get update && apt-get install -y --no-install-recommends pkg-config \
+    && rm -rf /var/lib/apt/lists/*
 COPY candle-video.lock /tmp/candle-video.lock
 RUN . /opt/tianyi/video-sources.env \
     && root=/tmp/candle-video && mkdir -p "$root" /opt/candle-video /opt/rust \
