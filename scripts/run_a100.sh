@@ -60,6 +60,13 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-cosmos-reason1)
+                required_label=io.github.aca-lab.tianyi.cosmos-reason1
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/cosmos-reason1:/opt/tianyi/cosmos-reason1/deps
+                             -e FORCE_QWENVL_VIDEO_READER=decord -e TOKENIZERS_PARALLELISM=false
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-sd35-native)
                 required_label=io.github.aca-lab.tianyi.sd35-native
                 required_value=1

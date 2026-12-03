@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/Cosmos-Reason1-7B",
+    "revision": "375e24000b24baed78f4618d3dd779e47cd96323",
+    "allow_patterns": ["*.json", "*.safetensors", "merges.txt", "vocab.json"]
+  },
+  "fps": 4,
+  "seed": 1,
+  "memory_fraction": 0.75,
+  "sampling": {
+    "max_new_tokens": 1024,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "repetition_penalty": 1.0
+  }
+}

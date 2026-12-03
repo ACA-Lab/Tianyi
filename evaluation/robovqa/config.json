@@ -1,0 +1,11 @@
+{
+  "dataset": {
+    "repo_id": "nvidia/Cosmos-Reason1-Benchmark",
+    "repo_type": "dataset",
+    "revision": "dc73eeac52e2fba0ae237b82af5317911c5b0366"
+  },
+  "questions": "robovqa/robovqa_benchmark_qa_pairs.json",
+  "videos": "robovqa/clips.tar.gz",
+  "question_count": 110,
+  "max_retries": 10
+}

@@ -146,6 +146,19 @@ LABEL io.github.aca-lab.tianyi.tensorflow217="1"
 
 # The Kontext Chinese Ink edit uses the pinned 0.41 development source with Transformers 5.8.1.
 COPY model-sources.env /opt/tianyi/model-sources.env
+
+# Cosmos Reason1 uses the official RoboVQA prompts and scorer with the native HF backend.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/cosmos-reason1 && mkdir -p "$root/tools/eval/utils" \
+    && source="https://raw.githubusercontent.com/nvidia-cosmos/cosmos-reason1/$COSMOS_REASON1_REVISION" \
+    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
+    && for file in tools/__init__.py tools/eval/__init__.py tools/eval/utils/__init__.py \
+        tools/eval/utils/input.py tools/eval/utils/output.py tools/eval/calculate_accuracy.py; do \
+        curl -fsSL "$source/examples/benchmark/$file" -o "$root/$file" || exit 1; \
+    done \
+    && python -m pip install --no-deps --target "$root/deps" qwen-vl-utils==0.0.11 decord==0.6.0 attrs==25.1.0 \
+    && PYTHONPATH="$root:$root/deps" python -c 'from tools.eval.utils.input import get_prompt; from transformers import Qwen2_5_VLForConditionalGeneration'
+LABEL io.github.aca-lab.tianyi.cosmos-reason1=1
 RUN . /opt/tianyi/model-sources.env \
     && /opt/sdxs/bin/python -m pip install --no-deps --target /opt/tianyi/kontext041 \
         "diffusers @ https://codeload.github.com/huggingface/diffusers/tar.gz/$KONTEXT_DIFFUSERS_REV" \
