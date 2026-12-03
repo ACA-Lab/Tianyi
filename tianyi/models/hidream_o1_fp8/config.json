@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "drbaph/HiDream-O1-Image-FP8",
+    "revision": "6a5276e70f621a37e88d8d1a73cf028d2f3afbc4",
+    "files": {
+      "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+      "config.json": "04aab57aeff0bd802d7e69c0ad7d95cf84a7a4dcd6858a48fb86386f7626ec0d",
+      "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "f212b6ec25fd0220ea821cdd11fe9b49b3a9b4cdfaaf55d2f432f2d2ba6bf810",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "a14b1a1a5f4d16de13dc773daf791bc701216f3361a2ab6530b08228950ad85f",
+      "tokenizer_config.json": "23941c0283a942b4711c381a3b73689680b8dddc338f28fdb49fcfcd548ced2a",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "fp8_checkpoint": true,
+  "sampling": {
+    "width": 2048,
+    "height": 2048,
+    "num_inference_steps": 50,
+    "guidance_scale": 5.0,
+    "shift": 3.0,
+    "scheduler_name": "default"
+  }
+}
