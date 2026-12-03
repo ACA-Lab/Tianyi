@@ -113,6 +113,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [ERNIE Image Turbo (M000193)](tianyi/models/ernie_image_turbo/) | [infer.py](tianyi/models/ernie_image_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.94375 |
 | [Cinematic Diffusion (M000196)](tianyi/models/cinematic_diffusion/) | [infer.py](tianyi/models/cinematic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [FLUX Dev2Pro Single (M000197)](tianyi/models/flux_dev2pro_single/) | [infer.py](tianyi/models/flux_dev2pro_single/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
+| [Qinglong Detailed Eyes (M000198)](tianyi/models/qinglong_detailed_eyes/) | [infer.py](tianyi/models/qinglong_detailed_eyes/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
 | [SDXL Anime V5.2 (M000199)](tianyi/models/sdxl_anime_v52/) | [infer.py](tianyi/models/sdxl_anime_v52/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Benjamin Paine SD 1.5 image-to-image (M000200)](tianyi/models/benjamin_paine_sd15_img2img/) | [infer.py](tianyi/models/benjamin_paine_sd15_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [Benjamin Paine SD 1.5 Inpainting (M000201)](tianyi/models/benjamin_paine_sd15_inpainting/) | [infer.py](tianyi/models/benjamin_paine_sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
@@ -759,8 +760,8 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion 2 Inpainting (M001789)](tianyi/models/sd2_inpainting/) | [infer.py](tianyi/models/sd2_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.456 |
 | [SeaArt Furry XL (M001790)](tianyi/models/seaart_furry_xl/) | [infer.py](tianyi/models/seaart_furry_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [FLUX Rolls-Royce LoRA (M001792)](tianyi/models/flux_rolls_royce_lora/) | [infer.py](tianyi/models/flux_rolls_royce_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
-| [Hanbok FLUX LoRA (M001794)](tianyi/models/flux_hanbok_lora/) | [infer.py](tianyi/models/flux_hanbok_lora/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.8625 |
-| [Z-Anime (M001797)](tianyi/models/z_anime/) | [infer.py](tianyi/models/z_anime/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.95 |
+| [Hanbok FLUX LoRA (M001794)](tianyi/models/flux_hanbok_lora/) | [infer.py](tianyi/models/flux_hanbok_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |
+| [Z-Anime (M001797)](tianyi/models/z_anime/) | [infer.py](tianyi/models/z_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [Segmind Vega (M001799)](tianyi/models/segmind_vega/) | [infer.py](tianyi/models/segmind_vega/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Segmind VegaRT (M001800)](tianyi/models/segmind_vega_rt/) | [infer.py](tianyi/models/segmind_vega_rt/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [SegMoE SD 4×2 v0 (M001801)](tianyi/models/segmoe_sd_4x2_v0/) | [infer.py](tianyi/models/segmoe_sd_4x2_v0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8187500000000001 |
