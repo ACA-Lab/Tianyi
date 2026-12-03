@@ -161,13 +161,11 @@ def celeba_hq_faces(directory):
         revision="f0eca23d9462ad3549451f559805d13d15a679cd",
         repo_type="dataset",
     )
-    images = next(
-        pq.ParquetFile(archive).iter_batches(columns=["image"], batch_size=500)
-    )
-    for position, source in enumerate(images.column(0).to_pylist()):
+    images = pq.read_table(archive, columns=["image"])["image"].slice(0, 500)
+    for position, source in enumerate(images.to_pylist()):
         with Image.open(io.BytesIO(source["bytes"])) as image:
             rgb = ImageOps.exif_transpose(image).convert("RGB")
             rgb.resize((64, 64), Image.Resampling.BICUBIC).save(
                 directory / f"{position:04d}.png"
             )
-    return images.num_rows
+    return len(images)
