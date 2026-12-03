@@ -430,6 +430,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [EimisAnimeDiffusion img2img (M000576)](tianyi/models/eimis_anime_diffusion_img2img/) | [infer.py](tianyi/models/eimis_anime_diffusion_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.488 |
 | [EimisSemiRealistic v1.0 (M000577)](tianyi/models/eimis_semi_realistic/) | [infer.py](tianyi/models/eimis_semi_realistic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [Ekmix Diffusion (M000578)](tianyi/models/ekmix_diffusion/) | [infer.py](tianyi/models/ekmix_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [Illustrious EyeSize Slider (M000580)](tianyi/models/illustrious_eye_size/) | [infer.py](tianyi/models/illustrious_eye_size/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.50625 |
 | [AnyLORA (M000581)](tianyi/models/anylora/) | [infer.py](tianyi/models/anylora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.743750 |
 | [ChilloutMix (M000582)](tianyi/models/chilloutmix/) | [infer.py](tianyi/models/chilloutmix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.768750 |
 | [epiCRealism (M000583)](tianyi/models/epic_realism/) | [infer.py](tianyi/models/epic_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |

@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "calcuis/illustrious",
+    "revision": "869ad890d195b199a875a3db8951705ae61cb69e",
+    "filename": "illustrious_bf16.safetensors"
+  },
+  "adapter": {
+    "repo_id": "Emanon14/LoRA",
+    "revision": "384e752dea5260b8b52c3b455a7a05141f9f1365",
+    "filename": "EyeSize_XL_Ilst.safetensors"
+  },
+  "adapter_scale": 0.8,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
