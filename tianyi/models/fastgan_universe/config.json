@@ -1,0 +1,12 @@
+{
+  "repo_id": "huggan/fastgan-few-shot-universe",
+  "revision": "803e4d48ccece45a699d04bed973fdca992e3e40",
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "benchmark": "nasa_universe",
+    "batch_size": 8,
+    "subset_size": 30,
+    "num_subsets": 100,
+    "kid_seed": 20261109
+  }
+}
