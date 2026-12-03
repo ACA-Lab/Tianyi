@@ -1,0 +1,43 @@
+{
+  "checkpoint": {
+    "repo_id": "FastVideo/FastHunyuan",
+    "revision": "7113d8031b751b8734bdc08d60d2cbe27b16dca2",
+    "allow_patterns": [
+      "hunyuan-video-t2v-720p/transformers/mp_rank_00_model_states.pt",
+      "hunyuan-video-t2v-720p/vae/config.json",
+      "hunyuan-video-t2v-720p/vae/pytorch_model.pt",
+      "text_encoder/config.json",
+      "text_encoder/generation_config.json",
+      "text_encoder/model-00001-of-00004.safetensors",
+      "text_encoder/model-00002-of-00004.safetensors",
+      "text_encoder/model-00003-of-00004.safetensors",
+      "text_encoder/model-00004-of-00004.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "text_encoder/special_tokens_map.json",
+      "text_encoder/tokenizer.json",
+      "text_encoder/tokenizer_config.json",
+      "text_encoder_2/config.json",
+      "text_encoder_2/merges.txt",
+      "text_encoder_2/model.safetensors",
+      "text_encoder_2/preprocessor_config.json",
+      "text_encoder_2/special_tokens_map.json",
+      "text_encoder_2/tokenizer.json",
+      "text_encoder_2/tokenizer_config.json",
+      "text_encoder_2/vocab.json"
+    ]
+  },
+  "sampling": {
+    "height": 320,
+    "width": 512,
+    "video_length": 33,
+    "infer_steps": 6,
+    "guidance_scale": 1.0,
+    "flow_shift": 17.0,
+    "num_videos_per_prompt": 1,
+    "batch_size": 1,
+    "embedded_guidance_scale": 7.0
+  },
+  "fps": 24,
+  "vbench_metric": "vbench_macro_mean_16_proxy_33f_1of5",
+  "vbench_decoded_frames": 33
+}
