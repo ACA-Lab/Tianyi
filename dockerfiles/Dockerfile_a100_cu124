@@ -1748,10 +1748,18 @@ RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/pixeldit && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/NVlabs/PixelDiT/tar.gz/$PIXELDIT_REVISION" -o /tmp/pixeldit.tgz \
     && tar -xzf /tmp/pixeldit.tgz -C "$root" --strip-components=1 "PixelDiT-$PIXELDIT_REVISION/LICENSE" \
-        "PixelDiT-$PIXELDIT_REVISION/README.md" "PixelDiT-$PIXELDIT_REVISION/t2i" "PixelDiT-$PIXELDIT_REVISION/pixdit_core" \
+        "PixelDiT-$PIXELDIT_REVISION/README.md" "PixelDiT-$PIXELDIT_REVISION/c2i" "PixelDiT-$PIXELDIT_REVISION/t2i" "PixelDiT-$PIXELDIT_REVISION/pixdit_core" \
     && rm /tmp/pixeldit.tgz \
     && PYTHONPATH="$root:$root/t2i:/opt/tianyi/native-gemma-deps" /opt/python310/bin/python -c 'from t2i.inference import visualize; from pixdit_core.pixeldit_t2i import PixDiT_T2I'
 LABEL io.github.aca-lab.tianyi.pixeldit=1
+
+# The ImageNet checkpoint was trained and evaluated with Lightning 2.5.0.post0.
+RUN root=/opt/tianyi/pixeldit \
+    && /opt/python310/bin/python -m venv --system-site-packages "$root/c2i-env" \
+    && py="$root/c2i-env/bin/python" \
+    && "$py" -m pip install --no-cache-dir lightning==2.5.0.post0 pytorch-lightning==2.5.0.post0 torchmetrics==1.6.1 \
+    && PYTHONPATH="$root" "$py" -c 'from c2i.src.lightning import LabelConditioner, fp2uint8; from c2i.src.diffusion import FlowDPMSolverSampler; from pixdit_core.pixeldit_c2i import PixDiT'
+LABEL io.github.aca-lab.tianyi.pixeldit-c2i=1
 
 # SANA imports MMCV's Python registry and the FLA layers from the publisher's source.
 RUN . /opt/tianyi/model-sources.env \

@@ -104,6 +104,12 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sana:/opt/tianyi/sana-deps:/opt/tianyi/native-gemma-deps:/opt/tianyi/diffusers039)
                 ;;
+            a100-cu124-pixeldit-c2i)
+                required_label=io.github.aca-lab.tianyi.pixeldit-c2i
+                required_value=1
+                bin="/opt/tianyi/pixeldit/c2i-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/pixeldit)
+                ;;
             a100-cu124-pixeldit)
                 required_label=io.github.aca-lab.tianyi.pixeldit
                 required_value=1
