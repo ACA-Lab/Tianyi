@@ -548,6 +548,18 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:$root/i2v:$root/i2v/diffusers-source/src" python -c "from skyreelsinfer.skyreels_video_infer import ModelPaths, SkyReelsVideoInfer"
 LABEL io.github.aca-lab.tianyi.skyreels-v1-i2v=1
 
+COPY hunyuan-video-argv.patch /tmp/hunyuan-video-argv.patch
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/hunyuan-video \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Tencent-Hunyuan/HunyuanVideo/tar.gz/$HUNYUAN_VIDEO_REVISION" -o /tmp/hunyuan-video.tgz \
+    && tar -xzf /tmp/hunyuan-video.tgz --strip-components=1 -C "$root" --wildcards '*/hyvideo' '*/LICENSE.txt' \
+    && rm /tmp/hunyuan-video.tgz \
+    && patch -p1 -d "$root" < /tmp/hunyuan-video-argv.patch \
+    && python -m pip install --no-deps --target "$root" loguru==0.7.2 \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn" python -c "from hyvideo.inference import HunyuanVideoSampler; from flash_attn import flash_attn_varlen_func"
+LABEL io.github.aca-lab.tianyi.hunyuan-video=1
+
 # Alibaba CogVideoX-Fun InP uses native transformer, VAE and first-frame conditioning.
 COPY videox-fun/install.sh /tmp/install-videox-fun.sh
 RUN . /opt/tianyi/video-sources.env \

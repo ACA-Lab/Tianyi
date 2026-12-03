@@ -1,0 +1,69 @@
+{
+  "adapter": {
+    "repo_id": "trojblue/HunyuanVideo-lora-AnimeShots",
+    "revision": "6c66e6ee7bb7ab65cc8a3e18b06c76a12549142e",
+    "allow_patterns": [
+      "v0.1/adapter_config.json",
+      "v0.1/adapter_model.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "tencent/HunyuanVideo",
+    "revision": "6204ad6aea1a77ff5aba337c88278bb9500eb37d",
+    "allow_patterns": [
+      "hunyuan-video-t2v-720p/transformers/mp_rank_00_model_states.pt",
+      "hunyuan-video-t2v-720p/vae/config.json",
+      "hunyuan-video-t2v-720p/vae/pytorch_model.pt"
+    ]
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": [
+      "config.json",
+      "merges.txt",
+      "model.safetensors",
+      "preprocessor_config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ]
+  },
+  "llava": {
+    "repo_id": "xtuner/llava-llama-3-8b-v1_1-transformers",
+    "revision": "b20fb3040caaf5d0b3751c0d86a94efdf5bb007d",
+    "allow_patterns": [
+      "config.json",
+      "generation_config.json",
+      "model-00001-of-00004.safetensors",
+      "model-00002-of-00004.safetensors",
+      "model-00003-of-00004.safetensors",
+      "model-00004-of-00004.safetensors",
+      "model.safetensors.index.json",
+      "preprocessor_config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "vae_tiles": {
+    "tile_sample_min_tsize": 16,
+    "tile_latent_min_tsize": 4,
+    "tile_sample_min_size": 256,
+    "tile_latent_min_size": 32
+  },
+  "sampling": {
+    "height": 544,
+    "width": 960,
+    "video_length": 129,
+    "negative_prompt": null,
+    "infer_steps": 50,
+    "guidance_scale": 1.0,
+    "num_videos_per_prompt": 1,
+    "flow_shift": 7.0,
+    "batch_size": 1,
+    "embedded_guidance_scale": 6.0
+  },
+  "fps": 24
+}

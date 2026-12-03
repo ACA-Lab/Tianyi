@@ -1,0 +1,8 @@
+--- a/hyvideo/config.py
++++ b/hyvideo/config.py
+@@ -7 +7 @@
+-def parse_args(namespace=None):
++def parse_args(namespace=None, argv=None):
+@@ -16 +16 @@
+-    args = parser.parse_args(namespace=namespace)
++    args = parser.parse_args(args=argv, namespace=namespace)

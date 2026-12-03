@@ -232,6 +232,11 @@ case "$profile" in
                 fi
                 runtime_env=(-e PYTHONPATH="$packages")
                 ;;
+            a100-cu124-hunyuan-video)
+                required_label=io.github.aca-lab.tianyi.hunyuan-video
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/hunyuan-video:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-skyreels-v1-t2v)
                 required_label=io.github.aca-lab.tianyi.skyreels-v1-t2v
                 required_value=1
