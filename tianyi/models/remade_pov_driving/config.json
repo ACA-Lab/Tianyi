@@ -1,0 +1,24 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/POV-Driving",
+    "revision": "9d4a1cb9c1fea3f701ed48322e5c5bb8ab734960",
+    "filename": "pov_driving_5_epochs.safetensors"
+  },
+  "image_pairs": 0,
+  "sampling": {
+    "size": [
+      480,
+      320
+    ],
+    "frame_num": 29,
+    "sampling_steps": 30,
+    "shift": 5.0,
+    "sample_solver": "dpm++",
+    "guide_scale": 6.0,
+    "offload_model": false
+  },
+  "fps": 16,
+  "vbench_metric": "vbench_macro_mean_16_proxy_15prompts_1video_each",
+  "vbench_decoded_frames": 29,
+  "cache_negative_prompt": true
+}
