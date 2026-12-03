@@ -1,0 +1,47 @@
+{
+  "checkpoint": {
+    "repo_id": "ByteDance/Video-As-Prompt-Wan2.1-14B",
+    "revision": "f0d6ab4750283dc87befcb8d69f2c487c53305df",
+    "allow_patterns": [
+      "image_encoder/config.json",
+      "image_encoder/model.safetensors",
+      "image_processor/preprocessor_config.json",
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00005.safetensors",
+      "text_encoder/model-00002-of-00005.safetensors",
+      "text_encoder/model-00003-of-00005.safetensors",
+      "text_encoder/model-00004-of-00005.safetensors",
+      "text_encoder/model-00005-of-00005.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00005.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00005.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00005.safetensors",
+      "transformer/diffusion_pytorch_model-00004-of-00005.safetensors",
+      "transformer/diffusion_pytorch_model-00005-of-00005.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "motion_reference": {
+    "url": "https://raw.githubusercontent.com/bytedance/Video-As-Prompt/0f30aedfc09c698d9b2ffc0d70d608a7f22d8403/assets/videos/demo/man-534.mp4",
+    "sha256": "eb8493e7ba9edd3bd7544273bc653b1d3fe1234c7bfc3e91d5395f38b92c054f",
+    "description": "A man stands with his back to the camera on a dirt path overlooking sun-drenched, rolling green tea plantations. He wears a blue and green plaid shirt, dark pants, and white shoes. As he turns to face the camera and spreads his arms, a brief, magical burst of sparkling golden light particles envelops him. Through this shimmer, he seamlessly transforms into a Labubu toy character. His head morphs into the iconic large, furry-eared head of the toy, featuring a wide grin with pointed teeth and red cheek markings. The character retains the man's original plaid shirt and clothing, which now fit its stylized, cartoonish body. The camera remains static throughout the transformation, positioned low among the tea bushes, maintaining a consistent view of the subject and the expansive scenery."
+  },
+  "sampling": {
+    "height": 480,
+    "width": 832,
+    "num_frames": 49,
+    "frames_selection": "evenly",
+    "guidance_scale": 5.0,
+    "output_type": "pil"
+  },
+  "fps": 16
+}
