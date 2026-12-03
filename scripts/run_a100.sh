@@ -736,7 +736,7 @@ output_dir=${TIANYI_OUTPUT_DIR:-$root/outputs}
 
 # Docker parses --gpus as CSV. Quote its device field so 0,1 remains one list.
 exec docker run --rm --gpus "\"device=${GPU_ID:-0}\"" \
-    "${runtime_env[@]}" -e HF_ENDPOINT -e HF_HUB_OFFLINE \
+    "${runtime_env[@]}" -e HF_TOKEN -e HF_ENDPOINT -e HF_HUB_OFFLINE \
     -v "$root:/workspace" -w /workspace \
     -v "$output_dir:/outputs" -v "$output_dir:/workspace/outputs" \
     -v "${HF_HOME:-$HOME/.cache/huggingface}:/root/.cache/huggingface" \
