@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "repo_id": "bullerwins/Wan2.2-I2V-A14B-GGUF",
+      "revision": "c95ab6c210a60ff915aa3f7cb0fa07300b0b2f36",
+      "filename": "wan2.2_i2v_high_noise_14B_Q3_K_S.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "bullerwins/Wan2.2-I2V-A14B-GGUF",
+      "revision": "c95ab6c210a60ff915aa3f7cb0fa07300b0b2f36",
+      "filename": "wan2.2_i2v_low_noise_14B_Q3_K_S.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6",
+    "--force-fp16"
+  ]
+}
