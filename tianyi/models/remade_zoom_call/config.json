@@ -1,0 +1,24 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Zoom-Call",
+    "revision": "8d1f6fc6937b8066bd7f3566896353fa83ea9db8",
+    "filename": "zoom_call_10_epochs.safetensors"
+  },
+  "image_pairs": 0,
+  "sampling": {
+    "size": [
+      480,
+      320
+    ],
+    "frame_num": 29,
+    "sampling_steps": 30,
+    "shift": 5.0,
+    "sample_solver": "dpm++",
+    "guide_scale": 6.0,
+    "offload_model": false
+  },
+  "fps": 16,
+  "vbench_metric": "vbench_t2v_macro_mean_16_15prompt_proxy",
+  "vbench_decoded_frames": 29,
+  "cache_negative_prompt": true
+}
