@@ -2633,3 +2633,21 @@ RUN . /opt/tianyi/model-sources.env \
     && "$py" -m pip check \
     && PYTHONPATH="$root" "$py" -c "from i1_generate import build_model, denoise_latents, decode_vae"
 LABEL io.github.aca-lab.tianyi.i1=1
+
+# SVG-T2I keeps the author's DINO autoencoder and distributed sampler.
+COPY svg-t2i-inputs.patch /tmp/svg-t2i-inputs.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/svg-t2i && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/KlingTeam/SVG-T2I/tar.gz/$SVG_T2I_REVISION" -o /tmp/svg-t2i.tgz \
+    && source="SVG-T2I-$SVG_T2I_REVISION" \
+    && tar -xOzf /tmp/svg-t2i.tgz "$source/LICENSE" > "$root/LICENSE" \
+    && tar -xzf /tmp/svg-t2i.tgz -C "$root" --strip-components=2 \
+        "$source/svg_t2i/sample_svg_t2i.py" "$source/svg_t2i/dinov3" "$source/svg_t2i/ldm" \
+        "$source/svg_t2i/models" "$source/svg_t2i/transport" "$source/svg_t2i/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/svg-t2i-inputs.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        fairscale==0.4.13 lightning-utilities==0.15.2 pytorch-lightning==2.6.0 timm==1.0.22 torchdiffeq==0.2.5 torchmetrics==1.8.2 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/diffusers039:/opt/tianyi/transformers457:/opt/tianyi/flash-attn" /opt/python310/bin/python \
+        -c "import sample_svg_t2i; from ldm.models.dinov3_decoder_native_resolution import DinoDecoder" \
+    && rm /tmp/svg-t2i.tgz
+LABEL io.github.aca-lab.tianyi.svg-t2i=1

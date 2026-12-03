@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "KlingTeam/SVG-T2I",
+    "revision": "5ed7d0d575dc4368bbc60abe361591a252ef493b",
+    "allow_patterns": [
+      "pre-trained/autoencoder/svg_autoencoder-P-stage3.ckpt",
+      "pre-trained/autoencoder/svg_autoencoder_P_stage3_1024.yaml",
+      "pre-trained/dinov3_s16p_layer_patchtoken_stats_dist.pt",
+      "pre-trained/dit-stage4-T274M/consolidated.00-of-01.pth"
+    ]
+  },
+  "text_encoder": {
+    "repo_id": "google/gemma-2-2b",
+    "revision": "c5ebcd40d208330abc697524c919956e692655cf",
+    "allow_patterns": [
+      "*.json",
+      "*.safetensors",
+      "tokenizer.model"
+    ]
+  },
+  "dinov3": {
+    "repo_id": "jaychempan/dinov3",
+    "revision": "44126792d766b593994f73c1019d7788a2a715e6",
+    "filename": "dinov3_vits16plus_pretrain_lvd1689m-4057cbaa.pth"
+  },
+  "sampling": {
+    "solver": "dpm",
+    "num_sampling_steps": 50,
+    "resolution": "1024:1024x1024",
+    "time_shifting_factor": 10,
+    "cfg_scale": 4,
+    "system_type": "base",
+    "batch_size": 1
+  }
+}

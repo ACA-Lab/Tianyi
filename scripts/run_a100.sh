@@ -114,6 +114,11 @@ case "$profile" in
                 bin=/opt/tianyi/i1/venv/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/i1)
                 ;;
+            a100-cu124-svg-t2i)
+                required_label=io.github.aca-lab.tianyi.svg-t2i
+                required_value=1
+                runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/svg-t2i:/opt/tianyi/svg-t2i/deps:/opt/tianyi/diffusers039:/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-nextstep)
                 required_label=io.github.aca-lab.tianyi.nextstep
                 required_value=1

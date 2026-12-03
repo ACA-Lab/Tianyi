@@ -1,0 +1,7 @@
+--- a/sample_svg_t2i.py
++++ b/sample_svg_t2i.py
+@@ -229 +229 @@
+-    gemma_2_ckpt = "/ytech_m2v3_hdd/yuanziyang/sml/opensorce_ckpt/gemma-2-2b"
++    gemma_2_ckpt = os.environ["SVG_TEXT_ENCODER"]
+@@ -407,0 +408 @@
++                torch.random.manual_seed(int(args.seed))
