@@ -396,6 +396,16 @@ RUN python -m pip install --no-deps --target /opt/tianyi/skyreels-deps \
     && PYTHONPATH=/opt/tianyi/skyreels:/opt/tianyi/skyreels-deps python -c "from skyreels_v2_infer.pipelines import Image2VideoPipeline; from moviepy.editor import VideoFileClip" \
     && PYTHONPATH=/opt/tianyi/skyreels-df:/opt/tianyi/skyreels-deps:/opt/tianyi/skyreels-parallel python -c "from skyreels_v2_infer.distributed.xdit_context_parallel import usp_dit_forward; from xfuser.core.long_ctx_attention import xFuserLongContextAttention"
 LABEL io.github.aca-lab.tianyi.skyreels=1
+
+# Alibaba CogVideoX-Fun InP uses native transformer, VAE and first-frame conditioning.
+COPY videox-fun/install.sh /tmp/install-videox-fun.sh
+RUN . /opt/tianyi/video-sources.env \
+    && VIDEOX_FUN_REVISION="$VIDEOX_FUN_REVISION" bash /tmp/install-videox-fun.sh \
+    && rm /tmp/install-videox-fun.sh \
+    && PYTHONPATH=/opt/tianyi/videox-fun python -c "from videox_fun.pipeline.pipeline_cogvideox_fun_inpaint import CogVideoXFunInpaintPipeline; from videox_fun.utils.utils import get_image_to_video_latent" \
+    && PYTHONPATH=/opt/tianyi/videox-fun:/opt/tianyi/diffusers039:/opt/tianyi/transformers457 python -c "from videox_fun.pipeline.pipeline_cogvideox_fun_inpaint import CogVideoXFunInpaintPipeline"
+LABEL io.github.aca-lab.tianyi.videox-fun=1
+
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \
         "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/${WAN21_REVISION}" \
