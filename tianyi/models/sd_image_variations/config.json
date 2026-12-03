@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "lambda/sd-image-variations-diffusers",
+    "revision": "42bc0ee1726b141d49f519a6ea02ccfbf073db2e"
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "guidance_scale": 3.0
+  }
+}

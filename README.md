@@ -743,6 +743,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LAION CLIP ViT-H/14 (M001055)](tianyi/models/laion_clip_h14/) | [infer.py](tianyi/models/laion_clip_h14/infer.py) | [evaluate.py · iNaturalist expected Recall@1](evaluation/inaturalist_text/evaluate.py) | 0.39 |
 | [AsymFLUX.2 Klein 9B (M001056)](tianyi/models/asymflux2_klein_9b/) | [infer.py](tianyi/models/asymflux2_klein_9b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
 | [DreamBooth Avatar (M001057)](tianyi/models/dreambooth_avatar/) | [infer.py](tianyi/models/dreambooth_avatar/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
+| [Stable Diffusion Image Variations (M001058)](tianyi/models/sd_image_variations/) | [infer.py](tianyi/models/sd_image_variations/infer.py) | [evaluate.py · ImageNetV2-100 paired CLIP cosine](evaluation/imagenetv2_image_variations/evaluate.py) | 0.73405860 |
 | [Stable Diffusion Naruto (M001059)](tianyi/models/sd_naruto/) | [infer.py](tianyi/models/sd_naruto/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Stable Diffusion Pokémon (M001060)](tianyi/models/sd_pokemon/) | [infer.py](tianyi/models/sd_pokemon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.11875 |
 | [Guohua Diffusion (M001062)](tianyi/models/guohua_diffusion/) | [infer.py](tianyi/models/guohua_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
