@@ -1,0 +1,11 @@
+{
+  "checkpoint": {
+    "repo_id": "caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr",
+    "revision": "bb13f02e45e88d00b6c202b3fbe6a181af144606",
+    "allow_patterns": [
+      "pytorch_model.bin",
+      "config.json",
+      "preprocessor_config.json"
+    ]
+  }
+}
