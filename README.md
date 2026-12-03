@@ -455,6 +455,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [RainierMix (M000810)](tianyi/models/rainier_mix/) | [infer.py](tianyi/models/rainier_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [herooooooooo/sd-class-butterflies-32 (M000811)](tianyi/models/herooooooooo_butterflies_32/) | [infer.py](tianyi/models/herooooooooo_butterflies_32/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 273.3105927740214 |
 | [FFXIV Cinematic Style v1.1 (M000812)](tianyi/models/ffxiv_cinematic_style/) | [infer.py](tianyi/models/ffxiv_cinematic_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [HiDream-I1-Dev (M000814)](tianyi/models/hidream_i1_dev/) | [infer.py](tianyi/models/hidream_i1_dev/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 1.0 |
 | [HiDream O1 Image (M000816)](tianyi/models/hidream_o1_image/) | [infer.py](tianyi/models/hidream_o1_image/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.778 |
 | [HiDream O1 Image Dev (M000817)](tianyi/models/hidream_o1_dev/) | [infer.py](tianyi/models/hidream_o1_dev/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [HiDream O1 Image Dev 2604 (M000818)](tianyi/models/hidream_o1_dev_2604/) | [infer.py](tianyi/models/hidream_o1_dev_2604/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
