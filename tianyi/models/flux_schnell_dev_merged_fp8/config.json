@@ -1,0 +1,15 @@
+{
+  "models": [
+    {
+      "repo_id": "drbaph/FLUX.1-schnell-dev-merged-fp8-4step",
+      "revision": "c8e85d809dfa7132b4e8ec66ec4dda41a32e3077",
+      "filename": "FLUX.1-schnell-dev-merged-fp8-4step.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--disable-dynamic-vram",
+    "--disable-cuda-malloc"
+  ]
+}

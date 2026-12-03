@@ -268,6 +268,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Photon v1 (M000510)](tianyi/models/photon_v1/) | [infer.py](tianyi/models/photon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Texture Synthesis SDXL LoRA (M000518)](tianyi/models/texture_synthesis_sdxl_lora/) | [infer.py](tianyi/models/texture_synthesis_sdxl_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35625 |
 | [Fluffy Kontext LoRA (M000520)](tianyi/models/fluffy_kontext_lora/) | [infer.py](tianyi/models/fluffy_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.65 |
+| [FLUX Schnell Dev Merged FP8 (M000522)](tianyi/models/flux_schnell_dev_merged_fp8/) | [infer.py](tianyi/models/flux_schnell_dev_merged_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Glass Prism Kontext LoRA (M000523)](tianyi/models/glass_prism_kontext_lora/) | [infer.py](tianyi/models/glass_prism_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
 | [Texture Diffusion (M000529)](tianyi/models/texture_diffusion/) | [infer.py](tianyi/models/texture_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.562500 |
 | [Dreamlike Anime 1.0 (M000530)](tianyi/models/dreamlike_anime_1_0/) | [infer.py](tianyi/models/dreamlike_anime_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
