@@ -18,7 +18,10 @@ class ShapeGenerator:
 
     def export(self, image, output):
         with Image.open(image) as source:
-            mesh = self.pipeline(image=source.convert("RGBA"))[0]
+            self.save_mesh(source.convert("RGBA"), output)
+
+    def save_mesh(self, inputs, output, **kwargs):
+        mesh = self.pipeline(image=inputs, **kwargs)[0]
         output.parent.mkdir(parents=True, exist_ok=True)
         mesh.export(output)
 

@@ -1,0 +1,20 @@
+{
+  "checkpoint": {
+    "repo_id": "tencent/Hunyuan3D-2mini",
+    "revision": "f90a0f7df7d5e6f71109cf333f6a95a0ae3194a6",
+    "allow_patterns": [
+      "hunyuan3d-dit-v2-mini-turbo/config.yaml",
+      "hunyuan3d-dit-v2-mini-turbo/model.fp16.safetensors"
+    ]
+  },
+  "loader": {
+    "subfolder": "hunyuan3d-dit-v2-mini-turbo",
+    "variant": "fp16",
+    "use_safetensors": true
+  },
+  "seed": 42,
+  "views": {
+    "front": "000.png"
+  },
+  "evaluation_profile": "a100-cu124-hunyuan3d2"
+}

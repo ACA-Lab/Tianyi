@@ -1,0 +1,13 @@
+{
+  "revision": "61bf79ec51ea70a98a2ce1bba49240781ca6f4d0",
+  "members": {
+    "images": {
+      "path": "chunk_1263/ff3bce683a70342989a97de2811edc8fe1c01ef3f5bafd6778b625d97c4d3bb1_vc_complete_render.npz",
+      "sha256": "175f9deb7a0e70ec0b5267fb9f0e3cac59ea39bf7edc593aaf0743f1dfacfc72"
+    },
+    "water_tight_meshes": {
+      "path": "chunk_1263/ff3bce683a70342989a97de2811edc8fe1c01ef3f5bafd6778b625d97c4d3bb1.ply",
+      "sha256": "81aabc258eb3f2dafaeaa2dfd47bbcc2f363f5f2aea3a65ce7e78249650bcd3b"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+"""Score reconstruction of a single watertight object from HY3D-Bench."""
+
+import argparse
+import json
+from importlib import import_module
+from pathlib import Path
+
+import trimesh
+from scipy.spatial import cKDTree
+
+from evaluation.gso_tableware.score import normalize, sampled_surface
+from evaluation.hy3d_test_object.data import prepare
+
+
+def score_mesh(generated, reference):
+    prediction, _ = normalize(sampled_surface(generated))
+    target, _ = normalize(sampled_surface(reference))
+    transform, aligned, cost = trimesh.registration.icp(
+        prediction,
+        target,
+        max_iterations=20,
+        scale=False,
+        reflection=False,
+        translation=True,
+    )
+    forward = float(cKDTree(target).query(aligned)[0].mean())
+    backward = float(cKDTree(aligned).query(target)[0].mean())
+    return {
+        "chamfer": (forward + backward) / 2,
+        "pred_to_gt": forward,
+        "gt_to_pred": backward,
+        "icp_cost": float(cost),
+        "icp_transform": transform.tolist(),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--output-dir", required=True, type=Path)
+    args = parser.parse_args()
+    inference = import_module(f"tianyi.models.{args.model}.infer")
+    config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
+    images, reference = prepare(config["views"], args.output_dir / "inputs")
+    predicted = args.output_dir / "generated.glb"
+    inference.reconstruct(images, predicted)
+    metrics = score_mesh(predicted, reference)
+    (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    print(json.dumps(metrics))
+
+
+if __name__ == "__main__":
+    main()
