@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import torch
-from PIL import Image, ImageDraw
+from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 
 from evaluation.coco_control._benchmark import (
@@ -14,47 +14,10 @@ from evaluation.coco_control._benchmark import (
     coco_sources,
     write_requests,
 )
+from evaluation.coco_pose import draw_pose
 
 MODEL = "openai/clip-vit-large-patch14"
 REVISION = "32bd64288804d66eefd0ccbe215aa642df71cc41"
-LIMBS = [
-    (15, 13),
-    (13, 11),
-    (16, 14),
-    (14, 12),
-    (11, 12),
-    (5, 11),
-    (6, 12),
-    (5, 6),
-    (5, 7),
-    (7, 9),
-    (6, 8),
-    (8, 10),
-    (1, 2),
-    (0, 1),
-    (0, 2),
-    (1, 3),
-    (2, 4),
-]
-
-
-def draw_pose(size, people):
-    canvas = Image.new("RGB", size)
-    draw = ImageDraw.Draw(canvas)
-    radius = min(size) // 100
-    for keypoints in people:
-        joints = list(zip(keypoints[::3], keypoints[1::3], keypoints[2::3]))
-        for start, end in LIMBS:
-            x1, y1, v1 = joints[start]
-            x2, y2, v2 = joints[end]
-            if v1 > 0 and v2 > 0:
-                draw.line((x1, y1, x2, y2), fill=(0, 255, 0), width=2)
-        for x, y, visible in joints:
-            if visible > 0:
-                draw.ellipse(
-                    (x - radius, y - radius, x + radius, y + radius), fill=(255, 80, 80)
-                )
-    return canvas
 
 
 class CocoPose:

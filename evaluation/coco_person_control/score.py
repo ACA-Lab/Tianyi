@@ -15,6 +15,7 @@ from evaluation.coco_control.edge_f1 import tolerant_f1
 from evaluation.coco_images import coco_sources
 from evaluation.coco_person_rgbd.data import captions
 from evaluation.coco_person_rgbd.score import CLIP, REVISION
+from evaluation.coco_pose import draw_pose
 
 
 def canny_f1(condition, output):
@@ -80,6 +81,36 @@ def canny_map(image):
     return Image.fromarray(edges(image)).convert("RGB")
 
 
+def prepare_cases(directory, config, kind):
+    sources = json.loads(Path(__file__).with_name("image_hashes.json").read_text())
+    records = captions(include_keypoints=kind == "openpose")
+    for row in records:
+        row["source_sha256"] = sources[str(row["image_id"])]
+    inputs = directory / "conditions"
+    inputs.mkdir(parents=True, exist_ok=True)
+    cases = []
+    if kind == "midas":
+        from evaluation.coco_person_control.midas import Midas
+
+        depth_map = Midas((config["sampling"]["height"], config["sampling"]["width"]))
+    for index, (row, source) in enumerate(coco_sources(directory, records)):
+        name = f"{index:03d}_{row['image_id']:012d}.png"
+        condition = inputs / name
+        with Image.open(source) as photo:
+            if kind == "openpose":
+                width = max(2, min(photo.size) // 180)
+                control = draw_pose(photo.size, row["keypoints"], line_width=width)
+            elif kind == "midas":
+                control = depth_map(photo.convert("RGB"))
+            else:
+                control = canny_map(photo.convert("RGB"))
+            control.save(condition)
+        output = directory / "images" / name
+        seed = 42 + index
+        cases.append(dict(row, condition=condition, output=output, seed=seed))
+    return cases
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
@@ -87,28 +118,8 @@ def main():
     args = parser.parse_args()
     infer = import_module(f"tianyi.models.{args.model}.infer")
     config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
-    sources = json.loads(Path(__file__).with_name("image_hashes.json").read_text())
-    records = [dict(r, source_sha256=sources[str(r["image_id"])]) for r in captions()]
-    inputs = args.output_dir / "conditions"
-    inputs.mkdir(parents=True, exist_ok=True)
-    cases = []
     kind = config.get("condition", "canny")
-    if kind == "midas":
-        from evaluation.coco_person_control.midas import Midas
-
-        make_map = Midas((config["sampling"]["height"], config["sampling"]["width"]))
-    else:
-        make_map = canny_map
-    for index, (row, source) in enumerate(coco_sources(args.output_dir, records)):
-        name = f"{index:03d}_{row['image_id']:012d}.png"
-        condition = inputs / name
-        with Image.open(source) as photo:
-            make_map(photo.convert("RGB")).save(condition)
-        output = args.output_dir / "images" / name
-        seed = 42 + index
-        cases.append(dict(row, condition=condition, output=output, seed=seed))
-    del make_map
-
+    cases = prepare_cases(args.output_dir, config, kind)
     pipe = infer.load_dpm_pipeline(config)
     for row in cases:
         request = {
