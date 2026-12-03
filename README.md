@@ -1167,6 +1167,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SD WikiArt v2 (M002139)](tianyi/models/sd_wikiart_v2/) | [infer.py](tianyi/models/sd_wikiart_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.631250 |
 | [vantagewithai FireRed-Image-Edit-1.1-GGUF (M002141)](tianyi/models/firered_image_edit_1_1_gguf/) | [infer.py](tianyi/models/firered_image_edit_1_1_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.79 |
 | [Krea 2 Turbo Q4_K_M (M002142)](tianyi/models/krea2_turbo_q4_k_m/) | [infer.py](tianyi/models/krea2_turbo_q4_k_m/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
+| [LTX-2.3 Split Distilled (M002145)](tianyi/models/ltx23_split_distilled/) | [infer.py](tianyi/models/ltx23_split_distilled/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.775311354771261 |
 | [LTX 2.3 10Eros v1.2 GGUF (M002146)](tianyi/models/ltx_10eros_v1_2_gguf/) | [infer.py](tianyi/models/ltx_10eros_v1_2_gguf/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.776457 |
 | [LTX 2.3 10Eros v1.4 GGUF (M002147)](tianyi/models/ltx_10eros_v1_4_gguf/) | [infer.py](tianyi/models/ltx_10eros_v1_4_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6269737068757112 |
 | [LTX 2.3 10Eros v1 GGUF (M002148)](tianyi/models/ltx_10eros_v1_gguf/) | [infer.py](tianyi/models/ltx_10eros_v1_gguf/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.773117645513437 |
