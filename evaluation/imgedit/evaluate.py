@@ -8,7 +8,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main(benchmark="imgedit", settings="imgedit_instructions.json"):
+def main(
+    benchmark="imgedit",
+    settings="imgedit_instructions.json",
+    dataset_profile="a100-cu124-py310",
+):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--model",
@@ -35,7 +39,7 @@ def main(benchmark="imgedit", settings="imgedit_instructions.json"):
     subprocess.run(
         [
             launcher,
-            "a100-cu124-py310",
+            dataset_profile,
             "python",
             "-m",
             f"evaluation.{benchmark}._benchmark",
