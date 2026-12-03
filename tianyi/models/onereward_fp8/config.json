@@ -1,0 +1,19 @@
+{
+  "base": {
+    "repo_id": "black-forest-labs/FLUX.1-Fill-dev",
+    "revision": "358293da0354175698b67ec8299acf928313a78a"
+  },
+  "transformer": {
+    "repo_id": "yichengup/flux.1-fill-dev-OneReward",
+    "revision": "3358604bc95e1dbf4b8fa75e87bd5dfd86e531fa",
+    "filename": "unet_fp8.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "true_cfg": 4.0,
+    "guidance_scale": 1.0,
+    "negative_prompt": "nsfw",
+    "height": 1024,
+    "width": 1024
+  }
+}
