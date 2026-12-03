@@ -971,6 +971,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Remade Matrix Shot (M001713)](tianyi/models/remade_matrix_shot/) | [infer.py](tianyi/models/remade_matrix_shot/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7667804133556289 |
 | [Remade Painting (M001715)](tianyi/models/remade_painting/) | [infer.py](tianyi/models/remade_painting/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.8032867780349946 |
 | [Remade Puppy (M001718)](tianyi/models/remade_puppy/) | [infer.py](tianyi/models/remade_puppy/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7971237891902884 |
+| [Remade Rotate (M001720)](tianyi/models/remade_rotate/) | [infer.py](tianyi/models/remade_rotate/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.8197237297517661 |
 | [FLUX Coloring Book LoRA (M001726)](tianyi/models/renderartist_flux_coloring_book/) | [infer.py](tianyi/models/renderartist_flux_coloring_book/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [FLUX Retro Comic LoRA (M001727)](tianyi/models/renderartist_flux_retro_comic/) | [infer.py](tianyi/models/renderartist_flux_retro_comic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [FLUX Toy Box LoRA (M001730)](tianyi/models/renderartist_flux_toy_box/) | [infer.py](tianyi/models/renderartist_flux_toy_box/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |

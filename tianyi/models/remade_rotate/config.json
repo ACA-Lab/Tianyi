@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Rotate",
+    "revision": "a3f0ef060a4c7405b4a49b859f2f40e9bfb85e76",
+    "filename": "rotate_20_epochs.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}
