@@ -1581,6 +1581,18 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "import legacy; from R3GAN import FusedOperators, Resamplers"
 LABEL io.github.aca-lab.tianyi.r3gan=1
 
+# AiM uses the prebuilt Torch 2.6 extensions released by the Mamba and causal-conv1d authors.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/aim && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hp-l33/AiM/tar.gz/$AIM_REVISION" -o /tmp/aim.tgz \
+    && tar -xzf /tmp/aim.tgz --strip-components=1 -C "$root" --wildcards '*/models' '*/util' '*/LICENSE' \
+    && rm /tmp/aim.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        'https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.5.0.post8/causal_conv1d-1.5.0.post8%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl' \
+        'https://github.com/state-spaces/mamba/releases/download/v2.2.3/mamba_ssm-2.2.3%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl' \
+    && PYTHONPATH="$root/deps" /opt/python310/bin/python -c "import torch, causal_conv1d_cuda, selective_scan_cuda"
+LABEL io.github.aca-lab.tianyi.aim=1
+
 RUN root=/opt/tianyi/deepfloyd-if \
     && python -m pip install --no-deps --target "$root" diffusers==0.34.0 \
     && PYTHONPATH="$root:/opt/tianyi/unipic" python -c "from diffusers import IFSuperResolutionPipeline; from transformers import T5Tokenizer"
