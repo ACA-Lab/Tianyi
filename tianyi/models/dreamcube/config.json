@@ -1,0 +1,7 @@
+{
+  "checkpoint": {
+    "repo_id": "KevinHuang/DreamCube",
+    "revision": "c322e6db838567ac2fc6586d25c7fd381e7f1885"
+  },
+  "evaluation_profile": "a100-cu124-dreamcube"
+}

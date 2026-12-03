@@ -1,0 +1,56 @@
+{
+  "url": "https://huggingface.co/datasets/ouou123/Holo360D/resolve/1830410720d9dc14e9c3a2a37ecaecaa27be43bf/test/Indoor_001.zip",
+  "samples": [
+    {
+      "stem": "1752141078.842170",
+      "rgb": {
+        "name": "Indoor_001/rgb/1752141078.842170.jpg",
+        "offset": 9257621031,
+        "length": 676711,
+        "sha256": "fb32c9cfb5ca16ecaf8a99a374339aa18e07c8a6e6ceacf27dd47f242befc396",
+        "stored": true
+      },
+      "depth": {
+        "name": "Indoor_001/depth/mesh_depth/1752141078.842170.exr",
+        "offset": 4286628893,
+        "length": 12787465,
+        "sha256": "fdbfcea192831efb0a06e2e6553f91d8f5f070a73f7151f5cd5796ddc25e9c2d",
+        "stored": true
+      }
+    },
+    {
+      "stem": "1752141201.954319",
+      "rgb": {
+        "name": "Indoor_001/rgb/1752141201.954319.jpg",
+        "offset": 9374994910,
+        "length": 534295,
+        "sha256": "38c548799e62a6ae63ffbdb246b72c9e153cc500091575ed5e38d6f3df9cd618",
+        "stored": true
+      },
+      "depth": {
+        "name": "Indoor_001/depth/mesh_depth/1752141201.954319.exr",
+        "offset": 5531195171,
+        "length": 13435062,
+        "sha256": "9e76f66b0b186470e5562efb2e3823043329d7b325d38c79a1a2bd41e77f7f63",
+        "stored": true
+      }
+    },
+    {
+      "stem": "1752141322.063734",
+      "rgb": {
+        "name": "Indoor_001/rgb/1752141322.063734.jpg",
+        "offset": 9237745313,
+        "length": 609547,
+        "sha256": "317ba88df2f0f5680ae2e278eaadb13102e702a61670c75d59ec913ed2461603",
+        "stored": true
+      },
+      "depth": {
+        "name": "Indoor_001/depth/mesh_depth/1752141322.063734.exr",
+        "offset": 4608935974,
+        "length": 13294597,
+        "sha256": "d6d840aef488c8da6578cc3d9c4e8a9bea39e797d7ac32a72cd7615fd18f152e",
+        "stored": true
+      }
+    }
+  ]
+}

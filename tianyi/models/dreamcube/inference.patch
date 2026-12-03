@@ -1,0 +1,12 @@
+--- a/app.py
++++ b/app.py
+@@ -16 +15,0 @@
+-from utils.pano_to_3d import convert_rgbd_equi_to_3dgs, convert_rgbd_equi_to_mesh, convert_rgbd_cube_to_3dgs, convert_rgbd_cube_to_mesh
+@@ -159 +158 @@
+-            cube_padding_impl='cuda',
++            cube_padding_impl='ref',
+@@ -168 +167 @@
+-            cube_padding_impl='cuda',
++            cube_padding_impl='ref',
+@@ -360,0 +360 @@
++    from utils.pano_to_3d import convert_rgbd_equi_to_3dgs, convert_rgbd_equi_to_mesh, convert_rgbd_cube_to_3dgs, convert_rgbd_cube_to_mesh
