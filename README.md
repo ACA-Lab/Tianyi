@@ -211,6 +211,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTXV 0.9.5 Q3_K_S (M000362)](tianyi/models/ltxv_095_q3_k_s/) | [infer.py](tianyi/models/ltxv_095_q3_k_s/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.821534 |
 | [LTXV 0.9.6 Distilled Q4_K_M (M000363)](tianyi/models/ltxv_096_distilled_q4_k_m/) | [infer.py](tianyi/models/ltxv_096_distilled_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.869409 |
 | [LTXV 0.9 Q4_K_M (M000364)](tianyi/models/ltxv_09_q4_k_m/) | [infer.py](tianyi/models/ltxv_09_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.795413 |
+| [City96 Qwen-Image Q4_K_M (M000365)](tianyi/models/city96_qwen_image_q4_k_m/) | [infer.py](tianyi/models/city96_qwen_image_q4_k_m/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [Stable Diffusion 3.5 Large Q4_0 (M000366)](tianyi/models/sd35_large_q4_0/) | [infer.py](tianyi/models/sd35_large_q4_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [Stable Diffusion 3.5 Large Turbo F16 (M000367)](tianyi/models/sd35_large_turbo_f16/) | [infer.py](tianyi/models/sd35_large_turbo_f16/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85625 |
 | [Stable Diffusion 3.5 Medium Q4_K_M (M000368)](tianyi/models/sd35_medium_q4_k_m/) | [infer.py](tianyi/models/sd35_medium_q4_k_m/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
