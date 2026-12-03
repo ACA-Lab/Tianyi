@@ -577,6 +577,16 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" python -c "from wan.textimage2video import WanTI2V; from wan.text2video import WanT2V; from wan.modules.attention import FLASH_ATTN_2_AVAILABLE; assert FLASH_ATTN_2_AVAILABLE"
 LABEL io.github.aca-lab.tianyi.wan22-native=1
 
+# ByteDance's two Video-As-Prompt variants use its MOT-specific Diffusers fork.
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/video-as-prompt \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/Video-As-Prompt/tar.gz/$VIDEO_AS_PROMPT_REVISION" -o /tmp/vap.tar.gz \
+    && tar -xzf /tmp/vap.tar.gz --strip-components=1 -C "$root" --wildcards '*/diffusers/src' '*/diffusers/LICENSE' '*/LICENSE' \
+    && rm /tmp/vap.tar.gz \
+    && PYTHONPATH="$root/diffusers/src" python -c "from diffusers import CogVideoXImageToVideoMOTPipeline, CogVideoXTransformer3DMOTModel, WanImageToVideoMOTPipeline, WanTransformer3DMOTModel"
+LABEL io.github.aca-lab.tianyi.video-as-prompt=1
+
 # Wan2.2 A14B shards span five GPUs in the archived Torch 2.5.1 environment.
 # Both PyTorch cu124 releases pin identical versions of the CUDA libraries used here.
 ARG WAN22_FA25_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3%2Bcu12torch2.5cxx11abiFALSE-cp310-cp310-linux_x86_64.whl

@@ -1,0 +1,38 @@
+{
+  "checkpoint": {
+    "repo_id": "ByteDance/Video-As-Prompt-CogVideoX-5B",
+    "revision": "437f6f90d2d506e32a62389e7dbcd3d02b9de5e5",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "motion_reference": {
+    "url": "https://raw.githubusercontent.com/bytedance/Video-As-Prompt/0f30aedfc09c698d9b2ffc0d70d608a7f22d8403/assets/videos/demo/object-725.mp4",
+    "sha256": "60fcbd05f711e9b2f67a8430f2fa81a018d458b16a11d4055d6f7856840159d9",
+    "description": "A hand holds up a single beige sneaker decorated with gold calligraphy and floral illustrations, with small green plants tucked inside. The sneaker immediately begins to inflate like a balloon, its shape distorting as the decorative details stretch and warp across the expanding surface. It rapidly transforms into a perfectly smooth, matte beige sphere, inheriting the primary color from the original shoe. Once the transformation is complete, the new balloon-like object quickly ascends, moving straight up and exiting the top of the frame. The camera remains completely static and the plain white background is unchanged throughout the entire sequence."
+  },
+  "sampling": {
+    "height": 480,
+    "width": 720,
+    "num_frames": 49,
+    "frames_selection": "evenly",
+    "use_dynamic_cfg": true
+  },
+  "fps": 16
+}

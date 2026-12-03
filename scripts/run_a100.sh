@@ -25,6 +25,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-video-as-prompt)
+                required_label=io.github.aca-lab.tianyi.video-as-prompt
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/video-as-prompt/diffusers/src)
+                ;;
             a100-cu124-wan22-a14b)
                 required_label=io.github.aca-lab.tianyi.wan22-a14b
                 required_value=1
