@@ -164,6 +164,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Calcuis Fast HunyuanVideo Q4_0 (M000316)](tianyi/models/calcuis_hyvid_fast_q4_0/) | [infer.py](tianyi/models/calcuis_hyvid_fast_q4_0/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.662052 |
 | [Illustrious v1.1.0 (calcuis) (M000317)](tianyi/models/illustrious_v110/) | [infer.py](tianyi/models/illustrious_v110/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6 |
 | [Calcuis LTXV 0.9.6 Dev F16 (M000319)](tianyi/models/calcuis_ltxv_096_dev_f16/) | [infer.py](tianyi/models/calcuis_ltxv_096_dev_f16/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.556349 |
+| [Calcuis LTX-Video 0.9.7 Distilled BF16 (M000320)](tianyi/models/calcuis_ltxv_097_distilled_bf16/) | [infer.py](tianyi/models/calcuis_ltxv_097_distilled_bf16/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.793244 |
 | [Calcuis Qwen Image Edit GGUF (M000324)](tianyi/models/calcuis_qwen_image_edit_gguf/) | [infer.py](tianyi/models/calcuis_qwen_image_edit_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.762 |
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hasbulla (M000332)](tianyi/models/hasbulla/) | [infer.py](tianyi/models/hasbulla/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |

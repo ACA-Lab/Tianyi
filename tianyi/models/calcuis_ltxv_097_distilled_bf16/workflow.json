@@ -1,0 +1,167 @@
+{
+  "84": {
+    "class_type": "UnetLoaderGGUF",
+    "inputs": {
+      "unet_name": "ltxv-13b-0.9.7-distilled-bf16.gguf"
+    }
+  },
+  "78": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "t5xxl_fp16.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    }
+  },
+  "82": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ltxv-13b-0.9.7-vae-BF16.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "78",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "78",
+        0
+      ],
+      "text": "low quality, worst quality, deformed, distorted, disfigured, motion smear, motion artifacts, fused fingers, bad anatomy, weird hand, ugly"
+    }
+  },
+  "69": {
+    "class_type": "LTXVConditioning",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "frame_rate": 25
+    }
+  },
+  "71": {
+    "class_type": "LTXVScheduler",
+    "inputs": {
+      "steps": 8,
+      "max_shift": 2.05,
+      "base_shift": 0.95,
+      "stretch": true,
+      "terminal": 0.1,
+      "latent": [
+        "2001",
+        2
+      ]
+    }
+  },
+  "73": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "lcm"
+    }
+  },
+  "72": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+      "model": [
+        "84",
+        0
+      ],
+      "add_noise": true,
+      "noise_seed": 42,
+      "cfg": 1,
+      "positive": [
+        "2001",
+        0
+      ],
+      "negative": [
+        "2001",
+        1
+      ],
+      "sampler": [
+        "73",
+        0
+      ],
+      "sigmas": [
+        "71",
+        0
+      ],
+      "latent_image": [
+        "2001",
+        2
+      ]
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "72",
+        0
+      ],
+      "vae": [
+        "82",
+        0
+      ]
+    }
+  },
+  "41": {
+    "class_type": "SaveAnimatedWEBP",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "video",
+      "fps": 24,
+      "lossless": false,
+      "quality": 95,
+      "method": "default"
+    }
+  },
+  "2000": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference.png"
+    }
+  },
+  "2001": {
+    "class_type": "LTXVImgToVideo",
+    "inputs": {
+      "positive": [
+        "69",
+        0
+      ],
+      "negative": [
+        "69",
+        1
+      ],
+      "vae": [
+        "82",
+        0
+      ],
+      "image": [
+        "2000",
+        0
+      ],
+      "width": 768,
+      "height": 448,
+      "length": 49,
+      "batch_size": 1,
+      "strength": 0.8
+    }
+  }
+}
