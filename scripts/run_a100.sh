@@ -73,6 +73,12 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-py310-cpu) use_gpu=false ;;
+            a100-cu124-tooncomposer)
+                required_label=io.github.aca-lab.tianyi.tooncomposer
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/tooncomposer:/opt/tianyi/tooncomposer/deps:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-numpy226)
                 required_label=io.github.aca-lab.tianyi.numpy226
                 required_value=1

@@ -1,0 +1,51 @@
+diff --git a/pipeline/i2v_pipeline.py b/pipeline/i2v_pipeline.py
+index 547c9fb..14d3334 100755
+--- a/pipeline/i2v_pipeline.py
++++ b/pipeline/i2v_pipeline.py
+@@ -0,0 +1 @@
++from accelerate import init_empty_weights
+@@ -152,6 +153,7 @@ class WanVideoPipeline(BasePipeline):
+-        model = model_cls(**config)
+-        if "use_dera" in config_dict:
+-            strict = False
+-        missing_keys, unexpected_keys = model.load_state_dict(state_dict, strict=strict)
+-        print(f"Missing keys: {missing_keys}")
+-        print(f"Unexpected keys: {unexpected_keys}")
++        # Keep the native tensors in their checkpoint storage to fit the 14B model in host memory.
++        with init_empty_weights():
++            model = model_cls(**config)
++        strict = strict and "use_dera" not in (config_dict or {})
++        result = model.load_state_dict(state_dict, strict=strict, assign=True)
++        if result.unexpected_keys:
++            raise ValueError(f"Unexpected {model_cls.__name__} weights: {result.unexpected_keys}")
+@@ -171,2 +173,6 @@ class WanVideoPipeline(BasePipeline):
+-        else:
+-            return torch.load(file_path, map_location='cpu', weights_only=True)
++        try:
++            return torch.load(file_path, map_location="cpu", mmap=True, weights_only=True)
++        except RuntimeError as error:
++            if "mmap can only be used" not in str(error):
++                raise
++            return torch.load(file_path, map_location="cpu", weights_only=True)
+diff --git a/tooncomposer.py b/tooncomposer.py
+index 4af138a..ba8bf96 100755
+--- a/tooncomposer.py
++++ b/tooncomposer.py
+@@ -139 +139,3 @@ class ToonComposer(lightning.LightningModule):
+-            self.pipe.denoising_model().copy_sequence_cond_patch_embedding_weights()
++            dit = self.pipe.denoising_model()
++            dit.sequence_cond_patch_embedding.to_empty(device="cpu")
++            dit.copy_sequence_cond_patch_embedding_weights()
+@@ -181 +183 @@ class ToonComposer(lightning.LightningModule):
+-            state_dict = torch.load(pretrained_path, map_location="cpu", weights_only=True)
++            state_dict = torch.load(pretrained_path, map_location="cpu", mmap=True, weights_only=True)
+@@ -199,5 +201,4 @@ class ToonComposer(lightning.LightningModule):
+-            missing_keys, unexpected_keys = model.load_state_dict(state_dict, strict=False)
+-            all_keys = [i for i, _ in model.named_parameters()]
+-            num_updated_keys = len(all_keys) - len(missing_keys)
+-            num_unexpected_keys = len(unexpected_keys)
+-            print(f"[Checkpoint] {num_updated_keys} parameters are loaded from {pretrained_path}. {num_unexpected_keys} parameters are unexpected.")
++            result = model.load_state_dict(state_dict, strict=False, assign=True)
++            unresolved = [name for name, value in model.state_dict().items() if value.is_meta]
++            if result.unexpected_keys or unresolved:
++                raise ValueError(f"Incompatible ToonComposer checkpoint: unexpected={result.unexpected_keys}, uninitialized={unresolved}")

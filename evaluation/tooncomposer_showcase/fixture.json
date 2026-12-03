@@ -1,0 +1,65 @@
+{
+  "source": "https://raw.githubusercontent.com/TencentARC/ToonComposer/53dc3df95eca4f6a2e3e4c9dea0160a339b12f1c/samples",
+  "num_frames": 33,
+  "files": {
+    "1_image1.png": "3a02da307776afbf196bcf3001b6e6b334154cc016ab23cf7863156dd1e80dd3",
+    "1_sketch1.jpg": "a26bfa93807f5aff098ed3147a4e8e543d4cbe7a8d184c82c3e0e161eb8556db",
+    "1_sketch2.jpg": "9327a6acc26a54a4f45132ceccacfb0d014f85f11965aa28a4ad5dab7a3b7114",
+    "1_sketch3.jpg": "d1866a5cf3e392525f25422824e5bb9b28838ea96e2f2d7f99ac428d14ed6053",
+    "2_image1.jpg": "a527a886764611d46d9921d2e11bda0b40f4b08c266d46c3bb8e42a179723537",
+    "2_sketch1.jpg": "65cb81959a7e1e9e779c04ea5bd33630e1d46d4f434f26b85514a8ed833a6b65",
+    "2_sketch2.jpg": "62b6c56e32e29c1588df29f229d3743263e8aac56b041a4f0d627159cdc492ef",
+    "3_image1.png": "968fd96a40d945afdd70f485200c1e2ee17750290493ce8d6f79e5c337da0f91",
+    "3_sketch1.jpg": "346d166a4f69d18b666a4d550b63154e05369994e23403068086b59893803873"
+  },
+  "samples": [
+    {
+      "id": "sample_1",
+      "image": "1_image1.png",
+      "sketches": [
+        [
+          11,
+          "1_sketch1.jpg"
+        ],
+        [
+          21,
+          "1_sketch2.jpg"
+        ],
+        [
+          32,
+          "1_sketch3.jpg"
+        ]
+      ],
+      "prompt": "Underwater scene: A shirtless man plays with a spiraling blue fish. A whale follows a bag in the man's hand, swimming in circles as the man uses the bag to lure the blue fish forward. Anime. High quality.",
+      "seed": 42
+    },
+    {
+      "id": "sample_2",
+      "image": "2_image1.jpg",
+      "sketches": [
+        [
+          16,
+          "2_sketch1.jpg"
+        ],
+        [
+          32,
+          "2_sketch2.jpg"
+        ]
+      ],
+      "prompt": "A girl and a silver-haired boy plant a huge flower. As the camera slowly moves up, the huge flower continues to grow and bloom. Anime. High quality.",
+      "seed": 43
+    },
+    {
+      "id": "sample_3",
+      "image": "3_image1.png",
+      "sketches": [
+        [
+          30,
+          "3_sketch1.jpg"
+        ]
+      ],
+      "prompt": "An ancient Chinese boy holds an apple and smiles as he gives it to an elderly man nearby. Anime. High quality.",
+      "seed": 44
+    }
+  ]
+}

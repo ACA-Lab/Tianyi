@@ -2873,3 +2873,21 @@ RUN sh /tmp/install-openpose.sh \
     && PYTHONPATH=/opt/tianyi/annotators-openpose /usr/bin/python3 -c "from annotator.openpose.body import Body" \
     && PYTHONPATH=/opt/tianyi/coco-keypoints /opt/python310/bin/python -c "from pycocotools.cocoeval import COCOeval"
 LABEL io.github.aca-lab.tianyi.annotators-openpose=1
+
+# ToonComposer retains the native Wan 2.1 weights and module-wise BF16 offload.
+ARG TOONCOMPOSER_REVISION=53dc3df95eca4f6a2e3e4c9dea0160a339b12f1c
+COPY tooncomposer-a100.patch /tmp/tooncomposer-a100.patch
+RUN root=/opt/tianyi/tooncomposer && mkdir -p "$root" \
+    && source="ToonComposer-$TOONCOMPOSER_REVISION" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/ToonComposer/tar.gz/$TOONCOMPOSER_REVISION" -o /tmp/tooncomposer.tgz \
+    && tar -xzf /tmp/tooncomposer.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/tooncomposer.py" "$source/model" "$source/pipeline" "$source/scheduler" "$source/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/tooncomposer-a100.patch \
+    && rm /tmp/tooncomposer.tgz /tmp/tooncomposer-a100.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffsynth==1.1.7 modelscope==1.31.0 lightning==2.5.0.post0 pytorch-lightning==2.2.4 \
+        lightning-utilities==0.11.8 torchmetrics==1.4.3 pandas==2.3.3 pytz==2026.1.post1 tzdata==2026.2 \
+        matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.65.0 kiwisolver==1.5.1 pyparsing==3.3.2 python-dateutil==2.9.0.post0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
+        "from tooncomposer import ToonComposer; from model.dit import FLASH_ATTN_2_AVAILABLE; assert FLASH_ATTN_2_AVAILABLE"
+LABEL io.github.aca-lab.tianyi.tooncomposer=1
