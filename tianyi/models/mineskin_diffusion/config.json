@@ -1,0 +1,10 @@
+{
+  "repo_id": "WiNE-iNEFF/Mineskin-Diffusion-v1.0",
+  "revision": "06514e3e9dc184773c445ce207ca1fb6193cc216",
+  "num_inference_steps": 30,
+  "evaluation": {
+    "benchmark": "minecraft_skins",
+    "profile": "a100-cu124",
+    "device": "cuda"
+  }
+}

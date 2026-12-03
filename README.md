@@ -1525,6 +1525,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SRPO Refine FP8 (M002247)](tianyi/models/srpo_refine_fp8/) | [infer.py](tianyi/models/srpo_refine_fp8/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Z-Image-Turbo-Art (M002248)](tianyi/models/z_image_turbo_art/) | [infer.py](tianyi/models/z_image_turbo_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
 | [ChilloutMix (windwhinny) (M002250)](tianyi/models/chilloutmix_windwhinny/) | [infer.py](tianyi/models/chilloutmix_windwhinny/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
+| [Mineskin Diffusion (M002251)](tianyi/models/mineskin_diffusion/) | [infer.py](tianyi/models/mineskin_diffusion/infer.py) | [evaluate.py · Skin FID / KID](evaluation/clean_fid/evaluate.py) | 98.1484375 |
 | [LTX-Video 0.9.7 Dev Q4_K_M (M002253)](tianyi/models/ltxv_097_dev_q4_k_m/) | [infer.py](tianyi/models/ltxv_097_dev_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.81688 |
 | [LTXV 0.9.7 Distilled Q4_K_M (M002254)](tianyi/models/ltxv_097_distilled_q4_k_m/) | [infer.py](tianyi/models/ltxv_097_distilled_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.812328048823798 |
 | [MoviiGen 1.1 Q4_K_M (M002255)](tianyi/models/moviigen_1_1_q4_k_m/) | [infer.py](tianyi/models/moviigen_1_1_q4_k_m/infer.py) | [evaluate.py · VBench T2V 81-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.7215547960843754 |
