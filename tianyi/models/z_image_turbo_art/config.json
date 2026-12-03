@@ -1,0 +1,40 @@
+{
+  "base": {
+    "repo_id": "Tongyi-MAI/Z-Image-Turbo",
+    "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/generation_config.json",
+      "text_encoder/model-00001-of-00003.safetensors",
+      "text_encoder/model-00002-of-00003.safetensors",
+      "text_encoder/model-00003-of-00003.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/merges.txt",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "transformer/config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "transformer": {
+    "repo_id": "wikeeyang/Z-Image-Turbo-Art",
+    "revision": "69e97734d943fc94f0f35c7eb4a4839ab18d8c43",
+    "filename": "Z-Image-Turbo-Art-bf16.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 9,
+    "guidance_scale": 1.0,
+    "cfg_normalization": false,
+    "cfg_truncation": 1.0,
+    "negative_prompt": null,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  }
+}
