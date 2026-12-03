@@ -1,0 +1,14 @@
+{
+  "lora": {
+    "repo_id": "tryonlabs/FLUX.1-dev-LoRA-Outfit-Generator",
+    "revision": "4572477605219b48c4251b8c9fa0c09b042d69dc",
+    "filename": "outfit-generator.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5
+  }
+}
