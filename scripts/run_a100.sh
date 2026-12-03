@@ -25,6 +25,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-fastwan-vsa)
+                required_label=io.github.aca-lab.tianyi.fastwan-vsa
+                required_value=1
+                runtime_env=(--shm-size=16g --cap-add=SYS_PTRACE -e TORCHINDUCTOR_CACHE_DIR=/tmp/fastwan-inductor -e PYTHONPATH=/opt/tianyi/fastwan-vsa:/opt/tianyi/fastwan-deps:/opt/tianyi/fastwan-vsa/fastvideo-kernel/python)
+                ;;
             a100-cu124-fastwan-full)
                 required_label=io.github.aca-lab.tianyi.fastwan-full
                 required_value=1
