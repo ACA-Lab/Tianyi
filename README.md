@@ -1392,6 +1392,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [UnfilteredAI NSFW-GEN Anime (M002112)](tianyi/models/unfilteredai_anime/) | [infer.py](tianyi/models/unfilteredai_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [UnfilteredAI NSFW-GEN Anime v2 (M002113)](tianyi/models/unfilteredai_anime_v2/) | [infer.py](tianyi/models/unfilteredai_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [UnfilteredAI NSFW-gen v2 (M002114)](tianyi/models/unfilteredai_gen_v2/) | [infer.py](tianyi/models/unfilteredai_gen_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
+| [UnfilteredAI NSFW-gen v2.1 (M002115)](tianyi/models/unfilteredai_gen_v2_1/) | [infer.py](tianyi/models/unfilteredai_gen_v2_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [ERNIE-Image Q4_K_M (M002116)](tianyi/models/ernie_image_q4_k_m/) | [infer.py](tianyi/models/ernie_image_q4_k_m/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.89375 |
 | [ERNIE-Image Turbo Q4_K_M (M002117)](tianyi/models/ernie_image_turbo_q4_k_m/) | [infer.py](tianyi/models/ernie_image_turbo_q4_k_m/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.95 |
 | [Unsloth FLUX.1 Kontext Q4_K_M (M002118)](tianyi/models/unsloth_kontext_gguf/) | [infer.py](tianyi/models/unsloth_kontext_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.692 |
