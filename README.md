@@ -873,6 +873,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [NVIDIA Wan2.2 T2V A14B FP8 (M001432)](tianyi/models/nvidia_wan22_t2v_a14b_fp8/) | [infer.py](tianyi/models/nvidia_wan22_t2v_a14b_fp8/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.732407 |
 | [NVIDIA Wan2.2 T2V A14B NVFP4 (M001433)](tianyi/models/nvidia_wan22_t2v_a14b_nvfp4/) | [infer.py](tianyi/models/nvidia_wan22_t2v_a14b_nvfp4/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.713877 |
 | [Genfocus K=0 Deblur (M001434)](tianyi/models/genfocus_deblur/) | [infer.py](tianyi/models/genfocus_deblur/infer.py) | [evaluate.py · defocus restoration Judge](evaluation/commons_deblur/evaluate.py) | 0.512 |
+| [InvSR (M001436)](tianyi/models/invsr/) | [infer.py](tianyi/models/invsr/infer.py) | [evaluate.py · Commons portrait RGB PSNR (v5)](evaluation/invsr/evaluate.py) | 21.459925 |
 | [AmbientMix (M001441)](tianyi/models/ambientmix/) | [infer.py](tianyi/models/ambientmix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [AniFlatMix v2 (M001442)](tianyi/models/aniflatmix_v2/) | [infer.py](tianyi/models/aniflatmix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
 | [AniMix (M001443)](tianyi/models/animix/) | [infer.py](tianyi/models/animix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |

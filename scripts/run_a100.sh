@@ -267,6 +267,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/asasr:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-invsr)
+                required_label=io.github.aca-lab.tianyi.invsr
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/invsr/src:/opt/tianyi/invsr:/opt/tianyi/invsr/deps:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=8)
+                ;;
             a100-cu124-seedvr2-7b)
                 required_label=io.github.aca-lab.tianyi.seedvr2-7b
                 required_value=1

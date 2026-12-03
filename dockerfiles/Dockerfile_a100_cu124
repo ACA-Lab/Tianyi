@@ -919,6 +919,18 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/asasr-a100.patch
 LABEL io.github.aca-lab.tianyi.asasr=1
 
+COPY invsr-dataset-import.patch /tmp/invsr-dataset-import.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/invsr \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/zsyOAOA/InvSR/tar.gz/$INVSR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/diffusers/*' '*/utils/*' '*/configs/sample-sd-turbo.yaml' '*/sampler_invsr.py' \
+    && patch -p1 -d "$root" < /tmp/invsr-dataset-import.patch \
+    && python -m pip install --no-deps --target "$root/deps" loguru==0.7.2 \
+    && PYTHONPATH="$root/src:$root:$root/deps:/opt/tianyi/skimage025" python -c "from sampler_invsr import InvSamplerSR; from diffusers.models.autoencoders import NoisePredictor" \
+    && rm /tmp/invsr-dataset-import.patch
+LABEL io.github.aca-lab.tianyi.invsr=1
+
 COPY seedvr2-a100.patch seedvr2_attention.py /tmp/
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/seedvr2 \
