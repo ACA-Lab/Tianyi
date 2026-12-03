@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "QuantStack/Wan2.2-Fun-A14B-Control-GGUF",
+      "revision": "26d412a4bec09e1324fc80654dcee0d58218db52",
+      "filename": "HighNoise/Wan2.2-Fun-A14B-Control_HighNoise-Q6_K.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "QuantStack/Wan2.2-Fun-A14B-Control-GGUF",
+      "revision": "26d412a4bec09e1324fc80654dcee0d58218db52",
+      "filename": "LowNoise/Wan2.2-Fun-A14B-Control_LowNoise-Q6_K.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2"
+  ]
+}

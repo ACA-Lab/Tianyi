@@ -1,0 +1,111 @@
+{
+  "repo_id": "MCG-NJU/X-Dance",
+  "revision": "da23eb05841d22367d69505bc8deb42a9e9f181f",
+  "samples": [
+    {
+      "source": "Video-Complex/00001",
+      "offset": 0,
+      "seed": 42,
+      "reference_sha256": "42935f51e54b20779aa0231d70ba85023d841f2f2e3a4c654f1f4464acedc13a",
+      "control_sha256": "51ab28e7c25fa30a69322c57b18f340b9d50223ab3ff3d606433138a14326c0a"
+    },
+    {
+      "source": "Video-Complex/00002",
+      "offset": 0,
+      "seed": 43,
+      "reference_sha256": "2f7541afd9c58276b386c50ee577fe7244942183cf2ed2dbc0a19b6ad9839e04",
+      "control_sha256": "01948a34c85680d13f664fa109518f1081e89625970e0b41035434c0dc613196"
+    },
+    {
+      "source": "Video-Complex/00003",
+      "offset": 0,
+      "seed": 44,
+      "reference_sha256": "9ec12abebb79a0f6baf7239835a7b79dfe5b9fd868d75bd8c42c1971dbff41f9",
+      "control_sha256": "2d1b8d7b5a17e5a73fbd26e3888dc9eebb11082cf6fb9dd2f81baa8d598115e4"
+    },
+    {
+      "source": "Video-Complex/00004",
+      "offset": 0,
+      "seed": 45,
+      "reference_sha256": "fbca2ae869ae952370ca1d728854dbe8f5c2e323e8bb6f0ded6f44ea1601b8bd",
+      "control_sha256": "5430673ac914f87c70e7c35b06cbf2b234ac69c0f9f1d0d76197669dace60201"
+    },
+    {
+      "source": "Video-Complex/00005",
+      "offset": 0,
+      "seed": 46,
+      "reference_sha256": "b05425774adc0316b8457004a39681881261fee28d33ab9179b5761736d730ab",
+      "control_sha256": "d62143e359b58d176826cb3d0f0a45f48d167047df6321d8d44b5f87ea563d02"
+    },
+    {
+      "source": "Video-Complex/00006",
+      "offset": 0,
+      "seed": 47,
+      "reference_sha256": "5acea95e0a3cd8c02f03276e13861616fc96858f6f90a56c379ddf9813c79319",
+      "control_sha256": "f5d8a0cea3ca155202652a5536a5bce48715d11ce5cfab6fc8334e51394a9e18"
+    },
+    {
+      "source": "Video-Complex/00007",
+      "offset": 0,
+      "seed": 48,
+      "reference_sha256": "84410e3cbd37f8bdbb5a0b9b8e042b84c2c542e48b2f86a697743e758cb00da1",
+      "control_sha256": "7f332641fbe92c72897aa58eb76e7bf63ae07a112e2352a7b20b051385c7289d"
+    },
+    {
+      "source": "Video-Complex/00008",
+      "offset": 0,
+      "seed": 49,
+      "reference_sha256": "6e9420ad07717480ca904c9d215357b6d4e51c6fba6a081ff92f408f952dbcef",
+      "control_sha256": "aa6c58090151a6fd3ce1379769a0d00b80e3a711bc7f60764293108a9991df67"
+    },
+    {
+      "source": "Video-Simple/00001",
+      "offset": 0,
+      "seed": 50,
+      "reference_sha256": "f2fc978d5b03e19c72916eb49cf9d7c9939ce3b2b69f214fae9202e056132abd",
+      "control_sha256": "43402ac66a99912d69850b7513287575886493e043cc4bb3b343219e73907cee"
+    },
+    {
+      "source": "Video-Simple/00002",
+      "offset": 0,
+      "seed": 51,
+      "reference_sha256": "163c8fdefcb5ad66b634e0882b418649ce5259af5ea9d8e634bdf1c0f5025a88",
+      "control_sha256": "db33736380bfac89f00109bac847fd490ff57eb1af10e24362a661ec07178513"
+    },
+    {
+      "source": "Video-Simple/00003",
+      "offset": 0,
+      "seed": 52,
+      "reference_sha256": "a8f3cec8d4037cd46dd90b41772c560ba93fe716158579bb7ca1eb0425748722",
+      "control_sha256": "c99956ef3e0e30924b4c89f7ed23ad238d9a74395310cbe63b7bf667a9deb2ed"
+    },
+    {
+      "source": "Video-Simple/00004",
+      "offset": 0,
+      "seed": 53,
+      "reference_sha256": "197eb9f011ccb9de869265a9c54288c121c8bf1012cce1cf25d8c1405386ee03",
+      "control_sha256": "8cbfb0dfeab5bb828a804f82d664be8b69cc42ff4c5d292fc83594d87b292f03"
+    },
+    {
+      "source": "Video-Complex/00001",
+      "offset": 2.0,
+      "seed": 54,
+      "reference_sha256": "4eb45cc75608af572f5b87fa2ff2b32a1ae7b1f29f65cf03667c337ea275ef8d",
+      "control_sha256": "742ee052ef4a7a0ca637069f013ed6ac2c837795104710ac4faca111bc52ace9"
+    },
+    {
+      "source": "Video-Complex/00002",
+      "offset": 2.0,
+      "seed": 55,
+      "reference_sha256": "a687c4f710a12d78520d7906bbc0ac391a31f68fc40e5177deee50f831c35f21",
+      "control_sha256": "42d187823165deee00d9b5f38141805899512df8b42abda57ce82086f5e039ab"
+    },
+    {
+      "source": "Video-Complex/00003",
+      "offset": 2.0,
+      "seed": 56,
+      "reference_sha256": "8aa12aa1a71a94d19a0310df37c85eba51ff4c81e0ffd8fb54a2bc77600b7e21",
+      "control_sha256": "8d1e9cd17f68d5cf5fd2cba89d8d1076dc64b85a21b1c43f896fb0de4101c3d5"
+    }
+  ]
+}

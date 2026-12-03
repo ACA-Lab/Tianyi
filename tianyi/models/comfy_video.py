@@ -184,15 +184,19 @@ def run_text_workflow(
 run_text_to_video = run_text_workflow
 
 
-def image_requests(description):
+def image_requests(description, *, with_control=False):
     parser = argparse.ArgumentParser(description=description)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--requests", type=Path)
     group.add_argument("--image", type=Path)
     parser.add_argument("--prompt")
+    if with_control:
+        parser.add_argument("--control", type=Path, help="Driving video")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if with_control and not args.requests and not args.control:
+        parser.error("--image requires --control for this model")
     if args.requests:
         requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
     elif args.prompt and args.output:
@@ -208,6 +212,7 @@ def run_image_workflow(
     *,
     image_node,
     prompt_node,
+    control_node=None,
     format_prompt=str,
     center_crop=None,
     prepare_image=None,
@@ -220,7 +225,7 @@ def run_image_workflow(
     output_key="images",
     encode=None,
 ):
-    requests = image_requests(description)
+    requests = image_requests(description, with_control=control_node is not None)
     config = json.loads((model_dir / "config.json").read_text())
     graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory(prefix="ltx-") as tmp:
@@ -250,6 +255,11 @@ def run_image_workflow(
                         if prepare_image:
                             image = prepare_image(image, request)
                         image.save(work / "input" / name)
+                if control_node:
+                    control = Path(request["control"])
+                    control_name = f"control-{i:03d}{control.suffix}"
+                    shutil.copyfile(control, work / "input" / control_name)
+                    graph[control_node]["inputs"]["file"] = control_name
                 graph[image_node]["inputs"]["image"] = name
                 graph[prompt_node]["inputs"][prompt_key] = config.get(
                     "prompt_prefix", ""
