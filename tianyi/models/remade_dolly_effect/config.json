@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Dolly-Effect",
+    "revision": "167cfef3454765d61b799f606aff8766e065fd4d",
+    "filename": "dolly_25_epochs.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}

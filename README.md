@@ -964,6 +964,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Remade Crash Zoom In (M001696)](tianyi/models/remade_crash_zoom_in/) | [infer.py](tianyi/models/remade_crash_zoom_in/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7794990895402162 |
 | [Remade Crush (M001697)](tianyi/models/remade_crush/) | [infer.py](tianyi/models/remade_crush/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7609096468192307 |
 | [Remade Deflate (M001699)](tianyi/models/remade_deflate/) | [infer.py](tianyi/models/remade_deflate/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.765289999906565 |
+| [Remade Dolly Effect (M001700)](tianyi/models/remade_dolly_effect/) | [infer.py](tianyi/models/remade_dolly_effect/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7997052045819525 |
 | [Remade Electrify (M001702)](tianyi/models/remade_electrify/) | [infer.py](tianyi/models/remade_electrify/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8547403218423305 |
 | [Remade Explode (M001703)](tianyi/models/remade_explode/) | [infer.py](tianyi/models/remade_explode/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8141710415882969 |
 | [Remade Puppy (M001718)](tianyi/models/remade_puppy/) | [infer.py](tianyi/models/remade_puppy/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7971237891902884 |
