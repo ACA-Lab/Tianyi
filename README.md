@@ -1101,6 +1101,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.1 VACE 1.3B Diffusers (M002202)](tianyi/models/wan21_vace_1_3b/) | [infer.py](tianyi/models/wan21_vace_1_3b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.724739 |
 | [Wan2.1 VACE 14B Diffusers (M002204)](tianyi/models/wan21_vace_14b/) | [infer.py](tianyi/models/wan21_vace_14b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7806943015330547 |
 | [Wan2.2 T2V A14B Diffusers (M002210)](tianyi/models/wan22_t2v_a14b/) | [infer.py](tianyi/models/wan22_t2v_a14b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.706125 |
+| [Wan2.2 TI2V-5B native text-to-video (M002211)](tianyi/models/wan22_ti2v_5b_native/) | [infer.py](tianyi/models/wan22_ti2v_5b_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.694643 |
 | [Wan2.2 TI2V 5B Diffusers (M002212)](tianyi/models/wan22_ti2v_5b/) | [infer.py](tianyi/models/wan22_ti2v_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.620395 |
 | [AnimateLCM (M002214)](tianyi/models/animate_lcm/) | [infer.py](tianyi/models/animate_lcm/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.709262 |
 | [Qwen Edit 2511 Anything to Real Characters (M002222)](tianyi/models/qwen_edit_2511_real_characters/) | [infer.py](tianyi/models/qwen_edit_2511_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |

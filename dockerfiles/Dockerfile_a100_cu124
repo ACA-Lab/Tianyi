@@ -527,6 +527,19 @@ RUN PYTHONPATH=/opt/tianyi/videox-fun python -c "from videox_fun.pipeline.pipeli
 LABEL io.github.aca-lab.tianyi.wan22-fun=1
 LABEL io.github.aca-lab.tianyi.wan22-vace=1
 
+# Native Wan2.2 generation uses the upstream TI2V and T2V code with FlashAttention 2.
+COPY wan22-lazy-device.patch /tmp/wan22-lazy-device.patch
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/wan22 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Wan-Video/Wan2.2/tar.gz/$WAN22_REVISION" -o /tmp/wan22.tgz \
+    && tar -xzf /tmp/wan22.tgz --strip-components=1 -C "$root" --wildcards '*/wan' '*/LICENSE.txt' \
+    && (cd "$root" && git apply /tmp/wan22-lazy-device.patch) \
+    && rm /tmp/wan22.tgz \
+    && sed -i '/^from \.image2video import/d; /^from \.speech2video import/d; /^from \.animate import/d' "$root/wan/__init__.py" \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn" python -c "from wan.textimage2video import WanTI2V; from wan.text2video import WanT2V; from wan.modules.attention import FLASH_ATTN_2_AVAILABLE; assert FLASH_ATTN_2_AVAILABLE"
+LABEL io.github.aca-lab.tianyi.wan22-native=1
+
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \
         "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/${WAN21_REVISION}" \

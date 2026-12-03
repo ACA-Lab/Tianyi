@@ -25,6 +25,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-wan22-native)
+                required_label=io.github.aca-lab.tianyi.wan22-native
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan22:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-catvton)
                 required_label=io.github.aca-lab.tianyi.catvton
                 required_value=1

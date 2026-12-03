@@ -1,0 +1,34 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+    "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    "allow_patterns": [
+      "Wan2.2_VAE.pth",
+      "config.json",
+      "diffusion_pytorch_model-00001-of-00003.safetensors",
+      "diffusion_pytorch_model-00002-of-00003.safetensors",
+      "diffusion_pytorch_model-00003-of-00003.safetensors",
+      "diffusion_pytorch_model.safetensors.index.json",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json",
+      "models_t5_umt5-xxl-enc-bf16.pth"
+    ]
+  },
+  "sampling": {
+    "size": [
+      1280,
+      704
+    ],
+    "max_area": 901120,
+    "frame_num": 121,
+    "shift": 5.0,
+    "sample_solver": "unipc",
+    "sampling_steps": 50,
+    "guide_scale": 5.0,
+    "n_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+    "offload_model": true
+  },
+  "fps": 24
+}
