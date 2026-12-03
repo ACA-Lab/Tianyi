@@ -1,14 +1,13 @@
 """Load a learned token into a published Stable Diffusion 2.x base."""
 
 import json
-from functools import partial
 from pathlib import Path
 
 import torch
 from diffusers import StableDiffusionPipeline
-from huggingface_hub import hf_hub_download
 
 from tianyi.models.modelscope_files import download_files
+from tianyi.models.textual_inversion import load_embedding
 
 
 def load_pipeline(config):
@@ -32,11 +31,5 @@ def load_pipeline(config):
         use_safetensors=weight_format == "safetensors",
         variant=config.get("variant"),
     ).to("cuda:0")
-    # Diffusers immediately replaces the new token rows with the trained vectors.
-    encoder = pipe.text_encoder
-    encoder.resize_token_embeddings = partial(
-        encoder.resize_token_embeddings, mean_resizing=False
-    )
-    embedding = hf_hub_download(**config["embedding"])
-    pipe.load_textual_inversion(embedding, token=config["token"])
+    load_embedding(pipe, config["embedding"], config["token"])
     return pipe

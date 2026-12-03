@@ -21,7 +21,14 @@ def generate_image(pipe, prompt, *, seed, generator_device="cuda", **sampling):
         return pipe(prompt=prompt, generator=generator, **sampling).images[0]
 
 
-def run_cli(load_pipeline, config_path, description, *, generate=generate_image):
+def run_cli(
+    load_pipeline,
+    config_path,
+    description,
+    *,
+    generate=generate_image,
+    allow_negative_prompt=False,
+):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt", help="Generate a single image from this prompt.")
@@ -34,6 +41,11 @@ def run_cli(load_pipeline, config_path, description, *, generate=generate_image)
         "--seed", type=int, help="Seed for a single image (default 42)."
     )
     parser.add_argument("--output", type=Path, help="Output path for a single image.")
+    parser.set_defaults(negative_prompt=None)
+    if allow_negative_prompt:
+        parser.add_argument(
+            "--negative-prompt", help="Override the configured negative prompt."
+        )
     args = parser.parse_args()
 
     if args.requests is None:
@@ -52,10 +64,13 @@ def run_cli(load_pipeline, config_path, description, *, generate=generate_image)
             parser.error("--requests must contain at least one record")
 
     config = json.loads(config_path.read_text())
+    sampling = config["sampling"]
+    if args.negative_prompt is not None:
+        sampling["negative_prompt"] = args.negative_prompt
     pipe = load_pipeline(config)
     for request in requests:
         prompt = config.get("prompt_prefix", "") + request["prompt"]
-        image = generate(pipe, prompt, seed=request["seed"], **config["sampling"])
+        image = generate(pipe, prompt, seed=request["seed"], **sampling)
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         image.save(output)

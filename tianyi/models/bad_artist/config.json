@@ -1,0 +1,21 @@
+{
+  "base": {
+    "repo_id": "ItsJayQz/Valorant_Diffusion",
+    "revision": "0e3bc58736c7c0a54d080b5c20f22bf90b9c3d5f"
+  },
+  "embedding": {
+    "repo_id": "nick-x-hacker/bad-artist",
+    "revision": "e0186f4303e6d2576cf6dc5eeb18a7cc86a159d5",
+    "filename": "bad-artist.pt"
+  },
+  "token": "bad-artist",
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "generator_device": "cpu",
+    "clip_skip": 2
+  }
+}
