@@ -5,7 +5,7 @@ from pathlib import Path
 
 import torch
 from diffusers import CogVideoXDDIMScheduler, DDIMScheduler, EulerDiscreteScheduler
-from huggingface_hub import snapshot_download
+from huggingface_hub import hf_hub_download, snapshot_download
 from transformers import T5EncoderModel, T5Tokenizer
 from videox_fun.models import AutoencoderKLCogVideoX, CogVideoXTransformer3DModel
 from videox_fun.pipeline.pipeline_cogvideox_fun_inpaint import (
@@ -57,6 +57,13 @@ def load_pipeline(config):
         scheduler=scheduler,
     )
     pipe.enable_model_cpu_offload()
+    if "adapter" in config:
+        from videox_fun.utils.lora_utils import merge_lora
+
+        weight = hf_hub_download(**config["adapter"])
+        merge_lora(
+            pipe, weight, config["adapter_strength"], device="cpu", dtype=torch.float32
+        )
     return pipe
 
 
