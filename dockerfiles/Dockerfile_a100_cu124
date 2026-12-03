@@ -705,8 +705,7 @@ LABEL io.github.aca-lab.tianyi.tuneavideo011=1
 COPY animatelcm-safetensors.patch /tmp/animatelcm-safetensors.patch
 RUN . /opt/tianyi/video-sources.env \
     && root=/opt/tianyi/animatelcm \
-    && git init -q /tmp/animatelcm-source \
-    && git -C /tmp/animatelcm-source remote add origin https://github.com/G-U-N/AnimateLCM.git \
+    && git clone -q --depth=1 --filter=blob:none --no-checkout https://github.com/G-U-N/AnimateLCM.git /tmp/animatelcm-source \
     && git -C /tmp/animatelcm-source fetch --depth=1 --filter=blob:none origin "$ANIMATELCM_REVISION" \
     && git -C /tmp/animatelcm-source checkout FETCH_HEAD -- animatelcm_sd15/animatelcm animatelcm_sd15/configs/inference-i2v.yaml LICENSE.txt \
     && mv /tmp/animatelcm-source/animatelcm_sd15 "$root" \
