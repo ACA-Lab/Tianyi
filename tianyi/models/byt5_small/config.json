@@ -1,0 +1,11 @@
+{
+  "repo_id": "google/byt5-small",
+  "revision": "68377bdc18a2ffec8a0533fef03b1c513a4dd49d",
+  "allow_patterns": [
+    "config.json",
+    "generation_config.json",
+    "pytorch_model.bin",
+    "special_tokens_map.json",
+    "tokenizer_config.json"
+  ]
+}

@@ -12,7 +12,7 @@ from huggingface_hub import hf_hub_download
 from tianyi.models.t5_denoising import generate
 
 
-def examples(tokenizer, parquet):
+def examples(tokenizer, parquet, *, byte_level=False):
     eligible = []
     for row, text in enumerate(
         pq.read_table(parquet, columns=["text"]).column("text").to_pylist()
@@ -21,7 +21,8 @@ def examples(tokenizer, parquet):
             ids = tokenizer(
                 text.strip(), add_special_tokens=False, truncation=True, max_length=512
             ).input_ids
-            if len(ids) >= 20:
+            length = len(text.strip().encode("utf-8")) if byte_level else len(ids)
+            if length >= 20:
                 eligible.append((row, ids))
     return sorted(random.Random(42).sample(eligible, 100))
 
@@ -53,7 +54,7 @@ def predicted_span(tokens, sent0, sent1, tokenizer):
     return span, opened
 
 
-def main():
+def main(*, span_length=3, max_new_tokens=16, byte_level=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -67,12 +68,24 @@ def main():
     tokenizer, model = import_module(f"tianyi.models.{args.model}.infer").load()
     sent0, sent1 = tokenizer.convert_tokens_to_ids(["<extra_id_0>", "<extra_id_1>"])
     rows = []
-    for position, (index, ids) in enumerate(examples(tokenizer, parquet)):
+    for position, (index, ids) in enumerate(
+        examples(tokenizer, parquet, byte_level=byte_level)
+    ):
         seed = 42 + position
-        start = random.Random(seed).randrange(len(ids) - 2)
-        target = ids[start : start + 3]
-        inputs = ids[:start] + [sent0] + ids[start + 3 :] + [tokenizer.eos_token_id]
-        pred, opened = predicted_span(generate(model, inputs), sent0, sent1, tokenizer)
+        start = random.Random(seed).randrange(len(ids) - span_length + 1)
+        target = ids[start : start + span_length]
+        inputs = (
+            ids[:start]
+            + [sent0]
+            + ids[start + span_length :]
+            + [tokenizer.eos_token_id]
+        )
+        pred, opened = predicted_span(
+            generate(model, inputs, max_new_tokens=max_new_tokens),
+            sent0,
+            sent1,
+            tokenizer,
+        )
         rows.append(
             dict(
                 source_test_row=index,
@@ -92,7 +105,11 @@ def main():
     metrics = {
         "sample_count": len(rows),
         "masked_span_exact_match": sum(row["exact_match"] for row in rows) / len(rows),
-        "masked_span_token_error_rate": sum(row["edit_distance"] for row in rows)
+        (
+            "masked_span_byte_error_rate"
+            if byte_level
+            else "masked_span_token_error_rate"
+        ): sum(row["edit_distance"] for row in rows)
         / sum(len(row["target_token_ids"]) for row in rows),
         "predicted_open_sentinel_rate": sum(
             row["predicted_open_sentinel"] for row in rows

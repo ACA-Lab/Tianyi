@@ -20,19 +20,19 @@ def load_checkpoint(config, model_class):
 
 
 @torch.inference_mode()
-def generate(model, token_ids):
+def generate(model, token_ids, *, max_new_tokens=16):
     inputs = torch.tensor([token_ids], device="cuda")
     return model.generate(
         input_ids=inputs,
         attention_mask=torch.ones_like(inputs),
         do_sample=False,
         num_beams=1,
-        max_new_tokens=16,
+        max_new_tokens=max_new_tokens,
         use_cache=True,
     )[0].tolist()
 
 
-def main(load):
+def main(load, *, max_new_tokens=16):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--text",
@@ -41,5 +41,7 @@ def main(load):
     )
     args = parser.parse_args()
     tokenizer, model = load()
-    prediction = generate(model, tokenizer(args.text).input_ids)
+    prediction = generate(
+        model, tokenizer(args.text).input_ids, max_new_tokens=max_new_tokens
+    )
     print(tokenizer.decode(prediction))
