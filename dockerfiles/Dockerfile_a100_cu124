@@ -2695,3 +2695,8 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/tianyi/vqgan-jax/bin/python -c "from dalle_mini import DalleBart, DalleBartProcessor" \
     && rm /tmp/dalle-mini.tgz
 LABEL io.github.aca-lab.tianyi.dalle-jax=1
+
+# The full Bernini T2I checkpoint uses the Transformers 4.57.3 runtime already installed for HiDream-O1.
+RUN PYTHONPATH=/opt/tianyi/bernini-renderer/renderer:/opt/tianyi/bernini-renderer/veomni:/opt/tianyi/bernini-renderer/deps:/opt/tianyi/hidream-o1:/opt/tianyi/transformers457:/opt/tianyi/flash-attn \
+    /opt/python310/bin/python -c "from bernini.pipeline import BerniniPipeline; import transformers; assert transformers.__version__ == '4.57.3'"
+LABEL io.github.aca-lab.tianyi.bernini-t2i=1

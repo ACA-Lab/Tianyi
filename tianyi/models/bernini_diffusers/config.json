@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "ByteDance/Bernini-Diffusers",
+    "revision": "b988d6af97714041e0d21a31d4faff5ac42bac09",
+    "allow_patterns": [
+      "*.json",
+      "bernini/*",
+      "mllm/*",
+      "scheduler/*",
+      "t5_text_encoder/*",
+      "t5_tokenizer/*",
+      "vae/*"
+    ]
+  },
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_frames": 1,
+    "max_image_size": 842,
+    "num_inference_steps": 50,
+    "flow_shift": 5.0,
+    "guidance_mode": "vae_txt_vit_wapg",
+    "omega_txt": 4.0,
+    "omega_tgt": 0.5,
+    "omega_img": 1.0,
+    "omega_vid": 1.0,
+    "omega_scale": 1.0,
+    "vit_denoising_step": 5,
+    "vit_txt_cfg": 1.2,
+    "vit_img_cfg": 1.0,
+    "fps": 16
+  }
+}

@@ -1448,6 +1448,12 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/bernini-renderer/renderer:/opt/tianyi/bernini-renderer/veomni:/opt/tianyi/bernini-renderer/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn
                     -e TOKENIZERS_PARALLELISM=false)
                 ;;
+            a100-cu124-bernini-t2i)
+                required_label=io.github.aca-lab.tianyi.bernini-t2i
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/bernini-renderer/renderer:/opt/tianyi/bernini-renderer/veomni:/opt/tianyi/bernini-renderer/deps:/opt/tianyi/hidream-o1:/opt/tianyi/transformers457:/opt/tianyi/flash-attn
+                    -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false)
+                ;;
             a100-cu124-bernini-r)
                 required_label=io.github.aca-lab.tianyi.bernini-r
                 required_value=1
