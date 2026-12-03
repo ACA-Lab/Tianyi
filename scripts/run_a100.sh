@@ -1523,6 +1523,12 @@ case "$profile" in
                 bin="/opt/tianyi/hunyuan-video-i2v/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn -e MODEL_BASE=ckpts -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-wan21-vae)
+                required_label=io.github.aca-lab.tianyi.ltx-workflows
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/ComfyUI)
+                ;;
             a100-cu124-ltx) bin="/opt/comfy/bin:$bin" ;;
             a100-cu124-flash-attn|a100-cu124-imgedit-eval) runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn) ;;
             *) required_label= ;;

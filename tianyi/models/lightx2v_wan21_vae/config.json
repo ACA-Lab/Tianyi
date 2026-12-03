@@ -1,0 +1,11 @@
+{
+  "checkpoint": {
+    "repo_id": "lightx2v/Autoencoders",
+    "revision": "02cbfd1a0a336bbd87da49fd8cc155ed11ff123e",
+    "filename": "Wan2.1_VAE.safetensors"
+  },
+  "input": {
+    "frame_count": 17,
+    "size": [256, 256]
+  }
+}
