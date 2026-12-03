@@ -183,6 +183,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Potat1 (M000329)](tianyi/models/potat1/) | [infer.py](tianyi/models/potat1/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.735506 |
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hasbulla (M000332)](tianyi/models/hasbulla/) | [infer.py](tianyi/models/hasbulla/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
+| [FakeVace2.2 (M000335)](tianyi/models/fakevace_22/) | [infer.py](tianyi/models/fakevace_22/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.682957 |
 | [Zeroscope v2 576w (M000336)](tianyi/models/zeroscope_v2_576w/) | [infer.py](tianyi/models/zeroscope_v2_576w/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.636595 |
 | [ceyda/butterfly_cropped_uniq1K_512 (M000338)](tianyi/models/ceyda_butterfly_gan/) | [infer.py](tianyi/models/ceyda_butterfly_gan/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 191.13469759004994 |
 | [NitroSD-Realism (M000342)](tianyi/models/nitrofusion_realism/) | [infer.py](tianyi/models/nitrofusion_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
