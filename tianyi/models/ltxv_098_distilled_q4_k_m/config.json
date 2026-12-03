@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "city96/t5-v1_1-xxl-encoder-gguf",
+      "revision": "005a6ea51a7d0b84d677b3e633bb52a8c85a83d9",
+      "filename": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "QuantStack/LTXV-13B-0.9.8-distilled-GGUF",
+      "revision": "78b86e5a8fb04a3867296a35b83bf1d5c62927c4",
+      "filename": "LTXV-13B-0.9.8-distilled-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Lightricks/LTX-Video",
+      "revision": "8984fa25007f376c1a299016d0957a37a2f797bb",
+      "filename": "ltxv-spatial-upscaler-0.9.8.safetensors",
+      "folder": "upscale_models"
+    },
+    {
+      "repo_id": "QuantStack/LTXV-13B-0.9.8-distilled-GGUF",
+      "revision": "78b86e5a8fb04a3867296a35b83bf1d5c62927c4",
+      "filename": "vae/LTXV-13B-0.9.8-distilled-VAE.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--base-directory",
+    "/opt/tianyi/ltx-distilled-gguf"
+  ]
+}

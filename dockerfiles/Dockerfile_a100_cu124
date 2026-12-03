@@ -545,6 +545,21 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/kj-nodes.tgz /tmp/video-helper.tgz
 LABEL io.github.aca-lab.tianyi.ltx-workflows=1
 
+# The distilled Q4_K_M workflow uses the older LTX sampler and KJ resize implementations.
+COPY ltx-distilled-core.patch /tmp/ltx-distilled-core.patch
+RUN . /opt/tianyi/video-sources.env \
+    && nodes=/opt/tianyi/ltx-distilled-gguf/custom_nodes \
+    && mkdir -p "$nodes/LTXVideo" "$nodes/KJNodes" \
+    && curl -fsSL "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/$LTX_DISTILLED_NODES_REVISION" -o /tmp/ltx-distilled.tar.gz \
+    && tar -xzf /tmp/ltx-distilled.tar.gz --strip-components=1 -C "$nodes/LTXVideo" \
+    && patch -d "$nodes/LTXVideo" -p1 < /tmp/ltx-distilled-core.patch \
+    && curl -fsSL "https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/$LTX_DISTILLED_KJ_REVISION" -o /tmp/ltx-kj.tar.gz \
+    && tar -xzf /tmp/ltx-kj.tar.gz --strip-components=1 -C "$nodes/KJNodes" \
+    && ln -s /opt/ComfyUI/custom_nodes/ComfyUI-GGUF "$nodes/GGUF" \
+    && ln -s /opt/tianyi/ltx-workflow-nodes/ComfyUI_VideoHelperSuite "$nodes/VideoHelperSuite" \
+    && rm /tmp/ltx-distilled.tar.gz /tmp/ltx-kj.tar.gz /tmp/ltx-distilled-core.patch
+LABEL io.github.aca-lab.tianyi.ltx-distilled-gguf=1
+
 COPY comfy-edit-plugins.env /opt/tianyi/comfy-edit-plugins.env
 RUN . /opt/tianyi/comfy-edit-plugins.env \
     && mkdir -p /opt/tianyi/calcuis-nodes/calcuis-gguf /opt/tianyi/flux-kv-nodes \

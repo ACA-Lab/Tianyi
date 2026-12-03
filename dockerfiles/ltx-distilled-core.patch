@@ -1,0 +1,13 @@
+--- a/__init__.py
++++ b/__init__.py
+@@ -30,2 +29,0 @@
+-from .tricks import NODE_CLASS_MAPPINGS as TRICKS_NODE_CLASS_MAPPINGS
+-from .tricks import NODE_DISPLAY_NAME_MAPPINGS as TRICKS_NODE_DISPLAY_NAME_MAPPINGS
+@@ -73,2 +70,0 @@
+-NODE_CLASS_MAPPINGS.update(TRICKS_NODE_CLASS_MAPPINGS)
+-NODE_DISPLAY_NAME_MAPPINGS.update(TRICKS_NODE_DISPLAY_NAME_MAPPINGS)
+--- a/guide.py
++++ b/guide.py
+@@ -16 +16 @@
+-        image = post_processing.Blur().blur(image, blur_radius, sigma)[0]
++        image = post_processing.Blur.execute(image, blur_radius, sigma)[0]

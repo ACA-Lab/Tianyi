@@ -1,0 +1,343 @@
+{
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "38",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "38",
+        0
+      ],
+      "text": "low quality, worst quality, deformed, distorted, disfigured, motion smear, motion artifacts, fused fingers, bad anatomy, weird hand, ugly"
+    }
+  },
+  "38": {
+    "class_type": "CLIPLoaderGGUF",
+    "inputs": {
+      "clip_name": "t5-v1_1-xxl-encoder-Q8_0.gguf",
+      "type": "ltxv"
+    }
+  },
+  "44": {
+    "class_type": "UnetLoaderGGUF",
+    "inputs": {
+      "unet_name": "LTXV-13B-0.9.8-distilled-Q4_K_M.gguf"
+    }
+  },
+  "73": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    }
+  },
+  "1206": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference.png"
+    }
+  },
+  "1241": {
+    "class_type": "LTXVConditioning",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "frame_rate": 24.000000000000004
+    }
+  },
+  "1338": {
+    "class_type": "LTXVBaseSampler",
+    "inputs": {
+      "model": [
+        "44",
+        0
+      ],
+      "vae": [
+        "1944",
+        0
+      ],
+      "guider": [
+        "1887",
+        0
+      ],
+      "sampler": [
+        "73",
+        0
+      ],
+      "sigmas": [
+        "1876",
+        0
+      ],
+      "noise": [
+        "1507",
+        0
+      ],
+      "optional_cond_images": [
+        "1206",
+        0
+      ],
+      "width": 768,
+      "height": 512,
+      "num_frames": 97,
+      "optional_cond_indices": "0",
+      "strength": 0.8,
+      "crop": "center",
+      "crf": 30,
+      "blur": 1
+    }
+  },
+  "1507": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "1593": {
+    "class_type": "LTXVAdainLatent",
+    "inputs": {
+      "latents": [
+        "1691",
+        0
+      ],
+      "reference": [
+        "1338",
+        0
+      ],
+      "factor": 0.25
+    }
+  },
+  "1598": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 1252
+    }
+  },
+  "1599": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "1699",
+        0
+      ],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "video",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 18,
+      "save_metadata": false,
+      "pingpong": false,
+      "save_output": true
+    }
+  },
+  "1601": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "1890",
+        0
+      ],
+      "vae": [
+        "1944",
+        0
+      ],
+      "tile_size": 1280,
+      "overlap": 128,
+      "temporal_size": 128,
+      "temporal_overlap": 32
+    }
+  },
+  "1661": {
+    "class_type": "ImageResizeKJ",
+    "inputs": {
+      "image": [
+        "1601",
+        0
+      ],
+      "width": 1280,
+      "height": 1280,
+      "upscale_method": "bicubic",
+      "keep_proportion": true,
+      "divisible_by": 2,
+      "crop": "center"
+    }
+  },
+  "1691": {
+    "class_type": "LTXVLatentUpsampler",
+    "inputs": {
+      "samples": [
+        "1338",
+        0
+      ],
+      "upscale_model": [
+        "1828",
+        0
+      ],
+      "vae": [
+        "1944",
+        0
+      ]
+    }
+  },
+  "1699": {
+    "class_type": "LTXVFilmGrain",
+    "inputs": {
+      "images": [
+        "1661",
+        0
+      ],
+      "grain_intensity": 0.010000000000000002,
+      "saturation": 0.5
+    }
+  },
+  "1813": {
+    "class_type": "STGGuiderAdvanced",
+    "inputs": {
+      "model": [
+        "44",
+        0
+      ],
+      "positive": [
+        "1241",
+        0
+      ],
+      "negative": [
+        "1241",
+        1
+      ],
+      "skip_steps_sigma_threshold": 0.9970000000000002,
+      "cfg_star_rescale": true,
+      "sigmas": "1",
+      "cfg_values": "1",
+      "stg_scale_values": "0",
+      "stg_rescale_values": "1",
+      "stg_layers_indices": "[42]"
+    }
+  },
+  "1828": {
+    "class_type": "LTXVLatentUpsamplerModelLoader",
+    "inputs": {
+      "upscale_model": "ltxv-spatial-upscaler-0.9.8.safetensors",
+      "spatial_upsample": true,
+      "temporal_upsample": false
+    }
+  },
+  "1875": {
+    "class_type": "StringToFloatList",
+    "inputs": {
+      "string": "1.0000, 0.9937, 0.9875, 0.9812, 0.9750, 0.9094, 0.7250, 0.4219, 0.0"
+    }
+  },
+  "1876": {
+    "class_type": "FloatToSigmas",
+    "inputs": {
+      "float_list": [
+        "1875",
+        0
+      ]
+    }
+  },
+  "1887": {
+    "class_type": "STGGuiderAdvanced",
+    "inputs": {
+      "model": [
+        "44",
+        0
+      ],
+      "positive": [
+        "1241",
+        0
+      ],
+      "negative": [
+        "1241",
+        1
+      ],
+      "skip_steps_sigma_threshold": 0.9970000000000002,
+      "cfg_star_rescale": true,
+      "sigmas": "1.0, 0.9933, 0.9850, 0.9767, 0.9008, 0.6180",
+      "cfg_values": "1,1,1,1,1,1",
+      "stg_scale_values": "0,0,0,0,0,0",
+      "stg_rescale_values": "1, 1, 1, 1, 1, 1",
+      "stg_layers_indices": "[25], [35], [35], [42], [42], [42]"
+    }
+  },
+  "1888": {
+    "class_type": "StringToFloatList",
+    "inputs": {
+      "string": "0.85, 0.7250, 0.6, 0.4219, 0.0"
+    }
+  },
+  "1889": {
+    "class_type": "FloatToSigmas",
+    "inputs": {
+      "float_list": [
+        "1888",
+        0
+      ]
+    }
+  },
+  "1890": {
+    "class_type": "LTXVTiledSampler",
+    "inputs": {
+      "model": [
+        "44",
+        0
+      ],
+      "vae": [
+        "1944",
+        0
+      ],
+      "noise": [
+        "1598",
+        0
+      ],
+      "sampler": [
+        "73",
+        0
+      ],
+      "sigmas": [
+        "1889",
+        0
+      ],
+      "guider": [
+        "1813",
+        0
+      ],
+      "latents": [
+        "1593",
+        0
+      ],
+      "optional_cond_images": [
+        "1206",
+        0
+      ],
+      "horizontal_tiles": 1,
+      "vertical_tiles": 1,
+      "overlap": 1,
+      "latents_cond_strength": 0.15,
+      "boost_latent_similarity": false,
+      "crop": "center",
+      "optional_cond_indices": "0",
+      "images_cond_strengths": "0.9"
+    }
+  },
+  "1944": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "LTXV-13B-0.9.8-distilled-VAE.safetensors"
+    }
+  }
+}
