@@ -346,6 +346,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Gemma 2 2B IT (M000564)](tianyi/models/gemma_2_2b_it/) | [infer.py](tianyi/models/gemma_2_2b_it/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.5761287565873807 |
 | [SANA-Video 2B 480p (M000567)](tianyi/models/sana_video_2b_480p/) | [infer.py](tianyi/models/sana_video_2b_480p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.755928 |
 | [SANA-Video 2B 720p (M000569)](tianyi/models/sana_video_2b_720p/) | [infer.py](tianyi/models/sana_video_2b_720p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6789802014078797 |
+| [SANA-1600M 1024px (M000571)](tianyi/models/sana_1600m_1024/) | [infer.py](tianyi/models/sana_1600m_1024/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.24375000000000002 |
 | [SANA-Sprint 0.6B Teacher (M000573)](tianyi/models/sana_sprint_0_6b_teacher/) | [infer.py](tianyi/models/sana_sprint_0_6b_teacher/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925000 |
 | [DALL-E 3 XL v2 LoRA (M000575)](tianyi/models/dalle_3_xl_v2/) | [infer.py](tianyi/models/dalle_3_xl_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [EimisAnimeDiffusion img2img (M000576)](tianyi/models/eimis_anime_diffusion_img2img/) | [infer.py](tianyi/models/eimis_anime_diffusion_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.488 |

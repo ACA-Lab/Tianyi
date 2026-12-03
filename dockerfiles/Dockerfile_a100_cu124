@@ -1324,3 +1324,23 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/pixeldit.tgz \
     && PYTHONPATH="$root:$root/t2i:/opt/tianyi/native-gemma-deps" /opt/python310/bin/python -c 'from t2i.inference import visualize; from pixdit_core.pixeldit_t2i import PixDiT_T2I'
 LABEL io.github.aca-lab.tianyi.pixeldit=1
+
+# SANA imports MMCV's Python registry and the FLA layers from the publisher's source.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/sana && deps=/opt/tianyi/sana-deps && mkdir -p "$root" "$deps" \
+    && curl -fsSL "https://codeload.github.com/NVlabs/Sana/tar.gz/$SANA_IMAGE_REVISION" -o /tmp/sana.tgz \
+    && tar -xzf /tmp/sana.tgz -C "$root" --strip-components=1 \
+        "Sana-$SANA_IMAGE_REVISION/LICENSE" "Sana-$SANA_IMAGE_REVISION/diffusion" "Sana-$SANA_IMAGE_REVISION/sana/tools" \
+        "Sana-$SANA_IMAGE_REVISION/configs/sana_config" "Sana-$SANA_IMAGE_REVISION/scripts/inference.py" "Sana-$SANA_IMAGE_REVISION/tools/download.py" \
+    && touch "$root/scripts/__init__.py" "$root/tools/__init__.py" \
+    && curl -fsSL "https://codeload.github.com/open-mmlab/mmcv/tar.gz/$SANA_MMCV_REVISION" -o /tmp/mmcv.tgz \
+    && tar -xzf /tmp/mmcv.tgz -C "$deps" --strip-components=1 "mmcv-$SANA_MMCV_REVISION/mmcv" \
+    && tar -xOzf /tmp/mmcv.tgz "mmcv-$SANA_MMCV_REVISION/LICENSE" > "$deps/mmcv/LICENSE" \
+    && curl -fsSL "https://codeload.github.com/fla-org/flash-linear-attention/tar.gz/$SANA_FLA_REVISION" -o /tmp/fla.tgz \
+    && tar -xzf /tmp/fla.tgz -C "$deps" --strip-components=1 "flash-linear-attention-$SANA_FLA_REVISION/fla" \
+    && tar -xOzf /tmp/fla.tgz "flash-linear-attention-$SANA_FLA_REVISION/LICENSE" > "$deps/fla/LICENSE" \
+    && /opt/sdxs/bin/python -m pip install --no-deps --target "$deps" \
+        addict==2.4.0 yapf==0.43.0 platformdirs==4.11.11 tomli==2.4.1 importlib-metadata==9.0.1 zipp==3.23.1 \
+    && rm /tmp/sana.tgz /tmp/mmcv.tgz /tmp/fla.tgz \
+    && /opt/sdxs/bin/python -m compileall -q "$root/scripts" "$root/tools" "$deps/fla/modules" "$deps/mmcv/utils"
+LABEL io.github.aca-lab.tianyi.sana-image=1

@@ -25,6 +25,12 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-sana-image)
+                required_label=io.github.aca-lab.tianyi.sana-image
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sana:/opt/tianyi/sana-deps:/opt/tianyi/native-gemma-deps:/opt/tianyi/diffusers039)
+                ;;
             a100-cu124-pixeldit)
                 required_label=io.github.aca-lab.tianyi.pixeldit
                 required_value=1
