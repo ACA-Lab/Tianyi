@@ -1,0 +1,37 @@
+{
+  "base": {
+    "repo_id": "AI-ModelScope/stable-diffusion-v1-5",
+    "revision": "1da7e88f8131250f694a8cbeaf0999d34c580318",
+    "files": {
+      "v1-5-pruned-emaonly.safetensors": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa"
+    }
+  },
+  "base_config": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "vae/config.json",
+      "feature_extractor/preprocessor_config.json"
+    ]
+  },
+  "controlnet": {
+    "pretrained_model_name_or_path": "DionTimmer/controlnet_qrcode-control_v1p_sd15",
+    "revision": "4ca3cf8d9c50c4ac3b9d860f09a9d94b7a384e82"
+  },
+  "sampling": {
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 100,
+    "guidance_scale": 7.5,
+    "controlnet_conditioning_scale": 4.0,
+    "negative_prompt": "ugly, disfigured, low quality, blurry, nsfw"
+  }
+}
