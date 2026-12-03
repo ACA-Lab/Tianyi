@@ -1,0 +1,14 @@
+{
+  "checkpoint": {
+    "repo_id": "dalle-mini/dalle-mega",
+    "revision": "be8f4b3c6fd45793a2d6a61caa85b5cc051f1c07",
+    "allow_patterns": [
+      "*.json",
+      "enwiki-words-frequency.txt",
+      "flax_model.msgpack",
+      "merges.txt"
+    ]
+  },
+  "condition_scale": 10.0,
+  "sampling": {}
+}
