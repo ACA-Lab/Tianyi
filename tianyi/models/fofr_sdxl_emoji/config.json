@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "fofr/sdxl-emoji",
+    "revision": "d9adbc1e6d65aa36c5571da9340c53730a4f4eff",
+    "filename": "lora.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  }
+}
