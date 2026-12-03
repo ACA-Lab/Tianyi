@@ -617,6 +617,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/qwen-edit-causal:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
                 ;;
+            a100-cu124-deepgen-edit)
+                required_label=io.github.aca-lab.tianyi.deepgen-edit
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/deepgen)
+                ;;
             a100-cu124-instructir)
                 required_label=io.github.aca-lab.tianyi.instructir
                 required_value=1

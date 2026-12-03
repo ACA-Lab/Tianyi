@@ -556,6 +556,18 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/diffusers038:/opt/tianyi/transformers457" /opt/python310/bin/python -c "from qwen_edit_causal.pipeline_qwenimage_edit_plus_causal import QwenImageEditPlusCausalPipeline"
 LABEL io.github.aca-lab.tianyi.qwen-edit-causal=1
 
+# DeepGen publishes its pipeline beside the Diffusers weights. Build its image-token integration here.
+COPY deepgen-image-edit.patch /tmp/deepgen-image-edit.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/deepgen && mkdir -p "$root" \
+    && url="https://huggingface.co/deepgenteam/DeepGen-1.0-diffusers/resolve/$DEEPGEN_PIPELINE_REVISION" \
+    && curl -fsSL "$url/deepgen_pipeline.py" -o "$root/deepgen_pipeline.py" \
+    && curl -fsSL "$url/README.md" -o "$root/UPSTREAM.md" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && patch -d "$root" -p1 < /tmp/deepgen-image-edit.patch \
+    && PYTHONPATH="$root" /opt/sdxs/bin/python -c "from deepgen_pipeline import DeepGenPipeline"
+LABEL io.github.aca-lab.tianyi.deepgen-edit=1
+
 # Lumina-Next loads its non-EMA weights with the author's Euler sampler.
 COPY lumina-next.env lumina-next-vae.patch /opt/tianyi/
 RUN . /opt/tianyi/lumina-next.env \

@@ -1,0 +1,10 @@
+{
+  "repo_id": "deepgenteam/DeepGen-1.0-diffusers",
+  "revision": "85c2ed257b9406d8531965c68e140dc7fdb81382",
+  "sampling": {
+    "guidance_scale": 4.0,
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50
+  }
+}
