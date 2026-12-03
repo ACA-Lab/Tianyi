@@ -981,6 +981,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [CloneDiffusion (M002097)](tianyi/models/clone_diffusion/) | [infer.py](tianyi/models/clone_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Tune-A-Video DF Bear Guitar (M002099)](tianyi/models/tuneavideo_df_bear_guitar/) | [infer.py](tianyi/models/tuneavideo_df_bear_guitar/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.693214 |
 | [Tune-A-Video Bear Guitar (M002100)](tianyi/models/tuneavideo_bear_guitar/) | [infer.py](tianyi/models/tuneavideo_bear_guitar/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.677344 |
+| [Tune-A-Video Redshift Man Skiing (M002101)](tianyi/models/tuneavideo_redshift_man_skiing/) | [infer.py](tianyi/models/tuneavideo_redshift_man_skiing/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.710501 |
 | [Supermarionation (M002107)](tianyi/models/supermarionation/) | [infer.py](tianyi/models/supermarionation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [FLUX Modern Pixel Art LoRA (M002110)](tianyi/models/umeairt_flux_modern_pixel_art/) | [infer.py](tianyi/models/umeairt_flux_modern_pixel_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9375 |
 | [Unsloth FLUX.1 Kontext Q4_K_M (M002118)](tianyi/models/unsloth_kontext_gguf/) | [infer.py](tianyi/models/unsloth_kontext_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.692 |
