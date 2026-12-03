@@ -1,0 +1,8 @@
+{
+  "repo_id": "nakajimayoshi/ddpm-iris-256",
+  "revision": "e9faef072ab77399ba9546f73b7961d861f7884f",
+  "component_layout": "subfolders",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1
+}
