@@ -706,6 +706,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Krea 2 Raw (M001035)](tianyi/models/krea_2_raw/) | [infer.py](tianyi/models/krea_2_raw/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
 | [Krea 2 Turbo (M001036)](tianyi/models/krea_2_turbo/) | [infer.py](tianyi/models/krea_2_turbo/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
 | [Krea Realtime Video (M001037)](tianyi/models/krea_realtime_video/) | [infer.py](tianyi/models/krea_realtime_video/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.736755 |
+| [Boreal FLUX Dev v0.4 (M001038)](tianyi/models/boreal_flux_dev/) | [infer.py](tianyi/models/boreal_flux_dev/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Boreal FLUX Dev v2 (M001039)](tianyi/models/boreal_flux_dev_v2/) | [infer.py](tianyi/models/boreal_flux_dev_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Boreal-HL v1 (M001040)](tianyi/models/boreal_hl_v1/) | [infer.py](tianyi/models/boreal_hl_v1/infer.py) | [evaluate.py · VBench 17-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.66974060662036 |
 | [Boreal Qwen-Image (M001041)](tianyi/models/boreal_qwen_image/) | [infer.py](tianyi/models/boreal_qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6 |

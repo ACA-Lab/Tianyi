@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "kudzueye/Boreal",
+    "revision": "5a334b706f9ebd02d341a90e09cbeebf5e6c8e78",
+    "filename": "boreal-flux-dev-lora-v04_1000_steps.safetensors"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256,
+    "generator_device": "cuda:0",
+    "num_images_per_prompt": 1
+  }
+}
