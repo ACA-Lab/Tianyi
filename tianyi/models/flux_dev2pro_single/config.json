@@ -1,0 +1,22 @@
+{
+  "external_transformer": {
+    "repo_id": "bdsqlsz/flux1-dev2pro-single",
+    "revision": "15b14feb83e3359bfc15b0a8b4286875df2aaa6b",
+    "allow_patterns": [
+      "flux1-dev2pro.safetensors"
+    ]
+  },
+  "dtype": "float16",
+  "upcast_vae": true,
+  "cpu_offload": false,
+  "threads": 4,
+  "transformer_file": "flux1-dev2pro.safetensors",
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "negative_prompt": "",
+    "generator_device": "cpu"
+  }
+}
