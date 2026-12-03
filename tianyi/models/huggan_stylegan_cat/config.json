@@ -1,0 +1,15 @@
+{
+  "repo_id": "huggan/stylegan_cat256",
+  "revision": "65dc0c478431e511ffd6e53841af116d4a3c1f87",
+  "resolution": 256,
+  "trunc_psi": 0.7,
+  "trunc_layers": 8,
+  "randomize_noise": false,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "inaturalist_cats",
+    "reference_count": 300,
+    "batch_size": 8,
+    "kid_seed": 0
+  }
+}

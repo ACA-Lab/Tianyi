@@ -124,6 +124,14 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH=/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from diffusers import FluxKontextPipeline; from peft import PeftModel"
 LABEL io.github.aca-lab.tianyi.kontext041=1
 
+# GenForce's StyleGAN generator supplies the cat checkpoint architecture.
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/genforce \
+    && curl -fsSL "https://codeload.github.com/genforce/genforce/tar.gz/${GENFORCE_COMMIT}" -o /tmp/genforce.tar.gz \
+    && tar -xzf /tmp/genforce.tar.gz --strip-components=1 -C /opt/tianyi/genforce \
+        "genforce-${GENFORCE_COMMIT}/models" "genforce-${GENFORCE_COMMIT}/LICENSE" \
+    && rm /tmp/genforce.tar.gz
+
 # Use the archived Torch 2.6 batched expert projections in Nucleus-Image.
 COPY nucleus-torch26.patch /tmp/nucleus-torch26.patch
 RUN patch -d /opt/tianyi/kontext041 -p1 < /tmp/nucleus-torch26.patch \
