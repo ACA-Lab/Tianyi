@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from tianyi.models.sdxl_vae import load, main, reconstruct
+from tianyi.models.vae_reconstruction import load, main, reconstruct
 
 __all__ = ["load_model", "reconstruct"]
 
