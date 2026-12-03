@@ -462,6 +462,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Freepik FLUX Lite 8B Alpha (M000697)](tianyi/models/flux_lite_8b_alpha/) | [infer.py](tianyi/models/flux_lite_8b_alpha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7 |
 | [Drawatoon v1 (M000700)](tianyi/models/drawatoon_v1/) | [infer.py](tianyi/models/drawatoon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [SSD-1B Anime v2 (M000702)](tianyi/models/ssd_1b_anime_v2/) | [infer.py](tianyi/models/ssd_1b_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
+| [LTX-2.3 Black Magic (M000703)](tianyi/models/ltx23_black_magic/) | [infer.py](tianyi/models/ltx23_black_magic/infer.py) | [evaluate.py · PSNR/SSIM](evaluation/davis_underexposure/evaluate.py) | 生成输出 vs clean：mean PSNR=13.5584 dB，mean SSIM=0.6071；输入基线 vs clean：10.0613 dB / 0.3358（n=5） |
 | [Mochi 1 Preview (M000712)](tianyi/models/mochi_1_preview/) | [infer.py](tianyi/models/mochi_1_preview/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.68379 |
 | [FLUX.2-dev IQ4_NL (M000715)](tianyi/models/gguf_org_flux2_dev_iq4_nl/) | [infer.py](tianyi/models/gguf_org_flux2_dev_iq4_nl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
 | [Color-Canny ControlNet (M000716)](tianyi/models/color_canny_controlnet/) | [infer.py](tianyi/models/color_canny_controlnet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
