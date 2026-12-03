@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/Wan2.2-T2V-A14B-Diffusers-NVFP4",
+    "revision": "ac69f2655787c3af65e1756d001303cd4a4daa46",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "transformer_2/config.json",
+      "transformer_2/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "transformer_2/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "transformer_2/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "generator_device": "cpu",
+  "fps": 16,
+  "sampling": {
+    "width": 832,
+    "height": 480,
+    "num_frames": 81,
+    "num_inference_steps": 50,
+    "guidance_scale": 5.0,
+    "max_sequence_length": 512,
+    "output_type": "np"
+  }
+}
