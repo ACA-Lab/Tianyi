@@ -387,6 +387,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FireRed Image Edit 1.1 (M000667)](tianyi/models/firered_image_edit_1_1/) | [infer.py](tianyi/models/firered_image_edit_1_1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.818 |
 | [Fluently XL Final (M000670)](tianyi/models/fluently_xl_final/) | [infer.py](tianyi/models/fluently_xl_final/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Fluently XL v4 (M000672)](tianyi/models/fluently_xl_v4/) | [infer.py](tianyi/models/fluently_xl_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
+| [Qwen-Image Anime IRL LoRA (M000673)](tianyi/models/qwen_image_anime_irl_lora/) | [infer.py](tianyi/models/qwen_image_anime_irl_lora/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.975 |
 | [FlyMyAI Qwen Edit 2509 InScene (M000674)](tianyi/models/qwen_edit_inscene_2509/) | [infer.py](tianyi/models/qwen_edit_inscene_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.752 |
 | [FlyMyAI Qwen Edit InScene (M000675)](tianyi/models/qwen_edit_inscene/) | [infer.py](tianyi/models/qwen_edit_inscene/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.77 |
 | [Qwen Image Realism (M000676)](tianyi/models/qwen_image_realism/) | [infer.py](tianyi/models/qwen_image_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
