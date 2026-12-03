@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "ali-vilab/VACE-Wan2.1-1.3B-Preview",
+    "revision": "c76cda849bfb74d563b95f3db039421e9df2a570",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "config.json",
+      "diffusion_pytorch_model.safetensors",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json",
+      "models_t5_umt5-xxl-enc-bf16.pth"
+    ]
+  },
+  "sampling": {
+    "frame_num": 81,
+    "shift": 16.0,
+    "sample_solver": "unipc",
+    "sampling_steps": 50,
+    "guide_scale": 5.0,
+    "n_prompt": "",
+    "offload_model": true
+  },
+  "fps": 16
+}

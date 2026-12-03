@@ -446,6 +446,14 @@ RUN . /opt/tianyi/video-sources.env \
     && python -m compileall -q /opt/tianyi/wan21/wan
 LABEL io.github.aca-lab.tianyi.wan21=1
 
+RUN . /opt/tianyi/video-sources.env \
+    && mkdir -p /opt/tianyi/vace-preview \
+    && curl -fsSL "https://codeload.github.com/ali-vilab/VACE/tar.gz/$VACE_PREVIEW_REVISION" \
+       | tar -xz --strip-components=1 -C /opt/tianyi/vace-preview --wildcards \
+          '*/LICENSE.txt' '*/vace/models/__init__.py' '*/vace/models/utils' '*/vace/models/wan' \
+    && python -m compileall -q /opt/tianyi/vace-preview/vace/models
+LABEL io.github.aca-lab.tianyi.vace-preview=1
+
 # GGUF 0.13 requires SentencePiece 0.2.0 for the Wan and LightX2V loaders.
 RUN python -m pip install --no-deps --target /opt/tianyi/gguf gguf==0.13.0 sentencepiece==0.2.0 \
     && PYTHONPATH=/opt/tianyi/gguf python -c "from gguf import GGUFReader; import sentencepiece"
