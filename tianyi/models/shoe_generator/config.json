@@ -1,0 +1,16 @@
+{
+  "repo_id": "Apocalypse-19/shoe-generator",
+  "revision": "2c2408be314647048f97691178487365c10df14b",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "generator_device": "cuda",
+  "evaluation": {
+    "profile": "a100-cu124-parquet19",
+    "reference": "ut_zappos",
+    "reference_count": 300,
+    "batch_size": 16,
+    "kid_seed": 0
+  }
+}

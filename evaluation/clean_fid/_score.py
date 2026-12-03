@@ -14,6 +14,7 @@ from evaluation.clean_fid._reference import (
     golden_retriever,
     lsun_validation,
     pokemon_artwork,
+    shoe_photos,
 )
 from evaluation.clean_fid.inaturalist import cat_photos
 from evaluation.clean_fid.metrics import prepare_inception, score_folders
@@ -72,6 +73,8 @@ def main():
             reference.mkdir()
             if dataset == "cifar10_test":
                 count = cifar_test(reference)
+            elif dataset == "ut_zappos":
+                count = shoe_photos(reference)
             elif dataset == "imagenet_golden_retriever":
                 count = golden_retriever(reference, protocol["dataset"])
             elif dataset == "pokeapi_first_generation":

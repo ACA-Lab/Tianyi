@@ -1,6 +1,7 @@
 """Materialize the frozen real-image references for Clean-FID."""
 
 import hashlib
+import io
 import pickle
 import shutil
 import tarfile
@@ -113,3 +114,22 @@ def golden_retriever(directory, source):
         count += len(indices)
         first_row += batch.num_rows
     return count
+
+
+def shoe_photos(directory):
+    import pyarrow.parquet as pq
+
+    archive = hf_hub_download(
+        "XuVV/ut-zappos-rl",
+        "data/test-00000-of-00001.parquet",
+        revision="7b5a3aa97aa46d1b88cf94f244f8bb2d8eac7400",
+        repo_type="dataset",
+    )
+    photos = pq.read_table(archive, columns=["images"])["images"]
+    rows = Path(__file__).with_name("ut_zappos_rows.txt").read_text().splitlines()
+    for source_row in map(int, rows):
+        content = photos[source_row].as_py()[0]["bytes"]
+        with Image.open(io.BytesIO(content)) as image:
+            rgb = image.convert("RGB").resize((128, 128), Image.Resampling.BICUBIC)
+            rgb.save(directory / f"test-{source_row:05d}.png")
+    return len(rows)
