@@ -29,6 +29,7 @@ def ffmpeg(*args):
 def prepare_cases(config, output):
     cases = []
     spec = config["degradation"]
+    decode_flags = ["-cpuflags", "0"] if spec.get("scalar_ffmpeg") else []
     with ZipFile(validation_archive()) as archive, TemporaryDirectory() as temp:
         frames = Path(temp)
         for position, sequence, start in WINDOWS:
@@ -86,6 +87,7 @@ def prepare_cases(config, output):
                 target,
             )
             ffmpeg(
+                *decode_flags,
                 "-threads",
                 1,
                 "-i",
@@ -106,6 +108,7 @@ def prepare_cases(config, output):
                 degraded,
             )
             ffmpeg(
+                *decode_flags,
                 "-threads",
                 1,
                 "-i",

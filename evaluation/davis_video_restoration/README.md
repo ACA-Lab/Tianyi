@@ -3,3 +3,5 @@
 The benchmark selects zero-based windows 0, 24, 49, 74 and 99 from a 100-window DAVIS 2017 validation subset. It encodes 17 consecutive RGB frames at 24 fps and builds a 576 × 320 lossless FFV1 reference with a Lanczos resize and center crop. Each model's configured degradation is applied to that reference. The decoded PNG guides are the only visual conditioning input. Seeds are 42, 66, 91, 116 and 141. [DAVIS dataset and attribution](https://davischallenge.org/davis2017/code.html)
 
 For Ungrade, FFmpeg applies a warm color balance, contrast 1.3 and saturation 1.5, then encodes at H.264 CRF 18. The evaluator compares decoded output and reference RGB pixels using PSNR and Gaussian 11 × 11 SSIM with σ = 1.5 and sample covariance. It averages 17 frame scores within each clip and then the five clip scores.
+
+DeArchive downscales each reference to 288 × 160, converts it to grayscale, applies a Gaussian blur with σ = 1, adjusts contrast and gamma, then upscales to 576 × 320 and encodes at H.264 CRF 18. Its FFmpeg degrades and decodes with SIMD disabled, matching the archived guide pixels.

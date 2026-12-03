@@ -14,7 +14,16 @@ from tianyi.models.ltx_restoration import restore
 
 def read_frames(path):
     with av.open(str(path)) as video:
-        return [frame.to_ndarray(format="rgb24") for frame in video.decode(video=0)]
+        stream = video.streams.video[0]
+        if (stream.width, stream.height) != (576, 320):
+            raise ValueError(f"{path} has size {stream.width} × {stream.height}")
+        if (
+            stream.base_rate != 24
+            or not stream.average_rate
+            or abs(stream.average_rate - 24) > 0.2
+        ):
+            raise ValueError(f"{path} is outside the recorded 24 fps mux tolerance")
+        return [frame.to_ndarray(format="rgb24") for frame in video.decode(stream)]
 
 
 def score_clip(reference, generated):

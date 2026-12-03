@@ -10,6 +10,8 @@ from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_outp
 
 def restore(config, requests):
     graph = json.loads(Path(__file__).with_suffix(".json").read_text())
+    if "video_decoder" in config:
+        graph["18"] = config["video_decoder"]
     target = next(
         spec["filename"] for spec in config["models"] if spec["folder"] == "loras"
     )

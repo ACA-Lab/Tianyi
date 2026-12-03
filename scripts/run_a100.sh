@@ -1158,7 +1158,7 @@ case "$profile" in
                 ;;
             a100-cu124-davis-restoration)
                 required_label=io.github.aca-lab.tianyi.davis-restoration
-                required_value=1
+                required_value=2
                 bin="/opt/tianyi/ffmpeg44/bin:/opt/comfy/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/skimage025 -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
