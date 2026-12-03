@@ -1,0 +1,9 @@
+{
+  "repo_id": "facebook/dinov3-vits16plus-pretrain-lvd1689m",
+  "revision": "c93d816fc9e567563bc068f01475bec89cc634a6",
+  "allow_patterns": [
+    "config.json",
+    "preprocessor_config.json",
+    "model.safetensors"
+  ]
+}

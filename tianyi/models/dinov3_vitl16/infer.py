@@ -5,11 +5,11 @@ import json
 from pathlib import Path
 
 import numpy as np
-import torch
 from huggingface_hub import snapshot_download
 from PIL import Image
 from torch.nn.functional import normalize
-from transformers import AutoImageProcessor, AutoModel
+
+from tianyi.models.dino_features import cls_tokens, load
 
 
 def checkpoint():
@@ -18,17 +18,8 @@ def checkpoint():
     )
 
 
-def load(directory, device):
-    return AutoImageProcessor.from_pretrained(directory), AutoModel.from_pretrained(
-        directory, torch_dtype=torch.float32
-    ).to(device).eval()
-
-
-@torch.inference_mode()
 def encode(processor, model, images):
-    inputs = processor(images=images, return_tensors="pt").to(model.device)
-    features = model(**inputs).last_hidden_state[:, 0, :].float()
-    return normalize(features, dim=1).cpu().numpy()
+    return normalize(cls_tokens(processor, model, images), dim=1).cpu().numpy()
 
 
 if __name__ == "__main__":
