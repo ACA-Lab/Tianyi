@@ -1,0 +1,13 @@
+{
+  "repo_id": "facebook/metaclip-h14-fullcc2.5b",
+  "revision": "ff60fc0029c2f7f7010c9a5b4869163e79903c08",
+  "allow_patterns": [
+    "config.json",
+    "model.safetensors",
+    "preprocessor_config.json",
+    "merges.txt",
+    "special_tokens_map.json",
+    "tokenizer_config.json",
+    "vocab.json"
+  ]
+}
