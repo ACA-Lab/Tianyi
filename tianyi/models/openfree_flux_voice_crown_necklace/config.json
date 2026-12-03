@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "openfree/voice-crown-necklace",
+    "revision": "01a787a6ad1c8ada6ac1653fda9007323ece6270",
+    "filename": "voice-crown-necklace.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 256
+  }
+}
