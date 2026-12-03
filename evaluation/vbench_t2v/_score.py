@@ -10,21 +10,25 @@ from evaluation.vbench_i2v._judge_assets import REPO, REVISION, VBENCH_FILES, li
 from evaluation.vbench_i2v._score import decode_all_frames
 
 GRIT = {"object_class", "multiple_objects", "color", "spatial_relationship"}
-EXTRA_FILES = (
+VIDEO_TEXT_FILES = (
     "ViCLIP/ViClip-InternVid-10M-FLT.pth",
     "ViCLIP/bpe_simple_vocab_16e6.txt.gz",
+    "umt_model/l16_ptk710_ftk710_ftk400_f16_res224.pth",
+)
+ANNOTATION_FILES = (
     "caption_model/tag2text_swin_14m.pth",
     "grit_model/grit_b_densecap_objectdet.pth",
-    "umt_model/l16_ptk710_ftk710_ftk400_f16_res224.pth",
 )
 
 
-def judges(work):
+def judges(work, *, standard_annotations=True):
     import torch
     from huggingface_hub import snapshot_download
 
     cache = work / "judge_cache"
-    files = [*VBENCH_FILES, *EXTRA_FILES]
+    files = [*VBENCH_FILES, *VIDEO_TEXT_FILES]
+    if standard_annotations:
+        files.extend(ANNOTATION_FILES)
     snapshot = Path(snapshot_download(REPO, revision=REVISION, allow_patterns=files))
     os.environ["VBENCH_CACHE_DIR"] = str(cache)
     for name in files:
@@ -35,6 +39,8 @@ def judges(work):
         snapshot / "dino_model/dino_vitbase16_pretrain.pth",
         cache / "checkpoints/dino_vitbase16_pretrain.pth",
     )
+    if not standard_annotations:
+        return
     bert = snapshot_download(
         "google-bert/bert-base-uncased",
         revision="86b5e0934494bd15c9632b12f734a8a67f723594",

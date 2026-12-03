@@ -16,7 +16,11 @@ from videox_fun.models.cache_utils import get_teacache_coefficients
 from videox_fun.pipeline.pipeline_wan_fun_control import WanFunControlPipeline
 from videox_fun.pipeline.pipeline_wan_fun_inpaint import WanFunInpaintPipeline
 from videox_fun.utils.fp8_optimization import replace_parameters_by_name
-from videox_fun.utils.utils import get_image_to_video_latent, save_videos_grid
+from videox_fun.utils.utils import (
+    get_image_to_video_latent,
+    get_video_to_video_latent,
+    save_videos_grid,
+)
 
 from tianyi.models.video_diffusion import read_requests, write_rounded_video
 from tianyi.models.wan_fun_components import load_components
@@ -92,7 +96,17 @@ def generate(config_path):
     pipe = load_pipeline(config)
     params = config["sampling"]
     inputs = {}
-    if config["pipeline"] == "inpaint" and not image_conditioned:
+    if "control_video" in config:
+        source_root = Path(videox_fun.__file__).resolve().parents[1]
+        control, _, _, _ = get_video_to_video_latent(
+            str(source_root / config["control_video"]),
+            video_length=params["num_frames"],
+            sample_size=[params["height"], params["width"]],
+            fps=config["fps"],
+            ref_image=None,
+        )
+        inputs = {"control_video": control}
+    elif config["pipeline"] == "inpaint" and not image_conditioned:
         inputs = inpaint_inputs(None, params)
     elif "camera_trajectory" in config:
         from videox_fun.data.utils import process_pose_file

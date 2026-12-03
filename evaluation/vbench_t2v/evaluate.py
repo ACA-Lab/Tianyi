@@ -1,4 +1,4 @@
-"""Generate the 15 frozen text-to-video clips and score all 16 VBench dimensions."""
+"""Generate the frozen videos and score the model's recorded VBench protocol."""
 
 import argparse
 import json
@@ -31,12 +31,15 @@ def evaluate_variant(model, dest, options, *, variant=None):
         env=env,
         check=True,
     )
+    score_module = (
+        "_custom_score" if options.get("vbench_mode") == "custom_input" else "_score"
+    )
     cmd = [
         ROOT / "scripts/run_a100.sh",
         "a100-cu117-vbench",
         "python",
         "-m",
-        "evaluation.vbench_t2v._score",
+        f"evaluation.vbench_t2v.{score_module}",
     ]
     if options.get("vbench_background_frame_batch") == 1:
         cmd.append("--framewise-background")
@@ -52,12 +55,15 @@ def main():
         "--output-dir", type=Path, help="Parent directory for the evaluation"
     )
     args = parser.parse_args()
-    dest = (
-        (args.output_dir or Path("outputs") / args.model) / "vbench-t2v15"
-    ).resolve()
     options = json.loads(
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
+    protocol = (
+        "vbench-custom-pose15"
+        if options.get("vbench_mode") == "custom_input"
+        else "vbench-t2v15"
+    )
+    dest = ((args.output_dir or Path("outputs") / args.model) / protocol).resolve()
     variants = options.get("vbench_variants")
     if not variants:
         evaluate_variant(args.model, dest, options)

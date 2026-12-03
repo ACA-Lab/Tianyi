@@ -33,6 +33,7 @@ def decode_all_frames(video):
         batch = list(range(start, min(start + 8, len(reader))))
         if len(reader.get_batch(batch).asnumpy()) != len(batch):
             raise ValueError(f"Incomplete frame batch in {video}")
+    return len(reader)
 
 
 def summarize(raw, annotations, metric_name="vbench_i2v_macro_mean_10"):
