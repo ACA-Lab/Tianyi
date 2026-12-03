@@ -1,0 +1,17 @@
+{
+  "repo_id": "google/ncsnpp-church-256",
+  "revision": "819e60b10ad98bfeac12931806cca04645aa5699",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 2000,
+  "batch_size": 1,
+  "generator_device": "cpu",
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "lsun_validation",
+    "reference_count": 300,
+    "batch_size": 8,
+    "kid_seed": 0,
+    "category": "church_outdoor"
+  }
+}
