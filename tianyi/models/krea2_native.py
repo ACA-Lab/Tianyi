@@ -57,7 +57,7 @@ def parameter_name(source):
     return key
 
 
-def load_base(config):
+def load_base(config, pipeline_class=Krea2Pipeline):
     dtype = getattr(torch, config["dtype"])
     with torch.device("meta"):
         transformer = Krea2Transformer2DModel()
@@ -86,7 +86,7 @@ def load_base(config):
         base_image_seq_len=256,
         max_image_seq_len=6400,
     )
-    return Krea2Pipeline(
+    return pipeline_class(
         scheduler=scheduler,
         vae=vae,
         text_encoder=encoder,

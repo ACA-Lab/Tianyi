@@ -1,0 +1,43 @@
+{
+  "checkpoint": {
+    "repo_id": "krea/Krea-2-Raw",
+    "revision": "6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603",
+    "filename": "raw.safetensors"
+  },
+  "encoder": {
+    "repo_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "allow_patterns": [
+      "config.json",
+      "generation_config.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "model.safetensors.index.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "merges.txt",
+      "vocab.json",
+      "chat_template.json",
+      "preprocessor_config.json",
+      "video_preprocessor_config.json"
+    ]
+  },
+  "vae": {
+    "repo_id": "Qwen/Qwen-Image",
+    "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+    "allow_patterns": [
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "float16",
+  "distilled": false,
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "generator_device": "cpu",
+    "negative_prompt": ""
+  }
+}
