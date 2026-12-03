@@ -301,6 +301,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Haru no Sumi (M000484)](tianyi/models/haru_no_sumi/) | [infer.py](tianyi/models/haru_no_sumi/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.06250 |
 | [Dreamer SDXL ControlNet Inpaint (M000488)](tianyi/models/dreamer_sdxl_controlnet_inpaint/) | [infer.py](tianyi/models/dreamer_sdxl_controlnet_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.51 |
 | [FLUX.2 Klein Blueprint Wireframe (M000489)](tianyi/models/klein_blueprint_wireframe/) | [infer.py](tianyi/models/klein_blueprint_wireframe/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.81 |
+| [Krea 2 Blue Eye Samurai LoRA (M000491)](tianyi/models/krea_2_blue_eye_samurai/) | [infer.py](tianyi/models/krea_2_blue_eye_samurai/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.75625 |
 | [Cyberpunk Anime Diffusion (M000494)](tianyi/models/cyberpunk_anime_diffusion/) | [infer.py](tianyi/models/cyberpunk_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [DGSpitzer Art Diffusion (M000495)](tianyi/models/dgspitzer_art_diffusion/) | [infer.py](tianyi/models/dgspitzer_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.58125 |
 | [Qwen Image Edit Face-to-Portrait (M000497)](tianyi/models/qwen_face_to_portrait/) | [infer.py](tianyi/models/qwen_face_to_portrait/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.744 |

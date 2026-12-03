@@ -53,9 +53,8 @@ def run_cli(load_pipeline, config_path, description):
     config = json.loads(config_path.read_text())
     pipe = load_pipeline(config)
     for request in requests:
-        image = generate_image(
-            pipe, request["prompt"], seed=request["seed"], **config["sampling"]
-        )
+        prompt = config.get("prompt_prefix", "") + request["prompt"]
+        image = generate_image(pipe, prompt, seed=request["seed"], **config["sampling"])
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         image.save(output)
