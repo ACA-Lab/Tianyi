@@ -908,6 +908,17 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/skimage025:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps" python -c "from fancyvideo.pipelines.fancyvideo_infer_pipeline import InferPipeline; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
 LABEL io.github.aca-lab.tianyi.fancyvideo=1 io.github.aca-lab.tianyi.portrait-sr=1
 
+COPY asasr-a100.patch /tmp/asasr-a100.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/asasr \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/wafer-bob/ASASR/tar.gz/$ASASR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/*' '*/tools/__init__.py' '*/tools/color_fix.py' \
+    && patch -p1 -d "$root" < /tmp/asasr-a100.patch \
+    && PYTHONPATH="$root" python -c "from src.flux.generate import generate; from tools.color_fix import adain_color_fix" \
+    && rm /tmp/asasr-a100.patch
+LABEL io.github.aca-lab.tianyi.asasr=1
+
 COPY seedvr2-a100.patch seedvr2_attention.py /tmp/
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/seedvr2 \

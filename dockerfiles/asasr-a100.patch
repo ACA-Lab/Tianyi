@@ -1,0 +1,25 @@
+--- a/src/flux/pipeline_tools.py
++++ b/src/flux/pipeline_tools.py
+@@ -7,0 +8,2 @@
++    device = pipeline._execution_device
++    pipeline.vae.to(device)
+@@ -9 +11 @@
+-    images = images.to(pipeline.device).to(pipeline.dtype)
++    images = images.to(device).to(pipeline.dtype)
+@@ -19 +21 @@
+-        pipeline.device,
++        device,
+@@ -27 +29 @@
+-            pipeline.device,
++            device,
+--- a/src/flux/generate.py
++++ b/src/flux/generate.py
+@@ -214,0 +215,5 @@
++    if next(self.transformer.parameters()).device.type != "cuda":
++        self.text_encoder.cpu()
++        self.text_encoder_2.cpu()
++        self.vae.cpu()
++        self.transformer.to(device)
+@@ -280,0 +286,2 @@
++        self.transformer.cpu()
++        self.vae.to(device)
