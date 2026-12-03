@@ -1,0 +1,21 @@
+{
+  "repo_id": "Dumoura/ddpm-celebahq-finetuned-colage-2epochs",
+  "revision": "5534f04b2dc64ad202d940486c9ec07872ed6155",
+  "component_layout": "flat",
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-parquet19",
+    "reference": "hf_parquet_rgb",
+    "reference_size": 256,
+    "reference_count": 333,
+    "batch_size": 32,
+    "kid_seed": 42,
+    "dataset": {
+      "repo_id": "iamkaikai/PEOPLE-ILLUSTRATION-ART",
+      "repo_type": "dataset",
+      "revision": "c054c3efe2f3f125bdd7ca7e0207884c5ab0176c",
+      "filename": "data/train-00000-of-00001.parquet"
+    }
+  }
+}

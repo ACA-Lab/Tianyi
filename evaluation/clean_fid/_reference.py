@@ -100,6 +100,17 @@ def pokemon_artwork(directory):
     return 151
 
 
+def hf_parquet_rgb(directory, source, size):
+    import pyarrow.parquet as pq
+
+    images = pq.read_table(hf_hub_download(**source), columns=["image"])["image"]
+    for position, row in enumerate(images.to_pylist()):
+        with Image.open(io.BytesIO(row["bytes"])) as image:
+            rgb = image.convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
+            rgb.save(directory / f"{position:03d}.png")
+    return len(images)
+
+
 def golden_retriever(directory, source):
     import pyarrow.compute as pc
     import pyarrow.parquet as pq
