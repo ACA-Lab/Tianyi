@@ -1421,6 +1421,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/davis-pose:/opt/tianyi/davis-pose/deps:/opt/tianyi/skimage025
                              -e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-davis-colorizer)
+                required_label=io.github.aca-lab.tianyi.ffmpeg44-aac
+                required_value=1
+                bin="/opt/tianyi/ffmpeg44/bin:/opt/comfy/bin:$bin"
+                ;;
             a100-cu124-davis-restoration)
                 required_label=io.github.aca-lab.tianyi.davis-restoration
                 required_value=2

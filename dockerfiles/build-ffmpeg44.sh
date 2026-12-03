@@ -13,9 +13,10 @@ cd /tmp/ffmpeg
 rm /usr/lib/x86_64-linux-gnu/libx264.so
 ./configure --disable-autodetect --disable-doc --disable-debug --disable-ffplay --disable-ffprobe \
     --disable-network --disable-everything --enable-ffmpeg --enable-gpl --enable-zlib --enable-libx264 \
-    --pkg-config-flags=--static --enable-protocol=file,pipe --enable-demuxer=mov,rawvideo,image2,matroska \
-    --enable-decoder=h264,hevc,rawvideo,mjpeg,png,ffv1 --enable-parser=h264,hevc,mjpeg,png --enable-encoder=libx264,png,rawvideo,ffv1 \
-    --enable-muxer=mp4,image2,hash,rawvideo,matroska --enable-filter=fps,scale,pad,format,crop,setsar,colorbalance,eq,gblur \
+    --pkg-config-flags=--static --enable-protocol=file,pipe --enable-demuxer=mov,rawvideo,image2,matroska,wav \
+    --enable-decoder=h264,hevc,rawvideo,mjpeg,png,ffv1,aac,pcm_s16le \
+    --enable-parser=h264,hevc,mjpeg,png,aac --enable-encoder=libx264,png,rawvideo,ffv1,aac \
+    --enable-muxer=mp4,image2,hash,rawvideo,matroska --enable-filter=fps,scale,pad,format,crop,setsar,colorbalance,eq,gblur,aresample,aformat,anull \
     --extra-ldflags=-static --extra-libs="-lpthread -lm -ldl"
 make -j4 ffmpeg
 cp ffmpeg /opt/ffmpeg44/bin/
