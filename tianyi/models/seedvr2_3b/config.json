@@ -1,0 +1,7 @@
+{
+  "repo_id": "ByteDance-Seed/SeedVR2-3B",
+  "revision": "37255ff8cccfb01071b87f635a5948ca8d53117c",
+  "checkpoint": "seedvr2_ema_3b.pth",
+  "architecture": "configs_3b",
+  "evaluation_profile": "a100-cu124-seedvr2"
+}

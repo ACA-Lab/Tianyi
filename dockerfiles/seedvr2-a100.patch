@@ -1,0 +1,26 @@
+--- a/models/dit/attention.py
++++ b/models/dit/attention.py
+@@ -18 +18 @@
+-from flash_attn import flash_attn_varlen_func
++from seedvr2_attention import varlen_attention as flash_attn_varlen_func
+--- a/models/dit/normalization.py
++++ b/models/dit/normalization.py
+@@ -44 +44 @@
+-            from apex.normalization import FusedLayerNorm
++            from torch.nn import LayerNorm as FusedLayerNorm
+@@ -53 +53 @@
+-            from apex.normalization import FusedRMSNorm
++            from torch.nn import RMSNorm as FusedRMSNorm
+--- a/models/dit_v2/attention.py
++++ b/models/dit_v2/attention.py
+@@ -18 +18 @@
+-from flash_attn import flash_attn_varlen_func
++from seedvr2_attention import varlen_attention as flash_attn_varlen_func
+--- a/models/dit_v2/normalization.py
++++ b/models/dit_v2/normalization.py
+@@ -44 +44 @@
+-            from apex.normalization import FusedLayerNorm
++            from torch.nn import LayerNorm as FusedLayerNorm
+@@ -53 +53 @@
+-            from apex.normalization import FusedRMSNorm
++            from torch.nn import RMSNorm as FusedRMSNorm
