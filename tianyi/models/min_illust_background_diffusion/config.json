@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "ProGamerGov/Min-Illust-Background-Diffusion",
+    "revision": "b7cb02a707efcbe2a6d95c590fa484c900661ecd",
+    "filename": "sjh_style_v1_iter2250.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
