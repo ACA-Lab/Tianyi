@@ -1,0 +1,8 @@
+{
+  "fixture_prefix": "pst50-color-grade-",
+  "instruction": "Transfer ONLY the color grading from Image 2 onto Image 1",
+  "roles": {
+    "source": "Original content image, preserve its objects, geometry, texture and composition except the instructed color grading",
+    "color_reference": "Color grading reference only; its depicted objects/composition are not target content or ground truth"
+  }
+}

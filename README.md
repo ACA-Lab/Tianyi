@@ -726,6 +726,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Ovedrive Qwen Edit NF4 (M001507)](tianyi/models/ovedrive_qwen_edit_nf4/) | [infer.py](tianyi/models/ovedrive_qwen_edit_nf4/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
 | [Product Photography Extract Clothes Kontext LoRA (M001508)](tianyi/models/extract_clothes_kontext_lora/) | [infer.py](tianyi/models/extract_clothes_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.446 |
 | [LTX-2 Squish (M001509)](tianyi/models/ltx2_squish/) | [infer.py](tianyi/models/ltx2_squish/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.797951 |
+| [QIE-2511 Color Grade Transfer (M001510)](tianyi/models/qwen_2511_color_grade_transfer/) | [infer.py](tianyi/models/qwen_2511_color_grade_transfer/infer.py) | [evaluate.py · PST50](evaluation/pst50/evaluate.py) | 0.786 |
 | [Virtual Try-On Kontext LoRA (M001511)](tianyi/models/virtual_tryon_kontext_lora/) | [infer.py](tianyi/models/virtual_tryon_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.686 |
 | [Kontext Chinese Ink (M001512)](tianyi/models/kontext_chinese_ink/) | [infer.py](tianyi/models/kontext_chinese_ink/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.724 |
 | [RealVisXL V4 Inpainting (M001515)](tianyi/models/realvisxl_v4_inpainting/) | [infer.py](tianyi/models/realvisxl_v4_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.51 |

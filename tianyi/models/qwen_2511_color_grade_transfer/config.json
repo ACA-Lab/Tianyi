@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "ovi054/QIE-2511-Color-Grade-Transfer-LoRA",
+    "revision": "e968328dd2a7038d1d2f6d503e66326eae1e1df5",
+    "filename": "QIE-2511-Color-Grade-Transfer-LoRA.safetensors"
+  },
+  "lightning": {
+    "repo_id": "lightx2v/Qwen-Image-Edit-2511-Lightning",
+    "revision": "d74eba145674fd7e31b949324e148e21e7118abd",
+    "filename": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+  },
+  "sampling": {
+    "true_cfg_scale": 1.0,
+    "num_inference_steps": 4,
+    "num_images_per_prompt": 1
+  }
+}
