@@ -13,6 +13,12 @@ from huggingface_hub import snapshot_download
 
 
 def score_tasks(config, checkpoint, tasks, output, gpu=None):
+    model_args = {
+        "trust_remote_code": False,
+        "use_fast_tokenizer": True,
+        **config.get("model_args", {}),
+    }
+    seeds = config.get("seeds", [42, 42, 42, 42])
     subprocess.run(
         [
             sys.executable,
@@ -25,8 +31,7 @@ def score_tasks(config, checkpoint, tasks, output, gpu=None):
             f"pretrained={checkpoint}",
             "dtype=bfloat16",
             f"max_length={config['max_length']}",
-            "trust_remote_code=False",
-            "use_fast_tokenizer=True",
+            *(f"{key}={value}" for key, value in model_args.items()),
             "--tasks",
             tasks,
             "--num_fewshot",
@@ -36,7 +41,7 @@ def score_tasks(config, checkpoint, tasks, output, gpu=None):
             "--device",
             "cuda:0",
             "--seed",
-            "42,42,42,42",
+            ",".join(map(str, seeds)),
             *config["chat_options"],
             "--log_samples",
             "--output_path",

@@ -903,6 +903,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Image Edit 2511 (M001662)](tianyi/models/qwen_image_edit_2511/) | [infer.py](tianyi/models/qwen_image_edit_2511/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
 | [Qwen2.5-VL 3B Instruct (M001664)](tianyi/models/qwen25_vl_3b_instruct/) | [infer.py](tianyi/models/qwen25_vl_3b_instruct/infer.py) | [evaluate.py · COCO25 CIDEr-D](evaluation/coco_caption/evaluate.py) | 0.861716 |
 | [Qwen2.5-VL 7B Instruct (M001665)](tianyi/models/qwen25_vl_7b_instruct/) | [infer.py](tianyi/models/qwen25_vl_7b_instruct/infer.py) | [evaluate.py · COCO25 CIDEr-D](evaluation/coco_caption/evaluate.py) | 0.382869 |
+| [Qwen3-8B (M001667)](tianyi/models/qwen3_8b/) | [infer.py](tianyi/models/qwen3_8b/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.720054123344253 |
 | [Qwen3-VL 4B Instruct (M001668)](tianyi/models/qwen3_vl_4b_instruct/) | [infer.py](tianyi/models/qwen3_vl_4b_instruct/infer.py) | [evaluate.py · COCO25 CIDEr-D](evaluation/coco_caption/evaluate.py) | 0.299030 |
 | [Qwen3-VL 8B Instruct (M001669)](tianyi/models/qwen3_vl_8b_instruct/) | [infer.py](tianyi/models/qwen3_vl_8b_instruct/infer.py) | [evaluate.py · COCO25 CIDEr-D](evaluation/coco_caption/evaluate.py) | 0.462366 |
 | [Radames InstructPix2Pix (M001670)](tianyi/models/radames_instruct_pix2pix/) | [infer.py](tianyi/models/radames_instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.512 |

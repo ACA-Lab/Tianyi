@@ -20,6 +20,7 @@ def main(config_path):
         max_length=config["max_length"],
         batch_size=1,
         device="cuda:0",
+        **config.get("model_args", {}),
     )
     request = Instance(
         request_type="loglikelihood",

@@ -1,0 +1,36 @@
+{
+  "checkpoint": {
+    "repo_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "allow_patterns": [
+      "config.json",
+      "generation_config.json",
+      "merges.txt",
+      "model-00001-of-00005.safetensors",
+      "model-00002-of-00005.safetensors",
+      "model-00003-of-00005.safetensors",
+      "model-00004-of-00005.safetensors",
+      "model-00005-of-00005.safetensors",
+      "model.safetensors.index.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ]
+  },
+  "max_length": 4096,
+  "chat_options": [
+    "--apply_chat_template",
+    "--fewshot_as_multiturn"
+  ],
+  "model_args": {
+    "trust_remote_code": true,
+    "enable_thinking": false
+  },
+  "seeds": [
+    0,
+    1234,
+    1234,
+    1234
+  ],
+  "evaluation_profile": "a100-cu124-mmlu-tr451"
+}
