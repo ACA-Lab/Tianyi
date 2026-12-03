@@ -115,6 +115,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hunyuanworld-mirror -e OMP_NUM_THREADS=4)
                 set -- bash /workspace/tianyi/models/hunyuanworld_mirror/author_source.sh "$@"
                 ;;
+            a100-cu124-stream3r)
+                required_label=io.github.aca-lab.tianyi.stream3r
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/stream3r)
+                ;;
             a100-cu124-mapanything)
                 required_label=io.github.aca-lab.tianyi.mapanything
                 required_value=1

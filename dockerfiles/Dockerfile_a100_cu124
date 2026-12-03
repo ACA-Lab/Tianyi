@@ -1450,6 +1450,14 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:$root/src" /opt/python310/bin/python -c "from dvlt.model.dvlt.model import DVLT; from dvlt.util.preprocess import preprocess_images"
 LABEL io.github.aca-lab.tianyi.dvlt=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/stream3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/NIRVANALAN/STream3R/tar.gz/$STREAM3R_REVISION" -o /tmp/stream3r.tgz \
+    && tar -xzf /tmp/stream3r.tgz --strip-components=1 -C "$root" --wildcards '*/stream3r' '*/LICENSE' \
+    && rm /tmp/stream3r.tgz \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from stream3r.models.stream3r import STream3R; from stream3r.models.components.utils.load_fn import load_and_preprocess_images"
+LABEL io.github.aca-lab.tianyi.stream3r=1
+
 # The complete MapAnything weights include the DINO encoder.
 COPY mapanything-local-dino.patch /tmp/mapanything-local-dino.patch
 RUN . /opt/tianyi/model-sources.env \
