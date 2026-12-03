@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "repo_id": "unsloth/Z-Image-GGUF",
+      "revision": "a84a5f4e7dcff6bc446c0a54a477a4a21aa800b0",
+      "filename": "z-image-Q8_0.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Z-Image",
+      "revision": "94d47a468ec820d29a5dc09d4642539d76d49542",
+      "filename": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Tongyi-MAI/Z-Image-Turbo",
+      "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+      "filename": "vae/diffusion_pytorch_model.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6",
+    "--bf16-unet",
+    "--fp32-vae"
+  ]
+}
