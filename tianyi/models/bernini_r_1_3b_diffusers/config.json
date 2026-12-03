@@ -1,0 +1,27 @@
+{
+  "model": {
+    "repo_id": "ByteDance/Bernini-R-1.3B-Diffusers",
+    "revision": "ff4c5d4d2d31365c2ffeb30e9753065ee18f58ce",
+    "allow_patterns": [
+      "config.json",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "transformer/*",
+      "vae/*"
+    ]
+  },
+  "sampling": {
+    "task_type": "t2v",
+    "guidance_mode": "t2v",
+    "num_frames": 81,
+    "max_image_size": 848,
+    "height": 480,
+    "width": 848,
+    "num_inference_steps": 40,
+    "fps": 16
+  },
+  "vbench_metric": "vbench_macro_mean_16_proxy_15prompts_1of5",
+  "vbench_decoded_frames": 81,
+  "vbench_background_frame_batch": 1
+}

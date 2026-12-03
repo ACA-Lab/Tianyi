@@ -1176,6 +1176,19 @@ RUN . /opt/tianyi/video-sources.env \
         | tar xz -C "$plugin" --strip-components=1 --wildcards '*/LICENSE' '*/__init__.py' '*/nodes.py' '*/bernini' '*/web'
 LABEL io.github.aca-lab.tianyi.bernini-r=1
 
+# The author renderer shares the CUDA 12.4 Diffusers and FlashAttention stack.
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/bernini-renderer \
+    && mkdir -p "$root/renderer" "$root/veomni" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/Bernini/tar.gz/$BERNINI_RENDERER_REVISION" \
+        | tar xz -C "$root/renderer" --strip-components=1 --wildcards '*/LICENSE' '*/bernini' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ByteDance-Seed/VeOmni/tar.gz/$BERNINI_VEOMNI_REVISION" \
+        | tar xz -C "$root/veomni" --strip-components=1 --wildcards '*/LICENSE' '*/veomni' \
+    && python -m pip install --no-deps --target "$root/deps" decord==0.6.0 psutil==7.2.2 \
+    && PYTHONPATH="$root/renderer:$root/veomni:$root/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn" \
+        python -c "from bernini.cli import build_pipeline; from flash_attn import flash_attn_varlen_func"
+LABEL io.github.aca-lab.tianyi.bernini-renderer=1
+
 # The author's SeedVR2 plug-in registers the distilled six-block architecture.
 ARG SEEDVR2_14_REV=a47293eab2562560ac4eaba531bd570bdaf29bca
 RUN plugin=/opt/tianyi/seedvr2-1p4b/nodes/ComfyUI-SeedVR2-1.4B \
