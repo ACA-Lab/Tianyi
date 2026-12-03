@@ -723,6 +723,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DreamShaper XL v2 Turbo (M001226)](tianyi/models/dreamshaper_xl_v2_turbo/) | [infer.py](tianyi/models/dreamshaper_xl_v2_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [NeverEnding Dream 1.22 (M001227)](tianyi/models/never_ending_dream_1_22/) | [infer.py](tianyi/models/never_ending_dream_1_22/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [Pony Diffusion V6 XL (M001228)](tianyi/models/pony_diffusion_v6_xl/) | [infer.py](tianyi/models/pony_diffusion_v6_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.49375 |
+| [SDXL VAE FP16 Fix (M001231)](tianyi/models/sdxl_vae_fp16_fix/) | [infer.py](tianyi/models/sdxl_vae_fp16_fix/infer.py) | [evaluate.py · Clean-FID](evaluation/div2k_vae/evaluate.py) | 18.26243107444094 |
 | [Wan2.2 I2V A14B Lightning (M001232)](tianyi/models/wan22_i2v_lightning_a14b/) | [infer.py](tianyi/models/wan22_i2v_lightning_a14b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8331243216695577 |
 | [CharHelper (M001234)](tianyi/models/charhelper/) | [infer.py](tianyi/models/charhelper/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.312500 |
 | [Mann-E Dreams (M001235)](tianyi/models/mann_e_dreams/) | [infer.py](tianyi/models/mann_e_dreams/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |

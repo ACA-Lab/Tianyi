@@ -1,0 +1,6 @@
+{
+  "model": {
+    "pretrained_model_name_or_path": "madebyollin/sdxl-vae-fp16-fix",
+    "revision": "207b116dae70ace3637169f1ddd2434b91b3a8cd"
+  }
+}
