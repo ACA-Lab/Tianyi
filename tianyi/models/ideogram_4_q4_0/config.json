@@ -1,0 +1,24 @@
+{
+  "models": {
+    "diffusion-model": {
+      "repo_id": "leejet/ideogram-4-GGUF",
+      "revision": "c93c0ac616d3abc7910c9af0bf117244ce3a11c4",
+      "filename": "ideogram4-Q4_0.gguf"
+    },
+    "uncond-diffusion-model": {
+      "repo_id": "leejet/ideogram-4-GGUF",
+      "revision": "c93c0ac616d3abc7910c9af0bf117244ce3a11c4",
+      "filename": "ideogram4_uncond-Q4_0.gguf"
+    },
+    "llm": {
+      "repo_id": "unsloth/Qwen3-VL-8B-Instruct-GGUF",
+      "revision": "b93a7ee713758252c555be4210c00540df954dc2",
+      "filename": "Qwen3-VL-8B-Instruct-Q4_K_M.gguf"
+    },
+    "vae": {
+      "repo_id": "black-forest-labs/FLUX.2-dev",
+      "revision": "e8af80c9dd820ab07ee4171d024f03e5c4b3024b",
+      "filename": "ae.safetensors"
+    }
+  }
+}

@@ -586,6 +586,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SD 1.5 Brightness ControlNet (M001070)](tianyi/models/sd15_brightness_controlnet/) | [infer.py](tianyi/models/sd15_brightness_controlnet/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.418 |
 | [NoobAI XL 1.1 (M001072)](tianyi/models/noobai_xl_1_1/) | [infer.py](tianyi/models/noobai_xl_1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.225 |
 | [NoobAI XL V-Pred 1.0 (M001073)](tianyi/models/noobai_xl_vpred_1_0/) | [infer.py](tianyi/models/noobai_xl_vpred_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
+| [Ideogram 4 Q4_0 (M001076)](tianyi/models/ideogram_4_q4_0/) | [infer.py](tianyi/models/ideogram_4_q4_0/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.03125 |
 | [Leejet Z-Image Turbo Q3_K (M001077)](tianyi/models/leejet_z_image_turbo_q3_k/) | [infer.py](tianyi/models/leejet_z_image_turbo_q3_k/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Leon1000/Flux.2-Klein-9B-MatchingPose (M001078)](tianyi/models/leon_klein_9b_matching_pose/) | [infer.py](tianyi/models/leon_klein_9b_matching_pose/infer.py) | [evaluate.py · Matching Pose](evaluation/matching_pose/evaluate.py) | 0.658 |
 | [Illustrious XL v1.0 (M001090)](tianyi/models/illustrious_xl_v1_0/) | [infer.py](tianyi/models/illustrious_xl_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |

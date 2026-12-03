@@ -1101,6 +1101,24 @@ RUN . /opt/tianyi/model-sources.env \
     && cp /tmp/llama-src/LICENSE "$root/" \
     && rm -rf /tmp/llama-src /tmp/llama-build /tmp/llama.tgz /tmp/llama-choice-log.patch
 
+FROM llama_build AS sd_cpp_build
+# Build the image API used by the Ideogram 4 A100 run.
+RUN . /opt/tianyi/model-sources.env \
+    && src=/tmp/sd-cpp && dst=/opt/tianyi/sd-cpp \
+    && mkdir -p "$src" "$dst/notices" \
+    && curl -fsSL "https://codeload.github.com/leejet/stable-diffusion.cpp/tar.gz/$SD_CPP_REVISION" | tar xz -C "$src" --strip-components=1 \
+    && mkdir -p "$src/ggml" \
+    && curl -fsSL "https://codeload.github.com/leejet/ggml/tar.gz/$SD_CPP_GGML_REVISION" | tar xz -C "$src/ggml" --strip-components=1 \
+    && cmake -S "$src" -B /tmp/sd-build -DSD_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=80 \
+        -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_EXAMPLES=ON -DSD_WEBP=OFF -DSD_WEBM=OFF \
+    && cmake --build /tmp/sd-build --target sd-server -j 2 \
+    && cp /tmp/sd-build/bin/sd-server "$dst/" \
+    && cp "$src/LICENSE" "$dst/notices/stable-diffusion-cpp.txt" \
+    && cp "$src/ggml/LICENSE" "$dst/notices/ggml.txt" \
+    && cp -a "$src/thirdparty" "$dst/notices/thirdparty" \
+    && cp "$src/ggml/src/ggml-cuda/sageattention/LICENSE" "$dst/notices/sageattention.txt" \
+    && rm -rf /tmp/sd-build "$src"
+
 FROM geometry_source
 COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 LABEL io.github.aca-lab.tianyi.gguf-ffmpeg44=1
@@ -1186,6 +1204,9 @@ RUN root=/opt/tianyi/mmlu-t5gemma \
     && /opt/sdxs/bin/python -m pip install --no-deps --target "$root" huggingface-hub==1.5.0 tokenizers==0.22.2 regex==2025.11.3 typer==0.20.0 \
     && PYTHONPATH="$root:/opt/sdxs/lib/python3.10/site-packages:/opt/tianyi/lm-eval" /opt/sdxs/bin/python -c "from transformers import T5GemmaForConditionalGeneration; from lm_eval.models.huggingface import HFLM"
 LABEL io.github.aca-lab.tianyi.mmlu-t5gemma=1
+
+COPY --from=sd_cpp_build /opt/tianyi/sd-cpp /opt/tianyi/sd-cpp
+LABEL io.github.aca-lab.tianyi.sd-cpp=1
 
 COPY --from=llama_build /opt/tianyi/llama-b4132 /opt/tianyi/llama-b4132
 LABEL io.github.aca-lab.tianyi.llama-b4132=1

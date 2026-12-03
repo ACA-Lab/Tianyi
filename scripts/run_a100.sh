@@ -328,6 +328,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/bnb0455:/opt/tianyi/diffusers039:/opt/tianyi/transformers457)
                 ;;
+            a100-cu124-sd-cpp)
+                required_label=io.github.aca-lab.tianyi.sd-cpp
+                required_value=1
+                runtime_env=(-e LD_LIBRARY_PATH=/opt/python310/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:/opt/python310/lib/python3.10/site-packages/nvidia/cublas/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib)
+                ;;
             a100-cu124-llama-b4132)
                 required_label=io.github.aca-lab.tianyi.llama-b4132
                 required_value=1
