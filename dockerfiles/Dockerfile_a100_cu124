@@ -2518,5 +2518,16 @@ RUN root=/opt/tianyi/pixnerd \
     && PYTHONPATH="$root:$root/deps" /opt/tianyi/pixeldit/c2i-env/bin/python -c "from src.lightning_model import LightningModel; from src.lightning_data import DataModule; from src.models.transformer.pixnerd_c2i import PixNerDiT"
 LABEL io.github.aca-lab.tianyi.pixnerd=1
 
+# Keep LightningDiT and VA-VAE on their shared upstream inference implementation.
+ARG LIGHTNINGDIT_REVISION=f315f25b6aaad600b4d8e50a8167ce06f2e957f3
+RUN root=/opt/tianyi/lightningdit \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/models/*' '*/tokenizer/*' '*/transport/*' \
+    && ln -s /opt/tianyi/lumina-next/fairscale "$root/fairscale" \
+    && ln -s /opt/tianyi/lumina-next/torchdiffeq "$root/torchdiffeq" \
+    && PYTHONPATH="$root" python -c "from models.lightningdit import LightningDiT_models; from tokenizer.vavae import VA_VAE; from transport import Sampler"
+LABEL io.github.aca-lab.tianyi.lightningdit=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

@@ -1,0 +1,25 @@
+{
+  "checkpoint": {
+    "repo_id": "hustvl/lightningdit-xl-imagenet256-64ep",
+    "revision": "d930ceaee78a55a8b2c66f38eec0fdb8097c41cc",
+    "filename": "lightningdit-xl-imagenet256-64ep.pt"
+  },
+  "vae": {
+    "repo_id": "hustvl/vavae-imagenet256-f16d32-dinov2",
+    "revision": "ad411904d4a3631e2dc81f9704ede3424f4ffa10",
+    "filename": "vavae-imagenet256-f16d32-dinov2.pt"
+  },
+  "sampling": {
+    "batch_size": 4,
+    "steps": 250,
+    "guidance_scale": 10.0,
+    "guidance_start": 0.1,
+    "timestep_shift": 0.3
+  },
+  "evaluation": {
+    "benchmark": "imagenet1000",
+    "profile": "a100-cu124-huggingnft",
+    "device": "cuda",
+    "generated_count": 1000
+  }
+}
