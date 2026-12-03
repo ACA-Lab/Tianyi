@@ -1,0 +1,19 @@
+{
+  "base": {
+    "pretrained_model_name_or_path": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+    "add_watermarker": false
+  },
+  "controlnet": {
+    "pretrained_model_name_or_path": "xinsir/controlnet-canny-sdxl-1.0",
+    "revision": "1271357eda52d54b857c650cacb5b51144643ccb"
+  },
+  "sampling": {
+    "width": 768,
+    "height": 576,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5,
+    "controlnet_conditioning_scale": 1.0
+  },
+  "evaluation_profile": "a100-cu124-py310"
+}
