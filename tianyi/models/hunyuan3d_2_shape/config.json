@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "tencent/Hunyuan3D-2",
+    "revision": "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
+    "allow_patterns": [
+      "hunyuan3d-dit-v2-0/config.yaml",
+      "hunyuan3d-dit-v2-0/model.fp16.safetensors"
+    ]
+  },
+  "loader": {
+    "subfolder": "hunyuan3d-dit-v2-0",
+    "variant": "fp16",
+    "use_safetensors": true
+  },
+  "seed": 42,
+  "mesh_format": "glb",
+  "evaluation_profile": "a100-cu124-hunyuan3d2"
+}

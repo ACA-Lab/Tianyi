@@ -182,6 +182,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/align3r:/opt/tianyi/align3r/third_party/ml-depth-pro/src:/opt/tianyi/align3r/deps -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-hunyuan3d2)
+                required_label=io.github.aca-lab.tianyi.hunyuan3d2
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/hunyuan3d2:/opt/tianyi/skimage025)
+                ;;
             a100-cu124-omnivggt)
                 required_label=io.github.aca-lab.tianyi.omnivggt
                 required_value=1

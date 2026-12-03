@@ -1267,6 +1267,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Pixel Art Style LoRA for Z-Image-Turbo (M002007)](tianyi/models/pixel_art_z_image_turbo/) | [infer.py](tianyi/models/pixel_art_z_image_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Ranma Diffusion (M002008)](tianyi/models/ranma_diffusion/) | [infer.py](tianyi/models/ranma_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [HunyuanDiT v1.2 (M002010)](tianyi/models/hunyuandit_v1_2/) | [infer.py](tianyi/models/hunyuandit_v1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9624999999999999 |
+| [Hunyuan3D-2 Shape (M002013)](tianyi/models/hunyuan3d_2_shape/) | [infer.py](tianyi/models/hunyuan3d_2_shape/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.01718563264793889 |
 | [HunyuanWorld-Mirror (M002026)](tianyi/models/hunyuanworld_mirror/) | [infer.py](tianyi/models/hunyuanworld_mirror/infer.py) | [evaluate.py · ETH3D scene-aligned AbsRel](evaluation/eth3d_scene_depth/evaluate.py) | 0.037435470956067245 |
 | [Tencent SRPO (M002032)](tianyi/models/tencent_srpo/) | [infer.py](tianyi/models/tencent_srpo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [TencentARC Flux-Mini (M002036)](tianyi/models/tencent_flux_mini/) | [infer.py](tianyi/models/tencent_flux_mini/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |

@@ -1703,6 +1703,14 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:$root/third_party/ml-depth-pro/src:$root/deps" /opt/python310/bin/python -c "import depth_pro; from dust3r.model import AsymmetricCroCo3DStereo"
 LABEL io.github.aca-lab.tianyi.align3r=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/hunyuan3d2 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Tencent-Hunyuan/Hunyuan3D-2/tar.gz/$HUNYUAN3D_2_REVISION" -o /tmp/hunyuan3d2.tgz \
+    && tar -xzf /tmp/hunyuan3d2.tgz --strip-components=1 -C "$root" --wildcards '*/hy3dgen' '*/LICENSE' '*/NOTICE' \
+    && rm /tmp/hunyuan3d2.tgz \
+    && PYTHONPATH="/opt/tianyi/hunyuan3d2:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from hy3dgen.shapegen import Hunyuan3DDiTFlowMatchingPipeline"
+LABEL io.github.aca-lab.tianyi.hunyuan3d2=1
+
 COPY omnivggt-inference.patch /tmp/omnivggt-inference.patch
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/omnivggt && mkdir -p "$root" \

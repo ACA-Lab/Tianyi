@@ -50,8 +50,9 @@ def main():
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
     image, reference, transform = prepare(args.output_dir / "inputs")
-    predicted = args.output_dir / "tableware.ply"
     inference = import_module(f"tianyi.models.{args.model}.infer")
+    config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
+    predicted = args.output_dir / ("tableware." + config.get("mesh_format", "ply"))
     inference.load_model().export(image, predicted)
     metrics = chamfer(predicted, reference, transform)
     (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
