@@ -916,6 +916,11 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/seedvr2-a100.patch
 LABEL io.github.aca-lab.tianyi.seedvr2=1
 
+RUN root=/opt/tianyi/seedvr2 \
+    && "$root/env/bin/python" -m pip install --no-deps --target "$root/rotary053" rotary-embedding-torch==0.5.3 beartype==0.18.5 \
+    && PYTHONPATH="$root/rotary053:$root" "$root/env/bin/python" -c "from projects.inference_seedvr2_7b import generation_step; from models.dit.nadit import NaDiT"
+LABEL io.github.aca-lab.tianyi.seedvr2-7b=1
+
 COPY tuneavideo-diffusers018.patch /tmp/tuneavideo-diffusers018.patch
 RUN root=/opt/tianyi/tuneavideo \
     && cp -a "$root/source" "$root/source018" \

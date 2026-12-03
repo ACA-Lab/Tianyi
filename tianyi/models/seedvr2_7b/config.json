@@ -1,0 +1,10 @@
+{
+  "repo_id": "ByteDance-Seed/SeedVR2-7B",
+  "revision": "eb0c4281d41ba3767d4f14370f0e37e9e9180c16",
+  "architecture": "configs_7b",
+  "dit_dtype": "bfloat16",
+  "checkpoints": {
+    "standard": "seedvr2_ema_7b.pth",
+    "sharp": "seedvr2_ema_7b_sharp.pth"
+  }
+}
