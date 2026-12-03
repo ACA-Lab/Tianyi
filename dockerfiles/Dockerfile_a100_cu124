@@ -349,7 +349,7 @@ LABEL io.github.aca-lab.tianyi.ort1202=1
 # Qualcomm's FP32 Real-ESRGAN export was evaluated by the Python 3.8 CUDA provider.
 RUN target=/opt/tianyi/ort1192 \
     && /usr/bin/python3.8 -m pip install --no-deps --target "$target" onnxruntime-gpu==1.19.2 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
-    && mkdir -p "$target/bin" && ln -s /usr/bin/python3.8 "$target/bin/python" \
+    && mkdir -p "$target/bin" && ln -s /usr/bin/python3.8 "$target/bin/python" && ln -s /usr/bin/python3.8 "$target/bin/python3" \
     && LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs PYTHONPATH="$target" /usr/bin/python3.8 -c "import onnxruntime; assert 'CUDAExecutionProvider' in onnxruntime.get_available_providers()"
 LABEL io.github.aca-lab.tianyi.ort1192=1
 
@@ -1536,3 +1536,6 @@ RUN . /opt/tianyi/model-sources.env \
     && tar -xOzf /tmp/spandrel.tgz "spandrel-$SPANDREL041_REVISION/LICENSE" > "$root/LICENSE" \
     && rm /tmp/spandrel.tgz
 LABEL io.github.aca-lab.tianyi.spandrel041=1
+
+# Plain CUDA 12.4 launches use the original system Python.
+ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
