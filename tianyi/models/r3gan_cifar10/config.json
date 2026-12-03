@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "brownvc/R3GAN-CIFAR10",
+    "revision": "38c153492d5a236fa797e018f1be7deca17bb246",
+    "filename": "network-snapshot-final.pkl"
+  },
+  "class_index": 0,
+  "evaluation": {
+    "benchmark": "cifar10_kid",
+    "profile": "a100-cu124-py310",
+    "device": "cuda",
+    "batch_size": 32,
+    "class_index": 0
+  }
+}

@@ -178,6 +178,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Ligne Claire Anime Diffusion (M000261)](tianyi/models/ligne_claire_anime_diffusion/) | [infer.py](tianyi/models/ligne_claire_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Bria FIBO (M000262)](tianyi/models/bria_fibo/) | [infer.py](tianyi/models/bria_fibo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [Bria FIBO Edit RMBG (M000263)](tianyi/models/fibo_edit_rmbg/) | [infer.py](tianyi/models/fibo_edit_rmbg/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.386 |
+| [R3GAN CIFAR-10 (M000267)](tianyi/models/r3gan_cifar10/) | [infer.py](tianyi/models/r3gan_cifar10/infer.py) | [evaluate.py · CIFAR-10 airplane KID](evaluation/cifar10_kid/evaluate.py) | 0.00045970010653409194 |
 | [FLUX Midjourney Anime (M000272)](tianyi/models/flux_midjourney_anime/) | [infer.py](tianyi/models/flux_midjourney_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Bullerwins FLUX.1 Kontext Q4_K_M (M000273)](tianyi/models/bullerwins_kontext_gguf/) | [infer.py](tianyi/models/bullerwins_kontext_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.678 |
 | [Bullerwins Wan2.2 I2V A14B Q3_K_S (M000274)](tianyi/models/bullerwins_wan22_i2v_a14b_q3_k_s/) | [infer.py](tianyi/models/bullerwins_wan22_i2v_a14b_q3_k_s/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.875258 |

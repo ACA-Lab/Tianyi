@@ -15,9 +15,11 @@ from evaluation.clean_fid._reference import cifar_test_batch
 from evaluation.clean_fid.metrics import prepare_inception
 
 
-def write_reference(directory):
+def write_reference(directory, class_index=None):
     batch = cifar_test_batch()
-    for index, flat in enumerate(batch[b"data"]):
+    for index, (flat, label) in enumerate(zip(batch[b"data"], batch[b"labels"])):
+        if class_index is not None and label != class_index:
+            continue
         rgb = np.asarray(flat, dtype=np.uint8).reshape(3, 32, 32).transpose(1, 2, 0)
         Image.fromarray(rgb).save(directory / f"{index:05d}.png")
 
@@ -76,7 +78,7 @@ def main():
         mode="clean",
     )
     with tempfile.TemporaryDirectory() as temp:
-        write_reference(Path(temp))
+        write_reference(Path(temp), protocol.get("class_index"))
         gen = fid.get_folder_features(str(generated), **options)
         ref = fid.get_folder_features(temp, **options)
     np.savez_compressed(
