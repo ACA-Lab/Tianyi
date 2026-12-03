@@ -16,7 +16,7 @@ def main():
     output = (args.output_dir or Path("outputs") / args.model) / "xdance-video-control"
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    judge = [ROOT / "scripts/run_a100.sh", "a100-cu117-vbench", "python", "-m"]
+    judge = [ROOT / "scripts/run_a100.sh", "a100-cu117-xdance", "python", "-m"]
     subprocess.run(
         [*judge, "evaluation.xdance_video_control._dataset"], env=env, check=True
     )

@@ -74,6 +74,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends gcc-11 g++-11 n
 
 FROM judges
 COPY --from=xdance_ffmpeg /opt/xdance /opt/tianyi/xdance
+LABEL io.github.aca-lab.tianyi.xdance-ffmpeg=4.4.2
 COPY --from=detectron_build /opt/wheels /tmp/wheels
 # Detectron2 v0.6 declares iopath <0.1.10. The archived VBench runtime uses 0.1.10.
 RUN /opt/vbench/bin/python -m pip install --no-deps /tmp/wheels/detectron2-*.whl \

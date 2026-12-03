@@ -10,7 +10,11 @@ required_value=
 system_path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 case "$profile" in
     a100-cu117-eval) profile=a100-cu117 ;;
-    a100-cu117-vbench)
+    a100-cu117-vbench|a100-cu117-xdance)
+        if [ "$profile" = a100-cu117-xdance ]; then
+            required_label=io.github.aca-lab.tianyi.xdance-ffmpeg
+            required_value=4.4.2
+        fi
         profile=a100-cu117
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
