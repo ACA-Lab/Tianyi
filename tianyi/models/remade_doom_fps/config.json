@@ -1,0 +1,23 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Doom-FPS",
+    "revision": "7502cd4823b3ab3f8a499b7dd074f3d6561a9528",
+    "filename": "doom_8_epochs.safetensors"
+  },
+  "image_pairs": 0,
+  "sampling": {
+    "size": [
+      480,
+      320
+    ],
+    "frame_num": 33,
+    "sampling_steps": 12,
+    "shift": 5.0,
+    "sample_solver": "unipc",
+    "guide_scale": 6.0,
+    "offload_model": false
+  },
+  "fps": 8,
+  "vbench_metric": "vbench_macro_mean_16",
+  "vbench_decoded_frames": 33
+}
