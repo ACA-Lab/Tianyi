@@ -459,6 +459,14 @@ RUN . /opt/tianyi/video-sources.env \
         python -c "from lightx2v import LightX2VPipeline; import gguf, prometheus_client, zmq"
 LABEL io.github.aca-lab.tianyi.lightx2v=1
 
+ARG VIBE_REVISION=7f0f01f9a6f66d55aa0fec2bf2562c332bba262b
+RUN mkdir -p /opt/tianyi/vibe \
+    && curl -fsSL "https://codeload.github.com/ai-forever/VIBE/tar.gz/$VIBE_REVISION" | tar -xz -C /opt/tianyi/vibe --strip-components=1 \
+        "VIBE-$VIBE_REVISION/vibe" "VIBE-$VIBE_REVISION/LICENSE" \
+    && ln -s /opt/tianyi/phymotion-env/diffusers* /opt/tianyi/lightx2v/loguru* /opt/tianyi/vibe/ \
+    && PYTHONPATH=/opt/tianyi/vibe:/opt/tianyi/transformers457 python -c "from vibe.editor import ImageEditor"
+LABEL io.github.aca-lab.tianyi.vibe=1
+
 COPY krea-a100.patch /opt/tianyi/krea-a100.patch
 RUN . /opt/tianyi/video-sources.env \
     && mkdir /opt/phymotion /opt/krea /opt/ComfyUI \

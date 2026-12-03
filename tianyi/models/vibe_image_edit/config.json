@@ -1,0 +1,19 @@
+{
+  "snapshot": {
+    "repo_id": "iitolstykh/VIBE-Image-Edit",
+    "revision": "d670fc5220d9806dd95e3d27508aaa66e7415c45",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "transformer/*",
+      "vae/*"
+    ]
+  },
+  "sampling": {
+    "num_inference_steps": 20,
+    "guidance_scale": 4.5,
+    "image_guidance_scale": 1.2
+  }
+}
