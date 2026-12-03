@@ -58,7 +58,7 @@ RUN python -m venv --without-pip --system-site-packages /opt/vbench \
     && /opt/vbench/bin/python -m pip install --no-deps dreamsim==0.2.1 \
     && third_party=/opt/vbench/lib/python3.10/site-packages/vbench2_beta_i2v/third_party \
     && mkdir -p "$third_party" && ln -s /opt/cotracker/cotracker "$third_party/cotracker" \
-    && /opt/vbench/bin/python -c "import decord, dreamsim, gdown, timm, torch; from vbench2_beta_i2v import camera_motion; from vbench import imaging_quality, motion_smoothness; assert timm.__version__ == '1.0.12' and torch.__version__ == '2.0.1+cu117'" \
+    && /opt/vbench/bin/python -c "import torch, decord, dreamsim, gdown, timm; from vbench2_beta_i2v import camera_motion; from vbench import imaging_quality, motion_smoothness; assert timm.__version__ == '1.0.12' and torch.__version__ == '2.0.1+cu117'" \
     && test "$(/opt/vbench/bin/python -c 'import torch; print(torch.__file__)')" = "$(python -c 'import torch; print(torch.__file__)')"
 
 # T2V object, color and spatial judges use the Detectron2 CUDA extension.
