@@ -29,3 +29,15 @@ def load_pipeline(controlnet, *, offload="model"):
     else:
         pipe.enable_model_cpu_offload()
     return pipe
+
+
+@torch.inference_mode()
+def generate_with_condition(components, prompt, *, seed, **sampling):
+    pipe, condition = components
+    image = pipe(
+        prompt=prompt,
+        control_image=condition,
+        generator=torch.Generator("cuda:0").manual_seed(seed),
+        **sampling,
+    ).images[0]
+    return image.convert("RGB")

@@ -23,6 +23,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HunyuanVideo Tuxemons (M000018)](tianyi/models/hunyuanvideo_tuxemons/) | [infer.py](tianyi/models/hunyuanvideo_tuxemons/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.586066 |
 | [LTX-Video 0.9.1 (M000019)](tianyi/models/ltx_video_0_9_1/) | [infer.py](tianyi/models/ltx_video_0_9_1/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.592162 |
 | [Fable 5 LTX 2.3 (M000020)](tianyi/models/fable5_ltx/) | [infer.py](tianyi/models/fable5_ltx/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.707186 |
+| [FLUX.1-dev ControlNet Union Pro 2.0 FP8 (M000021)](tianyi/models/flux_union_pro_2_fp8/) | [infer.py](tianyi/models/flux_union_pro_2_fp8/infer.py) | [evaluate.py · GenEval100 with fixed Canny input](evaluation/geneval/evaluate.py) | 0.06875 |
 | [LTX 2.3 Distilled Q6_K (M000022)](tianyi/models/ltx_distilled_gguf/) | [infer.py](tianyi/models/ltx_distilled_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.644847 |
 | [Sulphur 2 Q4_K_M (Abiray) (M000024)](tianyi/models/abiray_sulphur_2_q4_k_m/) | [infer.py](tianyi/models/abiray_sulphur_2_q4_k_m/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.569649 |
 | [Wan 2.2 Bernini FP8 (M000025)](tianyi/models/wan22_bernini_fp8/) | [infer.py](tianyi/models/wan22_bernini_fp8/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.781802 |

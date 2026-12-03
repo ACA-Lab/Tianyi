@@ -1,0 +1,16 @@
+{
+  "controlnet": {
+    "repo_id": "ABDALLALSWAITI/FLUX.1-dev-ControlNet-Union-Pro-2.0-fp8",
+    "revision": "4d157d774ef491eb878e0b86397dd96a1ca80496"
+  },
+  "condition_file": "conds/canny.png",
+  "sampling": {
+    "width": 512,
+    "height": 768,
+    "num_inference_steps": 30,
+    "guidance_scale": 3.5,
+    "controlnet_conditioning_scale": 0.7,
+    "control_guidance_end": 0.8,
+    "true_cfg_scale": 1.0
+  }
+}
