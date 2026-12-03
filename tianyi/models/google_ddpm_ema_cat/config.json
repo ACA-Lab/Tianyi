@@ -1,0 +1,15 @@
+{
+  "repo_id": "google/ddpm-ema-cat-256",
+  "revision": "9517646c0efb301d44709f2e294f1548a6fdc408",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "inaturalist_cats",
+    "reference_count": 300,
+    "batch_size": 8,
+    "kid_seed": 0
+  }
+}
