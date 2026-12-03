@@ -1011,6 +1011,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Raena Qwen-Image (M001673)](tianyi/models/raena_qwen_image/) | [infer.py](tianyi/models/raena_qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
 | [Pyramid-Flow MiniFlux (M001675)](tianyi/models/pyramid_flow_miniflux/) | [infer.py](tianyi/models/pyramid_flow_miniflux/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.746644 |
 | [Pyramid-Flow SD3 (M001676)](tianyi/models/pyramid_flow_sd3/) | [infer.py](tianyi/models/pyramid_flow_sd3/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.705534 |
+| [MiniSora DMLab (M001677)](tianyi/models/minisora_dmlab/) | [infer.py](tianyi/models/minisora_dmlab/infer.py) | [evaluate.py · VBench 16-dimension mean](evaluation/vbench_t2v/evaluate.py) | 0.261774 |
 | [Remade 360 Orbit (M001689)](tianyi/models/remade_360_orbit/) | [infer.py](tianyi/models/remade_360_orbit/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7397543310836218 |
 | [Remade Abandoned Places (M001690)](tianyi/models/remade_abandoned_places/) | [infer.py](tianyi/models/remade_abandoned_places/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.683364 |
 | [Remade Animal Documentary (M001691)](tianyi/models/remade_animal_documentary/) | [infer.py](tianyi/models/remade_animal_documentary/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.521908053956936 |

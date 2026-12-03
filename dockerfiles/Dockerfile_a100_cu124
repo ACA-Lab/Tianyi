@@ -1579,5 +1579,23 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/spandrel.tgz
 LABEL io.github.aca-lab.tianyi.spandrel041=1
 
+COPY build-minisora-flash.sh /tmp/build-minisora-flash.sh
+ARG MINISORA_PYTHON=https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.11.18%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/minisora && mkdir -p "$root" \
+    && curl -fsSL "$MINISORA_PYTHON" -o /tmp/minisora-python.tgz \
+    && tar -xzf /tmp/minisora-python.tgz -C "$root" \
+    && curl -fsSL "https://codeload.github.com/YN35/minisora/tar.gz/$MINISORA_REVISION" -o /tmp/minisora.tgz \
+    && tar -xzf /tmp/minisora.tgz --strip-components=1 -C "$root" "minisora-$MINISORA_REVISION/src/minisora" "minisora-$MINISORA_REVISION/LICENSE" \
+    && py="$root/python/bin/python3.11" \
+    && "$py" -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu128 torch==2.8.0 torchvision==0.23.0 \
+    && "$py" -m pip install --no-cache-dir transformers==4.57.1 diffusers==0.35.2 peft==0.18.0 accelerate==1.11.0 \
+        huggingface-hub==0.36.0 tokenizers==0.22.1 safetensors==0.6.2 einops==0.8.1 numpy==2.3.4 pillow==11.3.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 \
+    && "$py" -m pip install --no-cache-dir ninja==1.11.1.3 wheel==0.45.1 setuptools==80.9.0 packaging==25.0 \
+    && /bin/bash /tmp/build-minisora-flash.sh "$py" \
+    && PYTHONPATH="$root/src" "$py" -c "import torch, flash_attn_2_cuda; from minisora.models import DiTPipeline" \
+    && rm /tmp/minisora-python.tgz /tmp/minisora.tgz /tmp/build-minisora-flash.sh
+LABEL io.github.aca-lab.tianyi.minisora=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

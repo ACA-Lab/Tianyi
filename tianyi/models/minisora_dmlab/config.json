@@ -1,0 +1,18 @@
+{
+  "model": {
+    "repo_id": "ramu0e/minisora-dmlab",
+    "revision": "455228516f3ffa6c278c4334fd711961b5b2c2a0",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "num_inference_steps": 28,
+  "height": 64,
+  "width": 64,
+  "num_frames": 20,
+  "fps": "25/3",
+  "vbench_decoded_frames": 20
+}

@@ -36,6 +36,12 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-minisora)
+                required_label=io.github.aca-lab.tianyi.minisora
+                required_value=1
+                bin=/opt/tianyi/minisora/python/bin
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/minisora/src)
+                ;;
             a100-cu124-krea-modular)
                 required_label=io.github.aca-lab.tianyi.krea-modular
                 required_value=1
