@@ -1,0 +1,20 @@
+{
+  "base": {
+    "repo_id": "nvidia/ChronoEdit-14B-Diffusers",
+    "revision": "26b33e0d056203dc30c733ad02b86ac225eb17d5"
+  },
+  "sampling": {
+    "width": 768,
+    "height": 512,
+    "num_frames": 5,
+    "num_inference_steps": 50,
+    "guidance_scale": 5.0,
+    "enable_temporal_reasoning": false,
+    "num_temporal_reasoning_steps": 0
+  },
+  "lora": {
+    "repo_id": "nvidia/ChronoEdit-14B-Diffusers-Upscaler-Lora",
+    "revision": "80dad01baaa04f227a9222e37b5029656105f42e",
+    "filename": "upsample_lora_diffusers.safetensors"
+  }
+}
