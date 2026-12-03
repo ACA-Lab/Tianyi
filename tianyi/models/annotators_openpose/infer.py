@@ -14,6 +14,10 @@ REPO = "lllyasviel/Annotators"
 REVISION = "982e7edaec38759d914a963c48c4726685de7d96"
 
 
+def load_detector():
+    return Body(hf_hub_download(REPO, "body_pose_model.pth", revision=REVISION))
+
+
 def detect(detector, path, pose_path):
     image = cv2.imread(str(path), cv2.IMREAD_COLOR)
     if image is None:
@@ -34,7 +38,7 @@ def main():
     args = parser.parse_args()
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=True)
-    detector = Body(hf_hub_download(REPO, "body_pose_model.pth", revision=REVISION))
+    detector = load_detector()
     if args.image:
         record = detect(detector, args.image, output / "pose.png")
         (output / "keypoints.json").write_text(json.dumps(record, indent=2) + "\n")

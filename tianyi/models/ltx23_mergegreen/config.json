@@ -29,7 +29,7 @@
       "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
     }
   ],
-  "custom_nodes": "ltx23_mergegreen/comfy_nodes",
+  "custom_nodes": "comfy_nodes",
   "server_args": [
     "--disable-cuda-malloc",
     "--disable-smart-memory",

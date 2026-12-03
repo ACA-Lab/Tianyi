@@ -2867,15 +2867,9 @@ RUN root=/opt/tianyi/vidxtend && mkdir -p "$root" \
 LABEL io.github.aca-lab.tianyi.vidxtend=1
 
 # OpenPose BODY_18 uses the original Focal Torch environment and official COCO scoring.
-ARG ANNOTATORS_CONTROLNET_REVISION=ed85cd1e25a5ed592f7d8178495b4483de0331bf
-RUN root=/opt/tianyi/annotators-openpose \
-    && source="https://raw.githubusercontent.com/lllyasviel/ControlNet/$ANNOTATORS_CONTROLNET_REVISION" \
-    && mkdir -p "$root/annotator/openpose" \
-    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
-    && for file in body.py model.py util.py LICENSE; do \
-        curl -fsSL "$source/annotator/openpose/$file" -o "$root/annotator/openpose/$file" || exit 1; \
-    done \
+COPY install-openpose.sh /tmp/install-openpose.sh
+RUN sh /tmp/install-openpose.sh \
     && /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/coco-keypoints pycocotools==2.0.11 \
-    && PYTHONPATH="$root" /usr/bin/python3 -c "from annotator.openpose.body import Body" \
+    && PYTHONPATH=/opt/tianyi/annotators-openpose /usr/bin/python3 -c "from annotator.openpose.body import Body" \
     && PYTHONPATH=/opt/tianyi/coco-keypoints /opt/python310/bin/python -c "from pycocotools.cocoeval import COCOeval"
 LABEL io.github.aca-lab.tianyi.annotators-openpose=1

@@ -41,6 +41,12 @@ case "$profile" in
         case "$1" in python|python3) shift; set -- /usr/bin/python3 "$@" ;; esac
         set -- bash /workspace/tianyi/models/loger/author_source.sh "$@"
         ;;
+    a100-cu117-openpose)
+        profile=a100-cu117
+        required_label=io.github.aca-lab.tianyi.annotators-openpose
+        required_value=1
+        runtime_env=(-e PYTHONPATH=/opt/tianyi/annotators-openpose)
+        ;;
     a100-cu117-eval) profile=a100-cu117 ;;
     a100-cu117-watermark|a100-cu117-watermark-eval)
         if [[ "$profile" == a100-cu117-watermark-eval ]]; then

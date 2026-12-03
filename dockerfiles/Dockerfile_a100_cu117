@@ -80,3 +80,9 @@ RUN . /opt/tianyi/evaluator-sources.env \
     && rm /tmp/wam.tgz \
     && PYTHONPATH="$root" /opt/vbench/bin/python -c 'from notebooks.inference_utils import load_model_from_checkpoint; from watermark_anything.data.metrics import msg_predict_inference'
 LABEL io.github.aca-lab.tianyi.watermark-anything=1
+
+# LTX-2 pose alignment uses the archived Torch 2.0 OpenPose evaluator.
+COPY install-openpose.sh /tmp/install-openpose.sh
+RUN sh /tmp/install-openpose.sh \
+    && PYTHONPATH=/opt/tianyi/annotators-openpose /opt/vbench/bin/python -c "from annotator.openpose.body import Body"
+LABEL io.github.aca-lab.tianyi.annotators-openpose=1
