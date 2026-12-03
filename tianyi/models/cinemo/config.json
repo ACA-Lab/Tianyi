@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "maxin-cn/Cinemo",
+    "revision": "88d88711a69f83e6e53a06e522fc3d151103803f",
+    "allow_patterns": [
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "vae_temporal_decoder/config.json",
+      "vae_temporal_decoder/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "scheduler": {
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "beta_schedule": "linear"
+  },
+  "sampling": {
+    "video_length": 15,
+    "height": 320,
+    "width": 512,
+    "guidance_scale": 7.5,
+    "num_inference_steps": 50,
+    "motion_bucket_id": 8,
+    "enable_vae_temporal_decoder": true
+  }
+}

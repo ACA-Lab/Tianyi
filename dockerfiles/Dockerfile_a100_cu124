@@ -722,6 +722,18 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/hunyuan-i2v.tgz /tmp/hunyuan-i2v-training-import.patch
 LABEL io.github.aca-lab.tianyi.hunyuan-i2v=1
 
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/cinemo && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/maxin-cn/Cinemo/tar.gz/$CINEMO_REVISION" -o /tmp/cinemo.tgz \
+    && tar -xzf /tmp/cinemo.tgz --strip-components=1 -C "$root" --wildcards --no-wildcards-match-slash \
+        '*/models' '*/datasets/video_transforms.py' '*/pipelines/animation.py' '*/pipelines/pipeline_videogen.py' '*/utils.py' '*/LICENSE' \
+    && touch "$root/datasets/__init__.py" && rm /tmp/cinemo.tgz \
+    && /opt/python310/bin/python -m venv --system-site-packages "$root/env" && py="$root/env/bin/python" \
+    && "$py" -m pip install --no-cache-dir diffusers==0.24.0 transformers==4.40.2 tokenizers==0.19.1 \
+        huggingface-hub==0.25.2 peft==0.10.0 accelerate==1.15.0 torch-dct==0.1.6 tensorboard==2.21.0 \
+    && PYTHONPATH="$root:$root/pipelines:$root/models" "$py" -c "from animation import prepare_image; from utils import exchanged_mixed_dct_freq"
+LABEL io.github.aca-lab.tianyi.cinemo=1
+
 
 # Native Mochi uses Genmo's DiT, tiled decoder and MoviePy frame writer.
 COPY mochi-offload-writer.patch /tmp/mochi-offload-writer.patch

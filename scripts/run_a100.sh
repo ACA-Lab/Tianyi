@@ -1189,6 +1189,12 @@ case "$profile" in
                 bin="/opt/tianyi/turbodiffusion/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/turbodiffusion/src:/opt/tianyi/turbodiffusion/src/turbodiffusion)
                 ;;
+            a100-cu124-cinemo)
+                required_label=io.github.aca-lab.tianyi.cinemo
+                required_value=1
+                bin="/opt/tianyi/cinemo/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/cinemo:/opt/tianyi/cinemo/pipelines:/opt/tianyi/cinemo/models)
+                ;;
             a100-cu124-hunyuan-i2v)
                 required_label=io.github.aca-lab.tianyi.hunyuan-i2v
                 required_value=1
