@@ -401,6 +401,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku-z:/opt/tianyi/nunchaku)
                 ;;
+            a100-cu124-nunchaku031)
+                required_label=io.github.aca-lab.tianyi.nunchaku031
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku031)
+                ;;
             a100-cu124-nunchaku)
                 required_label=io.github.aca-lab.tianyi.nunchaku
                 required_value=1

@@ -431,6 +431,14 @@ RUN python -m pip install --no-deps --target /opt/tianyi/nunchaku "$NUNCHAKU_WHE
     && PYTHONPATH=/opt/tianyi/nunchaku python -c "import torch; from nunchaku.models.unets.unet_sdxl import NunchakuSDXLUNet2DConditionModel"
 LABEL io.github.aca-lab.tianyi.nunchaku=1
 
+
+# Nunchaku's 0.3.1 release uses the two-file SVDQuant INT4 format.
+RUN . /opt/tianyi/model-sources.env \
+    && python -m pip install --no-deps --target /opt/tianyi/nunchaku031 \
+        "https://huggingface.co/mit-han-lab/nunchaku/resolve/$NUNCHAKU031_REV/nunchaku-0.3.1%2Btorch2.6-cp310-cp310-linux_x86_64.whl" \
+    && PYTHONPATH=/opt/tianyi/nunchaku031 python -c "from nunchaku import NunchakuFluxTransformer2dModel"
+LABEL io.github.aca-lab.tianyi.nunchaku031=1
+
 # The Z-Image transformer uses newer Python modules with the same 1.0.1 CUDA extension.
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /opt/tianyi/nunchaku-z \
