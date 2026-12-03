@@ -1,0 +1,23 @@
+{
+  "base": {
+    "repo_id": "black-forest-labs/FLUX.2-klein-base-4B",
+    "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "transformer/*",
+      "vae/*"
+    ]
+  },
+  "lora": {
+    "repo_id": "oumoumad/LumiPic",
+    "revision": "d4156159367c56f067e69da71e5ffcdbfe2e1a47",
+    "filename": "klein4b_alpha_step1750.safetensors"
+  },
+  "sampling": {
+    "steps": 25,
+    "guidance": 3.0
+  }
+}

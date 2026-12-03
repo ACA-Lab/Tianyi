@@ -51,7 +51,11 @@ def prepare(archive, output, ids, instructions=None):
                 row = annotations[str(sample_id)]
                 image = data.extractfile(f"{MEMBERS}/{row['id']}").read()
                 (output / "inputs" / f"{sample_id}.jpg").write_bytes(image)
-                task = row if instructions is None else instructions[str(sample_id)]
+                task = (
+                    row
+                    if instructions is None
+                    else instructions.get(str(sample_id), instructions)
+                )
                 request = {
                     "sample_id": str(sample_id),
                     "edit_type": task["edit_type"],

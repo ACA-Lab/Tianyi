@@ -295,6 +295,13 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers039 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers039 python -c "from diffusers import StableCascadeDecoderPipeline, StableCascadePriorPipeline; from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel"
 LABEL io.github.aca-lab.tianyi.diffusers039=1
 
+ARG LUMIPIC_REVISION
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/lumipic \
+    && url="https://raw.githubusercontent.com/oumad/LumiPic/$LUMIPIC_REVISION" \
+    && for file in inference_klein.py logc3.py LICENSE; do curl -fsSL "$url/$file" -o "/opt/tianyi/lumipic/$file" || exit 1; done
+LABEL io.github.aca-lab.tianyi.lumipic=1
+
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /opt/tianyi/motiondirector \
     && curl -fsSL "https://codeload.github.com/showlab/MotionDirector/tar.gz/${MOTIONDIRECTOR_REV}" -o /tmp/motiondirector.tar.gz \
