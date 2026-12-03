@@ -126,6 +126,10 @@ class RemadePipeline(WanT2V):
 def run_adapter(directory, description, *, format_prompt=str, shard=shard_model):
     requests = read_requests(description)
     config = json.loads((directory / "config.json").read_text())
+    generate_requests(config, requests, format_prompt=format_prompt, shard=shard)
+
+
+def generate_requests(config, requests, *, format_prompt=str, shard=shard_model):
     rank = int(os.environ["RANK"])
     device = int(os.environ["LOCAL_RANK"])
     torch.set_num_threads(config.get("threads", 4))

@@ -632,6 +632,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LCM SDXL (M001068)](tianyi/models/lcm_sdxl/) | [infer.py](tianyi/models/lcm_sdxl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.534 |
 | [LCM SSD-1B (M001069)](tianyi/models/lcm_ssd_1b/) | [infer.py](tianyi/models/lcm_ssd_1b/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.578 |
 | [SD 1.5 Brightness ControlNet (M001070)](tianyi/models/sd15_brightness_controlnet/) | [infer.py](tianyi/models/sd15_brightness_controlnet/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.418 |
+| [Flow Oil Wan 14B (M001071)](tianyi/models/flow_oil_wan14b/) | [infer.py](tianyi/models/flow_oil_wan14b/infer.py) | [evaluate.py · VBench T2V proxy](evaluation/vbench_t2v/evaluate.py) | 0.564079310715864 |
 | [NoobAI XL 1.1 (M001072)](tianyi/models/noobai_xl_1_1/) | [infer.py](tianyi/models/noobai_xl_1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.225 |
 | [NoobAI XL V-Pred 1.0 (M001073)](tianyi/models/noobai_xl_vpred_1_0/) | [infer.py](tianyi/models/noobai_xl_vpred_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
 | [Ideogram 4 Q4_0 (M001076)](tianyi/models/ideogram_4_q4_0/) | [infer.py](tianyi/models/ideogram_4_q4_0/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.03125 |
