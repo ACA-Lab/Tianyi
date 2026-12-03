@@ -1,7 +1,12 @@
 {
+  "seq-01": {
+    "length": 525588220,
+    "offset": 412818,
+    "sha256": "ddff55703afc9e5be17a14daedffa93a4df6b84dba9d50a5af3aa45bd4786fb4"
+  },
   "seq-03": {
-    "offset": 1034326214,
     "length": 507062814,
+    "offset": 1034326214,
     "sha256": "0d9bb8edc1e047eae0b7eb0a95ef9fe5b802433ffec2abf947ccee794e5d1402"
   }
 }
