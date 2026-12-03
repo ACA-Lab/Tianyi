@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "repo_id": "black-forest-labs/FLUX.1-dev-FP8",
+      "revision": "2fcc6a7ddee78972c8834226b37a09cebff1b6de",
+      "filename": "flux1-dev-fp8.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "clip_l.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "filename": "ae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--disable-dynamic-vram",
+    "--disable-cuda-malloc"
+  ]
+}

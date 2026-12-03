@@ -132,6 +132,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Helios-Mid (M000213)](tianyi/models/helios_mid/) | [infer.py](tianyi/models/helios_mid/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.302630 |
 | [Golf Course Generator (M000215)](tianyi/models/golf_course_generator/) | [infer.py](tianyi/models/golf_course_generator/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [FLUX Dreamscape LoRA (M000217)](tianyi/models/flux_dreamscape/) | [infer.py](tianyi/models/flux_dreamscape/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
+| [FLUX Dev Scaled FP8 (M000222)](tianyi/models/flux_dev_scaled_fp8/) | [infer.py](tianyi/models/flux_dev_scaled_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
 | [FLUX.1 Fill Dev (M000224)](tianyi/models/flux1_fill_dev/) | [infer.py](tianyi/models/flux1_fill_dev/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.496 |
 | [FLUX.1 Krea Dev (M000226)](tianyi/models/flux_1_krea_dev/) | [infer.py](tianyi/models/flux_1_krea_dev/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [FLUX.1 Schnell (M000228)](tianyi/models/flux_1_schnell/) | [infer.py](tianyi/models/flux_1_schnell/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
