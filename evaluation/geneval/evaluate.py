@@ -1,4 +1,4 @@
-"""Run the A100 GenEval100 protocol, from benchmark prompts to the final score."""
+"""Generate and score images with the A100 GenEval protocol."""
 
 import argparse
 import json
@@ -72,8 +72,9 @@ def summarize(results, prompts):
     }
 
 
-def evaluate(model, directory, *, smoke=False):
-    prompts = load_prompts(1 if smoke else 100)
+def evaluate(model, directory, *, smoke=False, full=False):
+    count = 1 if smoke else (553 if full else 100)
+    prompts = load_prompts(count)
     directory.mkdir(parents=True, exist_ok=True)
     config_path = ROOT / "tianyi/models" / model / "config.json"
     config = json.loads(config_path.read_text()) if config_path.is_file() else {}
@@ -129,15 +130,22 @@ def main():
         "--model", required=True, help="Model directory under tianyi/models"
     )
     parser.add_argument("--output-dir", type=Path, help="Parent directory for the run")
-    parser.add_argument(
+    coverage = parser.add_mutually_exclusive_group()
+    coverage.add_argument(
+        "--full", action="store_true", help="Score all 553 GenEval prompts"
+    )
+    coverage.add_argument(
         "--smoke",
         action="store_true",
         help="Check the first image in a separate smoke directory",
     )
     args = parser.parse_args()
     base = args.output_dir or Path("outputs") / args.model
-    directory = base / ("geneval-smoke" if args.smoke else "geneval100")
-    metrics = evaluate(args.model, directory, smoke=args.smoke)
+    run_name = (
+        "geneval-smoke" if args.smoke else ("geneval553" if args.full else "geneval100")
+    )
+    directory = base / run_name
+    metrics = evaluate(args.model, directory, smoke=args.smoke, full=args.full)
     print(
         f"GenEval ({metrics['geneval_records']} images): {metrics['geneval_overall']:.5f} · {directory}"
     )

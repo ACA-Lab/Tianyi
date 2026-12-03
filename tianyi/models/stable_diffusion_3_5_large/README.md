@@ -13,3 +13,11 @@ The archived 100-image GenEval run scored **0.9**. The official evaluator marked
 ```bash
 python3 evaluation/geneval/evaluate.py --model stable_diffusion_3_5_large
 ```
+
+## Full GenEval
+
+M001918 used the same checkpoint revision and generation settings with all 553 GenEval prompts. Its mean across the six GenEval categories was **0.7050479977075722**. This command reproduces the GenEval portion of the archived run, which also generated images for PartiPrompts and COCO.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model stable_diffusion_3_5_large --full
+```
