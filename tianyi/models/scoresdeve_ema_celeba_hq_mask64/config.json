@@ -1,0 +1,15 @@
+{
+  "repo_id": "eurecom-ds/scoresdeve-ema-celeba-hq-mask-64",
+  "revision": "85395d01c998de31f3e18041dba5c7c4a8bb441e",
+  "component_layout": "subfolders",
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "generator_device": "cpu",
+  "evaluation": {
+    "profile": "a100-cu124-parquet19",
+    "batch_size": 8,
+    "reference": "celeba_hq_mask_images",
+    "reference_count": 500,
+    "kid_seed": 0
+  }
+}

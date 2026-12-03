@@ -11,6 +11,7 @@ from cleanfid import fid
 
 from evaluation.clean_fid._reference import (
     architecture_photos,
+    celeba_hq_faces,
     cifar_test,
     golden_retriever,
     lsun_validation,
@@ -75,6 +76,8 @@ def main():
             reference.mkdir()
             if dataset == "cifar10_test":
                 count = cifar_test(reference)
+            elif dataset == "celeba_hq_mask_images":
+                count = celeba_hq_faces(reference)
             elif dataset == "modern_architecture":
                 count = architecture_photos(reference)
             elif dataset == "commons_aurora":
