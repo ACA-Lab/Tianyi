@@ -1,0 +1,35 @@
+{
+  "weights": {
+    "repo_id": "benjamin-paine/vidxtend",
+    "revision": "f571250b56dac7f16606c28eb3735933f746dd52",
+    "allow_patterns": [
+      "config.json",
+      "controlnet/config.json",
+      "controlnet/diffusion_pytorch_model.fp16.safetensors",
+      "model_index.json",
+      "resampler/config.json",
+      "resampler/diffusion_pytorch_model.fp16.safetensors",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.fp16.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "image_encoder": {
+    "repo_id": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+    "filename": "open_clip_pytorch_model.bin"
+  },
+  "sampling": {
+    "guidance_scale": 7.5,
+    "num_inference_steps": 50,
+    "eta": 1.0
+  }
+}

@@ -2848,3 +2848,20 @@ RUN /opt/tianyi/vqgan-jax/bin/python -m pip install --no-deps --target /opt/tian
     && PYTHONPATH=/opt/tianyi/usgs-terrain /opt/python310/bin/python -c "import rasterio, cleanfid" \
     && PYTHONPATH=/opt/tianyi/terra-orbax /opt/tianyi/vqgan-jax/bin/python -c "from orbax.checkpoint import PyTreeCheckpointer"
 LABEL io.github.aca-lab.tianyi.terra-4m=1
+
+# VidXTend uses its Diffusers 0.27 implementation with CUDA 12.4 xFormers.
+ARG VIDXTEND_REVISION=76b7dc6622855536baa1d9b049f63aa1b44e53d9
+ARG VIDXTEND_XFORMERS_WHEEL=https://download.pytorch.org/whl/cu124/xformers-0.0.29.post3-cp310-cp310-manylinux_2_28_x86_64.whl
+RUN root=/opt/tianyi/vidxtend && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/painebenjamin/vidxtend/tar.gz/$VIDXTEND_REVISION" -o /tmp/vidxtend.tgz \
+    && tar -xzf /tmp/vidxtend.tgz -C "$root" --strip-components=1 \
+        "vidxtend-$VIDXTEND_REVISION/src" "vidxtend-$VIDXTEND_REVISION/LICENSE" \
+    && rm /tmp/vidxtend.tgz \
+    && sed -i '/^from pibble\.resources\.retriever import Retriever$/d; /^from pibble\.util\.strings import get_uuid$/d' \
+        "$root/src/vidxtend/utils/image_utils.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.27.2 transformers==4.39.2 tokenizers==0.15.2 huggingface-hub==0.23.5 \
+        accelerate==0.28.0 peft==0.10.0 open-clip-torch==3.3.0 kornia==0.7.4 kornia-rs==0.1.14 "$VIDXTEND_XFORMERS_WHEEL" \
+    && PYTHONPATH="$root/src:$root/deps:/opt/tianyi/skimage025" /opt/python310/bin/python -c \
+        "from vidxtend import VidXTendPipeline; from skimage.metrics import structural_similarity; import kornia, open_clip; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
+LABEL io.github.aca-lab.tianyi.vidxtend=1

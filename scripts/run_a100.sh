@@ -838,6 +838,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/usgs-terrain -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
                 ;;
+            a100-cu124-vidxtend)
+                required_label=io.github.aca-lab.tianyi.vidxtend
+                required_value=1
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/vidxtend/src:/opt/tianyi/vidxtend/deps:/opt/tianyi/skimage025
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-vqgan-jax)
                 required_label=io.github.aca-lab.tianyi.vqgan-jax
                 required_value=1
