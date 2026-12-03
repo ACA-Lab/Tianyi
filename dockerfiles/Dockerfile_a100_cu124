@@ -871,9 +871,10 @@ RUN . /opt/tianyi/video-sources.env \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
     && rm /tmp/fancyvideo.tgz \
     && cp -a /opt/tianyi/tuneavideo/diffusers011/diffusers "$root/" \
-    && python -m pip install --no-deps --target "$root" peft==0.10.0 scikit-image==0.25.2 lazy-loader==0.5 tifffile==2025.5.10 \
+    && python -m pip install --no-deps --target "$root" peft==0.10.0 \
+    && python -m pip install --no-deps --target /opt/tianyi/skimage025 scikit-image==0.25.2 lazy-loader==0.5 tifffile==2025.5.10 \
     && patch -l -p1 -d "$root" < /tmp/fancyvideo-t2v.patch \
-    && PYTHONPATH="$root:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps" python -c "from fancyvideo.pipelines.fancyvideo_infer_pipeline import InferPipeline; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
+    && PYTHONPATH="$root:/opt/tianyi/skimage025:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps" python -c "from fancyvideo.pipelines.fancyvideo_infer_pipeline import InferPipeline; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
 LABEL io.github.aca-lab.tianyi.fancyvideo=1
 
 COPY tuneavideo-diffusers018.patch /tmp/tuneavideo-diffusers018.patch

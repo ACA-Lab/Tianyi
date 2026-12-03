@@ -134,7 +134,7 @@ case "$profile" in
             a100-cu124-fancyvideo)
                 required_label=io.github.aca-lab.tianyi.fancyvideo
                 required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/fancyvideo:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps)
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/fancyvideo:/opt/tianyi/skimage025:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps)
                 ;;
             a100-cu124-animatelcm)
                 required_label=io.github.aca-lab.tianyi.animatelcm
@@ -868,6 +868,10 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.ltx-workflows
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
+                ;;
+            a100-cu124-portrait-sr)
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/skimage025)
                 ;;
             a100-cu124-ltx) bin="/opt/comfy/bin:$bin" ;;
             a100-cu124-flash-attn|a100-cu124-imgedit-eval) runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn) ;;

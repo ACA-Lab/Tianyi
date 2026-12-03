@@ -1,0 +1,9 @@
+# Commons 2025 portrait super-resolution
+
+The 96 portraits come from WikiPortraits at Wikimania and the Frankfurt Book Fair in 2025. Each source record includes the credit, license, capture date, crop rectangle and Wikimedia file page. Pillow crops the original thumbnail and resizes it to 512 × 512 with Lanczos. The public thumbnail for sample 081 changed after evaluation. Its archived crop is available under CC BY 4.0. [Source records](sources.jsonl) · [Sample 081 and credit](https://github.com/ACA-Lab/Tianyi/releases/tag/commons2025-portraits-v1)
+
+```sh
+python3 evaluation/commons_portraits/evaluate.py --model clearreality_v1
+```
+
+For 4× super-resolution, Pillow downsamples each reference to 128 × 128 using bicubic interpolation. The evaluator scores each 512 × 512 reconstruction after rounding to 8-bit RGB. PSNR covers every channel and pixel. SSIM uses a Gaussian window with sigma 1.5 and population covariance. The output directory contains 96 PNGs, per-image scores, and the mean and median of each metric.
