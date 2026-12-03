@@ -1399,6 +1399,35 @@ RUN . /opt/tianyi/model-sources.env \
     && /opt/python310/bin/python -m pip wheel --no-build-isolation --no-deps --wheel-dir /opt/human3r-wheels "$root/src/croco/models/curope" \
     && rm -rf "$root/src/croco/models/curope/build" "$root/src/croco/models/curope/curope.egg-info"
 
+FROM geometry_build AS trellis2_build
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/trellis2-src/o-voxel/third_party/eigen /tmp/cumesh/third_party/cubvh/third_party/eigen /tmp/flexgemm /tmp/utils3d \
+    && curl -fsSL "https://codeload.github.com/microsoft/TRELLIS.2/tar.gz/$TRELLIS2_REVISION" \
+        | tar xz --strip-components=1 -C /opt/trellis2-src --wildcards '*/trellis2' '*/o-voxel' '*/LICENSE' \
+    && curl -fsSL "https://codeload.github.com/JeffreyXiang/CuMesh/tar.gz/$TRELLIS2_CUMESH_REVISION" \
+        | tar xz --strip-components=1 -C /tmp/cumesh \
+    && curl -fsSL "https://codeload.github.com/JeffreyXiang/cubvh/tar.gz/$TRELLIS2_CUBVH_REVISION" \
+        | tar xz --strip-components=1 -C /tmp/cumesh/third_party/cubvh \
+    && curl -fsSL "https://codeload.github.com/eigen-mirror/eigen/tar.gz/$TRELLIS2_CUBVH_EIGEN_REVISION" \
+        | tar xz --strip-components=1 -C /tmp/cumesh/third_party/cubvh/third_party/eigen \
+    && curl -fsSL "https://codeload.github.com/eigen-mirror/eigen/tar.gz/$TRELLIS2_OVOXEL_EIGEN_REVISION" \
+        | tar xz --strip-components=1 -C /opt/trellis2-src/o-voxel/third_party/eigen \
+    && curl -fsSL "https://codeload.github.com/JeffreyXiang/FlexGEMM/tar.gz/$TRELLIS2_FLEXGEMM_REVISION" \
+        | tar xz --strip-components=1 -C /tmp/flexgemm \
+    && curl -fsSL "https://codeload.github.com/EasternJournalist/utils3d/tar.gz/$TRELLIS2_UTILS3D_REVISION" \
+        | tar xz --strip-components=1 -C /tmp/utils3d \
+    && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/trellis2-wheels \
+        /tmp/cumesh /tmp/flexgemm /tmp/utils3d /opt/trellis2-src/o-voxel \
+    && mkdir -p /opt/trellis2-licenses \
+    && cp /tmp/cumesh/LICENSE /opt/trellis2-licenses/cumesh.txt \
+    && cp /tmp/cumesh/third_party/xatlas/LICENSE /opt/trellis2-licenses/xatlas.txt \
+    && cp /tmp/cumesh/third_party/cubvh/LICENSE_NVIDIA /opt/trellis2-licenses/cubvh-nvidia.txt \
+    && cp /tmp/flexgemm/LICENSE /opt/trellis2-licenses/flexgemm.txt \
+    && cp /tmp/cumesh/third_party/cubvh/LICENSE /opt/trellis2-licenses/cubvh.txt \
+    && cp /tmp/utils3d/LICENSE /opt/trellis2-licenses/utils3d.txt \
+    && cp /opt/trellis2-src/o-voxel/third_party/eigen/COPYING* /opt/trellis2-licenses/ \
+    && rm -rf /opt/trellis2-src/o-voxel
+
 FROM geometry_build AS cubvh_build
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /tmp/cubvh/third_party/eigen \
@@ -1939,6 +1968,20 @@ RUN . /opt/tianyi/model-sources.env \
         pytorch-lightning==2.4.0 torchmetrics==1.6.0 lightning-utilities==0.11.9 path==17.1.1 torchdiffeq==0.2.5 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from baselines.scripts_infer import infer; from baselines.core.models.diffusion.flow_matching_sit import Diffuser"
 LABEL io.github.aca-lab.tianyi.hy3d-bench=1
+
+COPY --from=trellis2_build /opt/trellis2-src /opt/tianyi/trellis2
+COPY --from=trellis2_build /opt/trellis2-wheels /tmp/trellis2-wheels
+COPY --from=trellis2_build /opt/trellis2-licenses /usr/share/doc/trellis2
+COPY --from=trellis2_build /root/.flex_gemm/autotune_cache.json /root/.flex_gemm/autotune_cache.json
+COPY trellis2-inference.patch /tmp/trellis2-inference.patch
+RUN root=/opt/tianyi/trellis2 \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis2-inference.patch \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" /tmp/trellis2-wheels/*.whl \
+        transformers==5.8.1 huggingface-hub==1.5.0 tokenizers==0.22.2 regex==2025.11.3 typer==0.20.0 \
+        zstandard==0.25.0 plyfile==1.1.5 \
+    && /opt/3dtopia-env/bin/python -m pip install --target "$root/download" gdown==5.2.0 \
+    && rm -rf /tmp/trellis2-wheels
+LABEL io.github.aca-lab.tianyi.trellis2=1
 
 COPY --from=pixelsplat_raster_build /opt/pixelsplat-wheels /tmp/pixelsplat-wheels
 COPY --from=pixelsplat_raster_build /opt/pixelsplat-licenses /usr/share/doc/pixelsplat-rasterizer

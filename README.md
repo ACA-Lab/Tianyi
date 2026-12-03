@@ -816,6 +816,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Llama 3.2 1B Instruct (M001259)](tianyi/models/llama_3_2_1b_instruct/) | [infer.py](tianyi/models/llama_3_2_1b_instruct/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.4618287993163367 |
 | [Diffusion-DPO SD1.5 (M001263)](tianyi/models/dpo_sd15_text2image_v1/) | [infer.py](tianyi/models/dpo_sd15_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Diffusion-DPO SDXL (M001264)](tianyi/models/dpo_sdxl_text2image_v1/) | [infer.py](tianyi/models/dpo_sdxl_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
+| [TRELLIS.2-4B (M001270)](tianyi/models/trellis2_4b/) | [infer.py](tianyi/models/trellis2_4b/infer.py) | [evaluate.py · GSO1 Chamfer-L1](evaluation/gso_ovoxel/evaluate.py) | 0.2085851365277568 |
 | [Midu Chinese Style Stable Diffusion 2 v0.1 (M001271)](tianyi/models/chinese_style_sd2_v0_1/) | [infer.py](tianyi/models/chinese_style_sd2_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2875 |
 | [PixelWave FLUX.1-dev 03 (M001273)](tianyi/models/pixelwave_flux_dev_03/) | [infer.py](tianyi/models/pixelwave_flux_dev_03/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [SDXL Wrong LoRA (M001274)](tianyi/models/sdxl_wrong_lora/) | [infer.py](tianyi/models/sdxl_wrong_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |

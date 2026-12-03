@@ -1,0 +1,21 @@
+--- a/trellis2/pipelines/base.py
++++ b/trellis2/pipelines/base.py
+@@ -44 +44 @@
+-                _models[k] = models.from_pretrained(f"{path}/{v}")
++                _models[k] = models.from_pretrained(os.path.join(path, v))
+--- a/trellis2/modules/image_feature_extractor.py
++++ b/trellis2/modules/image_feature_extractor.py
+@@ -86 +86 @@
+-        for i, layer_module in enumerate(self.model.layer):
++        for i, layer_module in enumerate(self.model.model.layer):
+--- a/trellis2/pipelines/trellis2_image_to_3d.py
++++ b/trellis2/pipelines/trellis2_image_to_3d.py
+@@ -105 +105,2 @@
+-        pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
++        if args['rembg_model'] is not None:
++            pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
+@@ -141,2 +142,2 @@
+-        if has_alpha:
+-            output = input
++        if has_alpha or self.rembg_model is None:
++            output = input.convert('RGBA')

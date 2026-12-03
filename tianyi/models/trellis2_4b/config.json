@@ -1,0 +1,34 @@
+{
+  "checkpoint": {
+    "repo_id": "microsoft/TRELLIS.2-4B",
+    "revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+    "allow_patterns": [
+      "pipeline.json",
+      "ckpts/shape_dec_next_dc_f16c32_fp16.*",
+      "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.*",
+      "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.*",
+      "ckpts/ss_flow_img_dit_1_3B_64_bf16.*",
+      "ckpts/tex_dec_next_dc_f16c32_fp16.*",
+      "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16.*",
+      "ckpts/slat_flow_imgshape2tex_dit_1_3B_512_bf16.*"
+    ]
+  },
+  "decoder": {
+    "repo_id": "microsoft/TRELLIS-image-large",
+    "revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+    "allow_patterns": [
+      "ckpts/ss_dec_conv3d_16l8_fp16.json",
+      "ckpts/ss_dec_conv3d_16l8_fp16.safetensors"
+    ]
+  },
+  "image_encoder": {
+    "repo_id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "revision": "bab39f7f4023c45534a5326e9378edc5b2016e48",
+    "files": {
+      "config.json": "135ecd23e34a70b6fbed8b083fdecb319b7e3a54e3d849258bbe4ddcf1783bb5",
+      "preprocessor_config.json": "960c41d1f3a7778b936365769a2d90550b318a6c0a53a0296957adacfe5e0dd7",
+      "model.safetensors": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+    }
+  },
+  "evaluation_profile": "a100-cu124-trellis2"
+}

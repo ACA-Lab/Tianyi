@@ -263,6 +263,13 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/partcrafter:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-trellis2)
+                required_label=io.github.aca-lab.tianyi.trellis2
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/trellis2:/opt/tianyi/trellis2/deps:/opt/tianyi/trellis2/download:/opt/tianyi/flash-attn
+                             -e ATTN_BACKEND=flash_attn -e SPARSE_CONV_BACKEND=flex_gemm -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-hy3d-bench)
                 required_label=io.github.aca-lab.tianyi.hy3d-bench
                 required_value=1
