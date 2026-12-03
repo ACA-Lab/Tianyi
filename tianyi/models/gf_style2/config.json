@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "xiaolxl/Gf_style2",
+    "revision": "0ba97a9f34fd7eac063e6075dd7579fbf7a19620",
+    "filename": "Gf_style2.ckpt"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
