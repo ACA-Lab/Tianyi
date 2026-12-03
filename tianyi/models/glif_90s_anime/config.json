@@ -1,0 +1,34 @@
+{
+  "lora": {
+    "repo_id": "glif/90s-anime-art",
+    "revision": "f2911653dc6175bd3b9d8e516e216165ccc7d84d",
+    "filename": "flux_dev_anime.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 256,
+    "negative_prompt": ""
+  },
+  "upcast_vae": true,
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "shift": 3.0,
+    "use_dynamic_shifting": true,
+    "base_shift": 0.5,
+    "max_shift": 1.15,
+    "base_image_seq_len": 256,
+    "max_image_seq_len": 4096,
+    "invert_sigmas": false,
+    "shift_terminal": null,
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "time_shift_type": "exponential",
+    "stochastic_sampling": false
+  }
+}
