@@ -1,0 +1,17 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+  "revision": "32773329fbe7e81a90ef971740e8ba4b0364ecf3",
+  "lora": {
+    "repo_id": "fal/flux-klein-9b-virtual-tryon-lora",
+    "revision": "8b078b15c6d958ce48892b9ef31b66aa7587d792",
+    "weight_name": "flux-klein-tryon.safetensors",
+    "adapter_name": "tryon",
+    "weight": 1.0
+  },
+  "sampling": {
+    "width": 768,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 2.5
+  }
+}

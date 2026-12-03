@@ -35,7 +35,7 @@ def edit(pipe, request, sampling, *, image_list=True, generator_device="cuda:0")
     )
 
 
-def edit_pair(pipe, request, sampling, *, size=None):
+def edit_pair(pipe, request, sampling, *, size=None, generator_device="cpu"):
     images = []
     for path in request["image"]:
         with Image.open(path) as source:
@@ -43,4 +43,4 @@ def edit_pair(pipe, request, sampling, *, size=None):
             if size is not None:
                 image = image.resize(size)
             images.append(image)
-    sample_image(pipe, request, sampling, images, generator_device="cpu")
+    sample_image(pipe, request, sampling, images, generator_device=generator_device)

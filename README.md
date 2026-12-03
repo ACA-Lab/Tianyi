@@ -363,6 +363,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Klein 4B Outpaint LoRA (M000626)](tianyi/models/klein_outpaint_lora/) | [infer.py](tianyi/models/klein_outpaint_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.704 |
 | [Klein Base 4B Spritesheet LoRA (M000627)](tianyi/models/klein_spritesheet_lora/) | [infer.py](tianyi/models/klein_spritesheet_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.482 |
 | [Klein 4B Zoom LoRA (M000628)](tianyi/models/klein_zoom_lora/) | [infer.py](tianyi/models/klein_zoom_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
+| [FLUX.2 Klein 9B Virtual Try-On (M000629)](tianyi/models/klein_virtual_tryon/) | [infer.py](tianyi/models/klein_virtual_tryon/infer.py) | [evaluate.py · Fashion-TB Judge](evaluation/fashion_tb/evaluate.py) | 0.674 |
 | [FLUX.2-dev Turbo (M000630)](tianyi/models/fal_flux2_dev_turbo/) | [infer.py](tianyi/models/fal_flux2_dev_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [LTX 2.3 Audio Reactive v2 (M000632)](tianyi/models/fal_ltx_audio_reactive/) | [infer.py](tianyi/models/fal_ltx_audio_reactive/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.779366 |
 | [Plushie Kontext LoRA (M000633)](tianyi/models/plushie_kontext_lora/) | [infer.py](tianyi/models/plushie_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.496 |
