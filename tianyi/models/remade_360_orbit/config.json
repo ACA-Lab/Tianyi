@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/360-Orbit",
+    "revision": "f22f9e46069d752dd0ab7a54c056de4113eedd82",
+    "filename": "360_Orbit.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}

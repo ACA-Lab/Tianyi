@@ -1,0 +1,31 @@
+"""Animate a Wan2.1 reference with the 33-frame Remade evaluation workflow."""
+
+import json
+from pathlib import Path
+
+from tianyi.models.comfy_video import run_image_workflow
+from tianyi.models.png_video import encode_frames
+
+
+def load_workflow(config):
+    family = json.loads(Path(__file__).with_suffix(".json").read_text())
+    graph = family.pop("graph")
+    adapter = config["adapter"]
+    graph["2"]["inputs"]["lora_name"] = Path(adapter["filename"]).name
+    family["models"].append(adapter)
+    return family, graph
+
+
+def run_adapter(model_dir, description):
+    run_image_workflow(
+        model_dir,
+        description,
+        load_workflow=load_workflow,
+        image_node="9",
+        prompt_node="5",
+        copy_input=True,
+        seed_nodes=("12",),
+        seed_field="seed",
+        save_node="14",
+        encode=encode_frames,
+    )

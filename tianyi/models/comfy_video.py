@@ -211,6 +211,7 @@ def run_image_workflow(
     description,
     *,
     image_node,
+    load_workflow=None,
     prompt_node,
     control_node=None,
     format_prompt=str,
@@ -233,7 +234,10 @@ def run_image_workflow(
         image_count=len(nodes) if len(nodes) > 1 else None,
     )
     config = json.loads((model_dir / "config.json").read_text())
-    graph = json.loads((model_dir / "workflow.json").read_text())
+    if load_workflow:
+        config, graph = load_workflow(config)
+    else:
+        graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory(prefix="ltx-") as tmp:
         work = Path(tmp)
         prepare_workspace(
