@@ -1,0 +1,15 @@
+{
+  "snapshot": {
+    "repo_id": "google/maxim-s3-denoising-sidd",
+    "revision": "141a836202bc55ec1a669f85307a560a1b045fb9",
+    "allow_patterns": [
+      "saved_model.pb",
+      "variables/variables.data-00000-of-00001",
+      "variables/variables.index"
+    ]
+  },
+  "sampling": {
+    "width": 256,
+    "height": 256
+  }
+}
