@@ -988,6 +988,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Remade Eye Close Up (M001704)](tianyi/models/remade_eye_close_up/) | [infer.py](tianyi/models/remade_eye_close_up/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.687646 |
 | [Remade Fire (M001706)](tianyi/models/remade_fire/) | [infer.py](tianyi/models/remade_fire/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6064475084843826 |
 | [Remade Inflate (M001708)](tianyi/models/remade_inflate/) | [infer.py](tianyi/models/remade_inflate/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7632969441265673 |
+| [Remade Jungle (M001709)](tianyi/models/remade_jungle/) | [infer.py](tianyi/models/remade_jungle/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.778253700886472 |
 | [Remade Lego (M001712)](tianyi/models/remade_lego/) | [infer.py](tianyi/models/remade_lego/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.5645209487994516 |
 | [Remade Matrix Shot (M001713)](tianyi/models/remade_matrix_shot/) | [infer.py](tianyi/models/remade_matrix_shot/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7667804133556289 |
 | [Remade Muscle (M001714)](tianyi/models/remade_muscle/) | [infer.py](tianyi/models/remade_muscle/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.784246096013827 |
