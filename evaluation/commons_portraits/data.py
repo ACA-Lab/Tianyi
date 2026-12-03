@@ -13,14 +13,14 @@ from PIL import Image
 SOURCES = Path(__file__).with_name("sources.jsonl")
 
 
-def references():
-    cache = Path.home() / ".cache/torch/datasets/commons2025-portraits"
+def references(sources=SOURCES, cache_name="commons2025-portraits"):
+    cache = Path.home() / ".cache/torch/datasets" / cache_name
     cache.mkdir(parents=True, exist_ok=True)
     with requests.Session() as session:
         session.headers["User-Agent"] = (
             "Tianyi-Evaluation/1.0 (https://github.com/ACA-Lab/Tianyi)"
         )
-        for position, line in enumerate(SOURCES.read_text().splitlines()):
+        for position, line in enumerate(sources.read_text().splitlines()):
             row = json.loads(line)
             path = cache / f"{row['rgb_sha256']}.png"
             if path.exists():

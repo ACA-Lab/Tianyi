@@ -1,0 +1,7 @@
+{
+  "autoencoder": {
+    "pretrained_model_name_or_path": "black-forest-labs/FLUX.2-small-decoder",
+    "revision": "a3efc24f613ef42d9428af62fdbd6f5fd8856c4a"
+  },
+  "evaluation_profile": "a100-cu124-diffusers039-skimage"
+}
