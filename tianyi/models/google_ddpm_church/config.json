@@ -1,0 +1,16 @@
+{
+  "repo_id": "google/ddpm-church-256",
+  "revision": "5a1118b5a35e744d59a4215a8c72a4d7619b9e04",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "lsun_validation",
+    "reference_count": 300,
+    "batch_size": 16,
+    "kid_seed": 0,
+    "category": "church_outdoor"
+  }
+}
