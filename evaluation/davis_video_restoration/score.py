@@ -58,9 +58,19 @@ def main():
     config = json.loads((model_dir / "config.json").read_text())
     cases = prepare_cases(config, args.output_dir)
     restore(config, cases)
+    metric_names = ["psnr_db", "ssim"]
+    perceptual = None
+    if config.get("lpips") == "alex":
+        from evaluation.davis_video_restoration.lpips_alex import AlexDistance
+
+        perceptual = AlexDistance()
+        metric_names.append("lpips_alex")
     rows = []
     for case in cases:
-        scores = score_clip(read_frames(case["target"]), read_frames(case["output"]))
+        target, output = read_frames(case["target"]), read_frames(case["output"])
+        scores = score_clip(target, output)
+        if perceptual is not None:
+            scores["lpips_alex"] = perceptual(target, output)
         rows.append(
             {
                 "position": case["position"],
@@ -69,9 +79,7 @@ def main():
                 **scores,
             }
         )
-    means = {
-        key: float(np.mean([row[key] for row in rows])) for key in ("psnr_db", "ssim")
-    }
+    means = {key: float(np.mean([row[key] for row in rows])) for key in metric_names}
     (args.output_dir / "metrics.json").write_text(
         json.dumps({"clips": rows, "macro_mean": means}, indent=2) + "\n"
     )

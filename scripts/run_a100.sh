@@ -1160,7 +1160,7 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.davis-restoration
                 required_value=2
                 bin="/opt/tianyi/ffmpeg44/bin:/opt/comfy/bin:$bin"
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/skimage025 -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/skimage025:/opt/tianyi/diffbir-v1/python -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
             a100-cu124-ltx098)
                 required_label=io.github.aca-lab.tianyi.ltx098

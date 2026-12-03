@@ -1,0 +1,39 @@
+{
+  "models": [
+    {
+      "repo_id": "oumoumad/LTX-2.3-22b-IC-LoRA-Uncompress",
+      "revision": "a82db9878336f2501135f30f7585bf3e7dbe596d",
+      "filename": "ltx-2.3-22b-ic-lora-uncompress.safetensors",
+      "folder": "loras",
+      "sha256": "17eed65c80603cfe016011794b760d695c41d9f6ac4b4f0858dbc53123501175"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "prompt": "Reference shows a video with strong compression blocking, banding and ringing. Edited should remove compression artifacts while preserving scene content, motion and framing. UNCOMPRESS the video. Preserve subject identity, framing, colors and motion; restore natural texture without inventing details.",
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "8"
+  ],
+  "degradation": {
+    "filter": "scale=576:320:flags=lanczos",
+    "crf": 44
+  },
+  "lpips": "alex"
+}
