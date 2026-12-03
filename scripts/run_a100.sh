@@ -61,6 +61,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/emu35)
                 ;;
+            a100-cu124-da3)
+                required_label=io.github.aca-lab.tianyi.da3
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/da3:/opt/tianyi/da3/src)
+                ;;
             a100-cu124-bitdance)
                 required_label=io.github.aca-lab.tianyi.bitdance
                 required_value=1

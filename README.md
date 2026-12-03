@@ -307,6 +307,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DeepGen 1.0 Image Edit (M000479)](tianyi/models/deepgen_image_edit/) | [infer.py](tianyi/models/deepgen_image_edit/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.634 |
 | [NAFNet SIDD ONNX (M000480)](tianyi/models/nafnet_sidd_onnx/) | [infer.py](tianyi/models/nafnet_sidd_onnx/infer.py) | [evaluate.py · SIDD denoising Judge](evaluation/sidd_denoise/evaluate.py) | 0.312 |
 | [Haru no Sumi (M000484)](tianyi/models/haru_no_sumi/) | [infer.py](tianyi/models/haru_no_sumi/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.06250 |
+| [DA3 Base (M000485)](tianyi/models/da3_base/) | [infer.py](tianyi/models/da3_base/infer.py) | [evaluate.py · NYUv2 scale-aligned AbsRel](evaluation/nyuv2_relative_depth/evaluate.py) | 0.0870758744 |
 | [Dreamer SDXL ControlNet Inpaint (M000488)](tianyi/models/dreamer_sdxl_controlnet_inpaint/) | [infer.py](tianyi/models/dreamer_sdxl_controlnet_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.51 |
 | [FLUX.2 Klein Blueprint Wireframe (M000489)](tianyi/models/klein_blueprint_wireframe/) | [infer.py](tianyi/models/klein_blueprint_wireframe/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.81 |
 | [Ideogram 4 Arcane Style LoRA (M000490)](tianyi/models/ideogram_4_arcane_lora/) | [infer.py](tianyi/models/ideogram_4_arcane_lora/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.1125 |

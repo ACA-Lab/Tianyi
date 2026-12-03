@@ -1380,6 +1380,18 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "import h5py; from emu35.modeling_emu3p5visionvq import Emu3p5VisionVQModel"
 LABEL io.github.aca-lab.tianyi.emu35=1
 
+# Single-view depth uses the author API without loading optional 3D exporters.
+COPY da3-depth-imports.patch /tmp/da3-depth-imports.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/da3 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ByteDance-Seed/Depth-Anything-3/tar.gz/$DA3_REVISION" -o /tmp/da3.tgz \
+    && tar -xzf /tmp/da3.tgz --strip-components=1 -C "$root" --wildcards '*/src' '*/LICENSE' \
+    && rm /tmp/da3.tgz \
+    && patch --fuzz=0 -d "$root/src/depth_anything_3" -p1 < /tmp/da3-depth-imports.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" addict==2.4.0 omegaconf==2.3.1 \
+    && PYTHONPATH="$root:$root/src" /opt/python310/bin/python -c "from depth_anything_3.api import DepthAnything3; from depth_anything_3.model.da3 import DepthAnything3Net, NestedDepthAnything3Net"
+LABEL io.github.aca-lab.tianyi.da3=1
+
 # The unmodified PixelDiT source and its NVIDIA research/evaluation license stay together.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/pixeldit && mkdir -p "$root" \

@@ -1,0 +1,14 @@
+--- a/api.py
++++ b/api.py
+@@ -34 +33,0 @@
+-from depth_anything_3.utils.export import export
+@@ -418,0 +418,2 @@
++        from depth_anything_3.utils.export import export
++
+--- a/utils/pose_align.py
++++ b/utils/pose_align.py
+@@ -18 +17,0 @@
+-from evo.core.trajectory import PosePath3D
+@@ -84,0 +84,2 @@
++    from evo.core.trajectory import PosePath3D
++
