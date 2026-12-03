@@ -2668,3 +2668,16 @@ RUN . /opt/tianyi/model-sources.env \
         -c "from inference_solver import FlexARInferenceSolver; from jacobi_utils_static import renew_pipeline_sampler" \
     && rm /tmp/lumina-mgpt.tgz
 LABEL io.github.aca-lab.tianyi.lumina-mgpt=1
+
+# ruDALL-E uses Youtokentome for BPE and the original wavelet VQGAN decoder.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/rudalle && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ai-forever/ru-dalle/tar.gz/$RUDALLE_REVISION" -o /tmp/rudalle.tgz \
+    && source="ru-dalle-$RUDALLE_REVISION" \
+    && tar -xzf /tmp/rudalle.tgz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/rudalle" \
+    && py=/opt/python310/bin/python \
+    && "$py" -m pip install --no-deps --target "$root/deps" more-itertools==8.12.0 PyWavelets==1.8.0 taming-transformers==0.0.1 \
+    && "$py" -m pip install --no-deps --target /tmp/rudalle-build Cython==0.29.37 setuptools==79.0.1 wheel==0.45.1 \
+    && PYTHONPATH=/tmp/rudalle-build "$py" -m pip install --no-deps --no-build-isolation --target "$root/deps" youtokentome==1.0.6 \
+    && rm -rf /tmp/rudalle.tgz /tmp/rudalle-build
+LABEL io.github.aca-lab.tianyi.rudalle=1

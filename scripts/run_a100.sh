@@ -125,6 +125,11 @@ case "$profile" in
                 GPU_ID=${GPU_ID:-0,1}
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lumina-mgpt/lumina_mgpt:/opt/tianyi/lumina-mgpt/lumina_mgpt/generate_examples:/opt/tianyi/lumina-mgpt:/opt/tianyi/lumina-mgpt/deps)
                 ;;
+            a100-cu124-rudalle)
+                required_label=io.github.aca-lab.tianyi.rudalle
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/rudalle:/opt/tianyi/rudalle/deps)
+                ;;
             a100-cu124-nextstep)
                 required_label=io.github.aca-lab.tianyi.nextstep
                 required_value=1

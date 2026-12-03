@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "ai-forever/rudalle-Malevich",
+    "revision": "87ef2bc10f02da71b61003aeed15cc6bbc0557cf",
+    "filename": "pytorch_model_v3.bin"
+  },
+  "auxiliary": {
+    "repo_id": "sberbank-ai/rudalle-utils",
+    "revision": "90537eeda1e5f237a9e4d845dd44bbc3747efe0c",
+    "allow_patterns": [
+      "bpe.model",
+      "vqgan.gumbelf8-sber-dwt.model.ckpt"
+    ]
+  },
+  "sampling": {
+    "top_k": 2048,
+    "top_p": 0.99
+  }
+}
