@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import torch
 from huggingface_hub import hf_hub_download, snapshot_download
+from safetensors import safe_open
 
 from tianyi.models.video_diffusion import read_requests
 
@@ -88,3 +89,17 @@ def generate_lora_clips(config_path, description, fuse):
             config["fps"],
             configure=partial(fuse, adapter=adapter),
         )
+
+
+@torch.no_grad()
+def fuse_ab_adapter(transformer, adapter, *, prefix, strength):
+    with safe_open(adapter, framework="pt", device="cpu") as state:
+        for key in state.keys():
+            if key.endswith(".lora_A.weight"):
+                name = key.removeprefix(prefix).removesuffix(".lora_A.weight")
+                weight = transformer.get_submodule(name).weight
+                down = state.get_tensor(key).to(weight.device, torch.float32)
+                up = state.get_tensor(key.replace(".lora_A.", ".lora_B.")).to(
+                    weight.device, torch.float32
+                )
+                weight.add_((up @ down).to(weight.dtype), alpha=strength)
