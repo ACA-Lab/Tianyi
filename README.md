@@ -88,6 +88,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [PixelArtRedmond (M000165)](tianyi/models/pixelart_redmond/) | [infer.py](tianyi/models/pixelart_redmond/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.0375 |
 | [StickersRedmond (M000166)](tianyi/models/stickers_redmond/) | [infer.py](tianyi/models/stickers_redmond/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.3 |
 | [StudioGhibli.Redmond V2 (M000167)](tianyi/models/studio_ghibli_redmond_v2/) | [infer.py](tianyi/models/studio_ghibli_redmond_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6187499999999999 |
+| [FLUX Dev2Pro (M000169)](tianyi/models/flux_dev2pro/) | [infer.py](tianyi/models/flux_dev2pro/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.78125 |
 | [Biriyani Food (M000170)](tianyi/models/biriyani_food/) | [infer.py](tianyi/models/biriyani_food/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [Shiba Dog (M000171)](tianyi/models/shiba_dog/) | [infer.py](tianyi/models/shiba_dog/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [Pony Diffusion (M000172)](tianyi/models/pony_diffusion/) | [infer.py](tianyi/models/pony_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
