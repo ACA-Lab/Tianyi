@@ -656,6 +656,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen-Image-Edit-Pruning (M001476)](tianyi/models/qwen_image_edit_pruning/) | [infer.py](tianyi/models/qwen_image_edit_pruning/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.71 |
 | [Ikea Instructions SDXL LoRA (M001483)](tianyi/models/ikea_instructions_xl/) | [infer.py](tianyi/models/ikea_instructions_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5125 |
 | [Kontext Big Head LoRA (M001485)](tianyi/models/kontext_big_head_lora/) | [infer.py](tianyi/models/kontext_big_head_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.568 |
+| [OpenFLUX.1 FP8 (M001487)](tianyi/models/openflux_1_fp8/) | [infer.py](tianyi/models/openflux_1_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Ostris Qwen Green-Screen Inpainting (M001488)](tianyi/models/qwen_green_screen_inpainting/) | [infer.py](tianyi/models/qwen_green_screen_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.586 |
 | [Watercolor Style SDXL LoRA (M001491)](tianyi/models/watercolor_style_xl/) | [infer.py](tianyi/models/watercolor_style_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.0875 |
 | [Ovedrive Qwen Edit 2509 NF4 (M001505)](tianyi/models/ovedrive_qwen_edit_2509_nf4/) | [infer.py](tianyi/models/ovedrive_qwen_edit_2509_nf4/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.808 |
