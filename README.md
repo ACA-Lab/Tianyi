@@ -1230,6 +1230,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX.1 Dev Dedistilled Mix Tuned FP8 (M002241)](tianyi/models/flux_dev_dedistilled_mix_fp8/) | [infer.py](tianyi/models/flux_dev_dedistilled_mix_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.887500 |
 | [wikeeyang Flux2-Klein-9B-True-V1 (M002242)](tianyi/models/flux2_klein_9b_true_v1/) | [infer.py](tianyi/models/flux2_klein_9b_true_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.782 |
 | [FLUX.2 Klein 9B True V2 (M002243)](tianyi/models/flux2_klein_9b_true_v2/) | [infer.py](tianyi/models/flux2_klein_9b_true_v2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
+| [Krea 2 Turbo HD FP8 (M002244)](tianyi/models/krea_2_turbo_hd_fp8/) | [infer.py](tianyi/models/krea_2_turbo_hd_fp8/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
 | [Magic Wan Image V2 (M002246)](tianyi/models/magic_wan_image_v2/) | [infer.py](tianyi/models/magic_wan_image_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8875 |
 | [SRPO Refine FP8 (M002247)](tianyi/models/srpo_refine_fp8/) | [infer.py](tianyi/models/srpo_refine_fp8/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Z-Image-Turbo-Art (M002248)](tianyi/models/z_image_turbo_art/) | [infer.py](tianyi/models/z_image_turbo_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
