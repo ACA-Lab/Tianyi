@@ -1,0 +1,21 @@
+{
+  "base": {
+    "repo_id": "krea/Krea-2-Turbo",
+    "revision": "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7"
+  },
+  "adapter": {
+    "repo_id": "yijunwang2/krea2-outpaint",
+    "revision": "89693244a3d284d98083bd03c648e7b141298a65",
+    "filename": "krea2_outpaint_rank32.safetensors"
+  },
+  "adapter_name": "outpaint",
+  "sampling": {
+    "width": 768,
+    "height": 512,
+    "num_inference_steps": 8,
+    "guidance_scale": 0.0,
+    "reference_max_pixels": 147456,
+    "encode_reference_in_prompt": false,
+    "kv_cache": false
+  }
+}

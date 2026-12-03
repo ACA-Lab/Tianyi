@@ -479,6 +479,19 @@ RUN mkdir -p /opt/tianyi/vibe \
     && PYTHONPATH=/opt/tianyi/vibe:/opt/tianyi/transformers457 python -c "from vibe.editor import ImageEditor"
 LABEL io.github.aca-lab.tianyi.vibe=1
 
+ARG KREA2_OUTPAINT_REVISION=89693244a3d284d98083bd03c648e7b141298a65
+ARG KREA2_REID_REVISION=121fb0183944f1befeb712d92e9ca07d0e282088
+RUN root=/opt/tianyi/krea2-edit \
+    && mkdir -p "$root/outpaint" "$root/reid" \
+    && outpaint="https://huggingface.co/yijunwang2/krea2-outpaint/resolve/$KREA2_OUTPAINT_REVISION" \
+    && reid="https://huggingface.co/yijunwang2/krea2-reid/resolve/$KREA2_REID_REVISION" \
+    && curl -fsSL "$outpaint/pipeline.py" -o "$root/outpaint/pipeline.py" \
+    && curl -fsSL "$outpaint/outpaint.py" -o "$root/outpaint/outpaint.py" \
+    && curl -fsSL "$outpaint/PIPELINE_LICENSE" -o "$root/outpaint/LICENSE" \
+    && curl -fsSL "$reid/pipeline.py" -o "$root/reid/pipeline.py" \
+    && curl -fsSL "$reid/PIPELINE_LICENSE" -o "$root/reid/LICENSE"
+LABEL io.github.aca-lab.tianyi.krea2-edit=1
+
 COPY krea-a100.patch /opt/tianyi/krea-a100.patch
 RUN . /opt/tianyi/video-sources.env \
     && mkdir /opt/phymotion /opt/krea /opt/ComfyUI \
