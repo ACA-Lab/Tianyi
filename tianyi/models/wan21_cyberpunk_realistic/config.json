@@ -1,0 +1,37 @@
+{
+  "models": [
+    {
+      "repo_id": "fofr/wan-14b-cyberpunk-realistic",
+      "revision": "ffd831435c495c94cef8004d80adfd2bac5d12d7",
+      "filename": "wan-14b-i2v-cyberpunk-realistic-lora.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "city96/Wan2.1-I2V-14B-480P-gguf",
+      "revision": "b4b6b3b3f0f64975fb33b1d5d1a46ca24e065f03",
+      "filename": "wan2.1-i2v-14b-480p-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_17f_1of5"
+}
