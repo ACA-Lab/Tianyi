@@ -983,6 +983,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [BK-SDM-Tiny (M001373)](tianyi/models/bk_sdm_tiny/) | [infer.py](tianyi/models/bk_sdm_tiny/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [Robo Diffusion (M001374)](tianyi/models/robo_diffusion/) | [infer.py](tianyi/models/robo_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65625 |
 | [Robo Diffusion 2 Base (M001375)](tianyi/models/robo_diffusion_2_base/) | [infer.py](tianyi/models/robo_diffusion_2_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [Terra-4M (M001376)](tianyi/models/terra_4m/) | [infer.py](tianyi/models/terra_4m/infer.py) | [evaluate.py · USGS 3DEP Clean-FID KID](evaluation/usgs_terrain/evaluate.py) | 0.221811982691288 |
 | [NAI Anime v1 Curated (M001377)](tianyi/models/nai_anime_v1_curated/) | [infer.py](tianyi/models/nai_anime_v1_curated/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.700000 |
 | [NAI Anime v1 Full (M001378)](tianyi/models/nai_anime_v1_full/) | [infer.py](tianyi/models/nai_anime_v1_full/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [NAI Anime V2 (M001379)](tianyi/models/nai_anime_v2/) | [infer.py](tianyi/models/nai_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.56875 |

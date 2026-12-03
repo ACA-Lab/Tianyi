@@ -827,6 +827,17 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers457:/opt/tianyi/parquet19)
                 ;;
+            a100-cu124-terra)
+                required_label=io.github.aca-lab.tianyi.terra-4m
+                required_value=1
+                bin="/opt/tianyi/vqgan-jax/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/terra-orbax -e XLA_PYTHON_CLIENT_PREALLOCATE=false)
+                ;;
+            a100-cu124-usgs)
+                required_label=io.github.aca-lab.tianyi.terra-4m
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/usgs-terrain -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+                ;;
             a100-cu124-vqgan-jax)
                 required_label=io.github.aca-lab.tianyi.vqgan-jax
                 required_value=1

@@ -2840,3 +2840,11 @@ LABEL io.github.aca-lab.tianyi.windowseat=1
 
 # SAM ViT-H supplies and scores the segmentation conditions.
 RUN /opt/python310/bin/python -m pip install --no-deps segment-anything==1.0
+
+# Terra restores the original Orbax checkpoint and scores USGS rasters with Clean-FID.
+RUN /opt/tianyi/vqgan-jax/bin/python -m pip install --no-deps --target /opt/tianyi/terra-orbax orbax-checkpoint==0.11.16 simplejson==3.20.2 \
+    && /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/usgs-terrain \
+        rasterio==1.4.4 affine==2.4.0 cligj==0.7.2 click-plugins==1.1.1.2 attrs==25.3.0 pyparsing==3.2.3 \
+    && PYTHONPATH=/opt/tianyi/usgs-terrain /opt/python310/bin/python -c "import rasterio, cleanfid" \
+    && PYTHONPATH=/opt/tianyi/terra-orbax /opt/tianyi/vqgan-jax/bin/python -c "from orbax.checkpoint import PyTreeCheckpointer"
+LABEL io.github.aca-lab.tianyi.terra-4m=1
