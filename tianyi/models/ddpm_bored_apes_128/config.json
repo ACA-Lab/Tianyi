@@ -1,0 +1,15 @@
+{
+  "repo_id": "CCMat/ddpm-bored-apes-128",
+  "revision": "25c5669747c59291293639b95787542ec9283d45",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "benchmark": "mayc",
+    "profile": "a100-cu124-py310",
+    "device": "cuda",
+    "batch_size": 16,
+    "kid_seed": 42
+  }
+}
