@@ -286,6 +286,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion v1.4 (M000398)](tianyi/models/stable_diffusion_v1_4/) | [infer.py](tianyi/models/stable_diffusion_v1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [CandyPunk (M000401)](tianyi/models/candy_punk/) | [infer.py](tianyi/models/candy_punk/infer.py) | [evaluate.py · GenEval100 (unmodified prompts)](evaluation/geneval/evaluate.py) | 0.10625 |
 | [CGI Animation (M000402)](tianyi/models/cgi_animation/) | [infer.py](tianyi/models/cgi_animation/infer.py) | [evaluate.py · GenEval100 (unmodified prompts)](evaluation/geneval/evaluate.py) | 0.10625 |
+| [ChemPunk (M000403)](tianyi/models/chem_punk/) | [infer.py](tianyi/models/chem_punk/infer.py) | [evaluate.py · GenEval100 (unmodified prompts)](evaluation/geneval/evaluate.py) | 0.10625 |
 | [Complex Lineart (M000404)](tianyi/models/complex_lineart/) | [infer.py](tianyi/models/complex_lineart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.375000 |
 | [CutAway (M000405)](tianyi/models/cutaway/) | [infer.py](tianyi/models/cutaway/infer.py) | [evaluate.py · GenEval100 (unmodified prompts)](evaluation/geneval/evaluate.py) | 0.10625 |
 | [Scaled LTXV FP16 (M000410)](tianyi/models/scaled_ltxv_fp16/) | [infer.py](tianyi/models/scaled_ltxv_fp16/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.615354 |

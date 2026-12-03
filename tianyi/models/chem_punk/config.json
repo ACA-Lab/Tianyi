@@ -1,0 +1,16 @@
+{
+  "embedding": {
+    "repo_id": "Conflictx/Chempunk",
+    "revision": "55a685530db700b13eb979cea68dda32a6e82cb6",
+    "filename": "ChemPunk-96.pt"
+  },
+  "token": "ChemPunk",
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 4,
+    "guidance_scale": 7.5,
+    "negative_prompt": null
+  }
+}
