@@ -2681,3 +2681,17 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH=/tmp/rudalle-build "$py" -m pip install --no-deps --no-build-isolation --target "$root/deps" youtokentome==1.0.6 \
     && rm -rf /tmp/rudalle.tgz /tmp/rudalle-build
 LABEL io.github.aca-lab.tianyi.rudalle=1
+
+# DALL-E Mini and Mega share the existing JAX CUDA and Flax runtime.
+COPY dalle-jax-api.patch /tmp/dalle-jax-api.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/dalle-jax && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/borisdayma/dalle-mini/tar.gz/$DALLE_MINI_REVISION" -o /tmp/dalle-mini.tgz \
+    && source="dalle-mini-$DALLE_MINI_REVISION" \
+    && tar -xOzf /tmp/dalle-mini.tgz "$source/LICENSE" > "$root/LICENSE" \
+    && tar -xzf /tmp/dalle-mini.tgz -C "$root" --strip-components=2 "$source/src/dalle_mini" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dalle-jax-api.patch \
+    && /opt/tianyi/vqgan-jax/bin/python -m pip install einops==0.8.2 emoji==2.14.1 ftfy==6.3.1 Unidecode==1.4.0 \
+    && PYTHONPATH="$root" /opt/tianyi/vqgan-jax/bin/python -c "from dalle_mini import DalleBart, DalleBartProcessor" \
+    && rm /tmp/dalle-mini.tgz
+LABEL io.github.aca-lab.tianyi.dalle-jax=1

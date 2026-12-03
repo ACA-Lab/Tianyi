@@ -1,0 +1,32 @@
+--- a/dalle_mini/model/partitions.py
++++ b/dalle_mini/model/partitions.py
+@@ -5 +5 @@
+-from jax.experimental import PartitionSpec as P
++from jax.sharding import PartitionSpec as P
+--- a/dalle_mini/model/modeling.py
++++ b/dalle_mini/model/modeling.py
+@@ -1602,2 +1602,2 @@
+-        attention_mask: Optional[jnp.DeviceArray] = None,
+-        decoder_attention_mask: Optional[jnp.DeviceArray] = None,
++        attention_mask: Optional[jax.Array] = None,
++        decoder_attention_mask: Optional[jax.Array] = None,
+--- a/dalle_mini/model/text.py
++++ b/dalle_mini/model/text.py
+@@ -6,0 +7 @@
++import os
+@@ -13 +13,0 @@
+-from huggingface_hub import hf_hub_download
+@@ -25,3 +25 @@
+-        wiki_word_frequency = hf_hub_download(
+-            "dalle-mini/dalle-mini", filename="enwiki-words-frequency.txt"
+-        )
++        wiki_word_frequency = os.environ["DALLE_MINI_WORD_FREQ"]
+--- a/dalle_mini/model/utils.py
++++ b/dalle_mini/model/utils.py
+@@ -4,3 +3,0 @@
+-
+-import wandb
+-
+@@ -18 +15 @@
+-                # wandb artifact
++                import wandb

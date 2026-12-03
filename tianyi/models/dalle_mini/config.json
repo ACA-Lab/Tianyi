@@ -1,0 +1,14 @@
+{
+  "checkpoint": {
+    "repo_id": "dalle-mini/dalle-mini",
+    "revision": "b379105618f722c8b215efb98c6b0b58e2cf9ea2",
+    "allow_patterns": [
+      "*.json",
+      "enwiki-words-frequency.txt",
+      "flax_model.msgpack",
+      "merges.txt"
+    ]
+  },
+  "condition_scale": 10.0,
+  "sampling": {}
+}
