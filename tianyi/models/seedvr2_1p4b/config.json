@@ -1,0 +1,21 @@
+{
+  "models": [
+    {
+      "repo_id": "lvladikov/SeedVR2-1.4B",
+      "revision": "a47293eab2562560ac4eaba531bd570bdaf29bca",
+      "folder": "diffusion_models",
+      "filename": "comfyui/seedvr2_distill_6L_1.4B_sharp_fp16_comfyui.safetensors"
+    },
+    {
+      "repo_id": "lvladikov/SeedVR2-1.4B",
+      "revision": "a47293eab2562560ac4eaba531bd570bdaf29bca",
+      "folder": "vae",
+      "filename": "ema_vae_fp16.safetensors"
+    }
+  ],
+  "custom_nodes": "/opt/tianyi/seedvr2-1p4b/nodes",
+  "server_args": [
+    "--reserve-vram",
+    "4"
+  ]
+}

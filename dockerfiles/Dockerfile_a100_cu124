@@ -1164,6 +1164,13 @@ RUN python -m venv --without-pip --system-site-packages /opt/comfy \
     && /opt/comfy/bin/python -m pip check \
     && /opt/comfy/bin/python -c "import torch, torchaudio, comfy_aimdo, comfy_kitchen, OpenImageIO; assert torch.__version__ == '2.6.0+cu124' and torchaudio.__version__ == '2.6.0+cu124'"
 
+# The author's SeedVR2 plug-in registers the distilled six-block architecture.
+ARG SEEDVR2_14_REV=a47293eab2562560ac4eaba531bd570bdaf29bca
+RUN plugin=/opt/tianyi/seedvr2-1p4b/nodes/ComfyUI-SeedVR2-1.4B \
+    && mkdir -p "$plugin" \
+    && curl -fsSL "https://huggingface.co/lvladikov/SeedVR2-1.4B/resolve/$SEEDVR2_14_REV/comfyui/ComfyUI-SeedVR2-1.4B/__init__.py" -o "$plugin/__init__.py"
+LABEL io.github.aca-lab.tianyi.seedvr2-1p4b=1
+
 # The LTX-Video 0.9.8 workflows use the original two-stage sampler and nodes.
 RUN . /opt/tianyi/video-sources.env \
     && core=/opt/tianyi/comfy-ltx098 \

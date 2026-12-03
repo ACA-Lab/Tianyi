@@ -1083,6 +1083,12 @@ case "$profile" in
                 bin="/opt/tianyi/ffmpeg44/bin:/opt/comfy/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/ComfyUI -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-seedvr2-1p4b)
+                required_label=io.github.aca-lab.tianyi.seedvr2-1p4b
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-comfy0185)
                 required_label=io.github.aca-lab.tianyi.comfy0185
                 required_value=1

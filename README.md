@@ -766,6 +766,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FuzzyHazel (M001207)](tianyi/models/fuzzyhazel/) | [infer.py](tianyi/models/fuzzyhazel/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6187499999999999 |
 | [TerDiT 600M EMA ternary (M001210)](tianyi/models/terdit_600m/) | [infer.py](tianyi/models/terdit_600m/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 162.542626 |
 | [Furry Diffusion (M001213)](tianyi/models/furry_diffusion/) | [infer.py](tianyi/models/furry_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.29375 |
+| [SeedVR2 1.4B (M001214)](tianyi/models/seedvr2_1p4b/) | [infer.py](tianyi/models/seedvr2_1p4b/infer.py) | [evaluate.py · ISS075 4× RGB PSNR (dB)](evaluation/nasa_iss075_sr/evaluate.py) | 24.97858554829773 dB（SSIM=0.6595517797497306） |
 | [DiffBIR v1 General (M001215)](tianyi/models/diffbir_v1_general/) | [infer.py](tianyi/models/diffbir_v1_general/infer.py) | [evaluate.py · 96-portrait restoration](evaluation/commons_portraits/evaluate.py) | 23.697578342853564 |
 | [AbsoluteReality (M001217)](tianyi/models/absolute_reality/) | [infer.py](tianyi/models/absolute_reality/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [DreamShaper 8 (ComfyUI) (M001219)](tianyi/models/dreamshaper_8_comfy/) | [infer.py](tianyi/models/dreamshaper_8_comfy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
