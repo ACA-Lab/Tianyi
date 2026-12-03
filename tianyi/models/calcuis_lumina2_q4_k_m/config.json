@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "repo_id": "calcuis/lumina-gguf",
+      "revision": "7e594eee76ffffdcc7240c81eb9686b73751481a",
+      "filename": "lumina2-q4_k_m.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "calcuis/lumina-gguf",
+      "revision": "7e594eee76ffffdcc7240c81eb9686b73751481a",
+      "filename": "gemma_2_2b_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/lumina-gguf",
+      "revision": "7e594eee76ffffdcc7240c81eb9686b73751481a",
+      "filename": "lumina2_vae_fp8.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "custom_nodes": "/opt/tianyi/calcuis-nodes",
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory"
+  ]
+}
