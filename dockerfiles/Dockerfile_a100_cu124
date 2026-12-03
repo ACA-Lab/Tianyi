@@ -431,6 +431,15 @@ RUN python -m pip install --no-deps --target /opt/tianyi/nunchaku "$NUNCHAKU_WHE
     && PYTHONPATH=/opt/tianyi/nunchaku python -c "import torch; from nunchaku.models.unets.unet_sdxl import NunchakuSDXLUNet2DConditionModel"
 LABEL io.github.aca-lab.tianyi.nunchaku=1
 
+# The Z-Image transformer uses newer Python modules with the same 1.0.1 CUDA extension.
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/nunchaku-z \
+    && curl -fsSL "https://codeload.github.com/nunchaku-tech/nunchaku/tar.gz/$NUNCHAKU_Z_REV" | tar -xz --strip-components=1 --wildcards -C /opt/tianyi/nunchaku-z \
+        '*/nunchaku' '*/LICENCE.txt' \
+    && ln -s /opt/tianyi/nunchaku/nunchaku/_C.cpython-310-x86_64-linux-gnu.so /opt/tianyi/nunchaku-z/nunchaku/ \
+    && PYTHONPATH=/opt/tianyi/nunchaku-z:/opt/tianyi/nunchaku python -c "from nunchaku import NunchakuZImageTransformer2DModel"
+LABEL io.github.aca-lab.tianyi.nunchaku-z=1
+
 # The Nunchaku Qwen edit runs used two Diffusers and Transformers combinations.
 RUN python -m pip install --no-deps --target /opt/tianyi/nunchaku-tr4562 transformers==4.56.2 tokenizers==0.22.1 \
     && PYTHONPATH=/opt/tianyi/nunchaku:/opt/tianyi/nunchaku-tr4562 python -c "from nunchaku import NunchakuQwenImageTransformer2DModel; from diffusers import QwenImageEditPlusPipeline" \
