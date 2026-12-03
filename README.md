@@ -991,6 +991,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Remade Rotate (M001720)](tianyi/models/remade_rotate/) | [infer.py](tianyi/models/remade_rotate/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.8197237297517661 |
 | [Remade Squish (M001721)](tianyi/models/remade_squish/) | [infer.py](tianyi/models/remade_squish/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7451595017739504 |
 | [Remade Super Saiyan (M001722)](tianyi/models/remade_super_saiyan/) | [infer.py](tianyi/models/remade_super_saiyan/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7779750312626257 |
+| [Remade Tsunami (M001723)](tianyi/models/remade_tsunami/) | [infer.py](tianyi/models/remade_tsunami/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6136695802589952 |
 | [Remade Zoom Call (M001725)](tianyi/models/remade_zoom_call/) | [infer.py](tianyi/models/remade_zoom_call/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6982253414659139 |
 | [FLUX Coloring Book LoRA (M001726)](tianyi/models/renderartist_flux_coloring_book/) | [infer.py](tianyi/models/renderartist_flux_coloring_book/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [FLUX Retro Comic LoRA (M001727)](tianyi/models/renderartist_flux_retro_comic/) | [infer.py](tianyi/models/renderartist_flux_retro_comic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
