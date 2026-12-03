@@ -1,0 +1,11 @@
+{
+  "controlnet": {
+    "repo_id": "promeai/FLUX.1-controlnet-lineart-promeai",
+    "revision": "912c5b6543db8dcf30c4e2426a5ebdc37fadb771"
+  },
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "controlnet_conditioning_scale": 0.6
+  }
+}
