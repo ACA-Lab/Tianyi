@@ -1,0 +1,34 @@
+{
+  "generator_device": "cuda:0",
+  "fps": 4,
+  "sampling": {
+    "height": 320,
+    "width": 576,
+    "num_frames": 12,
+    "num_inference_steps": 30,
+    "guidance_scale": 8.0,
+    "output_type": "np"
+  },
+  "placement": "cuda",
+  "checkpoint": {
+    "repo_id": "camenduru/potat1",
+    "revision": "0025067347b65c89c56353259c41912b5de6fe7e",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin"
+    ]
+  },
+  "dtype": "float16",
+  "vae_slicing": false,
+  "vae_tiling": false
+}
