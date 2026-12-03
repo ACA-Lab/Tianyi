@@ -1,0 +1,13 @@
+{
+  "dataset": {
+    "repo_id": "jordyvl/RVL-CDIP-N",
+    "repo_type": "dataset",
+    "revision": "ddb0790ab02248267a37192dcbc741258601d758",
+    "filename": "data/test-00001-of-00005-a29fe609092d15f7.parquet"
+  },
+  "shard_start": 201,
+  "first_row": 337,
+  "count": 57,
+  "label": 4,
+  "seed": 42
+}
