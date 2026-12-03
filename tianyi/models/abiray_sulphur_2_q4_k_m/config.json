@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "repo_id": "Abiray/Sulphur-2-base-GGUF",
+      "revision": "2f3c86a0099a35e2afe8b9f6e6f255900d4fd67b",
+      "filename": "sulphur_dev-Q4_K_M.gguf",
+      "folder": "unet",
+      "sha256": "b1cb48491adc6a08a17610a84b1c26bc3d71d7a76326b2ebf73e5a02307e74df"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+      "folder": "latent_upscale_models",
+      "sha256": "93800de87dbc448b5b31f3c5c3a1579ba6335151de061a564f6f026b0fc770ad"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    },
+    {
+      "repo_id": "SulphurAI/Sulphur-2-base",
+      "revision": "65587bbb38c700622f9434a16e732c8b280c115e",
+      "filename": "distill_loras/ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+      "folder": "loras",
+      "sha256": "e970f64a2ce5469491fb1714a3fa72c8b606fa82affff0531e836dbc91d31f34"
+    }
+  ],
+  "server_args": [],
+  "vbench_metric": "vbench_macro_mean_16",
+  "vbench_decoded_frames": 241
+}
