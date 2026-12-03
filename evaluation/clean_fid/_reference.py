@@ -72,3 +72,24 @@ def lsun_validation(directory, category, working):
                 (directory / f"{prefix}_val_{count:04d}.jpg").write_bytes(image)
                 count += 1
     return count
+
+
+def pokemon_artwork(directory):
+    revision = "1b3b7c0a538dd2226ae08d0d2f8955125075bbd4"
+    base = f"https://raw.githubusercontent.com/PokeAPI/sprites/{revision}/sprites/pokemon/other/official-artwork"
+    cache = (
+        Path(torch.hub.get_dir()) / "datasets" / "pokeapi-official-artwork" / revision
+    )
+    cache.mkdir(parents=True, exist_ok=True)
+    for number in range(1, 152):
+        path = cache / f"{number}.png"
+        if not path.exists():
+            torch.hub.download_url_to_file(f"{base}/{number}.png", str(path))
+        with Image.open(path) as source:
+            image = source.convert("RGBA")
+        white = Image.new("RGBA", image.size, (255, 255, 255, 255))
+        rgb = Image.alpha_composite(white, image).convert("RGB")
+        rgb.resize((64, 64), Image.Resampling.BICUBIC).save(
+            directory / f"{number:03d}.png"
+        )
+    return 151

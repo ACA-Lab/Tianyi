@@ -9,7 +9,7 @@ import cleanfid
 import torch
 from cleanfid import fid
 
-from evaluation.clean_fid._reference import cifar_test, lsun_validation
+from evaluation.clean_fid._reference import cifar_test, lsun_validation, pokemon_artwork
 from evaluation.clean_fid.inaturalist import cat_photos
 from evaluation.clean_fid.metrics import prepare_inception, score_folders
 from evaluation.commons_portraits.data import references
@@ -67,6 +67,8 @@ def main():
             reference.mkdir()
             if dataset == "cifar10_test":
                 count = cifar_test(reference)
+            elif dataset == "pokeapi_first_generation":
+                count = pokemon_artwork(reference)
             elif dataset == "commons2025_portraits":
                 for position, image in references():
                     image.save(reference / f"{position:03d}.png")

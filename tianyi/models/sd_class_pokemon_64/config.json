@@ -1,0 +1,16 @@
+{
+  "repo_id": "hangjoni/sd-class-pokemon-64",
+  "revision": "eddd90454447dfe3fa438f14ad1e4f440d4b9900",
+  "component_layout": "flat",
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "generator_device": "cuda",
+  "evaluation": {
+    "profile": "a100-cu117-eval",
+    "batch_size": 32,
+    "kid_seed": 42,
+    "reference": "pokeapi_first_generation",
+    "reference_count": 151
+  },
+  "use_safetensors": false
+}
