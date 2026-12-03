@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Squish",
+    "revision": "1e0810850eac92c9a43cd7c7332df321f0d5bcc9",
+    "filename": "squish_18.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}
