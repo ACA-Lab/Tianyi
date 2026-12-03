@@ -1,0 +1,30 @@
+{
+  "checkpoint": {
+    "repo_id": "briaai/Fibo-Edit-RMBG",
+    "revision": "7587a2775b0763cead161cba02a2c2708d2b0d86",
+    "files": {
+      "tokenizer/chat_template.jinja": "3e0e275a527f249670056e0078e474eadbdd007c134b4fdfae5a7b3089702814",
+      "transformer/config.json": "b360f7b89244596e3a2498024fa665be99806b6a62ffbc737baee0665ffab325",
+      "text_encoder/config.json": "41f11dc7854b38596cd7c80c8bc1283e4a15903303ca59cb8f1469d1e0e9e8e2",
+      "vae/config.json": "318f5f01e7c66a86a299ffb5019136f96bc22d1628dd2871ecebd75ad87859c2",
+      "transformer/diffusion_pytorch_model-00001-of-00002.safetensors": "a843c36543dbad7b550ad496bdc41384ce82a80759c11e25e785fb339444de65",
+      "transformer/diffusion_pytorch_model-00002-of-00002.safetensors": "80a364eb0d18dfaa7864abfdb380b45ff795e50ad53d838111367f36f5b52c14",
+      "vae/diffusion_pytorch_model.safetensors": "230496cb59ff85bc9c040487737c4062480cb61c71e697b197b4c30142f2a0da",
+      "transformer/diffusion_pytorch_model.safetensors.index.json": "9cacb65cc505b325342f93671732c55a6f27152dc7f477768d8c32313cfedbd1",
+      "text_encoder/generation_config.json": "fd529fb204b914b058be08b3865bbc77e394567dc11bdf69d71524a72e611175",
+      "text_encoder/model-00001-of-00002.safetensors": "e5eed4113a925264c33e3cdf76cd9f547c06a207ef2270914a7274a2bf685ffd",
+      "text_encoder/model-00002-of-00002.safetensors": "6c3ad90646457295723e4da5ee8afac47006e20407b122df5174693dd8d68a43",
+      "text_encoder/model.safetensors.index.json": "e3a7254c086c4a78f95ad5864f435d165ffed1ed8998326ce5107b4423c15b76",
+      "model_index.json": "2b13f874cbf28f3edb0229450904e12da7927d41c9df4d17753a5f46d42e7947",
+      "scheduler/scheduler_config.json": "5430f2d5b51aac24f9f88b020253d7135d676aa0aca439017fe1f1cbb73e2a58",
+      "tokenizer/special_tokens_map.json": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515",
+      "tokenizer/tokenizer.json": "7b6a500b662a34eb3f0374db856ba4ad7de4c81040571d78dc0d357238930005",
+      "tokenizer/tokenizer_config.json": "59a64b39f05ee0acf7479bbccf99a44d9e481c1a4a494eb03838ae3c35eb29be"
+    }
+  },
+  "sampling": {
+    "instruction": "Generate a detailed grayscale alpha matte. Map the opaque foreground to white and the background to black. Produce soft, anti-aliased grayscale gradients at the edges of the subject to represent fine details and transparency.",
+    "num_inference_steps": 10,
+    "guidance_scale": 1.0
+  }
+}
