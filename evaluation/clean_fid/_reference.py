@@ -12,7 +12,7 @@ import lmdb
 import numpy as np
 import torch
 from huggingface_hub import hf_hub_download
-from PIL import Image
+from PIL import Image, ImageOps
 
 CIFAR_URL = "https://cave.cs.toronto.edu/kriz/cifar-10-python.tar.gz"
 CIFAR_SHA256 = "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce"
@@ -133,3 +133,20 @@ def shoe_photos(directory):
             rgb = image.convert("RGB").resize((128, 128), Image.Resampling.BICUBIC)
             rgb.save(directory / f"test-{source_row:05d}.png")
     return len(rows)
+
+
+def architecture_photos(directory):
+    paths = Path(__file__).with_name("architecture_images.txt").read_text().splitlines()
+    for position, name in enumerate(paths):
+        source = hf_hub_download(
+            "0xgr3y/arch-building-dataset",
+            name,
+            revision="649a1ae49e5859742fa10776ca8e34e62e0489b2",
+            repo_type="dataset",
+        )
+        with Image.open(source) as image:
+            rgb = ImageOps.exif_transpose(image).convert("RGB")
+            rgb.resize((32, 32), Image.Resampling.BICUBIC).save(
+                directory / f"{position:04d}.png"
+            )
+    return len(paths)

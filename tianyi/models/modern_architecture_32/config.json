@@ -1,0 +1,16 @@
+{
+  "repo_id": "benlehrburger/modern-architecture-32",
+  "revision": "850a208a07c817d2ca29075caec648abf7914ea1",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 20,
+  "batch_size": 1,
+  "generator_device": "cuda",
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "modern_architecture",
+    "reference_count": 166,
+    "batch_size": 8,
+    "kid_seed": 0
+  }
+}
