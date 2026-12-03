@@ -1632,6 +1632,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [CogVideoX1.5-5B (M002324)](tianyi/models/zai_cogvideox_15_5b/) | [infer.py](tianyi/models/zai_cogvideox_15_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.566706 |
 | [CogVideoX1.5-5B I2V (M002325)](tianyi/models/zai_cogvideox_15_5b_i2v/) | [infer.py](tianyi/models/zai_cogvideox_15_5b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7799619103081867 |
 | [CogView4 6B (M002327)](tianyi/models/cogview4_6b/) | [infer.py](tianyi/models/cogview4_6b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
+| [GLM-Image (M002328)](tianyi/models/glm_image_edit/) | [infer.py](tianyi/models/glm_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.430 |
 | [ImageReward (M002329)](tianyi/models/image_reward/) | [infer.py](tianyi/models/image_reward/infer.py) | [evaluate.py · Official pairwise preference accuracy](evaluation/image_reward/evaluate.py) | 0.6515080481325207 |
 | [ZB-Tech Text-to-Image (M002333)](tianyi/models/zb_tech_text_to_image/) | [infer.py](tianyi/models/zb_tech_text_to_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [SiT-ReDi XL/2 (M002334)](tianyi/models/sit_redi_xl2/) | [infer.py](tianyi/models/sit_redi_xl2/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 163.424285 |

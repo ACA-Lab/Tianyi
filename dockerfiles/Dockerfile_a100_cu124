@@ -256,6 +256,13 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers037 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers037 python -c "from diffusers import Flux2KleinPipeline"
 LABEL io.github.aca-lab.tianyi.diffusers037=1
 
+# Diffusers 0.37 imports the legacy Flax filename when loading Transformers components.
+RUN target=/opt/tianyi/transformers500 \
+    && /opt/sdxs/bin/python -m pip install --no-deps --target "$target" transformers==5.0.0 \
+    && printf '\nFLAX_WEIGHTS_NAME = "flax_model.msgpack"\n' >> "$target/transformers/utils/__init__.py" \
+    && PYTHONPATH="$target:/opt/tianyi/diffusers037" /opt/sdxs/bin/python -c 'from diffusers.pipelines.glm_image import GlmImagePipeline'
+LABEL io.github.aca-lab.tianyi.glm-image=1
+
 
 # Install Flash SD3's scheduler alongside the native scheduler mixins it imports.
 RUN . /opt/tianyi/model-sources.env \

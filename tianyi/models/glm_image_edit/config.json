@@ -1,0 +1,23 @@
+{
+  "checkpoint": {
+    "repo_id": "zai-org/GLM-Image",
+    "revision": "2c433cc0cbc293bde2ac8ca9624f279b5d23fcf4",
+    "allow_patterns": [
+      "model_index.json",
+      "processor/*",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "transformer/*",
+      "vae/*",
+      "vision_language_encoder/*"
+    ]
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1056,
+    "num_inference_steps": 50,
+    "guidance_scale": 1.5,
+    "max_sequence_length": 2048
+  }
+}
