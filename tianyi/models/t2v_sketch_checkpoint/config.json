@@ -1,0 +1,31 @@
+{
+  "generator_device": "cuda:0",
+  "fps": 4,
+  "sampling": {
+    "height": 256,
+    "width": 384,
+    "num_frames": 12,
+    "num_inference_steps": 30,
+    "guidance_scale": 8.0,
+    "output_type": "np"
+  },
+  "placement": "cuda",
+  "checkpoint": {
+    "repo_id": "Hmrishav/t2v_sketch-lora",
+    "revision": "049249c7d851c41036e610317a6e1b902baf771c",
+    "allow_patterns": [
+      "checkpoint-2500/model_index.json",
+      "checkpoint-2500/scheduler/scheduler_config.json",
+      "checkpoint-2500/text_encoder/config.json",
+      "checkpoint-2500/text_encoder/model.safetensors",
+      "checkpoint-2500/tokenizer/merges.txt",
+      "checkpoint-2500/tokenizer/special_tokens_map.json",
+      "checkpoint-2500/tokenizer/tokenizer_config.json",
+      "checkpoint-2500/tokenizer/vocab.json",
+      "checkpoint-2500/unet/config.json",
+      "checkpoint-2500/unet/diffusion_pytorch_model.safetensors",
+      "checkpoint-2500/vae/config.json",
+      "checkpoint-2500/vae/diffusion_pytorch_model.safetensors"
+    ]
+  }
+}

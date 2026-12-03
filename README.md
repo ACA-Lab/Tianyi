@@ -389,6 +389,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [herooooooooo/sd-class-butterflies-32 (M000811)](tianyi/models/herooooooooo_butterflies_32/) | [infer.py](tianyi/models/herooooooooo_butterflies_32/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 273.3105927740214 |
 | [FFXIV Cinematic Style v1.1 (M000812)](tianyi/models/ffxiv_cinematic_style/) | [infer.py](tianyi/models/ffxiv_cinematic_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [LTX 2.3 FP8 Quants (M000821)](tianyi/models/ltx23_quants/) | [infer.py](tianyi/models/ltx23_quants/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.559336 |
+| [T2V Sketch Checkpoint 2500 (M000823)](tianyi/models/t2v_sketch_checkpoint/) | [infer.py](tianyi/models/t2v_sketch_checkpoint/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.581961 |
 | [AOM3 HLL4 Final (M000824)](tianyi/models/aom3_hll4_final/) | [infer.py](tianyi/models/aom3_hll4_final/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [Hongyu12123/sd-class-butterflies-32 (M000825)](tianyi/models/hongyu_butterflies_32/) | [infer.py](tianyi/models/hongyu_butterflies_32/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 340.5316866670014 |
 | [AniReal (M000826)](tianyi/models/anireal/) | [infer.py](tianyi/models/anireal/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
