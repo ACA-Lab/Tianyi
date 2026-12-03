@@ -2,11 +2,14 @@
 
 import hashlib
 import io
+import json
 import pickle
 import shutil
 import tarfile
 import zipfile
 from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 import lmdb
 import numpy as np
@@ -98,6 +101,34 @@ def pokemon_artwork(directory):
             directory / f"{number:03d}.png"
         )
     return 151
+
+
+def few_shot_anime_faces(directory, size):
+    manifest = Path(__file__).with_name("few_shot_anime_face.sha256")
+    digests = manifest.read_text().splitlines()
+    query = {
+        "dataset": "huggan/few-shot-anime-face",
+        "revision": "07ca20da8baf5a0e04029236a7d9de706e05966b",
+        "config": "default",
+        "split": "train",
+    }
+    endpoint = "https://datasets-server.huggingface.co/rows"
+    for offset in range(0, len(digests), 100):
+        expected = digests[offset : offset + 100]
+        params = urlencode({**query, "offset": offset, "length": len(expected)})
+        with urlopen(f"{endpoint}?{params}", timeout=30) as response:
+            rows = json.load(response)["rows"]
+        for entry, digest in zip(rows, expected, strict=True):
+            with urlopen(entry["row"]["image"]["src"], timeout=30) as response:
+                data = response.read()
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError(f"Reference JPEG changed at row {entry['row_idx']}")
+            with Image.open(io.BytesIO(data)) as image:
+                rgb = image.convert("RGB").resize(
+                    (size, size), Image.Resampling.LANCZOS
+                )
+                rgb.save(directory / f"{entry['row_idx']:03d}.png")
+    return len(digests)
 
 
 def hf_parquet_rgb(directory, source, size):

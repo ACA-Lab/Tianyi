@@ -753,6 +753,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Hitokomoru Diffusion v2 (M001152)](tianyi/models/hitokomoru_diffusion_v2/) | [infer.py](tianyi/models/hitokomoru_diffusion_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325 |
 | [FLUX Yarn Art (M001154)](tianyi/models/flux_yarn_art/) | [infer.py](tianyi/models/flux_yarn_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [Diffree (M001160)](tianyi/models/diffree/) | [infer.py](tianyi/models/diffree/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.518 |
+| [DDPM Anime Faces 64 (M001161)](tianyi/models/ddpm_anime_faces_64/) | [infer.py](tianyi/models/ddpm_anime_faces_64/infer.py) | [evaluate.py · Clean-FID (100 vs 120)](evaluation/clean_fid/evaluate.py) | 196.6603261276772 |
 | [OmniVGGT (M001163)](tianyi/models/omnivggt/) | [infer.py](tianyi/models/omnivggt/infer.py) | [evaluate.py · ETH3D depth AbsRel](evaluation/eth3d_scene_depth/evaluate.py) | 0.024097139139970143 |
 | [ControlNet SD 1.5 InstructPix2Pix (M001165)](tianyi/models/controlnet_sd15_instructpix2pix/) | [infer.py](tianyi/models/controlnet_sd15_instructpix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
 | [ControlNet SD1.5 Shuffle (M001166)](tianyi/models/controlnet_sd15_shuffle_coco25/) | [infer.py](tianyi/models/controlnet_sd15_shuffle_coco25/infer.py) | [evaluate.py · COCO25 histogram similarity](evaluation/coco_control/evaluate.py) | 0.9518238095 |

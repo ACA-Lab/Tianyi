@@ -1,0 +1,19 @@
+{
+  "model": {
+    "repo_id": "LittleNyima/ddpm-anime-faces-64",
+    "revision": "c950b469017adfc9597086c3b534ca345175d5a5"
+  },
+  "sampling": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02
+  },
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "few_shot_anime_faces",
+    "reference_size": 64,
+    "reference_count": 120,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}
