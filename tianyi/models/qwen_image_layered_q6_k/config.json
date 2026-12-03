@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "repo_id": "unsloth/Qwen-Image-Layered-GGUF",
+    "revision": "c83e10072f369c67db4a88c71ee63871b6b4ad90",
+    "filename": "qwen-image-layered-Q6_K.gguf"
+  },
+  "base": {
+    "repo_id": "Qwen/Qwen-Image-Layered",
+    "revision": "8f0ca708dfff6ba1dd5f2d85d78f8c108a040bcf",
+    "allow_patterns": [
+      "model_index.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "processor/*",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "vae/*"
+    ]
+  },
+  "sampling": {
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " ",
+    "num_inference_steps": 50,
+    "num_images_per_prompt": 1,
+    "layers": 2,
+    "resolution": 640,
+    "cfg_normalize": true,
+    "use_en_prompt": true
+  }
+}

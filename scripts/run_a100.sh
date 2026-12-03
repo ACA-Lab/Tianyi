@@ -1312,7 +1312,7 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.mmlu-t5gemma
                 required_value=1
                 bin="/opt/sdxs/bin:$bin"
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/mmlu-t5gemma)
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/mmlu-t5gemma:/opt/tianyi/gguf:/opt/tianyi/skimage025)
                 ;;
             a100-cu124-uno)
                 required_label=io.github.aca-lab.tianyi.uno
