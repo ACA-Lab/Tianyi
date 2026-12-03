@@ -1,11 +1,17 @@
 """Generate HunyuanVideo clips with the native single-device sampler."""
 
+import json
 import os
 import random
+from functools import partial
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import torch
+from huggingface_hub import hf_hub_download, snapshot_download
+
+from tianyi.models.video_diffusion import read_requests
 
 
 def generate_clips(root, sampling, requests, fps, *, configure=None):
@@ -62,3 +68,23 @@ def generate_clips(root, sampling, requests, fps, *, configure=None):
             output = Path(row["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
             save_videos_grid(video.unsqueeze(0), str(output), fps=fps)
+
+
+def generate_lora_clips(config_path, description, fuse):
+    requests = read_requests(description)
+    config = json.loads(config_path.read_text())
+    base = Path(snapshot_download(**config["base"]))
+    encoders = Path(snapshot_download(**config["encoders"]))
+    adapter = hf_hub_download(**config["adapter"])
+    with TemporaryDirectory(prefix="hunyuan-lora-") as folder:
+        root = Path(folder)
+        (root / "hunyuan-video-t2v-720p").symlink_to(base / "hunyuan-video-t2v-720p")
+        for name in ("text_encoder", "text_encoder_2"):
+            (root / name).symlink_to(encoders / name)
+        generate_clips(
+            root,
+            config["sampling"],
+            requests,
+            config["fps"],
+            configure=partial(fuse, adapter=adapter),
+        )
