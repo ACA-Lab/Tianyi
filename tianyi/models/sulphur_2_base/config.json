@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "repo_id": "SulphurAI/Sulphur-2-base",
+      "revision": "65587bbb38c700622f9434a16e732c8b280c115e",
+      "filename": "sulphur_dev_fp8mixed.safetensors",
+      "folder": "checkpoints",
+      "sha256": "41c999575859c528ff108022246a5524960a778c18742696971c9b0aadb4f70f"
+    },
+    {
+      "repo_id": "SulphurAI/Sulphur-2-base",
+      "revision": "65587bbb38c700622f9434a16e732c8b280c115e",
+      "filename": "distill_loras/ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+      "folder": "loras",
+      "sha256": "e970f64a2ce5469491fb1714a3fa72c8b606fa82affff0531e836dbc91d31f34"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+      "folder": "latent_upscale_models",
+      "sha256": "93800de87dbc448b5b31f3c5c3a1579ba6335151de061a564f6f026b0fc770ad"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "2",
+    "--reserve-vram",
+    "7",
+    "--cpu-vae"
+  ],
+  "vbench_metric": "vbench_macro_mean_16",
+  "vbench_decoded_frames": 241
+}

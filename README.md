@@ -1086,6 +1086,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Ghibli Cartoon LoRA (M001980)](tianyi/models/strangerzone_flux_ghibli_cartoon/) | [infer.py](tianyi/models/strangerzone_flux_ghibli_cartoon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
 | [HunyuanVideo Cartoon LoRA (M001981)](tianyi/models/hunyuan_cartoon_lora/) | [infer.py](tianyi/models/hunyuan_cartoon_lora/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.5579970549329745 |
 | [Qwen Image Edit LoRA Collection (M001982)](tianyi/models/qwen_edit_lora_collection/) | [infer.py](tianyi/models/qwen_edit_lora_collection/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.748 |
+| [Sulphur 2 Base (M001985)](tianyi/models/sulphur_2_base/) | [infer.py](tianyi/models/sulphur_2_base/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.651859 |
 | [Pokémon Trainer Sprites Pixel Art FLUX (M001994)](tianyi/models/flux_pokemon_trainer_sprites/) | [infer.py](tianyi/models/flux_pokemon_trainer_sprites/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.01875 |
 | [7th Test (M001995)](tianyi/models/seventh_test/) | [infer.py](tianyi/models/seventh_test/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Sygil Diffusion (M001998)](tianyi/models/sygil_diffusion/) | [infer.py](tianyi/models/sygil_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
