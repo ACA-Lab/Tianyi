@@ -1,0 +1,15 @@
+{
+  "models": [
+    {
+      "repo_id": "neta-art/Neta-Lumina",
+      "revision": "65c078e75781946e9f3423fe41457adae3eba3cd",
+      "filename": "neta-lumina-v1.0-all-in-one.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "prompt_prefix": "You are an assistant designed to generate anime images based on textual prompts. <Prompt Start> ",
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--disable-cuda-malloc"
+  ]
+}
