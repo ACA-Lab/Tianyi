@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "Lightricks/LTX-2",
+      "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+      "filename": "ltx-2-19b-dev-fp8.safetensors",
+      "folder": "checkpoints"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2",
+      "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+      "filename": "ltx-2-19b-distilled-lora-384.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "12",
+    "--cpu-vae"
+  ],
+  "custom_nodes": "ltx19_nodes"
+}

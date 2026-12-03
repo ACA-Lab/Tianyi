@@ -172,6 +172,7 @@ def run_text_workflow(
     description,
     prepare_adapter=None,
     *,
+    load_workflow=None,
     seed_nodes=("12",),
     seed_field="noise_seed",
     save_node="21",
@@ -194,7 +195,10 @@ def run_text_workflow(
         parser.error("--prompt requires --output")
 
     config = json.loads((model_dir / "config.json").read_text())
-    graph = json.loads((model_dir / "workflow.json").read_text())
+    if load_workflow:
+        config, graph = load_workflow(config)
+    else:
+        graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory(prefix="ltx-") as tmp:
         work = Path(tmp)
         prepare_workspace(

@@ -1,0 +1,10 @@
+{
+  "adapter": {
+    "repo_id": "oumoumad/clay-stop-motion-lora-ngtvspc",
+    "revision": "5fc7d38796412e7b0d89a399532c4d58b4047145",
+    "filename": "ltx-2_NGTVSPC_07500.safetensors",
+    "folder": "loras"
+  },
+  "vbench_metric": "vbench_macro_mean_16dims_T2V_proxy_15prompts_65f_576x320_8step",
+  "vbench_decoded_frames": 65
+}
