@@ -6,22 +6,20 @@ from pathlib import Path
 import torch
 import videox_fun
 import yaml
-from diffusers import FlowMatchEulerDiscreteScheduler
 from huggingface_hub import snapshot_download
-from transformers import AutoTokenizer
 from videox_fun.models import (
     AutoencoderKLWan,
     CLIPModel,
-    WanT5EncoderModel,
     WanTransformer3DModel,
 )
 from videox_fun.models.cache_utils import get_teacache_coefficients
 from videox_fun.pipeline.pipeline_wan_fun_control import WanFunControlPipeline
 from videox_fun.pipeline.pipeline_wan_fun_inpaint import WanFunInpaintPipeline
 from videox_fun.utils.fp8_optimization import replace_parameters_by_name
-from videox_fun.utils.utils import filter_kwargs, get_image_to_video_latent
+from videox_fun.utils.utils import get_image_to_video_latent
 
 from tianyi.models.video_diffusion import read_requests, write_rounded_video
+from tianyi.models.wan_fun_components import load_components
 
 
 def load_pipeline(config):
@@ -38,17 +36,7 @@ def load_pipeline(config):
         low_cpu_mem_usage=True,
         torch_dtype=dtype,
     )
-    vae_options = settings["vae_kwargs"]
-    vae = AutoencoderKLWan.from_pretrained(
-        str(root / vae_options["vae_subpath"]), additional_kwargs=vae_options
-    ).to(dtype)
-    text_options = settings["text_encoder_kwargs"]
-    text_encoder = WanT5EncoderModel.from_pretrained(
-        str(root / text_options["text_encoder_subpath"]),
-        additional_kwargs=text_options,
-        low_cpu_mem_usage=True,
-        torch_dtype=dtype,
-    ).eval()
+    components = load_components(root, settings, AutoencoderKLWan)
     clip_encoder = (
         CLIPModel.from_pretrained(
             str(root / settings["image_encoder_kwargs"]["image_encoder_subpath"])
@@ -56,23 +44,13 @@ def load_pipeline(config):
         .to(dtype)
         .eval()
     )
-    scheduler = FlowMatchEulerDiscreteScheduler(
-        **filter_kwargs(FlowMatchEulerDiscreteScheduler, settings["scheduler_kwargs"])
-    )
     pipeline = (
         WanFunInpaintPipeline
         if config["pipeline"] == "inpaint"
         else WanFunControlPipeline
     )
     pipe = pipeline(
-        transformer=transformer,
-        vae=vae,
-        tokenizer=AutoTokenizer.from_pretrained(
-            root / text_options["tokenizer_subpath"]
-        ),
-        text_encoder=text_encoder,
-        scheduler=scheduler,
-        clip_image_encoder=clip_encoder,
+        transformer=transformer, clip_image_encoder=clip_encoder, **components
     )
     if config["placement"] == "sequential":
         replace_parameters_by_name(transformer, ["modulation"], device="cuda")

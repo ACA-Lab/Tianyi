@@ -436,6 +436,8 @@ RUN PYTHONPATH=/opt/tianyi/videox-fun python -c "from videox_fun.pipeline.pipeli
 LABEL io.github.aca-lab.tianyi.wan21-fun=1
 RUN PYTHONPATH=/opt/tianyi/videox-fun python -c "from videox_fun.data.utils import process_pose_file"
 LABEL io.github.aca-lab.tianyi.wan21-fun-camera=1
+RUN PYTHONPATH=/opt/tianyi/videox-fun python -c "from videox_fun.pipeline.pipeline_wan2_2_fun_control import Wan2_2FunControlPipeline; from videox_fun.pipeline.pipeline_wan2_2_fun_inpaint import Wan2_2FunInpaintPipeline; from videox_fun.utils.lora_utils import merge_lora"
+LABEL io.github.aca-lab.tianyi.wan22-fun=1
 
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \

@@ -16,6 +16,14 @@ files=(
     videox_fun/pipeline/pipeline_cogvideox_fun_inpaint.py
     videox_fun/utils/utils.py
     config/wan2.1/wan_civitai.yaml
+    config/wan2.2/wan_civitai_i2v.yaml
+    config/wan2.2/wan_civitai_5b.yaml
+    asset/pose.mp4
+    videox_fun/pipeline/pipeline_wan2_2_fun_inpaint.py
+    videox_fun/pipeline/pipeline_wan2_2_fun_control.py
+    videox_fun/models/wan_vae3_8.py
+    videox_fun/utils/group_offload.py
+    videox_fun/utils/lora_utils.py
     asset/Pan_Left.txt
     videox_fun/data/utils.py
     videox_fun/models/wan_transformer3d.py
@@ -46,7 +54,7 @@ from .cogvideox_transformer3d import CogVideoXTransformer3DModel
 from .cogvideox_vae import AutoencoderKLCogVideoX
 from .wan_image_encoder import CLIPModel
 from .wan_text_encoder import WanT5EncoderModel
-from .wan_transformer3d import WanTransformer3DModel
+from .wan_transformer3d import Wan2_2Transformer3DModel, WanTransformer3DModel
 from .wan_vae import AutoencoderKLWan
 PY
 cat > "$pkg/utils/__init__.py" <<'PYINIT'
