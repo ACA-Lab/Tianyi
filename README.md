@@ -804,6 +804,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Ton618 Only Stickers LoRA (M001593)](tianyi/models/prithiv_flux_ton618_stickers/) | [infer.py](tianyi/models/prithiv_flux_ton618_stickers/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [FLUX Ton618 Tarot Cards LoRA (M001594)](tianyi/models/prithiv_flux_ton618_tarot/) | [infer.py](tianyi/models/prithiv_flux_ton618_tarot/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
 | [360 Diffusion LoRA (M001595)](tianyi/models/panorama_360_diffusion_lora/) | [infer.py](tianyi/models/panorama_360_diffusion_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.50625 |
+| [Qwen 360 Diffusion (M001598)](tianyi/models/qwen_360_diffusion/) | [infer.py](tianyi/models/qwen_360_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [Openjourney (M001600)](tianyi/models/openjourney/) | [infer.py](tianyi/models/openjourney/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Openjourney LoRA (M001601)](tianyi/models/openjourney_lora/) | [infer.py](tianyi/models/openjourney_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65625 |
 | [Openjourney v4 (M001602)](tianyi/models/openjourney_v4/) | [infer.py](tianyi/models/openjourney_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
