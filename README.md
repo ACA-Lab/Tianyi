@@ -900,6 +900,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OpenNiji (M001858)](tianyi/models/open_niji/) | [infer.py](tianyi/models/open_niji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Shuttle 3 Diffusion (M001865)](tianyi/models/shuttle_3_diffusion/) | [infer.py](tianyi/models/shuttle_3_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.90625 |
 | [Shuttle 3.1 Aesthetic (M001867)](tianyi/models/shuttle_31_aesthetic/) | [infer.py](tianyi/models/shuttle_31_aesthetic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
+| [Shuttle Jaguar (M001868)](tianyi/models/shuttle_jaguar/) | [infer.py](tianyi/models/shuttle_jaguar/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
 | [LCM Dreamshaper v7 (M001871)](tianyi/models/lcm_dreamshaper_v7/) | [infer.py](tianyi/models/lcm_dreamshaper_v7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [SkyReels V2 DF 1.3B 540P (M001883)](tianyi/models/skyreels_v2_df_1_3b_540p_native/) | [infer.py](tianyi/models/skyreels_v2_df_1_3b_540p_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.671135 |
 | [SkyReels V2 DF 14B 540P Native (M001884)](tianyi/models/skyreels_v2_df_14b_540p_native/) | [infer.py](tianyi/models/skyreels_v2_df_14b_540p_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.571438 |

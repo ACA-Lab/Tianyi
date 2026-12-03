@@ -1,4 +1,4 @@
-"""Keep the FLUX denoiser and VAE on the first GPU and the text encoders on the second."""
+"""Keep the FLUX denoiser and VAE on the first GPU and the text encoders on the other GPUs."""
 
 import torch
 from accelerate.hooks import AlignDevicesHook, add_hook_to_module
@@ -8,7 +8,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.autoencoder import Float32Decoder
 
 
-class TwoGPUFluxPipeline(FluxPipeline):
+class MultiGPUFluxPipeline(FluxPipeline):
     @property
     def _execution_device(self):
         return self.transformer.device
@@ -24,10 +24,15 @@ def load_pipeline(config):
     source = snapshot_download(**config["checkpoint"])
     options = {"torch_dtype": torch.float16, "local_files_only": True}
     vae = Float32Decoder.from_pretrained(source, subfolder="vae", **options)
-    pipe = TwoGPUFluxPipeline.from_pretrained(source, vae=vae, **options)
+    pipe = MultiGPUFluxPipeline.from_pretrained(source, vae=vae, **options)
     vae.float()
     return place_pipeline(
-        pipe, (pipe.text_encoder, pipe.text_encoder_2), config["scheduler"]
+        pipe,
+        (
+            (pipe.text_encoder, "cuda:1"),
+            (pipe.text_encoder_2, config.get("text_encoder_2_device", "cuda:1")),
+        ),
+        config["scheduler"],
     )
 
 
@@ -37,7 +42,7 @@ def load_chroma_pipeline(config):
         torch_dtype=torch.float16,
         local_files_only=True,
     )
-    return place_pipeline(pipe, (pipe.text_encoder,), config["scheduler"])
+    return place_pipeline(pipe, ((pipe.text_encoder, "cuda:1"),), config["scheduler"])
 
 
 def place_pipeline(pipe, encoders, scheduler):
@@ -46,9 +51,9 @@ def place_pipeline(pipe, encoders, scheduler):
     pipe.vae.to("cuda:0")
     pipe.vae.enable_slicing()
     pipe.vae.enable_tiling()
-    for encoder in encoders:
-        encoder.to("cuda:1")
+    for encoder, device in encoders:
+        encoder.to(device)
         add_hook_to_module(
-            encoder, AlignDevicesHook(execution_device="cuda:1", io_same_device=True)
+            encoder, AlignDevicesHook(execution_device=device, io_same_device=True)
         )
     return pipe
