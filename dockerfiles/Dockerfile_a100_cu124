@@ -1073,6 +1073,24 @@ FROM geometry_build AS lhm_build
 COPY lhm-sources.env build-lhm-wheels.sh /opt/tianyi/
 RUN sh /opt/tianyi/build-lhm-wheels.sh
 
+FROM geometry_build AS llama_build
+# llama.cpp's multiple-choice backend for the original A100 Q4_K_M evaluation.
+COPY llama-choice-log.patch /tmp/llama-choice-log.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/llama-b4132 \
+    && python -m pip install cmake==3.30.5 \
+    && mkdir -p /tmp/llama-src "$root" \
+    && curl -fsSL "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/$LLAMA_B4132_REVISION" -o /tmp/llama.tgz \
+    && tar -xzf /tmp/llama.tgz --strip-components=1 -C /tmp/llama-src \
+    && patch -p1 -d /tmp/llama-src < /tmp/llama-choice-log.patch \
+    && cmake -S /tmp/llama-src -B /tmp/llama-build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=80 \
+        -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_TESTS=OFF -DCUDAToolkit_ROOT=/usr/local/cuda-12.4 \
+    && cmake --build /tmp/llama-build --target llama-perplexity -j 2 \
+    && cp /tmp/llama-build/bin/llama-perplexity "$root/" \
+    && find /tmp/llama-build -name '*.so*' -exec cp -a {} "$root/" \; \
+    && cp /tmp/llama-src/LICENSE "$root/" \
+    && rm -rf /tmp/llama-src /tmp/llama-build /tmp/llama.tgz /tmp/llama-choice-log.patch
+
 FROM geometry_source
 COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 LABEL io.github.aca-lab.tianyi.gguf-ffmpeg44=1
@@ -1124,7 +1142,7 @@ RUN . /opt/tianyi/video-sources.env \
 LABEL io.github.aca-lab.tianyi.huggingnft="1"
 
 # WikiText probes read the same Parquet split and Arrow version as the A100 runs.
-RUN python -m pip install --no-deps --target /opt/tianyi/parquet19 pyarrow==19.0.1
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/parquet19 pyarrow==19.0.1
 LABEL io.github.aca-lab.tianyi.parquet19=1
 
 # HiDream O1's BF16 and FP8 storage checkpoints use different attention paths.
@@ -1147,10 +1165,10 @@ LABEL io.github.aca-lab.tianyi.hidream-o1=1
 COPY requirements-mmlu.txt /opt/tianyi/requirements-mmlu.txt
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/lm-eval \
-    && python -m pip install --target "$root" -r /opt/tianyi/requirements-mmlu.txt \
+    && /opt/python310/bin/python -m pip install --target "$root" -r /opt/tianyi/requirements-mmlu.txt \
         "https://codeload.github.com/EleutherAI/lm-evaluation-harness/tar.gz/$MMLU_HARNESS_REVISION" \
     && sed -i "/^dataset_path: cais\/mmlu$/a dataset_kwargs: {revision: $MMLU_DATA_REVISION}" "$root/lm_eval/tasks/mmlu/default/_default_template_yaml" \
-    && PYTHONPATH="$root:/opt/tianyi/wan22-torch25" python -c "from lm_eval.models.huggingface import HFLM; from lm_eval.tasks import TaskManager"
+    && PYTHONPATH="$root:/opt/tianyi/wan22-torch25" /opt/python310/bin/python -c "from lm_eval.models.huggingface import HFLM; from lm_eval.tasks import TaskManager"
 LABEL io.github.aca-lab.tianyi.mmlu=1
 
 # T5Gemma pairs the encoder-decoder harness with Transformers 5 and its tokenizer.
@@ -1159,20 +1177,5 @@ RUN root=/opt/tianyi/mmlu-t5gemma \
     && PYTHONPATH="$root:/opt/sdxs/lib/python3.10/site-packages:/opt/tianyi/lm-eval" /opt/sdxs/bin/python -c "from transformers import T5GemmaForConditionalGeneration; from lm_eval.models.huggingface import HFLM"
 LABEL io.github.aca-lab.tianyi.mmlu-t5gemma=1
 
-# llama.cpp's multiple-choice backend for the original A100 Q4_K_M evaluation.
-COPY llama-choice-log.patch /tmp/llama-choice-log.patch
-RUN . /opt/tianyi/model-sources.env \
-    && root=/opt/tianyi/llama-b4132 \
-    && python -m pip install cmake==3.30.5 \
-    && mkdir -p /tmp/llama-src "$root" \
-    && curl -fsSL "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/$LLAMA_B4132_REVISION" -o /tmp/llama.tgz \
-    && tar -xzf /tmp/llama.tgz --strip-components=1 -C /tmp/llama-src \
-    && patch -p1 -d /tmp/llama-src < /tmp/llama-choice-log.patch \
-    && cmake -S /tmp/llama-src -B /tmp/llama-build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=80 \
-        -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_TESTS=OFF -DCUDAToolkit_ROOT=/usr/local/cuda-12.4 \
-    && cmake --build /tmp/llama-build --target llama-perplexity -j 2 \
-    && cp /tmp/llama-build/bin/llama-perplexity "$root/" \
-    && find /tmp/llama-build -name '*.so*' -exec cp -a {} "$root/" \; \
-    && cp /tmp/llama-src/LICENSE "$root/" \
-    && rm -rf /tmp/llama-src /tmp/llama-build /tmp/llama.tgz /tmp/llama-choice-log.patch
+COPY --from=llama_build /opt/tianyi/llama-b4132 /opt/tianyi/llama-b4132
 LABEL io.github.aca-lab.tianyi.llama-b4132=1
