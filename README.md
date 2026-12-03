@@ -819,6 +819,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LongCat-Image-Edit Turbo (M001256)](tianyi/models/longcat_image_edit_turbo/) | [infer.py](tianyi/models/longcat_image_edit_turbo/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.798 |
 | [MagicalMix v2 (M001258)](tianyi/models/magical_mix_v2/) | [infer.py](tianyi/models/magical_mix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
 | [Llama 3.2 1B Instruct (M001259)](tianyi/models/llama_3_2_1b_instruct/) | [infer.py](tianyi/models/llama_3_2_1b_instruct/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.4618287993163367 |
+| [Cine Aesthetic (M001261)](tianyi/models/mgwr_cine_aesthetic/) | [infer.py](tianyi/models/mgwr_cine_aesthetic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Diffusion-DPO SD1.5 (M001263)](tianyi/models/dpo_sd15_text2image_v1/) | [infer.py](tianyi/models/dpo_sd15_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Diffusion-DPO SDXL (M001264)](tianyi/models/dpo_sdxl_text2image_v1/) | [infer.py](tianyi/models/dpo_sdxl_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [TRELLIS.2-4B (M001270)](tianyi/models/trellis2_4b/) | [infer.py](tianyi/models/trellis2_4b/infer.py) | [evaluate.py · GSO1 Chamfer-L1](evaluation/gso_ovoxel/evaluate.py) | 0.2085851365277568 |
