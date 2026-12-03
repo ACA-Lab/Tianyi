@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "folder": "diffusion_models",
+      "repo_id": "QuantStack/Qwen-Image-GGUF",
+      "revision": "257f261fa92593bed760aa6fa3f7921a49fea00f",
+      "filename": "Qwen_Image-Q6_K.gguf"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
+    },
+    {
+      "folder": "vae",
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/vae/qwen_image_vae.safetensors"
+    }
+  ],
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--whitelist-custom-nodes",
+    "ComfyUI-GGUF",
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
