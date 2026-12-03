@@ -26,6 +26,58 @@ def ffmpeg(*args):
     )
 
 
+def prepare_target(archive, frames, sequence, start, target):
+    for i in range(17):
+        name = f"DAVIS/JPEGImages/480p/{sequence}/{i + start:05d}.jpg"
+        with Image.open(io.BytesIO(archive.read(name))) as image:
+            image.convert("RGB").save(frames / f"frame{i:02d}.png")
+    reference = frames / "reference.mp4"
+    ffmpeg(
+        "-threads",
+        1,
+        "-framerate",
+        24,
+        "-start_number",
+        0,
+        "-i",
+        frames / "frame%02d.png",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "ultrafast",
+        "-crf",
+        18,
+        "-pix_fmt",
+        "yuv420p",
+        "-threads",
+        15,
+        reference,
+    )
+    ffmpeg(
+        "-i",
+        reference,
+        "-filter_threads",
+        1,
+        "-vf",
+        "scale=576:320:force_original_aspect_ratio=increase:flags=lanczos,crop=576:320,setsar=1",
+        "-an",
+        "-r",
+        24,
+        "-frames:v",
+        17,
+        "-c:v",
+        "ffv1",
+        "-level",
+        3,
+        "-threads",
+        1,
+        "-pix_fmt",
+        "rgb24",
+        target,
+    )
+
+
 def prepare_cases(config, output):
     cases = []
     spec = config["degradation"]
@@ -33,59 +85,11 @@ def prepare_cases(config, output):
     with ZipFile(validation_archive()) as archive, TemporaryDirectory() as temp:
         frames = Path(temp)
         for position, sequence, start in WINDOWS:
-            for i in range(17):
-                name = f"DAVIS/JPEGImages/480p/{sequence}/{i + start:05d}.jpg"
-                with Image.open(io.BytesIO(archive.read(name))) as image:
-                    image.convert("RGB").save(frames / f"frame{i:02d}.png")
             folder = output / f"{position:03d}"
             guides = folder / "guides"
             guides.mkdir(parents=True, exist_ok=True)
-            reference = frames / "reference.mp4"
             target, degraded = folder / "target.mkv", folder / "degraded.mp4"
-            ffmpeg(
-                "-threads",
-                1,
-                "-framerate",
-                24,
-                "-start_number",
-                0,
-                "-i",
-                frames / "frame%02d.png",
-                "-an",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "ultrafast",
-                "-crf",
-                18,
-                "-pix_fmt",
-                "yuv420p",
-                "-threads",
-                15,
-                reference,
-            )
-            ffmpeg(
-                "-i",
-                reference,
-                "-filter_threads",
-                1,
-                "-vf",
-                "scale=576:320:force_original_aspect_ratio=increase:flags=lanczos,crop=576:320,setsar=1",
-                "-an",
-                "-r",
-                24,
-                "-frames:v",
-                17,
-                "-c:v",
-                "ffv1",
-                "-level",
-                3,
-                "-threads",
-                1,
-                "-pix_fmt",
-                "rgb24",
-                target,
-            )
+            prepare_target(archive, frames, sequence, start, target)
             ffmpeg(
                 *decode_flags,
                 "-threads",

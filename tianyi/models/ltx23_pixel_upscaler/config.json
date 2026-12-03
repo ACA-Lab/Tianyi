@@ -1,0 +1,66 @@
+{
+  "models": [
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "8",
+    "--cpu-vae",
+    "--lowvram"
+  ],
+  "variants": {
+    "x2": {
+      "adapter": {
+        "repo_id": "Lightricks/LTX-2.3-22b-IC-LoRA-Pixel-Spatial-Upscaler",
+        "revision": "1c56f36dc45963866dd955a33531416350134318",
+        "filename": "ltx-2.3-22b-ic-lora-pixel-spatial-upscaler-x2-0.9.safetensors",
+        "folder": "loras",
+        "sha256": "0667334e23af9fc0ab3fdff2e059c805ac0d162b1f96f18a462801478027451e"
+      },
+      "input_size": [
+        288,
+        160
+      ],
+      "output_size": [
+        576,
+        320
+      ]
+    },
+    "x4": {
+      "adapter": {
+        "repo_id": "Lightricks/LTX-2.3-22b-IC-LoRA-Pixel-Spatial-Upscaler",
+        "revision": "1c56f36dc45963866dd955a33531416350134318",
+        "filename": "ltx-2.3-22b-ic-lora-pixel-spatial-upscaler-x4-0.9.safetensors",
+        "folder": "loras",
+        "sha256": "5b6370c3cc3a9a773f3655a411fd8ea4b47f4237bd2288a35b3291e2a33840f5"
+      },
+      "input_size": [
+        160,
+        96
+      ],
+      "output_size": [
+        640,
+        384
+      ]
+    }
+  },
+  "custom_nodes": "ltx23_pixel_upscaler/comfy_nodes",
+  "prompt_template": "Spatially upscale the provided low-resolution video by {scale}x. Preserve the same subjects, objects, composition, colors, and motion. Restore fine spatial detail without introducing new content."
+}
