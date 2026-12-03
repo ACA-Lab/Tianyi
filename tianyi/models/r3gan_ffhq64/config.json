@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "brownvc/R3GAN-FFHQ-64x64",
+    "revision": "feea49de185a0d47acff108fe0cacf0b3c827619",
+    "filename": "network-snapshot-final.pkl"
+  },
+  "evaluation": {
+    "profile": "a100-cu124-opencv410",
+    "benchmark": "commons_event_portraits",
+    "batch_size": 8
+  }
+}
