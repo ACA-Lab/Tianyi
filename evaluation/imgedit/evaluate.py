@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def main(benchmark="imgedit", settings="imgedit_instructions.json"):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--model",
@@ -23,13 +23,13 @@ def main():
     )
     args = p.parse_args()
     directory = (args.output_dir or Path("outputs") / args.model) / (
-        "imgedit-smoke" if args.smoke else "imgedit50"
+        f"{benchmark}-smoke" if args.smoke else f"{benchmark}50"
     )
     directory.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     launcher = ROOT / "scripts/run_a100.sh"
     benchmark_args = ["1" if args.smoke else "50"]
-    task_file = Path("tianyi/models") / args.model / "imgedit_instructions.json"
+    task_file = Path("tianyi/models") / args.model / settings
     if (ROOT / task_file).is_file():
         benchmark_args.append(str(task_file))
     subprocess.run(
@@ -38,7 +38,7 @@ def main():
             "a100-cu124-py310",
             "python",
             "-m",
-            "evaluation.imgedit._benchmark",
+            f"evaluation.{benchmark}._benchmark",
             *benchmark_args,
         ],
         env=env,

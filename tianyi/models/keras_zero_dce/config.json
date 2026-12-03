@@ -1,0 +1,14 @@
+{
+  "snapshot": {
+    "repo_id": "keras-io/low-light-image-enhancement",
+    "revision": "eb992d12eca55d932541b1c59f1e735718f41179",
+    "allow_patterns": [
+      "keras_metadata.pb",
+      "saved_model.pb",
+      "variables/variables.data-00000-of-00001",
+      "variables/variables.index"
+    ]
+  },
+  "fixture_prefix": "m001004-timir-v2-4-",
+  "sampling": {}
+}
