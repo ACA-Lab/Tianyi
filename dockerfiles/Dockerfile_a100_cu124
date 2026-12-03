@@ -2906,3 +2906,14 @@ RUN root=/opt/tianyi/liveportrait && mkdir -p "$root" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages" /opt/python310/bin/python -c \
         "from src.live_portrait_pipeline import LivePortraitPipeline; from insightface.app import FaceAnalysis; from skimage.metrics import structural_similarity"
 LABEL io.github.aca-lab.tianyi.liveportrait=1
+
+# Lumen uses its own DiffSynth Wan pipeline with the existing CUDA 12.4 FlashAttention wheel.
+ARG LUMEN_REVISION=e0334509001d99f8e1ebdf7743640c1627e45c7e
+RUN root=/opt/tianyi/lumen && mkdir -p "$root" \
+    && source="Lumen-$LUMEN_REVISION" \
+    && curl -fsSL "https://codeload.github.com/Kunbyte-AI/Lumen/tar.gz/$LUMEN_REVISION" -o /tmp/lumen.tgz \
+    && tar -xzf /tmp/lumen.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+    && rm /tmp/lumen.tgz \
+    && PYTHONPATH="$root:/opt/tianyi/tooncomposer/deps:/opt/tianyi/swiftvr:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
+        "from decord import VideoReader; from diffsynth import ModelManager, WanVideoPipeline; from diffsynth.models.wan_video_dit import FLASH_ATTN_2_AVAILABLE; assert FLASH_ATTN_2_AVAILABLE"
+LABEL io.github.aca-lab.tianyi.lumen=1
