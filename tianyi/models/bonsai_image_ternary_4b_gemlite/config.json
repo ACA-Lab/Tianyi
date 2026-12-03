@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "prism-ml/bonsai-image-ternary-4B-gemlite-2bit",
+    "revision": "bf047aa80569f193d2c4960033af6ba2629988fa",
+    "allow_patterns": [
+      "text_encoder-hqq-4bit/*",
+      "transformer-gemlite-int2/*",
+      "vae/*"
+    ]
+  },
+  "backend": "bonsai-ternary-gemlite",
+  "transformer": "transformer-gemlite-int2",
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 4,
+    "guidance": 1.0
+  }
+}
