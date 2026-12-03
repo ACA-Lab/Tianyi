@@ -1,0 +1,20 @@
+{
+  "checkpoint": {
+    "repo_id": "BAAI/nova-d48w1024-osp480",
+    "revision": "1e66007b8ad15409cb2094950d1c99173a533099",
+    "allow_patterns": [
+      "*.json",
+      "*.safetensors"
+    ]
+  },
+  "sampling": {
+    "max_latent_length": 9,
+    "num_inference_steps": 128,
+    "num_diffusion_steps": 100,
+    "guidance_scale": 5.0
+  },
+  "placement": "cuda",
+  "generator_device": "cuda:0",
+  "fps": 12,
+  "vbench_decoded_frames": 33
+}

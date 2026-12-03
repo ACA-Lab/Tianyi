@@ -133,6 +133,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AltDiffusion (M000183)](tianyi/models/alt_diffusion/) | [infer.py](tianyi/models/alt_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [AltDiffusion-m9 (M000184)](tianyi/models/alt_diffusion_m9/) | [infer.py](tianyi/models/alt_diffusion_m9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45 |
 | [Emu3.5 VisionTokenizer (M000187)](tianyi/models/emu35_vision_tokenizer/) | [infer.py](tianyi/models/emu35_vision_tokenizer/infer.py) | [evaluate.py · NYUv2 RGB PSNR](evaluation/nyuv2_reconstruction/evaluate.py) | 22.397153709076647 |
+| [NOVA D48W1024 OSP480 (M000189)](tianyi/models/nova_d48w1024_osp480/) | [infer.py](tianyi/models/nova_d48w1024_osp480/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.650439 |
 | [URSA-0.6B-FSQ320 (M000190)](tianyi/models/ursa_06b_fsq320/) | [infer.py](tianyi/models/ursa_06b_fsq320/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.677252 |
 | [URSA-1.7B-FSQ320 (M000191)](tianyi/models/ursa_17b_fsq320/) | [infer.py](tianyi/models/ursa_17b_fsq320/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.74638 |
 | [ERNIE Image (M000192)](tianyi/models/ernie_image/) | [infer.py](tianyi/models/ernie_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
