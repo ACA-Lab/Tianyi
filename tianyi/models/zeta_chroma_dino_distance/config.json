@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "repo_id": "lodestones/Zeta-Chroma",
+      "revision": "3a76053a0a4ce9b53c8c76739cccf91f69af2910",
+      "filename": "zeta-chroma-base-x0-pixel-dino-distance.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Flux-2-Klein-4B",
+      "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+      "filename": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "folder": "text_encoders"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ],
+  "custom_nodes": "zeta_chroma_dino_distance/custom_nodes"
+}
