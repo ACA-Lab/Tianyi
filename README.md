@@ -978,6 +978,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Text2Video-Zero Avatar (M001522)](tianyi/models/text2video_zero_avatar/) | [infer.py](tianyi/models/text2video_zero_avatar/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.716808 |
 | [Text2Video-Zero GTA5 (M001523)](tianyi/models/text2video_zero_gta5/) | [infer.py](tianyi/models/text2video_zero_gta5/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.416406 |
 | [Texture2Albedo v2 (M001524)](tianyi/models/texture2albedo_v2/) | [infer.py](tianyi/models/texture2albedo_v2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.768 |
+| [Mickey 1928 (M001526)](tianyi/models/mickey_1928/) | [infer.py](tianyi/models/mickey_1928/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.337500 |
 | [FACM stage 2 (100 epochs) (M001530)](tianyi/models/facm_stage2/) | [infer.py](tianyi/models/facm_stage2/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 174.930886 |
 | [InScene Kontext LoRA (M001531)](tianyi/models/inscene_kontext_lora/) | [infer.py](tianyi/models/inscene_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.69 |
 | [Qwen Image Edit InScene (M001532)](tianyi/models/peteromallet_qwen_edit_inscene/) | [infer.py](tianyi/models/peteromallet_qwen_edit_inscene/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.678 |

@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "Pclanglais/Mickey-1928",
+    "revision": "e4700b8de64b68371bf3f6b2cf408ddcd32d8d01",
+    "filename": "pytorch_lora_weights.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  }
+}
