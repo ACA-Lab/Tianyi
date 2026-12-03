@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "utsavnandi/fashion-mnist-ddpm-32px-5000_steps",
+    "revision": "3ab70c842cdda019570756e8d606718c8cd1f67b",
+    "filename": "pytorch_model.bin"
+  },
+  "sampling": {"size": 512, "steps": 50}
+}
