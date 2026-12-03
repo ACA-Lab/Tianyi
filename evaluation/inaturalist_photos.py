@@ -6,14 +6,14 @@ from pathlib import Path
 from urllib.request import urlopen
 
 
-def load_photos(fixture, directory):
+def load_photos(fixture, directory, *, url_field="photo_url_medium"):
     rows = [json.loads(line) for line in Path(fixture).read_text().splitlines()]
     directory.mkdir(parents=True, exist_ok=True)
     paths = []
     for row in rows:
         path = directory / f"{row['photo_id']}.jpg"
         if not path.exists():
-            with urlopen(row["photo_url_medium"]) as response:
+            with urlopen(row[url_field]) as response:
                 data = response.read()
         else:
             data = path.read_bytes()
