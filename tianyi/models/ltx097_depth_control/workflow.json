@@ -1,0 +1,213 @@
+{
+  "1896": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "ltxv-13b-0.9.7-dev.safetensors"
+    }
+  },
+  "38": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "t5xxl_fp16.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "38",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "low quality, worst quality, deformed, distorted, disfigured, motion smear, motion artifacts, fused fingers, bad anatomy, weird hand, ugly",
+      "clip": [
+        "38",
+        0
+      ]
+    }
+  },
+  "1241": {
+    "class_type": "LTXVConditioning",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "frame_rate": 24.000000000000004
+    }
+  },
+  "1993": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1896",
+        0
+      ],
+      "lora_name": "ltxv-097-ic-lora-depth-control-comfyui.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "1921": {
+    "class_type": "STGGuiderAdvanced",
+    "inputs": {
+      "model": [
+        "1993",
+        0
+      ],
+      "positive": [
+        "1241",
+        0
+      ],
+      "negative": [
+        "1241",
+        1
+      ],
+      "skip_steps_sigma_threshold": 1.1,
+      "cfg_star_rescale": true,
+      "sigmas": "1.0, 0.8, 0.6, 0.4, 0.2, 0.1",
+      "cfg_values": "3, 3, 3, 3, 3, 3",
+      "stg_scale_values": "0, 0, 0, 0, 0, 0",
+      "stg_rescale_values": "1, 1, 1, 1, 1, 1",
+      "stg_layers_indices": "[25], [25], [25], [25], [25], [25]"
+    }
+  },
+  "73": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "1507": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "2079": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "control.mp4",
+      "force_rate": 24,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 17,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "format": "LTXV"
+    }
+  },
+  "1959": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "2079",
+        0
+      ],
+      "vae": [
+        "1896",
+        2
+      ]
+    }
+  },
+  "1961": {
+    "class_type": "LTXVInContextSampler",
+    "inputs": {
+      "vae": [
+        "1896",
+        2
+      ],
+      "guider": [
+        "1921",
+        0
+      ],
+      "sampler": [
+        "73",
+        0
+      ],
+      "sigmas": [
+        "3000",
+        0
+      ],
+      "noise": [
+        "1507",
+        0
+      ],
+      "guiding_latents": [
+        "1959",
+        0
+      ],
+      "num_frames": -1
+    }
+  },
+  "2117": {
+    "class_type": "Set VAE Decoder Noise",
+    "inputs": {
+      "vae": [
+        "1896",
+        2
+      ],
+      "timestep": 0.05,
+      "scale": 0.025,
+      "seed": 42
+    }
+  },
+  "1601": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "1961",
+        0
+      ],
+      "vae": [
+        "2117",
+        0
+      ],
+      "tile_size": 1280,
+      "overlap": 128,
+      "temporal_size": 256,
+      "temporal_overlap": 32
+    }
+  },
+  "1973": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "video",
+      "format": "video/h264-mp4",
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "1601",
+        0
+      ],
+      "pix_fmt": "yuv420p",
+      "crf": 19
+    }
+  },
+  "3000": {
+    "class_type": "LTXVScheduler",
+    "inputs": {
+      "steps": 30,
+      "max_shift": 2.05,
+      "base_shift": 0.95,
+      "stretch": true,
+      "terminal": 0.1,
+      "latent": [
+        "1959",
+        0
+      ]
+    }
+  }
+}
