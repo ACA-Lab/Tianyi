@@ -1,0 +1,113 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux1-dev.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "DualCLIPLoader",
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "flux"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "edges-000.png"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncodeFlux",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "clip_l": "",
+      "t5xxl": "",
+      "guidance": 3.5
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncodeFlux",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "clip_l": "",
+      "t5xxl": "",
+      "guidance": 3.5
+    }
+  },
+  "7": {
+    "class_type": "LoadTheMistoFluxControlNet",
+    "inputs": {
+      "model_name": "mistoline_flux.dev_v1.safetensors"
+    }
+  },
+  "8": {
+    "class_type": "ApplyTheMistoFluxControlNet",
+    "inputs": {
+      "controlnet": [
+        "7",
+        0
+      ],
+      "image": [
+        "4",
+        0
+      ],
+      "resolution": 768,
+      "strength": 0.5
+    }
+  },
+  "9": {
+    "class_type": "KSamplerTheMisto",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "ae": [
+        "3",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "6",
+        0
+      ],
+      "controlnet_condition": [
+        "8",
+        0
+      ],
+      "batch_size": 1,
+      "guidance": 3.5,
+      "seed": 42,
+      "steps": 20
+    }
+  },
+  "10": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "9",
+        0
+      ],
+      "filename_prefix": "mistoline"
+    }
+  }
+}

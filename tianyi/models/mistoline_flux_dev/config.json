@@ -1,0 +1,58 @@
+{
+  "models": [
+    {
+      "folder": "TheMisto_model",
+      "repo_id": "TheMistoAI/MistoLine_Flux.dev",
+      "revision": "3baeab6e6dca1be3eec699184cbb5be2efd4bad4",
+      "filename": "mistoline_flux.dev_v1.safetensors"
+    },
+    {
+      "folder": "diffusion_models",
+      "repo_id": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "filename": "flux1-dev.safetensors"
+    },
+    {
+      "folder": "vae",
+      "repo_id": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "filename": "ae.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "clip_l.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp8_e4m3fn_scaled.safetensors"
+    }
+  ],
+  "edge_detector": {
+    "repo_id": "lllyasviel/Annotators",
+    "revision": "982e7edaec38759d914a963c48c4726685de7d96",
+    "filename": "table5_pidinet.pth"
+  },
+  "plugin": {
+    "revision": "12931880cf5b9171b85e67eb194181f8baee770b",
+    "files": {
+      "README.md": "064128caf69c108941e934d95be35210d02dcbc8710b43f3b9dde63b7a7364e3",
+      "__init__.py": "b18de9dc0005d53c6f3d873b501fc60dee4a6810b74a3722dd0f9420633a04e8",
+      "modules/misto_controlnet.py": "faeacf35eabcef9c632c02e77e8d58284c5c302ff84be67b7fce70229743847f",
+      "modules/utils.py": "1ad6d41c8905b16c158ae8c3529e320f5ad1408832927c3475f0cb4c4a852fe2",
+      "nodes.py": "07d35239af2f983578ea8f4753c9d66bd95613f6bcab1cb1df95d1f0cd0eb8dd"
+    }
+  },
+  "geneval_references": "coco_val2014.jsonl",
+  "server_args": [
+    "--reserve-vram",
+    "2",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}
