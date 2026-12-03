@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "openfree/flux-chatgpt-ghibli-lora",
+    "revision": "d8fefd8ded98d3c1eabf8207caa81980c7cd9a31",
+    "filename": "flux-chatgpt-ghibli-lora.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 256
+  }
+}
