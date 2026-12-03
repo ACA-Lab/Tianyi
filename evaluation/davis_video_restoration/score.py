@@ -1,0 +1,73 @@
+"""Measure RGB PSNR and Gaussian SSIM on matched DAVIS output frames."""
+
+import argparse
+import json
+from pathlib import Path
+
+import av
+import numpy as np
+from skimage.metrics import peak_signal_noise_ratio, structural_similarity
+
+from evaluation.davis_video_restoration.data import prepare_cases
+from tianyi.models.ltx_restoration import restore
+
+
+def read_frames(path):
+    with av.open(str(path)) as video:
+        return [frame.to_ndarray(format="rgb24") for frame in video.decode(video=0)]
+
+
+def score_clip(reference, generated):
+    if len(reference) != 17 or len(generated) != 17:
+        raise ValueError(
+            f"Expected 17 paired frames, got {len(reference)} targets and {len(generated)} outputs"
+        )
+    psnr, ssim = [], []
+    for ref, output in zip(reference, generated):
+        psnr.append(peak_signal_noise_ratio(ref, output, data_range=255))
+        ssim.append(
+            structural_similarity(
+                ref,
+                output,
+                data_range=255,
+                channel_axis=-1,
+                gaussian_weights=True,
+                sigma=1.5,
+                win_size=11,
+                use_sample_covariance=True,
+            )
+        )
+    return {"psnr_db": float(np.mean(psnr)), "ssim": float(np.mean(ssim))}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    model_dir = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
+    config = json.loads((model_dir / "config.json").read_text())
+    cases = prepare_cases(config, args.output_dir)
+    restore(config, cases)
+    rows = []
+    for case in cases:
+        scores = score_clip(read_frames(case["target"]), read_frames(case["output"]))
+        rows.append(
+            {
+                "position": case["position"],
+                "sequence": case["sequence"],
+                "seed": case["seed"],
+                **scores,
+            }
+        )
+    means = {
+        key: float(np.mean([row[key] for row in rows])) for key in ("psnr_db", "ssim")
+    }
+    (args.output_dir / "metrics.json").write_text(
+        json.dumps({"clips": rows, "macro_mean": means}, indent=2) + "\n"
+    )
+    print(json.dumps(means))
+
+
+if __name__ == "__main__":
+    main()

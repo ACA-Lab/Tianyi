@@ -1,0 +1,39 @@
+{
+  "models": [
+    {
+      "repo_id": "oumoumad/LTX-2.3-22b-IC-LoRA-Ungrade",
+      "revision": "db19e1909fda6b60766cb88a5f7b7f377b5a9b57",
+      "filename": "ltx-2.3-22b-ic-lora-ungrade.safetensors",
+      "folder": "loras",
+      "sha256": "319cb3b0b9df1e9656ef17f6b4e5f3363ef8526ec5a44f0daac8ec42c04ae43e"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "prompt": "A neutral naturally colored video of the same scene, with natural daylight and balanced contrast. Remove the warm orange color grade, strong color cast and contrast while preserving subject identity, objects, framing, textures and continuous motion. Restore plausible neutral colors without introducing new content.",
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "12",
+    "--cpu-vae"
+  ],
+  "degradation": {
+    "filter": "scale=576:320:flags=lanczos,colorbalance=rs=0.25:bs=-0.2:rh=0.2:bh=-0.15,eq=contrast=1.3:saturation=1.5",
+    "crf": 18
+  }
+}

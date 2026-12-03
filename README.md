@@ -938,6 +938,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX-2 DeepZoom (M001496)](tianyi/models/ltx2_deepzoom/) | [infer.py](tianyi/models/ltx2_deepzoom/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6162606408983359 |
 | [LTX-2 Fluid Burst (M001497)](tianyi/models/ltx2_fluid_burst/) | [infer.py](tianyi/models/ltx2_fluid_burst/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.626552 |
 | [LTX-2 TEAR (M001498)](tianyi/models/ltx2_lora_tear/) | [infer.py](tianyi/models/ltx2_lora_tear/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7409667548069104 |
+| [LTX-2.3 Ungrade (M001501)](tianyi/models/ltx23_ungrade/) | [infer.py](tianyi/models/ltx23_ungrade/infer.py) | [evaluate.py · PSNR](evaluation/davis_video_restoration/evaluate.py) | PSNR=19.8274097 dB; SSIM=0.72243079 (n=5) |
 | [LumiPic HDR (M001503)](tianyi/models/lumipic_hdr/) | [infer.py](tianyi/models/lumipic_hdr/infer.py) | [evaluate.py · ImgEdit50 HDR](evaluation/imgedit/evaluate.py) | 0.324 |
 | [Qwen Image Edit 2509 Material Transfer (M001504)](tianyi/models/qwen_2509_material_transfer/) | [infer.py](tianyi/models/qwen_2509_material_transfer/infer.py) | [evaluate.py · AnyEdit material](evaluation/anyedit_material/evaluate.py) | 0.5 |
 | [Ovedrive Qwen Edit 2509 NF4 (M001505)](tianyi/models/ovedrive_qwen_edit_2509_nf4/) | [infer.py](tianyi/models/ovedrive_qwen_edit_2509_nf4/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.808 |
