@@ -285,6 +285,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion v1.3 (M000397)](tianyi/models/stable_diffusion_v1_3/) | [infer.py](tianyi/models/stable_diffusion_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Stable Diffusion v1.4 (M000398)](tianyi/models/stable_diffusion_v1_4/) | [infer.py](tianyi/models/stable_diffusion_v1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Complex Lineart (M000404)](tianyi/models/complex_lineart/) | [infer.py](tianyi/models/complex_lineart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.375000 |
+| [CutAway (M000405)](tianyi/models/cutaway/) | [infer.py](tianyi/models/cutaway/infer.py) | [evaluate.py · GenEval100 (unmodified prompts)](evaluation/geneval/evaluate.py) | 0.10625 |
 | [Scaled LTXV FP16 (M000410)](tianyi/models/scaled_ltxv_fp16/) | [infer.py](tianyi/models/scaled_ltxv_fp16/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.615354 |
 | [seek.art MEGA (M000411)](tianyi/models/seek_art_mega/) | [infer.py](tianyi/models/seek_art_mega/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [10Eros v1.4 INT8 ConvRot (M000415)](tianyi/models/ltx23_10eros_int8_convrot/) | [infer.py](tianyi/models/ltx23_10eros_int8_convrot/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7959513749510795 |
