@@ -647,6 +647,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Nunchaku Qwen-Image-Edit (M001394)](tianyi/models/nunchaku_qwen_image_edit/) | [infer.py](tianyi/models/nunchaku_qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.786 |
 | [Nunchaku Qwen-Image-Edit-2509 (M001395)](tianyi/models/nunchaku_qwen_image_edit_2509/) | [infer.py](tianyi/models/nunchaku_qwen_image_edit_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.784 |
 | [Nunchaku SDXL (M001396)](tianyi/models/nunchaku_sdxl/) | [infer.py](tianyi/models/nunchaku_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
+| [NVIDIA ChronoEdit 14B (M001405)](tianyi/models/chronoedit_14b/) | [infer.py](tianyi/models/chronoedit_14b/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.676 |
 | [NVIDIA Wan2.2 T2V A14B FP8 (M001432)](tianyi/models/nvidia_wan22_t2v_a14b_fp8/) | [infer.py](tianyi/models/nvidia_wan22_t2v_a14b_fp8/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.732407 |
 | [NVIDIA Wan2.2 T2V A14B NVFP4 (M001433)](tianyi/models/nvidia_wan22_t2v_a14b_nvfp4/) | [infer.py](tianyi/models/nvidia_wan22_t2v_a14b_nvfp4/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.713877 |
 | [AmbientMix (M001441)](tianyi/models/ambientmix/) | [infer.py](tianyi/models/ambientmix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
