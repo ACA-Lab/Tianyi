@@ -16,6 +16,8 @@ files=(
     videox_fun/pipeline/pipeline_cogvideox_fun_inpaint.py
     videox_fun/utils/utils.py
     config/wan2.1/wan_civitai.yaml
+    asset/Pan_Left.txt
+    videox_fun/data/utils.py
     videox_fun/models/wan_transformer3d.py
     videox_fun/models/wan_text_encoder.py
     videox_fun/models/wan_image_encoder.py

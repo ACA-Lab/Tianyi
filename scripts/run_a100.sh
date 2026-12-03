@@ -99,6 +99,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-aux010)
                 ;;
+            a100-cu124-wan21-fun-camera)
+                required_label=io.github.aca-lab.tianyi.wan21-fun-camera
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/videox-fun)
+                ;;
             a100-cu124-wan21-fun|a100-cu124-wan21-fun-flash)
                 required_label=io.github.aca-lab.tianyi.wan21-fun
                 required_value=1

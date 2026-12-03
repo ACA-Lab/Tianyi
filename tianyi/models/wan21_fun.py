@@ -83,8 +83,9 @@ def load_pipeline(config):
     else:
         pipe.to("cuda")
     steps = config["sampling"]["num_inference_steps"]
-    coefficients = get_teacache_coefficients(config["checkpoint"]["repo_id"])
-    transformer.enable_teacache(coefficients, steps, **config["teacache"])
+    if "teacache" in config:
+        coefficients = get_teacache_coefficients(config["checkpoint"]["repo_id"])
+        transformer.enable_teacache(coefficients, steps, **config["teacache"])
     transformer.enable_cfg_skip(0, steps)
     return pipe
 
@@ -94,17 +95,28 @@ def generate(config_path):
     config = json.loads(config_path.read_text())
     pipe = load_pipeline(config)
     params = config["sampling"]
+    inputs = {}
+    if config["pipeline"] == "inpaint":
+        video, mask, clip_image = get_image_to_video_latent(
+            None, None, params["num_frames"], [params["height"], params["width"]]
+        )
+        inputs = {"video": video, "mask_video": mask, "clip_image": clip_image}
+    elif "camera_trajectory" in config:
+        from videox_fun.data.utils import process_pose_file
+
+        source_root = Path(videox_fun.__file__).resolve().parents[1]
+        poses = process_pose_file(
+            str(source_root / config["camera_trajectory"]),
+            params["width"],
+            params["height"],
+        )
+        inputs = {
+            "control_camera_video": poses[: params["num_frames"]]
+            .permute(3, 0, 1, 2)
+            .unsqueeze(0)
+        }
     with torch.inference_mode():
         for row in requests:
-            inputs = {}
-            if config["pipeline"] == "inpaint":
-                video, mask, clip_image = get_image_to_video_latent(
-                    None,
-                    None,
-                    params["num_frames"],
-                    [params["height"], params["width"]],
-                )
-                inputs = {"video": video, "mask_video": mask, "clip_image": clip_image}
             frames = pipe(
                 row["prompt"],
                 generator=torch.Generator(device="cuda").manual_seed(row["seed"]),
