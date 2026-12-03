@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "repo_id": "RunDiffusion/Juggernaut-Z-Image",
+      "revision": "f0e9f8fabd6c0bc29d4d532bf03c25f229790167",
+      "filename": "Juggernaut_Z_V1_by_RunDiffusion_fp16.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Z-Image",
+      "revision": "94d47a468ec820d29a5dc09d4642539d76d49542",
+      "filename": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Z-Image",
+      "revision": "94d47a468ec820d29a5dc09d4642539d76d49542",
+      "filename": "split_files/vae/ae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "3",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}

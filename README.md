@@ -850,6 +850,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Juggernaut XI v11 (M001756)](tianyi/models/juggernaut_xi_v11/) | [infer.py](tianyi/models/juggernaut_xi_v11/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Juggernaut XL Lightning (M001757)](tianyi/models/juggernaut_xl_lightning/) | [infer.py](tianyi/models/juggernaut_xl_lightning/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [Juggernaut XL v9 (M001758)](tianyi/models/juggernaut_xl_v9/) | [infer.py](tianyi/models/juggernaut_xl_v9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
+| [Juggernaut Z-Image V1 (M001759)](tianyi/models/juggernaut_z_image/) | [infer.py](tianyi/models/juggernaut_z_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [RuneXX LTX-2.3 Workflows (M001760)](tianyi/models/ltx23_runexx_workflows/) | [infer.py](tianyi/models/ltx23_runexx_workflows/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.844186 |
 | [Runware Qwen Image Edit (M001761)](tianyi/models/runware_qwen_image_edit/) | [infer.py](tianyi/models/runware_qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
 | [Runway Stable Diffusion v1.5 (M001762)](tianyi/models/runway_stable_diffusion_v1_5/) | [infer.py](tianyi/models/runway_stable_diffusion_v1_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
