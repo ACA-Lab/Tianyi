@@ -1376,3 +1376,16 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/sana.tgz /tmp/mmcv.tgz /tmp/fla.tgz \
     && /opt/sdxs/bin/python -m compileall -q "$root/scripts" "$root/tools" "$deps/fla/modules" "$deps/mmcv/utils"
 LABEL io.github.aca-lab.tianyi.sana-image=1
+
+COPY ideogram4-checkpoints.patch /tmp/ideogram4-checkpoints.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/ideogram4 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ideogram-oss/ideogram4/tar.gz/$IDEOGRAM4_REVISION" -o /tmp/ideogram4.tgz \
+    && tar -xzf /tmp/ideogram4.tgz -C "$root" --strip-components=1 \
+        "ideogram4-$IDEOGRAM4_REVISION/src" "ideogram4-$IDEOGRAM4_REVISION/LICENSE.md" \
+        "ideogram4-$IDEOGRAM4_REVISION/model_licenses" \
+    && patch -p1 -d "$root" < /tmp/ideogram4-checkpoints.patch \
+    && /opt/sdxs/bin/python -m pip install --no-deps --target "$root/src" bitsandbytes==0.49.2 \
+    && PYTHONPATH="$root/src" /opt/sdxs/bin/python -c "from ideogram4 import Ideogram4Pipeline; from bitsandbytes.nn import Params4bit" \
+    && rm /tmp/ideogram4.tgz /tmp/ideogram4-checkpoints.patch
+LABEL io.github.aca-lab.tianyi.ideogram4=1

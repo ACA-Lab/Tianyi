@@ -526,6 +526,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Taiyi Stable Diffusion 1B Chinese-EN v0.1 (M000881)](tianyi/models/taiyi_sd_1b_chinese_en/) | [infer.py](tianyi/models/taiyi_sd_1b_chinese_en/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.36875 |
 | [Taiyi Stable Diffusion 1B Chinese v0.1 (M000882)](tianyi/models/taiyi_sd_1b_chinese/) | [infer.py](tianyi/models/taiyi_sd_1b_chinese/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.26875 |
 | [Taiyi Stable Diffusion XL 3.5B (M000883)](tianyi/models/taiyi_sd_xl_3_5b/) | [infer.py](tianyi/models/taiyi_sd_xl_3_5b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.33125000000000004 |
+| [Ideogram 4 NF4 (M000885)](tianyi/models/ideogram_4_nf4/) | [infer.py](tianyi/models/ideogram_4_nf4/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.21875 |
 | [SDXS 512 v0.9 (M000886)](tianyi/models/sdxs_512_0_9/) | [infer.py](tianyi/models/sdxs_512_0_9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [VIBE Image Edit (M000887)](tianyi/models/vibe_image_edit/) | [infer.py](tianyi/models/vibe_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.75 |
 | [FLUX.2 Klein 9B Face Swap (M000890)](tianyi/models/klein_9b_synvis_face_swap/) | [infer.py](tianyi/models/klein_9b_synvis_face_swap/infer.py) | [evaluate.py · Syn-Vis face swap](evaluation/synvis_faces/evaluate.py) | 0.782 |

@@ -1,0 +1,30 @@
+{
+  "base": {
+    "repo_id": "ideogram-ai/ideogram-4-nf4",
+    "revision": "f664347839e0a87bc495f5c9483cc0014b8e344e",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/chat_template.jinja",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "unconditional_transformer/config.json",
+      "unconditional_transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "bfloat16",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_steps": 24,
+    "guidance_scale": 7.0,
+    "raise_on_caption_issues": false
+  },
+  "threads": 4
+}

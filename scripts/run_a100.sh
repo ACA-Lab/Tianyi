@@ -728,6 +728,18 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/kontext041)
                 ;;
+            a100-cu124-ideogram4)
+                required_label=io.github.aca-lab.tianyi.ideogram4
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ideogram4/src)
+                ;;
+            a100-cu124-ideogram4-nf4)
+                required_label=io.github.aca-lab.tianyi.ideogram4
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ideogram4/src:/opt/tianyi/mmlu-t5gemma)
+                ;;
             a100-cu124-sdxs)
                 required_label=io.github.aca-lab.tianyi.sdxs
                 required_value=1
