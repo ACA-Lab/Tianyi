@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "prithivMLmods/Canopus-LoRA-Flux-FaceRealism",
+    "revision": "4eda8ba56ceaac22dee09ceb07aa5cb224d0f379",
+    "filename": "Canopus-LoRA-Flux-FaceRealism.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512,
+    "num_images_per_prompt": 1
+  }
+}
