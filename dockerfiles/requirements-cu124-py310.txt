@@ -27,6 +27,7 @@ safetensors==0.8.0
 scipy==1.15.3
 segmoe==0.0.4
 sentencepiece==0.2.2
+six==1.17.0
 timm==1.0.12
 tokenizers==0.21.4
 torch==2.6.0
