@@ -2700,3 +2700,13 @@ LABEL io.github.aca-lab.tianyi.dalle-jax=1
 RUN PYTHONPATH=/opt/tianyi/bernini-renderer/renderer:/opt/tianyi/bernini-renderer/veomni:/opt/tianyi/bernini-renderer/deps:/opt/tianyi/hidream-o1:/opt/tianyi/transformers457:/opt/tianyi/flash-attn \
     /opt/python310/bin/python -c "from bernini.pipeline import BerniniPipeline; import transformers; assert transformers.__version__ == '4.57.3'"
 LABEL io.github.aca-lab.tianyi.bernini-t2i=1
+
+# UNO reuses the Transformers 5.8 and Diffusers 0.39 runtime.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/uno && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/bytedance/UNO/tar.gz/$UNO_REVISION" -o /tmp/uno.tgz \
+    && source="UNO-$UNO_REVISION" \
+    && tar -xzf /tmp/uno.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/uno/flux" \
+    && PYTHONPATH="$root:/opt/tianyi/diffusers039" /opt/sdxs/bin/python -c "from uno.flux.pipeline import UNOPipeline" \
+    && rm /tmp/uno.tgz
+LABEL io.github.aca-lab.tianyi.uno=1

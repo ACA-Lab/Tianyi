@@ -207,6 +207,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.2 T2V A14B Q3_K_S (M000275)](tianyi/models/wan22_t2v_a14b_q3_k_s/) | [infer.py](tianyi/models/wan22_t2v_a14b_q3_k_s/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6780141576894106 |
 | [OneReward (M000279)](tianyi/models/onereward/) | [infer.py](tianyi/models/onereward/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.438 |
 | [UMO OmniGen2 (M000281)](tianyi/models/umo_omnigen2/) | [infer.py](tianyi/models/umo_omnigen2/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.666 |
+| [UNO (M000282)](tianyi/models/uno/) | [infer.py](tianyi/models/uno/infer.py) | [evaluate.py · COCO reference GenEval100](evaluation/geneval/evaluate.py) | 0.2375 |
 | [SeedVR2 3B (M000284)](tianyi/models/seedvr2_3b/) | [infer.py](tianyi/models/seedvr2_3b/infer.py) | [evaluate.py · DIV2K RGB PSNR and SSIM](evaluation/div2k_seedvr/evaluate.py) | 23.24826278924502 dB; SSIM=0.5770280281190541 |
 | [SeedVR2 7B (M000285)](tianyi/models/seedvr2_7b/) | [infer.py](tianyi/models/seedvr2_7b/infer.py) | [evaluate.py · REDS RGB PSNR and SSIM](evaluation/reds_seedvr/evaluate.py) | 20.46776558139187 |
 | [VINCIE-3B (M000286)](tianyi/models/vincie_3b/) | [infer.py](tianyi/models/vincie_3b/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.668 |

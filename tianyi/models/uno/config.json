@@ -1,0 +1,15 @@
+{
+  "adapter": {
+    "repo_id": "bytedance-research/UNO",
+    "revision": "cd4a5a8896243db22aaf4a2d3d2a9511c437fb12",
+    "filename": "dit_lora.safetensors"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_steps": 25,
+    "guidance": 4,
+    "pe": "d"
+  },
+  "geneval_references": "uno_coco_references.jsonl"
+}
