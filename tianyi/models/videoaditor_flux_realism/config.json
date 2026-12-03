@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "VideoAditor/Flux-Lora-Realism",
+    "revision": "50072ae210ff40b5763517864be0bcc9aeeb5f46",
+    "filename": "flux_realism_lora.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 2,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 256
+  }
+}
