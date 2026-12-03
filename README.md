@@ -1686,6 +1686,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Holodayo XL 2.1 (M002312)](tianyi/models/holodayo_xl_2_1/) | [infer.py](tianyi/models/holodayo_xl_2_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Kivotos XL 2.0 (M002313)](tianyi/models/kivotos_xl_2_0/) | [infer.py](tianyi/models/kivotos_xl_2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [STream3R (M002314)](tianyi/models/stream3r/) | [infer.py](tianyi/models/stream3r/infer.py) | [evaluate.py · 7-Scenes two-frame AbsRel](evaluation/seven_scenes_depth/evaluate.py) | 0.07696851715445518 |
+| [OminiControl subject_512 (M002315)](tianyi/models/ominicontrol_subject/) | [infer.py](tianyi/models/ominicontrol_subject/infer.py) | [evaluate.py · GSO-30 DINOv2 retrieval](evaluation/ominicontrol_gso30/evaluate.py) | 0.8333333333333334 |
 | [Yulet1de HentaiDiffusion (M002317)](tianyi/models/yulet1de_hentaidiffusion/) | [infer.py](tianyi/models/yulet1de_hentaidiffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Zack3D Kinky v1 (M002320)](tianyi/models/zack3d_kinky_v1/) | [infer.py](tianyi/models/zack3d_kinky_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Zai CogVideoX-2B (M002321)](tianyi/models/zai_cogvideox_2b/) | [infer.py](tianyi/models/zai_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.698462 |

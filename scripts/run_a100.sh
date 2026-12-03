@@ -96,6 +96,17 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d:/opt/tianyi/sv3d/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/kolors-inpaint)
                 ;;
+            a100-cu124-ominicontrol)
+                required_label=io.github.aca-lab.tianyi.ominicontrol
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ominicontrol:/opt/tianyi/ominicontrol/diffusers/src)
+                ;;
+            a100-cu124-ominicontrol-eval)
+                required_label=io.github.aca-lab.tianyi.ominicontrol
+                required_value=1
+                use_gpu=false
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/yahoo-background:/opt/tianyi/pixart-caption)
+                ;;
             a100-cu124-sv3d-eval)
                 use_gpu=false
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/yahoo-background:/opt/tianyi/pixart-caption)

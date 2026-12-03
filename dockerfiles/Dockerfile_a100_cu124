@@ -2953,3 +2953,18 @@ RUN root=/opt/tianyi/sv3d && mkdir -p "$root" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/kolors-inpaint" /opt/python310/bin/python -c \
         "from scripts.sampling.simple_video_sample import sample; from sgm.modules.encoders.modules import FrozenOpenCLIPImageEmbedder"
 LABEL io.github.aca-lab.tianyi.sv3d=1
+
+# OminiControl subject_512 uses the recorded FLUX pipeline from Obvious Research.
+ARG OMINICONTROL_REVISION=65d929e390a3f785b11e71344de082bb58a2c527
+ARG OMINICONTROL_DIFFUSERS_REVISION=d1b988b08f51110670a0a187f998470d913fb85a
+RUN root=/opt/tianyi/ominicontrol && mkdir -p "$root/diffusers" \
+    && source="OminiControl-$OMINICONTROL_REVISION" \
+    && curl -fsSL "https://codeload.github.com/Yuanshi9815/OminiControl/tar.gz/$OMINICONTROL_REVISION" -o /tmp/ominicontrol.tgz \
+    && tar -xzf /tmp/ominicontrol.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/omini/__init__.py" "$source/omini/pipeline" \
+    && source="diffusers-$OMINICONTROL_DIFFUSERS_REVISION" \
+    && curl -fsSL "https://codeload.github.com/obvious-research/diffusers/tar.gz/$OMINICONTROL_DIFFUSERS_REVISION" -o /tmp/ominicontrol-diffusers.tgz \
+    && tar -xzf /tmp/ominicontrol-diffusers.tgz -C "$root/diffusers" --strip-components=1 "$source/LICENSE" "$source/src/diffusers" \
+    && rm /tmp/ominicontrol.tgz /tmp/ominicontrol-diffusers.tgz \
+    && PYTHONPATH="$root:$root/diffusers/src" /opt/python310/bin/python -c \
+        "from diffusers import FluxPipeline; from omini.pipeline.flux_omini import Condition, generate"
+LABEL io.github.aca-lab.tianyi.ominicontrol=1
