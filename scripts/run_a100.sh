@@ -391,6 +391,11 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/comfy-ltx098:/opt/tianyi/comfy-ltx098/deps)
                 ;;
+            a100-cu124-ltx-lcs)
+                required_label=io.github.aca-lab.tianyi.flux2-lcs
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                ;;
             a100-cu124-ltx-layerstyle)
                 required_label=io.github.aca-lab.tianyi.layerstyle-geometry
                 required_value=1

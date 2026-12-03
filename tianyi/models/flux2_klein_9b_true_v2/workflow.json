@@ -1,0 +1,273 @@
+{
+  "433": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "434",
+        0
+      ],
+      "vae": [
+        "153",
+        0
+      ]
+    }
+  },
+  "434": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "439",
+        0
+      ],
+      "guider": [
+        "435",
+        0
+      ],
+      "sampler": [
+        "372",
+        0
+      ],
+      "sigmas": [
+        "443",
+        0
+      ],
+      "latent_image": [
+        "373",
+        0
+      ]
+    }
+  },
+  "439": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "435": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "442",
+        0
+      ],
+      "positive": [
+        "377",
+        0
+      ],
+      "negative": [
+        "379",
+        0
+      ]
+    }
+  },
+  "442": {
+    "class_type": "LCSSharpnessIntervene",
+    "inputs": {
+      "strength": 2,
+      "start_step": 5,
+      "end_step": 15,
+      "model": [
+        "432",
+        0
+      ],
+      "sharpness_data": [
+        "441",
+        0
+      ]
+    }
+  },
+  "432": {
+    "class_type": "LCSColorAnchor",
+    "inputs": {
+      "mode": "auto",
+      "intensity": 1,
+      "model": [
+        "359",
+        0
+      ],
+      "lcs_data": [
+        "431",
+        0
+      ],
+      "vae": [
+        "153",
+        0
+      ],
+      "reference_image": [
+        "388",
+        0
+      ]
+    }
+  },
+  "359": {
+    "class_type": "UNETLoaderMultiGPU",
+    "inputs": {
+      "unet_name": "Flux2-Klein-9B-True-v2-bf16.safetensors",
+      "weight_dtype": "default",
+      "device": "cuda:0"
+    }
+  },
+  "431": {
+    "class_type": "LCSLoadData",
+    "inputs": {
+      "vae": [
+        "153",
+        0
+      ]
+    }
+  },
+  "153": {
+    "class_type": "VAELoaderMultiGPU",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors",
+      "device": "cuda:1"
+    }
+  },
+  "388": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "nearest-exact",
+      "megapixels": 1,
+      "resolution_steps": 1,
+      "image": [
+        "385",
+        0
+      ]
+    }
+  },
+  "385": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "source.png"
+    }
+  },
+  "441": {
+    "class_type": "LCSSharpnessCalibrate",
+    "inputs": {
+      "vae": [
+        "153",
+        0
+      ]
+    }
+  },
+  "377": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "407",
+        0
+      ],
+      "latent": [
+        "378",
+        0
+      ]
+    }
+  },
+  "407": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "152",
+        0
+      ]
+    }
+  },
+  "152": {
+    "class_type": "CLIPLoaderMultiGPU",
+    "inputs": {
+      "clip_name": "qwen_3_8b.safetensors",
+      "type": "flux2",
+      "device": "cuda:1"
+    }
+  },
+  "378": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "388",
+        0
+      ],
+      "vae": [
+        "153",
+        0
+      ]
+    }
+  },
+  "379": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "406",
+        0
+      ],
+      "latent": [
+        "378",
+        0
+      ]
+    }
+  },
+  "406": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "407",
+        0
+      ]
+    }
+  },
+  "372": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "dpmpp_2m"
+    }
+  },
+  "443": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 25,
+      "width": [
+        "374",
+        0
+      ],
+      "height": [
+        "374",
+        1
+      ]
+    }
+  },
+  "374": {
+    "class_type": "GetImageSize",
+    "inputs": {
+      "image": [
+        "388",
+        0
+      ]
+    }
+  },
+  "373": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": [
+        "374",
+        0
+      ],
+      "height": [
+        "374",
+        1
+      ],
+      "batch_size": 1
+    }
+  },
+  "999": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "433",
+        0
+      ],
+      "filename_prefix": "output"
+    }
+  }
+}

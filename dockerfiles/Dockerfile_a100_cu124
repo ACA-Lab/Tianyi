@@ -587,6 +587,14 @@ RUN . /opt/tianyi/comfy-edit-plugins.env \
     && curl -fsSL "https://raw.githubusercontent.com/YarvixPA/ComfyUI-YarvixPA/${FLUX_KV_REVISION}/LICENSE" -o /opt/tianyi/flux-kv-LICENSE
 LABEL io.github.aca-lab.tianyi.comfy-edit-plugins="1"
 
+ARG COMFY_MULTIGPU_REVISION=ac3df4ed701ded39eeb1542f6e5c261ac38fa28a
+ARG COMFY_LCS_REVISION=e9b7d7481da9a25812032600bdfd9cbbd5ac8ed3
+RUN nodes=/opt/tianyi/flux2-lcs \
+    && mkdir -p "$nodes/ComfyUI-MultiGPU" "$nodes/ComfyUI-LCS" \
+    && curl -fsSL "https://codeload.github.com/pollockjj/ComfyUI-MultiGPU/tar.gz/$COMFY_MULTIGPU_REVISION" | tar -xz --strip-components=1 -C "$nodes/ComfyUI-MultiGPU" \
+    && curl -fsSL "https://codeload.github.com/facok/ComfyUI-LCS/tar.gz/$COMFY_LCS_REVISION" | tar -xz --strip-components=1 -C "$nodes/ComfyUI-LCS"
+LABEL io.github.aca-lab.tianyi.flux2-lcs="1"
+
 COPY layerstyle.env /opt/tianyi/layerstyle.env
 COPY layerstyle_geometry.py /tmp/layerstyle_geometry.py
 RUN . /opt/tianyi/layerstyle.env \

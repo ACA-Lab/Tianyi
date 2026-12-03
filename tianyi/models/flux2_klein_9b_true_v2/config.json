@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "repo_id": "wikeeyang/Flux2-Klein-9B-True-V2",
+      "revision": "9c9fe9880029a4e0c4af5ca7d86e83cdb83eea83",
+      "filename": "Flux2-Klein-9B-True-v2-bf16.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Flux-2-Klein-9B",
+      "revision": "1138ce884c8e977cdacacbe779784fec4426bb3f",
+      "filename": "split_files/text_encoders/qwen_3_8b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Flux-2-Klein-4B",
+      "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+      "filename": "split_files/vae/flux2-vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "custom_nodes": "/opt/tianyi/flux2-lcs",
+  "server_args": []
+}
