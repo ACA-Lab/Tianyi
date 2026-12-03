@@ -1179,6 +1179,21 @@ case "$profile" in
                 bin="/opt/tianyi/ffmpeg44/bin:/opt/comfy/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/skimage025:/opt/tianyi/diffbir-v1/python -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-hy-motion)
+                required_label=io.github.aca-lab.tianyi.hy-motion
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/hy-motion:/opt/tianyi/hy-motion/deps
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                set -- bash -c 'cd /opt/tianyi/hy-motion && exec "$@"' bash "$@"
+                ;;
+            a100-cu124-hy-motion-eval)
+                required_label=io.github.aca-lab.tianyi.hy-motion
+                required_value=1
+                bin="/opt/tianyi/hy-render/bin:/opt/tianyi/ffmpeg44/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/hy-motion/deps -e HY_MOTION_ROOT=/opt/tianyi/hy-motion -e NODE_PATH=/opt/tianyi/hy-render/node_modules
+                             -e PLAYWRIGHT_BROWSERS_PATH=/opt/tianyi/hy-render/browsers -e FORCE_QWENVL_VIDEO_READER=decord)
+                ;;
             a100-cu124-ltx098)
                 required_label=io.github.aca-lab.tianyi.ltx098
                 required_value=1

@@ -4,6 +4,11 @@ FROM ubuntu:22.04 AS ffmpeg44
 COPY build-ffmpeg44.sh /tmp/build-ffmpeg44.sh
 RUN bash /tmp/build-ffmpeg44.sh
 
+FROM node:20.19.5-bullseye-slim AS hymotion_renderer
+RUN npm install --prefix /opt/hy-render --omit=dev playwright@1.56.1 three@0.160.0 \
+    && PLAYWRIGHT_BROWSERS_PATH=/opt/hy-render/browsers /opt/hy-render/node_modules/.bin/playwright install chromium --no-shell \
+    && mkdir -p /opt/hy-render/bin && cp /usr/local/bin/node /opt/hy-render/bin/node
+
 FROM nvidia/cuda:12.4.1-devel-ubuntu20.04 AS toolkit
 FROM ubuntu:20.04 AS inference
 
@@ -2259,6 +2264,24 @@ RUN . /opt/tianyi/model-sources.env \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/vggt' '*/LICENSE.txt' \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from vggt.models.vggt import VGGT"
 LABEL io.github.aca-lab.tianyi.vggt=1
+
+# HY-Motion uses the author’s native motion pipeline and WebGL wooden-mesh renderer.
+ARG HY_MOTION_REVISION=4e426f5a1021cbcf7f375458c37b840ee7225229
+COPY --from=hymotion_renderer /opt/hy-render /opt/tianyi/hy-render
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libasound2 libatk-bridge2.0-0 libatk1.0-0 libatspi2.0-0 libcairo2 libcups2 libdrm2 libgbm1 libnspr4 libnss3 \
+        libpango-1.0-0 libx11-xcb1 libxcb1 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && root=/opt/tianyi/hy-motion && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Tencent-Hunyuan/HY-Motion-1.0/tar.gz/$HY_MOTION_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/License.txt' '*/hymotion/*' '*/stats/*' '*/scripts/gradio/static/assets/dump_wooden/*' '*/scripts/gradio/templates/index_wooden_static.html' \
+    && cd "$root" \
+    && for file in stats/*.npy scripts/gradio/static/assets/dump_wooden/*.bin; do \
+        curl -fsSL "https://media.githubusercontent.com/media/Tencent-Hunyuan/HY-Motion-1.0/$HY_MOTION_REVISION/$file" -o "$file" || exit 1; done \
+    && /opt/sdxs/bin/python -m pip install --no-deps --target "$root/deps" torchdiffeq==0.2.5 decord==0.6.0 \
+    && PYTHONPATH="$root:$root/deps" /opt/sdxs/bin/python -c "from hymotion.pipeline.motion_diffusion import MotionFlowMatching; from hymotion.network.text_encoders.text_encoder import HYTextModel" \
+    && PLAYWRIGHT_BROWSERS_PATH=/opt/tianyi/hy-render/browsers /opt/tianyi/hy-render/bin/node -e "const {chromium}=require('/opt/tianyi/hy-render/node_modules/playwright'); require('fs').accessSync(chromium.executablePath())"
+LABEL io.github.aca-lab.tianyi.hy-motion=1
 
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

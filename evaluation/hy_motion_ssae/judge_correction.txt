@@ -1,0 +1,1 @@
+CORRECTION: Your prior response violated the required schema. Re-answer every question. Each "answer" value MUST be exactly lowercase "yes" or "no"; never use a phrase or explanation in that field. Keep explanations only in "reason".

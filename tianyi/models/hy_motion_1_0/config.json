@@ -1,0 +1,17 @@
+{
+  "motion": {
+    "repo_id": "tencent/HY-Motion-1.0",
+    "revision": "620dd559f8d964aac2f82f1204fe6a35ad8ad14d",
+    "allow_patterns": ["HY-Motion-1.0/config.yml", "HY-Motion-1.0/latest.ckpt"]
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": ["*.json", "*.txt", "model.safetensors"]
+  },
+  "qwen": {
+    "repo_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "allow_patterns": ["*.json", "*.txt", "*.safetensors", "*.jinja"]
+  }
+}
