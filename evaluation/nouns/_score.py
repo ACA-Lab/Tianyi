@@ -11,35 +11,14 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 import torch
 from PIL import Image
-from pytorch_fid.inception import FID_WEIGHTS_URL, InceptionV3
 from scipy import linalg
 from torchvision.transforms.functional import to_tensor
 
+from evaluation.pytorch_fid_features import INCEPTION_SHA256, load_inception
+
 from ._references import RASTER_DIGESTS, reference_images
 
-INCEPTION_SHA256 = "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2"
 OUTPUT = Path("/outputs")
-
-
-def inception():
-    checkpoint = (
-        Path(torch.hub.get_dir()) / "checkpoints" / FID_WEIGHTS_URL.rsplit("/", 1)[-1]
-    )
-    if not checkpoint.exists():
-        checkpoint.parent.mkdir(parents=True, exist_ok=True)
-        torch.hub.download_url_to_file(
-            FID_WEIGHTS_URL, str(checkpoint), hash_prefix=INCEPTION_SHA256
-        )
-    return (
-        InceptionV3(
-            [InceptionV3.BLOCK_INDEX_BY_DIM[2048]],
-            resize_input=True,
-            normalize_input=True,
-            use_fid_inception=True,
-        )
-        .to("cuda")
-        .eval()
-    )
 
 
 def generated_images(output, size):
@@ -128,7 +107,7 @@ def main(size):
     if size == 256:
         torch.set_num_threads(4)
         torch.set_num_interop_threads(4)
-    model = inception()
+    model = load_inception("cuda")
     generated = embed(model, generated_images(OUTPUT / "generated", size), size)
     reference = reference_features(model, size)
     mean, std = kid(generated, reference)

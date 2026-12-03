@@ -1,0 +1,13 @@
+{
+  "repo_id": "schdoel/sd-class-Pokemon-32",
+  "revision": "3a96c4dedf6b1491f7d17b1b5acfc72816939b89",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 4,
+  "evaluation": {
+    "profile": "a100-cu124-huggingnft",
+    "benchmark": "pokemon_genix",
+    "batch_size": 64
+  }
+}
