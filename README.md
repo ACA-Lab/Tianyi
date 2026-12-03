@@ -982,6 +982,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Remade Pixar (M001716)](tianyi/models/remade_pixar/) | [infer.py](tianyi/models/remade_pixar/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6623195311054447 |
 | [Remade POV Driving (M001717)](tianyi/models/remade_pov_driving/) | [infer.py](tianyi/models/remade_pov_driving/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6726865853034278 |
 | [Remade Puppy (M001718)](tianyi/models/remade_puppy/) | [infer.py](tianyi/models/remade_puppy/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7971237891902884 |
+| [Remade Robot Face Reveal (M001719)](tianyi/models/remade_robot_face_reveal/) | [infer.py](tianyi/models/remade_robot_face_reveal/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7870932785052402 |
 | [Remade Rotate (M001720)](tianyi/models/remade_rotate/) | [infer.py](tianyi/models/remade_rotate/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.8197237297517661 |
 | [Remade Squish (M001721)](tianyi/models/remade_squish/) | [infer.py](tianyi/models/remade_squish/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7451595017739504 |
 | [Remade Super Saiyan (M001722)](tianyi/models/remade_super_saiyan/) | [infer.py](tianyi/models/remade_super_saiyan/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7779750312626257 |
