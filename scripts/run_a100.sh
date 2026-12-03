@@ -172,6 +172,11 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/openlrm -e XFORMERS_DISABLED=1)
                 ;;
+            a100-cu124-align3r)
+                required_label=io.github.aca-lab.tianyi.align3r
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/align3r:/opt/tianyi/align3r/third_party/ml-depth-pro/src:/opt/tianyi/align3r/deps -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-omnivggt)
                 required_label=io.github.aca-lab.tianyi.omnivggt
                 required_value=1

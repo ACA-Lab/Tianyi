@@ -1,0 +1,11 @@
+{
+  "checkpoint": {
+    "repo_id": "cyun9286/Align3R_DepthPro_ViTLarge_BaseDecoder_512_dpt",
+    "revision": "2c153701d862e32da0f6cc4f68473603c0d57d01"
+  },
+  "depth_pro": {
+    "url": "https://ml-site.cdn-apple.com/models/depth-pro/depth_pro.pt",
+    "sha256": "3eb35ca68168ad3d14cb150f8947a4edf85589941661fdb2686259c80685c0ce"
+  },
+  "evaluation_profile": "a100-cu124-align3r"
+}

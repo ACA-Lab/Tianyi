@@ -1677,6 +1677,15 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/3dtopia-env/bin/python -c "from openlrm.runners.infer.lrm import LRMInferrer; from openlrm.models.modeling_lrm import ModelLRM"
 LABEL io.github.aca-lab.tianyi.openlrm=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/align3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/jiah-cloud/Align3R/tar.gz/$ALIGN3R_REVISION" -o /tmp/align3r.tgz \
+    && tar -xzf /tmp/align3r.tgz --strip-components=1 -C "$root" --wildcards '*/dust3r' '*/croco/models' '*/third_party/ml-depth-pro/src' '*/LICENSE' '*/third_party/ml-depth-pro/ACKNOWLEDGEMENTS.md' \
+    && rm /tmp/align3r.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" pillow-heif==1.1.1 \
+    && PYTHONPATH="$root:$root/third_party/ml-depth-pro/src:$root/deps" /opt/python310/bin/python -c "import depth_pro; from dust3r.model import AsymmetricCroCo3DStereo"
+LABEL io.github.aca-lab.tianyi.align3r=1
+
 COPY omnivggt-inference.patch /tmp/omnivggt-inference.patch
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/omnivggt && mkdir -p "$root" \
