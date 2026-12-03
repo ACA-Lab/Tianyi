@@ -236,6 +236,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Potat1 (M000329)](tianyi/models/potat1/) | [infer.py](tianyi/models/potat1/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.735506 |
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hasbulla (M000332)](tianyi/models/hasbulla/) | [infer.py](tianyi/models/hasbulla/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
+| [LaMa ONNX (M000333)](tianyi/models/lama_onnx/) | [infer.py](tianyi/models/lama_onnx/infer.py) | [evaluate.py · ImgEdit50 Judge (masked reconstruction)](evaluation/lama_imgedit/evaluate.py) | 0.462 |
 | [Bored Apes DDPM 128 (M000334)](tianyi/models/ddpm_bored_apes_128/) | [infer.py](tianyi/models/ddpm_bored_apes_128/infer.py) | [evaluate.py · MAYC FID / KID](evaluation/clean_fid/evaluate.py) | 112.14686083052385 |
 | [FakeVace2.2 (M000335)](tianyi/models/fakevace_22/) | [infer.py](tianyi/models/fakevace_22/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.682957 |
 | [Zeroscope v2 576w (M000336)](tianyi/models/zeroscope_v2_576w/) | [infer.py](tianyi/models/zeroscope_v2_576w/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.636595 |
