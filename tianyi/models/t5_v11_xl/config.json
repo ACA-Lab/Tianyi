@@ -1,0 +1,12 @@
+{
+  "repo_id": "google/t5-v1_1-xl",
+  "revision": "e827710dfd12562d3ef5ea28853b2d0b31859bc6",
+  "allow_patterns": [
+    "config.json",
+    "generation_config.json",
+    "pytorch_model.bin",
+    "special_tokens_map.json",
+    "spiece.model",
+    "tokenizer_config.json"
+  ]
+}
