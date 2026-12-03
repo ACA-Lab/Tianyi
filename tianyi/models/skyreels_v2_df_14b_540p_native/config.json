@@ -1,0 +1,45 @@
+{
+  "checkpoint": {
+    "repo_id": "Skywork/SkyReels-V2-DF-14B-540P",
+    "revision": "46ed789be08760a3e68d96bc78ddfd8c70be4eee",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "config.json",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json",
+      "model-00001-of-00012.safetensors",
+      "model-00002-of-00012.safetensors",
+      "model-00003-of-00012.safetensors",
+      "model-00004-of-00012.safetensors",
+      "model-00005-of-00012.safetensors",
+      "model-00006-of-00012.safetensors",
+      "model-00007-of-00012.safetensors",
+      "model-00008-of-00012.safetensors",
+      "model-00009-of-00012.safetensors",
+      "model-00010-of-00012.safetensors",
+      "model-00011-of-00012.safetensors",
+      "model-00012-of-00012.safetensors",
+      "model.safetensors.index.json",
+      "models_t5_umt5-xxl-enc-bf16.pth"
+    ]
+  },
+  "task": "t2v",
+  "entrypoint": "generate_video_df.py",
+  "ranks": 4,
+  "arguments": [
+    "--resolution",
+    "540P",
+    "--ar_step",
+    "0",
+    "--base_num_frames",
+    "97",
+    "--num_frames",
+    "97",
+    "--addnoise_condition",
+    "20",
+    "--use_usp",
+    "--offload"
+  ]
+}
