@@ -1,0 +1,7 @@
+{
+  "model": {
+    "pretrained_model_name_or_path": "RedRocket/furception_vae",
+    "revision": "cccb6c61024f265667b2eb90b036d79c935d552e",
+    "subfolder": "diffusers_torch"
+  }
+}

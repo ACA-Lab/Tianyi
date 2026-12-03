@@ -31,12 +31,12 @@ def reconstruct(model, image):
     return Image.fromarray(pixels.permute(1, 2, 0).cpu().numpy())
 
 
-def main(load_model):
+def main(load_model, reconstruct_image=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     with Image.open(args.image) as image:
-        result = reconstruct(load_model(), image)
+        result = reconstruct_image(load_model(), image)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     result.save(args.output)
