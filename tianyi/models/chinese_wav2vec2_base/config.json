@@ -1,0 +1,9 @@
+{
+  "repo_id": "TencentGameMate/chinese-wav2vec2-base",
+  "revision": "3991242c806928916fff4a8c0e4f76acf661b743",
+  "allow_patterns": [
+    "config.json",
+    "preprocessor_config.json",
+    "pytorch_model.bin"
+  ]
+}
