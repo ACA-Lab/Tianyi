@@ -130,6 +130,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Knollingcase (M000181)](tianyi/models/knollingcase/) | [infer.py](tianyi/models/knollingcase/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [AltDiffusion (M000183)](tianyi/models/alt_diffusion/) | [infer.py](tianyi/models/alt_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [AltDiffusion-m9 (M000184)](tianyi/models/alt_diffusion_m9/) | [infer.py](tianyi/models/alt_diffusion_m9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45 |
+| [Emu3.5 VisionTokenizer (M000187)](tianyi/models/emu35_vision_tokenizer/) | [infer.py](tianyi/models/emu35_vision_tokenizer/infer.py) | [evaluate.py · NYUv2 RGB PSNR](evaluation/nyuv2_reconstruction/evaluate.py) | 22.397153709076647 |
 | [ERNIE Image (M000192)](tianyi/models/ernie_image/) | [infer.py](tianyi/models/ernie_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [ERNIE Image Turbo (M000193)](tianyi/models/ernie_image_turbo/) | [infer.py](tianyi/models/ernie_image_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.94375 |
 | [LLaMA-Mesh Q4_K_M (M000195)](tianyi/models/llama_mesh_q4_k_m/) | [infer.py](tianyi/models/llama_mesh_q4_k_m/infer.py) | [evaluate.py · PIQA token-normalized accuracy](evaluation/piqa_token/evaluate.py) | 0.78 |

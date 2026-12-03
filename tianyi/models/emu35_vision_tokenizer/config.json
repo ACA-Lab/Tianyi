@@ -1,0 +1,5 @@
+{
+  "repo_id": "BAAI/Emu3.5-VisionTokenizer",
+  "revision": "a5c45bdb8084763048e094ae124778bfeca7d5ee",
+  "allow_patterns": ["config.json", "model.safetensors"]
+}
