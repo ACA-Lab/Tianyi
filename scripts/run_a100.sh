@@ -602,6 +602,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/umo:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-qwen-edit-causal)
+                required_label=io.github.aca-lab.tianyi.qwen-edit-causal
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/qwen-edit-causal:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
+                ;;
             a100-cu124-instructir)
                 required_label=io.github.aca-lab.tianyi.instructir
                 required_value=1

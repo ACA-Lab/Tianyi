@@ -546,6 +546,16 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" /opt/python310/bin/python -c "from omnigen2.pipelines.omnigen2.pipeline_omnigen2 import OmniGen2Pipeline"
 LABEL io.github.aca-lab.tianyi.umo=1
 
+# Qwen Edit Causal uses the author's two block-causal modules with the 0.38 pipeline.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/qwen-edit-causal && mkdir -p "$root/qwen_edit_causal" \
+    && url="https://raw.githubusercontent.com/ModelTC/Qwen-Image-Edit-Causal/$QWEN_EDIT_CAUSAL_REVISION" \
+    && for module in pipeline_qwenimage_edit_plus_causal transformer_qwenimage_edit_causal; do \
+        curl -fsSL "$url/src/$module.py" -o "$root/qwen_edit_causal/$module.py"; done \
+    && curl -fsSL "$url/LICENSE" -o "$root/LICENSE" \
+    && PYTHONPATH="$root:/opt/tianyi/diffusers038:/opt/tianyi/transformers457" /opt/python310/bin/python -c "from qwen_edit_causal.pipeline_qwenimage_edit_plus_causal import QwenImageEditPlusCausalPipeline"
+LABEL io.github.aca-lab.tianyi.qwen-edit-causal=1
+
 # Lumina-Next loads its non-EMA weights with the author's Euler sampler.
 COPY lumina-next.env lumina-next-vae.patch /opt/tianyi/
 RUN . /opt/tianyi/lumina-next.env \

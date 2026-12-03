@@ -1,0 +1,25 @@
+{
+  "pretrained_model_name_or_path": "lightx2v/Qwen-Image-Edit-Causal",
+  "revision": "b04771c322cb2a8b5ba4a560cfa8feda573b172a",
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "shift": 1.0,
+    "use_dynamic_shifting": true,
+    "base_shift": 1.0986122886681098,
+    "max_shift": 1.0986122886681098,
+    "base_image_seq_len": 256,
+    "max_image_seq_len": 8192,
+    "invert_sigmas": false,
+    "shift_terminal": null,
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "time_shift_type": "exponential",
+    "stochastic_sampling": false
+  },
+  "sampling": {
+    "negative_prompt": " ",
+    "num_inference_steps": 4,
+    "true_cfg_scale": 1.0
+  }
+}
