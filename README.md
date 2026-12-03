@@ -197,6 +197,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Tron Legacy Diffusion (M000439)](tianyi/models/tron_legacy_diffusion/) | [infer.py](tianyi/models/tron_legacy_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6 |
 | [Van Gogh Diffusion (M000440)](tianyi/models/van_gogh_diffusion/) | [infer.py](tianyi/models/van_gogh_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [DAMO Text-to-Video 1.7B (M000442)](tianyi/models/damo_text_to_video/) | [infer.py](tianyi/models/damo_text_to_video/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.405790 |
+| [Ghibli Zeroscope MotionDirector (M000444)](tianyi/models/ghibli_zeroscope_motiondirector/) | [infer.py](tianyi/models/ghibli_zeroscope_motiondirector/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.665672 |
 | [Protogen Infinity (M000445)](tianyi/models/protogen_infinity/) | [infer.py](tianyi/models/protogen_infinity/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [Protogen Nova (M000446)](tianyi/models/protogen_nova/) | [infer.py](tianyi/models/protogen_nova/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
 | [Protogen v2.2 (M000447)](tianyi/models/protogen_v2_2/) | [infer.py](tianyi/models/protogen_v2_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |

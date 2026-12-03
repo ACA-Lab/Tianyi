@@ -1,0 +1,44 @@
+{
+  "base": {
+    "repo_id": "cerspense/zeroscope_v2_576w",
+    "revision": "6963642a64dbefa93663d1ecebb4ceda2d9ecb28",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin"
+    ]
+  },
+  "checkpoint": {
+    "repo_id": "danhtran2mind/zeroscope_v2_576w-Ghibli-LoRA",
+    "revision": "067e1293a9eb1b94d37b38ec335c1a8bb071276b",
+    "allow_patterns": [
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors",
+      "spatial/lora/5000_unet.pt",
+      "temporal/lora/5000_unet.pt",
+      "cached_latents/cached_0.pt"
+    ]
+  },
+  "adapters": {
+    "lora_rank": 16,
+    "spatial_lora_scale": 0.7,
+    "temporal_lora_scale": 0.7
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_frames": 16,
+    "num_inference_steps": 50,
+    "guidance_scale": 30
+  },
+  "negative_prompt": "ugly, noise, fragment, blur, static video",
+  "noise_prior": 0.1,
+  "fps": 16
+}

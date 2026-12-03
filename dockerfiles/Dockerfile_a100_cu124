@@ -266,6 +266,15 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers039 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers039 python -c "from diffusers import StableCascadeDecoderPipeline, StableCascadePriorPipeline; from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel"
 LABEL io.github.aca-lab.tianyi.diffusers039=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/motiondirector \
+    && curl -fsSL "https://codeload.github.com/showlab/MotionDirector/tar.gz/${MOTIONDIRECTOR_REV}" -o /tmp/motiondirector.tar.gz \
+    && tar -xzf /tmp/motiondirector.tar.gz --strip-components=1 -C /opt/tianyi/motiondirector \
+        "MotionDirector-${MOTIONDIRECTOR_REV}/models" "MotionDirector-${MOTIONDIRECTOR_REV}/utils" "MotionDirector-${MOTIONDIRECTOR_REV}/LICENSE" \
+    && rm /tmp/motiondirector.tar.gz \
+    && PYTHONPATH=/opt/tianyi/motiondirector:/opt/tianyi/diffusers039 python -c "from utils.infer_utils.model_utils import initialize_pipeline; from utils.infer_utils.latent_utils import prepare_input_latents"
+LABEL io.github.aca-lab.tianyi.motiondirector=1
+
 # Drawatoon uses the author's layout-conditioned PixArt transformer with Diffusers 0.39.
 COPY drawatoon.env /opt/tianyi/drawatoon.env
 RUN . /opt/tianyi/drawatoon.env \
