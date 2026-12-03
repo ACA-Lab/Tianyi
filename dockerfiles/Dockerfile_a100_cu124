@@ -344,6 +344,11 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers039 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers039 python -c "from diffusers import StableCascadeDecoderPipeline, StableCascadePriorPipeline; from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel"
 LABEL io.github.aca-lab.tianyi.diffusers039=1
 
+# SDNQ registers its eager quantizers on import.
+RUN python -m pip install --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6 \
+    && PYTHONPATH=/opt/tianyi/sdnq python -c "import sdnq; from diffusers import ZImagePipeline"
+LABEL io.github.aca-lab.tianyi.sdnq=1
+
 ARG LUMIPIC_REVISION
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /opt/tianyi/lumipic \
