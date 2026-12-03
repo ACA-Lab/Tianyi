@@ -326,6 +326,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Inkpunk Diffusion (M000586)](tianyi/models/inkpunk_diffusion/) | [infer.py](tianyi/models/inkpunk_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [KOALA 700M (M000591)](tianyi/models/koala_700m/) | [infer.py](tianyi/models/koala_700m/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325 |
 | [ArtiWaifu Diffusion 1.0 (M000592)](tianyi/models/artiwaifu_diffusion_1_0/) | [infer.py](tianyi/models/artiwaifu_diffusion_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
+| [Z-Image Turbo SDA (M000600)](tianyi/models/z_image_turbo_sda/) | [infer.py](tianyi/models/z_image_turbo_sda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Isometric Game Assets Kontext LoRA (M000619)](tianyi/models/isometric_game_assets_kontext_lora/) | [infer.py](tianyi/models/isometric_game_assets_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
 | [AuraFlow (M000620)](tianyi/models/aura_flow/) | [infer.py](tianyi/models/aura_flow/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [AuraFlow v0.2 (M000621)](tianyi/models/aura_flow_v0_2/) | [infer.py](tianyi/models/aura_flow_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
