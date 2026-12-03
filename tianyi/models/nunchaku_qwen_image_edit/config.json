@@ -1,0 +1,16 @@
+{
+  "transformer": {
+    "repo_id": "nunchaku-ai/nunchaku-qwen-image-edit",
+    "revision": "1e4b8c0dfe2309e67672cfc696fe0ebd3d0280d3",
+    "filename": "svdq-int4_r32-qwen-image-edit.safetensors"
+  },
+  "base": {
+    "repo_id": "Qwen/Qwen-Image-Edit",
+    "revision": "ac7f9318f633fc4b5778c59367c8128225f1e3de"
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " "
+  }
+}

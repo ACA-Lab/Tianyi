@@ -344,6 +344,12 @@ RUN python -m pip install --no-deps --target /opt/tianyi/nunchaku "$NUNCHAKU_WHE
     && PYTHONPATH=/opt/tianyi/nunchaku python -c "import torch; from nunchaku.models.unets.unet_sdxl import NunchakuSDXLUNet2DConditionModel"
 LABEL io.github.aca-lab.tianyi.nunchaku=1
 
+# The Nunchaku Qwen edit runs used two Diffusers and Transformers combinations.
+RUN python -m pip install --no-deps --target /opt/tianyi/nunchaku-tr4562 transformers==4.56.2 tokenizers==0.22.1 \
+    && PYTHONPATH=/opt/tianyi/nunchaku:/opt/tianyi/nunchaku-tr4562 python -c "from nunchaku import NunchakuQwenImageTransformer2DModel; from diffusers import QwenImageEditPlusPipeline" \
+    && PYTHONPATH=/opt/tianyi/nunchaku:/opt/tianyi/diffusers037 /opt/sdxs/bin/python -c "from nunchaku import NunchakuQwenImageTransformer2DModel; from diffusers import QwenImageEditPlusPipeline"
+LABEL io.github.aca-lab.tianyi.nunchaku-qwen=1
+
 # Install the CUDA 12.4 extension used by the SD 1.5 brightness ControlNet.
 ARG XFORMERS029P2_WHEEL=https://download.pytorch.org/whl/cu124/xformers-0.0.29.post2-cp310-cp310-manylinux_2_28_x86_64.whl
 RUN python -m pip install --no-deps --target /opt/tianyi/xformers-029p2 "$XFORMERS029P2_WHEEL" \
