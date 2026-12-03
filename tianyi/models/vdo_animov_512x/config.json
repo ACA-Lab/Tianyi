@@ -1,0 +1,35 @@
+{
+  "generator_device": "cuda:0",
+  "fps": 8,
+  "sampling": {
+    "height": 256,
+    "width": 448,
+    "num_frames": 8,
+    "num_inference_steps": 16,
+    "guidance_scale": 7.5,
+    "negative_prompt": "blurry, deformed, static",
+    "output_type": "np"
+  },
+  "placement": "cuda",
+  "checkpoint": {
+    "repo_id": "vdo/animov-512x",
+    "revision": "b2b82ae626394cb326ad461d540a7dee4d116f6b",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin"
+    ]
+  },
+  "dtype": "float16",
+  "vae_slicing": false,
+  "vae_tiling": false
+}
