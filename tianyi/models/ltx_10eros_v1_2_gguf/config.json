@@ -18,7 +18,7 @@
       "repo_id": "vantagewithai/LTX2.3-10Eros-1.2-GGUF",
       "revision": "daa86eb1fcff975dfb2ffb5a74336dd5c4858850",
       "filename": "10Eros_v1.210Eros_v1.2-Q4_K_M.gguf",
-      "folder": "unet_gguf",
+      "folder": "diffusion_models",
       "sha256": "d5ae2c488312e91f09a9b4847947e86cd9df3a806d4a21efa920f4c6cf1b0430"
     }
   ],
