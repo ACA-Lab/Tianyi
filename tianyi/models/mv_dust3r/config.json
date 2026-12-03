@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "Zhenggang/MV-DUSt3R",
+    "revision": "7f4ae79613eb487c5b06b73ef14169903286e0ef",
+    "filename": "checkpoints/MVD.pth"
+  },
+  "evaluation_profile": "a100-cu124-mv-dust3r"
+}

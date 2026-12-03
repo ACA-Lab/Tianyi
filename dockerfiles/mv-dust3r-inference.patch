@@ -1,0 +1,44 @@
+--- a/dust3r/losses.py
++++ b/dust3r/losses.py
+@@ -1,0 +2 @@
++from dust3r.utils.misc import swap, swap_ref
+@@ -234,14 +234,0 @@
+-
+-def swap(a, b):
+-    if type(a) == torch.Tensor:
+-        return b.clone(), a.clone()
+-    else:
+-        raise NotImplementedError
+-
+-def swap_ref(a, b):
+-    if type(a) == torch.Tensor:
+-        temp = a.clone()
+-        a[:] = b.clone()
+-        b[:] = temp
+-    else:
+-        raise NotImplementedError
+--- a/dust3r/model.py
++++ b/dust3r/model.py
+@@ -14 +14 @@
+-from dust3r.losses import swap, swap_ref
++from dust3r.utils.misc import swap, swap_ref
+@@ -29 +29 @@
+-    ckpt = torch.load(model_path, map_location='cpu')
++    ckpt = torch.load(model_path, map_location='cpu', weights_only=False)
+--- a/dust3r/utils/misc.py
++++ b/dust3r/utils/misc.py
+@@ -122,0 +123,14 @@
++
++def swap(a, b):
++    if type(a) == torch.Tensor:
++        return b.clone(), a.clone()
++    else:
++        raise NotImplementedError
++
++def swap_ref(a, b):
++    if type(a) == torch.Tensor:
++        temp = a.clone()
++        a[:] = b.clone()
++        b[:] = temp
++    else:
++        raise NotImplementedError

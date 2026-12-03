@@ -1458,6 +1458,16 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from stream3r.models.stream3r import STream3R; from stream3r.models.components.utils.load_fn import load_and_preprocess_images"
 LABEL io.github.aca-lab.tianyi.stream3r=1
 
+COPY mv-dust3r-inference.patch /tmp/mv-dust3r-inference.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/mv-dust3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/mvdust3r/tar.gz/$MV_DUST3R_REVISION" -o /tmp/mv-dust3r.tgz \
+    && tar -xzf /tmp/mv-dust3r.tgz --strip-components=1 -C "$root" --wildcards '*/dust3r' '*/croco' '*/LICENSE' \
+    && rm /tmp/mv-dust3r.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mv-dust3r-inference.patch \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from dust3r.model import AsymmetricCroCo3DStereoMultiView; from dust3r.inference import inference_mv; from dust3r.utils.image import load_images"
+LABEL io.github.aca-lab.tianyi.mv-dust3r=1
+
 # The complete MapAnything weights include the DINO encoder.
 COPY mapanything-local-dino.patch /tmp/mapanything-local-dino.patch
 RUN . /opt/tianyi/model-sources.env \
