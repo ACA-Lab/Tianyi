@@ -266,6 +266,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Cyberpunk Anime Diffusion (M000494)](tianyi/models/cyberpunk_anime_diffusion/) | [infer.py](tianyi/models/cyberpunk_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [DGSpitzer Art Diffusion (M000495)](tianyi/models/dgspitzer_art_diffusion/) | [infer.py](tianyi/models/dgspitzer_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.58125 |
 | [diffusers/ddpm-cifar10-32-demo (M000501)](tianyi/models/ddpm_cifar10_demo/) | [infer.py](tianyi/models/ddpm_cifar10_demo/infer.py) | [evaluate.py · CIFAR-10 Clean-FID](evaluation/clean_fid/evaluate.py) | 158.203893460236 |
+| [FLUX.2 Dev BNB 4-bit Edit (M000502)](tianyi/models/flux2_dev_bnb_4bit_edit/) | [infer.py](tianyi/models/flux2_dev_bnb_4bit_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.764 |
 | [SDXL InstructPix2Pix 768 (M000504)](tianyi/models/sdxl_instructpix2pix_768/) | [infer.py](tianyi/models/sdxl_instructpix2pix_768/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.526 |
 | [SDXL 1.0 Inpainting 0.1 (M000505)](tianyi/models/sdxl_inpainting_0_1/) | [infer.py](tianyi/models/sdxl_inpainting_0_1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.452 |
 | [AbsoluteReality v1.8.1 (M000508)](tianyi/models/absolute_reality_v1_8_1/) | [infer.py](tianyi/models/absolute_reality_v1_8_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |

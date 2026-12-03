@@ -191,6 +191,11 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.ip-adapter
                 required_value=1
                 ;;
+            a100-cu124-flux2-nf4)
+                required_label=io.github.aca-lab.tianyi.bnb0455
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/bnb0455:/opt/tianyi/transformers457)
+                ;;
             a100-cu124-qwen-nf4)
                 required_label=io.github.aca-lab.tianyi.bnb0455
                 required_value=1

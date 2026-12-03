@@ -1,0 +1,10 @@
+{
+  "repo_id": "diffusers/FLUX.2-dev-bnb-4bit",
+  "revision": "c30ad107542e63f222f864a8de510204394fb18a",
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0
+  }
+}
