@@ -1,0 +1,7 @@
+{
+  "checkpoint": {
+    "repo_id": "facebook/watermark-anything",
+    "revision": "88ffb2cd1079a76b01d6beda8bf2a433c25fa881",
+    "filename": "checkpoint.pth"
+  }
+}

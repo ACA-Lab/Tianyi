@@ -69,3 +69,14 @@ RUN /opt/vbench/bin/python -m pip install --no-deps /tmp/wheels/detectron2-*.whl
     && /opt/vbench/bin/python -c "import torch; from detectron2 import _C; from vbench import object_class, scene, human_action; assert _C.get_cuda_version().startswith('CUDA 11.7')"
 
 WORKDIR /workspace
+
+# Watermark Anything uses the same torchvision and timm versions as VBench.
+RUN . /opt/tianyi/evaluator-sources.env \
+    && root=/opt/tianyi/wam && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/watermark-anything/tar.gz/$WATERMARK_ANYTHING_REVISION" -o /tmp/wam.tgz \
+    && tar -xzf /tmp/wam.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/watermark_anything' '*/configs' '*/checkpoints/params.json' '*/notebooks/inference_utils.py' '*/LICENSE' '*/LICENSE-COCO' \
+    && sed -i "s|\"configs/|\"$root/configs/|g" "$root/checkpoints/params.json" \
+    && rm /tmp/wam.tgz \
+    && PYTHONPATH="$root" /opt/vbench/bin/python -c 'from notebooks.inference_utils import load_model_from_checkpoint; from watermark_anything.data.metrics import msg_predict_inference'
+LABEL io.github.aca-lab.tianyi.watermark-anything=1

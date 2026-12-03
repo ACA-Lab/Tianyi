@@ -10,6 +10,16 @@ required_value=
 system_path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 case "$profile" in
     a100-cu117-eval) profile=a100-cu117 ;;
+    a100-cu117-watermark|a100-cu117-watermark-eval)
+        if [[ "$profile" == a100-cu117-watermark-eval ]]; then
+            GPU_ID=${GPU_ID:-0,1,2,3}
+        fi
+        profile=a100-cu117
+        required_label=io.github.aca-lab.tianyi.watermark-anything
+        required_value=1
+        runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e PYTHONPATH=/opt/tianyi/wam
+                     -e PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128)
+        ;;
     a100-cu117-vbench|a100-cu117-xdance)
         if [ "$profile" = a100-cu117-xdance ]; then
             required_label=io.github.aca-lab.tianyi.xdance-ffmpeg

@@ -1,50 +1,19 @@
 """Evaluate teacher-forced commaVQ token likelihood on the nuScenes mini validation split."""
 
 import argparse
-import hashlib
 import json
 import math
-import tarfile
 from importlib import import_module
 from itertools import groupby
 from pathlib import Path
-from urllib.request import urlopen
 
 import numpy as np
 import torch
 from torch.nn.functional import cross_entropy
 
+from evaluation.tar_images import fetch_images
+
 NUSCENES = "https://www.nuscenes.org/data/v1.0-mini.tgz"
-
-
-def fetch_frames(rows, directory):
-    needed = {row["path"]: row["sha256"] for row in rows}
-    for name, digest in needed.copy().items():
-        path = directory / name
-        if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == digest:
-            del needed[name]
-    if needed:
-        with (
-            urlopen(NUSCENES) as response,
-            tarfile.open(fileobj=response, mode="r|gz") as archive,
-        ):
-            for member in archive:
-                if member.name in needed:
-                    data = archive.extractfile(member).read()
-                    if hashlib.sha256(data).hexdigest() != needed.pop(member.name):
-                        raise ValueError(
-                            f"nuScenes frame differs from the frozen split: {member.name}"
-                        )
-                    path = directory / member.name
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_bytes(data)
-                    if not needed:
-                        break
-        if needed:
-            raise FileNotFoundError(
-                f"{len(needed)} selected CAM_FRONT frames are missing from nuScenes"
-            )
-    return [directory / row["path"] for row in rows]
 
 
 def main():
@@ -56,7 +25,7 @@ def main():
         json.loads(s)
         for s in Path(__file__).with_name("frames.jsonl").read_text().splitlines()
     ]
-    files = fetch_frames(rows, args.output_dir / "frames")
+    files = fetch_images(NUSCENES, rows, args.output_dir / "frames")
     infer = import_module(f"tianyi.models.{args.model}.infer")
     torch.set_num_threads(4)
     directory = infer.checkpoint()
