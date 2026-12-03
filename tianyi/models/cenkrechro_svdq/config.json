@@ -1,0 +1,16 @@
+{
+  "transformer": {
+    "repo_id": "spooknik/CenKreChro-SVDQ",
+    "revision": "ae6c18a8054fd7ffb2d80429a5a4b88c8467416f",
+    "filename": "svdq-int4_r32-CenKreChro-V2.3.safetensors"
+  },
+  "sampling": {
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "generator_device": "cuda"
+  }
+}

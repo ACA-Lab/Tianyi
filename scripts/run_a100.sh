@@ -960,10 +960,15 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku031)
                 ;;
-            a100-cu124-nunchaku)
+            a100-cu124-nunchaku|a100-cu124-nunchaku039)
                 required_label=io.github.aca-lab.tianyi.nunchaku
                 required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku)
+                if [ "$profile" = a100-cu124-nunchaku039 ]; then
+                    bin="/opt/sdxs/bin:$bin"
+                    runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku:/opt/tianyi/diffusers039)
+                else
+                    runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku)
+                fi
                 ;;
             a100-cu124-controlnet-tile)
                 required_label=io.github.aca-lab.tianyi.controlnet-tile

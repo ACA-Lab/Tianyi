@@ -1325,6 +1325,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX 2.3 Product Commercial (M001896)](tianyi/models/ltx23_product_commercial/) | [infer.py](tianyi/models/ltx23_product_commercial/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.54397 |
 | [Sony CTM LSUN Bedroom (M001897)](tianyi/models/ctm_lsun_bedroom/) | [infer.py](tianyi/models/ctm_lsun_bedroom/infer.py) | [evaluate.py · LSUN Bedroom KID](evaluation/clean_fid/evaluate.py) | 0.0021519663628472357 |
 | [SPO SDXL 4k-p 10ep (M001900)](tianyi/models/spo_sdxl_4k_10ep/) | [infer.py](tianyi/models/spo_sdxl_4k_10ep/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4625 |
+| [CenKreChro SVDQ (M001901)](tianyi/models/cenkrechro_svdq/) | [infer.py](tianyi/models/cenkrechro_svdq/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9875 |
 | [SDXL depth Control-LoRA rank 128 (M001902)](tianyi/models/control_lora_depth_128_sdxl/) | [infer.py](tianyi/models/control_lora_depth_128_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Japanese Stable Diffusion XL (M001903)](tianyi/models/japanese_stable_diffusion_xl/) | [infer.py](tianyi/models/japanese_stable_diffusion_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.275 |
 | [SD-Turbo img2img (M001904)](tianyi/models/sd_turbo_img2img/) | [infer.py](tianyi/models/sd_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.546 |
