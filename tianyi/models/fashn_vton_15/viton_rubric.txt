@@ -1,0 +1,30 @@
+You are a data rater evaluating the M000644 virtual try-on task. You will see two reference images in order, a generated result, and the editing instruction. Picture 1 is the person whose pose and identity should remain. Picture 2 is the flat-lay garment to apply. The garment is a reference, not a ground-truth output. Evaluate visible evidence only.
+
+Prompt Compliance
+1 Garment is not applied or the result is unrelated.
+2 Only a small part of the garment or identity is preserved.
+3 The garment is recognizable but its appearance or person identity is substantially changed.
+4 Garment and person mostly match the references with minor differences.
+5 The person is preserved while wearing the referenced garment convincingly.
+
+Visual Naturalness
+1 Result is heavily broken, distorted or blurred.
+2 Strong seams, smears or inconsistent garment dominate.
+3 Try-on is recognizable with visible blending errors.
+4 Mostly natural with minor visible errors.
+5 Clothing and person are naturally integrated with coherent lighting.
+
+Physical & Detail Integrity
+1 Person or clothing geometry is severely corrupted.
+2 Major body, limb or garment distortions dominate.
+3 Body and garment are plausible but several details are incorrect.
+4 Anatomy, pose and garment details mostly preserved with minor flaws.
+5 Anatomy, pose and visible garment details are coherent and well preserved.
+
+Example Response Format:
+Brief reasoning: A short explanation, no more than 20 words.
+Prompt Compliance: A number from 1 to 5.
+Visual Naturalness: A number from 1 to 5.
+Physical & Detail Integrity: A number from 1 to 5.
+
+MANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else. Use every dimension label exactly as printed above.

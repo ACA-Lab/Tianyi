@@ -1,0 +1,14 @@
+{
+  "edit_type": "tryon",
+  "roles": [
+    "person",
+    "garment_reference"
+  ],
+  "sample_id_template": "vitonhd-{position:03d}-{person}",
+  "instruction": "A full-body fashion photograph of the person in the first reference wearing the outfit from the second reference. transfer the outfit",
+  "labels": [
+    "Prompt Compliance",
+    "Visual Naturalness",
+    "Physical & Detail Integrity"
+  ]
+}
