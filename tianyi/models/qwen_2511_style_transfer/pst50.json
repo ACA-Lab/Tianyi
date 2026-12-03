@@ -1,0 +1,8 @@
+{
+  "fixture_prefix": "m000556-pst50-style-",
+  "instruction": "style transfer, Change the style of Figure 1 to the style of Figure 2.",
+  "roles": {
+    "source": "Figure 1: preserve the source image subject and composition while applying the requested style.",
+    "style_reference": "Figure 2: style reference only; do not replace the source subject with objects from this image."
+  }
+}

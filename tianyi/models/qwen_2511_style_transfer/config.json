@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "dx8152/Qwen-Image-Edit-2511-Style-Transfer",
+    "revision": "7e215b9ddfcff4903a5aa83c25417955ba73c5ec",
+    "filename": "style-transfer-1_20.safetensors"
+  },
+  "adapter_name": "style_transfer",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "width": 768,
+    "height": 768,
+    "negative_prompt": " ",
+    "true_cfg_scale": 1.0,
+    "num_inference_steps": 20,
+    "num_images_per_prompt": 1
+  }
+}

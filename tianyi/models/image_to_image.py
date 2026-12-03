@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 
 
-def run_cli(load_pipeline, edit, config_path, description):
+def run_cli(load_pipeline, edit, config_path, description, *, image_count=None):
     parser = argparse.ArgumentParser(description=description)
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--image", type=Path)
+    group.add_argument("--image", type=Path, nargs=image_count)
     group.add_argument(
         "--requests",
         type=Path,

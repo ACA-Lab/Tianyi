@@ -81,6 +81,8 @@ def judge(output):
     with (output / "raw_scores.jsonl").open("w") as out:
         for request in requests:
             rubric = rubrics[request["edit_type"]]
+            images = request["image"]
+            sources = [images] if isinstance(images, str) else images
             messages = [
                 {
                     "role": "user",
@@ -94,11 +96,11 @@ def judge(output):
                         *[
                             {
                                 "type": "image",
-                                "image": request[key],
+                                "image": path,
                                 "min_pixels": MIN_PIXELS,
                                 "max_pixels": MAX_PIXELS,
                             }
-                            for key in ("image", "output")
+                            for path in [*sources, request["output"]]
                         ],
                     ],
                 }
