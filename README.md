@@ -1455,6 +1455,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OpenLRM Objaverse Base (M002347)](tianyi/models/openlrm_obj_base/) | [infer.py](tianyi/models/openlrm_obj_base/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.018074787341941886 |
 | [OpenLRM Objaverse Large (M002348)](tianyi/models/openlrm_obj_large/) | [infer.py](tianyi/models/openlrm_obj_large/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.020243087816139683 |
 | [OpenLRM Mix-Large (M002349)](tianyi/models/openlrm_mix_large/) | [infer.py](tianyi/models/openlrm_mix_large/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.016626534459789254 |
+| [OpenLRM Objaverse Small (M002350)](tianyi/models/openlrm_obj_small/) | [infer.py](tianyi/models/openlrm_obj_small/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.02894632620729256 |
 
 ## Inference
 
