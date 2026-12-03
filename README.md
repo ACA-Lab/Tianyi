@@ -471,6 +471,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [google/ddpm-ema-church-256 (M000742)](tianyi/models/google_ddpm_ema_church/) | [infer.py](tianyi/models/google_ddpm_ema_church/infer.py) | [evaluate.py · LSUN Clean-FID](evaluation/clean_fid/evaluate.py) | 77.53493867815237 |
 | [Gemma 2B (M000744)](tianyi/models/gemma_2b/) | [infer.py](tianyi/models/gemma_2b/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.41012676256943453 |
 | [Gemma 3 12B IT QAT (Unquantized) (M000746)](tianyi/models/gemma_3_12b_it_qat/) | [infer.py](tianyi/models/gemma_3_12b_it_qat/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.725751317476143 |
+| [MAXIM S-3 GoPro (M000748)](tianyi/models/maxim_s3_gopro/) | [infer.py](tianyi/models/maxim_s3_gopro/infer.py) | [evaluate.py · GoPro RGB PSNR](evaluation/gopro_deblur/evaluate.py) | 29.038282 |
 | [google/ncsnpp-church-256 (M000753)](tianyi/models/ncsnpp_church/) | [infer.py](tianyi/models/ncsnpp_church/infer.py) | [evaluate.py · LSUN Clean-FID](evaluation/clean_fid/evaluate.py) | 80.00502595298184 |
 | [NCSN++ FFHQ 1024 (M000754)](tianyi/models/ncsnpp_ffhq_1024/) | [infer.py](tianyi/models/ncsnpp_ffhq_1024/infer.py) | [evaluate.py · Clean-FID](evaluation/clean_fid/evaluate.py) | 185.649812 |
 | [SigLIP SO400M/14 384 (M000756)](tianyi/models/siglip_so400m_384/) | [infer.py](tianyi/models/siglip_so400m_384/infer.py) | [evaluate.py · iNaturalist expected Recall@1](evaluation/inaturalist_text/evaluate.py) | 0.51 |

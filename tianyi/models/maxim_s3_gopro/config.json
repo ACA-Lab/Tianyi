@@ -1,0 +1,12 @@
+{
+  "snapshot": {
+    "repo_id": "google/maxim-s3-deblurring-gopro",
+    "revision": "64f02c9549045d47cd44b2e8b7e5cca8230aaddc",
+    "allow_patterns": [
+      "saved_model.pb",
+      "variables/variables.data-00000-of-00001",
+      "variables/variables.index"
+    ]
+  },
+  "evaluation_profile": "a100-cu124-tensorflow217"
+}
