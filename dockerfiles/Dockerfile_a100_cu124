@@ -1544,6 +1544,16 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from vggttt.nets.vggt.models.vggt import VGGT; from vggttt.nets.ttt_attention import FastWeightAttention; from vggttt.nets.vggt.img import load_and_preprocess_images"
 LABEL io.github.aca-lab.tianyi.vgg-ttt=1
 
+COPY omnivggt-inference.patch /tmp/omnivggt-inference.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/omnivggt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Livioni/OmniVGGT-official/tar.gz/$OMNIVGGT_REVISION" -o /tmp/omnivggt.tgz \
+    && tar -xzf /tmp/omnivggt.tgz --strip-components=1 -C "$root" --wildcards '*/omnivggt' '*/LICENSE' \
+    && rm /tmp/omnivggt.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/omnivggt-inference.patch \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from omnivggt.models.omnivggt import OmniVGGT"
+LABEL io.github.aca-lab.tianyi.omnivggt=1
+
 # The unmodified PixelDiT source and its NVIDIA research/evaluation license stay together.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/pixeldit && mkdir -p "$root" \

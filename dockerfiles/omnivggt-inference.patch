@@ -1,0 +1,21 @@
+--- a/omnivggt/models/aggregator.py
++++ b/omnivggt/models/aggregator.py
+@@ -192 +192 @@
+-                dinov2_pretrained = torch.hub.load('facebookresearch/dinov2', 'dinov2_vitl14_reg')
++                dinov2_pretrained = torch.hub.load('/opt/tianyi/mapanything/dinov2', 'dinov2_vitl14_reg', source='local', pretrained=False)
+@@ -195 +195 @@
+-                dinov2_pretrained = torch.hub.load('facebookresearch/dinov2', 'dinov2_vitb14_reg')
++                dinov2_pretrained = torch.hub.load('/opt/tianyi/mapanything/dinov2', 'dinov2_vitb14_reg', source='local', pretrained=False)
+@@ -198 +198 @@
+-                dinov2_pretrained = torch.hub.load('facebookresearch/dinov2', 'dinov2_vits14_reg')
++                dinov2_pretrained = torch.hub.load('/opt/tianyi/mapanything/dinov2', 'dinov2_vits14_reg', source='local', pretrained=False)
+@@ -201 +201 @@
+-                dinov2_pretrained = torch.hub.load('facebookresearch/dinov2', 'dinov2_vitg2_reg')
++                dinov2_pretrained = torch.hub.load('/opt/tianyi/mapanything/dinov2', 'dinov2_vitg2_reg', source='local', pretrained=False)
+--- a/omnivggt/utils/misc.py
++++ b/omnivggt/utils/misc.py
+@@ -7 +6,0 @@
+-from omnivggt.utils.vo_eval import save_trajectory_tum_format
+@@ -146,0 +146,2 @@
++    from omnivggt.utils.vo_eval import save_trajectory_tum_format
++

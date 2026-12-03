@@ -1,0 +1,4 @@
+{
+  "checkpoint": {"repo_id": "Livioni/OmniVGGT", "revision": "29c676258c17b950afc3f19daa62d726bc331116", "filename": "OmniVGGT.safetensors"},
+  "evaluation_profile": "a100-cu124-omnivggt"
+}
