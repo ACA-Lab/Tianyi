@@ -664,6 +664,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-aux010)
                 ;;
+            a100-cu124-annotators)
+                required_label=io.github.aca-lab.tianyi.annotators-openpose
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/annotators-openpose:/opt/tianyi/coco-keypoints)
+                ;;
             a100-cu124-controlnet-aux007)
                 required_label=io.github.aca-lab.tianyi.controlnet-aux007
                 required_value=1
