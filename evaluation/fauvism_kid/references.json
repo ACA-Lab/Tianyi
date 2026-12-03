@@ -1,0 +1,112 @@
+[
+  {
+    "artwork_id": "derain-nature-morte-table-1910",
+    "title": "Nature morte à la table",
+    "artist": "André Derain",
+    "date": "1910",
+    "page_url": "https://parismuseescollections.paris.fr/fr/musee-d-art-moderne/oeuvres/nature-morte-a-la-table",
+    "image_url": "https://apicollections.parismusees.paris.fr/sites/default/files/styles/4k/collections/atoms/images/MAM/3y05896.jpg?itok=DXwo085a",
+    "license": "CC0",
+    "file_sha256": "736692a4598c39b2a746517235859af7064e68f0deb63580773d4a28b3255174"
+  },
+  {
+    "artwork_id": "dufy-nature-morte-1910",
+    "title": "Nature morte",
+    "artist": "Raoul Dufy",
+    "date": "1910",
+    "page_url": "https://www.parismuseescollections.paris.fr/fr/musee-d-art-moderne/oeuvres/nature-morte-8",
+    "image_url": "https://apicollections.parismusees.paris.fr/sites/default/files/styles/4k/collections/atoms/images/MAM/3y06031.jpg?itok=KldNqQcv",
+    "license": "CC0",
+    "file_sha256": "87398862af9b31af0613d3e7ce3b40bff2f49614fb5e7420d57f7d44a4b37698"
+  },
+  {
+    "artwork_id": "matisse-asphodels-1907",
+    "title": "Nature morte aux asphodèles, Henri Matisse, 1907.jpg",
+    "artist": "Henri Matisse",
+    "date": "1907",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ANature_morte_aux_asphod%C3%A8les%2C_Henri_Matisse%2C_1907.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Nature_morte_aux_asphod%C3%A8les%2C_Henri_Matisse%2C_1907.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "file_sha256": "d864635deba9f84eaf4ae910b9cbd8031b34d55c21dfc7679e9977a7b2e84490"
+  },
+  {
+    "artwork_id": "matisse-blue-still-life-1907",
+    "title": "Henri Matisse, 1907, Nature morte bleue (Blue Still Life), oil on canvas, 89.5 x 116.8 cm, The Barnes Foundation.jpg",
+    "artist": "Henri Matisse",
+    "date": "1907",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AHenri_Matisse%2C_1907%2C_Nature_morte_bleue_%28Blue_Still_Life%29%2C_oil_on_canvas%2C_89.5_x_116.8_cm%2C_The_Barnes_Foundation.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Henri_Matisse%2C_1907%2C_Nature_morte_bleue_%28Blue_Still_Life%29%2C_oil_on_canvas%2C_89.5_x_116.8_cm%2C_The_Barnes_Foundation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "file_sha256": "27107e3fbc1d7d0ef5a83ef4f64a09590553f1ccf147bc18a91a88e2b9278e50"
+  },
+  {
+    "artwork_id": "matisse-camaieu-blue-1909",
+    "title": "Nature morte, camaïeu bleu par Henri Matisse.jpg",
+    "artist": "Henri Matisse",
+    "date": "1909",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ANature_morte%2C_cama%C3%AFeu_bleu_par_Henri_Matisse.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Nature_morte%2C_cama%C3%AFeu_bleu_par_Henri_Matisse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "file_sha256": "848700e9e47f9e9e82ff90d9dbc4923cc96af513ef09d809c14f0de6e99299a4"
+  },
+  {
+    "artwork_id": "matisse-fruits-bronze-1910",
+    "title": "Henri Matisse, 1910, Fruits and Bronze, oil on canvas, 90 x 118 cm, Pushkin Museum, Moscow.jpg",
+    "artist": "Henri Matisse",
+    "date": "1910",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AHenri_Matisse%2C_1910%2C_Fruits_and_Bronze%2C_oil_on_canvas%2C_90_x_118_cm%2C_Pushkin_Museum%2C_Moscow.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Henri_Matisse%2C_1910%2C_Fruits_and_Bronze%2C_oil_on_canvas%2C_90_x_118_cm%2C_Pushkin_Museum%2C_Moscow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "file_sha256": "1f02d56235399ef237591dc154bd1b1815f656b8ffec829bcfc609ae2372f909"
+  },
+  {
+    "artwork_id": "matisse-geranium-1906",
+    "title": "Still Life with Geranium",
+    "artist": "Henri Matisse",
+    "date": "1906",
+    "page_url": "https://www.artic.edu/artworks/87045/still-life-with-geranium",
+    "image_url": "https://web.archive.org/web/20250930203238id_/https://www.artic.edu/iiif/2/d0049e0b-bd55-020e-aa8c-b137d06ae7df/full/843,/0/default.jpg",
+    "license": "CC0 (Art Institute API is_public_domain=true)",
+    "file_sha256": "f036f06a40e43510ba1dc25c47af1a4971a19d7557de482afb4bb804cbfcf9d0"
+  },
+  {
+    "artwork_id": "matisse-les-tapis-rouges-1906",
+    "title": "Les Tapis rouges, par Henri Matisse.jpg",
+    "artist": "Henri Matisse",
+    "date": "1906",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ALes_Tapis_rouges%2C_par_Henri_Matisse.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Les_Tapis_rouges%2C_par_Henri_Matisse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "file_sha256": "ca38561da7519d6361e72c9c2a534b951b18926f916e1b76e6f8348527d35462"
+  },
+  {
+    "artwork_id": "matisse-statuette-vases-1908",
+    "title": "Henri Matisse, 1908, Statuette and Vases on Oriental Carpet (Still Life in Red of Venice), oil on canvas, 89 x 105 cm, Pushkin Museum, Moscow.jpg",
+    "artist": "Henri Matisse",
+    "date": "1908",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AHenri_Matisse%2C_1908%2C_Statuette_and_Vases_on_Oriental_Carpet_%28Still_Life_in_Red_of_Venice%29%2C_oil_on_canvas%2C_89_x_105_cm%2C_Pushkin_Museum%2C_Moscow.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Henri_Matisse%2C_1908%2C_Statuette_and_Vases_on_Oriental_Carpet_%28Still_Life_in_Red_of_Venice%29%2C_oil_on_canvas%2C_89_x_105_cm%2C_Pushkin_Museum%2C_Moscow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "file_sha256": "26494b7c1f4018e331c0f86fa3ad62ae4a41e03fc722812102cccc019a4fd51c"
+  },
+  {
+    "artwork_id": "matisse-vase-bottle-fruit-1906",
+    "title": "Matisse - Vase, Bottle and Fruit (1906).jpg",
+    "artist": "Henri Matisse",
+    "date": "1906",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AMatisse_-_Vase%2C_Bottle_and_Fruit_%281906%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Matisse_-_Vase%2C_Bottle_and_Fruit_%281906%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "file_sha256": "55c04fcead2fa1bbc1fa604b3683115ae6532acc3b72b36296f6dadc9724fb7c"
+  },
+  {
+    "artwork_id": "valtat-tulips-1910",
+    "title": "Louis Valtat - Tulips in a Green Vase (13283243144).jpg",
+    "artist": "Louis Valtat",
+    "date": "1910",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ALouis_Valtat_-_Tulips_in_a_Green_Vase_%2813283243144%29.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Louis_Valtat_-_Tulips_in_a_Green_Vase_%2813283243144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "file_sha256": "44a95fb69f6b74184fd2978210b0eb5b6e4510516f57825f71b191132f695bd0"
+  }
+]
