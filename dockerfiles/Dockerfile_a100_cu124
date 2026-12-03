@@ -2812,3 +2812,14 @@ RUN root=/opt/tianyi/arm-nss && mkdir -p "$root" \
     && PYTHONPATH="$root" /opt/python310/bin/python -c \
         "import ng_model_gym.usecases.nss.data.dataset; import ng_model_gym.usecases.nss.model.model_v1; from ng_model_gym.core.evaluator.metrics import get_metrics"
 LABEL io.github.aca-lab.tianyi.arm-nss=1
+
+# Stream-DiffVSR reuses the Torch 2.6 and Diffusers 0.36 runtime.
+ARG STREAM_DIFFVSR_REVISION=9d148ee97dfad0c26c4e5fa3368ab39b4feb9bc2
+RUN root=/opt/tianyi/stream-diffvsr && mkdir -p "$root" \
+    && source="Stream-DiffVSR-$STREAM_DIFFVSR_REVISION" \
+    && curl -fsSL "https://codeload.github.com/jamichss/Stream-DiffVSR/tar.gz/$STREAM_DIFFVSR_REVISION" -o /tmp/stream-diffvsr.tgz \
+    && tar -xzf /tmp/stream-diffvsr.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/pipeline" "$source/scheduler" "$source/temporal_autoencoder" "$source/util" \
+    && rm /tmp/stream-diffvsr.tgz \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from pipeline.stream_diffvsr_pipeline import StreamDiffVSRPipeline"
+LABEL io.github.aca-lab.tianyi.stream-diffvsr=1

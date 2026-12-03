@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "Jamichsu/Stream-DiffVSR",
+    "revision": "1a13be9b9c908e0f33cbf61c7043bbe8bc091cad"
+  },
+  "sampling": {
+    "num_inference_steps": 4,
+    "guidance_scale": 0
+  }
+}
