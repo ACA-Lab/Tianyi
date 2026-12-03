@@ -142,6 +142,7 @@ RUN . /opt/tianyi/model-sources.env \
         "StableDelight-${STABLEDELIGHT_REV}/stabledelight/system/pipeline_yoso_delight.py" \
     && cp /usr/share/common-licenses/Apache-2.0 /opt/tianyi/stabledelight/LICENSE \
     && rm /tmp/stabledelight.tar.gz
+LABEL io.github.aca-lab.tianyi.stabledelight="1"
 
 # Use the archived Torch 2.6 batched expert projections in Nucleus-Image.
 COPY nucleus-torch26.patch /tmp/nucleus-torch26.patch
