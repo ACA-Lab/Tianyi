@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "multimodalart/isometric-skeumorphic-3d-bnb",
+    "revision": "cfd680f711c022aeaab22abd34fee5554e6976f5",
+    "filename": "isometric-skeumorphic-3d-bnb.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 256
+  }
+}
