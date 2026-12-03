@@ -181,6 +181,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Bullerwins Wan2.2 I2V A14B Q3_K_S (M000274)](tianyi/models/bullerwins_wan22_i2v_a14b_q3_k_s/) | [infer.py](tianyi/models/bullerwins_wan22_i2v_a14b_q3_k_s/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.875258 |
 | [Wan2.2 T2V A14B Q3_K_S (M000275)](tianyi/models/wan22_t2v_a14b_q3_k_s/) | [infer.py](tianyi/models/wan22_t2v_a14b_q3_k_s/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6780141576894106 |
 | [OneReward (M000279)](tianyi/models/onereward/) | [infer.py](tianyi/models/onereward/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.438 |
+| [UMO OmniGen2 (M000281)](tianyi/models/umo_omnigen2/) | [infer.py](tianyi/models/umo_omnigen2/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.666 |
 | [AnimateDiff-Lightning 8-Step (M000287)](tianyi/models/animatediff_lightning_8step/) | [infer.py](tianyi/models/animatediff_lightning_8step/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.693581 |
 | [Hyper-SD 8-step CFG LoRA (SDXL) (M000294)](tianyi/models/hyper_sdxl_8step_cfg/) | [infer.py](tianyi/models/hyper_sdxl_8step_cfg/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [SDXL-Lightning 4-Step UNet (M000298)](tianyi/models/sdxl_lightning_4step_unet/) | [infer.py](tianyi/models/sdxl_lightning_4step_unet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
