@@ -479,6 +479,16 @@ RUN . /opt/tianyi/video-sources.env \
 LABEL io.github.aca-lab.tianyi.hotshot=1
 
 RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/tuneavideo \
+    && mkdir -p "$root/source" \
+    && curl -fsSL "https://codeload.github.com/showlab/Tune-A-Video/tar.gz/$TUNEAVIDEO_REVISION" -o /tmp/tuneavideo.tgz \
+    && tar -xzf /tmp/tuneavideo.tgz --strip-components=1 -C "$root/source" --wildcards '*/tuneavideo/models' '*/tuneavideo/pipelines' '*/LICENSE' \
+    && rm /tmp/tuneavideo.tgz \
+    && python -m pip install --no-deps --target "$root/diffusers011" \
+        diffusers==0.11.1 transformers==4.25.1 tokenizers==0.13.3 huggingface-hub==0.11.1
+LABEL io.github.aca-lab.tianyi.tuneavideo011=1
+
+RUN . /opt/tianyi/video-sources.env \
     && mkdir -p /opt/tianyi/vace-preview \
     && curl -fsSL "https://codeload.github.com/ali-vilab/VACE/tar.gz/$VACE_PREVIEW_REVISION" \
        | tar -xz --strip-components=1 -C /opt/tianyi/vace-preview --wildcards \

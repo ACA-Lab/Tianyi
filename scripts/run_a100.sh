@@ -21,6 +21,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-tuneavideo-011)
+                required_label=io.github.aca-lab.tianyi.tuneavideo011
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/tuneavideo/source:/opt/tianyi/tuneavideo/diffusers011)
+                ;;
             a100-cu124-hotshot)
                 required_label=io.github.aca-lab.tianyi.hotshot
                 required_value=1
