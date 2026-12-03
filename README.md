@@ -423,6 +423,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Seamless Texture LoRA (M000724)](tianyi/models/flux_seamless_texture/) | [infer.py](tianyi/models/flux_seamless_texture/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [FLUX White Background LoRA (M000725)](tianyi/models/flux_white_background/) | [infer.py](tianyi/models/flux_white_background/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Fuse It Kontext LoRA (M000726)](tianyi/models/fuse_it_kontext_lora/) | [infer.py](tianyi/models/fuse_it_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.684 |
+| [Krea 2 Realism LoRA (M000727)](tianyi/models/krea_2_realism_lora/) | [infer.py](tianyi/models/krea_2_realism_lora/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.9375 |
 | [Light Fix Kontext LoRA (M000728)](tianyi/models/light_fix_kontext_lora/) | [infer.py](tianyi/models/light_fix_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.686 |
 | [Sketch to Image Kontext LoRA (M000729)](tianyi/models/sketch_to_image_kontext_lora/) | [infer.py](tianyi/models/sketch_to_image_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.596 |
 | [Alice T2V 14B MoE (M000730)](tianyi/models/alice_t2v_14b_moe/) | [infer.py](tianyi/models/alice_t2v_14b_moe/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.715882 |
