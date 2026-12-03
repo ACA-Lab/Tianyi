@@ -1465,6 +1465,17 @@ RUN . /opt/tianyi/model-sources.env \
     && BLOCK_SPARSE_ATTN_FORCE_BUILD=TRUE BLOCK_SPARSE_ATTN_CUDA_ARCHS=80 python -m pip wheel \
         --no-deps --no-build-isolation --wheel-dir /opt/flashvsr-wheels "$src"
 
+FROM geometry_build AS pixelsplat_raster_build
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /tmp/raster/third_party/glm /opt/pixelsplat-licenses \
+    && curl -fsSL "https://codeload.github.com/dcharatan/diff-gaussian-rasterization-modified/tar.gz/$PIXELSPLAT_RASTER_REVISION" \
+        | tar xz -C /tmp/raster --strip-components=1 \
+    && curl -fsSL "https://codeload.github.com/g-truc/glm/tar.gz/$PIXELSPLAT_GLM_REVISION" \
+        | tar xz -C /tmp/raster/third_party/glm --strip-components=1 \
+    && /opt/python310/bin/python -m pip wheel --no-build-isolation --no-deps --wheel-dir /opt/pixelsplat-wheels /tmp/raster \
+    && cp /tmp/raster/LICENSE.md /opt/pixelsplat-licenses/rasterizer.md \
+    && cp /tmp/raster/third_party/glm/copying.txt /opt/pixelsplat-licenses/glm.txt
+
 FROM geometry_build AS lhm_build
 COPY lhm-sources.env build-lhm-wheels.sh /opt/tianyi/
 RUN sh /opt/tianyi/build-lhm-wheels.sh
@@ -1902,6 +1913,25 @@ RUN . /opt/tianyi/model-sources.env \
         pytorch-lightning==2.4.0 torchmetrics==1.6.0 lightning-utilities==0.11.9 path==17.1.1 torchdiffeq==0.2.5 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from baselines.scripts_infer import infer; from baselines.core.models.diffusion.flow_matching_sit import Diffuser"
 LABEL io.github.aca-lab.tianyi.hy3d-bench=1
+
+COPY --from=pixelsplat_raster_build /opt/pixelsplat-wheels /tmp/pixelsplat-wheels
+COPY --from=pixelsplat_raster_build /opt/pixelsplat-licenses /usr/share/doc/pixelsplat-rasterizer
+COPY pixelsplat-inference.patch /tmp/pixelsplat-inference.patch
+COPY evaluator-sources.env /tmp/pixelsplat-dino.env
+RUN . /opt/tianyi/model-sources.env && . /tmp/pixelsplat-dino.env \
+    && root=/opt/tianyi/pixelsplat && mkdir -p "$root/dino" \
+    && curl -fsSL "https://codeload.github.com/dcharatan/pixelsplat/tar.gz/$PIXELSPLAT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' '*/LICENSE' \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/dino/tar.gz/$DINO_REVISION" \
+        | tar xz -C "$root/dino" --strip-components=1 --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/pixelsplat-inference.patch \
+    && /opt/python310/bin/python -m venv --without-pip --system-site-packages "$root/env" \
+    && "$root/env/bin/python" -m pip install /tmp/pixelsplat-wheels/*.whl gdown==5.2.0 lightning==2.5.0.post0 pytorch-lightning==2.5.0.post0 \
+        torchmetrics==1.4.3 hydra-core==1.3.2 jaxtyping==0.2.31 beartype==0.18.5 colorama==0.4.6 colorspacious==1.1.2 \
+        moviepy==1.0.3 matplotlib==3.10.9 dacite==1.8.1 lpips==0.1.4 e3nn==0.5.1 plyfile==1.1.3 svg.py==1.4.3 wandb==0.20.1 tabulate==0.10.0 \
+    && rm -rf /tmp/pixelsplat-wheels \
+    && cd "$root" && PYTHONPATH="$root:/opt/tianyi/skimage025" "$root/env/bin/python" -c "import torch, diff_gaussian_rasterization; from src.main import train"
+LABEL io.github.aca-lab.tianyi.pixelsplat=1
 
 COPY triposg-inference.patch /tmp/triposg-inference.patch
 RUN . /opt/tianyi/model-sources.env \

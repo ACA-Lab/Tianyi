@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "dylanebert/pixelSplat",
+    "revision": "f66c00e4f43b7347f61eee8801f19c5a09405d10",
+    "filename": "re10k.ckpt"
+  },
+  "evaluation_profile": "a100-cu124-pixelsplat"
+}

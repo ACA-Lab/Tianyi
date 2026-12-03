@@ -1,0 +1,41 @@
+--- a/src/main.py
++++ b/src/main.py
+@@ -1 +0,0 @@
+-import os
+@@ -50,3 +48,0 @@
+-    latest_run = output_dir.parents[1] / "latest-run"
+-    os.system(f"rm {latest_run}")
+-    os.system(f"ln -s {output_dir} {latest_run}")
+--- a/src/model/encoder/epipolar/epipolar_transformer.py
++++ b/src/model/encoder/epipolar/epipolar_transformer.py
+@@ -55 +55 @@
+-        feed_forward_layer = partial(ImageSelfAttentionWrapper, cfg.self_attention)
++        feed_forward_layer = partial(ConvFeedForward, cfg.self_attention)
+@@ -162 +162 @@
+-class ImageSelfAttentionWrapper(nn.Module):
++class ConvFeedForward(nn.Module):
+@@ -170,0 +171,7 @@
++        self.layers = nn.Sequential(
++            nn.Conv2d(d_in, d_hidden, 7, 1, 3),
++            nn.GELU(),
++            nn.Dropout(dropout),
++            nn.Conv2d(d_hidden, d_in, 7, 1, 3),
++            nn.Dropout(dropout),
++        )
+@@ -182 +189 @@
+-        x = self.self_attention(x) + x
++        x = self.layers(self.self_attention(x) + x)
+--- a/src/model/encoder/backbone/backbone_dino.py
++++ b/src/model/encoder/backbone/backbone_dino.py
+@@ -1,0 +2 @@
++from pathlib import Path
+@@ -25 +26 @@
+-        self.dino = torch.hub.load("facebookresearch/dino:main", cfg.model)
++        self.dino = torch.hub.load(Path(__file__).resolve().parents[4] / "dino", cfg.model, source="local")
+--- a/src/model/encoder/backbone/backbone_resnet.py
++++ b/src/model/encoder/backbone/backbone_resnet.py
+@@ -2,0 +3 @@
++from pathlib import Path
+@@ -43 +44 @@
+-            self.model = torch.hub.load("facebookresearch/dino:main", "dino_resnet50")
++            self.model = torch.hub.load(Path(__file__).resolve().parents[4] / "dino", "dino_resnet50", source="local")

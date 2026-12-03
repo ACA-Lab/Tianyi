@@ -269,6 +269,12 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hy3d-bench:/opt/tianyi/hy3d-bench/deps:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-pixelsplat)
+                required_label=io.github.aca-lab.tianyi.pixelsplat
+                required_value=1
+                bin="/opt/tianyi/pixelsplat/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/pixelsplat:/opt/tianyi/skimage025 -e WANDB_MODE=disabled -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-omnivggt)
                 required_label=io.github.aca-lab.tianyi.omnivggt
                 required_value=1
