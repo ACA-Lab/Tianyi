@@ -1,0 +1,36 @@
+{
+  "experts": {
+    "repo_id": "gomirageai/Alice-T2V-14B-MoE",
+    "revision": "29c581831c6adeaece43f9961bd60e9c191c5db1",
+    "allow_patterns": [
+      "high_noise_model/diffusion_pytorch_model-*-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-*-of-00006.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+    "revision": "5be7df9619b54f4e2667b2755bc6a756675b5cd7",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "vae/*",
+      "transformer/config.json",
+      "transformer_2/config.json"
+    ]
+  },
+  "sampling": {
+    "width": 832,
+    "height": 480,
+    "num_frames": 81,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0,
+    "negative_prompt": "blurry, distortion, duplicate animals, static frame, low quality"
+  },
+  "placement": "model",
+  "generator_device": "cpu",
+  "fps": 16,
+  "vbench_metric": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
+  "vbench_decoded_frames": 81
+}
