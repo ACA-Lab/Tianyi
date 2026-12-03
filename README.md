@@ -979,6 +979,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Remade Crane Up (M001695)](tianyi/models/remade_crane_up/) | [infer.py](tianyi/models/remade_crane_up/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7981337661827805 |
 | [Remade Crash Zoom In (M001696)](tianyi/models/remade_crash_zoom_in/) | [infer.py](tianyi/models/remade_crash_zoom_in/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7794990895402162 |
 | [Remade Crush (M001697)](tianyi/models/remade_crush/) | [infer.py](tianyi/models/remade_crush/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7609096468192307 |
+| [Remade Cyberpunk (M001698)](tianyi/models/remade_cyberpunk/) | [infer.py](tianyi/models/remade_cyberpunk/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6831497954137788 |
 | [Remade Deflate (M001699)](tianyi/models/remade_deflate/) | [infer.py](tianyi/models/remade_deflate/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.765289999906565 |
 | [Remade Dolly Effect (M001700)](tianyi/models/remade_dolly_effect/) | [infer.py](tianyi/models/remade_dolly_effect/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7997052045819525 |
 | [Remade Doom FPS (M001701)](tianyi/models/remade_doom_fps/) | [infer.py](tianyi/models/remade_doom_fps/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.670380 |

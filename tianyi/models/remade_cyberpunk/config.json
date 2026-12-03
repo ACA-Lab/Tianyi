@@ -1,0 +1,24 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Cyberpunk",
+    "revision": "440b9ee2baed1c37585a542b9590e1192686752c",
+    "filename": "cyberpunk_20_epochs.safetensors"
+  },
+  "image_pairs": 80,
+  "sampling": {
+    "size": [
+      480,
+      320
+    ],
+    "frame_num": 33,
+    "sampling_steps": 12,
+    "shift": 5.0,
+    "sample_solver": "unipc",
+    "guide_scale": 6.0,
+    "offload_model": false
+  },
+  "fps": 8,
+  "vbench_metric": "vbench_t2v_macro_mean_16_15prompt_proxy",
+  "vbench_decoded_frames": 33,
+  "cache_negative_prompt": true
+}
