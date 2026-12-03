@@ -1,0 +1,8 @@
+--- a/model/swinir.py
++++ b/model/swinir.py
+@@ -823 +823 @@
+-        self.lpips_metric = LPIPS(net="alex")
++        self.lpips_metric = None
+@@ -947,0 +948,2 @@
++        if self.lpips_metric is None:
++            self.lpips_metric = LPIPS(net="alex")

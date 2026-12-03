@@ -1,0 +1,6 @@
+{
+  "repo_id": "lxq007/DiffBIR",
+  "revision": "072829acc62ad378afa55e6005c634788c83ee6c",
+  "evaluation_profile": "a100-cu124-diffbir-v1",
+  "seeded_upscale": true
+}

@@ -731,6 +731,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen-Image Rebalance V1 (M001205)](tianyi/models/qwen_image_rebalance_v1/) | [infer.py](tianyi/models/qwen_image_rebalance_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
 | [FuzzyHazel (M001207)](tianyi/models/fuzzyhazel/) | [infer.py](tianyi/models/fuzzyhazel/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6187499999999999 |
 | [Furry Diffusion (M001213)](tianyi/models/furry_diffusion/) | [infer.py](tianyi/models/furry_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.29375 |
+| [DiffBIR v1 General (M001215)](tianyi/models/diffbir_v1_general/) | [infer.py](tianyi/models/diffbir_v1_general/infer.py) | [evaluate.py · 96-portrait restoration](evaluation/commons_portraits/evaluate.py) | 23.697578342853564 |
 | [AbsoluteReality (M001217)](tianyi/models/absolute_reality/) | [infer.py](tianyi/models/absolute_reality/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [DreamShaper 8 (ComfyUI) (M001219)](tianyi/models/dreamshaper_8_comfy/) | [infer.py](tianyi/models/dreamshaper_8_comfy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [DreamShaper 7 (M001220)](tianyi/models/dreamshaper_7/) | [infer.py](tianyi/models/dreamshaper_7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |

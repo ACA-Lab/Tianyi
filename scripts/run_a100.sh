@@ -267,6 +267,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/deci-v1)
                 ;;
+            a100-cu124-diffbir-v1)
+                required_label=io.github.aca-lab.tianyi.diffbir-v1
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffbir-v1:/opt/tianyi/diffbir-v1/python:/opt/tianyi/lightning19:/opt/tianyi/skimage025:/opt/tianyi/modelscope142)
+                ;;
             a100-cu124-lightning19)
                 required_label=io.github.aca-lab.tianyi.lightning19
                 required_value=1

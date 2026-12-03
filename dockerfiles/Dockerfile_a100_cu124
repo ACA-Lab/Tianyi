@@ -1568,6 +1568,19 @@ RUN . /opt/tianyi/model-sources.env \
         "from diffree_sampler import CompVisDenoiser; from ldm.models.diffusion.ddpm_diffree import LatentDiffusion; from ldm.modules.encoders.modules import FrozenCLIPEmbedder"
 LABEL io.github.aca-lab.tianyi.diffree=1
 
+# DiffBIR's SwinIR validation hook uses AlexNet; inference loads both general checkpoints directly.
+COPY diffbir-validation-lpips.patch /tmp/diffbir-validation-lpips.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/diffbir-v1 \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/XPixelGroup/DiffBIR/tar.gz/$DIFFBIR_V1_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/inference.py' '*/configs/model/*' '*/ldm/*' '*/model/*' '*/utils/*' \
+    && patch -d "$root" -p1 < /tmp/diffbir-validation-lpips.patch \
+    && python -m pip install --no-deps --target "$root/python" lpips==0.1.4 \
+    && PYTHONPATH="$root:$root/python:/opt/tianyi/lightning19:/opt/tianyi/skimage025:/opt/tianyi/modelscope142" python -c "from inference import process; from model.swinir import SwinIR; from ldm.modules.encoders.modules import FrozenOpenCLIPEmbedder; from skimage.metrics import structural_similarity" \
+    && rm /tmp/diffbir-validation-lpips.patch
+LABEL io.github.aca-lab.tianyi.diffbir-v1=1
+
 # AnimeSharp V4 uses the ComfyUI 0.18.5 upscale nodes with Spandrel v0.4.1.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \
