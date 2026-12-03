@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Crush",
+    "revision": "1fc27c908c3e631664b157454a0a185213c6688e",
+    "filename": "crush_20_epochs.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}
