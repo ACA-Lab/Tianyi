@@ -1,0 +1,14 @@
+{
+  "checkpoint": {
+    "repo_id": "LH-Tech-AI/FaceGen-v1",
+    "revision": "0a0cf6cf3ffb0ea0c5d333ba345cf138b194f613",
+    "filename": "facegen_v1_generator_only.pth"
+  },
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "commons2025_portraits",
+    "reference_count": 96,
+    "batch_size": 16,
+    "kid_seed": 42
+  }
+}
