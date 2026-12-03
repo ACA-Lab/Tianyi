@@ -123,7 +123,7 @@ class RemadePipeline(WanT2V):
             self.text_encoder = text_encoder
 
 
-def run_adapter(directory, description):
+def run_adapter(directory, description, *, format_prompt=str):
     requests = read_requests(description)
     config = json.loads((directory / "config.json").read_text())
     rank = int(os.environ["RANK"])
@@ -138,7 +138,7 @@ def run_adapter(directory, description):
         pipe = RemadePipeline(base, adapter, config, rank, device)
         with torch.inference_mode():
             for row in requests:
-                prompt = config.get("prompt_prefix", "") + row["prompt"]
+                prompt = format_prompt(row["prompt"])
                 video = pipe.generate(prompt, seed=row["seed"], **config["sampling"])
                 if rank == 0:
                     output = Path(row["output"])

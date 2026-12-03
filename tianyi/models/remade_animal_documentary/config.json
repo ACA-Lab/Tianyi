@@ -1,0 +1,25 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Animal-Documentary",
+    "revision": "f2d88e445110a08904a916b9c880198127044115",
+    "filename": "animal_doc_5_epochs.safetensors"
+  },
+  "image_pairs": 0,
+  "sampling": {
+    "size": [
+      480,
+      320
+    ],
+    "frame_num": 9,
+    "sampling_steps": 12,
+    "shift": 5.0,
+    "sample_solver": "unipc",
+    "guide_scale": 6.0,
+    "offload_model": false
+  },
+  "fps": 8,
+  "vbench_metric": "vbench_macro_mean_16_proxy_9f_1of5",
+  "vbench_decoded_frames": 9,
+  "cache_negative_prompt": true,
+  "threads": 8
+}
