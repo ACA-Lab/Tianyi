@@ -15,12 +15,18 @@ def load_pipeline(config):
     base = json.loads(
         Path(__file__).with_name("sd21_textual_inversion_base.json").read_text()
     )
-    snapshot = download_files(**base)
+    weight_format = config.get("base_weight_format", "bin")
+    snapshot = download_files(
+        base["repo_id"],
+        base["revision"],
+        base["files"] | base["weights"][weight_format],
+    )
     pipe = StableDiffusionPipeline.from_pretrained(
         snapshot,
         local_files_only=True,
         torch_dtype=torch.float16,
         safety_checker=None,
+        use_safetensors=weight_format == "safetensors",
     ).to("cuda:0")
     # Diffusers immediately replaces the new token rows with the trained vectors.
     encoder = pipe.text_encoder

@@ -1,0 +1,17 @@
+{
+  "embedding": {
+    "repo_id": "Conflictx/AnimeScreencap",
+    "revision": "f1ed3fc0b434e336ae97b8e685511b76a93d8041",
+    "filename": "AnimeScreenCap.pt"
+  },
+  "token": "AnimeScreenCap",
+  "base_weight_format": "safetensors",
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}

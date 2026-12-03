@@ -6,14 +6,23 @@
     "model_index.json": "243dba6586fc7fa923f53efba184b04593d6b4e37433919b286fa0ae5ec2e7c5",
     "scheduler/scheduler_config.json": "4cd9b9597ca64549df35016ca02bd3450ecbac70ccd8b0465b018be4ba54fe4b",
     "text_encoder/config.json": "6b34b0bf6cff02e2afe88145740ef5e0316caf7add8307c8ec0b021a7923cc42",
-    "text_encoder/pytorch_model.bin": "e9c787e9388134c1a25dc69934a51a32a2683b38b8a9b017e1f3a692b8ed6b98",
     "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
     "tokenizer/special_tokens_map.json": "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6",
     "tokenizer/tokenizer_config.json": "87a3154f0990fd992fd59f9d42c39520155b3d77cd543efe3f2bf011726f379d",
     "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
     "unet/config.json": "dc987e214928b191cb832df4e19c376e862af1e4c4a5f36aac054a53ee251ccf",
-    "unet/diffusion_pytorch_model.bin": "33898360ff5abe5e3c51667a5a7d2fd41238de486cd797d2f70fbe45e1a1c310",
-    "vae/config.json": "d69281aa3f6a0f3c41aaf6778e35464fc6ee8a92e6ac8a8b1eb679f6df6423eb",
-    "vae/diffusion_pytorch_model.bin": "a4302e1efa25f3a47ceb7536bc335715ad9d1f203e90c2d25507600d74006e89"
+    "vae/config.json": "d69281aa3f6a0f3c41aaf6778e35464fc6ee8a92e6ac8a8b1eb679f6df6423eb"
+  },
+  "weights": {
+    "bin": {
+      "text_encoder/pytorch_model.bin": "e9c787e9388134c1a25dc69934a51a32a2683b38b8a9b017e1f3a692b8ed6b98",
+      "unet/diffusion_pytorch_model.bin": "33898360ff5abe5e3c51667a5a7d2fd41238de486cd797d2f70fbe45e1a1c310",
+      "vae/diffusion_pytorch_model.bin": "a4302e1efa25f3a47ceb7536bc335715ad9d1f203e90c2d25507600d74006e89"
+    },
+    "safetensors": {
+      "text_encoder/model.safetensors": "cce6febb0b6d876ee5eb24af35e27e764eb4f9b1d0b7c026c8c3333d4cfc916c",
+      "unet/diffusion_pytorch_model.safetensors": "1238522277c48923ff2751e238f2742c562e45643f3d50cc93d163cb30638b0c",
+      "vae/diffusion_pytorch_model.safetensors": "a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815"
+    }
   }
 }
