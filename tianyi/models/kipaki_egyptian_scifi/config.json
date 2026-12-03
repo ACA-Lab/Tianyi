@@ -1,0 +1,16 @@
+{
+  "embedding": {
+    "repo_id": "Conflictx/Kipaki-EgyptianSciFi",
+    "revision": "c33c93ff0405ad4b502a1abf89e4033f09420a95",
+    "filename": "Kipaki-150.pt"
+  },
+  "token": "Kipaki",
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 4,
+    "guidance_scale": 7.5,
+    "negative_prompt": null
+  }
+}
