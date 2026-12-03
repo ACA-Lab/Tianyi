@@ -50,6 +50,16 @@ RUN python -m pip install --upgrade pip==26.2.1 \
 
 LABEL io.github.aca-lab.tianyi.segmoe=1
 
+# ModelScope's original DAMO T2V sampler uses OpenCLIP 2.20 and a text-only input.
+COPY modelscope142-lazy-dataset.patch /tmp/modelscope142-lazy-dataset.patch
+RUN target=/opt/tianyi/modelscope142 \
+    && python -m pip install --no-deps --target "$target" modelscope==1.4.2 open-clip-torch==2.20.0 \
+        addict==2.4.0 gast==0.7.0 yapf==0.43.0 jsonplus==0.8.0 simplejson==4.1.2 \
+        sortedcontainers==2.4.0 python-dateutil==2.9.0.post0 setuptools==79.0.1 platformdirs==4.11.11 tomli==2.4.1 \
+    && (cd "$target" && git apply /tmp/modelscope142-lazy-dataset.patch) \
+    && PYTHONPATH="$target" python -c "from modelscope.pipelines import pipeline; from modelscope.pipelines.multi_modal.text_to_video_synthesis_pipeline import TextToVideoSynthesisPipeline; from modelscope.models.multi_modal.video_synthesis.text_to_video_synthesis_model import TextToVideoSynthesis"
+LABEL io.github.aca-lab.tianyi.modelscope142=1
+
 # Reuse the base image's ABI3 OpenCV 4.10 wheel for the color-Canny preprocessing run.
 RUN system_cv="$(/usr/bin/python3 -c 'import cv2; from pathlib import Path; print(Path(cv2.__file__).parent)')" \
     && mkdir -p /opt/tianyi/opencv410 \

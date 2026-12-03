@@ -25,6 +25,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-modelscope142)
+                required_label=io.github.aca-lab.tianyi.modelscope142
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/modelscope142 -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1)
+                ;;
             a100-cu124-tensorflow217)
                 required_label=io.github.aca-lab.tianyi.tensorflow217
                 required_value=1

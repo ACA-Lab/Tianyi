@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "ali-vilab/modelscope-damo-text-to-video-synthesis",
+    "revision": "be1226886fc784c82239d75da687258d78cfd3bd",
+    "allow_patterns": [
+      "configuration.json",
+      "text2video_pytorch_model.pth",
+      "VQGAN_autoencoder.pth",
+      "open_clip_pytorch_model.bin"
+    ]
+  }
+}

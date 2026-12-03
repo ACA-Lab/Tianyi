@@ -1,0 +1,18 @@
+--- a/modelscope/pipelines/base.py
++++ b/modelscope/pipelines/base.py
+@@ -16 +15,0 @@
+-from modelscope.msdatasets import MsDataset
+@@ -37 +36,9 @@
+-Input = Union[str, tuple, MsDataset, 'Image.Image', 'numpy.ndarray']
++def _is_ms_dataset(value):
++    # A text request is already a mapping and needs no Dataset/OSS client.
++    if isinstance(value, dict):
++        return False
++    from modelscope.msdatasets import MsDataset
++    return isinstance(value, MsDataset)
++
++
++Input = Union[str, tuple, 'MsDataset', 'Image.Image', 'numpy.ndarray']
+@@ -208 +215 @@
+-        elif isinstance(input, MsDataset):
++        elif _is_ms_dataset(input):
