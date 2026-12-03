@@ -615,6 +615,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SD ControlNet OpenPose (M001185)](tianyi/models/sd_controlnet_openpose_coco25/) | [infer.py](tianyi/models/sd_controlnet_openpose_coco25/infer.py) | [evaluate.py · COCO25 caption R-Precision@1](evaluation/coco_control/evaluate.py) | 0.92 |
 | [lllyasviel/sd-controlnet-scribble (M001186)](tianyi/models/sd_controlnet_scribble_coco25/) | [infer.py](tianyi/models/sd_controlnet_scribble_coco25/infer.py) | [evaluate.py · COCO25 edge F1](evaluation/coco_control/evaluate.py) | 0.6574764511 |
 | [SD ControlNet Segmentation (M001187)](tianyi/models/sd_controlnet_seg_coco25/) | [infer.py](tianyi/models/sd_controlnet_seg_coco25/infer.py) | [evaluate.py · COCO25 segmentation mIoU](evaluation/coco_control/evaluate.py) | 0.100116136 |
+| [LLM-jp 3 1.8B (M001188)](tianyi/models/llm_jp_3_1_8b/) | [infer.py](tianyi/models/llm_jp_3_1_8b/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.24740065517732518 |
 | [Chroma1 Base (M001190)](tianyi/models/chroma1_base/) | [infer.py](tianyi/models/chroma1_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48125 |
 | [Chroma1 Flash (M001191)](tianyi/models/chroma1_flash/) | [infer.py](tianyi/models/chroma1_flash/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [Chroma1 HD (M001192)](tianyi/models/chroma1_hd/) | [infer.py](tianyi/models/chroma1_hd/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48124999999999996 |
