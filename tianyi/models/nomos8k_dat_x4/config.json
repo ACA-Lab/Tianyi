@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "Phips/4xNomos8kDAT",
+    "revision": "b727ff61e956d7c170b0a00f6c5f86efb75ea190",
+    "filename": "4xNomos8kDAT.safetensors"
+  },
+  "evaluation_profile": "a100-cu124-dat"
+}

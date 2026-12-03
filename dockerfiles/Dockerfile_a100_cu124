@@ -1516,6 +1516,16 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c 'from denoiser import Denoiser; from rae import RAE'
 LABEL io.github.aca-lab.tianyi.rit=1
 
+# Import the DAT network and its registry without loading BasicSR's training stack.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/dat && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/zhengchen1999/DAT/tar.gz/$DAT_REVISION" -o /tmp/dat.tgz \
+    && tar -xzf /tmp/dat.tgz -C "$root" --strip-components=1 --wildcards '*/basicsr/archs/dat_arch.py' '*/basicsr/utils/registry.py' '*/LICENSE' \
+    && touch "$root/basicsr/__init__.py" "$root/basicsr/archs/__init__.py" "$root/basicsr/utils/__init__.py" \
+    && rm /tmp/dat.tgz \
+    && PYTHONPATH="$root:/opt/tianyi/skimage025" /opt/python310/bin/python -c 'from basicsr.archs.dat_arch import DAT; from skimage.metrics import structural_similarity'
+LABEL io.github.aca-lab.tianyi.dat=1
+
 # HiDream O1's BF16 and FP8 storage checkpoints use different attention paths.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/hidream-o1 && fp8=/opt/tianyi/hidream-o1-fp8 \
