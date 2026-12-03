@@ -1400,6 +1400,14 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/terdit.tgz /tmp/terdit-ternary.patch
 LABEL io.github.aca-lab.tianyi.terdit=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/facm && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ali-vilab/FACM/tar.gz/$FACM_REVISION" -o /tmp/facm.tgz \
+    && tar -xzf /tmp/facm.tgz -C "$root" --strip-components=1 --wildcards '*/sampler.py' '*/ldit' '*/LICENSE' \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from ldit.model_manager import ModelManager; from sampler import consistency_model_sampler" \
+    && rm /tmp/facm.tgz
+LABEL io.github.aca-lab.tianyi.facm=1
+
 # HiDream O1's BF16 and FP8 storage checkpoints use different attention paths.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/hidream-o1 && fp8=/opt/tianyi/hidream-o1-fp8 \

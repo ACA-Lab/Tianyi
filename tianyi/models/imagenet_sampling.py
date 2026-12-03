@@ -6,7 +6,11 @@ from pathlib import Path
 from torchvision.utils import save_image
 
 
-def main(load_model, generate, description):
+def save_tensor(image, path):
+    save_image(image, path, nrow=1, normalize=True, value_range=(-1, 1))
+
+
+def main(load_model, generate, description, *, save=save_tensor):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument(
         "--class-labels", type=int, nargs="+", required=True, metavar="LABEL"
@@ -23,10 +27,4 @@ def main(load_model, generate, description):
     args.output_dir.mkdir(exist_ok=True, parents=True)
     for i, label in enumerate(args.class_labels):
         image = generate(*components, label=label, seed=args.seed + i)
-        save_image(
-            image,
-            args.output_dir / f"{i:03d}.png",
-            nrow=1,
-            normalize=True,
-            value_range=(-1, 1),
-        )
+        save(image, args.output_dir / f"{i:03d}.png")
