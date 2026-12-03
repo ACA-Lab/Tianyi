@@ -55,6 +55,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Alimama FLUX.1-dev ControlNet Inpainting Beta (M000101)](tianyi/models/alimama_flux_controlnet_inpainting/) | [infer.py](tianyi/models/alimama_flux_controlnet_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.494 |
 | [FLUX Turbo Alpha LoRA (M000102)](tianyi/models/flux_turbo_alpha/) | [infer.py](tianyi/models/flux_turbo_alpha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [SDXL EcomID (M000104)](tianyi/models/ecomid_sdxl/) | [infer.py](tianyi/models/ecomid_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2875 |
+| [FLUX SRPO Rank-128 R&Q LoRA (M000106)](tianyi/models/flux_srpo_rank128_rq/) | [infer.py](tianyi/models/flux_srpo_rank128_rq/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9875 |
 | [alkzar90/ddpo-aesthetic-celebahq-256 (M000110)](tianyi/models/ddpo_aesthetic_celebahq/) | [infer.py](tianyi/models/ddpo_aesthetic_celebahq/infer.py) | [evaluate.py · FFHQ Clean-FID](evaluation/clean_fid/evaluate.py) | 281.9726482933618 |
 | [Lumina Next SFT (M000115)](tianyi/models/lumina_next_sft/) | [infer.py](tianyi/models/lumina_next_sft/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Lumina Next T2I (M000116)](tianyi/models/lumina_next_t2i/) | [infer.py](tianyi/models/lumina_next_t2i/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
