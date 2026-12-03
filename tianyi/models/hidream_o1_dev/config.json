@@ -1,0 +1,38 @@
+{
+  "checkpoint": {
+    "repo_id": "HiDream-ai/HiDream-O1-Image-Dev",
+    "revision": "07341e6df30eeb4be9a6c261c3243f2333aa3ada",
+    "files": {
+      "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+      "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+      "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model-00001-of-00008.safetensors": "575a1b54a02856690ee5141bb766d292fe28269c85c53305ff21a34dc5fe4be7",
+      "model-00002-of-00008.safetensors": "e256c98a4601cc66d50b5d0a94cdfa22878cc244a81140fe1ba29e06a20414ed",
+      "model-00003-of-00008.safetensors": "b71a122ce50baed5c108cc6cd5cd17d72c6d0c18ad682f15e84d9f56929b4840",
+      "model-00004-of-00008.safetensors": "6909cde80731c7e552ec1be52ba325182b5a615cfaff0740b9e286017b182ff6",
+      "model-00005-of-00008.safetensors": "e1c071db632be2670af5376f501885fe5358d750009efb1c83aa9d08381cb057",
+      "model-00006-of-00008.safetensors": "7f8c1ff1387136b5428e41476309d3cf49b20de5b193b2ffb8eb9b1dedeb7564",
+      "model-00007-of-00008.safetensors": "1eebbeebdc7e760d3d21327d24c9aab5f3ead60c5fd90cda367fc6ca7356e250",
+      "model-00008-of-00008.safetensors": "19c7495b4a90129d52b02c4d4fd1f8b0dcba8a6f9c99fb7f56098cd8a32675c6",
+      "model.safetensors.index.json": "33865f9d84679a850080795107f049c3fac81c78d343322f66a36163b9ab53c9",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "a14b1a1a5f4d16de13dc773daf791bc701216f3361a2ab6530b08228950ad85f",
+      "tokenizer_config.json": "23941c0283a942b4711c381a3b73689680b8dddc338f28fdb49fcfcd548ced2a",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "fp8_checkpoint": false,
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 28,
+    "guidance_scale": 0.0,
+    "shift": 1.0,
+    "scheduler_name": "flash",
+    "noise_scale_start": 8.0,
+    "noise_scale_end": 8.0,
+    "noise_clip_std": 8.0
+  }
+}

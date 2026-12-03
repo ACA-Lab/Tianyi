@@ -1057,3 +1057,19 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH=/opt/tianyi/huggingnft:/opt/tianyi/kolors-inpaint /opt/python310/bin/python -c 'from huggingnft.lightweight_gan.lightweight_gan import Generator; from pytorch_fid.inception import InceptionV3; import pyarrow.parquet' \
     && rm /tmp/huggingnft.tar.gz /tmp/huggingnft-dataset-import.patch
 LABEL io.github.aca-lab.tianyi.huggingnft="1"
+
+# HiDream O1's BF16 and FP8 storage checkpoints use different attention paths.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/hidream-o1 && fp8=/opt/tianyi/hidream-o1-fp8 \
+    && url="https://raw.githubusercontent.com/HiDream-ai/HiDream-O1-Image/$HIDREAM_O1_REV" \
+    && mkdir -p "$root/models" \
+    && for file in LICENSE models/__init__.py models/flash_scheduler.py models/fm_solvers_unipc.py models/pipeline.py models/qwen3_vl_transformers.py models/utils.py; do \
+        curl -fsSL "$url/$file" -o "$root/$file" || exit 1; \
+    done \
+    && cp -r "$root" "$fp8" \
+    && sed -i 's/"use_flash_attn": True,/"use_flash_attn": False,/' "$fp8/models/pipeline.py" \
+    && sed -i 's/@check_model_inputs$/@check_model_inputs()/;s/@check_model_inputs\r$/@check_model_inputs()\r/' "$root/models/qwen3_vl_transformers.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" transformers==4.57.3 \
+    && PYTHONPATH="$root:/opt/tianyi/transformers457:/opt/tianyi/flash-attn" /opt/python310/bin/python -c 'from models.qwen3_vl_transformers import Qwen3VLForConditionalGeneration; from models.pipeline import generate_image' \
+    && FA_VERSION=auto PYTHONPATH="$fp8:/opt/tianyi/transformers457" /opt/python310/bin/python -c 'from models.qwen3_vl_transformers import Qwen3VLForConditionalGeneration; from models.pipeline import generate_image'
+LABEL io.github.aca-lab.tianyi.hidream-o1=1
