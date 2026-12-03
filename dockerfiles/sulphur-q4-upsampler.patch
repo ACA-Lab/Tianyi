@@ -1,0 +1,11 @@
+--- a/comfy/ldm/lightricks/latent_upsampler.py
++++ b/comfy/ldm/lightricks/latent_upsampler.py
+@@ -71,7 +71,7 @@
+         def _apply_2d(x2d: torch.Tensor) -> torch.Tensor:
+             # x2d: (B, C, H, W)
+             B, C, H, W = x2d.shape
+-            weight = self.kernel.expand(C, 1, 5, 5)  # depthwise
++            weight = self.kernel.to(device=x2d.device, dtype=x2d.dtype).expand(C, 1, 5, 5)  # depthwise
+             x2d = F.conv2d(
+                 x2d, weight=weight, bias=None, stride=self.stride, padding=2, groups=C
+             )

@@ -1,0 +1,50 @@
+{
+  "models": [
+    {
+      "repo_id": "MLXBits/sulphur-2-distill-mlx-q4",
+      "revision": "d210a0937cac3464ef80c74806e886beddf19a8e",
+      "filename": "transformer-distilled.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "MLXBits/sulphur-2-distill-mlx-q4",
+      "revision": "d210a0937cac3464ef80c74806e886beddf19a8e",
+      "filename": "connector.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "vantagewithai/Sulphur-2-Base-Split",
+      "revision": "fc1c776c35900659a4c364e7c97734460a36997b",
+      "filename": "vae/sulphur_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "vantagewithai/Sulphur-2-Base-Split",
+      "revision": "fc1c776c35900659a4c364e7c97734460a36997b",
+      "filename": "audio_vae/sulphur_audio_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+      "folder": "latent_upscale_models"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_metric": "vbench_macro_mean_16_proxy_49f_1of5",
+  "vbench_decoded_frames": 49
+}

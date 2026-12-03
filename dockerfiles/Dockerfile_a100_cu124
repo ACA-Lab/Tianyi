@@ -1175,6 +1175,15 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/ltx097-controls.tgz /tmp/comfy-essentials.tgz /tmp/ltx097-control-core.patch
 LABEL io.github.aca-lab.tianyi.ltx097-controls=1
 
+COPY sulphur-q4-upsampler.patch /tmp/sulphur-q4-upsampler.patch
+RUN core=/opt/tianyi/sulphur-q4/ComfyUI \
+    && mkdir -p "$core" \
+    && cp -al /opt/ComfyUI/. "$core/" \
+    && rm -rf "$core/custom_nodes" && mkdir "$core/custom_nodes" \
+    && patch -d "$core" -p1 < /tmp/sulphur-q4-upsampler.patch \
+    && rm /tmp/sulphur-q4-upsampler.patch
+LABEL io.github.aca-lab.tianyi.sulphur-q4=1
+
 COPY comfy-edit-plugins.env /opt/tianyi/comfy-edit-plugins.env
 RUN . /opt/tianyi/comfy-edit-plugins.env \
     && mkdir -p /opt/tianyi/calcuis-nodes/calcuis-gguf /opt/tianyi/flux-kv-nodes \

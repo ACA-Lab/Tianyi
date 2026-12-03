@@ -795,6 +795,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MIT SVDQuant INT4 FLUX.1 Fill (M001283)](tianyi/models/mit_svdq_int4_flux_fill/) | [infer.py](tianyi/models/mit_svdq_int4_flux_fill/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.454 |
 | [Mitsua Diffusion CC0 (M001284)](tianyi/models/mitsua_diffusion_cc0/) | [infer.py](tianyi/models/mitsua_diffusion_cc0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.40625 |
 | [Mitsua Diffusion One (M001285)](tianyi/models/mitsua_diffusion_one/) | [infer.py](tianyi/models/mitsua_diffusion_one/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41875 |
+| [Sulphur 2 Distilled MLX Q4 (M001291)](tianyi/models/sulphur_2_distill_mlx_q4/) | [infer.py](tianyi/models/sulphur_2_distill_mlx_q4/infer.py) | [evaluate.py · VBench T2V short-clip proxy](evaluation/vbench_t2v/evaluate.py) | 0.661924275901452 |
 | [Model Hub Stable Video Diffusion XT (M001294)](tianyi/models/model_hub_svd_xt/) | [infer.py](tianyi/models/model_hub_svd_xt/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8238522814223348 |
 | [Diffusion Fashion (M001295)](tianyi/models/diffusion_fashion/) | [infer.py](tianyi/models/diffusion_fashion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [Motif Video 2B (M001297)](tianyi/models/motif_video_2b/) | [infer.py](tianyi/models/motif_video_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.587490 |
