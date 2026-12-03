@@ -876,6 +876,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [NVIDIA ChronoEdit 14B (M001405)](tianyi/models/chronoedit_14b/) | [infer.py](tianyi/models/chronoedit_14b/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.676 |
 | [NVIDIA ChronoEdit 14B Upscaler (M001407)](tianyi/models/chronoedit_14b_upscaler/) | [infer.py](tianyi/models/chronoedit_14b_upscaler/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
 | [Déjà View Looping Transformer (M001418)](tianyi/models/dvlt/) | [infer.py](tianyi/models/dvlt/infer.py) | [evaluate.py · ETH3D scene-aligned AbsRel](evaluation/eth3d_scene_depth/evaluate.py) | 0.05013636276125908 |
+| [NVIDIA PiD FLUX 2K (M001427)](tianyi/models/pid_flux_2k/) | [infer.py](tianyi/models/pid_flux_2k/infer.py) | [evaluate.py · DIV2K 4× RGB PSNR (dB)](evaluation/div2k_pid/evaluate.py) | 21.4861423776 |
 | [PixelDiT-1300M-1024px (M001428)](tianyi/models/pixeldit_1300m_1024/) | [infer.py](tianyi/models/pixeldit_1300m_1024/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.9125 |
 | [PixelDiT-XL ImageNet 256 (M001429)](tianyi/models/pixeldit_xl_imagenet256/) | [infer.py](tianyi/models/pixeldit_xl_imagenet256/infer.py) | [evaluate.py · ImageNet class-stratified FID](evaluation/imagenet_class_fid/evaluate.py) | 171.516350 |
 | [NVIDIA Qwen-Image-Flash (M001430)](tianyi/models/qwen_image_flash/) | [infer.py](tianyi/models/qwen_image_flash/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |

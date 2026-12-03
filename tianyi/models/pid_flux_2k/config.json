@@ -1,0 +1,7 @@
+{
+  "repo_id": "nvidia/PiD",
+  "revision": "1b9b0872cef786e527ecc5f12b5ab2e6a02d55a4",
+  "decoder": "checkpoints/PiD_res2k_sr4x_official_flux_distill_4step/model_ema_bf16.pth",
+  "vae": "checkpoints/ae.safetensors",
+  "evaluation_profile": "a100-cu124-pid"
+}

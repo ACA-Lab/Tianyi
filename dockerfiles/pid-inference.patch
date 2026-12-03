@@ -1,0 +1,16 @@
+--- a/pid/_src/models/pixeldit_model.py
++++ b/pid/_src/models/pixeldit_model.py
+@@ -140,0 +141 @@
++    revision = "569d9809d0c8b6722d4d31b5a77a2ec7a400650a" if name == "gemma-2-2b-it" else None
+@@ -149 +150 @@
+-    tokenizer = AutoTokenizer.from_pretrained(model_id)
++    tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision)
+@@ -151 +152 @@
+-    text_encoder = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16).get_decoder().to(device)
++    text_encoder = AutoModelForCausalLM.from_pretrained(model_id, revision=revision, torch_dtype=torch.bfloat16).get_decoder().to(device)
+--- a/pid/_ext/imaginaire/utils/config_helper.py
++++ b/pid/_ext/imaginaire/utils/config_helper.py
+@@ -150 +149,0 @@
+-    assert os.path.isfile(config_file), f"Imaginaire4 config file ({config_file}) not found."
+@@ -152,0 +152 @@
++    assert importlib.util.find_spec(config_module) is not None, f"Imaginaire4 config module ({config_module}) not found."

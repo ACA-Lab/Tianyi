@@ -137,6 +137,12 @@ case "$profile" in
                 bin="/opt/tianyi/pixeldit/c2i-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pixeldit)
                 ;;
+            a100-cu124-pid)
+                required_label=io.github.aca-lab.tianyi.pid
+                required_value=1
+                bin="/opt/tianyi/pid/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/pid:/opt/tianyi/skimage025 -e WANDB_MODE=disabled)
+                ;;
             a100-cu124-pixeldit)
                 required_label=io.github.aca-lab.tianyi.pixeldit
                 required_value=1
