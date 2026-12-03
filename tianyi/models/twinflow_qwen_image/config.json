@@ -1,0 +1,51 @@
+{
+  "checkpoint": {
+    "repo_id": "inclusionAI/TwinFlow",
+    "revision": "d8b275c0e74b55445f703efb755b247ab8def220",
+    "allow_patterns": [
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/model_index.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/scheduler/scheduler_config.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/text_encoder/config.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/text_encoder/generation_config.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/text_encoder/model-00001-of-00004.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/text_encoder/model-00002-of-00004.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/text_encoder/model-00003-of-00004.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/text_encoder/model-00004-of-00004.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/text_encoder/model.safetensors.index.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/tokenizer/added_tokens.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/tokenizer/chat_template.jinja",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/tokenizer/merges.txt",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/tokenizer/special_tokens_map.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/tokenizer/tokenizer_config.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/tokenizer/vocab.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/config.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/diffusion_pytorch_model-00001-of-00008.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/diffusion_pytorch_model-00002-of-00008.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/diffusion_pytorch_model-00003-of-00008.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/diffusion_pytorch_model-00004-of-00008.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/diffusion_pytorch_model-00005-of-00008.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/diffusion_pytorch_model-00006-of-00008.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/diffusion_pytorch_model-00007-of-00008.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/diffusion_pytorch_model-00008-of-00008.safetensors",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/transformer/diffusion_pytorch_model.safetensors.index.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/vae/config.json",
+      "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image/vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "subfolder": "TwinFlow-Qwen-Image-v1.0/TwinFlow-Qwen-Image",
+  "sampler": {
+    "sampling_steps": 2,
+    "stochast_ratio": 1.0,
+    "extrapol_ratio": 0.0,
+    "sampling_order": 1,
+    "time_dist_ctrl": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rfba_gap_steps": [
+      0.001,
+      0.6
+    ]
+  }
+}

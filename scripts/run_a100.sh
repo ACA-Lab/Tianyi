@@ -226,6 +226,15 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/skyreels-parallel)
                 ;;
+            a100-cu124-twinflow-qwen|a100-cu124-twinflow-z)
+                required_label=io.github.aca-lab.tianyi.twinflow
+                required_value=1
+                twinflow_path=/opt/tianyi/twinflow:/opt/tianyi/twinflow/src
+                if [ "$profile" = a100-cu124-twinflow-qwen ]; then
+                    twinflow_path=$twinflow_path:/opt/tianyi/diffusers038:/opt/tianyi/transformers457
+                fi
+                runtime_env=(-e PYTHONPATH="$twinflow_path")
+                ;;
             a100-cu124-diffusers038-tr457)
                 required_label=io.github.aca-lab.tianyi.diffusers038
                 required_value=1

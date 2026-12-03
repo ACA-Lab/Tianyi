@@ -124,6 +124,14 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH=/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from diffusers import FluxKontextPipeline; from peft import PeftModel"
 LABEL io.github.aca-lab.tianyi.kontext041=1
 
+# TwinFlow uses the author's Qwen and Z-Image transformer wrappers and UnifiedSampler.
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/twinflow \
+    && curl -fsSL "https://codeload.github.com/inclusionAI/TwinFlow/tar.gz/$TWINFLOW_REVISION" | tar -xz --strip-components=1 -C /opt/tianyi/twinflow \
+        "TwinFlow-$TWINFLOW_REVISION/LICENSE" "TwinFlow-$TWINFLOW_REVISION/unified_sampler.py" \
+        "TwinFlow-$TWINFLOW_REVISION/diffusers_patch" "TwinFlow-$TWINFLOW_REVISION/src/services"
+LABEL io.github.aca-lab.tianyi.twinflow=1
+
 # GenForce's StyleGAN generator supplies the cat checkpoint architecture.
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /opt/tianyi/genforce \
