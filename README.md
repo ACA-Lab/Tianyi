@@ -682,6 +682,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Text2Video-Zero GTA5 (M001523)](tianyi/models/text2video_zero_gta5/) | [infer.py](tianyi/models/text2video_zero_gta5/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.416406 |
 | [Texture2Albedo v2 (M001524)](tianyi/models/texture2albedo_v2/) | [infer.py](tianyi/models/texture2albedo_v2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.768 |
 | [InScene Kontext LoRA (M001531)](tianyi/models/inscene_kontext_lora/) | [infer.py](tianyi/models/inscene_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.69 |
+| [Qwen Image Edit InScene (M001532)](tianyi/models/peteromallet_qwen_edit_inscene/) | [infer.py](tianyi/models/peteromallet_qwen_edit_inscene/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.678 |
 | [Qwen Image Edit InStyle (M001533)](tianyi/models/qwen_edit_instyle/) | [infer.py](tianyi/models/qwen_edit_instyle/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.62 |
 | [Qwen Image Edit InSubject (M001534)](tianyi/models/qwen_edit_insubject/) | [infer.py](tianyi/models/qwen_edit_insubject/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.784 |
 | [PRX 1024 T2I Beta (M001538)](tianyi/models/prx_1024_t2i_beta/) | [infer.py](tianyi/models/prx_1024_t2i_beta/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
