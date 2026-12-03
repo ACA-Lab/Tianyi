@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     infer = import_module(f"tianyi.models.{args.model}.infer")
+    config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
     torch.set_num_threads(4)
     torch.manual_seed(42)
     model = infer.load_model()
@@ -43,7 +44,8 @@ def main():
     with (args.output_dir / "per_sample.jsonl").open("w") as stream:
         for position, target in references():
             low = target.resize((128, 128), Image.Resampling.BICUBIC)
-            output = infer.upscale(model, low)
+            sampling = {"seed": 42 + position} if config.get("seeded_upscale") else {}
+            output = infer.upscale(model, low, **sampling)
             output.save(args.output_dir / f"{position:03d}.png")
             psnr, ssim = rgb_metrics(target, output)
             scores.append((psnr, ssim))

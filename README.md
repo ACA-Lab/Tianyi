@@ -552,6 +552,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Flash-SD3 (M000924)](tianyi/models/flash_sd3/) | [infer.py](tianyi/models/flash_sd3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [FlashSDXL (M000925)](tianyi/models/flash_sdxl/) | [infer.py](tianyi/models/flash_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
 | [Jasper FLUX ControlNet Depth (M000926)](tianyi/models/jasper_flux_controlnet_depth/) | [infer.py](tianyi/models/jasper_flux_controlnet_depth/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.806250 |
+| [Jasper FLUX.1-dev ControlNet Upscaler (M000928)](tianyi/models/jasper_flux_upscaler/) | [infer.py](tianyi/models/jasper_flux_upscaler/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/commons_portraits/evaluate.py) | 24.453163440598626 |
 | [Jayn7 Z-Image Q4_K_S (M000931)](tianyi/models/jayn7_z_image_q4_k_s/) | [infer.py](tianyi/models/jayn7_z_image_q4_k_s/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
 | [Jayn7 Z-Image Turbo Q4_K_S (M000932)](tianyi/models/jayn7_z_image_turbo_q4_k_s/) | [infer.py](tianyi/models/jayn7_z_image_turbo_q4_k_s/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [FLUX Dev Panorama LoRA 2 (M000933)](tianyi/models/flux_dev_panorama_2/) | [infer.py](tianyi/models/flux_dev_panorama_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8374999999999999 |
