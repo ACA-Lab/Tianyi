@@ -1,4 +1,9 @@
 # Public Ubuntu 20.04 image with the same linux/amd64 root filesystem as the A100 base.
+# X-Dance preprocessing and the archived Wan encoder use FFmpeg 4.4.2 and x264 core 163.
+FROM ubuntu:22.04 AS ffmpeg44
+COPY build-ffmpeg44.sh /tmp/build-ffmpeg44.sh
+RUN bash /tmp/build-ffmpeg44.sh
+
 FROM nvidia/cuda:12.4.1-devel-ubuntu20.04 AS toolkit
 FROM ubuntu:20.04 AS inference
 
@@ -787,6 +792,8 @@ COPY lhm-sources.env build-lhm-wheels.sh /opt/tianyi/
 RUN sh /opt/tianyi/build-lhm-wheels.sh
 
 FROM geometry_source
+COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
+LABEL io.github.aca-lab.tianyi.gguf-ffmpeg44=1
 COPY --from=geometry_build /opt/wheels /tmp/geometry-wheels
 COPY requirements-3dtopia.txt /opt/tianyi/requirements-3dtopia.txt
 RUN apt-get update && apt-get install -y --no-install-recommends libglu1-mesa \

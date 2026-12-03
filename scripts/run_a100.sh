@@ -527,6 +527,11 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-ltx-gguf-ffmpeg44)
+                required_label=io.github.aca-lab.tianyi.gguf-ffmpeg44
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                ;;
             a100-cu124-ltx-gguf)
                 required_label=io.github.aca-lab.tianyi.gguf
                 required_value=1

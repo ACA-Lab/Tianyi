@@ -12,10 +12,12 @@ def encode_webp(files, output, *, fps=24):
         write_video(ImageSequence.Iterator(animation), output, fps=fps)
 
 
-def encode_webp_h264(files, output, *, fps, preset="medium", faststart=False):
+def encode_webp_h264(
+    files, output, *, fps, preset="medium", faststart=False, ffmpeg="ffmpeg"
+):
     with Image.open(files[0]) as animation:
         command = [
-            "ffmpeg",
+            ffmpeg,
             "-y",
             "-v",
             "error",
