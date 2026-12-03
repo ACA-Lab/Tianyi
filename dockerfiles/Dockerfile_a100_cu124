@@ -56,7 +56,7 @@ RUN target=/opt/tianyi/modelscope142 \
     && python -m pip install --no-deps --target "$target" modelscope==1.4.2 open-clip-torch==2.20.0 \
         addict==2.4.0 gast==0.7.0 yapf==0.43.0 jsonplus==0.8.0 simplejson==4.1.2 \
         sortedcontainers==2.4.0 python-dateutil==2.9.0.post0 setuptools==79.0.1 platformdirs==4.11.11 tomli==2.4.1 \
-    && (cd "$target" && git apply /tmp/modelscope142-lazy-dataset.patch) \
+    && patch -p1 -d "$target" < /tmp/modelscope142-lazy-dataset.patch \
     && PYTHONPATH="$target" python -c "from modelscope.pipelines import pipeline; from modelscope.pipelines.multi_modal.text_to_video_synthesis_pipeline import TextToVideoSynthesisPipeline; from modelscope.models.multi_modal.video_synthesis.text_to_video_synthesis_model import TextToVideoSynthesis"
 LABEL io.github.aca-lab.tianyi.modelscope142=1
 
