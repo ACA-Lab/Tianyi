@@ -1515,6 +1515,15 @@ RUN . /opt/tianyi/model-sources.env \
     && BLOCK_SPARSE_ATTN_FORCE_BUILD=TRUE BLOCK_SPARSE_ATTN_CUDA_ARCHS=80 python -m pip wheel \
         --no-deps --no-build-isolation --wheel-dir /opt/flashvsr-wheels "$src"
 
+FROM geometry_build AS sf3d_build
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/stable-fast-3d && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Stability-AI/stable-fast-3d/tar.gz/$SF3D_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/sf3d' '*/texture_baker' '*/uv_unwrapper' '*/load/tets/160_tets.npz' '*/LICENSE.md' \
+    && USE_CUDA=1 USE_NATIVE_ARCH=0 /usr/bin/python3.8 -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /opt/sf3d-wheels "$root/texture_baker" "$root/uv_unwrapper" \
+    && rm -rf "$root/texture_baker" "$root/uv_unwrapper"
+
 FROM geometry_build AS pixelsplat_raster_build
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /tmp/raster/third_party/glm /opt/pixelsplat-licenses \
@@ -1986,6 +1995,19 @@ RUN root=/opt/tianyi/trellis2 \
     && /opt/3dtopia-env/bin/python -m pip install --target "$root/download" gdown==5.2.0 \
     && rm -rf /tmp/trellis2-wheels
 LABEL io.github.aca-lab.tianyi.trellis2=1
+
+COPY --from=sf3d_build /opt/tianyi/stable-fast-3d /opt/tianyi/stable-fast-3d
+COPY --from=sf3d_build /opt/sf3d-wheels /tmp/sf3d-wheels
+COPY stable-fast-3d/inference.patch /tmp/sf3d-inference.patch
+COPY stable-fast-3d/Notice /opt/tianyi/stable-fast-3d/Notice
+RUN root=/opt/tianyi/stable-fast-3d \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/sf3d-inference.patch \
+    && /usr/bin/python3.8 -m venv --system-site-packages --without-pip "$root/env" \
+    && "$root/env/bin/python" -m pip install /tmp/sf3d-wheels/*.whl open-clip-torch==2.24.0 timm==0.9.16 \
+        ftfy==6.2.3 jaxtyping==0.2.19 typeguard==2.13.3 gdown==5.2.0 \
+    && PYTHONPATH="$root" "$root/env/bin/python" -c 'from sf3d.system import SF3D; from texture_baker import TextureBaker; from uv_unwrapper import Unwrapper' \
+    && rm -rf /tmp/sf3d-wheels /tmp/sf3d-inference.patch
+LABEL io.github.aca-lab.tianyi.sf3d=1
 
 COPY --from=pixelsplat_raster_build /opt/pixelsplat-wheels /tmp/pixelsplat-wheels
 COPY --from=pixelsplat_raster_build /opt/pixelsplat-licenses /usr/share/doc/pixelsplat-rasterizer

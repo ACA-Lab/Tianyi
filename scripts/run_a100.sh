@@ -263,6 +263,12 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/partcrafter:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-sf3d)
+                required_label=io.github.aca-lab.tianyi.sf3d
+                required_value=1
+                bin="/opt/tianyi/stable-fast-3d/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/stable-fast-3d)
+                ;;
             a100-cu124-trellis2)
                 required_label=io.github.aca-lab.tianyi.trellis2
                 required_value=1

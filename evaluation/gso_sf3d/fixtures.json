@@ -1,0 +1,52 @@
+[
+  {
+    "object_key": "google_scanned_objects/5pYaaCZLC4v",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/TABLEWARE_SET/1/files/meshes/model.obj",
+    "mesh_sha256": "a6726cac3771011522f5a4336319d3b5d7192fd108024713fd3a10f050c0f5ed"
+  },
+  {
+    "object_key": "google_scanned_objects/9d05GG33QQQ",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Mens_Mako_Canoe_Moc_2Eye_Boat_Shoe_in_Coffee_9d05GG33QQQ/1/files/meshes/model.obj",
+    "mesh_sha256": "c9d3464069a314c14fe6d9d8f957b4b19507a89f9cae638364148479e733cdaa"
+  },
+  {
+    "object_key": "google_scanned_objects/2Lw5orzRbJx",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Reebok_CLASSIC_JOGGER/1/files/meshes/model.obj",
+    "mesh_sha256": "978c5c95f8e97679811d5ea02ae2556559c32d30cacd44c11e2c39f07981e736"
+  },
+  {
+    "object_key": "google_scanned_objects/8v0q2ExAvi5",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/TERREX_FAST_X_GTX/1/files/meshes/model.obj",
+    "mesh_sha256": "79c493b2fd65eae1b30f81849db92b7207687d3497464338d54c61dd3aaf5eca"
+  },
+  {
+    "object_key": "google_scanned_objects/6RYlM3L1EQQ",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Shaxon_100_Molded_Category_6_RJ45RJ45_Shielded_Patch_Cord_White/1/files/meshes/model.obj",
+    "mesh_sha256": "568db5b7f81529cdecea205835c9383ce7a1ea1d980e513a4a03f4d5e5f04e9b"
+  },
+  {
+    "object_key": "google_scanned_objects/7rt4bEk8igq",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/MINI_ROLLER/1/files/meshes/model.obj",
+    "mesh_sha256": "cd36e36cae377990be9aee5a804291ce5895a093dbb14666e41e8505c351361a"
+  },
+  {
+    "object_key": "google_scanned_objects/5RPSq71IZZS",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Organic_Whey_Protein_Unflavored/1/files/meshes/model.obj",
+    "mesh_sha256": "869e56af33da892c24b945f861ee60b6f877e611502ca49abdec6dd837a4a3af"
+  },
+  {
+    "object_key": "google_scanned_objects/0F6dJwGpWZB",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_The_Crease_Cure_Duo/1/files/meshes/model.obj",
+    "mesh_sha256": "ffdfab767fdb2dbfa91919a5c860efba69ebed0e39ba7ce7b3d4b3a92590fb96"
+  },
+  {
+    "object_key": "google_scanned_objects/0dwAfYFQmmq",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/3D_Dollhouse_Happy_Brother/1/files/meshes/model.obj",
+    "mesh_sha256": "8cd0ca9618fb0f82fc81125957cb471c34751886178beb430ced3172123c7c84"
+  },
+  {
+    "object_key": "google_scanned_objects/12eXGU18BWP",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/RESCUE_CREW/1/files/meshes/model.obj",
+    "mesh_sha256": "a34fa8fafcc9f46fdd44c7ced1f27ca8fe5d1b6f7087cc371f4b6eca3bb9b850"
+  }
+]
