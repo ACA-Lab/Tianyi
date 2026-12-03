@@ -1,0 +1,22 @@
+--- a/uniception/models/encoders/dinov2.py
++++ b/uniception/models/encoders/dinov2.py
+@@ -90,13 +90,6 @@
+-        try:  # Requires internet access
+-            self.model = torch.hub.load(
+-                "facebookresearch/dinov2",
+-                DINO_MODELS[self.with_registers][self.version],
+-                force_reload=torch_hub_force_reload,
+-                pretrained=torch_hub_pretrained if pretrained_checkpoint_path is None else False,
+-            )
+-        except:  # Load from cache
+-            self.model = torch.hub.load(
+-                "facebookresearch/dinov2",
+-                DINO_MODELS[self.with_registers][self.version],
+-                pretrained=torch_hub_pretrained if pretrained_checkpoint_path is None else False,
+-            )
++        self.model = torch.hub.load(
++            "/opt/tianyi/mapanything/dinov2",
++            DINO_MODELS[self.with_registers][self.version],
++            source="local",
++            pretrained=torch_hub_pretrained if pretrained_checkpoint_path is None else False,
++        )

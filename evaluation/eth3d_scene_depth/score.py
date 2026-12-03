@@ -1,0 +1,80 @@
+"""Measure ETH3D depth error with one median scale per scene."""
+
+import argparse
+import json
+from importlib import import_module
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from evaluation.eth3d_scene_depth.data import scenes
+from tianyi.models.mapanything import infer_scene, seed_run
+
+
+def scene_scores(depths, references):
+    overlap = [
+        np.isfinite(ref) & (ref > 0) & np.isfinite(pred) & (pred > 0)
+        for pred, ref in zip(depths, references, strict=True)
+    ]
+    ratios = [
+        ref[mask] / pred[mask]
+        for ref, pred, mask in zip(references, depths, overlap, strict=True)
+    ]
+    scale = float(np.median(np.concatenate(ratios)))
+    rows = []
+    for pred, ref, mask in zip(depths, references, overlap, strict=True):
+        valid = int(np.count_nonzero(np.isfinite(ref) & (ref > 0)))
+        scored = int(mask.sum())
+        if scored < 1000:
+            raise ValueError(f"Only {scored} valid pixels overlap")
+        raw, target = pred[mask], ref[mask]
+        aligned = raw * scale
+        rows.append(
+            {
+                "absrel": float(np.mean(np.abs(aligned - target) / target)),
+                "absrel_unscaled": float(np.mean(np.abs(raw - target) / target)),
+                "delta1": float(
+                    np.mean(np.maximum(aligned / target, target / aligned) < 1.25)
+                ),
+                "scene_median_scale": scale,
+                "scored_pixels": scored,
+                "valid_gt_pixels": valid,
+                "coverage": scored / valid,
+            }
+        )
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    torch.set_num_threads(4)
+    seed_run(42)
+    model = import_module(f"tianyi.models.{args.model}.infer").load_model()
+    results = []
+    with (args.output_dir / "views.jsonl").open("w") as log:
+        for scene, views in scenes(args.output_dir / "inputs"):
+            paths, targets = zip(*views, strict=True)
+            arrays = infer_scene(model, paths)
+            np.savez_compressed(args.output_dir / f"{scene}.npz", **arrays)
+            scores = scene_scores(
+                [arrays[f"depth_{i}"] for i in range(len(views))], targets
+            )
+            for path, score in zip(paths, scores, strict=True):
+                log.write(
+                    json.dumps({"scene": scene, "image": path.name, **score}) + "\n"
+                )
+            results.extend(scores)
+    means = {
+        key: float(np.mean([r[key] for r in results]))
+        for key in ("absrel", "absrel_unscaled", "delta1")
+    }
+    (args.output_dir / "metrics.json").write_text(json.dumps(means, indent=2) + "\n")
+    print(json.dumps(means))
+
+
+if __name__ == "__main__":
+    main()
