@@ -1,17 +1,18 @@
-"""Fetch the original COCO val2014 JPEGs for a frozen image list."""
+"""Fetch the original COCO validation JPEGs for a frozen image list."""
 
 import hashlib
 from urllib.request import urlopen
 
 
-def coco_sources(output, fixtures):
+def coco_sources(output, fixtures, split="val2014"):
     sources = output / "sources"
     sources.mkdir(parents=True, exist_ok=True)
     for item in fixtures:
-        name = f"COCO_val2014_{item['image_id']:012d}.jpg"
+        prefix = "COCO_val2014_" if split == "val2014" else ""
+        name = f"{prefix}{item['image_id']:012d}.jpg"
         source = sources / name
         if not source.exists():
-            url = f"https://s3.amazonaws.com/images.cocodataset.org/val2014/{name}"
+            url = f"https://s3.amazonaws.com/images.cocodataset.org/{split}/{name}"
             with urlopen(url) as response:
                 data = response.read()
             if hashlib.sha256(data).hexdigest() != item["source_sha256"]:

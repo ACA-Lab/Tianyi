@@ -1,0 +1,20 @@
+{
+  "vision": {
+    "repo_id": "ostris/ComfyUI-Advanced-Vision",
+    "revision": "667d6988e049e2c5697ed694d8601ea810c33f28",
+    "filename": "clip_vision/siglip2_so400m_patch16_512.safetensors"
+  },
+  "base": {
+    "repo_id": "google/siglip2-so400m-patch16-512",
+    "revision": "ceea1cba8130d8271436da4828633198c176a775",
+    "allow_patterns": [
+      "model.safetensors",
+      "config.json",
+      "preprocessor_config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "tokenizer.model"
+    ]
+  }
+}
