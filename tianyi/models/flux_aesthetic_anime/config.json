@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "dataautogpt3/FLUX-AestheticAnime",
+    "revision": "ba98f43cf0059dc67ce2b1a7e718458bd74b9513",
+    "filename": "Flux_1_Dev_LoRA_AestheticAnime.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 256
+  }
+}
