@@ -1,4 +1,4 @@
-"""Load a FLUX.1-dev LoRA with the entire FP16 pipeline on one GPU."""
+"""Load a FLUX.1-dev LoRA with the archived FP16 pipeline placement."""
 
 import json
 from pathlib import Path
@@ -22,10 +22,16 @@ def load_pipeline(config):
         )
     pipe = FluxPipeline.from_pretrained(weights, **components, **options)
     adapter = Path(hf_hub_download(**config["lora"]))
-    pipe.load_lora_weights(str(adapter), weight_name=adapter.name)
+    name = config.get("adapter_name")
+    pipe.load_lora_weights(str(adapter), weight_name=adapter.name, adapter_name=name)
+    if name is not None:
+        pipe.set_adapters([name], adapter_weights=[config["adapter_scale"]])
     if "scheduler" in config:
         pipe.scheduler = FlowMatchEulerDiscreteScheduler(**config["scheduler"])
-    pipe.to("cuda")
+    if config.get("cpu_offload"):
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to("cuda")
     if config.get("upcast_vae"):
         pipe.vae.float()
     return pipe
