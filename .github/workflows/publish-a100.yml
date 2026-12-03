@@ -2,6 +2,12 @@ name: Publish A100 image
 
 on:
   workflow_dispatch:
+    inputs:
+      cuda:
+        description: A100 image to publish
+        type: choice
+        default: cu124
+        options: [cu124, cu117]
 
 permissions:
   contents: read
@@ -11,20 +17,30 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      IMAGE: ghcr.io/aca-lab/tianyi:a100-cu124
+      CUDA_PROFILE: ${{ inputs.cuda }}
+      IMAGE: ghcr.io/aca-lab/tianyi:a100-${{ inputs.cuda }}
     steps:
       - uses: actions/checkout@v7
-      - name: Build the CUDA 12.4 image
+      - name: Build the A100 image
         run: |
-          docker build -f dockerfiles/Dockerfile_a100_cu124 \
+          docker build -f "dockerfiles/Dockerfile_a100_$CUDA_PROFILE" \
             --label org.opencontainers.image.source=https://github.com/ACA-Lab/Tianyi \
             --label org.opencontainers.image.revision="${GITHUB_SHA}" \
             -t "$IMAGE" dockerfiles/
-      - name: Smoke test
+      - name: Check the image runtime
         run: |
-          docker run --rm --network none "$IMAGE" python3 -m pip check
+          case "$CUDA_PROFILE" in
+            cu124)
+              docker run --rm --network none "$IMAGE" python3 -m pip check
+              expected_cuda=12.4
+              ;;
+            cu117)
+              docker run --rm --network none "$IMAGE" /opt/tianyi/xdance/bin/ffmpeg -version
+              expected_cuda=11.7
+              ;;
+          esac
           docker run --rm --network none "$IMAGE" python3 -c \
-            'import torch, torchvision; assert torch.version.cuda == "12.4"; assert torchvision.extension._has_ops()'
+            'import sys, torch, torchvision; assert torch.version.cuda == sys.argv[1]; assert torchvision.extension._has_ops()' "$expected_cuda"
       - name: Push to GitHub Container Registry
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
