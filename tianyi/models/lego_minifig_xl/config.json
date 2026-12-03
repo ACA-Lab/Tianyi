@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "nerijs/lego-minifig-xl",
+    "revision": "bcc956d2e32379f9990305bb6f3c4ac7e6de0916",
+    "filename": "legominifig-v1.0-000003.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  }
+}
