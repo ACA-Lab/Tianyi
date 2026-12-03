@@ -36,7 +36,13 @@ def load_flat_pipeline(
     return pipeline_class(unet=unet, scheduler=scheduler).to("cuda")
 
 
-def run_cli(config_path, *, pipeline_class=DDPMPipeline, scheduler_class=DDPMScheduler):
+def run_cli(
+    config_path,
+    *,
+    pipeline_class=DDPMPipeline,
+    scheduler_class=DDPMScheduler,
+    **load_options,
+):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -51,7 +57,11 @@ def run_cli(config_path, *, pipeline_class=DDPMPipeline, scheduler_class=DDPMSch
     dtype = getattr(torch, config.get("torch_dtype", "float32"))
     if config["component_layout"] == "subfolders":
         pipe = pipeline_class.from_pretrained(
-            repo, revision=revision, use_safetensors=use_safetensors, torch_dtype=dtype
+            repo,
+            revision=revision,
+            use_safetensors=use_safetensors,
+            torch_dtype=dtype,
+            **load_options,
         ).to("cuda")
     else:
         pipe = load_flat_pipeline(

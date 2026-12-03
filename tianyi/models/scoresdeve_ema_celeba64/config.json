@@ -1,0 +1,15 @@
+{
+  "repo_id": "eurecom-ds/scoresdeve-ema-celeba-64",
+  "revision": "a3a1dc5571d1768963e14490a3f09b6fe0bb6335",
+  "component_layout": "subfolders",
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "generator_device": "cpu",
+  "evaluation": {
+    "profile": "a100-cu124-parquet19",
+    "batch_size": 32,
+    "benchmark": "celeba_kid",
+    "device": "cuda",
+    "reference_count": 19962
+  }
+}
