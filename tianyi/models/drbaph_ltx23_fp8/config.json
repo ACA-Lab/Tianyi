@@ -1,0 +1,41 @@
+{
+  "models": [
+    {
+      "repo_id": "drbaph/LTX-2.3-FP8",
+      "revision": "e9b517b74f23cf297158eb0bc6a4a6060ae7d5d0",
+      "filename": "ltx-2.3-22b-dev-fp8.safetensors",
+      "folder": "checkpoints",
+      "sha256": "9be06c6c5e28f3a40f406b6b244211a52fdf1f61b1495abe007fdb154ca3bb95"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2.3",
+      "revision": "f20f3a54378001e5e6d642acc84719cc78addf4b",
+      "filename": "split_files/loras/ltx_2.3_22b_distilled_1.1_lora_dynamic_fro09_avg_rank_111_bf16.safetensors",
+      "folder": "loras",
+      "sha256": "31e0c0195fb841bf31af78e8b60858f489e87ddcea4a5239abc80943da65e3ac"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors",
+      "folder": "latent_upscale_models",
+      "sha256": "5f416311fa8172b65af67530758964708d29a317b830d689a51143b7f91913ed"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10"
+}

@@ -317,6 +317,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Glass Prism Kontext LoRA (M000523)](tianyi/models/glass_prism_kontext_lora/) | [infer.py](tianyi/models/glass_prism_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
 | [HiDream O1 Image Dev FP8 (M000525)](tianyi/models/hidream_o1_dev_fp8/) | [infer.py](tianyi/models/hidream_o1_dev_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [HiDream O1 FP8 (M000526)](tianyi/models/hidream_o1_fp8/) | [infer.py](tianyi/models/hidream_o1_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
+| [Drbaph LTX-2.3 FP8 (M000527)](tianyi/models/drbaph_ltx23_fp8/) | [infer.py](tianyi/models/drbaph_ltx23_fp8/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.827548 |
 | [Drbaph Z-Image Turbo FP8 (M000528)](tianyi/models/drbaph_z_image_turbo_fp8/) | [infer.py](tianyi/models/drbaph_z_image_turbo_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8062499999999999 |
 | [Texture Diffusion (M000529)](tianyi/models/texture_diffusion/) | [infer.py](tianyi/models/texture_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.562500 |
 | [Dreamlike Anime 1.0 (M000530)](tianyi/models/dreamlike_anime_1_0/) | [infer.py](tianyi/models/dreamlike_anime_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
