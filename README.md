@@ -302,6 +302,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [El Zipang (M000469)](tianyi/models/el_zipang/) | [infer.py](tianyi/models/el_zipang/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Zipatrious XL v1.0b (M000470)](tianyi/models/zipatrious_xl_v1_0b/) | [infer.py](tianyi/models/zipatrious_xl_v1_0b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [DeciDiffusion v1.0 (M000474)](tianyi/models/deci_diffusion_v1/) | [infer.py](tianyi/models/deci_diffusion_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
+| [DeepFloyd IF-II-L v1.0 (M000476)](tianyi/models/deepfloyd_if_ii_l_v1/) | [infer.py](tianyi/models/deepfloyd_if_ii_l_v1/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/portrait_sr/evaluate.py) | 25.600120 |
 | [DeepGen 1.0 Image Edit (M000479)](tianyi/models/deepgen_image_edit/) | [infer.py](tianyi/models/deepgen_image_edit/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.634 |
 | [NAFNet SIDD ONNX (M000480)](tianyi/models/nafnet_sidd_onnx/) | [infer.py](tianyi/models/nafnet_sidd_onnx/infer.py) | [evaluate.py · SIDD denoising Judge](evaluation/sidd_denoise/evaluate.py) | 0.312 |
 | [Haru no Sumi (M000484)](tianyi/models/haru_no_sumi/) | [infer.py](tianyi/models/haru_no_sumi/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.06250 |

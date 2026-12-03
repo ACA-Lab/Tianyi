@@ -20,6 +20,7 @@ def main():
     infer = import_module(f"tianyi.models.{args.model}.infer")
     config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
     side = config["portrait_reference_size"]
+    inference_args = config.get("portrait_inference_args", {})
     model = infer.load_model()
     scores = []
     with (args.output_dir / "images.jsonl").open("w") as rows:
@@ -27,7 +28,7 @@ def main():
             target = portrait.resize((side, side), Image.Resampling.BICUBIC)
             low = target.resize((side // 4, side // 4), Image.Resampling.BICUBIC)
             seed = 42 + position
-            output = infer.upscale(model, low, seed)
+            output = infer.upscale(model, low, seed, **inference_args)
             if output.size != target.size:
                 raise ValueError(
                     f"Unexpected reconstruction size {output.size} for portrait {position}"

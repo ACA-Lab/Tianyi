@@ -1437,6 +1437,11 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" python -c "from aura_sr import AuraSR"
 LABEL io.github.aca-lab.tianyi.aurasr=1
 
+RUN root=/opt/tianyi/deepfloyd-if \
+    && python -m pip install --no-deps --target "$root" diffusers==0.34.0 \
+    && PYTHONPATH="$root:/opt/tianyi/unipic" python -c "from diffusers import IFSuperResolutionPipeline; from transformers import T5Tokenizer"
+LABEL io.github.aca-lab.tianyi.deepfloyd-if=1
+
 # AnimeSharp V4 uses the ComfyUI 0.18.5 upscale nodes with Spandrel v0.4.1.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \

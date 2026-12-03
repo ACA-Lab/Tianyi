@@ -1,0 +1,30 @@
+{
+  "snapshot": {
+    "repo_id": "DeepFloyd/IF-II-L-v1.0",
+    "revision": "609476ce702b2d94aff7d1f944dcc54d4f972901",
+    "allow_patterns": [
+      "model_index.json",
+      "feature_extractor/preprocessor_config.json",
+      "image_noising_scheduler/scheduler_config.json",
+      "scheduler/scheduler_config.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/spiece.model",
+      "text_encoder/model.safetensors.index.fp16.json",
+      "text_encoder/config.json",
+      "unet/config.json",
+      "safety_checker/config.json",
+      "watermarker/config.json",
+      "safety_checker/model.fp16.safetensors",
+      "text_encoder/model.fp16-00001-of-00002.safetensors",
+      "text_encoder/model.fp16-00002-of-00002.safetensors",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "watermarker/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "evaluation_profile": "a100-cu124-deepfloyd-if",
+  "portrait_reference_size": 256,
+  "portrait_inference_args": {
+    "prompt": "a portrait photograph of a person"
+  }
+}
