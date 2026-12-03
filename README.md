@@ -642,6 +642,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kandinsky 2.2 Composite (M000989)](tianyi/models/kandinsky_2_2_composite/) | [infer.py](tianyi/models/kandinsky_2_2_composite/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Kandinsky 2.2 Prior (M000991)](tianyi/models/kandinsky_2_2_prior/) | [infer.py](tianyi/models/kandinsky_2_2_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [Kandinsky 3 (M000992)](tianyi/models/kandinsky_3/) | [infer.py](tianyi/models/kandinsky_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
+| [KappaNeuro Studio Ghibli Style (M000997)](tianyi/models/kappaneuro_studio_ghibli_style/) | [infer.py](tianyi/models/kappaneuro_studio_ghibli_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.568750 |
 | [Kohaku XL Delta (M001000)](tianyi/models/kohaku_xl_delta/) | [infer.py](tianyi/models/kohaku_xl_delta/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.20625 |
 | [Kohaku XL Epsilon (M001001)](tianyi/models/kohaku_xl_epsilon/) | [infer.py](tianyi/models/kohaku_xl_epsilon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.13125 |
 | [Zero-DCE (M001004)](tianyi/models/keras_zero_dce/) | [infer.py](tianyi/models/keras_zero_dce/infer.py) | [evaluate.py · TIMIR low-light](evaluation/timir_lowlight/evaluate.py) | 0.384 |
