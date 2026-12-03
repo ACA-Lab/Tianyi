@@ -1,0 +1,34 @@
+{
+  "checkpoint": {
+    "repo_id": "alibaba-pai/CogVideoX-Fun-V1.5-5b-InP",
+    "revision": "85e5c23b6e864261d86dd9f26cd1cd96621d811e",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "scheduler": "CogVideoXDDIMScheduler",
+  "vae_dtype": "float32",
+  "low_cpu_mem_usage": true,
+  "sampling": {
+    "num_frames": 53,
+    "height": 384,
+    "width": 672,
+    "num_inference_steps": 50,
+    "guidance_scale": 6.0,
+    "negative_prompt": "The video is not of a high quality, it has a low resolution. Watermark present in each frame. The background is solid. Strange body and strange trajectory. Distortion. "
+  },
+  "fps": 8
+}
