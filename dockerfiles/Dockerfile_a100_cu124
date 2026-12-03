@@ -1449,6 +1449,30 @@ RUN root=/opt/tianyi/deepfloyd-if \
     && PYTHONPATH="$root:/opt/tianyi/unipic" python -c "from diffusers import IFSuperResolutionPipeline; from transformers import T5Tokenizer"
 LABEL io.github.aca-lab.tianyi.deepfloyd-if=1
 
+# Import Diffree's native sampler without starting its Gradio application.
+COPY diffree-own-clip.patch /tmp/diffree-own-clip.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/diffree && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/OpenGVLab/Diffree/tar.gz/$DIFFREE_REVISION" -o /tmp/diffree.tgz \
+    && tar -xzf /tmp/diffree.tgz -C "$root" --strip-components=1 \
+        "Diffree-$DIFFREE_REVISION/app.py" "Diffree-$DIFFREE_REVISION/LICENSE" \
+        "Diffree-$DIFFREE_REVISION/config/generate.yaml" "Diffree-$DIFFREE_REVISION/stable_diffusion/ldm" "Diffree-$DIFFREE_REVISION/stable_diffusion/LICENSE" \
+    && sed '/^parser = ArgumentParser()/,$d; /import gradio as gr/d; /sys.path.append/d' "$root/app.py" > "$root/diffree_sampler.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffree-own-clip.patch \
+    && curl -fsSL --retry 3 "https://codeload.github.com/crowsonkb/k-diffusion/tar.gz/$DIFFREE_K_DIFFUSION_REVISION" -o /tmp/k-diffusion.tgz \
+    && tar -xzf /tmp/k-diffusion.tgz -C "$root" --strip-components=1 "k-diffusion-$DIFFREE_K_DIFFUSION_REVISION/k_diffusion" \
+    && tar -xOzf /tmp/k-diffusion.tgz "k-diffusion-$DIFFREE_K_DIFFUSION_REVISION/LICENSE" > "$root/k_diffusion/LICENSE" \
+    && printf '%s\n' 'from . import external' > "$root/k_diffusion/__init__.py" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/CompVis/taming-transformers/tar.gz/$DIFFREE_TAMING_REVISION" -o /tmp/taming.tgz \
+    && tar -xzf /tmp/taming.tgz -C "$root" --strip-components=1 "taming-transformers-$DIFFREE_TAMING_REVISION/taming" \
+    && tar -xOzf /tmp/taming.tgz "taming-transformers-$DIFFREE_TAMING_REVISION/License.txt" > "$root/taming/License.txt" \
+    && rm /tmp/diffree.tgz /tmp/k-diffusion.tgz /tmp/taming.tgz \
+    && PYTHONPATH=/opt/tianyi/lightning19 python -m pip install --no-build-isolation --no-deps --target "$root" \
+        transformers==4.19.2 tokenizers==0.12.1 huggingface-hub==0.25.2 openai-clip==1.0.1 torchdiffeq==0.2.5 \
+    && PYTHONPATH="$root:$root/stable_diffusion:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint" python -c \
+        "from diffree_sampler import CompVisDenoiser; from ldm.models.diffusion.ddpm_diffree import LatentDiffusion; from ldm.modules.encoders.modules import FrozenCLIPEmbedder"
+LABEL io.github.aca-lab.tianyi.diffree=1
+
 # AnimeSharp V4 uses the ComfyUI 0.18.5 upscale nodes with Spandrel v0.4.1.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \

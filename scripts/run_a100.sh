@@ -493,6 +493,11 @@ case "$profile" in
                 bin=/opt/tianyi/ort1192/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ort1192 -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-diffree)
+                required_label=io.github.aca-lab.tianyi.diffree
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffree:/opt/tianyi/diffree/stable_diffusion:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint)
+                ;;
             a100-cu124-ort1202)
                 required_label=io.github.aca-lab.tianyi.ort1202
                 required_value=1

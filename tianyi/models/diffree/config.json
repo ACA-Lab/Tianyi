@@ -1,0 +1,17 @@
+{
+  "model": {
+    "repo_id": "LiruiZhao/Diffree",
+    "revision": "aed47117a0d6a236f341f6ba083f651585ca56f5",
+    "filename": "diffree-step=000010999.ckpt"
+  },
+  "tokenizer": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
+  },
+  "sampling": {
+    "resolution": 512,
+    "steps": 100,
+    "text_cfg_scale": 7.5,
+    "image_cfg_scale": 1.5
+  }
+}

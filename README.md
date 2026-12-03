@@ -672,6 +672,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Hitokomoru Diffusion (M001151)](tianyi/models/hitokomoru_diffusion/) | [infer.py](tianyi/models/hitokomoru_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Hitokomoru Diffusion v2 (M001152)](tianyi/models/hitokomoru_diffusion_v2/) | [infer.py](tianyi/models/hitokomoru_diffusion_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325 |
 | [FLUX Yarn Art (M001154)](tianyi/models/flux_yarn_art/) | [infer.py](tianyi/models/flux_yarn_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
+| [Diffree (M001160)](tianyi/models/diffree/) | [infer.py](tianyi/models/diffree/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.518 |
 | [ControlNet SD 1.5 InstructPix2Pix (M001165)](tianyi/models/controlnet_sd15_instructpix2pix/) | [infer.py](tianyi/models/controlnet_sd15_instructpix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
 | [ControlNet SD1.5 Shuffle (M001166)](tianyi/models/controlnet_sd15_shuffle_coco25/) | [infer.py](tianyi/models/controlnet_sd15_shuffle_coco25/infer.py) | [evaluate.py · COCO25 histogram similarity](evaluation/coco_control/evaluate.py) | 0.9518238095 |
 | [ControlNet 1.1 Tile for SD 1.5 (M001167)](tianyi/models/controlnet_sd15_tile/) | [infer.py](tianyi/models/controlnet_sd15_tile/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.532 |

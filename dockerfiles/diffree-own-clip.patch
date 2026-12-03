@@ -1,0 +1,9 @@
+--- a/stable_diffusion/ldm/modules/encoders/modules.py
++++ b/stable_diffusion/ldm/modules/encoders/modules.py
+@@ -6 +6 @@
+-from transformers import CLIPTokenizer, CLIPTextModel, CLIPVisionModel, CLIPModel
++from transformers import CLIPTextConfig, CLIPTokenizer, CLIPTextModel, CLIPVisionModel, CLIPModel
+@@ -142 +142,2 @@
+-        self.transformer = CLIPTextModel.from_pretrained(version)
++        # Diffree loads its own complete text encoder state strictly after initialization.
++        self.transformer = CLIPTextModel(CLIPTextConfig.from_pretrained(version, local_files_only=True))
