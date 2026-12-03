@@ -1,0 +1,21 @@
+{
+  "adapter": {
+    "repo_id": "motimalu/wan-flat-color-v2",
+    "revision": "1dfba6440282ec13b96b4750ea83db098e836de7",
+    "filename": "wan_flat_color_v2.safetensors"
+  },
+  "image_pairs": 0,
+  "sampling": {
+    "size": [
+      480,
+      320
+    ],
+    "frame_num": 9,
+    "shift": 5.0,
+    "sampling_steps": 12,
+    "guide_scale": 5.0,
+    "offload_model": false
+  },
+  "fps": 8,
+  "vbench_decoded_frames": 9
+}
