@@ -1,0 +1,46 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.2-I2V-A14B",
+    "revision": "206a9ee1b7bfaaf8f7e4d81335650533490646a3",
+    "allow_patterns": [
+      "low_noise_model/diffusion_pytorch_model-00001-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00001-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00002-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00002-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00003-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00003-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00004-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00004-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00005-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00005-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00006-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00006-of-00006.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "wangkanai/wan22-fp16-i2v-loras",
+    "revision": "1dba40bd61be9efac20cafa5b32e9f232bc32eef",
+    "filename": "loras/wan/wan22-camera-arcshot-rank16-v2-high.safetensors"
+  },
+  "components": {
+    "repo_id": "Comfy-Org/Wan-2.1",
+    "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+    "allow_patterns": [
+      "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "split_files/vae/wan_2.1_vae.safetensors"
+    ]
+  },
+  "sampling": {
+    "width": 480,
+    "height": 480,
+    "num_frames": 33,
+    "num_inference_steps": 40,
+    "guidance_scale": 3.5,
+    "negative_prompt": "blurry, distorted, static image, low quality",
+    "high_low_split": 20,
+    "shift": 8,
+    "lora_strength": 0.8
+  },
+  "fps": 16,
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_33f_1of5"
+}
