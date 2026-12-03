@@ -1105,6 +1105,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.2 TI2V-5B native text-to-video (M002211)](tianyi/models/wan22_ti2v_5b_native/) | [infer.py](tianyi/models/wan22_ti2v_5b_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.694643 |
 | [Wan2.2 TI2V 5B Diffusers (M002212)](tianyi/models/wan22_ti2v_5b/) | [infer.py](tianyi/models/wan22_ti2v_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.620395 |
 | [AnimateLCM (M002214)](tianyi/models/animate_lcm/) | [infer.py](tianyi/models/animate_lcm/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.709262 |
+| [AnimateLCM-I2V (M002215)](tianyi/models/animatelcm_i2v/) | [infer.py](tianyi/models/animatelcm_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.696766 |
 | [Qwen Edit 2511 Anything to Real Characters (M002222)](tianyi/models/qwen_edit_2511_real_characters/) | [infer.py](tianyi/models/qwen_edit_2511_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [FLUX.2 Klein Anything to Real Characters (M002223)](tianyi/models/klein_real_characters/) | [infer.py](tianyi/models/klein_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.778 |
 | [Würstchen (M002225)](tianyi/models/wuerstchen/) | [infer.py](tianyi/models/wuerstchen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |

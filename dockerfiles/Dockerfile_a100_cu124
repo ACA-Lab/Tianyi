@@ -589,6 +589,20 @@ RUN . /opt/tianyi/video-sources.env \
         diffusers==0.11.1 transformers==4.25.1 tokenizers==0.13.3 huggingface-hub==0.11.1
 LABEL io.github.aca-lab.tianyi.tuneavideo011=1
 
+COPY animatelcm-safetensors.patch /tmp/animatelcm-safetensors.patch
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/animatelcm \
+    && git init -q /tmp/animatelcm-source \
+    && git -C /tmp/animatelcm-source remote add origin https://github.com/G-U-N/AnimateLCM.git \
+    && git -C /tmp/animatelcm-source fetch --depth=1 --filter=blob:none origin "$ANIMATELCM_REVISION" \
+    && git -C /tmp/animatelcm-source checkout FETCH_HEAD -- animatelcm_sd15/animatelcm animatelcm_sd15/configs/inference-i2v.yaml LICENSE.txt \
+    && mv /tmp/animatelcm-source/animatelcm_sd15 "$root" \
+    && mv /tmp/animatelcm-source/LICENSE.txt "$root/" \
+    && rm -rf /tmp/animatelcm-source \
+    && patch -p1 -d "$root" < /tmp/animatelcm-safetensors.patch \
+    && PYTHONPATH="$root:/opt/tianyi/tuneavideo/diffusers011" python -c "from animatelcm.pipelines.pipeline_animation import AnimationPipeline; from animatelcm.scheduler.lcm_scheduler import LCMScheduler"
+LABEL io.github.aca-lab.tianyi.animatelcm=1
+
 # FancyVideo uses a 2D reference pass followed by its 61-frame CV-VAE motion pass.
 COPY fancyvideo-t2v.patch /tmp/fancyvideo-t2v.patch
 RUN . /opt/tianyi/video-sources.env \

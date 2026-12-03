@@ -60,6 +60,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/fancyvideo:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps)
                 ;;
+            a100-cu124-animatelcm)
+                required_label=io.github.aca-lab.tianyi.animatelcm
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/animatelcm:/opt/tianyi/tuneavideo/diffusers011)
+                ;;
             a100-cu124-tuneavideo-011)
                 required_label=io.github.aca-lab.tianyi.tuneavideo011
                 required_value=1

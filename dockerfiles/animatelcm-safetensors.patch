@@ -1,0 +1,11 @@
+--- a/animatelcm/models/unet.py
++++ b/animatelcm/models/unet.py
+@@ -549 +549 @@
+-        from diffusers.utils import WEIGHTS_NAME
++        from safetensors.torch import load_file
+@@ -551 +551 @@
+-        model_file = os.path.join(pretrained_model_path, WEIGHTS_NAME)
++        model_file = os.path.join(pretrained_model_path, "diffusion_pytorch_model.safetensors")
+@@ -554 +554 @@
+-        state_dict = torch.load(model_file, map_location="cpu")
++        state_dict = load_file(model_file, device="cpu")
