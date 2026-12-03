@@ -115,6 +115,15 @@ RUN python -m venv --without-pip --system-site-packages /opt/sdxs \
     && /opt/sdxs/bin/python -c "from diffusers import DiffusionPipeline; from transformers import Qwen3_5ForConditionalGeneration, Qwen3_5Tokenizer, Qwen3VLProcessor"
 LABEL io.github.aca-lab.tianyi.sdxs=1
 
+# TensorFlow 2.17 uses the A100 CUDA 12 libraries and its own cuDNN 8 ABI.
+RUN python -m venv --without-pip --system-site-packages /opt/tensorflow217 \
+    && /opt/tensorflow217/bin/python -m pip install tensorflow==2.17.1 keras==3.12.4 ml-dtypes==0.4.1 protobuf==4.25.8 \
+    && python -m pip install --no-deps --target /opt/tianyi/tf-cudnn8 nvidia-cudnn-cu12==8.9.7.29 \
+    && mkdir -p /opt/tianyi/tensorflow-libs \
+    && for lib in /opt/python310/lib/python3.10/site-packages/nvidia/*/lib/*.so* /opt/tianyi/tf-cudnn8/nvidia/cudnn/lib/*.so*; do ln -sf "$lib" /opt/tianyi/tensorflow-libs/; done \
+    && /opt/tensorflow217/bin/python -c "import cv2; import tensorflow as tf; print(tf.sysconfig.get_build_info())"
+LABEL io.github.aca-lab.tianyi.tensorflow217="1"
+
 # The Kontext Chinese Ink edit uses the pinned 0.41 development source with Transformers 5.8.1.
 COPY model-sources.env /opt/tianyi/model-sources.env
 RUN . /opt/tianyi/model-sources.env \

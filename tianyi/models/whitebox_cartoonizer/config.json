@@ -1,0 +1,12 @@
+{
+  "snapshot": {
+    "repo_id": "sayakpaul/whitebox-cartoonizer",
+    "revision": "c880046530255a7e07c2f430ef5948e869bb0dcf",
+    "allow_patterns": [
+      "saved_model.pb",
+      "variables/variables.data-00000-of-00001",
+      "variables/variables.index"
+    ]
+  },
+  "sampling": {}
+}

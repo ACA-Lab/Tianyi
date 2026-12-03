@@ -25,6 +25,12 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-tensorflow217)
+                required_label=io.github.aca-lab.tianyi.tensorflow217
+                required_value=1
+                bin="/opt/tensorflow217/bin:$bin"
+                runtime_env=(-e LD_LIBRARY_PATH=/opt/tianyi/tensorflow-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-tuneavideo-018|a100-cu124-tuneavideo-018-tr426)
                 required_label=io.github.aca-lab.tianyi.tuneavideo018
                 required_value=1
