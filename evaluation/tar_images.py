@@ -12,13 +12,10 @@ def fetch_images(url, rows, directory):
         if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == digest:
             del needed[name]
     if needed:
-        with (
-            urlopen(url) as response,
-            tarfile.open(fileobj=response, mode="r|*") as archive,
-        ):
-            for member in archive:
+        with urlopen(url) as stream, tarfile.open(fileobj=stream, mode="r|*") as tar:
+            for member in tar:
                 if member.name in needed:
-                    data = archive.extractfile(member).read()
+                    data = tar.extractfile(member).read()
                     if hashlib.sha256(data).hexdigest() != needed.pop(member.name):
                         raise ValueError(
                             f"Dataset image differs from the frozen split: {member.name}"

@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "Xenova/4x_APISR_GRL_GAN_generator-onnx",
+    "revision": "5e55535f4fce1f4b3e4ab1c24835b86f08e7ba8f",
+    "filename": "onnx/model.onnx"
+  },
+  "evaluation_profile": "a100-cu124-ort1192"
+}
