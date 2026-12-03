@@ -1,0 +1,26 @@
+{
+  "model": {
+    "repo_id": "oron1208/OOO_Anima",
+    "revision": "ec1ffbef9ebecc32dcad56ee3fa4c2214e215bfc",
+    "filename": "model/OOO_Anima_v10.safetensors"
+  },
+  "text_encoder": {
+    "repo_id": "circlestone-labs/Anima",
+    "revision": "f973fc41ec7545364ac9776c2440285f43ff2a30",
+    "filename": "split_files/text_encoders/qwen_3_06b_base.safetensors"
+  },
+  "vae": {
+    "repo_id": "circlestone-labs/Anima",
+    "revision": "f973fc41ec7545364ac9776c2440285f43ff2a30",
+    "filename": "split_files/vae/qwen_image_vae.safetensors"
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 40,
+    "guidance_scale": 4.5,
+    "negative_prompt": "worst quality, low quality, score_1, score_2, score_3, artifacts, early, old, nsfw, realistic",
+    "sampler": "euler_ancestral",
+    "scheduler": "simple"
+  }
+}
