@@ -46,18 +46,19 @@ def kernel(x, y):
     return (x @ y.T / 2048.0 + 1.0) ** 3
 
 
-def polynomial_kid(generated, reference):
+def polynomial_kid(generated, reference, *, subset_size=1000):
     rng = np.random.RandomState(42)
     generated = torch.from_numpy(generated).to("cuda", torch.float64)
     reference = torch.from_numpy(reference).to("cuda", torch.float64)
+    denominator = subset_size * (subset_size - 1)
     values = []
     for _ in range(100):
-        x = generated[rng.choice(len(generated), 1000, replace=False)]
-        y = reference[rng.choice(len(reference), 1000, replace=False)]
+        x = generated[rng.choice(len(generated), subset_size, replace=False)]
+        y = reference[rng.choice(len(reference), subset_size, replace=False)]
         xx, yy, xy = kernel(x, x), kernel(y, y), kernel(x, y)
         value = (
-            (xx.sum() - xx.diagonal().sum()) / (1000 * 999)
-            + (yy.sum() - yy.diagonal().sum()) / (1000 * 999)
+            (xx.sum() - xx.diagonal().sum()) / denominator
+            + (yy.sum() - yy.diagonal().sum()) / denominator
             - 2 * xy.mean()
         )
         values.append(value.item())

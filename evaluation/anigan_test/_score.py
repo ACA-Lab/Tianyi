@@ -1,42 +1,17 @@
 """Score the frozen AniGAN testA subset with PyTorch FID and cubic KID."""
 
 import json
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-import requests
 import torch
 from PIL import Image
 from pytorch_fid.fid_score import calculate_frechet_distance
 from torchvision.transforms.functional import to_tensor
 
+from evaluation.anigan_test.reference import fetch_references
 from evaluation.clean_fid.metrics import kid_subset_scores
 from evaluation.pytorch_fid_features import load_inception
-from evaluation.zip_members import download_member
-
-DATASET_URL = (
-    "https://drive.usercontent.google.com/download"
-    "?id=1Exc6QumR2r0aFUtfHOdAgle4F4I9zwF3&export=download&confirm=t"
-)
-
-
-def fetch_references(folder):
-    manifest = json.loads(Path(__file__).with_name("references.json").read_text())
-
-    def fetch(item):
-        name, member = item
-        with requests.Session() as session:
-            return download_member(
-                session,
-                f"{DATASET_URL}&offset={member['offset']}",
-                name,
-                member,
-                folder,
-            )
-
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        return list(executor.map(fetch, manifest.items()))
 
 
 @torch.inference_mode()

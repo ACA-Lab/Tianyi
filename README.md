@@ -1590,6 +1590,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wuli Qwen-Image-2512 Turbo 4-step (M002258)](tianyi/models/wuli_qwen_image_2512_turbo_4step/) | [infer.py](tianyi/models/wuli_qwen_image_2512_turbo_4step/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [Wuli Qwen-Image-2512 Turbo 2-step (M002259)](tianyi/models/wuli_qwen_image_2512_turbo_2step/) | [infer.py](tianyi/models/wuli_qwen_image_2512_turbo_2step/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [Direct3D-S2 v1.1 (M002260)](tianyi/models/direct3d_s2/) | [infer.py](tianyi/models/direct3d_s2/infer.py) | [evaluate.py · HY3D-Bench Chamfer-L1](evaluation/hy3d_test_object/evaluate.py) | 0.024665470657560473 |
+| [Few-shot Anime Face DDPM (M002261)](tianyi/models/fewshot_anime_face_ddpm/) | [infer.py](tianyi/models/fewshot_anime_face_ddpm/infer.py) | [evaluate.py · AniGAN testA FID](evaluation/anigan_test/evaluate.py) | 448.529168 |
 | [APISR GRL-GAN x4 ONNX (M002262)](tianyi/models/apisr_grl_gan_x4_onnx/) | [infer.py](tianyi/models/apisr_grl_gan_x4_onnx/infer.py) | [evaluate.py · Luma PSNR (dB)](evaluation/set14_center_sr/evaluate.py) | 20.24048164570073 |
 | [SRKay Man (M002263)](tianyi/models/srkay_man/) | [infer.py](tianyi/models/srkay_man/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.51875 |
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |

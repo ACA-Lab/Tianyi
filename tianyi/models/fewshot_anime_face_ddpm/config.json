@@ -1,0 +1,7 @@
+{
+  "repo_id": "xchuan/ddpm-fewshot_anime_face",
+  "revision": "0ef91a9f63278f5ac305cc79b2d8eb089b9f46e6",
+  "component_layout": "flat",
+  "num_inference_steps": 1000,
+  "batch_size": 4
+}
