@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "xyn-ai/anything-v4.0",
+    "revision": "2762eec42d63d5c7bc54d57cf30b631319729231",
+    "filename": "anything-v4.0-pruned.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
