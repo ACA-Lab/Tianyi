@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 import videox_fun
 import yaml
-from huggingface_hub import snapshot_download
+from huggingface_hub import hf_hub_download, snapshot_download
 from videox_fun.models import (
     AutoencoderKLWan,
     CLIPModel,
@@ -16,7 +16,7 @@ from videox_fun.models.cache_utils import get_teacache_coefficients
 from videox_fun.pipeline.pipeline_wan_fun_control import WanFunControlPipeline
 from videox_fun.pipeline.pipeline_wan_fun_inpaint import WanFunInpaintPipeline
 from videox_fun.utils.fp8_optimization import replace_parameters_by_name
-from videox_fun.utils.utils import get_image_to_video_latent
+from videox_fun.utils.utils import get_image_to_video_latent, save_videos_grid
 
 from tianyi.models.video_diffusion import read_requests, write_rounded_video
 from tianyi.models.wan_fun_components import load_components
@@ -65,6 +65,16 @@ def load_pipeline(config):
         coefficients = get_teacache_coefficients(config["checkpoint"]["repo_id"])
         transformer.enable_teacache(coefficients, steps, **config["teacache"])
     transformer.enable_cfg_skip(0, steps)
+    if "lora" in config:
+        from videox_fun.utils.lora_utils import merge_lora
+
+        pipe = merge_lora(
+            pipe,
+            hf_hub_download(**config["lora"]),
+            config["lora_scale"],
+            device="cuda",
+            dtype=dtype,
+        )
     return pipe
 
 
@@ -100,11 +110,14 @@ def generate(config_path):
                 generator=torch.Generator(device="cuda").manual_seed(row["seed"]),
                 **params,
                 **inputs,
-            ).videos[0]
+            ).videos
             output = Path(row["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
-            write_rounded_video(
-                frames.permute(1, 2, 3, 0).float().cpu().numpy(),
-                output,
-                fps=config["fps"],
-            )
+            if config.get("writer") == "videox":
+                save_videos_grid(frames, str(output.resolve()), fps=config["fps"])
+            else:
+                write_rounded_video(
+                    frames[0].permute(1, 2, 3, 0).float().cpu().numpy(),
+                    output,
+                    fps=config["fps"],
+                )
