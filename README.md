@@ -669,6 +669,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [KappaNeuro Studio Ghibli Style (M000997)](tianyi/models/kappaneuro_studio_ghibli_style/) | [infer.py](tianyi/models/kappaneuro_studio_ghibli_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.568750 |
 | [Kohaku XL Delta (M001000)](tianyi/models/kohaku_xl_delta/) | [infer.py](tianyi/models/kohaku_xl_delta/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.20625 |
 | [Kohaku XL Epsilon (M001001)](tianyi/models/kohaku_xl_epsilon/) | [infer.py](tianyi/models/kohaku_xl_epsilon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.13125 |
+| [Keras DDIM Flowers (M001003)](tianyi/models/keras_ddim_flowers/) | [infer.py](tianyi/models/keras_ddim_flowers/infer.py) | [evaluate.py · iNaturalist FID / KID](evaluation/inat_flowers/evaluate.py) | 294.91380639188276 |
 | [Zero-DCE (M001004)](tianyi/models/keras_zero_dce/) | [infer.py](tianyi/models/keras_zero_dce/infer.py) | [evaluate.py · TIMIR low-light](evaluation/timir_lowlight/evaluate.py) | 0.384 |
 | [MIRNet (M001005)](tianyi/models/keras_mirnet/) | [infer.py](tianyi/models/keras_mirnet/infer.py) | [evaluate.py · TIMIR low-light](evaluation/timir_lowlight/evaluate.py) | 0.376 |
 | [Keras ESPCN (M001006)](tianyi/models/keras_espcn/) | [infer.py](tianyi/models/keras_espcn/infer.py) | [evaluate.py · Grayscale PSNR (dB)](evaluation/portrait_gray_sr/evaluate.py) | 29.287401 |

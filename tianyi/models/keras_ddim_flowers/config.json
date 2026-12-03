@@ -1,0 +1,11 @@
+{
+  "checkpoint": {
+    "repo_id": "keras-io/denoising-diffusion-implicit-models",
+    "revision": "0fb75373d3b624e5872133cdf213eddd1ce05f80"
+  },
+  "sampling": {
+    "steps": 10,
+    "min_signal_rate": 0.02,
+    "max_signal_rate": 0.95
+  }
+}
