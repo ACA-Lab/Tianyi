@@ -1,4 +1,4 @@
-"""Reconstruct an RGB image through the posterior mode of an SDXL autoencoder."""
+"""Reconstruct an RGB image through the posterior mode of a diffusion autoencoder."""
 
 import argparse
 import json

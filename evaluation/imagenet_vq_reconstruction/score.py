@@ -5,13 +5,10 @@ import json
 from pathlib import Path
 
 import numpy as np
-import torch
-from cleanfid.fid import get_files_features
-from cleanfid.inception_torchscript import InceptionV3W
 from PIL import Image
 from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 
-from evaluation.clean_fid.metrics import prepare_inception
+from evaluation.clean_fid.paired import score_paired_files
 
 
 def reconstruction_metrics(target, output):
@@ -26,20 +23,6 @@ def reconstruction_metrics(target, output):
         gaussian_weights=False,
     )
     return float(mse), float(psnr), float(ssim)
-
-
-def paired_kid(reference, reconstructed):
-    def off_diagonal(x, y):
-        kernel = (x @ y.T / x.shape[1] + 1) ** 3
-        return float(kernel.sum() - np.trace(kernel))
-
-    n = len(reference)
-    pairs = n * (n - 1)
-    return (
-        off_diagonal(reference, reference) / pairs
-        + off_diagonal(reconstructed, reconstructed) / pairs
-        - 2 * off_diagonal(reference, reconstructed) / pairs
-    )
 
 
 def main():
@@ -73,32 +56,14 @@ def main():
                 )
                 + "\n"
             )
-    prepare_inception()
-    torch.set_num_threads(4)
-    extractor = InceptionV3W("/tmp", download=False, resize_inside=False).cpu().eval()
-    ref, gen = (
-        get_files_features(
-            files,
-            model=extractor,
-            num_workers=0,
-            batch_size=8,
-            device=torch.device("cpu"),
-            mode="clean",
-        ).astype(np.float64)
-        for files in paths
-    )
-    np.savez_compressed(
-        args.output_dir / "kid_features.npz",
-        reference_features=ref,
-        reconstruction_features=gen,
-    )
+    kid = score_paired_files(paths, args.output_dir / "kid_features.npz")
     mse, psnr, ssim = np.mean(scores, axis=0)
     summary = {
         "count": len(scores),
         "mean_mse_8bit": float(mse),
         "mean_psnr_db": float(psnr),
         "mean_ssim": float(ssim),
-        "paired_kid": paired_kid(ref, gen),
+        "paired_kid": kid,
     }
     (args.output_dir / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary))

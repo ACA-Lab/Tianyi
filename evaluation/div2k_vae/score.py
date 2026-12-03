@@ -11,6 +11,7 @@ import torch
 from PIL import Image
 
 from evaluation.clean_fid.metrics import prepare_inception, score_folders
+from evaluation.clean_fid.paired import score_paired_files
 from evaluation.div2k_sr.score import archive
 
 
@@ -25,6 +26,7 @@ def main():
     generated = args.output_dir / "reconstructions"
     references.mkdir(exist_ok=True)
     generated.mkdir(exist_ok=True)
+    config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
     scores = []
     with (
         archive("DIV2K_valid_HR.zip") as source,
@@ -51,15 +53,20 @@ def main():
                 json.dumps({"image": name, "mse_rgb": mse, "psnr_db": psnr}) + "\n"
             )
     del model
-    torch.set_num_threads(4)
-    prepare_inception()
-    fid, kid = score_folders(generated, references, batch_size=16, kid_seed=0)
-    metrics = {
-        "count": len(scores),
-        "mean_psnr_db": sum(scores) / len(scores),
-        "fid": fid,
-        "kid": kid,
-    }
+    metrics = {"count": len(scores), "mean_psnr_db": sum(scores) / len(scores)}
+    if config.get("distribution_metric") == "paired_kid":
+        paths = [
+            [str(folder / f"{n:04d}.png") for n in range(801, 901)]
+            for folder in (references, generated)
+        ]
+        metrics["paired_kid"] = score_paired_files(
+            paths, args.output_dir / "kid_features.npz"
+        )
+    else:
+        torch.set_num_threads(4)
+        prepare_inception()
+        fid, kid = score_folders(generated, references, batch_size=16, kid_seed=0)
+        metrics.update(fid=fid, kid=kid)
     (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))
 

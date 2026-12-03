@@ -1210,6 +1210,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Japanese Stable Diffusion XL (M001903)](tianyi/models/japanese_stable_diffusion_xl/) | [infer.py](tianyi/models/japanese_stable_diffusion_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.275 |
 | [SD-Turbo img2img (M001904)](tianyi/models/sd_turbo_img2img/) | [infer.py](tianyi/models/sd_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.546 |
 | [SD VAE FT EMA (M001906)](tianyi/models/sd_vae_ft_ema_original/) | [infer.py](tianyi/models/sd_vae_ft_ema_original/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
+| [Stable Diffusion VAE FT-MSE (M001907)](tianyi/models/sd_vae_ft_mse/) | [infer.py](tianyi/models/sd_vae_ft_mse/infer.py) | [evaluate.py · DIV2K reconstruction PSNR (dB) and paired KID](evaluation/div2k_vae/evaluate.py) | 26.3539027295 dB; KID=0.000103868492692 |
 | [SD VAE FT MSE (M001908)](tianyi/models/sd_vae_ft_mse_original/) | [infer.py](tianyi/models/sd_vae_ft_mse_original/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [SDXL-Turbo img2img (M001909)](tianyi/models/sdxl_turbo_img2img/) | [infer.py](tianyi/models/sdxl_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.586 |
 | [SDXL VAE (M001911)](tianyi/models/sdxl_vae/) | [infer.py](tianyi/models/sdxl_vae/infer.py) | [evaluate.py · Clean-FID](evaluation/div2k_vae/evaluate.py) | 18.470085891479812 |

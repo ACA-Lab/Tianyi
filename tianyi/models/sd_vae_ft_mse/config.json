@@ -1,0 +1,7 @@
+{
+  "model": {
+    "pretrained_model_name_or_path": "stabilityai/sd-vae-ft-mse",
+    "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493"
+  },
+  "distribution_metric": "paired_kid"
+}
