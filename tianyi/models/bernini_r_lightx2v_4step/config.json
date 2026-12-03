@@ -1,0 +1,46 @@
+{
+  "models": [
+    {
+      "repo_id": "rzgar/Bernini-R-nvfp4",
+      "revision": "ac372a94115cb661bf7c0e719cafadff9f77d992",
+      "filename": "wan2.2_bernini_r_high_noise_nvfp4.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "rzgar/Bernini-R-nvfp4",
+      "revision": "ac372a94115cb661bf7c0e719cafadff9f77d992",
+      "filename": "wan2.2_bernini_r_low_noise_nvfp4.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.2",
+      "revision": "ee6f4a40737a995bf5818954cfce6d59443b0f04",
+      "filename": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Kijai/WanVideo_comfy",
+      "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+      "filename": "Wan2_1_VAE_fp32.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "rzgar/Bernini-R-LightX2V-4step-loras",
+      "revision": "c17ea315dcd83e3cd98f852f41be47deb58ad667",
+      "filename": "Bernini-R_LightX2V_high_noise.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "rzgar/Bernini-R-LightX2V-4step-loras",
+      "revision": "c17ea315dcd83e3cd98f852f41be47deb58ad667",
+      "filename": "Bernini-R_LightX2V_low_noise.safetensors",
+      "folder": "loras"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4"
+  ],
+  "vbench_metric": "vbench_t2v_macro_mean_16d_proxy_15x1",
+  "vbench_decoded_frames": 49
+}
