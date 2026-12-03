@@ -1,0 +1,30 @@
+{
+  "checkpoint": {
+    "repo_id": "T5B/Qwen-Image-Layered-FP8",
+    "revision": "7886bc65ff44874868e7c2f3f9bfc9adf5b8d70a",
+    "filename": "qwen_image_layered_fp8_e4m3fn.safetensors"
+  },
+  "base": {
+    "repo_id": "Qwen/Qwen-Image-Layered",
+    "revision": "8f0ca708dfff6ba1dd5f2d85d78f8c108a040bcf",
+    "allow_patterns": [
+      "model_index.json",
+      "transformer/config.json",
+      "processor/*",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "vae/*"
+    ]
+  },
+  "sampling": {
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " ",
+    "num_inference_steps": 50,
+    "num_images_per_prompt": 1,
+    "layers": 4,
+    "resolution": 640,
+    "cfg_normalize": true,
+    "use_en_prompt": true
+  }
+}

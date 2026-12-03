@@ -20,19 +20,24 @@ def image_pair(path):
     return target, target.resize((128, 128), Image.Resampling.BICUBIC)
 
 
-def prepare(output):
+def source_photos():
     cache = Path(torch.hub.get_dir()) / "datasets/nasa-iss075"
     cache.mkdir(parents=True, exist_ok=True)
     photos = json.loads(Path(__file__).with_name("photos.json").read_text())
+    for row in photos:
+        source = cache / row["url"].rsplit("/", 1)[-1]
+        if not source.is_file():
+            torch.hub.download_url_to_file(
+                row["url"], str(source), hash_prefix=row["sha256"]
+            )
+        yield source
+
+
+def prepare(output):
     for group in ("reference", "input"):
         (output / group).mkdir(parents=True, exist_ok=True)
     with (output / "requests.jsonl").open("w") as stream:
-        for i, row in enumerate(photos):
-            source = cache / row["url"].rsplit("/", 1)[-1]
-            if not source.is_file():
-                torch.hub.download_url_to_file(
-                    row["url"], str(source), hash_prefix=row["sha256"]
-                )
+        for i, source in enumerate(source_photos()):
             high, low = image_pair(source)
             name = f"{i:03d}.png"
             high.save(output / "reference" / name)
