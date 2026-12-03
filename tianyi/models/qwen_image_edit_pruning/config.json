@@ -1,0 +1,8 @@
+{
+  "repo_id": "OPPOer/Qwen-Image-Edit-Pruning",
+  "revision": "76126935bcf30bb1a31217e186aac6caa3482a0b",
+  "sampling": {
+    "num_inference_steps": 4,
+    "true_cfg_scale": 1
+  }
+}
