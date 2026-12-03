@@ -756,6 +756,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sdxl029)
                 ;;
+            a100-cu124-motioncrafter)
+                required_label=io.github.aca-lab.tianyi.motioncrafter
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/motioncrafter:/opt/tianyi/skyreels-deps)
+                ;;
             a100-cu124-parquet19)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1

@@ -1,0 +1,18 @@
+--- a/motioncrafter/geometry_motion_vae.py
++++ b/motioncrafter/geometry_motion_vae.py
+@@ -26,13 +26,4 @@
+     @register_to_config
+-    def __init__(self):
+-        # Initialize unified VAE with dual encoder/decoder paths
+-        # Loads pretrained weights from Stable Diffusion VAE
+-        # Load pretrained VAE from Stable Diffusion
+-        pretrained_vae = AutoencoderKL.from_pretrained(
+-            "stable-diffusion-v1-5/stable-diffusion-v1-5",
+-            cache_dir="cache",
+-            subfolder="vae",
+-            revision=None,
+-            variant="fp16"
+-        )
++    def __init__(self, base_vae=None):
++        pretrained_vae = AutoencoderKL.from_pretrained(base_vae, local_files_only=True)
+         super().__init__(**pretrained_vae.config)

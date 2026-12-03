@@ -2365,5 +2365,16 @@ RUN root=/opt/tianyi/sdxl029 \
     && PYTHONPATH="$root" "$python" -c "from diffusers import StableDiffusionXLPipeline; from transformers import CLIPTextModelWithProjection; import peft"
 LABEL io.github.aca-lab.tianyi.sdxl029=1
 
+# MotionCrafter uses the pinned author pipeline and accepts a local VAE snapshot.
+ARG MOTIONCRAFTER_REVISION=9cb4e9679f5f34e249945544052464ef46324bc2
+COPY motioncrafter-vae.patch /tmp/motioncrafter-vae.patch
+RUN root=/opt/tianyi/motioncrafter \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/MotionCrafter/tar.gz/$MOTIONCRAFTER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/motioncrafter/*' '*/LICENSE.txt' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/motioncrafter-vae.patch \
+    && PYTHONPATH="$root:/opt/tianyi/skyreels-deps" /opt/python310/bin/python -c "from decord import VideoReader; from motioncrafter import MotionCrafterDetermPipeline, UnifyAutoencoderKL"
+LABEL io.github.aca-lab.tianyi.motioncrafter=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

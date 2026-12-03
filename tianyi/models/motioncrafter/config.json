@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "TencentARC/MotionCrafter",
+    "revision": "fc7b18d5657184607bf4501b02d64ada7540b4e3",
+    "allow_patterns": [
+      "unet_determ/diffusion_pytorch_model.safetensors",
+      "geometry_motion_vae/diffusion_pytorch_model.safetensors",
+      "unet_determ/config.json",
+      "geometry_motion_vae/config.json"
+    ]
+  },
+  "vae_base": {
+    "repo_id": "stabilityai/sd-vae-ft-ema",
+    "revision": "f04b2c4b98319346dad8c65879f680b1997b204a",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "svd": {
+    "repo_id": "stabilityai/stable-video-diffusion-img2vid-xt",
+    "revision": "9e43909513c6714f1bc78bcb44d96e733cd242aa",
+    "allow_patterns": [
+      "model_index.json",
+      "image_encoder/model.fp16.safetensors",
+      "image_encoder/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "scheduler/scheduler_config.json",
+      "feature_extractor/preprocessor_config.json"
+    ]
+  }
+}
