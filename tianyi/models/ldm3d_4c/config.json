@@ -1,0 +1,7 @@
+{
+  "checkpoint": {
+    "repo_id": "Intel/ldm3d-4c",
+    "revision": "c13fe5cac0fbd103ac5bbc8ec3909befbad8159e"
+  },
+  "evaluation_profile": "a100-cu124-py310"
+}
