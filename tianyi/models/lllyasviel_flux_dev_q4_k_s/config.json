@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "folder": "diffusion_models",
+      "repo_id": "lllyasviel/FLUX.1-dev-gguf",
+      "revision": "76defce5950b07bbd3206a7d2a5e5b66c19ba03c",
+      "filename": "flux1-dev-Q4_K_S.gguf"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "clip_l.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors"
+    },
+    {
+      "folder": "vae",
+      "repo_id": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "filename": "ae.safetensors"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6"
+  ]
+}
