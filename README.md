@@ -350,6 +350,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Color-Canny ControlNet (M000716)](tianyi/models/color_canny_controlnet/) | [infer.py](tianyi/models/color_canny_controlnet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [FLUX Eric Cat LoRA (M000717)](tianyi/models/flux_eric_cat/) | [infer.py](tianyi/models/flux_eric_cat/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.90625 |
 | [FLUX 90s Anime Art LoRA (M000719)](tianyi/models/glif_90s_anime/) | [infer.py](tianyi/models/glif_90s_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
+| [FLUX How2Draw LoRA (M000720)](tianyi/models/glif_how2draw/) | [infer.py](tianyi/models/glif_how2draw/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9624999999999999 |
 | [FLUX 2D Game Assets LoRA (M000722)](tianyi/models/flux_2d_game_assets/) | [infer.py](tianyi/models/flux_2d_game_assets/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.58125 |
 | [FLUX Game Assets v2 LoRA (M000723)](tianyi/models/flux_game_assets_v2/) | [infer.py](tianyi/models/flux_game_assets_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [FLUX Seamless Texture LoRA (M000724)](tianyi/models/flux_seamless_texture/) | [infer.py](tianyi/models/flux_seamless_texture/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
