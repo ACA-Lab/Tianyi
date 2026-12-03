@@ -1,0 +1,33 @@
+{
+  "transformer": {
+    "repo_id": "drbaph/FLUX.1-schnell-dev-merged",
+    "revision": "10a47dc71831f3583e663f9c160713445347012e",
+    "filename": "FLUX.1-schnell-dev-merged.safetensors"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "shift": 1.0,
+    "use_dynamic_shifting": false,
+    "base_shift": 0.5,
+    "max_shift": 1.15,
+    "base_image_seq_len": 256,
+    "max_image_seq_len": 4096,
+    "invert_sigmas": false,
+    "shift_terminal": null,
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "time_shift_type": "exponential",
+    "stochastic_sampling": false
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 2,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu",
+    "max_sequence_length": 512
+  }
+}
