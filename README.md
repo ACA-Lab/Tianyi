@@ -999,6 +999,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kawaiinimal Icons (M001608)](tianyi/models/kawaiinimal_icons/) | [infer.py](tianyi/models/kawaiinimal_icons/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Fantassified Icons v2 (M001609)](tianyi/models/fantassified_icons_v2/) | [infer.py](tianyi/models/fantassified_icons_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [Luna Diffusion (M001610)](tianyi/models/luna_diffusion/) | [infer.py](tianyi/models/luna_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [PrunaVAED (M001611)](tianyi/models/prunavaed/) | [infer.py](tianyi/models/prunavaed/infer.py) | [evaluate.py · DAVIS reconstruction PSNR (dB)](evaluation/davis_video_vae/evaluate.py) | 22.92798610914216 |
 | [All-In-One Pixel Model (M001612)](tianyi/models/all_in_one_pixel_model/) | [infer.py](tianyi/models/all_in_one_pixel_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Borderlands (M001613)](tianyi/models/borderlands/) | [infer.py](tianyi/models/borderlands/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Pony V7 Base (M001614)](tianyi/models/pony_v7_base/) | [infer.py](tianyi/models/pony_v7_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |

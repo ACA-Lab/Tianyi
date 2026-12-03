@@ -931,6 +931,14 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/invsr-dataset-import.patch
 LABEL io.github.aca-lab.tianyi.invsr=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/prunavaed \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://huggingface.co/PrunaAI/PrunaVAED/resolve/$PRUNAVAED_REVISION/patch_diffusers.py" -o "$root/patch_diffusers.py" \
+    && curl -fsSL https://raw.githubusercontent.com/Lightricks/LTX-2/c1b4675863c07c59c92e502446cccdaedbe5889c/LICENSE -o "$root/LICENSE" \
+    && PYTHONPATH="$root:/opt/tianyi/diffusers038" python -c "from patch_diffusers import patch_pruna_ltx2_decoder; patch_pruna_ltx2_decoder()"
+LABEL io.github.aca-lab.tianyi.prunavaed=1
+
 COPY seedvr2-a100.patch seedvr2_attention.py /tmp/
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/seedvr2 \
