@@ -13,7 +13,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=["thibaud_openpose_sdxl", "t2i_adapter_openpose_sdxl"],
+        choices=[
+            "thibaud_openpose_sdxl",
+            "t2i_adapter_openpose_sdxl",
+            "raulc_flux_openpose",
+        ],
         required=True,
     )
     parser.add_argument("--output-dir", type=Path)

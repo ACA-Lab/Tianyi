@@ -1,0 +1,18 @@
+{
+  "controlnet": {
+    "repo_id": "raulc0399/flux_dev_openpose_controlnet",
+    "revision": "247c1aafeed66b65ef2c12657f6da41694286f7a",
+    "filename": "model.safetensors"
+  },
+  "condition": "openpose",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_steps": 20,
+    "guidance": 4,
+    "control_weight": 0.9,
+    "true_gs": 4,
+    "timestep_to_start_cfg": 2,
+    "neg_prompt": ""
+  }
+}

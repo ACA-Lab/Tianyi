@@ -3,6 +3,7 @@
 ```bash
 python3 evaluation/coco_openpose/evaluate.py --model thibaud_openpose_sdxl
 python3 evaluation/coco_openpose/evaluate.py --model t2i_adapter_openpose_sdxl
+python3 evaluation/coco_openpose/evaluate.py --model raulc_flux_openpose
 ```
 
 The evaluator downloads the [2014 COCO annotations](https://cocodataset.org/#download) and samples 100 distinct validation images using seed 42. It draws the largest eligible annotated person in each image as a colored skeleton with white joints on black. Eligible people have at least 12 labeled and eight visible joints. Their boxes must cover at least 4% of the image and span at least 70 × 100 pixels. Each condition uses the caption `full-body photo of one person` with seeds 42–141.
