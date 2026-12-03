@@ -12,6 +12,10 @@ def load_workflow(config):
     graph = family.pop("graph")
     adapter = config["adapter"]
     graph["2"]["inputs"]["lora_name"] = Path(adapter["filename"]).name
+    if "negative_prompt" in config:
+        graph["6"]["inputs"]["text"] = config["negative_prompt"]
+    if "server_args" in config:
+        family["server_args"] = config["server_args"]
     family["models"].append(adapter)
     return family, graph
 

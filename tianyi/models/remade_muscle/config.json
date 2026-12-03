@@ -1,0 +1,17 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Muscle",
+    "revision": "d14dfcb644b12ddacd7d8cd2294572f41d537573",
+    "filename": "muscle_18_epochs.safetensors",
+    "folder": "loras"
+  },
+  "server_args": [
+    "--disable-dynamic-vram",
+    "--lowvram",
+    "--disable-async-offload",
+    "--reserve-vram",
+    "8"
+  ],
+  "negative_prompt": "blurry, static view, distortions, duplicate subject, captions, watermark",
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}

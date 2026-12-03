@@ -977,6 +977,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Remade Inflate (M001708)](tianyi/models/remade_inflate/) | [infer.py](tianyi/models/remade_inflate/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7632969441265673 |
 | [Remade Lego (M001712)](tianyi/models/remade_lego/) | [infer.py](tianyi/models/remade_lego/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.5645209487994516 |
 | [Remade Matrix Shot (M001713)](tianyi/models/remade_matrix_shot/) | [infer.py](tianyi/models/remade_matrix_shot/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7667804133556289 |
+| [Remade Muscle (M001714)](tianyi/models/remade_muscle/) | [infer.py](tianyi/models/remade_muscle/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.784246096013827 |
 | [Remade Painting (M001715)](tianyi/models/remade_painting/) | [infer.py](tianyi/models/remade_painting/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.8032867780349946 |
 | [Remade Pixar (M001716)](tianyi/models/remade_pixar/) | [infer.py](tianyi/models/remade_pixar/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6623195311054447 |
 | [Remade POV Driving (M001717)](tianyi/models/remade_pov_driving/) | [infer.py](tianyi/models/remade_pov_driving/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6726865853034278 |
