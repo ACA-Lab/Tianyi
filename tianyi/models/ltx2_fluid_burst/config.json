@@ -1,0 +1,10 @@
+{
+  "adapter": {
+    "repo_id": "oumoumad/fluid-burst",
+    "revision": "670d5b3698faec871f1f50c0703ff9b7ccbaf500",
+    "filename": "ltx-2_FLUIDBURST_02000.safetensors",
+    "folder": "loras"
+  },
+  "vbench_metric": "vbench_macro_mean_16",
+  "vbench_decoded_frames": 65
+}

@@ -866,6 +866,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Z-Image-Turbo Children's Drawings (M001493)](tianyi/models/z_image_turbo_childrens_drawings/) | [infer.py](tianyi/models/z_image_turbo_childrens_drawings/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.19999999999999998 |
 | [LTX-2 Clay Stop Motion (M001495)](tianyi/models/ltx2_clay_stop_motion/) | [infer.py](tianyi/models/ltx2_clay_stop_motion/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6587205827060015 |
 | [LTX-2 DeepZoom (M001496)](tianyi/models/ltx2_deepzoom/) | [infer.py](tianyi/models/ltx2_deepzoom/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6162606408983359 |
+| [LTX-2 Fluid Burst (M001497)](tianyi/models/ltx2_fluid_burst/) | [infer.py](tianyi/models/ltx2_fluid_burst/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.626552 |
 | [LTX-2 TEAR (M001498)](tianyi/models/ltx2_lora_tear/) | [infer.py](tianyi/models/ltx2_lora_tear/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7409667548069104 |
 | [LumiPic HDR (M001503)](tianyi/models/lumipic_hdr/) | [infer.py](tianyi/models/lumipic_hdr/infer.py) | [evaluate.py · ImgEdit50 HDR](evaluation/imgedit/evaluate.py) | 0.324 |
 | [Qwen Image Edit 2509 Material Transfer (M001504)](tianyi/models/qwen_2509_material_transfer/) | [infer.py](tianyi/models/qwen_2509_material_transfer/infer.py) | [evaluate.py · AnyEdit material](evaluation/anyedit_material/evaluate.py) | 0.5 |
