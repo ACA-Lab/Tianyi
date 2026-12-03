@@ -1088,6 +1088,10 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/huggingnft.tar.gz /tmp/huggingnft-dataset-import.patch
 LABEL io.github.aca-lab.tianyi.huggingnft="1"
 
+# WikiText probes read the same Parquet split and Arrow version as the A100 runs.
+RUN python -m pip install --no-deps --target /opt/tianyi/parquet19 pyarrow==19.0.1
+LABEL io.github.aca-lab.tianyi.parquet19=1
+
 # HiDream O1's BF16 and FP8 storage checkpoints use different attention paths.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/hidream-o1 && fp8=/opt/tianyi/hidream-o1-fp8 \
