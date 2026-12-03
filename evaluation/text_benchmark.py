@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(benchmark, description):
+def run(benchmark, description, *, profile="a100-cu124-parquet19"):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path)
@@ -18,7 +18,7 @@ def run(benchmark, description):
     subprocess.run(
         [
             ROOT / "scripts/run_a100.sh",
-            "a100-cu124-parquet19",
+            profile,
             "python",
             "-m",
             f"evaluation.{benchmark}.score",

@@ -323,6 +323,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen White Film to Material (M000553)](tianyi/models/qwen_white_film_to_material/) | [infer.py](tianyi/models/qwen_white_film_to_material/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
 | [Qwen Image Edit 2509 White to Scene (M000554)](tianyi/models/qwen_edit_white_to_scene/) | [infer.py](tianyi/models/qwen_edit_white_to_scene/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.726 |
 | [Qwen-Image-Edit-2511 Style Transfer (M000556)](tianyi/models/qwen_2511_style_transfer/) | [infer.py](tianyi/models/qwen_2511_style_transfer/infer.py) | [evaluate.py · PST50](evaluation/pst50/evaluate.py) | 0.574 |
+| [Gemma 2 2B IT (M000564)](tianyi/models/gemma_2_2b_it/) | [infer.py](tianyi/models/gemma_2_2b_it/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.5761287565873807 |
 | [SANA-Video 2B 480p (M000567)](tianyi/models/sana_video_2b_480p/) | [infer.py](tianyi/models/sana_video_2b_480p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.755928 |
 | [SANA-Video 2B 720p (M000569)](tianyi/models/sana_video_2b_720p/) | [infer.py](tianyi/models/sana_video_2b_720p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6789802014078797 |
 | [SANA-Sprint 0.6B Teacher (M000573)](tianyi/models/sana_sprint_0_6b_teacher/) | [infer.py](tianyi/models/sana_sprint_0_6b_teacher/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925000 |
