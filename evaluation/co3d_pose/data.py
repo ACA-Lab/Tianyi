@@ -7,8 +7,9 @@ import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
 
-def scenes(output):
-    selected = json.loads(Path(__file__).with_name("scenes.json").read_text())
+def scenes(output, limit=None):
+    selection = json.loads(Path(__file__).with_name("scenes.json").read_text())
+    selected = dict(list(selection.items())[:limit])
     columns = [f"image_{i}" for i in range(8)]
     prepared = {}
     for shard in sorted(set(selected.values())):

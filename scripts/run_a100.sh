@@ -442,6 +442,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/human3r:/opt/tianyi/human3r/src:/opt/tianyi/human3r/deps -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 -e PYTHONHASHSEED=42)
                 ;;
+            a100-cu124-pi3|a100-cu124-pi3-eval)
+                required_label=io.github.aca-lab.tianyi.pi3
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/pi3:/opt/tianyi/vggt:/opt/tianyi/parquet19 -e OMP_NUM_THREADS=4)
+                if [[ "$profile" == a100-cu124-pi3-eval ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-vggt)
                 required_label=io.github.aca-lab.tianyi.vggt
                 required_value=1

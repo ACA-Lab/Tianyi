@@ -2968,3 +2968,12 @@ RUN root=/opt/tianyi/ominicontrol && mkdir -p "$root/diffusers" \
     && PYTHONPATH="$root:$root/diffusers/src" /opt/python310/bin/python -c \
         "from diffusers import FluxPipeline; from omini.pipeline.flux_omini import Condition, generate"
 LABEL io.github.aca-lab.tianyi.ominicontrol=1
+
+# Pi3 uses PyTorch SDPA and the author's pure PyTorch rotary embeddings.
+ARG PI3_REVISION=9fa3ddb3f8d53041f8b2738df404f62223bbaa7b
+RUN root=/opt/tianyi/pi3 && mkdir -p "$root" \
+    && source="Pi3-$PI3_REVISION" \
+    && curl -fsSL "https://codeload.github.com/yyfz/Pi3/tar.gz/$PI3_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/pi3" \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from pi3.models.pi3 import Pi3"
+LABEL io.github.aca-lab.tianyi.pi3=1

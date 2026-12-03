@@ -11,7 +11,6 @@ from vggt.utils.geometry import closed_form_inverse_se3
 from vggt.utils.rotation import mat_to_quat
 
 from evaluation.co3d_pose.data import scenes
-from tianyi.models.vggt_1b.infer import cameras, load_model
 
 
 def opencv_extrinsic(annotation):
@@ -30,8 +29,10 @@ def relative_poses(cameras, first, second):
     return poses[first].bmm(closed_form_inverse_se3(poses[second]))
 
 
-def pose_errors(predicted, target):
+def pose_errors(predicted, target, reverse_pairs=False):
     first, second = torch.combinations(torch.arange(len(target)), 2).unbind(-1)
+    if reverse_pairs:
+        first, second = second, first
     pred = relative_poses(predicted, first, second)
     ref = relative_poses(target, first, second)
     q_dot = (mat_to_quat(pred[:, :3, :3]) * mat_to_quat(ref[:, :3, :3])).sum(1)
@@ -53,6 +54,8 @@ def auc30(rotation, translation):
 
 
 def main():
+    from tianyi.models.vggt_1b.infer import cameras, load_model
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["vggt_1b"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
