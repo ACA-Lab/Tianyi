@@ -1,0 +1,15 @@
+{
+  "repo_id": "google/ddpm-cat-256",
+  "revision": "82ca0d5db4a5ec6ff0e9be8d86852490bc18a3d9",
+  "component_layout": "flat",
+  "use_safetensors": true,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "inaturalist_cats",
+    "reference_count": 300,
+    "batch_size": 8,
+    "kid_seed": 0
+  }
+}

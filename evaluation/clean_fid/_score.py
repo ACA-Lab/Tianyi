@@ -10,6 +10,7 @@ import torch
 from cleanfid import fid
 
 from evaluation.clean_fid._reference import cifar_test, lsun_validation
+from evaluation.clean_fid.inaturalist import cat_photos
 from evaluation.clean_fid.metrics import prepare_inception, score_folders
 
 FFHQ_STATS = "ffhq_clean_trainval70k_256.npz"
@@ -65,6 +66,8 @@ def main():
             reference.mkdir()
             if dataset == "cifar10_test":
                 count = cifar_test(reference)
+            elif dataset == "inaturalist_cats":
+                count = cat_photos(reference)
             else:
                 count = lsun_validation(reference, protocol["category"], working)
             if count != protocol["reference_count"]:

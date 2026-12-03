@@ -10,6 +10,9 @@ python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo
 | --- | --- | --- |
 | CIFAR-10 | The first 100 records per class from the official Python test batch. The decoder keeps the original 32 × 32 RGB pixels. [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) | FID and polynomial KID versus 1,000 real images |
 | LSUN | The complete 300-image bedroom or outdoor-church validation split in archive key order. Each reference preserves its original JPEG bytes. The mirror has no declared image license. [Dataset snapshot](https://huggingface.co/datasets/RichardErkhov/LSUN/tree/1ee52c98c617f4222220fb124d761bef00ae5fbc/scenes) | FID and polynomial KID versus 300 real images |
+| iNaturalist domestic cats | 300 manually screened `Felis catus` photographs with user-reported observation dates from 2016–2026. The reference preserves the published large-image bytes and their individual SHA-256 values. [Photographer credits, licenses and source links](inaturalist_cats.csv) | FID and polynomial KID versus 300 real images |
 | FFHQ | Published Inception feature means and covariance from 70,000 FFHQ images at 256 × 256. [Reference statistics](https://www.cs.cmu.edu/~clean-fid/stats/ffhq_clean_trainval70k_256.npz) | FID against the stored statistics |
 
 Folder-based KID uses 100 random subsets of 100 generated and 100 real images, with NumPy seed 0. The FFHQ reference contains summary statistics, so the KID field is null. These comparisons use only 100 generated images. The FFHQ scores describe a cross-dataset comparison for models trained on CelebA-HQ.
+
+The iNaturalist photos have 242 CC BY licenses and 58 CC0 declarations, as recorded by their contributors. Observation dates were not verified against EXIF capture times. Possible overlap with model training data and differences between the training and reference sources limit the interpretation of these cat scores.
