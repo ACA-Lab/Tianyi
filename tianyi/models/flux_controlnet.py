@@ -1,0 +1,31 @@
+"""Load the shared BF16 FLUX.1-dev base with a ControlNet."""
+
+import json
+from pathlib import Path
+
+import torch
+from diffusers import FluxControlNetModel, FluxControlNetPipeline
+
+from tianyi.models.modelscope_files import download_files
+
+
+def load_controlnet(source):
+    return FluxControlNetModel.from_pretrained(
+        source["repo_id"],
+        revision=source["revision"],
+        torch_dtype=torch.bfloat16,
+        use_safetensors=True,
+    )
+
+
+def load_pipeline(controlnet, *, offload="model"):
+    bases = json.loads(Path(__file__).with_name("lora_bases.json").read_text())
+    base = download_files(**bases["flux_1_dev"]["checkpoint"])
+    pipe = FluxControlNetPipeline.from_pretrained(
+        base, controlnet=controlnet, torch_dtype=torch.bfloat16, local_files_only=True
+    )
+    if offload == "sequential":
+        pipe.enable_sequential_cpu_offload()
+    else:
+        pipe.enable_model_cpu_offload()
+    return pipe

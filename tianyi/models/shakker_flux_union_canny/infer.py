@@ -7,33 +7,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
-from diffusers import FluxControlNetModel, FluxControlNetPipeline
 from PIL import Image
 
+from tianyi.models.flux_controlnet import load_controlnet, load_pipeline
 from tianyi.models.image_to_image import read_requests
-from tianyi.models.modelscope_files import download_files
-
-
-def load_pipeline(config, offload):
-    bases = json.loads(
-        (Path(__file__).resolve().parents[1] / "lora_bases.json").read_text()
-    )
-    base = download_files(**bases["flux_1_dev"]["checkpoint"])
-    control = config["controlnet"]
-    controlnet = FluxControlNetModel.from_pretrained(
-        control["repo_id"],
-        revision=control["revision"],
-        torch_dtype=torch.bfloat16,
-        use_safetensors=True,
-    )
-    pipe = FluxControlNetPipeline.from_pretrained(
-        base, controlnet=controlnet, torch_dtype=torch.bfloat16, local_files_only=True
-    )
-    if offload == "sequential":
-        pipe.enable_sequential_cpu_offload()
-    else:
-        pipe.enable_model_cpu_offload()
-    return pipe
 
 
 def canny_edges(source, size):
@@ -67,7 +44,7 @@ def main():
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     torch.set_num_threads(4)
     for mode, batch in groupby(sorted(requests, key=offload_mode), key=offload_mode):
-        pipe = load_pipeline(config, mode)
+        pipe = load_pipeline(load_controlnet(config["controlnet"]), offload=mode)
         for request in batch:
             generate(pipe, request, config["sampling"])
         pipe.remove_all_hooks()

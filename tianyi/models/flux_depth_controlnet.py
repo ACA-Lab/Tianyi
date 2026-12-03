@@ -1,25 +1,17 @@
 """Load the scored FLUX.1-dev base and generate an image from a DPT depth map."""
 
-import json
 from pathlib import Path
 
 import torch
-from diffusers import FluxControlNetPipeline
 from PIL import Image
 
+from tianyi.models.flux_controlnet import load_pipeline as load_controlnet_pipeline
 from tianyi.models.midas_depth import MidasDepth
-from tianyi.models.modelscope_files import download_files
 
 
 def load_pipeline(config, controlnet):
     torch.set_num_threads(4)
-    bases = json.loads(Path(__file__).with_name("lora_bases.json").read_text())
-    base = download_files(**bases["flux_1_dev"]["checkpoint"])
-    pipe = FluxControlNetPipeline.from_pretrained(
-        base, controlnet=controlnet, torch_dtype=torch.bfloat16, local_files_only=True
-    )
-    pipe.enable_model_cpu_offload()
-    return pipe, MidasDepth(config["depth_estimator"])
+    return load_controlnet_pipeline(controlnet), MidasDepth(config["depth_estimator"])
 
 
 @torch.inference_mode()
