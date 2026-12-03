@@ -17,6 +17,7 @@ from evaluation.clean_fid._reference import (
     pokemon_artwork,
     shoe_photos,
 )
+from evaluation.clean_fid.aurora import aurora_photos
 from evaluation.clean_fid.inaturalist import cat_photos
 from evaluation.clean_fid.metrics import prepare_inception, score_folders
 from evaluation.commons_portraits.data import references
@@ -76,6 +77,8 @@ def main():
                 count = cifar_test(reference)
             elif dataset == "modern_architecture":
                 count = architecture_photos(reference)
+            elif dataset == "commons_aurora":
+                count = aurora_photos(reference, protocol["reference_size"])
             elif dataset == "ut_zappos":
                 count = shoe_photos(reference)
             elif dataset == "imagenet_golden_retriever":

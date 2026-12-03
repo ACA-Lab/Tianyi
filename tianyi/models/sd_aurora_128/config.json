@@ -1,0 +1,17 @@
+{
+  "repo_id": "alkiskoudounas/sd-aurora-128px",
+  "revision": "c710dbfcf9a5d19d47dfef8eb1406a2e44f4ef61",
+  "component_layout": "flat",
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "generator_device": "cuda",
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "commons_aurora",
+    "reference_count": 110,
+    "reference_size": 128,
+    "batch_size": 8,
+    "kid_seed": 0
+  },
+  "use_safetensors": false
+}
