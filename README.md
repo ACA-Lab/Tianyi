@@ -827,6 +827,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit 2511 3D Style (M002094)](tianyi/models/qwen_edit_2511_3d_style/) | [infer.py](tianyi/models/qwen_edit_2511_3d_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.676 |
 | [CloneDiffusion (M002097)](tianyi/models/clone_diffusion/) | [infer.py](tianyi/models/clone_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Supermarionation (M002107)](tianyi/models/supermarionation/) | [infer.py](tianyi/models/supermarionation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
+| [FLUX Modern Pixel Art LoRA (M002110)](tianyi/models/umeairt_flux_modern_pixel_art/) | [infer.py](tianyi/models/umeairt_flux_modern_pixel_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9375 |
 | [Unsloth FLUX.1 Kontext Q4_K_M (M002118)](tianyi/models/unsloth_kontext_gguf/) | [infer.py](tianyi/models/unsloth_kontext_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.692 |
 | [unsloth FLUX.2-klein-4B-GGUF (M002120)](tianyi/models/unsloth_flux2_klein_4b_gguf/) | [infer.py](tianyi/models/unsloth_flux2_klein_4b_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [unsloth FLUX.2-klein-9B-GGUF (M002121)](tianyi/models/unsloth_flux2_klein_9b_gguf/) | [infer.py](tianyi/models/unsloth_flux2_klein_9b_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.806 |
