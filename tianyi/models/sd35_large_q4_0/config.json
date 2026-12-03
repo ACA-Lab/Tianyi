@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "repo_id": "city96/stable-diffusion-3.5-large-gguf",
+      "revision": "a2f64f3850d78119dbdae7fb81466fb1e2d8e8bd",
+      "filename": "sd3.5_large-Q4_0.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "clip_l.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "stabilityai/stable-diffusion-3.5-large",
+      "revision": "ceddf0a7fdf2064ea28e2213e3b84e4afa170a0f",
+      "filename": "text_encoder_2/model.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "stabilityai/stable-diffusion-3.5-large",
+      "revision": "ceddf0a7fdf2064ea28e2213e3b84e4afa170a0f",
+      "filename": "vae/diffusion_pytorch_model.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6",
+    "--force-fp16"
+  ],
+  "custom_nodes": "sd35_large_q4_0/custom_nodes"
+}
