@@ -1389,6 +1389,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Supermarionation (M002107)](tianyi/models/supermarionation/) | [infer.py](tianyi/models/supermarionation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [SD Class Butterflies 32 (M002108)](tianyi/models/sd_class_butterflies_32/) | [infer.py](tianyi/models/sd_class_butterflies_32/infer.py) | [evaluate.py · Clean-FID](evaluation/butterfly/evaluate.py) | 324.7670363146152 |
 | [FLUX Modern Pixel Art LoRA (M002110)](tianyi/models/umeairt_flux_modern_pixel_art/) | [infer.py](tianyi/models/umeairt_flux_modern_pixel_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9375 |
+| [UnfilteredAI NSFW-GEN Anime (M002112)](tianyi/models/unfilteredai_anime/) | [infer.py](tianyi/models/unfilteredai_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [ERNIE-Image Q4_K_M (M002116)](tianyi/models/ernie_image_q4_k_m/) | [infer.py](tianyi/models/ernie_image_q4_k_m/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.89375 |
 | [ERNIE-Image Turbo Q4_K_M (M002117)](tianyi/models/ernie_image_turbo_q4_k_m/) | [infer.py](tianyi/models/ernie_image_turbo_q4_k_m/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.95 |
 | [Unsloth FLUX.1 Kontext Q4_K_M (M002118)](tianyi/models/unsloth_kontext_gguf/) | [infer.py](tianyi/models/unsloth_kontext_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.692 |
