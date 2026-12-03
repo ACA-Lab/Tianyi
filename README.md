@@ -166,6 +166,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Edit-R1 Qwen Image Edit 2509 (M000346)](tianyi/models/edit_r1_qwen_2509/) | [infer.py](tianyi/models/edit_r1_qwen_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.79 |
 | [Kontext HiRes (M000347)](tianyi/models/kontext_hires/) | [infer.py](tianyi/models/kontext_hires/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.592 |
 | [City96 FLUX.1 Dev Q4_K_S (M000354)](tianyi/models/city96_flux_dev_q4_k_s/) | [infer.py](tianyi/models/city96_flux_dev_q4_k_s/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
+| [City96 FLUX.1 Lite 8B Alpha Q4_K_S (M000355)](tianyi/models/city96_flux_lite_8b_alpha_q4_k_s/) | [infer.py](tianyi/models/city96_flux_lite_8b_alpha_q4_k_s/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [HunyuanVideo T2V Q4_K_M (M000360)](tianyi/models/hunyuan_video_t2v_q4_k_m/) | [infer.py](tianyi/models/hunyuan_video_t2v_q4_k_m/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.618840 |
 | [HunyuanVideo I2V Q4_1 (M000361)](tianyi/models/hunyuan_video_i2v_q4_1/) | [infer.py](tianyi/models/hunyuan_video_i2v_q4_1/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.782263 |
 | [LTXV 0.9.5 Q3_K_S (M000362)](tianyi/models/ltxv_095_q3_k_s/) | [infer.py](tianyi/models/ltxv_095_q3_k_s/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.821534 |

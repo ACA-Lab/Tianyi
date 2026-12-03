@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "folder": "diffusion_models",
+      "repo_id": "city96/flux.1-lite-8B-alpha-gguf",
+      "revision": "cc8c30e11b8c0c076b05249f211e6acd1ff0649c",
+      "filename": "flux.1-lite-8B-alpha-Q4_K_S.gguf"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "clip_l.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors"
+    },
+    {
+      "folder": "vae",
+      "repo_id": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "filename": "ae.safetensors"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc"
+  ]
+}
