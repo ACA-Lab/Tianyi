@@ -1,0 +1,62 @@
+[
+  {
+    "sequence": "bike-packing",
+    "subtitle": "A person rides along the path."
+  },
+  {
+    "sequence": "blackswan",
+    "subtitle": "A swan moves across the water."
+  },
+  {
+    "sequence": "bmx-trees",
+    "subtitle": "The cyclist rides past the trees."
+  },
+  {
+    "sequence": "breakdance",
+    "subtitle": "The dancer performs on stage."
+  },
+  {
+    "sequence": "camel",
+    "subtitle": "The animal walks across the field."
+  },
+  {
+    "sequence": "car-roundabout",
+    "subtitle": "A car drives around the road."
+  },
+  {
+    "sequence": "cows",
+    "subtitle": "The herd moves across the field."
+  },
+  {
+    "sequence": "dance-twirl",
+    "subtitle": "The dancers turn and move together."
+  },
+  {
+    "sequence": "dog",
+    "subtitle": "The dog runs through the grass."
+  },
+  {
+    "sequence": "dogs-jump",
+    "subtitle": "The dogs jump and play together."
+  },
+  {
+    "sequence": "drift-chicane",
+    "subtitle": "The car drifts around the track."
+  },
+  {
+    "sequence": "drift-straight",
+    "subtitle": "The vehicle speeds down the road."
+  },
+  {
+    "sequence": "goat",
+    "subtitle": "The animal walks across the field."
+  },
+  {
+    "sequence": "gold-fish",
+    "subtitle": "Small fish swim through the water."
+  },
+  {
+    "sequence": "horsejump-high",
+    "subtitle": "The horse jumps over the obstacle."
+  }
+]

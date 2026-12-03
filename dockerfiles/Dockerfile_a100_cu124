@@ -964,6 +964,17 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/diffusers038" python -c "from patch_diffusers import patch_pruna_ltx2_decoder; patch_pruna_ltx2_decoder()"
 LABEL io.github.aca-lab.tianyi.prunavaed=1
 
+# CLEAR uses the Py3.8 CogVideoX stack and the author's channel-concatenation denoiser.
+ARG CLEAR_REVISION=3cd19a2cfbc76bc7b066f6132b688327da10007e
+RUN root=/opt/tianyi/clear-cogvideox \
+    && apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/* \
+    && /usr/bin/python3 -m pip install --no-deps --target "$root" diffusers==0.31.0 decord==0.6.0 \
+    && curl -fsSL "https://raw.githubusercontent.com/silent-commit/CLEAR/$CLEAR_REVISION/CLEAR-CogVideoX/inference_cogvideox_clear.py" -o "$root/inference_cogvideox_clear.py" \
+    && curl -fsSL "https://raw.githubusercontent.com/silent-commit/CLEAR/$CLEAR_REVISION/LICENSE" -o "$root/LICENSE" \
+    && PYTHONPATH="$root:/opt/tianyi/bnb0455" /usr/bin/python3 -c "import decord; from inference_cogvideox_clear import denoise_chunk"
+LABEL io.github.aca-lab.tianyi.clear-cogvideox=1
+
 COPY seedvr2-a100.patch seedvr2_attention.py /tmp/
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/seedvr2 \
