@@ -137,6 +137,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Animagine XL 4.0 (M000305)](tianyi/models/animagine_xl_4_0/) | [infer.py](tianyi/models/animagine_xl_4_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Calcuis HunyuanVideo GGUF (M000313)](tianyi/models/calcuis_hunyuan_video_gguf/) | [infer.py](tianyi/models/calcuis_hunyuan_video_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.660899 |
 | [Illustrious v1.1.0 (calcuis) (M000317)](tianyi/models/illustrious_v110/) | [infer.py](tianyi/models/illustrious_v110/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6 |
+| [Calcuis LTXV 0.9.6 Dev F16 (M000319)](tianyi/models/calcuis_ltxv_096_dev_f16/) | [infer.py](tianyi/models/calcuis_ltxv_096_dev_f16/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.556349 |
 | [Calcuis Qwen Image Edit GGUF (M000324)](tianyi/models/calcuis_qwen_image_edit_gguf/) | [infer.py](tianyi/models/calcuis_qwen_image_edit_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.762 |
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hasbulla (M000332)](tianyi/models/hasbulla/) | [infer.py](tianyi/models/hasbulla/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
