@@ -1005,6 +1005,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OmniGen v1 (M001856)](tianyi/models/omnigen_v1/) | [infer.py](tianyi/models/omnigen_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
 | [OpenNiji (M001858)](tianyi/models/open_niji/) | [infer.py](tianyi/models/open_niji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Shuttle 3 Diffusion (M001865)](tianyi/models/shuttle_3_diffusion/) | [infer.py](tianyi/models/shuttle_3_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.90625 |
+| [Shuttle 3 Diffusion Q8_0 (M001866)](tianyi/models/shuttle_3_diffusion_q8_0/) | [infer.py](tianyi/models/shuttle_3_diffusion_q8_0/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Shuttle 3.1 Aesthetic (M001867)](tianyi/models/shuttle_31_aesthetic/) | [infer.py](tianyi/models/shuttle_31_aesthetic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [Shuttle Jaguar (M001868)](tianyi/models/shuttle_jaguar/) | [infer.py](tianyi/models/shuttle_jaguar/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
 | [LCM Dreamshaper v7 (M001871)](tianyi/models/lcm_dreamshaper_v7/) | [infer.py](tianyi/models/lcm_dreamshaper_v7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |

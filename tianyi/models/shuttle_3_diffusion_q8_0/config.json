@@ -1,0 +1,40 @@
+{
+  "base": {
+    "repo_id": "shuttleai/shuttle-3-diffusion",
+    "revision": "7b614c4766aa486b7a1af9234cfce94255b1623b",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model-00001-of-00002.safetensors",
+      "text_encoder_2/model-00002-of-00002.safetensors",
+      "text_encoder_2/model.safetensors.index.json",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/spiece.model",
+      "tokenizer_2/tokenizer.json",
+      "tokenizer_2/tokenizer_config.json",
+      "transformer/config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "gguf": {
+    "repo_id": "shuttleai/shuttle-3-diffusion-GGUF",
+    "revision": "225489fe7b8c61352ecffa51cf2b8a002011efb8",
+    "filename": "shuttle-3-diffusion-Q8_0.gguf"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 4,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256
+  }
+}
