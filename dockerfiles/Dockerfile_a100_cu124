@@ -2567,5 +2567,12 @@ RUN root=/opt/tianyi/lakonlab \
     && PYTHONPATH="$root:/opt/tianyi/diffusers039" /opt/sdxs/bin/python -c "from lakonlab.models.architectures import OklabColorEncoder; from lakonlab.models.diffusions.schedulers import FlowAdapterScheduler; from lakonlab.pipelines.pipeline_pixelflux2_klein import PixelFlux2KleinPipeline"
 LABEL io.github.aca-lab.tianyi.lakonlab=1
 
+ARG HDM_XUT_REVISION=5fef7c4b71fe8386b497176021fe458810fdb7c0
+RUN root=/opt/tianyi/hdm-xut && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/KohakuBlueleaf/HDM/tar.gz/$HDM_XUT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/hdm' '*/src/xut' \
+    && PYTHONPATH="$root/src" python -c "import xut.env; xut.env.TORCH_COMPILE = False; from hdm.pipeline import HDMXUTPipeline"
+LABEL io.github.aca-lab.tianyi.hdm-xut=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

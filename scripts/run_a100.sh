@@ -1112,6 +1112,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/flux-inpaint0302)
                 ;;
+            a100-cu124-hdm-xut)
+                required_label=io.github.aca-lab.tianyi.hdm-xut
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/hdm-xut/src)
+                ;;
             a100-cu124-omnigen|a100-cu124-libreflux)
                 required_label=io.github.aca-lab.tianyi.omnigen
                 required_value=1

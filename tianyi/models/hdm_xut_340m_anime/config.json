@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "KBlueLeaf/HDM-xut-340M-anime",
+    "revision": "7c9e455a9722811bd9eec7eb38b4c8712a7ef290",
+    "allow_patterns": [
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "camera_param": {
+      "zoom": 1.0,
+      "x_shift": 0.0,
+      "y_shift": 0.0
+    },
+    "tread_gamma1": 0.0,
+    "tread_gamma2": 0.0
+  }
+}
