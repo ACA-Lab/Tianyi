@@ -1313,6 +1313,14 @@ LABEL io.github.aca-lab.tianyi.huggingnft="1"
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/parquet19 pyarrow==19.0.1
 LABEL io.github.aca-lab.tianyi.parquet19=1
 
+# The JAX CUDA plugin requires a newer cuDNN than the PyTorch environment.
+RUN root=/opt/tianyi/vqgan-jax \
+    && /opt/python310/bin/python -m venv "$root" \
+    && "$root/bin/python" -m pip install "jax[cuda12]==0.6.2" nvidia-cudnn-cu12==9.26.0.51 flax==0.10.7 \
+            numpy==1.26.4 transformers==4.51.3 pillow==12.3.0 \
+    && PYTHONPATH=/opt/tianyi/parquet19 "$root/bin/python" -c "import flax.linen, jax, pyarrow.parquet; from transformers.modeling_flax_utils import FlaxPreTrainedModel"
+LABEL io.github.aca-lab.tianyi.vqgan-jax=1
+
 # HiDream O1's BF16 and FP8 storage checkpoints use different attention paths.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/hidream-o1 && fp8=/opt/tianyi/hidream-o1-fp8 \

@@ -1,0 +1,8 @@
+--- a/modeling_flax_vqgan.py
++++ b/modeling_flax_vqgan.py
+@@ -552,4 +552,5 @@
+         **kwargs,
+     ):
++        kwargs.pop("_do_init", None)
+         module = self.module_class(config=config, dtype=dtype, **kwargs)
+         super().__init__(config, module, input_shape=input_shape, seed=seed, dtype=dtype)

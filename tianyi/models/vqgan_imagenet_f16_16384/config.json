@@ -1,0 +1,11 @@
+{
+  "model": {
+    "repo_id": "dalle-mini/vqgan_imagenet_f16_16384",
+    "revision": "9f990ec03ea054204706013e2176bbb498ebc387",
+    "allow_patterns": [
+      "config.json",
+      "flax_model.msgpack"
+    ]
+  },
+  "inference_profile": "a100-cu124-vqgan-jax"
+}
