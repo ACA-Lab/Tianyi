@@ -895,6 +895,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [RealVisXL V5.0 (M001821)](tianyi/models/realvis_xl_v5_0/) | [infer.py](tianyi/models/realvis_xl_v5_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [RealVisXL v5.0 Lightning (M001822)](tianyi/models/realvis_xl_v5_0_lightning/) | [infer.py](tianyi/models/realvis_xl_v5_0_lightning/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [SPARK Chroma Preview (M001823)](tianyi/models/spark_chroma_preview/) | [infer.py](tianyi/models/spark_chroma_preview/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
+| [SPARK Chroma V1 (M001824)](tianyi/models/spark_chroma_v1/) | [infer.py](tianyi/models/spark_chroma_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Midjourney Graffiti (M001825)](tianyi/models/midjourney_graffiti/) | [infer.py](tianyi/models/midjourney_graffiti/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [MidJourney PaperCut (M001826)](tianyi/models/midjourney_papercut/) | [infer.py](tianyi/models/midjourney_papercut/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5 |
 | [Midjourney v4 PaintArt (M001827)](tianyi/models/midjourney_paintart/) | [infer.py](tianyi/models/midjourney_paintart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
