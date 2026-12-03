@@ -10,9 +10,9 @@ import cv2
 import numpy as np
 import torch
 from cleanfid.features import build_feature_extractor
-from cleanfid.fid import get_files_features
+from cleanfid.fid import fid_from_feats, get_files_features
 
-from evaluation.clean_fid.metrics import prepare_inception
+from evaluation.clean_fid.metrics import kid_subset_scores, prepare_inception
 
 
 def reference_crops(folder):
@@ -61,10 +61,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     args = parser.parse_args()
-    batch_size = json.loads(args.config.read_text())["evaluation"]["batch_size"]
+    options = json.loads(args.config.read_text())["evaluation"]
     output = Path("/outputs")
     refs = reference_crops(output / "reference")
-    generated = [str(output / "generated" / f"{i:04d}.png") for i in range(100)]
+    generated = sorted((output / "generated").glob("*.png"))
+    expected_count = options.get("generated_count", 100)
+    if len(generated) != expected_count:
+        raise ValueError(
+            f"Expected {expected_count} generated portraits, got {len(generated)}"
+        )
     prepare_inception()
     torch.set_num_threads(4)
     device = torch.device("cpu")
@@ -74,14 +79,28 @@ def main():
             files,
             model=model,
             num_workers=0,
-            batch_size=batch_size,
+            batch_size=options["batch_size"],
             device=device,
             mode="clean",
         )
-        for files in (refs, generated)
+        for files in (refs, [str(path) for path in generated])
     )
-    value = full_kid(ref, gen)
-    result = {"kid": value, "generated_count": len(gen), "reference_count": len(ref)}
+    result = {"generated_count": len(gen), "reference_count": len(ref)}
+    if subset_size := options.get("kid_subset_size"):
+        scores = kid_subset_scores(
+            gen,
+            ref,
+            subset_size=subset_size,
+            num_subsets=options["kid_subsets"],
+            seed=options["kid_seed"],
+        )
+        result.update(
+            kid=float(scores.mean()),
+            kid_std=float(scores.std(ddof=1)),
+            fid=float(fid_from_feats(ref, gen)),
+        )
+    else:
+        result["kid"] = full_kid(ref, gen)
     np.savez_compressed(output / "inception_features.npz", reference=ref, generated=gen)
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

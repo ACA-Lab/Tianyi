@@ -1,6 +1,6 @@
 # Clean-FID distribution tests
 
-Generate 100 images using seeds 42 through 141, then compute Clean-FID 0.1.35 with NVIDIA's archived Inception network. Each model config selects the historical reference set, device and scoring batch size. The first run downloads the model, evaluator weights and required reference data. Results are written to `outputs/<model>/clean_fid/metrics.json`. [Clean-FID](https://github.com/GaParmar/clean-fid)
+Generate the model's recorded number of images using consecutive seeds starting at 42. Each model config selects the historical metric, reference set, device and scoring batch size. The first run downloads the model, evaluator weights and required reference data. Results are written to `outputs/<model>/<benchmark>/metrics.json`. [Clean-FID](https://github.com/GaParmar/clean-fid)
 
 ```bash
 python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo

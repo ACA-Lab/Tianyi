@@ -30,7 +30,7 @@ def main():
             "--seed",
             "42",
             "--count",
-            "100",
+            str(scheme.get("generated_count", 100)),
             "--output-dir",
             "/outputs/generated",
         ],

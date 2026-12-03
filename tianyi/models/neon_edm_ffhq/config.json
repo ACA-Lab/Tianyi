@@ -1,0 +1,20 @@
+{
+  "checkpoint": {
+    "repo_id": "sinaalemohammad/Neon",
+    "revision": "06b492b47479d1161a9464d2985a27602ed803c8",
+    "filename": "Neon_EDM_FFHQ.pkl"
+  },
+  "sampling": {
+    "batch_size": 8,
+    "steps": 40
+  },
+  "evaluation": {
+    "profile": "a100-cu124-opencv410",
+    "benchmark": "commons_event_portraits",
+    "generated_count": 63,
+    "batch_size": 8,
+    "kid_subset_size": 50,
+    "kid_subsets": 100,
+    "kid_seed": 42
+  }
+}
