@@ -1271,3 +1271,15 @@ RUN . /opt/tianyi/model-sources.env \
     && curl -fsSL "$url/LICENSE" -o "$root/commavq/LICENSE" \
     && PYTHONPATH="$root" /opt/python310/bin/python -c 'from commavq.gpt import GPT; from commavq.vqvae import Encoder'
 LABEL io.github.aca-lab.tianyi.commavq=1
+
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/bitdance \
+    && url="https://raw.githubusercontent.com/shallowdream204/BitDance/$BITDANCE_REVISION" \
+    && mkdir -p "$root/modeling/vision_head" "$root/modeling/vision_encoder" "$root/utils" \
+    && for file in modeling/t2i_pipeline.py modeling/utils.py modeling/vision_encoder/autoencoder.py \
+        modeling/vision_head/flow_head_parallel_x.py modeling/vision_head/sampling_x.py utils/fs.py LICENSE; do \
+        curl -fsSL "$url/$file" -o "$root/$file" || exit 1; \
+    done \
+    && touch "$root/modeling/__init__.py" "$root/utils/__init__.py" \
+    && PYTHONPATH="$root:/opt/tianyi/transformers457:/opt/tianyi/flash-attn" /opt/python310/bin/python -c 'from modeling.t2i_pipeline import BitDanceT2IPipeline'
+LABEL io.github.aca-lab.tianyi.bitdance=1
