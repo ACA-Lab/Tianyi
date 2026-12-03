@@ -1,0 +1,41 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Fire",
+    "revision": "f3a00d5ff02888ab7a7461066670ffdcba06ca8d",
+    "filename": "fire_12_epochs.safetensors"
+  },
+  "image_pairs": 0,
+  "sampling": {
+    "size": [
+      480,
+      320
+    ],
+    "frame_num": 9,
+    "sampling_steps": 12,
+    "shift": 5.0,
+    "sample_solver": "unipc",
+    "guide_scale": 6.0,
+    "offload_model": false
+  },
+  "fps": 8,
+  "vbench_metric": "vbench_macro_mean_16dims_proxy_9f_1sample",
+  "vbench_decoded_frames": 9,
+  "vbench_mode": "stratified_plus_all_clips",
+  "vbench_assigned_dimensions": [
+    "subject_consistency",
+    "temporal_flickering",
+    "object_class",
+    "multiple_objects",
+    "color",
+    "scene",
+    "appearance_style",
+    "overall_consistency",
+    "spatial_relationship",
+    "human_action",
+    "temporal_style",
+    "subject_consistency",
+    "temporal_flickering",
+    "object_class",
+    "multiple_objects"
+  ]
+}

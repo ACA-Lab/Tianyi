@@ -31,9 +31,10 @@ def evaluate_variant(model, dest, options, *, variant=None):
         env=env,
         check=True,
     )
-    score_module = (
-        "_custom_score" if options.get("vbench_mode") == "custom_input" else "_score"
-    )
+    score_module = {
+        "custom_input": "_custom_score",
+        "stratified_plus_all_clips": "_assigned_score",
+    }.get(options.get("vbench_mode"), "_score")
     cmd = [
         ROOT / "scripts/run_a100.sh",
         "a100-cu117-vbench",
@@ -41,6 +42,8 @@ def evaluate_variant(model, dest, options, *, variant=None):
         "-m",
         f"evaluation.vbench_t2v.{score_module}",
     ]
+    if dimensions := options.get("vbench_assigned_dimensions"):
+        cmd.extend(["--assigned-dimensions", *dimensions])
     if metric := options.get("vbench_metric"):
         cmd.extend(["--metric-name", metric])
     if frames := options.get("vbench_decoded_frames"):
