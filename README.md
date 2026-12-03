@@ -1244,6 +1244,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Seawolf K9 FLUX.1 LoRA (M001793)](tianyi/models/seawolf_flux_k9/) | [infer.py](tianyi/models/seawolf_flux_k9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Hanbok FLUX LoRA (M001794)](tianyi/models/flux_hanbok_lora/) | [infer.py](tianyi/models/flux_hanbok_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |
 | [Z-Anime (M001797)](tianyi/models/z_anime/) | [infer.py](tianyi/models/z_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
+| [Z-Image Turbo FP8 AIO (M001798)](tianyi/models/z_image_turbo_aio/) | [infer.py](tianyi/models/z_image_turbo_aio/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.94375 |
 | [Segmind Vega (M001799)](tianyi/models/segmind_vega/) | [infer.py](tianyi/models/segmind_vega/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Segmind VegaRT (M001800)](tianyi/models/segmind_vega_rt/) | [infer.py](tianyi/models/segmind_vega_rt/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [SegMoE SD 4×2 v0 (M001801)](tianyi/models/segmoe_sd_4x2_v0/) | [infer.py](tianyi/models/segmoe_sd_4x2_v0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8187500000000001 |

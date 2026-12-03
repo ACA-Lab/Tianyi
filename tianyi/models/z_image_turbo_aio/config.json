@@ -1,0 +1,13 @@
+{
+  "models": [
+    {
+      "repo_id": "SeeSee21/Z-Image-Turbo-AIO",
+      "revision": "0958c582880173e0cd09004baf00387ca92667d9",
+      "filename": "z-image-turbo-fp8-aio.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--disable-all-custom-nodes"
+  ]
+}
