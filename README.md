@@ -413,6 +413,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Hongyu12123/sd-class-butterflies-32 (M000825)](tianyi/models/hongyu_butterflies_32/) | [infer.py](tianyi/models/hongyu_butterflies_32/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 340.5316866670014 |
 | [AniReal (M000826)](tianyi/models/anireal/) | [infer.py](tianyi/models/anireal/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [Baka Diffusion (M000827)](tianyi/models/baka_diffusion/) | [infer.py](tianyi/models/baka_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
+| [Hotshot-XL (M000828)](tianyi/models/hotshot_xl/) | [infer.py](tianyi/models/hotshot_xl/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.61578 |
 | [Hotshot SDXL-512 (M000829)](tianyi/models/hotshot_sdxl_512/) | [infer.py](tianyi/models/hotshot_sdxl_512/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [huggan/stylegan_cat256 (M000853)](tianyi/models/huggan_stylegan_cat/) | [infer.py](tianyi/models/huggan_stylegan_cat/infer.py) | [evaluate.py · iNaturalist cat Clean-FID](evaluation/clean_fid/evaluate.py) | 186.21614811881005 |
 | [huggingnft/alpacadabraz (M000856)](tianyi/models/huggingnft_alpacadabraz/) | [infer.py](tianyi/models/huggingnft_alpacadabraz/infer.py) | [evaluate.py · Nouns FID/KID](evaluation/nouns/evaluate.py) | FID=158.92400080328525；KID=0.18282401942990417 ± 0.002192915255347567 |

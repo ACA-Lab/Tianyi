@@ -1,0 +1,44 @@
+{
+  "checkpoint": {
+    "repo_id": "hotshotco/Hotshot-XL",
+    "revision": "300d6a691ab6d62e74348f2e0d430e6d82ee2864",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "video_length": 8,
+    "height": 384,
+    "width": 672,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "negative_prompt": "blurry",
+    "original_size": [
+      1920,
+      1080
+    ],
+    "target_size": [
+      512,
+      512
+    ],
+    "output_type": "tensor"
+  },
+  "fps": 8
+}
