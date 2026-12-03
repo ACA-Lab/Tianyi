@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "folder": "diffusion_models",
+      "repo_id": "vantagewithai/Krea-2-Turbo-GGUF",
+      "revision": "390847e2835c16bdf82303731e3d35b874760d89",
+      "filename": "krea2_turbo-Q4_K_M.gguf"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "Comfy-Org/Krea-2",
+      "revision": "588feaf955b08b9ac4723eeb751752ab045dba71",
+      "filename": "text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
+    },
+    {
+      "folder": "vae",
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/vae/qwen_image_vae.safetensors"
+    }
+  ],
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--whitelist-custom-nodes",
+    "ComfyUI-GGUF",
+    "--reserve-vram",
+    "3",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
