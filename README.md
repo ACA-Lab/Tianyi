@@ -904,6 +904,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Pokémon Trainer Sprites Pixel Art FLUX (M001994)](tianyi/models/flux_pokemon_trainer_sprites/) | [infer.py](tianyi/models/flux_pokemon_trainer_sprites/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.01875 |
 | [7th Test (M001995)](tianyi/models/seventh_test/) | [infer.py](tianyi/models/seventh_test/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Sygil Diffusion (M001998)](tianyi/models/sygil_diffusion/) | [infer.py](tianyi/models/sygil_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
+| [T5B Z-Image Turbo FP8 (M002001)](tianyi/models/t5b_z_image_turbo_fp8/) | [infer.py](tianyi/models/t5b_z_image_turbo_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8062499999999999 |
 | [Extract Clothes Kontext LoRA V2 (M002002)](tianyi/models/extract_clothes_v2_kontext_lora/) | [infer.py](tianyi/models/extract_clothes_v2_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.734 |
 | [Qwen Edit 2509 Book Flatten and Crop (M002005)](tianyi/models/qwen_edit_book_flatten/) | [infer.py](tianyi/models/qwen_edit_book_flatten/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.764 |
 | [Ranma Diffusion (M002008)](tianyi/models/ranma_diffusion/) | [infer.py](tianyi/models/ranma_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
