@@ -25,6 +25,8 @@ def main():
         if "condition_fixtures" in config
         else f"{dataset}25"
     )
+    if "condition_indices" in config:
+        subset = f"{dataset}{len(config['condition_indices'])}"
     output = (args.output_dir or Path("outputs") / args.model / subset).resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}

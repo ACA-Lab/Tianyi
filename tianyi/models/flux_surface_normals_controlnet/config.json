@@ -1,0 +1,17 @@
+{
+  "controlnet": {
+    "repo_id": "jasperai/Flux.1-dev-Controlnet-Surface-Normals",
+    "revision": "fa201645ed8290f441b4abf4c6cc6389eede1cf2"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "controlnet_conditioning_scale": 0.6
+  },
+  "coco_condition": "normalbae",
+  "condition_profile": "a100-cu124-controlnet-aux003",
+  "condition_indices": [0, 12, 20, 32, 44, 52, 64, 76, 84, 96],
+  "numpy_mean": true
+}

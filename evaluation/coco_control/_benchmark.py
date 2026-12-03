@@ -105,6 +105,9 @@ if __name__ == "__main__":
         fixtures = json.loads(
             (HERE / config.get("condition_fixtures", "samples.json")).read_text()
         )
+        if "condition_indices" in config:
+            by_index = {row["sample_index"]: row for row in fixtures}
+            fixtures = [by_index[index] for index in config["condition_indices"]]
         write_requests(OUTPUT, protocol, coco_sources(OUTPUT, fixtures))
     else:
         score(OUTPUT, protocol, numpy_mean=config.get("numpy_mean", False))
