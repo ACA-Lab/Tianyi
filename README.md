@@ -145,6 +145,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Bria FIBO Edit RMBG (M000263)](tianyi/models/fibo_edit_rmbg/) | [infer.py](tianyi/models/fibo_edit_rmbg/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.386 |
 | [FLUX Midjourney Anime (M000272)](tianyi/models/flux_midjourney_anime/) | [infer.py](tianyi/models/flux_midjourney_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Bullerwins FLUX.1 Kontext Q4_K_M (M000273)](tianyi/models/bullerwins_kontext_gguf/) | [infer.py](tianyi/models/bullerwins_kontext_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.678 |
+| [OneReward (M000279)](tianyi/models/onereward/) | [infer.py](tianyi/models/onereward/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.438 |
 | [AnimateDiff-Lightning 8-Step (M000287)](tianyi/models/animatediff_lightning_8step/) | [infer.py](tianyi/models/animatediff_lightning_8step/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.693581 |
 | [Hyper-SD 8-step CFG LoRA (SDXL) (M000294)](tianyi/models/hyper_sdxl_8step_cfg/) | [infer.py](tianyi/models/hyper_sdxl_8step_cfg/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [SDXL-Lightning 4-Step UNet (M000298)](tianyi/models/sdxl_lightning_4step_unet/) | [infer.py](tianyi/models/sdxl_lightning_4step_unet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |

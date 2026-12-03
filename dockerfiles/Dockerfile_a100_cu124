@@ -329,6 +329,15 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers040 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers040:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline, CogVideoXImageToVideoPipeline; from transformers import T5EncoderModel"
 LABEL io.github.aca-lab.tianyi.cogvideox040=1
 
+# Both OneReward Fill releases use ByteDance's true-CFG pipeline with Diffusers 0.40.
+RUN . /opt/tianyi/model-sources.env \
+    && raw="https://raw.githubusercontent.com/bytedance/OneReward/$ONEREWARD_REV" \
+    && mkdir -p /opt/tianyi/onereward/src \
+    && curl -fsSL "$raw/src/pipeline_flux_fill_with_cfg.py" -o /opt/tianyi/onereward/src/pipeline_flux_fill_with_cfg.py \
+    && curl -fsSL "$raw/LICENSE" -o /opt/tianyi/onereward/LICENSE \
+    && PYTHONPATH=/opt/tianyi/onereward:/opt/tianyi/diffusers040 /opt/sdxs/bin/python -c "from src.pipeline_flux_fill_with_cfg import FluxFillCFGPipeline"
+LABEL io.github.aca-lab.tianyi.onereward=1
+
 # Nunchaku's INT4 SDXL UNet uses the PyTorch 2.6 CUDA extension.
 ARG NUNCHAKU_WHEEL=https://github.com/nunchux-ai/nunchaku/releases/download/v1.0.1/nunchaku-1.0.1%2Btorch2.6-cp310-cp310-linux_x86_64.whl
 RUN python -m pip install --no-deps --target /opt/tianyi/nunchaku "$NUNCHAKU_WHEEL" \

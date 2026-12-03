@@ -1,0 +1,19 @@
+{
+  "base": {
+    "repo_id": "black-forest-labs/FLUX.1-Fill-dev",
+    "revision": "358293da0354175698b67ec8299acf928313a78a"
+  },
+  "transformer": {
+    "repo_id": "bytedance-research/OneReward",
+    "revision": "13f35c0ddf9a9fe24a19c19be1a5f5845791e974",
+    "subfolder": "flux.1-fill-dev-OneReward-transformer"
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "true_cfg": 4.0,
+    "guidance_scale": 1.0,
+    "negative_prompt": "nsfw",
+    "height": 1024,
+    "width": 1024
+  }
+}
