@@ -1,0 +1,15 @@
+{
+  "repo_id": "FrankCCCCC/cfm-cifar10-32",
+  "revision": "b3f30358497e11ce5011c00614c9b0521262f51c",
+  "component_layout": "subfolders",
+  "use_safetensors": true,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "cifar10_test",
+    "reference_count": 1000,
+    "batch_size": 16,
+    "kid_seed": 0
+  }
+}
