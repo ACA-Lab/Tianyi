@@ -283,7 +283,9 @@ def run_image_workflow(
                     "prompt_prefix", ""
                 ) + format_prompt(request["prompt"])
                 for node in seed_nodes:
-                    graph[node]["inputs"][seed_field] = request["seed"]
+                    graph[node]["inputs"][seed_field] = request["seed"] + config.get(
+                        "seed_offsets", {}
+                    ).get(node, 0)
                 graph[save_node]["inputs"]["filename_prefix"] = f"video-{i:03d}"
                 save_output(
                     server,

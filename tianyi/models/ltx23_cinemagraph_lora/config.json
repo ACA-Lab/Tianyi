@@ -1,0 +1,50 @@
+{
+  "models": [
+    {
+      "repo_id": "Lightricks/LTX-2.3-22b-LoRA-Cinemagraph",
+      "revision": "5221f961e661777132ede7aa25a8750f5f6e5ada",
+      "filename": "ltx-2.3-22b-lora-cinemagraph-0.9.safetensors",
+      "folder": "loras",
+      "sha256": "7b3431513fc81a280dad8c9902f476847a353fc37bce575e7440d2688c3fa8f9"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+      "folder": "loras",
+      "sha256": "f5d4953f3386197a4b4f5abdb17616ff256171e8075c111d6e7d2dfa6e823b3a"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+      "folder": "latent_upscale_models",
+      "sha256": "93800de87dbc448b5b31f3c5c3a1579ba6335151de061a564f6f026b0fc770ad"
+    }
+  ],
+  "server_args": [
+    "--lowvram",
+    "--reserve-vram",
+    "6",
+    "--cpu-vae"
+  ],
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_25f_1of5",
+  "custom_nodes": "/opt/tianyi/ltx-workflow-nodes",
+  "seed_offsets": {
+    "114": 1
+  }
+}
