@@ -1,0 +1,13 @@
+# Boogu Image 0.1 Edit Turbo
+
+Edit an image using the [Boogu Image 0.1 Edit Turbo checkpoint](https://huggingface.co/Boogu/Boogu-Image-0.1-Edit-Turbo/tree/132a0ab9051b42c1d9be4919a68873d1f132c0c8). The A100 run used BF16 with model CPU offload, four DMD sampling steps and text guidance 1.0. Output size follows the reference image. [Generation settings](config.json)
+
+```bash
+bash tianyi/models/boogu_image_01_edit_turbo/run.sh --image /outputs/reference.jpg --prompt 'Turn this image into a watercolor painting.' --seed 42 --output /outputs/edited.png
+```
+
+```bash
+python3 evaluation/imgedit/evaluate.py --model boogu_image_01_edit_turbo
+```
+
+The 50-image archived Judge mean was **2.76/5**, normalized to **0.552**. The score records retain 18 Judge score-order violations.

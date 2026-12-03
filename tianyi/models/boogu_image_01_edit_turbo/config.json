@@ -1,0 +1,53 @@
+{
+  "checkpoint": {
+    "repo_id": "Boogu/Boogu-Image-0.1-Edit-Turbo",
+    "revision": "132a0ab9051b42c1d9be4919a68873d1f132c0c8"
+  },
+  "component_files": [
+    "mllm/chat_template.json",
+    "mllm/config.json",
+    "mllm/generation_config.json",
+    "mllm/merges.txt",
+    "mllm/model-00001-of-00004.safetensors",
+    "mllm/model-00002-of-00004.safetensors",
+    "mllm/model-00003-of-00004.safetensors",
+    "mllm/model-00004-of-00004.safetensors",
+    "mllm/model.safetensors.index.json",
+    "mllm/preprocessor_config.json",
+    "mllm/tokenizer.json",
+    "mllm/tokenizer_config.json",
+    "mllm/video_preprocessor_config.json",
+    "mllm/vocab.json",
+    "processor/added_tokens.json",
+    "processor/chat_template.jinja",
+    "processor/merges.txt",
+    "processor/preprocessor_config.json",
+    "processor/special_tokens_map.json",
+    "processor/tokenizer.json",
+    "processor/tokenizer_config.json",
+    "processor/video_preprocessor_config.json",
+    "processor/vocab.json",
+    "scheduler/scheduler_config.json",
+    "transformer/config.json",
+    "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+    "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+    "transformer/diffusion_pytorch_model.safetensors.index.json",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.safetensors"
+  ],
+  "sampling": {
+    "height": null,
+    "width": null,
+    "negative_instruction": "",
+    "align_res": true,
+    "max_input_image_pixels": 4194304,
+    "max_input_image_side_length": 4096,
+    "num_inference_steps": 4,
+    "text_guidance_scale": 1.0,
+    "image_guidance_scale": 1.0,
+    "empty_instruction_guidance_scale": 0.0,
+    "use_dmd_student_inference": true,
+    "dmd_conditioning_sigma": 0.0
+  }
+}
