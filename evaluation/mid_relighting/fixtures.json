@@ -1,0 +1,1152 @@
+[
+  {
+    "scene": "everett_dining1",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_dining1/dir_0_mip2.exr",
+    "target": "everett_dining1/dir_1_mip2.exr",
+    "source_white_balance": [
+      0.9587264060974121,
+      1.0,
+      1.023929476737976
+    ],
+    "source_scale": 0.5461270259557637,
+    "target_white_balance": [
+      0.9382022619247437,
+      1.0,
+      1.0645418167114258
+    ],
+    "target_scale": 0.7805118257431441,
+    "shading_p99": 1.7364839220047004,
+    "source_sha256": {
+      "subject": "64eb030c4d50134320b6c237dd0c2a15059188231a657f9caf3b348394d3cbc5",
+      "lighting_reference": "7ee336e785d7d4e5614877865c2e05b1727c9f7e86cdb703bff518b4bc6c0a07"
+    }
+  },
+  {
+    "scene": "everett_dining1",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_dining1/dir_2_mip2.exr",
+    "target": "everett_dining1/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0138278007507324,
+      1.0,
+      0.9758015871047974
+    ],
+    "source_scale": 0.1439267938956528,
+    "target_white_balance": [
+      0.9382022619247437,
+      1.0,
+      1.0645418167114258
+    ],
+    "target_scale": 0.7805118257431441,
+    "shading_p99": 1.7364839220047004,
+    "source_sha256": {
+      "subject": "cacf185e041f51007b054e97087607316c01a3fcc787a20c4aea60ccd220312a",
+      "lighting_reference": "7ee336e785d7d4e5614877865c2e05b1727c9f7e86cdb703bff518b4bc6c0a07"
+    }
+  },
+  {
+    "scene": "everett_dining2",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_dining2/dir_0_mip2.exr",
+    "target": "everett_dining2/dir_1_mip2.exr",
+    "source_white_balance": [
+      0.9638411402702332,
+      1.0,
+      1.023929476737976
+    ],
+    "source_scale": 0.9214732799129862,
+    "target_white_balance": [
+      0.9439383149147034,
+      1.0,
+      1.0665082931518555
+    ],
+    "target_scale": 0.9794108486326454,
+    "shading_p99": 2.46615494966507,
+    "source_sha256": {
+      "subject": "e312748e92f3ed978940e70e3e7b7e04afb8fbb17a6e3ea9ebdeac776e43e71f",
+      "lighting_reference": "59291b712cc1025f5e4d600e3789248282b1b115d07fe5b3723e6e4242247c8d"
+    }
+  },
+  {
+    "scene": "everett_dining2",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_dining2/dir_2_mip2.exr",
+    "target": "everett_dining2/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0275566577911377,
+      1.0,
+      0.9671469926834106
+    ],
+    "source_scale": 0.21518850218304836,
+    "target_white_balance": [
+      0.9439383149147034,
+      1.0,
+      1.0665082931518555
+    ],
+    "target_scale": 0.9794108486326454,
+    "shading_p99": 2.46615494966507,
+    "source_sha256": {
+      "subject": "a71fd7de5e11c60fa2705989611525bf14e30d2f3f9ed48001ea7bab3dec58ec",
+      "lighting_reference": "59291b712cc1025f5e4d600e3789248282b1b115d07fe5b3723e6e4242247c8d"
+    }
+  },
+  {
+    "scene": "everett_kitchen12",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_kitchen12/dir_0_mip2.exr",
+    "target": "everett_kitchen12/dir_2_mip2.exr",
+    "source_white_balance": [
+      0.8272162675857544,
+      1.0,
+      0.9747172594070435
+    ],
+    "source_scale": 1.1519501153641034,
+    "target_white_balance": [
+      0.9973787665367126,
+      1.0,
+      0.9196374416351318
+    ],
+    "target_scale": 2.517717267514219,
+    "shading_p99": 3.856099262237549,
+    "source_sha256": {
+      "subject": "e5b2b56712920925988a1fb0b1ead050349a30a353d43e939993fa2c7f2c7d71",
+      "lighting_reference": "e09d01f14e4099a277e201af023cae4a6c860eacf0a242dca3d31800d8277616"
+    }
+  },
+  {
+    "scene": "everett_kitchen12",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen12/dir_1_mip2.exr",
+    "target": "everett_kitchen12/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.8651488423347473,
+      1.0,
+      1.0263158082962036
+    ],
+    "source_scale": 1.1013280583745977,
+    "target_white_balance": [
+      0.8767660856246948,
+      1.0,
+      0.9022617340087891
+    ],
+    "target_scale": 1.4618878489609097,
+    "shading_p99": 3.8309565448760994,
+    "source_sha256": {
+      "subject": "6937b626a3235cef94e4de22aa52e79ef7048b8ee102b254ac5485993ba4dde4",
+      "lighting_reference": "26bc41c21754ca4f500e33915b7d46293c1471aa4bb951b61ad6e0351ca09789"
+    }
+  },
+  {
+    "scene": "everett_kitchen17",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen17/dir_0_mip2.exr",
+    "target": "everett_kitchen17/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.904353141784668,
+      1.0,
+      1.0250173807144165
+    ],
+    "source_scale": 1.176689273519035,
+    "target_white_balance": [
+      1.0421981811523438,
+      1.0,
+      0.7141896486282349
+    ],
+    "target_scale": 2.6152717066063014,
+    "shading_p99": 4.828746738433839,
+    "source_sha256": {
+      "subject": "9a669e651a98ae0d0cdebc96e7e88fe5dd1359b945ef7add0d42f51780e36f43",
+      "lighting_reference": "a5b83b4f6ce45b327360932644f56c6424585339b6d11389fa7ef67033ed7ab1"
+    }
+  },
+  {
+    "scene": "everett_kitchen17",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen17/dir_1_mip2.exr",
+    "target": "everett_kitchen17/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.9059029817581177,
+      1.0,
+      0.9974259734153748
+    ],
+    "source_scale": 1.124617267884761,
+    "target_white_balance": [
+      1.0421981811523438,
+      1.0,
+      0.7141896486282349
+    ],
+    "target_scale": 2.6152717066063014,
+    "shading_p99": 4.828746738433839,
+    "source_sha256": {
+      "subject": "a91c216311517712fd29870a343ad854d7f0389aa2fcad861766ac9ce8d8e76f",
+      "lighting_reference": "a5b83b4f6ce45b327360932644f56c6424585339b6d11389fa7ef67033ed7ab1"
+    }
+  },
+  {
+    "scene": "everett_kitchen18",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_kitchen18/dir_1_mip2.exr",
+    "target": "everett_kitchen18/dir_0_mip2.exr",
+    "source_white_balance": [
+      0.8355630040168762,
+      1.0,
+      0.8337041139602661
+    ],
+    "source_scale": 1.592629659886384,
+    "target_white_balance": [
+      0.8408839702606201,
+      1.0,
+      1.0221625566482544
+    ],
+    "target_scale": 1.2556642059431877,
+    "shading_p99": 2.086249754428864,
+    "source_sha256": {
+      "subject": "4923e566f0d716bb120b6868d0cd7b6d77c96e8099abcef7221406a754921c63",
+      "lighting_reference": "92061b7800fee27ddf2bd9e46421195b09595ae7eb35c30dbcedabd61e1e7410"
+    }
+  },
+  {
+    "scene": "everett_kitchen18",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen18/dir_2_mip2.exr",
+    "target": "everett_kitchen18/dir_11_mip2.exr",
+    "source_white_balance": [
+      0.9756418466567993,
+      1.0,
+      0.9493914246559143
+    ],
+    "source_scale": 2.986243011531232,
+    "target_white_balance": [
+      0.7892857193946838,
+      1.0,
+      1.0702179670333862
+    ],
+    "target_scale": 0.9119213988289809,
+    "shading_p99": 2.3955381417274486,
+    "source_sha256": {
+      "subject": "bb2657d4d6e7b1f2226857fedd45dbfea675bc20518398e25944ace944ea14f1",
+      "lighting_reference": "c6164d33c6c6c63c2b2217f14ad01d27f1cc38f4037d4dfe70b85c6fea92ecfe"
+    }
+  },
+  {
+    "scene": "everett_kitchen2",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen2/dir_0_mip2.exr",
+    "target": "everett_kitchen2/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.8160220980644226,
+      1.0,
+      1.1778309345245361
+    ],
+    "source_scale": 0.7467766715962845,
+    "target_white_balance": [
+      0.8419429659843445,
+      1.0,
+      1.1960569620132446
+    ],
+    "target_scale": 0.9427404016750153,
+    "shading_p99": 18.202205219268805,
+    "source_sha256": {
+      "subject": "c4464510fa1f1dceb0228dccdafe30ff2be2f94b7583691be36a134f8beb85c9",
+      "lighting_reference": "b39c051f85fff95c4fbc58751bde22ac16d35aa95408aa7a561dbbae00ccead1"
+    }
+  },
+  {
+    "scene": "everett_kitchen2",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen2/dir_1_mip2.exr",
+    "target": "everett_kitchen2/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.8582974076271057,
+      1.0,
+      1.1419354677200317
+    ],
+    "source_scale": 0.6775889388523918,
+    "target_white_balance": [
+      0.8419429659843445,
+      1.0,
+      1.1960569620132446
+    ],
+    "target_scale": 0.9427404016750153,
+    "shading_p99": 18.202205219268805,
+    "source_sha256": {
+      "subject": "e9641047b68d596d128f3c560be867d66ceccd2f14dc87b530b5820e61c909c7",
+      "lighting_reference": "b39c051f85fff95c4fbc58751bde22ac16d35aa95408aa7a561dbbae00ccead1"
+    }
+  },
+  {
+    "scene": "everett_kitchen6",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen6/dir_0_mip2.exr",
+    "target": "everett_kitchen6/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.9132720232009888,
+      1.0,
+      1.0498489141464233
+    ],
+    "source_scale": 1.107298999976746,
+    "target_white_balance": [
+      0.816216230392456,
+      1.0,
+      1.0548902750015259
+    ],
+    "target_scale": 1.0796224019158465,
+    "shading_p99": 10.39248684883118,
+    "source_sha256": {
+      "subject": "44336b505b9f67a57b48bd77496fb7bac5b72586d38041eede085bc149438e25",
+      "lighting_reference": "b490650a92f14c957c53bc53a36278d50aa1a351fe51c0897106b63452d530e9"
+    }
+  },
+  {
+    "scene": "everett_kitchen6",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen6/dir_1_mip2.exr",
+    "target": "everett_kitchen6/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.9125852584838867,
+      1.0,
+      1.0447125434875488
+    ],
+    "source_scale": 0.8614264523253888,
+    "target_white_balance": [
+      0.816216230392456,
+      1.0,
+      1.0548902750015259
+    ],
+    "target_scale": 1.0796224019158465,
+    "shading_p99": 10.39248684883118,
+    "source_sha256": {
+      "subject": "ec750c814f0fbb054a220626976f3a212567280be21e458ad4851d626bf729bb",
+      "lighting_reference": "b490650a92f14c957c53bc53a36278d50aa1a351fe51c0897106b63452d530e9"
+    }
+  },
+  {
+    "scene": "everett_kitchen7",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen7/dir_0_mip2.exr",
+    "target": "everett_kitchen7/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.9115244746208191,
+      1.0,
+      1.0562565326690674
+    ],
+    "source_scale": 1.7091110197280213,
+    "target_white_balance": [
+      0.8090277910232544,
+      1.0,
+      1.0651428699493408
+    ],
+    "target_scale": 1.3171838178065036,
+    "shading_p99": 7.808678274154669,
+    "source_sha256": {
+      "subject": "dad8d4c083d335b3bc9af73ca99dace42d3552763e2bfa967b5085e0eed15115",
+      "lighting_reference": "07c6cb258297aeb26f6af95ab7abceabafa21342a84b4d87b1f2bc729aebd47e"
+    }
+  },
+  {
+    "scene": "everett_kitchen7",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_kitchen7/dir_1_mip2.exr",
+    "target": "everett_kitchen7/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.9059431552886963,
+      1.0,
+      1.0541191101074219
+    ],
+    "source_scale": 1.6361364082483485,
+    "target_white_balance": [
+      0.8090277910232544,
+      1.0,
+      1.0651428699493408
+    ],
+    "target_scale": 1.3171838178065036,
+    "shading_p99": 7.808678274154669,
+    "source_sha256": {
+      "subject": "f9d4fb874ae0e968e9dbf9424b03cbca0056865b5aec0f06d94b9922118c1fbc",
+      "lighting_reference": "07c6cb258297aeb26f6af95ab7abceabafa21342a84b4d87b1f2bc729aebd47e"
+    }
+  },
+  {
+    "scene": "everett_kitchen8",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the left front).",
+    "source": "everett_kitchen8/dir_1_mip2.exr",
+    "target": "everett_kitchen8/dir_0_mip2.exr",
+    "source_white_balance": [
+      0.8861635327339172,
+      1.0,
+      0.994354248046875
+    ],
+    "source_scale": 1.1862233599781762,
+    "target_white_balance": [
+      0.9262135624885559,
+      1.0,
+      1.0816326141357422
+    ],
+    "target_scale": 1.4247824840445746,
+    "shading_p99": 9.38161093711853,
+    "source_sha256": {
+      "subject": "c563f2466e0006bdc033337861393157c35789be87418d955c283dbc887c474e",
+      "lighting_reference": "83780af76a7bbf4328d588ab25149284425250b6431b8d7ebd4d884aafd333f4"
+    }
+  },
+  {
+    "scene": "everett_kitchen8",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_kitchen8/dir_2_mip2.exr",
+    "target": "everett_kitchen8/dir_10_mip2.exr",
+    "source_white_balance": [
+      1.0099999904632568,
+      1.0,
+      0.9290407299995422
+    ],
+    "source_scale": 3.4561412843115953,
+    "target_white_balance": [
+      0.9101316332817078,
+      1.0,
+      1.0543766021728516
+    ],
+    "target_scale": 1.3205777144189603,
+    "shading_p99": 7.693199033737183,
+    "source_sha256": {
+      "subject": "41d0b417e9bd25c181e1af5488960e824deb1e986f2f0ab353bcc980a0bec5c6",
+      "lighting_reference": "828f3ea18f05449cc389b1d484651dffede2c6a526bf1d2a08e49c8d308d0746"
+    }
+  },
+  {
+    "scene": "everett_kitchen9",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the left front).",
+    "source": "everett_kitchen9/dir_1_mip2.exr",
+    "target": "everett_kitchen9/dir_0_mip2.exr",
+    "source_white_balance": [
+      0.8502642512321472,
+      1.0,
+      0.9931412935256958
+    ],
+    "source_scale": 1.2350126612201884,
+    "target_white_balance": [
+      0.8916715383529663,
+      1.0,
+      1.0804516077041626
+    ],
+    "target_scale": 1.2847322141171889,
+    "shading_p99": 4.053270802497864,
+    "source_sha256": {
+      "subject": "d9895635ec624f9bfc1fa2e61e2aaa954bf0831537d46e8428c686d40837a6e4",
+      "lighting_reference": "96bf550589e7f66559eba96def9f4e2eff5f82379d2b5372bcaa815f1bf3e192"
+    }
+  },
+  {
+    "scene": "everett_kitchen9",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_kitchen9/dir_2_mip2.exr",
+    "target": "everett_kitchen9/dir_10_mip2.exr",
+    "source_white_balance": [
+      1.00565767288208,
+      1.0,
+      0.9330708384513855
+    ],
+    "source_scale": 2.9191770826825887,
+    "target_white_balance": [
+      0.9089868068695068,
+      1.0,
+      1.0468028783798218
+    ],
+    "target_scale": 1.292625567585053,
+    "shading_p99": 3.7713694334030166,
+    "source_sha256": {
+      "subject": "738894c1f014a2a88dec854172748b82a552a57cb5c0d2cc3aae4ff47cd641b6",
+      "lighting_reference": "b6d4f7602868da7f5d75e60bff927527b84d5d975433e56748832d7baf084654"
+    }
+  },
+  {
+    "scene": "everett_living2",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_living2/dir_2_mip2.exr",
+    "target": "everett_living2/dir_0_mip2.exr",
+    "source_white_balance": [
+      0.9992051124572754,
+      1.0,
+      0.9721577763557434
+    ],
+    "source_scale": 0.22510571163660711,
+    "target_white_balance": [
+      0.867498517036438,
+      1.0,
+      1.1468970775604248
+    ],
+    "target_scale": 1.1649507489417803,
+    "shading_p99": 2.234499576091767,
+    "source_sha256": {
+      "subject": "2f5b9d6b2cadd49dd9a8b95b0b5b98eda5e5a28f1af1bd19b201f9b98e2a8f8e",
+      "lighting_reference": "9e8a21063a23f70a4d9a737edfa4170554df001bdb57766021208e237a350185"
+    }
+  },
+  {
+    "scene": "everett_living2",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_living2/dir_3_mip2.exr",
+    "target": "everett_living2/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.006927251815796,
+      1.0,
+      0.9571965932846069
+    ],
+    "source_scale": 2.3037265616886415,
+    "target_white_balance": [
+      0.8964691758155823,
+      1.0,
+      1.083936333656311
+    ],
+    "target_scale": 2.238315590919769,
+    "shading_p99": 1.8353508388996125,
+    "source_sha256": {
+      "subject": "9d2af32b9a35a9c4b1ae018f7885358e5556443bfc69c8334d755b8d8e2a6315",
+      "lighting_reference": "71a4241e49f58bd1b2826e1dce0f2f4c9bf723501afca9f8fa640c401ed5e87a"
+    }
+  },
+  {
+    "scene": "everett_living4",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_living4/dir_0_mip2.exr",
+    "target": "everett_living4/dir_1_mip2.exr",
+    "source_white_balance": [
+      0.8894628286361694,
+      1.0,
+      1.1351351737976074
+    ],
+    "source_scale": 2.4006015666779628,
+    "target_white_balance": [
+      0.9133052229881287,
+      1.0,
+      1.0690627098083496
+    ],
+    "target_scale": 2.453652729765493,
+    "shading_p99": 3.1643467593193053,
+    "source_sha256": {
+      "subject": "2a0051a0eda2b1fc611868c2775a053c456e558a49a11032622c8854691f924c",
+      "lighting_reference": "911a76e41220318e96d051152f7818fc0f1cc1059d19710ca307148e8305b4db"
+    }
+  },
+  {
+    "scene": "everett_living4",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_living4/dir_2_mip2.exr",
+    "target": "everett_living4/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0535491704940796,
+      1.0,
+      0.9291598200798035
+    ],
+    "source_scale": 0.5534119042218871,
+    "target_white_balance": [
+      0.9133052229881287,
+      1.0,
+      1.0690627098083496
+    ],
+    "target_scale": 2.453652729765493,
+    "shading_p99": 3.1643467593193053,
+    "source_sha256": {
+      "subject": "d2fd4b21be363e0344b7dd8baa7c91c48b5a5788c8465f80bd88407a8e18baf1",
+      "lighting_reference": "911a76e41220318e96d051152f7818fc0f1cc1059d19710ca307148e8305b4db"
+    }
+  },
+  {
+    "scene": "everett_lobby1",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_lobby1/dir_2_mip2.exr",
+    "target": "everett_lobby1/dir_0_mip2.exr",
+    "source_white_balance": [
+      1.0095452070236206,
+      1.0,
+      0.9345114231109619
+    ],
+    "source_scale": 1.2615230762955638,
+    "target_white_balance": [
+      0.9010000228881836,
+      1.0,
+      1.0848885774612427
+    ],
+    "target_scale": 3.7909595297500984,
+    "shading_p99": 2.371843173503876,
+    "source_sha256": {
+      "subject": "242af59c3412f8fdfec40966bf2ba8cbf37b4236a89abb36bdff8daeb8524671",
+      "lighting_reference": "a7bd3932b50a8a1b6b54858fa61163ecd5502d69d9afcc7df8c66c4befadc14a"
+    }
+  },
+  {
+    "scene": "everett_lobby1",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby1/dir_3_mip2.exr",
+    "target": "everett_lobby1/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0120937824249268,
+      1.0,
+      0.9357092976570129
+    ],
+    "source_scale": 3.760184183279351,
+    "target_white_balance": [
+      0.8622129559516907,
+      1.0,
+      1.1353951692581177
+    ],
+    "target_scale": 3.552277762838517,
+    "shading_p99": 3.6570460724830642,
+    "source_sha256": {
+      "subject": "f491b06652181298935a17a93f498a73043068ac17ada8d531cbb9abace723bf",
+      "lighting_reference": "4408bd7306d13f2aae37f8ec0549945350574cfef171a699850bff88136528c2"
+    }
+  },
+  {
+    "scene": "everett_lobby11",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_lobby11/dir_2_mip2.exr",
+    "target": "everett_lobby11/dir_0_mip2.exr",
+    "source_white_balance": [
+      1.0129427909851074,
+      1.0,
+      0.9738048315048218
+    ],
+    "source_scale": 0.16003073380477603,
+    "target_white_balance": [
+      0.9400212168693542,
+      1.0,
+      1.0497925281524658
+    ],
+    "target_scale": 0.8818400811282455,
+    "shading_p99": 4.4006105804443365,
+    "source_sha256": {
+      "subject": "22fe1070e1b0628e60781401db333e3cb2c5b7741d8ddaf68f97f245094303b5",
+      "lighting_reference": "adb4f8a606a5afb25f35883e3ac1cdaed75df9c7b239c6f691376a814bb10bc9"
+    }
+  },
+  {
+    "scene": "everett_lobby11",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby11/dir_3_mip2.exr",
+    "target": "everett_lobby11/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0344589948654175,
+      1.0,
+      0.9322981238365173
+    ],
+    "source_scale": 3.2263171863907494,
+    "target_white_balance": [
+      0.9476885795593262,
+      1.0,
+      1.0527026653289795
+    ],
+    "target_scale": 1.2862304704183907,
+    "shading_p99": 5.617088136672974,
+    "source_sha256": {
+      "subject": "1a9064013a205b190b034b5dc30716aed445650f1d96df52b9b650e42669714b",
+      "lighting_reference": "98b9c4cfeec65262e642c08b7217c3dc2496b9e2de1d6320d8d0b5c879e03f4d"
+    }
+  },
+  {
+    "scene": "everett_lobby12",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_lobby12/dir_2_mip2.exr",
+    "target": "everett_lobby12/dir_0_mip2.exr",
+    "source_white_balance": [
+      1.0020188093185425,
+      1.0,
+      0.9770340919494629
+    ],
+    "source_scale": 0.32964808244284766,
+    "target_white_balance": [
+      0.9315789341926575,
+      1.0,
+      1.054198980331421
+    ],
+    "target_scale": 1.3380611753424938,
+    "shading_p99": 3.6814274597167973,
+    "source_sha256": {
+      "subject": "84b7af2b69ca22562017ed213412db31bb569f0c657821911fa775d534776199",
+      "lighting_reference": "119935c3664992215805de694234382b4c3cf8d1d032eaa53f5db881d3df88a4"
+    }
+  },
+  {
+    "scene": "everett_lobby12",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby12/dir_3_mip2.exr",
+    "target": "everett_lobby12/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0480992794036865,
+      1.0,
+      0.9454163908958435
+    ],
+    "source_scale": 1.4844066427772888,
+    "target_white_balance": [
+      0.9436450600624084,
+      1.0,
+      1.054959774017334
+    ],
+    "target_scale": 1.3519252960079078,
+    "shading_p99": 2.832234275341034,
+    "source_sha256": {
+      "subject": "c2b2c083cbf5a6b7ad70516c0e2092551431b07b1895bee0e545c06af5e5f16e",
+      "lighting_reference": "88516f7403640f08acf3118d9a54931ee066f5186d548b6423a57d2e62c1ab3e"
+    }
+  },
+  {
+    "scene": "everett_lobby13",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the left front).",
+    "source": "everett_lobby13/dir_2_mip2.exr",
+    "target": "everett_lobby13/dir_0_mip2.exr",
+    "source_white_balance": [
+      1.0131397247314453,
+      1.0,
+      0.9727755784988403
+    ],
+    "source_scale": 0.40656481260392985,
+    "target_white_balance": [
+      0.9344863891601562,
+      1.0,
+      1.0550296306610107
+    ],
+    "target_scale": 1.2774580020754542,
+    "shading_p99": 3.0104457616806037,
+    "source_sha256": {
+      "subject": "7e20499b8167a83a14bcf9be81aa9b6dc6079c8136de929bf89df2851ce28658",
+      "lighting_reference": "e83d4ba1372b2be6585e2d87900c6b39e77a2935b72cb85c3befe496289157fa"
+    }
+  },
+  {
+    "scene": "everett_lobby13",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby13/dir_3_mip2.exr",
+    "target": "everett_lobby13/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0279173851013184,
+      1.0,
+      0.9470164775848389
+    ],
+    "source_scale": 2.097280934299237,
+    "target_white_balance": [
+      0.9430496096611023,
+      1.0,
+      1.0547945499420166
+    ],
+    "target_scale": 1.4157215284572529,
+    "shading_p99": 2.548352010250092,
+    "source_sha256": {
+      "subject": "e545b09e4cfccb143e4b169bb18a8c5764b5bf2ac9391b78d9fdd5da9afd3ce4",
+      "lighting_reference": "b56fd3d47b8a84a3785bc0d0281648dc1b2143ba2ac3dc96be8da606fbb09df9"
+    }
+  },
+  {
+    "scene": "everett_lobby14",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the left front).",
+    "source": "everett_lobby14/dir_2_mip2.exr",
+    "target": "everett_lobby14/dir_0_mip2.exr",
+    "source_white_balance": [
+      1.0170940160751343,
+      1.0,
+      0.9650278687477112
+    ],
+    "source_scale": 0.4908631146658987,
+    "target_white_balance": [
+      0.9530988335609436,
+      1.0,
+      1.0453153848648071
+    ],
+    "target_scale": 1.3854453388813823,
+    "shading_p99": 3.504393689632416,
+    "source_sha256": {
+      "subject": "542b6bbb376a85f340de277744ead5c07da11f0759c8263c2f8e2c230b7b0e80",
+      "lighting_reference": "b1bc9448334c2aab9343b841f6fd6fe0a369c3d4a2f5987be92b295f28240784"
+    }
+  },
+  {
+    "scene": "everett_lobby14",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby14/dir_3_mip2.exr",
+    "target": "everett_lobby14/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0284414291381836,
+      1.0,
+      0.9715206623077393
+    ],
+    "source_scale": 1.8005818818072805,
+    "target_white_balance": [
+      0.9516453742980957,
+      1.0,
+      1.0646131038665771
+    ],
+    "target_scale": 1.708904653910384,
+    "shading_p99": 3.134747400283814,
+    "source_sha256": {
+      "subject": "3eb288030810029b115ab62a98f859d1db4657ce4f4ce4d4feb3268fc4b2e6ec",
+      "lighting_reference": "f0ed88baee5c180885b07586d10d0d01b3dadd62f9c7a2f3761900bd12aa6351"
+    }
+  },
+  {
+    "scene": "everett_lobby15",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby15/dir_0_mip2.exr",
+    "target": "everett_lobby15/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.9414129853248596,
+      1.0,
+      1.0533418655395508
+    ],
+    "source_scale": 1.2429985981042158,
+    "target_white_balance": [
+      0.8505250215530396,
+      1.0,
+      1.1769230365753174
+    ],
+    "target_scale": 1.686333612581082,
+    "shading_p99": 4.309080495834354,
+    "source_sha256": {
+      "subject": "fbb9dfcbe6b7ad38f78ee384da410e291c9dcc11f5944af1bb0e1df2a255348a",
+      "lighting_reference": "22d3bb996bae7bd599033818aa520d1ebf56db964c31b14deba6ed1ebf016774"
+    }
+  },
+  {
+    "scene": "everett_lobby15",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby15/dir_1_mip2.exr",
+    "target": "everett_lobby15/dir_18_mip2.exr",
+    "source_white_balance": [
+      0.9190573692321777,
+      1.0,
+      1.0755395889282227
+    ],
+    "source_scale": 1.0528106047845671,
+    "target_white_balance": [
+      0.8505250215530396,
+      1.0,
+      1.1769230365753174
+    ],
+    "target_scale": 1.686333612581082,
+    "shading_p99": 4.309080495834354,
+    "source_sha256": {
+      "subject": "be56cf8094e9da4b702a64ac1d9d7f270410626e456783a62db457d0ca96cf41",
+      "lighting_reference": "22d3bb996bae7bd599033818aa520d1ebf56db964c31b14deba6ed1ebf016774"
+    }
+  },
+  {
+    "scene": "everett_lobby16",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the left front).",
+    "source": "everett_lobby16/dir_3_mip2.exr",
+    "target": "everett_lobby16/dir_0_mip2.exr",
+    "source_white_balance": [
+      0.8903133869171143,
+      1.0,
+      1.1574074029922485
+    ],
+    "source_scale": 0.09885484015299462,
+    "target_white_balance": [
+      0.9372363090515137,
+      1.0,
+      1.0685508251190186
+    ],
+    "target_scale": 0.8906337693044514,
+    "shading_p99": 1.4498562145233156,
+    "source_sha256": {
+      "subject": "5be1d59e410798a6a2e3d55e36db7c705189d5ef2d58b0f9375895f66cbedf62",
+      "lighting_reference": "df558c626e433d78615e37c6645a25448433321c74525abb0d032b71cd488d90"
+    }
+  },
+  {
+    "scene": "everett_lobby16",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby16/dir_4_mip2.exr",
+    "target": "everett_lobby16/dir_1_mip2.exr",
+    "source_white_balance": [
+      0.9517195820808411,
+      1.0,
+      1.0442670583724976
+    ],
+    "source_scale": 1.1046825792071477,
+    "target_white_balance": [
+      0.9192580580711365,
+      1.0,
+      1.0780550241470337
+    ],
+    "target_scale": 0.8067036132847137,
+    "shading_p99": 1.520595467090607,
+    "source_sha256": {
+      "subject": "a8b81db52b9e801a7e251c971f2458fd95619523575b7bf7167079f42290225b",
+      "lighting_reference": "78cb124ad8a18ccfc2fc34c83daefd2e49e9ecdaf96374cb43b411c14e79fcce"
+    }
+  },
+  {
+    "scene": "everett_lobby17",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_lobby17/dir_2_mip2.exr",
+    "target": "everett_lobby17/dir_0_mip2.exr",
+    "source_white_balance": [
+      1.0056356191635132,
+      1.0,
+      0.9293981194496155
+    ],
+    "source_scale": 1.1012740737299056,
+    "target_white_balance": [
+      0.9225000143051147,
+      1.0,
+      1.0585198402404785
+    ],
+    "target_scale": 0.9221530325695827,
+    "shading_p99": 1.569187483787537,
+    "source_sha256": {
+      "subject": "5fe9e477a2cfef65ccf6dc8f81eef5504295a241d98e0c324e5d1b05fe5a225f",
+      "lighting_reference": "5f30ecc805c9f5a699afdfdd03ea5d821740fa8cff4808590fb27877a9a6261c"
+    }
+  },
+  {
+    "scene": "everett_lobby17",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby17/dir_3_mip2.exr",
+    "target": "everett_lobby17/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.021621584892273,
+      1.0,
+      0.9569620490074158
+    ],
+    "source_scale": 0.8035538105002292,
+    "target_white_balance": [
+      0.8893418908119202,
+      1.0,
+      1.1145985126495361
+    ],
+    "target_scale": 0.9687798563698632,
+    "shading_p99": 1.4576409351825717,
+    "source_sha256": {
+      "subject": "85f6d4154cb2b69844df746df2788dda4912797cd26fd26a003f793dd3735e9a",
+      "lighting_reference": "06458c6d86667e366d954fd975c637658395d59e751f6ae33291641514f7bd2d"
+    }
+  },
+  {
+    "scene": "everett_lobby18",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby18/dir_0_mip2.exr",
+    "target": "everett_lobby18/dir_1_mip2.exr",
+    "source_white_balance": [
+      0.9498090744018555,
+      1.0,
+      1.0551514625549316
+    ],
+    "source_scale": 0.6768752076752669,
+    "target_white_balance": [
+      0.9112846255302429,
+      1.0,
+      1.1263158321380615
+    ],
+    "target_scale": 0.9037801010400502,
+    "shading_p99": 3.800046453475952,
+    "source_sha256": {
+      "subject": "01697770a26e0efff90656ddd003e2f5ea5b02e56f43249a9a844b37d5fd435d",
+      "lighting_reference": "b2b5b0cef50eb988855e5baa5043f84fbe4c5e4b7459ee38064883164f93af9e"
+    }
+  },
+  {
+    "scene": "everett_lobby18",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby18/dir_2_mip2.exr",
+    "target": "everett_lobby18/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.047328233718872,
+      1.0,
+      0.9616822600364685
+    ],
+    "source_scale": 0.14506061668530004,
+    "target_white_balance": [
+      0.9112846255302429,
+      1.0,
+      1.1263158321380615
+    ],
+    "target_scale": 0.9037801010400502,
+    "shading_p99": 3.800046453475952,
+    "source_sha256": {
+      "subject": "05100f03771e9edfe24feffa3ae62aabf5300d13ea26e9b47ccfefe2a350c2e7",
+      "lighting_reference": "b2b5b0cef50eb988855e5baa5043f84fbe4c5e4b7459ee38064883164f93af9e"
+    }
+  },
+  {
+    "scene": "everett_lobby19",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby19/dir_0_mip2.exr",
+    "target": "everett_lobby19/dir_1_mip2.exr",
+    "source_white_balance": [
+      0.944912850856781,
+      1.0,
+      1.0585641860961914
+    ],
+    "source_scale": 0.7171934392517322,
+    "target_white_balance": [
+      0.9092261791229248,
+      1.0,
+      1.1325300931930542
+    ],
+    "target_scale": 0.9715877801001096,
+    "shading_p99": 4.821443138122559,
+    "source_sha256": {
+      "subject": "ed13d1bd06bcab9147fd21f7db6e2fe8cfe4c20328c73d551399d24fa7957ba9",
+      "lighting_reference": "2c0f86842c2d398383e3f4424b41a195b264251935cd07c722af667c0d60e0d7"
+    }
+  },
+  {
+    "scene": "everett_lobby19",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby19/dir_2_mip2.exr",
+    "target": "everett_lobby19/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0280636548995972,
+      1.0,
+      0.9717064499855042
+    ],
+    "source_scale": 0.14094759429849602,
+    "target_white_balance": [
+      0.9092261791229248,
+      1.0,
+      1.1325300931930542
+    ],
+    "target_scale": 0.9715877801001096,
+    "shading_p99": 4.821443138122559,
+    "source_sha256": {
+      "subject": "5e92ccfc661a510abd0d77e11a2061df372a44f8df89c4100e58d39ca2fc7fbc",
+      "lighting_reference": "2c0f86842c2d398383e3f4424b41a195b264251935cd07c722af667c0d60e0d7"
+    }
+  },
+  {
+    "scene": "everett_lobby2",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_lobby2/dir_2_mip2.exr",
+    "target": "everett_lobby2/dir_0_mip2.exr",
+    "source_white_balance": [
+      0.9867389798164368,
+      1.0,
+      0.9381088614463806
+    ],
+    "source_scale": 0.3287085331638342,
+    "target_white_balance": [
+      0.9045454263687134,
+      1.0,
+      1.0834845304489136
+    ],
+    "target_scale": 0.8129763853761363,
+    "shading_p99": 1.4150877642631536,
+    "source_sha256": {
+      "subject": "245fd51f79a7670f8f2d1508e30049de085f0b754a14ee54e37f5855bd55369d",
+      "lighting_reference": "eade3a34ce570951816cd1470a0f7f9ab0183f9c068cf05d8f3d0e78f02d76dc"
+    }
+  },
+  {
+    "scene": "everett_lobby2",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby2/dir_3_mip2.exr",
+    "target": "everett_lobby2/dir_1_mip2.exr",
+    "source_white_balance": [
+      0.9944203495979309,
+      1.0,
+      0.9363689422607422
+    ],
+    "source_scale": 5.1052803609418405,
+    "target_white_balance": [
+      0.8612869381904602,
+      1.0,
+      1.1316701173782349
+    ],
+    "target_scale": 1.124286969668514,
+    "shading_p99": 2.948131568431854,
+    "source_sha256": {
+      "subject": "f17f85987f6ffd413ec4f03bfc5b5cda9f3c62bda2e0db5bd55c056c63b2bfc0",
+      "lighting_reference": "c059de2d67c5a479223e5571fadfd77980b4fc8780a81c669132b39ab3d6b07b"
+    }
+  },
+  {
+    "scene": "everett_lobby20",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby20/dir_0_mip2.exr",
+    "target": "everett_lobby20/dir_1_mip2.exr",
+    "source_white_balance": [
+      0.9475806355476379,
+      1.0,
+      1.0479375123977661
+    ],
+    "source_scale": 0.6921867514740581,
+    "target_white_balance": [
+      0.9102166891098022,
+      1.0,
+      1.1212815046310425
+    ],
+    "target_scale": 1.038048231810492,
+    "shading_p99": 7.145044093132019,
+    "source_sha256": {
+      "subject": "e99c182a238ce53b54b85988d23ecfc87c0b240607b3d7d4677d42aef6629892",
+      "lighting_reference": "01bba432bafde4b4cebeff346af5ead564e4b6ee881ee96b5dd89e54b293b81d"
+    }
+  },
+  {
+    "scene": "everett_lobby20",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby20/dir_2_mip2.exr",
+    "target": "everett_lobby20/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.046491265296936,
+      1.0,
+      0.9574638605117798
+    ],
+    "source_scale": 0.20186204685032894,
+    "target_white_balance": [
+      0.9102166891098022,
+      1.0,
+      1.1212815046310425
+    ],
+    "target_scale": 1.038048231810492,
+    "shading_p99": 7.145044093132019,
+    "source_sha256": {
+      "subject": "c5c78690ff9274e9f14dcef103524a7863d3c3e7664bd6aba3f8c3eb6eda19b6",
+      "lighting_reference": "01bba432bafde4b4cebeff346af5ead564e4b6ee881ee96b5dd89e54b293b81d"
+    }
+  },
+  {
+    "scene": "everett_lobby3",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the front).",
+    "source": "everett_lobby3/dir_2_mip2.exr",
+    "target": "everett_lobby3/dir_0_mip2.exr",
+    "source_white_balance": [
+      0.9844139814376831,
+      1.0,
+      0.9506321549415588
+    ],
+    "source_scale": 0.22050987791121165,
+    "target_white_balance": [
+      0.8980730175971985,
+      1.0,
+      1.0932098627090454
+    ],
+    "target_scale": 0.7873240027786503,
+    "shading_p99": 1.4693737292289746,
+    "source_sha256": {
+      "subject": "e2098164cdf814d73a4952e8e3cbc1d848a4300939b5e51c0e8f9b2ff309825a",
+      "lighting_reference": "e708a5e2ef6120d8ebe07f0c3cdfeb2a3985a313611230ac3be35cf5f74c54c4"
+    }
+  },
+  {
+    "scene": "everett_lobby3",
+    "prompt": "Relight Figure 1 using the luminance map from Figure 2 (light source from the right front).",
+    "source": "everett_lobby3/dir_3_mip2.exr",
+    "target": "everett_lobby3/dir_1_mip2.exr",
+    "source_white_balance": [
+      1.0077844858169556,
+      1.0,
+      0.9360400438308716
+    ],
+    "source_scale": 5.629323039581353,
+    "target_white_balance": [
+      0.8644958138465881,
+      1.0,
+      1.1494413614273071
+    ],
+    "target_scale": 1.1084361327669194,
+    "shading_p99": 2.929237904548645,
+    "source_sha256": {
+      "subject": "0680e4a5d4abd3323f6dbd657c8f9a6027d22bca0b0582ba4e3820039ed3a8db",
+      "lighting_reference": "47afd5d8c21abb6bf8c54c47c3c2b5cc906163b2326a02aef0afa720d2a4a41b"
+    }
+  }
+]

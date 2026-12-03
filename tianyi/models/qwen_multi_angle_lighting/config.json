@@ -1,0 +1,13 @@
+{
+  "lora": {
+    "repo_id": "dx8152/Qwen-Edit-2509-Multi-Angle-Lighting",
+    "revision": "a482aff27704ced5df6009c23ced59abc7348f4e",
+    "filename": "多角度灯光-251121.safetensors"
+  },
+  "adapter_name": "indexed",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "num_inference_steps": 8,
+    "guidance_scale": 2.5
+  }
+}

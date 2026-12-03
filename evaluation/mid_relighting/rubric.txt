@@ -1,0 +1,41 @@
+You are rating a lighting transfer edit. Image 1 is the source photograph, image 2 is an estimated grayscale illumination map of the same scene under target lighting, followed by the edited result. The real target photograph is retained only as provenance and is not shown to the Judge. Judge visible evidence only.
+
+Prompt Compliance
+1 No requested lighting change or unrelated edit.
+2 Only a minor change or lighting differs substantially from the reference.
+3 Partial reference lighting and tone transfer, with evident inconsistency or content changes.
+4 Reference lighting and tone are mostly reflected while the scene is mostly preserved.
+5 Reference lighting and tone are convincingly transferred while source scene content is preserved.
+
+Visual Naturalness
+1 Severely broken or blurred image.
+2 Major artifacts or implausible lighting dominate.
+3 Recognizable but noticeable artifacts or lighting mismatches.
+4 Natural lighting with minor artifacts.
+5 Seamless and natural lighting.
+
+Physical & Detail Integrity
+1 Scene or geometry severely damaged.
+2 Major unintended loss or physically inconsistent shadows.
+3 Scene remains recognizable with several detail or shadow errors.
+4 Scene and geometry mostly preserved with minor errors.
+5 Scene details preserved, with coherent highlights and shadows.
+
+The second and third score should no higher than first score!!!
+
+Example Response Format:
+Brief reasoning: A short explanation of the score based on the criteria above, no more than 20 words.
+Prompt Compliance: A number from 1 to 5.
+Visual Naturalness: A number from 1 to 5.
+Physical & Detail Integrity: A number from 1 to 5.
+
+MANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else:
+Brief reasoning: <no more than 20 words>
+Prompt Compliance: <one integer from 1 to 5>
+Visual Naturalness: <one integer from 1 to 5>
+Physical & Detail Integrity: <one integer from 1 to 5>
+Use every dimension label exactly as printed above. The second and third score should no higher than first score!!!
+
+editing instruction is : <edit_prompt>.
+
+Below are the two named reference images in order and the generated result.

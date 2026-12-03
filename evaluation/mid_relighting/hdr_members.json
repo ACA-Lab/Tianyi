@@ -1,0 +1,536 @@
+{
+  "everett_dining1/dir_0_mip2.exr": {
+    "offset": 687043378,
+    "length": 1967477,
+    "sha256": "6c73c5b009cca8613bca1b95963177b34358baf68bb02befae662c72b505a306",
+    "stored": true
+  },
+  "everett_dining1/dir_1_mip2.exr": {
+    "offset": 691199042,
+    "length": 1923933,
+    "sha256": "315953095ed43240180bc9d7fa94e5b41cd20268ac40797961e8b78e0cbac8ea",
+    "stored": true
+  },
+  "everett_dining1/dir_2_mip2.exr": {
+    "offset": 709655973,
+    "length": 1861064,
+    "sha256": "5c0c9f7752b8e7f381ffc9c01e98da29928c13e5f96a189f4d8bfe87f7ecb808",
+    "stored": true
+  },
+  "everett_dining2/dir_0_mip2.exr": {
+    "offset": 1325978109,
+    "length": 2093893,
+    "sha256": "92820bd4ea32dec7f6448a61a1307d3ef7edc9db16178f579d9790c03915e89c",
+    "stored": true
+  },
+  "everett_dining2/dir_1_mip2.exr": {
+    "offset": 1330326665,
+    "length": 2044597,
+    "sha256": "8edd4ecbec03f32e89bb279930a0d26b797609b275c035d7edd147d9fc15986b",
+    "stored": true
+  },
+  "everett_dining2/dir_2_mip2.exr": {
+    "offset": 1349723080,
+    "length": 2011938,
+    "sha256": "1ea5fd996235f018d4082c684b9dcafc0115d55295a21340c16385dc6e1721d8",
+    "stored": true
+  },
+  "everett_kitchen12/dir_0_mip2.exr": {
+    "offset": 526151829,
+    "length": 2338271,
+    "sha256": "ed805365856ac7b6d070ccbbb2eca24231c3b5b0bc1f5e767f571c755af3ee8f",
+    "stored": true
+  },
+  "everett_kitchen12/dir_18_mip2.exr": {
+    "offset": 500904219,
+    "length": 2469140,
+    "sha256": "f580d96edbe5ef8aa56cbb0ca2fe2d68b908f140ac8a9ac88fc638f97820c36e",
+    "stored": true
+  },
+  "everett_kitchen12/dir_1_mip2.exr": {
+    "offset": 530637917,
+    "length": 2337913,
+    "sha256": "224f4592944e9aec8e4ef09761c8f17db9db5aad34cbd8c2e264e39cbccb27a5",
+    "stored": true
+  },
+  "everett_kitchen12/dir_2_mip2.exr": {
+    "offset": 550130949,
+    "length": 1367386,
+    "sha256": "1ff3ab4340e49514f167ead18be520625f6d3c7d0f0e27682f528f39ee96fada",
+    "stored": true
+  },
+  "everett_kitchen17/dir_0_mip2.exr": {
+    "offset": 27190890,
+    "length": 2214324,
+    "sha256": "5829e8b1df03328dd4c76568df894db90656770c3de30f0aeca1727cafabeb38",
+    "stored": true
+  },
+  "everett_kitchen17/dir_18_mip2.exr": {
+    "offset": 2292000,
+    "length": 2489369,
+    "sha256": "2b79b9574b6d9da36dad0ebe651374244f87144a38ba55aa998ce2780352d0e2",
+    "stored": true
+  },
+  "everett_kitchen17/dir_1_mip2.exr": {
+    "offset": 31343393,
+    "length": 2303338,
+    "sha256": "db0ef2a272f64b36b3059f8ddd53fb1cf31dc382b2d1cdb5318c726d7470da39",
+    "stored": true
+  },
+  "everett_kitchen18/dir_0_mip2.exr": {
+    "offset": 1615587077,
+    "length": 2502923,
+    "sha256": "f1e16d3cc1def076914309f1c55ee9ce4458e112564f11b73e46f8e8a6db1c79",
+    "stored": true
+  },
+  "everett_kitchen18/dir_11_mip2.exr": {
+    "offset": 1610871968,
+    "length": 2632330,
+    "sha256": "b518ca8633cc6fd17f8e5b6cd7fa3efb07fe8f3f4e95c71d9462f7c7c1e1b8c9",
+    "stored": true
+  },
+  "everett_kitchen18/dir_1_mip2.exr": {
+    "offset": 1620617160,
+    "length": 2515102,
+    "sha256": "48d30e16a7f3df37a947b00ca6df29ec9d36a5c739961c4241ac80b54af6928e",
+    "stored": true
+  },
+  "everett_kitchen18/dir_2_mip2.exr": {
+    "offset": 1641183345,
+    "length": 1476093,
+    "sha256": "3c961db3f29204280fa0c598bd46b70b246c51e75de5ceb61980f38d323aa9be",
+    "stored": true
+  },
+  "everett_kitchen2/dir_0_mip2.exr": {
+    "offset": 1554142062,
+    "length": 2471357,
+    "sha256": "04473832714d51a2c3e075c42f9ec6db6067efe7af75fee0d4ba71453c36c1cb",
+    "stored": true
+  },
+  "everett_kitchen2/dir_18_mip2.exr": {
+    "offset": 1528631282,
+    "length": 2248136,
+    "sha256": "6e87b62b8e3cdf843aa11f15694fc61845a6ddf4cbf861b2da16d02534228ef5",
+    "stored": true
+  },
+  "everett_kitchen2/dir_1_mip2.exr": {
+    "offset": 1558660395,
+    "length": 2490165,
+    "sha256": "37d579fb0438612b0abfef1c88a0ea5687158bce2407c951021379093d7b01b4",
+    "stored": true
+  },
+  "everett_kitchen6/dir_0_mip2.exr": {
+    "offset": 145938647,
+    "length": 2151132,
+    "sha256": "236f93a1b21b4299594eb3fb1af8046b0539ea8d038f404a7b8e240ffbd7aeb4",
+    "stored": true
+  },
+  "everett_kitchen6/dir_18_mip2.exr": {
+    "offset": 120547953,
+    "length": 2521513,
+    "sha256": "8c682334f8d913f83d831085d3328f351c80e20509421a7fa08529892d809450",
+    "stored": true
+  },
+  "everett_kitchen6/dir_1_mip2.exr": {
+    "offset": 150249436,
+    "length": 2249210,
+    "sha256": "c147391a08ad2baf922503f811681c32d384941dae9181bfc3827dcd31f0ff96",
+    "stored": true
+  },
+  "everett_kitchen7/dir_0_mip2.exr": {
+    "offset": 1120616286,
+    "length": 1819575,
+    "sha256": "dc08c4d1b3321a20222131e1e5281842f7dbf9854fb2dd5abd80bb1661c061fd",
+    "stored": true
+  },
+  "everett_kitchen7/dir_18_mip2.exr": {
+    "offset": 1098062247,
+    "length": 2380609,
+    "sha256": "18ab405613f46cba2dda7dd4e5532a1225d5943a8f5d40dfa29d971df31508d2",
+    "stored": true
+  },
+  "everett_kitchen7/dir_1_mip2.exr": {
+    "offset": 1124341848,
+    "length": 1835241,
+    "sha256": "fbc53f654f380d81482a9b3d5bbcf97705c2a83a1f8370bea128e6ee476219e5",
+    "stored": true
+  },
+  "everett_kitchen8/dir_0_mip2.exr": {
+    "offset": 471327486,
+    "length": 2447189,
+    "sha256": "f00b96656ced38ae1bb02ccb95c3c04c841b81ac524dc010efd5cbcc285bdb01",
+    "stored": true
+  },
+  "everett_kitchen8/dir_10_mip2.exr": {
+    "offset": 483552766,
+    "length": 2061848,
+    "sha256": "78b5b7df69e4e05f73f9a0c04402fcb06ef389a9a73230ef719a05f3fb7769cf",
+    "stored": true
+  },
+  "everett_kitchen8/dir_1_mip2.exr": {
+    "offset": 475664162,
+    "length": 2194847,
+    "sha256": "6cae9f9d29e9f3d6781adedb3dc564698fec462694e5b16584e0107479be429d",
+    "stored": true
+  },
+  "everett_kitchen8/dir_2_mip2.exr": {
+    "offset": 493243213,
+    "length": 1173835,
+    "sha256": "e6f4a231053af8169eda4714fc0c4d2dbadd617b0c03faeaeae1221703b604d2",
+    "stored": true
+  },
+  "everett_kitchen9/dir_0_mip2.exr": {
+    "offset": 362141132,
+    "length": 2090343,
+    "sha256": "921f281490e8cc7a8996617f54551d3138818b7ff5ae619648fa50e393ecac9f",
+    "stored": true
+  },
+  "everett_kitchen9/dir_10_mip2.exr": {
+    "offset": 374453346,
+    "length": 2095841,
+    "sha256": "ad6019f691154e7607edc761dd19c6d141eae80b90685487a4b353b01d45ecb0",
+    "stored": true
+  },
+  "everett_kitchen9/dir_1_mip2.exr": {
+    "offset": 366159389,
+    "length": 2240161,
+    "sha256": "0b2a65061c8920ae74c94b1ec7fd9fb6ee2a8cbab9098cc73004d440888dcae5",
+    "stored": true
+  },
+  "everett_kitchen9/dir_2_mip2.exr": {
+    "offset": 384226733,
+    "length": 1270036,
+    "sha256": "9d410ed90b986c66f867c73f4174b16e2083fe1ac0092cfc8a473474a1540be7",
+    "stored": true
+  },
+  "everett_living2/dir_0_mip2.exr": {
+    "offset": 1446824815,
+    "length": 2534048,
+    "sha256": "cfefd07cc41816c134a32e57caa1a3c95c8b364849ba0de8524d3cf6a36a9edb",
+    "stored": true
+  },
+  "everett_living2/dir_1_mip2.exr": {
+    "offset": 1451694859,
+    "length": 2105657,
+    "sha256": "f9bdea80a6fe76aa5ef14b04e1971b669339a01bbc8203c8367567de604f6579",
+    "stored": true
+  },
+  "everett_living2/dir_2_mip2.exr": {
+    "offset": 1472006758,
+    "length": 2104135,
+    "sha256": "02c2a07d028f65c9bef6fe5f0582074ae101c993a6f53d57def8a90986e470bf",
+    "stored": true
+  },
+  "everett_living2/dir_3_mip2.exr": {
+    "offset": 1453800604,
+    "length": 1659295,
+    "sha256": "dd7e1387383208a2724519c461fe5c33502614bcc4a89da96a1921b0c12b8489",
+    "stored": true
+  },
+  "everett_living4/dir_0_mip2.exr": {
+    "offset": 255681956,
+    "length": 2329411,
+    "sha256": "2cc8e9df0120a4cd11d3a30c51176b675bfc236833f36330136fa1bcc9c9555f",
+    "stored": true
+  },
+  "everett_living4/dir_1_mip2.exr": {
+    "offset": 259997117,
+    "length": 2167231,
+    "sha256": "6625a9612469450519dd58d164faafdfc27ba6d71a3cd7fcdcc6ecf41c4bce17",
+    "stored": true
+  },
+  "everett_living4/dir_2_mip2.exr": {
+    "offset": 278169907,
+    "length": 2146119,
+    "sha256": "44d92e247ba3b531ed25a9140cd7e9c13ecb43fe073f213b0f5189195b8b5bab",
+    "stored": true
+  },
+  "everett_lobby1/dir_0_mip2.exr": {
+    "offset": 1274460607,
+    "length": 1916549,
+    "sha256": "c9bc682ad777d83b77532a59dbd93c78f2657da820734fbf749a358057a7d781",
+    "stored": true
+  },
+  "everett_lobby1/dir_1_mip2.exr": {
+    "offset": 1277959228,
+    "length": 2143874,
+    "sha256": "1aec1cc664e9c17ecef0bed71e93283b5b27839425d25d7fdee419123c6d7f58",
+    "stored": true
+  },
+  "everett_lobby1/dir_2_mip2.exr": {
+    "offset": 1294061371,
+    "length": 1699578,
+    "sha256": "3c7c51363d031371a702b1b746ed169113ca543857cb4f78e1190e24d31d3373",
+    "stored": true
+  },
+  "everett_lobby1/dir_3_mip2.exr": {
+    "offset": 1280103189,
+    "length": 1502737,
+    "sha256": "920ac7941f181f444bdbd49e4980e44b03afb6013b8d4ae5a03604ab48941129",
+    "stored": true
+  },
+  "everett_lobby11/dir_0_mip2.exr": {
+    "offset": 85324476,
+    "length": 2389372,
+    "sha256": "421ee94595a89d71a4685288188b0ac1799f30cd5e8c838837945bd15d727a78",
+    "stored": true
+  },
+  "everett_lobby11/dir_1_mip2.exr": {
+    "offset": 89964218,
+    "length": 2325145,
+    "sha256": "6af7f42d9e25f09baf988afd64b30a5569f65ad842f33897a70a3b28997e1d03",
+    "stored": true
+  },
+  "everett_lobby11/dir_2_mip2.exr": {
+    "offset": 110685263,
+    "length": 2624656,
+    "sha256": "573a72f61d8606e9b8800786f004e3ad848ed3e377c2afcb08c47bc8d392de0f",
+    "stored": true
+  },
+  "everett_lobby11/dir_3_mip2.exr": {
+    "offset": 92289451,
+    "length": 1831023,
+    "sha256": "cfe7f005c08cb0eecf32d37aefa1236e5192484e15795de1ec85dd5451895d79",
+    "stored": true
+  },
+  "everett_lobby12/dir_0_mip2.exr": {
+    "offset": 1061976941,
+    "length": 2482945,
+    "sha256": "424c4faeb8979dec9281613ceb35690ef7146fefbef6bf8f2b1b34644ea62e0e",
+    "stored": true
+  },
+  "everett_lobby12/dir_1_mip2.exr": {
+    "offset": 1066725400,
+    "length": 2416743,
+    "sha256": "f8a3f151e5e5a0c24df3269f3c89b6d4e32212e0cc64679cad36c1f48d482d12",
+    "stored": true
+  },
+  "everett_lobby12/dir_2_mip2.exr": {
+    "offset": 1088227481,
+    "length": 2856136,
+    "sha256": "1846a12fd87ec5fe8dfb27818eb188973f5d61d1efb2f58128e32c1335bb5fb6",
+    "stored": true
+  },
+  "everett_lobby12/dir_3_mip2.exr": {
+    "offset": 1069142231,
+    "length": 2420173,
+    "sha256": "c7d483fac8dc134361c50d08933adba71bcf5da450c125abfb91949b4ae6d298",
+    "stored": true
+  },
+  "everett_lobby13/dir_0_mip2.exr": {
+    "offset": 1000592598,
+    "length": 2250967,
+    "sha256": "c00ffe2ec3b718058002d28f3a109c012064d4cf35512ab84e3f0583364a0f7c",
+    "stored": true
+  },
+  "everett_lobby13/dir_1_mip2.exr": {
+    "offset": 1004963640,
+    "length": 2181436,
+    "sha256": "e303517ef8d61cd20c0fab985e1876511a3b8404ce3ab6d014c0336b98dffda3",
+    "stored": true
+  },
+  "everett_lobby13/dir_2_mip2.exr": {
+    "offset": 1023997378,
+    "length": 2557279,
+    "sha256": "e161f18be74066e76cc83d18a2c0851b8cc7a42ca8ce61f5ddd2f5459db85947",
+    "stored": true
+  },
+  "everett_lobby13/dir_3_mip2.exr": {
+    "offset": 1007145164,
+    "length": 1719431,
+    "sha256": "c2c786b55ca5acaba82d75e5572414c820cfcdc9f48cd158f25817ba2e6ab9dc",
+    "stored": true
+  },
+  "everett_lobby14/dir_0_mip2.exr": {
+    "offset": 840136324,
+    "length": 1753352,
+    "sha256": "f118f0972906262bdbea39ea13a90b86a9ae9934bade7d9d96bbf784552e3f46",
+    "stored": true
+  },
+  "everett_lobby14/dir_1_mip2.exr": {
+    "offset": 843574589,
+    "length": 1707006,
+    "sha256": "357c0671a1bef6a26394151d786adbdbf0a7b34fd7d6f0b4544198424896725d",
+    "stored": true
+  },
+  "everett_lobby14/dir_2_mip2.exr": {
+    "offset": 858232489,
+    "length": 1921040,
+    "sha256": "6381371404a253ae62d06622655648ad3ca4a283f1832f8abe2f1b8d93f8bca6",
+    "stored": true
+  },
+  "everett_lobby14/dir_3_mip2.exr": {
+    "offset": 845281683,
+    "length": 1206619,
+    "sha256": "e90a0b313eaa92820720aa3c0eaedde0f007681f2a0aed06ce4484b6fdb13bf5",
+    "stored": true
+  },
+  "everett_lobby15/dir_0_mip2.exr": {
+    "offset": 417157198,
+    "length": 2135990,
+    "sha256": "215df5684175b0ce6fa8c8d615a728af2a2cda8f7d2a23b1fc48beb901b79ef2",
+    "stored": true
+  },
+  "everett_lobby15/dir_18_mip2.exr": {
+    "offset": 392010918,
+    "length": 2214100,
+    "sha256": "10dc58576a7e05761528a2302fae4cebe8c9556331dcb3311789c5476c1260d7",
+    "stored": true
+  },
+  "everett_lobby15/dir_1_mip2.exr": {
+    "offset": 421332754,
+    "length": 2291958,
+    "sha256": "a19c988efdcdc8490c5b5e5e631c3a2f77cad2535a7a3c9fe5a79f4f7eaa4427",
+    "stored": true
+  },
+  "everett_lobby16/dir_0_mip2.exr": {
+    "offset": 942857707,
+    "length": 2189561,
+    "sha256": "7236779efbc1b6fa04278951e91eff241a8ff5fb7989fd956500390fd9a919a5",
+    "stored": true
+  },
+  "everett_lobby16/dir_1_mip2.exr": {
+    "offset": 947151023,
+    "length": 2313766,
+    "sha256": "eb1a991b13b1109d3122b56f0eab48da13f48179714d64200789be03422874b4",
+    "stored": true
+  },
+  "everett_lobby16/dir_3_mip2.exr": {
+    "offset": 949464877,
+    "length": 2802266,
+    "sha256": "14e5cc2bbbae8aab86d41833b6c9b973ee72e1bb830da9b51aee243b0bb0d323",
+    "stored": true
+  },
+  "everett_lobby16/dir_4_mip2.exr": {
+    "offset": 920815828,
+    "length": 2193622,
+    "sha256": "029f912b5876ab4b45a292b3da76d89c9425a25f69f41ca536f70b295ce261ce",
+    "stored": true
+  },
+  "everett_lobby17/dir_0_mip2.exr": {
+    "offset": 741980629,
+    "length": 2206286,
+    "sha256": "45b948e4119011b0f7ad857af4ae55d206ea1cfc28579129f6ed3dd1440b8c94",
+    "stored": true
+  },
+  "everett_lobby17/dir_1_mip2.exr": {
+    "offset": 746609030,
+    "length": 2140007,
+    "sha256": "d2a1bc0ff5cba6ae448176be7481cf0b1d50986ca0854e6d1ba91cbc89bfbdf1",
+    "stored": true
+  },
+  "everett_lobby17/dir_2_mip2.exr": {
+    "offset": 764300945,
+    "length": 2260777,
+    "sha256": "86214e5e4707e742a460a68a20dba7887d77cf32cb7acb524e543ee7af515de0",
+    "stored": true
+  },
+  "everett_lobby17/dir_3_mip2.exr": {
+    "offset": 748749125,
+    "length": 1671928,
+    "sha256": "6d29ba6357af51937430f5ece1101b3a502bf3faaed565af3648fd3432cc587d",
+    "stored": true
+  },
+  "everett_lobby18/dir_0_mip2.exr": {
+    "offset": 888037279,
+    "length": 2017532,
+    "sha256": "1c3e93894887cded5fbc3684fcc0f3ca95ef1e644d717ccd8435ffb783165bde",
+    "stored": true
+  },
+  "everett_lobby18/dir_1_mip2.exr": {
+    "offset": 892128133,
+    "length": 1912457,
+    "sha256": "74bbef4c63afeffe0c73639fff44f30c9287f05188142e6ded4d256b0ea0016b",
+    "stored": true
+  },
+  "everett_lobby18/dir_2_mip2.exr": {
+    "offset": 908251070,
+    "length": 2028711,
+    "sha256": "fc154036041bb23cac4e1046bdc564dc0a65149753c46e291a88d79fc31e99da",
+    "stored": true
+  },
+  "everett_lobby19/dir_0_mip2.exr": {
+    "offset": 579678521,
+    "length": 2017641,
+    "sha256": "bd254986fbb9576f804adbb60a05aa717884cd31fb33c7e143fa030f1b12cf06",
+    "stored": true
+  },
+  "everett_lobby19/dir_1_mip2.exr": {
+    "offset": 583435459,
+    "length": 1892673,
+    "sha256": "e691d58110ad97ef95e143d5c018a078fc2f033e5a2b4944c214e494267616ae",
+    "stored": true
+  },
+  "everett_lobby19/dir_2_mip2.exr": {
+    "offset": 598797089,
+    "length": 2173159,
+    "sha256": "daa04ec2b1a3aa12a236514453218dfbf2ecead840b9f69d05893c4c5ab10663",
+    "stored": true
+  },
+  "everett_lobby2/dir_0_mip2.exr": {
+    "offset": 309035085,
+    "length": 2019972,
+    "sha256": "544ad596b73495c7debc7c278334af605f5e41d9d71ebcacc8f84e31b3e5962e",
+    "stored": true
+  },
+  "everett_lobby2/dir_1_mip2.exr": {
+    "offset": 312652816,
+    "length": 2104171,
+    "sha256": "84ecf1a5db982716f4be75ca2d268297b40b9f37fe6d100d237c72213ecdbcea",
+    "stored": true
+  },
+  "everett_lobby2/dir_2_mip2.exr": {
+    "offset": 329374309,
+    "length": 2164377,
+    "sha256": "e2cb48617331ebe9c8e2ee00e77f5fcc76646d249d781e364fee52544f2dea78",
+    "stored": true
+  },
+  "everett_lobby2/dir_3_mip2.exr": {
+    "offset": 314757074,
+    "length": 1509580,
+    "sha256": "02b900339c721de257c7855d16e76d535a851de2f146733c7b33a3b16d94bbb3",
+    "stored": true
+  },
+  "everett_lobby20/dir_0_mip2.exr": {
+    "offset": 1173647333,
+    "length": 2346005,
+    "sha256": "9832d1d2e968c32b60b4155d45432e205ad2572eeecc90a6875a5adcbe408fc2",
+    "stored": true
+  },
+  "everett_lobby20/dir_1_mip2.exr": {
+    "offset": 1177891311,
+    "length": 2209444,
+    "sha256": "50117d35fac8ccac0cd9101cfac6d0e892bfac3307b827b994bc5718a63c6363",
+    "stored": true
+  },
+  "everett_lobby20/dir_2_mip2.exr": {
+    "offset": 1196316625,
+    "length": 2400214,
+    "sha256": "b6908184b61d9b7dd8086945e1edb4b686607274c212b799656ce7b640df1dec",
+    "stored": true
+  },
+  "everett_lobby3/dir_0_mip2.exr": {
+    "offset": 632109309,
+    "length": 2210661,
+    "sha256": "11c853073110293755218c510611eab6143e986917d4a48b097478b454c4ee4f",
+    "stored": true
+  },
+  "everett_lobby3/dir_1_mip2.exr": {
+    "offset": 636201142,
+    "length": 2337168,
+    "sha256": "fc34331b61ed294f096cd958172467388b62373b466873de66a9f56cad9b9db6",
+    "stored": true
+  },
+  "everett_lobby3/dir_2_mip2.exr": {
+    "offset": 655189247,
+    "length": 2329020,
+    "sha256": "006e82eb92d29dbef0dc7ab810e5354de8524eff66f709de51739202b768547d",
+    "stored": true
+  },
+  "everett_lobby3/dir_3_mip2.exr": {
+    "offset": 638538397,
+    "length": 1685856,
+    "sha256": "f7fa89544f13d0b2cf245bc70c4456045957c833dc7ee19b1882cd5aa806e7f1",
+    "stored": true
+  }
+}

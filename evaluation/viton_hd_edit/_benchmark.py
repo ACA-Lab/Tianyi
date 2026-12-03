@@ -1,44 +1,15 @@
 """Read the frozen VITON-HD inputs from selected ranges in its official ZIP."""
 
-import hashlib
 import json
 import sys
-import zlib
 from pathlib import Path
 
 import requests
 
+from evaluation.zip_members import download_member
+
 ROOT = Path(__file__).parent
 URL = "https://drive.usercontent.google.com/download?id=1tLx8LRp-sxDp0EcYmYoV_vXdSc-jJ79w&export=download&confirm=t"
-
-
-def source_image(session, name, members, output):
-    spec = members[name]
-    start, length = spec["offset"], spec["length"]
-    end = start + length - 1
-    path = output / name
-    if (
-        path.exists()
-        and hashlib.sha256(path.read_bytes()).hexdigest() == spec["sha256"]
-    ):
-        return path
-    with session.get(
-        URL, headers={"Range": f"bytes={start}-{end}"}, stream=True, timeout=90
-    ) as response:
-        response.raise_for_status()
-        if (
-            response.status_code != 206
-            or response.headers["Content-Range"].split("/")[0] != f"bytes {start}-{end}"
-        ):
-            raise OSError(
-                f"The VITON-HD server did not return the selected bytes for {name}"
-            )
-        data = zlib.decompress(response.content, -zlib.MAX_WBITS)
-    if hashlib.sha256(data).hexdigest() != spec["sha256"]:
-        raise ValueError(f"Unexpected VITON-HD image content for {name}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
-    return path
 
 
 def prepare(count, config_file, output):
@@ -67,7 +38,15 @@ def prepare(count, config_file, output):
                 person=person, position=index + 1
             )
             paths = [
-                str(source_image(session, names[role], members, output / "inputs"))
+                str(
+                    download_member(
+                        session,
+                        URL,
+                        names[role],
+                        members[names[role]],
+                        output / "inputs",
+                    )
+                )
                 for role in settings["roles"]
             ]
             request = {
