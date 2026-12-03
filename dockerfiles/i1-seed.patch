@@ -1,0 +1,7 @@
+--- a/i1_generate.py
++++ b/i1_generate.py
+@@ -763,3 +763,3 @@
+     shape = (text.shape[0], 32, model.input_size, model.input_size)
+-    gen = torch.Generator(device=device)
++    gen = torch.Generator(device=device).manual_seed(args.seed)
+     latents = torch.randn(shape, generator=gen, device=device, dtype=torch.bfloat16)

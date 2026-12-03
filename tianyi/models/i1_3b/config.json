@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "repo_id": "zlab-princeton/i1-3B",
+    "revision": "f03a54b80943c44c08870bdc9e30365e976a2129",
+    "filename": "1024_resolution_checkpoint_torch.pt"
+  },
+  "text_encoder": {
+    "repo_id": "google/t5gemma-2b-2b-ul2-it",
+    "revision": "6a196a58ce2786cd139a1217a85d1f7b9984e330",
+    "allow_patterns": [
+      "*.json",
+      "*.safetensors",
+      "tokenizer.model",
+      "chat_template.jinja"
+    ]
+  },
+  "vae": {
+    "repo_id": "black-forest-labs/FLUX.2-dev",
+    "revision": "26afe3a78bb242c0a8bb181dcc8937bb16e5c66c",
+    "allow_patterns": [
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "num_steps": 250,
+    "cfg_scale": 12.0,
+    "cfg_rescale": 1.0,
+    "inference_timestep_shift": 0.3
+  }
+}

@@ -2615,3 +2615,21 @@ RUN . /opt/tianyi/model-sources.env \
         "from core.models.emmdit_pipeline import EMMDiTPipeline; from core.models.transformer_emmdit import EMMDiTTransformer; import bs4, ftfy" \
     && rm /tmp/nitro-e.tgz
 LABEL io.github.aca-lab.tianyi.nitro-e=1
+
+# i1 uses the same Python 3.11 interpreter as NextStep with its own Torch and Hub stack.
+COPY i1-seed.patch /tmp/i1-seed.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/i1 && mkdir -p "$root" \
+    && source="https://raw.githubusercontent.com/zlab-princeton/i1/$I1_SOURCE_REVISION" \
+    && curl -fsSL "$source/torch_inference/generate.py" -o "$root/i1_generate.py" \
+    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/i1-seed.patch \
+    && /opt/tianyi/nextstep/python/bin/python3.11 -m venv "$root/venv" \
+    && py="$root/venv/bin/python3.11" \
+    && "$py" -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu124 torch==2.6.0+cu124 \
+    && "$py" -m pip install --no-cache-dir \
+        accelerate==1.15.0 diffusers==0.35.1 huggingface-hub==0.36.2 numpy==1.26.4 pillow==11.0.0 \
+        safetensors==0.6.2 sentencepiece==0.2.0 tokenizers==0.22.1 tqdm==4.67.1 transformers==4.57.1 \
+    && "$py" -m pip check \
+    && PYTHONPATH="$root" "$py" -c "from i1_generate import build_model, denoise_latents, decode_vae"
+LABEL io.github.aca-lab.tianyi.i1=1

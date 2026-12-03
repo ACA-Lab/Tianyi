@@ -1622,6 +1622,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MV-DUSt3R (M002337)](tianyi/models/mv_dust3r/) | [infer.py](tianyi/models/mv_dust3r/infer.py) | [evaluate.py · 7-Scenes reference-view AbsRel](evaluation/seven_scenes_reference/evaluate.py) | 0.0522209107875824 |
 | [LLaMA-Mesh (language component) (M002339)](tianyi/models/llama_mesh/) | [infer.py](tianyi/models/llama_mesh/infer.py) | [evaluate.py · PIQA 100 accuracy](evaluation/piqa/evaluate.py) | 0.77 |
 | [Ziyaad30 Pyramid-Flow SD3 (M002342)](tianyi/models/ziyaad_pyramid_flow_sd3/) | [infer.py](tianyi/models/ziyaad_pyramid_flow_sd3/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.732256 |
+| [i1-3B (M002344)](tianyi/models/i1_3b/) | [infer.py](tianyi/models/i1_3b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.15 |
 | [Qwen 2511 Lighting Remap (M002345)](tianyi/models/qwen_lighting_remap/) | [infer.py](tianyi/models/qwen_lighting_remap/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
 | [OpenLRM Objaverse Base (M002347)](tianyi/models/openlrm_obj_base/) | [infer.py](tianyi/models/openlrm_obj_base/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.018074787341941886 |
 | [OpenLRM Objaverse Large (M002348)](tianyi/models/openlrm_obj_large/) | [infer.py](tianyi/models/openlrm_obj_large/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.020243087816139683 |
