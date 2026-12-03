@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "Norod78/SDXL-YarnArtStyle-LoRA",
+    "revision": "8432348c36eb709d29f2a79520c64245ef371085",
+    "filename": "SDXL_Yarn_Art_Style.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  }
+}
