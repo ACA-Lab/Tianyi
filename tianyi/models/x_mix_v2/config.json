@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "les-chien/X-mix",
+    "revision": "6c366cbfe8cb2ad5773d69fb176351d30a75d1a1",
+    "filename": "X-mix-V2.0.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
