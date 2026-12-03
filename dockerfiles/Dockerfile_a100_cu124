@@ -132,6 +132,17 @@ RUN . /opt/tianyi/model-sources.env \
         "genforce-${GENFORCE_COMMIT}/models" "genforce-${GENFORCE_COMMIT}/LICENSE" \
     && rm /tmp/genforce.tar.gz
 
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/stabledelight \
+    && curl -fsSL "https://codeload.github.com/Stable-X/StableDelight/tar.gz/${STABLEDELIGHT_REV}" -o /tmp/stabledelight.tar.gz \
+    && tar -xzf /tmp/stabledelight.tar.gz --strip-components=1 -C /opt/tianyi/stabledelight \
+        "StableDelight-${STABLEDELIGHT_REV}/README.md" \
+        "StableDelight-${STABLEDELIGHT_REV}/hubconf.py" \
+        "StableDelight-${STABLEDELIGHT_REV}/stabledelight/__init__.py" \
+        "StableDelight-${STABLEDELIGHT_REV}/stabledelight/system/pipeline_yoso_delight.py" \
+    && cp /usr/share/common-licenses/Apache-2.0 /opt/tianyi/stabledelight/LICENSE \
+    && rm /tmp/stabledelight.tar.gz
+
 # Use the archived Torch 2.6 batched expert projections in Nucleus-Image.
 COPY nucleus-torch26.patch /tmp/nucleus-torch26.patch
 RUN patch -d /opt/tianyi/kontext041 -p1 < /tmp/nucleus-torch26.patch \

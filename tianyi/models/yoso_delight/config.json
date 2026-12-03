@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "pretrained_model_name_or_path": "Stable-X/yoso-delight-v0-4-base",
+    "revision": "a06a968fbc59830ad36f2a7256d191bd0c20d3ce"
+  },
+  "sampling": {
+    "processing_resolution": 2048
+  }
+}
