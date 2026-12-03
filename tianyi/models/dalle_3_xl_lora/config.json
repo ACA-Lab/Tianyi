@@ -1,0 +1,49 @@
+{
+  "checkpoint": {
+    "repo_id": "RunDiffusion/Juggernaut-XL-v5",
+    "revision": "ad47d684ce9eb77aa07c6a7f8c201e9779326df9",
+    "filename": "juggernautXL_version5.safetensors"
+  },
+  "adapter": {
+    "repo_id": "ehristoforu/dalle-3-xl",
+    "revision": "0259dcae0aeaaa6704368d447baaebc89387a707",
+    "filename": "dalle-3-xl-lora-v1.safetensors"
+  },
+  "torch_dtype": "float16",
+  "load_options": {},
+  "scheduler": {
+    "class": "EulerDiscreteScheduler",
+    "settings": {
+      "num_train_timesteps": 1000,
+      "beta_start": 0.00085,
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "trained_betas": null,
+      "prediction_type": "epsilon",
+      "interpolation_type": "linear",
+      "use_karras_sigmas": false,
+      "use_exponential_sigmas": false,
+      "use_beta_sigmas": false,
+      "sigma_min": null,
+      "sigma_max": null,
+      "timestep_spacing": "leading",
+      "timestep_type": "discrete",
+      "steps_offset": 1,
+      "rescale_betas_zero_snr": false,
+      "final_sigmas_type": "zero",
+      "clip_sample": false,
+      "sample_max_value": 1.0,
+      "set_alpha_to_one": false,
+      "skip_prk_steps": true
+    }
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1
+  }
+}

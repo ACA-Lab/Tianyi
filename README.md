@@ -387,6 +387,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SANA-1600M 1024px (M000571)](tianyi/models/sana_1600m_1024/) | [infer.py](tianyi/models/sana_1600m_1024/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.24375000000000002 |
 | [SANA-1600M 512px (M000572)](tianyi/models/sana_1600m_512/) | [infer.py](tianyi/models/sana_1600m_512/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [SANA-Sprint 0.6B Teacher (M000573)](tianyi/models/sana_sprint_0_6b_teacher/) | [infer.py](tianyi/models/sana_sprint_0_6b_teacher/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925000 |
+| [DALL-E 3 XL LoRA (M000574)](tianyi/models/dalle_3_xl_lora/) | [infer.py](tianyi/models/dalle_3_xl_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
 | [DALL-E 3 XL v2 LoRA (M000575)](tianyi/models/dalle_3_xl_v2/) | [infer.py](tianyi/models/dalle_3_xl_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [EimisAnimeDiffusion img2img (M000576)](tianyi/models/eimis_anime_diffusion_img2img/) | [infer.py](tianyi/models/eimis_anime_diffusion_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.488 |
 | [EimisSemiRealistic v1.0 (M000577)](tianyi/models/eimis_semi_realistic/) | [infer.py](tianyi/models/eimis_semi_realistic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
