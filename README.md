@@ -747,6 +747,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion Image Variations (M001058)](tianyi/models/sd_image_variations/) | [infer.py](tianyi/models/sd_image_variations/infer.py) | [evaluate.py · ImageNetV2-100 paired CLIP cosine](evaluation/imagenetv2_image_variations/evaluate.py) | 0.73405860 |
 | [Stable Diffusion Naruto (M001059)](tianyi/models/sd_naruto/) | [infer.py](tianyi/models/sd_naruto/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Stable Diffusion Pokémon (M001060)](tianyi/models/sd_pokemon/) | [infer.py](tianyi/models/sd_pokemon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.11875 |
+| [Stable Diffusion Image Conditioned (M001061)](tianyi/models/sd_image_conditioned/) | [infer.py](tianyi/models/sd_image_conditioned/infer.py) | [evaluate.py · ImageNetV2 paired CLIP cosine](evaluation/imagenetv2_image_conditioned/evaluate.py) | 0.70910315 |
 | [Guohua Diffusion (M001062)](tianyi/models/guohua_diffusion/) | [infer.py](tianyi/models/guohua_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [LCM LoRA SD 1.5 (M001065)](tianyi/models/lcm_lora_sd15/) | [infer.py](tianyi/models/lcm_lora_sd15/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [LCM LoRA SDXL (M001066)](tianyi/models/lcm_lora_sdxl/) | [infer.py](tianyi/models/lcm_lora_sdxl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.526 |

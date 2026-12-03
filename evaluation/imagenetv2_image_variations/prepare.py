@@ -8,8 +8,7 @@ from evaluation.tar_images import fetch_images
 ARCHIVE = "https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/d626240be2538720e83103a0e1178d24aca8b12c/imagenetv2-matched-frequency.tar.gz"
 
 
-def prepare(output):
-    fixture = Path(__file__).with_name("images.jsonl")
+def prepare(output, fixture=Path(__file__).with_name("images.jsonl")):
     records = [json.loads(line) for line in fixture.read_text().splitlines()]
     images = fetch_images(ARCHIVE, records, output / "inputs")
     requests = [

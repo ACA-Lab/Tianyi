@@ -1,0 +1,13 @@
+{
+  "checkpoint": {
+    "repo_id": "lambda/stable-diffusion-image-conditioned",
+    "revision": "c24656f0a8ef81625d4fc4ec097dd97971139ad9",
+    "filename": "sd-clip-vit-l14-img-embed_ema_only.ckpt"
+  },
+  "sampling": {
+    "steps": 25,
+    "guidance": 3.0,
+    "height": 512,
+    "width": 512
+  }
+}

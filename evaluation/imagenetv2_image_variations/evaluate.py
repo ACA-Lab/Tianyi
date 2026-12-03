@@ -16,25 +16,34 @@ def main():
         type=Path,
         default=Path("outputs") / MODEL.name / "imagenetv2_variations100",
     )
-    output = parser.parse_args().output_dir.resolve()
+    evaluate(
+        parser.parse_args().output_dir,
+        MODEL,
+        "a100-cu124-py310",
+        "evaluation.imagenetv2_image_variations",
+    )
+
+
+def evaluate(output, model, profile, package):
+    output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     benchmark = [
         ROOT / "scripts/run_a100.sh",
-        "a100-cu124-py310",
+        profile,
         "python",
         "-m",
     ]
     subprocess.run(
-        [*benchmark, "evaluation.imagenetv2_image_variations.prepare"],
+        [*benchmark, f"{package}.prepare"],
         check=True,
         env=env,
     )
     subprocess.run(
-        [MODEL / "run.sh", "--requests", "/outputs/requests.jsonl"], check=True, env=env
+        [model / "run.sh", "--requests", "/outputs/requests.jsonl"], check=True, env=env
     )
     subprocess.run(
-        [*benchmark, "evaluation.imagenetv2_image_variations.score"],
+        [*benchmark, f"{package}.score"],
         check=True,
         env=env,
     )

@@ -959,6 +959,11 @@ case "$profile" in
                 bin=/opt/tianyi/ort1192/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ort1192 -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-sd-image-conditioned)
+                required_label=io.github.aca-lab.tianyi.sd-image-conditioned
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sd-image-conditioned:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-diffree)
                 required_label=io.github.aca-lab.tianyi.diffree
                 required_value=1

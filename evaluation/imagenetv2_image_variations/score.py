@@ -36,11 +36,11 @@ def kernel_distance(reference, generated):
     return float(within / (count * (count - 1)) - 2 * ab.mean())
 
 
-def summarize(reference, generated):
+def summarize(reference, generated, bootstrap_seed=1058):
     reference = reference / np.linalg.norm(reference, axis=1, keepdims=True).clip(1e-12)
     generated = generated / np.linalg.norm(generated, axis=1, keepdims=True).clip(1e-12)
     paired = (reference * generated).sum(axis=1)
-    rng = np.random.default_rng(1058)
+    rng = np.random.default_rng(bootstrap_seed)
     bootstrap = paired[rng.integers(0, len(paired), (2000, len(paired)))].mean(axis=1)
     return {
         "sample_count": len(paired),

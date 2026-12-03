@@ -2768,3 +2768,17 @@ LABEL io.github.aca-lab.tianyi.dexined=1
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/controlnet-aux007 controlnet-aux==0.0.7 \
     && printf '__version__="0.0.7"\n' > /opt/tianyi/controlnet-aux007/controlnet_aux/__init__.py
 LABEL io.github.aca-lab.tianyi.controlnet-aux007=1
+
+# The Lambda image-conditioned checkpoint uses the original LDM and PLMS sampler.
+ARG SD_IMAGE_CONDITIONED_REVISION=c63ca47a9229ff4e43be391500a0e36c472044bf
+RUN root=/opt/tianyi/sd-image-conditioned && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/justinpinkney/stable-diffusion/tar.gz/$SD_IMAGE_CONDITIONED_REVISION" -o /tmp/sd-image-conditioned.tgz \
+    && source="stable-diffusion-$SD_IMAGE_CONDITIONED_REVISION" \
+    && tar -xzf /tmp/sd-image-conditioned.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/ldm" "$source/configs/stable-diffusion/sd-image-condition-finetune.yaml" \
+    && rm /tmp/sd-image-conditioned.tgz \
+    && ln -s /opt/tianyi/diffree/clip /opt/tianyi/diffree/taming "$root/" \
+    && python -m pip install --no-deps --target "$root" omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+    && PYTHONPATH="$root:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint" python -c \
+        "from ldm.models.diffusion.ddpm import LatentDiffusion; from ldm.models.diffusion.plms import PLMSSampler; from ldm.modules.encoders.modules import FrozenCLIPImageEmbedder"
+LABEL io.github.aca-lab.tianyi.sd-image-conditioned=1
