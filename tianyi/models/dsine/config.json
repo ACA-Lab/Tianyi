@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "dylanebert/DSINE",
+    "revision": "1acfe831eda85f55c7bc1b30cae0571cedd34e25",
+    "filename": "dsine.pt"
+  },
+  "architecture": {
+    "NNET_encoder_B": 5,
+    "NNET_decoder_NF": 2048,
+    "NNET_decoder_BN": false,
+    "NNET_decoder_down": 8,
+    "NNET_learned_upsampling": true,
+    "NRN_prop_ps": 5,
+    "NRN_num_iter_train": 5,
+    "NRN_num_iter_test": 5,
+    "NRN_ray_relu": true,
+    "NNET_output_dim": 3,
+    "NNET_feature_dim": 64,
+    "NNET_hidden_dim": 64
+  }
+}
