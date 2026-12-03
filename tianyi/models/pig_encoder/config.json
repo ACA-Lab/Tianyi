@@ -1,0 +1,7 @@
+{
+  "repo_id": "calcuis/pig-encoder",
+  "revision": "9a815b07068e86aba6f4fbf5f8913b544f64907a",
+  "weight_file": "t5xxl_fp32-q4_0.gguf",
+  "clip_type": "sd3",
+  "evaluation_profile": "a100-cu124-pig-encoder"
+}

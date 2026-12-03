@@ -1329,6 +1329,12 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-pig-encoder)
+                required_label=io.github.aca-lab.tianyi.parquet19
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/ComfyUI:/opt/tianyi/calcuis-nodes:/opt/tianyi/parquet19)
+                ;;
             a100-cu124-ltx-edit-plugins)
                 required_label=io.github.aca-lab.tianyi.comfy-edit-plugins
                 required_value=1
