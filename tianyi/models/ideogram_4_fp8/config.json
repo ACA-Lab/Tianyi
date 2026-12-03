@@ -1,0 +1,49 @@
+{
+  "base": {
+    "repo_id": "ideogram-ai/ideogram-4-fp8",
+    "revision": "ee79a7237b519f1402ceacf952f30c8a31ec5073",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/chat_template.jinja",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "unconditional_transformer/config.json",
+      "unconditional_transformer/diffusion_pytorch_model.safetensors",
+      "unconditional_transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "float16",
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_steps": 50,
+    "guidance_scale": 7.5,
+    "raise_on_caption_issues": false,
+    "generator_device": "cpu"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "shift": 1.0,
+    "use_dynamic_shifting": false,
+    "base_shift": 0.5,
+    "max_shift": 1.15,
+    "base_image_seq_len": 256,
+    "max_image_seq_len": 4096,
+    "invert_sigmas": false,
+    "shift_terminal": null,
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "time_shift_type": "exponential",
+    "stochastic_sampling": false
+  }
+}
