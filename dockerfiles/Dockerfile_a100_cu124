@@ -682,6 +682,14 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:$root/i2v:$root/i2v/diffusers-source/src" python -c "from skyreelsinfer.skyreels_video_infer import ModelPaths, SkyReelsVideoInfer"
 LABEL io.github.aca-lab.tianyi.skyreels-v1-i2v=1
 
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/ursa && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/baaivision/URSA/tar.gz/$URSA_REVISION" -o /tmp/ursa.tgz \
+    && tar -xzf /tmp/ursa.tgz --strip-components=1 -C "$root" "URSA-$URSA_REVISION/diffnext" "URSA-$URSA_REVISION/LICENSE" \
+    && rm /tmp/ursa.tgz \
+    && PYTHONPATH="$root" python -c "from diffnext.pipelines import URSAPipeline"
+LABEL io.github.aca-lab.tianyi.ursa=1
+
 COPY hunyuan-video-argv.patch /tmp/hunyuan-video-argv.patch
 RUN . /opt/tianyi/video-sources.env \
     && root=/opt/tianyi/hunyuan-video \

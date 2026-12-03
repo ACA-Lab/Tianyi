@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "BAAI/URSA-0.6B-FSQ320",
+    "revision": "2440a09773270ad8ff1f11ba02185a48c5e9de30",
+    "allow_patterns": [
+      "*.json",
+      "*.safetensors",
+      "*.pth"
+    ]
+  },
+  "prompt_prefix": "motion=9.0, ",
+  "placement": "cuda",
+  "generator_device": "cuda:0",
+  "sampling": {
+    "height": 320,
+    "width": 512,
+    "num_frames": 49,
+    "num_inference_steps": 50,
+    "guidance_scale": 7,
+    "guidance_trunc": 0.9,
+    "max_prompt_length": 320,
+    "negative_prompt": "worst quality, low quality, inconsistent motion, static, still, blurry, jittery, distorted, ugly"
+  },
+  "fps": 12,
+  "vbench_decoded_frames": 49
+}
