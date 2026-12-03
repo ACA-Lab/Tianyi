@@ -1,0 +1,44 @@
+{
+  "generator_device": "cpu",
+  "fps": 25,
+  "sampling": {
+    "height": 512,
+    "width": 768,
+    "num_frames": 81,
+    "num_inference_steps": 50,
+    "guidance_scale": 6.0,
+    "max_sequence_length": 226,
+    "use_dynamic_cfg": false,
+    "negative_prompt": "inconsistent motion, blurry motion, worse quality, degenerate outputs, deformed outputs",
+    "output_type": "pil"
+  },
+  "placement": "model",
+  "transformer": {
+    "repo_id": "finetrainers/crush-smol-v0",
+    "revision": "ac213ac5a4c3491f4b909e751d89a641eb9feed9",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model-00001-of-00002.safetensors",
+      "diffusion_pytorch_model-00002-of-00002.safetensors",
+      "diffusion_pytorch_model.safetensors.index.json"
+    ]
+  },
+  "base": {
+    "repo_id": "zai-org/CogVideoX-5b",
+    "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  }
+}
