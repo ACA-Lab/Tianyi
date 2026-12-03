@@ -15,12 +15,18 @@ URL = "https://data.vision.ee.ethz.ch/csergi/share/davis/DAVIS-2017-trainval-480
 ARCHIVE_SHA256 = "e3d0b5b77c3d031b000a19e0e25e3e2cac65d183755601bc2cf066df1a2aa492"
 
 
-def input_clips():
+def validation_archive():
     cache = Path(torch.hub.get_dir()) / "datasets/davis2017"
     cache.mkdir(parents=True, exist_ok=True)
     archive = cache / "DAVIS-2017-trainval-480p.zip"
     if not archive.is_file():
         torch.hub.download_url_to_file(URL, str(archive), hash_prefix=ARCHIVE_SHA256)
+    return archive
+
+
+def input_clips():
+    archive = validation_archive()
+    cache = archive.parent
     records = json.loads(Path(__file__).with_name("clips.json").read_text())
     with ZipFile(archive) as source:
         for row in records:
