@@ -869,6 +869,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Midjourney v4 PaintArt (M001827)](tianyi/models/midjourney_paintart/) | [infer.py](tianyi/models/midjourney_paintart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [FLUX AWPortraitCN LoRA (M001831)](tianyi/models/shakker_awportrait_cn/) | [infer.py](tianyi/models/shakker_awportrait_cn/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |
 | [FLUX AWPortraitCN2 LoRA (M001832)](tianyi/models/shakker_awportrait_cn2/) | [infer.py](tianyi/models/shakker_awportrait_cn2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
+| [FLUX Film Portrait LoRA (M001833)](tianyi/models/shakker_film_portrait/) | [infer.py](tianyi/models/shakker_film_portrait/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [Shakker FLUX ControlNet Depth (M001834)](tianyi/models/shakker_flux_controlnet_depth/) | [infer.py](tianyi/models/shakker_flux_controlnet_depth/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
 | [Shakker FLUX Add Details (M001837)](tianyi/models/shakker_flux_add_details/) | [infer.py](tianyi/models/shakker_flux_add_details/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.893750 |
 | [Shakker FLUX AntiBlur (M001838)](tianyi/models/shakker_flux_antiblur/) | [infer.py](tianyi/models/shakker_flux_antiblur/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975000 |
