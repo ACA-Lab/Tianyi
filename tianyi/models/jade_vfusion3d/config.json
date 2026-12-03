@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "jadechoghari/vfusion3d",
+    "revision": "463bceac053a87999d40bfb2ce921683d680b060",
+    "allow_patterns": [
+      "config.json",
+      "dino_wrapper2.py",
+      "math_utils.py",
+      "model.safetensors",
+      "modeling.py",
+      "ray_marcher.py",
+      "ray_sampler_part.py",
+      "renderer.py",
+      "synthesizer_part.py",
+      "transformer.py"
+    ]
+  },
+  "image_encoder": {
+    "repo_id": "facebook/dinov2-base",
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "allow_patterns": [
+      "config.json",
+      "preprocessor_config.json"
+    ]
+  }
+}
