@@ -1,0 +1,14 @@
+{
+  "repo_id": "google/ncsnpp-ffhq-256",
+  "revision": "3a2a14b6226883d6ce5458738898d989dcc343eb",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 2000,
+  "batch_size": 1,
+  "generator_device": "cpu",
+  "evaluation": {
+    "profile": "a100-cu124-opencv410",
+    "benchmark": "commons_event_portraits",
+    "batch_size": 8
+  }
+}

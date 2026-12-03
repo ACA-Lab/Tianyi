@@ -514,6 +514,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [NCSN++ LSUN Bedroom (M000751)](tianyi/models/ncsnpp_bedroom/) | [infer.py](tianyi/models/ncsnpp_bedroom/infer.py) | [evaluate.py · LSUN Bedroom KID](evaluation/clean_fid/evaluate.py) | 0.009700636699021397 |
 | [google/ncsnpp-church-256 (M000753)](tianyi/models/ncsnpp_church/) | [infer.py](tianyi/models/ncsnpp_church/infer.py) | [evaluate.py · LSUN Clean-FID](evaluation/clean_fid/evaluate.py) | 80.00502595298184 |
 | [NCSN++ FFHQ 1024 (M000754)](tianyi/models/ncsnpp_ffhq_1024/) | [infer.py](tianyi/models/ncsnpp_ffhq_1024/infer.py) | [evaluate.py · Clean-FID](evaluation/clean_fid/evaluate.py) | 185.649812 |
+| [NCSN++ FFHQ 256 (M000755)](tianyi/models/ncsnpp_ffhq_256/) | [infer.py](tianyi/models/ncsnpp_ffhq_256/infer.py) | [evaluate.py · Clean-FID KID U-statistic (63 portraits)](evaluation/clean_fid/evaluate.py) | 0.05009843738187625 |
 | [SigLIP SO400M/14 384 (M000756)](tianyi/models/siglip_so400m_384/) | [infer.py](tianyi/models/siglip_so400m_384/infer.py) | [evaluate.py · iNaturalist expected Recall@1](evaluation/inaturalist_text/evaluate.py) | 0.51 |
 | [T5 v1.1 XL (M000757)](tianyi/models/t5_v11_xl/) | [infer.py](tianyi/models/t5_v11_xl/infer.py) | [evaluate.py · WikiText span-denoising NLL](evaluation/wikitext_span_nll/evaluate.py) | 1.0182219732648945 |
 | [T5 v1.1 XXL (M000758)](tianyi/models/t5_v11_xxl/) | [infer.py](tianyi/models/t5_v11_xxl/infer.py) | [evaluate.py · WikiText span exact match](evaluation/wikitext_span/evaluate.py) | 0.33 |
