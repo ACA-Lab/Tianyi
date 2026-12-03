@@ -1,12 +1,9 @@
-"""Run AnyLoRA on a CUDA GPU."""
+"""Run AnyLORA on a CUDA GPU."""
 
-from functools import partial
 from pathlib import Path
 
-from tianyi.models.stable_diffusion import load_pipeline as load_sd_pipeline
+from tianyi.models.stable_diffusion import load_pipeline
 from tianyi.models.text_to_image import run_cli
-
-load_pipeline = partial(load_sd_pipeline, upcast_vae=True)
 
 
 def main():
