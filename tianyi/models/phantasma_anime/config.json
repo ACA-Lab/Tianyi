@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "alvdansen/phantasma-anime",
+    "revision": "33903adfa2118d48b30c6048242a27cfe1c60168",
+    "filename": "araminta_k_phantasma_anime.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  }
+}

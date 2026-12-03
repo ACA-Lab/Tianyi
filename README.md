@@ -96,6 +96,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SDXL Little Tinies (M000126)](tianyi/models/sdxl_little_tinies/) | [infer.py](tianyi/models/sdxl_little_tinies/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [SDXL M3LT (M000127)](tianyi/models/sdxl_m3lt/) | [infer.py](tianyi/models/sdxl_m3lt/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.08125 |
 | [Midsommar Cartoon (M000128)](tianyi/models/midsommar_cartoon/) | [infer.py](tianyi/models/midsommar_cartoon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |
+| [Phantasma Anime (M000129)](tianyi/models/phantasma_anime/) | [infer.py](tianyi/models/phantasma_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.687500 |
 | [Plushy World FLUX (M000130)](tianyi/models/flux_plushy_world/) | [infer.py](tianyi/models/flux_plushy_world/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8374999999999999 |
 | [Pola Photo FLUX (M000131)](tianyi/models/pola_photo_flux/) | [infer.py](tianyi/models/pola_photo_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [Softpasty FLUX Dev (M000132)](tianyi/models/softpasty_flux_dev/) | [infer.py](tianyi/models/softpasty_flux_dev/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
