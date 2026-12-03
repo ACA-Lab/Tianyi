@@ -1,0 +1,72 @@
+[
+  {
+    "sample_index": 0,
+    "image_id": 136,
+    "caption_id": 261999,
+    "caption": "Two giraffes in a room with people looking at them.",
+    "source_sha256": "db678804a652fc15ab7fbdbe5432dd54b1a6856ee07f3e35ff3792c5c97a63de"
+  },
+  {
+    "sample_index": 10,
+    "image_id": 58350,
+    "caption_id": 132460,
+    "caption": "a young woman with a slice of pizza in her mouth",
+    "source_sha256": "60cc4d293f157edef6ea4d229cabdfe76785c0c1a54b063cbf0a633a1deda52d"
+  },
+  {
+    "sample_index": 20,
+    "image_id": 118606,
+    "caption_id": 731241,
+    "caption": "A man riding skis on top of a rail.",
+    "source_sha256": "792960f0e4a5b6f56549c7fc34292f613b40ce20850bdc9840e02cd5f5e31dd0"
+  },
+  {
+    "sample_index": 30,
+    "image_id": 178236,
+    "caption_id": 770901,
+    "caption": "a man running up to hit the tennis ball",
+    "source_sha256": "52ee60288d7ee57aa7455dcb2f81f76de79d68ededed4273aeb1b31ba9e9c723"
+  },
+  {
+    "sample_index": 40,
+    "image_id": 235621,
+    "caption_id": 320863,
+    "caption": "A person sitting on rocks near the water holding a surfboard.",
+    "source_sha256": "77475f728e3230b75c4d86d7fa1c195c6d75d2eb40326dff9f3cc173fa94b877"
+  },
+  {
+    "sample_index": 50,
+    "image_id": 294918,
+    "caption_id": 776118,
+    "caption": "some people bicycles sunglasses cars and some buildings",
+    "source_sha256": "dc6f7f9d5e33989443c7ae13b414389b1651a6561f0dfada8fc882bcc5672f51"
+  },
+  {
+    "sample_index": 60,
+    "image_id": 354174,
+    "caption_id": 353363,
+    "caption": "A tennis player looking up for the ball preparing to hit it.",
+    "source_sha256": "5e3b764b04a83be2806132d7e9d215988c7908fcc6356ce9ba8e2586bce9228f"
+  },
+  {
+    "sample_index": 70,
+    "image_id": 411201,
+    "caption_id": 324560,
+    "caption": "A large two level bus near a tall structure.",
+    "source_sha256": "7a968a25e77675ceac6542484a6f97b8c7a8e3060176272db5c4bcc46971c0a4"
+  },
+  {
+    "sample_index": 80,
+    "image_id": 468866,
+    "caption_id": 136206,
+    "caption": "A desert pastry with a filling in the middle.",
+    "source_sha256": "9258bd1fb59c65307386e70c1ebde6b8c6a3e56a4294a41faa3280ddafd8d650"
+  },
+  {
+    "sample_index": 90,
+    "image_id": 528030,
+    "caption_id": 333671,
+    "caption": "A man wearing a blue tie and a shirt.",
+    "source_sha256": "42fe2667eb7fbdc4ff720c71bd027c3a7766b211931cbe7ad910da1b9d7198eb"
+  }
+]

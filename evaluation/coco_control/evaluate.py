@@ -1,4 +1,4 @@
-"""Evaluate an SD 1.5 ControlNet on its recorded condition-consistency benchmark."""
+"""Evaluate an image generator on its recorded COCO condition benchmark."""
 
 import argparse
 import json
@@ -20,9 +20,12 @@ def main():
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
     dataset = config.get("condition_dataset", "coco_control")
-    output = (
-        args.output_dir or Path("outputs") / args.model / f"{dataset}25"
-    ).resolve()
+    subset = (
+        Path(config["condition_fixtures"]).stem
+        if "condition_fixtures" in config
+        else f"{dataset}25"
+    )
+    output = (args.output_dir or Path("outputs") / args.model / subset).resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     launcher = ROOT / "scripts/run_a100.sh"

@@ -102,7 +102,9 @@ if __name__ == "__main__":
     )
     protocol = load_protocol(config["coco_condition"])
     if mode == "prepare":
-        fixtures = json.loads((HERE / "samples.json").read_text())
+        fixtures = json.loads(
+            (HERE / config.get("condition_fixtures", "samples.json")).read_text()
+        )
         write_requests(OUTPUT, protocol, coco_sources(OUTPUT, fixtures))
     else:
         score(OUTPUT, protocol, numpy_mean=config.get("numpy_mean", False))
