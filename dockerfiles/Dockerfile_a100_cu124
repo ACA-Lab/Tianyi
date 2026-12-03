@@ -454,6 +454,14 @@ RUN python -m pip install --no-deps --target /opt/tianyi/allegro-caption beautif
 LABEL io.github.aca-lab.tianyi.allegro-caption=1
 
 RUN . /opt/tianyi/video-sources.env \
+    && mkdir -p /opt/tianyi/allegro \
+    && curl -fsSL "https://codeload.github.com/rhymes-ai/Allegro/tar.gz/$ALLEGRO_REVISION" -o /tmp/allegro.tgz \
+    && tar -xzf /tmp/allegro.tgz --strip-components=1 -C /opt/tianyi/allegro --wildcards \
+        '*/single_inference_ti2v.py' '*/allegro/models' '*/allegro/pipelines' '*/LICENSE.txt' '*/NOTICE' \
+    && rm /tmp/allegro.tgz
+LABEL io.github.aca-lab.tianyi.allegro-native=1
+
+RUN . /opt/tianyi/video-sources.env \
     && mkdir -p /opt/tianyi/vace-preview \
     && curl -fsSL "https://codeload.github.com/ali-vilab/VACE/tar.gz/$VACE_PREVIEW_REVISION" \
        | tar -xz --strip-components=1 -C /opt/tianyi/vace-preview --wildcards \

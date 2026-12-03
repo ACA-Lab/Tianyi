@@ -21,6 +21,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-allegro-native)
+                required_label=io.github.aca-lab.tianyi.allegro-native
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/allegro:/opt/tianyi/allegro-caption)
+                ;;
             a100-cu124-allegro-caption)
                 required_label=io.github.aca-lab.tianyi.allegro-caption
                 required_value=1

@@ -1,0 +1,34 @@
+{
+  "checkpoint": {
+    "repo_id": "rhymes-ai/Allegro-TI2V",
+    "revision": "eaac4927c4f42eb20cd21d0c2c4e58a8af34cd62",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "prompt_template": "(masterpiece), (best quality), (ultra-detailed), (unwatermarked),\n{} emotional, harmonious, vignette, 4k epic detailed, shot on kodak, 35mm photo,\nsharp focus, high budget, cinemascope, moody, epic, gorgeous",
+  "sampling": {
+    "negative_prompt": "nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality,\nlow quality, normal quality, jpeg artifacts, signature, watermark, username, blurry.",
+    "num_frames": 88,
+    "height": 720,
+    "width": 1280,
+    "num_inference_steps": 100,
+    "guidance_scale": 8,
+    "max_sequence_length": 512
+  },
+  "fps": 15,
+  "video_quality": 6
+}
