@@ -934,6 +934,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Robo Diffusion 2 Base (M001375)](tianyi/models/robo_diffusion_2_base/) | [infer.py](tianyi/models/robo_diffusion_2_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [NAI Anime v1 Curated (M001377)](tianyi/models/nai_anime_v1_curated/) | [infer.py](tianyi/models/nai_anime_v1_curated/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.700000 |
 | [NAI Anime v1 Full (M001378)](tianyi/models/nai_anime_v1_full/) | [infer.py](tianyi/models/nai_anime_v1_full/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
+| [NAI Anime V2 (M001379)](tianyi/models/nai_anime_v2/) | [infer.py](tianyi/models/nai_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.56875 |
 | [Z-Image Alexandra Chando LoRA (M001381)](tianyi/models/z_image_alexandra_chando/) | [infer.py](tianyi/models/z_image_alexandra_chando/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [Obama portrait DDPM (M001382)](tianyi/models/obama_ddpm/) | [infer.py](tianyi/models/obama_ddpm/infer.py) | [evaluate.py · Clean-FID KID (53 portraits)](evaluation/obama_portraits/evaluate.py) | 0.1942650483230064 |
 | [Wan 1.3B Experimental E14 (M001383)](tianyi/models/wan_1_3b_exp_e14/) | [infer.py](tianyi/models/wan_1_3b_exp_e14/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.672002 |
