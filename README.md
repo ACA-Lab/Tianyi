@@ -1563,6 +1563,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [ImageReward (M002329)](tianyi/models/image_reward/) | [infer.py](tianyi/models/image_reward/infer.py) | [evaluate.py · Official pairwise preference accuracy](evaluation/image_reward/evaluate.py) | 0.6515080481325207 |
 | [ZB-Tech Text-to-Image (M002333)](tianyi/models/zb_tech_text_to_image/) | [infer.py](tianyi/models/zb_tech_text_to_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [SiT-ReDi XL/2 (M002334)](tianyi/models/sit_redi_xl2/) | [infer.py](tianyi/models/sit_redi_xl2/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 163.424285 |
+| [DiP ImageNet (M002335)](tianyi/models/dip_imagenet/) | [infer.py](tianyi/models/dip_imagenet/infer.py) | [evaluate.py · Clean-FID (ImageNet 100)](evaluation/imagenet_class_fid/evaluate.py) | 189.01897814000324 |
 | [MV-DUSt3R (M002337)](tianyi/models/mv_dust3r/) | [infer.py](tianyi/models/mv_dust3r/infer.py) | [evaluate.py · 7-Scenes reference-view AbsRel](evaluation/seven_scenes_reference/evaluate.py) | 0.0522209107875824 |
 | [LLaMA-Mesh (language component) (M002339)](tianyi/models/llama_mesh/) | [infer.py](tianyi/models/llama_mesh/infer.py) | [evaluate.py · PIQA 100 accuracy](evaluation/piqa/evaluate.py) | 0.77 |
 | [Ziyaad30 Pyramid-Flow SD3 (M002342)](tianyi/models/ziyaad_pyramid_flow_sd3/) | [infer.py](tianyi/models/ziyaad_pyramid_flow_sd3/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.732256 |

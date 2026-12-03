@@ -1,0 +1,24 @@
+{
+  "model": {
+    "repo_id": "zhen-nan/DiP",
+    "revision": "9c2ecc1e2b283cc6e16c79b7619cf6e683abb797",
+    "filename": "model.ckpt"
+  },
+  "architecture": {
+    "in_channels": 3,
+    "patch_size": 16,
+    "num_groups": 16,
+    "hidden_size": 1152,
+    "hidden_size_x": 64,
+    "num_blocks": 30,
+    "num_cond_blocks": 26,
+    "nerf_mlpratio": 2,
+    "num_classes": 1000
+  },
+  "sampling": {
+    "num_steps": 100,
+    "guidance": 1.0,
+    "guidance_interval_min": 0.1,
+    "guidance_interval_max": 1.0
+  }
+}
