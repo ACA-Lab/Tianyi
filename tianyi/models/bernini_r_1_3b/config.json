@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "neuregex/Bernini-1.3B-ComfyUI",
+      "revision": "a34c3f96f60566e47b8729712ac92a29f87955b1",
+      "filename": "bernini_r_1.3B-bf16.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "neuregex/Bernini-1.3B-ComfyUI",
+      "revision": "a34c3f96f60566e47b8729712ac92a29f87955b1",
+      "filename": "text_encoders/umt5-xxl-encoder-Q5_K_M.gguf",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "neuregex/Bernini-1.3B-ComfyUI",
+      "revision": "a34c3f96f60566e47b8729712ac92a29f87955b1",
+      "filename": "vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "custom_nodes": "/opt/tianyi/bernini-r/nodes",
+  "vbench_decoded_frames": 33
+}
