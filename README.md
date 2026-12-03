@@ -46,6 +46,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AnimeBackgroundGAN-Miyazaki (M000065)](tianyi/models/anime_background_gan_miyazaki/) | [infer.py](tianyi/models/anime_background_gan_miyazaki/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.354 |
 | [AnimeBackgroundGAN-Shinkai (M000066)](tianyi/models/anime_background_gan_shinkai/) | [infer.py](tianyi/models/anime_background_gan_shinkai/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.398 |
 | [SD Anime Futuristic Armor (M000067)](tianyi/models/sd_anime_futuristic_armor/) | [infer.py](tianyi/models/sd_anime_futuristic_armor/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.29375 |
+| [FALAI FLUX.2-dev Turbo Q8_0 (M000069)](tianyi/models/falai_flux2_dev_turbo_q8_0/) | [infer.py](tianyi/models/falai_flux2_dev_turbo_q8_0/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.99375 |
 | [FLUX Ghibsky Illustration LoRA (M000070)](tianyi/models/flux_ghibsky_illustration/) | [infer.py](tianyi/models/flux_ghibsky_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Wan 1.3B CausVid Musubi (M000071)](tianyi/models/wan13b_causvid_musubi/) | [infer.py](tianyi/models/wan13b_causvid_musubi/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.441623 |
 | [I2VGen-XL (M000072)](tianyi/models/i2vgen_xl/) | [infer.py](tianyi/models/i2vgen_xl/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.754091 |
