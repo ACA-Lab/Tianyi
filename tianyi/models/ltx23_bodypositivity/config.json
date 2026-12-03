@@ -1,0 +1,41 @@
+{
+  "models": [
+    {
+      "repo_id": "TheBurgstall/ltx-2.3-bodypositivity-lora",
+      "revision": "0a1870ed21ce7c7c563e4889be604334ea625283",
+      "filename": "bodypositivity-ltx-2.3-rank32-step02750.safetensors",
+      "folder": "loras",
+      "sha256": "0bd1b21e190dd8bf73a8ac23b20246e009415cb6733ff8cbc316288be7ecdb7d"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+      "folder": "loras",
+      "sha256": "f5d4953f3386197a4b4f5abdb17616ff256171e8075c111d6e7d2dfa6e823b3a"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "12"
+  ],
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_17f_synthetic_zoom_1of5"
+}

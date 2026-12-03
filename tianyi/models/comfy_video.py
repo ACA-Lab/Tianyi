@@ -216,6 +216,7 @@ def run_image_workflow(
     format_prompt=str,
     center_crop=None,
     prepare_image=None,
+    prepare_video=None,
     prepare_adapter=None,
     copy_input=False,
     prompt_key="text",
@@ -254,7 +255,10 @@ def run_image_workflow(
                         if len(nodes) == 1
                         else f"input-{i:03d}-{index}"
                     )
-                    if copy_input:
+                    if prepare_video:
+                        name = f"{stem}.mp4"
+                        prepare_video(source_path, work / "input" / name)
+                    elif copy_input:
                         source = Path(source_path)
                         name = f"{stem}{source.suffix}"
                         shutil.copyfile(source, work / "input" / name)
@@ -269,7 +273,7 @@ def run_image_workflow(
                             if prepare_image:
                                 image = prepare_image(image, request)
                             image.save(work / "input" / name)
-                    graph[node]["inputs"]["image"] = name
+                    graph[node]["inputs"]["file" if prepare_video else "image"] = name
                 if control_node:
                     control = Path(request["control"])
                     control_name = f"control-{i:03d}{control.suffix}"
