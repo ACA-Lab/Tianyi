@@ -84,6 +84,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Film Foto (M000123)](tianyi/models/flux_film_foto/) | [infer.py](tianyi/models/flux_film_foto/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7749999999999999 |
 | [Frosting Lane FLUX (M000124)](tianyi/models/frosting_lane_flux/) | [infer.py](tianyi/models/frosting_lane_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8375 |
 | [Haunted Linework FLUX (M000125)](tianyi/models/haunted_linework_flux/) | [infer.py](tianyi/models/haunted_linework_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
+| [SDXL Little Tinies (M000126)](tianyi/models/sdxl_little_tinies/) | [infer.py](tianyi/models/sdxl_little_tinies/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [Midsommar Cartoon (M000128)](tianyi/models/midsommar_cartoon/) | [infer.py](tianyi/models/midsommar_cartoon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |
 | [Plushy World FLUX (M000130)](tianyi/models/flux_plushy_world/) | [infer.py](tianyi/models/flux_plushy_world/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8374999999999999 |
 | [Pola Photo FLUX (M000131)](tianyi/models/pola_photo_flux/) | [infer.py](tianyi/models/pola_photo_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
