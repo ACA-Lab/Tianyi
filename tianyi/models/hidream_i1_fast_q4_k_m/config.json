@@ -1,0 +1,48 @@
+{
+  "models": [
+    {
+      "repo_id": "city96/HiDream-I1-Fast-gguf",
+      "revision": "35b44ecb8a958abfa3f6b17f28d8a094f133eb57",
+      "filename": "hidream-i1-fast-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "calcuis/hidream-gguf",
+      "revision": "236df9d1b6b1de1b5340853636650e30bed4c059",
+      "filename": "clip_g_hidream_fp32-f16.gguf",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/hidream-gguf",
+      "revision": "236df9d1b6b1de1b5340853636650e30bed4c059",
+      "filename": "clip_l_hidream_fp32-f16.gguf",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/hidream-gguf",
+      "revision": "236df9d1b6b1de1b5340853636650e30bed4c059",
+      "filename": "t5xxl_fp32-q4_1.gguf",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/hidream-gguf",
+      "revision": "236df9d1b6b1de1b5340853636650e30bed4c059",
+      "filename": "llama-q2_k.gguf",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/hidream-gguf",
+      "revision": "236df9d1b6b1de1b5340853636650e30bed4c059",
+      "filename": "pig_flux_schnell_vae_fp32-f16.gguf",
+      "folder": "vae"
+    }
+  ],
+  "custom_nodes": [
+    "/opt/tianyi/calcuis-nodes",
+    "hidream_gguf_nodes"
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6"
+  ]
+}

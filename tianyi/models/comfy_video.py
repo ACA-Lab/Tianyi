@@ -34,7 +34,10 @@ def prepare_workspace(work, models, resolve=download_weight, *, custom_nodes=Non
         (work / folder).mkdir()
     folders = {spec["folder"]: spec["folder"] for spec in models}
     if custom_nodes:
-        folders["custom_nodes"] = str(Path(__file__).resolve().parent / custom_nodes)
+        roots = [custom_nodes] if isinstance(custom_nodes, str) else custom_nodes
+        folders["custom_nodes"] = "\n".join(
+            str(Path(__file__).resolve().parent / root) for root in roots
+        )
     paths = {"tianyi": {"base_path": str(work / "models"), **folders}}
     (work / "paths.yaml").write_text(json.dumps(paths))
     for spec in models:
