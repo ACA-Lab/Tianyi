@@ -1468,6 +1468,14 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from dust3r.model import AsymmetricCroCo3DStereoMultiView; from dust3r.inference import inference_mv; from dust3r.utils.image import load_images"
 LABEL io.github.aca-lab.tianyi.mv-dust3r=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/streamvggt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/wzzheng/StreamVGGT/tar.gz/$STREAMVGGT_REVISION" -o /tmp/streamvggt.tgz \
+    && tar -xzf /tmp/streamvggt.tgz --strip-components=1 -C "$root" --wildcards '*/src/streamvggt' '*/LICENSE.txt' \
+    && rm /tmp/streamvggt.tgz \
+    && PYTHONPATH="$root/src" /opt/python310/bin/python -c "from streamvggt.models.streamvggt import StreamVGGT; from streamvggt.utils.load_fn import load_and_preprocess_images"
+LABEL io.github.aca-lab.tianyi.streamvggt=1
+
 # The complete MapAnything weights include the DINO encoder.
 COPY mapanything-local-dino.patch /tmp/mapanything-local-dino.patch
 RUN . /opt/tianyi/model-sources.env \

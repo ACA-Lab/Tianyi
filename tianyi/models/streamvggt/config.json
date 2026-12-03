@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "lch01/StreamVGGT",
+    "revision": "f9ba55b1955bc4f34337c51142158a9aa2862c7f",
+    "filename": "checkpoints.pth"
+  },
+  "evaluation_profile": "a100-cu124-streamvggt"
+}
