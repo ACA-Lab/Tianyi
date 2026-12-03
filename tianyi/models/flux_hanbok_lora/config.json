@@ -1,0 +1,34 @@
+{
+  "lora": {
+    "repo_id": "seawolf2357/hanbok",
+    "revision": "50baf043eb36e5c73cb91dbb9bdd9549a09bb592",
+    "filename": "hanbok.safetensors"
+  },
+  "upcast_vae": true,
+  "cpu_offload": true,
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "shift": 3.0,
+    "use_dynamic_shifting": true,
+    "base_shift": 0.5,
+    "max_shift": 1.15,
+    "base_image_seq_len": 256,
+    "max_image_seq_len": 4096,
+    "invert_sigmas": false,
+    "shift_terminal": null,
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "time_shift_type": "exponential",
+    "stochastic_sampling": false
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "negative_prompt": "",
+    "max_sequence_length": 256
+  }
+}
