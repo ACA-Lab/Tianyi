@@ -943,6 +943,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit 2509 Book Flatten and Crop (M002005)](tianyi/models/qwen_edit_book_flatten/) | [infer.py](tianyi/models/qwen_edit_book_flatten/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.764 |
 | [Ranma Diffusion (M002008)](tianyi/models/ranma_diffusion/) | [infer.py](tianyi/models/ranma_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [HunyuanDiT v1.2 (M002010)](tianyi/models/hunyuandit_v1_2/) | [infer.py](tianyi/models/hunyuandit_v1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9624999999999999 |
+| [TencentARC Flux-Mini (M002036)](tianyi/models/tencent_flux_mini/) | [infer.py](tianyi/models/tencent_flux_mini/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [T2I-Adapter Canny for SDXL (M002047)](tianyi/models/t2i_adapter_canny_sdxl/) | [infer.py](tianyi/models/t2i_adapter_canny_sdxl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.54 |
 | [SDXL T2I-Adapter MiDaS Depth (M002048)](tianyi/models/t2i_adapter_midas_sdxl/) | [infer.py](tianyi/models/t2i_adapter_midas_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [SDXL T2I-Adapter PiDiNet Sketch (M002052)](tianyi/models/t2i_adapter_pidinet_sdxl/) | [infer.py](tianyi/models/t2i_adapter_pidinet_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
