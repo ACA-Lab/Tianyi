@@ -1136,6 +1136,7 @@ FROM geometry_build AS llama_build
 COPY llama-choice-log.patch /tmp/llama-choice-log.patch
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/llama-b4132 \
+    && echo "$CUDA_HOME/targets/x86_64-linux/lib" > /etc/ld.so.conf.d/cuda-toolkit.conf && ldconfig \
     && python -m pip install cmake==3.30.5 \
     && mkdir -p /tmp/llama-src "$root" \
     && curl -fsSL "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/$LLAMA_B4132_REVISION" -o /tmp/llama.tgz \
