@@ -1010,6 +1010,11 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-int8-fast)
+                required_label=io.github.aca-lab.tianyi.int8-fast
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                ;;
             a100-cu124-ltx-gguf)
                 required_label=io.github.aca-lab.tianyi.gguf
                 required_value=1

@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "repo_id": "CornLogic/10EROS_1.4_Int8_ConvRot",
+      "revision": "58411c00a3a589ed49434d871f2078b0dd9e9ac3",
+      "filename": "10Eros_v1.4_Bob_DMD_INT8_Convrot.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders"
+    }
+  ],
+  "custom_nodes": "/opt/tianyi/int8-fast/nodes",
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}

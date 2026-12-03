@@ -690,6 +690,13 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root" python -c "from diffnext.pipelines import URSAPipeline"
 LABEL io.github.aca-lab.tianyi.ursa=1
 
+RUN . /opt/tianyi/video-sources.env \
+    && nodes=/opt/tianyi/int8-fast/nodes/ComfyUI-INT8-Fast && mkdir -p "$nodes" \
+    && curl -fsSL "https://codeload.github.com/BobJohnson24/ComfyUI-INT8-Fast/tar.gz/$INT8_FAST_REVISION" -o /tmp/int8-fast.tgz \
+    && tar -xzf /tmp/int8-fast.tgz --strip-components=1 -C "$nodes" --wildcards --no-wildcards-match-slash '*/LICENSE' '*/*.py' '*/js' \
+    && rm /tmp/int8-fast.tgz
+LABEL io.github.aca-lab.tianyi.int8-fast=1
+
 COPY hunyuan-video-argv.patch /tmp/hunyuan-video-argv.patch
 RUN . /opt/tianyi/video-sources.env \
     && root=/opt/tianyi/hunyuan-video \

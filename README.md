@@ -275,6 +275,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Complex Lineart (M000404)](tianyi/models/complex_lineart/) | [infer.py](tianyi/models/complex_lineart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.375000 |
 | [Scaled LTXV FP16 (M000410)](tianyi/models/scaled_ltxv_fp16/) | [infer.py](tianyi/models/scaled_ltxv_fp16/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.615354 |
 | [seek.art MEGA (M000411)](tianyi/models/seek_art_mega/) | [infer.py](tianyi/models/seek_art_mega/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
+| [10Eros v1.4 INT8 ConvRot (M000415)](tianyi/models/ltx23_10eros_int8_convrot/) | [infer.py](tianyi/models/ltx23_10eros_int8_convrot/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7959513749510795 |
 | [SketchStyle (M000416)](tianyi/models/sketchstyle_cutesexyrobutts/) | [infer.py](tianyi/models/sketchstyle_cutesexyrobutts/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.425 |
 | [BPModel (M000418)](tianyi/models/bp_model/) | [infer.py](tianyi/models/bp_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
 | [Arcane Jinx LTX 2.3 (M000420)](tianyi/models/arcane_jinx_ltx/) | [infer.py](tianyi/models/arcane_jinx_ltx/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.626386 |
