@@ -59,6 +59,13 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-candle-video)
+                required_label=io.github.aca-lab.tianyi.candle-video
+                required_value=1
+                nvidia=/opt/python310/lib/python3.10/site-packages/nvidia
+                runtime_env=(-e LD_LIBRARY_PATH="$nvidia/cudnn/lib:$nvidia/cuda_runtime/lib:$nvidia/cublas/lib:$nvidia/curand/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib")
+                ;;
+
             a100-cu124-live2diff)
                 required_label=io.github.aca-lab.tianyi.live2diff
                 required_value=1

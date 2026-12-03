@@ -942,6 +942,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Virtual Try-On Kontext LoRA (M001511)](tianyi/models/virtual_tryon_kontext_lora/) | [infer.py](tianyi/models/virtual_tryon_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.686 |
 | [Kontext Chinese Ink (M001512)](tianyi/models/kontext_chinese_ink/) | [infer.py](tianyi/models/kontext_chinese_ink/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.724 |
 | [UltraFlux V1 (M001513)](tianyi/models/ultraflux_v1/) | [infer.py](tianyi/models/ultraflux_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
+| [Candle LTX-Video 0.9.8 2B Distilled (M001514)](tianyi/models/candle_ltx_video_098_2b/) | [infer.py](tianyi/models/candle_ltx_video_098_2b/infer.py) | [evaluate.py · VBench 16-dimension mean](evaluation/vbench_t2v/evaluate.py) | 0.717226 |
 | [RealVisXL V4 Inpainting (M001515)](tianyi/models/realvisxl_v4_inpainting/) | [infer.py](tianyi/models/realvisxl_v4_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.51 |
 | [Plat Diffusion (M001516)](tianyi/models/plat_diffusion/) | [infer.py](tianyi/models/plat_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.25625000000000003 |
 | [PVC (M001517)](tianyi/models/pvc/) | [infer.py](tianyi/models/pvc/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.39375 |

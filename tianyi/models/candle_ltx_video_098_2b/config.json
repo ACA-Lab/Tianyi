@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "oxide-lab/LTX-Video-0.9.8-2B-distilled",
+    "revision": "97a56ae43148edc6a4d26efc9e35811458ad9a24",
+    "allow_patterns": [
+      "ltxv-2b-0.9.8-distilled.safetensors",
+      "text_encoder_gguf/t5-v1_1-xxl-encoder-Q5_K_M.gguf",
+      "text_encoder_gguf/tokenizer.json"
+    ]
+  },
+  "unified_checkpoint": "ltxv-2b-0.9.8-distilled.safetensors",
+  "arguments": [
+    "--device",
+    "cuda",
+    "--ltxv-version",
+    "0.9.8-2b-distilled",
+    "--height",
+    "512",
+    "--width",
+    "768",
+    "--num-frames",
+    "97",
+    "--frames",
+    "--gif"
+  ]
+}
