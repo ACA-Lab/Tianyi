@@ -1,0 +1,16 @@
+{
+  "repo_id": "google/ddpm-bedroom-256",
+  "revision": "d6ccd889ac8a4c072ae35e63fed664718cdaa060",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "lsun_validation",
+    "reference_count": 300,
+    "batch_size": 32,
+    "kid_seed": 0,
+    "category": "bedroom"
+  }
+}

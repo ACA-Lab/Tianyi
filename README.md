@@ -292,6 +292,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Fuse It Kontext LoRA (M000726)](tianyi/models/fuse_it_kontext_lora/) | [infer.py](tianyi/models/fuse_it_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.684 |
 | [Light Fix Kontext LoRA (M000728)](tianyi/models/light_fix_kontext_lora/) | [infer.py](tianyi/models/light_fix_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.686 |
 | [Sketch to Image Kontext LoRA (M000729)](tianyi/models/sketch_to_image_kontext_lora/) | [infer.py](tianyi/models/sketch_to_image_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.596 |
+| [google/ddpm-bedroom-256 (M000734)](tianyi/models/google_ddpm_bedroom/) | [infer.py](tianyi/models/google_ddpm_bedroom/infer.py) | [evaluate.py · LSUN Clean-FID](evaluation/clean_fid/evaluate.py) | 89.36486678358156 |
 | [Counterfeit v2.0 (M000762)](tianyi/models/counterfeit_v2_0/) | [infer.py](tianyi/models/counterfeit_v2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Counterfeit v2.5 (M000763)](tianyi/models/counterfeit_v2_5/) | [infer.py](tianyi/models/counterfeit_v2_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [CounterfeitXL (M000765)](tianyi/models/counterfeit_xl/) | [infer.py](tianyi/models/counterfeit_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
