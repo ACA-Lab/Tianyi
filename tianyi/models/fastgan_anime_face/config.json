@@ -1,0 +1,12 @@
+{
+  "repo_id": "huggan/fastgan-few-shot-anime-face",
+  "revision": "1215d6bb570f1e96962f24cb50f1398a62e12ff7",
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "anime_faces_zip",
+    "reference_count": 1000,
+    "generated_size": 64,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}

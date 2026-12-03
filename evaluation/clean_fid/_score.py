@@ -8,8 +8,10 @@ from pathlib import Path
 import cleanfid
 import torch
 from cleanfid import fid
+from PIL import Image
 
 from evaluation.clean_fid._reference import (
+    anime_faces_zip,
     architecture_photos,
     celeba_hq_faces,
     cifar_test,
@@ -89,6 +91,8 @@ def main():
                 count = shoe_photos(reference)
             elif dataset == "pixel_art_backgrounds":
                 count = pixel_art_backgrounds(reference)
+            elif dataset == "anime_faces_zip":
+                count = anime_faces_zip(reference, protocol["reference_count"])
             elif dataset == "few_shot_anime_faces":
                 count = few_shot_anime_faces(reference, protocol["reference_size"])
             elif dataset == "hf_parquet_rgb":
@@ -111,6 +115,16 @@ def main():
                 raise ValueError(
                     f"Expected {protocol['reference_count']} reference images, got {count}"
                 )
+            if size := protocol.get("generated_size"):
+                resized = working / "generated"
+                resized.mkdir()
+                for path in sorted(generated.glob("*.png")):
+                    with Image.open(path) as image:
+                        rgb = image.convert("RGB").resize(
+                            (size, size), Image.Resampling.LANCZOS
+                        )
+                        rgb.save(resized / path.name)
+                generated = resized
             score, kid = score_folders(
                 generated,
                 reference,

@@ -1229,6 +1229,11 @@ case "$profile" in
                 required_value=2
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/xflux -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false)
                 ;;
+            a100-cu124-fastgan)
+                required_label=io.github.aca-lab.tianyi.fastgan
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/fastgan)
+                ;;
             a100-cu124-huggingnft)
                 required_label=io.github.aca-lab.tianyi.huggingnft
                 required_value=1

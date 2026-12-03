@@ -117,6 +117,32 @@ def pixel_art_backgrounds(directory):
     return len(rows)
 
 
+def anime_faces_zip(directory, count):
+    path = hf_hub_download(
+        "huggan/anime-faces",
+        "data.zip",
+        repo_type="dataset",
+        revision="67ebcf8c69b45feb3883d695f04227078a6c9da9",
+    )
+
+    def rank(member):
+        key = "M000844-anime-face-reference-v1:" + Path(member).name
+        return hashlib.sha256(key.encode()).digest()
+
+    with zipfile.ZipFile(path) as archive:
+        members = sorted(
+            (
+                name
+                for name in archive.namelist()
+                if name.rpartition("/")[0] == "data" and name.endswith(".png")
+            ),
+            key=rank,
+        )[:count]
+        for index, name in enumerate(members):
+            (directory / f"{index:04d}.png").write_bytes(archive.read(name))
+    return len(members)
+
+
 def few_shot_anime_faces(directory, size):
     manifest = Path(__file__).with_name("few_shot_anime_face.sha256")
     digests = manifest.read_text().splitlines()

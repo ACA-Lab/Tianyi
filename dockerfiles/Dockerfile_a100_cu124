@@ -2471,5 +2471,20 @@ RUN root=/opt/tianyi/zoedepth \
     && PYTHONPATH="$root/zoe" /opt/python310/bin/python -c "from zoedepth.models.builder import build_model; from zoedepth.utils.misc import colorize"
 LABEL io.github.aca-lab.tianyi.zoedepth=1
 
+# HugGAN FastGAN supplies the generator architecture that matches its checkpoints.
+COPY fastgan.env /opt/tianyi/fastgan.env
+RUN . /opt/tianyi/fastgan.env \
+    && root=/opt/tianyi/fastgan \
+    && package="$root/huggan_fastgan" \
+    && mkdir -p "$package" \
+    && source="https://huggingface.co/huggan/fastgan-few-shot-anime-face/resolve/$FASTGAN_SOURCE_REVISION" \
+    && for file in models.py layers.py utils.py; do curl -fsSL --retry 3 "$source/$file" -o "$package/$file" || exit 1; done \
+    && sed -i -e 's/^from utils import /from .utils import /' \
+              -e 's/^from layers import /from .layers import /' \
+              -e 's/^from huggan.pytorch.huggan_mixin import HugGANModelHubMixin$/from huggingface_hub import PyTorchModelHubMixin as HugGANModelHubMixin/' \
+              "$package/models.py" \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from huggan_fastgan.models import Generator"
+LABEL io.github.aca-lab.tianyi.fastgan=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
