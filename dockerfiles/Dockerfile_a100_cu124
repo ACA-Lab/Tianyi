@@ -1410,8 +1410,7 @@ RUN . /opt/tianyi/model-sources.env \
         | tar xz --strip-components=1 -C /tmp/cumesh/third_party/cubvh \
     && curl -fsSL "https://codeload.github.com/eigen-mirror/eigen/tar.gz/$TRELLIS2_CUBVH_EIGEN_REVISION" \
         | tar xz --strip-components=1 -C /tmp/cumesh/third_party/cubvh/third_party/eigen \
-    && curl -fsSL "https://codeload.github.com/eigen-mirror/eigen/tar.gz/$TRELLIS2_OVOXEL_EIGEN_REVISION" \
-        | tar xz --strip-components=1 -C /opt/trellis2-src/o-voxel/third_party/eigen \
+    && cp -a /tmp/cumesh/third_party/cubvh/third_party/eigen/. /opt/trellis2-src/o-voxel/third_party/eigen/ \
     && curl -fsSL "https://codeload.github.com/JeffreyXiang/FlexGEMM/tar.gz/$TRELLIS2_FLEXGEMM_REVISION" \
         | tar xz --strip-components=1 -C /tmp/flexgemm \
     && curl -fsSL "https://codeload.github.com/EasternJournalist/utils3d/tar.gz/$TRELLIS2_UTILS3D_REVISION" \
