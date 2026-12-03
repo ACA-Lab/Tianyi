@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "SeeSee21/Z-Anime",
+    "revision": "0f5fb51464638a2f7328a1d74590281e63e1fde2",
+    "allow_patterns": [
+      "diffusers/model_index.json",
+      "diffusers/scheduler/scheduler_config.json",
+      "diffusers/text_encoder/config.json",
+      "diffusers/text_encoder/generation_config.json",
+      "diffusers/tokenizer/added_tokens.json",
+      "diffusers/tokenizer/chat_template.jinja",
+      "diffusers/tokenizer/merges.txt",
+      "diffusers/tokenizer/special_tokens_map.json",
+      "diffusers/tokenizer/tokenizer_config.json",
+      "diffusers/tokenizer/vocab.json",
+      "diffusers/transformer/config.json",
+      "diffusers/transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "diffusers/transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "diffusers/transformer/diffusion_pytorch_model.safetensors.index.json",
+      "diffusers/vae/config.json",
+      "diffusers/vae/diffusion_pytorch_model.safetensors",
+      "text_encoder/qwen_3_4b-bf16.safetensors"
+    ]
+  },
+  "text_encoder_file": "text_encoder/qwen_3_4b-bf16.safetensors",
+  "sampling": {
+    "generator_device": "cuda:0",
+    "num_inference_steps": 40,
+    "guidance_scale": 4.0,
+    "max_sequence_length": 512
+  }
+}
