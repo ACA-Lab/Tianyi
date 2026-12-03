@@ -1,0 +1,13 @@
+--- a/openlrm/runners/__init__.py
++++ b/openlrm/runners/__init__.py
+@@ -20 +19,0 @@
+-from .train import *
+--- a/openlrm/datasets/__init__.py
++++ b/openlrm/datasets/__init__.py
+@@ -16 +15,0 @@
+-from .mixer import MixerDataset
+--- a/openlrm/models/encoders/dinov2_wrapper.py
++++ b/openlrm/models/encoders/dinov2_wrapper.py
+@@ -44 +44 @@
+-    def _build_dinov2(model_name: str, modulation_dim: int = None, pretrained: bool = True):
++    def _build_dinov2(model_name: str, modulation_dim: int = None, pretrained: bool = False):

@@ -1452,6 +1452,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LLaMA-Mesh (language component) (M002339)](tianyi/models/llama_mesh/) | [infer.py](tianyi/models/llama_mesh/infer.py) | [evaluate.py · PIQA 100 accuracy](evaluation/piqa/evaluate.py) | 0.77 |
 | [Ziyaad30 Pyramid-Flow SD3 (M002342)](tianyi/models/ziyaad_pyramid_flow_sd3/) | [infer.py](tianyi/models/ziyaad_pyramid_flow_sd3/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.732256 |
 | [Qwen 2511 Lighting Remap (M002345)](tianyi/models/qwen_lighting_remap/) | [infer.py](tianyi/models/qwen_lighting_remap/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
+| [OpenLRM Objaverse Base (M002347)](tianyi/models/openlrm_obj_base/) | [infer.py](tianyi/models/openlrm_obj_base/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.018074787341941886 |
 
 ## Inference
 

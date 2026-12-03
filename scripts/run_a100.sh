@@ -166,6 +166,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/slam3r -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-openlrm)
+                required_label=io.github.aca-lab.tianyi.openlrm
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/openlrm -e XFORMERS_DISABLED=1)
+                ;;
             a100-cu124-omnivggt)
                 required_label=io.github.aca-lab.tianyi.omnivggt
                 required_value=1

@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "zxhezexin/openlrm-base-obj-1.0",
+    "revision": "64f8bc9c3ea6210027739b6e2ea2a54e3506997d"
+  },
+  "preset": "infer-s.yaml",
+  "evaluation_profile": "a100-cu124-openlrm",
+  "dino": {
+    "repo_id": "facebook/dino-vitb16",
+    "revision": "da87ea1cae18a080482dec8c748e524f42c1f667"
+  }
+}
