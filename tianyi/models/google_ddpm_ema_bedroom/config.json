@@ -1,0 +1,16 @@
+{
+  "repo_id": "google/ddpm-ema-bedroom-256",
+  "revision": "df329a8d5319a212e813ba83427e4af56760c35f",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "lsun_validation",
+    "reference_count": 300,
+    "batch_size": 16,
+    "kid_seed": 0,
+    "category": "bedroom"
+  }
+}
