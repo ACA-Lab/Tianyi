@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "nDimensional/Clarity",
+    "revision": "1c005d5ae78d672074765f3ed5a69fa3cc42821d",
+    "filename": "Clarity_v3.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
