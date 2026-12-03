@@ -949,6 +949,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Image Edit InStyle (M001533)](tianyi/models/qwen_edit_instyle/) | [infer.py](tianyi/models/qwen_edit_instyle/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.62 |
 | [Qwen Image Edit InSubject (M001534)](tianyi/models/qwen_edit_insubject/) | [infer.py](tianyi/models/qwen_edit_insubject/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.784 |
 | [4xNomos8kDAT (M001536)](tianyi/models/nomos8k_dat_x4/) | [infer.py](tianyi/models/nomos8k_dat_x4/infer.py) | [evaluate.py · DIV2K 4× RGB PSNR (dB)](evaluation/div2k_dat/evaluate.py) | 25.033679039107543 dB |
+| [RealWebPhoto v4 DAT2 (M001537)](tianyi/models/realwebphoto_dat2_x4/) | [infer.py](tianyi/models/realwebphoto_dat2_x4/infer.py) | [evaluate.py · DIV2K 4× RGB PSNR (dB)](evaluation/div2k_dat/evaluate.py) | 25.241282184189544 dB |
 | [PRX 1024 T2I Beta (M001538)](tianyi/models/prx_1024_t2i_beta/) | [infer.py](tianyi/models/prx_1024_t2i_beta/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [PRXPixel T2I (M001539)](tianyi/models/prxpixel_t2i/) | [infer.py](tianyi/models/prxpixel_t2i/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [PixArt-LCM-XL/2 1024 MS (M001543)](tianyi/models/pixart_lcm_xl_2_1024_ms/) | [infer.py](tianyi/models/pixart_lcm_xl_2_1024_ms/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
