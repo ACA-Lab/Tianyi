@@ -17,6 +17,7 @@ from evaluation.clean_fid._reference import (
     cifar_test,
     few_shot_anime_faces,
     golden_retriever,
+    golden_retriever_256,
     hf_parquet_rgb,
     lsun_validation,
     pixel_art_backgrounds,
@@ -99,6 +100,8 @@ def main():
                 count = hf_parquet_rgb(
                     reference, protocol["dataset"], protocol["reference_size"]
                 )
+            elif dataset == "imagenet_golden_retriever_256":
+                count = golden_retriever_256(reference)
             elif dataset == "imagenet_golden_retriever":
                 count = golden_retriever(reference, protocol["dataset"])
             elif dataset == "pokeapi_first_generation":

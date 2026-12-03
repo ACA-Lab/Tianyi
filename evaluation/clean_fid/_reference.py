@@ -182,6 +182,12 @@ def hf_parquet_rgb(directory, source, size):
     return len(images)
 
 
+def golden_retriever_256(directory):
+    from evaluation.imagenet_class_fid.reference import write_references
+
+    return write_references(directory, "golden_retriever_256.csv")
+
+
 def golden_retriever(directory, source):
     import pyarrow.compute as pc
     import pyarrow.parquet as pq

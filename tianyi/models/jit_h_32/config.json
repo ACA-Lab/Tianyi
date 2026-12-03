@@ -1,0 +1,21 @@
+{
+  "model": {
+    "repo_id": "BiliSakura/JiT-diffusers",
+    "revision": "55bc0293ad8e4de5b94f9728e8d3663814c10bb7",
+    "subfolder": "JiT-H-32"
+  },
+  "sampling": {
+    "class_labels": "golden retriever",
+    "num_inference_steps": 50,
+    "guidance_scale": 2.3
+  },
+  "scheduler_shift": 4.0,
+  "evaluation": {
+    "profile": "a100-cu124-parquet19",
+    "reference": "imagenet_golden_retriever_256",
+    "reference_count": 50,
+    "generated_size": 256,
+    "batch_size": 8,
+    "kid_seed": 0
+  }
+}
