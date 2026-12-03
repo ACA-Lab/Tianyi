@@ -665,6 +665,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Nunchaku Qwen-Image-Edit-2509 (M001395)](tianyi/models/nunchaku_qwen_image_edit_2509/) | [infer.py](tianyi/models/nunchaku_qwen_image_edit_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.784 |
 | [Nunchaku SDXL (M001396)](tianyi/models/nunchaku_sdxl/) | [infer.py](tianyi/models/nunchaku_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [AnyFlow FAR Wan 1.3B (M001400)](tianyi/models/anyflow_far_wan_13b/) | [infer.py](tianyi/models/anyflow_far_wan_13b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.721789 |
+| [AnyFlow FAR Wan 14B (M001401)](tianyi/models/anyflow_far_wan_14b/) | [infer.py](tianyi/models/anyflow_far_wan_14b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.704897 |
 | [NVIDIA ChronoEdit 14B (M001405)](tianyi/models/chronoedit_14b/) | [infer.py](tianyi/models/chronoedit_14b/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.676 |
 | [NVIDIA ChronoEdit 14B Upscaler (M001407)](tianyi/models/chronoedit_14b_upscaler/) | [infer.py](tianyi/models/chronoedit_14b_upscaler/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
 | [NVIDIA Qwen-Image-Flash (M001430)](tianyi/models/qwen_image_flash/) | [infer.py](tianyi/models/qwen_image_flash/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
