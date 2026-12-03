@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "shallowdream204/BitDance-14B-16x",
+    "revision": "eb7ba3ca19756c55c2d4ad0054cd50ba8cfadb54",
+    "allow_patterns": [
+      "*.safetensors",
+      "*.json",
+      "merges.txt"
+    ]
+  },
+  "llm_device": "cuda:1",
+  "sampling": {
+    "height": 1024,
+    "width": 1024,
+    "num_sampling_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images": 1
+  }
+}

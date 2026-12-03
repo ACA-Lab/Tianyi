@@ -1045,6 +1045,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Lumatales LoRA (M001846)](tianyi/models/shakker_lumatales/) | [infer.py](tianyi/models/shakker_lumatales/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [SD3.5 Chinese Line Art (M001847)](tianyi/models/sd35_chinese_line_art/) | [infer.py](tianyi/models/sd35_chinese_line_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [SD3.5 Linear Red Light (M001848)](tianyi/models/sd35_linear_red_light/) | [infer.py](tianyi/models/sd35_linear_red_light/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
+| [BitDance-14B-16x (M001849)](tianyi/models/bitdance_14b_16x/) | [infer.py](tianyi/models/bitdance_14b_16x/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.975 |
 | [BitDance-14B-64x (M001850)](tianyi/models/bitdance_14b_64x/) | [infer.py](tianyi/models/bitdance_14b_64x/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.975 |
 | [Origami Wan LoRA (M001851)](tianyi/models/wan_origami_lora/) | [infer.py](tianyi/models/wan_origami_lora/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.724336 |
 | [Versatile Diffusion Dual Guided (M001852)](tianyi/models/versatile_diffusion_dual_guided/) | [infer.py](tianyi/models/versatile_diffusion_dual_guided/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
