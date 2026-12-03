@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "brightside51/IbPRIA2025_Medical_GenSR_Pipeline",
+    "revision": "9abc37b0ce927cd6f13554034e02a8e17441f448",
+    "filename": "lidc/normal/train_RealESRGANx4plus_400k_B12G4/models/net_g_latest.pth"
+  },
+  "evaluation_profile": "a100-cu124-medical-sr"
+}

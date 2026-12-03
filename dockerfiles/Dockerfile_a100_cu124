@@ -1274,6 +1274,11 @@ COPY lhm/fix_legacy_imports.py /tmp/fix_legacy_imports.py
 RUN /opt/lhm-env/bin/python /tmp/fix_legacy_imports.py && rm /tmp/fix_legacy_imports.py
 LABEL io.github.aca-lab.tianyi.lhm=1
 
+RUN target=/opt/tianyi/medical-sr \
+    && /opt/lhm-env/bin/python -m pip install --no-deps --target "$target" realesrgan==0.3.0 \
+    && PYTHONPATH="$target" /opt/lhm-env/bin/python -c "from realesrgan import RealESRGANer; from basicsr.archs.rrdbnet_arch import RRDBNet"
+LABEL io.github.aca-lab.tianyi.medical-sr=1
+
 # COCO captioning uses the upstream BLEU and CIDEr scorers with regex tokenization.
 RUN . /opt/tianyi/video-sources.env \
     && package=/opt/tianyi/coco-caption/pycocoevalcap \

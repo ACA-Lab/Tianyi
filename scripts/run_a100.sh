@@ -820,6 +820,12 @@ case "$profile" in
                 required_value=1
                 bin="/opt/sdxs/bin:$bin"
                 ;;
+            a100-cu124-medical-sr)
+                required_label=io.github.aca-lab.tianyi.medical-sr
+                required_value=1
+                bin="/opt/lhm-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/medical-sr)
+                ;;
             a100-cu124-lhm)
                 required_label=io.github.aca-lab.tianyi.lhm
                 required_value=1
