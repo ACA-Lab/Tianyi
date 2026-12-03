@@ -75,6 +75,7 @@ def run_cli(
     args.output_dir.mkdir(parents=True, exist_ok=True)
     batch_size = config["batch_size"]
     device = config.get("generator_device", "cuda")
+    mode = config.get("output_mode", "RGB")
     for start in range(0, args.count, batch_size):
         positions = range(start, min(start + batch_size, args.count))
         generators = [
@@ -86,4 +87,4 @@ def run_cli(
             num_inference_steps=config["num_inference_steps"],
         ).images
         for i, image in zip(positions, images):
-            image.convert("RGB").save(args.output_dir / f"{i:04d}.png")
+            image.convert(mode).save(args.output_dir / f"{i:04d}.png")

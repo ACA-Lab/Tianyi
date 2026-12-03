@@ -12,7 +12,7 @@ from cleanfid.fid import fid_from_feats, get_files_features
 from cleanfid.inception_torchscript import InceptionV3W
 from PIL import Image
 
-from evaluation.clean_fid.metrics import prepare_inception
+from evaluation.clean_fid.metrics import kid_subset_scores, prepare_inception
 
 
 def reference_crops(fixtures, folder):
@@ -44,23 +44,6 @@ def reference_crops(fixtures, folder):
     return paths
 
 
-def kid_values(reference, generated):
-    rng = np.random.RandomState(20261109)
-    size = 50
-    dim = reference.shape[1]
-    scores = []
-    for _ in range(100):
-        x = reference[rng.choice(len(reference), size, replace=False)]
-        y = generated[rng.choice(len(generated), size, replace=False)]
-        within = (x @ x.T / dim + 1) ** 3 + (y @ y.T / dim + 1) ** 3
-        cross = (x @ y.T / dim + 1) ** 3
-        scores.append(
-            ((within.sum() - np.trace(within)) / (size - 1) - 2 * cross.sum() / size)
-            / size
-        )
-    return np.asarray(scores, dtype=np.float64)
-
-
 def main():
     output = Path("/outputs")
     fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
@@ -77,7 +60,7 @@ def main():
         )
         for files in (refs, generated)
     )
-    kid = kid_values(ref, gen)
+    kid = kid_subset_scores(ref, gen, subset_size=50, num_subsets=100, seed=20261109)
     result = {
         "cleanfid_kid_poly3_subset50_mean": float(kid.mean()),
         "kid_subset_std": float(kid.std(ddof=1)),

@@ -36,3 +36,22 @@ def score_folders(generated, reference, *, batch_size, kid_seed, device="cpu"):
     return float(fid.compute_fid(str(generated), **kwargs)), float(
         fid.compute_kid(str(generated), **kwargs)
     )
+
+
+def kid_subset_scores(first, second, *, subset_size, num_subsets, seed):
+    rng = np.random.RandomState(seed)
+    dim = first.shape[1]
+    scores = []
+    for _ in range(num_subsets):
+        x = first[rng.choice(len(first), subset_size, replace=False)]
+        y = second[rng.choice(len(second), subset_size, replace=False)]
+        within = (x @ x.T / dim + 1) ** 3 + (y @ y.T / dim + 1) ** 3
+        cross = (x @ y.T / dim + 1) ** 3
+        scores.append(
+            (
+                (within.sum() - np.trace(within)) / (subset_size - 1)
+                - 2 * cross.sum() / subset_size
+            )
+            / subset_size
+        )
+    return np.asarray(scores, dtype=np.float64)

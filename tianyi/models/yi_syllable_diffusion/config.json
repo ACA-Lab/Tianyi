@@ -1,0 +1,16 @@
+{
+  "repo_id": "pratik220704/yi-syllable-diffusion",
+  "revision": "891f85e2e3bc47f23c8d264a13e2dc0413cc00ca",
+  "component_layout": "subfolders",
+  "num_inference_steps": 50,
+  "batch_size": 1,
+  "output_mode": "L",
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "benchmark": "nuosu_sil",
+    "batch_size": 32,
+    "subset_size": 50,
+    "num_subsets": 100,
+    "kid_seed": 20261109
+  }
+}
