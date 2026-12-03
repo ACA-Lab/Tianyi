@@ -60,6 +60,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-numpy226)
+                required_label=io.github.aca-lab.tianyi.numpy226
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/numpy226)
+                ;;
             a100-cu124-qr-art)
                 required_label=io.github.aca-lab.tianyi.qr-art
                 required_value=1

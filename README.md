@@ -1531,6 +1531,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [VDO Stable Video Diffusion XT 1.1 (M002164)](tianyi/models/vdo_svd_xt_1_1/) | [infer.py](tianyi/models/vdo_svd_xt_1_1/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8221326321652971 |
 | [FLUX Realism LoRA (M002168)](tianyi/models/videoaditor_flux_realism/) | [infer.py](tianyi/models/videoaditor_flux_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.1625 |
 | [BG Visual Novel v0.3 (M002170)](tianyi/models/bg_visualnovel_v03/) | [infer.py](tianyi/models/bg_visualnovel_v03/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
+| [Volodymyr Butterfly DDPM (M002173)](tianyi/models/volodymyr_butterfly_ddpm/) | [infer.py](tianyi/models/volodymyr_butterfly_ddpm/infer.py) | [evaluate.py · iNaturalist butterfly KID](evaluation/butterfly/evaluate.py) | 0.178017733 ± 0.005821019 |
 | [Fantasy Card Diffusion (M002174)](tianyi/models/fantasy_card_diffusion/) | [infer.py](tianyi/models/fantasy_card_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75 |
 | [LTX 2.3 90s Animation (M002176)](tianyi/models/ltx23_90s_animation/) | [infer.py](tianyi/models/ltx23_90s_animation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.617616 |
 | [LTX 2.3 Claymation (M002177)](tianyi/models/ltx23_claymation/) | [infer.py](tianyi/models/ltx23_claymation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.565091 |

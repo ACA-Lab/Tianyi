@@ -1,0 +1,13 @@
+{
+  "repo_id": "Volodymyr/diffusion-on-pokemon-subset",
+  "revision": "cf041fa7ee6fc53c95ef7445819eac1086aea4dc",
+  "use_safetensors": false,
+  "component_layout": "flat",
+  "batch_size": 4,
+  "num_inference_steps": 1000,
+  "evaluation": {
+    "benchmark": "inat_butterfly",
+    "profile": "a100-cu124-numpy226",
+    "device": "cuda"
+  }
+}

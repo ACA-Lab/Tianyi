@@ -2752,3 +2752,7 @@ LABEL io.github.aca-lab.tianyi.uso=1
 # QR-art fixture generation uses the archived QR encoder version.
 RUN /opt/python310/bin/python -m pip install qrcode==7.4.2 pypng==0.20220715.0
 LABEL io.github.aca-lab.tianyi.qr-art=1
+
+# The iNaturalist distribution scorer uses NumPy 2.2 scalar promotion.
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/numpy226 numpy==2.2.6
+LABEL io.github.aca-lab.tianyi.numpy226=1
