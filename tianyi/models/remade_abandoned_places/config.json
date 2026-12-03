@@ -1,0 +1,23 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Abandoned-Places",
+    "revision": "41ba69857895f13a3f06f5874dc21ca4afb9a42b",
+    "filename": "abandoned_50_epochs.safetensors"
+  },
+  "image_pairs": 80,
+  "sampling": {
+    "size": [
+      480,
+      320
+    ],
+    "frame_num": 33,
+    "sampling_steps": 30,
+    "shift": 5.0,
+    "sample_solver": "dpm++",
+    "guide_scale": 6.0,
+    "offload_model": false
+  },
+  "fps": 8,
+  "vbench_metric": "vbench_t2v_macro_mean_16_15prompt_proxy",
+  "vbench_decoded_frames": 33
+}
