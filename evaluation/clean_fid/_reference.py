@@ -1,0 +1,74 @@
+"""Materialize the frozen CIFAR-10 or LSUN reference images for Clean-FID."""
+
+import hashlib
+import pickle
+import shutil
+import tarfile
+import zipfile
+from pathlib import Path
+
+import lmdb
+import numpy as np
+import torch
+from huggingface_hub import hf_hub_download
+from PIL import Image
+
+CIFAR_URL = "https://cave.cs.toronto.edu/kriz/cifar-10-python.tar.gz"
+CIFAR_SHA256 = "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce"
+LSUN_REVISION = "1ee52c98c617f4222220fb124d761bef00ae5fbc"
+
+
+def cifar_test(directory):
+    archive = Path(torch.hub.get_dir()) / "datasets" / Path(CIFAR_URL).name
+    if not archive.exists():
+        archive.parent.mkdir(exist_ok=True, parents=True)
+        torch.hub.download_url_to_file(
+            CIFAR_URL, str(archive), hash_prefix=CIFAR_SHA256
+        )
+    # The published batch is a Python pickle. Authenticate the complete tar before decoding it.
+    with archive.open("rb") as file:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != CIFAR_SHA256:
+        raise ValueError("CIFAR-10 archive differs from the official distribution")
+    with tarfile.open(archive) as source:
+        batch = pickle.load(
+            source.extractfile("cifar-10-batches-py/test_batch"), encoding="bytes"
+        )
+    counts = [0] * 10
+    for i, (flat, label) in enumerate(zip(batch[b"data"], batch[b"labels"])):
+        if counts[label] < 100:
+            pixels = (
+                np.asarray(flat, dtype=np.uint8).reshape(3, 32, 32).transpose(1, 2, 0)
+            )
+            Image.fromarray(pixels).save(directory / f"class-{label}-test-{i:05d}.png")
+            counts[label] += 1
+    return sum(counts)
+
+
+def lsun_validation(directory, category, working):
+    archive = hf_hub_download(
+        "RichardErkhov/LSUN",
+        f"scenes/{category}_val_lmdb.zip",
+        revision=LSUN_REVISION,
+        repo_type="dataset",
+    )
+    with zipfile.ZipFile(archive) as source:
+        (member,) = [
+            item for item in source.namelist() if item.rsplit("/", 1)[-1] == "data.mdb"
+        ]
+        database = working / "data.mdb"
+        with source.open(member) as file, database.open("wb") as output:
+            shutil.copyfileobj(file, output)
+    prefix = "church" if category == "church_outdoor" else category
+    count = 0
+    with (
+        lmdb.open(str(database), subdir=False, readonly=True, lock=False) as env,
+        env.begin() as transaction,
+    ):
+        for key, image in transaction.cursor():
+            if key != b"num-samples":
+                (directory / f"{prefix}_val_{count:04d}.jpg").write_bytes(image)
+                count += 1
+    return count

@@ -1,0 +1,15 @@
+{
+  "repo_id": "diffusers/ddpm-cifar10-32-demo",
+  "revision": "e3add206d764db104c341b30a8ea37ee957faf99",
+  "component_layout": "subfolders",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "cifar10_test",
+    "reference_count": 1000,
+    "batch_size": 16,
+    "kid_seed": 0
+  }
+}

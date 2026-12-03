@@ -1,0 +1,83 @@
+"""Score 100 unconditional images against the archived real-image subset or FFHQ statistics."""
+
+import argparse
+import json
+import tempfile
+from pathlib import Path
+
+import cleanfid
+import torch
+from cleanfid import fid
+
+from evaluation.clean_fid._reference import cifar_test, lsun_validation
+from evaluation.clean_fid.metrics import prepare_inception, score_folders
+
+FFHQ_STATS = "ffhq_clean_trainval70k_256.npz"
+FFHQ_SHA256 = "7b519e2f3dca4f5055fe912248348f0b7cd20f1c7861dab791da8e610b87a4a6"
+
+
+def score_ffhq(generated, batch_size):
+    folder = Path(cleanfid.__file__).parent / "stats"
+    folder.mkdir(exist_ok=True)
+    destination = folder / FFHQ_STATS
+    cache = Path(torch.hub.get_dir()) / "datasets" / FFHQ_STATS
+    if not cache.exists():
+        cache.parent.mkdir(exist_ok=True, parents=True)
+        torch.hub.download_url_to_file(
+            f"https://www.cs.cmu.edu/~clean-fid/stats/{FFHQ_STATS}",
+            str(cache),
+            hash_prefix=FFHQ_SHA256,
+        )
+    if not destination.exists():
+        destination.symlink_to(cache)
+    return float(
+        fid.compute_fid(
+            str(generated),
+            dataset_name="ffhq",
+            dataset_res=256,
+            dataset_split="trainval70k",
+            mode="clean",
+            device=torch.device("cpu"),
+            batch_size=batch_size,
+            num_workers=0,
+        )
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path)
+    parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
+    args = parser.parse_args()
+    protocol = json.loads(args.config.read_text())["evaluation"]
+    generated = args.output_dir / "generated"
+    if {p.name for p in generated.iterdir()} != {f"{i:04d}.png" for i in range(100)}:
+        raise ValueError("Expected the 100 numbered PNGs from the seed-42 evaluation")
+    prepare_inception()
+    dataset = protocol["reference"]
+    batch = protocol["batch_size"]
+    if dataset == "ffhq_trainval70k":
+        score, kid, count = score_ffhq(generated, batch), None, 70000
+    else:
+        with tempfile.TemporaryDirectory() as work:
+            working = Path(work)
+            reference = working / "images"
+            reference.mkdir()
+            if dataset == "cifar10_test":
+                count = cifar_test(reference)
+            else:
+                count = lsun_validation(reference, protocol["category"], working)
+            if count != protocol["reference_count"]:
+                raise ValueError(
+                    f"Expected {protocol['reference_count']} reference images, got {count}"
+                )
+            score, kid = score_folders(
+                generated, reference, batch_size=batch, kid_seed=protocol["kid_seed"]
+            )
+    result = {"fid": score, "kid": kid, "generated": 100, "reference": count}
+    (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()

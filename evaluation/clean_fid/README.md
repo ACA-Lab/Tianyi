@@ -1,0 +1,15 @@
+# Clean-FID distribution tests
+
+Generate 100 unconditional images using seeds 42 through 141, then compute Clean-FID 0.1.35 on CPU with NVIDIA's archived Inception network. Each model config selects its historical reference set and scoring batch size. The first run downloads the model, evaluator weights and required reference data. Results are written to `outputs/<model>/clean_fid/metrics.json`. [Clean-FID](https://github.com/GaParmar/clean-fid)
+
+```bash
+python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo
+```
+
+| Reference | Frozen evaluation inputs | Reported metrics |
+| --- | --- | --- |
+| CIFAR-10 | The first 100 records per class from the official Python test batch. The decoder keeps the original 32 × 32 RGB pixels. [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) | FID and polynomial KID versus 1,000 real images |
+| LSUN | The complete 300-image bedroom or outdoor-church validation split in archive key order. Each reference preserves its original JPEG bytes. The mirror has no declared image license. [Dataset snapshot](https://huggingface.co/datasets/RichardErkhov/LSUN/tree/1ee52c98c617f4222220fb124d761bef00ae5fbc/scenes) | FID and polynomial KID versus 300 real images |
+| FFHQ | Published Inception feature means and covariance from 70,000 FFHQ images at 256 × 256. [Reference statistics](https://www.cs.cmu.edu/~clean-fid/stats/ffhq_clean_trainval70k_256.npz) | FID against the stored statistics |
+
+Folder-based KID uses 100 random subsets of 100 generated and 100 real images, with NumPy seed 0. The FFHQ reference contains summary statistics, so the KID field is null. These comparisons use only 100 generated images. The FFHQ scores describe a cross-dataset comparison for models trained on CelebA-HQ.

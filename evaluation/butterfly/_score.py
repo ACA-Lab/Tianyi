@@ -6,16 +6,13 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-import numpy as np
-import torch
-from cleanfid import fid
-from cleanfid.downloads_helper import inception_url
 from huggingface_hub import hf_hub_download
 from PIL import Image
 
+from evaluation.clean_fid.metrics import prepare_inception, score_folders
+
 DATASET = "imageomics/Curated_GoldStandard_Hoyal_Cuthill"
 REVISION = "1494b74b658f2312cb342b0ff1f64eeb5ae8ac0c"
-INCEPTION_SHA256 = "f58cb9b6ec323ed63459aa4fb441fe750cfe39fafad6da5cb504a16f19e958f4"
 
 
 def prepare_reference(output, reference_size):
@@ -42,20 +39,6 @@ def prepare_reference(output, reference_size):
                         ).save(destination)
 
 
-def prepare_inception():
-    name = Path(inception_url).name
-    cache = Path(torch.hub.get_dir()) / "checkpoints" / name
-    if not cache.is_file():
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        torch.hub.download_url_to_file(
-            inception_url, str(cache), hash_prefix=INCEPTION_SHA256
-        )
-    # Clean-FID 0.1.35 expects the TorchScript weights at this path on Linux.
-    path = Path("/tmp") / name
-    if not path.exists():
-        path.symlink_to(cache)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
@@ -70,16 +53,12 @@ def main():
     prepare_inception()
     with tempfile.TemporaryDirectory() as directory:
         prepare_reference(Path(directory), protocol["reference_resize"])
-        kwargs = dict(
-            fdir2=directory,
-            mode="clean",
-            device=torch.device("cpu"),
+        fid_score, kid_score = score_folders(
+            generated,
+            directory,
             batch_size=protocol["batch_size"],
-            num_workers=0,
+            kid_seed=protocol["kid_seed"],
         )
-        np.random.seed(protocol["kid_seed"])
-        fid_score = fid.compute_fid(str(generated), **kwargs)
-        kid_score = fid.compute_kid(str(generated), **kwargs)
     scores = {
         "fid": float(fid_score),
         "kid": float(kid_score),
