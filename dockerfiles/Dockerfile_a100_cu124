@@ -1189,3 +1189,7 @@ LABEL io.github.aca-lab.tianyi.mmlu-t5gemma=1
 
 COPY --from=llama_build /opt/tianyi/llama-b4132 /opt/tianyi/llama-b4132
 LABEL io.github.aca-lab.tianyi.llama-b4132=1
+
+RUN /opt/python310/bin/python -m pip install --no-deps --no-build-isolation --target /opt/tianyi/autoawq autoawq==0.2.9 \
+    && PYTHONPATH=/opt/tianyi/autoawq:/opt/tianyi/nunchaku-tr4562:/opt/tianyi/lm-eval /opt/python310/bin/python -c 'from awq.modules.linear.gemm import WQLinear_GEMM; from transformers import Qwen2_5_VLForConditionalGeneration'
+LABEL io.github.aca-lab.tianyi.autoawq=1
