@@ -1,0 +1,12 @@
+--- a/triposg/inference_utils.py
++++ b/triposg/inference_utils.py
+@@ -7 +6,0 @@
+-from diso import DiffDMC
+@@ -465,0 +465,2 @@
++        from diso import DiffDMC
++
+--- a/scripts/image_process.py
++++ b/scripts/image_process.py
+@@ -76,0 +77,2 @@
++        if rmbg_net is None:
++            raise ValueError("Supply an RGBA foreground mask with at least 1% clear and opaque pixels.")

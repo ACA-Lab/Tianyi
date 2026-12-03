@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "VAST-AI/TripoSG",
+    "revision": "2c1c516d22d58db486a058d98d31bb6177344e06",
+    "allow_patterns": ["*.json", "*.safetensors"]
+  },
+  "views": {"front": "000.png"},
+  "mesh_filename": "generated.obj",
+  "evaluation_profile": "a100-cu124-triposg"
+}

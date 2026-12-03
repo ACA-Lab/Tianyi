@@ -246,6 +246,12 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ultrashape:/opt/tianyi/ultrashape/deps:/opt/tianyi/hy3d-bench:/opt/tianyi/hy3d-bench/deps:/opt/tianyi/flash-attn:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-triposg)
+                required_label=io.github.aca-lab.tianyi.triposg
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/triposg:/opt/tianyi/triposg/scripts:/opt/tianyi/triposg/deps:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-hy3d-bench)
                 required_label=io.github.aca-lab.tianyi.hy3d-bench
                 required_value=1

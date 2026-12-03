@@ -1888,6 +1888,16 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from baselines.scripts_infer import infer; from baselines.core.models.diffusion.flow_matching_sit import Diffuser"
 LABEL io.github.aca-lab.tianyi.hy3d-bench=1
 
+COPY triposg-inference.patch /tmp/triposg-inference.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/triposg && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/VAST-AI-Research/TripoSG/tar.gz/$TRIPOSG_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/triposg' '*/scripts/image_process.py' '*/LICENSE' '*/NOTICE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/triposg-inference.patch \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" typeguard==4.4.4 \
+    && PYTHONPATH="/opt/tianyi/triposg:/opt/tianyi/triposg/scripts:/opt/tianyi/triposg/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from triposg.pipelines.pipeline_triposg import TripoSGPipeline; from image_process import prepare_image"
+LABEL io.github.aca-lab.tianyi.triposg=1
+
 COPY --from=cubvh_build /opt/cubvh-wheels /tmp/cubvh-wheels
 COPY ultrashape-inference.patch /tmp/ultrashape-inference.patch
 RUN . /opt/tianyi/model-sources.env \
