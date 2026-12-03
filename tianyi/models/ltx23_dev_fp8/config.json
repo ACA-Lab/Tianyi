@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "repo_id": "Lightricks/LTX-2.3-fp8",
+      "revision": "1d756cd27fa11c0896c4dfee093cd1bf36c7f7a1",
+      "filename": "ltx-2.3-22b-dev-fp8.safetensors",
+      "folder": "checkpoints",
+      "sha256": "28606c5b5a06ce56f896d4dfcb20f212739e07a68fbe48e53638188449d26450"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "12"
+  ],
+  "vbench_metric": "vbench_macro_mean_16dims_T2V_proxy_15prompts_121f_960x544_15step",
+  "vbench_decoded_frames": 121
+}
