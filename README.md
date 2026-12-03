@@ -1218,6 +1218,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.2 T2V A14B Diffusers (M002210)](tianyi/models/wan22_t2v_a14b/) | [infer.py](tianyi/models/wan22_t2v_a14b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.706125 |
 | [Wan2.2 TI2V-5B native text-to-video (M002211)](tianyi/models/wan22_ti2v_5b_native/) | [infer.py](tianyi/models/wan22_ti2v_5b_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.694643 |
 | [Wan2.2 TI2V 5B Diffusers (M002212)](tianyi/models/wan22_ti2v_5b/) | [infer.py](tianyi/models/wan22_ti2v_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.620395 |
+| [CLIP ViT-H/14 Vision (M002213)](tianyi/models/clip_vision_h/) | [infer.py](tianyi/models/clip_vision_h/infer.py) | [evaluate.py · iNaturalist image Recall@1](evaluation/inaturalist_images/evaluate.py) | 0.6923076923 |
 | [AnimateLCM (M002214)](tianyi/models/animate_lcm/) | [infer.py](tianyi/models/animate_lcm/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.709262 |
 | [AnimateLCM-I2V (M002215)](tianyi/models/animatelcm_i2v/) | [infer.py](tianyi/models/animatelcm_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.696766 |
 | [PCM SDXL Normal-CFG 4-Step (M002216)](tianyi/models/pcm_sdxl_normalcfg_4step/) | [infer.py](tianyi/models/pcm_sdxl_normalcfg_4step/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.13125 |

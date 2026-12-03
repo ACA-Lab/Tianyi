@@ -1,0 +1,8 @@
+{
+  "weights": {
+    "repo_id": "Comfy-Org/Wan-2.1",
+    "revision": "d6258323e18f14c60d37899da97ca555f3118259",
+    "filename": "split_files/clip_vision/clip_vision_h.safetensors"
+  },
+  "evaluation_profile": "a100-cu124-py310"
+}
