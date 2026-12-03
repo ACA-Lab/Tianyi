@@ -356,6 +356,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [KOALA 700M (M000591)](tianyi/models/koala_700m/) | [infer.py](tianyi/models/koala_700m/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325 |
 | [ArtiWaifu Diffusion 1.0 (M000592)](tianyi/models/artiwaifu_diffusion_1_0/) | [infer.py](tianyi/models/artiwaifu_diffusion_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Z-Image Turbo SDA (M000600)](tianyi/models/z_image_turbo_sda/) | [infer.py](tianyi/models/z_image_turbo_sda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
+| [DINOv2 Large (M000604)](tianyi/models/dinov2_large/) | [infer.py](tianyi/models/dinov2_large/infer.py) | [evaluate.py · iNaturalist image Recall@1](evaluation/inaturalist_images/evaluate.py) | 0.7692307692307693 |
 | [Wav2Vec2 Base 960h (M000618)](tianyi/models/wav2vec2_base_960h/) | [infer.py](tianyi/models/wav2vec2_base_960h/infer.py) | [evaluate.py · LibriSpeech word error rate](evaluation/librispeech_wer/evaluate.py) | 0.03383673158855752 |
 | [Isometric Game Assets Kontext LoRA (M000619)](tianyi/models/isometric_game_assets_kontext_lora/) | [infer.py](tianyi/models/isometric_game_assets_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
 | [AuraFlow (M000620)](tianyi/models/aura_flow/) | [infer.py](tianyi/models/aura_flow/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |

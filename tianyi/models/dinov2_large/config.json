@@ -1,0 +1,12 @@
+{
+  "weights": {
+    "repo_id": "facebook/dinov2-large",
+    "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "allow_patterns": [
+      "config.json",
+      "preprocessor_config.json",
+      "model.safetensors"
+    ]
+  },
+  "evaluation_profile": "a100-cu124-py310"
+}
