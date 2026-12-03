@@ -1,0 +1,11 @@
+{
+  "checkpoint": {
+    "repo_id": "caidas/swin2SR-lightweight-x2-64",
+    "revision": "07e8e61492ce6daf4f34c651622960faf110c17f",
+    "allow_patterns": [
+      "model.safetensors",
+      "config.json",
+      "preprocessor_config.json"
+    ]
+  }
+}
