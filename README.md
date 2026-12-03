@@ -485,6 +485,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SD 1.5 Brightness ControlNet (M001070)](tianyi/models/sd15_brightness_controlnet/) | [infer.py](tianyi/models/sd15_brightness_controlnet/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.418 |
 | [NoobAI XL 1.1 (M001072)](tianyi/models/noobai_xl_1_1/) | [infer.py](tianyi/models/noobai_xl_1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.225 |
 | [NoobAI XL V-Pred 1.0 (M001073)](tianyi/models/noobai_xl_vpred_1_0/) | [infer.py](tianyi/models/noobai_xl_vpred_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
+| [Leejet Z-Image Turbo Q3_K (M001077)](tianyi/models/leejet_z_image_turbo_q3_k/) | [infer.py](tianyi/models/leejet_z_image_turbo_q3_k/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Illustrious XL v1.0 (M001090)](tianyi/models/illustrious_xl_v1_0/) | [infer.py](tianyi/models/illustrious_xl_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [MergeStove 2.5D (M001091)](tianyi/models/mergestove_2_5d/) | [infer.py](tianyi/models/mergestove_2_5d/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [LongAnimateDiff (M001092)](tianyi/models/long_animatediff/) | [infer.py](tianyi/models/long_animatediff/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.691704 |

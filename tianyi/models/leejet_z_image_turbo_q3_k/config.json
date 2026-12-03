@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "repo_id": "leejet/Z-Image-Turbo-GGUF",
+      "revision": "c61c0e422dc8b541b7548cf33a4ef8302b0f8085",
+      "filename": "z_image_turbo-Q3_K.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Z-Image",
+      "revision": "94d47a468ec820d29a5dc09d4642539d76d49542",
+      "filename": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Tongyi-MAI/Z-Image-Turbo",
+      "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+      "filename": "vae/diffusion_pytorch_model.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6",
+    "--force-fp16"
+  ],
+  "custom_nodes": "leejet_z_image_turbo_q3_k/custom_nodes"
+}
