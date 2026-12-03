@@ -1,0 +1,41 @@
+{
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 30,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512,
+    "num_images_per_prompt": 1
+  },
+  "checkpoint": {
+    "repo_id": "mikeyandfriends/PixelWave_FLUX.1-dev_03",
+    "revision": "0da454d0c56e707e0b30b0581f1ff8596afef08c",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model-00001-of-00002.safetensors",
+      "text_encoder_2/model-00002-of-00002.safetensors",
+      "text_encoder_2/model.safetensors.index.json",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer.json",
+      "tokenizer_2/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "dtype": "bfloat16",
+  "cpu_offload": true
+}
