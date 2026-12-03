@@ -259,6 +259,11 @@ case "$profile" in
                 fi
                 runtime_env=(-e PYTHONPATH="$twinflow_path")
                 ;;
+            a100-cu124-diffusers036-tr457)
+                required_label=io.github.aca-lab.tianyi.cogvideox039
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers457)
+                ;;
             a100-cu124-diffusers038-tr457)
                 required_label=io.github.aca-lab.tianyi.diffusers038
                 required_value=1
