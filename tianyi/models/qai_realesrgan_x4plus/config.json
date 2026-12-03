@@ -1,0 +1,7 @@
+{
+  "release": "real_esrgan_x4plus-v0.60.0",
+  "url": "https://qaihub-public-assets.s3.us-west-2.amazonaws.com/qai-hub-models/models/real_esrgan_x4plus/releases/v0.60.0/real_esrgan_x4plus-onnx-float.zip",
+  "sha256": "494b2dca3f623bc3323163a2647d5abd8ea6646b220ebb6e4c8e355480218fff",
+  "onnx": "real_esrgan_x4plus.onnx",
+  "evaluation_profile": "a100-cu124-ort1192"
+}

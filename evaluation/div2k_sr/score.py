@@ -40,21 +40,17 @@ def image_pairs(scale):
         )
         for number in range(801, 901):
             name = f"{number:04d}"
-            with (
-                hr.open(f"DIV2K_valid_HR/{name}.png") as member,
-                Image.open(member) as image,
-            ):
-                target = image.convert("RGB")
+            with hr.open(f"DIV2K_valid_HR/{name}.png") as member:
+                with Image.open(member) as image:
+                    target = image.convert("RGB")
             if lr is None:
                 low = target.resize(
                     (target.width // 2, target.height // 2), Image.Resampling.BICUBIC
                 )
             else:
-                with (
-                    lr.open(f"DIV2K_valid_LR_bicubic/X4/{name}x4.png") as member,
-                    Image.open(member) as image,
-                ):
-                    low = image.convert("RGB")
+                with lr.open(f"DIV2K_valid_LR_bicubic/X4/{name}x4.png") as member:
+                    with Image.open(member) as image:
+                        low = image.convert("RGB")
             yield name, low, target
 
 
