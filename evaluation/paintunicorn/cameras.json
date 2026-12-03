@@ -1,0 +1,12 @@
+{
+  "cam00_1920x1080_420.yuv": {
+    "offset": 179,
+    "length": 399490451,
+    "sha256": "ce5789edb431da34dce11b9e58ef1d8cbf059e49737cc802aab57d6819aeab0b"
+  },
+  "cam15_1920x1080_420.yuv": {
+    "offset": 6008464079,
+    "length": 371551750,
+    "sha256": "0ed5f473806799feda154cb4de01b2cfffc3083ee1e12c34c20c661c49d1171d"
+  }
+}

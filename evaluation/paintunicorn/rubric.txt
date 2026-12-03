@@ -1,0 +1,35 @@
+You are a data rater evaluating an image perspective-repair task. You will see two named-role reference images in the declared order, then the generated result and author instruction. Both model input images were resized with the exact author AOSS runner operation PIL.ImageOps.contain((768,512), LANCZOS); the first is a source image with a documented synthetic perspective distortion and black blank wedges; the second is a synchronized different view of the same scene. The input is a real 2D photograph; the blank wedges are preprocessing artifacts, not native damage. No ground-truth output is available. Score only visible evidence.
+
+Prompt Compliance
+1  The requested repair is absent or an unrelated edit is made.
+2  The perspective and blank-area repair is mostly unsuccessful or scene content is changed substantially.
+3  Some requested repair is visible, but perspective, blank areas, or preservation has notable errors.
+4  The requested perspective and blank-area repair is mostly successful with minor errors.
+5  The perspective is coherent, blank wedges are naturally filled, and the same-scene content is preserved.
+
+Visual Naturalness
+1  Image is heavily broken, malformed, or severely blurred.
+2  Major seams, smears, or obvious geometric artifacts dominate.
+3  The result is recognizable but artifacts or inconsistent geometry are noticeable.
+4  The result is natural with only minor visible artifacts.
+5  The repair is visually natural and consistent with both input views.
+
+Physical & Detail Integrity
+1  Scene content or structure is severely corrupted.
+2  Major structures are altered or missing.
+3  Main scene is plausible but important details or structures change.
+4  Structure and details are mostly preserved with minor errors.
+5  Scene structure and details are coherently preserved without material unwanted changes.
+
+Example Response Format:
+Brief reasoning: A short explanation, no more than 20 words.
+Prompt Compliance: A number from 1 to 5.
+Visual Naturalness: A number from 1 to 5.
+Physical & Detail Integrity: A number from 1 to 5.
+
+MANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else:
+Brief reasoning: <no more than 20 words>
+Prompt Compliance: <one integer from 1 to 5>
+Visual Naturalness: <one integer from 1 to 5>
+Physical & Detail Integrity: <one integer from 1 to 5>
+Use every dimension label exactly as printed above.

@@ -2,17 +2,25 @@
 
 import hashlib
 import zlib
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+def file_hash(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def download_member(session, url, name, spec, output):
     start, length = spec["offset"], spec["length"]
     end = start + length - 1
     path = output / name
-    if (
-        path.exists()
-        and hashlib.sha256(path.read_bytes()).hexdigest() == spec["sha256"]
-    ):
+    if path.exists() and file_hash(path) == spec["sha256"]:
         return path
+    path.parent.mkdir(parents=True, exist_ok=True)
     with session.get(
         url, headers={"Range": f"bytes={start}-{end}"}, stream=True, timeout=90
     ) as response:
@@ -24,13 +32,16 @@ def download_member(session, url, name, spec, output):
             raise OSError(
                 f"The ZIP server did not return the selected bytes for {name}"
             )
-        data = (
-            response.content
-            if spec.get("stored")
-            else zlib.decompress(response.content, -zlib.MAX_WBITS)
-        )
-    if hashlib.sha256(data).hexdigest() != spec["sha256"]:
-        raise ValueError(f"Unexpected ZIP member content for {name}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
+        decoder = None if spec.get("stored") else zlib.decompressobj(-zlib.MAX_WBITS)
+        digest = hashlib.sha256()
+        with TemporaryDirectory(dir=path.parent) as directory:
+            temporary = Path(directory) / path.name
+            with temporary.open("wb") as stream:
+                for chunk in response.iter_content(1024 * 1024):
+                    data = decoder.decompress(chunk) if decoder else chunk
+                    stream.write(data)
+                    digest.update(data)
+            if digest.hexdigest() != spec["sha256"]:
+                raise ValueError(f"Unexpected ZIP member content for {name}")
+            temporary.replace(path)
     return path

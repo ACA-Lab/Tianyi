@@ -1,0 +1,15 @@
+{
+  "adapter_name": "gaussian_splash",
+  "lora": {
+    "repo_id": "dx8152/Qwen-Image-Edit-2511-Gaussian-Splash",
+    "revision": "b9437a9942c430dd835ad50f33588e4c7f95fcdf",
+    "filename": "高斯泼溅-Sharp.safetensors"
+  },
+  "sampling": {
+    "height": 512,
+    "negative_prompt": " ",
+    "num_inference_steps": 8,
+    "true_cfg_scale": 1.0,
+    "width": 768
+  }
+}
