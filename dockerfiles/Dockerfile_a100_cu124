@@ -535,6 +535,19 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:$root/t2v" python -c "from skyreelsinfer.skyreels_video_infer import ModelPaths, SkyReelsVideoInfer"
 LABEL io.github.aca-lab.tianyi.skyreels-v1-t2v=1
 
+COPY skyreels-v1-para-i2v.patch /tmp/skyreels-v1-para-i2v.patch
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/skyreels-v1 \
+    && mkdir -p "$root/i2v/diffusers-source" \
+    && cp -a "$root/para" "$root/i2v/para" \
+    && patch -p1 -d "$root/i2v/para/src" < /tmp/skyreels-v1-para-i2v.patch \
+    && curl -fsSL "https://codeload.github.com/huggingface/diffusers/tar.gz/$SKYREELS_V1_DIFFUSERS_REVISION" -o /tmp/skyreels-diffusers.tgz \
+    && tar -xzf /tmp/skyreels-diffusers.tgz --strip-components=1 -C "$root/i2v/diffusers-source" --wildcards '*/src/diffusers' '*/LICENSE' \
+    && rm /tmp/skyreels-diffusers.tgz \
+    && python -m pip install --no-deps --target "$root/i2v" accelerate==1.1.1 transformers==4.46.3 tokenizers==0.20.3 \
+    && PYTHONPATH="$root:$root/i2v:$root/i2v/diffusers-source/src" python -c "from skyreelsinfer.skyreels_video_infer import ModelPaths, SkyReelsVideoInfer"
+LABEL io.github.aca-lab.tianyi.skyreels-v1-i2v=1
+
 # Alibaba CogVideoX-Fun InP uses native transformer, VAE and first-frame conditioning.
 COPY videox-fun/install.sh /tmp/install-videox-fun.sh
 RUN . /opt/tianyi/video-sources.env \

@@ -1,0 +1,62 @@
+{
+  "checkpoint": {
+    "repo_id": "Skywork/SkyReels-V1-Hunyuan-I2V",
+    "revision": "6d876225d6d508acfbc456695886a730ac0ddd4f",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model-00001-of-00006.safetensors",
+      "diffusion_pytorch_model-00002-of-00006.safetensors",
+      "diffusion_pytorch_model-00003-of-00006.safetensors",
+      "diffusion_pytorch_model-00004-of-00006.safetensors",
+      "diffusion_pytorch_model-00005-of-00006.safetensors",
+      "diffusion_pytorch_model-00006-of-00006.safetensors",
+      "diffusion_pytorch_model.safetensors.index.json"
+    ]
+  },
+  "base": {
+    "repo_id": "hunyuanvideo-community/HunyuanVideo-I2V",
+    "revision": "fb9d287ef02fe6d39f2e23df6dcec1294e6c28d2",
+    "allow_patterns": [
+      "image_processor/preprocessor_config.json",
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.safetensors",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "world_size": 2,
+  "high_cpu_memory": false,
+  "fps": 24,
+  "sampling": {
+    "height": 384,
+    "width": 640,
+    "num_frames": 49,
+    "num_inference_steps": 15,
+    "guidance_scale": 6.0,
+    "embedded_guidance_scale": 1.0,
+    "negative_prompt": "Aerial view, aerial view, overexposed, low quality, deformation, a poor composition, bad hands, bad teeth, bad eyes, bad limbs, distortion",
+    "cfg_for": false
+  },
+  "text_encoder": {
+    "repo_id": "hunyuanvideo-community/HunyuanVideo",
+    "revision": "e8c2aaa66fe3742a32c11a6766aecbf07c56e773",
+    "allow_patterns": [
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00004.safetensors",
+      "text_encoder/model-00002-of-00004.safetensors",
+      "text_encoder/model-00003-of-00004.safetensors",
+      "text_encoder/model-00004-of-00004.safetensors",
+      "text_encoder/model.safetensors.index.json"
+    ]
+  },
+  "prompt_prefix": "FPS-24, "
+}

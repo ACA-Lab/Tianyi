@@ -1,0 +1,11 @@
+--- a/para_attn/ops/__init__.py
++++ b/para_attn/ops/__init__.py
+@@ -8 +8,4 @@
+-from sageattention import sageattn
++try:
++    from sageattention import sageattn
++except ImportError:
++    sageattn = None  # A100 SM80 uses the PyTorch attention path
+@@ -21 +24 @@
+-use_sageattn = (compute_capability >= 8.9)
++use_sageattn = (compute_capability >= 8.9 and sageattn is not None)
