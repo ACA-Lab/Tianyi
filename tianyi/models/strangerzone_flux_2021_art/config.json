@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "repo_id": "StableDiffusionVN/Flux",
+      "revision": "73676cc30fb036cb8d2d88d4b309175a62563b39",
+      "filename": "Checkpoint/Flux_dev_v1.safetensors",
+      "folder": "checkpoints"
+    },
+    {
+      "repo_id": "strangerzonehf/Flux-Ultimate-LoRA-Collection",
+      "revision": "e2583267514bab250c754df20dfc6f2f0af3db6e",
+      "filename": "2021-Art.safetensors",
+      "folder": "loras"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
