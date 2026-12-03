@@ -582,6 +582,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [PixelWave FLUX.1-dev 03 (M001273)](tianyi/models/pixelwave_flux_dev_03/) | [infer.py](tianyi/models/pixelwave_flux_dev_03/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [SDXL Wrong LoRA (M001274)](tianyi/models/sdxl_wrong_lora/) | [infer.py](tianyi/models/sdxl_wrong_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [Lowpoly World (M001277)](tianyi/models/lowpoly_world/) | [infer.py](tianyi/models/lowpoly_world/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
+| [MIT SVDQuant INT4 FLUX.1 Fill (M001283)](tianyi/models/mit_svdq_int4_flux_fill/) | [infer.py](tianyi/models/mit_svdq_int4_flux_fill/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.454 |
 | [Mitsua Diffusion CC0 (M001284)](tianyi/models/mitsua_diffusion_cc0/) | [infer.py](tianyi/models/mitsua_diffusion_cc0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.40625 |
 | [Mitsua Diffusion One (M001285)](tianyi/models/mitsua_diffusion_one/) | [infer.py](tianyi/models/mitsua_diffusion_one/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41875 |
 | [Model Hub Stable Video Diffusion XT (M001294)](tianyi/models/model_hub_svd_xt/) | [infer.py](tianyi/models/model_hub_svd_xt/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8238522814223348 |
