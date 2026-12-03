@@ -1,0 +1,15 @@
+"""Reconstruct an RGB image with SDXL VAE."""
+
+from pathlib import Path
+
+from tianyi.models.sdxl_vae import load, main, reconstruct
+
+__all__ = ["load_model", "reconstruct"]
+
+
+def load_model():
+    return load(Path(__file__).with_name("config.json"))
+
+
+if __name__ == "__main__":
+    main(load_model)

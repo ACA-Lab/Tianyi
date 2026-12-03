@@ -1148,6 +1148,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SD VAE FT EMA (M001906)](tianyi/models/sd_vae_ft_ema_original/) | [infer.py](tianyi/models/sd_vae_ft_ema_original/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [SD VAE FT MSE (M001908)](tianyi/models/sd_vae_ft_mse_original/) | [infer.py](tianyi/models/sd_vae_ft_mse_original/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [SDXL-Turbo img2img (M001909)](tianyi/models/sdxl_turbo_img2img/) | [infer.py](tianyi/models/sdxl_turbo_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.586 |
+| [SDXL VAE (M001911)](tianyi/models/sdxl_vae/) | [infer.py](tianyi/models/sdxl_vae/infer.py) | [evaluate.py · Clean-FID](evaluation/div2k_vae/evaluate.py) | 18.470085891479812 |
 | [Stable Cascade (M001912)](tianyi/models/stable_cascade/) | [infer.py](tianyi/models/stable_cascade/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Stable Diffusion 3 Medium img2img (M001915)](tianyi/models/sd3_medium_img2img/) | [infer.py](tianyi/models/sd3_medium_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.474 |
 | [Stable Diffusion 3.5 Medium (M001921)](tianyi/models/stable_diffusion_3_5_medium/) | [infer.py](tianyi/models/stable_diffusion_3_5_medium/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
