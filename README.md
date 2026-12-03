@@ -245,6 +245,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Vectorartz Diffusion (M000382)](tianyi/models/vectorartz_diffusion/) | [infer.py](tianyi/models/vectorartz_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Monetico (M000383)](tianyi/models/monetico/) | [infer.py](tianyi/models/monetico/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [IterComp (M000389)](tianyi/models/itercomp/) | [infer.py](tianyi/models/itercomp/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
+| [commaVQ GPT-2 Medium (M000390)](tianyi/models/commavq_gpt2m/) | [infer.py](tianyi/models/commavq_gpt2m/infer.py) | [evaluate.py · nuScenes next-frame token NLL](evaluation/nuscenes_commavq/evaluate.py) | 2.2487590071204657 |
 | [CommonCanvas XL-C (M000391)](tianyi/models/common_canvas_xl_c/) | [infer.py](tianyi/models/common_canvas_xl_c/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [CompVis LDM Text-to-Image Large 256 (M000393)](tianyi/models/ldm_text2im_large_256/) | [infer.py](tianyi/models/ldm_text2im_large_256/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Stable Diffusion v1.4 Original (M000394)](tianyi/models/sd_v1_4_original/) | [infer.py](tianyi/models/sd_v1_4_original/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |

@@ -1263,3 +1263,11 @@ RUN . /opt/tianyi/model-sources.env \
     && ln -s /opt/tianyi/lumina-next/fairscale "$root/fairscale" \
     && PYTHONPATH="$root" /opt/python310/bin/python -c 'from tianyi_imagereward.ImageReward import ImageReward'
 LABEL io.github.aca-lab.tianyi.image-reward=1
+
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/commavq && mkdir -p "$root/commavq" \
+    && url="https://raw.githubusercontent.com/commaai/commavq/$COMMAVQ_REVISION" \
+    && for module in gpt vqvae; do curl -fsSL "$url/utils/$module.py" -o "$root/commavq/$module.py" || exit 1; done \
+    && curl -fsSL "$url/LICENSE" -o "$root/commavq/LICENSE" \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c 'from commavq.gpt import GPT; from commavq.vqvae import Encoder'
+LABEL io.github.aca-lab.tianyi.commavq=1

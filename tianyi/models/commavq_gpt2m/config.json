@@ -1,0 +1,8 @@
+{
+  "repo_id": "commaai/commavq-gpt2m",
+  "revision": "bda53e06e6d4cb0e5deaeb2ac62a6875ae3f52a6",
+  "allow_patterns": [
+    "pytorch_model.bin",
+    "encoder_pytorch_model.bin"
+  ]
+}
