@@ -1426,6 +1426,11 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from dust3r.model import AsymmetricCroCo3DStereo; from dust3r.inference import inference"
 LABEL io.github.aca-lab.tianyi.monst3r=1
 
+# WorldMirror's author implementation is fetched by its launcher.
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/hunyuanworld-mirror lightning-utilities==0.15.2 \
+    && PYTHONPATH=/opt/tianyi/hunyuanworld-mirror /opt/python310/bin/python -c "from lightning_utilities.core.rank_zero import rank_prefixed_message, rank_zero_only"
+LABEL io.github.aca-lab.tianyi.hunyuanworld-mirror=1
+
 COPY dvlt-geometry-imports.patch /tmp/dvlt-geometry-imports.patch
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/dvlt && mkdir -p "$root" \

@@ -1,0 +1,7 @@
+{
+  "checkpoint": {
+    "repo_id": "tencent/HunyuanWorld-Mirror",
+    "revision": "5574b7b0d5ac9d80e8a92976222370a0d20a57a0"
+  },
+  "evaluation_profile": "a100-cu124-hunyuanworld-mirror"
+}
