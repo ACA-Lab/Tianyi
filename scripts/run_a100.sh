@@ -487,6 +487,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers038)
                 ;;
+            a100-cu124-ort1192)
+                required_label=io.github.aca-lab.tianyi.ort1192
+                required_value=1
+                bin=/opt/tianyi/ort1192/bin
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ort1192 -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-ort1202)
                 required_label=io.github.aca-lab.tianyi.ort1202
                 required_value=1
@@ -885,6 +891,8 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 ;;
             a100-cu124-portrait-sr)
+                required_label=io.github.aca-lab.tianyi.portrait-sr
+                required_value=1
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/skimage025)
                 ;;

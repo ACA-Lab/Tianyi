@@ -346,6 +346,13 @@ RUN target=/opt/tianyi/ort1202 \
     && LD_LIBRARY_PATH="$target/cuda-libs" PYTHONPATH="$target" python -c "import lmdb, onnxruntime as ort; assert 'CUDAExecutionProvider' in ort.get_available_providers()"
 LABEL io.github.aca-lab.tianyi.ort1202=1
 
+# Qualcomm's FP32 Real-ESRGAN export was evaluated by the Python 3.8 CUDA provider.
+RUN target=/opt/tianyi/ort1192 \
+    && /usr/bin/python3.8 -m pip install --no-deps --target "$target" onnxruntime-gpu==1.19.2 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
+    && mkdir -p "$target/bin" && ln -s /usr/bin/python3.8 "$target/bin/python" \
+    && LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs PYTHONPATH="$target" /usr/bin/python3.8 -c "import onnxruntime; assert 'CUDAExecutionProvider' in onnxruntime.get_available_providers()"
+LABEL io.github.aca-lab.tianyi.ort1192=1
+
 # RefControl Depth uses the author's CPU Depth Anything V2 annotator.
 RUN . /opt/tianyi/model-sources.env \
     && curl -fsSL "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$CONTROLNET_AUX_REV" -o /tmp/controlnet-aux.tar.gz \
@@ -875,7 +882,7 @@ RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/skimage025 scikit-image==0.25.2 lazy-loader==0.5 tifffile==2025.5.10 \
     && patch -l -p1 -d "$root" < /tmp/fancyvideo-t2v.patch \
     && PYTHONPATH="$root:/opt/tianyi/skimage025:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps" python -c "from fancyvideo.pipelines.fancyvideo_infer_pipeline import InferPipeline; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
-LABEL io.github.aca-lab.tianyi.fancyvideo=1
+LABEL io.github.aca-lab.tianyi.fancyvideo=1 io.github.aca-lab.tianyi.portrait-sr=1
 
 COPY tuneavideo-diffusers018.patch /tmp/tuneavideo-diffusers018.patch
 RUN root=/opt/tianyi/tuneavideo \
