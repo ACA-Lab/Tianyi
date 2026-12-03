@@ -21,6 +21,15 @@ API = "http://127.0.0.1:8188"
 
 
 def download_weight(spec):
+    if "modelscope_revision" in spec:
+        from tianyi.models.modelscope_files import download_files
+
+        folder = download_files(
+            spec["repo_id"],
+            spec["modelscope_revision"],
+            {spec["filename"]: spec["sha256"]},
+        )
+        return folder / spec["filename"]
     return hf_hub_download(
         spec["repo_id"],
         spec["filename"],
