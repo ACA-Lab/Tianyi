@@ -60,6 +60,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-qr-art)
+                required_label=io.github.aca-lab.tianyi.qr-art
+                required_value=1
+                use_gpu=false
+                ;;
             a100-cu124-cosmos-reason1)
                 required_label=io.github.aca-lab.tianyi.cosmos-reason1
                 required_value=1

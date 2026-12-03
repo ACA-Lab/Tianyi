@@ -377,6 +377,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AbsoluteReality v1.8.1 (M000508)](tianyi/models/absolute_reality_v1_8_1/) | [infer.py](tianyi/models/absolute_reality_v1_8_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [majicMIX realistic v6 (M000509)](tianyi/models/majicmix_realistic_v6/) | [infer.py](tianyi/models/majicmix_realistic_v6/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Photon v1 (M000510)](tianyi/models/photon_v1/) | [infer.py](tianyi/models/photon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
+| [QR Code ControlNet SD 2.1 (M000511)](tianyi/models/qrcode_controlnet_sd21/) | [infer.py](tianyi/models/qrcode_controlnet_sd21/infer.py) | [evaluate.py · QR-art exact payload rate](evaluation/qr_art/evaluate.py) | 0.11 |
 | [DirOverflo FLUX Klein 9B (M000513)](tianyi/models/diroverflo_flux_klein_9b/) | [infer.py](tianyi/models/diroverflo_flux_klein_9b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.993750 |
 | [Z-Image Turbo SDNQ UINT4 (M000514)](tianyi/models/z_image_turbo_sdnq_uint4/) | [infer.py](tianyi/models/z_image_turbo_sdnq_uint4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [Texture Synthesis SDXL LoRA (M000518)](tianyi/models/texture_synthesis_sdxl_lora/) | [infer.py](tianyi/models/texture_synthesis_sdxl_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35625 |

@@ -2748,3 +2748,7 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/diffusers039" /opt/sdxs/bin/python -c "from uso.flux.pipeline import USOPipeline; from transformers import SiglipVisionModel" \
     && rm /tmp/uso.tgz
 LABEL io.github.aca-lab.tianyi.uso=1
+
+# QR-art fixture generation uses the archived QR encoder version.
+RUN /opt/python310/bin/python -m pip install qrcode==7.4.2 pypng==0.20220715.0
+LABEL io.github.aca-lab.tianyi.qr-art=1
