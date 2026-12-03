@@ -1,0 +1,62 @@
+[
+  {
+    "case": "00_bike-packing",
+    "sha256": "c21c4bc3a7d3d8dda73ced99e00e7de8b8f7b87c8cd02c9838a2a23f31959c31"
+  },
+  {
+    "case": "01_blackswan",
+    "sha256": "ba842aeec3321126e5479971b371c6f20208c8162dd4e77f08776357e84135a3"
+  },
+  {
+    "case": "02_bmx-trees",
+    "sha256": "c84bb448d05f6142e4ae66be4fcb48647d1b3618688daef253966fc856fe4e20"
+  },
+  {
+    "case": "03_breakdance",
+    "sha256": "a19821b1af6803d4837826654d0d62be1b6d10ca2e5c4e26bbb3d7d861760f59"
+  },
+  {
+    "case": "04_camel",
+    "sha256": "0c0b424d301a861eafddd5ac6bcbba21cce3337d34ab718ecb0c7a7e18cc09a0"
+  },
+  {
+    "case": "05_car-roundabout",
+    "sha256": "50453d34f98a036cd4f3b80b7a3ed015ae81a28a63110d00aded341841be81cc"
+  },
+  {
+    "case": "06_car-shadow",
+    "sha256": "76e9222d3f580a88ad7072e6aae9fdabaa26faca07343249df54db2ddd63c725"
+  },
+  {
+    "case": "07_cows",
+    "sha256": "9b948c993c7224700bc0d770cf413078e696a49c2971bd094e89420b8d93b7e8"
+  },
+  {
+    "case": "08_dance-twirl",
+    "sha256": "9d3546f72215a975ac971047eec1e40387528f607c339c55e78ec57cd9a4405f"
+  },
+  {
+    "case": "09_dog",
+    "sha256": "f857faa7b99021d3e7af72a1f2ff8bd44628e5f8d42b38523ba863546200a70f"
+  },
+  {
+    "case": "10_dogs-jump",
+    "sha256": "870c80a49c977b1176f9ce55fedc8c5cfb6f68aeb0f9483ccf93c89cb9c7d2ec"
+  },
+  {
+    "case": "11_drift-chicane",
+    "sha256": "c368796f7b11aa13110c15d5d381c1274d07708391e697c452bdac5e40310020"
+  },
+  {
+    "case": "12_drift-straight",
+    "sha256": "09446f60b39c02f473c9b75821d587d5371a914fcacc22ddfadfb6bec900ddc0"
+  },
+  {
+    "case": "13_goat",
+    "sha256": "6e09d50b409b023ffb37ed2437cc90d9d8b798273dc86c773aaeb6bcc00586fd"
+  },
+  {
+    "case": "14_gold-fish",
+    "sha256": "e79c0fb9b1a76fdabdba68e7fa01a9cdf77221304882b893c6e326ddcdf14e3c"
+  }
+]

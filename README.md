@@ -1378,6 +1378,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AnimateLCM (M002214)](tianyi/models/animate_lcm/) | [infer.py](tianyi/models/animate_lcm/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.709262 |
 | [AnimateLCM-I2V (M002215)](tianyi/models/animatelcm_i2v/) | [infer.py](tianyi/models/animatelcm_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.696766 |
 | [PCM SDXL Normal-CFG 4-Step (M002216)](tianyi/models/pcm_sdxl_normalcfg_4step/) | [infer.py](tianyi/models/pcm_sdxl_normalcfg_4step/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.13125 |
+| [Wan 2.1 video VAE (M002217)](tianyi/models/wan21_vae/) | [infer.py](tianyi/models/wan21_vae/infer.py) | [evaluate.py · DAVIS reconstruction PSNR (dB)](evaluation/davis_video_vae/evaluate.py) | 24.75841944057449 |
 | [Wan2.2 I2V Arcshot LoRA (M002218)](tianyi/models/wan22_i2v_arcshot/) | [infer.py](tianyi/models/wan22_i2v_arcshot/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8487014636636264 |
 | [Qwen Edit 2511 Anything to Real Characters (M002222)](tianyi/models/qwen_edit_2511_real_characters/) | [infer.py](tianyi/models/qwen_edit_2511_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [FLUX.2 Klein Anything to Real Characters (M002223)](tianyi/models/klein_real_characters/) | [infer.py](tianyi/models/klein_real_characters/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.778 |
