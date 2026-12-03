@@ -685,6 +685,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OpenFLUX.1 FP8 (M001487)](tianyi/models/openflux_1_fp8/) | [infer.py](tianyi/models/openflux_1_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Ostris Qwen Green-Screen Inpainting (M001488)](tianyi/models/qwen_green_screen_inpainting/) | [infer.py](tianyi/models/qwen_green_screen_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.586 |
 | [Watercolor Style SDXL LoRA (M001491)](tianyi/models/watercolor_style_xl/) | [infer.py](tianyi/models/watercolor_style_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.0875 |
+| [Z-Image De-Turbo (M001492)](tianyi/models/z_image_de_turbo/) | [infer.py](tianyi/models/z_image_de_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [Ovedrive Qwen Edit 2509 NF4 (M001505)](tianyi/models/ovedrive_qwen_edit_2509_nf4/) | [infer.py](tianyi/models/ovedrive_qwen_edit_2509_nf4/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.808 |
 | [Ovedrive Qwen Edit 2511 NF4 (M001506)](tianyi/models/ovedrive_qwen_edit_2511_nf4/) | [infer.py](tianyi/models/ovedrive_qwen_edit_2511_nf4/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.79 |
 | [Ovedrive Qwen Edit NF4 (M001507)](tianyi/models/ovedrive_qwen_edit_nf4/) | [infer.py](tianyi/models/ovedrive_qwen_edit_nf4/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
