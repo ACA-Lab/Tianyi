@@ -1177,6 +1177,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Image Edit (M001660)](tianyi/models/qwen_image_edit/) | [infer.py](tianyi/models/qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
 | [Qwen-Image-Edit-2509 (M001661)](tianyi/models/qwen_image_edit_2509/) | [infer.py](tianyi/models/qwen_image_edit_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.766 |
 | [Qwen Image Edit 2511 (M001662)](tianyi/models/qwen_image_edit_2511/) | [infer.py](tianyi/models/qwen_image_edit_2511/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
+| [Qwen-Image-Layered BF16 (M001663)](tianyi/models/qwen_image_layered/) | [infer.py](tianyi/models/qwen_image_layered/infer.py) | [evaluate.py · PIE100 layer reconstruction MAE](evaluation/pie_layer_reconstruction/evaluate.py) | 0.02037254 |
 | [Qwen2.5-VL 3B Instruct (M001664)](tianyi/models/qwen25_vl_3b_instruct/) | [infer.py](tianyi/models/qwen25_vl_3b_instruct/infer.py) | [evaluate.py · COCO25 CIDEr-D](evaluation/coco_caption/evaluate.py) | 0.861716 |
 | [Qwen2.5-VL 7B Instruct (M001665)](tianyi/models/qwen25_vl_7b_instruct/) | [infer.py](tianyi/models/qwen25_vl_7b_instruct/infer.py) | [evaluate.py · COCO25 CIDEr-D](evaluation/coco_caption/evaluate.py) | 0.382869 |
 | [Qwen2.5-VL-7B-Instruct-AWQ (M001666)](tianyi/models/qwen25_vl_7b_awq/) | [infer.py](tianyi/models/qwen25_vl_7b_awq/infer.py) | [evaluate.py · COCO spatial exact match](evaluation/coco_spatial_vqa/evaluate.py) | 0.69 |

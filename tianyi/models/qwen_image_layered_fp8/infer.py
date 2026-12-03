@@ -12,6 +12,8 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from PIL import Image
 from safetensors.torch import load_file
 
+from tianyi.models.qwen_image_layering import decompose
+
 
 class LayeredPipeline(QwenImageLayeredPipeline):
     @property
@@ -47,21 +49,6 @@ def load_pipeline():
     pipe.text_encoder.to(device)
     cpu_offload(pipe.vae, execution_device=device)
     return pipe, config["sampling"]
-
-
-@torch.inference_mode()
-def decompose(pipe, sampling, image, seed, output):
-    generator = torch.Generator(device="cuda").manual_seed(seed)
-    layers = pipe(image=image.convert("RGBA"), generator=generator, **sampling).images[
-        0
-    ]
-    if len(layers) != sampling["layers"]:
-        raise ValueError(
-            f"Expected {sampling['layers']} RGBA layers, got {len(layers)}"
-        )
-    output.mkdir(parents=True, exist_ok=True)
-    for index, layer in enumerate(layers):
-        layer.convert("RGBA").save(output / f"layer_{index:02d}.png")
 
 
 if __name__ == "__main__":

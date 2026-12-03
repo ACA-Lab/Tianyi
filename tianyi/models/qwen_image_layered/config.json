@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "Qwen/Qwen-Image-Layered",
+    "revision": "8f0ca708dfff6ba1dd5f2d85d78f8c108a040bcf"
+  },
+  "sampling": {
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " ",
+    "num_inference_steps": 50,
+    "num_images_per_prompt": 1,
+    "layers": 4,
+    "resolution": 640,
+    "cfg_normalize": true,
+    "use_en_prompt": true
+  }
+}
