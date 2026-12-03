@@ -21,11 +21,25 @@ jobs:
       IMAGE: ghcr.io/aca-lab/tianyi:a100-${{ inputs.cuda }}
     steps:
       - uses: actions/checkout@v7
-      - name: Build the A100 image
+      - name: Set up the builder
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           printf '[worker.oci]\n  max-parallelism = 1\n' > "$RUNNER_TEMP/tianyi-buildkit.toml"
           docker buildx create --name tianyi-a100 --driver docker-container \
             --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
+      - name: Cache CUDA 12.4 inference layers
+        if: inputs.cuda == 'cu124'
+        run: |
+          cache="${IMAGE}-buildcache"
+          docker buildx build --builder tianyi-a100 --progress plain \
+            -f dockerfiles/Dockerfile_a100_cu124 --target geometry_source \
+            --cache-from "type=registry,ref=$cache" \
+            --cache-to "type=registry,ref=$cache,mode=max,ignore-error=true" \
+            --output type=cacheonly dockerfiles/
+      - name: Build the A100 image
+        run: |
           docker buildx build --builder tianyi-a100 --load --progress plain \
             -f "dockerfiles/Dockerfile_a100_$CUDA_PROFILE" \
             --label org.opencontainers.image.source=https://github.com/ACA-Lab/Tianyi \
@@ -47,8 +61,4 @@ jobs:
           docker run --rm --network none "$IMAGE" python3 -c \
             'import sys, torch, torchvision; assert torch.version.cuda == sys.argv[1]; assert torchvision.extension._has_ops()' "$expected_cuda"
       - name: Push to GitHub Container Registry
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push "$IMAGE"
+        run: docker push "$IMAGE"
