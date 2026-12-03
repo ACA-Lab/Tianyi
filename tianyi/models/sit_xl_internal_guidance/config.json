@@ -1,0 +1,32 @@
+{
+  "model": {
+    "repo_id": "CVLUESTC/Internal-Guidance",
+    "revision": "c4b765448bdd1086cc417ce481eef893cc0b638a",
+    "filename": "SiT/SiT-XL-IG-ImageNet256-800EP.pt"
+  },
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-ema",
+    "revision": "f04b2c4b98319346dad8c65879f680b1997b204a"
+  },
+  "architecture": {
+    "input_size": 32,
+    "num_classes": 1000,
+    "encoder_depth": 8,
+    "fused_attn": false,
+    "qk_norm": false
+  },
+  "sampling": {
+    "num_steps": 250,
+    "heun": false,
+    "cfg_scale": 1.35,
+    "sg_scale": 1.4,
+    "guidance_low": 0.0,
+    "guidance_high": 0.7,
+    "sg_guidance_low": 0.0,
+    "sg_guidance_high": 1.0,
+    "path_type": "linear"
+  },
+  "imagenet_class_fid": {
+    "batch_size": 16
+  }
+}

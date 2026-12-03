@@ -1,6 +1,7 @@
 """Generate and score one sample in each of 100 ImageNet classes."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -18,11 +19,15 @@ def main():
     ).resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
+    model_dir = ROOT / "tianyi/models" / args.model
+    config = model_dir / "config.json"
+    options = json.loads(config.read_text()) if config.is_file() else {}
+    batch_size = options.get("imagenet_class_fid", {}).get("batch_size", 32)
     labels = [str(n) for n in range(0, 1000, 10)]
     launcher = ROOT / "scripts/run_a100.sh"
     subprocess.run(
         [
-            ROOT / "tianyi/models" / args.model / "run.sh",
+            model_dir / "run.sh",
             "--class-labels",
             *labels,
             "--seed",
@@ -55,6 +60,8 @@ def main():
             "/opt/vbench/bin/python",
             "-m",
             "evaluation.imagenet_class_fid.score",
+            "--batch-size",
+            str(batch_size),
         ],
         check=True,
         env=env,
