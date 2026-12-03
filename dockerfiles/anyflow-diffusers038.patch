@@ -1,0 +1,14 @@
+--- a/far/schedulers/scheduling_flowmap_euler_discrete.py
++++ b/far/schedulers/scheduling_flowmap_euler_discrete.py
+@@ -16,0 +17 @@
++from dataclasses import dataclass
+@@ -21 +21,0 @@
+-from diffusers.schedulers.scheduling_flow_map_euler_discrete import FlowMapEulerDiscreteSchedulerOutput
+@@ -23 +23,6 @@
+-from diffusers.utils import logging
++from diffusers.utils import BaseOutput, logging
++
++
++@dataclass
++class FlowMapEulerDiscreteSchedulerOutput(BaseOutput):
++    prev_sample: torch.FloatTensor

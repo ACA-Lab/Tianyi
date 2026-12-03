@@ -346,6 +346,20 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers040 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers040:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline, CogVideoXImageToVideoPipeline; from transformers import T5EncoderModel"
 LABEL io.github.aca-lab.tianyi.cogvideox040=1
 
+# AnyFlow's 0.38 runtime supplies the scheduler output class introduced in Diffusers 0.40.
+COPY anyflow-diffusers038.patch /tmp/anyflow-diffusers038.patch
+RUN . /opt/tianyi/model-sources.env \
+    && curl -fsSL "https://codeload.github.com/NVlabs/AnyFlow/tar.gz/$ANYFLOW_REVISION" -o /tmp/anyflow.tar.gz \
+    && mkdir /opt/tianyi/anyflow \
+    && tar -xzf /tmp/anyflow.tar.gz --strip-components=1 -C /opt/tianyi/anyflow \
+        "AnyFlow-$ANYFLOW_REVISION/far" "AnyFlow-$ANYFLOW_REVISION/LICENSE" \
+    && cp -a /opt/tianyi/anyflow /opt/tianyi/anyflow038 \
+    && patch -d /opt/tianyi/anyflow038 -p1 < /tmp/anyflow-diffusers038.patch \
+    && python -m pip install --no-deps --target /opt/tianyi/anyflow450 \
+        transformers==4.50.0 accelerate==1.10.0 peft==0.17.0 \
+    && rm /tmp/anyflow.tar.gz /tmp/anyflow-diffusers038.patch
+LABEL io.github.aca-lab.tianyi.anyflow=1
+
 # Both OneReward Fill releases use ByteDance's true-CFG pipeline with Diffusers 0.40.
 RUN . /opt/tianyi/model-sources.env \
     && raw="https://raw.githubusercontent.com/bytedance/OneReward/$ONEREWARD_REV" \

@@ -351,6 +351,16 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pano-erp)
                 ;;
+            a100-cu124-anyflow040|a100-cu124-anyflow038|a100-cu124-anyflow038-tr450)
+                required_label=io.github.aca-lab.tianyi.anyflow
+                required_value=1
+                case "$profile" in
+                    a100-cu124-anyflow038-tr450) anyflow_path=/opt/tianyi/anyflow038:/opt/tianyi/diffusers038:/opt/tianyi/anyflow450 ;;
+                    a100-cu124-anyflow038) anyflow_path=/opt/tianyi/anyflow038:/opt/tianyi/diffusers038; bin="/opt/sdxs/bin:$bin" ;;
+                    a100-cu124-anyflow040) anyflow_path=/opt/tianyi/anyflow:/opt/tianyi/diffusers040; bin="/opt/sdxs/bin:$bin" ;;
+                esac
+                runtime_env=(-e PYTHONPATH="$anyflow_path")
+                ;;
             a100-cu124-diffusers040-tr581)
                 required_label=io.github.aca-lab.tianyi.cogvideox040
                 required_value=1
