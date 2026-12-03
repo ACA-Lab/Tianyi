@@ -1,0 +1,18 @@
+{
+  "models": [
+    {
+      "folder": "checkpoints",
+      "repo_id": "AI-ModelScope/stable-diffusion-v1-5",
+      "modelscope_revision": "1da7e88f8131250f694a8cbeaf0999d34c580318",
+      "filename": "v1-5-pruned-emaonly.safetensors",
+      "sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa"
+    },
+    {
+      "folder": "hypernetworks",
+      "repo_id": "WarriorMama777/HyperNetworkCollection_v2",
+      "revision": "03fe22ac665db10005c24f8b429d7df6f0094aaa",
+      "filename": "_Korea_arca.live_HypernetworkCollection/1l52ve.pt"
+    }
+  ],
+  "server_args": ["--reserve-vram", "4", "--disable-cuda-malloc", "--disable-all-custom-nodes"]
+}
