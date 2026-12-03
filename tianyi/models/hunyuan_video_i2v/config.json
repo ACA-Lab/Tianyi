@@ -1,0 +1,51 @@
+{
+  "checkpoint": {
+    "repo_id": "tencent/HunyuanVideo-I2V",
+    "revision": "3914f209367854b5e470f062c33159d5ab139e1e",
+    "allow_patterns": [
+      "hunyuan-video-i2v-720p/transformers/mp_rank_00_model_states.pt",
+      "hunyuan-video-i2v-720p/vae/config.json",
+      "hunyuan-video-i2v-720p/vae/pytorch_model.pt"
+    ]
+  },
+  "llava": {
+    "repo_id": "xtuner/llava-llama-3-8b-v1_1-transformers",
+    "revision": "b20fb3040caaf5d0b3751c0d86a94efdf5bb007d",
+    "allow_patterns": [
+      "*.json",
+      "*.safetensors"
+    ]
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": [
+      "config.json",
+      "model.safetensors",
+      "preprocessor_config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "merges.txt",
+      "vocab.json"
+    ]
+  },
+  "arguments": [
+    "--model",
+    "HYVideo-T/2",
+    "--i2v-mode",
+    "--i2v-resolution",
+    "720p",
+    "--i2v-stability",
+    "--infer-steps",
+    "50",
+    "--video-length",
+    "33",
+    "--flow-reverse",
+    "--flow-shift",
+    "7.0",
+    "--embedded-cfg-scale",
+    "6.0",
+    "--use-cpu-offload"
+  ]
+}

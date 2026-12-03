@@ -1136,6 +1136,12 @@ case "$profile" in
                 bin="/opt/tianyi/turbodiffusion/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/turbodiffusion/src:/opt/tianyi/turbodiffusion/src/turbodiffusion)
                 ;;
+            a100-cu124-hunyuan-i2v)
+                required_label=io.github.aca-lab.tianyi.hunyuan-i2v
+                required_value=1
+                bin="/opt/tianyi/hunyuan-video-i2v/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn -e MODEL_BASE=ckpts -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-ltx) bin="/opt/comfy/bin:$bin" ;;
             a100-cu124-flash-attn|a100-cu124-imgedit-eval) runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn) ;;
             *) required_label= ;;

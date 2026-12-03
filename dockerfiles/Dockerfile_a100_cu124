@@ -709,6 +709,20 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" python -c "from hyvideo.inference import HunyuanVideoSampler; from flash_attn import flash_attn_varlen_func"
 LABEL io.github.aca-lab.tianyi.hunyuan-video=1
 
+COPY hunyuan-i2v-training-import.patch /tmp/hunyuan-i2v-training-import.patch
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/hunyuan-video-i2v && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Tencent-Hunyuan/HunyuanVideo-I2V/tar.gz/$HUNYUAN_VIDEO_I2V_REVISION" -o /tmp/hunyuan-i2v.tgz \
+    && tar -xzf /tmp/hunyuan-i2v.tgz --strip-components=1 -C "$root" --wildcards --no-wildcards-match-slash \
+        '*/hyvideo' '*/sample_image2video.py' '*/LICENSE.txt' '*/Notice' \
+    && patch -d "$root" -p1 < /tmp/hunyuan-i2v-training-import.patch \
+    && /opt/python310/bin/python -m venv --system-site-packages "$root/env" && py="$root/env/bin/python" \
+    && "$py" -m pip install --no-cache-dir transformers==4.40.1 tokenizers==0.19.1 diffusers==0.31.0 peft==0.13.2 loguru==0.7.2 tensorboard==2.21.0 \
+    && cd "$root" && PYTHONPATH=/opt/tianyi/flash-attn "$py" -c "import sample_image2video; from flash_attn import flash_attn_varlen_func" \
+    && rm /tmp/hunyuan-i2v.tgz /tmp/hunyuan-i2v-training-import.patch
+LABEL io.github.aca-lab.tianyi.hunyuan-i2v=1
+
+
 # Native Mochi uses Genmo's DiT, tiled decoder and MoviePy frame writer.
 COPY mochi-offload-writer.patch /tmp/mochi-offload-writer.patch
 RUN . /opt/tianyi/video-sources.env \

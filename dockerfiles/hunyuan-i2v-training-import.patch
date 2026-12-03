@@ -1,0 +1,10 @@
+--- a/hyvideo/utils/helpers.py
++++ b/hyvideo/utils/helpers.py
+@@ -11 +11 @@
+-import deepspeed
++# Tianyi omits the training-only DeepSpeed import for inference.
+--- a/Notice
++++ b/Notice
+@@ -0,0 +1,2 @@
++Tencent Hunyuan is licensed under the Tencent Hunyuan Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.
++
