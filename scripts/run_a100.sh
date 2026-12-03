@@ -780,6 +780,12 @@ case "$profile" in
                 runtime_env=(--shm-size=12g -e PYTHONPATH="$direct3d_root:$direct3d_root/deps:/opt/tianyi/skimage025:/opt/tianyi/flash-attn"
                              -e TIANYI_DINOV2_SOURCE="$direct3d_root/dinov2")
                 ;;
+            a100-cu124-michelangelo)
+                required_label=io.github.aca-lab.tianyi.michelangelo
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(--shm-size=12g -e PYTHONPATH=/opt/tianyi/michelangelo:/opt/tianyi/michelangelo/deps:/opt/tianyi/lightning19:/opt/tianyi/skimage025)
+                ;;
             a100-cu124-parquet19)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1

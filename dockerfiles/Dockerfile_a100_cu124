@@ -2435,5 +2435,15 @@ RUN root=/opt/tianyi/direct3d-s2 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025:/opt/tianyi/flash-attn" /opt/python310/bin/python -c "from direct3d_s2.pipeline import Direct3DS2Pipeline; import torchsparse.backend, udf_ext"
 LABEL io.github.aca-lab.tianyi.direct3d-s2=1
 
+# Michelangelo uses its original Lightning modules in the shared geometry environment.
+ARG MICHELANGELO_REVISION=6d83b0bacef92715dd5179d45647ed9a3d39bc95
+RUN root=/opt/tianyi/michelangelo \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/NeuralCarver/Michelangelo/tar.gz/$MICHELANGELO_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/michelangelo/*' '*/LICENSE' \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" webdataset==0.2.86 braceexpand==0.1.7 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/lightning19:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from michelangelo.models.asl_diffusion.clip_asl_diffuser_pl_module import ClipASLDiffuser"
+LABEL io.github.aca-lab.tianyi.michelangelo=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

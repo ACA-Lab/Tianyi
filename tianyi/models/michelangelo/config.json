@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "repo_id": "Maikou/Michelangelo",
+    "revision": "8a69a699a63f6876b2948b2d771f136bb7d5c066",
+    "allow_patterns": [
+      "configs/image_cond_diffuser_asl/image-ASLDM-256.yaml",
+      "checkpoints/image_cond_diffuser_asl/image-ASLDM-256.ckpt"
+    ]
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": [
+      "config.json",
+      "model.safetensors"
+    ]
+  },
+  "sampling": {
+    "sample_times": 1,
+    "guidance_scale": 7.5,
+    "return_intermediates": false,
+    "bounds": [
+      -1.1,
+      -1.1,
+      -1.1,
+      1.1,
+      1.1,
+      1.1
+    ],
+    "octree_depth": 7
+  },
+  "views": {
+    "front": "000.png"
+  },
+  "mesh_filename": "mesh.ply",
+  "evaluation_profile": "a100-cu124-michelangelo"
+}
