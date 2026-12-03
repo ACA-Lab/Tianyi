@@ -289,6 +289,21 @@ RUN python -m pip install --no-deps --target /opt/tianyi/transformers457 transfo
     && PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline; from transformers import T5EncoderModel"
 LABEL io.github.aca-lab.tianyi.cogvideox039=1
 
+# Step1X-Edit v1.2 final and preview require their respective author branches.
+COPY step1x-cpu-offload.patch /tmp/step1x-cpu-offload.patch
+RUN set -e; . /opt/tianyi/model-sources.env; \
+    for spec in "final:$STEP1X_FINAL_REV" "preview:$STEP1X_PREVIEW_REV"; do \
+        revision="${spec#*:}"; dest="/opt/tianyi/step1x-${spec%%:*}"; \
+        mkdir -p "$dest"; \
+        curl -fsSL "https://codeload.github.com/Peyton-Chen/diffusers/tar.gz/$revision" -o /tmp/step1x.tar.gz; \
+        tar -xzf /tmp/step1x.tar.gz --strip-components=1 -C "$dest" \
+            "diffusers-$revision/src/diffusers" "diffusers-$revision/LICENSE"; \
+        patch -d "$dest" -p1 < /tmp/step1x-cpu-offload.patch; \
+        PYTHONPATH="$dest/src:/opt/tianyi/transformers457" python -c "from diffusers import Step1XEditPipelineV1P2"; \
+    done; \
+    rm /tmp/step1x.tar.gz /tmp/step1x-cpu-offload.patch
+LABEL io.github.aca-lab.tianyi.step1x=1
+
 # Wan2.2 A14B quantizes both transformers with the TorchAO 0.15 API.
 RUN python -m pip install --no-deps --target /opt/tianyi/torchao015 torchao==0.15.0 \
     && PYTHONPATH=/opt/tianyi/torchao015:/opt/tianyi/diffusers038:/opt/tianyi/transformers457 python -c "from diffusers import PipelineQuantizationConfig, TorchAoConfig; from torchao.quantization import Int8WeightOnlyConfig"

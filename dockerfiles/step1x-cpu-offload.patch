@@ -1,0 +1,9 @@
+--- a/src/diffusers/pipelines/step1x_edit/pipeline_step1x_edit_thinker.py
++++ b/src/diffusers/pipelines/step1x_edit/pipeline_step1x_edit_thinker.py
+@@ -9 +8,0 @@
+-import megfile
+@@ -60,0 +60 @@
++        import megfile  # Optional remote-path I/O, unused for PIL inputs.
+@@ -117 +117 @@
+-        ).to(self.model.device)
++        ).to(getattr(getattr(self.model, "_hf_hook", None), "execution_device", None) or self.model.device)
