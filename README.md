@@ -75,6 +75,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [RPG v4 (M000141)](tianyi/models/rpg_v4/) | [infer.py](tianyi/models/rpg_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [Kukicha (M000144)](tianyi/models/kukicha/) | [infer.py](tianyi/models/kukicha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [FLUX.1-dev Abliterated (M000145)](tianyi/models/flux_1_dev_abliterated/) | [infer.py](tianyi/models/flux_1_dev_abliterated/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
+| [FLUX.1-dev Abliterated v2 (M000146)](tianyi/models/flux_1_dev_abliterated_v2/) | [infer.py](tianyi/models/flux_1_dev_abliterated_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.03125 |
 | [Genshin Landscape Diffusion (M000147)](tianyi/models/genshin_landscape_diffusion/) | [infer.py](tianyi/models/genshin_landscape_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.737500 |
 | [Vishu the Cat (M000149)](tianyi/models/vishu_the_cat/) | [infer.py](tianyi/models/vishu_the_cat/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [Pattern Diffusion (M000159)](tianyi/models/pattern_diffusion/) | [infer.py](tianyi/models/pattern_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.056250 |
