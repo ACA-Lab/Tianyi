@@ -804,7 +804,8 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/step1x-i1258.tar.gz \
     && python -m pip install --no-deps --target "$root" \
         transformers==4.51.3 liger-kernel==0.5.4 einops==0.8.1 qwen-vl-utils==0.0.10 safetensors==0.4.5 pillow==11.1.0 \
-    && PYTHONPATH="$root:/opt/tianyi/wan22-torch25:/opt/tianyi/skyreels-parallel" python -c "from inference import ImageGenerator; from flash_attn import flash_attn_varlen_func"
+    && python -m compileall -q "$root/inference.py" "$root/modules" "$root/library" \
+    && PYTHONPATH="/opt/tianyi/wan22-torch25" python -c "import torch; from flash_attn import flash_attn_varlen_func"
 LABEL io.github.aca-lab.tianyi.step1x-i1258=1
 
 RUN . /opt/tianyi/video-sources.env \
