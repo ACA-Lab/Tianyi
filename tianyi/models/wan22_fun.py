@@ -17,6 +17,7 @@ from videox_fun.utils.utils import (
     get_image_latent,
     get_image_to_video_latent,
     get_video_to_video_latent,
+    save_videos_grid,
 )
 
 from tianyi.models.video_diffusion import read_requests, write_rounded_video
@@ -28,8 +29,22 @@ def load_pipeline(config, source):
     settings = yaml.safe_load((source / config["architecture"]).read_text())
     options = settings["transformer_additional_kwargs"]
 
+    if config.get("vace"):
+        from videox_fun.models import VaceWanTransformer3DModel
+        from videox_fun.pipeline.pipeline_wan2_2_vace_fun import Wan2_2VaceFunPipeline
+
+        transformer_class = VaceWanTransformer3DModel
+        pipeline = Wan2_2VaceFunPipeline
+    else:
+        transformer_class = Wan2_2Transformer3DModel
+        pipeline = (
+            Wan2_2FunControlPipeline
+            if "control_video" in config
+            else Wan2_2FunInpaintPipeline
+        )
+
     def load_transformer(subpath):
-        return Wan2_2Transformer3DModel.from_pretrained(
+        return transformer_class.from_pretrained(
             str(root / options[subpath]),
             transformer_additional_kwargs=options,
             low_cpu_mem_usage=True,
@@ -44,17 +59,13 @@ def load_pipeline(config, source):
         "AutoencoderKLWan": AutoencoderKLWan,
         "AutoencoderKLWan3_8": AutoencoderKLWan3_8,
     }[settings["vae_kwargs"]["vae_type"]]
-    pipeline = (
-        Wan2_2FunControlPipeline
-        if "control_video" in config
-        else Wan2_2FunInpaintPipeline
-    )
     pipe = pipeline(
         transformer=low, transformer_2=high, **load_components(root, settings, vae)
     )
     if config["placement"] == "sequential":
-        replace_parameters_by_name(low, ["modulation"], device="cuda")
-        low.freqs = low.freqs.to(device="cuda")
+        for transformer in (low, high) if high is not None else (low,):
+            replace_parameters_by_name(transformer, ["modulation"], device="cuda")
+            transformer.freqs = transformer.freqs.to(device="cuda")
         pipe.enable_sequential_cpu_offload(device="cuda")
     else:
         pipe.enable_model_cpu_offload(device="cuda")
@@ -127,11 +138,14 @@ def generate(config_path):
                 generator=torch.Generator(device="cuda:0").manual_seed(row["seed"]),
                 **params,
                 **fixed_inputs,
-            ).videos[0]
+            ).videos
             output = Path(row["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
-            write_rounded_video(
-                result.permute(1, 2, 3, 0).float().cpu().numpy(),
-                output,
-                fps=config["fps"],
-            )
+            if config.get("writer") == "videox":
+                save_videos_grid(result, str(output.resolve()), fps=config["fps"])
+            else:
+                write_rounded_video(
+                    result[0].permute(1, 2, 3, 0).float().cpu().numpy(),
+                    output,
+                    fps=config["fps"],
+                )

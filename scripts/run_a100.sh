@@ -109,6 +109,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/videox-fun)
                 ;;
+            a100-cu124-wan22-vace)
+                required_label=io.github.aca-lab.tianyi.wan22-vace
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/videox-fun)
+                ;;
             a100-cu124-wan22-fun)
                 required_label=io.github.aca-lab.tianyi.wan22-fun
                 required_value=1
