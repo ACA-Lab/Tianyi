@@ -334,6 +334,12 @@ case "$profile" in
                 runtime_env=(-e LD_LIBRARY_PATH=/opt/tianyi/llama-b4132:/usr/local/cuda-12.4/lib64:/usr/local/nvidia/lib64:/usr/local/nvidia/lib
                              -e PYTHONPATH=/opt/tianyi/parquet19)
                 ;;
+            a100-cu124-mmlu-tr581)
+                required_label=io.github.aca-lab.tianyi.mmlu-t5gemma
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/mmlu-t5gemma:/opt/sdxs/lib/python3.10/site-packages:/opt/tianyi/lm-eval)
+                ;;
             a100-cu124-mmlu)
                 required_label=io.github.aca-lab.tianyi.mmlu
                 required_value=1

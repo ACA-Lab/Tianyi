@@ -1142,6 +1142,12 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/wan22-torch25" python -c "from lm_eval.models.huggingface import HFLM; from lm_eval.tasks import TaskManager"
 LABEL io.github.aca-lab.tianyi.mmlu=1
 
+# T5Gemma pairs the encoder-decoder harness with Transformers 5 and its tokenizer.
+RUN root=/opt/tianyi/mmlu-t5gemma \
+    && /opt/sdxs/bin/python -m pip install --no-deps --target "$root" huggingface-hub==1.5.0 tokenizers==0.22.2 regex==2025.11.3 typer==0.20.0 \
+    && PYTHONPATH="$root:/opt/sdxs/lib/python3.10/site-packages:/opt/tianyi/lm-eval" /opt/sdxs/bin/python -c "from transformers import T5GemmaForConditionalGeneration; from lm_eval.models.huggingface import HFLM"
+LABEL io.github.aca-lab.tianyi.mmlu-t5gemma=1
+
 # llama.cpp's multiple-choice backend for the original A100 Q4_K_M evaluation.
 COPY llama-choice-log.patch /tmp/llama-choice-log.patch
 RUN . /opt/tianyi/model-sources.env \

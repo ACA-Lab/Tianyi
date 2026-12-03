@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "google/t5gemma-2b-2b-ul2-it",
+    "revision": "6a196a58ce2786cd139a1217a85d1f7b9984e330",
+    "allow_patterns": [
+      "chat_template.jinja",
+      "config.json",
+      "generation_config.json",
+      "model-00001-of-00003.safetensors",
+      "model-00002-of-00003.safetensors",
+      "model-00003-of-00003.safetensors",
+      "model.safetensors.index.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer.model",
+      "tokenizer_config.json"
+    ]
+  },
+  "max_length": 8192,
+  "chat_options": [
+    "--apply_chat_template",
+    "--fewshot_as_multiturn"
+  ],
+  "evaluation_profile": "a100-cu124-mmlu-tr581",
+  "batch_size": 4
+}

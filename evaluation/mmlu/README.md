@@ -6,4 +6,4 @@ EleutherAI’s evaluation harness scores four answer choices per question. The 5
 python3 evaluation/mmlu/evaluate.py --model gemma_2_2b_it
 ```
 
-Each model config records its context length and chat-template settings. The harness uses one question at a time, BF16 and seed 42. It writes all subject scores, the weighted group accuracy, and per-question JSONL logs beneath `outputs/<model>/mmlu`.
+Each model config records its context length and chat-template settings. The harness uses BF16 and seed 42. Batch size defaults to one. T5Gemma uses the recorded batch size of four. It writes all subject scores, the weighted group accuracy, and per-question JSONL logs beneath `outputs/<model>/mmlu`.

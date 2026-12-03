@@ -37,7 +37,7 @@ def main():
             "--num_fewshot",
             "5",
             "--batch_size",
-            "1",
+            str(config.get("batch_size", 1)),
             "--device",
             "cuda:0",
             "--seed",
