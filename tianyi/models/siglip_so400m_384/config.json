@@ -1,0 +1,13 @@
+{
+  "repo_id": "google/siglip-so400m-patch14-384",
+  "revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+  "allow_patterns": [
+    "config.json",
+    "model.safetensors",
+    "preprocessor_config.json",
+    "special_tokens_map.json",
+    "spiece.model",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ]
+}

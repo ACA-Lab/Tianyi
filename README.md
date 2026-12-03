@@ -444,6 +444,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Gemma 2B (M000744)](tianyi/models/gemma_2b/) | [infer.py](tianyi/models/gemma_2b/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.41012676256943453 |
 | [Gemma 3 12B IT QAT (Unquantized) (M000746)](tianyi/models/gemma_3_12b_it_qat/) | [infer.py](tianyi/models/gemma_3_12b_it_qat/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.725751317476143 |
 | [google/ncsnpp-church-256 (M000753)](tianyi/models/ncsnpp_church/) | [infer.py](tianyi/models/ncsnpp_church/infer.py) | [evaluate.py · LSUN Clean-FID](evaluation/clean_fid/evaluate.py) | 80.00502595298184 |
+| [SigLIP SO400M/14 384 (M000756)](tianyi/models/siglip_so400m_384/) | [infer.py](tianyi/models/siglip_so400m_384/infer.py) | [evaluate.py · iNaturalist expected Recall@1](evaluation/inaturalist_text/evaluate.py) | 0.51 |
 | [T5 v1.1 XL (M000757)](tianyi/models/t5_v11_xl/) | [infer.py](tianyi/models/t5_v11_xl/infer.py) | [evaluate.py · WikiText span-denoising NLL](evaluation/wikitext_span_nll/evaluate.py) | 1.0182219732648945 |
 | [T5 v1.1 XXL (M000758)](tianyi/models/t5_v11_xxl/) | [infer.py](tianyi/models/t5_v11_xxl/infer.py) | [evaluate.py · WikiText span exact match](evaluation/wikitext_span/evaluate.py) | 0.33 |
 | [T5Gemma 2B-2B UL2 IT (M000759)](tianyi/models/t5gemma_2b_ul2_it/) | [infer.py](tianyi/models/t5gemma_2b_ul2_it/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.5851018373451076（8,216/14,042；stderr=0.003949396212652497） |
