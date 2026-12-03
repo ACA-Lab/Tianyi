@@ -762,6 +762,18 @@ RUN target=/opt/tianyi/wan22-torch25 \
     && PYTHONPATH="$target:$root:/opt/tianyi/diffusers038" python -c "from wan.text2video import WanT2V; from wan.distributed.ulysses import distributed_attention; import torch, torchvision, flash_attn; assert torch.__version__ == '2.5.1+cu124' and torchvision.extension._has_ops() and flash_attn.__version__ == '2.7.3'"
 LABEL io.github.aca-lab.tianyi.wan22-a14b=1
 
+# Step1X i1258 uses the same Torch 2.5 and FlashAttention binaries as Wan2.2.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/step1x-i1258 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/stepfun-ai/Step1X-Edit/tar.gz/$STEP1X_I1258_REVISION" -o /tmp/step1x-i1258.tar.gz \
+    && tar -xzf /tmp/step1x-i1258.tar.gz --strip-components=1 -C "$root" --wildcards \
+        '*/LICENSE' '*/inference.py' '*/sampling.py' '*/modules' '*/library' \
+    && rm /tmp/step1x-i1258.tar.gz \
+    && python -m pip install --no-deps --target "$root" \
+        transformers==4.51.3 liger-kernel==0.5.4 einops==0.8.1 qwen-vl-utils==0.0.10 safetensors==0.4.5 pillow==11.1.0 \
+    && PYTHONPATH="$root:/opt/tianyi/wan22-torch25:/opt/tianyi/skyreels-parallel" python -c "from inference import ImageGenerator; from flash_attn import flash_attn_varlen_func"
+LABEL io.github.aca-lab.tianyi.step1x-i1258=1
+
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \
         "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/${WAN21_REVISION}" \
