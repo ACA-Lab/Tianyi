@@ -314,6 +314,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Fluently XL v4 (M000672)](tianyi/models/fluently_xl_v4/) | [infer.py](tianyi/models/fluently_xl_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
 | [FlyMyAI Qwen Edit 2509 InScene (M000674)](tianyi/models/qwen_edit_inscene_2509/) | [infer.py](tianyi/models/qwen_edit_inscene_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.752 |
 | [FlyMyAI Qwen Edit InScene (M000675)](tianyi/models/qwen_edit_inscene/) | [infer.py](tianyi/models/qwen_edit_inscene/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.77 |
+| [Qwen Image Realism (M000676)](tianyi/models/qwen_image_realism/) | [infer.py](tianyi/models/qwen_image_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [FLUX 80s Cyberpunk LoRA (M000677)](tianyi/models/fofr_flux_80s_cyberpunk/) | [infer.py](tianyi/models/fofr_flux_80s_cyberpunk/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
 | [FLUX Handwriting LoRA (M000678)](tianyi/models/fofr_flux_handwriting/) | [infer.py](tianyi/models/fofr_flux_handwriting/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
 | [Kontext JPEG Compression Fix (M000679)](tianyi/models/kontext_jpeg_compression_fix/) | [infer.py](tianyi/models/kontext_jpeg_compression_fix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |

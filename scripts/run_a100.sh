@@ -171,6 +171,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/bnb0455:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
                 ;;
+            a100-cu124-qwen-quanto)
+                required_label=io.github.aca-lab.tianyi.skyreels
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/skyreels-parallel)
+                ;;
             a100-cu124-diffusers038-tr457)
                 required_label=io.github.aca-lab.tianyi.diffusers038
                 required_value=1
