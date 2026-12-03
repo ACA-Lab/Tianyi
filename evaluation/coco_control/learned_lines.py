@@ -4,6 +4,8 @@ import numpy as np
 from huggingface_hub import snapshot_download
 from PIL import Image
 
+from evaluation.lanczos import fit_square
+
 from .edge_f1 import tolerant_f1
 
 REPOSITORY = "lllyasviel/Annotators"
@@ -11,13 +13,17 @@ REVISION = "982e7edaec38759d914a963c48c4726685de7d96"
 
 
 class LineMaps:
-    def __init__(self, detector, **options):
+    def __init__(self, detector, *, detect_resolution=512, **options):
         self.detector = detector
+        self.detect_resolution = detect_resolution
         self.options = options
 
     def detect(self, image):
         return self.detector(
-            image, detect_resolution=512, image_resolution=512, **self.options
+            image,
+            detect_resolution=self.detect_resolution,
+            image_resolution=512,
+            **self.options,
         )
 
     def make_condition(self, image, _seed):
@@ -32,6 +38,35 @@ class LineMaps:
         return tolerant_f1(
             np.asarray(condition.convert("L")) > 128, np.asarray(detected) > 128
         )
+
+
+class CroppedLineMaps(LineMaps):
+    def make_condition(self, image, _seed):
+        return self.detect(fit_square(image, 512))
+
+    def score(self, condition, generated):
+        source = np.asarray(condition.convert("L"))
+        output = np.asarray(self.detect(generated).convert("L"))
+        return ink_f1(source, output)
+
+
+def ink_f1(source, output):
+    if source.mean() > 127:
+        return tolerant_f1(source < 128, output < 128)
+    return tolerant_f1(source >= 128, output >= 128)
+
+
+def load_cropped_lineart():
+    from controlnet_aux.lineart import LineartDetector
+
+    weights = snapshot_download(
+        REPOSITORY, revision=REVISION, allow_patterns=["sk_model.pth", "sk_model2.pth"]
+    )
+    return CroppedLineMaps(
+        LineartDetector.from_pretrained(weights).to("cuda:0"),
+        detect_resolution=384,
+        coarse=False,
+    )
 
 
 def load_method(name):

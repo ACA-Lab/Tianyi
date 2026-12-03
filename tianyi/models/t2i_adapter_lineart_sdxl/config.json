@@ -1,0 +1,18 @@
+{
+  "adapter": {
+    "pretrained_model_name_or_path": "TencentARC/t2i-adapter-lineart-sdxl-1.0",
+    "revision": "5f1f33b049b96fa599f0aa3d77b31dbef5095e97"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "negative_prompt": "anime, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured",
+    "adapter_conditioning_scale": 0.8,
+    "adapter_conditioning_factor": 1.0
+  },
+  "coco_condition": "lineart_384",
+  "condition_profile": "a100-cu124-controlnet-aux007",
+  "numpy_mean": true
+}

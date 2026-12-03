@@ -2763,3 +2763,8 @@ RUN source=https://raw.githubusercontent.com/xavysp/DexiNed/08ed67ad0579f3969536
     && curl -fsSL "$source/model.py" -o "$root/model.py" \
     && curl -fsSL "$source/LICENSE" -o "$root/LICENSE"
 LABEL io.github.aca-lab.tianyi.dexined=1
+
+# The COCO Lineart Adapter evaluator uses the published 0.0.7 annotator.
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/controlnet-aux007 controlnet-aux==0.0.7 \
+    && printf '__version__="0.0.7"\n' > /opt/tianyi/controlnet-aux007/controlnet_aux/__init__.py
+LABEL io.github.aca-lab.tianyi.controlnet-aux007=1

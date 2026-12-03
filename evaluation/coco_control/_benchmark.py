@@ -10,7 +10,7 @@ from PIL import Image
 from evaluation.coco_images import coco_sources
 
 from . import canny, shuffle
-from .learned_lines import load_method
+from .learned_lines import load_cropped_lineart, load_method
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = Path("/outputs")
@@ -31,6 +31,8 @@ class ConditionImage:
 
 
 def load_protocol(name):
+    if name == "lineart_384":
+        return ConditionImage(load_cropped_lineart())
     if name == "dexined":
         from .dexined import DexiNedEdges
 

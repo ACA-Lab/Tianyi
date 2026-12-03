@@ -664,6 +664,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-aux010)
                 ;;
+            a100-cu124-controlnet-aux007)
+                required_label=io.github.aca-lab.tianyi.controlnet-aux007
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-aux007)
+                ;;
             a100-cu124-wan21-fun-lora)
                 required_label=io.github.aca-lab.tianyi.wan22-fun
                 required_value=1
