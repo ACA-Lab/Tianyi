@@ -56,7 +56,9 @@ def load_pipeline(config):
         transformer=transformer,
         scheduler=scheduler,
     )
-    pipe.enable_model_cpu_offload()
+    offload_after_merge = config.get("offload_after_merge", False)
+    if not offload_after_merge:
+        pipe.enable_model_cpu_offload()
     if "adapter" in config:
         from videox_fun.utils.lora_utils import merge_lora
 
@@ -64,12 +66,18 @@ def load_pipeline(config):
         merge_lora(
             pipe, weight, config["adapter_strength"], device="cpu", dtype=torch.float32
         )
+    if offload_after_merge:
+        pipe.enable_model_cpu_offload()
     return pipe
 
 
 def generate(config_path, *, image_conditioned=True):
     requests = read_requests(__doc__, image_conditioned=image_conditioned)
     config = json.loads(config_path.read_text())
+    generate_requests(config, requests, image_conditioned=image_conditioned)
+
+
+def generate_requests(config, requests, *, image_conditioned):
     pipe = load_pipeline(config)
     sampling = config["sampling"]
     with torch.inference_mode():

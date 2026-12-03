@@ -50,8 +50,7 @@ def write_rounded_video(frames, output, fps):
     write_video(pixels, output, fps)
 
 
-def read_requests(description, *, image_conditioned=False, image_only=False):
-    parser = argparse.ArgumentParser(description=description)
+def parse_video_requests(parser, *, image_conditioned=False, image_only=False):
     inputs = parser.add_mutually_exclusive_group(required=True)
     if image_only:
         inputs.add_argument("--image", type=Path)
@@ -71,6 +70,14 @@ def read_requests(description, *, image_conditioned=False, image_only=False):
         requests = [vars(args)]
     else:
         parser.error("a single request requires --output")
+    return args, requests
+
+
+def read_requests(description, *, image_conditioned=False, image_only=False):
+    parser = argparse.ArgumentParser(description=description)
+    _, requests = parse_video_requests(
+        parser, image_conditioned=image_conditioned, image_only=image_only
+    )
     return requests
 
 

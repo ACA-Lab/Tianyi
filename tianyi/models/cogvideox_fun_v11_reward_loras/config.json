@@ -1,0 +1,80 @@
+{
+  "bases": {
+    "2b": {
+      "repo_id": "alibaba-pai/CogVideoX-Fun-V1.1-2b-InP",
+      "revision": "78e6e079129207a58ea84a3fde6db15b05c1ffa3",
+      "allow_patterns": [
+        "model_index.json",
+        "scheduler/scheduler_config.json",
+        "text_encoder/config.json",
+        "text_encoder/model-00001-of-00002.safetensors",
+        "text_encoder/model-00002-of-00002.safetensors",
+        "text_encoder/model.safetensors.index.json",
+        "tokenizer/added_tokens.json",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/spiece.model",
+        "tokenizer/tokenizer_config.json",
+        "transformer/config.json",
+        "transformer/diffusion_pytorch_model.safetensors",
+        "vae/config.json",
+        "vae/diffusion_pytorch_model.safetensors"
+      ]
+    },
+    "5b": {
+      "repo_id": "alibaba-pai/CogVideoX-Fun-V1.1-5b-InP",
+      "revision": "56e4bee327a5466e4dc6fac1c0456e071e29bd5d",
+      "allow_patterns": [
+        "model_index.json",
+        "scheduler/scheduler_config.json",
+        "text_encoder/config.json",
+        "text_encoder/model-00001-of-00002.safetensors",
+        "text_encoder/model-00002-of-00002.safetensors",
+        "text_encoder/model.safetensors.index.json",
+        "tokenizer/added_tokens.json",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/spiece.model",
+        "tokenizer/tokenizer_config.json",
+        "transformer/config.json",
+        "transformer/diffusion_pytorch_model.safetensors",
+        "vae/config.json",
+        "vae/diffusion_pytorch_model.safetensors"
+      ]
+    }
+  },
+  "reward": {
+    "repo_id": "alibaba-pai/CogVideoX-Fun-V1.1-Reward-LoRAs",
+    "revision": "bf8be496445f7c2112aa5cdadcc0774edc767ec9"
+  },
+  "vbench_variants": {
+    "2b_HPS": {
+      "base": "2b",
+      "filename": "CogVideoX-Fun-V1.1-2b-InP-HPS2.1.safetensors"
+    },
+    "2b_MPS": {
+      "base": "2b",
+      "filename": "CogVideoX-Fun-V1.1-2b-InP-MPS.safetensors"
+    },
+    "5b_HPS": {
+      "base": "5b",
+      "filename": "CogVideoX-Fun-V1.1-5b-InP-HPS2.1.safetensors"
+    },
+    "5b_MPS": {
+      "base": "5b",
+      "filename": "CogVideoX-Fun-V1.1-5b-InP-MPS.safetensors"
+    }
+  },
+  "scheduler": "CogVideoXDDIMScheduler",
+  "vae_dtype": "float32",
+  "low_cpu_mem_usage": true,
+  "adapter_strength": 0.7,
+  "offload_after_merge": true,
+  "sampling": {
+    "num_frames": 49,
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.0,
+    "negative_prompt": "bad detailed"
+  },
+  "fps": 8
+}

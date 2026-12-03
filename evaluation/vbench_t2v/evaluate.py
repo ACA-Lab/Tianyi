@@ -9,16 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, help="Directory under tianyi/models")
-    parser.add_argument(
-        "--output-dir", type=Path, help="Parent directory for the evaluation"
-    )
-    args = parser.parse_args()
-    dest = (
-        (args.output_dir or Path("outputs") / args.model) / "vbench-t2v15"
-    ).resolve()
+def evaluate_variant(model, dest, options, *, variant=None):
     dest.mkdir(parents=True, exist_ok=True)
     fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
     with (dest / "requests.jsonl").open("w") as file:
@@ -32,15 +23,13 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(dest)}
     subprocess.run(
         [
-            ROOT / "tianyi/models" / args.model / "run.sh",
+            ROOT / "tianyi/models" / model / "run.sh",
+            *(("--variant", variant) if variant else ()),
             "--requests",
             "/outputs/requests.jsonl",
         ],
         env=env,
         check=True,
-    )
-    options = json.loads(
-        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
     cmd = [
         ROOT / "scripts/run_a100.sh",
@@ -54,6 +43,37 @@ def main():
     subprocess.run(
         cmd, env={**env, "GPU_ID": env.get("GPU_ID", "0").split(",")[0]}, check=True
     )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True, help="Directory under tianyi/models")
+    parser.add_argument(
+        "--output-dir", type=Path, help="Parent directory for the evaluation"
+    )
+    args = parser.parse_args()
+    dest = (
+        (args.output_dir or Path("outputs") / args.model) / "vbench-t2v15"
+    ).resolve()
+    options = json.loads(
+        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
+    )
+    variants = options.get("vbench_variants")
+    if not variants:
+        evaluate_variant(args.model, dest, options)
+        return
+
+    scores = {}
+    for variant in variants:
+        folder = dest / variant
+        evaluate_variant(args.model, folder, options, variant=variant)
+        metrics = json.loads((folder / "vbench_metrics.json").read_text())
+        scores[variant] = metrics["vbench_macro_mean_16"]
+    result = {
+        "variant_macro_means": scores,
+        "mean_of_variant_macros": sum(scores.values()) / len(scores),
+    }
+    (dest / "vbench_metrics.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
 if __name__ == "__main__":
