@@ -292,6 +292,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SSD-1B Anime v2 (M000702)](tianyi/models/ssd_1b_anime_v2/) | [infer.py](tianyi/models/ssd_1b_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Mochi 1 Preview (M000712)](tianyi/models/mochi_1_preview/) | [infer.py](tianyi/models/mochi_1_preview/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.68379 |
 | [Color-Canny ControlNet (M000716)](tianyi/models/color_canny_controlnet/) | [infer.py](tianyi/models/color_canny_controlnet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
+| [FLUX Eric Cat LoRA (M000717)](tianyi/models/flux_eric_cat/) | [infer.py](tianyi/models/flux_eric_cat/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.90625 |
 | [Fuse It Kontext LoRA (M000726)](tianyi/models/fuse_it_kontext_lora/) | [infer.py](tianyi/models/fuse_it_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.684 |
 | [Light Fix Kontext LoRA (M000728)](tianyi/models/light_fix_kontext_lora/) | [infer.py](tianyi/models/light_fix_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.686 |
 | [Sketch to Image Kontext LoRA (M000729)](tianyi/models/sketch_to_image_kontext_lora/) | [infer.py](tianyi/models/sketch_to_image_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.596 |
