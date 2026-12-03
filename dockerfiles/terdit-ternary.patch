@@ -1,0 +1,20 @@
+--- a/models.py
++++ b/models.py
+@@ -16 +16 @@
+-from apex.normalization import FusedRMSNorm as RMSNorm
++from torch.nn import RMSNorm
+--- a/fairscale/fairscale/nn/model_parallel/layer_inference.py
++++ b/fairscale/fairscale/nn/model_parallel/layer_inference.py
+@@ -42 +42,5 @@
+-import hqq_aten
++
++
++def unpack_2bit(packed):
++    return torch.cat([(packed >> shift) & 3 for shift in (6, 4, 2, 0)], dim=0)
++
+@@ -368 +372 @@
+-        return hqq_aten.unpack_2bit_u8(self.weight).to(torch.float) - 1.0
++        return unpack_2bit(self.weight).to(torch.float) - 1.0
+@@ -551 +555 @@
+-        return hqq_aten.unpack_2bit_u8(self.weight).to(torch.float) - 1.0
++        return unpack_2bit(self.weight).to(torch.float) - 1.0

@@ -754,6 +754,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen-Image Rebalance V1 (M001205)](tianyi/models/qwen_image_rebalance_v1/) | [infer.py](tianyi/models/qwen_image_rebalance_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
 | [HunyuanVideo HeyGen-6 (M001206)](tianyi/models/hunyuan_musubi_heygen_6/) | [infer.py](tianyi/models/hunyuan_musubi_heygen_6/infer.py) | [evaluate.py · VBench 33-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.5944023671600333 |
 | [FuzzyHazel (M001207)](tianyi/models/fuzzyhazel/) | [infer.py](tianyi/models/fuzzyhazel/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6187499999999999 |
+| [TerDiT 600M EMA ternary (M001210)](tianyi/models/terdit_600m/) | [infer.py](tianyi/models/terdit_600m/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 162.542626 |
 | [Furry Diffusion (M001213)](tianyi/models/furry_diffusion/) | [infer.py](tianyi/models/furry_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.29375 |
 | [DiffBIR v1 General (M001215)](tianyi/models/diffbir_v1_general/) | [infer.py](tianyi/models/diffbir_v1_general/infer.py) | [evaluate.py · 96-portrait restoration](evaluation/commons_portraits/evaluate.py) | 23.697578342853564 |
 | [AbsoluteReality (M001217)](tianyi/models/absolute_reality/) | [infer.py](tianyi/models/absolute_reality/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |

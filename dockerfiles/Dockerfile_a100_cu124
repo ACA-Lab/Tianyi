@@ -1379,6 +1379,16 @@ RUN root=/opt/tianyi/vqgan-jax \
     && PYTHONPATH=/opt/tianyi/parquet19 "$root/bin/python" -c "import flax.linen, jax, pyarrow.parquet; from transformers.modeling_flax_utils import FlaxPreTrainedModel"
 LABEL io.github.aca-lab.tianyi.vqgan-jax=1
 
+COPY terdit-ternary.patch /tmp/terdit-ternary.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/terdit && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Lucky-Lance/TerDiT/tar.gz/$TERDIT_REVISION" -o /tmp/terdit.tgz \
+    && tar -xzf /tmp/terdit.tgz -C "$root" --strip-components=1 --wildcards '*/class_to_idx.json' '*/models.py' '*/diffusion' '*/LICENSE' '*/fairscale/NOTICE' '*/fairscale/fairscale' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/terdit-ternary.patch \
+    && PYTHONPATH="$root:$root/fairscale:/opt/tianyi/flash-attn" /opt/python310/bin/python -c "from models import DiT_models; from diffusion import create_diffusion" \
+    && rm /tmp/terdit.tgz /tmp/terdit-ternary.patch
+LABEL io.github.aca-lab.tianyi.terdit=1
+
 # HiDream O1's BF16 and FP8 storage checkpoints use different attention paths.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/hidream-o1 && fp8=/opt/tianyi/hidream-o1-fp8 \

@@ -58,6 +58,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/deepfloyd-if:/opt/tianyi/unipic)
                 ;;
+            a100-cu124-terdit)
+                required_label=io.github.aca-lab.tianyi.terdit
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-aim)
                 required_label=io.github.aca-lab.tianyi.aim
                 required_value=1
