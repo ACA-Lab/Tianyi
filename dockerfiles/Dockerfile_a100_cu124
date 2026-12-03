@@ -2977,3 +2977,17 @@ RUN root=/opt/tianyi/pi3 && mkdir -p "$root" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/pi3" \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from pi3.models.pi3 import Pi3"
 LABEL io.github.aca-lab.tianyi.pi3=1
+
+# Follow-Your-Pose shares Tune-A-Video's Diffusers 0.11 and uses xFormers post3.
+ARG FOLLOWYOURPOSE_REVISION=d5834409e6b572af7a9ef91e009675e2147820e4
+COPY followyourpose-checkpoint-path.patch /tmp/followyourpose-checkpoint-path.patch
+RUN root=/opt/tianyi/followyourpose && mkdir -p "$root" \
+    && source="FollowYourPose-$FOLLOWYOURPOSE_REVISION" \
+    && curl -fsSL "https://codeload.github.com/mayuelala/FollowYourPose/tar.gz/$FOLLOWYOURPOSE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/followyourpose" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/followyourpose-checkpoint-path.patch \
+    && rm /tmp/followyourpose-checkpoint-path.patch \
+    && ln -s /opt/tianyi/live2diff/deps/xformers /opt/tianyi/live2diff/deps/xformers-*.dist-info "$root/" \
+    && PYTHONPATH="$root:/opt/tianyi/tuneavideo/diffusers011:/opt/tianyi/swiftvr" /opt/python310/bin/python -c \
+        "from followyourpose.pipelines.pipeline_followyourpose import FollowYourPosePipeline; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
+LABEL io.github.aca-lab.tianyi.followyourpose=1

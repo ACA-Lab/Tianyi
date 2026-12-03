@@ -604,6 +604,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/animatelcm:/opt/tianyi/tuneavideo/diffusers011)
                 ;;
+            a100-cu124-followyourpose|a100-cu124-followyourpose-eval)
+                required_label=io.github.aca-lab.tianyi.followyourpose
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/followyourpose:/opt/tianyi/tuneavideo/diffusers011:/opt/tianyi/swiftvr)
+                if [[ "$profile" == a100-cu124-followyourpose-eval ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-tuneavideo-011)
                 required_label=io.github.aca-lab.tianyi.tuneavideo011
                 required_value=1

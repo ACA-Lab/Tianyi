@@ -1687,6 +1687,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kivotos XL 2.0 (M002313)](tianyi/models/kivotos_xl_2_0/) | [infer.py](tianyi/models/kivotos_xl_2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [STream3R (M002314)](tianyi/models/stream3r/) | [infer.py](tianyi/models/stream3r/infer.py) | [evaluate.py · 7-Scenes two-frame AbsRel](evaluation/seven_scenes_depth/evaluate.py) | 0.07696851715445518 |
 | [OminiControl subject_512 (M002315)](tianyi/models/ominicontrol_subject/) | [infer.py](tianyi/models/ominicontrol_subject/infer.py) | [evaluate.py · GSO-30 DINOv2 retrieval](evaluation/ominicontrol_gso30/evaluate.py) | 0.8333333333333334 |
+| [Follow-Your-Pose (M002316)](tianyi/models/followyourpose/) | [infer.py](tianyi/models/followyourpose/infer.py) | [evaluate.py · Demo motion-profile Pearson r](evaluation/followyourpose_motion/evaluate.py) | 0.243328 |
 | [Pi3 (M002318)](tianyi/models/pi3/) | [infer.py](tianyi/models/pi3/infer.py) | [evaluate.py · CO3D-10 pose AUC@30°](evaluation/co3d10_pose/evaluate.py) | 95.55952380952382 |
 | [Pi3X (M002319)](tianyi/models/pi3x/) | [infer.py](tianyi/models/pi3x/infer.py) | [evaluate.py · CO3D-10 pose AUC@30°](evaluation/co3d10_pose/evaluate.py) | 95.75 |
 | [Yulet1de HentaiDiffusion (M002317)](tianyi/models/yulet1de_hentaidiffusion/) | [infer.py](tianyi/models/yulet1de_hentaidiffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |

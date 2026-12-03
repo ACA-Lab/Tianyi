@@ -1,0 +1,13 @@
+--- a/followyourpose/models/unet.py
++++ b/followyourpose/models/unet.py
+@@ -82,0 +83 @@
++        pose_encoder_path: str = "./checkpoints/pose_encoder.pth",
+@@ -215 +216 @@
+-        adapter_weight = torch.load('./checkpoints/pose_encoder.pth')
++        adapter_weight = torch.load(pose_encoder_path, map_location="cpu")
+@@ -437 +438 @@
+-    def from_pretrained_2d(cls, pretrained_model_path, subfolder=None):
++    def from_pretrained_2d(cls, pretrained_model_path, subfolder=None, **kwargs):
+@@ -461 +462 @@
+-        model = cls.from_config(config)
++        model = cls.from_config(config, **kwargs)
