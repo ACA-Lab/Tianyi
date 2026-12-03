@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "SweetLuna/Kenshi",
+    "revision": "df91362aaa3307adb89e4dec81e1f05cad5646eb",
+    "filename": "KENSHI 01/KENSHI01_ClipFix.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
