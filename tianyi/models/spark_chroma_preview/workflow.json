@@ -1,0 +1,152 @@
+{
+  "78": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "t5xxl_fp16.safetensors",
+      "type": "chroma",
+      "device": "default"
+    }
+  },
+  "80": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "82": {
+    "class_type": "T5TokenizerOptions",
+    "inputs": {
+      "clip": [
+        "78",
+        0
+      ],
+      "min_padding": 1,
+      "min_length": 0
+    }
+  },
+  "69": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1152,
+      "height": 896,
+      "batch_size": 1
+    }
+  },
+  "73": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": [
+        "76",
+        0
+      ],
+      "positive": [
+        "74",
+        0
+      ],
+      "negative": [
+        "75",
+        0
+      ],
+      "cfg": 4.0
+    }
+  },
+  "72": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "dpmpp_2m"
+    }
+  },
+  "74": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "82",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "75": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "82",
+        0
+      ],
+      "text": "low quality, ugly, unfinished, out of focus, deformed, disfigure, blurry, smudged, restricted palette, flat colors, noisy, artifacts, fake, generated"
+    }
+  },
+  "76": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "SPARK.Chroma_preview.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "84": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "76",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 40,
+      "denoise": 1.0
+    }
+  },
+  "68": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "67": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "68",
+        0
+      ],
+      "guider": [
+        "73",
+        0
+      ],
+      "sampler": [
+        "72",
+        0
+      ],
+      "sigmas": [
+        "84",
+        0
+      ],
+      "latent_image": [
+        "69",
+        0
+      ]
+    }
+  },
+  "79": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "67",
+        0
+      ],
+      "vae": [
+        "80",
+        0
+      ]
+    }
+  },
+  "81": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "79",
+        0
+      ],
+      "filename_prefix": "image"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "repo_id": "SG161222/SPARK.Chroma_preview",
+      "revision": "b23f3f761302b9b33ad6de7c1f5ae4d7fc3646f2",
+      "filename": "t5xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "SG161222/SPARK.Chroma_preview",
+      "revision": "b23f3f761302b9b33ad6de7c1f5ae4d7fc3646f2",
+      "filename": "ae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "SG161222/SPARK.Chroma_preview",
+      "revision": "b23f3f761302b9b33ad6de7c1f5ae4d7fc3646f2",
+      "filename": "SPARK.Chroma_preview.safetensors",
+      "folder": "diffusion_models"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2"
+  ]
+}
