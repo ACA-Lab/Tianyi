@@ -2529,5 +2529,16 @@ RUN root=/opt/tianyi/lightningdit \
     && PYTHONPATH="$root" python -c "from models.lightningdit import LightningDiT_models; from tokenizer.vavae import VA_VAE; from transport import Sampler"
 LABEL io.github.aca-lab.tianyi.lightningdit=1
 
+# The standalone ComfyUI author pipeline runs without the ComfyUI server.
+ARG SEEDVR2_COMFY_REVISION=4490bd1f482e026674543386bb2a4d176da245b9
+RUN root=/opt/tianyi/seedvr2-comfy \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/tar.gz/$SEEDVR2_COMFY_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+          '*/LICENSE' '*/inference_cli.py' '*/configs_7b/*' '*/src/*' '*/pos_emb.pt' '*/neg_emb.pt' \
+    && python -m pip install --no-deps --target "$root/deps" psutil==7.2.2 rotary-embedding-torch==0.8.8 \
+    && PYTHONPATH="$root/deps" python "$root/inference_cli.py" --help >/dev/null
+LABEL io.github.aca-lab.tianyi.seedvr2-comfy=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

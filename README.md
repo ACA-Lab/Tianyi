@@ -37,6 +37,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AiArtLab SDXS-1B (M000046)](tianyi/models/sdxs_1b/) | [infer.py](tianyi/models/sdxs_1b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
 | [AIdeaLab-VideoJP (M000047)](tianyi/models/aidealab_videojp/) | [infer.py](tianyi/models/aidealab_videojp/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.387223 |
 | [AnimeGen T2V (M000049)](tianyi/models/animegen_t2v/) | [infer.py](tianyi/models/animegen_t2v/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.712843 |
+| [SeedVR2 Video Upscaler 7B ComfyUI (M000050)](tianyi/models/seedvr2_comfy/) | [infer.py](tianyi/models/seedvr2_comfy/infer.py) | [evaluate.py · REDS RGB PSNR and SSIM](evaluation/reds_seedvr_comfy/evaluate.py) | 21.114208042446336 dB; SSIM=0.5821201921183623 |
 | [AB4.5 (M000051)](tianyi/models/ab4_5/) | [infer.py](tianyi/models/ab4_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7 |
 | [Cool Japan Diffusion 2.1.0 (M000052)](tianyi/models/cool_japan_diffusion_2_1_0/) | [infer.py](tianyi/models/cool_japan_diffusion_2_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45 |
 | [Cool Japan Diffusion for Learning 2.0 (M000053)](tianyi/models/cool_japan_diffusion_for_learning_2_0/) | [infer.py](tianyi/models/cool_japan_diffusion_for_learning_2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.662500 |

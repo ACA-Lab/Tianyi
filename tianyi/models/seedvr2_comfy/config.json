@@ -1,0 +1,8 @@
+{
+  "source": {
+    "repo_id": "numz/SeedVR2_comfyUI",
+    "revision": "09ced71023636e9bc8cdf9cdecfb2625d1e691e8"
+  },
+  "dit": "seedvr2_ema_7b_fp16.safetensors",
+  "vae": "ema_vae_fp16.safetensors"
+}
