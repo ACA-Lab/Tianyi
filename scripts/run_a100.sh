@@ -437,6 +437,11 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-panelpainter)
+                required_label=io.github.aca-lab.tianyi.panelpainter
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                ;;
             a100-cu124-ltx-layerstyle)
                 required_label=io.github.aca-lab.tianyi.layerstyle-geometry
                 required_value=1

@@ -667,6 +667,14 @@ RUN . /opt/tianyi/layerstyle.env \
     && rm /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py
 LABEL io.github.aca-lab.tianyi.layerstyle-geometry="1"
 
+ARG QWEN_INTEGRATED_SAMPLER_REVISION=7cb9eae904234fd26d3240195eae01a2f0d1950f
+RUN nodes=/opt/tianyi/panelpainter-nodes \
+    && mkdir -p "$nodes/qwen_sampler" \
+    && ln -s /opt/tianyi/layerstyle-nodes/geometry "$nodes/geometry" \
+    && url="https://raw.githubusercontent.com/luguoli/ComfyUI-Qwen-Image-Integrated-KSampler/$QWEN_INTEGRATED_SAMPLER_REVISION" \
+    && for file in __init__.py nodes.py utils.py cache.py LICENSE; do curl -fsSL "$url/$file" -o "$nodes/qwen_sampler/$file" || exit 1; done
+LABEL io.github.aca-lab.tianyi.panelpainter="1"
+
 # 3DTopia-XL and the GSO vertex Chamfer evaluation share the CUDA 12.4 Torch runtime.
 FROM inference AS geometry_source
 COPY 3dtopia-xl-a100.patch /opt/tianyi/3dtopia-xl-a100.patch

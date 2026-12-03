@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "repo_id": "Comfy-Org/Qwen-Image-Edit",
+      "revision": "f68ace85e60b4a02a323e394253731947657b7d2",
+      "filename": "split_files/diffusion_models/qwen_image_edit_2511_bf16.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "lightx2v/Qwen-Image-Edit-2511-Lightning",
+      "revision": "d74eba145674fd7e31b949324e148e21e7118abd",
+      "filename": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-fp32.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Kokoboyaw/PanelPainter-Project",
+      "revision": "89ca5963c6924dae442445e6685443acf02b85e2",
+      "filename": "loras/v3/PanelPainter_v3_Qwen2511.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image_ComfyUI",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/vae/qwen_image_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [],
+  "custom_nodes": "/opt/tianyi/panelpainter-nodes"
+}
