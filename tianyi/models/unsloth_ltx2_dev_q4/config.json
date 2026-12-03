@@ -1,0 +1,43 @@
+{
+  "models": [
+    {
+      "repo_id": "unsloth/LTX-2-GGUF",
+      "revision": "f6212950c786257ed92509ff725d025d323bb4b8",
+      "filename": "ltx-2-19b-dev-Q4_K_M.gguf",
+      "folder": "unet",
+      "sha256": "e3332ee9e6e1a84b7cb5a558a3ebd63891487a7ce285a284ee9d1c48d41463d7"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2",
+      "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+      "filename": "ltx-2-19b-dev-fp8.safetensors",
+      "folder": "checkpoints",
+      "sha256": "8a67e709b6d1adc061cb19921887a5c15754178199e45801a04310e9b522760d"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    },
+    {
+      "repo_id": "unsloth/LTX-2-GGUF",
+      "revision": "f6212950c786257ed92509ff725d025d323bb4b8",
+      "filename": "text_encoders/ltx-2-19b-dev_embeddings_connectors.safetensors",
+      "folder": "checkpoints",
+      "sha256": "50a1bd5e4cbbe35e1c87867b6dc693eb784ccd8e7c8fdb8d054a238a90bf8af1"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_metric": "vbench_t2av_text_prompt_proxy_macro_mean_16",
+  "vbench_decoded_frames": 33,
+  "custom_nodes": "ltx_gguf_nodes"
+}
