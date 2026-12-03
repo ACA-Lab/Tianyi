@@ -1429,6 +1429,14 @@ RUN . /opt/tianyi/model-sources.env \
         "from backend_gpu.pipeline_gpu import GpuPipeline; from backend_gpu.diffusion_klein import diffusion_forward"
 LABEL io.github.aca-lab.tianyi.bonsai=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/aura-sr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/fal-ai/aura-sr/tar.gz/$AURASR_REVISION" -o /tmp/aura-sr.tgz \
+    && tar -xzf /tmp/aura-sr.tgz --strip-components=1 -C "$root" --wildcards '*/aura_sr.py' '*/LICENSE.md' '*/README.md' \
+    && rm /tmp/aura-sr.tgz \
+    && PYTHONPATH="$root" python -c "from aura_sr import AuraSR"
+LABEL io.github.aca-lab.tianyi.aurasr=1
+
 # AnimeSharp V4 uses the ComfyUI 0.18.5 upscale nodes with Spandrel v0.4.1.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \

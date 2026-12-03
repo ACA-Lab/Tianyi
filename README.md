@@ -377,6 +377,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AuraFlow (M000620)](tianyi/models/aura_flow/) | [infer.py](tianyi/models/aura_flow/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [AuraFlow v0.2 (M000621)](tianyi/models/aura_flow_v0_2/) | [infer.py](tianyi/models/aura_flow_v0_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [AuraFlow v0.3 (M000622)](tianyi/models/aura_flow_v0_3/) | [infer.py](tianyi/models/aura_flow_v0_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
+| [AuraSR v2 (M000623)](tianyi/models/aura_sr_v2/) | [infer.py](tianyi/models/aura_sr_v2/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/portrait_sr/evaluate.py) | 28.422449 |
 | [Klein 4B Background Remove LoRA (M000624)](tianyi/models/klein_background_remove_lora/) | [infer.py](tianyi/models/klein_background_remove_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.512 |
 | [Klein 4B Object Remove LoRA (M000625)](tianyi/models/klein_object_remove_lora/) | [infer.py](tianyi/models/klein_object_remove_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.748 |
 | [Klein 4B Outpaint LoRA (M000626)](tianyi/models/klein_outpaint_lora/) | [infer.py](tianyi/models/klein_outpaint_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.704 |

@@ -1,0 +1,12 @@
+{
+  "snapshot": {
+    "repo_id": "fal/AuraSR-v2",
+    "revision": "ff452185a7c8b51206dd62c21c292e7baad5c3a3",
+    "allow_patterns": [
+      "config.json",
+      "model.safetensors"
+    ]
+  },
+  "evaluation_profile": "a100-cu124-aurasr",
+  "portrait_reference_size": 512
+}

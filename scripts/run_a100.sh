@@ -35,6 +35,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-aurasr)
+                required_label=io.github.aca-lab.tianyi.aurasr
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/aura-sr)
+                ;;
             a100-cu124-sana-image)
                 required_label=io.github.aca-lab.tianyi.sana-image
                 required_value=1
