@@ -1,0 +1,15 @@
+{
+  "repo_id": "google/ddpm-celebahq-256",
+  "revision": "cd5c944777ea2668051904ead6cc120739b86c4d",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "ffhq_trainval70k",
+    "reference_count": 70000,
+    "batch_size": 16,
+    "kid_seed": 0
+  }
+}
