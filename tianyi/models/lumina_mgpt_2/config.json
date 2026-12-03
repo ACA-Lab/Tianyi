@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "Alpha-VLLM/Lumina-mGPT-2.0",
+    "revision": "3d541ea5eceb13365be2412c8e363be2e2cc0bd7",
+    "allow_patterns": [
+      "*.json",
+      "model-*.safetensors"
+    ]
+  },
+  "decoder": {
+    "repo_id": "ai-forever/MoVQGAN",
+    "revision": "68c4fb05a24ce9d49359ed10ec4cc571a18b03d3",
+    "filename": "movqgan_270M.ckpt"
+  },
+  "sampling": {
+    "width": 768,
+    "height": 768,
+    "guidance_scale": 4.0,
+    "image_top_k": 4096,
+    "temperature": 1.0,
+    "max_gen_len": 10240
+  },
+  "jacobi": {
+    "jacobi_loop_interval_l": 3,
+    "jacobi_loop_interval_r": 9302,
+    "max_num_new_tokens": 16,
+    "seed": null,
+    "multi_token_init_scheme": "random",
+    "do_cfg": true,
+    "text_top_k": 10,
+    "prefix_token_sampler_scheme": "speculative_jacobi"
+  }
+}

@@ -84,6 +84,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Krea2 Outfit Transfer (M000108)](tianyi/models/krea2_outfit_transfer/) | [infer.py](tianyi/models/krea2_outfit_transfer/infer.py) | [evaluate.py · VITON-HD outfit transfer](evaluation/viton_hd_edit/evaluate.py) | 0.638 |
 | [SD Aurora 128 (M000109)](tianyi/models/sd_aurora_128/) | [infer.py](tianyi/models/sd_aurora_128/infer.py) | [evaluate.py · Aurora photograph FID](evaluation/clean_fid/evaluate.py) | 303.2454503184519 |
 | [alkzar90/ddpo-aesthetic-celebahq-256 (M000110)](tianyi/models/ddpo_aesthetic_celebahq/) | [infer.py](tianyi/models/ddpo_aesthetic_celebahq/infer.py) | [evaluate.py · FFHQ Clean-FID](evaluation/clean_fid/evaluate.py) | 281.9726482933618 |
+| [Lumina-mGPT-2.0 (M000114)](tianyi/models/lumina_mgpt_2/) | [infer.py](tianyi/models/lumina_mgpt_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Lumina Next SFT (M000115)](tianyi/models/lumina_next_sft/) | [infer.py](tianyi/models/lumina_next_sft/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Lumina Next T2I (M000116)](tianyi/models/lumina_next_t2i/) | [infer.py](tianyi/models/lumina_next_t2i/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Ghibli Characters FLUX LoRA (M000118)](tianyi/models/ghibli_characters_flux_lora/) | [infer.py](tianyi/models/ghibli_characters_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |

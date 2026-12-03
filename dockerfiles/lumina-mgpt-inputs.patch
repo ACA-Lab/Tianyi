@@ -1,0 +1,21 @@
+--- a/lumina_mgpt/inference_solver.py
++++ b/lumina_mgpt/inference_solver.py
+@@ -288 +288 @@
+-    def __init__(self, model_path, precision, target_size=512, quant=False, sjd=False, device="cuda"):
++    def __init__(self, model_path, precision, target_size=512, quant=False, sjd=False, device="cuda", device_map=None):
+@@ -304 +304 @@
+-            device_map=device,
++            device_map=device if device_map is None else device_map,
+--- a/lumina_mgpt/data/item_processor.py
++++ b/lumina_mgpt/data/item_processor.py
+@@ -87 +87 @@
+-        tokenizer="Alpha-VLLM/Lumina-mGPT-2.0",
++        tokenizer=None,
+@@ -98 +98 @@
+-            tokenizer,
++            os.environ["LUMINA_TOKENIZER"] if tokenizer is None else tokenizer,
+--- a/lumina_mgpt/movqgan/__init__.py
++++ b/lumina_mgpt/movqgan/__init__.py
+@@ -95 +95 @@
+-        checkpoint = torch.load(os.path.join(cache_dir, config['filename']))
++        checkpoint = torch.load(os.environ.get('LUMINA_MOVQ_CHECKPOINT') or os.path.join(cache_dir, config['filename']))

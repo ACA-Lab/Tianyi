@@ -2651,3 +2651,20 @@ RUN . /opt/tianyi/model-sources.env \
         -c "import sample_svg_t2i; from ldm.models.dinov3_decoder_native_resolution import DinoDecoder" \
     && rm /tmp/svg-t2i.tgz
 LABEL io.github.aca-lab.tianyi.svg-t2i=1
+
+# Lumina-mGPT's Jacobi decoder uses the Transformers 4.46 generation API.
+COPY lumina-mgpt-inputs.patch /tmp/lumina-mgpt-inputs.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/lumina-mgpt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Alpha-VLLM/Lumina-mGPT-2.0/tar.gz/$LUMINA_MGPT_REVISION" -o /tmp/lumina-mgpt.tgz \
+    && source="Lumina-mGPT-2.0-$LUMINA_MGPT_REVISION" \
+    && tar -xzf /tmp/lumina-mgpt.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/lumina_mgpt" "$source/xllmx" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lumina-mgpt-inputs.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        transformers==4.46.2 tokenizers==0.20.3 torchao==0.11.0 absl-py==2.3.1 fairscale==0.4.13 \
+        pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.15.2 \
+    && PYTHONPATH="$root/lumina_mgpt:$root/lumina_mgpt/generate_examples:$root:$root/deps" /opt/python310/bin/python \
+        -c "from inference_solver import FlexARInferenceSolver; from jacobi_utils_static import renew_pipeline_sampler" \
+    && rm /tmp/lumina-mgpt.tgz
+LABEL io.github.aca-lab.tianyi.lumina-mgpt=1
