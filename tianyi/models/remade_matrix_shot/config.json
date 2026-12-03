@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/matrix-shot",
+    "revision": "f27f77c222c79eaf27096612e0b6c2dd336af044",
+    "filename": "matrix_shot.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}
