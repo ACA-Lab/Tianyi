@@ -773,6 +773,13 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(--shm-size=12g -e PYTHONPATH=/opt/tianyi/hunyuan3d-omni:/opt/tianyi/hy3d-bench/deps:/opt/tianyi/skimage025)
                 ;;
+            a100-cu124-direct3d-s2)
+                required_label=io.github.aca-lab.tianyi.direct3d-s2
+                required_value=1
+                direct3d_root=/opt/tianyi/direct3d-s2
+                runtime_env=(--shm-size=12g -e PYTHONPATH="$direct3d_root:$direct3d_root/deps:/opt/tianyi/skimage025:/opt/tianyi/flash-attn"
+                             -e TIANYI_DINOV2_SOURCE="$direct3d_root/dinov2")
+                ;;
             a100-cu124-parquet19)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1

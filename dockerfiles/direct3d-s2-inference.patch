@@ -1,0 +1,15 @@
+--- a/direct3d_s2/models/conditioner.py
++++ b/direct3d_s2/models/conditioner.py
+@@ -0,0 +1,2 @@
++import os
++
+@@ -17 +19,3 @@
+-        dino_model = torch.hub.load(model, version, pretrained=True)
++        model = os.environ.get("TIANYI_DINOV2_SOURCE", model)
++        source = "local" if os.path.isdir(model) else "github"
++        dino_model = torch.hub.load(model, version, source=source, pretrained=True)
+--- a/direct3d_s2/utils/__init__.py
++++ b/direct3d_s2/utils/__init__.py
+@@ -6 +5,0 @@
+-from .fill_hole import postprocess_mesh
+\ No newline at end of file

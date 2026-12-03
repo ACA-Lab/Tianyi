@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "wushuang98/Direct3D-S2",
+    "revision": "8b04a8eddb7a56a0f4e89fe5f5b840c7d5610c00",
+    "allow_patterns": [
+      "direct3d-s2-v-1-1/config.yaml",
+      "direct3d-s2-v-1-1/model_dense.ckpt",
+      "direct3d-s2-v-1-1/model_refiner.ckpt",
+      "direct3d-s2-v-1-1/model_refiner_1024.ckpt",
+      "direct3d-s2-v-1-1/model_sparse_1024.ckpt",
+      "direct3d-s2-v-1-1/model_sparse_512.ckpt"
+    ]
+  },
+  "subfolder": "direct3d-s2-v-1-1",
+  "sampling": {
+    "sdf_resolution": 512,
+    "remesh": false,
+    "dense_sampler_params": {
+      "num_inference_steps": 12,
+      "guidance_scale": 7.0
+    },
+    "sparse_512_sampler_params": {
+      "num_inference_steps": 8,
+      "guidance_scale": 7.0
+    }
+  },
+  "views": {
+    "front": "000.png"
+  },
+  "mesh_filename": "mesh.ply",
+  "evaluation_profile": "a100-cu124-direct3d-s2"
+}

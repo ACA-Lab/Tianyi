@@ -9,8 +9,6 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
-from evaluation.gso_tableware.data import prepare
-
 
 def sampled_surface(path):
     mesh = trimesh.load(path, force="mesh", process=False)
@@ -45,6 +43,8 @@ def chamfer(predicted_mesh, reference_mesh, gt_transform):
 
 
 def main():
+    from evaluation.gso_tableware.data import prepare
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)

@@ -1585,6 +1585,27 @@ RUN . /opt/tianyi/model-sources.env \
     && cp "$src/ggml/src/ggml-cuda/sageattention/LICENSE" "$dst/notices/sageattention.txt" \
     && rm -rf /tmp/sd-build "$src"
 
+FROM geometry_build AS direct3d_s2_build
+ARG DIRECT3D_S2_REVISION=a1cf235b2881cff04a91900060a9546b40e7ee5d
+ARG DIRECT3D_S2_TORCHSPARSE_REVISION=385f5ce8718fcae93540511b7f5832f4e71fd835
+ARG DIRECT3D_S2_SPARSEHASH_REVISION=1dffea3d917445d70d33d0c7492919fc4408fe5c
+COPY direct3d-s2-inference.patch /tmp/direct3d-s2-inference.patch
+RUN root=/opt/tianyi/direct3d-s2 \
+    && mkdir -p /tmp/direct3d-torchsparse /tmp/direct3d-sparsehash \
+    && git clone --depth=1 --filter=blob:none --no-checkout https://github.com/DreamTechAI/Direct3D-S2.git "$root" \
+    && git -C "$root" fetch --depth=1 --filter=blob:none origin "$DIRECT3D_S2_REVISION" \
+    && git -C "$root" checkout FETCH_HEAD -- direct3d_s2 third_party/voxelize LICENSE.txt \
+    && rm -rf "$root/.git" \
+    && curl -fsSL "https://codeload.github.com/mit-han-lab/torchsparse/tar.gz/$DIRECT3D_S2_TORCHSPARSE_REVISION" \
+        | tar xz -C /tmp/direct3d-torchsparse --strip-components=1 \
+    && curl -fsSL "https://codeload.github.com/sparsehash/sparsehash/tar.gz/$DIRECT3D_S2_SPARSEHASH_REVISION" \
+        | tar xz -C /tmp/direct3d-sparsehash --strip-components=1 \
+    && (cd /tmp/direct3d-sparsehash && ./configure --prefix=/opt/direct3d-sparsehash && make install) \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/direct3d-s2-inference.patch \
+    && FORCE_CUDA=1 CPATH=/opt/direct3d-sparsehash/include /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /tmp/direct3d-s2-wheels /tmp/direct3d-torchsparse "$root/third_party/voxelize" \
+    && rm -rf "$root/third_party/voxelize"
+
 FROM geometry_source
 COPY --from=dfloat11_build /opt/tianyi/dfloat11 /opt/tianyi/dfloat11
 LABEL io.github.aca-lab.tianyi.dfloat11=1
@@ -2400,6 +2421,19 @@ RUN root=/opt/tianyi/hunyuan3d-omni \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d-omni-checkpoints.patch \
     && PYTHONPATH="$root:/opt/tianyi/hy3d-bench/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from hy3dshape.pipelines import Hunyuan3DOmniSiTFlowMatchingPipeline"
 LABEL io.github.aca-lab.tianyi.hunyuan3d-omni=1
+
+# Direct3D-S2 uses the original TorchSparse and UDF CUDA extensions on SM80.
+ARG DIRECT3D_S2_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
+COPY --from=direct3d_s2_build /opt/tianyi/direct3d-s2 /opt/tianyi/direct3d-s2
+COPY --from=direct3d_s2_build /tmp/direct3d-s2-wheels /tmp/direct3d-s2-wheels
+RUN root=/opt/tianyi/direct3d-s2 \
+    && mkdir -p "$root/dinov2" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/dinov2/tar.gz/$DIRECT3D_S2_DINOV2_REVISION" \
+        | tar xz -C "$root/dinov2" --strip-components=1 --wildcards '*/dinov2/*' '*/hubconf.py' '*/LICENSE' \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" /tmp/direct3d-s2-wheels/*.whl \
+        rootpath==0.1.1 backports.cached-property==1.0.2 trimesh==4.4.9 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025:/opt/tianyi/flash-attn" /opt/python310/bin/python -c "from direct3d_s2.pipeline import Direct3DS2Pipeline; import torchsparse.backend, udf_ext"
+LABEL io.github.aca-lab.tianyi.direct3d-s2=1
 
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
