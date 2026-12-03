@@ -1,0 +1,18 @@
+{
+  "fixture_prefix": "m546-light-",
+  "roles": {
+    "subject": "Image 1: source photo whose content and scene are to be relit.",
+    "lighting_reference": "Image 2: independent photograph providing lighting, shadows and color tone; it is not a target or ground truth."
+  },
+  "reference_offset": 25,
+  "edit_type": "relighting",
+  "instruction": "参考色调，移除图1原有的光照并参考图2的光照和色调对图1重新照明",
+  "rubric": {
+    "text": "You are rating a lighting transfer edit. Image 1 is the source photograph, image 2 is an independent reference for illumination, shadows and tone, followed by the edited result. These are project-selected pairs with no ground-truth target. Judge visible evidence only.\n\nPrompt Compliance\n1 No requested lighting change or unrelated edit.\n2 Only a minor change or lighting differs substantially from the reference.\n3 Partial reference lighting and tone transfer, with evident inconsistency or content changes.\n4 Reference lighting and tone are mostly reflected while the scene is mostly preserved.\n5 Reference lighting and tone are convincingly transferred while source scene content is preserved.\n\nVisual Naturalness\n1 Severely broken or blurred image.\n2 Major artifacts or implausible lighting dominate.\n3 Recognizable but noticeable artifacts or lighting mismatches.\n4 Natural lighting with minor artifacts.\n5 Seamless and natural lighting.\n\nPhysical & Detail Integrity\n1 Scene or geometry severely damaged.\n2 Major unintended loss or physically inconsistent shadows.\n3 Scene remains recognizable with several detail or shadow errors.\n4 Scene and geometry mostly preserved with minor errors.\n5 Scene details preserved, with coherent highlights and shadows.\n\nThe second and third score should no higher than first score!!!\n\nExample Response Format:\nBrief reasoning: A short explanation of the score based on the criteria above, no more than 20 words.\nPrompt Compliance: A number from 1 to 5.\nVisual Naturalness: A number from 1 to 5.\nPhysical & Detail Integrity: A number from 1 to 5.\n\nMANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else:\nBrief reasoning: <no more than 20 words>\nPrompt Compliance: <one integer from 1 to 5>\nVisual Naturalness: <one integer from 1 to 5>\nPhysical & Detail Integrity: <one integer from 1 to 5>\nUse every dimension label exactly as printed above. The second and third score should no higher than first score!!!\n\nediting instruction is : <edit_prompt>.\n\nBelow are the two named reference images in order and the generated result.\n",
+    "labels": [
+      "Prompt Compliance",
+      "Visual Naturalness",
+      "Physical & Detail Integrity"
+    ]
+  }
+}

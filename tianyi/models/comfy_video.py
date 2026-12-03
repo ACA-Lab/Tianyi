@@ -184,11 +184,11 @@ def run_text_workflow(
 run_text_to_video = run_text_workflow
 
 
-def image_requests(description, *, with_control=False):
+def image_requests(description, *, with_control=False, image_count=None):
     parser = argparse.ArgumentParser(description=description)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--requests", type=Path)
-    group.add_argument("--image", type=Path)
+    group.add_argument("--image", type=Path, nargs=image_count)
     parser.add_argument("--prompt")
     if with_control:
         parser.add_argument("--control", type=Path, help="Driving video")
@@ -225,7 +225,12 @@ def run_image_workflow(
     output_key="images",
     encode=None,
 ):
-    requests = image_requests(description, with_control=control_node is not None)
+    nodes = (image_node,) if isinstance(image_node, str) else image_node
+    requests = image_requests(
+        description,
+        with_control=control_node is not None,
+        image_count=len(nodes) if len(nodes) > 1 else None,
+    )
     config = json.loads((model_dir / "config.json").read_text())
     graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory(prefix="ltx-") as tmp:
@@ -240,27 +245,36 @@ def run_image_workflow(
             prepare_adapter(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for i, request in enumerate(requests):
-                if copy_input:
-                    source = Path(request["image"])
-                    name = f"input-{i:03d}{source.suffix}"
-                    shutil.copyfile(source, work / "input" / name)
-                else:
-                    name = f"input-{i:03d}.png"
-                    with Image.open(request["image"]) as image:
-                        image = image.convert("RGB")
-                        if center_crop:
-                            image = ImageOps.fit(
-                                image, center_crop, method=Image.Resampling.LANCZOS
-                            )
-                        if prepare_image:
-                            image = prepare_image(image, request)
-                        image.save(work / "input" / name)
+                paths = request["image"] if len(nodes) > 1 else [request["image"]]
+                for index, (node, source_path) in enumerate(
+                    zip(nodes, paths, strict=True)
+                ):
+                    stem = (
+                        f"input-{i:03d}"
+                        if len(nodes) == 1
+                        else f"input-{i:03d}-{index}"
+                    )
+                    if copy_input:
+                        source = Path(source_path)
+                        name = f"{stem}{source.suffix}"
+                        shutil.copyfile(source, work / "input" / name)
+                    else:
+                        name = f"{stem}.png"
+                        with Image.open(source_path) as image:
+                            image = image.convert("RGB")
+                            if center_crop:
+                                image = ImageOps.fit(
+                                    image, center_crop, method=Image.Resampling.LANCZOS
+                                )
+                            if prepare_image:
+                                image = prepare_image(image, request)
+                            image.save(work / "input" / name)
+                    graph[node]["inputs"]["image"] = name
                 if control_node:
                     control = Path(request["control"])
                     control_name = f"control-{i:03d}{control.suffix}"
                     shutil.copyfile(control, work / "input" / control_name)
                     graph[control_node]["inputs"]["file"] = control_name
-                graph[image_node]["inputs"]["image"] = name
                 graph[prompt_node]["inputs"][prompt_key] = config.get(
                     "prompt_prefix", ""
                 ) + format_prompt(request["prompt"])

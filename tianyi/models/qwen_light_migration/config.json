@@ -1,0 +1,39 @@
+{
+  "models": [
+    {
+      "repo_id": "dx8152/Qwen-Edit-2509-Light-Migration",
+      "revision": "402a49e4afaf739e7dc21da3549ae9353db9759b",
+      "filename": "参考色调.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "aidiffuser/Qwen-Image-Edit-2509",
+      "revision": "24b201bef83f0818a0470650c653541a9721dd41",
+      "filename": "Qwen-Image-Edit-2509_fp8_e4m3fn.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "lightx2v/Qwen-Image-Lightning",
+      "revision": "9a392ba6feafa277f7400d8eb5b4bcd003482583",
+      "filename": "Qwen-Image-Edit-Lightning-8steps-V1.0.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/vae/qwen_image_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--novram",
+    "--reserve-vram",
+    "6"
+  ]
+}

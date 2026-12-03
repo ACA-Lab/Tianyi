@@ -30,22 +30,28 @@ def style_rubric(original, schema, roles):
     return rubric
 
 
-def prepare(count, settings, output):
-    inputs = output / "inputs"
-    inputs.mkdir(parents=True, exist_ok=True)
+def default_rubric(roles):
     archive = hf_hub_download(**DATASET, filename="Benchmark.tar")
     with tarfile.open(archive) as data:
         original = json.load(data.extractfile(f"{MEMBERS}/judge_prompt.json"))["style"]
     schema = json.loads((ROOT / "response_schema.json").read_text())
-    rubric = style_rubric(original, schema, settings["roles"])
-    (output / "rubrics.json").write_text(json.dumps({"style": rubric}))
+    return style_rubric(original, schema, roles)
+
+
+def prepare(count, settings, output):
+    inputs = output / "inputs"
+    inputs.mkdir(parents=True, exist_ok=True)
+    edit_type = settings.get("edit_type", "style")
+    rubric = settings.get("rubric") or default_rubric(settings["roles"])
+    (output / "rubrics.json").write_text(json.dumps({edit_type: rubric}))
 
     with (output / "requests.jsonl").open("w") as requests:
         for index in range(1, count + 1):
             sample_id = f"{settings['fixture_prefix']}{index:03d}"
             paths = []
             hashes = {}
-            files = (f"content_709/in{index}.png", f"paired_style/tar{index}.png")
+            reference = (index - 1 + settings.get("reference_offset", 0)) % 50 + 1
+            files = (f"content_709/in{index}.png", f"paired_style/tar{reference}.png")
             for role, filename in zip(settings["roles"], files, strict=True):
                 path = inputs / Path(filename).name
                 image = Path(hf_hub_download(**PST50, filename=filename)).read_bytes()
@@ -56,7 +62,7 @@ def prepare(count, settings, output):
                 json.dumps(
                     {
                         "sample_id": sample_id,
-                        "edit_type": "style",
+                        "edit_type": edit_type,
                         "prompt": settings["instruction"],
                         "image": paths,
                         "source_sha256": hashes,
