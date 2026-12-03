@@ -103,6 +103,20 @@ def pokemon_artwork(directory):
     return 151
 
 
+def pixel_art_backgrounds(directory):
+    manifest = Path(__file__).with_name("pixel_art_backgrounds.json")
+    rows = json.loads(manifest.read_text())
+    for row in rows:
+        with urlopen(row["url"], timeout=30) as response:
+            data = response.read()
+        if hashlib.sha256(data).hexdigest() != row["sha256"]:
+            raise ValueError(f"Reference image changed: {row['url']}")
+        with Image.open(io.BytesIO(data)) as image:
+            rgb = image.convert("RGB").resize((128, 128), Image.Resampling.BICUBIC)
+            rgb.save(directory / row["name"])
+    return len(rows)
+
+
 def few_shot_anime_faces(directory, size):
     manifest = Path(__file__).with_name("few_shot_anime_face.sha256")
     digests = manifest.read_text().splitlines()

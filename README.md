@@ -132,6 +132,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit 2509 Photo to Anime (M000177)](tianyi/models/qwen_edit_photo_to_anime/) | [infer.py](tianyi/models/qwen_edit_photo_to_anime/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
 | [AWPortrait XL (M000180)](tianyi/models/awportrait_xl/) | [infer.py](tianyi/models/awportrait_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Knollingcase (M000181)](tianyi/models/knollingcase/) | [infer.py](tianyi/models/knollingcase/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
+| [Pixel-Art JRPG Background Generator (M000182)](tianyi/models/pixel_art_jrpg_background/) | [infer.py](tianyi/models/pixel_art_jrpg_background/infer.py) | [evaluate.py · Clean-FID (100 vs 20)](evaluation/clean_fid/evaluate.py) | 324.14646676035716 |
 | [AltDiffusion (M000183)](tianyi/models/alt_diffusion/) | [infer.py](tianyi/models/alt_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [AltDiffusion-m9 (M000184)](tianyi/models/alt_diffusion_m9/) | [infer.py](tianyi/models/alt_diffusion_m9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45 |
 | [Emu3.5 VisionTokenizer (M000187)](tianyi/models/emu35_vision_tokenizer/) | [infer.py](tianyi/models/emu35_vision_tokenizer/infer.py) | [evaluate.py · NYUv2 RGB PSNR](evaluation/nyuv2_reconstruction/evaluate.py) | 22.397153709076647 |

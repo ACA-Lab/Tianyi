@@ -1,0 +1,15 @@
+{
+  "repo_id": "ayhant/Pixel-Art-JRPG-Background-Generator",
+  "revision": "5e3c0b872db2145de28162e3f3b53024b3892c0f",
+  "component_layout": "subfolders",
+  "num_inference_steps": 256,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "pixel_art_backgrounds",
+    "reference_count": 20,
+    "batch_size": 16,
+    "kid_seed": 0,
+    "device": "cuda"
+  }
+}

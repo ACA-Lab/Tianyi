@@ -17,6 +17,7 @@ from evaluation.clean_fid._reference import (
     golden_retriever,
     hf_parquet_rgb,
     lsun_validation,
+    pixel_art_backgrounds,
     pokemon_artwork,
     shoe_photos,
 )
@@ -86,6 +87,8 @@ def main():
                 count = aurora_photos(reference, protocol["reference_size"])
             elif dataset == "ut_zappos":
                 count = shoe_photos(reference)
+            elif dataset == "pixel_art_backgrounds":
+                count = pixel_art_backgrounds(reference)
             elif dataset == "few_shot_anime_faces":
                 count = few_shot_anime_faces(reference, protocol["reference_size"])
             elif dataset == "hf_parquet_rgb":
