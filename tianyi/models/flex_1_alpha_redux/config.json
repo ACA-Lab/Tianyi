@@ -1,0 +1,41 @@
+{
+  "models": {
+    "redux": {
+      "folder": "style_models",
+      "repo_id": "ostris/Flex.1-alpha-Redux",
+      "revision": "d3597a43a5b3973c8560de8254de87f3976db15a",
+      "filename": "flex1_redux_siglip2_512.safetensors"
+    },
+    "flux": {
+      "folder": "diffusion_models",
+      "repo_id": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "filename": "flux1-dev.safetensors"
+    },
+    "vae": {
+      "folder": "vae",
+      "repo_id": "black-forest-labs/FLUX.1-dev",
+      "revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
+      "filename": "ae.safetensors"
+    },
+    "clip": {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "clip_l.safetensors"
+    },
+    "t5": {
+      "folder": "text_encoders",
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp8_e4m3fn.safetensors"
+    },
+    "vision": {
+      "folder": "clip_vision",
+      "repo_id": "google/siglip2-so400m-patch16-512",
+      "revision": "ceea1cba8130d8271436da4828633198c176a775",
+      "filename": "model.safetensors"
+    }
+  },
+  "geneval_references": "coco_val2014.jsonl"
+}
