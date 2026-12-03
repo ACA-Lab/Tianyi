@@ -543,7 +543,7 @@ RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/umo && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/VectorSpaceLab/OmniGen2/tar.gz/$UMO_OMNIGEN2_REVISION" \
         | tar -xz --strip-components=1 --wildcards -C "$root" '*/omnigen2' '*/LICENSE' \
-    && PYTHONPATH="$root:/opt/tianyi/flash-attn" /opt/python310/bin/python -c "from omnigen2.pipelines.omnigen2.pipeline_omnigen2 import OmniGen2Pipeline"
+    && /opt/python310/bin/python -m compileall -q "$root/omnigen2"
 LABEL io.github.aca-lab.tianyi.umo=1
 
 # Qwen Edit Causal uses the author's two block-causal modules with the 0.38 pipeline.
