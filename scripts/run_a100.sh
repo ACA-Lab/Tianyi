@@ -981,10 +981,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/zoedepth/zoe -e TIANYI_MIDAS_SOURCE=/opt/tianyi/zoedepth/midas)
                 ;;
-            a100-cu124-parquet19)
+            a100-cu124-parquet19|a100-cu124-parquet19-cpu)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/parquet19)
+                if [[ "$profile" == a100-cu124-parquet19-cpu ]]; then
+                    use_gpu=false
+                fi
                 ;;
             a100-cu124-mochi-native)
                 required_label=io.github.aca-lab.tianyi.mochi-native
