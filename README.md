@@ -1354,6 +1354,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SDXL VAE (M001911)](tianyi/models/sdxl_vae/) | [infer.py](tianyi/models/sdxl_vae/infer.py) | [evaluate.py · Clean-FID](evaluation/div2k_vae/evaluate.py) | 18.470085891479812 |
 | [Stable Cascade (M001912)](tianyi/models/stable_cascade/) | [infer.py](tianyi/models/stable_cascade/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Stable Diffusion 3 Medium img2img (M001915)](tianyi/models/sd3_medium_img2img/) | [infer.py](tianyi/models/sd3_medium_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.474 |
+| [Stable Diffusion 3.5 Large Canny ControlNet (M001917)](tianyi/models/sd35_large_canny/) | [infer.py](tianyi/models/sd35_large_canny/infer.py) | [evaluate.py · GenEval100 with COCO Canny](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Stable Diffusion 3.5 Large (M001918)](tianyi/models/stable_diffusion_3_5_large/#full-geneval) | [infer.py](tianyi/models/stable_diffusion_3_5_large/infer.py) | [evaluate.py · GenEval553](evaluation/geneval/evaluate.py) | 0.7050479977075722 |
 | [Stable Diffusion 3.5 Medium (M001921)](tianyi/models/stable_diffusion_3_5_medium/) | [infer.py](tianyi/models/stable_diffusion_3_5_medium/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Stable Diffusion XL TensorRT (M001923)](tianyi/models/sdxl_tensorrt/) | [infer.py](tianyi/models/sdxl_tensorrt/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |

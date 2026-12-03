@@ -1,0 +1,33 @@
+{
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-3.5-large",
+    "revision": "ceddf0a7fdf2064ea28e2213e3b84e4afa170a0f",
+    "allow_patterns": [
+      "sd3.5_large.safetensors",
+      "text_encoders/clip_g.safetensors",
+      "text_encoders/clip_l.safetensors",
+      "text_encoders/t5xxl_fp16.safetensors",
+      "tokenizer/*",
+      "tokenizer_3/*"
+    ]
+  },
+  "controlnet": {
+    "repo_id": "stabilityai/stable-diffusion-3.5-controlnets",
+    "revision": "0ef9181e00e9577948d37b23b43f443015a8fc44",
+    "filename": "sd3.5_large_controlnet_canny.safetensors"
+  },
+  "encoders": {
+    "clip_g.safetensors": "clip_g.safetensors",
+    "clip_l.safetensors": "clip_l.safetensors",
+    "t5xxl.safetensors": "t5xxl_fp16.safetensors"
+  },
+  "geneval_references": "coco_val2014.jsonl",
+  "shift": 3.0,
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "steps": 30,
+    "cfg_scale": 3.5,
+    "sampler": "euler"
+  }
+}

@@ -1,0 +1,33 @@
+--- a/other_impls.py
++++ b/other_impls.py
+@@ -431,7 +431,7 @@
+ class SD3Tokenizer:
+-    def __init__(self):
+-        clip_tokenizer = CLIPTokenizer.from_pretrained("openai/clip-vit-large-patch14")
++    def __init__(self, clip_source="openai/clip-vit-large-patch14", t5_source="google/t5-v1_1-xxl"):
++        clip_tokenizer = CLIPTokenizer.from_pretrained(clip_source)
+         self.clip_l = SDTokenizer(tokenizer=clip_tokenizer)
+         self.clip_g = SDXLClipGTokenizer(clip_tokenizer)
+-        self.t5xxl = T5XXLTokenizer()
++        self.t5xxl = T5XXLTokenizer(t5_source)
+
+@@ -580,6 +580,6 @@
+
+-    def __init__(self):
++    def __init__(self, source="google/t5-v1_1-xxl"):
+         super().__init__(
+             pad_with_end=False,
+-            tokenizer=T5TokenizerFast.from_pretrained("google/t5-v1_1-xxl"),
++            tokenizer=T5TokenizerFast.from_pretrained(source),
+             has_start_token=False,
+--- a/sd3_infer.py
++++ b/sd3_infer.py
+@@ -265,2 +265,3 @@
+         load_tokenizers: bool = True,
++        tokenizer=None,
+     ):
+@@ -271,3 +272,3 @@
+         # (T5 tokenizer is different though)
+-        self.tokenizer = SD3Tokenizer()
++        self.tokenizer = SD3Tokenizer() if tokenizer is None else tokenizer
+         if load_tokenizers:

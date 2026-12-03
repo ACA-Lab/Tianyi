@@ -60,6 +60,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-sd35-native)
+                required_label=io.github.aca-lab.tianyi.sd35-native
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sd35-native)
+                ;;
             a100-cu124-dfloat11)
                 required_label=io.github.aca-lab.tianyi.dfloat11
                 required_value=1

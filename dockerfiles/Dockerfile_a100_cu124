@@ -277,6 +277,17 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$target" python -c 'from pipeline_stable_diffusion_3_S import StableDiffusion3SPipeline'
 LABEL io.github.aca-lab.tianyi.sd35-small=1
 
+# Stability AI's Canny release uses the native SD3.5 sampler.
+COPY sd35-canny-tokenizers.patch /tmp/sd35-canny-tokenizers.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/sd35-native && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Stability-AI/sd3.5/tar.gz/$SD35_NATIVE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE-CODE' '*/sd3_infer.py' '*/sd3_impls.py' '*/other_impls.py' '*/mmditx.py' '*/dit_embedder.py' \
+    && patch -p1 -d "$root" < /tmp/sd35-canny-tokenizers.patch \
+    && python -m pip install --target "$root" fire==0.7.1 termcolor==2.5.0 \
+    && PYTHONPATH="$root" python -c 'from sd3_infer import SD3Inferencer' \
+    && rm /tmp/sd35-canny-tokenizers.patch
+LABEL io.github.aca-lab.tianyi.sd35-native=1
 
 RUN python -m pip install --no-deps --target /opt/tianyi/diffusers035 diffusers==0.35.0 \
     && PYTHONPATH=/opt/tianyi/diffusers035 python -c "from diffusers import StableDiffusion3Pipeline"
