@@ -1,0 +1,13 @@
+--- a/genmo/lib/utils.py
++++ b/genmo/lib/utils.py
+@@ -49 +49,4 @@
+-    ImageSequenceClip(list(final_frames), fps=fps).write_videofile(output_path)
++    from moviepy.video.io.ffmpeg_writer import ffmpeg_write_video
++
++    clip = ImageSequenceClip(list(final_frames), fps=fps)
++    ffmpeg_write_video(clip, output_path, fps=fps, codec="libx264")
+--- a/genmo/mochi_preview/pipelines.py
++++ b/genmo/mochi_preview/pipelines.py
+@@ -503,0 +504,2 @@
++    if og_device.type == "cpu" and target_device.type == "cuda":
++        torch.cuda.empty_cache()

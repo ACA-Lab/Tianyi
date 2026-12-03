@@ -1,0 +1,40 @@
+{
+  "adapter": {
+    "repo_id": "martintomov/InfiniteZoom-Mochi",
+    "revision": "322e30915794f9f8069eaf1aecec53a987516750",
+    "allow_patterns": [
+      "infinite-zoom-mochi-2000.lora.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "genmo/mochi-1-preview",
+    "revision": "14be5fcea23095ed330cb214647916a451e38b6e",
+    "allow_patterns": [
+      "decoder.safetensors",
+      "dit.safetensors"
+    ]
+  },
+  "text_encoder": {
+    "repo_id": "google/t5-v1_1-xxl",
+    "revision": "3db67ab1af984cf10548a73467f0e5bca2aaaeb2",
+    "allow_patterns": [
+      "config.json",
+      "generation_config.json",
+      "pytorch_model.bin",
+      "special_tokens_map.json",
+      "spiece.model",
+      "tokenizer_config.json"
+    ]
+  },
+  "fps": 30,
+  "threshold_noise": 0.025,
+  "guidance_scale": 6,
+  "sampling": {
+    "height": 480,
+    "width": 848,
+    "num_frames": 37,
+    "num_inference_steps": 64,
+    "batch_cfg": false,
+    "negative_prompt": ""
+  }
+}

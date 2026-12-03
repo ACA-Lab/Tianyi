@@ -579,6 +579,22 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" python -c "from hyvideo.inference import HunyuanVideoSampler; from flash_attn import flash_attn_varlen_func"
 LABEL io.github.aca-lab.tianyi.hunyuan-video=1
 
+# Native Mochi uses Genmo's DiT, tiled decoder and MoviePy frame writer.
+COPY mochi-offload-writer.patch /tmp/mochi-offload-writer.patch
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/mochi-native \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/genmoai/mochi/tar.gz/$MOCHI_NATIVE_REVISION" -o /tmp/mochi.tgz \
+    && tar -xzf /tmp/mochi.tgz --strip-components=1 -C "$root" --wildcards '*/src/genmo' '*/LICENSE' \
+    && patch -p1 -d "$root/src" < /tmp/mochi-offload-writer.patch \
+    && rm /tmp/mochi.tgz /tmp/mochi-offload-writer.patch \
+    && python -m pip install --no-deps --target "$root" ray==2.37.0 click==8.1.8 PyYAML==6.0.2 \
+        filelock==3.16.1 msgpack==1.1.0 packaging==24.1 protobuf==5.28.2 \
+        aiosignal==1.3.1 frozenlist==1.5.0 jsonschema==4.23.0 jsonschema-specifications==2024.10.1 \
+        attrs==24.2.0 referencing==0.35.1 rpds-py==0.20.0 \
+    && PYTHONPATH="$root/src:$root:/opt/tianyi/transformers-4.56:/opt/tianyi/skyreels-deps" python -c "import ray; from genmo.lib.utils import save_video; from transformers import T5EncoderModel"
+LABEL io.github.aca-lab.tianyi.mochi-native=1
+
 # Alibaba CogVideoX-Fun InP uses native transformer, VAE and first-frame conditioning.
 COPY videox-fun/install.sh /tmp/install-videox-fun.sh
 RUN . /opt/tianyi/video-sources.env \
