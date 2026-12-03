@@ -1,5 +1,6 @@
 """Run all ten official VBench-I2V judges on the 15 frozen image/video pairs."""
 
+import argparse
 import json
 import math
 import os
@@ -34,7 +35,7 @@ def decode_all_frames(video):
             raise ValueError(f"Incomplete frame batch in {video}")
 
 
-def summarize(raw, annotations):
+def summarize(raw, annotations, metric_name="vbench_i2v_macro_mean_10"):
     scores = {}
     counts = {}
     for name in DIMENSIONS:
@@ -50,13 +51,16 @@ def summarize(raw, annotations):
             raise ValueError(f"Incomplete VBench-I2V result for {name}")
         scores[f"vbench_{name}"] = score
         counts[name] = len(expected)
-    scores["vbench_i2v_macro_mean_10"] = sum(scores.values()) / len(DIMENSIONS)
+    scores[metric_name] = sum(scores.values()) / len(DIMENSIONS)
     return {**scores, "dimension_sample_counts": counts}
 
 
 def main():
     import torch
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--metric-name", default="vbench_i2v_macro_mean_10")
+    args = parser.parse_args()
     outputs = Path("/outputs")
     work = outputs / "vbench"
     videos = work / "official_videos"
@@ -108,7 +112,7 @@ def main():
         )
     raw = json.loads((work / "vbench_i2v_eval_results.json").read_text())
     metrics = {
-        **summarize(raw, annotations),
+        **summarize(raw, annotations, args.metric_name),
         "decodable_rate": 1.0,
         "videos": len(fixtures),
     }

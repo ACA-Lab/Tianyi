@@ -1,6 +1,7 @@
 """Generate 15 image-conditioned videos and score the ten VBench I2V dimensions."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -31,7 +32,13 @@ def main():
         env=env,
         check=True,
     )
-    subprocess.run([*judge, "evaluation.vbench_i2v._score"], env=env, check=True)
+    score = [*judge, "evaluation.vbench_i2v._score"]
+    config = json.loads(
+        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
+    )
+    if "vbench_i2v_metric" in config:
+        score.extend(["--metric-name", config["vbench_i2v_metric"]])
+    subprocess.run(score, env=env, check=True)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Run the Wan2.1-Fun Control and InP pipelines on text prompts."""
+"""Run the Wan2.1-Fun Control and InP pipelines on text prompts and optional first frames."""
 
 import json
 from pathlib import Path
@@ -78,17 +78,22 @@ def load_pipeline(config):
     return pipe
 
 
+def inpaint_inputs(image, params):
+    video, mask, clip_image = get_image_to_video_latent(
+        image, None, params["num_frames"], [params["height"], params["width"]]
+    )
+    return {"video": video, "mask_video": mask, "clip_image": clip_image}
+
+
 def generate(config_path):
-    requests = read_requests(__doc__)
     config = json.loads(config_path.read_text())
+    image_conditioned = config.get("image_conditioned", False)
+    requests = read_requests(__doc__, image_conditioned=image_conditioned)
     pipe = load_pipeline(config)
     params = config["sampling"]
     inputs = {}
-    if config["pipeline"] == "inpaint":
-        video, mask, clip_image = get_image_to_video_latent(
-            None, None, params["num_frames"], [params["height"], params["width"]]
-        )
-        inputs = {"video": video, "mask_video": mask, "clip_image": clip_image}
+    if config["pipeline"] == "inpaint" and not image_conditioned:
+        inputs = inpaint_inputs(None, params)
     elif "camera_trajectory" in config:
         from videox_fun.data.utils import process_pose_file
 
@@ -105,6 +110,8 @@ def generate(config_path):
         }
     with torch.inference_mode():
         for row in requests:
+            if image_conditioned:
+                inputs = inpaint_inputs(str(row["image"]), params)
             frames = pipe(
                 row["prompt"],
                 generator=torch.Generator(device="cuda").manual_seed(row["seed"]),
