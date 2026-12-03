@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "repo_id": "Civitai/Sulphur-2-distilled-fp8",
+      "revision": "f5bc33f124af9e93dbdea5f3757f918dd102d53a",
+      "filename": "sulphur_distil_fp8mixed.safetensors",
+      "folder": "checkpoints",
+      "sha256": "247e95624150dee8e12ceae5ae1b8df246b6d8f18c12f2bf4fd7e4d4f59fda04"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_metric": "vbench_macro_mean_16",
+  "vbench_decoded_frames": 65
+}
