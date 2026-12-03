@@ -25,6 +25,10 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-flash-sd3)
+                required_label=io.github.aca-lab.tianyi.flash-sd3
+                required_value=1
+                ;;
             a100-cu124-video-as-prompt)
                 required_label=io.github.aca-lab.tianyi.video-as-prompt
                 required_value=1

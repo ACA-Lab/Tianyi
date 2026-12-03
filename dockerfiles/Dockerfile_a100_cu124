@@ -243,6 +243,17 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers037 diffusers=
 LABEL io.github.aca-lab.tianyi.diffusers037=1
 
 
+# Install Flash SD3's scheduler alongside the native scheduler mixins it imports.
+RUN . /opt/tianyi/model-sources.env \
+    && dest=$(python -c "from pathlib import Path; import diffusers; print(Path(diffusers.__file__).parent / 'schedulers')") \
+    && url="https://raw.githubusercontent.com/initml/diffusers/$FLASH_SD3_REV" \
+    && mkdir -p /opt/tianyi/flash-sd3 \
+    && curl -fsSL "$url/src/diffusers/schedulers/scheduling_flash_flow_match_euler_discrete.py" -o "$dest/scheduling_flash_flow_match_euler_discrete.py" \
+    && curl -fsSL "$url/LICENSE" -o /opt/tianyi/flash-sd3/LICENSE \
+    && python -c "from diffusers.schedulers.scheduling_flash_flow_match_euler_discrete import FlashFlowMatchEulerDiscreteScheduler"
+LABEL io.github.aca-lab.tianyi.flash-sd3=1
+
+
 RUN python -m pip install --no-deps --target /opt/tianyi/diffusers035 diffusers==0.35.0 \
     && PYTHONPATH=/opt/tianyi/diffusers035 python -c "from diffusers import StableDiffusion3Pipeline"
 LABEL io.github.aca-lab.tianyi.diffusers035=1

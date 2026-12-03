@@ -1,0 +1,42 @@
+{
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-3-medium-diffusers",
+    "revision": "df43a3967b6129b45c7298ed587c59bf4a709531",
+    "files": {
+      "model_index.json": "f6b0490bd731d8467e7b478d7f7d13b447575d6fe8b0ae9948af526820823137",
+      "scheduler/scheduler_config.json": "677e1ed36ca0de4ac8cc766ca58869e8649673d5f1d47eb8f8aef511a18ae8f7",
+      "text_encoder/config.json": "3ae637e6409ed10c125e13b935461060d629ee069eea7cb8c3e9eee26b01ff1a",
+      "text_encoder/model.safetensors": "71e183d11db0c6b6282a4d9e0abb74125edc8692393e89ed8ee5571005f35cb1",
+      "text_encoder_2/config.json": "786ac791f8ae2168eca583978d89e97b704579e4873a2ca36e2d8b5af561f625",
+      "text_encoder_2/model.safetensors": "ec310df2af79c318e24d20511b601a591ca8cd4f1fce1d8dff822a356bcdb1f4",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "tokenizer_2/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer_2/special_tokens_map.json": "c4dbb96da703fb38f10ccf0490df2fd476811c5a3e71b7e0189cffeed3224e25",
+      "tokenizer_2/tokenizer_config.json": "e70eb3e2b85a508e32bb81c32c13fc3f2b015548ca469b94627c2f32e445cba1",
+      "tokenizer_2/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "transformer/config.json": "11d5414a4f9667e99b87670b369d99c62259903bcd091e423156e97f75bc5722",
+      "transformer/diffusion_pytorch_model.safetensors": "8b0e357dd04755fbfb067c63f4a883ac1de2942dd4a3240069874a17022e5418",
+      "vae/config.json": "2b82cf4cf6728bb2b411199c437c16ce61a82265ebd8461d66600073c8470ee4",
+      "vae/diffusion_pytorch_model.safetensors": "f9b67a279283625caee39d61eacb5324243848477b4eb535355eaaa8423d4e09"
+    }
+  },
+  "adapter": {
+    "repo_id": "jasperai/flash-sd3",
+    "revision": "fb184d916f9193a81a4264758eb0ebbff1c56b69",
+    "allow_patterns": [
+      "adapter_config.json",
+      "adapter_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 4,
+    "guidance_scale": 0,
+    "max_sequence_length": 256
+  }
+}
