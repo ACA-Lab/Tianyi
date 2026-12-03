@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "repo_id": "gguf-org/flux2-dev-gguf",
+      "revision": "d8a7b1885ef216df68720cbeeec4e5bd76015263",
+      "filename": "flux2-dev-iq4_nl.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Flux-2-Dev",
+      "revision": "9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7",
+      "filename": "split_files/text_encoders/mistral_3_small_flux2_fp8.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Flux-2-Dev",
+      "revision": "9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7",
+      "filename": "split_files/vae/flux2-vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}

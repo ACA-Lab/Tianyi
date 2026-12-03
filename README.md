@@ -384,6 +384,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Drawatoon v1 (M000700)](tianyi/models/drawatoon_v1/) | [infer.py](tianyi/models/drawatoon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [SSD-1B Anime v2 (M000702)](tianyi/models/ssd_1b_anime_v2/) | [infer.py](tianyi/models/ssd_1b_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Mochi 1 Preview (M000712)](tianyi/models/mochi_1_preview/) | [infer.py](tianyi/models/mochi_1_preview/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.68379 |
+| [FLUX.2-dev IQ4_NL (M000715)](tianyi/models/gguf_org_flux2_dev_iq4_nl/) | [infer.py](tianyi/models/gguf_org_flux2_dev_iq4_nl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
 | [Color-Canny ControlNet (M000716)](tianyi/models/color_canny_controlnet/) | [infer.py](tianyi/models/color_canny_controlnet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [FLUX Eric Cat LoRA (M000717)](tianyi/models/flux_eric_cat/) | [infer.py](tianyi/models/flux_eric_cat/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.90625 |
 | [FLUX 90s Anime Art LoRA (M000719)](tianyi/models/glif_90s_anime/) | [infer.py](tianyi/models/glif_90s_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
