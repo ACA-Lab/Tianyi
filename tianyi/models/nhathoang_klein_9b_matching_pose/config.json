@@ -1,0 +1,17 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+  "revision": "32773329fbe7e81a90ef971740e8ba4b0364ecf3",
+  "lora": {
+    "repo_id": "nhathoangfoto/Flux.2-Klein-9B-MatchingPose",
+    "revision": "ab4fd2aab6c66cac9ad9f8427d5d3bc5a54b51f1",
+    "weight_name": "Maching_Pose_9B_Rank256.safetensors",
+    "adapter_name": "indexed",
+    "weight": 1.0
+  },
+  "sampling": {
+    "guidance_scale": 4.0,
+    "height": 512,
+    "num_inference_steps": 20,
+    "width": 512
+  }
+}
