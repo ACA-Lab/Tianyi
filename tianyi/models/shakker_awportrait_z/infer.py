@@ -5,9 +5,9 @@ from pathlib import Path
 import torch
 from diffusers import ZImagePipeline
 from huggingface_hub import hf_hub_download, snapshot_download
-from safetensors.torch import load_file
 
 from tianyi.models.text_to_image import run_cli
+from tianyi.models.z_image_lora import load_rank_scaled_lora
 
 
 def load_pipeline(config):
@@ -16,15 +16,7 @@ def load_pipeline(config):
     pipe = ZImagePipeline.from_pretrained(
         base, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    state = load_file(hf_hub_download(**config["adapter"]), device="cpu")
-    alpha = {
-        key.removesuffix(".lora_A.weight") + ".alpha": torch.tensor(value.shape[0])
-        for key, value in state.items()
-        if key.endswith(".lora_A.weight")
-    }
-    state.update(alpha)
-    pipe.load_lora_weights(state, adapter_name="awportrait_z")
-    pipe.set_adapters(["awportrait_z"], adapter_weights=[1.0])
+    load_rank_scaled_lora(pipe, hf_hub_download(**config["adapter"]), "awportrait_z")
     pipe.enable_model_cpu_offload()
     return pipe
 
