@@ -32,7 +32,7 @@ def load_prompts(count):
     return rows
 
 
-def write_requests(directory, prompts, *, with_references=False):
+def write_requests(directory, prompts, *, with_references=False, overrides=None):
     with (directory / "requests.jsonl").open("w") as requests:
         for index, metadata in enumerate(prompts):
             sample = Path("images") / f"{index:05d}"
@@ -47,6 +47,8 @@ def write_requests(directory, prompts, *, with_references=False):
             }
             if with_references:
                 request["image"] = str(Path("/outputs/references") / f"{index:05d}.png")
+            if overrides:
+                request.update(overrides.get(str(index), {}))
             requests.write(json.dumps(request) + "\n")
 
 
@@ -79,7 +81,12 @@ def evaluate(model, directory, *, smoke=False, full=False):
     config_path = ROOT / "tianyi/models" / model / "config.json"
     config = json.loads(config_path.read_text()) if config_path.is_file() else {}
     fixture = config.get("geneval_references")
-    write_requests(directory, prompts, with_references=bool(fixture))
+    write_requests(
+        directory,
+        prompts,
+        with_references=bool(fixture),
+        overrides=config.get("geneval_request_overrides"),
+    )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     if fixture:
         subprocess.run(

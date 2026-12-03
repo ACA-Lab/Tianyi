@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-def run_cli(load_pipeline, edit, config_path, description, *, image_count=None):
+def read_requests(description, *, image_count=None):
     parser = argparse.ArgumentParser(description=description)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--image", type=Path, nargs=image_count)
@@ -24,6 +24,11 @@ def run_cli(load_pipeline, edit, config_path, description, *, image_count=None):
         requests = [vars(args)]
     else:
         requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
+    return requests
+
+
+def run_cli(load_pipeline, edit, config_path, description, *, image_count=None):
+    requests = read_requests(description, image_count=image_count)
     config = json.loads(config_path.read_text())
     pipe = load_pipeline(config)
     for request in requests:

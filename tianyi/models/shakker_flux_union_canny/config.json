@@ -1,0 +1,22 @@
+{
+  "controlnet": {
+    "repo_id": "Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro",
+    "revision": "b8f5aa82147723080efc9221f4fa5cc030dd38c4"
+  },
+  "geneval_references": "coco_val2014.jsonl",
+  "geneval_request_overrides": {
+    "0": {"offload": "sequential"},
+    "1": {"offload": "sequential"},
+    "50": {"offload": "sequential"},
+    "51": {"offload": "sequential"}
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 12,
+    "guidance_scale": 3.5,
+    "control_mode": 0,
+    "controlnet_conditioning_scale": 0.7,
+    "control_guidance_end": 0.8
+  }
+}
