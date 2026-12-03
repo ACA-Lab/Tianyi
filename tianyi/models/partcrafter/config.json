@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "wgsxm/PartCrafter",
+    "revision": "69a0ffc1dad5e48e7e5ed91c0609f2b1276eb31f",
+    "allow_patterns": ["*.json", "*.safetensors"]
+  },
+  "views": {"front": "000.png"},
+  "mesh_filename": "generated.obj",
+  "evaluation_profile": "a100-cu124-partcrafter"
+}

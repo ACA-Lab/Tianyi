@@ -1898,6 +1898,15 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="/opt/tianyi/triposg:/opt/tianyi/triposg/scripts:/opt/tianyi/triposg/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from triposg.pipelines.pipeline_triposg import TripoSGPipeline; from image_process import prepare_image"
 LABEL io.github.aca-lab.tianyi.triposg=1
 
+COPY partcrafter-inference.patch /tmp/partcrafter-inference.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/partcrafter && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/wgsxm/PartCrafter/tar.gz/$PARTCRAFTER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/partcrafter-inference.patch \
+    && PYTHONPATH="/opt/tianyi/partcrafter:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from src.pipelines.pipeline_partcrafter import PartCrafterPipeline"
+LABEL io.github.aca-lab.tianyi.partcrafter=1
+
 COPY --from=cubvh_build /opt/cubvh-wheels /tmp/cubvh-wheels
 COPY ultrashape-inference.patch /tmp/ultrashape-inference.patch
 RUN . /opt/tianyi/model-sources.env \

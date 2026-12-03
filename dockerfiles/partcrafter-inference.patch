@@ -1,0 +1,7 @@
+--- a/src/models/autoencoders/autoencoder_kl_triposg.py
++++ b/src/models/autoencoders/autoencoder_kl_triposg.py
+@@ -15 +14,0 @@
+-from torch_cluster import fps
+@@ -425,0 +425,2 @@
++        from torch_cluster import fps
++
