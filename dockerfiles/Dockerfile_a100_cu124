@@ -2348,5 +2348,13 @@ RUN root=/opt/tianyi/sdxl-tensorrt \
     && PYTHONPATH="$root" "$root/env/bin/python" -c "import demo_txt2img_xl"
 LABEL io.github.aca-lab.tianyi.sdxl-tensorrt=1
 
+# The original Flax Stable Diffusion pipeline uses Diffusers 0.22.
+RUN root=/opt/tianyi/vqgan-jax \
+    && "$root/bin/python" -m pip install diffusers==0.22.0 huggingface_hub==0.36.2 \
+    && utilities="$root/lib/python3.10/site-packages/diffusers/utils/dynamic_modules_utils.py" \
+    && sed -i 's/HfFolder, cached_download, hf_hub_download/HfFolder, hf_hub_download/; /# community pipeline on GitHub/a\        from huggingface_hub import cached_download' "$utilities" \
+    && "$root/bin/python" -c "from diffusers import FlaxStableDiffusionPipeline"
+LABEL io.github.aca-lab.tianyi.flax-diffusers022=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

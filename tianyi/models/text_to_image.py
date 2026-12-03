@@ -4,7 +4,6 @@ import argparse
 import json
 from pathlib import Path
 
-import torch
 from huggingface_hub import hf_hub_download
 
 
@@ -14,10 +13,12 @@ def download_component(repo, folder, filenames):
     return Path(path).parent
 
 
-@torch.inference_mode()
 def generate_image(pipe, prompt, *, seed, generator_device="cuda", **sampling):
-    generator = torch.Generator(device=generator_device).manual_seed(seed)
-    return pipe(prompt=prompt, generator=generator, **sampling).images[0]
+    import torch
+
+    with torch.inference_mode():
+        generator = torch.Generator(device=generator_device).manual_seed(seed)
+        return pipe(prompt=prompt, generator=generator, **sampling).images[0]
 
 
 def run_cli(load_pipeline, config_path, description, *, generate=generate_image):

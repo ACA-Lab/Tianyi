@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "flax/midjourney-v4-diffusion",
+    "revision": "abd6b3fc366afcb7341dabe0073dd728f59e4c24",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/flax_model.msgpack",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_flax_model.msgpack",
+      "vae/config.json",
+      "vae/diffusion_flax_model.msgpack"
+    ]
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5
+  }
+}

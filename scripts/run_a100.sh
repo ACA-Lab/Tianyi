@@ -745,6 +745,12 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/parquet19 -e XLA_PYTHON_CLIENT_PREALLOCATE=false)
                 set -- bash /workspace/tianyi/models/vqgan_imagenet_f16_16384/author_source.sh "$@"
                 ;;
+            a100-cu124-flax-sd)
+                required_label=io.github.aca-lab.tianyi.flax-diffusers022
+                required_value=1
+                bin="/opt/tianyi/vqgan-jax/bin:$bin"
+                runtime_env=(-e XLA_PYTHON_CLIENT_PREALLOCATE=false)
+                ;;
             a100-cu124-parquet19)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1
