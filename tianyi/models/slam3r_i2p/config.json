@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "siyan824/slam3r_i2p",
+    "revision": "cc168f3855052a207a579cc6f421b110cd75db7e"
+  },
+  "sequences": ["seq-03"],
+  "evaluation_profile": "a100-cu124-slam3r"
+}
