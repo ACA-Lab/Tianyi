@@ -241,6 +241,12 @@ case "$profile" in
                 fi
                 runtime_env=(-e PYTHONPATH="$tune_path")
                 ;;
+            a100-cu124-flashvsr)
+                required_label=io.github.aca-lab.tianyi.flashvsr
+                required_value=1
+                bin="/opt/tianyi/flashvsr/env/bin:$bin"
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/flashvsr:/opt/tianyi/flashvsr/examples/WanVSR -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-seedvr2-7b)
                 required_label=io.github.aca-lab.tianyi.seedvr2-7b
                 required_value=1
