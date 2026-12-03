@@ -1132,6 +1132,12 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-sulphur-i2v)
+                required_label=io.github.aca-lab.tianyi.sulphur-i2v
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sulphur-i2v/python)
+                ;;
             a100-cu124-ltx-gguf)
                 required_label=io.github.aca-lab.tianyi.gguf
                 required_value=1

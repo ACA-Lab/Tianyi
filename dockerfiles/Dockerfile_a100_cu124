@@ -1364,6 +1364,13 @@ RUN src=/opt/tianyi/turbodiffusion/src && root=/opt/tianyi/turbowan13 \
     && cd "$root" && "$py" -c "import torch, turbo_diffusion_ops" \
     && rm -rf "$src/turbodiffusion/ops/cutlass/include" "$src/turbodiffusion/ops/cutlass/tools" /tmp/turbo26-build /tmp/turbowan13-torch26.patch
 
+FROM geometry_build AS sageattention_build
+RUN . /opt/tianyi/video-sources.env \
+    && mkdir -p /tmp/sageattention /opt/sage-wheels \
+    && curl -fsSL "https://codeload.github.com/thu-ml/SageAttention/tar.gz/$SAGEATTENTION22_REVISION" | tar -xz -C /tmp/sageattention --strip-components=1 \
+    && EXT_PARALLEL=1 MAX_JOBS=1 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation -w /opt/sage-wheels /tmp/sageattention \
+    && cp /tmp/sageattention/LICENSE /opt/sage-wheels/LICENSE
+
 FROM geometry_build AS flashvsr_build
 RUN . /opt/tianyi/model-sources.env \
     && src=/tmp/block-sparse-attention \
@@ -1416,6 +1423,26 @@ RUN . /opt/tianyi/model-sources.env \
     && rm -rf /tmp/sd-build "$src"
 
 FROM geometry_source
+COPY --from=sageattention_build /opt/sage-wheels /tmp/sage-wheels
+RUN root=/opt/tianyi/sulphur-i2v && nodes="$root/custom_nodes" \
+    && mkdir -p "$nodes/logic" "$nodes/art" "$nodes/sage_kj/nodes" \
+    && /opt/comfy/bin/python -m pip install --no-deps --target "$root/python" /tmp/sage-wheels/*.whl \
+    && cp /tmp/sage-wheels/LICENSE "$root/python/sageattention/LICENSE" \
+    && curl -fsSL https://cdn.comfy.org/angelbottomless/comfyui-logicutils/1.7.2/node.zip -o /tmp/logic.zip \
+    && curl -fsSL https://cdn.comfy.org/protogaia/comfyui-art-venture/1.1.3/node.zip -o /tmp/art.zip \
+    && /opt/python310/bin/python -m zipfile -e /tmp/logic.zip /tmp/logicutils \
+    && /opt/python310/bin/python -m zipfile -e /tmp/art.zip /tmp/artventure \
+    && cd /tmp/logicutils && cp --parents io_node.py autonode.py imgio/converter.py imgio/__init__.py pyproject.toml README.md "$nodes/logic" \
+    && cd /tmp/artventure && cp --parents modules/utility_nodes.py modules/utils.py modules/logger.py LICENSE "$nodes/art" \
+    && touch "$nodes/art/modules/__init__.py" "$nodes/sage_kj/nodes/__init__.py" \
+    && printf '%s\n' 'from .io_node import ResizeImageResolution' 'NODE_CLASS_MAPPINGS = {"ResizeImageResolution": ResizeImageResolution}' > "$nodes/logic/__init__.py" \
+    && printf '%s\n' 'from .modules.utility_nodes import UtilImageScaleDownBy' 'NODE_CLASS_MAPPINGS = {"ImageScaleDownBy": UtilImageScaleDownBy}' > "$nodes/art/__init__.py" \
+    && kj=/opt/tianyi/ltx-workflow-nodes/ComfyUI_KJNodes \
+    && cp "$kj/nodes/model_optimization_nodes.py" "$nodes/sage_kj/nodes/" && cp "$kj/LICENSE" "$nodes/sage_kj/" \
+    && printf '%s\n' 'from .nodes.model_optimization_nodes import PathchSageAttentionKJ' 'NODE_CLASS_MAPPINGS = {"PathchSageAttentionKJ": PathchSageAttentionKJ}' > "$nodes/sage_kj/__init__.py" \
+    && PYTHONPATH="$root/python" /opt/comfy/bin/python -c "import torch; from sageattention import sageattn" \
+    && cd / && rm -rf /tmp/sage-wheels /tmp/logicutils /tmp/artventure /tmp/logic.zip /tmp/art.zip
+LABEL io.github.aca-lab.tianyi.sulphur-i2v=1
 COPY --from=flashvsr_build /opt/flashvsr-wheels /tmp/flashvsr-wheels
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/flashvsr \

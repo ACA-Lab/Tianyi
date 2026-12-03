@@ -1,0 +1,62 @@
+{
+  "models": [
+    {
+      "repo_id": "vantagewithai/Sulphur-2-Base-GGUF",
+      "revision": "b5f8a0caffa2e42e5acfcb4b3bbf4f6572fb580d",
+      "filename": "sulphur_dev-Q4_K_M.gguf",
+      "folder": "unet",
+      "sha256": "208f581da25348fff42a26a073368891f5a2c029d16f9389265c0def4900f1e5"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-spatial-upscaler-x2-1.0.safetensors",
+      "folder": "latent_upscale_models",
+      "sha256": "93800de87dbc448b5b31f3c5c3a1579ba6335151de061a564f6f026b0fc770ad"
+    },
+    {
+      "repo_id": "vantagewithai/LTX-2.3-Split",
+      "revision": "19b5cb852323093735bfe1081a037cdf0ccea71e",
+      "filename": "audio_vae/ltx-2-3-22b-audio_vae.safetensors",
+      "folder": "checkpoints",
+      "sha256": "221c0f8ab086e8d3cab62635233c920f56f5708f752ea63d7ae8e423f62fa2f4"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    },
+    {
+      "repo_id": "vantagewithai/LTX-2.3-Split",
+      "revision": "19b5cb852323093735bfe1081a037cdf0ccea71e",
+      "filename": "text_encoder/ltx-2-3-22b-text_encoder.safetensors",
+      "folder": "checkpoints",
+      "sha256": "d62b5a471915caf733c55637cf29841a2780bb04965d2b4c00d08a8eade945de"
+    },
+    {
+      "repo_id": "SulphurAI/Sulphur-2-base",
+      "revision": "65587bbb38c700622f9434a16e732c8b280c115e",
+      "filename": "distill_loras/ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors",
+      "folder": "loras",
+      "sha256": "e970f64a2ce5469491fb1714a3fa72c8b606fa82affff0531e836dbc91d31f34"
+    },
+    {
+      "repo_id": "vantagewithai/LTX-2.3-Split",
+      "revision": "19b5cb852323093735bfe1081a037cdf0ccea71e",
+      "filename": "vae/ltx-2-3-22b-VAE.safetensors",
+      "folder": "vae",
+      "sha256": "3c9a9cc4659fb2bdf3cfdb02af87c046fccd555f64323bc623b2661f79626988"
+    }
+  ],
+  "custom_nodes": "/opt/tianyi/sulphur-i2v/custom_nodes",
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}
