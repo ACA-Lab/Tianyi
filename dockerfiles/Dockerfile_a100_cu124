@@ -2376,5 +2376,19 @@ RUN root=/opt/tianyi/motioncrafter \
     && PYTHONPATH="$root:/opt/tianyi/skyreels-deps" /opt/python310/bin/python -c "from decord import VideoReader; from motioncrafter import MotionCrafterDetermPipeline, UnifyAutoencoderKL"
 LABEL io.github.aca-lab.tianyi.motioncrafter=1
 
+# TripoSF uses the CUDA 12 sparse convolution and Torch 2.6 scatter wheels.
+ARG TRIPOSF_REVISION=b97b749aa5726fb64ceec359a4ef8e61e79279c7
+COPY triposf-seed.patch /tmp/triposf-seed.patch
+RUN root=/opt/tianyi/triposf \
+    && python=/opt/3dtopia-env/bin/python \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/VAST-AI-Research/TripoSF/tar.gz/$TRIPOSF_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/triposf/*' '*/configs/TripoSFVAE_1024.yaml' '*/inference.py' '*/misc.py' '*/LICENSE' '*/NOTICE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/triposf-seed.patch \
+    && "$python" -m pip install "numpy==1.26.4" open3d==0.19.0 spconv-cu120==2.3.6 cumm-cu120==0.4.11 remotezip==0.12.3 \
+    && "$python" -m pip install --no-deps "https://data.pyg.org/whl/torch-2.6.0%2Bcu124/torch_scatter-2.1.2%2Bpt26cu124-cp310-cp310-linux_x86_64.whl" \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn" "$python" -c "import spconv.pytorch, torch_scatter; from inference import TripoSFVAEInference"
+LABEL io.github.aca-lab.tianyi.triposf=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

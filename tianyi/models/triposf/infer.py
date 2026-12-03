@@ -1,0 +1,64 @@
+"""Reconstruct a normalized mesh with the TripoSF 256-to-1024 VAE."""
+
+import argparse
+import json
+import random
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import inference as triposf
+import numpy as np
+import torch
+import trimesh
+from huggingface_hub import hf_hub_download
+from omegaconf import OmegaConf
+
+
+def load_model():
+    config = json.loads(Path(__file__).with_name("config.json").read_text())
+    source = Path(triposf.__file__).parent
+    author_config = OmegaConf.load(source / "configs" / "TripoSFVAE_1024.yaml")
+    model_config = OmegaConf.merge(
+        OmegaConf.structured(triposf.TripoSFVAEInference.Config), author_config
+    )
+    model_config.weight = hf_hub_download(**config["checkpoint"])
+    torch.set_num_threads(4)
+    return triposf.TripoSFVAEInference(model_config).cuda().eval()
+
+
+@torch.inference_mode()
+def reconstruct(model, mesh, output, normalized, seed):
+    np.random.seed(seed)
+    random.seed(seed)
+    torch.manual_seed(seed)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    normalized.parent.mkdir(parents=True, exist_ok=True)
+    triposf.normalize_mesh(mesh).export(normalized)
+    voxels, points = triposf.load_quantized_mesh_original(
+        str(normalized),
+        volume_resolution=model.cfg.resolution,
+        use_normals=model.cfg.use_normals,
+        pc_sample_number=model.cfg.sample_points_num,
+        seed=seed,
+    )
+    coords = torch.cat([torch.zeros_like(voxels[:, :1]), voxels], dim=-1).int().cuda()
+    with torch.autocast("cuda", dtype=torch.float16):
+        result = model(points.cuda()[None], coords)[0]
+    vertices = result.vertices.detach().float().cpu().numpy()
+    faces = result.faces.detach().cpu().numpy()
+    trimesh.Trimesh(vertices=vertices, faces=faces, process=False).export(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mesh", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+    with TemporaryDirectory() as directory:
+        normalized = Path(directory) / "input.obj"
+        reconstruct(load_model(), args.mesh, args.output, normalized, args.seed)
+
+
+if __name__ == "__main__":
+    main()

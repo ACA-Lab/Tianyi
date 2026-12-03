@@ -1,0 +1,7 @@
+{
+  "checkpoint": {
+    "repo_id": "VAST-AI/TripoSF",
+    "revision": "b2b9757572417d34767d88b36a81c43153f0b818",
+    "filename": "vae/pretrained_TripoSFVAE_256i1024o.safetensors"
+  }
+}

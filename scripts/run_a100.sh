@@ -761,6 +761,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/motioncrafter:/opt/tianyi/skyreels-deps)
                 ;;
+            a100-cu124-triposf)
+                required_label=io.github.aca-lab.tianyi.triposf
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/triposf:/opt/tianyi/flash-attn -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-parquet19)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1

@@ -1,0 +1,27 @@
+[
+  {
+    "position": 0,
+    "zip_member": "mnt/bn/dora-bench-1/dora_bench/meshes/003785adef904eb28bc75e9098ea63a6.obj",
+    "sha256": "cebf09e15c9c7f38f50331625e50f5bfbd3783fcaac0dd0913c5ac6e73b668d2"
+  },
+  {
+    "position": 1,
+    "zip_member": "mnt/bn/dora-bench-1/dora_bench/meshes/00b17c06bbd442ed8e97b9a17168884a.obj",
+    "sha256": "e87924eb78d80f7c1ed4b69482352f56c0fcb134ae5b2a262a22a71d66af8d42"
+  },
+  {
+    "position": 2,
+    "zip_member": "mnt/bn/dora-bench-1/dora_bench/meshes/00e08f451fb54913893b5ba74ef980c2.obj",
+    "sha256": "c23d917b03a2f7a8159d1c70ab5090845f02006f30b172d51fdaddc08435708a"
+  },
+  {
+    "position": 3,
+    "zip_member": "mnt/bn/dora-bench-1/dora_bench/meshes/00e3573a08084a639cb7d599b3e7654e.obj",
+    "sha256": "80d33357b60cac551fb07b17a4560bf5bd8f97faa360bb41c0220f613d34dffd"
+  },
+  {
+    "position": 4,
+    "zip_member": "mnt/bn/dora-bench-1/dora_bench/meshes/02d726ee91c44297b9987c49ab08b499.obj",
+    "sha256": "1348bf795c2bcdd26400ead46f322086c7b4f985c245d1d164bb1afc5e250303"
+  }
+]

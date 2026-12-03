@@ -1,0 +1,10 @@
+--- a/inference.py
++++ b/inference.py
+@@ -62,0 +63 @@
++    seed=None,
+@@ -112 +113,4 @@
+-    points_normals_sample = trimesh.Trimesh(vertices=vertices, faces=faces).sample(count=pc_sample_number, return_index=True)
++    surface = trimesh.Trimesh(vertices=vertices, faces=faces)
++    points_normals_sample = trimesh.sample.sample_surface(
++        surface, pc_sample_number, seed=seed
++    )
