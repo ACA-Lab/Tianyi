@@ -1,0 +1,14 @@
+{
+  "fixture_prefix": "m890-face-",
+  "edit_type": "face_swap",
+  "instruction": "face_swap: take the face from Picture 1 and swap it onto the person in Picture 2. the result should show the exact face and features from Picture 1 on the body, pose, and scene from Picture 2, with natural skin tone blending and matching lighting.",
+  "roles": [
+    "source_face",
+    "target_person"
+  ],
+  "labels": [
+    "Prompt Compliance",
+    "Visual Naturalness",
+    "Physical & Detail Integrity"
+  ]
+}

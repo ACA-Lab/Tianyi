@@ -6,14 +6,9 @@ import sys
 from pathlib import Path
 from urllib.request import urlopen
 
-from huggingface_hub import hf_hub_download
+from evaluation.synvis_faces._portraits import portrait_bytes, portrait_pairs
 
 ROOT = Path(__file__).parent
-PORTRAITS = {
-    "repo_id": "retowyss/Syn-Vis-v0",
-    "repo_type": "dataset",
-    "revision": "100262732989e77f38cd831d70a376a93735006a",
-}
 POSES = "https://raw.githubusercontent.com/wquguru/shisei/26522a708c77088eda4631327b15d8d05f6281c0/images/clay/w900/"
 INSTRUCTION = "matchingpose9b, make the person in the first reference match the mannequin pose in the second reference, studio lighting"
 
@@ -30,13 +25,12 @@ def prepare(count, model_id, output):
         ],
     }
     (output / "rubrics.json").write_text(json.dumps({"pose_transfer": rubric}))
-    pairs = json.loads((ROOT / "pairs.json").read_text())
+    poses = json.loads((ROOT / "poses.json").read_text())
+    pairs = zip(portrait_pairs()[:count], poses[:count], strict=True)
     with (output / "requests.jsonl").open("w") as requests:
-        for index, (face, pose) in enumerate(pairs[:count], 1):
+        for index, ((face, _), pose) in enumerate(pairs, 1):
             sample_id = f"m1337-pose-{index:03d}"
-            portrait = Path(
-                hf_hub_download(**PORTRAITS, filename=f"images/headshot/{face}")
-            ).read_bytes()
+            portrait = portrait_bytes(face)
             with urlopen(POSES + pose) as response:
                 mannequin = response.read()
             (inputs / face).write_bytes(portrait)

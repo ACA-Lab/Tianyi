@@ -455,6 +455,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Taiyi Stable Diffusion XL 3.5B (M000883)](tianyi/models/taiyi_sd_xl_3_5b/) | [infer.py](tianyi/models/taiyi_sd_xl_3_5b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.33125000000000004 |
 | [SDXS 512 v0.9 (M000886)](tianyi/models/sdxs_512_0_9/) | [infer.py](tianyi/models/sdxs_512_0_9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [VIBE Image Edit (M000887)](tianyi/models/vibe_image_edit/) | [infer.py](tianyi/models/vibe_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.75 |
+| [FLUX.2 Klein 9B Face Swap (M000890)](tianyi/models/klein_9b_synvis_face_swap/) | [infer.py](tianyi/models/klein_9b_synvis_face_swap/infer.py) | [evaluate.py · Syn-Vis face swap](evaluation/synvis_faces/evaluate.py) | 0.782 |
 | [Glittering Portrait Kontext (M000891)](tianyi/models/glittering_portrait_kontext_lora/) | [infer.py](tianyi/models/glittering_portrait_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.604 |
 | [Overlay Kontext LoRA (M000892)](tianyi/models/overlay_kontext_lora/) | [infer.py](tianyi/models/overlay_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |
 | [TwinFlow Qwen Image (M000894)](tianyi/models/twinflow_qwen_image/) | [infer.py](tianyi/models/twinflow_qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |

@@ -1,0 +1,17 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-9B",
+  "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216",
+  "lora": {
+    "repo_id": "ilkerzgi/face-swap",
+    "revision": "d83f416b5015e0d59a7714c55dc8eea59ae27da8",
+    "weight_name": "FS2_V5_r64_800_pytorch_lora_weights.safetensors",
+    "adapter_name": "face_swap",
+    "weight": 1
+  },
+  "sampling": {
+    "guidance_scale": 2.5,
+    "height": 512,
+    "num_inference_steps": 25,
+    "width": 512
+  }
+}
