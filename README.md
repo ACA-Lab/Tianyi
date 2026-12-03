@@ -413,6 +413,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [google/ddpm-ema-cat-256 (M000740)](tianyi/models/google_ddpm_ema_cat/) | [infer.py](tianyi/models/google_ddpm_ema_cat/infer.py) | [evaluate.py · iNaturalist cat Clean-FID](evaluation/clean_fid/evaluate.py) | 212.06921799366023 |
 | [google/ddpm-ema-celebahq-256 (M000741)](tianyi/models/google_ddpm_ema_celebahq/) | [infer.py](tianyi/models/google_ddpm_ema_celebahq/infer.py) | [evaluate.py · FFHQ Clean-FID](evaluation/clean_fid/evaluate.py) | 158.9096873069595 |
 | [google/ddpm-ema-church-256 (M000742)](tianyi/models/google_ddpm_ema_church/) | [infer.py](tianyi/models/google_ddpm_ema_church/infer.py) | [evaluate.py · LSUN Clean-FID](evaluation/clean_fid/evaluate.py) | 77.53493867815237 |
+| [Gemma 2B (M000744)](tianyi/models/gemma_2b/) | [infer.py](tianyi/models/gemma_2b/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.41012676256943453 |
 | [google/ncsnpp-church-256 (M000753)](tianyi/models/ncsnpp_church/) | [infer.py](tianyi/models/ncsnpp_church/infer.py) | [evaluate.py · LSUN Clean-FID](evaluation/clean_fid/evaluate.py) | 80.00502595298184 |
 | [T5 v1.1 XXL (M000758)](tianyi/models/t5_v11_xxl/) | [infer.py](tianyi/models/t5_v11_xxl/infer.py) | [evaluate.py · WikiText span exact match](evaluation/wikitext_span/evaluate.py) | 0.33 |
 | [UMT5 XXL (M000760)](tianyi/models/umt5_xxl/) | [infer.py](tianyi/models/umt5_xxl/infer.py) | [evaluate.py · WikiText span exact match](evaluation/wikitext_span/evaluate.py) | 0.32 |

@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "google/gemma-2b",
+    "revision": "9cf48e52b224239de00d483ec8eb84fb8d0f3a3a",
+    "allow_patterns": [
+      "config.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "model.safetensors.index.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer.model",
+      "tokenizer_config.json"
+    ]
+  },
+  "max_length": 8192,
+  "chat_options": []
+}
