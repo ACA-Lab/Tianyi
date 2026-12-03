@@ -2507,5 +2507,16 @@ RUN root=/opt/tianyi/energy-matching \
     && PYTHONPATH="$root" python -c "from network_transformer_vit import EBViTModelWrapper; import torchsde"
 LABEL io.github.aca-lab.tianyi.energy-matching=1
 
+# PixNerd's prediction CLI shares the Lightning ImageNet environment.
+ARG PIXNERD_REVISION=6da060bd4b11a4a0ac2443a31b79701090e23c23
+RUN root=/opt/tianyi/pixnerd \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/MCG-NJU/PixNerd/tar.gz/$PIXNERD_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/main.py' '*/src/*' \
+    && python -m pip install --no-deps --target "$root/deps" \
+        jsonargparse==4.32.1 docstring-parser==0.18.0 typeshed-client==2.13.0 \
+    && PYTHONPATH="$root:$root/deps" /opt/tianyi/pixeldit/c2i-env/bin/python -c "from src.lightning_model import LightningModel; from src.lightning_data import DataModule; from src.models.transformer.pixnerd_c2i import PixNerDiT"
+LABEL io.github.aca-lab.tianyi.pixnerd=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

@@ -169,6 +169,12 @@ case "$profile" in
                 bin="/opt/tianyi/pixeldit/c2i-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pixeldit)
                 ;;
+            a100-cu124-pixnerd)
+                required_label=io.github.aca-lab.tianyi.pixnerd
+                required_value=1
+                bin="/opt/tianyi/pixeldit/c2i-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/pixnerd:/opt/tianyi/pixnerd/deps)
+                ;;
             a100-cu124-pid)
                 required_label=io.github.aca-lab.tianyi.pid
                 required_value=1

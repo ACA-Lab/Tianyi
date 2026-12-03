@@ -1,0 +1,11 @@
+{
+  "checkpoint": {
+    "repo_id": "MCG-NJU/PixNerd-XL-P16-C2I",
+    "revision": "edd8adfd6b2f433a02543094f331c9207f40b9db",
+    "filename": "epoch=319-step=1600000_emainit.ckpt"
+  },
+  "evaluation": {
+    "benchmark": "imagenet100",
+    "profile": "a100-cu124-huggingnft"
+  }
+}
