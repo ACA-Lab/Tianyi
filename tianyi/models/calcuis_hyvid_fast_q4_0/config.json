@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "repo_id": "calcuis/hyvid",
+      "revision": "5992445a73f07758e04c81fa6a2403ec0754de54",
+      "filename": "fast-hunyuan-video-t2v-720p-q4_0.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "calcuis/hyvid",
+      "revision": "5992445a73f07758e04c81fa6a2403ec0754de54",
+      "filename": "hyvid_lora_adapter.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "calcuis/hunyuan-gguf",
+      "revision": "b7a7788d903c6b48265adc6f826e952b822c06ac",
+      "filename": "clip_l.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/hunyuan-gguf",
+      "revision": "b7a7788d903c6b48265adc6f826e952b822c06ac",
+      "filename": "llava_llama3_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Kijai/HunyuanVideo_comfy",
+      "revision": "b0bb3f4f83cbdce6d2c11c6db7d527749ae75c05",
+      "filename": "hunyuan_video_vae_bf16.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [],
+  "custom_nodes": "/opt/tianyi/calcuis-nodes"
+}

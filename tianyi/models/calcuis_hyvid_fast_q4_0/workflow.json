@@ -1,0 +1,166 @@
+{
+  "82": {
+    "class_type": "LoaderGGUF",
+    "inputs": {
+      "gguf_name": "fast-hunyuan-video-t2v-720p-q4_0.gguf"
+    }
+  },
+  "81": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "82",
+        0
+      ],
+      "lora_name": "hyvid_lora_adapter.safetensors",
+      "strength_model": 1
+    }
+  },
+  "67": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "81",
+        0
+      ],
+      "shift": 7
+    }
+  },
+  "11": {
+    "class_type": "DualCLIPLoader",
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "llava_llama3_fp8_scaled.safetensors",
+      "type": "hunyuan_video",
+      "device": "default"
+    }
+  },
+  "10": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "hunyuan_video_vae_bf16.safetensors"
+    }
+  },
+  "44": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "11",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "26": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "44",
+        0
+      ],
+      "guidance": 6
+    }
+  },
+  "22": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "67",
+        0
+      ],
+      "conditioning": [
+        "26",
+        0
+      ]
+    }
+  },
+  "25": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "16": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "17": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "82",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 20,
+      "denoise": 1
+    }
+  },
+  "45": {
+    "class_type": "EmptyHunyuanLatentVideo",
+    "inputs": {
+      "width": 512,
+      "height": 512,
+      "length": 73,
+      "batch_size": 1
+    }
+  },
+  "13": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "22",
+        0
+      ],
+      "sampler": [
+        "16",
+        0
+      ],
+      "sigmas": [
+        "17",
+        0
+      ],
+      "latent_image": [
+        "45",
+        0
+      ]
+    }
+  },
+  "73": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "10",
+        0
+      ],
+      "tile_size": 128,
+      "overlap": 32,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "75": {
+    "class_type": "SaveAnimatedWEBP",
+    "inputs": {
+      "images": [
+        "73",
+        0
+      ],
+      "filename_prefix": "video",
+      "fps": 24,
+      "lossless": false,
+      "quality": 80,
+      "method": "default"
+    }
+  }
+}
