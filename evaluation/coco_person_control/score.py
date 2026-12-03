@@ -1,4 +1,4 @@
-"""Score COCO caption alignment and one-pixel edge agreement for Canny ControlNets."""
+"""Score caption alignment for COCO-conditioned models and edge agreement for Canny."""
 
 import argparse
 import json
@@ -28,7 +28,7 @@ def canny_f1(condition, output):
 
 
 @torch.inference_mode()
-def measure(cases, directory):
+def measure(cases, directory, *, score_edges):
     clip = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to("cuda")
     processor = CLIPProcessor.from_pretrained(CLIP, revision=REVISION)
     rows = []
@@ -51,28 +51,33 @@ def measure(cases, directory):
         for row, rgb, cosine in zip(
             batch, images, (text * image).sum(-1).tolist(), strict=True
         ):
-            with Image.open(row["condition"]) as condition:
-                f1 = canny_f1(condition, rgb)
-            rows.append(
-                {
-                    "image_id": row["image_id"],
-                    "seed": row["seed"],
-                    "clip_cosine": cosine,
-                    "canny_f1": f1,
-                }
-            )
+            record = {
+                "image_id": row["image_id"],
+                "seed": row["seed"],
+                "clip_cosine": cosine,
+            }
+            if score_edges:
+                with Image.open(row["condition"]) as condition:
+                    record["canny_f1"] = canny_f1(condition, rgb)
+            rows.append(record)
     (directory / "samples.jsonl").write_text(
         "".join(json.dumps(row) + "\n" for row in rows)
     )
     values = [row["clip_cosine"] for row in rows]
-    return {
+    summary = {
         "count": len(rows),
         "clip_text_image_cosine_mean": float(np.mean(values)),
         "clip_text_image_cosine_std": float(np.std(values, ddof=1)),
-        "canny_edge_f1_tolerance_1px_mean": float(
-            np.mean([r["canny_f1"] for r in rows])
-        ),
     }
+    if score_edges:
+        summary["canny_edge_f1_tolerance_1px_mean"] = float(
+            np.mean([row["canny_f1"] for row in rows])
+        )
+    return summary
+
+
+def canny_map(image):
+    return Image.fromarray(edges(image)).convert("RGB")
 
 
 def main():
@@ -87,27 +92,34 @@ def main():
     inputs = args.output_dir / "conditions"
     inputs.mkdir(parents=True, exist_ok=True)
     cases = []
-    pipe = infer.load_dpm_pipeline(config)
+    kind = config.get("condition", "canny")
+    if kind == "midas":
+        from evaluation.coco_person_control.midas import Midas
+
+        make_map = Midas((config["sampling"]["height"], config["sampling"]["width"]))
+    else:
+        make_map = canny_map
     for index, (row, source) in enumerate(coco_sources(args.output_dir, records)):
         name = f"{index:03d}_{row['image_id']:012d}.png"
         condition = inputs / name
         with Image.open(source) as photo:
-            Image.fromarray(edges(photo.convert("RGB"))).convert("RGB").save(condition)
+            make_map(photo.convert("RGB")).save(condition)
         output = args.output_dir / "images" / name
         seed = 42 + index
-        infer.generate_from_map(
-            pipe,
-            {
-                "image": condition,
-                "prompt": row["caption"],
-                "seed": seed,
-                "output": output,
-            },
-            config["sampling"],
-        )
         cases.append(dict(row, condition=condition, output=output, seed=seed))
+    del make_map
+
+    pipe = infer.load_dpm_pipeline(config)
+    for row in cases:
+        request = {
+            "image": row["condition"],
+            "prompt": row["caption"],
+            "seed": row["seed"],
+            "output": row["output"],
+        }
+        infer.generate_from_map(pipe, request, config["sampling"])
     del pipe
-    result = measure(cases, args.output_dir)
+    result = measure(cases, args.output_dir, score_edges=kind == "canny")
     (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
 

@@ -2,6 +2,7 @@
 
 import torch
 from diffusers import (
+    AutoencoderKL,
     ControlNetModel,
     DPMSolverMultistepScheduler,
     StableDiffusionXLControlNetPipeline,
@@ -15,8 +16,11 @@ def load_pipeline(config):
     torch.set_num_threads(4)
     options = {"torch_dtype": torch.float16, "use_safetensors": True}
     controlnet = ControlNetModel.from_pretrained(**config["controlnet"], **options)
+    components = {"controlnet": controlnet}
+    if "vae" in config:
+        components["vae"] = AutoencoderKL.from_pretrained(**config["vae"], **options)
     return StableDiffusionXLControlNetPipeline.from_pretrained(
-        **config["base"], controlnet=controlnet, **options
+        **config["base"], **components, **options
     ).to("cuda:0")
 
 
