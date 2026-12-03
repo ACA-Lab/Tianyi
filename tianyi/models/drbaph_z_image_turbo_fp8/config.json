@@ -1,0 +1,27 @@
+{
+  "models": [
+    {
+      "repo_id": "drbaph/Z-Image-Turbo-FP8",
+      "revision": "935d8c79249cdf6053daa13c37bf8246e0f7d8f6",
+      "filename": "z_image_turbo_fp8_e4m3fn.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Z-Image",
+      "revision": "94d47a468ec820d29a5dc09d4642539d76d49542",
+      "filename": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Tongyi-MAI/Z-Image-Turbo",
+      "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+      "filename": "vae/diffusion_pytorch_model.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--disable-dynamic-vram",
+    "--disable-cuda-malloc"
+  ]
+}
