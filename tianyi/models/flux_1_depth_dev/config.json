@@ -1,0 +1,10 @@
+{
+  "repo_id": "black-forest-labs/FLUX.1-Depth-dev",
+  "revision": "fb5e9b1bae41b8c8adcea4ea2a87b74dd298f07a",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 10.0
+  }
+}

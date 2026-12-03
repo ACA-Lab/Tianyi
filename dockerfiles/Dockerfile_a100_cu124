@@ -2326,5 +2326,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && PLAYWRIGHT_BROWSERS_PATH=/opt/tianyi/hy-render/browsers /opt/tianyi/hy-render/bin/node -e "const {chromium}=require('/opt/tianyi/hy-render/node_modules/playwright'); require('fs').accessSync(chromium.executablePath())"
 LABEL io.github.aca-lab.tianyi.hy-motion=1
 
+RUN root=/opt/tianyi/image-gen-aux \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/asomoza/image_gen_aux/tar.gz/e08ae3db5edfb5237ec84f560bba3ac4e7ad8613" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/image_gen_aux' \
+    && PYTHONPATH="$root/src" /opt/python310/bin/python -c "from image_gen_aux import DepthPreprocessor"
+LABEL io.github.aca-lab.tianyi.image-gen-aux=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
