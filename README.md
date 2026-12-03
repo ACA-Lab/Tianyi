@@ -801,6 +801,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Zoom Out Kontext LoRA (M001731)](tianyi/models/zoom_out_kontext_lora/) | [infer.py](tianyi/models/zoom_out_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.666 |
 | [Turnaround Sheet Kontext LoRA (M001732)](tianyi/models/turnaround_sheet_kontext_lora/) | [infer.py](tianyi/models/turnaround_sheet_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.666 |
 | [Allegro (M001733)](tianyi/models/allegro/) | [infer.py](tianyi/models/allegro/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.680551 |
+| [Allegro T2V 40x720p (M001734)](tianyi/models/allegro_t2v_40x720p/) | [infer.py](tianyi/models/allegro_t2v_40x720p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.703152 |
 | [Dreambox Mix (M001736)](tianyi/models/dreambox_mix/) | [infer.py](tianyi/models/dreambox_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.56875 |
 | [Nail Set Diffuser (M001737)](tianyi/models/nail_set_diffuser/) | [infer.py](tianyi/models/nail_set_diffuser/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
 | [Japanese Stable Diffusion (M001738)](tianyi/models/japanese_stable_diffusion/) | [infer.py](tianyi/models/japanese_stable_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.13125 |

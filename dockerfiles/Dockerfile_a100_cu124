@@ -450,6 +450,9 @@ RUN . /opt/tianyi/video-sources.env \
     && curl -fsSL "https://raw.githubusercontent.com/Wan-Video/Wan2.1/$WAN21_REVISION/generate.py" -o /opt/tianyi/wan21/generate.py
 LABEL io.github.aca-lab.tianyi.wan21-cli=1
 
+RUN python -m pip install --no-deps --target /opt/tianyi/allegro-caption beautifulsoup4==4.12.3 soupsieve==2.6
+LABEL io.github.aca-lab.tianyi.allegro-caption=1
+
 RUN . /opt/tianyi/video-sources.env \
     && mkdir -p /opt/tianyi/vace-preview \
     && curl -fsSL "https://codeload.github.com/ali-vilab/VACE/tar.gz/$VACE_PREVIEW_REVISION" \

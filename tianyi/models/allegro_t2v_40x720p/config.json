@@ -1,0 +1,36 @@
+{
+  "checkpoint": {
+    "repo_id": "rhymes-ai/Allegro-T2V-40x720P",
+    "revision": "f59ab0f7ca06f45f7f8075e430f71e310b11b1fe",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00002.safetensors",
+      "text_encoder/model-00002-of-00002.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "placement": "model",
+  "fps": 15,
+  "generator_device": "cpu",
+  "sampling": {
+    "width": 1280,
+    "negative_prompt": "nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry.",
+    "height": 720,
+    "num_frames": 40,
+    "max_sequence_length": 512,
+    "guidance_scale": 7.5,
+    "num_inference_steps": 100,
+    "clean_caption": true
+  },
+  "cpu_threads": 8
+}
