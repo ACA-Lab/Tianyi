@@ -767,6 +767,12 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/triposf:/opt/tianyi/flash-attn -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-hunyuan3d-omni)
+                required_label=io.github.aca-lab.tianyi.hunyuan3d-omni
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(--shm-size=12g -e PYTHONPATH=/opt/tianyi/hunyuan3d-omni:/opt/tianyi/hy3d-bench/deps:/opt/tianyi/skimage025)
+                ;;
             a100-cu124-parquet19)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1

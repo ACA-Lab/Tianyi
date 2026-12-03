@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "tencent/Hunyuan3D-Omni",
+    "revision": "70e803bfb4e127d534049d8ab8c8cb511780d485",
+    "allow_patterns": [
+      "model/config.json",
+      "vae/config.json",
+      "cond_encoder/config.json",
+      "scheduler/config.json",
+      "image_processor/config.json",
+      "model/pytorch_model.bin",
+      "cond_encoder/pytorch_model.bin",
+      "vae/pytorch_model.bin"
+    ]
+  },
+  "image_encoder": {
+    "repo_id": "facebook/dinov2-large",
+    "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "allow_patterns": [
+      "config.json",
+      "model.safetensors"
+    ]
+  },
+  "sampling": {
+    "num_inference_steps": 12,
+    "octree_resolution": 256,
+    "num_chunks": 4000,
+    "guidance_scale": 4.5,
+    "mc_mode": "mc",
+    "sampling_method": "euler"
+  }
+}

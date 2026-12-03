@@ -1,0 +1,21 @@
+--- a/hy3dshape/pipelines/pipeline_generation_sit_omni.py
++++ b/hy3dshape/pipelines/pipeline_generation_sit_omni.py
+@@ -49,0 +50 @@
++                        dino_path=None,
+@@ -89,0 +91,2 @@
++            if submodule_name == "cond_encoder" and dino_path is not None:
++                config.params.image_encoder.params.version = dino_path
+@@ -101 +104,5 @@
+-                        torch.load(ckpt_path, map_location='cpu'), strict=False)
++                        torch.load(ckpt_path, map_location='cpu', weights_only=True), strict=False)
++                    if submodule_name == "cond_encoder":
++                        expected = {key for key in submodule.state_dict() if key.startswith("image_encoder.")}
++                        if set(missing) != expected or unexpected:
++                            raise RuntimeError("Unexpected keys while loading the Omni conditioner")
+--- a/hy3dshape/models/conditioners/omni_encoder.py
++++ b/hy3dshape/models/conditioners/omni_encoder.py
+@@ -97 +97,3 @@
+-        self.model = Dinov2Model.from_pretrained(version)
++        self.model, info = Dinov2Model.from_pretrained(version, output_loading_info=True)
++        if any(info[key] for key in ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")):
++            raise RuntimeError("The DINO image encoder checkpoint is incomplete")

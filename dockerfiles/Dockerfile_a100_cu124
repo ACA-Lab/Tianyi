@@ -2390,5 +2390,16 @@ RUN root=/opt/tianyi/triposf \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" "$python" -c "import spconv.pytorch, torch_scatter; from inference import TripoSFVAEInference"
 LABEL io.github.aca-lab.tianyi.triposf=1
 
+# Hunyuan3D-Omni shares the HY3D-Bench Lightning and geometry dependencies.
+ARG HUNYUAN3D_OMNI_REVISION=4d47c0cc2bd0c4281963a7314ab330a5af36bfa8
+COPY hunyuan3d-omni-checkpoints.patch /tmp/hunyuan3d-omni-checkpoints.patch
+RUN root=/opt/tianyi/hunyuan3d-omni \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Tencent-Hunyuan/Hunyuan3D-Omni/tar.gz/$HUNYUAN3D_OMNI_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/hy3dshape/*' '*/License.txt' '*/Notice.txt' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d-omni-checkpoints.patch \
+    && PYTHONPATH="$root:/opt/tianyi/hy3d-bench/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from hy3dshape.pipelines import Hunyuan3DOmniSiTFlowMatchingPipeline"
+LABEL io.github.aca-lab.tianyi.hunyuan3d-omni=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
