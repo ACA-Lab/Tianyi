@@ -1,0 +1,16 @@
+{
+  "repo_id": "google/ddpm-ema-church-256",
+  "revision": "adb3310e276abf2c09ef3e2bb8b1946b47b1468d",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "lsun_validation",
+    "reference_count": 300,
+    "batch_size": 16,
+    "kid_seed": 0,
+    "category": "church_outdoor"
+  }
+}
