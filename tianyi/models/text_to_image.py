@@ -20,7 +20,7 @@ def generate_image(pipe, prompt, *, seed, generator_device="cuda", **sampling):
     return pipe(prompt=prompt, generator=generator, **sampling).images[0]
 
 
-def run_cli(load_pipeline, config_path, description):
+def run_cli(load_pipeline, config_path, description, *, generate=generate_image):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt", help="Generate a single image from this prompt.")
@@ -54,7 +54,7 @@ def run_cli(load_pipeline, config_path, description):
     pipe = load_pipeline(config)
     for request in requests:
         prompt = config.get("prompt_prefix", "") + request["prompt"]
-        image = generate_image(pipe, prompt, seed=request["seed"], **config["sampling"])
+        image = generate(pipe, prompt, seed=request["seed"], **config["sampling"])
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         image.save(output)

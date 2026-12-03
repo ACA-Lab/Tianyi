@@ -962,6 +962,12 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/krea2-edit/outpaint:/opt/tianyi/diffusers039)
                 ;;
+            a100-cu124-krea2-diffsynth)
+                required_label=io.github.aca-lab.tianyi.krea2-diffsynth
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/krea2-diffsynth:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/mmlu-t5gemma)
+                ;;
             a100-cu124-diffusers039-tr581)
                 required_label=io.github.aca-lab.tianyi.cogvideox039
                 required_value=1
