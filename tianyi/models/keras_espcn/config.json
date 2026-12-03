@@ -1,0 +1,12 @@
+{
+  "snapshot": {
+    "repo_id": "keras-io/super-resolution",
+    "revision": "561bb2feaf7c6f8b15a737525767035f5749420d",
+    "allow_patterns": [
+      "saved_model.pb",
+      "variables/variables.data-00000-of-00001",
+      "variables/variables.index"
+    ]
+  },
+  "evaluation_profile": "a100-cu124-tensorflow217"
+}

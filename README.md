@@ -582,6 +582,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kohaku XL Epsilon (M001001)](tianyi/models/kohaku_xl_epsilon/) | [infer.py](tianyi/models/kohaku_xl_epsilon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.13125 |
 | [Zero-DCE (M001004)](tianyi/models/keras_zero_dce/) | [infer.py](tianyi/models/keras_zero_dce/infer.py) | [evaluate.py · TIMIR low-light](evaluation/timir_lowlight/evaluate.py) | 0.384 |
 | [MIRNet (M001005)](tianyi/models/keras_mirnet/) | [infer.py](tianyi/models/keras_mirnet/infer.py) | [evaluate.py · TIMIR low-light](evaluation/timir_lowlight/evaluate.py) | 0.376 |
+| [Keras ESPCN (M001006)](tianyi/models/keras_espcn/) | [infer.py](tianyi/models/keras_espcn/infer.py) | [evaluate.py · Grayscale PSNR (dB)](evaluation/portrait_gray_sr/evaluate.py) | 29.287401 |
 | [VGG19 block5_pool (M001007)](tianyi/models/vgg19_block5/) | [infer.py](tianyi/models/vgg19_block5/infer.py) | [evaluate.py · iNaturalist image Recall@1](evaluation/inaturalist_images/evaluate.py) | 0.5 |
 | [AnimeSharp V4 2× (M001013)](tianyi/models/animesharp_v4_x2/) | [infer.py](tianyi/models/animesharp_v4_x2/infer.py) | [evaluate.py · Set14 luma PSNR](evaluation/set14_sr/evaluate.py) | 31.321564213568312 |
 | [AnimeSharp 4× (M001014)](tianyi/models/animesharp_x4/) | [infer.py](tianyi/models/animesharp_x4/infer.py) | [evaluate.py · Set14 luma PSNR](evaluation/set14_sr/evaluate.py) | 25.828908621567102 |
