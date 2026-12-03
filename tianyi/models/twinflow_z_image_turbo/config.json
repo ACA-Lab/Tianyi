@@ -1,0 +1,43 @@
+{
+  "checkpoint": {
+    "repo_id": "inclusionAI/TwinFlow-Z-Image-Turbo",
+    "revision": "bbb3e268784ed4349a49ca74a22fff1c29fb0646",
+    "allow_patterns": [
+      "TwinFlow-Z-Image-Turbo-exp/model_index.json",
+      "TwinFlow-Z-Image-Turbo-exp/scheduler/scheduler_config.json",
+      "TwinFlow-Z-Image-Turbo-exp/text_encoder/config.json",
+      "TwinFlow-Z-Image-Turbo-exp/text_encoder/generation_config.json",
+      "TwinFlow-Z-Image-Turbo-exp/text_encoder/model-00001-of-00003.safetensors",
+      "TwinFlow-Z-Image-Turbo-exp/text_encoder/model-00002-of-00003.safetensors",
+      "TwinFlow-Z-Image-Turbo-exp/text_encoder/model-00003-of-00003.safetensors",
+      "TwinFlow-Z-Image-Turbo-exp/text_encoder/model.safetensors.index.json",
+      "TwinFlow-Z-Image-Turbo-exp/tokenizer/merges.txt",
+      "TwinFlow-Z-Image-Turbo-exp/tokenizer/tokenizer.json",
+      "TwinFlow-Z-Image-Turbo-exp/tokenizer/tokenizer_config.json",
+      "TwinFlow-Z-Image-Turbo-exp/tokenizer/vocab.json",
+      "TwinFlow-Z-Image-Turbo-exp/transformer/config.json",
+      "TwinFlow-Z-Image-Turbo-exp/transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+      "TwinFlow-Z-Image-Turbo-exp/transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+      "TwinFlow-Z-Image-Turbo-exp/transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+      "TwinFlow-Z-Image-Turbo-exp/transformer/diffusion_pytorch_model.safetensors.index.json",
+      "TwinFlow-Z-Image-Turbo-exp/vae/config.json",
+      "TwinFlow-Z-Image-Turbo-exp/vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "subfolder": "TwinFlow-Z-Image-Turbo-exp",
+  "sampler": {
+    "sampling_steps": 4,
+    "stochast_ratio": 1.0,
+    "extrapol_ratio": 0.0,
+    "sampling_order": 1,
+    "time_dist_ctrl": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rfba_gap_steps": [
+      0.001,
+      0.5
+    ]
+  }
+}
