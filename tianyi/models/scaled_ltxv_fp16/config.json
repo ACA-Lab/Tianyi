@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "convertor/scaled-ltxv",
+      "revision": "77af4c6351d5d301b474a99c165c84f61bb39b35",
+      "filename": "ltx-video-2b-v0.9.5-fp16.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "convertor/scaled-ltxv",
+      "revision": "77af4c6351d5d301b474a99c165c84f61bb39b35",
+      "filename": "vae_ltxv0.9.5_fp16.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_metric": "VBench16D macro mean (97 frames, 1/5 sample per prompt proxy)",
+  "vbench_decoded_frames": 97
+}
