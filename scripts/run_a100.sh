@@ -178,7 +178,7 @@ case "$profile" in
             a100-cu124-lightningdit)
                 required_label=io.github.aca-lab.tianyi.lightningdit
                 required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/lightningdit)
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/lightningdit:/opt/tianyi/huggingnft)
                 ;;
             a100-cu124-pid)
                 required_label=io.github.aca-lab.tianyi.pid
