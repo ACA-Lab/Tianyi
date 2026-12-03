@@ -1,0 +1,44 @@
+{
+  "base": {
+    "repo_id": "Tongyi-MAI/Z-Image-Turbo",
+    "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/generation_config.json",
+      "text_encoder/model-00001-of-00003.safetensors",
+      "text_encoder/model-00002-of-00003.safetensors",
+      "text_encoder/model-00003-of-00003.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/merges.txt",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "tarn59/pixel_art_style_lora_z_image_turbo",
+    "revision": "0a5092d1619664d94a5a36784f92db84b3ae62bd",
+    "filename": "pixel_art_style_z_image_turbo.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 8,
+    "guidance_scale": 0.0,
+    "cfg_normalization": false,
+    "cfg_truncation": 1.0,
+    "negative_prompt": null,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  }
+}
