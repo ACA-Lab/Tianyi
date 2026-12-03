@@ -873,6 +873,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MidJourney PaperCut (M001826)](tianyi/models/midjourney_papercut/) | [infer.py](tianyi/models/midjourney_papercut/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5 |
 | [Midjourney v4 PaintArt (M001827)](tianyi/models/midjourney_paintart/) | [infer.py](tianyi/models/midjourney_paintart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [Shakker AWPortrait-QW (M001829)](tianyi/models/shakker_awportrait_qw/) | [infer.py](tianyi/models/shakker_awportrait_qw/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
+| [Shakker AWPortrait-Z (M001830)](tianyi/models/shakker_awportrait_z/) | [infer.py](tianyi/models/shakker_awportrait_z/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [FLUX AWPortraitCN LoRA (M001831)](tianyi/models/shakker_awportrait_cn/) | [infer.py](tianyi/models/shakker_awportrait_cn/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |
 | [FLUX AWPortraitCN2 LoRA (M001832)](tianyi/models/shakker_awportrait_cn2/) | [infer.py](tianyi/models/shakker_awportrait_cn2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [FLUX Film Portrait LoRA (M001833)](tianyi/models/shakker_film_portrait/) | [infer.py](tianyi/models/shakker_film_portrait/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
