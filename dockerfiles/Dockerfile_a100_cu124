@@ -1402,3 +1402,14 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/pano-erp:/opt/tianyi/mmlu-t5gemma" /opt/sdxs/bin/python -c \
         "from backend_gpu.pipeline_gpu import GpuPipeline; from backend_gpu.diffusion_klein import diffusion_forward"
 LABEL io.github.aca-lab.tianyi.bonsai=1
+
+# AnimeSharp V4 uses the ComfyUI 0.18.5 upscale nodes with Spandrel v0.4.1.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/chaiNNer-org/spandrel/tar.gz/$SPANDREL041_REVISION" -o /tmp/spandrel.tgz \
+    && tar -xzf /tmp/spandrel.tgz -C "$root" --strip-components=3 \
+        "spandrel-$SPANDREL041_REVISION/libs/spandrel/spandrel" \
+        "spandrel-$SPANDREL041_REVISION/libs/spandrel_extra_arches/spandrel_extra_arches" \
+    && tar -xOzf /tmp/spandrel.tgz "spandrel-$SPANDREL041_REVISION/LICENSE" > "$root/LICENSE" \
+    && rm /tmp/spandrel.tgz
+LABEL io.github.aca-lab.tianyi.spandrel041=1

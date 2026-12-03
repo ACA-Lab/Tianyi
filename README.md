@@ -582,6 +582,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Zero-DCE (M001004)](tianyi/models/keras_zero_dce/) | [infer.py](tianyi/models/keras_zero_dce/infer.py) | [evaluate.py · TIMIR low-light](evaluation/timir_lowlight/evaluate.py) | 0.384 |
 | [MIRNet (M001005)](tianyi/models/keras_mirnet/) | [infer.py](tianyi/models/keras_mirnet/infer.py) | [evaluate.py · TIMIR low-light](evaluation/timir_lowlight/evaluate.py) | 0.376 |
 | [VGG19 block5_pool (M001007)](tianyi/models/vgg19_block5/) | [infer.py](tianyi/models/vgg19_block5/infer.py) | [evaluate.py · iNaturalist image Recall@1](evaluation/inaturalist_images/evaluate.py) | 0.5 |
+| [AnimeSharp V4 2× (M001013)](tianyi/models/animesharp_v4_x2/) | [infer.py](tianyi/models/animesharp_v4_x2/infer.py) | [evaluate.py · Set14 luma PSNR](evaluation/set14_sr/evaluate.py) | 31.321564213568312 |
 | [Kohbanye Pixel Art Style (M001023)](tianyi/models/kohbanye_pixel_art_style/) | [infer.py](tianyi/models/kohbanye_pixel_art_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [PanelPainter V3 (M001024)](tianyi/models/panelpainter/) | [infer.py](tianyi/models/panelpainter/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.768 |
 | [2.5D Toonimies (M001025)](tianyi/models/toonimies_2_5d/) | [infer.py](tianyi/models/toonimies_2_5d/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6000000000000001 |

@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "Kim2091/2x-AnimeSharpV4",
+    "revision": "1a9339b5c308ab3990f6233be2c1169a75772878",
+    "filename": "2x-AnimeSharpV4_Fast_RCAN_PU.safetensors"
+  },
+  "evaluation_profile": "a100-cu124-spandrel041"
+}

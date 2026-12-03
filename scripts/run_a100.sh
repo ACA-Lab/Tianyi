@@ -764,6 +764,12 @@ case "$profile" in
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
                 ;;
+            a100-cu124-spandrel041)
+                required_label=io.github.aca-lab.tianyi.spandrel041
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/spandrel041:/opt/tianyi/comfy0185:/opt/tianyi/comfy0185/deps)
+                ;;
             a100-cu124-comfy0185)
                 required_label=io.github.aca-lab.tianyi.comfy0185
                 required_value=1
