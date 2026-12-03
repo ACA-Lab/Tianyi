@@ -2710,3 +2710,13 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/diffusers039" /opt/sdxs/bin/python -c "from uno.flux.pipeline import UNOPipeline" \
     && rm /tmp/uno.tgz
 LABEL io.github.aca-lab.tianyi.uno=1
+
+# USO shares the FLUX inference stack with UNO and loads its own subject adapter.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/uso && mkdir -p "$root" \
+    && curl -fsSL --retry 2 "https://codeload.github.com/bytedance/USO/tar.gz/$USO_REVISION" -o /tmp/uso.tgz \
+    && source="USO-$USO_REVISION" \
+    && tar -xzf /tmp/uso.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/uso/flux" \
+    && PYTHONPATH="$root:/opt/tianyi/diffusers039" /opt/sdxs/bin/python -c "from uso.flux.pipeline import USOPipeline; from transformers import SiglipVisionModel" \
+    && rm /tmp/uso.tgz
+LABEL io.github.aca-lab.tianyi.uso=1

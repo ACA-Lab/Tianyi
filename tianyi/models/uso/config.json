@@ -1,0 +1,30 @@
+{
+  "adapter": {
+    "repo_id": "bytedance-research/USO",
+    "revision": "18feb32b915cd0c577eb43fbcaf28a593bb629f5",
+    "allow_patterns": [
+      "uso_flux_v1.0/dit_lora.safetensors",
+      "uso_flux_v1.0/projector.safetensors"
+    ]
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_steps": 25,
+    "guidance": 4,
+    "pe": "d"
+  },
+  "image_encoder": {
+    "repo_id": "google/siglip-so400m-patch14-384",
+    "revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+    "allow_patterns": [
+      "config.json",
+      "preprocessor_config.json",
+      "model.safetensors"
+    ]
+  },
+  "reference": {
+    "url": "https://raw.githubusercontent.com/bytedance/USO/6587514aa3adf8e8f46e5f7e804239651d30b32d/assets/gradio_examples/identity1.jpg",
+    "sha256": "2730103b6b9ebaf47b44ef9a9d7fbb722de7878a101af09f0b85f8dfadb4c8a4"
+  }
+}
