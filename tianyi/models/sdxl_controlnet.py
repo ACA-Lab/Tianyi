@@ -9,15 +9,23 @@ from diffusers import (
 )
 from PIL import Image
 
+from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.diffusers_img2img import sample_image
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, upcast_vae=False):
     torch.set_num_threads(4)
     options = {"torch_dtype": torch.float16, "use_safetensors": True}
     controlnet = ControlNetModel.from_pretrained(**config["controlnet"], **options)
     components = {"controlnet": controlnet}
-    if "vae" in config:
+    if upcast_vae:
+        vae_options = {**config["base"], "subfolder": "vae"}
+        vae = Float32Decoder.from_pretrained(
+            **config.get("vae", vae_options), **options
+        ).float()
+        vae.register_to_config(force_upcast=False)
+        components["vae"] = vae
+    elif "vae" in config:
         components["vae"] = AutoencoderKL.from_pretrained(**config["vae"], **options)
     return StableDiffusionXLControlNetPipeline.from_pretrained(
         **config["base"], **components, **options
