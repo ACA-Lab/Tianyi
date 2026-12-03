@@ -410,6 +410,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [google/ddpm-ema-church-256 (M000742)](tianyi/models/google_ddpm_ema_church/) | [infer.py](tianyi/models/google_ddpm_ema_church/infer.py) | [evaluate.py · LSUN Clean-FID](evaluation/clean_fid/evaluate.py) | 77.53493867815237 |
 | [google/ncsnpp-church-256 (M000753)](tianyi/models/ncsnpp_church/) | [infer.py](tianyi/models/ncsnpp_church/infer.py) | [evaluate.py · LSUN Clean-FID](evaluation/clean_fid/evaluate.py) | 80.00502595298184 |
 | [T5 v1.1 XXL (M000758)](tianyi/models/t5_v11_xxl/) | [infer.py](tianyi/models/t5_v11_xxl/infer.py) | [evaluate.py · WikiText span exact match](evaluation/wikitext_span/evaluate.py) | 0.33 |
+| [UMT5 XXL (M000760)](tianyi/models/umt5_xxl/) | [infer.py](tianyi/models/umt5_xxl/infer.py) | [evaluate.py · WikiText span exact match](evaluation/wikitext_span/evaluate.py) | 0.32 |
 | [BigLoveKlein1 FP8 (M000761)](tianyi/models/biglove_klein_1_fp8/) | [infer.py](tianyi/models/biglove_klein_1_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.00000 |
 | [Counterfeit v2.0 (M000762)](tianyi/models/counterfeit_v2_0/) | [infer.py](tianyi/models/counterfeit_v2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Counterfeit v2.5 (M000763)](tianyi/models/counterfeit_v2_5/) | [infer.py](tianyi/models/counterfeit_v2_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |

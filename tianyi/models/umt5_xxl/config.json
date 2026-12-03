@@ -1,0 +1,19 @@
+{
+  "repo_id": "google/umt5-xxl",
+  "revision": "66cb9e7e85526fe440a945569e42c72fb6cbc0ad",
+  "allow_patterns": [
+    "config.json",
+    "generation_config.json",
+    "pytorch_model-00001-of-00006.bin",
+    "pytorch_model-00002-of-00006.bin",
+    "pytorch_model-00003-of-00006.bin",
+    "pytorch_model-00004-of-00006.bin",
+    "pytorch_model-00005-of-00006.bin",
+    "pytorch_model-00006-of-00006.bin",
+    "pytorch_model.bin.index.json",
+    "special_tokens_map.json",
+    "spiece.model",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ]
+}
