@@ -1,0 +1,36 @@
+{
+  "prompt_prefix": "anime, ",
+  "generator_device": "cuda:0",
+  "fps": 8,
+  "sampling": {
+    "height": 256,
+    "width": 256,
+    "num_frames": 8,
+    "num_inference_steps": 15,
+    "guidance_scale": 7.5,
+    "negative_prompt": "noise, text, nude",
+    "output_type": "np"
+  },
+  "placement": "cuda",
+  "checkpoint": {
+    "repo_id": "strangeman3107/animov-512x",
+    "revision": "99b47714abed5d96c1ca9edc640f511b60ca579d",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin"
+    ]
+  },
+  "dtype": "float16",
+  "vae_slicing": false,
+  "vae_tiling": false
+}
