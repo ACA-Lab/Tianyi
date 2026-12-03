@@ -31,6 +31,10 @@ class ConditionImage:
 
 
 def load_protocol(name):
+    if name == "dexined":
+        from .dexined import DexiNedEdges
+
+        return ConditionImage(DexiNedEdges())
     if name == "depth":
         from .depth import RelativeDepth
 

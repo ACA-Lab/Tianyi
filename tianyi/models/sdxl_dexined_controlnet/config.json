@@ -1,0 +1,17 @@
+{
+  "checkpoint": {
+    "repo_id": "SargeZT/controlnet-sd-xl-1.0-softedge-dexined",
+    "revision": "8d5a5ada1875299b771016abc6fa583245095b21",
+    "filename": "controlnet-sd-xl-1.0-softedge-dexined.safetensors"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "controlnet_conditioning_scale": 1.0
+  },
+  "coco_condition": "dexined",
+  "condition_profile": "a100-cu124-dexined",
+  "numpy_mean": true
+}

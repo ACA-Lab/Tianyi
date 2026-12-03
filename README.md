@@ -1249,6 +1249,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.1 VACE 1.3B Q4_K_M Repaired (M001770)](tianyi/models/wan21_vace_1_3b_q4_k_m_repaired/) | [infer.py](tianyi/models/wan21_vace_1_3b_q4_k_m_repaired/infer.py) | [evaluate.py · VBench I2V proxy (repaired checkpoint, 53 frames)](evaluation/vbench_i2v/evaluate.py) | 0.6924348093363635 |
 | [ICEdit MoE LoRA (M001771)](tianyi/models/icedit_moe_lora/) | [infer.py](tianyi/models/icedit_moe_lora/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.63 |
 | [SamDoesArt v3 (M001773)](tianyi/models/samdoesart_v3/) | [infer.py](tianyi/models/samdoesart_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35624999999999996 |
+| [SDXL DexiNed Soft-Edge ControlNet (M001774)](tianyi/models/sdxl_dexined_controlnet/) | [infer.py](tianyi/models/sdxl_dexined_controlnet/infer.py) | [evaluate.py · COCO25 DexiNed edge F1](evaluation/coco_control/evaluate.py) | 0.87846661 |
 | [FLUX.1-dev Edit v0 (M001776)](tianyi/models/flux_dev_edit_v0/) | [infer.py](tianyi/models/flux_dev_edit_v0/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.52 |
 | [FLUX.1 Merged (M001777)](tianyi/models/flux_1_merged/) | [infer.py](tianyi/models/flux_1_merged/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [Mochi Dissolve LoRA (M001778)](tianyi/models/mochi_lora_dissolve/) | [infer.py](tianyi/models/mochi_lora_dissolve/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.675083 |

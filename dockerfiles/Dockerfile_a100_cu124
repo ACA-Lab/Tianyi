@@ -2756,3 +2756,10 @@ LABEL io.github.aca-lab.tianyi.qr-art=1
 # The iNaturalist distribution scorer uses NumPy 2.2 scalar promotion.
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/numpy226 numpy==2.2.6
 LABEL io.github.aca-lab.tianyi.numpy226=1
+
+# Use the published DexiNed architecture for the COCO soft-edge benchmark.
+RUN source=https://raw.githubusercontent.com/xavysp/DexiNed/08ed67ad0579f3969536a9719cdc1b829fb74fc1 \
+    && root=/opt/tianyi/tianyi_dexined && mkdir -p "$root" \
+    && curl -fsSL "$source/model.py" -o "$root/model.py" \
+    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE"
+LABEL io.github.aca-lab.tianyi.dexined=1
