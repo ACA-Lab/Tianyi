@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+    "revision": "3e187042a324f6f5fb68fd22110a78725253de8f",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00003.safetensors",
+      "text_encoder/model-00002-of-00003.safetensors",
+      "text_encoder/model-00003-of-00003.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "height": 704,
+    "width": 1280,
+    "num_frames": 121,
+    "num_inference_steps": 3,
+    "guidance_scale": 1.0,
+    "fps": 24
+  },
+  "negative_prompt": "Bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards",
+  "attention_backend": "FLASH_ATTN",
+  "pin_cpu_memory": false,
+  "experimental": {}
+}

@@ -618,6 +618,19 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root/diffusers/src" python -c "from diffusers import CogVideoXImageToVideoMOTPipeline, CogVideoXTransformer3DMOTModel, WanImageToVideoMOTPipeline, WanTransformer3DMOTModel"
 LABEL io.github.aca-lab.tianyi.video-as-prompt=1
 
+# Native FastWan DMD on A100 uses Torch SDPA and the original FastVideo writer.
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/fastwan-full \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hao-ai-lab/FastVideo/tar.gz/$FASTWAN_FULL_REVISION" -o /tmp/fastwan.tar.gz \
+    && tar -xzf /tmp/fastwan.tar.gz --strip-components=1 -C "$root" --wildcards '*/fastvideo' '*/LICENSE' \
+    && rm /tmp/fastwan.tar.gz \
+    && sed -i '/^torch\._dynamo\.config\.recompile_limit = 16$/i if hasattr(torch._dynamo.config, "recompile_limit"):' "$root/fastvideo/layers/lora/linear.py" \
+    && sed -i 's/^torch\._dynamo\.config\.recompile_limit = 16$/    torch._dynamo.config.recompile_limit = 16/' "$root/fastvideo/layers/lora/linear.py" \
+    && python -m pip install --no-deps --target /opt/tianyi/fastwan-deps cloudpickle==3.1.2 remote-pdb==2.1.0 \
+    && PYTHONPATH="$root:/opt/tianyi/fastwan-deps" python -c "from fastvideo import VideoGenerator; from fastvideo.pipelines.basic.wan.wan_dmd_pipeline import WanDMDPipeline; from fastvideo.models.wan.transformer import WanTransformer3DModel; from fastvideo.models.wan.vae import AutoencoderKLWan; from fastvideo.models.encoders.t5 import UMT5EncoderModel"
+LABEL io.github.aca-lab.tianyi.fastwan-full=1
+
 # Wan2.2 A14B shards span five GPUs in the archived Torch 2.5.1 environment.
 # Both PyTorch cu124 releases pin identical versions of the CUDA libraries used here.
 ARG WAN22_FA25_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3%2Bcu12torch2.5cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
