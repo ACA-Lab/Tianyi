@@ -2301,7 +2301,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && for file in stats/*.npy scripts/gradio/static/assets/dump_wooden/*.bin; do \
         curl -fsSL "https://media.githubusercontent.com/media/Tencent-Hunyuan/HY-Motion-1.0/$HY_MOTION_REVISION/$file" -o "$file" || exit 1; done \
     && /opt/sdxs/bin/python -m pip install --no-deps --target "$root/deps" torchdiffeq==0.2.5 decord==0.6.0 \
-    && PYTHONPATH="$root:$root/deps" /opt/sdxs/bin/python -c "from hymotion.pipeline.motion_diffusion import MotionFlowMatching; from hymotion.network.text_encoders.text_encoder import HYTextModel" \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/mmlu-t5gemma" /opt/sdxs/bin/python -c "from hymotion.pipeline.motion_diffusion import MotionFlowMatching; from hymotion.network.text_encoders.text_encoder import HYTextModel" \
     && PLAYWRIGHT_BROWSERS_PATH=/opt/tianyi/hy-render/browsers /opt/tianyi/hy-render/bin/node -e "const {chromium}=require('/opt/tianyi/hy-render/node_modules/playwright'); require('fs').accessSync(chromium.executablePath())"
 LABEL io.github.aca-lab.tianyi.hy-motion=1
 

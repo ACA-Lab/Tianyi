@@ -1189,7 +1189,7 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.hy-motion
                 required_value=1
                 bin="/opt/sdxs/bin:$bin"
-                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/hy-motion:/opt/tianyi/hy-motion/deps
+                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/hy-motion:/opt/tianyi/hy-motion/deps:/opt/tianyi/mmlu-t5gemma
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 set -- bash -c 'cd /opt/tianyi/hy-motion && exec "$@"' bash "$@"
                 ;;
