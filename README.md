@@ -214,6 +214,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.1 FLF2V 720p Q3_K_S (M000369)](tianyi/models/wan21_flf2v_q3_k_s/) | [infer.py](tianyi/models/wan21_flf2v_q3_k_s/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.759646 |
 | [Wan2.1 I2V 480p Q4_K_M (M000372)](tianyi/models/wan21_i2v_480p_q4_k_m/) | [infer.py](tianyi/models/wan21_i2v_480p_q4_k_m/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.778129 |
 | [Wan2.1 I2V 720p Q3_K_S (M000373)](tianyi/models/wan21_i2v_720p_q3_k_s/) | [infer.py](tianyi/models/wan21_i2v_720p_q3_k_s/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.833193 |
+| [Wan2.1 T2V 14B Q3_K_M (M000374)](tianyi/models/wan21_t2v_14b_q3_k_m/) | [infer.py](tianyi/models/wan21_t2v_14b_q3_k_m/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.7098294316611956 |
 | [Anything v4.5 (M000376)](tianyi/models/anything_v4_5/) | [infer.py](tianyi/models/anything_v4_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Photorealistic Fuen v1 (M000377)](tianyi/models/photorealistic_fuen_v1/) | [infer.py](tianyi/models/photorealistic_fuen_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [HLL-5b (M000378)](tianyi/models/hll_5b/) | [infer.py](tianyi/models/hll_5b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
