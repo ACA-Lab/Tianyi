@@ -1,0 +1,18 @@
+{
+  "lora": {
+    "repo_id": "AmirKerr/ThisPerson",
+    "revision": "dcc50b7687ff3a2b967ad50348e4779f9f0dfc8a",
+    "filename": "qwen_2509_this_person_000011250.safetensors"
+  },
+  "adapter_name": "thisperson",
+  "adapter_weight": 0.8,
+  "sampling": {
+    "negative_prompt": " ",
+    "true_cfg_scale": 4.0,
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 12,
+    "guidance_scale": null,
+    "num_images_per_prompt": 1
+  }
+}
