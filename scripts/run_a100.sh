@@ -1112,6 +1112,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/flux-inpaint0302)
                 ;;
+            a100-cu124-sd35-ipa)
+                required_label=io.github.aca-lab.tianyi.sd35-ipa
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sd35-ipa)
+                ;;
             a100-cu124-hdm-xut)
                 required_label=io.github.aca-lab.tianyi.hdm-xut
                 required_value=1

@@ -2574,5 +2574,15 @@ RUN root=/opt/tianyi/hdm-xut && mkdir -p "$root" \
     && PYTHONPATH="$root/src" python -c "import xut.env; xut.env.TORCH_COMPILE = False; from hdm.pipeline import HDMXUTPipeline"
 LABEL io.github.aca-lab.tianyi.hdm-xut=1
 
+ARG SD35_IPA_REVISION=1f5bb12aad717097f1d0ae884ec6c9394f775045
+RUN root=/opt/tianyi/sd35-ipa && mkdir -p "$root/models" \
+    && source="https://huggingface.co/InstantX/SD3.5-Large-IP-Adapter/resolve/$SD35_IPA_REVISION" \
+    && for file in pipeline_stable_diffusion_3_ipa.py models/__init__.py models/attention.py models/resampler.py models/transformer_sd3.py; do \
+        curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && PYTHONPATH="$root" python -c "from pipeline_stable_diffusion_3_ipa import StableDiffusion3Pipeline"
+LABEL io.github.aca-lab.tianyi.sd35-ipa=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
