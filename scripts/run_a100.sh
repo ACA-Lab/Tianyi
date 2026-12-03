@@ -339,6 +339,11 @@ case "$profile" in
                 runtime_env=(-e LD_LIBRARY_PATH=/opt/tianyi/llama-b4132:/opt/python310/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:/opt/python310/lib/python3.10/site-packages/nvidia/cublas/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib
                              -e PYTHONPATH=/opt/tianyi/parquet19)
                 ;;
+            a100-cu124-image-reward)
+                required_label=io.github.aca-lab.tianyi.image-reward
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/imagereward)
+                ;;
             a100-cu124-autoawq|a100-cu124-autoawq-vqa)
                 if [[ "$profile" = a100-cu124-autoawq-vqa ]]; then
                     GPU_ID=${GPU_ID:-0,1}

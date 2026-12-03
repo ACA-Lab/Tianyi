@@ -1223,3 +1223,16 @@ LABEL io.github.aca-lab.tianyi.llama-b4132=1
 RUN /opt/python310/bin/python -m pip install --no-deps --no-build-isolation --target /opt/tianyi/autoawq autoawq==0.2.9 \
     && PYTHONPATH=/opt/tianyi/autoawq:/opt/tianyi/nunchaku-tr4562:/opt/tianyi/lm-eval /opt/python310/bin/python -c 'from awq.modules.linear.gemm import WQLinear_GEMM; from transformers import Qwen2_5_VLForConditionalGeneration'
 LABEL io.github.aca-lab.tianyi.autoawq=1
+
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/imagereward && pkg="$root/tianyi_imagereward" \
+    && url="https://raw.githubusercontent.com/zai-org/ImageReward/$IMAGE_REWARD_REVISION" \
+    && mkdir -p "$pkg/models/BLIP" \
+    && for file in ImageReward.py models/BLIP/blip.py models/BLIP/blip_pretrain.py models/BLIP/med.py models/BLIP/vit.py; do \
+        curl -fsSL "$url/ImageReward/$file" -o "$pkg/$file" || exit 1; \
+    done \
+    && curl -fsSL "$url/LICENSE" -o "$pkg/LICENSE" \
+    && sed -i "s|'bert-base-uncased'|'google-bert/bert-base-uncased', revision='$IMAGE_REWARD_BERT_REVISION'|" "$pkg/models/BLIP/blip.py" \
+    && ln -s /opt/tianyi/lumina-next/fairscale "$root/fairscale" \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c 'from tianyi_imagereward.ImageReward import ImageReward'
+LABEL io.github.aca-lab.tianyi.image-reward=1
