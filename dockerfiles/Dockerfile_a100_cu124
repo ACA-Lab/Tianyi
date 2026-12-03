@@ -426,6 +426,8 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH=/opt/tianyi/videox-fun python -c "from videox_fun.pipeline.pipeline_cogvideox_fun_inpaint import CogVideoXFunInpaintPipeline; from videox_fun.utils.utils import get_image_to_video_latent" \
     && PYTHONPATH=/opt/tianyi/videox-fun:/opt/tianyi/diffusers039:/opt/tianyi/transformers457 python -c "from videox_fun.pipeline.pipeline_cogvideox_fun_inpaint import CogVideoXFunInpaintPipeline"
 LABEL io.github.aca-lab.tianyi.videox-fun=1
+RUN PYTHONPATH=/opt/tianyi/videox-fun python -c "from videox_fun.pipeline.pipeline_wan_fun_control import WanFunControlPipeline; from videox_fun.pipeline.pipeline_wan_fun_inpaint import WanFunInpaintPipeline"
+LABEL io.github.aca-lab.tianyi.wan21-fun=1
 
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \
