@@ -737,6 +737,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Manojb Stable Diffusion 2.1 Base (M001236)](tianyi/models/manojb_sd21_base/) | [infer.py](tianyi/models/manojb_sd21_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [InstructIR (M001239)](tianyi/models/instructir/) | [infer.py](tianyi/models/instructir/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.434 |
 | [InfiniteZoom Mochi (M001241)](tianyi/models/infinite_zoom_mochi/) | [infer.py](tianyi/models/infinite_zoom_mochi/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.721542 |
+| [LTX-Video 0.9 2B BF16 (M001245)](tianyi/models/ltx_video_quants_bf16/) | [infer.py](tianyi/models/ltx_video_quants_bf16/infer.py) | [evaluate.py · VBench-I2V 97-frame proxy](evaluation/vbench_i2v/evaluate.py) | 0.7197244294501943 |
 | [MeinaMix V10 (M001250)](tianyi/models/meina_mix_v10/) | [infer.py](tianyi/models/meina_mix_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [MeinaMix v11 (M001251)](tianyi/models/meina_mix_v11/) | [infer.py](tianyi/models/meina_mix_v11/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Meissonic (M001252)](tianyi/models/meissonic/) | [infer.py](tianyi/models/meissonic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48124999999999996 |

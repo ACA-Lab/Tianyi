@@ -1,0 +1,22 @@
+{
+  "models": [
+    {
+      "repo_id": "MayensGuds/ltx-video-quants",
+      "revision": "75ce09b14a9b221c198b2493c9766d6f0a739811",
+      "filename": "ltx-2b-v0.9-bf16.safetensors",
+      "folder": "checkpoints"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    }
+  ],
+  "custom_nodes": "ltx_video_quants_bf16/nodes",
+  "server_args": [
+    "--reserve-vram",
+    "8"
+  ],
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_97f_15fixtures"
+}
