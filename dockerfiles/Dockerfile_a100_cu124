@@ -148,6 +148,16 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH=/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from diffusers import FluxKontextPipeline; from peft import PeftModel"
 LABEL io.github.aca-lab.tianyi.kontext041=1
 
+
+# UltraFlux supplies its partitioned pipeline, transformer, and tiled VAE.
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/ultraflux \
+    && curl -fsSL "https://codeload.github.com/W2GenAI-Lab/UltraFlux/tar.gz/$ULTRAFLUX_REV" | tar -xz --strip-components=1 -C /opt/tianyi/ultraflux \
+        "UltraFlux-$ULTRAFLUX_REV/LICENSE" "UltraFlux-$ULTRAFLUX_REV/ultraflux" \
+    && /opt/sdxs/bin/python -m pip install --no-deps --target /opt/tianyi/ultraflux SQLAlchemy==2.0.43 greenlet==3.5.6 \
+    && PYTHONPATH=/opt/tianyi/ultraflux:/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from ultraflux.autoencoder_kl import AutoencoderKL; from ultraflux.pipeline_flux import FluxPipeline; from ultraflux.transformer_flux import FluxTransformer2DModel"
+LABEL io.github.aca-lab.tianyi.ultraflux=1
+
 # TwinFlow uses the author's Qwen and Z-Image transformer wrappers and UnifiedSampler.
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /opt/tianyi/twinflow \

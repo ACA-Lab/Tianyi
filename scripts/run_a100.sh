@@ -462,6 +462,12 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/kontext041)
                 ;;
+            a100-cu124-ultraflux)
+                required_label=io.github.aca-lab.tianyi.ultraflux
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ultraflux:/opt/tianyi/kontext041)
+                ;;
             a100-cu124-kontext041)
                 required_label=io.github.aca-lab.tianyi.kontext041
                 required_value=1
