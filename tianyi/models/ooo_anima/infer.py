@@ -4,8 +4,8 @@ from pathlib import Path
 
 import torch
 from huggingface_hub import hf_hub_download
-from PIL import Image
 
+from tianyi.models.comfy_anima import generate
 from tianyi.models.text_to_image import run_cli
 
 
@@ -27,43 +27,6 @@ def load_pipeline(config):
     (clip,) = CLIPLoader().load_clip(encoder.name, "stable_diffusion", "default")
     (vae,) = VAELoader().load_vae(vae_file.name)
     return diffusion, clip, vae
-
-
-def generate(
-    pipeline,
-    prompt,
-    *,
-    seed,
-    width,
-    height,
-    num_inference_steps,
-    guidance_scale,
-    negative_prompt,
-    sampler,
-    scheduler,
-):
-    from nodes import CLIPTextEncode, EmptyLatentImage, KSampler, VAEDecode
-
-    diffusion, clip, vae = pipeline
-    encode = CLIPTextEncode()
-    (positive,) = encode.encode(clip, prompt)
-    (negative,) = encode.encode(clip, negative_prompt)
-    (latent,) = EmptyLatentImage().generate(width, height, 1)
-    (samples,) = KSampler().sample(
-        diffusion,
-        seed,
-        num_inference_steps,
-        guidance_scale,
-        sampler,
-        scheduler,
-        positive,
-        negative,
-        latent,
-        1.0,
-    )
-    (image,) = VAEDecode().decode(vae, samples)
-    pixels = (image[0].detach().clamp(0, 1).cpu().numpy() * 255).round().astype("uint8")
-    return Image.fromarray(pixels)
 
 
 if __name__ == "__main__":

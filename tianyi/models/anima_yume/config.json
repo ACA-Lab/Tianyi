@@ -1,0 +1,20 @@
+{
+  "model": {
+    "repo_id": "duongve/AnimaYume",
+    "revision": "b47fb651c5bc258e55795531a9d61daf90311f58"
+  },
+  "weights": {
+    "diffusion_models": "split_files/diffusion_models/AnimaYume_tuned_v02.safetensors",
+    "text_encoders": "split_files/text_encoders/qwen_3_06b_base.safetensors",
+    "vae": "split_files/vae/qwen_image_vae.safetensors"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 25,
+    "guidance_scale": 4.0,
+    "negative_prompt": "worst quality, low quality, blurry, jpeg artifacts",
+    "sampler": "er_sde",
+    "scheduler": "simple"
+  }
+}

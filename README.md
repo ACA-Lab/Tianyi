@@ -402,6 +402,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Dahi Puri (M000537)](tianyi/models/dahi_puri/) | [infer.py](tianyi/models/dahi_puri/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.643750 |
 | [DucHaiten AIart (M000538)](tianyi/models/duchaiten_aiart/) | [infer.py](tianyi/models/duchaiten_aiart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Colage DDPM (M000539)](tianyi/models/ddpm_colage/) | [infer.py](tianyi/models/ddpm_colage/infer.py) | [evaluate.py · Clean-FID (100 vs 333)](evaluation/clean_fid/evaluate.py) | 284.1429297045225 |
+| [AnimaYume v0.2 (M000541)](tianyi/models/anima_yume/) | [infer.py](tianyi/models/anima_yume/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [NetaYume v3.5 (M000542)](tianyi/models/netayume_v35/) | [infer.py](tianyi/models/netayume_v35/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
 | [FLUX.2 Klein 9B Consistency LoRA (M000543)](tianyi/models/klein_9b_consistency_lora/) | [infer.py](tianyi/models/klein_9b_consistency_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.772 |
 | [FLUX.2 Klein Base 9B Enhanced Details LoRA (M000544)](tianyi/models/klein_base_9b_enhanced_details_lora/) | [infer.py](tianyi/models/klein_base_9b_enhanced_details_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.578 |
