@@ -1,0 +1,29 @@
+{
+  "checkpoint": {
+    "repo_id": "stepfun-ai/NextStep-1-Large",
+    "revision": "97dd0b9e097f60e39e3ce3bbac1a3343a09547cd",
+    "allow_patterns": [
+      "*.json",
+      "model-*.safetensors",
+      "models/*.py",
+      "utils/*.py",
+      "vae/*.py",
+      "vae/checkpoint.pt"
+    ]
+  },
+  "sampling": {
+    "num_images_per_caption": 1,
+    "positive_prompt": "masterpiece, film grained, best quality.",
+    "negative_prompt": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry.",
+    "hw": [
+      512,
+      512
+    ],
+    "use_norm": false,
+    "cfg": 7.5,
+    "cfg_img": 1.0,
+    "cfg_schedule": "constant",
+    "num_sampling_steps": 28,
+    "timesteps_shift": 1.0
+  }
+}
