@@ -1,0 +1,14 @@
+{
+  "controlnet": {
+    "pretrained_model_name_or_path": "SargeZT/controlnet-v1e-sdxl-depth",
+    "revision": "9adc48d52459bd0d40d5c3ecd18d090f45f284b5"
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "negative_prompt": "low quality, monochrome, low res",
+    "controlnet_conditioning_scale": 1.0
+  }
+}

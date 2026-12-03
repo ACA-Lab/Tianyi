@@ -28,26 +28,30 @@ def draw_shape(draw, kind, geometry, depth):
         draw.ellipse(box, fill=depth)
 
 
-def prepare(output):
+def render_scene(shapes, mode, background):
+    image = Image.new(mode, (SIZE * SCALE, SIZE * SCALE), background)
+    draw = ImageDraw.Draw(image)
+    for shape in shapes:
+        draw_shape(draw, *shape)
+    image = image.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    return image.filter(ImageFilter.GaussianBlur(radius=1.0))
+
+
+def prepare(output, *, condition="depth", first_seed=42):
     conditions = output / "conditions"
     conditions.mkdir(parents=True, exist_ok=True)
     requests = []
     for position, scene in enumerate(json.loads(SCENES.read_text())):
         scene_id = scene["id"]
-        depth = Image.new("L", (SIZE * SCALE, SIZE * SCALE), BACKGROUND)
-        draw = ImageDraw.Draw(depth)
-        for shape in scene["shapes"]:
-            draw_shape(draw, *shape)
-        depth = depth.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
-        depth = depth.filter(ImageFilter.GaussianBlur(radius=1.0))
+        depth = render_scene(scene["shapes"], "L", BACKGROUND)
         depth.save(conditions / f"{scene_id}_depth.png")
         mask = depth.point(lambda value: 255 if value > BACKGROUND + 12 else 0)
         mask.save(conditions / f"{scene_id}_foreground_mask.png")
         requests.append(
             {
-                "image": f"/outputs/conditions/{scene_id}_depth.png",
+                "image": f"/outputs/conditions/{scene_id}_{condition}.png",
                 "prompt": scene["prompt"],
-                "seed": 42 + position,
+                "seed": first_seed + position,
                 "output": f"/outputs/generated/{scene_id}.png",
             }
         )
