@@ -964,6 +964,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(--shm-size=2g -e PYTHONPATH=/opt/tianyi/arm-nss)
                 ;;
+            a100-cu124-windowseat)
+                required_label=io.github.aca-lab.tianyi.windowseat
+                required_value=1
+                GPU_ID=${GPU_ID:-0,1}
+                runtime_env=(--shm-size=2g -e PYTHONPATH=/opt/tianyi/windowseat:/opt/tianyi/diffusers039:/opt/tianyi/transformers457)
+                ;;
             a100-cu124-stream-diffvsr)
                 required_label=io.github.aca-lab.tianyi.stream-diffvsr
                 required_value=1

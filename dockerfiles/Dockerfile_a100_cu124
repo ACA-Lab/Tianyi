@@ -2823,3 +2823,17 @@ RUN root=/opt/tianyi/stream-diffvsr && mkdir -p "$root" \
     && rm /tmp/stream-diffvsr.tgz \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from pipeline.stream_diffvsr_pipeline import StreamDiffVSRPipeline"
 LABEL io.github.aca-lab.tianyi.stream-diffvsr=1
+
+# WindowSeat uses the original BF16 tiled transformer and the authors' reflection metrics.
+ARG WINDOWSEAT_REVISION=e5ccbebd583ba53f385092ff5cb02898f1645709
+RUN root=/opt/tianyi/windowseat && mkdir -p "$root" \
+    && source="windowseat-reflection-removal-$WINDOWSEAT_REVISION" \
+    && curl -fsSL "https://codeload.github.com/huawei-bayerlab/windowseat-reflection-removal/tar.gz/$WINDOWSEAT_REVISION" -o /tmp/windowseat.tgz \
+    && tar -xzf /tmp/windowseat.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE.txt" "$source/windowseat_inference.py" "$source/windowseat_reproducibility.py" \
+    && rm /tmp/windowseat.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" piq==0.8.0 lpips==0.1.4 gdown==5.2.0 \
+    && /opt/python310/bin/python -m pip install --target "$root" beautifulsoup4==4.14.3 PySocks==1.7.1 \
+    && PYTHONPATH="$root:/opt/tianyi/diffusers039:/opt/tianyi/transformers457" /opt/python310/bin/python -c \
+        "from windowseat_inference import run_inference; from windowseat_reproducibility import compute_metrics"
+LABEL io.github.aca-lab.tianyi.windowseat=1
