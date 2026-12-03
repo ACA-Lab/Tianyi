@@ -1,0 +1,15 @@
+{
+  "controlnet": {
+    "pretrained_model_name_or_path": "thibaud/controlnet-openpose-sdxl-1.0",
+    "revision": "1db673ed3dad75181fcf2e24f827597fe34e97b7",
+    "use_safetensors": false
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 25,
+    "guidance_scale": 5.0,
+    "negative_prompt": "low quality, bad quality",
+    "controlnet_conditioning_scale": 1.0
+  }
+}

@@ -1456,6 +1456,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HRRZG Style (M002073)](tianyi/models/hrrzg_style/) | [infer.py](tianyi/models/hrrzg_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Papercut SDXL (M002074)](tianyi/models/papercut_sdxl/) | [infer.py](tianyi/models/papercut_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.650000 |
 | [MistoLine FLUX.dev (M002076)](tianyi/models/mistoline_flux_dev/) | [infer.py](tianyi/models/mistoline_flux_dev/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.25 |
+| [Thibaud OpenPose ControlNet SDXL (M002077)](tianyi/models/thibaud_openpose_sdxl/) | [infer.py](tianyi/models/thibaud_openpose_sdxl/infer.py) | [evaluate.py · COCO val2014 pose OKS](evaluation/coco_openpose/evaluate.py) | 0.3583492844327691 |
 | [SDXL DPO Turbo (M002078)](tianyi/models/sdxl_dpo_turbo/) | [infer.py](tianyi/models/sdxl_dpo_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8125 |
 | [UniDiffuser v1 (M002080)](tianyi/models/unidiffuser_v1/) | [infer.py](tianyi/models/unidiffuser_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [THUDM CogVideoX-2B (M002081)](tianyi/models/thudm_cogvideox_2b/) | [infer.py](tianyi/models/thudm_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.704237 |
