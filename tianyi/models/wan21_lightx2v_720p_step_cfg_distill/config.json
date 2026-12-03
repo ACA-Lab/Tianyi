@@ -1,0 +1,37 @@
+{
+  "models": [
+    {
+      "repo_id": "city96/Wan2.1-I2V-14B-720P-gguf",
+      "revision": "ea36d5421cc5f5c57e50067a432a8b2c16dd0dae",
+      "filename": "wan2.1-i2v-14b-720p-Q3_K_S.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "lightx2v/Wan2.1-I2V-14B-720P-StepDistill-CfgDistill-Lightx2v",
+      "revision": "6a9f4d0873db54e8d54912abb473ec983383221b",
+      "filename": "loras/Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_9f_q3_1of15"
+}

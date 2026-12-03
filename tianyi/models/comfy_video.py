@@ -14,7 +14,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from huggingface_hub import hf_hub_download
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageSequence
 
 COMFY = Path(os.environ.get("TIANYI_COMFY_ROOT", "/opt/ComfyUI"))
 API = "http://127.0.0.1:8188"
@@ -115,6 +115,42 @@ def run_graph(server, graph):
     if result["status"]["status_str"] != "success":
         raise RuntimeError(json.dumps(result["status"]))
     return result["outputs"]
+
+
+def encode_ffv1(files, output):
+    with Image.open(files[0]) as clip:
+        frames = b"".join(
+            frame.convert("RGB").tobytes() for frame in ImageSequence.Iterator(clip)
+        )
+        command = [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-y",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "-s",
+            f"{clip.width}x{clip.height}",
+            "-r",
+            "8",
+            "-i",
+            "-",
+            "-an",
+            "-c:v",
+            "ffv1",
+            "-level",
+            "3",
+            "-g",
+            "1",
+            "-pix_fmt",
+            "bgr0",
+            "-f",
+            "matroska",
+            str(output),
+        ]
+        subprocess.run(command, input=frames, check=True)
 
 
 def save_output(
@@ -219,6 +255,7 @@ def run_image_workflow(
     prepare_image=None,
     prepare_video=None,
     prepare_adapter=None,
+    configure_input=None,
     copy_input=False,
     prompt_key="text",
     seed_field="noise_seed",
@@ -250,6 +287,8 @@ def run_image_workflow(
             prepare_adapter(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for i, request in enumerate(requests):
+                if configure_input:
+                    configure_input(graph, request)
                 paths = request["image"] if len(nodes) > 1 else [request["image"]]
                 for index, (node, source_path) in enumerate(
                     zip(nodes, paths, strict=True)
