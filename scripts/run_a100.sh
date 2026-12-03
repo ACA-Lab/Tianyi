@@ -17,6 +17,16 @@ case "$profile" in
         runtime_env=(-e PATH="/usr/local/cuda-12.4/bin:$system_path" -e PYTHONPATH=/opt/tianyi/clear-cogvideox:/opt/tianyi/bnb0455)
         case "$1" in python|python3) shift; set -- /usr/bin/python3 "$@" ;; esac
         ;;
+    a100-cu124-sparsectrl)
+        profile=a100-cu124
+        cuda_libs=/usr/local/lib/python3.8/dist-packages/nvidia
+        libs=/usr/local/lib
+        for lib in cublas cuda_runtime cuda_cupti cuda_nvrtc cudnn cufft curand cusolver cusparse nccl nvjitlink nvtx; do
+            libs=$libs:$cuda_libs/$lib/lib
+        done
+        runtime_env=(-e PATH="/usr/local/cuda-12.4/bin:$system_path" -e LD_LIBRARY_PATH="$libs" -e BNB_CUDA_VERSION=123 -e OMP_NUM_THREADS=1)
+        case "$1" in python|python3) shift; set -- /usr/bin/python3 "$@" ;; esac
+        ;;
     a100-cu124-loger)
         profile=a100-cu124
         runtime_env=(-e PATH="/usr/local/cuda-12.4/bin:$system_path")

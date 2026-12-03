@@ -1,0 +1,62 @@
+{
+  "sampling": {
+    "negative_prompt": "low quality, worst quality, letterboxed",
+    "width": 512,
+    "num_inference_steps": 25,
+    "controlnet_conditioning_scale": 1.0,
+    "height": 288,
+    "num_frames": 16,
+    "controlnet_frame_indices": [
+      0,
+      8,
+      15
+    ],
+    "guidance_scale": 7.5
+  },
+  "fps": 8,
+  "control": {
+    "repo_id": "guoyww/animatediff-sparsectrl-scribble",
+    "revision": "e684fe698719a84cd874620f4f4aa6bbdced7178",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "SG161222/Realistic_Vision_V5.1_noVAE",
+    "revision": "1e9f017a7b1eaefb63a1900ea6c5953d2739fd21",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-mse",
+    "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "motion": {
+    "repo_id": "guoyww/animatediff-motion-adapter-v1-5-3",
+    "revision": "2e8139b1d1269fd8a21deb96ad19455e187692eb",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "motion_lora": {
+    "repo_id": "guoyww/animatediff-motion-lora-v1-5-3",
+    "revision": "8b5ff2775000d82040bf595e66f14db7246c1534",
+    "filename": "diffusion_pytorch_model.safetensors"
+  }
+}
