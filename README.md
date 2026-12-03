@@ -959,6 +959,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SemiRealMix (M001747)](tianyi/models/semi_real_mix/) | [infer.py](tianyi/models/semi_real_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [Romixerr Z-Image Turbo LoRA (M001749)](tianyi/models/romixerr_z_image_turbo_lora/) | [infer.py](tianyi/models/romixerr_z_image_turbo_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Qwen Edit 2509 Chibi Style (M001752)](tianyi/models/qwen_edit_chibi_style/) | [infer.py](tianyi/models/qwen_edit_chibi_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.55 |
+| [Krea 2 Realism V2 (M001753)](tianyi/models/krea_2_realism_v2/) | [infer.py](tianyi/models/krea_2_realism_v2/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
 | [Juggernaut X v10 (M001755)](tianyi/models/juggernaut_x_v10/) | [infer.py](tianyi/models/juggernaut_x_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Juggernaut XI v11 (M001756)](tianyi/models/juggernaut_xi_v11/) | [infer.py](tianyi/models/juggernaut_xi_v11/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Juggernaut XL Lightning (M001757)](tianyi/models/juggernaut_xl_lightning/) | [infer.py](tianyi/models/juggernaut_xl_lightning/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
