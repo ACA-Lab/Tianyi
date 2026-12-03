@@ -740,6 +740,12 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ideogram4/src:/opt/tianyi/mmlu-t5gemma)
                 ;;
+            a100-cu124-bonsai)
+                required_label=io.github.aca-lab.tianyi.bonsai
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/bonsai:/opt/tianyi/pano-erp:/opt/tianyi/mmlu-t5gemma)
+                ;;
             a100-cu124-sdxs)
                 required_label=io.github.aca-lab.tianyi.sdxs
                 required_value=1

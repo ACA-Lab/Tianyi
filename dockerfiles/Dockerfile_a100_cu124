@@ -1389,3 +1389,16 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root/src" /opt/sdxs/bin/python -c "from ideogram4 import Ideogram4Pipeline; from bitsandbytes.nn import Params4bit" \
     && rm /tmp/ideogram4.tgz /tmp/ideogram4-checkpoints.patch
 LABEL io.github.aca-lab.tianyi.ideogram4=1
+
+# The GemLite kernel runs on the Torch 2.6 Triton stack. HQQ uses its GemLite backend.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/bonsai && mkdir -p "$root/backend_gpu" \
+    && url="https://raw.githubusercontent.com/PrismML-Eng/image-studio/$BONSAI_STUDIO_REVISION" \
+    && for file in backend_gpu/__init__.py backend_gpu/pipeline_gpu.py backend_gpu/diffusion_klein.py LICENSE; do \
+        curl -fsSL "$url/$file" -o "$root/$file" || exit 1; \
+    done \
+    && DISABLE_CUDA=1 /opt/sdxs/bin/python -m pip install --no-deps --target "$root" \
+        gemlite==0.4.8 hqq==0.2.8.post1 termcolor==3.3.0 \
+    && PYTHONPATH="$root:/opt/tianyi/pano-erp:/opt/tianyi/mmlu-t5gemma" /opt/sdxs/bin/python -c \
+        "from backend_gpu.pipeline_gpu import GpuPipeline; from backend_gpu.diffusion_klein import diffusion_forward"
+LABEL io.github.aca-lab.tianyi.bonsai=1
