@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "cyberdelia/CyberRealistic",
+    "revision": "99827f96edd717dacb28c68560680c201c55df05",
+    "filename": "CyberRealistic_V6.0_FP16.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
