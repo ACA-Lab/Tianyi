@@ -1,0 +1,10 @@
+{
+  "adapter": {
+    "repo_id": "oumoumad/deepzoom-lora",
+    "revision": "b4e8459bbb4c9047e95d50c0aa7303fb2e6d2345",
+    "filename": "ltx-2_DEEPZOOM_02000.safetensors",
+    "folder": "loras"
+  },
+  "vbench_metric": "vbench_t2v_macro_mean_16_15prompt_proxy",
+  "vbench_decoded_frames": 65
+}
