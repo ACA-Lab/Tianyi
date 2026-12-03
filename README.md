@@ -201,6 +201,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Mochi FP8 (calcuis) (M000322)](tianyi/models/calcuis_mochi_fp8/) | [infer.py](tianyi/models/calcuis_mochi_fp8/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.7251757834821497 |
 | [Calcuis Qwen Image Edit GGUF (M000324)](tianyi/models/calcuis_qwen_image_edit_gguf/) | [infer.py](tianyi/models/calcuis_qwen_image_edit_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.762 |
 | [Wan2.1 T2V 1.3B Q4_0 (M000326)](tianyi/models/wan21_t2v_1_3b_q4_0/) | [infer.py](tianyi/models/wan21_t2v_1_3b_q4_0/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6344586812787216 |
+| [DINOv3 ViT-L/16 (M000328)](tianyi/models/dinov3_vitl16/) | [infer.py](tianyi/models/dinov3_vitl16/infer.py) | [evaluate.py · EuroSAT 10-NN accuracy](evaluation/eurosat_knn/evaluate.py) | 0.80 |
 | [Potat1 (M000329)](tianyi/models/potat1/) | [infer.py](tianyi/models/potat1/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.735506 |
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hasbulla (M000332)](tianyi/models/hasbulla/) | [infer.py](tianyi/models/hasbulla/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |

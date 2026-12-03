@@ -423,7 +423,10 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ort1202 -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
-            a100-cu124-diffusers036-tr456)
+            a100-cu124-diffusers036-tr456|a100-cu124-eurosat)
+                if [[ "$profile" = a100-cu124-eurosat ]]; then
+                    GPU_ID=${GPU_ID:-0,1,2,3,4}
+                fi
                 required_label=io.github.aca-lab.tianyi.diffusers037
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers-4.56)

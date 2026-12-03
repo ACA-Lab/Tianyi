@@ -1,0 +1,9 @@
+{
+  "repo_id": "camenduru/dinov3-vitl16-pretrain-lvd1689m",
+  "revision": "3c276edd87d6f6e569ff0c4400e086807d0f3881",
+  "allow_patterns": [
+    "config.json",
+    "model.safetensors",
+    "preprocessor_config.json"
+  ]
+}
