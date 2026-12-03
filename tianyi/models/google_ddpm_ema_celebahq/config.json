@@ -1,0 +1,15 @@
+{
+  "repo_id": "google/ddpm-ema-celebahq-256",
+  "revision": "4cb6117472e6e4f45c5afe606b101858c27c3802",
+  "component_layout": "flat",
+  "use_safetensors": false,
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "ffhq_trainval70k",
+    "reference_count": 70000,
+    "batch_size": 16,
+    "kid_seed": 0
+  }
+}
