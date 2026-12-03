@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "le723z/RiT",
+    "revision": "3910531868ceafb86091f506a78f0e99a7ccfff6",
+    "filename": "checkpoint-last.pth"
+  },
+  "encoder": {
+    "repo_id": "facebook/dinov2-with-registers-small",
+    "revision": "0d9846e56b43a21fa46d7f3f5070f0506a5795a9"
+  },
+  "decoder": {
+    "repo_id": "nyu-visionx/RAE-collections",
+    "revision": "1be4f03273523431f099a934da4cf1940dc6039f",
+    "filename": "decoders/dinov2/wReg_small/ViTXL_n08/model.pt"
+  },
+  "sampling": {
+    "cfg": 3.7,
+    "cfg_cls": null,
+    "cls_loss_weight": 0.2,
+    "coupled_noise": true,
+    "coupled_noise_train": false,
+    "interval_cls_max": null,
+    "interval_cls_min": null,
+    "interval_max": 0.98,
+    "model": "RiT-XL/16",
+    "num_sampling_steps": 25,
+    "pred_type": "x",
+    "sample_eps": 0.05,
+    "sample_schedule": "time_shift",
+    "time_schedule": "shift",
+    "use_cls": true
+  }
+}

@@ -667,6 +667,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [NoobAI XL 1.1 (M001072)](tianyi/models/noobai_xl_1_1/) | [infer.py](tianyi/models/noobai_xl_1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.225 |
 | [NoobAI XL V-Pred 1.0 (M001073)](tianyi/models/noobai_xl_vpred_1_0/) | [infer.py](tianyi/models/noobai_xl_vpred_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
 | [StreamVGGT (M001074)](tianyi/models/streamvggt/) | [infer.py](tianyi/models/streamvggt/infer.py) | [evaluate.py · ETH3D stream AbsRel](evaluation/eth3d_stream_depth/evaluate.py) | 0.10474820733070374 |
+| [RiT-XL/16 (M001075)](tianyi/models/rit_xl/) | [infer.py](tianyi/models/rit_xl/infer.py) | [evaluate.py · ImageNet class-stratified FID](evaluation/imagenet_class_fid/evaluate.py) | 163.877208 |
 | [Ideogram 4 Q4_0 (M001076)](tianyi/models/ideogram_4_q4_0/) | [infer.py](tianyi/models/ideogram_4_q4_0/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.03125 |
 | [Leejet Z-Image Turbo Q3_K (M001077)](tianyi/models/leejet_z_image_turbo_q3_k/) | [infer.py](tianyi/models/leejet_z_image_turbo_q3_k/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Leon1000/Flux.2-Klein-9B-MatchingPose (M001078)](tianyi/models/leon_klein_9b_matching_pose/) | [infer.py](tianyi/models/leon_klein_9b_matching_pose/infer.py) | [evaluate.py · Matching Pose](evaluation/matching_pose/evaluate.py) | 0.658 |
