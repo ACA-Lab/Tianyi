@@ -520,6 +520,21 @@ RUN python -m pip install --no-deps --target /opt/tianyi/skyreels-deps \
     && PYTHONPATH=/opt/tianyi/skyreels-df:/opt/tianyi/skyreels-deps:/opt/tianyi/skyreels-parallel python -c "from skyreels_v2_infer.distributed.xdit_context_parallel import usp_dit_forward; from xfuser.core.long_ctx_attention import xFuserLongContextAttention"
 LABEL io.github.aca-lab.tianyi.skyreels=1
 
+COPY skyreels-v1-checkpoints.patch /tmp/skyreels-v1-checkpoints.patch
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/skyreels-v1 \
+    && mkdir -p "$root/para" \
+    && curl -fsSL "https://codeload.github.com/SkyworkAI/SkyReels-V1/tar.gz/$SKYREELS_V1_REVISION" -o /tmp/skyreels-v1.tgz \
+    && tar -xzf /tmp/skyreels-v1.tgz --strip-components=1 -C "$root" --wildcards '*/skyreelsinfer' '*/LICENSE.txt' '*/Notice.txt' \
+    && curl -fsSL "https://codeload.github.com/Howe2018/ParaAttention/tar.gz/$SKYREELS_PARA_REVISION" -o /tmp/skyreels-para.tgz \
+    && tar -xzf /tmp/skyreels-para.tgz --strip-components=1 -C "$root/para" --wildcards '*/src/para_attn' '*/LICENSE.md' \
+    && rm /tmp/skyreels-v1.tgz /tmp/skyreels-para.tgz \
+    && patch -p1 -d "$root" < /tmp/skyreels-v1-checkpoints.patch \
+    && python -m pip install --no-deps --target "$root" torchao==0.7.0 nvtx==0.2.10 \
+    && python -m pip install --no-deps --target "$root/t2v" diffusers==0.32.2 transformers==4.48.2 sageattention==1.0.6 \
+    && PYTHONPATH="$root:$root/t2v" python -c "from skyreelsinfer.skyreels_video_infer import ModelPaths, SkyReelsVideoInfer"
+LABEL io.github.aca-lab.tianyi.skyreels-v1-t2v=1
+
 # Alibaba CogVideoX-Fun InP uses native transformer, VAE and first-frame conditioning.
 COPY videox-fun/install.sh /tmp/install-videox-fun.sh
 RUN . /opt/tianyi/video-sources.env \

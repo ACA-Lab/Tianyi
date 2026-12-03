@@ -1,0 +1,52 @@
+--- a/skyreelsinfer/skyreels_video_infer.py
++++ b/skyreelsinfer/skyreels_video_infer.py
+@@ -4,0 +5 @@
++from dataclasses import dataclass
+@@ -33,0 +35,7 @@
++@dataclass(frozen=True)
++class ModelPaths:
++    transformer: str
++    base: str
++    text_encoder: str
++
++
+@@ -37,2 +45 @@
+-        model_id: str,
+-        base_model_id: str = "hunyuanvideo-community/HunyuanVideo",
++        paths: ModelPaths,
+@@ -42 +49 @@
+-        logger.info(f"load model model_id:{model_id} quan_model:{quant_model} gpu_device:{gpu_device}")
++        logger.info(f"load model {paths.transformer} quan_model:{quant_model} gpu_device:{gpu_device}")
+@@ -44 +51 @@
+-            base_model_id,
++            paths.text_encoder,
+@@ -49 +56 @@
+-            model_id,
++            paths.transformer,
+@@ -62 +69 @@
+-            base_model_id,
++            paths.base,
+@@ -74 +81 @@
+-        model_id: str,
++        paths: ModelPaths,
+@@ -98 +105 @@
+-            model_id=model_id, quant_model=quant_model, gpu_device=gpu_device
++            paths=paths, quant_model=quant_model, gpu_device=gpu_device
+@@ -173 +180 @@
+-    model_id: str,
++    paths: ModelPaths,
+@@ -184 +191 @@
+-        model_id=model_id,
++        paths=paths,
+@@ -199 +206 @@
+-        model_id: str,
++        paths: ModelPaths,
+@@ -213 +220 @@
+-            args=(task_type, model_id, quant_model, world_size, is_offload, offload_config, enable_cfg_parallel),
++            args=(task_type, paths, quant_model, world_size, is_offload, offload_config, enable_cfg_parallel),
+@@ -228 +235 @@
+-        model_id: str,
++        paths: ModelPaths,
+@@ -242 +249 @@
+-                model_id,
++                paths,

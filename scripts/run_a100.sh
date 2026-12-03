@@ -227,6 +227,12 @@ case "$profile" in
                 fi
                 runtime_env=(-e PYTHONPATH="$packages")
                 ;;
+            a100-cu124-skyreels-v1-t2v)
+                required_label=io.github.aca-lab.tianyi.skyreels-v1-t2v
+                required_value=1
+                runtime_env=(--shm-size=32g -e OMP_NUM_THREADS=8 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e PYTHONPATH=/opt/tianyi/skyreels-v1:/opt/tianyi/skyreels-v1/t2v:/opt/tianyi/skyreels-v1/para/src)
+                ;;
             a100-cu124-skyreels|a100-cu124-skyreels-flash|a100-cu124-skyreels-df|a100-cu124-skyreels-t2v|a100-cu124-skyreels-i2v-offload|a100-cu124-skyreels-t2v-offload)
                 required_label=io.github.aca-lab.tianyi.skyreels
                 required_value=1
