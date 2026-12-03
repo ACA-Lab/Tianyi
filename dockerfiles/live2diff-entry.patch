@@ -1,0 +1,17 @@
+--- a/test.py
++++ b/test.py
+@@ -4 +3,0 @@
+-import fire
+@@ -7 +5,0 @@
+-from decord import VideoReader
+@@ -87,0 +86,2 @@
++        from decord import VideoReader
++
+@@ -210,0 +211,2 @@
++    import fire
++
+--- a/live2diff/utils/wrapper.py
++++ b/live2diff/utils/wrapper.py
+@@ -451 +451 @@
+-        stream.load_lora(few_step_lora)
++        stream.load_lora(cfg.get("lcm_lora_path", few_step_lora), weight_name="pytorch_lora_weights.safetensors")

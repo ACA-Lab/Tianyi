@@ -49,6 +49,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-live2diff)
+                required_label=io.github.aca-lab.tianyi.live2diff
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/live2diff:/opt/tianyi/live2diff/deps)
+                ;;
             a100-cu124-minisora)
                 required_label=io.github.aca-lab.tianyi.minisora
                 required_value=1

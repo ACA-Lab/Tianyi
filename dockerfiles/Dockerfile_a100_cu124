@@ -975,6 +975,25 @@ RUN root=/opt/tianyi/clear-cogvideox \
     && PYTHONPATH="$root:/opt/tianyi/bnb0455" /usr/bin/python3 -c "import decord; from inference_cogvideox_clear import denoise_chunk"
 LABEL io.github.aca-lab.tianyi.clear-cogvideox=1
 
+# Live2Diff uses two depth-conditioned UNets and the original MiDaS submodule.
+ARG LIVE2DIFF_REVISION=e40aa03a9a9d17f1232fd7a4566b3ee793e6893f
+ARG LIVE2DIFF_MIDAS_REVISION=2ae1545ad6941cc854c30675b2053fb8b7426aa7
+ARG XFORMERS029P3_WHEEL=https://download.pytorch.org/whl/cu124/xformers-0.0.29.post3-cp310-cp310-manylinux_2_28_x86_64.whl
+COPY live2diff-entry.patch /tmp/live2diff-entry.patch
+RUN root=/opt/tianyi/live2diff \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/open-mmlab/Live2Diff/tar.gz/$LIVE2DIFF_REVISION" -o /tmp/live2diff.tgz \
+    && tar xzf /tmp/live2diff.tgz -C "$root" --strip-components=1 --wildcards '*/live2diff' '*/configs/base_config.yaml' '*/test.py' '*/LICENSE' \
+    && curl -fsSL "https://codeload.github.com/lewiji/MiDaS/tar.gz/$LIVE2DIFF_MIDAS_REVISION" -o /tmp/live2diff-midas.tgz \
+    && tar xzf /tmp/live2diff-midas.tgz -C "$root/live2diff/MiDaS" --strip-components=1 --wildcards '*/midas' '*/LICENSE' \
+    && patch -d "$root" -p1 < /tmp/live2diff-entry.patch \
+    && mv "$root/test.py" "$root/live2diff_runner.py" \
+    && rm /tmp/live2diff.tgz /tmp/live2diff-midas.tgz /tmp/live2diff-entry.patch \
+    && python -m pip install --no-deps --target "$root/deps" "$XFORMERS029P3_WHEEL" timm==0.6.7 diffusers==0.25.1 \
+        accelerate==0.25.0 huggingface-hub==0.24.5 peft==0.10.0 tokenizers==0.19.1 transformers==4.40.2 \
+    && PYTHONPATH="$root:$root/deps" python -c "import live2diff_runner; from live2diff.MiDaS.midas.dpt_depth import DPTDepthModel; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
+LABEL io.github.aca-lab.tianyi.live2diff=1
+
 # VidToMe's published editor supplies DDIM inversion and cross-frame token merging.
 ARG VIDTOME_REVISION=b87f024a28fdd0ce40251f7ad4b71351d6ab8eeb
 COPY vidtome-outputs.patch /tmp/vidtome-outputs.patch
