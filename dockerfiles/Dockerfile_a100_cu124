@@ -2782,3 +2782,14 @@ RUN root=/opt/tianyi/sd-image-conditioned && mkdir -p "$root" \
     && PYTHONPATH="$root:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint" /opt/python310/bin/python -c \
         "from ldm.models.diffusion.ddpm import LatentDiffusion; from ldm.models.diffusion.plms import PLMSSampler; from ldm.modules.encoders.modules import FrozenCLIPImageEmbedder"
 LABEL io.github.aca-lab.tianyi.sd-image-conditioned=1
+
+# SwiftVR uses the PyTorch 2.6 and Diffusers 0.36 stack with Decord for video input.
+ARG SWIFTVR_REVISION=dbec2f993ab5b0abf9a2ae2eae67117d5cadb8a7
+RUN root=/opt/tianyi/swiftvr && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/H-oliday/SwiftVR/tar.gz/$SWIFTVR_REVISION" -o /tmp/swiftvr.tgz \
+    && tar -xzf /tmp/swiftvr.tgz -C "$root" --strip-components=1 \
+        "SwiftVR-$SWIFTVR_REVISION/LICENSE" "SwiftVR-$SWIFTVR_REVISION/swiftvr" \
+    && rm /tmp/swiftvr.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" decord==0.6.0 \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from swiftvr import SwiftVRPipeline"
+LABEL io.github.aca-lab.tianyi.swiftvr=1

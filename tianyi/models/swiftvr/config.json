@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "H-oliday/SwiftVR",
+    "revision": "743ed2530c550764905400f38eb6cc41af5abc80"
+  },
+  "runtime": {
+    "dtype": "bfloat16",
+    "attention_backend": "sdpa"
+  },
+  "restoration": {
+    "upscale": 4,
+    "clip_len": 24,
+    "dit_overlap": 0,
+    "queue_size": 1
+  }
+}

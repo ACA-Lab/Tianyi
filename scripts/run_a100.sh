@@ -959,6 +959,11 @@ case "$profile" in
                 bin=/opt/tianyi/ort1192/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ort1192 -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-swiftvr)
+                required_label=io.github.aca-lab.tianyi.swiftvr
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/swiftvr)
+                ;;
             a100-cu124-sd-image-conditioned)
                 required_label=io.github.aca-lab.tianyi.sd-image-conditioned
                 required_value=1
