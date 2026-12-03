@@ -31,7 +31,7 @@
       "filename": "t5xxl_fp16.safetensors"
     }
   ],
-  "custom_nodes": "flux_krea_extracted_rank256/nodes",
+  "custom_nodes": "comfy_flux_nodes",
   "server_args": [
     "--reserve-vram",
     "12",

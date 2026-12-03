@@ -30,6 +30,29 @@ class BF16FluxLoader:
         return (model,)
 
 
+class BF16FluxCheckpoint:
+    RETURN_TYPES = ("MODEL", "CLIP", "VAE")
+    FUNCTION = "load"
+    CATEGORY = "loaders"
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {"ckpt_name": (folder_paths.get_filename_list("checkpoints"),)}
+        }
+
+    def load(self, ckpt_name):
+        path = folder_paths.get_full_path_or_raise("checkpoints", ckpt_name)
+        weights = comfy.utils.load_torch_file(path, safe_load=True)
+        model, clip, vae, _ = comfy.sd.load_state_dict_guess_config(
+            weights,
+            model_options={"dtype": torch.bfloat16},
+            te_model_options={"dtype": torch.bfloat16},
+            disable_dynamic=True,
+        )
+        return model, clip, vae
+
+
 class OffloadedVAEDecode(nodes.VAEDecode):
     def decode(self, vae, samples):
         comfy.model_management.unload_all_models()
@@ -38,6 +61,7 @@ class OffloadedVAEDecode(nodes.VAEDecode):
 
 
 NODE_CLASS_MAPPINGS = {
+    "TianyiBF16FluxCheckpoint": BF16FluxCheckpoint,
     "TianyiBF16FluxLoader": BF16FluxLoader,
     "TianyiOffloadedVAEDecode": OffloadedVAEDecode,
 }

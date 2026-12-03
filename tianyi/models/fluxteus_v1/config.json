@@ -1,0 +1,20 @@
+{
+  "models": [
+    {
+      "folder": "checkpoints",
+      "repo_id": "dataautogpt3/FluxteusV1",
+      "revision": "691a55627d8e0172572e1959006bd54bb0bb75a3",
+      "filename": "Fluxteus.safetensors"
+    }
+  ],
+  "custom_nodes": "comfy_flux_nodes",
+  "server_args": [
+    "--reserve-vram",
+    "12",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--bf16-unet"
+  ]
+}
