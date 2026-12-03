@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "calcuis/wan-gguf",
+      "revision": "a06b67e9de7a93117b8734c24bcae740dfd2cdad",
+      "filename": "t5xxl_um_fp16.safetensors",
+      "folder": "text_encoders",
+      "sha256": "7b8850f1961e1cf8a77cca4c964a358d303f490833c6c087d0cff4b2f99db2af"
+    },
+    {
+      "repo_id": "calcuis/wan-gguf",
+      "revision": "a06b67e9de7a93117b8734c24bcae740dfd2cdad",
+      "filename": "wan2.1-t2v-14b-q4_k_m.gguf",
+      "folder": "diffusion_models",
+      "sha256": "d96b55715ef5c94e78a8bf508e1125bc3c3b34baea0fa68b5a61434556f03115"
+    },
+    {
+      "repo_id": "Kijai/WanVideo_comfy",
+      "revision": "b4fde5290d401dff216d70a915643411e9532951",
+      "filename": "Wan2_1_VAE_fp32.safetensors",
+      "folder": "vae",
+      "sha256": "835c5492cd67838cda3d2b8cffbb3a9826dc8166514b27712d809da77277b389"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2"
+  ],
+  "custom_nodes": "calcuis_wan21_t2v_q4_k_m/custom_nodes",
+  "vbench_metric": "VBench-16\u5b8f\u5e73\u5747\uff08\u975e\u6b63\u5f0f\uff0c81/125\u5e27\uff09",
+  "vbench_decoded_frames": 81
+}
