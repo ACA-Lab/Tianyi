@@ -843,6 +843,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Animation2K LoRA (M001325)](tianyi/models/nerijs_flux_animation2k/) | [infer.py](tianyi/models/nerijs_flux_animation2k/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.93125 |
 | [FLUX Dark Fantasy Illustration v2 LoRA (M001326)](tianyi/models/nerijs_flux_dark_fantasy/) | [infer.py](tianyi/models/nerijs_flux_dark_fantasy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9125 |
 | [LEGO Minifig XL (M001327)](tianyi/models/lego_minifig_xl/) | [infer.py](tianyi/models/lego_minifig_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.543750 |
+| [Pixel Art XL (M001328)](tianyi/models/pixel_art_xl/) | [infer.py](tianyi/models/pixel_art_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.125000 |
 | [Neta Lumina v1.0 (M001330)](tianyi/models/neta_lumina_v1/) | [infer.py](tianyi/models/neta_lumina_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Bernini-R 1.3B (M001332)](tianyi/models/bernini_r_1_3b/) | [infer.py](tianyi/models/bernini_r_1_3b/infer.py) | [evaluate.py · VBench 16D](evaluation/vbench_t2v/evaluate.py) | 0.689251 |
 | [nhathoangfoto Flux.2-Klein-9B-Mannequin (M001336)](tianyi/models/flux2_klein_9b_mannequin/) | [infer.py](tianyi/models/flux2_klein_9b_mannequin/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.8 |
