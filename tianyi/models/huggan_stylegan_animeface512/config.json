@@ -1,0 +1,13 @@
+{
+  "repo_id": "huggan/stylegan_animeface512",
+  "revision": "a32c3431e70a95ac172f8081449b5a7d53b19c14",
+  "resolution": 512,
+  "trunc_psi": 0.7,
+  "trunc_layers": 8,
+  "randomize_noise": false,
+  "evaluation": {
+    "benchmark": "anigan_test",
+    "profile": "a100-cu124-huggingnft",
+    "device": "cuda"
+  }
+}
