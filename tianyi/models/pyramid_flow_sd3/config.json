@@ -1,0 +1,54 @@
+{
+  "checkpoint": {
+    "repo_id": "rain1011/pyramid-flow-sd3",
+    "revision": "a47c8ee2cbeda5813be9bc2bf67bc52ee6698ab3",
+    "allow_patterns": [
+      "causal_video_vae/config.json",
+      "causal_video_vae/diffusion_pytorch_model.safetensors",
+      "diffusion_transformer_384p/config.json",
+      "diffusion_transformer_384p/diffusion_pytorch_model.safetensors",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.safetensors",
+      "text_encoder_3/config.json",
+      "text_encoder_3/model-00001-of-00002.safetensors",
+      "text_encoder_3/model-00002-of-00002.safetensors",
+      "text_encoder_3/model.safetensors.index.json",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "tokenizer_3/special_tokens_map.json",
+      "tokenizer_3/spiece.model",
+      "tokenizer_3/tokenizer.json",
+      "tokenizer_3/tokenizer_config.json"
+    ]
+  },
+  "model_name": "pyramid_mmdit",
+  "sequential_offload": false,
+  "fps": 24,
+  "sampling": {
+    "num_inference_steps": [
+      20,
+      20,
+      20
+    ],
+    "video_num_inference_steps": [
+      10,
+      10,
+      10
+    ],
+    "height": 384,
+    "width": 640,
+    "temp": 16,
+    "guidance_scale": 7.0,
+    "video_guidance_scale": 5.0,
+    "output_type": "pil",
+    "save_memory": true
+  }
+}
