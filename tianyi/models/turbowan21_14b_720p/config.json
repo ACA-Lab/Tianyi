@@ -1,0 +1,33 @@
+{
+  "model": {
+    "repo_id": "TurboDiffusion/TurboWan2.1-T2V-14B-720P",
+    "revision": "3710d5a0250fb1b9cc4ebff4fb28b5f7b0901ac2"
+  },
+  "checkpoints": {
+    "--dit_path": "TurboWan2.1-T2V-14B-720P-quant.pth"
+  },
+  "entrypoint": "wan2.1_t2v_infer.py",
+  "arguments": [
+    "--model",
+    "Wan2.1-14B",
+    "--resolution",
+    "720p",
+    "--aspect_ratio",
+    "16:9",
+    "--num_frames",
+    "81",
+    "--num_samples",
+    "1",
+    "--num_steps",
+    "4",
+    "--sigma_max",
+    "80",
+    "--attention_type",
+    "sla",
+    "--sla_topk",
+    "0.1",
+    "--quant_linear"
+  ],
+  "vbench_decoded_frames": 81,
+  "vbench_metric": "vbench_macro_mean_16"
+}
