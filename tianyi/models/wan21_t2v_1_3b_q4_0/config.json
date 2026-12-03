@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "repo_id": "calcuis/wan-1.3b-gguf",
+      "revision": "0652f175f44055eb60cca26dd7cd89c14abe22ce",
+      "filename": "wan2.1_t2v_1.3b-q4_0.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "calcuis/wan-1.3b-gguf",
+      "revision": "0652f175f44055eb60cca26dd7cd89c14abe22ce",
+      "filename": "umt5-xxl-encoder-q4_k_m.gguf",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}
