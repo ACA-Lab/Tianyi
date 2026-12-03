@@ -1,0 +1,12 @@
+{
+  "transformer": {
+    "repo_id": "nunchaku-ai/nunchaku-flux.1-kontext-dev",
+    "revision": "70dff7728491f3016e256137e8f7d87812af0b4f",
+    "filename": "svdq-int4_r32-flux.1-kontext-dev.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 2.5,
+    "max_sequence_length": 512
+  }
+}
