@@ -2548,5 +2548,10 @@ RUN root=/opt/tianyi/seedvr2-comfy \
     && rm /tmp/seedvr2-still-seeds.patch
 LABEL io.github.aca-lab.tianyi.seedvr2-comfy-stills=1
 
+RUN /opt/comfy/bin/python -m pip install --no-deps --target /opt/tianyi/xflux-stsb \
+        accelerate==1.15.0 huggingface-hub==0.36.2 sentencepiece==0.2.2 \
+    && PYTHONPATH=/opt/tianyi/xflux-stsb /opt/comfy/bin/python -c "import accelerate, sentencepiece; from transformers import T5EncoderModel"
+LABEL io.github.aca-lab.tianyi.xflux-stsb=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

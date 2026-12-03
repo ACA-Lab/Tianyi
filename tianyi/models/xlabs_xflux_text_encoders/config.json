@@ -1,0 +1,6 @@
+{
+  "repo_id": "XLabs-AI/xflux_text_encoders",
+  "revision": "5ce032c6b9bfe31a4ffb220c8afa147e8de6acea",
+  "max_length": 128,
+  "evaluation_profile": "a100-cu124-xflux-stsb"
+}

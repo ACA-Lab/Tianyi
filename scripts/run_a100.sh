@@ -5,6 +5,7 @@ profile=$1
 shift
 root=$(cd "$(dirname "$0")/.." && pwd)
 runtime_env=()
+use_gpu=true
 required_label=
 required_value=
 system_path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -1329,6 +1330,14 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-xflux-stsb)
+                required_label=io.github.aca-lab.tianyi.xflux-stsb
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                use_gpu=false
+                runtime_env=(--cpus=16 -e CUDA_VISIBLE_DEVICES= -e OMP_NUM_THREADS=16 -e MKL_NUM_THREADS=16
+                             -e OPENBLAS_NUM_THREADS=16 -e PYTHONPATH=/opt/tianyi/xflux-stsb)
+                ;;
             a100-cu124-pig-encoder)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1
@@ -1458,7 +1467,11 @@ fi
 output_dir=${TIANYI_OUTPUT_DIR:-$root/outputs}
 
 # Docker parses --gpus as CSV. Quote its device field so 0,1 remains one list.
-exec docker run --rm --gpus "\"device=${GPU_ID:-0}\"" \
+gpu_args=()
+if $use_gpu; then
+    gpu_args=(--gpus "\"device=${GPU_ID:-0}\"")
+fi
+exec docker run --rm "${gpu_args[@]}" \
     "${runtime_env[@]}" -e HF_TOKEN -e HF_ENDPOINT -e HF_HUB_OFFLINE \
     -v "$root:/workspace" -w /workspace \
     -v "$output_dir:/outputs" -v "$output_dir:/workspace/outputs" \
