@@ -1,0 +1,37 @@
+{
+  "lora": {
+    "repo_id": "nerijs/dark-fantasy-illustration-flux",
+    "revision": "f683fc8437128a8c09c10d85ebc33e6c119470c8",
+    "filename": "darkfantasy_illustration_v2.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  },
+  "upcast_vae": true,
+  "cpu_offload": true,
+  "adapter_name": "dark_fantasy_v2",
+  "adapter_scale": 1.2,
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "shift": 3.0,
+    "use_dynamic_shifting": true,
+    "base_shift": 0.5,
+    "max_shift": 1.15,
+    "base_image_seq_len": 256,
+    "max_image_seq_len": 4096,
+    "invert_sigmas": false,
+    "shift_terminal": null,
+    "use_karras_sigmas": false,
+    "use_exponential_sigmas": false,
+    "use_beta_sigmas": false,
+    "time_shift_type": "exponential",
+    "stochastic_sampling": false
+  }
+}
