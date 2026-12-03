@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "repo_id": "vantagewithai/LTX-2-GGUF",
+      "revision": "fe7b0ba663a6301f60ef93bda9aefd71130bdc9b",
+      "filename": "dev/ltx-2-19b-dev-Q4_K_M.gguf",
+      "folder": "unet",
+      "sha256": "dd1e54cb4be01ba3bfafd71b7ace6d58773c0501970c4cb250dd579ed9a799f0"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2",
+      "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+      "filename": "ltx-2-19b-dev-fp8.safetensors",
+      "folder": "checkpoints",
+      "sha256": "8a67e709b6d1adc061cb19921887a5c15754178199e45801a04310e9b522760d"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_metric": "vbench_t2av_macro_mean_16_15prompt_proxy",
+  "vbench_decoded_frames": 33,
+  "custom_nodes": "ltx_gguf_nodes"
+}
