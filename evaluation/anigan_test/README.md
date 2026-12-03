@@ -2,6 +2,7 @@
 
 ```bash
 python -m evaluation.clean_fid.evaluate --model huggan_stylegan_animeface512
+python -m evaluation.clean_fid.evaluate --model ruwwww_waifu_diffusion
 ```
 
 The A100 evaluation generates 100 anime faces with seeds 42–141. The reference

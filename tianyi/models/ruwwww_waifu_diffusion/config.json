@@ -1,0 +1,13 @@
+{
+  "checkpoint": {
+    "repo_id": "ruwwww/waifu_diffusion",
+    "revision": "42f4abebacc8e8244935d48bf9856770919cea40",
+    "filename": "waifu_diffusion_1280_bs256.safetensors"
+  },
+  "num_inference_steps": 50,
+  "evaluation": {
+    "benchmark": "anigan_test",
+    "profile": "a100-cu124-huggingnft",
+    "device": "cuda"
+  }
+}
