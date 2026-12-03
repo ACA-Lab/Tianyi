@@ -899,6 +899,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX 2.3 Pixar Toon (M002181)](tianyi/models/ltx23_pixar_toon/) | [infer.py](tianyi/models/ltx23_pixar_toon/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.670836 |
 | [LTX 2.3 Post-Apocalyptic (M002182)](tianyi/models/ltx23_post_apocalyptic/) | [infer.py](tianyi/models/ltx23_post_apocalyptic/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.696253 |
 | [LTX 2.3 Soft Enhance (M002183)](tianyi/models/ltx23_soft_enhance/) | [infer.py](tianyi/models/ltx23_soft_enhance/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.583035 |
+| [Wan14B T2V FusioniX FP16 (M002184)](tianyi/models/wan14b_t2v_fusionix_fp16/) | [infer.py](tianyi/models/wan14b_t2v_fusionix_fp16/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.707035 |
 | [ShiratakiMix (M002185)](tianyi/models/shirataki_mix/) | [infer.py](tianyi/models/shirataki_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.56875 |
 | [Waifu Diffusion 1.5 Beta (M002189)](tianyi/models/wd_1_5_beta/) | [infer.py](tianyi/models/wd_1_5_beta/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [Waifu Diffusion 1.5 Beta 2 (M002190)](tianyi/models/wd_1_5_beta2/) | [infer.py](tianyi/models/wd_1_5_beta2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
