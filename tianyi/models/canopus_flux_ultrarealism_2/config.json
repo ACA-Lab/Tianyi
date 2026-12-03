@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "prithivMLmods/Canopus-LoRA-Flux-UltraRealism-2.0",
+    "revision": "34a63fefe46adf114a0f18d811d75b9241da6b10",
+    "filename": "Canopus-LoRA-Flux-UltraRealism.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256,
+    "num_images_per_prompt": 1
+  }
+}
