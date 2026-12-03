@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Super-Saiyan",
+    "revision": "7d46ada8aaf5be1ec4a3b59910bfd67545ae8035",
+    "filename": "super_saiyan_35_epochs.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}
