@@ -1,0 +1,13 @@
+{
+  "checkpoint": {
+    "repo_id": "infinith/UltraShape",
+    "revision": "5aeb21a7185d39f042d02b2695802f125a6f5159",
+    "filename": "ultrashape_v1.pt"
+  },
+  "dino": {
+    "repo_id": "facebook/dinov2-large",
+    "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "allow_patterns": ["config.json", "preprocessor_config.json", "model.safetensors"]
+  },
+  "evaluation_profile": "a100-cu124-ultrashape"
+}

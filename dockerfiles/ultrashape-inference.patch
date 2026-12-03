@@ -1,0 +1,7 @@
+--- a/scripts/infer_dit_refine.py
++++ b/scripts/infer_dit_refine.py
+@@ -12 +11,0 @@
+-from ultrashape.rembg import BackgroundRemover
+@@ -88,0 +88,2 @@
++        from ultrashape.rembg import BackgroundRemover
++
