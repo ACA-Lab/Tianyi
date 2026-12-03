@@ -1,0 +1,52 @@
+{
+  "base": {
+    "repo_id": "Qwen/Qwen-Image",
+    "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/generation_config.json",
+      "text_encoder/model-00001-of-00004.safetensors",
+      "text_encoder/model-00002-of-00004.safetensors",
+      "text_encoder/model-00003-of-00004.safetensors",
+      "text_encoder/model-00004-of-00004.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/added_tokens.json",
+      "tokenizer/chat_template.jinja",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00009.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00009.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00009.safetensors",
+      "transformer/diffusion_pytorch_model-00004-of-00009.safetensors",
+      "transformer/diffusion_pytorch_model-00005-of-00009.safetensors",
+      "transformer/diffusion_pytorch_model-00006-of-00009.safetensors",
+      "transformer/diffusion_pytorch_model-00007-of-00009.safetensors",
+      "transformer/diffusion_pytorch_model-00008-of-00009.safetensors",
+      "transformer/diffusion_pytorch_model-00009-of-00009.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "Shakker-Labs/AWPortrait-QW",
+    "revision": "d873eedefccbe8c4b075eae60cd58e552569edf7",
+    "filename": "AWPortrait-QW_1.0.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1328,
+    "height": 1328,
+    "num_inference_steps": 30,
+    "true_cfg_scale": 4.0,
+    "guidance_scale": null,
+    "negative_prompt": "blurry, bad faces, bad hands, worst quality, low quality, jpeg artifacts",
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
+  }
+}
