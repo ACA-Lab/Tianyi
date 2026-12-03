@@ -588,6 +588,19 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" "$root/env/bin/python" -c "import generate; from models.dit.normalization import get_norm_layer"
 LABEL io.github.aca-lab.tianyi.vincie=1
 
+# Native JoyAI shards its transformer across four A100s and uses implicit VAE spatial padding.
+COPY joyai-edit-fsdp.patch /tmp/joyai-edit-fsdp.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/joyai-image && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/jd-opensource/JoyAI-Image/tar.gz/$JOYAI_NATIVE_SOURCE_REVISION" -o /tmp/joyai-image.tar.gz \
+    && tar -xzf /tmp/joyai-image.tar.gz --strip-components=1 -C "$root" --wildcards '*/inference.py' '*/src' '*/LICENSE' \
+    && curl -fsSL "https://huggingface.co/jdopensource/JoyAI-Image-Edit/resolve/$JOYAI_NATIVE_CONFIG_REVISION/infer_config.py" -o "$root/infer_config_fsdp.py" \
+    && patch -d "$root" -p1 < /tmp/joyai-edit-fsdp.patch \
+    && rm /tmp/joyai-image.tar.gz /tmp/joyai-edit-fsdp.patch \
+    && python -m pip install --no-deps --target "$root" loguru==0.7.2 \
+    && HF_HUB_OFFLINE=1 PYTHONPATH="$root:$root/src:/opt/tianyi/transformers457:/opt/tianyi/flash-attn" python -c "from infer_runtime.model import build_model; from flash_attn import flash_attn_varlen_func"
+LABEL io.github.aca-lab.tianyi.joyai-image=1
+
 # Lumina-Next loads its non-EMA weights with the author's Euler sampler.
 COPY lumina-next.env lumina-next-vae.patch /opt/tianyi/
 RUN . /opt/tianyi/lumina-next.env \

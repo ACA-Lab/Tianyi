@@ -1,0 +1,11 @@
+{
+  "model": {
+    "repo_id": "jdopensource/JoyAI-Image-Edit",
+    "revision": "20af57b100ab1f71b73daab5e96d293d8bf8ab5f"
+  },
+  "sampling": {
+    "basesize": 1024,
+    "steps": 50,
+    "guidance_scale": 4.0
+  }
+}

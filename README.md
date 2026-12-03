@@ -549,6 +549,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Jayn7 Z-Image Q4_K_S (M000931)](tianyi/models/jayn7_z_image_q4_k_s/) | [infer.py](tianyi/models/jayn7_z_image_q4_k_s/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
 | [Jayn7 Z-Image Turbo Q4_K_S (M000932)](tianyi/models/jayn7_z_image_turbo_q4_k_s/) | [infer.py](tianyi/models/jayn7_z_image_turbo_q4_k_s/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [FLUX Dev Panorama LoRA 2 (M000933)](tianyi/models/flux_dev_panorama_2/) | [infer.py](tianyi/models/flux_dev_panorama_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8374999999999999 |
+| [JoyAI Image Edit FSDP (M000938)](tianyi/models/joyai_image_edit_native/) | [infer.py](tianyi/models/joyai_image_edit_native/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.842 |
 | [JoyAI Image Edit (M000939)](tianyi/models/joyai_image_edit/) | [infer.py](tianyi/models/joyai_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.822 |
 | [JoyAI Image Edit Plus ComfyUI (M000940)](tianyi/models/joyai_image_edit_plus_comfyui/) | [infer.py](tianyi/models/joyai_image_edit_plus_comfyui/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.734 |
 | [Azzy (M000944)](tianyi/models/azzy/) | [infer.py](tianyi/models/azzy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.650000 |

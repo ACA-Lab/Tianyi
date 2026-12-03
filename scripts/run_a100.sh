@@ -661,6 +661,12 @@ case "$profile" in
                 bin="/opt/tianyi/vincie/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/vincie:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-joyai-image)
+                required_label=io.github.aca-lab.tianyi.joyai-image
+                required_value=1
+                runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/joyai-image:/opt/tianyi/joyai-image/src:/opt/tianyi/transformers457:/opt/tianyi/flash-attn
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-instructir)
                 required_label=io.github.aca-lab.tianyi.instructir
                 required_value=1

@@ -1,0 +1,31 @@
+--- a/infer_config_fsdp.py
++++ b/infer_config_fsdp.py
+@@ -0,0 +1 @@
++import os
+@@ -7,10 +8 @@
+-def _resolve_root() -> Path:
+-    here = Path(__file__).resolve().parent
+-    if (here / "transformer").exists() and (here / "vae").exists() and (here / "JoyAI-Image-Und").exists():
+-        return here
+-    raise ValueError(
+-        "Place this config file directly inside the checkpoint root."
+-    )
+-
+-
+-_ROOT = _resolve_root()
++_ROOT = Path(os.environ["JOYAI_CHECKPOINT"])
+@@ -73,2 +65,2 @@
+-    reshard_after_forward: bool = False
+-    use_fsdp_inference: bool = False
++    reshard_after_forward: bool = True
++    use_fsdp_inference: bool = True
+--- a/src/modules/models/mmdit/vae/wanvae.py
++++ b/src/modules/models/mmdit/vae/wanvae.py
+@@ -34,3 +34,4 @@
+-        x = F.pad(x, padding)
+-
+-        return super().forward(x)
++        if padding[4] or padding[5]:
++            x = F.pad(x, (0, 0, 0, 0, padding[4], padding[5]))
++        return F.conv3d(x, self.weight, self.bias, self.stride,
++                        (0, padding[2], padding[0]), self.dilation, self.groups)
