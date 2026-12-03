@@ -1,0 +1,5 @@
+# AnyEdit material transfer
+
+This evaluation uses the 50 original `visual_material_transfer` rows in the AnyEdit-Test archive, in annotation order. Each row binds the source photograph, the material sample and the object named in the instruction. The benchmark loader uses the archive’s `image_file`, `visual_input` and `edit` fields, expands the authors’ material placeholder, and uses seeds 42–91. The AnyEdit team publishes this test set under CC BY 4.0. Source photographs retain their original attribution. [AnyEdit project and dataset](https://github.com/ZJU4EmbodiedAI/AnyEdit/tree/60e214e5f1428e9df9a2919018a8c41cad262c03) · [Official test archive](https://drive.google.com/file/d/1V-Z4agWoTMzAYkRJQ1BNz0-i79eAVWt4/view)
+
+The Judge sees the original photograph, the reference material and the generated output in order. The **adjust** rubric scores the named material change, preservation and image quality. The normalized score divides the mean of the 50 per-image ratings by five. [Judge and scoring](../imgedit/README.md)

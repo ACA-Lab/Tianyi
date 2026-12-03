@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "oumoumad/Qwen-Edit-2509-Material-transfer",
+    "revision": "e9813ca6c3405ac4605952f09912a5acfec78c9d",
+    "filename": "material-transfer_000004769.safetensors"
+  },
+  "adapter_name": "material",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "num_inference_steps": 40,
+    "true_cfg_scale": 4.0,
+    "guidance_scale": 1.0,
+    "negative_prompt": " ",
+    "num_images_per_prompt": 1
+  }
+}

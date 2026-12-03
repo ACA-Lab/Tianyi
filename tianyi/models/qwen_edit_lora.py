@@ -92,3 +92,10 @@ def edit_rgb(pipe, request, sampling, *, prompt_prefix="", size=None):
     if prompt_prefix:
         request = {**request, "prompt": prompt_prefix + request["prompt"]}
     sample_image(pipe, request, sampling, image, generator_device="cpu")
+
+
+def edit_rgb_pair(pipe, request, sampling):
+    source_path, reference_path = request["image"]
+    with Image.open(source_path) as source, Image.open(reference_path) as reference:
+        images = [source.convert("RGB"), reference.convert("RGB")]
+    sample_image(pipe, request, sampling, images, generator_device="cpu")
