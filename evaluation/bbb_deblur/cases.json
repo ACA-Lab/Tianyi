@@ -1,0 +1,27 @@
+[
+  {
+    "clip": "clip_01",
+    "start_frame": 750,
+    "prompt": "A stylized 3D animated outdoor shot with a large tree trunk and branch, green foliage, blue sky, and a small bird flying near the branch at the start. The reference is softly defocused. Remove spatial defocus and restore clear edges while preserving the exact original objects, colors, framing, and motion. Do not add or replace characters, flowers, or other content."
+  },
+  {
+    "clip": "clip_02",
+    "start_frame": 3000,
+    "prompt": "A stylized 3D animated white rabbit standing in a green meadow and holding an orange carrot, with grass, a line of trees, distant hills, and soft clouds. The reference is softly defocused. Remove spatial defocus and restore clear edges while preserving the exact original objects, colors, framing, and motion. Do not add or replace characters or other content."
+  },
+  {
+    "clip": "clip_03",
+    "start_frame": 6500,
+    "prompt": "A stylized 3D animated meadow scene with a dark small animal beside a tree trunk holding a brown object and another small orange animal nearby with pale purple wings, against green grass and distant hills. The reference is softly defocused. Remove spatial defocus and restore clear edges while preserving the exact original objects, colors, framing, and motion. Do not add or replace characters or other content."
+  },
+  {
+    "clip": "clip_04",
+    "start_frame": 9000,
+    "prompt": "A stylized 3D animated close view of a broad tree trunk in a forest, with warm dappled sunlight and leafy green background. The reference is softly defocused. Remove spatial defocus and restore clear edges while preserving the exact original objects, colors, framing, and motion. Do not add or replace characters or other content."
+  },
+  {
+    "clip": "clip_05",
+    "start_frame": 12000,
+    "prompt": "A stylized 3D animated reddish brown squirrel perched on a tree branch against a bright blue sky. The reference is softly defocused. Remove spatial defocus and restore clear edges while preserving the exact original objects, colors, framing, and motion. Do not add or replace characters or other content."
+  }
+]

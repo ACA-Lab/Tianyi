@@ -1692,7 +1692,7 @@ RUN . /opt/tianyi/model-sources.env \
 LABEL io.github.aca-lab.tianyi.flashvsr=1
 
 COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
-LABEL io.github.aca-lab.tianyi.gguf-ffmpeg44=1 io.github.aca-lab.tianyi.davis-jpeg=1 io.github.aca-lab.tianyi.davis-restoration=2 io.github.aca-lab.tianyi.ffmpeg44-aac=1
+LABEL io.github.aca-lab.tianyi.gguf-ffmpeg44=1 io.github.aca-lab.tianyi.davis-jpeg=1 io.github.aca-lab.tianyi.davis-restoration=2 io.github.aca-lab.tianyi.ffmpeg44-aac=1 io.github.aca-lab.tianyi.ffmpeg44-zscale=1
 COPY --from=geometry_build /opt/wheels /tmp/geometry-wheels
 COPY requirements-3dtopia.txt /opt/tianyi/requirements-3dtopia.txt
 RUN apt-get update && apt-get install -y --no-install-recommends libglu1-mesa \
