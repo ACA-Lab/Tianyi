@@ -2778,7 +2778,7 @@ RUN root=/opt/tianyi/sd-image-conditioned && mkdir -p "$root" \
         "$source/LICENSE" "$source/ldm" "$source/configs/stable-diffusion/sd-image-condition-finetune.yaml" \
     && rm /tmp/sd-image-conditioned.tgz \
     && ln -s /opt/tianyi/diffree/clip /opt/tianyi/diffree/taming "$root/" \
-    && python -m pip install --no-deps --target "$root" omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
-    && PYTHONPATH="$root:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint" python -c \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+    && PYTHONPATH="$root:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint" /opt/python310/bin/python -c \
         "from ldm.models.diffusion.ddpm import LatentDiffusion; from ldm.models.diffusion.plms import PLMSSampler; from ldm.modules.encoders.modules import FrozenCLIPImageEmbedder"
 LABEL io.github.aca-lab.tianyi.sd-image-conditioned=1
