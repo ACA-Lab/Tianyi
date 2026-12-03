@@ -1,0 +1,15 @@
+{
+  "repo_id": "ubermenchh/sd-class-butterflies-32",
+  "revision": "49bab4096b5385554b1534c2b95fd520c4475f8f",
+  "component_layout": "flat",
+  "num_inference_steps": 1000,
+  "batch_size": 100,
+  "generator_device": "cuda",
+  "evaluation": {
+    "profile": "a100-cu117-eval",
+    "batch_size": 32,
+    "kid_seed": 42,
+    "reference_resize": 32,
+    "reference_resampling": "LANCZOS"
+  }
+}

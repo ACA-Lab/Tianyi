@@ -15,7 +15,7 @@ DATASET = "imageomics/Curated_GoldStandard_Hoyal_Cuthill"
 REVISION = "1494b74b658f2312cb342b0ff1f64eeb5ae8ac0c"
 
 
-def prepare_reference(output, reference_size):
+def prepare_reference(output, reference_size, resampling):
     archive = hf_hub_download(
         DATASET, "Curated_GS_Cuthill.zip", revision=REVISION, repo_type="dataset"
     )
@@ -35,7 +35,7 @@ def prepare_reference(output, reference_size):
                 else:
                     with Image.open(file) as image:
                         image.convert("RGB").resize(
-                            (reference_size, reference_size), Image.Resampling.BICUBIC
+                            (reference_size, reference_size), resampling
                         ).save(destination)
 
 
@@ -52,7 +52,11 @@ def main():
         raise ValueError("Expected the 100 numbered PNGs from the seed-42 evaluation")
     prepare_inception()
     with tempfile.TemporaryDirectory() as directory:
-        prepare_reference(Path(directory), protocol["reference_resize"])
+        prepare_reference(
+            Path(directory),
+            protocol["reference_resize"],
+            Image.Resampling[protocol.get("reference_resampling", "BICUBIC")],
+        )
         fid_score, kid_score = score_folders(
             generated,
             directory,
