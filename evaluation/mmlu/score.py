@@ -1,23 +1,18 @@
-"""Run the pinned EleutherAI MMLU tasks and write the official results and sample logs."""
+"""Score all 57 MMLU subjects with the pinned EleutherAI harness."""
 
 import argparse
 import json
+import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tempfile import mkdtemp
 
 from huggingface_hub import snapshot_download
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--output-dir", type=Path, required=True)
-    args = parser.parse_args()
-    config = json.loads(
-        (Path("tianyi/models") / args.model / "config.json").read_text()
-    )
-    model_path = snapshot_download(**config["checkpoint"])
+def score_tasks(config, checkpoint, tasks, output, gpu=None):
     subprocess.run(
         [
             sys.executable,
@@ -27,13 +22,13 @@ def main():
             "--model",
             "hf",
             "--model_args",
-            f"pretrained={model_path}",
+            f"pretrained={checkpoint}",
             "dtype=bfloat16",
             f"max_length={config['max_length']}",
             "trust_remote_code=False",
             "use_fast_tokenizer=True",
             "--tasks",
-            "mmlu",
+            tasks,
             "--num_fewshot",
             "5",
             "--batch_size",
@@ -45,10 +40,69 @@ def main():
             *config["chat_options"],
             "--log_samples",
             "--output_path",
-            str(args.output_dir),
+            str(output),
         ],
         check=True,
+        env={**os.environ, "CUDA_VISIBLE_DEVICES": gpu} if gpu else None,
     )
+
+
+def merge_shards(subjects, directories):
+    scores = {}
+    for tasks, directory in zip(subjects, directories, strict=True):
+        for task in tasks:
+            (log,) = directory.glob(f"samples_{task}_*.jsonl")
+            with log.open() as file:
+                answers = [json.loads(line)["acc"] for line in file]
+            scores[task] = {"correct": int(sum(answers)), "questions": len(answers)}
+    count = sum(s["questions"] for s in scores.values())
+    if len(scores) != 57 or count != 14042:
+        raise ValueError(
+            f"Incomplete MMLU results: {len(scores)} subjects, {count} questions"
+        )
+    correct = sum(s["correct"] for s in scores.values())
+    return {
+        "accuracy": correct / count,
+        "correct": correct,
+        "questions": count,
+        "per_subject": scores,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    model_dir = Path("tianyi/models") / args.model
+    config = json.loads((model_dir / "config.json").read_text())
+    checkpoint = snapshot_download(**config["checkpoint"])
+    if "subject_shards" not in config:
+        score_tasks(config, checkpoint, "mmlu", args.output_dir)
+        return
+    subjects = json.loads((model_dir / config["subject_shards"]).read_text())
+    gpus = subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"], text=True
+    ).splitlines()
+    run_dir = Path(mkdtemp(prefix="shards-", dir=args.output_dir))
+    directories = [run_dir / f"group-{i}" for i in range(len(subjects))]
+    with ThreadPoolExecutor(max_workers=len(subjects)) as pool:
+        workers = [
+            pool.submit(
+                score_tasks,
+                config,
+                checkpoint,
+                ",".join(tasks),
+                directory / "results.json",
+                gpu,
+            )
+            for tasks, directory, gpu in zip(subjects, directories, gpus, strict=True)
+        ]
+        for worker in workers:
+            worker.result()
+    result = merge_shards(subjects, directories)
+    (run_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(f"{result['correct']}/{result['questions']} ({result['accuracy']:.6f})")
 
 
 if __name__ == "__main__":

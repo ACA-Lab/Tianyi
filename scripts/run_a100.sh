@@ -340,7 +340,10 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/mmlu-t5gemma:/opt/sdxs/lib/python3.10/site-packages:/opt/tianyi/lm-eval)
                 ;;
-            a100-cu124-mmlu)
+            a100-cu124-mmlu|a100-cu124-mmlu-sharded)
+                if [[ "$profile" = a100-cu124-mmlu-sharded ]]; then
+                    GPU_ID=${GPU_ID:-0,1,2,3,4}
+                fi
                 required_label=io.github.aca-lab.tianyi.mmlu
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lm-eval:/opt/tianyi/wan22-torch25)
