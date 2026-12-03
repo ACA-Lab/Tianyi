@@ -741,6 +741,14 @@ RUN . /opt/tianyi/model-sources.env \
     && curl -fsSL "$reid/PIPELINE_LICENSE" -o "$root/reid/LICENSE"
 LABEL io.github.aca-lab.tianyi.krea2-edit=1
 
+ARG KREA2_OSTRIS_EDIT_REVISION
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/krea2-edit/outfit \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://huggingface.co/ostris/Krea2OstrisEdit/resolve/$KREA2_OSTRIS_EDIT_REVISION/pipeline.py" -o "$root/pipeline.py" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
+LABEL io.github.aca-lab.tianyi.krea2-outfit=1
+
 COPY krea-a100.patch /opt/tianyi/krea-a100.patch
 RUN . /opt/tianyi/video-sources.env \
     && mkdir /opt/phymotion /opt/krea /opt/ComfyUI \

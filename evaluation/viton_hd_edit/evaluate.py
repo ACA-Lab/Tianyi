@@ -1,4 +1,4 @@
-"""Evaluate CATVTON garment extraction or try-on with VITON-HD references."""
+"""Evaluate garment extraction or outfit transfer with VITON-HD references."""
 
 from evaluation.imgedit.evaluate import main
 

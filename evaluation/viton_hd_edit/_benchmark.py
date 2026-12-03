@@ -61,12 +61,17 @@ def prepare(count, config_file, output):
                 "agnostic_mask": f"test/agnostic-mask/{person}_mask.png",
                 "unpaired_garment": f"test/cloth/{pair['garment']}.jpg",
             }
+            names["person"] = names["condition_image"]
+            names["garment_reference"] = names["unpaired_garment"]
+            sample_id = settings.get("sample_id_template", "{person}").format(
+                person=person, position=index + 1
+            )
             paths = [
                 str(source_image(session, names[role], members, output / "inputs"))
                 for role in settings["roles"]
             ]
             request = {
-                "sample_id": person,
+                "sample_id": sample_id,
                 "edit_type": settings["edit_type"],
                 "prompt": settings["instruction"],
                 "image": paths,
@@ -74,7 +79,7 @@ def prepare(count, config_file, output):
                     role: members[names[role]]["sha256"] for role in settings["roles"]
                 },
                 "seed": 42 + index,
-                "output": str(output / "images" / f"{person}.png"),
+                "output": str(output / "images" / f"{sample_id}.png"),
             }
             requests_file.write(json.dumps(request) + "\n")
 
