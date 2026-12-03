@@ -584,6 +584,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AiM Base (M000830)](tianyi/models/aim_base/) | [infer.py](tianyi/models/aim_base/infer.py) | [evaluate.py · ImageNetV2 KID](evaluation/imagenetv2_kid/evaluate.py) | 0.0277782674202967 |
 | [AiM Large (M000831)](tianyi/models/aim_large/) | [infer.py](tianyi/models/aim_large/infer.py) | [evaluate.py · ImageNetV2 KID](evaluation/imagenetv2_kid/evaluate.py) | 0.01791564703677399 |
 | [AiM XL (M000832)](tianyi/models/aim_xlarge/) | [infer.py](tianyi/models/aim_xlarge/infer.py) | [evaluate.py · ImageNetV2 KID](evaluation/imagenetv2_kid/evaluate.py) | 0.012155601483585854 |
+| [CryptoGAN (M000843)](tianyi/models/crypto_gan/) | [infer.py](tianyi/models/crypto_gan/infer.py) | [evaluate.py · Nouns FID/KID](evaluation/nouns/evaluate.py) | FID=187.0874455; KID=0.2246294544 ± 0.0034969104 |
 | [FastGAN Few-Shot Anime Face (M000844)](tianyi/models/fastgan_anime_face/) | [infer.py](tianyi/models/fastgan_anime_face/infer.py) | [evaluate.py · Clean-FID (100 vs 1,000)](evaluation/clean_fid/evaluate.py) | 219.8579034898515 |
 | [FastGAN Few-Shot Painting (M000846)](tianyi/models/fastgan_painting/) | [infer.py](tianyi/models/fastgan_painting/infer.py) | [evaluate.py · WikiArt Clean-FID (100 vs 1,000)](evaluation/clean_fid/evaluate.py) | 232.0704317877609 |
 | [FastGAN Few-Shot Universe (M000848)](tianyi/models/fastgan_universe/) | [infer.py](tianyi/models/fastgan_universe/infer.py) | [evaluate.py · Clean-FID KID (NASA 45)](evaluation/clean_fid/evaluate.py) | 0.08559120036742697 |
