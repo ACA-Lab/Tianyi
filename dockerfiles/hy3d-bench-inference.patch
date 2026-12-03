@@ -1,0 +1,10 @@
+--- a/baselines/core/models/diffusion/flow_matching_sit.py
++++ b/baselines/core/models/diffusion/flow_matching_sit.py
+@@ -197 +197 @@
+-                    new_param[*shapes] = state_dict[key]
++                    new_param[tuple(shapes)] = state_dict[key]
+--- a/baselines/scripts_infer/infer.py
++++ b/baselines/scripts_infer/infer.py
+@@ -170 +170 @@
+-        'mc_algo':              'dmc',
++        'mc_algo':              'mc',

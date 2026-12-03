@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "tencent/HY3D-Bench",
+    "revision": "01b29de156643f9f84cc4bdc94ff0681f54b5755",
+    "filename": "token2048/model_2048token.ckpt"
+  },
+  "vae": {
+    "repo_id": "tencent/Hunyuan3D-2.1",
+    "revision": "0b94677654c57bb9a6b6845cd7b704ccf551d327",
+    "filename": "hunyuan3d-vae-v2-1/model.fp16.ckpt"
+  },
+  "dino": {
+    "repo_id": "facebook/dinov2-large",
+    "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "allow_patterns": ["config.json", "preprocessor_config.json", "model.safetensors"]
+  },
+  "views": {"front": "000.png"},
+  "evaluation_profile": "a100-cu124-hy3d-bench"
+}

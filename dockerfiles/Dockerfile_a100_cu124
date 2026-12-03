@@ -1755,6 +1755,18 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="/opt/tianyi/hunyuan3d21/hy3dshape:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from hy3dshape import Hunyuan3DDiTFlowMatchingPipeline"
 LABEL io.github.aca-lab.tianyi.hunyuan3d21=1
 
+COPY hy3d-bench-inference.patch /tmp/hy3d-bench-inference.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/hy3d-bench && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Tencent-Hunyuan/HY3D-Bench/tar.gz/$HY3D_BENCH_REVISION" -o /tmp/hy3d-bench.tgz \
+    && tar -xzf /tmp/hy3d-bench.tgz --strip-components=1 -C "$root" --wildcards '*/baselines' '*/LICENSE' \
+    && rm /tmp/hy3d-bench.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hy3d-bench-inference.patch \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        pytorch-lightning==2.4.0 torchmetrics==1.6.0 lightning-utilities==0.11.9 path==17.1.1 torchdiffeq==0.2.5 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from baselines.scripts_infer import infer; from baselines.core.models.diffusion.flow_matching_sit import Diffuser"
+LABEL io.github.aca-lab.tianyi.hy3d-bench=1
+
 COPY omnivggt-inference.patch /tmp/omnivggt-inference.patch
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/omnivggt && mkdir -p "$root" \
