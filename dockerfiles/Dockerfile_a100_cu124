@@ -2540,5 +2540,13 @@ RUN root=/opt/tianyi/seedvr2-comfy \
     && PYTHONPATH="$root/deps" python "$root/inference_cli.py" --help >/dev/null
 LABEL io.github.aca-lab.tianyi.seedvr2-comfy=1
 
+COPY seedvr2-still-seeds.patch /tmp/
+RUN root=/opt/tianyi/seedvr2-comfy \
+    && patch -p1 -d "$root" < /tmp/seedvr2-still-seeds.patch \
+    && python -m pip install --no-deps --target "$root/stills" rotary-embedding-torch==0.5.3 beartype==0.23.1 \
+    && PYTHONPATH="/opt/tianyi/diffusers038:$root/stills:$root/deps" python "$root/inference_cli.py" --help >/dev/null \
+    && rm /tmp/seedvr2-still-seeds.patch
+LABEL io.github.aca-lab.tianyi.seedvr2-comfy-stills=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

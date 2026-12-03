@@ -1,0 +1,11 @@
+--- a/inference_cli.py
++++ b/inference_cli.py
+@@ -1618,5 +1618,7 @@
+-            for idx, file_path in enumerate(media_files, 1):
++            base_seed = args.seed
++            for idx, file_path in enumerate(media_files, 1):
++                args.seed = base_seed + idx - 1
+                 # Visual separation between files (except before first file)
+                 if idx > 1:
+                     debug.log("", category="none", force=True)
+                     debug.log("━" * 60, category="none", force=True)

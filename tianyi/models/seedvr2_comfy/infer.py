@@ -9,11 +9,16 @@ from pathlib import Path
 from huggingface_hub import snapshot_download
 
 
-def upscale_video(video, output, *, resolution, seed):
+def download_weights():
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     weights = snapshot_download(
         **config["source"], allow_patterns=[config["dit"], config["vae"]]
     )
+    return weights, config["dit"]
+
+
+def upscale_video(video, output, *, resolution, seed):
+    weights, dit = download_weights()
     subprocess.run(
         [
             sys.executable,
@@ -22,7 +27,7 @@ def upscale_video(video, output, *, resolution, seed):
             "--model_dir",
             weights,
             "--dit_model",
-            config["dit"],
+            dit,
             "--output",
             output,
             "--output_format",

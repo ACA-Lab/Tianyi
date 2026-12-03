@@ -440,6 +440,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/invsr/src:/opt/tianyi/invsr:/opt/tianyi/invsr/deps:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=8)
                 ;;
+            a100-cu124-seedvr2-comfy-stills)
+                required_label=io.github.aca-lab.tianyi.seedvr2-comfy-stills
+                required_value=1
+                runtime_env=(--shm-size=24g -e PYTHONPATH=/opt/tianyi/diffusers038:/opt/tianyi/seedvr2-comfy/stills:/opt/tianyi/seedvr2-comfy/deps -e OMP_NUM_THREADS=8 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-seedvr2-comfy)
                 required_label=io.github.aca-lab.tianyi.seedvr2-comfy
                 required_value=1
