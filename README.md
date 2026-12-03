@@ -437,6 +437,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FastWan QAD 1.3B SA2 (M000648)](tianyi/models/fastwan_qad_1_3b_sa2/) | [infer.py](tianyi/models/fastwan_qad_1_3b_sa2/infer.py) | [evaluate.py · VBench 17-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.7100621915364974 |
 | [FastWan2.1 T2V-1.3B (M000649)](tianyi/models/fastwan21_t2v_1_3b/) | [infer.py](tianyi/models/fastwan21_t2v_1_3b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.705553 |
 | [FastWan2.2 TI2V-5B FullAttn (M000650)](tianyi/models/fastwan22_ti2v_5b_fullattn/) | [infer.py](tianyi/models/fastwan22_ti2v_5b_fullattn/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.677905 |
+| [Cozy Book 800 (M000652)](tianyi/models/cozy_book_800/) | [infer.py](tianyi/models/cozy_book_800/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [FFusion XL DreamShaper LoRA (M000653)](tianyi/models/ffusion_xl_dreamshaper_lora/) | [infer.py](tianyi/models/ffusion_xl_dreamshaper_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [FFusionXL BASE (M000654)](tianyi/models/ffusion_xl_base/) | [infer.py](tianyi/models/ffusion_xl_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.893750 |
 | [ffxxxx/sd-class-butterflies-32 (M000655)](tianyi/models/ffxxxx_butterflies_32/) | [infer.py](tianyi/models/ffxxxx_butterflies_32/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 336.8129052119012 |
