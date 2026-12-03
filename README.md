@@ -206,6 +206,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Protogen x5.3 (M000449)](tianyi/models/protogen_x5_3/) | [infer.py](tianyi/models/protogen_x5_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Protogen x5.8 (M000450)](tianyi/models/protogen_x5_8/) | [infer.py](tianyi/models/protogen_x5_8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Aesthetic Anime FLUX LoRA (M000452)](tianyi/models/flux_aesthetic_anime/) | [infer.py](tianyi/models/flux_aesthetic_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
+| [FLUX Monochrome Manga (M000453)](tianyi/models/flux_monochrome_manga/) | [infer.py](tianyi/models/flux_monochrome_manga/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [FLUX Synthetic Anime (M000454)](tianyi/models/flux_synthetic_anime/) | [infer.py](tianyi/models/flux_synthetic_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [OpenDalle (M000456)](tianyi/models/opendalle/) | [infer.py](tianyi/models/opendalle/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [OpenDalle v1.1 (M000457)](tianyi/models/open_dalle_v1_1/) | [infer.py](tianyi/models/open_dalle_v1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |

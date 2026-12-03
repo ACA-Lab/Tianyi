@@ -1,0 +1,21 @@
+{
+  "external_transformer": {
+    "repo_id": "dataautogpt3/FLUX-MonochromeManga",
+    "revision": "0f2f63222df9a59f96344a0240ef35d13e9dd1fd",
+    "allow_patterns": [
+      "FLUX-DEV_MonochromeManga.safetensors"
+    ]
+  },
+  "dtype": "bfloat16",
+  "cpu_offload": true,
+  "transformer_file": "FLUX-DEV_MonochromeManga.safetensors",
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 768,
+    "height": 768,
+    "guidance_scale": 3.5,
+    "num_inference_steps": 25,
+    "max_sequence_length": 512,
+    "num_images_per_prompt": 1
+  }
+}
