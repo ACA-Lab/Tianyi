@@ -1,0 +1,54 @@
+--- a/ng_model_gym/core/model/base_ng_model.py
++++ b/ng_model_gym/core/model/base_ng_model.py
+@@ -7,11 +7,6 @@
+ from typing import Any, Dict, Optional, Tuple
+
+ import torch
+-from executorch.backends.arm.quantizer.arm_quantizer import (
+-    QuantizationConfig,
+-    TOSAQuantizer,
+-)
+-from executorch.backends.arm.tosa.specification import TosaSpecification
+ from torch import nn
+ from torch.fx import GraphModule
+ from torch.nn.modules.module import T
+@@ -197,6 +192,12 @@
+         Must be done before training starts.
+         """
+
++        from executorch.backends.arm.quantizer.arm_quantizer import (
++            QuantizationConfig,
++            TOSAQuantizer,
++        )
++        from executorch.backends.arm.tosa.specification import TosaSpecification
++
+         logger.info("Preparing model for QAT")
+
+         # Check layer has not already been quantized
+--- a/ng_model_gym/core/evaluator/metrics.py
++++ b/ng_model_gym/core/evaluator/metrics.py
+@@ -4,11 +4,10 @@
+
+ import logging
+ from functools import cache
+ from typing import Literal
+
+-import pyiqa
+ import torch
+ from torchmetrics import Metric
+ from torchmetrics.functional.image import peak_signal_noise_ratio
+ from torchmetrics.image.ssim import StructuralSimilarityIndexMeasure
+
+@@ -116,10 +115,12 @@
+
+
+ @cache
+ def _get_stlpips_metric(device):
+     """Gets the STLPIPS metric for a given device"""
++    import pyiqa
++
+     with suspend_tqdm_bar():
+         return pyiqa.create_metric("stlpips-vgg", device=device)
+
+
+ def calculate_stlpips(preds: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:

@@ -1,0 +1,76 @@
+{
+  "config_schema_version": "9",
+  "model": {
+    "name": "NSS-v1",
+    "model_source": "prebuilt",
+    "scale": 2.0,
+    "recurrent_samples": 16,
+    "quality": "high",
+    "processing_backend": "torch",
+    "nss_v1_luma_derivative": true,
+    "nss_v1_sharp_theta": true,
+    "gt_history_augmentation": true,
+    "gt_history_augmentation_chance": 30.0
+  },
+  "dataset": {
+    "name": "NSS",
+    "version": "1",
+    "path": {},
+    "exposure": 2,
+    "tonemapper": "reinhard",
+    "health_check": false,
+    "gt_augmentation": false,
+    "num_workers": 1,
+    "prefetch_factor": 1
+  },
+  "output": {
+    "dir": "/outputs",
+    "export_frame_png": true,
+    "export": {
+      "dynamic_shape": true,
+      "vgf_output_dir": "./output/vgf/nss-v1"
+    }
+  },
+  "metrics": [
+    "PSNR",
+    "SSIM",
+    "tPSNR"
+  ],
+  "train": {
+    "batch_size": 8,
+    "seed": 42,
+    "perform_validate": true,
+    "compile": false,
+    "validate_frequency": 1,
+    "fp32": {
+      "number_of_epochs": 15,
+      "checkpoints": {
+        "dir": "./output/checkpoints/nss-v1/fp32"
+      },
+      "lr_scheduler": {
+        "type": "cosine_annealing",
+        "warmup_percentage": 0.05,
+        "min_lr": 1e-06
+      },
+      "optimizer": {
+        "optimizer_type": "adam_w",
+        "learning_rate": 0.001
+      }
+    },
+    "qat": {
+      "number_of_epochs": 2,
+      "checkpoints": {
+        "dir": "./output/checkpoints/nss-v1/qat"
+      },
+      "lr_scheduler": {
+        "type": "cosine_annealing",
+        "warmup_percentage": 0.05,
+        "min_lr": 1e-06
+      },
+      "optimizer": {
+        "optimizer_type": "adam_w",
+        "learning_rate": 0.0001
+      }
+    }
+  }
+}
