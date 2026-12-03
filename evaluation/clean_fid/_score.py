@@ -12,6 +12,7 @@ from cleanfid import fid
 from evaluation.clean_fid._reference import cifar_test, lsun_validation
 from evaluation.clean_fid.inaturalist import cat_photos
 from evaluation.clean_fid.metrics import prepare_inception, score_folders
+from evaluation.commons_portraits.data import references
 
 FFHQ_STATS = "ffhq_clean_trainval70k_256.npz"
 FFHQ_SHA256 = "7b519e2f3dca4f5055fe912248348f0b7cd20f1c7861dab791da8e610b87a4a6"
@@ -66,6 +67,10 @@ def main():
             reference.mkdir()
             if dataset == "cifar10_test":
                 count = cifar_test(reference)
+            elif dataset == "commons2025_portraits":
+                for position, image in references():
+                    image.save(reference / f"{position:03d}.png")
+                count = len(list(reference.glob("*.png")))
             elif dataset == "inaturalist_cats":
                 count = cat_photos(reference)
             else:
