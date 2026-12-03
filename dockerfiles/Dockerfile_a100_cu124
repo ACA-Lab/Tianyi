@@ -1293,7 +1293,19 @@ RUN . /opt/tianyi/video-sources.env \
     && cd "$src" && PATH="$root/env/bin:$PATH" TORCH_CUDA_ARCH_LIST=8.0 MAX_JOBS=4 \
         LIBRARY_PATH="$CUDA_HOME/targets/x86_64-linux/lib/stubs" "$py" setup.py build_ext --build-lib "$src" \
     && "$py" -c "import torch, flash_attn_2_cuda, turbo_diffusion_ops" \
-    && rm -rf build "$cutlass/include" "$cutlass/tools" /tmp/turbo-cutlass.tgz /tmp/turbodiffusion.tgz /tmp/turbodiffusion-a100.patch
+    && rm -rf build /tmp/turbo-cutlass.tgz /tmp/turbodiffusion.tgz /tmp/turbodiffusion-a100.patch
+
+FROM turbodiffusion_build AS turbowan13_build
+COPY turbowan13-torch26.patch /tmp/turbowan13-torch26.patch
+RUN src=/opt/tianyi/turbodiffusion/src && root=/opt/tianyi/turbowan13 \
+    && mkdir -p "$root/source/turbodiffusion" \
+    && cp -a "$src/turbodiffusion/rcm" "$src/turbodiffusion/SLA" "$root/source/turbodiffusion/" \
+    && patch -d "$root/source" -p1 < /tmp/turbowan13-torch26.patch \
+    && /opt/python310/bin/python -m venv --system-site-packages "$root/env" && py="$root/env/bin/python" \
+    && "$py" -m pip install --no-cache-dir fvcore==0.1.5.post20221221 loguru==0.7.3 nvidia-ml-py==12.560.30 pandas==2.3.3 \
+    && cd "$src" && LIBRARY_PATH="$CUDA_HOME/targets/x86_64-linux/lib/stubs" "$py" setup.py build_ext --build-lib "$root" --build-temp /tmp/turbo26-build \
+    && cd "$root" && "$py" -c "import torch, turbo_diffusion_ops" \
+    && rm -rf "$src/turbodiffusion/ops/cutlass/include" "$src/turbodiffusion/ops/cutlass/tools" /tmp/turbo26-build /tmp/turbowan13-torch26.patch
 
 FROM geometry_build AS flashvsr_build
 RUN . /opt/tianyi/model-sources.env \
@@ -1845,8 +1857,10 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/minisora-python.tgz /tmp/minisora.tgz
 LABEL io.github.aca-lab.tianyi.minisora=1
 
-COPY --from=turbodiffusion_build /opt/tianyi/turbodiffusion /opt/tianyi/turbodiffusion
+COPY --from=turbowan13_build /opt/tianyi/turbodiffusion /opt/tianyi/turbodiffusion
 LABEL io.github.aca-lab.tianyi.turbodiffusion=1
+COPY --from=turbowan13_build /opt/tianyi/turbowan13 /opt/tianyi/turbowan13
+LABEL io.github.aca-lab.tianyi.turbowan13=1
 
 
 # Plain CUDA 12.4 launches use the original system Python.

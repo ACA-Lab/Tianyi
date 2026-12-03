@@ -1,0 +1,22 @@
+--- a/turbodiffusion/SLA/kernel.py
++++ b/turbodiffusion/SLA/kernel.py
+@@ -61,2 +61 @@
+-        if L - idx_n * BLOCK_N < BLOCK_N:
+-            qk = tl.where(n_mask[None, :], qk, float("-inf"))
++        qk = tl.where(n_mask[None, :], qk, float("-inf"))
+--- a/turbodiffusion/rcm/networks/wan2pt1.py
++++ b/turbodiffusion/rcm/networks/wan2pt1.py
+@@ -273 +273 @@
+-        x = self.o(x)
++        x = self.o(x.to(self.o.weight.dtype))
+@@ -299 +299 @@
+-        x = self.o(x)
++        x = self.o(x.to(self.o.weight.dtype))
+@@ -351 +351 @@
+-        x = self.o(x)
++        x = self.o(x.to(self.o.weight.dtype))
+--- a/turbodiffusion/rcm/utils/a2a_cp.py
++++ b/turbodiffusion/rcm/utils/a2a_cp.py
+@@ -199 +199 @@
+-        results = super().forward(query, key, value, *args, **kwargs)
++        results = super().forward(query, key.to(query.dtype), value.to(query.dtype), *args, **kwargs)
