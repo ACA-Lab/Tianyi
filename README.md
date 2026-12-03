@@ -1389,6 +1389,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Supermarionation (M002107)](tianyi/models/supermarionation/) | [infer.py](tianyi/models/supermarionation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [SD Class Butterflies 32 (M002108)](tianyi/models/sd_class_butterflies_32/) | [infer.py](tianyi/models/sd_class_butterflies_32/infer.py) | [evaluate.py · Clean-FID](evaluation/butterfly/evaluate.py) | 324.7670363146152 |
 | [FLUX Modern Pixel Art LoRA (M002110)](tianyi/models/umeairt_flux_modern_pixel_art/) | [infer.py](tianyi/models/umeairt_flux_modern_pixel_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9375 |
+| [UnfilteredAI NSFW-gen (M002111)](tianyi/models/unfilteredai_gen/) | [infer.py](tianyi/models/unfilteredai_gen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [UnfilteredAI NSFW-GEN Anime (M002112)](tianyi/models/unfilteredai_anime/) | [infer.py](tianyi/models/unfilteredai_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [UnfilteredAI NSFW-GEN Anime v2 (M002113)](tianyi/models/unfilteredai_anime_v2/) | [infer.py](tianyi/models/unfilteredai_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [UnfilteredAI NSFW-gen v2 (M002114)](tianyi/models/unfilteredai_gen_v2/) | [infer.py](tianyi/models/unfilteredai_gen_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
