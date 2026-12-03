@@ -1,0 +1,5 @@
+{
+  "repo_id": "Junyi42/MonST3R_PO-TA-S-W_ViTLarge_BaseDecoder_512_dpt",
+  "revision": "1ea2a9eade23a10898ec73be3fd44b5aa4ea0255",
+  "allow_patterns": ["config.json", "model.safetensors"]
+}

@@ -580,6 +580,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Joyfox Qwen Image Edit 2511 Upscale2K (M000969)](tianyi/models/joyfox_qwen_edit_2511_upscale_2k/) | [infer.py](tianyi/models/joyfox_qwen_edit_2511_upscale_2k/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.37 |
 | [Joyfox Qwen Meitu (M000970)](tianyi/models/joyfox_qwen_meitu/) | [infer.py](tianyi/models/joyfox_qwen_meitu/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.782 |
 | [VOXO (M000977)](tianyi/models/voxo/) | [infer.py](tianyi/models/voxo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
+| [MonST3R (M000979)](tianyi/models/monst3r/) | [infer.py](tianyi/models/monst3r/infer.py) | [evaluate.py · NYUv2 repeated-frame AbsRel](evaluation/nyuv2_repeated_frame/evaluate.py) | 0.05073030665516853 |
 | [Pokémon Stable Diffusion (M000980)](tianyi/models/pokemon_stable_diffusion/) | [infer.py](tianyi/models/pokemon_stable_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.11875 |
 | [LTX-2 Cakeify (M000981)](tianyi/models/ltx2_cakeify/) | [infer.py](tianyi/models/ltx2_cakeify/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7626499032868579 |
 | [LTX-2 Eat (M000982)](tianyi/models/ltx2_eat/) | [infer.py](tianyi/models/ltx2_eat/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.732558 |

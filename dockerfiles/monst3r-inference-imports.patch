@@ -1,0 +1,28 @@
+--- a/dust3r/utils/misc.py
++++ b/dust3r/utils/misc.py
+@@ -7 +6,0 @@
+-from dust3r.utils.vo_eval import save_trajectory_tum_format
+@@ -146,0 +146,2 @@
++    from dust3r.utils.vo_eval import save_trajectory_tum_format
++
+--- a/dust3r/model.py
++++ b/dust3r/model.py
+@@ -16 +15,0 @@
+-from third_party.raft import load_RAFT
+--- a/dust3r/inference.py
++++ b/dust3r/inference.py
+@@ -9 +8,0 @@
+-from dust3r.viz import SceneViz, auto_cam_size
+@@ -33,0 +33,2 @@
++    from dust3r.viz import SceneViz, auto_cam_size
++
+--- a/dust3r/utils/image.py
++++ b/dust3r/utils/image.py
+@@ -17 +16,0 @@
+-import matplotlib.pyplot as plt
+@@ -338,0 +338,2 @@
++        import matplotlib.pyplot as plt
++
+@@ -360,0 +362,2 @@
++        import matplotlib.pyplot as plt
++

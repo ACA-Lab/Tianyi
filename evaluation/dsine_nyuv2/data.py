@@ -12,7 +12,7 @@ ARCHIVE = "https://drive.usercontent.google.com/download?id=1u6_-Zvg7ufKwlq0ManQ
 SUFFIXES = {"rgb": "img.png", "normal": "normal.png", "intrins": "intrins.npy"}
 
 
-def frames(*roles):
+def frames(*roles, only=None):
     cache = Path(torch.hub.get_dir()) / "datasets" / "dsine-nyuv2"
     with (
         requests.Session() as session,
@@ -21,6 +21,8 @@ def frames(*roles):
         for line in rows:
             row = json.loads(line)
             index = row["index"]
+            if only is not None and index != only:
+                continue
             paths = []
             for role in roles:
                 spec = row[role]
