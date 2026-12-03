@@ -1,0 +1,16 @@
+{
+  "embedding": {
+    "repo_id": "Conflictx/CGI_Animation",
+    "revision": "2cb441939859ccfae80cccf61c2d50f07dd36a29",
+    "filename": "CGI_Animation.pt"
+  },
+  "token": "CGI_Animation",
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 4,
+    "guidance_scale": 7.5,
+    "negative_prompt": null
+  }
+}
