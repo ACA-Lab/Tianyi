@@ -1,0 +1,16 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "seawolf2357/ntower",
+    "revision": "286feaf49a72bb784f3c5889aa56439aff248474",
+    "filename": "ntower.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256
+  }
+}
