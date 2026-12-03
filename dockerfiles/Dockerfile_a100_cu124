@@ -2602,3 +2602,16 @@ RUN root=/opt/tianyi/nextstep && mkdir -p "$root" \
     && "$py" -m pip check \
     && rm /tmp/nextstep-python.tgz
 LABEL io.github.aca-lab.tianyi.nextstep=1
+
+# Nitro-E shares the Python 3.10 Torch runtime and pins its Diffusers API.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/nitro-e && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/AMD-AGI/Nitro-E/tar.gz/$NITRO_E_REVISION" -o /tmp/nitro-e.tgz \
+    && source="Nitro-E-$NITRO_E_REVISION" \
+    && tar -xzf /tmp/nitro-e.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/core/__init__.py" "$source/core/models" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" diffusers==0.32.2 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/allegro-caption" /opt/python310/bin/python -c \
+        "from core.models.emmdit_pipeline import EMMDiTPipeline; from core.models.transformer_emmdit import EMMDiTTransformer; import bs4, ftfy" \
+    && rm /tmp/nitro-e.tgz
+LABEL io.github.aca-lab.tianyi.nitro-e=1

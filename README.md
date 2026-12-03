@@ -104,6 +104,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Softserve Anime (M000133)](tianyi/models/softserve_anime/) | [infer.py](tianyi/models/softserve_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [FLUX The Point LoRA (M000134)](tianyi/models/the_point_flux/) | [infer.py](tianyi/models/the_point_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [Sulphur 2 Q4_K_M (aman5g) (M000136)](tianyi/models/sulphur_2_q4_k_m/) | [infer.py](tianyi/models/sulphur_2_q4_k_m/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.569649 |
+| [Nitro-E (M000138)](tianyi/models/nitro_e/) | [infer.py](tianyi/models/nitro_e/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [ThisPerson for Qwen Image Edit 2509 (M000140)](tianyi/models/qwen_edit_thisperson/) | [infer.py](tianyi/models/qwen_edit_thisperson/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.7 |
 | [RPG v4 (M000141)](tianyi/models/rpg_v4/) | [infer.py](tianyi/models/rpg_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [FLUX Fusion DS v0 FP8 (M000143)](tianyi/models/flux_fusion_ds_v0_fp8/) | [infer.py](tianyi/models/flux_fusion_ds_v0_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85625 |

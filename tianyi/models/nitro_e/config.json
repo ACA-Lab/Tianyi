@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repo_id": "amd/Nitro-E",
+    "revision": "3ad0c9fd2087ac6f99f26db5318837aa1c7fe385",
+    "filename": "Nitro-E-512px-dist.safetensors"
+  },
+  "text_encoder": {
+    "repo_id": "LLM-Research/Llama-3.2-1B",
+    "revision": "f7ddf3cb35b6165028f31fb4ecabc2abb70faa30",
+    "files": {
+      "model.safetensors": "68a2e4be76fa709455a60272fba8e512c02d81c46e6c671cc9449e374fd6809a",
+      "config.json": "bfb5d39c327ee5c3a65e3574596ff30b052a445cfc59a25bdf3b4c0c5a44f4d2",
+      "generation_config.json": "da81b0dd4001a8e19fb5840d2b524f6957f44ddde6f5c3fe32b1f36cef5205bf",
+      "special_tokens_map.json": "cc2e013b7545f183ef03e079a3c91c6f364fa37e4068c512d7dd843e59024535",
+      "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "tokenizer_config.json": "8004530facf809ac432114de2a4dcc65fcb632da5ec16d666091aeb6a2ee444a"
+    }
+  },
+  "vae": {
+    "repo_id": "mit-han-lab/dc-ae-f32c32-sana-1.0-diffusers",
+    "revision": "87206e76fe098c833d42e5c692247b1ef014ea41",
+    "files": {
+      "diffusion_pytorch_model.safetensors": "15a4b09e56d95b768a0ec9da50b702e21d920333fc9b3480d66bb5c7fad9d87f",
+      "config.json": "604288647c7e5b7db62d3b1dc771dfee72dacd5f713c9b0b96ae5333a47299ee"
+    }
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 4,
+    "guidance_scale": 0.0,
+    "negative_prompt": "",
+    "max_sequence_length": 128,
+    "eta": 0.0,
+    "num_images_per_prompt": 1,
+    "clean_caption": true,
+    "use_resolution_binning": false
+  }
+}

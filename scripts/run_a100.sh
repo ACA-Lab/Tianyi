@@ -103,6 +103,11 @@ case "$profile" in
                 bin=/opt/tianyi/minisora/python/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/minisora/src)
                 ;;
+            a100-cu124-nitro-e)
+                required_label=io.github.aca-lab.tianyi.nitro-e
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/nitro-e:/opt/tianyi/nitro-e/deps:/opt/tianyi/allegro-caption)
+                ;;
             a100-cu124-nextstep)
                 required_label=io.github.aca-lab.tianyi.nextstep
                 required_value=1
