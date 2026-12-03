@@ -1,0 +1,5 @@
+{
+  "checkpoint": {"repo_id": "Intel/ldm3d-sr", "revision": "6e208e7b2d9ad9ed5bfc1a20ccf998324cf7d961"},
+  "evaluation_profile": "a100-cu124-ldm3d-sr",
+  "generation": {"num_inference_steps": 30, "guidance_scale": 9.0, "noise_level": 20, "eta": 0.0, "target_res": [512, 512]}
+}

@@ -1499,6 +1499,13 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root/src" /opt/python310/bin/python -c "from streamvggt.models.streamvggt import StreamVGGT; from streamvggt.utils.load_fn import load_and_preprocess_images"
 LABEL io.github.aca-lab.tianyi.streamvggt=1
 
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/ldm3d-sr && mkdir -p "$root" \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$LDM3D_SR_PIPELINE_REVISION/examples/community/pipeline_stable_diffusion_upscale_ldm3d.py" -o "$root/pipeline_stable_diffusion_upscale_ldm3d.py" \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$LDM3D_SR_PIPELINE_REVISION/LICENSE" -o "$root/LICENSE" \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from pipeline_stable_diffusion_upscale_ldm3d import StableDiffusionUpscaleLDM3DPipeline"
+LABEL io.github.aca-lab.tianyi.ldm3d-sr=1
+
 # The complete MapAnything weights include the DINO encoder.
 COPY mapanything-local-dino.patch /tmp/mapanything-local-dino.patch
 RUN . /opt/tianyi/model-sources.env \

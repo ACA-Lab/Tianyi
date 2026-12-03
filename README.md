@@ -572,6 +572,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [TwinFlow Z Image Turbo (M000895)](tianyi/models/twinflow_z_image_turbo/) | [infer.py](tianyi/models/twinflow_z_image_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
 | [InstantX Qwen Image ControlNet Inpainting (M000901)](tianyi/models/instantx_qwen_controlnet_inpaint/) | [infer.py](tianyi/models/instantx_qwen_controlnet_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.502 |
 | [Instruct Cartoonizer (M000904)](tianyi/models/instruct_cartoonizer/) | [infer.py](tianyi/models/instruct_cartoonizer/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.454 |
+| [Intel LDM3D-SR (M000909)](tianyi/models/ldm3d_sr/) | [infer.py](tianyi/models/ldm3d_sr/infer.py) | [evaluate.py · ETH3D RGB PSNR and depth AbsRel](evaluation/eth3d_rgbd_super_resolution/evaluate.py) | 21.7567617078095 |
 | [GTA5 Artwork Diffusion (M000912)](tianyi/models/gta5_artwork_diffusion/) | [infer.py](tianyi/models/gta5_artwork_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Marvel What If Diffusion (M000913)](tianyi/models/marvel_what_if_diffusion/) | [infer.py](tianyi/models/marvel_what_if_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
 | [SynthwavePunk v2 (M000914)](tianyi/models/synthwave_punk_v2/) | [infer.py](tianyi/models/synthwave_punk_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |

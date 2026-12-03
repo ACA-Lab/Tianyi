@@ -141,6 +141,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/streamvggt/src)
                 ;;
+            a100-cu124-ldm3d-sr)
+                required_label=io.github.aca-lab.tianyi.ldm3d-sr
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ldm3d-sr -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-mapanything)
                 required_label=io.github.aca-lab.tianyi.mapanything
                 required_value=1
