@@ -537,6 +537,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Meissonic (M001252)](tianyi/models/meissonic/) | [infer.py](tianyi/models/meissonic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48124999999999996 |
 | [LongCat-Image (M001253)](tianyi/models/longcat_image/) | [infer.py](tianyi/models/longcat_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [LongCat-Image-Dev (M001254)](tianyi/models/longcat_image_dev/) | [infer.py](tianyi/models/longcat_image_dev/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
+| [LongCat-Image-Edit (M001255)](tianyi/models/longcat_image_edit/) | [infer.py](tianyi/models/longcat_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.79 |
 | [MagicalMix v2 (M001258)](tianyi/models/magical_mix_v2/) | [infer.py](tianyi/models/magical_mix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
 | [Diffusion-DPO SD1.5 (M001263)](tianyi/models/dpo_sd15_text2image_v1/) | [infer.py](tianyi/models/dpo_sd15_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Diffusion-DPO SDXL (M001264)](tianyi/models/dpo_sdxl_text2image_v1/) | [infer.py](tianyi/models/dpo_sdxl_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
