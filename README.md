@@ -281,6 +281,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Fluently XL v4 (M000672)](tianyi/models/fluently_xl_v4/) | [infer.py](tianyi/models/fluently_xl_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
 | [FlyMyAI Qwen Edit 2509 InScene (M000674)](tianyi/models/qwen_edit_inscene_2509/) | [infer.py](tianyi/models/qwen_edit_inscene_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.752 |
 | [FlyMyAI Qwen Edit InScene (M000675)](tianyi/models/qwen_edit_inscene/) | [infer.py](tianyi/models/qwen_edit_inscene/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.77 |
+| [FLUX 80s Cyberpunk LoRA (M000677)](tianyi/models/fofr_flux_80s_cyberpunk/) | [infer.py](tianyi/models/fofr_flux_80s_cyberpunk/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
 | [Kontext JPEG Compression Fix (M000679)](tianyi/models/kontext_jpeg_compression_fix/) | [infer.py](tianyi/models/kontext_jpeg_compression_fix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |
 | [Kontext Make Person Real (M000680)](tianyi/models/kontext_make_person_real/) | [infer.py](tianyi/models/kontext_make_person_real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
 | [FrankCCCCC/cfm-cifar10-32 (M000691)](tianyi/models/cfm_cifar10_32/) | [infer.py](tianyi/models/cfm_cifar10_32/infer.py) | [evaluate.py · CIFAR-10 Clean-FID](evaluation/clean_fid/evaluate.py) | 163.73532366429407 |
