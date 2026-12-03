@@ -148,6 +148,15 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH=/opt/tianyi/kontext041 /opt/sdxs/bin/python -c "from diffusers import FluxKontextPipeline; from peft import PeftModel"
 LABEL io.github.aca-lab.tianyi.kontext041=1
 
+# ICEdit's MoE checkpoint requires its authors' matching Diffusers and PEFT implementations.
+COPY icedit/NOTICE /opt/tianyi/icedit/NOTICE
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/icedit \
+    && curl -fsSL "https://codeload.github.com/River-Zhang/ICEdit/tar.gz/$ICEDIT_MOE_REVISION" \
+        | tar -xz --strip-components=1 --wildcards -C "$root" '*/icedit' '*/LICENSE' \
+    && PYTHONPATH="$root/icedit" /opt/python310/bin/python -c "from diffusers import FluxFillPipeline; from peft import PeftModel"
+LABEL io.github.aca-lab.tianyi.icedit-moe=1
+
 
 # UltraFlux supplies its partitioned pipeline, transformer, and tiled VAE.
 RUN . /opt/tianyi/model-sources.env \

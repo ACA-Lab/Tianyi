@@ -1,0 +1,14 @@
+{
+  "repo_id": "black-forest-labs/FLUX.1-Fill-dev",
+  "revision": "358293da0354175698b67ec8299acf928313a78a",
+  "lora": {
+    "repo_id": "sanaka87/ICEdit-MoE-LoRA",
+    "revision": "b244338fc5b711e2bf3813dd1dac80e38d261286",
+    "weight_name": "ICEdit-MoE-LoRA.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 50,
+    "max_sequence_length": 512
+  }
+}

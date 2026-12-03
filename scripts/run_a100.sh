@@ -592,6 +592,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56)
                 ;;
+            a100-cu124-icedit-moe)
+                required_label=io.github.aca-lab.tianyi.icedit-moe
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/icedit/icedit)
+                ;;
             a100-cu124-instructir)
                 required_label=io.github.aca-lab.tianyi.instructir
                 required_value=1
