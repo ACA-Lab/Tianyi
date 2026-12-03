@@ -202,6 +202,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Anything v4.5 (M000376)](tianyi/models/anything_v4_5/) | [infer.py](tianyi/models/anything_v4_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Photorealistic Fuen v1 (M000377)](tianyi/models/photorealistic_fuen_v1/) | [infer.py](tianyi/models/photorealistic_fuen_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [HLL-5b (M000378)](tianyi/models/hll_5b/) | [infer.py](tianyi/models/hll_5b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
+| [Wan2.2 UnifiedReward Flex (M000381)](tianyi/models/wan22_unifiedreward_flex/) | [infer.py](tianyi/models/wan22_unifiedreward_flex/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.683506 |
 | [Vectorartz Diffusion (M000382)](tianyi/models/vectorartz_diffusion/) | [infer.py](tianyi/models/vectorartz_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Monetico (M000383)](tianyi/models/monetico/) | [infer.py](tianyi/models/monetico/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [IterComp (M000389)](tianyi/models/itercomp/) | [infer.py](tianyi/models/itercomp/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
