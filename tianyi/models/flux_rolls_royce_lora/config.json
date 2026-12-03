@@ -1,0 +1,17 @@
+{
+  "sampling": {
+    "generator_device": "cuda",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512,
+    "num_images_per_prompt": 1
+  },
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "seawolf2357/flux-lora-car-rolls-royce",
+    "revision": "d4b6281e28ce0655482d488b273ee513c1dcae8f",
+    "filename": "flux-lora-car-rolls-royce.safetensors"
+  }
+}
