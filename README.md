@@ -652,6 +652,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [JoyAI Image Edit (M000939)](tianyi/models/joyai_image_edit/) | [infer.py](tianyi/models/joyai_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.822 |
 | [JoyAI Image Edit Plus ComfyUI (M000940)](tianyi/models/joyai_image_edit_plus_comfyui/) | [infer.py](tianyi/models/joyai_image_edit_plus_comfyui/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.734 |
 | [Azzy (M000944)](tianyi/models/azzy/) | [infer.py](tianyi/models/azzy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.650000 |
+| [LibreFLUX (M000948)](tianyi/models/libreflux/) | [infer.py](tianyi/models/libreflux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [Sammod (M000949)](tianyi/models/sammod/) | [infer.py](tianyi/models/sammod/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [7th Heaven Izumi Abyssdiff (M000950)](tianyi/models/seventh_heaven_izumi_abyssdiff/) | [infer.py](tianyi/models/seventh_heaven_izumi_abyssdiff/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
 | [SD Class Pokémon 32 (M000951)](tianyi/models/sd_class_pokemon_32/) | [infer.py](tianyi/models/sd_class_pokemon_32/infer.py) | [evaluate.py · FID](evaluation/clean_fid/evaluate.py) | 253.49774735774895 |
