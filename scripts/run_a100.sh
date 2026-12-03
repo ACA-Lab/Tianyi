@@ -137,7 +137,7 @@ case "$profile" in
                 ;;
             a100-cu124-nextstep)
                 required_label=io.github.aca-lab.tianyi.nextstep
-                required_value=1
+                required_value=2
                 bin=/opt/tianyi/nextstep/python/bin
                 runtime_env=(-e OMP_NUM_THREADS=8)
                 ;;

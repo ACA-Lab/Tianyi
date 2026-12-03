@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "stepfun-ai/NextStep-1-Large-Edit",
+    "revision": "bac0d9ff590906759a41292124c3b7fe6979b689",
+    "allow_patterns": [
+      "*.json",
+      "model-*.safetensors",
+      "models/*.py",
+      "utils/*.py",
+      "vae/*.py",
+      "vae/checkpoint.pt"
+    ]
+  },
+  "sampling": {
+    "hw": [512, 512],
+    "num_images_per_caption": 1,
+    "positive_prompt": null,
+    "negative_prompt": "Copy original image.",
+    "cfg": 7.5,
+    "cfg_img": 2,
+    "cfg_schedule": "constant",
+    "use_norm": true,
+    "num_sampling_steps": 50,
+    "timesteps_shift": 3.2
+  }
+}

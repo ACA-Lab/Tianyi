@@ -2599,10 +2599,8 @@ LABEL io.github.aca-lab.tianyi.sd35-ipa=1
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 # NextStep-1's native autoregressive sampler uses the Python 3.11 and Torch 2.5 stack.
-ARG NEXTSTEP_PYTHON=https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-3.11.16%2B20260825-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
 RUN root=/opt/tianyi/nextstep && mkdir -p "$root" \
-    && curl -fsSL "$NEXTSTEP_PYTHON" -o /tmp/nextstep-python.tgz \
-    && tar -xzf /tmp/nextstep-python.tgz -C "$root" \
+    && /opt/tianyi/minisora/python/bin/python3.11 -m venv "$root/python" \
     && py="$root/python/bin/python3.11" \
     && "$py" -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu124 \
         torch==2.5.1+cu124 torchvision==0.20.1+cu124 \
@@ -2610,9 +2608,8 @@ RUN root=/opt/tianyi/nextstep && mkdir -p "$root" \
         accelerate==1.15.0 diffusers==0.34.0 einops==0.8.1 huggingface-hub==0.36.2 \
         loguru==0.7.3 numpy==1.26.4 omegaconf==2.3.0 pillow==11.0.0 requests==2.32.4 \
         safetensors==0.5.3 tabulate==0.9.0 tokenizers==0.21.4 tqdm==4.67.1 transformers==4.55.0 \
-    && "$py" -m pip check \
-    && rm /tmp/nextstep-python.tgz
-LABEL io.github.aca-lab.tianyi.nextstep=1
+    && "$py" -m pip check
+LABEL io.github.aca-lab.tianyi.nextstep=2
 
 # Nitro-E shares the Python 3.10 Torch runtime and pins its Diffusers API.
 RUN . /opt/tianyi/model-sources.env \

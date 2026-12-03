@@ -1383,6 +1383,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [RSQ Qwen-Image (M001957)](tianyi/models/rsq_qwen_image/) | [infer.py](tianyi/models/rsq_qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9624999999999999 |
 | [Norweigen Fjords (M001958)](tianyi/models/norweigen_fjords/) | [infer.py](tianyi/models/norweigen_fjords/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [NextStep-1-Large (M001961)](tianyi/models/nextstep_1_large/) | [infer.py](tianyi/models/nextstep_1_large/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
+| [NextStep-1-Large-Edit (M001962)](tianyi/models/nextstep_1_large_edit/) | [infer.py](tianyi/models/nextstep_1_large_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.678 |
 | [Step1X-Edit i1258 (M001963)](tianyi/models/step1x_edit_i1258/) | [infer.py](tianyi/models/step1x_edit_i1258/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.69 |
 | [Step1X-Edit v1.2 (M001964)](tianyi/models/step1x_edit_v1p2/) | [infer.py](tianyi/models/step1x_edit_v1p2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [Step1X-Edit v1.2 Preview (M001965)](tianyi/models/step1x_edit_v1p2_preview/) | [infer.py](tianyi/models/step1x_edit_v1p2_preview/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
