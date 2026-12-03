@@ -92,6 +92,8 @@ def main():
     import torch
 
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--metric-name", default="vbench_macro_mean_16")
+    parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--framewise-background", action="store_true")
     args = parser.parse_args()
     output = Path("/outputs")
@@ -99,7 +101,12 @@ def main():
     work.mkdir(exist_ok=True)
     fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
     for row in fixtures:
-        decode_all_frames(output / "videos" / (row["fixture_id"] + ".mp4"))
+        video = output / "videos" / (row["fixture_id"] + ".mp4")
+        frames = decode_all_frames(video)
+        if args.expected_frames is not None and frames != args.expected_frames:
+            raise ValueError(
+                f"Expected {args.expected_frames} frames in {video.name}, got {frames}"
+            )
     os.chdir(work)
     judges(work)
     import vbench
@@ -149,7 +156,7 @@ def main():
         raise ValueError("The frozen protocol requires 15 clips and 16 dimensions")
     metrics = {
         **{"vbench_" + k: v for k, v in scores.items()},
-        "vbench_macro_mean_16": sum(scores.values()) / 16,
+        args.metric_name: sum(scores.values()) / 16,
         "videos": len(fixtures),
         "decodable_rate": 1.0,
         "dimension_sample_counts": {dim: len(rows) for dim, rows in groups.items()},

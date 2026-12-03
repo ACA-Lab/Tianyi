@@ -1,0 +1,58 @@
+{
+  "checkpoint": {
+    "repo_id": "BirdL/FancyVideo",
+    "revision": "5803b2301e082296b71191a6165bbb67d9b0b42b",
+    "allow_patterns": [
+      "CV-VAE/vae3d/config.json",
+      "CV-VAE/vae3d/diffusion_pytorch_model.safetensors",
+      "fancyvideo_ckpts/vae_3d_61_frames/mp_rank_00_model_states.pt",
+      "res-adapter/resadapter_v2_sd1.5/diffusion_pytorch_model.safetensors",
+      "res-adapter/resadapter_v2_sd1.5/pytorch_lora_weights.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "SG161222/Realistic_Vision_V5.1_noVAE",
+    "revision": "1e9f017a7b1eaefb63a1900ea6c5953d2739fd21",
+    "allow_patterns": [
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "motion_checkpoint": "fancyvideo_ckpts/vae_3d_61_frames/mp_rank_00_model_states.pt",
+  "pipeline": {
+    "res_adapter_type": "res_adapter_v2",
+    "trained_keys": [
+      "motion_modules.",
+      "conv_in.weight",
+      "fps_embedding.",
+      "motion_embedding."
+    ],
+    "vae_type": "vae_3d",
+    "use_fps_embedding": true,
+    "use_motion_embedding": true,
+    "common_positive_prompt": "Best quality, detailed, coherent motion",
+    "common_negative_prompt": "low quality, blurry, distorted"
+  },
+  "sampling": {
+    "video_length": 16,
+    "resolution": [
+      512,
+      512
+    ],
+    "use_noise_scheduler_snr": true,
+    "fps": 8,
+    "motion_score": 3.0,
+    "num_inference_steps": 25
+  },
+  "vbench_background_frame_batch": 1,
+  "vbench_metric": "supplementary_vbench_16d_macro_mean_n=15_video_native61frames",
+  "vbench_decoded_frames": 61
+}

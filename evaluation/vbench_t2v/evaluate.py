@@ -41,6 +41,10 @@ def evaluate_variant(model, dest, options, *, variant=None):
         "-m",
         f"evaluation.vbench_t2v.{score_module}",
     ]
+    if metric := options.get("vbench_metric"):
+        cmd.extend(["--metric-name", metric])
+    if frames := options.get("vbench_decoded_frames"):
+        cmd.extend(["--expected-frames", str(frames)])
     if options.get("vbench_background_frame_batch") == 1:
         cmd.append("--framewise-background")
     subprocess.run(

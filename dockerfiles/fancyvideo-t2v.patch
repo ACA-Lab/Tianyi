@@ -1,0 +1,49 @@
+--- a/fancyvideo/models/unet.py
++++ b/fancyvideo/models/unet.py
+@@ -591,0 +592,3 @@
++        # The upstream SD1.5 config names the 2D block; the 3D model defines
++        # the corresponding 3D cross-attention block under this exact name.
++        config["mid_block_type"] = "UNetMidBlock3DCrossAttn"
+@@ -595,5 +598,10 @@
+-
+-        model_file = os.path.join(pretrained_model_path, WEIGHTS_NAME)
+-        if not os.path.isfile(model_file):
+-            raise RuntimeError(f"{model_file} does not exist")
+-        state_dict = torch.load(model_file, map_location="cpu")
++
++        model_file = os.path.join(pretrained_model_path, "diffusion_pytorch_model.safetensors")
++        if os.path.isfile(model_file):
++            from safetensors.torch import load_file
++            state_dict = load_file(model_file, device="cpu")
++        else:
++            model_file = os.path.join(pretrained_model_path, WEIGHTS_NAME)
++            if not os.path.isfile(model_file):
++                raise RuntimeError(f"{model_file} does not exist")
++            state_dict = torch.load(model_file, map_location="cpu")
+--- a/fancyvideo/pipelines/fancyvideo_infer_pipeline.py
++++ b/fancyvideo/pipelines/fancyvideo_infer_pipeline.py
+@@ -371 +371 @@
+-    def t2v_process_one_prompt(self, prompt, reference_image_path, seed=None, video_length=16, resolution=(512, 512), use_noise_scheduler_snr=True, fps=None, motion_score=None):
++    def t2v_process_one_prompt(self, prompt, reference_image_path, seed=None, video_length=16, resolution=(512, 512), use_noise_scheduler_snr=True, fps=None, motion_score=None, num_inference_steps=25):
+@@ -394 +394 @@
+-                num_inference_steps = 50,
++                num_inference_steps = num_inference_steps,
+@@ -420 +420 @@
+-                num_inference_steps = 50,
++                num_inference_steps = num_inference_steps,
+@@ -439 +439 @@
+-                num_inference_steps = 50,
++                num_inference_steps = num_inference_steps,
+--- a/fancyvideo/models/long_clip/longclip.py
++++ b/fancyvideo/models/long_clip/longclip.py
+@@ -6 +6 @@
+-from pkg_resources import packaging
++import packaging.version
+--- a/diffusers/dynamic_modules_utils.py
++++ b/diffusers/dynamic_modules_utils.py
+@@ -29 +29 @@
+-from huggingface_hub import HfFolder, cached_download, hf_hub_download, model_info
++from huggingface_hub import HfFolder, hf_hub_download, model_info
+@@ -284,0 +285,2 @@
++            from huggingface_hub import cached_download
++

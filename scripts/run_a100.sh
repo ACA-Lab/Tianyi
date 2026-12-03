@@ -45,6 +45,11 @@ case "$profile" in
                 fi
                 runtime_env=(-e PYTHONPATH="$tune_path")
                 ;;
+            a100-cu124-fancyvideo)
+                required_label=io.github.aca-lab.tianyi.fancyvideo
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/fancyvideo:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps)
+                ;;
             a100-cu124-tuneavideo-011)
                 required_label=io.github.aca-lab.tianyi.tuneavideo011
                 required_value=1
