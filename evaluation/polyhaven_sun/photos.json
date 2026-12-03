@@ -1,0 +1,352 @@
+[
+  {
+    "id": "abandoned_slipway",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/abandoned_slipway_1k.hdr",
+    "hdr_sha256": "6ed71222217c1c443f52c847d9dd6e16fdef53716c955d352240d44218c42572",
+    "png_sha256": "eee7e863f9762b195cc56e6e3fa375f2fecfc00d50372af2c2e1bffc62bcb797",
+    "credit": "Poly Haven; Philip Modin (All)"
+  },
+  {
+    "id": "abandoned_waterworks",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/abandoned_waterworks_1k.hdr",
+    "hdr_sha256": "69af649f2ffbd7750f2cf93cf8834735604c3e98a414d2fb3dd28212ba33728b",
+    "png_sha256": "7fa3df29dd85f383b9723643cda5b8a61273ada62578ac3726d933f70d3522f9",
+    "credit": "Poly Haven; Sergej Majboroda (All)"
+  },
+  {
+    "id": "ahornsteig",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/ahornsteig_1k.hdr",
+    "hdr_sha256": "84761982165f00ccc915ce6e0f8de51cf308380165cc23307e030be6988bf785",
+    "png_sha256": "0cf3ec0456fe2e6c2ea2dbd048d20f93cb186344dffadb5c525fd5910ec3bb29",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "alte_veste_station",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/alte_veste_station_1k.hdr",
+    "hdr_sha256": "0a578bd75f18c5191b2f5ae04b60ffb04aa2efa1de3729ace97d549596ffd6ed",
+    "png_sha256": "56867e4602f973df6941e856e3d84a594c20a478f88bc1f5356fb384f8235c97",
+    "credit": "Poly Haven; Elvis Posa (All)"
+  },
+  {
+    "id": "autumn_crossing",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/autumn_crossing_1k.hdr",
+    "hdr_sha256": "3cd13dc94041aa3f94c4d7ba4898d5924da2d2193476851557387cbd170a084e",
+    "png_sha256": "7cab47f5a3a7750a44c4b4c3f75640a3380a72f622b2c4ac41860edcd02e1ef7",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "autumn_forest_02",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/autumn_forest_02_1k.hdr",
+    "hdr_sha256": "dfe7b22843057984801d5fde702aafd2d2f63f4b09b5396b859e3ee97bca72f3",
+    "png_sha256": "74b8f4e8efed7e7b843c04da5818bd7197049955e551d7648dd47fbc47fc7039",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "autumn_forest_03",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/autumn_forest_03_1k.hdr",
+    "hdr_sha256": "8a70ad808c35dd58cc289a085cf34203c1754bf6eef2a6557d84d65eebaac360",
+    "png_sha256": "75fad06ba52f49ebbdf77adb2f81e8556317cc6403f507ba73ef28b6f89ffdb3",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "autumn_hockey",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/autumn_hockey_1k.hdr",
+    "hdr_sha256": "2b12b0a22484e4da66d47346773ee6b4120319198a643b95b4354acdedc0d57d",
+    "png_sha256": "8819123fbb32a7481e7bf25d71bc0559a5989ef60992ed445257c05d7b33ccbe",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "autumn_road",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/autumn_road_1k.hdr",
+    "hdr_sha256": "e8ddfc1ae69d53dc56a3e12562fb6c5c8eb934c052837f2eb7f820ba7307b1e2",
+    "png_sha256": "8739ad81e7279622015ca462049db1c74b7441ed96a13e7a1ef32ae0333c6e8c",
+    "credit": "Poly Haven; Sergej Majboroda (All)"
+  },
+  {
+    "id": "beach_cloudy_bridge",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/beach_cloudy_bridge_1k.hdr",
+    "hdr_sha256": "d0b71dfe475a4da408dc5206e625fe2b31057be9a92503b9e7900c07f8c7e877",
+    "png_sha256": "c9ddf3d8aa6320e094cc6c464528b2fcc8820bb318820e9dc43e9fd17fbe9b4e",
+    "credit": "Poly Haven; Dimitrios Savva (Photography), Jarod Guest (Processing)"
+  },
+  {
+    "id": "belfast_open_field",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/belfast_open_field_1k.hdr",
+    "hdr_sha256": "8acb87e692dc0176f22047a5a12859a83277e183bc91ffaaec5b7837331534b8",
+    "png_sha256": "8fa0d54716c6a0f5cd727d40f64a7436fb94c7476c620ffe2a97034825450226",
+    "credit": "Poly Haven; Dimitrios Savva (Photography), Jarod Guest (Processing)"
+  },
+  {
+    "id": "bethnal_green_entrance",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/bethnal_green_entrance_1k.hdr",
+    "hdr_sha256": "30ec75d2645049fb00f2488a7e9ccf60da6fd50a4dd803a96e2307b6af3ae039",
+    "png_sha256": "ae173d76b23c161bb3719e51d3bcd18a29eb3883d957b76db8e0df9847ceb116",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "binnenalster",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/binnenalster_1k.hdr",
+    "hdr_sha256": "668ae439ec251552ff48086c1d70834fd6f63c7980cf536a0aed6cebcbeb3a0d",
+    "png_sha256": "e119b04ca032961d87601d3e4553f319de1b57a0311730e93845b9e76fce650f",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "blaubeuren_outskirts",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/blaubeuren_outskirts_1k.hdr",
+    "hdr_sha256": "1e590e5ab762d9c4c0ddc6581279cc5561a7b2b1767faa128704781d5cfe69bd",
+    "png_sha256": "7b2406c4078555e734f739d5f9c9ab05126d95fd50840cb83a0b65c57c3f9784",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "bloem_hill_01",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/bloem_hill_01_1k.hdr",
+    "hdr_sha256": "81f7f53113de5e5b68df9c5f29c5d65de88e3f6469bd8d52ce785fe6c5b6c851",
+    "png_sha256": "089e2a0c95f7f14e6f94d29698258c3a25ebfce53ae13423515a027316b06204",
+    "credit": "Poly Haven; Jenelle van Heerden (Photography), Greg Zaal (Processing)"
+  },
+  {
+    "id": "bloem_hill_02",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/bloem_hill_02_1k.hdr",
+    "hdr_sha256": "913287679d8af1ee936dc6a3f2a301f87533f74863f5ea24b8b216c3ef4c6a5f",
+    "png_sha256": "1fb047573353fc4f62260e62248f8d022ce4c1187eeb795d3c6cc7f383e4ef0d",
+    "credit": "Poly Haven; Jenelle van Heerden (Photography), Greg Zaal (Processing)"
+  },
+  {
+    "id": "bloem_hill_03",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/bloem_hill_03_1k.hdr",
+    "hdr_sha256": "b91a7368f0bc67234ba853b741d5c61231530e684fa166a3027f700b0ec932d8",
+    "png_sha256": "bccec5593cea1ca3d0d0718cb1b9926366b97e18e4af0506a0c2d335c4315805",
+    "credit": "Poly Haven; Jenelle van Heerden (Photography), Greg Zaal (Processing)"
+  },
+  {
+    "id": "cambridge",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/cambridge_1k.hdr",
+    "hdr_sha256": "0304ddb412d33c44ef0656c8f1d72234d5beab781b9d40bc063dafabaa20056b",
+    "png_sha256": "5cc6a15b8ad9259bc631e4da7d47df2d5de0868a1aa0741b0566d1ea9d8df04b",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "cannon",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/cannon_1k.hdr",
+    "hdr_sha256": "bf14358e9e5bc8355ea289d80ce03d522b1f7213929e016def7f079c19d6db32",
+    "png_sha256": "880f0930e6066425b1b43a3ccc7131afb09bc9019de10ab489bd4c4092ec1b5a",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "castel_st_angelo_roof",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/castel_st_angelo_roof_1k.hdr",
+    "hdr_sha256": "6bf03efc17702ef636cca6debac18086f22978b1204a4563b72e8b32287f576f",
+    "png_sha256": "a2cc64ad794155b0a08e203e1f08c4e480f5d2cc1cf279f742ba6aa8565e83cd",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "cloudy_cliffside_road",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/cloudy_cliffside_road_1k.hdr",
+    "hdr_sha256": "ee1117603045498ef26c9b02e6cc397cb71768ca891bbd62071ab29eb67b660a",
+    "png_sha256": "179da99b132855cb0f566078e0d1538d17adba3193b65f42dea1af101fa59602",
+    "credit": "Poly Haven; Greg Zaal (All), Rico Cilliers (Backplates)"
+  },
+  {
+    "id": "cloudy_vondelpark",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/cloudy_vondelpark_1k.hdr",
+    "hdr_sha256": "444c8542cecea9c2e5026f43f83fc41e10f49591bb73c6658f642943e61e45de",
+    "png_sha256": "6e577863b7eb9a5643ee6013264328836706a9acf9582451e8e2ce68e0855ced",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "cobblestone_parish_road",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/cobblestone_parish_road_1k.hdr",
+    "hdr_sha256": "f587db0ae115526b6dd866c8f7706e5a5f4835fb3024963a5bd1f0d5bac39c10",
+    "png_sha256": "bcc0ef501b7df8e7b73a191e5e8bf7a1b3987c9f5a723f8bb676fb171c78a89e",
+    "credit": "Poly Haven; Elvis Posa (All)"
+  },
+  {
+    "id": "dalkey_view",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/dalkey_view_1k.hdr",
+    "hdr_sha256": "e5dbd8f1e369fa8bf72e641da1cff249649b1d892fdffc538c0ba7c391891ea2",
+    "png_sha256": "043d7465770efc2a63d77cb5186514bddb76ce8507266c852d0f1159e1150b62",
+    "credit": "Poly Haven; Savva Zakharov (All)"
+  },
+  {
+    "id": "dam_bridge",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/dam_bridge_1k.hdr",
+    "hdr_sha256": "1337ec14e1678bd8d8ebd4823002139c8a03cf0a37510e97785116367a7bf53d",
+    "png_sha256": "ec6b4edf9fc7f38764cc874098c0d7008d005ead0de211568c9bbae828c22e3c",
+    "credit": "Poly Haven; Adrian Kubasa (All)"
+  },
+  {
+    "id": "dresden_moat",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/dresden_moat_1k.hdr",
+    "hdr_sha256": "e09f66ca15efdca01cb5c291508fbd1e92ad722527c4a5140f1ec3cbb218bb80",
+    "png_sha256": "442fbd0fbd6d9ea4768142a95bc4cd1e08cf1738d420c00f11c7530e6b605030",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "eilenriede_labyrinth",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/eilenriede_labyrinth_1k.hdr",
+    "hdr_sha256": "39335ab30828dde4507e6e6046a2c011f7aced10bf954ff2cc07fdde32e10914",
+    "png_sha256": "e3a3812d0f9d1af3b51dbcd9fdeb1a9be714e4436b3fc0b1d77792bbf1b71ad1",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "farm_road",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/farm_road_1k.hdr",
+    "hdr_sha256": "66829bf54db48e026f1e9e31aeb962fea18ad5ad67b1595e128a687dbd899fae",
+    "png_sha256": "b3e8db4a322fedb7d1acd2ff9ad343be6d1839c573a52f1eec7e0c3509df2099",
+    "credit": "Poly Haven; Dario Barresi (All)"
+  },
+  {
+    "id": "farmland_overcast",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/farmland_overcast_1k.hdr",
+    "hdr_sha256": "990de173b00c0653e751060d7d6ee08666168b2812868d6b391a502cd2cf72e5",
+    "png_sha256": "fadee742ab9af0f359ea8422090fd90c86e7fb3a9369aa2cf5384152847d7bc8",
+    "credit": "Poly Haven; Grzegorz Wronkowski (All)"
+  },
+  {
+    "id": "fort_schanskop_morning",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/fort_schanskop_morning_1k.hdr",
+    "hdr_sha256": "0da8cca96d521e7e213ae708925cba4bf97bd969398abad1d7f6bd4853e2b9b7",
+    "png_sha256": "6b29811f6a5a6a2545e7c0ce86c8597f3e41354668a33b7704c231d70306a7a9",
+    "credit": "Poly Haven; Dimitrios Savva (Photography), Jarod Guest (Processing)"
+  },
+  {
+    "id": "fouriesburg_mountain_cloudy",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/fouriesburg_mountain_cloudy_1k.hdr",
+    "hdr_sha256": "63842c094e01432d8436bcb8f0cb8c75fd5134f6800f4b9011e2b4e08cd43676",
+    "png_sha256": "d1427472d54fbcde7110beb36cbc25aba1500037e700cf8dc9e6ecd98db401e1",
+    "credit": "Poly Haven; Dimitrios Savva (Photography), Jarod Guest (Processing)"
+  },
+  {
+    "id": "glencairn_expressway",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/glencairn_expressway_1k.hdr",
+    "hdr_sha256": "2472cfa5177f3a7ec20cab81c49975f3dae3f8373c5f897bb646356a8283e3df",
+    "png_sha256": "9a1b27f55832fd03be2f383d4952b959211c13ba0ac05070f93778719815efbe",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "gray_pier",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gray_pier_1k.hdr",
+    "hdr_sha256": "d5bf70efbc5f6ff0f4162e3319afa4bd56e05961c52768b6057de48e3b6dea9f",
+    "png_sha256": "d7bfdf160e1ee35737b1f05550dc7623e9ecbaf9de7e2484c2767c45d7ad7943",
+    "credit": "Poly Haven; Sergey Rudavin (All)"
+  },
+  {
+    "id": "greenwich_park_03",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/greenwich_park_03_1k.hdr",
+    "hdr_sha256": "319e5e9a4b00f2f68feb4a5201830d963f4901aa410d9538adcca2c10622bf5b",
+    "png_sha256": "a06d115dfd9c0f002b94a3f1cc19083eb3dc3ff65d6c361ab8c60193442d5d1b",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "hanger_exterior_cloudy",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/hanger_exterior_cloudy_1k.hdr",
+    "hdr_sha256": "a703c2c6a94ee6c438dd193f647dd1a3519aa1a37bec5e1941bd016ec035faee",
+    "png_sha256": "619224c76f675da648734b027e40433447ec8e0ba542992695b6172282148eb2",
+    "credit": "Poly Haven; Dimitrios Savva (Photography), Jarod Guest (Processing)"
+  },
+  {
+    "id": "hausdorf_meadow",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/hausdorf_meadow_1k.hdr",
+    "hdr_sha256": "051c1267577bd35da80815f7815c477e3e729734aae08dca943109314a692e73",
+    "png_sha256": "7e53a600670b699f48116b8a4a1f6fb083b46d55771dd344ca24c0fef58fd687",
+    "credit": "Poly Haven; Grzegorz Wronkowski (All)"
+  },
+  {
+    "id": "hochsal_forest",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/hochsal_forest_1k.hdr",
+    "hdr_sha256": "854c1c63b8b7822c6cc32c75580f2dc9ed3fdbfe8ca28be3bd02ce8a56c4a861",
+    "png_sha256": "02f62bd277b8c115096823bd74ea97e5bed516584cdb442439e856c946a41881",
+    "credit": "Poly Haven; Adrian Kubasa (All)"
+  },
+  {
+    "id": "hotel_rooftop_balcony",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/hotel_rooftop_balcony_1k.hdr",
+    "hdr_sha256": "2e3dcb9fda9cbc5a3b9868e4c50fc5aa13d36191f4476699ad016255f9eea854",
+    "png_sha256": "13e12d33d0f156a25db0a1689df04ae38fde4107aa428dea19658d14d37b15a0",
+    "credit": "Poly Haven; Dimitrios Savva (Photography), Jarod Guest (Processing)"
+  },
+  {
+    "id": "killesberg_park",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/killesberg_park_1k.hdr",
+    "hdr_sha256": "c2e87e99d236fdc10714105263531aed6d63737b4ebc834f7310e458f944fd33",
+    "png_sha256": "3a17a1eb9bd6b45c0df45b486b00e58c0e795bc4989ac0c8248c1761a887e8b2",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "kloetzle_blei",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloetzle_blei_1k.hdr",
+    "hdr_sha256": "e66b454a6eb364a998d7d145a3574a88557095730026be0f547e327c27a6de55",
+    "png_sha256": "52f056f47026e8a18b8964b0cacf218bdca4256e7b88c6b6be28403d95d2967e",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "kloofendal_misty_morning",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_misty_morning_1k.hdr",
+    "hdr_sha256": "abdc0b6ee65da2972d41b5c8fe5f41b648b3df4bdd1cc5cf15ee0ed176d0fc67",
+    "png_sha256": "571edff7a1a3cbfcb9a28f27c3484a54fa34f1e944c93c9d7187725353c79a6d",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "kloofendal_misty_morning_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_misty_morning_puresky_1k.hdr",
+    "hdr_sha256": "3d5b95033feb1fbbe3881ecbbda5e3732dc0476201b0f16c3d430ad69659cc08",
+    "png_sha256": "6d97d4a81d0a0dea68dc7f9d242a339b2c8907c65b94aca949c9b7c0fd7564aa",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "kloofendal_overcast",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_overcast_1k.hdr",
+    "hdr_sha256": "9b3f50a2c958ab7dc9c14562905f639de6cd74eb8a0af0d129650b2a6444a021",
+    "png_sha256": "296d19b08ed5c7627273608e83bc33b36785db3f11fc3d98a59330a516dfc10e",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "kloofendal_overcast_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_overcast_puresky_1k.hdr",
+    "hdr_sha256": "5f98aa01d43a49cd899299751a978b3e5559a76300198b5dd2d9c68ecc4ad130",
+    "png_sha256": "78aa745b0ab505503e0f65368748b1d2f2c24b29d67b3434383e87459910b3b6",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "konzerthaus",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/konzerthaus_1k.hdr",
+    "hdr_sha256": "7393142e19afee2ab8ce8a1a0586f465a7b430efd78d6fdf7e46c19706e19a7e",
+    "png_sha256": "e2b3067b4a1b497ad08616fac97f73b4705fe8d86e9394877277884702cd9151",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "lenong_1",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/lenong_1_1k.hdr",
+    "hdr_sha256": "ca699dec0570f9495331c941a4d644e33cd1fd8a4b1f2c006b42069b6969d3f0",
+    "png_sha256": "d00c984741fdd1f8c4c890a0320b02a8d32966d54a017f15effc301b826465d3",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "lenong_3",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/lenong_3_1k.hdr",
+    "hdr_sha256": "533ec28af51cb99831790709feda1cfb36eb36d9743443f1dd0d4430463a4f20",
+    "png_sha256": "06c404d0afa8ccdd24c671ccac1680eca73bbed6ac77bb0be239bbd23a133c86",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "limehouse",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/limehouse_1k.hdr",
+    "hdr_sha256": "1e9d7e45b4fb5c673f9eeb0a1b0f1f75465fcca676859bdb511384cb17f53c14",
+    "png_sha256": "55abbb60a3220310ed86e83771eb88a2345f61b88709062af702059c3344303c",
+    "credit": "Poly Haven; Andreas Mischok (All)"
+  },
+  {
+    "id": "lythwood_field",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/lythwood_field_1k.hdr",
+    "hdr_sha256": "985179551a5b2e1ae7103856a017c1d6ec3f74f5039e90394d84f693d1be7cc3",
+    "png_sha256": "929257f9074cdf18a586fd1394a69efa3b3b28e8c8893b9cecfbd08fbf70db63",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  },
+  {
+    "id": "lythwood_terrace",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/lythwood_terrace_1k.hdr",
+    "hdr_sha256": "c4a3465eaac3318575866a0c64ff06145be544b44a14c4c67992eadd820d6042",
+    "png_sha256": "6e2c5725d85d163ab7c219c9202fda6931ada21a06bff64571f07af0094b338e",
+    "credit": "Poly Haven; Greg Zaal (All)"
+  }
+]

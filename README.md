@@ -334,6 +334,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [ChilloutMix (M000582)](tianyi/models/chilloutmix/) | [infer.py](tianyi/models/chilloutmix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.768750 |
 | [epiCRealism (M000583)](tianyi/models/epic_realism/) | [infer.py](tianyi/models/epic_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Inkpunk Diffusion (M000586)](tianyi/models/inkpunk_diffusion/) | [infer.py](tianyi/models/inkpunk_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
+| [FLUX.2 Klein 9B Sun Direction (M000590)](tianyi/models/klein_sun_direction/) | [infer.py](tianyi/models/klein_sun_direction/infer.py) | [evaluate.py · Poly Haven relighting](evaluation/polyhaven_sun/evaluate.py) | 0.204 |
 | [KOALA 700M (M000591)](tianyi/models/koala_700m/) | [infer.py](tianyi/models/koala_700m/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325 |
 | [ArtiWaifu Diffusion 1.0 (M000592)](tianyi/models/artiwaifu_diffusion_1_0/) | [infer.py](tianyi/models/artiwaifu_diffusion_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Z-Image Turbo SDA (M000600)](tianyi/models/z_image_turbo_sda/) | [infer.py](tianyi/models/z_image_turbo_sda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |

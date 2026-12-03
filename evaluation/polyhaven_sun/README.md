@@ -1,0 +1,5 @@
+# Sun-direction editing on Poly Haven panoramas
+
+The 50 scenes use CC0 overcast HDR panoramas from Poly Haven. `photos.json` records each creator, download URL and original and projected file hashes. The loader projects a 1024 × 768 view at zero longitude, with a vertical field of view of 60 degrees. It applies gamma 2.4 and scales the 99th percentile of positive values to 0.9 before clipping. [Poly Haven HDRIs and attribution](https://polyhaven.com/hdris) · [CC0 license](https://polyhaven.com/license)
+
+All scenes use the same lighting sphere, extracted without modification from node 174 of the pinned author workflow. The Judge compares the source scene, sphere and output using the frozen adjustment rubric. It scores prompt compliance, visual seamlessness, and physical and detail fidelity. Seeds run from 42 through 91. [Author workflow](https://huggingface.co/eric-venti-seeds/Sun-Direction-Lora-Flux2Klein9B/blob/d9e7e4e2e82094b17155f5654ac3330f91ae449a/workflow/Sun_direction_flux_2_klein_9b.json) · [ImgEdit scoring](../imgedit/README.md)

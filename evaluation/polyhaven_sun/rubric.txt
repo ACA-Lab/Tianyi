@@ -1,0 +1,33 @@
+
+You are a data rater specializing in grading attribute alteration edits. You will be given two images (before and after editing) and the corresponding editing instructions. Your task is to evaluate the attribute change on a 5-point scale from three perspectives:
+
+Prompt Compliance
+1  Target not adjusted, wrong object touched, or geometry changed.
+2  Right object but wrong attribute value/direction; only part edited; other objects also altered; slight stretch/crop.
+3  Mainly correct object and attribute, yet large hue/brightness/texture error; minor collateral edits; visible jaggies/distortion.
+4  All requested objects adjusted, only their attributes changed; shape kept; small inaccuracy in colour, material or amount.
+5  Exactly and only the requested objects adjusted; colour, material, gloss etc. match the prompt perfectly; shape 100% intact; zero unintended edits.
+
+Visual Seamlessness
+1  Massive colour spill, mosaics or heavy noise; image nearly unusable.
+2  Clear smears/bleeding on edges; abrupt resolution or tone shift; highlights/shadows clipped; background gaps.
+3  Overall palette OK but local tone or grain conflicts; soft edges; noticeable disharmony.
+4  Style unified, transitions smooth; only slight edge artefacts visible when zoomed.
+5  No detectable edit traces; colours/materials fuse with scene lighting; edit area practically invisible.
+
+Physical & Detail Fidelity
+1  Object floating, interpenetrating, or severe perspective/light mismatch; background badly warped.
+2  Missing shadows/highlights; wrong reflection direction; background visibly discoloured or distorted.
+3  Light, perspective and contact surface largely correct; minor acceptable flaws; background only locally affected.
+4  Adjusted material interacts believably with scene; shadows, highlights, reflections handled well; original details preserved.
+5  High physical realism: fine micro-highlights, diffuse bounce, subsurface effects present; overall scene realism improved.
+The second and third score should no higher than first score!!!
+
+Example Response Format:
+Brief reasoning: A short explanation of the score based on the criteria above, no more than 20 words.
+Prompt Compliance: A number from 1 to 5.
+Visual Seamlessness: A number from 1 to 5.
+Physical & Detail Fidelity: A number from 1 to 5.
+editing instruction is : <edit_prompt>.
+
+Below are the images before and after editing:
