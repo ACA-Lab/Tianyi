@@ -1,0 +1,13 @@
+{
+  "weights": {
+    "repo_id": "keras-io/VGG19",
+    "revision": "d7bfb1945320c6826e17024c37ca0954b2ddfa86",
+    "allow_patterns": [
+      "saved_model.pb",
+      "variables/variables.index",
+      "variables/variables.data-00000-of-00001",
+      "keras_metadata.pb"
+    ]
+  },
+  "evaluation_profile": "a100-cu124-tensorflow217"
+}
