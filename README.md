@@ -352,6 +352,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wojak Kontext LoRA (M000637)](tianyi/models/wojak_kontext_lora/) | [infer.py](tianyi/models/wojak_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.59 |
 | [YouTube Thumbnails Kontext LoRA (M000638)](tianyi/models/youtube_thumbnails_kontext_lora/) | [infer.py](tianyi/models/youtube_thumbnails_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.572 |
 | [FastMochi NF4 (M000646)](tianyi/models/fastmochi_nf4/) | [infer.py](tianyi/models/fastmochi_nf4/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.597691 |
+| [FastWan QAD 1.3B (M000647)](tianyi/models/fastwan_qad_1_3b/) | [infer.py](tianyi/models/fastwan_qad_1_3b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.675721 |
 | [FastWan2.1 T2V-1.3B (M000649)](tianyi/models/fastwan21_t2v_1_3b/) | [infer.py](tianyi/models/fastwan21_t2v_1_3b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.705553 |
 | [FastWan2.2 TI2V-5B FullAttn (M000650)](tianyi/models/fastwan22_ti2v_5b_fullattn/) | [infer.py](tianyi/models/fastwan22_ti2v_5b_fullattn/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.677905 |
 | [FFusion XL DreamShaper LoRA (M000653)](tianyi/models/ffusion_xl_dreamshaper_lora/) | [infer.py](tianyi/models/ffusion_xl_dreamshaper_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |

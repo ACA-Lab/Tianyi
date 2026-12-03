@@ -645,6 +645,15 @@ RUN . /opt/tianyi/video-sources.env \
     && python -m compileall -q "$root/fastvideo-kernel/python/fastvideo_kernel"
 LABEL io.github.aca-lab.tianyi.fastwan-vsa=1
 
+# The archived QAD run uses the dense FastVideo generator and a separate tiny decoder.
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/fastwan-qad \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/hao-ai-lab/FastVideo/$FASTWAN_FULL_REVISION/examples/inference/optimizations/FastWan_QAD_TAEHV.py" -o "$root/FastWan_QAD_TAEHV.py" \
+    && for file in taehv.py LICENSE; do curl -fsSL --retry 3 "https://raw.githubusercontent.com/madebyollin/taehv/$TAEHV_REVISION/$file" -o "$root/$file"; done \
+    && PYTHONPATH="$root:/opt/tianyi/fastwan-full:/opt/tianyi/fastwan-deps" python -c "from FastWan_QAD_TAEHV import TaehvDecoder, build_generator; from taehv import TAEHV"
+LABEL io.github.aca-lab.tianyi.fastwan-qad=1
+
 # Wan2.2 A14B shards span five GPUs in the archived Torch 2.5.1 environment.
 # Both PyTorch cu124 releases pin identical versions of the CUDA libraries used here.
 ARG WAN22_FA25_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3%2Bcu12torch2.5cxx11abiFALSE-cp310-cp310-linux_x86_64.whl

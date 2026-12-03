@@ -35,6 +35,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e FA_VERSION=auto -e PYTHONPATH=/opt/tianyi/hidream-o1-fp8:/opt/tianyi/transformers457)
                 ;;
+            a100-cu124-fastwan-qad)
+                required_label=io.github.aca-lab.tianyi.fastwan-qad
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False -e PYTHONPATH=/opt/tianyi/fastwan-qad:/opt/tianyi/fastwan-full:/opt/tianyi/fastwan-deps)
+                ;;
             a100-cu124-fastwan-vsa)
                 required_label=io.github.aca-lab.tianyi.fastwan-vsa
                 required_value=1

@@ -1,0 +1,38 @@
+{
+  "checkpoint": {
+    "repo_id": "FastVideo/FastWan-QAD-1.3B",
+    "revision": "621c6aeb900f9f9a2ebb9ea9ed74c0daf31d5e6a",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00005.safetensors",
+      "text_encoder/model-00002-of-00005.safetensors",
+      "text_encoder/model-00003-of-00005.safetensors",
+      "text_encoder/model-00004-of-00005.safetensors",
+      "text_encoder/model-00005-of-00005.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "decoder": {
+    "repo_id": "lightx2v/Autoencoders",
+    "revision": "02cbfd1a0a336bbd87da49fd8cc155ed11ff123e",
+    "filename": "taew2_1.pth"
+  },
+  "sampling": {
+    "width": 832,
+    "height": 480,
+    "num_frames": 81,
+    "fps": 16,
+    "num_inference_steps": 3,
+    "guidance_scale": 1.0
+  }
+}
