@@ -750,6 +750,11 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-fashion-tb)
+                required_label=io.github.aca-lab.tianyi.fashion-tb
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                ;;
             a100-cu124-ltx-workflows)
                 required_label=io.github.aca-lab.tianyi.ltx-workflows
                 required_value=1

@@ -404,6 +404,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kontext JPEG Compression Fix (M000679)](tianyi/models/kontext_jpeg_compression_fix/) | [infer.py](tianyi/models/kontext_jpeg_compression_fix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.644 |
 | [Kontext Make Person Real (M000680)](tianyi/models/kontext_make_person_real/) | [infer.py](tianyi/models/kontext_make_person_real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
 | [Wan2.1 Cyberpunk Realistic (M000682)](tianyi/models/wan21_cyberpunk_realistic/) | [infer.py](tianyi/models/wan21_cyberpunk_realistic/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.7806450712526631 |
+| [FoxBaze Qwen Edit Virtual Try-On (M000686)](tianyi/models/qwen_tryon_alpha/) | [infer.py](tianyi/models/qwen_tryon_alpha/infer.py) | [evaluate.py · Fashion-TB Judge](evaluation/fashion_tb/evaluate.py) | 0.686 |
 | [FrankCCCCC/cfm-cifar10-32 (M000691)](tianyi/models/cfm_cifar10_32/) | [infer.py](tianyi/models/cfm_cifar10_32/infer.py) | [evaluate.py · CIFAR-10 Clean-FID](evaluation/clean_fid/evaluate.py) | 163.73532366429407 |
 | [Paint Journey v2 (M000693)](tianyi/models/paint_journey_v2/) | [infer.py](tianyi/models/paint_journey_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [F-Lite (M000695)](tianyi/models/f_lite/) | [infer.py](tianyi/models/f_lite/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |

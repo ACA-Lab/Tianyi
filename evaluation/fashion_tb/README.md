@@ -2,4 +2,4 @@
 
 The fixed selection contains the first 50 eligible entries in Fashion-TB’s ordered `test_unpair_mild` split. Each entry specifies a person, a separate top and a separate bottom. The target outfit differs from the person's original outfit. The loader fetches the 91 distinct original JPEGs by HTTP range from the authors’ ZIP and checks each file against its frozen SHA-256. The photographs are available for noncommercial use under CC BY-NC 4.0. [Fashion-TB dataset and terms](https://github.com/soonchanpark/WGF-VITON#dataset)
 
-The model directory supplies the frozen instructions and rubric. The Judge receives the person, top, bottom and generated outfit in that order. There is no paired photograph of the requested outfit on that person. [Judge and aggregation](../imgedit/README.md)
+The model directory supplies the frozen instructions and rubric. The three-reference protocol presents the person, top, bottom and edited image to the Judge. The composite protocol presents one board with the person above the garments, followed by the edited image. There is no paired photograph of the requested outfit on that person. [Judge and aggregation](../imgedit/README.md)

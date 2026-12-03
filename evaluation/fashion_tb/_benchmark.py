@@ -6,7 +6,8 @@ from pathlib import Path
 
 import requests
 
-from evaluation.zip_members import download_member
+from evaluation.fashion_tb.composite import outfit_board
+from evaluation.zip_members import download_member, file_hash
 
 ROOT = Path(__file__).parent
 URL = "https://drive.usercontent.google.com/download?id=1UmvESilaZ0l_XAI9zrF3wtPdXB0T53OA&export=download&confirm=t"
@@ -41,13 +42,28 @@ def prepare(count, settings_file, output):
                 "sample_id": sid,
                 "seed": 42 + i,
                 "edit_type": "replace",
-                "image": paths,
-                "prompt": settings["prompts"][i],
-                "source_sha256": dict(
-                    zip(ROLES, (members[name]["sha256"] for name in pair), strict=True)
-                ),
                 "output": str(output / "images" / f"{sid}.png"),
             }
+            if settings.get("input_layout") == "composite":
+                board_path = output / "inputs" / f"{sid}.png"
+                outfit_board(paths).save(board_path)
+                request.update(
+                    image=str(board_path),
+                    prompt=settings["instruction"],
+                    source_sha256=file_hash(board_path),
+                )
+            else:
+                request.update(
+                    image=paths,
+                    prompt=settings["prompts"][i],
+                    source_sha256=dict(
+                        zip(
+                            ROLES,
+                            (members[name]["sha256"] for name in pair),
+                            strict=True,
+                        )
+                    ),
+                )
             stream.write(json.dumps(request) + "\n")
 
 

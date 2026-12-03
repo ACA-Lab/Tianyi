@@ -985,6 +985,15 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/kj-nodes.tgz /tmp/video-helper.tgz
 LABEL io.github.aca-lab.tianyi.ltx-workflows=1
 
+# FoxBaze's try-on graph uses the ImageResizeKJv2 implementation from its author workflow.
+COPY fashion-tb-kj.py /opt/tianyi/fashion-tb-nodes/KJResize/__init__.py
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/fashion-tb-nodes/KJResize \
+    && url="https://raw.githubusercontent.com/kijai/ComfyUI-KJNodes/$FASHION_TB_KJ_REVISION" \
+    && curl -fsSL "$url/nodes/image_nodes.py" -o "$root/image_nodes.py" \
+    && curl -fsSL "$url/LICENSE" -o "$root/LICENSE"
+LABEL io.github.aca-lab.tianyi.fashion-tb=1
+
 # The distilled Q4_K_M workflow uses the older LTX sampler and KJ resize implementations.
 COPY ltx-distilled-core.patch /tmp/ltx-distilled-core.patch
 RUN . /opt/tianyi/video-sources.env \

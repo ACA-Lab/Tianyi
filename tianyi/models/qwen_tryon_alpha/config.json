@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "repo_id": "Comfy-Org/Qwen-Image-Edit_ComfyUI",
+      "revision": "f68ace85e60b4a02a323e394253731947657b7d2",
+      "folder": "diffusion_models",
+      "filename": "split_files/diffusion_models/qwen_image_edit_fp8_e4m3fn.safetensors"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "folder": "vae",
+      "filename": "split_files/vae/qwen_image_vae.safetensors"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image_ComfyUI",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "folder": "text_encoders",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
+    },
+    {
+      "repo_id": "FoxBaze/Try_On_Qwen_Edit_Lora_Alpha",
+      "revision": "9ddcc92b6d5e85804055d25d97e841f9b4dfc869",
+      "folder": "loras",
+      "filename": "Try_On_Qwen_Edit_Lora.safetensors"
+    }
+  ],
+  "custom_nodes": "/opt/tianyi/fashion-tb-nodes",
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--reserve-vram",
+    "2",
+    "--async-offload",
+    "1"
+  ]
+}
