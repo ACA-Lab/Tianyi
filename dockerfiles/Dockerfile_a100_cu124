@@ -914,6 +914,7 @@ RUN . /opt/tianyi/video-sources.env \
     && curl -fsSL --retry 3 "https://codeload.github.com/360CVGroup/FancyVideo/tar.gz/$FANCYVIDEO_REVISION" -o /tmp/fancyvideo.tgz \
     && tar -xzf /tmp/fancyvideo.tgz --strip-components=1 -C "$root" --wildcards '*/fancyvideo' '*/README.md' \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && cp -a "$root" /opt/tianyi/fancyvideo-i2v \
     && rm /tmp/fancyvideo.tgz \
     && cp -a /opt/tianyi/tuneavideo/diffusers011/diffusers "$root/" \
     && python -m pip install --no-deps --target "$root" peft==0.10.0 \
@@ -921,6 +922,16 @@ RUN . /opt/tianyi/video-sources.env \
     && patch -l -p1 -d "$root" < /tmp/fancyvideo-t2v.patch \
     && PYTHONPATH="$root:/opt/tianyi/skimage025:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps" python -c "from fancyvideo.pipelines.fancyvideo_infer_pipeline import InferPipeline; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
 LABEL io.github.aca-lab.tianyi.fancyvideo=1 io.github.aca-lab.tianyi.portrait-sr=1
+
+# The I2V run used the unmodified author source and the CUDA 11.8 xFormers wheel.
+RUN root=/opt/tianyi/fancyvideo-i2v \
+    && /opt/python310/bin/python -m venv --system-site-packages "$root/env" && py="$root/env/bin/python" \
+    && "$py" -m pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cu118 \
+        torch==2.1.2+cu118 torchvision==0.16.2+cu118 xformers==0.0.23.post1+cu118 \
+        numpy==1.24.1 diffusers==0.11.1 transformers==4.25.1 tokenizers==0.13.3 peft==0.7.1 \
+        huggingface-hub==0.19.4 accelerate==0.25.0 imageio==2.27.0 decord==0.6.0 setuptools==79.0.1 \
+    && PYTHONPATH="$root:/opt/tianyi/skimage025" "$py" -c "from fancyvideo.pipelines.fancyvideo_infer_pipeline import InferPipeline; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
+LABEL io.github.aca-lab.tianyi.fancyvideo-i2v=1
 
 COPY asasr-a100.patch /tmp/asasr-a100.patch
 RUN . /opt/tianyi/model-sources.env \

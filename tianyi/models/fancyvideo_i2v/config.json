@@ -1,0 +1,57 @@
+{
+  "checkpoint": {
+    "repo_id": "qihoo360/FancyVideo",
+    "revision": "4b4b3e8f74e06b2dd815c0b17d87018774d789c8",
+    "allow_patterns": [
+      "resources/models/CV-VAE/vae3d/config.json",
+      "resources/models/CV-VAE/vae3d/diffusion_pytorch_model.safetensors",
+      "resources/models/fancyvideo_ckpts/vae_3d_61_frames/mp_rank_00_model_states.pt",
+      "resources/models/sd_v1-5_base_models/pixarsRendermanInspo_mk1.safetensors",
+      "resources/models/res-adapter/resadapter_v2_sd1.5/diffusion_pytorch_model.safetensors",
+      "resources/models/res-adapter/resadapter_v2_sd1.5/pytorch_lora_weights.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "allow_patterns": [
+      "tokenizer/merges.txt",
+      "tokenizer/vocab.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": [
+      "model.safetensors"
+    ]
+  },
+  "motion_checkpoint": "fancyvideo_ckpts/vae_3d_61_frames/mp_rank_00_model_states.pt",
+  "base_checkpoint": "sd_v1-5_base_models/pixarsRendermanInspo_mk1.safetensors",
+  "pipeline": {
+    "res_adapter_type": "res_adapter_v2",
+    "trained_keys": [
+      "motion_modules.",
+      "conv_in.weight",
+      "fps_embedding.",
+      "motion_embedding."
+    ],
+    "vae_type": "vae_3d",
+    "use_fps_embedding": true,
+    "use_motion_embedding": true,
+    "common_positive_prompt": "Best quality, masterpiece, ultra high res, photorealistic, Ultra realistic illustration, hyperrealistic, 8k",
+    "common_negative_prompt": "(low quality:1.3), (worst quality:1.3),poorly drawn face, mutation, deformed, blurry, dehydrated, bad anatomy, bad proportions, extra limbs, cloned face,Facial blurring,a large crowd, many people,advertising, information, news, watermark, text, username, signature,out of frame, low res, error, cropped, worst quality, low quality, artifacts, ugly, duplicate, morbid, mutilated, extra fingers, mutated hands, poorly drawn hands, disfigured, gross proportions, malformed limbs, missing arms, missing legs, extra arms, extra legs, fused fingers, too many fingers, long neck, nsfw, breast, naked, eroticism"
+  },
+  "sampling": {
+    "video_length": 16,
+    "resolution": [
+      768,
+      768
+    ],
+    "use_noise_scheduler_snr": true,
+    "fps": 25,
+    "motion_score": 3.0
+  }
+}

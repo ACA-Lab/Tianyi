@@ -323,6 +323,12 @@ case "$profile" in
                 bin="/opt/tianyi/seedvr2/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/seedvr2:/opt/tianyi/skimage025)
                 ;;
+            a100-cu124-fancyvideo-i2v)
+                required_label=io.github.aca-lab.tianyi.fancyvideo-i2v
+                required_value=1
+                bin="/opt/tianyi/fancyvideo-i2v/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/fancyvideo-i2v:/opt/tianyi/skimage025)
+                ;;
             a100-cu124-fancyvideo)
                 required_label=io.github.aca-lab.tianyi.fancyvideo
                 required_value=1
