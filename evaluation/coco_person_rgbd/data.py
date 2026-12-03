@@ -2,21 +2,12 @@
 
 import json
 from collections import defaultdict
-from pathlib import Path
-from zipfile import ZipFile
 
-import torch
-
-URL = "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2014.zip"
-SHA256 = "031296bbc80c45a1d1f76bf9a90ead27e94e99ec629208449507a4917a3bf009"
+from evaluation.coco_images import annotation_archive
 
 
 def captions(*, include_keypoints=False):
-    path = Path(torch.hub.get_dir()) / "datasets" / "annotations_trainval2014.zip"
-    if not path.is_file():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        torch.hub.download_url_to_file(URL, str(path), hash_prefix=SHA256)
-    with ZipFile(path) as archive:
+    with annotation_archive() as archive:
         with archive.open("annotations/person_keypoints_val2014.json") as stream:
             people = defaultdict(list)
             for row in json.load(stream)["annotations"]:
