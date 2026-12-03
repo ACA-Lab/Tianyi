@@ -1,0 +1,23 @@
+--- a/skyreels_v2_infer/pipelines/text2video_pipeline.py
++++ b/skyreels_v2_infer/pipelines/text2video_pipeline.py
+@@ -29,0 +30,9 @@
++        self._block_offload_handles=[]
++        if offload:
++            def pre(module, inputs): module.to(self.device)
++            def post(module, inputs, output):
++                module.cpu()
++                return output
++            for block in self.transformer.blocks:
++                self._block_offload_handles.append(block.register_forward_pre_hook(pre))
++                self._block_offload_handles.append(block.register_forward_hook(post))
+@@ -42,0 +52,7 @@
++
++    def _move_transformer_top_to_gpu(self):
++        if not self.offload:
++            self.transformer.to(self.device)
++            return
++        for name,module in self.transformer.named_children():
++            if name != 'blocks':module.to(self.device)
+@@ -85 +101 @@
+-        self.transformer.to(self.device)
++        self._move_transformer_top_to_gpu()

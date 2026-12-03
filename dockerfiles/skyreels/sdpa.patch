@@ -1,0 +1,17 @@
+--- a/skyreels_v2_infer/modules/attention.py
++++ b/skyreels_v2_infer/modules/attention.py
+@@ -56,0 +57,14 @@
++    if not FLASH_ATTN_2_AVAILABLE and not FLASH_ATTN_3_AVAILABLE:
++        # Exact attention operator semantics for full, unpadded sequences.
++        assert q_lens is None and k_lens is None
++        assert window_size == (-1, -1), window_size
++        original_dtype = q.dtype
++        if q_scale is not None:
++            q = q * q_scale
++        q = q.to(dtype).transpose(1, 2)
++        k = k.to(dtype).transpose(1, 2)
++        v = v.to(dtype).transpose(1, 2)
++        result = torch.nn.functional.scaled_dot_product_attention(
++            q, k, v, dropout_p=dropout_p, is_causal=causal,
++            scale=softmax_scale)
++        return result.transpose(1, 2).contiguous().to(original_dtype)

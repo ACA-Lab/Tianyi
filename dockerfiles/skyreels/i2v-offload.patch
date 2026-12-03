@@ -1,0 +1,29 @@
+--- a/skyreels_v2_infer/pipelines/image2video_pipeline.py
++++ b/skyreels_v2_infer/pipelines/image2video_pipeline.py
+@@ -50,0 +51,11 @@
++        self._block_offload_handles=[]
++        if offload:
++            # Keep native BF16 blocks on CPU, move only the executing block.
++            def pre(module, inputs): module.to(self.device)
++            def post(module, inputs, output):
++                module.cpu()
++                return output
++            for block in self.transformer.blocks:
++                self._block_offload_handles.append(block.register_forward_pre_hook(pre))
++                self._block_offload_handles.append(block.register_forward_hook(post))
++
+@@ -64,0 +76,8 @@
++
++    def _move_transformer_top_to_gpu(self):
++        if not self.offload:
++            self.transformer.to(self.device)
++            return
++        for name,module in self.transformer.named_children():
++            if name != 'blocks':module.to(self.device)
++        # Per-block hooks transfer the same unmodified BF16 tensors on demand.
+@@ -119 +138 @@
+-        self.transformer.to(self.device)
++        self._move_transformer_top_to_gpu()
+@@ -136 +155 @@
+-            self.transformer.to(self.device)
++            self._move_transformer_top_to_gpu()

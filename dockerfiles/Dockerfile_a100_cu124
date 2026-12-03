@@ -347,6 +347,19 @@ RUN . /opt/tianyi/boogu.env \
 LABEL io.github.aca-lab.tianyi.boogu=1
 
 COPY video-sources.env /opt/tianyi/video-sources.env
+
+# SkyReels V2 uses the published SDPA, FlashAttention and distributed execution routes.
+COPY skyreels /tmp/skyreels
+RUN python -m pip install --no-deps --target /opt/tianyi/skyreels-deps \
+        decord==0.6.0 moviepy==1.0.3 proglog==0.1.12 decorator==5.3.1 \
+    && python -m pip install --no-deps --target /opt/tianyi/skyreels-parallel \
+        transformers==4.48.2 xfuser==0.4.1 yunchang==0.6.0 distvae==0.1.0 optimum-quanto==0.2.7 \
+    && . /opt/tianyi/video-sources.env \
+    && SKYREELS_V2_REVISION="$SKYREELS_V2_REVISION" bash /tmp/skyreels/install.sh \
+    && rm -rf /tmp/skyreels \
+    && PYTHONPATH=/opt/tianyi/skyreels:/opt/tianyi/skyreels-deps python -c "from skyreels_v2_infer.pipelines import Image2VideoPipeline; from moviepy.editor import VideoFileClip" \
+    && PYTHONPATH=/opt/tianyi/skyreels-df:/opt/tianyi/skyreels-deps:/opt/tianyi/skyreels-parallel python -c "from skyreels_v2_infer.distributed.xdit_context_parallel import usp_dit_forward; from xfuser.core.long_ctx_attention import xFuserLongContextAttention"
+LABEL io.github.aca-lab.tianyi.skyreels=1
 RUN . /opt/tianyi/video-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/wan21 \
         "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/${WAN21_REVISION}" \

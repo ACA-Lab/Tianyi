@@ -1,0 +1,32 @@
+--- a/skyreels_v2_infer/modules/__init__.py
++++ b/skyreels_v2_infer/modules/__init__.py
+@@ -32,7 +32,12 @@
+-    transformer = WanModel.from_config(config_path).to(weight_dtype).to(device)
+-
+-    for file in os.listdir(model_path):
+-        if file.endswith(".safetensors"):
+-            file_path = os.path.join(model_path, file)
+-            state_dict = load_file(file_path)
+-            transformer.load_state_dict(state_dict, strict=False)
++    import json
++    from .transformer import rope_params
++    with torch.device('meta'):
++        transformer = WanModel.from_config(json.load(open(config_path)))
++    loaded=set()
++    for file in sorted(os.listdir(model_path)):
++        if file.endswith('.safetensors'):
++            state_dict=load_file(os.path.join(model_path,file))
++            state_dict={k:v.to(dtype=weight_dtype) if v.is_floating_point() else v for k,v in state_dict.items()}
++            info=transformer.load_state_dict(state_dict,strict=False,assign=True)
++            assert not info.unexpected_keys, info.unexpected_keys
++            loaded.update(state_dict)
+@@ -41,2 +46,7 @@
+-            torch.cuda.empty_cache()
+-
++            print('streamed exact publisher shard',file,flush=True)
++    required=set(transformer.state_dict())
++    assert loaded==required,(required-loaded,loaded-required)
++    assert not any(x.is_meta for x in transformer.parameters())
++    d=transformer.dim//transformer.num_heads
++    transformer.freqs=torch.cat([rope_params(1024,d-4*(d//6)),rope_params(1024,2*(d//6)),rope_params(1024,2*(d//6))],dim=1)
++    transformer=transformer.to(device)

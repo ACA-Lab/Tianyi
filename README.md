@@ -756,6 +756,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OpenNiji (M001858)](tianyi/models/open_niji/) | [infer.py](tianyi/models/open_niji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [LCM Dreamshaper v7 (M001871)](tianyi/models/lcm_dreamshaper_v7/) | [infer.py](tianyi/models/lcm_dreamshaper_v7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [SkyReels V2 DF 14B 540p (M001885)](tianyi/models/skyreels_v2_df_14b_540p/) | [infer.py](tianyi/models/skyreels_v2_df_14b_540p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.669347 |
+| [SkyReels V2 I2V 1.3B 540P Native (M001887)](tianyi/models/skyreels_v2_i2v_1_3b_540p_native/) | [infer.py](tianyi/models/skyreels_v2_i2v_1_3b_540p_native/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8502409204701771 |
 | [SkyReels V2 T2V 14B 720p (M001891)](tianyi/models/skyreels_v2_t2v_14b_720p/) | [infer.py](tianyi/models/skyreels_v2_t2v_14b_720p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.683843 |
 | [SD 1.5 DALLE-2 (M001895)](tianyi/models/sd15_dalle2/) | [infer.py](tianyi/models/sd15_dalle2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
 | [LTX 2.3 Product Commercial (M001896)](tianyi/models/ltx23_product_commercial/) | [infer.py](tianyi/models/ltx23_product_commercial/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.54397 |

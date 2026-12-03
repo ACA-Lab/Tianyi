@@ -1,0 +1,5 @@
+--- a/xfuser/envs.py
++++ b/xfuser/envs.py
+@@ -68,0 +69,2 @@
++        if not torch.cuda.is_available():
++            return False
