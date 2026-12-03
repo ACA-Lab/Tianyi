@@ -1,0 +1,24 @@
+{
+  "checkpoint": {
+    "repo_id": "BooBooWu/Vec2Face",
+    "revision": "2f27572ba82be5e4df0e9bf84fbd124ba30cec8a",
+    "filename": "weights/vec2face_generator.pth"
+  },
+  "model_args": {
+    "mask_ratio_mu": 0.15,
+    "mask_ratio_std": 0.25,
+    "mask_ratio_min": 0.1,
+    "mask_ratio_max": 1.0,
+    "use_rep": true,
+    "rep_dim": 512,
+    "rep_drop_prob": 0.0,
+    "use_class_label": false
+  },
+  "evaluation": {
+    "profile": "a100-cu124-py310",
+    "reference": "commons2025_portraits",
+    "reference_count": 96,
+    "batch_size": 16,
+    "kid_seed": 42
+  }
+}

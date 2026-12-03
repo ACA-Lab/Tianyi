@@ -1,0 +1,12 @@
+--- a/pixel_generator/vec2face/model_vec2face.py
++++ b/pixel_generator/vec2face/model_vec2face.py
+@@ -1,0 +2 @@
++from pathlib import Path
+@@ -10 +10,0 @@
+-from sixdrepnet.model import utils
+@@ -134 +134 @@
+-        vqgan_config = OmegaConf.load('configs/vec2face/vqgan.yaml').model
++        vqgan_config = OmegaConf.load(Path(__file__).resolve().parents[2] / 'configs/vec2face/vqgan.yaml').model
+@@ -314 +314 @@
+-                # sixdrepnet
++                from sixdrepnet.model import utils
