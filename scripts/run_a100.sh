@@ -64,6 +64,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/dfloat11:/opt/tianyi/dfloat11/python)
                 ;;
+            a100-cu124-sdxl-tensorrt)
+                required_label=io.github.aca-lab.tianyi.sdxl-tensorrt
+                required_value=1
+                bin="/opt/tianyi/sdxl-tensorrt/env/bin:$bin"
+                runtime_env=(--shm-size=4g -e PYTHONPATH=/opt/tianyi/sdxl-tensorrt)
+                ;;
             a100-cu124-image-gen-aux)
                 required_label=io.github.aca-lab.tianyi.image-gen-aux
                 required_value=1

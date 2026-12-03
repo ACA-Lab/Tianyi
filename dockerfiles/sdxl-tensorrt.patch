@@ -1,0 +1,26 @@
+--- a/models.py
++++ b/models.py
+@@ -110,0 +111,3 @@
++sdxl_base_path = None
++
++
+@@ -143 +146 @@
+-            return "stabilityai/stable-diffusion-xl-base-1.0"
++            return sdxl_base_path or "stabilityai/stable-diffusion-xl-base-1.0"
+@@ -855,0 +859 @@
++                variant="fp16" if self.pipeline.is_sd_xl_base() else None,
+--- a/utilities.py
++++ b/utilities.py
+@@ -220 +220,2 @@
+-            binding = self.engine[idx]
++            # TensorRT 10 renamed the binding interface to named IO tensors.
++            binding = self.engine.get_tensor_name(idx)
+@@ -224,4 +225,4 @@
+-                shape = self.engine.get_binding_shape(binding)
+-            dtype = trt.nptype(self.engine.get_binding_dtype(binding))
+-            if self.engine.binding_is_input(binding):
+-                self.context.set_binding_shape(idx, shape)
++                shape = self.engine.get_tensor_shape(binding)
++            dtype = trt.nptype(self.engine.get_tensor_dtype(binding))
++            if self.engine.get_tensor_mode(binding) == trt.TensorIOMode.INPUT:
++                self.context.set_input_shape(binding, shape)
