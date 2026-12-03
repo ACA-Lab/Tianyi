@@ -13,7 +13,7 @@ def encode_webp(files, output, *, fps=24):
 
 
 def encode_webp_h264(
-    files, output, *, fps, preset="medium", faststart=False, ffmpeg="ffmpeg"
+    files, output, *, fps, preset="medium", crf=18, faststart=False, ffmpeg="ffmpeg"
 ):
     with Image.open(files[0]) as animation:
         command = [
@@ -37,7 +37,7 @@ def encode_webp_h264(
             "-preset",
             preset,
             "-crf",
-            "18",
+            str(crf),
             "-pix_fmt",
             "yuv420p",
         ]
