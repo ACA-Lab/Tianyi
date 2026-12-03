@@ -1511,23 +1511,25 @@ RUN apt-get update && apt-get install -y --no-install-recommends pkg-config \
     && rm -rf /var/lib/apt/lists/*
 COPY candle-video.lock /tmp/candle-video.lock
 RUN . /opt/tianyi/video-sources.env \
-    && root=/tmp/candle-video && mkdir -p "$root" /opt/candle-video /opt/rust \
+    && root=/tmp/candle-video && mkdir -p "$root" /opt/candle-video /tmp/candle-rust \
     && for component in rustc cargo rust-std; do \
         pkg="$component-1.98.1-x86_64-unknown-linux-gnu"; \
         curl -fsSL "https://static.rust-lang.org/dist/$pkg.tar.xz" -o /tmp/rust-component.tar.xz \
         && tar -xJf /tmp/rust-component.tar.xz -C /tmp \
-        && "/tmp/$pkg/install.sh" --prefix=/opt/rust --disable-ldconfig \
+        && "/tmp/$pkg/install.sh" --prefix=/tmp/candle-rust --disable-ldconfig \
         && rm -rf "/tmp/$pkg" /tmp/rust-component.tar.xz || exit 1; \
     done \
     && curl -fsSL "https://codeload.github.com/FerrisMind/candle-video/tar.gz/$CANDLE_VIDEO_REVISION" | tar -xz -C "$root" --strip-components=1 \
     && cp /tmp/candle-video.lock "$root/Cargo.lock" \
     && cudnn=/opt/python310/lib/python3.10/site-packages/nvidia/cudnn \
     && mkdir /tmp/candle-libs && ln -s "$cudnn/lib/libcudnn.so.9" /tmp/candle-libs/libcudnn.so \
-    && cd "$root" && PATH="/opt/rust/bin:$PATH" CUDA_ROOT="$CUDA_HOME" CUDA_COMPUTE_CAP=80 \
+    && cd "$root" && PATH="/tmp/candle-rust/bin:$PATH" CARGO_HOME=/tmp/candle-cargo \
+        CUDA_ROOT="$CUDA_HOME" CUDA_COMPUTE_CAP=80 \
         CUDNN_INCLUDE_DIR="$cudnn/include" CUDNN_LIB_DIR="$cudnn/lib" LD_LIBRARY_PATH="$cudnn/lib:$CUDA_HOME/lib64" \
         LIBRARY_PATH="/tmp/candle-libs:$cudnn/lib:$CUDA_HOME/lib64:$CUDA_HOME/lib64/stubs" \
-        cargo build --locked --release --example ltx-video --features gpu --jobs 2 \
-    && cp "$root/target/release/examples/ltx-video" "$root/LICENSE" /opt/candle-video/
+        cargo build --locked --release --example ltx-video --features gpu --jobs 1 \
+    && cp "$root/target/release/examples/ltx-video" "$root/LICENSE" /opt/candle-video/ \
+    && cd / && rm -rf "$root" /tmp/candle-rust /tmp/candle-cargo /tmp/candle-libs
 
 FROM geometry_build AS flashvsr_build
 RUN . /opt/tianyi/model-sources.env \
