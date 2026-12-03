@@ -1,0 +1,40 @@
+{
+  "base": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+    "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors",
+      "text_encoder/model-00001-of-00005.safetensors",
+      "text_encoder/model-00002-of-00005.safetensors",
+      "text_encoder/model-00003-of-00005.safetensors",
+      "text_encoder/model-00004-of-00005.safetensors",
+      "text_encoder/model-00005-of-00005.safetensors",
+      "transformer/config.json"
+    ]
+  },
+  "checkpoint": {
+    "repo_id": "FastVideo/FastWan-QAD-1.3B-SA2",
+    "revision": "112c08946e8d52fabadb1a6b7c07be593ad6aa1f",
+    "filename": "transformer/diffusion_pytorch_model.safetensors"
+  },
+  "sampling": {
+    "width": 832,
+    "height": 480,
+    "num_frames": 17,
+    "num_inference_steps": 3,
+    "guidance_scale": 1.0,
+    "negative_prompt": "Bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards",
+    "fps": 24
+  },
+  "vbench_metric": "vbench_macro_mean_16_proxy_15prompts_17f_3step_a100_sdpa",
+  "vbench_decoded_frames": 17
+}
