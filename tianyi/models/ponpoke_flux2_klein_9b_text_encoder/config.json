@@ -1,0 +1,41 @@
+{
+  "text_encoder": {
+    "repo_id": "ponpoke/flux2-klein-9b-uncensored-text-encoder",
+    "revision": "fba36e796aac081246708dd30392a401ba44922e",
+    "allow_patterns": [
+      "chat_template.jinja",
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "base": {
+    "repo_id": "black-forest-labs/FLUX.2-klein-9B",
+    "revision": "429fffab3014811a56c21359f408a155e0bda9e1",
+    "files": {
+      "model_index.json": "51a76cb1cf3ed37423a1128c79c22faee8e6fbe7f5aaeb737f0a258930dbaac0",
+      "scheduler/scheduler_config.json": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e",
+      "transformer/config.json": "e82d0d325aff03c3b3b33a1634c47a5f88867478f53071b9c9a39c99010c5d46",
+      "transformer/diffusion_pytorch_model-00001-of-00002.safetensors": "cb942a7072865a1d06e47a3361f9ba8746e68ad207c8499083bcb735869f5102",
+      "transformer/diffusion_pytorch_model-00002-of-00002.safetensors": "ca568a31d19c03ddbcfd8b2d4ec7dbd16dcefbaa50b7aef1b8ceefd6e6eb0970",
+      "transformer/diffusion_pytorch_model.safetensors.index.json": "96fe598b12bdfa266f54c2a6027dedc6e87016cce7e19cb2821a8b7deaf9deb9",
+      "vae/config.json": "0d6dfb69ae95a5e2ac9836284bbb63d8b38ce67b25ba2dff380752b2a10ab948",
+      "vae/diffusion_pytorch_model.safetensors": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+    }
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 4,
+    "guidance_scale": 1.0,
+    "max_sequence_length": 512,
+    "text_encoder_out_layers": [
+      9,
+      18,
+      27
+    ]
+  }
+}
