@@ -815,6 +815,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit General Remover (M001956)](tianyi/models/qwen_edit_general_remover/) | [infer.py](tianyi/models/qwen_edit_general_remover/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.64 |
 | [Norweigen Fjords (M001958)](tianyi/models/norweigen_fjords/) | [infer.py](tianyi/models/norweigen_fjords/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Step1X-Edit v1.2 (M001964)](tianyi/models/step1x_edit_v1p2/) | [infer.py](tianyi/models/step1x_edit_v1p2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
+| [Step1X-Edit v1.2 Preview (M001965)](tianyi/models/step1x_edit_v1p2_preview/) | [infer.py](tianyi/models/step1x_edit_v1p2_preview/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
 | [FLUX Animex v2 LoRA (M001970)](tianyi/models/strangerzone_flux_animex_v2/) | [infer.py](tianyi/models/strangerzone_flux_animex_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [FLUX Cute 3D Kawaii LoRA (M001971)](tianyi/models/strangerzone_flux_cute_3d_kawaii/) | [infer.py](tianyi/models/strangerzone_flux_cute_3d_kawaii/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [FLUX Ghibli Art LoRA (M001972)](tianyi/models/strangerzone_flux_ghibli_art/) | [infer.py](tianyi/models/strangerzone_flux_ghibli_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8875 |
