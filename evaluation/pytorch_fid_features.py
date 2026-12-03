@@ -2,8 +2,10 @@
 
 from pathlib import Path
 
+import numpy as np
 import torch
 from pytorch_fid.inception import FID_WEIGHTS_URL, InceptionV3
+from scipy import linalg
 
 INCEPTION_SHA256 = "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2"
 
@@ -27,3 +29,36 @@ def load_inception(device):
         .to(device)
         .eval()
     )
+
+
+def frechet_distance(generated, reference):
+    difference = generated.mean(0) - reference.mean(0)
+    g_cov = np.cov(generated, rowvar=False)
+    r_cov = np.cov(reference, rowvar=False)
+    root, _ = linalg.sqrtm(g_cov.dot(r_cov), disp=False)
+    if not np.isfinite(root).all():
+        ridge = np.eye(2048) * 1e-6
+        root = linalg.sqrtm((g_cov + ridge).dot(r_cov + ridge))
+    return float(difference.dot(difference) + np.trace(g_cov + r_cov - 2 * root.real))
+
+
+def kernel(x, y):
+    return (x @ y.T / 2048.0 + 1.0) ** 3
+
+
+def polynomial_kid(generated, reference):
+    rng = np.random.RandomState(42)
+    generated = torch.from_numpy(generated).to("cuda", torch.float64)
+    reference = torch.from_numpy(reference).to("cuda", torch.float64)
+    values = []
+    for _ in range(100):
+        x = generated[rng.choice(len(generated), 1000, replace=False)]
+        y = reference[rng.choice(len(reference), 1000, replace=False)]
+        xx, yy, xy = kernel(x, x), kernel(y, y), kernel(x, y)
+        value = (
+            (xx.sum() - xx.diagonal().sum()) / (1000 * 999)
+            + (yy.sum() - yy.diagonal().sum()) / (1000 * 999)
+            - 2 * xy.mean()
+        )
+        values.append(value.item())
+    return float(np.mean(values)), float(np.std(values, ddof=1))

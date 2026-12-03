@@ -2495,5 +2495,15 @@ RUN root=/opt/tianyi/projected-gan \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from pg_modules.networks_fastgan import Generator"
 LABEL io.github.aca-lab.tianyi.projected-gan=1
 
+# Energy Matching uses the TorchCFM UNet and the author's CIFAR-10 transformer.
+ARG ENERGY_MATCHING_REVISION=4fb994498d379324b4bfe67ee353105f0d1e3541
+RUN root=/opt/tianyi/energy-matching \
+    && python -m pip install --no-deps --target "$root" torchcfm==1.0.7 \
+    && sed -i '/^from .conditional_flow_matching import /d' "$root/torchcfm/__init__.py" \
+    && curl -fsSL "https://raw.githubusercontent.com/m1balcerak/EnergyMatching/$ENERGY_MATCHING_REVISION/experiments/cifar10/network_transformer_vit.py" -o "$root/network_transformer_vit.py" \
+    && curl -fsSL "https://raw.githubusercontent.com/m1balcerak/EnergyMatching/$ENERGY_MATCHING_REVISION/LICENSE" -o "$root/LICENSE" \
+    && PYTHONPATH="$root" python -c "from network_transformer_vit import EBViTModelWrapper; import torchsde"
+LABEL io.github.aca-lab.tianyi.energy-matching=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

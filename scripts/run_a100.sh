@@ -1239,6 +1239,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/projected-gan)
                 ;;
+            a100-cu124-energy-matching)
+                required_label=io.github.aca-lab.tianyi.energy-matching
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/energy-matching)
+                ;;
             a100-cu124-huggingnft)
                 required_label=io.github.aca-lab.tianyi.huggingnft
                 required_value=1
@@ -1418,6 +1423,9 @@ image="tianyi:$profile"
 installed=$(docker image inspect -f "{{ with .Config.Labels }}{{ index . \"$required_label\" }}{{ end }}" "$image" 2>/dev/null || echo missing)
 if [[ "$installed" == missing || ( -n "$required_label" && "$installed" != "$required_value" ) ]]; then
     docker build -f "$root/dockerfiles/Dockerfile_${profile//-/_}" -t "$image" "$root/dockerfiles" >&2
+fi
+if [[ "${1:-}" == --build-only ]]; then
+    exit 0
 fi
 
 output_dir=${TIANYI_OUTPUT_DIR:-$root/outputs}

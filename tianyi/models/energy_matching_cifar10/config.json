@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "m1balcerak/energy_matching",
+    "revision": "7399a10213070330a9a93da51cbc4b9933dda50b",
+    "filename": "cifar10_main_training_147000.pt"
+  },
+  "checkpoint_sha256": "5708b966d7873534285353deb2a8af0417a43851e2b730a5fa0d41f254ded9fc",
+  "sampling": {
+    "batch_size": 32,
+    "t_end": 3.25,
+    "step_size": 0.01,
+    "epsilon": 0.01,
+    "noise_start": 1.0
+  }
+}

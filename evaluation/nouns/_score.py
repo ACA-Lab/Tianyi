@@ -11,10 +11,14 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 import torch
 from PIL import Image
-from scipy import linalg
 from torchvision.transforms.functional import to_tensor
 
-from evaluation.pytorch_fid_features import INCEPTION_SHA256, load_inception
+from evaluation.pytorch_fid_features import (
+    INCEPTION_SHA256,
+    frechet_distance,
+    load_inception,
+    polynomial_kid,
+)
 
 from ._references import RASTER_DIGESTS, reference_images
 
@@ -70,39 +74,6 @@ def reference_features(model, size):
         return values
 
 
-def fid(generated, reference):
-    difference = generated.mean(0) - reference.mean(0)
-    g_cov = np.cov(generated, rowvar=False)
-    r_cov = np.cov(reference, rowvar=False)
-    root, _ = linalg.sqrtm(g_cov.dot(r_cov), disp=False)
-    if not np.isfinite(root).all():
-        ridge = np.eye(2048) * 1e-6
-        root = linalg.sqrtm((g_cov + ridge).dot(r_cov + ridge))
-    return float(difference.dot(difference) + np.trace(g_cov + r_cov - 2 * root.real))
-
-
-def kernel(x, y):
-    return (x @ y.T / 2048.0 + 1.0) ** 3
-
-
-def kid(generated, reference):
-    rng = np.random.RandomState(42)
-    generated = torch.from_numpy(generated).to("cuda", torch.float64)
-    reference = torch.from_numpy(reference).to("cuda", torch.float64)
-    values = []
-    for _ in range(100):
-        x = generated[rng.choice(len(generated), 1000, replace=False)]
-        y = reference[rng.choice(len(reference), 1000, replace=False)]
-        xx, yy, xy = kernel(x, x), kernel(y, y), kernel(x, y)
-        value = (
-            (xx.sum() - xx.diagonal().sum()) / (1000 * 999)
-            + (yy.sum() - yy.diagonal().sum()) / (1000 * 999)
-            - 2 * xy.mean()
-        )
-        values.append(value.item())
-    return float(np.mean(values)), float(np.std(values, ddof=1))
-
-
 def main(size):
     if size == 256:
         torch.set_num_threads(4)
@@ -110,9 +81,9 @@ def main(size):
     model = load_inception("cuda")
     generated = embed(model, generated_images(OUTPUT / "generated", size), size)
     reference = reference_features(model, size)
-    mean, std = kid(generated, reference)
+    mean, std = polynomial_kid(generated, reference)
     result = {
-        "fid": fid(generated, reference),
+        "fid": frechet_distance(generated, reference),
         "kid_mean": mean,
         "kid_std": std,
         "generated_count": len(generated),
