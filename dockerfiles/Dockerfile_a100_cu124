@@ -568,6 +568,26 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/sdxs/bin/python -c "from deepgen_pipeline import DeepGenPipeline"
 LABEL io.github.aca-lab.tianyi.deepgen-edit=1
 
+# VINCIE uses its own generator and the original Qwen-14B model and tokenizer code.
+COPY vincie-a100.patch /tmp/vincie-a100.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/vincie && encoder=/opt/tianyi/vincie-qwen && mkdir -p "$root" "$encoder" \
+    && curl -fsSL "https://codeload.github.com/ByteDance-Seed/VINCIE/tar.gz/$VINCIE_REVISION" -o /tmp/vincie.tar.gz \
+    && tar -xzf /tmp/vincie.tar.gz -C "$root" --strip-components=1 --wildcards \
+        '*/main.py' '*/generate.py' '*/configs' '*/common' '*/models' '*/data' '*/LICENSE' \
+    && patch -d "$root" -p1 < /tmp/vincie-a100.patch \
+    && rm /tmp/vincie.tar.gz /tmp/vincie-a100.patch \
+    && for name in configuration_qwen cpp_kernels modeling_qwen qwen_generation_utils tokenization_qwen; do \
+        curl -fsSL "https://huggingface.co/ByteDance-Seed/VINCIE-3B/resolve/$VINCIE_QWEN_REVISION/llm14b/$name.py" -o "$encoder/$name.py"; \
+    done \
+    && curl -fsSL "https://huggingface.co/Qwen/Qwen-14B/resolve/$QWEN14B_LICENSE_REVISION/LICENSE" -o "$encoder/LICENSE" \
+    && printf '%s\n' 'Tongyi Qianwen is licensed under the Tongyi Qianwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.' > "$encoder/Notice" \
+    && /opt/python310/bin/python -m venv --system-site-packages "$root/env" \
+    && "$root/env/bin/python" -m pip install rotary-embedding-torch==0.8.6 beartype==0.22.2 tiktoken==0.9.0 \
+        transformers-stream-generator==0.0.5 mediapy==1.2.6 ipython==8.32.0 matplotlib==3.10.9 tabulate==0.10.0 \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn" "$root/env/bin/python" -c "import generate; from models.dit.normalization import get_norm_layer"
+LABEL io.github.aca-lab.tianyi.vincie=1
+
 # Lumina-Next loads its non-EMA weights with the author's Euler sampler.
 COPY lumina-next.env lumina-next-vae.patch /opt/tianyi/
 RUN . /opt/tianyi/lumina-next.env \

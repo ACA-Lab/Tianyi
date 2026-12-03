@@ -1,0 +1,33 @@
+--- a/generate.py
++++ b/generate.py
+@@ -129 +129,2 @@
+-            self.dit.to(get_device())
++            # A100 40 GB adaptation: retain weights, run the DiT in BF16.
++            self.dit.to(device=get_device(), dtype=torch.bfloat16)
+@@ -358,0 +360 @@
++    @torch.autocast(device_type="cuda", dtype=torch.bfloat16)
+--- a/models/dit/normalization.py
++++ b/models/dit/normalization.py
+@@ -32,9 +32 @@
+-            try:
+-                from apex.normalization import FusedLayerNorm
+-                return FusedLayerNorm(
+-                    normalized_shape=dim,
+-                    elementwise_affine=elementwise_affine,
+-                    eps=eps,
+-                )
+-            except ImportError:
+-                return nn.LayerNorm(normalized_shape=dim, eps=eps, elementwise_affine=elementwise_affine)
++            return nn.LayerNorm(normalized_shape=dim, eps=eps, elementwise_affine=elementwise_affine)
+@@ -43,9 +35,2 @@
+-            try:
+-                from apex.normalization import FusedRMSNorm
+-                return FusedRMSNorm(
+-                    normalized_shape=dim,
+-                    elementwise_affine=elementwise_affine,
+-                    eps=eps,
+-                )
+-            except ImportError:
+-                return RMSNorm(dim=dim, eps=eps, elementwise_affine=elementwise_affine)
++            # The scored A100 implementation bound FusedRMSNorm to this PyTorch class.
++            return nn.RMSNorm(normalized_shape=dim, eps=eps, elementwise_affine=elementwise_affine)

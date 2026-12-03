@@ -1,0 +1,11 @@
+{
+  "model": {
+    "repo_id": "ByteDance-Seed/VINCIE-3B",
+    "revision": "1ebf63de1f0eefbe4555efe34a730fd3ade3d56c"
+  },
+  "sampling": {
+    "resolution": 256,
+    "steps": 50,
+    "cfg": 7.5
+  }
+}

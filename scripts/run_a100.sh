@@ -655,6 +655,12 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/deepgen)
                 ;;
+            a100-cu124-vincie)
+                required_label=io.github.aca-lab.tianyi.vincie
+                required_value=1
+                bin="/opt/tianyi/vincie/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/vincie:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-instructir)
                 required_label=io.github.aca-lab.tianyi.instructir
                 required_value=1
