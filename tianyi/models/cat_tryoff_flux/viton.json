@@ -1,0 +1,13 @@
+{
+  "edit_type": "extract",
+  "roles": [
+    "condition_image",
+    "agnostic_mask"
+  ],
+  "instruction": "Extract and reconstruct the front view of the garment worn by the person as a standalone garment image, using the supplied author agnostic mask.",
+  "labels": [
+    "Prompt Compliance",
+    "Visual Naturalness",
+    "Physical & Detail Integrity"
+  ]
+}

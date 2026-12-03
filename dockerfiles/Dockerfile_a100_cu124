@@ -186,6 +186,14 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/stabledelight.tar.gz
 LABEL io.github.aca-lab.tianyi.stabledelight="1"
 
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/catvton \
+    && for file in tryoff_inference.py tryon_inference.py LICENSE; do \
+        curl -fsSL "https://raw.githubusercontent.com/nftblackmagic/catvton-flux/${CATVTON_FLUX_REV}/$file" -o "/opt/tianyi/catvton/$file"; \
+       done \
+    && PYTHONPATH=/opt/tianyi/catvton python -c "import tryoff_inference, tryon_inference"
+LABEL io.github.aca-lab.tianyi.catvton="1"
+
 # The UniPic-2 edit route uses its own pipeline and SD3 Kontext transformer.
 RUN . /opt/tianyi/model-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/unipic transformers==4.55.0 \

@@ -1,0 +1,12 @@
+{
+  "repo_id": "xiaozaa/cat-tryoff-flux",
+  "revision": "476deea0f77173fa4644ecf52fdbe28c46945f13",
+  "sampling": {
+    "guidance_scale": 30,
+    "num_steps": 50,
+    "size": [
+      576,
+      768
+    ]
+  }
+}

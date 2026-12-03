@@ -1,0 +1,7 @@
+# VITON-HD garment extraction and try-on
+
+Both protocols use the same 50 VITON-HD test photographs and matching agnostic masks. Try-on also uses a distinct garment image per photograph, in the pairing specified by `pairs.json`. The dataset is available for research under CC BY-NC 4.0. The original image copyrights remain with their owners. [VITON-HD project and license](https://github.com/shadow2496/VITON-HD) · [Official dataset archive](https://drive.google.com/file/d/1tLx8LRp-sxDp0EcYmYoV_vXdSc-jJ79w/view)
+
+The loader fetches only each required member’s compressed byte range from the original 4,867,271,627-byte ZIP and verifies the decoded file’s SHA-256. The archive’s SHA-256 is `813fe241d64a6d7b3119cde50c8f71a767809989701d74eea404652ed8ce02df`. Input images, masks and clothing are placed under the run’s `inputs` directory.
+
+The garment extraction Judge sees the person, the agnostic mask and the predicted garment. For try-on it sees the person, mask, unpaired garment and predicted clothed person. Each model provides its recorded rubric and editing instruction. Both aggregate three integer ratings per generated image, then divide the 50-item mean by five. [Judge and scoring](../imgedit/README.md)
