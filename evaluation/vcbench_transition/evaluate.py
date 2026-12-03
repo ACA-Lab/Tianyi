@@ -10,13 +10,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from tianyi.models.ltx23_mergegreen.frames import (
-    FRAME_COUNT,
-    MASK,
-    decode_frames,
-    select_frames,
-    video_stream,
-)
+from tianyi.models.ltx23_mergegreen.frames import FRAME_COUNT, MASK, select_frames
+from tianyi.models.video_frames import decode_frames, video_stream
 
 SAMPLES = Path(__file__).with_name("samples.json")
 WIDTH, HEIGHT = 160, 90

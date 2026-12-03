@@ -70,13 +70,19 @@ class CompleteActualLoraLoader:
 class ProfileOfficialGpuTiledDecode:
     @classmethod
     def INPUT_TYPES(cls):
-        return {"required": {"samples": ("LATENT",), "vae": ("VAE",)}}
+        return {
+            "required": {"samples": ("LATENT",), "vae": ("VAE",)},
+            "optional": {
+                "temporal_size": ("INT", {"default": 128, "min": 1}),
+                "temporal_overlap": ("INT", {"default": 8, "min": 0}),
+            },
+        }
 
     RETURN_TYPES = ("IMAGE",)
     FUNCTION = "decode"
     CATEGORY = "ltx/deblur"
 
-    def decode(self, samples, vae):
+    def decode(self, samples, vae, temporal_size=128, temporal_overlap=8):
         comfy.model_management.unload_all_models()
         comfy.model_management.soft_empty_cache()
         return VAEDecodeTiled().decode(
@@ -84,8 +90,8 @@ class ProfileOfficialGpuTiledDecode:
             samples,
             tile_size=256,
             overlap=64,
-            temporal_size=128,
-            temporal_overlap=8,
+            temporal_size=temporal_size,
+            temporal_overlap=temporal_overlap,
         )
 
 
