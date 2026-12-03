@@ -1,0 +1,402 @@
+[
+  {
+    "url": "https://api.nga.gov/iiif/9c7a8e0c-8e74-492a-9860-f118ce9af68e/full/!256,256/0/default.jpg",
+    "sha256": "2830a0e6475e840e98b1ebd0090c37e5c49ea806b9d5981f58b52e89b97daecb"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/0fc0bb7e-42d2-4813-baf0-311b0bab96e2/full/!256,256/0/default.jpg",
+    "sha256": "6f56a928df339287849e733570ecbae9a1da36adc6111205dc835f4d1c0a0f7a"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/c961d3c9-b41b-42b0-b539-45d49b8423a2/full/!256,256/0/default.jpg",
+    "sha256": "288f328f2db2405f835b873e02176b35bd16eb4693a8d890adbba28b66dd197c"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/8a947cd9-a49d-469e-a308-1f42ad468496/full/!256,256/0/default.jpg",
+    "sha256": "2342b59a71ebe4adbc326728e26a693e2dc0e6834bf9490c0b5e8a0235a06b22"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/b808602f-f402-444c-93ec-90d1f414abd9/full/!256,256/0/default.jpg",
+    "sha256": "197fa4f57f7df6aa8abf93236dfc8cbb0ebea4471eafb65ad155f7fa397a5512"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/10ba6d65-e31d-4e34-ad82-88587dfd941d/full/!256,256/0/default.jpg",
+    "sha256": "c12bdfab152854b4e88f603a044f5eccb2d53a6d9feff5a8d8192ab9088fd3e2"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/bac86305-0868-4c3b-8035-9807ca888081/full/!256,256/0/default.jpg",
+    "sha256": "675607910bf6a8ec58de8a41489b6d626c7afa68aac7d6f9719bf1b421caff2d"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/0ad4855e-760a-476f-bbbb-8164f430b4ec/full/!256,256/0/default.jpg",
+    "sha256": "afc68a75b2c18f3adeb416fb562289169b3398b5e4a447151eb1f89cfd2b3e2c"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/68c6a43b-196f-40b2-bfd8-f78d0805e9fd/full/!256,256/0/default.jpg",
+    "sha256": "689c6020c7daef7f9cc0f354726e2f8259a8a4f7fb2fa627facdc24e26ea8fca"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/8def61ec-27a6-40ca-a427-3d63c1acc0b4/full/!256,256/0/default.jpg",
+    "sha256": "de51a49dec94a2809b56c156325705650f41f0f950c984aecbc080a36bf4d59f"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/fbc1ce61-2a72-4cc8-8626-60c5a45110ec/full/!256,256/0/default.jpg",
+    "sha256": "beae52cbd0a2d01ded60157c7644b70fadc7156beee97daeb9ff674ed2e68a6c"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/23e1898b-a329-460e-a791-c69663f7539d/full/!256,256/0/default.jpg",
+    "sha256": "f8b0b7bf956738018bc391d6e88c5f69acd655a239d545254ed39c800b91839a"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/5bb57533-4cbc-4e06-97d5-f74011e365ee/full/!256,256/0/default.jpg",
+    "sha256": "19f85949a701ceae3cc26883fa212379b5967653a2b4af6ba329af83e2aa4c99"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/dec2bc93-1ab9-4286-bef1-fdb9df8b4aed/full/!256,256/0/default.jpg",
+    "sha256": "b3f6809dff3878746e24b76e98289ca495744ec1b53de8e20c3c5fef346113c2"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/70878c44-5954-4aeb-961e-97d571f4d5ec/full/!256,256/0/default.jpg",
+    "sha256": "9b32bd83a5bab38eca780d24e6929b5940b526444dd0917e4f8c4bb013b97977"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/7afeb3aa-95f4-4d07-b785-edfea8189e08/full/!256,256/0/default.jpg",
+    "sha256": "a3ae9ac66ee9a9163f2bf6726103c7565d86ad8fe2e74c5bfbcbe0aedf6db55f"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/45f18edb-fa34-4907-8d14-3e14098d304c/full/!256,256/0/default.jpg",
+    "sha256": "94c4f4a54f8a71ebc7a215efb65cd3198ff2240177216e31349f56e3246d2170"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/ba81a7e2-9b0e-4662-bbc2-20ae88819597/full/!256,256/0/default.jpg",
+    "sha256": "793033ca02768cdc21ea88a292f59c2ced28200a38bafca0625bfe26c97ab37c"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/c74d1818-1d95-49a8-945d-771f68e95edb/full/!256,256/0/default.jpg",
+    "sha256": "c79fb4754f53a795700009cb6598934e6c253f61d7637363bcc8b1631b52bd6d"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/04e094c1-89c8-47eb-967b-639bbaf342b9/full/!256,256/0/default.jpg",
+    "sha256": "338914a9aaa827062f14c254ba7b2013ea79b2061485d9a59f3e6057aef1144c"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/93f9adc5-64c9-408d-aad1-6339ed491029/full/!256,256/0/default.jpg",
+    "sha256": "992773f123ed896b6c1a6173c51b2fe916b3e4d5809fdd78d9605f0bc6a22063"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/f93ecc14-9d5e-40db-937a-cd477eb0ca2c/full/!256,256/0/default.jpg",
+    "sha256": "c5c683d77b8ea81c15bfb60e91a1f44d0b489c55d53c12a4428ca45b40169181"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/272302bb-a6f9-4b83-8a27-7f224608fabd/full/!256,256/0/default.jpg",
+    "sha256": "e84309cadbff19f331c018298dc24ba9e6ef440425f74195e5de90cffdc24bd4"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/1fe3a6c8-4aa6-496b-8a3c-fe5ad99e71dc/full/!256,256/0/default.jpg",
+    "sha256": "6a79ca978fcdf0d1eadcda384e75d6f2ba123d892d255fa9ad67db10b980d283"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/294e57e7-14ef-4e2e-8b3d-081b4cc05fd6/full/!256,256/0/default.jpg",
+    "sha256": "a719df07716258c5dada49bb5da636d175459438af097e4f25d7cad1ed6cdc00"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/89ad4f1c-f1eb-4476-8acd-e3bc3b31eb83/full/!256,256/0/default.jpg",
+    "sha256": "b4d7c911c840ec993a1e4abcbe53d656677e9345aa4b21c1fcedb57a49beed3d"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/cec41beb-e9a3-447e-9529-2aa4f5b857ac/full/!256,256/0/default.jpg",
+    "sha256": "956ff64b138d9906c7b7874310e9790ac7c0c89160fed8362d8a4251cfdd0a2d"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/432afda0-85e7-45b4-96b4-c0f630746c4a/full/!256,256/0/default.jpg",
+    "sha256": "39357f9ee81154a2251adeb971c3b22ab1122f58438f293a23106635f69282a4"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/f2dd10fc-29cc-4949-bbcb-51f01a571e0f/full/!256,256/0/default.jpg",
+    "sha256": "4ea94bb7d9c93e3448a829718347f969e332465af571f6df0350d436aea2bd1e"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/853fd837-d70a-4d5f-856c-3dfbf5f109f5/full/!256,256/0/default.jpg",
+    "sha256": "96f1be58889d9351ee1d1fffa84e78dd623dd6ea5c869e7f1254253fe96eba2b"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/ef0fab65-cbbc-465c-8033-5653fade0472/full/!256,256/0/default.jpg",
+    "sha256": "fe57637354e0a5261826eacae26d9767e14042f4fc144f6f6ef0c4f9e19563b6"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/d3529746-79f5-4210-b8b9-b1123a3646f7/full/!256,256/0/default.jpg",
+    "sha256": "a5f708e2ab00ac8a11024672432e4007512e96bcd46bcd71dd4723a8d5f0cb1b"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/3ebc1c6d-6ab0-403d-bc31-e1a27ebc443e/full/!256,256/0/default.jpg",
+    "sha256": "49fc3b0ec870f9dce65f8978765556e93a1aaec2ecd4fabaad028e155964796b"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/20eb9317-4237-419b-91e8-3c5a568fc812/full/!256,256/0/default.jpg",
+    "sha256": "93088beb7c134b0c5324a70ca3fa44d31abdf816acfc541aa54511a542ee0c03"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/cdd1248e-f78c-4892-934e-a475ee2baffa/full/!256,256/0/default.jpg",
+    "sha256": "0e70cb7925a2c2107c96ac9e0ff1d36b5ed1a96c1b29b3634e25be4dfd56cbd5"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/e4788e0d-79d1-434c-a358-3015c865409b/full/!256,256/0/default.jpg",
+    "sha256": "969ff344d9f40621015b4fb971406c88d0814572bb0b61535000e8a366106afb"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/0e373a5e-718d-40a2-bc6b-47be1812459b/full/!256,256/0/default.jpg",
+    "sha256": "5daeaf19234f70352f4ae24f3cbe0891dfa5b520e0a9a5067b8feedef12e22fc"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/1df1e604-3a6a-4427-a6a0-9f16a58581b3/full/!256,256/0/default.jpg",
+    "sha256": "a9f297b884a0ca1ff585a9bf868d967a9781edf0eba51994cacfe42acd752b35"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/c510648d-0392-4b3f-984a-6ed504f29230/full/!256,256/0/default.jpg",
+    "sha256": "18b9125a372b2cf1ac60385b1e85c6df3a6343dfdd495c3ea82b512917c32090"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/e7b14ecd-a748-4b2d-a774-98e25769da17/full/!256,256/0/default.jpg",
+    "sha256": "85743bd2a27381c5c5673d0ec5bdadb9a816a7850217d7e10a180404fc040752"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/c50ee8c2-db92-4e58-a6b8-0243dfe829d8/full/!256,256/0/default.jpg",
+    "sha256": "a28ddf500ed49ad7e45ceadfa4f2b64fe103821f32b5104c03bb6794b21546b6"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/dd10b4c4-bc3b-430f-8c6f-918a3ef2cb3b/full/!256,256/0/default.jpg",
+    "sha256": "ccc7f37c342a7ecc7f755c420e085db653ffb1c0bbd7d9f9c002d1dcd7c9e2c9"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/58792a79-2b43-4846-8148-34964326ca26/full/!256,256/0/default.jpg",
+    "sha256": "a83e0f998c4bd7dc35ddf851f1f84a9f19eebf254515fd3f35f2803446aa97f1"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/329c2789-5e1d-45b3-b099-f702f301113d/full/!256,256/0/default.jpg",
+    "sha256": "6cc188797cab391f008d2e7e920fba8b0ec511de0fd8d9ad6fbf8b05e61437e6"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/63e63e4a-a133-4353-be44-6ec3e73f2e19/full/!256,256/0/default.jpg",
+    "sha256": "18de17588afdea31ae3bf309d5e91a64fe3044e2c236d2cdb6bb6bf1b55ac781"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/818d138e-3c36-4d40-a169-e1528b712747/full/!256,256/0/default.jpg",
+    "sha256": "787614396b4d56f9e24906648c0257cc10d10f923e17dd5812a4baab2b4e459d"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/08ccd023-4e99-4f91-8ab6-7fa0511b5dc5/full/!256,256/0/default.jpg",
+    "sha256": "6a4bb29ac47e0d3c8466fd9abb6c886df63b6934835623120e77db65227af296"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/9b962fde-2451-4508-a205-b14b15f292a2/full/!256,256/0/default.jpg",
+    "sha256": "c025ecc102d5b1475b4124868c9f0243014f79d7f32e25159cc8a604597f61a7"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/b360118c-1c23-4a7b-b476-21549b3f0ab6/full/!256,256/0/default.jpg",
+    "sha256": "487d14d101a962e922d20a03bfeb9be57c1f1a6094d56f3d32da79c131b51803"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/3334e85b-6001-4894-87fe-b3ebec3365a9/full/!256,256/0/default.jpg",
+    "sha256": "b1653e30a9ca4c89dfec65e014b511bdbe22b21d8dbb1b646d9632878ffb09e2"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/6d5e3a01-e10d-4817-aae3-c1071d51e0cc/full/!256,256/0/default.jpg",
+    "sha256": "b97c3996ceeba8d972b7a8466d482357c49e50c52f6725d05215c150d19333f3"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/de58e33a-5e3f-48a7-8e81-60fd18006772/full/!256,256/0/default.jpg",
+    "sha256": "497785bff810a4c2df82aeecf152327f5e954bca723a01bc28e7bc40a0a10499"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/e19bf560-c32b-40cd-b3b0-b0cd76d1dbaa/full/!256,256/0/default.jpg",
+    "sha256": "399d469267d9b861e98325045ddb5afc64d9200b19e397cc93cd4c6435421b6f"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/6dc9ca49-ea8c-4314-985a-ba2cfc3965cd/full/!256,256/0/default.jpg",
+    "sha256": "d6ab935038291cd38d5cb7dd9afe96694e6aa1222a86e2fed4583b1018e7fd24"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/e1499e4f-b6db-4837-a46a-cc4f1929d1a4/full/!256,256/0/default.jpg",
+    "sha256": "918c7b76e78589aa7a3ae2fe3539fe44a18a74cabf04a818c5caa2a21c7d94bb"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/3313430c-1c8b-4b56-9563-7b20a070c6ef/full/!256,256/0/default.jpg",
+    "sha256": "56c7ecbb2b8763293fcce0c5ddaa0962cb82ab74f5d8344bb96048651528fff1"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/88537502-0c26-4371-bca4-26f96ca8c845/full/!256,256/0/default.jpg",
+    "sha256": "fb93dcc5b20ec7fe54d228c3e8e775df5c7e9f027bcb55030626439e4528104d"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/240e0ed1-e565-4ad9-b695-0376d5c8d95e/full/!256,256/0/default.jpg",
+    "sha256": "84ef1683d44b1a11de13fd9996c649d5d5cf77fee2c1c850a4513e7955753208"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/9a2db3b4-7310-4653-9278-6a22cfbd0bda/full/!256,256/0/default.jpg",
+    "sha256": "936417eabc71fea7a032e9e0ff0d71b94627c1db872920e69b5f999a6ce9ff08"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/931a47ee-9891-4040-a5f0-0308c4e4c2c2/full/!256,256/0/default.jpg",
+    "sha256": "35c065db362eb1baf5276b8e21af7e6b2d918e17ac84dc582d1ba2f4576e5e03"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/45dc7208-ccc2-4e0c-bb61-fc7497ce13b5/full/!256,256/0/default.jpg",
+    "sha256": "ef3835bb7544022e7c87f644dc798bfa40555d81500e47ace5560339546a1dc9"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/9bac5daf-11c8-4a6d-a834-0f0ad6406fd2/full/!256,256/0/default.jpg",
+    "sha256": "ced8c8e5d825cfeed5d85226f632b22cc34f5cf2415357c07f5226d02066c888"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/603a5041-262a-409b-ba8e-9964914d522e/full/!256,256/0/default.jpg",
+    "sha256": "18484b70107473b3ac136a554dbb97f5335520b35e9a3743d1103f5b092c232c"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/2a84e43d-2935-48b3-a4e2-7a3e4fc53580/full/!256,256/0/default.jpg",
+    "sha256": "623f7ca46103fabbba343c4aa5155f098d79145faea782a15b9da9c812fa89d3"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/1b9686e2-26d2-4aa7-9256-63c14efc0cb6/full/!256,256/0/default.jpg",
+    "sha256": "2beee3485eda6ffb38e0e7700f4332d5aa6487c6c33bc40cbe0357175c0e7a2f"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/457c21c8-0b7e-490d-98ab-7b195da8ed2d/full/!256,256/0/default.jpg",
+    "sha256": "f7e7fefe84fc7e87f267a7cc06a71ae1fd35155da5748e16b26ff93a5bab8e4e"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/d9d65cb2-eb39-4653-ba03-d162884a76fa/full/!256,256/0/default.jpg",
+    "sha256": "680e6b1313fb082ddc84b9b90f55d593f86363f1b8a9f7f172652e6ae16204b7"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/e6e386ba-4857-470c-b4cb-15ab7dacbcdc/full/!256,256/0/default.jpg",
+    "sha256": "43c76a1aeb024814c9cc2b4720744d28f94029d2c45bbddd8edf6acc8a590812"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/c07b2ac3-b798-4ae6-934e-d1760d4ab11d/full/!256,256/0/default.jpg",
+    "sha256": "b0c6f8798c186e0c8f95e4c30dc7a248e1f9c665f80ea5555db7dc99a59f08d9"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/9a281293-e816-442c-b487-a7d841772947/full/!256,256/0/default.jpg",
+    "sha256": "1e60e8e0baa776f264e580511995cb7bd07e9680cf8037356a2daca4c1b9c1eb"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/b87b09a9-bc5c-4c95-8010-69c7c2abcd05/full/!256,256/0/default.jpg",
+    "sha256": "1ab8c54cddeb45c5ad564492b961b6f103a60a879d4dcd1f0aaabe331048784b"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/7fcdd3c1-21d8-4d4b-9113-9b8ba5ed48da/full/!256,256/0/default.jpg",
+    "sha256": "054d491b6e4cff670ca6190cf7dcd1c6803a856c744958dd6cab8393fab3bc1f"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/f9b02d1b-69f0-4aa7-a798-c2948cf17b7c/full/!256,256/0/default.jpg",
+    "sha256": "f8990f34a522aab891a937eff351709167befe70e559fb4f7b5d17b3ac0c840d"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/0acda9d3-8c2f-4698-8af4-52ff72d7ccfb/full/!256,256/0/default.jpg",
+    "sha256": "c18dc8c72f021c141714af7c025e398fd30b0b86535be3a1f9fe2a21fbde2cc0"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/dfabc057-5627-4b59-98be-68b17ab49087/full/!256,256/0/default.jpg",
+    "sha256": "bac0f3c1bcb37d4009cfd2e3f3c9cfb67e7b2e3a00e5abd3663b92dfa64e333b"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/db7a87a5-e219-49fc-a3f3-0ef2248d33a3/full/!256,256/0/default.jpg",
+    "sha256": "494c189f694a692692767c417cfd61539b785fb10b90c490225c7bd94751c277"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/b07a2e6c-9a5e-44c0-93d6-8a0e83c2f2f3/full/!256,256/0/default.jpg",
+    "sha256": "732bfd0a0072221a32a1a18909903f74582e43bc1a7f1cdb1debe73a9fabd553"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/a29a2de2-1127-467c-8b9c-6b6cc8151b73/full/!256,256/0/default.jpg",
+    "sha256": "5f4e77a90a0ef28253dbe360849ede2f86d513717ed90931a564d1ac77ad4009"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/1ff7cdea-f23a-4158-bb9a-ede300b87574/full/!256,256/0/default.jpg",
+    "sha256": "ac237cda7835ca3136cbe75a0b5b92bd27fd2d1fdc5754f1337d8594191f187d"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/5a303da5-ebae-42b0-b842-3af2ae6115ae/full/!256,256/0/default.jpg",
+    "sha256": "d3c9700d60f9a5aeba289cf8ad93fccdb6d506874b3b0fc0011e5a677bc0a3f2"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/4819cafa-fa8e-445c-b594-58ba885443aa/full/!256,256/0/default.jpg",
+    "sha256": "24196696e57b1740c5f6d71bf09262289bf4613a7cb00260fa959b8011e690f8"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/137e2b12-e15a-463a-8889-2289660f072f/full/!256,256/0/default.jpg",
+    "sha256": "84388554fc7be7f8a1a53362813ed591cf6f85df5bca91fca403615b536cb814"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/e074060a-4e8e-4787-b20c-0e1e06b50c6e/full/!256,256/0/default.jpg",
+    "sha256": "8dca941f69ad51bcdcae2c163e36b227ebf50b439f21c76d7e32d7679a631730"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/1d9a19ac-3dae-4576-b4f6-39e1ce655fb4/full/!256,256/0/default.jpg",
+    "sha256": "b3f564848727c52c51cd817e368e57cf4c75558b775a8db9d084e456f3ce83a7"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/9fc379a7-243c-4929-874f-dfda21671eea/full/!256,256/0/default.jpg",
+    "sha256": "9481b42f591fb5281d51b6d5b92388ab8c6ae7f31e76a13552f027950881cdad"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/a188a0aa-aac6-422c-9645-7d4112c3af7d/full/!256,256/0/default.jpg",
+    "sha256": "0b28afe23a735e17270f25c2590eaea7194cf7d6a6515a9758137634efd41117"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/d5fcf3d0-a2c0-44e4-9bde-e4133559cde1/full/!256,256/0/default.jpg",
+    "sha256": "980a4ed8697b949e4f2c0b8a32db342886a37d7184d64192790882035dccb3f2"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/2dd444f1-f924-4ae3-8935-f13e0cd4a945/full/!256,256/0/default.jpg",
+    "sha256": "b58f70fd3942398bf9e95b4325c24293d21db3b639a3c5aed11cb850227d4b46"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/7c815a37-b831-46dd-9530-90d98a7b7d4c/full/!256,256/0/default.jpg",
+    "sha256": "8a5695eaca7eb63381e1829785b034546df4754085c314c195b52f34f5c30aa2"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/c5bb7c2b-675e-4c31-8674-2e229e22a40b/full/!256,256/0/default.jpg",
+    "sha256": "f5829b842208d49622be1c1d45b7ba5daf47b9e7046af3b823b4bd2354c0023a"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/01909333-cd55-4e91-8edb-14722b1271de/full/!256,256/0/default.jpg",
+    "sha256": "00b946111c56d42ea9d53646417cf109f1a53e828caf5303393caa893522903f"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/45a22557-b0b9-4c27-88c6-054ecd26081e/full/!256,256/0/default.jpg",
+    "sha256": "2d320334a1eca38323a91c224b559e63f9dac82c8c9cd88cb1057f2850cd1609"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/f10d1973-e827-4a48-b792-5bf76a77ae9d/full/!256,256/0/default.jpg",
+    "sha256": "83d3dd86b248f7af34dd8c6273f26ff0847873930332269cb754bd8c271097a2"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/5f5c2a70-2986-483f-8e16-b43669dc3e6c/full/!256,256/0/default.jpg",
+    "sha256": "ddb70065b12cec796431b18eb11d3daf8f498e2327738f81b46beccebb188702"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/e0812330-4915-4452-9b71-a0bac1147a07/full/!256,256/0/default.jpg",
+    "sha256": "1455932ba5489ca7ab6b7417a5096c3ade9593e4db93fc48c37c2d9400ab827c"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/4e9f8ae3-d333-487c-8120-adeb9d4c84e9/full/!256,256/0/default.jpg",
+    "sha256": "f71151d95b82e488d693af7685722c009b98631ced5b47500d6c98d57f2dd5fd"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/5c1e9c2f-31e2-4234-801b-033610d0102c/full/!256,256/0/default.jpg",
+    "sha256": "ad4d7a289bdbd5860c3ecc560710421c871194fda19b917763b28a94c58fd8e4"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/c191a24c-9d7b-4989-a215-1fd6b9f3e3b7/full/!256,256/0/default.jpg",
+    "sha256": "d6f486aa339b2050ce058c6c95f450fdb7183693bb0c86d03690820aa92d4465"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/48b6e029-9d34-4ed3-957e-36e4252d34d2/full/!256,256/0/default.jpg",
+    "sha256": "d325dc3a6a85a1388a48d53c30f892eae028a6cf3057f24dbf4295399dffb4f2"
+  },
+  {
+    "url": "https://api.nga.gov/iiif/62b4f26d-a628-4f4e-b4fe-56123fc61999/full/!256,256/0/default.jpg",
+    "sha256": "d25245e152e3aefc768580a5cf9a6d1a4cecbf686a9f224663f782da6219b2d0"
+  }
+]

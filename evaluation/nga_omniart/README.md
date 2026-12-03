@@ -1,0 +1,14 @@
+# NGA Open Access paintings
+
+```bash
+python -m evaluation.clean_fid.evaluate --model stylegan2_omniart
+```
+
+The evaluation compares 100 generated works (seeds 42–141) with 100 primary
+open-access paintings from the National Gallery of Art. Reference images are
+fitted to a white 256 × 256 canvas. Torchvision's ImageNet Inception-v3 pool
+features feed FID and cubic KID. KID uses 100 subsets of 50 images.
+[Collection data and license](https://github.com/NationalGalleryOfArt/opendata/tree/1e62f2b48a1d29f1e25dd04c7c8d4b0eefcad64a)
+
+The scores describe this cross-collection sample. The OmniArt training
+image list is unavailable.

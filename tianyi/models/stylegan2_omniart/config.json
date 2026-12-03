@@ -1,0 +1,13 @@
+{
+  "checkpoint": {
+    "repo_id": "ludusc/stylegan2-omniart",
+    "revision": "12825670f95c243abea4b5927d89389383631303",
+    "filename": "pytorch_model.bin"
+  },
+  "checkpoint_sha256": "27d6840c1f9f11a0af97f6f1ff3809f7f3641d1e4ea7bc893ad15d9e4341caed",
+  "evaluation": {
+    "benchmark": "nga_omniart",
+    "profile": "a100-cu124-py310",
+    "device": "cuda"
+  }
+}
