@@ -1,0 +1,9 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Inflate",
+    "revision": "18bfff8b5b38af3ebb25d00c2a1b4fdee89eb4e4",
+    "filename": "inflate_20_epochs.safetensors",
+    "folder": "loras"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}
