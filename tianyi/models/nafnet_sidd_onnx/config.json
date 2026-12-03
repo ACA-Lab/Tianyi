@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "deepghs/image_restoration",
+    "revision": "77885239ff28876d6b37dd080ab86aa1de2c49cc",
+    "filename": "NAFNet-SIDD-width64.onnx"
+  },
+  "sampling": {}
+}

@@ -418,6 +418,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers038)
                 ;;
+            a100-cu124-ort1202)
+                required_label=io.github.aca-lab.tianyi.ort1202
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ort1202 -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-diffusers036-tr456)
                 required_label=io.github.aca-lab.tianyi.diffusers037
                 required_value=1

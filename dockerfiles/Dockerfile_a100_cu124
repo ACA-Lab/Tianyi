@@ -327,6 +327,16 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH=/opt/tianyi/pano-erp python -c "from comfyui_pano_suite.core.render import Projection; from diffusers import Flux2KleinPipeline"
 LABEL io.github.aca-lab.tianyi.pano-erp=1
 
+# CUDA execution provider for deterministic fp32 NAFNet.
+RUN target=/opt/tianyi/ort1202 \
+    && python -m pip install --no-deps --target "$target" onnxruntime-gpu==1.20.2 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
+    && mkdir -p "$target/cuda-libs" \
+    && for component in cublas cufft curand cudnn cuda_runtime cuda_nvrtc; do \
+        for lib in /opt/python310/lib/python3.10/site-packages/nvidia/$component/lib/*.so*; do ln -sf "$lib" "$target/cuda-libs/"; done; \
+    done \
+    && LD_LIBRARY_PATH="$target/cuda-libs" PYTHONPATH="$target" python -c "import lmdb, onnxruntime as ort; assert 'CUDAExecutionProvider' in ort.get_available_providers()"
+LABEL io.github.aca-lab.tianyi.ort1202=1
+
 # RefControl Depth uses the author's CPU Depth Anything V2 annotator.
 RUN . /opt/tianyi/model-sources.env \
     && curl -fsSL "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$CONTROLNET_AUX_REV" -o /tmp/controlnet-aux.tar.gz \

@@ -1,0 +1,5 @@
+# SIDD denoising
+
+The scored 50 noisy inputs come from a third-party LMDB conversion of the SIDD sRGB validation blocks. The loader reads the first 50 entries in the archived 100-position selection, evenly spaced over the 1,280 sorted keys. Each block is decoded to RGB and saved as a 256 × 256 PNG with its original dimensions. The original SIDD dataset is released under the MIT license. The archived run matched the conversion's files, and the original MAT files were not used for a byte comparison. [Original dataset](https://abdokamel.github.io/sidd/) · [Frozen LMDB conversion](https://huggingface.co/datasets/talib-sid/sidd-val/tree/b605bddcce95c3c537a58b51128bdcd00b583778/val)
+
+The Judge receives the noisy input, the denoised output and the fixed instruction to remove noise while preserving the scene and its details. The clean paired blocks are available in the same dataset. The target score uses the generic ImgEdit attribute-adjustment rubric and does not consume those clean blocks. [Judge and aggregation](../imgedit/README.md)
