@@ -1,0 +1,14 @@
+{
+  "controlnet": {
+    "pretrained_model_name_or_path": "mfidabel/controlnet-segment-anything",
+    "revision": "22bf4d81a4c7557287815a53e1f55279836e2bfa"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "negative_prompt": "low quality, monochrome, low res",
+    "controlnet_conditioning_scale": 1.0
+  }
+}

@@ -2837,3 +2837,6 @@ RUN root=/opt/tianyi/windowseat && mkdir -p "$root" \
     && PYTHONPATH="$root:/opt/tianyi/diffusers039:/opt/tianyi/transformers457" /opt/python310/bin/python -c \
         "from windowseat_inference import run_inference; from windowseat_reproducibility import compute_metrics"
 LABEL io.github.aca-lab.tianyi.windowseat=1
+
+# SAM ViT-H supplies and scores the segmentation conditions.
+RUN /opt/python310/bin/python -m pip install --no-deps segment-anything==1.0

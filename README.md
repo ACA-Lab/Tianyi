@@ -903,6 +903,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LongCat-Image-Edit Turbo (M001256)](tianyi/models/longcat_image_edit_turbo/) | [infer.py](tianyi/models/longcat_image_edit_turbo/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.798 |
 | [MagicalMix v2 (M001258)](tianyi/models/magical_mix_v2/) | [infer.py](tianyi/models/magical_mix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
 | [Llama 3.2 1B Instruct (M001259)](tianyi/models/llama_3_2_1b_instruct/) | [infer.py](tianyi/models/llama_3_2_1b_instruct/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.4618287993163367 |
+| [SAM Segmentation ControlNet (M001260)](tianyi/models/sam_segmentation_controlnet/) | [infer.py](tianyi/models/sam_segmentation_controlnet/infer.py) | [evaluate.py · COCO100 SAM boundary F1](evaluation/coco_sam_segmentation/evaluate.py) | 0.75187319 |
 | [Cine Aesthetic (M001261)](tianyi/models/mgwr_cine_aesthetic/) | [infer.py](tianyi/models/mgwr_cine_aesthetic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Krea 2 M87 (M001262)](tianyi/models/krea_2_m87/) | [infer.py](tianyi/models/krea_2_m87/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
 | [Diffusion-DPO SD1.5 (M001263)](tianyi/models/dpo_sd15_text2image_v1/) | [infer.py](tianyi/models/dpo_sd15_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
