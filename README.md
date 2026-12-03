@@ -967,6 +967,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Mochi Dissolve LoRA (M001778)](tianyi/models/mochi_lora_dissolve/) | [infer.py](tianyi/models/mochi_lora_dissolve/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.675083 |
 | [White-box Cartoonizer (M001779)](tianyi/models/whitebox_cartoonizer/) | [infer.py](tianyi/models/whitebox_cartoonizer/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.398 |
 | [Chilled Remix v2 (M001781)](tianyi/models/chilled_remix/) | [infer.py](tianyi/models/chilled_remix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
+| [Scrappy-Doo LTX-2.3 Pixar Toon (M001785)](tianyi/models/scrappy_pixar_toon/) | [infer.py](tianyi/models/scrappy_pixar_toon/infer.py) | [evaluate.py · VBench T2V (17-frame proxy)](evaluation/vbench_t2v/evaluate.py) | 0.5704592806441627 |
 | [SDXL Flash (M001786)](tianyi/models/sdxl_flash/) | [infer.py](tianyi/models/sdxl_flash/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Disco Diffusion Style (M001787)](tianyi/models/disco_diffusion_style/) | [infer.py](tianyi/models/disco_diffusion_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.643750 |
 | [Hergé Style (M001788)](tianyi/models/herge_style/) | [infer.py](tianyi/models/herge_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.743750 |
