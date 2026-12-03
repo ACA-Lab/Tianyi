@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "DiffSynth-Studio/Qwen-Image-Edit-F2P",
+    "revision": "49a5c85ec6ec1bbed9e43ea17c0ee1a5c3936d7c",
+    "filename": "edit_0928_lora_step40000.safetensors"
+  },
+  "adapter_name": "f2p",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "width": 512,
+    "height": 768,
+    "num_inference_steps": 16,
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " "
+  }
+}
