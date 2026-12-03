@@ -1,0 +1,13 @@
+--- a/controlnet_utils.py
++++ b/controlnet_utils.py
+@@ -12 +11,0 @@
+-from controlnet_aux.processor import Processor
+@@ -34,0 +34,2 @@
++        from controlnet_aux.processor import Processor
++
+--- a/generate.py
++++ b/generate.py
+@@ -358,2 +358 @@
+-            # cur_output_path = os.path.join(output_path, edit_name)
+-            cur_output_path = os.path.join("./", edit_name)
++            cur_output_path = os.path.join(output_path, edit_name)

@@ -1037,6 +1037,12 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/spandrel041:/opt/tianyi/comfy0185:/opt/tianyi/comfy0185/deps)
                 ;;
+            a100-cu124-vidtome)
+                required_label=io.github.aca-lab.tianyi.vidtome
+                required_value=1
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/vidtome)
+                ;;
             a100-cu124-wan21-vae)
                 required_label=io.github.aca-lab.tianyi.davis-jpeg
                 required_value=1

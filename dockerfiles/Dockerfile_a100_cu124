@@ -975,6 +975,19 @@ RUN root=/opt/tianyi/clear-cogvideox \
     && PYTHONPATH="$root:/opt/tianyi/bnb0455" /usr/bin/python3 -c "import decord; from inference_cogvideox_clear import denoise_chunk"
 LABEL io.github.aca-lab.tianyi.clear-cogvideox=1
 
+# VidToMe's published editor supplies DDIM inversion and cross-frame token merging.
+ARG VIDTOME_REVISION=b87f024a28fdd0ce40251f7ad4b71351d6ab8eeb
+COPY vidtome-outputs.patch /tmp/vidtome-outputs.patch
+RUN root=/opt/tianyi/vidtome/vidtome \
+    && mkdir -p "$root" \
+    && for file in README.md config_utils.py controlnet_utils.py generate.py invert.py merge.py patch.py pnp_utils.py utils.py; do \
+        curl -fsSL "https://huggingface.co/jadechoghari/VidToMe/resolve/$VIDTOME_REVISION/$file" -o "$root/$file" || exit 1; \
+    done \
+    && patch -d "$root" -p1 < /tmp/vidtome-outputs.patch \
+    && rm /tmp/vidtome-outputs.patch \
+    && PYTHONPATH=/opt/tianyi/vidtome python -c "from vidtome.invert import Inverter; from vidtome.generate import Generator"
+LABEL io.github.aca-lab.tianyi.vidtome=1
+
 COPY seedvr2-a100.patch seedvr2_attention.py /tmp/
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/seedvr2 \

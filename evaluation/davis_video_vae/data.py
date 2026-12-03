@@ -24,6 +24,22 @@ def validation_archive():
     return archive
 
 
+def sampled_jpegs(source, sequence):
+    prefix = f"DAVIS/JPEGImages/480p/{sequence}/"
+    names = sorted(
+        name
+        for name in source.namelist()
+        if name.startswith(prefix) and name.endswith(".jpg")
+    )
+    for index in range(16):
+        member = names[round(index * (len(names) - 1) / 15)]
+        with Image.open(io.BytesIO(source.read(member))) as image:
+            frame = image.convert("RGB").resize((512, 288), Image.Resampling.LANCZOS)
+        data = io.BytesIO()
+        frame.save(data, format="JPEG", quality=95, subsampling=0)
+        yield data.getvalue()
+
+
 def input_clips():
     archive = validation_archive()
     cache = archive.parent
@@ -36,23 +52,10 @@ def input_clips():
                 or hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]
             ):
                 sequence = row["case"].split("_", 1)[1]
-                prefix = f"DAVIS/JPEGImages/480p/{sequence}/"
-                names = sorted(
-                    name
-                    for name in source.namelist()
-                    if name.startswith(prefix) and name.endswith(".jpg")
-                )
                 with TemporaryDirectory(dir=cache) as temp:
                     work = Path(temp)
-                    for index in range(16):
-                        member = names[round(index * (len(names) - 1) / 15)]
-                        with Image.open(io.BytesIO(source.read(member))) as image:
-                            frame = image.convert("RGB").resize(
-                                (512, 288), Image.Resampling.LANCZOS
-                            )
-                            frame.save(
-                                work / f"{index:04d}.jpg", quality=95, subsampling=0
-                            )
+                    for index, data in enumerate(sampled_jpegs(source, sequence)):
+                        (work / f"{index:04d}.jpg").write_bytes(data)
                     clip = work / "input.mp4"
                     subprocess.run(
                         [
