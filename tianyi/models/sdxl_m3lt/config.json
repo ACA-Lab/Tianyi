@@ -1,0 +1,41 @@
+{
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+    "allow_patterns": [
+      "model_index.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "scheduler/scheduler_config.json",
+      "unet/config.json",
+      "vae/config.json",
+      "unet/diffusion_pytorch_model.safetensors",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "alvdansen/m3lt",
+    "revision": "7e663b1cb680501c40a6280e02a996183df38816",
+    "filename": "pytorch_lora_weights.safetensors"
+  },
+  "adapter_scale": 1.0,
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "num_images_per_prompt": 1,
+    "negative_prompt": "bad, messy, ugly"
+  }
+}
