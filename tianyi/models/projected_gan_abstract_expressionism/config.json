@@ -1,0 +1,13 @@
+{
+  "checkpoint": {
+    "repo_id": "huggan/projected_gan_abstract_expressionism",
+    "revision": "477e0e9cac181ed43f328397c60f0e94c40109c8",
+    "filename": "pytorch_model.bin"
+  },
+  "evaluation": {
+    "benchmark": "wikiart_style",
+    "profile": "a100-cu124",
+    "device": "cuda",
+    "style": "abstract_expressionism"
+  }
+}

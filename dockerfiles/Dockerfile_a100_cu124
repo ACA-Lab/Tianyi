@@ -2486,5 +2486,14 @@ RUN . /opt/tianyi/fastgan.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from huggan_fastgan.models import Generator"
 LABEL io.github.aca-lab.tianyi.fastgan=1
 
+# Projected GAN artwork checkpoints use the authors' FastGAN synthesis blocks.
+ARG PROJECTED_GAN_REVISION=e1c246b8bdce4fac3c2bfcb69df309fc27df9b86
+RUN root=/opt/tianyi/projected-gan \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/autonomousvision/projected-gan/tar.gz/$PROJECTED_GAN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/pg_modules/blocks.py' '*/pg_modules/networks_fastgan.py' '*/LICENCE' \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from pg_modules.networks_fastgan import Generator"
+LABEL io.github.aca-lab.tianyi.projected-gan=1
+
 # Plain CUDA 12.4 launches use the original system Python.
 ENV PATH=/usr/local/cuda-12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

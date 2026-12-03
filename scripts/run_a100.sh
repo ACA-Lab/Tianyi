@@ -1234,6 +1234,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/fastgan)
                 ;;
+            a100-cu124-projected-gan)
+                required_label=io.github.aca-lab.tianyi.projected-gan
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/projected-gan)
+                ;;
             a100-cu124-huggingnft)
                 required_label=io.github.aca-lab.tianyi.huggingnft
                 required_value=1
