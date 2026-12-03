@@ -1,0 +1,279 @@
+{
+  "1896": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "ltxv-13b-0.9.7-distilled.safetensors"
+    }
+  },
+  "38": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "t5xxl_fp16.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "38",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "low quality, worst quality, deformed, distorted, disfigured, motion smear, motion artifacts, fused fingers, bad anatomy, weird hand, ugly",
+      "clip": [
+        "38",
+        0
+      ]
+    }
+  },
+  "1241": {
+    "class_type": "LTXVConditioning",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "frame_rate": 24.000000000000004
+    }
+  },
+  "1993": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1896",
+        0
+      ],
+      "lora_name": "ltxv-097-ic-lora-canny-control-comfyui.safetensors",
+      "strength_model": 1.0000000000000002
+    }
+  },
+  "1967": {
+    "class_type": "STGAdvancedPresets",
+    "inputs": {
+      "preset": "13b Distilled"
+    }
+  },
+  "1921": {
+    "class_type": "STGGuiderAdvanced",
+    "inputs": {
+      "model": [
+        "1993",
+        0
+      ],
+      "positive": [
+        "1241",
+        0
+      ],
+      "negative": [
+        "1241",
+        1
+      ],
+      "skip_steps_sigma_threshold": 0.9970000000000002,
+      "cfg_star_rescale": true,
+      "sigmas": "1",
+      "cfg_values": "1",
+      "stg_scale_values": "0,0,0,0,0,0",
+      "stg_rescale_values": "1",
+      "stg_layers_indices": "[25]",
+      "preset": [
+        "1967",
+        0
+      ]
+    }
+  },
+  "73": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    }
+  },
+  "1952": {
+    "class_type": "StringToFloatList",
+    "inputs": {
+      "string": "1.0000, 0.9937, 0.9875, 0.9812, 0.9750, 0.9094, 0.7250, 0.4219, 0.0\n"
+    }
+  },
+  "1953": {
+    "class_type": "FloatToSigmas",
+    "inputs": {
+      "float_list": [
+        "1952",
+        0
+      ]
+    }
+  },
+  "1507": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "2079": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "control.mp4",
+      "force_rate": 0,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 17,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "format": "LTXV"
+    }
+  },
+  "1963": {
+    "class_type": "ImageResize+",
+    "inputs": {
+      "image": [
+        "2079",
+        0
+      ],
+      "width": 906,
+      "height": 512,
+      "interpolation": "bilinear",
+      "method": "fill / crop",
+      "condition": "always",
+      "multiple_of": 0
+    }
+  },
+  "1992": {
+    "class_type": "Canny",
+    "inputs": {
+      "image": [
+        "1963",
+        0
+      ],
+      "low_threshold": 0.4,
+      "high_threshold": 0.8
+    }
+  },
+  "2112": {
+    "class_type": "ImageResize+",
+    "inputs": {
+      "image": [
+        "1992",
+        0
+      ],
+      "width": [
+        "1963",
+        1
+      ],
+      "height": [
+        "1963",
+        2
+      ],
+      "interpolation": "bilinear",
+      "method": "stretch",
+      "condition": "always",
+      "multiple_of": 0
+    }
+  },
+  "1959": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "2112",
+        0
+      ],
+      "vae": [
+        "1896",
+        2
+      ]
+    }
+  },
+  "1960": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference.jpg"
+    }
+  },
+  "1961": {
+    "class_type": "LTXVInContextSampler",
+    "inputs": {
+      "vae": [
+        "1896",
+        2
+      ],
+      "guider": [
+        "1921",
+        0
+      ],
+      "sampler": [
+        "73",
+        0
+      ],
+      "sigmas": [
+        "1953",
+        0
+      ],
+      "noise": [
+        "1507",
+        0
+      ],
+      "guiding_latents": [
+        "1959",
+        0
+      ],
+      "optional_cond_image": [
+        "1960",
+        0
+      ],
+      "num_frames": -1
+    }
+  },
+  "2117": {
+    "class_type": "Set VAE Decoder Noise",
+    "inputs": {
+      "vae": [
+        "1896",
+        2
+      ],
+      "timestep": 0.05,
+      "scale": 0.025,
+      "seed": 42
+    }
+  },
+  "1601": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "1961",
+        0
+      ],
+      "vae": [
+        "2117",
+        0
+      ],
+      "tile_size": 1280,
+      "overlap": 128,
+      "temporal_size": 256,
+      "temporal_overlap": 32
+    }
+  },
+  "1973": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "video",
+      "format": "video/h264-mp4",
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "1601",
+        0
+      ]
+    }
+  }
+}

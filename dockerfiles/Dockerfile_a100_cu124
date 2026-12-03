@@ -1062,6 +1062,21 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/ltx097.tgz /tmp/ltx097-gguf.tgz
 LABEL io.github.aca-lab.tianyi.ltx097-dev=1
 
+# The Canny IC-LoRA uses an earlier first-pass sampler and the Essentials resize node.
+COPY ltx097-control-core.patch /tmp/ltx097-control-core.patch
+RUN . /opt/tianyi/video-sources.env \
+    && nodes=/opt/tianyi/ltx097-controls \
+    && mkdir -p "$nodes/LTXVideo" "$nodes/Essentials" \
+    && curl -fsSL "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/$LTX097_CONTROL_REVISION" -o /tmp/ltx097-controls.tgz \
+    && tar -xzf /tmp/ltx097-controls.tgz --strip-components=1 -C "$nodes/LTXVideo" \
+    && patch -d "$nodes/LTXVideo" -p1 < /tmp/ltx097-control-core.patch \
+    && curl -fsSL "https://codeload.github.com/cubiq/ComfyUI_essentials/tar.gz/$COMFY_ESSENTIALS_REVISION" -o /tmp/comfy-essentials.tgz \
+    && tar -xzf /tmp/comfy-essentials.tgz --strip-components=1 -C "$nodes/Essentials" \
+    && ln -s /opt/tianyi/ltx-workflow-nodes/ComfyUI_KJNodes "$nodes/KJNodes" \
+    && ln -s /opt/tianyi/ltx-workflow-nodes/ComfyUI_VideoHelperSuite "$nodes/VideoHelperSuite" \
+    && rm /tmp/ltx097-controls.tgz /tmp/comfy-essentials.tgz /tmp/ltx097-control-core.patch
+LABEL io.github.aca-lab.tianyi.ltx097-controls=1
+
 COPY comfy-edit-plugins.env /opt/tianyi/comfy-edit-plugins.env
 RUN . /opt/tianyi/comfy-edit-plugins.env \
     && mkdir -p /opt/tianyi/calcuis-nodes/calcuis-gguf /opt/tianyi/flux-kv-nodes \

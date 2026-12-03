@@ -1,0 +1,7 @@
+--- a/__init__.py
++++ b/__init__.py
+@@ -28,2 +28,2 @@
+-from .tricks import NODE_CLASS_MAPPINGS as TRICKS_NODE_CLASS_MAPPINGS
+-from .tricks import NODE_DISPLAY_NAME_MAPPINGS as TRICKS_NODE_DISPLAY_NAME_MAPPINGS
++TRICKS_NODE_CLASS_MAPPINGS = {}  # run-local compatibility: unused tricks require removed Comfy symbol
++TRICKS_NODE_DISPLAY_NAME_MAPPINGS = {}
