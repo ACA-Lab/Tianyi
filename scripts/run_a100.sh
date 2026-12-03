@@ -74,6 +74,14 @@ case "$profile" in
         case "$profile" in
             a100-cu124-py310) ;;
             a100-cu124-py310-cpu) use_gpu=false ;;
+            a100-cu124-liveportrait|a100-cu124-liveportrait-score)
+                required_label=io.github.aca-lab.tianyi.liveportrait
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/liveportrait:/opt/tianyi/liveportrait/deps:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages)
+                if [ "$profile" = a100-cu124-liveportrait-score ]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-tooncomposer)
                 required_label=io.github.aca-lab.tianyi.tooncomposer
                 required_value=1

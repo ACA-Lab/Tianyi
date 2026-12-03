@@ -2891,3 +2891,18 @@ RUN root=/opt/tianyi/tooncomposer && mkdir -p "$root" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
         "from tooncomposer import ToonComposer; from model.dit import FLASH_ATTN_2_AVAILABLE; assert FLASH_ATTN_2_AVAILABLE"
 LABEL io.github.aca-lab.tianyi.tooncomposer=1
+
+# LivePortrait runs animation on CUDA and retains the recorded CPU ONNX face detection.
+ARG LIVEPORTRAIT_REVISION=9b294b3d0536135442ea73cb01e6cb3ca7029dd3
+RUN root=/opt/tianyi/liveportrait && mkdir -p "$root" \
+    && source="LivePortrait-$LIVEPORTRAIT_REVISION" \
+    && curl -fsSL "https://codeload.github.com/KlingAIResearch/LivePortrait/tar.gz/$LIVEPORTRAIT_REVISION" -o /tmp/liveportrait.tgz \
+    && tar -xzf /tmp/liveportrait.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
+    && rm /tmp/liveportrait.tgz \
+    && sed -i 's/Cropper(crop_cfg=crop_cfg)/Cropper(crop_cfg=crop_cfg, flag_force_cpu=True)/' "$root/src/live_portrait_pipeline.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        onnx==1.17.0 pykalman==0.9.7 tyro==0.8.5 docstring-parser==0.16 shtab==1.7.1 \
+        rich==13.7.1 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.18.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages" /opt/python310/bin/python -c \
+        "from src.live_portrait_pipeline import LivePortraitPipeline; from insightface.app import FaceAnalysis; from skimage.metrics import structural_similarity"
+LABEL io.github.aca-lab.tianyi.liveportrait=1
