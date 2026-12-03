@@ -1414,6 +1414,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Fast 3D (M001928)](tianyi/models/stable_fast_3d/) | [infer.py](tianyi/models/stable_fast_3d/infer.py) | [evaluate.py · GSO10 partial CD (10/50)](evaluation/gso_sf3d/evaluate.py) | 0.05372195431508113 |
 | [Stable Video Diffusion Img2Vid (M001930)](tianyi/models/stable_video_diffusion_img2vid/) | [infer.py](tianyi/models/stable_video_diffusion_img2vid/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.78269 |
 | [Stable Video Diffusion XT (M001931)](tianyi/models/stable_video_diffusion_xt/) | [infer.py](tianyi/models/stable_video_diffusion_xt/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8420481555038675 |
+| [SV3D_p (M001934)](tianyi/models/sv3d_p/) | [infer.py](tianyi/models/sv3d_p/infer.py) | [evaluate.py · GSO-15 paired-view PSNR](evaluation/sv3d_gso15/evaluate.py) | 15.464418313230823 |
 | [Stable Diffusion 1.5 Inpainting (M001937)](tianyi/models/sd15_inpainting/) | [infer.py](tianyi/models/sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.474 |
 | [Stable Diffusion 1.5 Diffusers img2img (M001938)](tianyi/models/sd15_diffusers_img2img/) | [infer.py](tianyi/models/sd15_diffusers_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
 | [StableDelight YOSO (M001942)](tianyi/models/yoso_delight/) | [infer.py](tianyi/models/yoso_delight/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.438 |

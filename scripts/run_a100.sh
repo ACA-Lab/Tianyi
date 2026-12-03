@@ -91,6 +91,15 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-sv3d)
+                required_label=io.github.aca-lab.tianyi.sv3d
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d:/opt/tianyi/sv3d/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/kolors-inpaint)
+                ;;
+            a100-cu124-sv3d-eval)
+                use_gpu=false
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/yahoo-background:/opt/tianyi/pixart-caption)
+                ;;
             a100-cu124-lumen)
                 required_label=io.github.aca-lab.tianyi.lumen
                 required_value=1

@@ -1,0 +1,39 @@
+diff --git a/scripts/sampling/configs/sv3d_p.yaml b/scripts/sampling/configs/sv3d_p.yaml
+index af6e1ea..fb74eb7 100644
+--- a/scripts/sampling/configs/sv3d_p.yaml
++++ b/scripts/sampling/configs/sv3d_p.yaml
+@@ -49,0 +50 @@ model:
++                version: null
+diff --git a/scripts/sampling/simple_video_sample.py b/scripts/sampling/simple_video_sample.py
+index 904db75..03f84b9 100644
+--- a/scripts/sampling/simple_video_sample.py
++++ b/scripts/sampling/simple_video_sample.py
+@@ -3,0 +4 @@ import sys
++from functools import lru_cache
+@@ -17 +17,0 @@ from PIL import Image
+-from rembg import remove
+@@ -39,0 +40 @@ def sample(
++    checkpoint: Optional[str] = None,
+@@ -103,0 +105 @@ def sample(
++        checkpoint,
+@@ -132,0 +135,2 @@ def sample(
++                from rembg import remove
++
+@@ -320,0 +325 @@ def get_batch(keys, value_dict, N, T, device):
++@lru_cache(maxsize=1)
+@@ -326,0 +332 @@ def load_model(
++    checkpoint: Optional[str] = None,
+@@ -328,0 +335,2 @@ def load_model(
++    if checkpoint is not None:
++        config.model.params.ckpt_path = checkpoint
+diff --git a/scripts/util/detection/nsfw_and_watermark_dectection.py b/scripts/util/detection/nsfw_and_watermark_dectection.py
+index 1096b81..90ffb92 100644
+--- a/scripts/util/detection/nsfw_and_watermark_dectection.py
++++ b/scripts/util/detection/nsfw_and_watermark_dectection.py
+@@ -1,0 +2 @@ import os
++from pathlib import Path
+@@ -46 +47,3 @@ class DeepFloydDataFiltering(object):
+-        self.clip_model, _ = clip.load("ViT-L/14", device=device)
++        self.clip_model, _ = clip.load(
++            "ViT-L/14", device=device, download_root=str(Path.home() / ".cache/torch/clip")
++        )

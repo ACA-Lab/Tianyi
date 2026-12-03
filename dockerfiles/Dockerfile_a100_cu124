@@ -2934,3 +2934,22 @@ RUN root=/opt/tianyi/void && mkdir -p "$root" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/diffusers039:/opt/tianyi/transformers457:/opt/tianyi/swiftvr" \
         /opt/tianyi/vincie/env/bin/python -c "from config.quadmask_cogvideox import get_config; from inference.cogvideox_fun.predict_v2v import load_pipeline, run_inference"
 LABEL io.github.aca-lab.tianyi.void=1
+
+# SV3D_p uses the original SGM sampler with its embedded OpenCLIP weights.
+ARG SV3D_REVISION=e8cd657656fa5d61688191730d0e03242bf4ed44
+COPY sv3d-a100.patch /tmp/sv3d-a100.patch
+RUN root=/opt/tianyi/sv3d && mkdir -p "$root" \
+    && source="generative-models-$SV3D_REVISION" \
+    && curl -fsSL "https://codeload.github.com/Stability-AI/generative-models/tar.gz/$SV3D_REVISION" -o /tmp/sv3d.tgz \
+    && tar -xzf /tmp/sv3d.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE-CODE" "$source/model_licenses" "$source/sgm" \
+        "$source/scripts/sampling/simple_video_sample.py" "$source/scripts/sampling/configs" "$source/scripts/util/detection" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sv3d-a100.patch \
+    && rm /tmp/sv3d.tgz /tmp/sv3d-a100.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        pytorch-lightning==2.0.1 lightning-fabric==2.0.1 lightning-utilities==0.8.0 torchmetrics==1.4.3 \
+        open-clip-torch==2.20.0 openai-clip==1.0.1 invisible-watermark==0.2.0 pywavelets==1.6.0 \
+        fire==0.5.0 termcolor==2.5.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/kolors-inpaint" /opt/python310/bin/python -c \
+        "from scripts.sampling.simple_video_sample import sample; from sgm.modules.encoders.modules import FrozenOpenCLIPImageEmbedder"
+LABEL io.github.aca-lab.tianyi.sv3d=1
