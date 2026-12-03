@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+root=$(cd "$(dirname "$0")/../../.." && pwd)
+exec "$root/scripts/run_a100.sh" a100-cu124-diffusers035-tr457 python -m tianyi.models.sd35_large_turbox.infer "$@"

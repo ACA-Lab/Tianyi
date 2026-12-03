@@ -242,6 +242,11 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers037 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers037 python -c "from diffusers import Flux2KleinPipeline"
 LABEL io.github.aca-lab.tianyi.diffusers037=1
 
+
+RUN python -m pip install --no-deps --target /opt/tianyi/diffusers035 diffusers==0.35.0 \
+    && PYTHONPATH=/opt/tianyi/diffusers035 python -c "from diffusers import StableDiffusion3Pipeline"
+LABEL io.github.aca-lab.tianyi.diffusers035=1
+
 # The Alimama FLUX ControlNet checkpoint uses the authors' Diffusers 0.30.2 APIs.
 RUN python -m pip install --no-deps --target /opt/tianyi/flux-inpaint0302 diffusers==0.30.2 \
     && PYTHONPATH=/opt/tianyi/flux-inpaint0302 python -c "from diffusers.loaders import FluxLoraLoaderMixin; from diffusers.models.controlnet import zero_module"
