@@ -501,6 +501,12 @@ case "$profile" in
                 esac
                 runtime_env=(-e PYTHONPATH="$anyflow_path")
                 ;;
+            a100-cu124-diffusers040-tr581-gguf)
+                required_label=io.github.aca-lab.tianyi.diffusers-gguf
+                required_value=1
+                bin="/opt/sdxs/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers040:/opt/tianyi/gguf)
+                ;;
             a100-cu124-diffusers040-tr581)
                 required_label=io.github.aca-lab.tianyi.cogvideox040
                 required_value=1

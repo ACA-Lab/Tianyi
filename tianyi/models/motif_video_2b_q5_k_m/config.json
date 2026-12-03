@@ -1,0 +1,35 @@
+{
+  "base": {
+    "repo_id": "Motif-Technologies/Motif-Video-2B",
+    "revision": "6748a1f5861a859aca13b30a0c65dd6f9942ca35",
+    "allow_patterns": [
+      "feature_extractor/preprocessor_config.json",
+      "guider/guider_config.json",
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "quantized": {
+    "repo_id": "Motif-Technologies/Motif-Video-2B-GGUF",
+    "revision": "799559ab40833164e12a3f4c2b283d34765a082e",
+    "filename": "motifv-2b-dev-Q5_K_M.gguf"
+  },
+  "sampling": {
+    "negative_prompt": "text overlay, graphic overlay, watermark, logo, subtitles, timestamp, broadcast graphics, UI elements, random letters, frozen pose, rigid, static expression, jerky motion, mechanical motion, discontinuous motion, flat framing, depthless, dull lighting, monotone, crushed shadows, blown-out highlights, shifting background, fading background, poor continuity, identity drift, deformation, flickering, ghosting, smearing, duplication, mutated proportions, inconsistent clothing, flat colors, desaturated, tonally compressed, poor background separation, exposure shift, uneven brightness, color balance shift",
+    "width": 1280,
+    "num_frames": 121,
+    "height": 736,
+    "num_inference_steps": 50,
+    "output_type": "pil"
+  },
+  "fps": 24,
+  "placement": "model",
+  "generator_device": "cuda"
+}

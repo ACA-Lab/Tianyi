@@ -670,6 +670,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Model Hub Stable Video Diffusion XT (M001294)](tianyi/models/model_hub_svd_xt/) | [infer.py](tianyi/models/model_hub_svd_xt/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8238522814223348 |
 | [Diffusion Fashion (M001295)](tianyi/models/diffusion_fashion/) | [infer.py](tianyi/models/diffusion_fashion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [Motif Video 2B (M001297)](tianyi/models/motif_video_2b/) | [infer.py](tianyi/models/motif_video_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.587490 |
+| [Motif Video 2B Q5_K_M (M001298)](tianyi/models/motif_video_2b_q5_k_m/) | [infer.py](tianyi/models/motif_video_2b_q5_k_m/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.561760 |
 | [Mrfakename Z-Image Turbo (M001300)](tianyi/models/mrfakename_z_image_turbo/) | [infer.py](tianyi/models/mrfakename_z_image_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
 | [LTX 2.3 Multi-Reference Character Storyboard (M001302)](tianyi/models/ltx23_character_storyboard/) | [infer.py](tianyi/models/ltx23_character_storyboard/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7871295060906514 |
 | [FLUX Tarot v1 LoRA (M001304)](tianyi/models/multimodalart_flux_tarot/) | [infer.py](tianyi/models/multimodalart_flux_tarot/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
