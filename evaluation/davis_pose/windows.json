@@ -1,0 +1,77 @@
+[
+  {
+    "sequence": "breakdance",
+    "start": 0,
+    "prompt": "An athletic breakdancer performs a headstand, spins, and transitions through floor moves in front of an outdoor crowd."
+  },
+  {
+    "sequence": "breakdance",
+    "start": 25,
+    "prompt": "An athletic breakdancer continues a headstand spin and floor routine in front of an outdoor crowd."
+  },
+  {
+    "sequence": "breakdance",
+    "start": 51,
+    "prompt": "An athletic breakdancer completes a continuous floor routine before spectators in an outdoor plaza."
+  },
+  {
+    "sequence": "dance-twirl",
+    "start": 0,
+    "prompt": "A female dancer twirls gracefully in a public plaza before seated spectators."
+  },
+  {
+    "sequence": "dance-twirl",
+    "start": 28,
+    "prompt": "A female dancer continues a graceful turn in a public plaza before seated spectators."
+  },
+  {
+    "sequence": "dance-twirl",
+    "start": 57,
+    "prompt": "A female dancer completes a twirl in a public plaza before seated spectators."
+  },
+  {
+    "sequence": "judo",
+    "start": 0,
+    "prompt": "Two judo athletes in white gis grapple and tumble on a green tatami mat during a match."
+  },
+  {
+    "sequence": "lab-coat",
+    "start": 0,
+    "prompt": "Three researchers in white lab coats move together across a grassy outdoor area in daylight."
+  },
+  {
+    "sequence": "parkour",
+    "start": 0,
+    "prompt": "A young athlete runs and jumps over urban concrete obstacles beside a road."
+  },
+  {
+    "sequence": "parkour",
+    "start": 34,
+    "prompt": "A young athlete continues a parkour run and jumps over concrete obstacles in an urban setting."
+  },
+  {
+    "sequence": "parkour",
+    "start": 67,
+    "prompt": "A young athlete finishes a parkour sequence by jumping across concrete obstacles beside a road."
+  },
+  {
+    "sequence": "shooting",
+    "start": 0,
+    "prompt": "A darkly dressed archer raises and draws a bow in a dim, dramatic scene."
+  },
+  {
+    "sequence": "horsejump-high",
+    "start": 0,
+    "prompt": "An equestrian rides a brown horse over a show-jumping obstacle at an outdoor competition."
+  },
+  {
+    "sequence": "horsejump-high",
+    "start": 17,
+    "prompt": "An equestrian and brown horse continue a show-jumping run across an outdoor course."
+  },
+  {
+    "sequence": "paragliding-launch",
+    "start": 0,
+    "prompt": "A paraglider pilot runs forward to launch a glider above a mountain valley."
+  }
+]

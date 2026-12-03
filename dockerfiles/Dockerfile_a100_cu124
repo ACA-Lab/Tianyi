@@ -1171,6 +1171,21 @@ RUN plugin=/opt/tianyi/seedvr2-1p4b/nodes/ComfyUI-SeedVR2-1.4B \
     && curl -fsSL "https://huggingface.co/lvladikov/SeedVR2-1.4B/resolve/$SEEDVR2_14_REV/comfyui/ComfyUI-SeedVR2-1.4B/__init__.py" -o "$plugin/__init__.py"
 LABEL io.github.aca-lab.tianyi.seedvr2-1p4b=1
 
+# CPU DWPose estimates both the DAVIS controls and generated body keypoints.
+ARG DWPOSE_AUX_REV=0cd290477128d42cdc3e76a826a402d866e8c684
+RUN root=/opt/tianyi/davis-pose \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$DWPOSE_AUX_REV" -o /tmp/dwpose.tgz \
+    && tar -xzf /tmp/dwpose.tgz -C "$root" --strip-components=2 \
+        "comfyui_controlnet_aux-$DWPOSE_AUX_REV/src/custom_controlnet_aux/__init__.py" \
+        "comfyui_controlnet_aux-$DWPOSE_AUX_REV/src/custom_controlnet_aux/util.py" \
+        "comfyui_controlnet_aux-$DWPOSE_AUX_REV/src/custom_controlnet_aux/dwpose" \
+    && rm /tmp/dwpose.tgz \
+    && /opt/comfy/bin/python -m pip install --no-deps --target "$root/deps" \
+        opencv-python==4.11.0.86 matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.65.0 kiwisolver==1.5.1 pyparsing==3.3.2 python-dateutil==2.9.0.post0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025" /opt/comfy/bin/python -c "from custom_controlnet_aux.dwpose import DwposeDetector, Wholebody"
+LABEL io.github.aca-lab.tianyi.davis-pose=1
+
 # The LTX-Video 0.9.8 workflows use the original two-stage sampler and nodes.
 RUN . /opt/tianyi/video-sources.env \
     && core=/opt/tianyi/comfy-ltx098 \

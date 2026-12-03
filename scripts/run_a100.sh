@@ -1132,6 +1132,13 @@ case "$profile" in
                 required_value=1
                 bin="/opt/ecomid/bin:$bin"
                 ;;
+            a100-cu124-davis-pose)
+                required_label=io.github.aca-lab.tianyi.davis-pose
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/davis-pose:/opt/tianyi/davis-pose/deps:/opt/tianyi/skimage025
+                             -e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                ;;
             a100-cu124-ltx098)
                 required_label=io.github.aca-lab.tianyi.ltx098
                 required_value=1

@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "repo_id": "Lightricks/LTX-Video-ICLoRA-pose-13b-0.9.7",
+      "revision": "c9c377fa86c8d395f7cc03944ec597721699d557",
+      "filename": "ltxv-097-ic-lora-pose-control-comfyui.safetensors",
+      "folder": "loras",
+      "sha256": "1a7f8a1c673fbc8496464b5fa3c544e32565ad2fe31783475787bdeeec91fd3a"
+    },
+    {
+      "repo_id": "Lightricks/LTX-Video",
+      "revision": "8984fa25007f376c1a299016d0957a37a2f797bb",
+      "filename": "ltxv-13b-0.9.7-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "56b39a874ef9d0c7ad4099954f0ee4fa7e600ce83a24b3736f9e12223e7c71be"
+    },
+    {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp16.safetensors",
+      "folder": "text_encoders",
+      "sha256": "6e480b09fae049a72d2a8c5fbccb8d3e92febeb233bbe9dfe7256958a9167635"
+    }
+  ],
+  "custom_nodes": "ltx097_pose_control/nodes",
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "12",
+    "--cpu-vae"
+  ]
+}
