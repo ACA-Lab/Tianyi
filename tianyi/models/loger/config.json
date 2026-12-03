@@ -1,0 +1,15 @@
+{
+  "checkpoint": {"repo_id": "Junyi42/LoGeR", "revision": "a216ea49123e05cc3281a6237aef7d4bc4ca7550"},
+  "inference": {
+    "window_size": 32,
+    "overlap_size": 3,
+    "reset_every": null,
+    "num_iterations": 1,
+    "sim3": false,
+    "sim3_scale_mode": "median",
+    "se3": false,
+    "turn_off_ttt": false,
+    "turn_off_swa": false
+  },
+  "evaluation_profile": "a100-cu124-loger"
+}
