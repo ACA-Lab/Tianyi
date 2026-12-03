@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "swbsong/RealESRGAN",
+    "revision": "550638409c7c75a8bdae46303b7798c5a73b8bcd",
+    "filename": "realesr-general-x4v3.pth"
+  },
+  "evaluation_profile": "a100-cu124-py310"
+}

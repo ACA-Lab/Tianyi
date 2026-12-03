@@ -1,6 +1,5 @@
 """Image reconstruction with native Spandrel checkpoints."""
 
-import argparse
 import json
 from pathlib import Path
 
@@ -9,6 +8,8 @@ import torch
 from huggingface_hub import hf_hub_download
 from PIL import Image
 from spandrel import ModelLoader
+
+from tianyi.models.sr_cli import main as main
 
 
 def checkpoint(config):
@@ -27,15 +28,3 @@ def upscale(net, image):
     tensor = torch.from_numpy(pixels).permute(2, 0, 1).unsqueeze(0).to("cuda")
     output = net(tensor)[0].clamp(0, 1).permute(1, 2, 0).float().cpu().numpy()
     return Image.fromarray((output * 255).round().astype(np.uint8))
-
-
-def main(load_model, upscale_image):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--image", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args()
-    model = load_model()
-    with Image.open(args.image) as image:
-        result = upscale_image(model, image)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    result.save(args.output)
