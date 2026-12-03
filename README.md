@@ -808,6 +808,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.2 TI2V 5B Q6_K (M001655)](tianyi/models/wan22_ti2v_5b_q6_k/) | [infer.py](tianyi/models/wan22_ti2v_5b_q6_k/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6739927752910322 |
 | [Kurzgesagt Style Finetune (M001657)](tianyi/models/kurzgesagt_style_finetune/) | [infer.py](tianyi/models/kurzgesagt_style_finetune/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [Qwen-Image (M001658)](tianyi/models/qwen_image/) | [infer.py](tianyi/models/qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
+| [Qwen-Image-2512 (M001659)](tianyi/models/qwen_image_2512/) | [infer.py](tianyi/models/qwen_image_2512/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
 | [Qwen Image Edit (M001660)](tianyi/models/qwen_image_edit/) | [infer.py](tianyi/models/qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
 | [Qwen-Image-Edit-2509 (M001661)](tianyi/models/qwen_image_edit_2509/) | [infer.py](tianyi/models/qwen_image_edit_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.766 |
 | [Qwen Image Edit 2511 (M001662)](tianyi/models/qwen_image_edit_2511/) | [infer.py](tianyi/models/qwen_image_edit_2511/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
