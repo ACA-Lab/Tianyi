@@ -1442,6 +1442,16 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python -c "from mapanything.models import MapAnything; from mapanything.utils.image import load_images"
 LABEL io.github.aca-lab.tianyi.mapanything=1
 
+# VGG-T³ uses the author's native test-time update implementation.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/vgg-ttt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/nv-dvl/vgg-ttt/tar.gz/$VGG_TTT_REVISION" -o /tmp/vgg-ttt.tgz \
+    && tar -xzf /tmp/vgg-ttt.tgz --strip-components=1 -C "$root" --wildcards '*/vggttt' '*/LICENSE' '*/THIRD_PARTY_LICENSES.md' \
+    && rm /tmp/vgg-ttt.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" hydra-core==1.3.2 \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c "from vggttt.nets.vggt.models.vggt import VGGT; from vggttt.nets.ttt_attention import FastWeightAttention; from vggttt.nets.vggt.img import load_and_preprocess_images"
+LABEL io.github.aca-lab.tianyi.vgg-ttt=1
+
 # The unmodified PixelDiT source and its NVIDIA research/evaluation license stay together.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/pixeldit && mkdir -p "$root" \

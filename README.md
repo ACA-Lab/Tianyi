@@ -836,6 +836,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [NVIDIA ChronoEdit 14B Upscaler (M001407)](tianyi/models/chronoedit_14b_upscaler/) | [infer.py](tianyi/models/chronoedit_14b_upscaler/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
 | [PixelDiT-1300M-1024px (M001428)](tianyi/models/pixeldit_1300m_1024/) | [infer.py](tianyi/models/pixeldit_1300m_1024/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.9125 |
 | [NVIDIA Qwen-Image-Flash (M001430)](tianyi/models/qwen_image_flash/) | [infer.py](tianyi/models/qwen_image_flash/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
+| [VGG-T³ (M001431)](tianyi/models/vgg_ttt/) | [infer.py](tianyi/models/vgg_ttt/infer.py) | [evaluate.py · ETH3D scene-aligned AbsRel](evaluation/eth3d_scene_depth/evaluate.py) | 0.07541202834496895 |
 | [NVIDIA Wan2.2 T2V A14B FP8 (M001432)](tianyi/models/nvidia_wan22_t2v_a14b_fp8/) | [infer.py](tianyi/models/nvidia_wan22_t2v_a14b_fp8/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.732407 |
 | [NVIDIA Wan2.2 T2V A14B NVFP4 (M001433)](tianyi/models/nvidia_wan22_t2v_a14b_nvfp4/) | [infer.py](tianyi/models/nvidia_wan22_t2v_a14b_nvfp4/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.713877 |
 | [Genfocus K=0 Deblur (M001434)](tianyi/models/genfocus_deblur/) | [infer.py](tianyi/models/genfocus_deblur/infer.py) | [evaluate.py · defocus restoration Judge](evaluation/commons_deblur/evaluate.py) | 0.512 |

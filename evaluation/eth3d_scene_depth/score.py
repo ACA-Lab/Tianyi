@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import random
 from importlib import import_module
 from pathlib import Path
 
@@ -9,7 +10,6 @@ import numpy as np
 import torch
 
 from evaluation.eth3d_scene_depth.data import scenes
-from tianyi.models.mapanything import infer_scene, seed_run
 
 
 def scene_scores(depths, references):
@@ -52,17 +52,18 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     torch.set_num_threads(4)
-    seed_run(42)
-    model = import_module(f"tianyi.models.{args.model}.infer").load_model()
+    random.seed(42)
+    np.random.seed(42)
+    torch.manual_seed(42)
+    inference = import_module(f"tianyi.models.{args.model}.infer")
+    model = inference.load_model()
     results = []
     with (args.output_dir / "views.jsonl").open("w") as log:
         for scene, views in scenes(args.output_dir / "inputs"):
             paths, targets = zip(*views, strict=True)
-            arrays = infer_scene(model, paths)
+            arrays = inference.infer_scene(model, paths)
             np.savez_compressed(args.output_dir / f"{scene}.npz", **arrays)
-            scores = scene_scores(
-                [arrays[f"depth_{i}"] for i in range(len(views))], targets
-            )
+            scores = scene_scores(inference.depth_maps(arrays), targets)
             for path, score in zip(paths, scores, strict=True):
                 log.write(
                     json.dumps({"scene": scene, "image": path.name, **score}) + "\n"

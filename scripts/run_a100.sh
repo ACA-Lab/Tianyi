@@ -88,6 +88,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/dsine -e OMP_NUM_THREADS=4)
                 set -- bash /workspace/tianyi/models/dsine/author_source.sh "$@"
                 ;;
+            a100-cu124-vgg-ttt)
+                required_label=io.github.aca-lab.tianyi.vgg-ttt
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/vgg-ttt -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-monst3r)
                 required_label=io.github.aca-lab.tianyi.monst3r
                 required_value=1

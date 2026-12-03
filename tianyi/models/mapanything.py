@@ -41,6 +41,10 @@ def infer_scene(model, paths):
     return arrays
 
 
+def depth_maps(arrays):
+    return [value for key, value in arrays.items() if key.startswith("depth_")]
+
+
 def seed_run(seed):
     torch.manual_seed(seed)
     random.seed(seed)

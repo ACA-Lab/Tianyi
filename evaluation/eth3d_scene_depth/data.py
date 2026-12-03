@@ -3,9 +3,9 @@
 import json
 from pathlib import Path
 
+import cv2
 import numpy as np
 from huggingface_hub import hf_hub_download
-from mapanything.utils.cropping import crop_resize_if_necessary
 from PIL import Image, ImageOps
 
 DATASET = "Uniiii/eth3d_v2"
@@ -20,7 +20,16 @@ def prepare_view(scene, name, rgb_path, depth_path, output):
     with Image.open(rgb_path) as image:
         rgb = ImageOps.exif_transpose(image).convert("RGB")
     depth = np.memmap(depth_path, mode="r", dtype="<f4", shape=(rgb.height, rgb.width))
-    resized, target = crop_resize_if_necessary(rgb, (518, 336), depthmap=depth)
+    width, height = 518, 336
+    scale = max(width / rgb.width, height / rgb.height) + 1e-8
+    size = (int(rgb.width * scale), int(rgb.height * scale))
+    top, left = (size[1] - height) // 2, (size[0] - width) // 2
+    resized = rgb.resize(size, Image.Resampling.LANCZOS).crop(
+        (left, top, left + width, top + height)
+    )
+    target = cv2.resize(depth, size, interpolation=cv2.INTER_NEAREST)[
+        top : top + height, left : left + width
+    ]
     directory = output / scene
     directory.mkdir(parents=True, exist_ok=True)
     filename = directory / (Path(name).stem + ".png")

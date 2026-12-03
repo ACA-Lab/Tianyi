@@ -1,0 +1,7 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/vgg-ttt",
+    "revision": "2bd0869b45f919791e80cda723925be2f030fe02"
+  },
+  "evaluation_profile": "a100-cu124-vgg-ttt"
+}

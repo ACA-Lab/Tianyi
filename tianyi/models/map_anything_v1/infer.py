@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from tianyi.models.mapanything import depth_maps as depth_maps
+from tianyi.models.mapanything import infer_scene as infer_scene
 from tianyi.models.mapanything import load, main
 
 
