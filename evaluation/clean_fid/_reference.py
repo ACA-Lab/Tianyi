@@ -18,7 +18,7 @@ CIFAR_SHA256 = "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce
 LSUN_REVISION = "1ee52c98c617f4222220fb124d761bef00ae5fbc"
 
 
-def cifar_test(directory):
+def cifar_test_batch():
     archive = Path(torch.hub.get_dir()) / "datasets" / Path(CIFAR_URL).name
     if not archive.exists():
         archive.parent.mkdir(exist_ok=True, parents=True)
@@ -33,9 +33,13 @@ def cifar_test(directory):
     if digest.hexdigest() != CIFAR_SHA256:
         raise ValueError("CIFAR-10 archive differs from the official distribution")
     with tarfile.open(archive) as source:
-        batch = pickle.load(
+        return pickle.load(
             source.extractfile("cifar-10-batches-py/test_batch"), encoding="bytes"
         )
+
+
+def cifar_test(directory):
+    batch = cifar_test_batch()
     counts = [0] * 10
     for i, (flat, label) in enumerate(zip(batch[b"data"], batch[b"labels"])):
         if counts[label] < 100:

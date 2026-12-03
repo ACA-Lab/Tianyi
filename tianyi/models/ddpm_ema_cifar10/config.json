@@ -1,0 +1,14 @@
+{
+  "repo_id": "FrankCCCCC/ddpm_ema_cifar10",
+  "revision": "6aa387f240fbb00d0e003f93a3b994f56dd98dc2",
+  "component_layout": "subfolders",
+  "num_inference_steps": 1000,
+  "batch_size": 1,
+  "generator_device": "cuda",
+  "evaluation": {
+    "benchmark": "cifar10_kid",
+    "profile": "a100-cu124-py310",
+    "device": "cuda",
+    "batch_size": 32
+  }
+}

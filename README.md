@@ -430,6 +430,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.1 Cyberpunk Realistic (M000682)](tianyi/models/wan21_cyberpunk_realistic/) | [infer.py](tianyi/models/wan21_cyberpunk_realistic/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.7806450712526631 |
 | [FoxBaze Qwen Edit Virtual Try-On (M000686)](tianyi/models/qwen_tryon_alpha/) | [infer.py](tianyi/models/qwen_tryon_alpha/infer.py) | [evaluate.py · Fashion-TB Judge](evaluation/fashion_tb/evaluate.py) | 0.686 |
 | [FrankCCCCC/cfm-cifar10-32 (M000691)](tianyi/models/cfm_cifar10_32/) | [infer.py](tianyi/models/cfm_cifar10_32/infer.py) | [evaluate.py · CIFAR-10 Clean-FID](evaluation/clean_fid/evaluate.py) | 163.73532366429407 |
+| [DDPM EMA CIFAR-10 (M000692)](tianyi/models/ddpm_ema_cifar10/) | [infer.py](tianyi/models/ddpm_ema_cifar10/infer.py) | [evaluate.py · Polynomial KID](evaluation/cifar10_kid/evaluate.py) | 0.0014461672387941972 |
 | [Paint Journey v2 (M000693)](tianyi/models/paint_journey_v2/) | [infer.py](tianyi/models/paint_journey_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [F-Lite (M000695)](tianyi/models/f_lite/) | [infer.py](tianyi/models/f_lite/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Freepik FLUX Lite 8B (M000696)](tianyi/models/flux_lite_8b/) | [infer.py](tianyi/models/flux_lite_8b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |

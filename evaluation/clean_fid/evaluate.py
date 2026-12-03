@@ -18,7 +18,9 @@ def main():
     config = model / "config.json"
     scheme = json.loads((ROOT / config).read_text())["evaluation"]
     profile = scheme["profile"]
-    protocol = "clean_fid" if "reference" in scheme else "butterfly"
+    protocol = scheme.get(
+        "benchmark", "clean_fid" if "reference" in scheme else "butterfly"
+    )
     output = (args.output_dir or Path("outputs") / args.model / protocol).resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
@@ -41,7 +43,7 @@ def main():
             ROOT / "scripts/run_a100.sh",
             profile,
             "env",
-            "CUDA_VISIBLE_DEVICES=",
+            *([] if scheme.get("device") == "cuda" else ["CUDA_VISIBLE_DEVICES="]),
             "OMP_NUM_THREADS=4",
             "OPENBLAS_NUM_THREADS=4",
             python,
