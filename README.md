@@ -682,6 +682,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Basil Mix (M001386)](tianyi/models/basil_mix/) | [infer.py](tianyi/models/basil_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
 | [Nunchaku FLUX Fill (M001390)](tianyi/models/nunchaku_flux_fill/) | [infer.py](tianyi/models/nunchaku_flux_fill/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.47 |
 | [Nunchaku FLUX Kontext (M001391)](tianyi/models/nunchaku_flux_kontext/) | [infer.py](tianyi/models/nunchaku_flux_kontext/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.714 |
+| [Nunchaku Qwen-Image (M001393)](tianyi/models/nunchaku_qwen_image/) | [infer.py](tianyi/models/nunchaku_qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [Nunchaku Qwen-Image-Edit (M001394)](tianyi/models/nunchaku_qwen_image_edit/) | [infer.py](tianyi/models/nunchaku_qwen_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.786 |
 | [Nunchaku Qwen-Image-Edit-2509 (M001395)](tianyi/models/nunchaku_qwen_image_edit_2509/) | [infer.py](tianyi/models/nunchaku_qwen_image_edit_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.784 |
 | [Nunchaku SDXL (M001396)](tianyi/models/nunchaku_sdxl/) | [infer.py](tianyi/models/nunchaku_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
