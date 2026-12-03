@@ -1311,3 +1311,16 @@ RUN . /opt/tianyi/model-sources.env \
     && touch "$root/modeling/__init__.py" "$root/utils/__init__.py" \
     && PYTHONPATH="$root:/opt/tianyi/transformers457:/opt/tianyi/flash-attn" /opt/python310/bin/python -c 'from modeling.t2i_pipeline import BitDanceT2IPipeline'
 LABEL io.github.aca-lab.tianyi.bitdance=1
+
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/native-gemma-deps \
+        pyrallis==0.3.1 typing-inspect==0.9.0 mypy-extensions==1.1.0 termcolor==3.1.0 pytz==2025.2
+
+# The unmodified PixelDiT source and its NVIDIA research/evaluation license stay together.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/pixeldit && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/NVlabs/PixelDiT/tar.gz/$PIXELDIT_REVISION" -o /tmp/pixeldit.tgz \
+    && tar -xzf /tmp/pixeldit.tgz -C "$root" --strip-components=1 "PixelDiT-$PIXELDIT_REVISION/LICENSE" \
+        "PixelDiT-$PIXELDIT_REVISION/README.md" "PixelDiT-$PIXELDIT_REVISION/t2i" "PixelDiT-$PIXELDIT_REVISION/pixdit_core" \
+    && rm /tmp/pixeldit.tgz \
+    && PYTHONPATH="$root:$root/t2i:/opt/tianyi/native-gemma-deps" /opt/python310/bin/python -c 'from t2i.inference import visualize; from pixdit_core.pixeldit_t2i import PixDiT_T2I'
+LABEL io.github.aca-lab.tianyi.pixeldit=1

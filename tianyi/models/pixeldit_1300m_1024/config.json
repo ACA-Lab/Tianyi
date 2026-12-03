@@ -1,0 +1,25 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/PixelDiT-1300M-1024px",
+    "revision": "7c63b99a7a399918a1d6478b095698a65f664847",
+    "filename": "pixeldit_t2i_v1.pth"
+  },
+  "text_encoder": {
+    "repo_id": "Efficient-Large-Model/gemma-2-2b-it",
+    "revision": "569d9809d0c8b6722d4d31b5a77a2ec7a400650a",
+    "allow_patterns": [
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "tokenizer.json",
+      "tokenizer.model",
+      "tokenizer_config.json",
+      "model.safetensors.index.json",
+      "config.json",
+      "special_tokens_map.json",
+      "generation_config.json"
+    ]
+  },
+  "steps": 50,
+  "guidance": 2.75,
+  "negative_prompt": "low quality, blurry, distorted"
+}
