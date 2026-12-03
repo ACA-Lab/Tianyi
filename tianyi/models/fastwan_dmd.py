@@ -61,6 +61,7 @@ def run_cli(config_path, description):
                         output_path=str(output), save_video=True, return_frames=False
                     ),
                 )
-                generator.generate(request)
+                result = generator.generate(request)
+                Path(result.video_path).replace(output)
         finally:
             generator.shutdown()
