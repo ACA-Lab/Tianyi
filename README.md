@@ -836,6 +836,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan 1.3B Experimental E14 (M001383)](tianyi/models/wan_1_3b_exp_e14/) | [infer.py](tianyi/models/wan_1_3b_exp_e14/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.672002 |
 | [Nucleus-Image (M001385)](tianyi/models/nucleus_image/) | [infer.py](tianyi/models/nucleus_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [Basil Mix (M001386)](tianyi/models/basil_mix/) | [infer.py](tianyi/models/basil_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
+| [AnimeGen T2V Q6_K (M001387)](tianyi/models/animegen_t2v_q6_k/) | [infer.py](tianyi/models/animegen_t2v_q6_k/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.703872 |
 | [Nunchaku FLUX Fill (M001390)](tianyi/models/nunchaku_flux_fill/) | [infer.py](tianyi/models/nunchaku_flux_fill/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.47 |
 | [Nunchaku FLUX Kontext (M001391)](tianyi/models/nunchaku_flux_kontext/) | [infer.py](tianyi/models/nunchaku_flux_kontext/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.714 |
 | [Nunchaku Qwen-Image (M001393)](tianyi/models/nunchaku_qwen_image/) | [infer.py](tianyi/models/nunchaku_qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |

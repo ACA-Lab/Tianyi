@@ -1,0 +1,49 @@
+{
+  "models": [
+    {
+      "repo_id": "NullpoLab/AnimeGen-T2V-GGUF",
+      "revision": "a52bc8ff11983dec650fc8138778e788917e76dc",
+      "filename": "T2V_high_noise_Q6_K.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "NullpoLab/AnimeGen-T2V-GGUF",
+      "revision": "a52bc8ff11983dec650fc8138778e788917e76dc",
+      "filename": "T2V_low_noise_Q6_K.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "lightx2v/Wan2.2-Lightning",
+      "revision": "18bccf8884ec0a078eed79785eb4ef13ea16ce1e",
+      "filename": "Wan2.2-T2V-A14B-4steps-lora-250928/high_noise_model.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "lightx2v/Wan2.2-Lightning",
+      "revision": "18bccf8884ec0a078eed79785eb4ef13ea16ce1e",
+      "filename": "Wan2.2-T2V-A14B-4steps-lora-250928/low_noise_model.safetensors",
+      "folder": "loras"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_decoded_frames": 81
+}
