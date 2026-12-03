@@ -789,6 +789,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SeedVR2 1.4B (M001214)](tianyi/models/seedvr2_1p4b/) | [infer.py](tianyi/models/seedvr2_1p4b/infer.py) | [evaluate.py · ISS075 4× RGB PSNR (dB)](evaluation/nasa_iss075_sr/evaluate.py) | 24.97858554829773 dB（SSIM=0.6595517797497306） |
 | [DiffBIR v1 General (M001215)](tianyi/models/diffbir_v1_general/) | [infer.py](tianyi/models/diffbir_v1_general/infer.py) | [evaluate.py · 96-portrait restoration](evaluation/commons_portraits/evaluate.py) | 23.697578342853564 |
 | [AbsoluteReality (M001217)](tianyi/models/absolute_reality/) | [infer.py](tianyi/models/absolute_reality/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
+| [AnyLoRA (M001218)](tianyi/models/anylora/) | [infer.py](tianyi/models/anylora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [DreamShaper 8 (ComfyUI) (M001219)](tianyi/models/dreamshaper_8_comfy/) | [infer.py](tianyi/models/dreamshaper_8_comfy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [DreamShaper 7 (M001220)](tianyi/models/dreamshaper_7/) | [infer.py](tianyi/models/dreamshaper_7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
 | [DreamShaper 8 (M001221)](tianyi/models/dreamshaper_8/) | [infer.py](tianyi/models/dreamshaper_8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |

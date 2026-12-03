@@ -1,7 +1,7 @@
 {
   "checkpoint": {
-    "repo_id": "emilianJR/AnyLORA",
-    "revision": "dde42eab4b5243372460fe0724cec36a7ee220eb"
+    "repo_id": "Lykon/AnyLoRA",
+    "revision": "5dac4354b7f5d32f140e1f0fbc849e92b744f347"
   },
   "component_files": [
     "scheduler/scheduler_config.json",
@@ -13,14 +13,14 @@
     "tokenizer/special_tokens_map.json",
     "tokenizer/tokenizer_config.json",
     "feature_extractor/preprocessor_config.json",
-    "text_encoder/pytorch_model.bin",
-    "unet/diffusion_pytorch_model.bin",
-    "vae/diffusion_pytorch_model.bin"
+    "text_encoder/model.safetensors",
+    "unet/diffusion_pytorch_model.safetensors",
+    "vae/diffusion_pytorch_model.safetensors"
   ],
   "load_options": {
     "safety_checker": null,
-    "requires_safety_checker": false,
-    "use_safetensors": false
+    "use_safetensors": true,
+    "requires_safety_checker": false
   },
   "sampling": {
     "generator_device": "cpu",
@@ -28,6 +28,7 @@
     "height": 512,
     "num_inference_steps": 50,
     "guidance_scale": 7.5,
-    "negative_prompt": ""
+    "negative_prompt": "",
+    "num_images_per_prompt": 1
   }
 }
