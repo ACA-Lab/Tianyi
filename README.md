@@ -829,6 +829,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Midu Chinese Style Stable Diffusion 2 v0.1 (M001271)](tianyi/models/chinese_style_sd2_v0_1/) | [infer.py](tianyi/models/chinese_style_sd2_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2875 |
 | [PixelWave FLUX.1-dev 03 (M001273)](tianyi/models/pixelwave_flux_dev_03/) | [infer.py](tianyi/models/pixelwave_flux_dev_03/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [SDXL Wrong LoRA (M001274)](tianyi/models/sdxl_wrong_lora/) | [infer.py](tianyi/models/sdxl_wrong_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
+| [RouWei 0.8 Base FP16 (M001275)](tianyi/models/rouwei_08/) | [infer.py](tianyi/models/rouwei_08/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
 | [Lowpoly World (M001277)](tianyi/models/lowpoly_world/) | [infer.py](tianyi/models/lowpoly_world/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Nunchaku 0.3.1 on INT4 FLUX.1-dev (M001280)](tianyi/models/nunchaku_031_flux1_dev/) | [infer.py](tianyi/models/nunchaku_031_flux1_dev/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9125 |
 | [SVDQuant INT4 FLUX.1-dev (M001282)](tianyi/models/svdq_int4_flux1_dev/) | [infer.py](tianyi/models/svdq_int4_flux1_dev/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9375 |

@@ -1,0 +1,18 @@
+{
+  "models": [
+    {
+      "repo_id": "Minthy/RouWei-0.8",
+      "revision": "95b524750edf2dcbc84967ded3d1bc99deed3b53",
+      "filename": "rouwei_080_base_fp16.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1",
+    "--disable-all-custom-nodes"
+  ]
+}
