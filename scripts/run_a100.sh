@@ -50,6 +50,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/fastwan-full:/opt/tianyi/fastwan-deps)
                 ;;
+            a100-cu124-sd35-small)
+                required_label=io.github.aca-lab.tianyi.sd35-small
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sd35-small)
+                ;;
             a100-cu124-flash-sd3)
                 required_label=io.github.aca-lab.tianyi.flash-sd3
                 required_value=1

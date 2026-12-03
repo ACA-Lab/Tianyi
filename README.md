@@ -536,6 +536,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [2.5D Toonimies (M001025)](tianyi/models/toonimies_2_5d/) | [infer.py](tianyi/models/toonimies_2_5d/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6000000000000001 |
 | [Relighting Kontext LoRA V3 (M001026)](tianyi/models/relighting_kontext_lora_v3/) | [infer.py](tianyi/models/relighting_kontext_lora_v3/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.7 |
 | [Ghibli Kontext LoRA (M001027)](tianyi/models/ghibli_kontext_lora/) | [infer.py](tianyi/models/ghibli_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.674 |
+| [Stable Diffusion 3.5 Small Preview 1 (M001031)](tianyi/models/sd35_small_preview1/) | [infer.py](tianyi/models/sd35_small_preview1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [Krea Aesthetic ControlNet (M001033)](tianyi/models/krea_aesthetic_controlnet/) | [infer.py](tianyi/models/krea_aesthetic_controlnet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.46875 |
 | [Boreal FLUX Dev v2 (M001039)](tianyi/models/boreal_flux_dev_v2/) | [infer.py](tianyi/models/boreal_flux_dev_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Boreal Qwen-Image (M001041)](tianyi/models/boreal_qwen_image/) | [infer.py](tianyi/models/boreal_qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6 |

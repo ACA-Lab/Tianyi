@@ -253,6 +253,16 @@ RUN . /opt/tianyi/model-sources.env \
     && python -c "from diffusers.schedulers.scheduling_flash_flow_match_euler_discrete import FlashFlowMatchEulerDiscreteScheduler"
 LABEL io.github.aca-lab.tianyi.flash-sd3=1
 
+# SD3.5 Small uses its author's custom pipeline class.
+RUN . /opt/tianyi/model-sources.env \
+    && target=/opt/tianyi/sd35-small \
+    && url="https://raw.githubusercontent.com/kpsss34/ComfyUI-kpsss34/$SD35_SMALL_REV" \
+    && mkdir -p "$target" \
+    && curl -fsSL "$url/pipeline_stable_diffusion_3_S.py" -o "$target/pipeline_stable_diffusion_3_S.py" \
+    && curl -fsSL "$url/LICENSE.txt" -o "$target/LICENSE.txt" \
+    && PYTHONPATH="$target" python -c 'from pipeline_stable_diffusion_3_S import StableDiffusion3SPipeline'
+LABEL io.github.aca-lab.tianyi.sd35-small=1
+
 
 RUN python -m pip install --no-deps --target /opt/tianyi/diffusers035 diffusers==0.35.0 \
     && PYTHONPATH=/opt/tianyi/diffusers035 python -c "from diffusers import StableDiffusion3Pipeline"
