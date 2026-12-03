@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "repo_id": "lodestones/Chroma2-Kaleidoscope",
+      "revision": "7b2212134813e2a63dc8ccde06065992c9d706de",
+      "filename": "chroma2_kaleidoscope.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Flux-2-Klein-4B",
+      "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+      "filename": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Flux-2-Klein-4B",
+      "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+      "filename": "split_files/vae/flux2-vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}

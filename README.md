@@ -541,6 +541,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Chroma1 Base (M001190)](tianyi/models/chroma1_base/) | [infer.py](tianyi/models/chroma1_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48125 |
 | [Chroma1 Flash (M001191)](tianyi/models/chroma1_flash/) | [infer.py](tianyi/models/chroma1_flash/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [Chroma1 HD (M001192)](tianyi/models/chroma1_hd/) | [infer.py](tianyi/models/chroma1_hd/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48124999999999996 |
+| [Chroma2 Kaleidoscope (M001193)](tianyi/models/chroma2_kaleidoscope/) | [infer.py](tianyi/models/chroma2_kaleidoscope/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [moeFussion v3.0.0 (M001195)](tianyi/models/moefussion_v3/) | [infer.py](tianyi/models/moefussion_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8875 |
 | [LTX 2.3 CRT Animation (M001199)](tianyi/models/ltx23_crt_animation/) | [infer.py](tianyi/models/ltx23_crt_animation/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.514528 |
 | [FLUX.2 Multi-Angles LoRA v2 (M001200)](tianyi/models/flux2_multi_angles_v2/) | [infer.py](tianyi/models/flux2_multi_angles_v2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.76 |
