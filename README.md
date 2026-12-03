@@ -662,6 +662,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX ChatGPT Ghibli LoRA (M001462)](tianyi/models/openfree_flux_ghibli/) | [infer.py](tianyi/models/openfree_flux_ghibli/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8125 |
 | [FLUX Korea Palace LoRA (M001463)](tianyi/models/openfree_flux_korea_palace/) | [infer.py](tianyi/models/openfree_flux_korea_palace/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [FLUX President Yoon LoRA (M001464)](tianyi/models/openfree_flux_president_yoon/) | [infer.py](tianyi/models/openfree_flux_president_yoon/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [FLUX Morgenstern LoRA (M001465)](tianyi/models/openfree_flux_morgenstern/) | [infer.py](tianyi/models/openfree_flux_morgenstern/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.22499999999999998 |
 | [Qwen-Image-Edit-Pruning (M001476)](tianyi/models/qwen_image_edit_pruning/) | [infer.py](tianyi/models/qwen_image_edit_pruning/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.71 |
 | [Ikea Instructions SDXL LoRA (M001483)](tianyi/models/ikea_instructions_xl/) | [infer.py](tianyi/models/ikea_instructions_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5125 |
 | [Kontext Big Head LoRA (M001485)](tianyi/models/kontext_big_head_lora/) | [infer.py](tianyi/models/kontext_big_head_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.568 |
