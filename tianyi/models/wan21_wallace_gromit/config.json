@@ -1,0 +1,21 @@
+{
+  "adapter": {
+    "repo_id": "Cseti/wan-14b-wallace_and_gromit-style-lora-v1",
+    "revision": "c2d87b8f5e937070359506ed3f316420a0526be3",
+    "filename": "302144-wan14b-walgro-e180.safetensors"
+  },
+  "image_pairs": 0,
+  "sampling": {
+    "size": [
+      1280,
+      720
+    ],
+    "frame_num": 81,
+    "shift": 5.0,
+    "sample_solver": "unipc",
+    "sampling_steps": 50,
+    "guide_scale": 5.0
+  },
+  "fps": 8,
+  "vbench_decoded_frames": 81
+}

@@ -79,7 +79,7 @@ def merge_adapter(model, path, image_pairs):
 class RemadePipeline(WanT2V):
     """Insert the adapter on CPU before the native distribution step."""
 
-    def __init__(self, checkpoint, adapter, options, rank, device):
+    def __init__(self, checkpoint, adapter, options, rank, device, shard):
         config = WAN_CONFIGS["t2v-14B"]
         self.config = config
         self.rank = rank
@@ -107,7 +107,7 @@ class RemadePipeline(WanT2V):
             block.self_attn.forward = MethodType(self_attention, block.self_attn)
             block.cross_attn.forward = MethodType(cross_attention, block.cross_attn)
         dist.barrier()
-        self.model = shard_model(model, device_id=device)
+        self.model = shard(model, device_id=device)
         if options.get("cache_negative_prompt"):
             negative = text_encoder([self.sample_neg_prompt], torch.device("cpu"))
 
@@ -123,7 +123,7 @@ class RemadePipeline(WanT2V):
             self.text_encoder = text_encoder
 
 
-def run_adapter(directory, description, *, format_prompt=str):
+def run_adapter(directory, description, *, format_prompt=str, shard=shard_model):
     requests = read_requests(description)
     config = json.loads((directory / "config.json").read_text())
     rank = int(os.environ["RANK"])
@@ -135,7 +135,7 @@ def run_adapter(directory, description, *, format_prompt=str):
     torch.cuda.set_device(device)
     dist.init_process_group("nccl")
     try:
-        pipe = RemadePipeline(base, adapter, config, rank, device)
+        pipe = RemadePipeline(base, adapter, config, rank, device, shard)
         with torch.inference_mode():
             for row in requests:
                 prompt = format_prompt(row["prompt"])
