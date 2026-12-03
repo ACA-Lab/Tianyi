@@ -7,10 +7,9 @@ from importlib import import_module
 from pathlib import Path
 
 import numpy as np
-import pyarrow.parquet as pq
 import torch
-from huggingface_hub import hf_hub_download
 
+from evaluation.piqa.data import questions
 from tianyi.models.continuation_likelihood import log_likelihood
 
 
@@ -23,18 +22,10 @@ def main():
     np.random.seed(42)
     torch.manual_seed(42)
     torch.set_num_threads(4)
-    source = hf_hub_download(
-        "lighteval/piqa",
-        "plain_text/validation-00000-of-00001.parquet",
-        repo_type="dataset",
-        revision="41782e6bf0ef7de82a2ca8a9feb1dca042837fae",
-    )
-    rows = pq.read_table(source).to_pylist()
-    indices = sorted(random.Random(42).sample(range(len(rows)), 100))
     tokenizer, model = import_module(f"tianyi.models.{args.model}.infer").load()
     predictions = []
-    for index in indices:
-        row = rows[index]
+    for row in questions():
+        index = row["index"]
         prompt = f"Question: {row['goal']}\nAnswer:"
         scores = []
         for answer in (row["sol1"], row["sol2"]):

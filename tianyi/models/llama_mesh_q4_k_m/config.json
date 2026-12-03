@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "bartowski/LLaMA-Mesh-GGUF",
+    "revision": "a8ebec428764f081c6a3ae8c1c30a73cd338a387",
+    "filename": "LLaMA-Mesh-Q4_K_M.gguf"
+  },
+  "sampling": ["-ngl", "99", "-c", "4096", "-b", "512", "-t", "4", "--seed", "42"]
+}

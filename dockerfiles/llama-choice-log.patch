@@ -1,0 +1,4 @@
+--- a/examples/perplexity/perplexity.cpp
++++ b/examples/perplexity/perplexity.cpp
+@@ -1628,0 +1629 @@
++            LOG("PIQA_CHOICE index=%zu predicted=%zu score0=%.9g score1=%.9g\n", i, logprob_max_idx, cur_task.log_probs[0], cur_task.log_probs[1]);

@@ -129,6 +129,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AltDiffusion-m9 (M000184)](tianyi/models/alt_diffusion_m9/) | [infer.py](tianyi/models/alt_diffusion_m9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45 |
 | [ERNIE Image (M000192)](tianyi/models/ernie_image/) | [infer.py](tianyi/models/ernie_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [ERNIE Image Turbo (M000193)](tianyi/models/ernie_image_turbo/) | [infer.py](tianyi/models/ernie_image_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.94375 |
+| [LLaMA-Mesh Q4_K_M (M000195)](tianyi/models/llama_mesh_q4_k_m/) | [infer.py](tianyi/models/llama_mesh_q4_k_m/infer.py) | [evaluate.py · PIQA token-normalized accuracy](evaluation/piqa_token/evaluate.py) | 0.78 |
 | [Cinematic Diffusion (M000196)](tianyi/models/cinematic_diffusion/) | [infer.py](tianyi/models/cinematic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [FLUX Dev2Pro Single (M000197)](tianyi/models/flux_dev2pro_single/) | [infer.py](tianyi/models/flux_dev2pro_single/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Qinglong Detailed Eyes (M000198)](tianyi/models/qinglong_detailed_eyes/) | [infer.py](tianyi/models/qinglong_detailed_eyes/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
