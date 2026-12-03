@@ -1,0 +1,691 @@
+[
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/P042611PS-0312_0.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/april-2011-photo-day",
+    "original_sha256": "b5a2303ded81cd0b841361e1238868e135723e2e7e5c43be2fbd9734a396c490",
+    "crop_box_xyxy": [
+      1015,
+      113,
+      1585,
+      683
+    ],
+    "crop_file": "ref_000.png",
+    "crop_sha256": "aa9c9b593671d188b8e00cdc1d033ea0803dc82d1c33c85185125fc0d3b9b0a6"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/P040411PS-0635.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/april-2011-photo-day",
+    "original_sha256": "f4179be87188deeb41974b544ac26734eb0c5bef3294a4cb9002d0054ed48466",
+    "crop_box_xyxy": [
+      734,
+      339,
+      1221,
+      826
+    ],
+    "crop_file": "ref_001.png",
+    "crop_sha256": "0d62b76dcc949945a8cdab8f900259bddb3101758cf277b3b76463f0edc72110"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/_mg_6924.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/april-2012-photo-day",
+    "original_sha256": "9bcad2c123c4640cf8accb683b3a1fb4d8a6b994058faa9d6a55d8392e46d3fd",
+    "crop_box_xyxy": [
+      1444,
+      517,
+      1708,
+      781
+    ],
+    "crop_file": "ref_002.png",
+    "crop_sha256": "d7fb8df5acec5cb20ee13d067351296c2af29710c4e7f28f46c9092c682d2634"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/1_p041816ps-0053.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/april-2016-photo-day",
+    "original_sha256": "1c0264b44122ba4a925e53edb64129ece7f67ea938878d2a337234eb59e8604c",
+    "crop_box_xyxy": [
+      1031,
+      701,
+      1522,
+      1192
+    ],
+    "crop_file": "ref_003.png",
+    "crop_sha256": "7ec346cd29c1f31ba2d6980bc6d78cdcc7a344c751423d44e6fa429e86b0628e"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/_mg_3728.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/august-2011-photo-day",
+    "original_sha256": "c26b2249c878ef5f0b51479c7540e25869b4b2047439e5aeef7ee84cda580dc9",
+    "crop_box_xyxy": [
+      707,
+      149,
+      1536,
+      978
+    ],
+    "crop_file": "ref_004.png",
+    "crop_sha256": "2f0b4a1680d256ce53ec51df52fa3c81b7ba4aa70f3359017ea6126f4df290a5"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p081911ps-0022.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/august-2011-photo-day",
+    "original_sha256": "d3e98ce43a1d2131aa3bc941b1138d4773c4056781a89e9967de3f24ca5ee4a2",
+    "crop_box_xyxy": [
+      283,
+      0,
+      1239,
+      956
+    ],
+    "crop_file": "ref_005.png",
+    "crop_sha256": "0177b3c25ed8c74e107fe1b9292c88b619853654258227ec17568cd4cda36840"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/_psb3561.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/august-2012-photo-day",
+    "original_sha256": "e224d3a4ec2e26faf16cb526dbcfb3ad52cdc94dbe06f9309df43770c14df6cb",
+    "crop_box_xyxy": [
+      646,
+      279,
+      1176,
+      809
+    ],
+    "crop_file": "ref_006.png",
+    "crop_sha256": "525d9ace6f9fd82a244f9e5117e49bba008233845a05b34ce187ac523deb64cf"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p080612ps-0037_0.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/august-2012-photo-day",
+    "original_sha256": "e2045e6ec96240a28ab396f1bc799cb836e925cad201711716ac8124c61fd2a0",
+    "crop_box_xyxy": [
+      581,
+      121,
+      1223,
+      763
+    ],
+    "crop_file": "ref_007.png",
+    "crop_sha256": "2e5be02fdb3e0c5885d25685da6298e05886ed5dcb17df901f53f9660927c732"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p080112ps-0098.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/august-2012-photo-day",
+    "original_sha256": "5e49c2820b3038f689c8f1c5a5b5c68d43e2464d71142db2878c84874f5e4f66",
+    "crop_box_xyxy": [
+      169,
+      0,
+      1117,
+      948
+    ],
+    "crop_file": "ref_008.png",
+    "crop_sha256": "dbb390e04f28f68f5ffb00b3f06f59a732ac519eabf7f093b3944d923aa6b2ff"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p081513al-0010.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/august-2013-photo-day",
+    "original_sha256": "2f3a05a216a9dab47aa0dd2ed1e237f2be56cb117f485f1880264016b80fef90",
+    "crop_box_xyxy": [
+      31,
+      0,
+      2309,
+      2278
+    ],
+    "crop_file": "ref_009.png",
+    "crop_sha256": "fe54480528c50dbdd0048850decdc6eae8540286865c24de9f0fb2b44ab4f1bf"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/P120210LJ-0116.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/december-2010-photo-day",
+    "original_sha256": "f9bab582bd246d4b05b555427d23d87ffa559b98cab88f8a4a244fbd448480da",
+    "crop_box_xyxy": [
+      860,
+      552,
+      1181,
+      873
+    ],
+    "crop_file": "ref_010.png",
+    "crop_sha256": "2d694c476ba73fc948d6c4eaaa54c7b781b8e1f8c960d161b76de39ba6c11d2d"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/P020311PS-0211.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/february-2011-photo-day",
+    "original_sha256": "cff238861d9ebf0c3b3f6d4aedf9d022cc0c76d102af05515e2a0d883ce63502",
+    "crop_box_xyxy": [
+      597,
+      28,
+      1130,
+      561
+    ],
+    "crop_file": "ref_011.png",
+    "crop_sha256": "f00413778885ee947ae10288343499a0e89a62805a71f2e6e2f34b9b76821ac5"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p022814ps-0425.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/february-2014-photo-day",
+    "original_sha256": "50786082b9953a0d1549c99e2bbf45462a8a80eb4f0894c6435c9397c1d15063",
+    "crop_box_xyxy": [
+      428,
+      46,
+      797,
+      415
+    ],
+    "crop_file": "ref_012.png",
+    "crop_sha256": "4d1c76ef3408256fc76691ec7a88e61873eb703a6b94efe57aad3fccfacf32dc"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p020516ps-0534.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/february-2016-photo-day",
+    "original_sha256": "561868042eab51eda4d46538571bc84847eeb5046248f4aa41b8f65f106d2f85",
+    "crop_box_xyxy": [
+      879,
+      1404,
+      1159,
+      1684
+    ],
+    "crop_file": "ref_013.png",
+    "crop_sha256": "9ffd4b5e47dd97bfc2056d0e6c73f3bdcd9ee59f915bc3380d24b6fd6fde7497"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p011812ps-0231.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/january-2012-photo-day",
+    "original_sha256": "57ca4a4a038fd06c5cb8c6ca8265d7cbe2abbd04c1bb967b48e651efc6a1c7e9",
+    "crop_box_xyxy": [
+      540,
+      177,
+      1068,
+      705
+    ],
+    "crop_file": "ref_014.png",
+    "crop_sha256": "5c571b0c45842c9b77797b8c996dba0c2366babdcfdf6a6c22cbe76f2c2236db"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p011212ps-0130.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/january-2012-photo-day",
+    "original_sha256": "4c690bbe8167c698ecdc1581569abf25f6d138389ef1301796b50d23248fb0e1",
+    "crop_box_xyxy": [
+      913,
+      235,
+      1920,
+      1242
+    ],
+    "crop_file": "ref_015.png",
+    "crop_sha256": "315ac89fa1a1abec2c4f05584392aa8a2efe7b972adaf8e35518c3d498822c51"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p011516ps-0366.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/january-2016-photo-day",
+    "original_sha256": "212833971501f0fc8f455eeb94ad2a3e527dcaceb9be3bbcac583fbe9863dc9d",
+    "crop_box_xyxy": [
+      660,
+      711,
+      918,
+      969
+    ],
+    "crop_file": "ref_016.png",
+    "crop_sha256": "293770fc4f684db44d6005a944bc500d6455b32b829bcf8e1fe9b95c1a5c0b58"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/_MG_2166.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/july-2010-photo-day",
+    "original_sha256": "81e91f34806292af56ba80130226cc8c48614c97895b63ae3974afa72efce381",
+    "crop_box_xyxy": [
+      989,
+      189,
+      1236,
+      436
+    ],
+    "crop_file": "ref_017.png",
+    "crop_sha256": "ed5d16c6a5f4d76a714c3b1e544e83b706c0343bffe992444859439f685b7932"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p072811ps-0190a.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/july-2011-photo-day",
+    "original_sha256": "51f2d8e5bea7d19246dbae994d1c3a65dfcc906ab9d3e543940a2c96cf244c34",
+    "crop_box_xyxy": [
+      456,
+      369,
+      988,
+      901
+    ],
+    "crop_file": "ref_018.png",
+    "crop_sha256": "5ca8adce88b926e05bc266a262419ee6c31dc391fd83d08ae67b5b3609585c67"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p073012ps-0055.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/july-2012-photo-day",
+    "original_sha256": "582f97cf05f51fcefb1cbcf4ba5759d97fa2f833083a6fd48a1dcb1ed2aa8508",
+    "crop_box_xyxy": [
+      467,
+      272,
+      807,
+      612
+    ],
+    "crop_file": "ref_019.png",
+    "crop_sha256": "631aeefcc49f27597f37d90e0aca6b8b3307e3f857ab734950973e8fd0491db5"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p073114ps-1050.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/july-2014-photo-day",
+    "original_sha256": "58b8aab3bd466d168ddf3465d543667483b8ec3bf19f564ebbfbc9932ccc4ada",
+    "crop_box_xyxy": [
+      318,
+      211,
+      562,
+      455
+    ],
+    "crop_file": "ref_020.png",
+    "crop_sha256": "97a4a6526c9acf351588416c332ef22533138778d2a939a112f16ea41b2f7f30"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p071714ps-0650.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/july-2014-photo-day",
+    "original_sha256": "c258454c66463ef5977106cb21828c2c8682a6e8f6a236783f1c28c469f1f715",
+    "crop_box_xyxy": [
+      1663,
+      470,
+      3161,
+      1968
+    ],
+    "crop_file": "ref_021.png",
+    "crop_sha256": "003ca7a0d6db3743b08867822170400ef1656ca74fc4c9c569df58c8ce7bc7cf"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p060812ps-0425.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/june-2012-photo-day",
+    "original_sha256": "90ecbc6a1f7b8f4c2f8981dbe520444271774b0bb8f160baaffacd95b8cc8ed9",
+    "crop_box_xyxy": [
+      924,
+      387,
+      1163,
+      626
+    ],
+    "crop_file": "ref_022.png",
+    "crop_sha256": "772847d7ffd916672b59d6cbe8dc47e964218cfa958a0d5f0e9154e12d07ef28"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/_mg_0698.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/june-2012-photo-day",
+    "original_sha256": "3e0245cd274b4ab196b996c80e84100168ca4b489e0da9c83ec9bd815f889ca1",
+    "crop_box_xyxy": [
+      382,
+      136,
+      1353,
+      1107
+    ],
+    "crop_file": "ref_023.png",
+    "crop_sha256": "a383aeccbbf1739a569c0fd50af77d63e12de6e2faf0ac1c0ce507d7d046dee7"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p062215ps-0098.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/june-2015-photo-day",
+    "original_sha256": "f916e501bc527b7b1a6550358dabd0f264c8a546de48b2e554e3c8796acc9fac",
+    "crop_box_xyxy": [
+      1146,
+      805,
+      1675,
+      1334
+    ],
+    "crop_file": "ref_024.png",
+    "crop_sha256": "0e29f81d4e90685b86230558c07f6a4d0c474e03704945a0b885face64796eb4"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p061815ps-0046_0.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/june-2015-photo-day",
+    "original_sha256": "17e24009046ace8b8cdb64979fc90ae6b3139fdf7633d3ea103a8afaf7dfe450",
+    "crop_box_xyxy": [
+      493,
+      185,
+      959,
+      651
+    ],
+    "crop_file": "ref_025.png",
+    "crop_sha256": "e0f075cb964a5b21c773cf2027504de5581404ff6511c1b01fe7f5f1a88aeffb"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/P033111PS-0084_2.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/march-2011-photo-day",
+    "original_sha256": "f91b7e6cfa0eaf6db064ad9a4c61fe75d1374c6698d68c49c2e7a840a61c5172",
+    "crop_box_xyxy": [
+      1241,
+      181,
+      1888,
+      828
+    ],
+    "crop_file": "ref_026.png",
+    "crop_sha256": "6519297ca025f0c4eacb0f541fc96bb04d1a19c0799e404047085ddb8130645e"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p032312ps-0514.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/march-2012-photo-day",
+    "original_sha256": "8ebdba34cc5f86967826ce17b92c3881711b672a675d90c7b768fbba597e4ae8",
+    "crop_box_xyxy": [
+      1203,
+      453,
+      1626,
+      876
+    ],
+    "crop_file": "ref_027.png",
+    "crop_sha256": "cefff7f6a47cf0a08c4485b6e7f3ab19a081b37a64992c38d65d0b925c92abd0"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p031512lj-0321.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/march-2012-photo-day",
+    "original_sha256": "4c573c7218e4dbe00c97373edcb55a32f1ea07e6647964528b08178bfdf0bf0c",
+    "crop_box_xyxy": [
+      895,
+      415,
+      1150,
+      670
+    ],
+    "crop_file": "ref_028.png",
+    "crop_sha256": "3bd9bd4edd34431210b57002b3bb1d4bff9c58614853fdd5e5d483ac50e219dd"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p031715ps-0008.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/march-2015-photo-day",
+    "original_sha256": "3ea4885858e56b24c9463bdab3171078c24b8c7fe6c8088bdd8ffe61f88ba72c",
+    "crop_box_xyxy": [
+      1020,
+      284,
+      1315,
+      579
+    ],
+    "crop_file": "ref_029.png",
+    "crop_sha256": "a0a718da51a46c2a01a5a29acf22e51f44ba96df2d8a163122d70010cb0ab851"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p030315ps-02637.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/march-2015-photo-day",
+    "original_sha256": "a379b81d0534ab4a692b508b64288574805bfe948cece3184b0d46e2d4d345ba",
+    "crop_box_xyxy": [
+      51,
+      357,
+      409,
+      715
+    ],
+    "crop_file": "ref_030.png",
+    "crop_sha256": "1101b9b84e710ea3df82e6d752bfe2b2ec23c747a2f49b5c9d3633e06530c232"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/pod3_p032916ps-0468.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/march-2016-photo-day",
+    "original_sha256": "90c35883deb7acea61a1269aa5dc7e6716a3090b2d3d471efaf61d40cecf8313",
+    "crop_box_xyxy": [
+      1033,
+      468,
+      1311,
+      746
+    ],
+    "crop_file": "ref_031.png",
+    "crop_sha256": "b8943aade352bbec85851b928c50760c668d244a9026cfd21c5d28c8505707d8"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/_MG_8085_0.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/may-2011-photo-day",
+    "original_sha256": "fde1c6e6e24c6e80394b49135689ad5e3b99f4e37a94ed61f83a37e08c52a4e9",
+    "crop_box_xyxy": [
+      1347,
+      326,
+      1737,
+      716
+    ],
+    "crop_file": "ref_032.png",
+    "crop_sha256": "6a21127201f47897947165b168e46b73f38d175087002753a75efde75e296d60"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p052115ps-0012.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/may-2015-photo-day",
+    "original_sha256": "df021399e3a310a46f3c488495c9bb8e8956077fef9a84953ba68d75410afcfa",
+    "crop_box_xyxy": [
+      670,
+      776,
+      1137,
+      1243
+    ],
+    "crop_file": "ref_033.png",
+    "crop_sha256": "e359c893c4ededcc29e29dd0378d7e854a5eee5d1f08981e3da13ef2712204a0"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p051315ps-1102.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/may-2015-photo-day",
+    "original_sha256": "93ee2e4473fc759f0584eee7cb12f61b1c6dcb68dcea9f0ff788b4c3bb61fe6c",
+    "crop_box_xyxy": [
+      2146,
+      624,
+      2469,
+      947
+    ],
+    "crop_file": "ref_034.png",
+    "crop_sha256": "15fd81e8601074893867c042928702ddcf5746be7e49af13adc0a79a8105a2b4"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p051115ps-0277.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/may-2015-photo-day",
+    "original_sha256": "5855d555ea78375219af6de40090d195aa6488a580470aa2a64583dd51aa080b",
+    "crop_box_xyxy": [
+      1170,
+      343,
+      1616,
+      789
+    ],
+    "crop_file": "ref_035.png",
+    "crop_sha256": "b9aae68160bb4e223c0ea9a05d815e9d78e9ba4f9658294d3ca8f9e8d7a3bf7b"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/1_p051816ps-0216.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/may-2016-photo-day",
+    "original_sha256": "d258b29803fa4e137aadfd429a6be152fc3353509129a7efb327b6a52a29e4c0",
+    "crop_box_xyxy": [
+      1000,
+      429,
+      2263,
+      1692
+    ],
+    "crop_file": "ref_036.png",
+    "crop_sha256": "a6b2f68d27f7300e2386d54fc229aa3e85daee4821241f7b2438689a2a5cbd2a"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/P112510PS-0022.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/november-2010-photo-day",
+    "original_sha256": "46e12b67bcd65246e3713f063ac5392686928eb517afba40f5b5e6c82f565b4f",
+    "crop_box_xyxy": [
+      1079,
+      728,
+      2207,
+      1856
+    ],
+    "crop_file": "ref_037.png",
+    "crop_sha256": "7203f3f80cb52c0d2687655f80efb4311217c4444f801a47078b307800caa420"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/_v1a9110.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/november-2012-photo-day",
+    "original_sha256": "dd940719930d57232b3ea924b639f5914fc4700a028a3ec34a552c027009d1cc",
+    "crop_box_xyxy": [
+      1283,
+      272,
+      1907,
+      896
+    ],
+    "crop_file": "ref_038.png",
+    "crop_sha256": "cb0077ea9f7fac157987edd8707f8827d3b6400f1edfd1a9e5328801f3c55392"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p111714ps-0211.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/november-2014-photo-day",
+    "original_sha256": "26c61e015a234e0c89df195a139df8896a62955c827094e2b4381ff3391f8af0",
+    "crop_box_xyxy": [
+      394,
+      289,
+      1051,
+      946
+    ],
+    "crop_file": "ref_039.png",
+    "crop_sha256": "0d40a03b38b216ca9618dbed9a28fbf19c9ed74182cc060ad072eae34ba79cb1"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p102315ps-0180-3.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/october-2015-photo-day",
+    "original_sha256": "1f9b9e8bac837dd91ceae78f859524fc93a563e20efcd2398798c6eb4b050d0f",
+    "crop_box_xyxy": [
+      352,
+      2062,
+      697,
+      2407
+    ],
+    "crop_file": "ref_040.png",
+    "crop_sha256": "a311a8a2af21f88f4baf77b440069e2ff66603c520d5d7e83ec79899cc5b0827"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/1_p100515ps-0188.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/october-2015-photo-day",
+    "original_sha256": "c5ebeceddd1257e9010aed3e1df026371a0c01173ea7d9c4c574543b18e78e8d",
+    "crop_box_xyxy": [
+      1312,
+      712,
+      1777,
+      1177
+    ],
+    "crop_file": "ref_041.png",
+    "crop_sha256": "37bacd17c0cde4fb3cb9509e545a95183c716374e438a4f6ec1a1eaa6cc23694"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p100115ps-0444.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/october-2015-photo-day",
+    "original_sha256": "6a2969b414b06c40e8d773ea6c04210c8d9e5859c1885bab82520b3de58ac748",
+    "crop_box_xyxy": [
+      1228,
+      178,
+      1721,
+      671
+    ],
+    "crop_file": "ref_042.png",
+    "crop_sha256": "d99d2c113c3a7d90490c7e4405d557c0b2ae5a1414ac28ab2a4c11a3d9fc6589"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/P093010PS-0400.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/september-2010-photo-day",
+    "original_sha256": "773233270fedaa9f962f5d68f301a81ceabf22672249efbd4ed2e00a77c75aec",
+    "crop_box_xyxy": [
+      274,
+      163,
+      1484,
+      1373
+    ],
+    "crop_file": "ref_043.png",
+    "crop_sha256": "d8b4c40c9ea2bf54b41f65350bdb5063eb4ff378e3c30ed657759f6d32d0dfad"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p090210ps-0130.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/september-2010-photo-day",
+    "original_sha256": "7d84721bbc3e8bd86ba5fd76b076e3625453557494458a3c3afb029f1d458439",
+    "crop_box_xyxy": [
+      977,
+      98,
+      1680,
+      801
+    ],
+    "crop_file": "ref_044.png",
+    "crop_sha256": "f3741bf2bd89133cf4a471db7d488be6b1712b22bc48f7aeb3e61b448b166587"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p090814ps-07503.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/september-2014-photo-day",
+    "original_sha256": "43c7d986cf2b30d12b2567069d455c606bf57ad3b65ac3436f55fac08aa66f4a",
+    "crop_box_xyxy": [
+      193,
+      0,
+      597,
+      404
+    ],
+    "crop_file": "ref_045.png",
+    "crop_sha256": "9b173812c79b46c1128467f73ff30d6aeb6c79cc5ca7b108c0e8fb2c096cd8a2"
+  },
+  {
+    "original_url": "https://obamawhitehouse.archives.gov/sites/default/files/image/image_file/p091815ps-0311.jpg",
+    "source_page": "https://obamawhitehouse.archives.gov/photos-and-video/photogallery/september-2015-photo-day",
+    "original_sha256": "2e398a973e040930ab7fbc367c1da6ee9a8df7f74249135a248d4f0c7a4aa838",
+    "crop_box_xyxy": [
+      1071,
+      214,
+      1804,
+      947
+    ],
+    "crop_file": "ref_046.png",
+    "crop_sha256": "ed0740b9052d8f592c84fc7f7a9943c963e54c1e13459a60f8b543377cf1e6c5"
+  },
+  {
+    "original_url": "https://www.obamalibrary.gov/sites/default/files/P112310PS-1414.jpg",
+    "source_page": "https://www.obamalibrary.gov/galleries/president-barack-obama",
+    "original_sha256": "02f99527ec587c88896970d304bca7f422926e5b4d9f14bd0cececf27b9da658",
+    "crop_box_xyxy": [
+      994,
+      278,
+      1209,
+      493
+    ],
+    "crop_file": "ref_047.png",
+    "crop_sha256": "a5687f3e738715727729adb01396614bf25822a13a66228bd0990785e70c7b26"
+  },
+  {
+    "original_url": "https://www.obamalibrary.gov/sites/default/files/P020209PS-0181.jpg",
+    "source_page": "https://www.obamalibrary.gov/galleries/president-barack-obama",
+    "original_sha256": "aa188ce5a7bc7c274622a306427631c26d016d4ca4c48269f2bef044aca05d1a",
+    "crop_box_xyxy": [
+      1367,
+      1028,
+      2412,
+      2073
+    ],
+    "crop_file": "ref_048.png",
+    "crop_sha256": "6298ee6dc42911ec4b76f1895846729531be483db99e32d32fdf6a762b9f2502"
+  },
+  {
+    "original_url": "https://www.obamalibrary.gov/sites/default/files/P041812PS-0620.jpg",
+    "source_page": "https://www.obamalibrary.gov/galleries/president-barack-obama",
+    "original_sha256": "6519156607465b90d8c85179ac454b8f4465d59d6b0407d66fa72ddfc913572c",
+    "crop_box_xyxy": [
+      1075,
+      373,
+      1293,
+      591
+    ],
+    "crop_file": "ref_049.png",
+    "crop_sha256": "2d1b8ffee2aae97baaaed008afbe9f1094e3e0b1a25a11220b1f211cc6aa7734"
+  },
+  {
+    "original_url": "https://www.obamalibrary.gov/sites/default/files/P071412PS-0469.jpg",
+    "source_page": "https://www.obamalibrary.gov/galleries/president-barack-obama",
+    "original_sha256": "68b8ea615fab490c9ade2cd84e265bc5cc4f929d8dc0f4491ac038d7533363f7",
+    "crop_box_xyxy": [
+      254,
+      65,
+      534,
+      345
+    ],
+    "crop_file": "ref_050.png",
+    "crop_sha256": "3e08e0e98ac2be67771e9fbdb25a33ce1ab0861bceb890142a8c1773707f2c1f"
+  },
+  {
+    "original_url": "https://www.obamalibrary.gov/sites/default/files/P080415PS-0437.jpg",
+    "source_page": "https://www.obamalibrary.gov/galleries/president-barack-obama",
+    "original_sha256": "181b5750f2119c8c37016bf91ff58d7b7c1acb947d08fb74f079404928c55440",
+    "crop_box_xyxy": [
+      707,
+      416,
+      958,
+      667
+    ],
+    "crop_file": "ref_051.png",
+    "crop_sha256": "fbad9815ccbb20982a3e796a86d607f12a2aad3537ba1ecd1599a7c7a42ea8bb"
+  },
+  {
+    "original_url": "https://www.obamalibrary.gov/sites/default/files/P031416PS-0515.jpg",
+    "source_page": "https://www.obamalibrary.gov/galleries/president-barack-obama",
+    "original_sha256": "00028e36e103f432a917afb113687d54025adfe60a3b39a924839f38c510845b",
+    "crop_box_xyxy": [
+      1231,
+      140,
+      2235,
+      1144
+    ],
+    "crop_file": "ref_052.png",
+    "crop_sha256": "dffac83b160b9917cac5af796c6625ccbfde1cc7acf8181d614c8459d2c2ba78"
+  }
+]

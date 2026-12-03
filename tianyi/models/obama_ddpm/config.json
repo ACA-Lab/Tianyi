@@ -1,0 +1,7 @@
+{
+  "repo_id": "nroggendorff/obama",
+  "revision": "b7e02904f46ad327f4eb2448abfcc41ac34641c5",
+  "component_layout": "subfolders",
+  "num_inference_steps": 150,
+  "batch_size": 1
+}
