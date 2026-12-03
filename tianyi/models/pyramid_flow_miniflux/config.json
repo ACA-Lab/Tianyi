@@ -1,0 +1,48 @@
+{
+  "checkpoint": {
+    "repo_id": "rain1011/pyramid-flow-miniflux",
+    "revision": "c0ea661ae8fc64ddf57e2caa4717daea085dca91",
+    "allow_patterns": [
+      "causal_video_vae/config.json",
+      "causal_video_vae/diffusion_pytorch_model.bin",
+      "diffusion_transformer_384p/config.json",
+      "diffusion_transformer_384p/diffusion_pytorch_model.safetensors",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model-00001-of-00002.safetensors",
+      "text_encoder_2/model-00002-of-00002.safetensors",
+      "text_encoder_2/model.safetensors.index.json",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/spiece.model",
+      "tokenizer_2/tokenizer.json",
+      "tokenizer_2/tokenizer_config.json"
+    ]
+  },
+  "model_name": "pyramid_flux",
+  "sequential_offload": false,
+  "fps": 24,
+  "sampling": {
+    "guidance_scale": 7.0,
+    "height": 384,
+    "num_inference_steps": [
+      20,
+      20,
+      20
+    ],
+    "output_type": "pil",
+    "save_memory": true,
+    "temp": 16,
+    "video_guidance_scale": 5.0,
+    "video_num_inference_steps": [
+      10,
+      10,
+      10
+    ],
+    "width": 640
+  }
+}

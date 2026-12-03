@@ -360,6 +360,17 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/anyflow.tar.gz /tmp/anyflow-diffusers038.patch
 LABEL io.github.aca-lab.tianyi.anyflow=1
 
+# Pyramid-Flow imports its training utilities when constructing the video model.
+RUN . /opt/tianyi/model-sources.env \
+    && curl -fsSL "https://codeload.github.com/jy0205/Pyramid-Flow/tar.gz/$PYRAMID_FLOW_REVISION" -o /tmp/pyramid-flow.tar.gz \
+    && dest=/opt/tianyi/pyramid-flow && mkdir "$dest" \
+    && tar -xzf /tmp/pyramid-flow.tar.gz -C "$dest" --strip-components=1 --wildcards \
+        '*/pyramid_dit' '*/video_vae' '*/trainer_misc' '*/diffusion_schedulers' '*/utils.py' '*/LICENSE' \
+    && rm /tmp/pyramid-flow.tar.gz \
+    && python -m venv --without-pip --system-site-packages /opt/pyramid-flow \
+    && /opt/pyramid-flow/bin/python -m pip install ipython==8.32.0 tensorboardX==2.6.2.2
+LABEL io.github.aca-lab.tianyi.pyramid-flow=1
+
 # Both OneReward Fill releases use ByteDance's true-CFG pipeline with Diffusers 0.40.
 RUN . /opt/tianyi/model-sources.env \
     && raw="https://raw.githubusercontent.com/bytedance/OneReward/$ONEREWARD_REV" \

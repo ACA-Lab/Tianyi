@@ -351,6 +351,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pano-erp)
                 ;;
+            a100-cu124-pyramid-flow)
+                required_label=io.github.aca-lab.tianyi.pyramid-flow
+                required_value=1
+                bin="/opt/pyramid-flow/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/pyramid-flow)
+                ;;
             a100-cu124-anyflow040|a100-cu124-anyflow038|a100-cu124-anyflow038-tr450)
                 required_label=io.github.aca-lab.tianyi.anyflow
                 required_value=1
