@@ -1154,6 +1154,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Japanese Stable Diffusion (M001738)](tianyi/models/japanese_stable_diffusion/) | [infer.py](tianyi/models/japanese_stable_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.13125 |
 | [ICEdit Normal LoRA (M001739)](tianyi/models/icedit_normal_lora/) | [infer.py](tianyi/models/icedit_normal_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.622 |
 | [SemiRealMix (M001747)](tianyi/models/semi_real_mix/) | [infer.py](tianyi/models/semi_real_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
+| [rockerBOO FLUX.1-dev SRPO (M001748)](tianyi/models/rockerboo_flux_srpo/) | [infer.py](tianyi/models/rockerboo_flux_srpo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Romixerr Z-Image Turbo LoRA (M001749)](tianyi/models/romixerr_z_image_turbo_lora/) | [infer.py](tianyi/models/romixerr_z_image_turbo_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Qwen Edit 2509 Chibi Style (M001752)](tianyi/models/qwen_edit_chibi_style/) | [infer.py](tianyi/models/qwen_edit_chibi_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.55 |
 | [Krea 2 Realism V2 (M001753)](tianyi/models/krea_2_realism_v2/) | [infer.py](tianyi/models/krea_2_realism_v2/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |

@@ -21,7 +21,10 @@ class TwoGPUChromaPipeline(ChromaPipeline):
 
 
 def load_pipeline(config):
-    source = snapshot_download(**config["checkpoint"])
+    return load_pipeline_from_path(snapshot_download(**config["checkpoint"]), config)
+
+
+def load_pipeline_from_path(source, config):
     options = {"torch_dtype": torch.float16, "local_files_only": True}
     vae = Float32Decoder.from_pretrained(source, subfolder="vae", **options)
     pipe = MultiGPUFluxPipeline.from_pretrained(source, vae=vae, **options)
