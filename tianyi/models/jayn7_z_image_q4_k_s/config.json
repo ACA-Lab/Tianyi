@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "repo_id": "jayn7/Z-Image-GGUF",
+      "revision": "a40d12f9689f5eabfccde9a84cfd51fce584dd5f",
+      "filename": "z_image-Q4_K_S.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Z-Image",
+      "revision": "94d47a468ec820d29a5dc09d4642539d76d49542",
+      "filename": "split_files/text_encoders/qwen_3_4b.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Z-Image",
+      "revision": "94d47a468ec820d29a5dc09d4642539d76d49542",
+      "filename": "split_files/vae/ae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "3",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
