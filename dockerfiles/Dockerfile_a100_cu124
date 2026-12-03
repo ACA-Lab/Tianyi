@@ -144,6 +144,18 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/stabledelight.tar.gz
 LABEL io.github.aca-lab.tianyi.stabledelight="1"
 
+# The UniPic-2 edit route uses its own pipeline and SD3 Kontext transformer.
+RUN . /opt/tianyi/model-sources.env \
+    && python -m pip install --no-deps --target /opt/tianyi/unipic transformers==4.55.0 \
+    && mkdir -p /opt/tianyi/unipic/unipicv2 \
+    && raw="https://raw.githubusercontent.com/SkyworkAI/UniPic/$UNIPIC_REV" \
+    && for module in pipeline_stable_diffusion_3_kontext transformer_sd3_kontext; do \
+        curl -fsSL "$raw/UniPic-2/unipicv2/$module.py" -o "/opt/tianyi/unipic/unipicv2/$module.py" || exit 1; \
+    done \
+    && curl -fsSL "$raw/LICENSE" -o /opt/tianyi/unipic/unipicv2/LICENSE \
+    && PYTHONPATH=/opt/tianyi/unipic python -c "from unipicv2.pipeline_stable_diffusion_3_kontext import StableDiffusion3KontextPipeline"
+LABEL io.github.aca-lab.tianyi.unipic=1
+
 # Use the archived Torch 2.6 batched expert projections in Nucleus-Image.
 COPY nucleus-torch26.patch /tmp/nucleus-torch26.patch
 RUN patch -d /opt/tianyi/kontext041 -p1 < /tmp/nucleus-torch26.patch \

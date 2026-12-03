@@ -1,0 +1,11 @@
+{
+  "checkpoint": {
+    "repo_id": "Skywork/UniPic2-SD3.5M-Kontext-2B",
+    "revision": "c64315f7f41eeeb1d564924171f82a2367cbbba0"
+  },
+  "sampling": {
+    "negative_prompt": "blurry, low quality, low resolution, distorted, deformed, broken content, missing parts, damaged details, artifacts, glitch, noise, pixelated, grainy, compression artifacts, bad composition, wrong proportion, incomplete editing, unfinished, unedited areas.",
+    "num_inference_steps": 50,
+    "guidance_scale": 3.5
+  }
+}
