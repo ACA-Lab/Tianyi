@@ -170,6 +170,7 @@ tokenizers==0.20.3
 tomli==2.4.1
 tomlkit==0.13.3
 torch @ https://download.pytorch.org/whl/cu124/torch-2.4.1%2Bcu124-cp38-cp38-linux_x86_64.whl#sha256=28a1a7500b8ba7a61d958b89434b1bedb64b4ead1391b469b366d739d9eb0e72
+torch-fidelity==0.3.0
 torchmetrics==1.5.2
 torchvision==0.19.1
 tornado==6.4.2

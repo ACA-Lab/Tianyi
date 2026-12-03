@@ -1,0 +1,11 @@
+{
+  "model": {
+    "repo_id": "skytnt/fbanime-gan",
+    "revision": "79c6af6b789fb18533eb9885fc21680ee29d235e"
+  },
+  "sampling": {
+    "first_seed": 42,
+    "psi": [0.7, 0.7],
+    "noise": [0.0]
+  }
+}
