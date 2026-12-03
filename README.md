@@ -580,6 +580,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SynthwavePunk v2 (M000914)](tianyi/models/synthwave_punk_v2/) | [infer.py](tianyi/models/synthwave_punk_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [Valorant Diffusion (M000915)](tianyi/models/valorant_diffusion/) | [infer.py](tianyi/models/valorant_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.706250 |
 | [Grapefruit v3.1 (M000917)](tianyi/models/grapefruit_v3_1/) | [infer.py](tianyi/models/grapefruit_v3_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [MAR-Base (M000919)](tianyi/models/mar_base/) | [infer.py](tianyi/models/mar_base/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 171.217350 |
 | [Flash-SD3 (M000924)](tianyi/models/flash_sd3/) | [infer.py](tianyi/models/flash_sd3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [FlashSDXL (M000925)](tianyi/models/flash_sdxl/) | [infer.py](tianyi/models/flash_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
 | [Jasper FLUX ControlNet Depth (M000926)](tianyi/models/jasper_flux_controlnet_depth/) | [infer.py](tianyi/models/jasper_flux_controlnet_depth/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.806250 |
