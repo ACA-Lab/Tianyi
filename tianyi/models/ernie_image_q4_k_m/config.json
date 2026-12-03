@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "folder": "diffusion_models",
+      "repo_id": "unsloth/ERNIE-Image-GGUF",
+      "revision": "7b6dfaae7389b463d7fb4669e33c560d36ad108c",
+      "filename": "ernie-image-Q4_K_M.gguf"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "Comfy-Org/ERNIE-Image",
+      "revision": "82fe29a5cd056f8b1deebc50570f125bcd4f4bea",
+      "filename": "text_encoders/ministral-3-3b.safetensors"
+    },
+    {
+      "folder": "vae",
+      "repo_id": "Comfy-Org/ERNIE-Image",
+      "revision": "82fe29a5cd056f8b1deebc50570f125bcd4f4bea",
+      "filename": "vae/flux2-vae.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "repo_id": "Comfy-Org/ERNIE-Image",
+      "revision": "82fe29a5cd056f8b1deebc50570f125bcd4f4bea",
+      "filename": "text_encoders/ernie-image-prompt-enhancer.safetensors"
+    }
+  ],
+  "server_args": [
+    "--disable-all-custom-nodes",
+    "--whitelist-custom-nodes",
+    "ComfyUI-GGUF",
+    "--reserve-vram",
+    "2",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
