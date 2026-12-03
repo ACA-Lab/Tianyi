@@ -1,0 +1,21 @@
+{
+  "base": {
+    "repo_id": "FireRedTeam/FireRed-Image-Edit-1.1",
+    "revision": "3bc3f2a12722fd9883eb6357500de191d56baaf5",
+    "allow_patterns": [
+      "model_index.json",
+      "processor/*",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "transformer/*",
+      "vae/*"
+    ]
+  },
+  "sampling": {
+    "num_inference_steps": 40,
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " ",
+    "num_images_per_prompt": 1
+  }
+}
