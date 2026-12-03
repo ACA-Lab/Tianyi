@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "repo_id": "calcuis/cosmos",
+      "revision": "810eab47a39a26b0c2fdd4c737024f4682b8e9ec",
+      "filename": "Cosmos-1_0-Diffusion-7B-Video2World_fp8_e4m3fn.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "calcuis/cosmos",
+      "revision": "810eab47a39a26b0c2fdd4c737024f4682b8e9ec",
+      "filename": "oldt5_xxl_fp8_e4m3fn.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "calcuis/cosmos",
+      "revision": "810eab47a39a26b0c2fdd4c737024f4682b8e9ec",
+      "filename": "cosmos_cv8x8x8_1.0_vae_bf16.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6"
+  ]
+}

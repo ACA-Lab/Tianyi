@@ -152,6 +152,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Animagine XL 3.0 Base (M000303)](tianyi/models/animagine_xl_3_0_base/) | [infer.py](tianyi/models/animagine_xl_3_0_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [Animagine XL 3.1 (M000304)](tianyi/models/animagine_xl_3_1/) | [infer.py](tianyi/models/animagine_xl_3_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8374999999999999 |
 | [Animagine XL 4.0 (M000305)](tianyi/models/animagine_xl_4_0/) | [infer.py](tianyi/models/animagine_xl_4_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
+| [Cosmos 7B Video2World FP8 (M000311)](tianyi/models/cosmos_7b_video2world_fp8/) | [infer.py](tianyi/models/cosmos_7b_video2world_fp8/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.728386 |
 | [Calcuis HunyuanVideo GGUF (M000313)](tianyi/models/calcuis_hunyuan_video_gguf/) | [infer.py](tianyi/models/calcuis_hunyuan_video_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.660899 |
 | [Calcuis Fast HunyuanVideo Q4_0 (M000316)](tianyi/models/calcuis_hyvid_fast_q4_0/) | [infer.py](tianyi/models/calcuis_hyvid_fast_q4_0/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.662052 |
 | [Illustrious v1.1.0 (calcuis) (M000317)](tianyi/models/illustrious_v110/) | [infer.py](tianyi/models/illustrious_v110/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6 |
