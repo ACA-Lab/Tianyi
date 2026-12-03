@@ -499,17 +499,19 @@ RUN . /opt/tianyi/video-sources.env \
         python -c "from lightx2v import LightX2VPipeline; import gguf, prometheus_client, zmq"
 LABEL io.github.aca-lab.tianyi.lightx2v=1
 
-ARG VIBE_REVISION=7f0f01f9a6f66d55aa0fec2bf2562c332bba262b
-RUN mkdir -p /opt/tianyi/vibe \
+ARG VIBE_REVISION
+RUN . /opt/tianyi/model-sources.env \
+    && mkdir -p /opt/tianyi/vibe \
     && curl -fsSL "https://codeload.github.com/ai-forever/VIBE/tar.gz/$VIBE_REVISION" | tar -xz -C /opt/tianyi/vibe --strip-components=1 \
         "VIBE-$VIBE_REVISION/vibe" "VIBE-$VIBE_REVISION/LICENSE" \
     && ln -s /opt/tianyi/phymotion-env/diffusers* /opt/tianyi/lightx2v/loguru* /opt/tianyi/vibe/ \
     && PYTHONPATH=/opt/tianyi/vibe:/opt/tianyi/transformers457 python -c "from vibe.editor import ImageEditor"
 LABEL io.github.aca-lab.tianyi.vibe=1
 
-ARG KREA2_OUTPAINT_REVISION=89693244a3d284d98083bd03c648e7b141298a65
-ARG KREA2_REID_REVISION=121fb0183944f1befeb712d92e9ca07d0e282088
-RUN root=/opt/tianyi/krea2-edit \
+ARG KREA2_OUTPAINT_REVISION
+ARG KREA2_REID_REVISION
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/krea2-edit \
     && mkdir -p "$root/outpaint" "$root/reid" \
     && outpaint="https://huggingface.co/yijunwang2/krea2-outpaint/resolve/$KREA2_OUTPAINT_REVISION" \
     && reid="https://huggingface.co/yijunwang2/krea2-reid/resolve/$KREA2_REID_REVISION" \
@@ -663,9 +665,10 @@ RUN . /opt/tianyi/comfy-edit-plugins.env \
     && curl -fsSL "https://raw.githubusercontent.com/YarvixPA/ComfyUI-YarvixPA/${FLUX_KV_REVISION}/LICENSE" -o /opt/tianyi/flux-kv-LICENSE
 LABEL io.github.aca-lab.tianyi.comfy-edit-plugins="1"
 
-ARG COMFY_MULTIGPU_REVISION=ac3df4ed701ded39eeb1542f6e5c261ac38fa28a
-ARG COMFY_LCS_REVISION=e9b7d7481da9a25812032600bdfd9cbbd5ac8ed3
-RUN nodes=/opt/tianyi/flux2-lcs \
+ARG COMFY_MULTIGPU_REVISION
+ARG COMFY_LCS_REVISION
+RUN . /opt/tianyi/model-sources.env \
+    && nodes=/opt/tianyi/flux2-lcs \
     && mkdir -p "$nodes/ComfyUI-MultiGPU" "$nodes/ComfyUI-LCS" \
     && curl -fsSL "https://codeload.github.com/pollockjj/ComfyUI-MultiGPU/tar.gz/$COMFY_MULTIGPU_REVISION" | tar -xz --strip-components=1 -C "$nodes/ComfyUI-MultiGPU" \
     && curl -fsSL "https://codeload.github.com/facok/ComfyUI-LCS/tar.gz/$COMFY_LCS_REVISION" | tar -xz --strip-components=1 -C "$nodes/ComfyUI-LCS"
@@ -684,8 +687,9 @@ RUN . /opt/tianyi/layerstyle.env \
     && rm /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py
 LABEL io.github.aca-lab.tianyi.layerstyle-geometry="1"
 
-ARG QWEN_INTEGRATED_SAMPLER_REVISION=7cb9eae904234fd26d3240195eae01a2f0d1950f
-RUN nodes=/opt/tianyi/panelpainter-nodes \
+ARG QWEN_INTEGRATED_SAMPLER_REVISION
+RUN . /opt/tianyi/model-sources.env \
+    && nodes=/opt/tianyi/panelpainter-nodes \
     && mkdir -p "$nodes/qwen_sampler" \
     && ln -s /opt/tianyi/layerstyle-nodes/geometry "$nodes/geometry" \
     && url="https://raw.githubusercontent.com/luguoli/ComfyUI-Qwen-Image-Integrated-KSampler/$QWEN_INTEGRATED_SAMPLER_REVISION" \
