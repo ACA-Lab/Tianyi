@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "ostris/super-cereal-sdxl-lora",
+    "revision": "89e228d4c5aec115d3db467640570558a94f0b48",
+    "filename": "cereal_box_sdxl_v1.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  }
+}

@@ -945,6 +945,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kontext Big Head LoRA (M001485)](tianyi/models/kontext_big_head_lora/) | [infer.py](tianyi/models/kontext_big_head_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.568 |
 | [OpenFLUX.1 FP8 (M001487)](tianyi/models/openflux_1_fp8/) | [infer.py](tianyi/models/openflux_1_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Ostris Qwen Green-Screen Inpainting (M001488)](tianyi/models/qwen_green_screen_inpainting/) | [infer.py](tianyi/models/qwen_green_screen_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.586 |
+| [Super Cereal SDXL (M001489)](tianyi/models/super_cereal_sdxl/) | [infer.py](tianyi/models/super_cereal_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.793750 |
 | [Wan2.2 I2V Orbit Shot (M001490)](tianyi/models/wan22_i2v_orbit_shot/) | [infer.py](tianyi/models/wan22_i2v_orbit_shot/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8311334002467842 |
 | [Watercolor Style SDXL LoRA (M001491)](tianyi/models/watercolor_style_xl/) | [infer.py](tianyi/models/watercolor_style_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.0875 |
 | [Z-Image De-Turbo (M001492)](tianyi/models/z_image_de_turbo/) | [infer.py](tianyi/models/z_image_de_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
