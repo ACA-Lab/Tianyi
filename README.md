@@ -819,6 +819,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Runway Stable Diffusion v1.5 (M001762)](tianyi/models/runway_stable_diffusion_v1_5/) | [infer.py](tianyi/models/runway_stable_diffusion_v1_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [EvoSDXL-JP v1 (M001768)](tianyi/models/evo_sdxl_jp/) | [infer.py](tianyi/models/evo_sdxl_jp/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4 |
 | [Wan2.1 T2V 1.3B F16 GGUF (M001769)](tianyi/models/wan21_t2v_1_3b_f16_gguf/) | [infer.py](tianyi/models/wan21_t2v_1_3b_f16_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.722469 |
+| [Wan2.1 VACE 1.3B Q4_K_M Repaired (M001770)](tianyi/models/wan21_vace_1_3b_q4_k_m_repaired/) | [infer.py](tianyi/models/wan21_vace_1_3b_q4_k_m_repaired/infer.py) | [evaluate.py · VBench I2V proxy (repaired checkpoint, 53 frames)](evaluation/vbench_i2v/evaluate.py) | 0.6924348093363635 |
 | [SamDoesArt v3 (M001773)](tianyi/models/samdoesart_v3/) | [infer.py](tianyi/models/samdoesart_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35624999999999996 |
 | [FLUX.1-dev Edit v0 (M001776)](tianyi/models/flux_dev_edit_v0/) | [infer.py](tianyi/models/flux_dev_edit_v0/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.52 |
 | [FLUX.1 Merged (M001777)](tianyi/models/flux_1_merged/) | [infer.py](tianyi/models/flux_1_merged/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |

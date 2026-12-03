@@ -208,6 +208,7 @@ def run_image_workflow(
     format_prompt=str,
     center_crop=None,
     prepare_image=None,
+    prepare_adapter=None,
     copy_input=False,
     prompt_key="text",
     seed_field="noise_seed",
@@ -227,6 +228,8 @@ def run_image_workflow(
         if "reference_audio" in config:
             audio = config["reference_audio"]
             (work / "input" / audio).symlink_to(model_dir / audio)
+        if prepare_adapter:
+            prepare_adapter(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for i, request in enumerate(requests):
                 if copy_input:

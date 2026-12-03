@@ -1,0 +1,44 @@
+{
+  "models": [
+    {
+      "repo_id": "samuelchristlie/Wan2.1-VACE-1.3B-GGUF",
+      "revision": "839f67aa27bb81ce7f0dc6005132d32df64e14df",
+      "filename": "Wan2.1-VACE-1.3B-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "repair": {
+    "original": "Wan2.1-VACE-1.3B-Q4_K_M.gguf",
+    "filename": "Wan2.1-VACE-1.3B-Q4_K_M-vace-weight-restored.gguf",
+    "sha256": "aef86cd5567efa17283d99964acc5f20fc01a5008b579cade0168af24d7053ef",
+    "source": {
+      "repo_id": "Wan-AI/Wan2.1-VACE-1.3B",
+      "revision": "574e6a744642ce3bee319afc31496b88bde8aac4",
+      "filename": "diffusion_pytorch_model.safetensors",
+      "offset": 7144888200,
+      "length": 1179648,
+      "sha256": "d5af72e8eaa5cc73a33f42955d243946126cf3f7ee0bb4a88cfb4e76f93f6b38"
+    }
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_repaired_m001770_53f"
+}
