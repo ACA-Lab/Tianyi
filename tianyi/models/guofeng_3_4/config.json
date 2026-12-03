@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "xiaolxl/GuoFeng3",
+    "revision": "9d5b9ff2e31660ec58bfb552468aca42faabe12d",
+    "filename": "GuoFeng3.4.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}

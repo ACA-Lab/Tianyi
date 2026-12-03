@@ -3,8 +3,8 @@
 from pathlib import Path
 
 import torch
-from diffusers import StableDiffusionPipeline
-from huggingface_hub import hf_hub_download
+from diffusers import PNDMScheduler, StableDiffusionPipeline
+from huggingface_hub import hf_hub_download, snapshot_download
 from transformers import CLIPImageProcessor, CLIPTextModel, CLIPTokenizer
 
 from tianyi.models.autoencoder import Float32Decoder
@@ -91,6 +91,29 @@ def load_embedded_single_file(config, *, scheduler_class):
     """Load the checkpoint's own CLIP, UNet and VAE using an external Diffusers config."""
     checkpoint = hf_hub_download(**config["checkpoint"])
     base = download_files(**config["pipeline_config"])
+    scheduler = scheduler_class.from_config(config["scheduler"])
+    return _load_embedded_pipeline(checkpoint, base, scheduler)
+
+
+def load_sd15_single_file(config):
+    """Use the original SD 1.5 Diffusers configuration with a merged checkpoint."""
+    checkpoint = hf_hub_download(**config["checkpoint"])
+    base = snapshot_download(
+        "stable-diffusion-v1-5/stable-diffusion-v1-5",
+        revision="451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+        allow_patterns=[
+            "model_index.json",
+            "*/config.json",
+            "scheduler/*.json",
+            "tokenizer/*",
+            "feature_extractor/*.json",
+        ],
+    )
+    scheduler = PNDMScheduler.from_pretrained(base, subfolder="scheduler")
+    return _load_embedded_pipeline(checkpoint, base, scheduler)
+
+
+def _load_embedded_pipeline(checkpoint, base, scheduler):
     vae = Float32Decoder.from_single_file(
         checkpoint,
         config=base,
@@ -105,7 +128,7 @@ def load_embedded_single_file(config, *, scheduler_class):
         checkpoint,
         config=base,
         vae=vae,
-        scheduler=scheduler_class.from_config(config["scheduler"]),
+        scheduler=scheduler,
         feature_extractor=processor,
         safety_checker=None,
         torch_dtype=torch.float16,
