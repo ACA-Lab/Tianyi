@@ -873,6 +873,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX.2 Klein Schematic Relative Depth (M001368)](tianyi/models/klein_schematic_depth/) | [infer.py](tianyi/models/klein_schematic_depth/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.61 |
 | [FLUX Paper Cutout Style (M001369)](tianyi/models/flux_paper_cutout_style/) | [infer.py](tianyi/models/flux_paper_cutout_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8187500000000001 |
 | [SDXL PaperCutouts DreamBooth (M001370)](tianyi/models/sdxl_paper_cutouts/) | [infer.py](tianyi/models/sdxl_paper_cutouts/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2125 |
+| [SDXL StickerSheet (M001371)](tianyi/models/sdxl_sticker_sheet/) | [infer.py](tianyi/models/sdxl_sticker_sheet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.343750 |
 | [BK-SDM-Tiny (M001373)](tianyi/models/bk_sdm_tiny/) | [infer.py](tianyi/models/bk_sdm_tiny/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [Robo Diffusion (M001374)](tianyi/models/robo_diffusion/) | [infer.py](tianyi/models/robo_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65625 |
 | [Robo Diffusion 2 Base (M001375)](tianyi/models/robo_diffusion_2_base/) | [infer.py](tianyi/models/robo_diffusion_2_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |

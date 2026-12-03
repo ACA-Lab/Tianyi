@@ -1,0 +1,16 @@
+{
+  "base": "sdxl_base_1_0",
+  "lora": {
+    "repo_id": "Norod78/SDXL-StickerSheet-Lora",
+    "revision": "18cb1c4cb7bc007ec6b6935dab27280f2e401b8a",
+    "filename": "SDXL-StickerSheet-Lora.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  }
+}
