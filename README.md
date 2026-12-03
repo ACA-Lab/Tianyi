@@ -1124,6 +1124,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [HXHY Realistic Kontext LoRA (M002269)](tianyi/models/hxhy_realistic_kontext_lora/) | [infer.py](tianyi/models/hxhy_realistic_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.574 |
 | [CatVTON-FLUX garment extraction (M002271)](tianyi/models/cat_tryoff_flux/) | [infer.py](tianyi/models/cat_tryoff_flux/infer.py) | [evaluate.py · VITON-HD extraction](evaluation/viton_hd_edit/evaluate.py) | 0.968 |
+| [CatVTON-FLUX Beta (M002272)](tianyi/models/catvton_flux_beta/) | [infer.py](tianyi/models/catvton_flux_beta/infer.py) | [evaluate.py · VITON-HD try-on](evaluation/viton_hd_edit/evaluate.py) | 0.61 |
 | [Xinsir SDXL Depth ControlNet (M002275)](tianyi/models/xinsir_depth_sdxl/) | [infer.py](tianyi/models/xinsir_depth_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7 |
 | [Xinsir SDXL Scribble ControlNet (M002277)](tianyi/models/xinsir_scribble_sdxl/) | [infer.py](tianyi/models/xinsir_scribble_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.44375 |
 | [Xinsir SDXL Tile ControlNet (M002278)](tianyi/models/xinsir_tile_sdxl/) | [infer.py](tianyi/models/xinsir_tile_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5375 |

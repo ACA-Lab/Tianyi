@@ -1,0 +1,12 @@
+{
+  "repo_id": "xiaozaa/catvton-flux-beta",
+  "revision": "4088ab884c686e07396d1eb12cf10bf0facb65e0",
+  "sampling": {
+    "guidance_scale": 30,
+    "num_steps": 30,
+    "size": [
+      576,
+      768
+    ]
+  }
+}
