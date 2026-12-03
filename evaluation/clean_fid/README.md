@@ -1,6 +1,6 @@
 # Clean-FID distribution tests
 
-Generate 100 images using seeds 42 through 141, then compute Clean-FID 0.1.35 on CPU with NVIDIA's archived Inception network. Each model config selects its historical reference set and scoring batch size. The first run downloads the model, evaluator weights and required reference data. Results are written to `outputs/<model>/clean_fid/metrics.json`. [Clean-FID](https://github.com/GaParmar/clean-fid)
+Generate 100 images using seeds 42 through 141, then compute Clean-FID 0.1.35 with NVIDIA's archived Inception network. Each model config selects the historical reference set, device and scoring batch size. The first run downloads the model, evaluator weights and required reference data. Results are written to `outputs/<model>/clean_fid/metrics.json`. [Clean-FID](https://github.com/GaParmar/clean-fid)
 
 ```bash
 python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo
@@ -20,6 +20,6 @@ python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo
 | Commons 2025 portraits | 96 face-centered RGB crops from two 2025 WikiPortraits events. [Source records](../commons_portraits/README.md) | FID and KID |
 | First-generation Pokémon | Official artwork for Pokédex entries 1–151, composited onto white and resized to 64 × 64. [PokeAPI sprites](https://github.com/PokeAPI/sprites/tree/1b3b7c0a538dd2226ae08d0d2f8955125075bbd4/sprites/pokemon/other/official-artwork) | FID and KID |
 
-Folder-based KID uses 100 random subsets. The Commons portrait run uses 96 samples per subset with NumPy seed 42. The Pokémon run uses 100 per subset with seed 42. The ImageNet runs use 50 per subset with seed 0. The remaining tests use 100 per subset with seed 0. The FFHQ reference contains summary statistics, so the KID field is null. These comparisons use only 100 generated images. The FFHQ scores describe a cross-dataset comparison for models trained on CelebA-HQ.
+Folder-based KID uses 100 random subsets. The Commons portrait run uses 96 samples per subset with NumPy seed 42. The Pokémon run uses 100 per subset with seed 42. The ImageNet runs use 50 per subset with seed 0. The LSUN bedroom runs use 100 per subset with seed 42. Each model config records the KID seed for its reference set. The FFHQ reference contains summary statistics, so the KID field is null. These comparisons use only 100 generated images. The FFHQ scores describe a cross-dataset comparison for models trained on CelebA-HQ.
 
 The iNaturalist photos have 242 CC BY licenses and 58 CC0 declarations, as recorded by their contributors. Observation dates were not verified against EXIF capture times. Possible overlap with model training data and differences between the training and reference sources limit the interpretation of these cat scores.
