@@ -1,0 +1,32 @@
+--- a/src/mhmr/blocks/dinov2.py
++++ b/src/mhmr/blocks/dinov2.py
+@@ -3,0 +4,2 @@
++
++from pathlib import Path
+@@ -12 +14 @@
+-        self.encoder = torch.hub.load('facebookresearch/dinov2', self.name, pretrained=pretrained)
++        self.encoder = torch.hub.load(Path(__file__).resolve().parents[3] / "dinov2", self.name, source="local", pretrained=pretrained)
+--- a/src/dust3r/utils/__init__.py
++++ b/src/dust3r/utils/__init__.py
+@@ -3,3 +3,8 @@
+-from .render import render_meshes, vis_heatmap, OPENCV_TO_OPENGL_CAMERA_CONVENTION
+-
+-from .smpl_layer import SMPL_Layer
++def __getattr__(name):
++    if name in {"render_meshes", "vis_heatmap", "OPENCV_TO_OPENGL_CAMERA_CONVENTION"}:
++        from . import render
++        return getattr(render, name)
++    if name == "SMPL_Layer":
++        from .smpl_layer import SMPL_Layer
++        return SMPL_Layer
++    raise AttributeError(name)
+--- a/src/croco/models/curope/kernels.cu
++++ b/src/croco/models/curope/kernels.cu
+@@ -101 +101 @@
+-    AT_DISPATCH_FLOATING_TYPES_AND_HALF(tokens.type(), "rope_2d_cuda", ([&] {
++    AT_DISPATCH_FLOATING_TYPES_AND_HALF(tokens.scalar_type(), "rope_2d_cuda", ([&] {
+--- a/src/dust3r/smpl_model.py
++++ b/src/dust3r/smpl_model.py
+@@ -22 +22 @@
+-MEAN_PARAMS = os.path.join(src_dir, 'models', 'smpl_mean_params.npz')
++MEAN_PARAMS = os.path.join(torch.hub.get_dir(), 'checkpoints', 'human3r', 'smpl_mean_params.npz')

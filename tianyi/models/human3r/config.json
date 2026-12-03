@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "faneggg/human3r",
+    "revision": "1902f6b702547870994f15413ed4c61b19dca6b6",
+    "filename": "human3r_896L.pth"
+  },
+  "evaluation_profile": "a100-cu124-human3r",
+  "mean_params": {
+    "url": "https://drive.usercontent.google.com/download?id=1O1--UkEFxCH8IwsYecdFuhjSVH0LlA7x&export=download&confirm=t",
+    "sha256": "6fd6dd687800da946d0a0492383f973b92ec20f166a0b829775882868c35fcdd"
+  }
+}

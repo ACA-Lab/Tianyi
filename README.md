@@ -426,6 +426,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX.2 Klein Virtual Tryoff (M000636)](tianyi/models/klein_virtual_tryoff/) | [infer.py](tianyi/models/klein_virtual_tryoff/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.774 |
 | [Wojak Kontext LoRA (M000637)](tianyi/models/wojak_kontext_lora/) | [infer.py](tianyi/models/wojak_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.59 |
 | [YouTube Thumbnails Kontext LoRA (M000638)](tianyi/models/youtube_thumbnails_kontext_lora/) | [infer.py](tianyi/models/youtube_thumbnails_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.572 |
+| [Human3R (M000640)](tianyi/models/human3r/) | [infer.py](tianyi/models/human3r/infer.py) | [evaluate.py · ATE RMSE](evaluation/tum_walking/evaluate.py) | 0.007202880048736369 |
 | [FASHN VTON 1.5 (M000644)](tianyi/models/fashn_vton_15/) | [infer.py](tianyi/models/fashn_vton_15/infer.py) | [evaluate.py · VITON-HD try-on](evaluation/viton_hd_edit/evaluate.py) | 0.838 |
 | [FastHunyuan (M000645)](tianyi/models/fast_hunyuan/) | [infer.py](tianyi/models/fast_hunyuan/infer.py) | [evaluate.py · VBench 33-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.6729437966546195 |
 | [FastMochi NF4 (M000646)](tianyi/models/fastmochi_nf4/) | [infer.py](tianyi/models/fastmochi_nf4/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.597691 |

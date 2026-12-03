@@ -1389,6 +1389,16 @@ RUN /opt/python310/bin/python -m pip install 'setuptools>=64' wheel ninja \
     && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels \
         /opt/3dtopia-xl/dva/mvp/extensions/mvpraymarch /opt/3dtopia-xl/dva/mvp/extensions/utils /tmp/nvdiffrast
 
+FROM geometry_build AS human3r_build
+COPY human3r-inference.patch /tmp/human3r-inference.patch
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/human3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/fanegg/Human3R/tar.gz/$HUMAN3R_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/demo.py' '*/add_ckpt_path.py' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/human3r-inference.patch \
+    && /opt/python310/bin/python -m pip wheel --no-build-isolation --no-deps --wheel-dir /opt/human3r-wheels "$root/src/croco/models/curope" \
+    && rm -rf "$root/src/croco/models/curope/build" "$root/src/croco/models/curope/curope.egg-info"
+
 FROM geometry_build AS cubvh_build
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /tmp/cubvh/third_party/eigen \
@@ -1855,6 +1865,15 @@ RUN . /opt/tianyi/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/mapanything-local-dino.patch \
     && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python -c "from mapanything.models import MapAnything; from mapanything.utils.image import load_images"
 LABEL io.github.aca-lab.tianyi.mapanything=1
+
+COPY --from=human3r_build /opt/tianyi/human3r /opt/tianyi/human3r
+COPY --from=human3r_build /opt/human3r-wheels /tmp/human3r-wheels
+RUN root=/opt/tianyi/human3r \
+    && ln -s /opt/tianyi/mapanything/dinov2 "$root/dinov2" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" /tmp/human3r-wheels/*.whl roma==1.6.1 smplx==0.1.28 \
+    && rm -rf /tmp/human3r-wheels \
+    && PYTHONPATH="$root:$root/src:$root/deps" /opt/python310/bin/python -c "import torch, curope; from demo import prepare_input; from src.dust3r.model import ARCroco3DStereo"
+LABEL io.github.aca-lab.tianyi.human3r=1
 
 # VGG-T³ uses the author's native test-time update implementation.
 RUN . /opt/tianyi/model-sources.env \
