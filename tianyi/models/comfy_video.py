@@ -176,6 +176,7 @@ def run_text_workflow(
     seed_nodes=("12",),
     seed_field="noise_seed",
     save_node="21",
+    output_key="images",
     output_prefix="video",
     prompt_key="text",
     encode=None,
@@ -217,7 +218,13 @@ def run_text_workflow(
                     f"{output_prefix}-{index:03d}"
                 )
                 save_output(
-                    server, work, graph, request["output"], save_node, encode=encode
+                    server,
+                    work,
+                    graph,
+                    request["output"],
+                    save_node,
+                    output_key=output_key,
+                    encode=encode,
                 )
 
 

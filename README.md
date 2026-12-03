@@ -1370,6 +1370,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [vafipas663 Qwen-Edit-2509-Upscale-LoRA (M002137)](tianyi/models/qwen_edit_2509_upscale_lora/) | [infer.py](tianyi/models/qwen_edit_2509_upscale_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.802 |
 | [Emoji Diffusion (M002138)](tianyi/models/emoji_diffusion/) | [infer.py](tianyi/models/emoji_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675000 |
 | [SD WikiArt v2 (M002139)](tianyi/models/sd_wikiart_v2/) | [infer.py](tianyi/models/sd_wikiart_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.631250 |
+| [Bernini-R GGUF Q4_K_M (M002140)](tianyi/models/bernini_r_gguf_q4_k_m/) | [infer.py](tianyi/models/bernini_r_gguf_q4_k_m/infer.py) | [evaluate.py · VBench 16D](evaluation/vbench_t2v/evaluate.py) | 0.711009 |
 | [vantagewithai FireRed-Image-Edit-1.1-GGUF (M002141)](tianyi/models/firered_image_edit_1_1_gguf/) | [infer.py](tianyi/models/firered_image_edit_1_1_gguf/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.79 |
 | [Krea 2 Turbo Q4_K_M (M002142)](tianyi/models/krea2_turbo_q4_k_m/) | [infer.py](tianyi/models/krea2_turbo_q4_k_m/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
 | [Vantage LTX-2 Dev Q4 (M002143)](tianyi/models/vantage_ltx2_dev_q4/) | [infer.py](tianyi/models/vantage_ltx2_dev_q4/infer.py) | [evaluate.py · VBench T2AV visual proxy](evaluation/vbench_t2v/evaluate.py) | 0.7380394349305349 |

@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "repo_id": "vantagewithai/Bernini-R-GGUF-ComfyUI",
+      "revision": "d0659e3bfd1de4ac8c7935c59c7744eb010bca3f",
+      "filename": "high/wan2.2_bernini_r_high-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "vantagewithai/Bernini-R-GGUF-ComfyUI",
+      "revision": "d0659e3bfd1de4ac8c7935c59c7744eb010bca3f",
+      "filename": "low/wan2.2_bernini_r_low-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.2",
+      "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+      "filename": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Kijai/WanVideo_comfy",
+      "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+      "filename": "Wan2_1_VAE_fp32.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4"
+  ],
+  "custom_nodes": "/opt/tianyi/bernini-r/nodes",
+  "vbench_metric": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
+  "vbench_decoded_frames": 33
+}
