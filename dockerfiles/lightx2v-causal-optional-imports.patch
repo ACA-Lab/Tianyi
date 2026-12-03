@@ -1,0 +1,35 @@
+--- a/lightx2v/common/ops/mm/mm_weight.py
++++ b/lightx2v/common/ops/mm/mm_weight.py
+@@ -3,2 +2,0 @@
+-from vllm import _custom_ops as ops
+-import sgl_kernel
+@@ -147,0 +146 @@
++        from vllm import _custom_ops as ops
+@@ -151,0 +151 @@
++        import sgl_kernel
+@@ -158,0 +159 @@
++        from vllm import _custom_ops as ops
+@@ -169,0 +171 @@
++        import sgl_kernel
+@@ -395,0 +398 @@
++        import sgl_kernel
+@@ -418,0 +422 @@
++        import sgl_kernel
+@@ -441,0 +446 @@
++        import sgl_kernel
+--- a/lightx2v/common/ops/norm/rms_norm_weight.py
++++ b/lightx2v/common/ops/norm/rms_norm_weight.py
+@@ -4 +3,0 @@
+-import sgl_kernel
+@@ -60,0 +60 @@
++        import sgl_kernel
+--- a/lightx2v/models/networks/wan/infer/utils.py
++++ b/lightx2v/models/networks/wan/infer/utils.py
+@@ -2 +1,0 @@
+-import sgl_kernel
+--- a/lightx2v/utils/quant_utils.py
++++ b/lightx2v/utils/quant_utils.py
+@@ -2 +1,0 @@
+-from qtorch.quant import float_quantize
+@@ -149,0 +149 @@
++        from qtorch.quant import float_quantize

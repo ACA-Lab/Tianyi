@@ -566,6 +566,19 @@ RUN . /opt/tianyi/video-sources.env \
         python -c "from lightx2v import LightX2VPipeline; import gguf, prometheus_client, zmq"
 LABEL io.github.aca-lab.tianyi.lightx2v=1
 
+# CausVid and StepDistill use different generations of the LightX2V runner API.
+COPY lightx2v-causal-optional-imports.patch lightx2v-distill-runner.patch /tmp/
+RUN set -e; . /opt/tianyi/video-sources.env; \
+    for spec in "causal:$LIGHTX_CAUSAL_REVISION" "distill:$LIGHTX_DISTILL_REVISION"; do \
+        revision="${spec#*:}"; dest="/opt/tianyi/lightx-${spec%%:*}"; mkdir "$dest"; \
+        curl -fsSL "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$revision" -o /tmp/lightx.tar.gz; \
+        tar -xzf /tmp/lightx.tar.gz -C "$dest" --strip-components=1 "LightX2V-$revision/lightx2v" "LightX2V-$revision/README.md"; \
+    done; \
+    patch -d /opt/tianyi/lightx-causal -p1 < /tmp/lightx2v-causal-optional-imports.patch; \
+    patch -d /opt/tianyi/lightx-distill -p1 < /tmp/lightx2v-distill-runner.patch; \
+    rm /tmp/lightx.tar.gz /tmp/lightx2v-causal-optional-imports.patch /tmp/lightx2v-distill-runner.patch
+LABEL io.github.aca-lab.tianyi.lightx-legacy=1
+
 ARG VIBE_REVISION
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /opt/tianyi/vibe \
