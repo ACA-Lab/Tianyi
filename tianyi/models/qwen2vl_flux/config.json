@@ -1,0 +1,13 @@
+{
+  "model": {
+    "repo_id": "Djrango/Qwen2vl-Flux",
+    "revision": "bfd2c8ee3cf808bb62ab6a42c729453c07db9cca"
+  },
+  "sampling": {
+    "mode": "variation",
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "aspect_ratio": "1:1",
+    "imageCount": 1
+  }
+}

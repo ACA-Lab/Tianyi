@@ -1,0 +1,40 @@
+--- a/model.py
++++ b/model.py
+@@ -119,8 +119,8 @@
+
+         # Text encoders initialization
+         self.tokenizer = CLIPTokenizer.from_pretrained(MODEL_PATHS['flux'], subfolder="tokenizer")
+-        self.text_encoder = CLIPTextModel.from_pretrained(MODEL_PATHS['flux'], subfolder="text_encoder")
+-        self.text_encoder_two = T5EncoderModel.from_pretrained(MODEL_PATHS['flux'], subfolder="text_encoder_2")
++        self.text_encoder = CLIPTextModel.from_pretrained(MODEL_PATHS['flux'], subfolder="text_encoder", torch_dtype=self.dtype)
++        self.text_encoder_two = T5EncoderModel.from_pretrained(MODEL_PATHS['flux'], subfolder="text_encoder_2", torch_dtype=self.dtype)
+         self.tokenizer_two = T5TokenizerFast.from_pretrained(MODEL_PATHS['flux'], subfolder="tokenizer_2")
+
+         self.text_encoder.requires_grad_(False).to(self.dtype).to(self.device)
+@@ -135,8 +135,8 @@
+
+         # Basic components
+         self.noise_scheduler = FlowMatchEulerDiscreteScheduler.from_pretrained(MODEL_PATHS['flux'], subfolder="scheduler", shift=1)
+-        self.vae = AutoencoderKL.from_pretrained(MODEL_PATHS['flux'], subfolder="vae")
+-        self.transformer = FluxTransformer2DModel.from_pretrained(MODEL_PATHS['flux'], subfolder="transformer")
++        self.vae = AutoencoderKL.from_pretrained(MODEL_PATHS['flux'], subfolder="vae", torch_dtype=self.dtype)
++        self.transformer = FluxTransformer2DModel.from_pretrained(MODEL_PATHS['flux'], subfolder="transformer", torch_dtype=self.dtype)
+
+         self.vae.requires_grad_(False).to(self.dtype).to(self.device)
+         self.transformer.requires_grad_(False).to(self.dtype).to(self.device)
+@@ -441,6 +441,7 @@
+                 tokenizer=self.tokenizer,
+             )
+
++            pipeline.enable_model_cpu_offload(gpu_id=0)
+             gen_images = pipeline(
+                 prompt_embeds=qwen2_hidden_state_a.repeat(batch_size, 1, 1),
+                 t5_prompt_embeds=t5_prompt_embeds.repeat(batch_size, 1, 1) if t5_prompt_embeds is not None else None,
+@@ -450,6 +451,7 @@
+                 height=height,
+                 width=width,
+             ).images
++            pipeline.remove_all_hooks()
+
+
+         #############################
