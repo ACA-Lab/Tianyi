@@ -1,0 +1,62 @@
+"""Generate native turntable views with Shap-E."""
+
+import argparse
+import json
+from pathlib import Path
+
+import torch
+from diffusers import ShapEPipeline
+
+CONFIG = Path(__file__).with_name("config.json")
+
+
+def load_pipeline(checkpoint):
+    torch.set_num_threads(4)
+    return ShapEPipeline.from_pretrained(
+        checkpoint["repo_id"],
+        revision=checkpoint["revision"],
+        torch_dtype=torch.float16,
+        use_safetensors=False,
+    ).to("cuda")
+
+
+@torch.inference_mode()
+def generate(pipe, prompt, seed, output, sampling):
+    frames = pipe(
+        prompt,
+        generator=torch.Generator("cuda").manual_seed(seed),
+        output_type="pil",
+        **sampling,
+    ).images[0]
+    output.mkdir(parents=True, exist_ok=True)
+    for index, frame in enumerate(frames):
+        frame.save(output / f"frame_{index:02d}.png")
+
+
+def main():
+    config = json.loads(CONFIG.read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--prompt")
+    source.add_argument("--requests", type=Path)
+    parser.add_argument("--seed", type=int, default=config["seed"])
+    parser.add_argument("--output", type=Path, default=Path("/outputs/shap_e"))
+    args = parser.parse_args()
+    requests = (
+        [json.loads(line) for line in args.requests.read_text().splitlines()]
+        if args.requests
+        else [{"prompt": args.prompt, "seed": args.seed, "output": str(args.output)}]
+    )
+    pipe = load_pipeline(config["checkpoint"])
+    for request in requests:
+        generate(
+            pipe,
+            request["prompt"],
+            request["seed"],
+            Path(request["output"]),
+            config["sampling"],
+        )
+
+
+if __name__ == "__main__":
+    main()

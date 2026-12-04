@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "openai/shap-e",
+    "revision": "7bd337afdea1c17842e1c3cc45c4e268356dba40"
+  },
+  "sampling": {
+    "num_inference_steps": 64,
+    "guidance_scale": 15.0,
+    "frame_size": 64
+  },
+  "seed": 1457
+}

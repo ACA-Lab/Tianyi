@@ -3640,3 +3640,12 @@ RUN root=/opt/tianyi/photomaker \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/photomaker-v1-fuse.patch \
     && sed -i '/resume_download = kwargs.pop("resume_download", False)/d; /resume_download=resume_download,/d' "$root/photomaker/pipeline.py"
 LABEL io.github.aca-lab.tianyi.photomaker=1
+
+# GPTEval3D view scoring uses OpenAI CLIP with the original tokenizer.
+ARG OPENAI_CLIP_REVISION=d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
+RUN root=/opt/tianyi/openai-clip \
+    && source="CLIP-$OPENAI_CLIP_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/openai/CLIP/tar.gz/$OPENAI_CLIP_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/clip"
+LABEL io.github.aca-lab.tianyi.openai-clip=1

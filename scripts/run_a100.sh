@@ -1571,6 +1571,11 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039)
                 ;;
+            a100-cu124-openai-clip)
+                required_label=io.github.aca-lab.tianyi.openai-clip
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/openai-clip)
+                ;;
             a100-cu124-diffusers039-tr456)
                 required_label=io.github.aca-lab.tianyi.diffusers039
                 required_value=1
