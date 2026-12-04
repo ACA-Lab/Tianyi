@@ -49,5 +49,6 @@
       "positive": "a small stone shrine with blue window trim, a red door, and a yellow roof valance",
       "negative": "a modern glass office tower with a revolving door"
     }
-  ]
+  ],
+  "metric": "author_ingredients_clip_best_frame_margin_macro"
 }

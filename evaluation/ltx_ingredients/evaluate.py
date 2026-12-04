@@ -6,14 +6,19 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+MODELS = {
+    "ingredients": "ltx23_ingredients",
+    "multishot": "ltx23_ingredients_multishot",
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/ltx23_ingredients/author"
-    )
-    output = parser.parse_args().output_dir.resolve()
+    parser.add_argument("--variant", choices=MODELS, default="ingredients")
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    model = MODELS[args.variant]
+    output = (args.output_dir or ROOT / "outputs" / model / "author").resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     evaluator = [
@@ -22,11 +27,13 @@ def main():
         "python",
         "-m",
         "evaluation.ltx_ingredients.benchmark",
+        "--variant",
+        args.variant,
     ]
     subprocess.run([*evaluator, "prepare"], env=env, check=True)
     subprocess.run(
         [
-            ROOT / "tianyi/models/ltx23_ingredients/run.sh",
+            ROOT / "tianyi/models" / model / "run.sh",
             "--requests",
             "/outputs/requests.jsonl",
         ],

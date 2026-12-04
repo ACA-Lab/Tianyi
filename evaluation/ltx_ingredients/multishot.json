@@ -1,0 +1,54 @@
+{
+  "reference": "https://media.githubusercontent.com/media/Lightricks/ComfyUI-LTXVideo/61ee82b23b18b6d7665c665bef47dbc270215f7d/example_workflows/assets/ingredients_input.jpg",
+  "prompt": "A cinematic two-shot sequence with a clear hard cut. Shot 1, from 0 to 2 seconds: close-up of the braided woman in an olive green shirt smiling and touching the white yak's colorful saddle blanket. Her blue backpack is visible. At exactly 2 seconds, an abrupt hard cut changes the camera viewpoint and shot size. Shot 2, from 2 to 3.88 seconds: a very wide establishing shot from the opposite side, showing the same woman and white yak standing full-body beside the stone mountain shrine with blue windows and a red door. The woman, yak, backpack and colorful saddle remain consistent. This is two separate camera shots, with a visible edit between them.",
+  "seed": 1154,
+  "frames": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    88,
+    96
+  ],
+  "cut_frame": 50,
+  "metric": "author_multishot_clip_posneg_best_frame_margin_macro_1sample",
+  "attributes": [
+    {
+      "name": "braided_woman",
+      "positive": "a young Asian woman with dark braids wearing an olive green shirt and khaki pants",
+      "negative": "an old man with short gray hair wearing a black suit"
+    },
+    {
+      "name": "blue_external_frame_backpack",
+      "positive": "a large blue hiking backpack with a visible external metal frame",
+      "negative": "a red hard-shell wheeled suitcase"
+    },
+    {
+      "name": "white_shaggy_yak",
+      "positive": "a large white shaggy yak with curved horns",
+      "negative": "a small brown horse without horns"
+    },
+    {
+      "name": "colorful_saddle_blanket",
+      "positive": "a yak wearing a colorful blue red and yellow patterned saddle blanket",
+      "negative": "a yak with a plain black saddle blanket"
+    },
+    {
+      "name": "snowy_mountain_landscape",
+      "positive": "green rocky slopes and a dirt path below distant snow capped mountains",
+      "negative": "a crowded city street with tall buildings"
+    },
+    {
+      "name": "stone_shrine",
+      "positive": "a small stone mountain shrine with blue window trim and a red door",
+      "negative": "a modern glass office tower"
+    }
+  ]
+}

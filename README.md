@@ -930,6 +930,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Anything v3.0 (Linaqruf) (M001150)](tianyi/models/linaqruf_anything_v3_0/) | [infer.py](tianyi/models/linaqruf_anything_v3_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hitokomoru Diffusion (M001151)](tianyi/models/hitokomoru_diffusion/) | [infer.py](tianyi/models/hitokomoru_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Hitokomoru Diffusion v2 (M001152)](tianyi/models/hitokomoru_diffusion_v2/) | [infer.py](tianyi/models/hitokomoru_diffusion_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325 |
+| [LTX-2.3 IC-LoRA Ingredients Multishot (M001153)](tianyi/models/ltx23_ingredients_multishot/) | [infer.py](tianyi/models/ltx23_ingredients_multishot/infer.py) | [evaluate.py · Author example CLIP margin](evaluation/ltx_ingredients/evaluate.py) | 0.042011251052220665 |
 | [FLUX Yarn Art (M001154)](tianyi/models/flux_yarn_art/) | [infer.py](tianyi/models/flux_yarn_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [Linum-v2 720p (M001157)](tianyi/models/linum_v2_720p/) | [infer.py](tianyi/models/linum_v2_720p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.585393 |
 | [Diffree (M001160)](tianyi/models/diffree/) | [infer.py](tianyi/models/diffree/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.518 |
