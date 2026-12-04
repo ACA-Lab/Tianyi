@@ -1,0 +1,27 @@
+{
+  "base": {
+    "repo_id": "VideoCrafter/VideoCrafter2",
+    "revision": "7b4079838622fcba3fc2c9575210df3ed1cb8d69",
+    "filename": "model.ckpt"
+  },
+  "lora": {
+    "repo_id": "jiachenli-ucsb/T2V-Turbo-VC2",
+    "revision": "2c7a5a90188ed147b2a38a779c4331a69ba06b07",
+    "filename": "unet_lora.pt"
+  },
+  "sampling": {
+    "height": 320,
+    "width": 512,
+    "frames": 16,
+    "fps": 8,
+    "guidance_scale": 7.5,
+    "motion_gs": 0.05,
+    "use_motion_cond": false,
+    "percentage": 0.3,
+    "num_inference_steps": 4,
+    "lcm_origin_steps": 200,
+    "num_videos_per_prompt": 1
+  },
+  "vbench_decoded_frames": 16,
+  "vbench_background_frame_batch": 1
+}
