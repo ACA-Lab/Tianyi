@@ -1,0 +1,68 @@
+[
+  {
+    "sample_index": 3,
+    "image_id": 16593,
+    "caption": "Two men sitting on a couch, one holding a Wii controller.",
+    "image_sha256": "33d87fdf48d5abd7038e0015cec5df359e834af073b1dca44c7c5d170f16cbd9"
+  },
+  {
+    "sample_index": 10,
+    "image_id": 58350,
+    "caption": "a young woman with a slice of pizza in her mouth",
+    "image_sha256": "60cc4d293f157edef6ea4d229cabdfe76785c0c1a54b063cbf0a633a1deda52d"
+  },
+  {
+    "sample_index": 23,
+    "image_id": 137260,
+    "caption": "A owman is posing next ot wine bottles at a bar.",
+    "image_sha256": "cf97af62ad8ba70825fff878537eb90e4f3d1abdfa407deca99c63e1c76f9c0e"
+  },
+  {
+    "sample_index": 31,
+    "image_id": 183914,
+    "caption": "A man with a camera has a smoke in his mouth.",
+    "image_sha256": "5afbe076f61d60dca66eb00836c90bdc147e9b6fe39b473327c74e54eb5f8e1a"
+  },
+  {
+    "sample_index": 32,
+    "image_id": 189136,
+    "caption": "a little girl eating pizza and playing with a fake aquarium ",
+    "image_sha256": "f1ce403b31deef6b50ccc6bd87a289a0944ce205db6b2e6e00fe79cb6405f77a"
+  },
+  {
+    "sample_index": 33,
+    "image_id": 194755,
+    "caption": "A man drinking a cup of coffee next to sandwich.",
+    "image_sha256": "c0961a32b8c04a9bb994814cc3cb0afd4aa421ae5f937e0477a27264b57bb30d"
+  },
+  {
+    "sample_index": 35,
+    "image_id": 206433,
+    "caption": "a close up of two people wearing ties ",
+    "image_sha256": "da26e655d91fb4cc1147e92e1b40b53378efdbf2365344c6cd802ba4797602b4"
+  },
+  {
+    "sample_index": 64,
+    "image_id": 376450,
+    "caption": "While in a restaurant a young man is playing with his phone.",
+    "image_sha256": "47f403a7926346725341ae9dbe2626c87dcbc989d4700517de5395edd7b8387a"
+  },
+  {
+    "sample_index": 79,
+    "image_id": 463640,
+    "caption": "A man and woman are cutting a chocolate heart shaped cake.",
+    "image_sha256": "9c503b039f5e72c7dfdd529aa8c2316fcbe2d3a766558f001b11266bf4f2f525"
+  },
+  {
+    "sample_index": 83,
+    "image_id": 487003,
+    "caption": "A couple of children laying down with a toothbrush.",
+    "image_sha256": "06a21d7e526f63d7ee3556ca61484c7b83c9c27b74e4c7c09a10ffc20cedf574"
+  },
+  {
+    "sample_index": 90,
+    "image_id": 528030,
+    "caption": "A man wearing a blue tie and a shirt.",
+    "image_sha256": "42fe2667eb7fbdc4ff720c71bd027c3a7766b211931cbe7ad910da1b9d7198eb"
+  }
+]

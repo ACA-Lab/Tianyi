@@ -330,6 +330,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [10Eros v1.4 INT8 ConvRot (M000415)](tianyi/models/ltx23_10eros_int8_convrot/) | [infer.py](tianyi/models/ltx23_10eros_int8_convrot/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7959513749510795 |
 | [SketchStyle (M000416)](tianyi/models/sketchstyle_cutesexyrobutts/) | [infer.py](tianyi/models/sketchstyle_cutesexyrobutts/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.425 |
 | [BPModel (M000418)](tianyi/models/bp_model/) | [infer.py](tianyi/models/bp_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
+| [ControlNet MediaPipe Face (M000419)](tianyi/models/controlnet_mediapipe_face/) | [infer.py](tianyi/models/controlnet_mediapipe_face/infer.py) | [evaluate.py · COCO face-mesh F1](evaluation/coco_face_mesh/evaluate.py) | 0.5120114205 |
 | [Arcane Jinx LTX 2.3 (M000420)](tianyi/models/arcane_jinx_ltx/) | [infer.py](tianyi/models/arcane_jinx_ltx/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.626386 |
 | [LTXV Arcane Style (M000422)](tianyi/models/ltxv_arcane_style/) | [infer.py](tianyi/models/ltxv_arcane_style/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.545716 |
 | [LTXV Wallace and Gromit (M000423)](tianyi/models/ltxv_wallace_gromit/) | [infer.py](tianyi/models/ltxv_wallace_gromit/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.596165 |

@@ -3345,3 +3345,10 @@ RUN root=/opt/tianyi/shape-vqvae \
     && sed -i '/^from \.\.modules import sparse as sp$/d; /^    sp\./d' "$root/trellis/modules/utils.py" \
     && PYTHONPATH="$root:/opt/tianyi/dora-render" /opt/python310/bin/python -c "import trimesh; from trellis.models.sparse_structure_vqvae import VQVAE3D"
 LABEL io.github.aca-lab.tianyi.shape-vqvae=1
+
+# Preserve the MediaPipe FaceMesh version and the Diffusers 0.30.2 ControlNet loader.
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/mediapipe-face \
+        mediapipe==0.10.18 protobuf==4.25.8 attrs==26.1.0 absl-py==2.5.0 flatbuffers==24.3.25 \
+    && PYTHONPATH=/opt/tianyi/mediapipe-face:/opt/tianyi/controlnet-aux010:/opt/tianyi/flux-inpaint0302 \
+        /opt/python310/bin/python -c "import mediapipe; from controlnet_aux.mediapipe_face import MediapipeFaceDetector; from diffusers import StableDiffusionControlNetPipeline"
+LABEL io.github.aca-lab.tianyi.mediapipe-face=1

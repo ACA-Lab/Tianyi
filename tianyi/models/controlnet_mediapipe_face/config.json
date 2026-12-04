@@ -1,0 +1,17 @@
+{
+  "controlnet": {
+    "pretrained_model_name_or_path": "CrucibleAI/ControlNetMediaPipeFace",
+    "revision": "f6ed75cc495674bea8bf7409ef3d0e5bfb7d8c90",
+    "subfolder": "diffusion_sd15"
+  },
+  "base": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+  },
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  }
+}

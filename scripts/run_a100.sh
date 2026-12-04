@@ -201,6 +201,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d/deps)
                 ;;
+            a100-cu124-mediapipe-face|a100-cu124-mediapipe-face-eval)
+                required_label=io.github.aca-lab.tianyi.mediapipe-face
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/mediapipe-face:/opt/tianyi/controlnet-aux010:/opt/tianyi/flux-inpaint0302)
+                if [[ "$profile" == a100-cu124-mediapipe-face-eval ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-shape-vqvae)
                 required_label=io.github.aca-lab.tianyi.shape-vqvae
                 required_value=1
