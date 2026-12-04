@@ -2470,6 +2470,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/finegrain-placement:/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56
                              -e OMP_NUM_THREADS=8)
                 ;;
+            a100-cu124-magicquill)
+                required_label=io.github.aca-lab.tianyi.magicquill
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/magicquill)
+                ;;
             a100-cu124-shotstream)
                 required_label=io.github.aca-lab.tianyi.shotstream
                 required_value=1

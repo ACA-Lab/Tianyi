@@ -1,0 +1,27 @@
+{
+  "checkpoint": "SD1.5/realisticVisionV60B1_v51VAE.safetensors",
+  "weights": {
+    "repo_id": "LiuZichen/MagicQuill-models",
+    "revision": "2d6d8782f1277902ce910c0189d82baee40cab6c",
+    "allow_patterns": [
+      "checkpoints/SD1.5/realisticVisionV60B1_v51VAE.safetensors",
+      "controlnet/color_finetune.safetensors",
+      "controlnet/control_v11p_sd15_scribble.safetensors",
+      "inpaint/brushnet/random_mask_brushnet_ckpt/diffusion_pytorch_model.safetensors",
+      "preprocessor/table5_pidinet.pth"
+    ]
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "grow_size": 15,
+    "stroke_as_edge": "enable",
+    "fine_edge": "disable",
+    "edge_strength": 0.55,
+    "color_strength": 0.55,
+    "inpaint_strength": 1.0,
+    "steps": 20,
+    "cfg": 5.0,
+    "sampler_name": "euler_ancestral",
+    "scheduler": "karras"
+  }
+}

@@ -4855,3 +4855,6 @@ RUN /opt/tianyi/turbodiffusion/env/bin/python -m pip install --no-deps \
     && PYTHONPATH=/opt/tianyi/finegrain-placement:/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56 \
         /opt/tianyi/turbodiffusion/env/bin/python -c "from diffusers import FluxTransformer2DModel; from transformers import CLIPTextModel, T5EncoderModel"
 LABEL io.github.aca-lab.tianyi.finegrain-placement=1
+
+RUN python -m pip install --no-deps --target /opt/tianyi/magicquill webcolors==1.13
+LABEL io.github.aca-lab.tianyi.magicquill=1

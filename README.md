@@ -946,6 +946,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Linum-v2 720p (M001157)](tianyi/models/linum_v2_720p/) | [infer.py](tianyi/models/linum_v2_720p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.585393 |
 | [Diffree (M001160)](tianyi/models/diffree/) | [infer.py](tianyi/models/diffree/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.518 |
 | [DDPM Anime Faces 64 (M001161)](tianyi/models/ddpm_anime_faces_64/) | [infer.py](tianyi/models/ddpm_anime_faces_64/infer.py) | [evaluate.py · Clean-FID (100 vs 120)](evaluation/clean_fid/evaluate.py) | 196.6603261276772 |
+| [MagicQuill (M001162)](tianyi/models/magicquill/) | [infer.py](tianyi/models/magicquill/infer.py) | [evaluate.py · ImgEdit50 Judge normalized](evaluation/imgedit/evaluate.py) | 0.474 |
 | [OmniVGGT (M001163)](tianyi/models/omnivggt/) | [infer.py](tianyi/models/omnivggt/infer.py) | [evaluate.py · ETH3D depth AbsRel](evaluation/eth3d_scene_depth/evaluate.py) | 0.024097139139970143 |
 | [ControlNet Annotators OpenPose (M001164)](tianyi/models/annotators_openpose/) | [infer.py](tianyi/models/annotators_openpose/infer.py) | [evaluate.py · COCO val2017 body keypoint AP](evaluation/coco_body_keypoints/evaluate.py) | 0.27578078194236594 |
 | [ControlNet SD 1.5 InstructPix2Pix (M001165)](tianyi/models/controlnet_sd15_instructpix2pix/) | [infer.py](tianyi/models/controlnet_sd15_instructpix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.486 |
