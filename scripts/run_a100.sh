@@ -814,6 +814,12 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-freesplatter)
+                required_label=io.github.aca-lab.tianyi.freesplatter
+                required_value=1
+                runtime_env=(--shm-size=8g -e OMP_NUM_THREADS=4
+                             -e PYTHONPATH=/opt/tianyi/freesplatter:/opt/tianyi/lgm/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/parquet19)
+                ;;
             a100-cu124-reloc3r)
                 required_label=io.github.aca-lab.tianyi.reloc3r
                 required_value=1

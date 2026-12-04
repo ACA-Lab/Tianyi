@@ -1,0 +1,34 @@
+--- a/freesplatter/utils/infer_util.py
++++ b/freesplatter/utils/infer_util.py
+@@ -1,8 +1,8 @@
++# Modified by Tianyi to remove the unused rembg import.
+ import os
+ import importlib
+ import imageio
+ import torch
+-import rembg
+ import numpy as np
+ import PIL.Image
+ from PIL import Image
+--- a/freesplatter/utils/recon_util.py
++++ b/freesplatter/utils/recon_util.py
+@@ -1,9 +1,9 @@
++# Modified by Tianyi to load Open3D only during mesh fusion.
+ import cv2
+ import math
+ import scipy
+ import numpy as np
+ import torch
+-import open3d as o3d
+ from tqdm import tqdm
+ 
+ from .camera_util import create_camera_to_world
+@@ -81,6 +81,8 @@
+ ###############################################################################
+ 
+ def rgbd_to_mesh(images, depths, c2ws, fov, mesh_path, cam_elev_thr=0):
++
++    import open3d as o3d
+ 
+     voxel_length = 2 * 2.0 / 512.0
+     sdf_trunc = 2 * 0.02

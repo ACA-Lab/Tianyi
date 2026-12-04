@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "TencentARC/FreeSplatter",
+    "revision": "728fad7e13bad72d7a47407be523fdb571832e08",
+    "filename": "freesplatter-scene.safetensors"
+  },
+  "image_size": 512,
+  "pnp_iterations": 10,
+  "evaluation_profile": "a100-cu124-freesplatter"
+}

@@ -4306,3 +4306,16 @@ RUN root=/opt/tianyi/vggsfm \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/kolors-inpaint" \
         /opt/python310/bin/python -c 'import poselib, pyceres, pycolmap; from vggsfm.runners.runner import VGGSfMRunner'
 LABEL io.github.aca-lab.tianyi.vggsfm=1
+
+# FreeSplatter-S shares LGM's Gaussian rasterizer and the cu124 xFormers wheel.
+ARG FREESPLATTER_REVISION=70ef1ff0a8b618d80aab6eaad3cc580536da2ece
+COPY freesplatter-pose-imports.patch /tmp/freesplatter-pose-imports.patch
+RUN root=/opt/tianyi/freesplatter \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/FreeSplatter/tar.gz/$FREESPLATTER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/configs/freesplatter-scene.yaml' '*/freesplatter' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/freesplatter-pose-imports.patch \
+    && rm /tmp/freesplatter-pose-imports.patch \
+    && PYTHONPATH="$root:/opt/tianyi/lgm/deps:/opt/tianyi/xformers-029p2" \
+        /opt/python310/bin/python -c 'from freesplatter.models.model import FreeSplatterModel; from diff_gaussian_rasterization import _C'
+LABEL io.github.aca-lab.tianyi.freesplatter=1
