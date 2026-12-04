@@ -1,0 +1,52 @@
+--- a/opensora/utils/ckpt.py
++++ b/opensora/utils/ckpt.py
+@@ -15 +14,0 @@
+-from colossalai.utils.safetensors import save as async_save
+@@ -19 +17,0 @@
+-from tensornvme.async_file_io import AsyncFileWriter
+@@ -338 +336 @@
+-        self.writer: Optional[AsyncFileWriter] = None
++        self.writer = None
+@@ -341 +339 @@
+-        self.master_writer: Optional[AsyncFileWriter] = None
++        self.master_writer = None
+@@ -405,0 +404,3 @@
++        if async_io or (optimizer is not None and include_master_weights):
++            from colossalai.utils.safetensors import save as async_save
++
+--- a/opensora/utils/misc.py
++++ b/opensora/utils/misc.py
+@@ -13 +12,0 @@
+-from torch.utils.tensorboard import SummaryWriter
+@@ -20 +19 @@
+-def create_tensorboard_writer(exp_dir: str) -> SummaryWriter:
++def create_tensorboard_writer(exp_dir: str) -> "SummaryWriter":
+@@ -31,0 +31,2 @@
++    from torch.utils.tensorboard import SummaryWriter
++
+--- a/opensora/utils/prompt_refine.py
++++ b/opensora/utils/prompt_refine.py
+@@ -5 +4,0 @@
+-from openai import OpenAI
+@@ -79,0 +79 @@
++    from openai import OpenAI
+--- a/opensora/utils/sampling.py
++++ b/opensora/utils/sampling.py
+@@ -538 +538,2 @@
+-    model_t5 = build_module(cfg.t5, MODELS, device_map=device, torch_dtype=dtype).eval()
++    text_device = "cpu" if cfg.get("text_encoder_cpu", False) else device
++    model_t5 = build_module(cfg.t5, MODELS, device_map=text_device, torch_dtype=dtype).eval()
+@@ -708,0 +710,5 @@
++        # The official t2i2v path keeps the completed diffusion model resident
++        # during VAE decode. On a shared 40 GB A100, release it first.
++        if opt.num_frames > 1 and next(model.parameters()).device.type == "cuda":
++            model.to("cpu")
++            torch.cuda.empty_cache()
+--- a/scripts/diffusion/inference.py
++++ b/scripts/diffusion/inference.py
+@@ -203,2 +202,0 @@
+-                        model = model.to(device, dtype)
+-                        model_ae = model_ae.to(device, dtype)
+@@ -206,0 +205,2 @@
++                        model = model.to(device, dtype)
++                        model_ae = model_ae.to(device, dtype)

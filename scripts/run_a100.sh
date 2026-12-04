@@ -293,6 +293,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/varedit:/opt/tianyi/varedit/deps:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-opensora-v2)
+                required_label=io.github.aca-lab.tianyi.opensora-v2
+                required_value=1
+                opensora=/opt/tianyi/opensora-v2
+                opensora_deps=$opensora/deps:/opt/tianyi/flash-attn:/opt/tianyi/bnb0455:/opt/tianyi/kairos/deps:/opt/tianyi/longlive2/deps
+                runtime_env=(--shm-size=32g -e PYTHONPATH="$opensora:$opensora_deps" -e OMP_NUM_THREADS=8
+                             -e GLOO_SOCKET_IFNAME=lo -e NCCL_SOCKET_IFNAME=lo)
+                ;;
             a100-cu124-musev)
                 required_label=io.github.aca-lab.tianyi.musev
                 required_value=1

@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "hpcai-tech/Open-Sora-v2",
+    "revision": "5dd4b85059c49be387828d833060d80036cb160d",
+    "allow_patterns": [
+      "Open_Sora_v2.safetensors",
+      "flux1-dev.safetensors",
+      "flux1-dev-ae.safetensors",
+      "hunyuan_vae.safetensors",
+      "google/t5-v1_1-xxl/*",
+      "openai/clip-vit-large-patch14/*"
+    ]
+  },
+  "author_config": "configs/diffusion/inference/t2i2v_256px.py",
+  "vbench_decoded_frames": 129
+}

@@ -675,6 +675,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AiM Base (M000830)](tianyi/models/aim_base/) | [infer.py](tianyi/models/aim_base/infer.py) | [evaluate.py · ImageNetV2 KID](evaluation/imagenetv2_kid/evaluate.py) | 0.0277782674202967 |
 | [AiM Large (M000831)](tianyi/models/aim_large/) | [infer.py](tianyi/models/aim_large/infer.py) | [evaluate.py · ImageNetV2 KID](evaluation/imagenetv2_kid/evaluate.py) | 0.01791564703677399 |
 | [AiM XL (M000832)](tianyi/models/aim_xlarge/) | [infer.py](tianyi/models/aim_xlarge/infer.py) | [evaluate.py · ImageNetV2 KID](evaluation/imagenetv2_kid/evaluate.py) | 0.012155601483585854 |
+| [Open-Sora v2 (M000834)](tianyi/models/opensora_v2/) | [infer.py](tianyi/models/opensora_v2/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.719022 |
 | [Wan-Alpha (M000836)](tianyi/models/wan_alpha_native/) | [infer.py](tianyi/models/wan_alpha_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.618756 |
 | [Wan-Alpha v2 (M000837)](tianyi/models/wan_alpha_v2/) | [infer.py](tianyi/models/wan_alpha_v2/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.705577 |
 | [Wan-Alpha ComfyUI (M000838)](tianyi/models/wan_alpha_comfy/) | [infer.py](tianyi/models/wan_alpha_comfy/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.618896 |
