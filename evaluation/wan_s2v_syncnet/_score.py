@@ -16,6 +16,7 @@ from SyncNetInstance import SyncNetInstance
 
 SYNCNET = Path("/opt/tianyi/syncnet")
 MUX_FFMPEG = Path("/opt/tianyi/ffmpeg44/bin/ffmpeg")
+FIXTURES = Path(__file__).with_name("fixtures.json")
 WEIGHTS = {
     "repo_id": "lithiumice/syncnet",
     "revision": "16abbb51f33a0f34acd9add2ad0741bce6496531",
@@ -139,8 +140,8 @@ def score_video(scorer, video, work):
     }
 
 
-def main(output):
-    fixture = json.loads(Path(__file__).with_name("fixtures.json").read_text())
+def main(output, *, fixtures=FIXTURES, muxed_audio=False):
+    fixture = json.loads(fixtures.read_text())
     requests = [
         json.loads(line)
         for line in (output / "requests.jsonl").read_text().splitlines()
@@ -151,7 +152,8 @@ def main(output):
     scorer = SyncNetInstance()
     scorer.loadParameters(hf_hub_download(**WEIGHTS, filename="syncnet_v2.model"))
     copies = output / "scoring_videos"
-    copies.mkdir(exist_ok=True)
+    if not muxed_audio:
+        copies.mkdir(exist_ok=True)
     samples = []
     with TemporaryDirectory(prefix="syncnet-") as directory:
         work = Path(directory)
@@ -159,19 +161,16 @@ def main(output):
         weights.mkdir(parents=True)
         (weights / "sfd_face.pth").symlink_to(detector)
         for position, (request, clip) in enumerate(zip(requests, fixture["clips"])):
-            video = copies / f"{position:02d}.mp4"
-            frames, overlap = mux(
-                request["output"], request["audio"], clip["duration_seconds"], video
-            )
-            samples.append(
-                {
-                    "position": position,
-                    "seed": request["seed"],
-                    "scoring_frames": frames,
-                    "overlap_seconds": overlap,
-                    **score_video(scorer, video, work),
-                }
-            )
+            video = Path(request["output"])
+            sample = {"position": position, "seed": request["seed"]}
+            if not muxed_audio:
+                scoring_copy = copies / f"{position:02d}.mp4"
+                frames, overlap = mux(
+                    video, request["audio"], clip["duration_seconds"], scoring_copy
+                )
+                sample.update(scoring_frames=frames, overlap_seconds=overlap)
+                video = scoring_copy
+            samples.append({**sample, **score_video(scorer, video, work)})
     valid = [sample for sample in samples if sample["distance"] is not None]
     metrics = {
         "valid_samples": len(valid),
@@ -190,4 +189,10 @@ def main(output):
 
 
 if __name__ == "__main__":
-    main(Path("/outputs"))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixtures", type=Path, default=FIXTURES)
+    parser.add_argument("--muxed-audio", action="store_true")
+    args = parser.parse_args()
+    main(Path("/outputs"), fixtures=args.fixtures, muxed_audio=args.muxed_audio)

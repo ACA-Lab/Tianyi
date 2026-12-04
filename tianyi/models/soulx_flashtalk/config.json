@@ -1,0 +1,20 @@
+{
+  "checkpoint": {
+    "repo_id": "Soul-AILab/SoulX-FlashTalk-14B",
+    "revision": "f3fda6499a6022862cadd39fc41ae63b64706e1b",
+    "allow_patterns": [
+      "config.json",
+      "Wan2.1_VAE.pth",
+      "diffusion_pytorch_model*",
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*",
+      "xlm-roberta-large/*"
+    ]
+  },
+  "wav2vec": {
+    "repo_id": "TencentGameMate/chinese-wav2vec2-base",
+    "revision": "3991242c806928916fff4a8c0e4f76acf661b743",
+    "allow_patterns": ["config.json", "preprocessor_config.json", "pytorch_model.bin"]
+  }
+}

@@ -5007,3 +5007,14 @@ RUN root=/opt/tianyi/flashhead \
         "$FLASHHEAD_MEDIAPIPE_WHEEL" pyloudnorm==0.1.1 loguru==0.8.0 soundfile==0.13.1 soxr==0.5.0.post1 \
     && python -m pip install --no-deps --target /opt/tianyi/syncnet-cpu scenedetect==0.6.6
 LABEL io.github.aca-lab.tianyi.flashhead=1
+
+ARG FLASHTALK_REVISION=2ba2e1e801d59a9f526212a5aae5d374db8f2978
+RUN root=/opt/tianyi/flashtalk \
+    && source="SoulX-FlashTalk-$FLASHTALK_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/Soul-AILab/SoulX-FlashTalk/tar.gz/$FLASHTALK_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/generate_video.py" "$source/flash_talk" \
+    && python -m pip install --no-deps --target "$root/deps" optimum-quanto==0.2.6 loguru==0.7.3 \
+    && ln -s /opt/tianyi/live2diff/deps/xformers /opt/tianyi/live2diff/deps/xformers-*.dist-info "$root/deps/" \
+    && ln -s /opt/tianyi/flashhead/deps/pyloudnorm "$root/deps/"
+LABEL io.github.aca-lab.tianyi.flashtalk=1

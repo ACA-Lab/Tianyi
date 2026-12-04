@@ -196,6 +196,14 @@ case "$profile" in
                              -e PYTHONPATH="$flashhead:$flashhead/deps:/opt/tianyi/mediapipe-face:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-flashtalk)
+                required_label=io.github.aca-lab.tianyi.flashtalk
+                required_value=1
+                flashtalk=/opt/tianyi/flashtalk
+                runtime_env=(--shm-size=16g -e FLASHTALK_SOURCE="$flashtalk"
+                             -e PYTHONPATH="$flashtalk:$flashtalk/deps:/opt/tianyi/livetalk-deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-phantom)
                 required_label=io.github.aca-lab.tianyi.phantom
                 required_value=1

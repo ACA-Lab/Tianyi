@@ -4,6 +4,7 @@ import hashlib
 import json
 import subprocess
 import tarfile
+import wave
 from pathlib import Path
 
 from torch.hub import download_url_to_file, get_dir
@@ -13,8 +14,8 @@ from evaluation.commons_portraits.data import references
 FIXTURES = Path(__file__).with_name("fixtures.json")
 
 
-def prepare(output):
-    fixture = json.loads(FIXTURES.read_text())
+def prepare(output, fixtures=FIXTURES):
+    fixture = json.loads(fixtures.read_text())
     cache = Path(get_dir()) / "datasets" / "librispeech-test-clean.tar.gz"
     if not cache.is_file():
         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -59,6 +60,13 @@ def prepare(output):
                 input=data,
                 check=True,
             )
+            if "window_samples" in fixture:
+                with wave.open(str(audio), "rb") as source:
+                    source.setpos(clip["start_sample"])
+                    frames = source.readframes(fixture["window_samples"])
+                with wave.open(str(audio), "wb") as target:
+                    target.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+                    target.writeframes(frames)
             request = {
                 "image": str(portrait),
                 "audio": str(audio),
@@ -70,4 +78,9 @@ def prepare(output):
 
 
 if __name__ == "__main__":
-    prepare(Path("/outputs"))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixtures", type=Path, default=FIXTURES)
+    args = parser.parse_args()
+    prepare(Path("/outputs"), args.fixtures)
