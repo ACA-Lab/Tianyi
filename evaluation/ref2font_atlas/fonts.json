@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Snark",
+    "repository": "linusareng/Snark",
+    "revision": "49d73bc3fa5459561730014f800252e2cb8fde10",
+    "font": "fonts/ttf/Snark-Regular.ttf",
+    "font_sha256": "695da37a143fab81b4f339a5feefca6530f21f06eaa1b52801b0807a67da4093",
+    "license": "OFL.txt",
+    "license_sha256": "41411e62321322efeb454a2dce22dd30baed9cfdf720d5c94edc097f0745efde"
+  },
+  {
+    "name": "CurtoSerif",
+    "repository": "dqev/curto",
+    "revision": "dc4119f1e8af93cec51654140023944efd668c5e",
+    "font": "fonts/ttf/CurtoSerif-Regular.ttf",
+    "font_sha256": "28736df10ba5c5b40fca3f39648b365c1899986cd3867ebc9d8965abc085cc6a",
+    "license": "OFL.txt",
+    "license_sha256": "2bf601b908459a90ce17b2438296197e08db73b0578169ef60d03a22fe95dd39"
+  },
+  {
+    "name": "ShalymenovBlock",
+    "repository": "alexander-shalymenov/shalymenov-block",
+    "revision": "154911c3f4cc07ea47dd05a25792ac92f5d6e324",
+    "font": "fonts/ttf/ShalymenovBlock-Regular.ttf",
+    "font_sha256": "13c35f758915f3d436f0b757b08442a81e85d90f2b2bf2653213f8aab0e84e3f",
+    "license": "OFL.txt",
+    "license_sha256": "aabecb1634b44eb340e6042214f7d94f8a03d8465bf5e0a8f0d0bf92b89f817d"
+  }
+]

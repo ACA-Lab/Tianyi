@@ -3,11 +3,12 @@
 from pathlib import Path
 
 import torch
-from diffusers import AutoPipelineForImage2Image
 from diffusers.utils import load_image
 
 
 def load_pipeline(config):
+    from diffusers import AutoPipelineForImage2Image
+
     return AutoPipelineForImage2Image.from_pretrained(
         config["repo_id"],
         revision=config["revision"],
