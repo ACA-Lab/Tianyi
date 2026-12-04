@@ -62,7 +62,7 @@ def prepare(output, fixtures=FIXTURES):
             )
             if "window_samples" in fixture:
                 with wave.open(str(audio), "rb") as source:
-                    source.setpos(clip["start_sample"])
+                    source.setpos(clip.get("start_sample", 0))
                     frames = source.readframes(fixture["window_samples"])
                 with wave.open(str(audio), "wb") as target:
                     target.setparams((1, 2, 16000, 0, "NONE", "not compressed"))

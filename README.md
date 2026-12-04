@@ -1181,6 +1181,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [PMRF Blind Face Restoration (M001448)](tianyi/models/pmrf/) | [infer.py](tianyi/models/pmrf/infer.py) | [evaluate.py · Commons face restoration 50](evaluation/pmrf_faces/evaluate.py) | 0.282 |
 | [Anime Kawai Diffusion (M001449)](tianyi/models/anime_kawai_diffusion/) | [infer.py](tianyi/models/anime_kawai_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [PaperCutCraft v1 (M001450)](tianyi/models/papercutcraft_v1/) | [infer.py](tianyi/models/papercutcraft_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6937500000000001 |
+| [OmniAvatar 14B (M001451)](tianyi/models/omniavatar_14b/) | [infer.py](tianyi/models/omniavatar_14b/infer.py) | [evaluate.py · LibriSpeech SyncNet distance, 15 excerpts](evaluation/omniavatar_syncnet/evaluate.py) | 7.148801013333334 |
 | [SD PixelArt SpriteSheet Generator (M001454)](tianyi/models/pixelart_spritesheet_generator/) | [infer.py](tianyi/models/pixelart_spritesheet_generator/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.35 |
 | [Illustrious XL v0.1 (M001455)](tianyi/models/illustrious_xl_v0_1/) | [infer.py](tianyi/models/illustrious_xl_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.14375 |
 | [CLIP ViT-L/14 (M001456)](tianyi/models/clip_vit_l14/) | [infer.py](tianyi/models/clip_vit_l14/infer.py) | [evaluate.py · iNaturalist image-to-text Recall@1](evaluation/inaturalist_text/evaluate.py) | 0.45 |

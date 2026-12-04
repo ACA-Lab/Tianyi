@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "OmniAvatar/OmniAvatar-14B",
+    "revision": "98c30bd8dc922a3f3a36a4b16d7dd3ee957818cc",
+    "allow_patterns": ["config.json", "pytorch_model.pt"]
+  },
+  "wan": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+    "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "diffusion_pytorch_model-*-of-00006.safetensors",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "wav2vec": {
+    "repo_id": "facebook/wav2vec2-base-960h",
+    "revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "allow_patterns": ["config.json", "preprocessor_config.json", "model.safetensors"]
+  },
+  "sampling": {
+    "num_steps": 20,
+    "num_persistent_param_in_dit": 0
+  }
+}

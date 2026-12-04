@@ -204,6 +204,14 @@ case "$profile" in
                              -e PYTHONPATH="$flashtalk:$flashtalk/deps:/opt/tianyi/livetalk-deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-omniavatar)
+                required_label=io.github.aca-lab.tianyi.omniavatar
+                required_value=1
+                omniavatar=/opt/tianyi/omniavatar
+                runtime_env=(-e OMNIAVATAR_SOURCE="$omniavatar"
+                             -e PYTHONPATH="/workspace:$omniavatar:/opt/tianyi/livetalk-deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
+                             -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-phantom)
                 required_label=io.github.aca-lab.tianyi.phantom
                 required_value=1
