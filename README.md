@@ -1087,6 +1087,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HimawariMix v8 (M001320)](tianyi/models/himawari_mix_v8/) | [infer.py](tianyi/models/himawari_mix_v8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [IrisMix v2 (M001321)](tianyi/models/iris_mix_v2/) | [infer.py](tianyi/models/iris_mix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [SakuraMix v4 (M001322)](tianyi/models/sakura_mix_v4/) | [infer.py](tianyi/models/sakura_mix_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7 |
+| [MASt3R (M001323)](tianyi/models/mast3r/) | [infer.py](tianyi/models/mast3r/infer.py) | [evaluate.py · CO3D10 relative pose AUC@30°](evaluation/mast3r_co3d/evaluate.py) | 0.8691666666666666 |
 | [Clarity v3 (M001324)](tianyi/models/clarity_v3/) | [infer.py](tianyi/models/clarity_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [FLUX Animation2K LoRA (M001325)](tianyi/models/nerijs_flux_animation2k/) | [infer.py](tianyi/models/nerijs_flux_animation2k/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.93125 |
 | [FLUX Dark Fantasy Illustration v2 LoRA (M001326)](tianyi/models/nerijs_flux_dark_fantasy/) | [infer.py](tianyi/models/nerijs_flux_dark_fantasy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9125 |
