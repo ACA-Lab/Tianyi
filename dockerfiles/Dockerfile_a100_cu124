@@ -5151,3 +5151,16 @@ RUN root=/opt/tianyi/steadydancer-gguf \
     && /opt/comfy/bin/python -m pip install --no-deps --target "$root/deps" gguf==0.17.1 \
     && ln -s /opt/tianyi/flashhead/deps/pyloudnorm "$root/deps/"
 LABEL io.github.aca-lab.tianyi.steadydancer-gguf=1
+
+# UniAnimate uses its DiffSynth fork with the shared Wan and ONNX runtimes.
+ARG UNIANIMATE_REVISION=61d882c25385042f0cf5bcdaf6853238d9756d68
+COPY unianimate-dwpose.patch /tmp/unianimate-dwpose.patch
+RUN root=/opt/tianyi/unianimate \
+    && source="UniAnimate-DiT-$UNIANIMATE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/UniAnimate-DiT/tar.gz/$UNIANIMATE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/diffsynth" "$source/dwpose" "$source/run_align_pose.py" "$source/setup.py" \
+    && cp /opt/tianyi/krea2-diffsynth/LICENSE "$root/LICENSE-DiffSynth" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/unianimate-dwpose.patch \
+    && rm /tmp/unianimate-dwpose.patch
+LABEL io.github.aca-lab.tianyi.unianimate=1

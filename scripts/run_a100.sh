@@ -413,6 +413,19 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/mobilewan/scripts:/opt/tianyi/mobilewan
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-unianimate|a100-cu124-unianimate-cpu)
+                required_label=io.github.aca-lab.tianyi.unianimate
+                required_value=1
+                unianimate=/opt/tianyi/unianimate
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                    runtime_env=(-e PYTHONPATH="$unianimate:/opt/tianyi/ort1202:/opt/tianyi/tooncomposer/deps"
+                                 -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                else
+                    runtime_env=(-e PYTHONPATH="$unianimate:/opt/tianyi/lumina-mgpt/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/dfloat11/python:/opt/tianyi/controlnet-aux007:/opt/tianyi/flash-attn"
+                                 -e TOKENIZERS_PARALLELISM=false)
+                fi
+                ;;
             a100-cu124-steadydancer|a100-cu124-steadydancer-cpu)
                 required_label=io.github.aca-lab.tianyi.steadydancer
                 required_value=1
