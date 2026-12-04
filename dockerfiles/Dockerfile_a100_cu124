@@ -4111,3 +4111,16 @@ LABEL io.github.aca-lab.tianyi.ip-adapter-faceid=1
 
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/bernini-mlx         diffusers==0.35.2 accelerate==0.34.2 transformers==4.57.3     && PYTHONPATH=/opt/tianyi/bernini-mlx:/opt/tianyi/bernini-renderer/renderer:/opt/tianyi/bernini-renderer/veomni:/opt/tianyi/bernini-renderer/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn         /opt/python310/bin/python -c "from bernini.cli import build_pipeline; from diffusers import AutoencoderKLWan, WanTransformer3DModel"
 LABEL io.github.aca-lab.tianyi.bernini-mlx=1
+
+ARG OMNICONSISTENCY_REVISION=7ee629131893377916454ca2bfa0e0e6297cdf90
+RUN root=/opt/tianyi/omniconsistency \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/showlab/OmniConsistency/tar.gz/$OMNICONSISTENCY_REVISION" -o /tmp/omniconsistency.tgz \
+    && tar -xzf /tmp/omniconsistency.tgz -C "$root" --strip-components=1 "OmniConsistency-$OMNICONSISTENCY_REVISION/src_inference" \
+    && rm /tmp/omniconsistency.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.32.2 transformers==4.49.0 peft==0.14.0 pillow==11.0.0 einops==0.8.1 \
+        protobuf==5.29.3 requests==2.32.3 safetensors==0.5.2 sentencepiece==0.2.0 \
+    && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python \
+        -c "from src_inference.pipeline import FluxPipeline; from src_inference.lora_helper import set_single_lora"
+LABEL io.github.aca-lab.tianyi.omniconsistency=1

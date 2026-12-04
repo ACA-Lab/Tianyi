@@ -1,0 +1,16 @@
+{
+  "weights": {
+    "repo_id": "showlab/OmniConsistency",
+    "revision": "4e60b3494b29545ddf5552add74d1785fd041ba7"
+  },
+  "conditioning_adapter": "OmniConsistency.safetensors",
+  "style_adapter": "LoRAs/Oil_Painting_rank128_bf16.safetensors",
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 512,
+    "cond_size": 512
+  }
+}

@@ -1479,6 +1479,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OmniGen v1 (M001856)](tianyi/models/omnigen_v1/) | [infer.py](tianyi/models/omnigen_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
 | [OpenNiji (M001858)](tianyi/models/open_niji/) | [infer.py](tianyi/models/open_niji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [OpenNiji-V2 (M001859)](tianyi/models/open_niji_v2/) | [infer.py](tianyi/models/open_niji_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
+| [OmniConsistency (M001860)](tianyi/models/omniconsistency/) | [infer.py](tianyi/models/omniconsistency/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.468 |
 | [Show-1 Base (M001861)](tianyi/models/show_1_base/) | [infer.py](tianyi/models/show_1_base/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.699374 |
 | [Show-1 SR1 (M001862)](tianyi/models/show_1_sr1/) | [infer.py](tianyi/models/show_1_sr1/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.699374 |
 | [Show-1 SR2 (M001863)](tianyi/models/show_1_sr2/) | [infer.py](tianyi/models/show_1_sr2/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.699374 |

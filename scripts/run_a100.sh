@@ -1836,6 +1836,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hdm-xut/src)
                 ;;
+            a100-cu124-omniconsistency)
+                required_label=io.github.aca-lab.tianyi.omniconsistency
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/omniconsistency:/opt/tianyi/omniconsistency/deps)
+                ;;
             a100-cu124-omnigen|a100-cu124-libreflux)
                 required_label=io.github.aca-lab.tianyi.omnigen
                 required_value=1
