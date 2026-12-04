@@ -666,6 +666,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AiM Large (M000831)](tianyi/models/aim_large/) | [infer.py](tianyi/models/aim_large/infer.py) | [evaluate.py · ImageNetV2 KID](evaluation/imagenetv2_kid/evaluate.py) | 0.01791564703677399 |
 | [AiM XL (M000832)](tianyi/models/aim_xlarge/) | [infer.py](tianyi/models/aim_xlarge/infer.py) | [evaluate.py · ImageNetV2 KID](evaluation/imagenetv2_kid/evaluate.py) | 0.012155601483585854 |
 | [Wan-Alpha (M000836)](tianyi/models/wan_alpha_native/) | [infer.py](tianyi/models/wan_alpha_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.618756 |
+| [Wan-Alpha v2 (M000837)](tianyi/models/wan_alpha_v2/) | [infer.py](tianyi/models/wan_alpha_v2/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.705577 |
 | [Wan-Alpha ComfyUI (M000838)](tianyi/models/wan_alpha_comfy/) | [infer.py](tianyi/models/wan_alpha_comfy/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.618896 |
 | [WindowSeat (M000841)](tianyi/models/windowseat/) | [infer.py](tianyi/models/windowseat/infer.py) | [evaluate.py · SIR2-500 weighted PSNR](evaluation/windowseat/evaluate.py) | 25.76861724 dB |
 | [ArtGAN (M000842)](tianyi/models/artgan/) | [infer.py](tianyi/models/artgan/infer.py) | [evaluate.py · NGA KID/FID](evaluation/nga_artgan/evaluate.py) | KID=0.175661 ± 0.003058; FID=205.798913 |

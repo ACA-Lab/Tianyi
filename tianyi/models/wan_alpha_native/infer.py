@@ -5,6 +5,7 @@ import io
 import json
 import os
 import sys
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -20,7 +21,7 @@ def merged_checkpoint(config):
     revisions = "-".join(
         config[asset]["revision"] for asset in ("base", "target", "lightx2v")
     )
-    return Path(torch.hub.get_dir()) / "wan-alpha-v1" / revisions
+    return Path(torch.hub.get_dir()) / "wan-alpha" / revisions
 
 
 def prepare_weights(config):
@@ -29,6 +30,8 @@ def prepare_weights(config):
 
     base = snapshot_download(**config["base"])
     hf_hub_download(**config["target"], filename=config["decoder"])
+    if mask := config.get("gaussian_mask"):
+        hf_hub_download(**config["target"], filename=mask["filename"])
     merged = merged_checkpoint(config)
     merged.parent.mkdir(parents=True, exist_ok=True)
     with merged.with_suffix(".lock").open("a") as lock:
@@ -112,16 +115,26 @@ def generate(config, requests):
         dit_fsdp=True,
         use_usp=True,
     )
+    sample = pipe.generate
+    if mask := config.get("gaussian_mask"):
+        mask_file = hf_hub_download(
+            **config["target"], filename=mask["filename"], local_files_only=True
+        )
+        gaussian = torch.load(mask_file, weights_only=True, map_location="cpu").to(
+            pipe.device, dtype=torch.bfloat16
+        )
+        sample = partial(pipe.generate_mask, mask["alpha_shift_mean"], gaussian)
+
     for row in requests:
-        video = pipe.generate(row["prompt"], seed=row["seed"], **config["sampling"])
+        video = sample(row["prompt"], seed=row["seed"], **config["sampling"])
         if rank == 0:
             save_outputs(*video, output=Path(row["output"]), fps=config["fps"])
         dist.barrier()
     dist.destroy_process_group()
 
 
-def main():
-    config = json.loads(CONFIG.read_text())
+def main(config_path=CONFIG):
+    config = json.loads(config_path.read_text())
     if sys.argv[1:] == ["--prepare"]:
         prepare_weights(config)
         return

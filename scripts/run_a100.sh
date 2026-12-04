@@ -848,10 +848,11 @@ case "$profile" in
                 runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/wan22-torch25:/opt/tianyi/wan22-a14b:/opt/tianyi/diffusers038
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
                 ;;
-            a100-cu124-wan-alpha-v1)
-                required_label=io.github.aca-lab.tianyi.wan-alpha-v1
+            a100-cu124-wan-alpha-v1|a100-cu124-wan-alpha-v2)
+                wan_alpha=${profile#a100-cu124-}
+                required_label="io.github.aca-lab.tianyi.$wan_alpha"
                 required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan-alpha-v1:/opt/python310/lib/python3.10/site-packages:/opt/tianyi/skyreels-parallel:/opt/tianyi/flash-attn
+                runtime_env=(-e PYTHONPATH="/opt/tianyi/$wan_alpha":/opt/python310/lib/python3.10/site-packages:/opt/tianyi/skyreels-parallel:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
             a100-cu124-morphic-frames-to-video)

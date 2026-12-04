@@ -1,0 +1,23 @@
+--- a/wan/text2video_dora_lightx2v.py
++++ b/wan/text2video_dora_lightx2v.py
+@@ -382,12 +382,10 @@
+ 
+-        gauss_mask_4d = gauss_mask.unsqueeze(1) 
+-    
+-        resized_4d = torch.nn.functional.interpolate(
+-            gauss_mask_4d,
+-            size=(noise[0].shape[2], noise[0].shape[3]), 
+-            mode='bilinear', 
+-            align_corners=False 
+-        )
+-        gauss_mask = resized_4d.squeeze(1)  
+-        
++        # Resize [T, H, W] to the latent clip grid and broadcast across channels.
++        gauss_mask = torch.nn.functional.interpolate(
++            gauss_mask[None, None],
++            size=noise[0].shape[1:],
++            mode='trilinear',
++            align_corners=False
++        )[0]
++
+         # mean shift
