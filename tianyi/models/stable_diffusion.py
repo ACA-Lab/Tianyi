@@ -120,17 +120,18 @@ def _load_embedded_pipeline(checkpoint, base, scheduler, *, upcast_vae=True):
         base, subfolder="feature_extractor", local_files_only=True
     )
     components = {"feature_extractor": processor}
+    config = str(base)
     if upcast_vae:
         components["vae"] = Float32Decoder.from_single_file(
             checkpoint,
-            config=base,
+            config=config,
             subfolder="vae",
             torch_dtype=torch.float16,
             local_files_only=True,
         )
     pipe = StableDiffusionPipeline.from_single_file(
         checkpoint,
-        config=base,
+        config=config,
         scheduler=scheduler,
         safety_checker=None,
         torch_dtype=torch.float16,
