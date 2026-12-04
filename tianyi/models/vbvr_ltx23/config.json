@@ -1,0 +1,49 @@
+{
+  "base": {
+    "repo_id": "DiffSynth-Studio/LTX-2.3-Repackage",
+    "revision": "d163e939963ce74f7aff359dd08a0ac2df675ec8",
+    "files": {
+      "transformer.safetensors": "4021465105c418debc0d5e94740f78ed5298875522e192ac18e0e3556ebf13d2",
+      "text_encoder_post_modules.safetensors": "696d5b5759cd69fa941f7dd79014a9b894ab503f22ed671d3456ad985e34a718",
+      "video_vae_decoder.safetensors": "d454727f9b16aab505c85a603d5200596544a41fb775334505d3193d0eb5a20b",
+      "audio_vae_decoder.safetensors": "d5db0d253c8fc9b91aef28334a6fde9fb4e6261933b334e3a09115bbe4248134",
+      "audio_vocoder.safetensors": "079cdfb30f558f7d72c0e588276b1523ab2fc13144a0bde6caa06e38e307c7c6",
+      "video_vae_encoder.safetensors": "3372aa929551c0a08b28575e055fa6e2ad8bf07b22bc873098a7c67dec9fe33d"
+    }
+  },
+  "gemma": {
+    "repo_id": "google/gemma-3-12b-it-qat-q4_0-unquantized",
+    "revision": "deed6032d2e7230663a8fbb839dd895c528bfe96",
+    "files": {
+      "model-00001-of-00005.safetensors": "e6fb899db428481aafb45a20130457df6e247e7cb03b7d9f01ee4bc2a9a08138",
+      "model-00002-of-00005.safetensors": "d251e7fe9799d529405ddb61705a44cd700bd30a8b66a8d44ae26ddf8365dbc6",
+      "model-00003-of-00005.safetensors": "0684ef801385f0669a0b3e4ab160c50877efdbfa40eb97788595985de2743e78",
+      "model-00004-of-00005.safetensors": "b4b964e6526f81ccfa625c900b72ce92d5e0fd2debb75998763038ad06b9c541",
+      "model-00005-of-00005.safetensors": "4ef2de8f93e165b4e02425769fc566000b0674256ef0c3a27b23a0d45eb12088",
+      "model.safetensors.index.json": "788cc42a1a92835df62d9a3791f47105f63504c7c404637a73288e9b11bc7b82",
+      "config.json": "72ba569f583e58bfd39e192d859bc0c0905c3d08b2d0d4e520b7f8543fc87cdc",
+      "configuration.json": "7f5e4dab8f262b1731914cb110764c86dbfc0459a136de7cc3ae4ae375edc828",
+      "tokenizer.json": "7d4046bf0505a327dd5a0abbb427ecd4fc82f99c2ceaa170bc61ecde12809b0c",
+      "tokenizer_config.json": "31e860fdfa360fa5aa58fe93252799facde5a52d1352f77d45978ab2a7e9eeb1",
+      "special_tokens_map.json": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397",
+      "added_tokens.json": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946",
+      "generation_config.json": "13da6aad6852a008419f46df754b3452fc96387a4213c25811509d474e5a4776",
+      "preprocessor_config.json": "f688d6bb20c5017601c4011de7ca656da8485b540b05013efdaf986c0fcc918d",
+      "processor_config.json": "3ffd5f11778dc73e2b69b3c00535e4121e1badf7018136263cd17b5b34fbaa53",
+      "chat_template.json": "fe16baf728db49457cde32802cd7efc0ac8a7a9877dbe22fe3322b2d9dc6ccd9"
+    }
+  },
+  "lora": {
+    "repo_id": "Video-Reason/VBVR-LTX2.3-diffsynth",
+    "revision": "05d6c61f4b53612c308bfa784e6e83ba6438d01a",
+    "filename": "lora.safetensors"
+  },
+  "sampling": {
+    "width": 576,
+    "height": 320,
+    "num_frames": 33,
+    "num_inference_steps": 40,
+    "negative_prompt": "blurry, distorted face, extra limbs, frozen frame, flickering, artifacts, inconsistent identity, silent audio"
+  },
+  "fps": 16
+}
