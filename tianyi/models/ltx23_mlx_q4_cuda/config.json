@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "repo_id": "Hippotes/LTX-2.3-quants",
+      "revision": "a33479850859ba43185520e6b05c36dee3f38dee",
+      "filename": "ltx-2.3-22b-distilled-1.1-int4-convrot-simple.safetensors",
+      "folder": "checkpoints"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_decoded_frames": 121
+}
