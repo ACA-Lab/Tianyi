@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "bytedance-research/HuMo",
+    "revision": "3a4a1610d399a5cbb932d54dc229944029803ff7",
+    "allow_patterns": ["HuMo-1.7B/ema.pth", "zero_vae_129frame.pt"]
+  },
+  "wan_components": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "whisper": {
+    "repo_id": "openai/whisper-large-v3",
+    "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+    "allow_patterns": ["config.json", "model.safetensors", "preprocessor_config.json"]
+  },
+  "generation": {
+    "width": 832,
+    "height": 480,
+    "frames": 97,
+    "fps": 25,
+    "scale_t": 7.0,
+    "scale_i": 4.0,
+    "scale_a": 7.5
+  },
+  "steps": 50,
+  "shift": 5.0,
+  "solver": "unipc"
+}

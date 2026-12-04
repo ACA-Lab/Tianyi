@@ -133,6 +133,11 @@ case "$profile" in
                              -e PYTHONPATH=/opt/tianyi/ati:/opt/tianyi/transformers457:/opt/tianyi/skyreels-parallel:/opt/tianyi/flash-attn
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-humo)
+                required_label=io.github.aca-lab.tianyi.humo
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/humo:/opt/tianyi/humo/humo:/opt/tianyi/humo/deps:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-alayaworld)
                 required_label=io.github.aca-lab.tianyi.alayaworld
                 required_value=1

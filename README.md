@@ -238,6 +238,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LAMP Qwen2.5-VL (M000276)](tianyi/models/lamp_qwen25_vl/) | [infer.py](tianyi/models/lamp_qwen25_vl/infer.py) | [evaluate.py · Motion21 exact tags](evaluation/lamp_motion21/evaluate.py) | 0.9523809524 |
 | [ATI (M000277)](tianyi/models/ati/) | [infer.py](tianyi/models/ati/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.843435 |
 | [OneReward (M000279)](tianyi/models/onereward/) | [infer.py](tianyi/models/onereward/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.438 |
+| [HuMo 1.7B (M000278)](tianyi/models/humo_1_7b/) | [infer.py](tianyi/models/humo_1_7b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.822169 |
 | [UMO OmniGen2 (M000281)](tianyi/models/umo_omnigen2/) | [infer.py](tianyi/models/umo_omnigen2/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.666 |
 | [UNO (M000282)](tianyi/models/uno/) | [infer.py](tianyi/models/uno/infer.py) | [evaluate.py · COCO reference GenEval100](evaluation/geneval/evaluate.py) | 0.2375 |
 | [USO (M000283)](tianyi/models/uso/) | [infer.py](tianyi/models/uso/infer.py) | [evaluate.py · Fixed reference GenEval100](evaluation/geneval/evaluate.py) | 0.0625 |
