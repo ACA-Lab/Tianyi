@@ -1,0 +1,41 @@
+{
+  "models": [
+    {
+      "repo_id": "jayn7/HunyuanVideo-1.5_I2V_720p-GGUF",
+      "revision": "f672cf282319e1c5174da16041c3d97ab4262f2c",
+      "filename": "720p/hunyuanvideo1.5_720p_i2v-Q4_K_S.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/HunyuanVideo_1.5_repackaged",
+      "revision": "1405a2b738c29b890cf6d03fc038d8d3e92eeed7",
+      "filename": "split_files/clip_vision/sigclip_vision_patch14_384.safetensors",
+      "folder": "clip_vision"
+    },
+    {
+      "repo_id": "Comfy-Org/HunyuanVideo_1.5_repackaged",
+      "revision": "1405a2b738c29b890cf6d03fc038d8d3e92eeed7",
+      "filename": "split_files/text_encoders/byt5_small_glyphxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/HunyuanVideo_1.5_repackaged",
+      "revision": "1405a2b738c29b890cf6d03fc038d8d3e92eeed7",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/HunyuanVideo_1.5_repackaged",
+      "revision": "1405a2b738c29b890cf6d03fc038d8d3e92eeed7",
+      "filename": "split_files/vae/hunyuanvideo15_vae_fp16.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "3",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ]
+}
