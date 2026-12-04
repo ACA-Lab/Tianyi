@@ -293,6 +293,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/varedit:/opt/tianyi/varedit/deps:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-mobilewan)
+                required_label=io.github.aca-lab.tianyi.mobilewan
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/mobilewan/scripts:/opt/tianyi/mobilewan
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                ;;
             a100-cu124-opensora-v2)
                 required_label=io.github.aca-lab.tianyi.opensora-v2
                 required_value=1

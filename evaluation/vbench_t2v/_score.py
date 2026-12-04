@@ -94,12 +94,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metric-name", default="vbench_macro_mean_16")
     parser.add_argument("--expected-frames", type=int)
+    parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--framewise-background", action="store_true")
     args = parser.parse_args()
     output = Path("/outputs")
     work = output / "vbench"
     work.mkdir(exist_ok=True)
-    fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
+    fixture_path = args.fixtures or Path(__file__).with_name("fixtures.json")
+    fixtures = json.loads(fixture_path.read_text())
     for row in fixtures:
         video = output / "videos" / (row["fixture_id"] + ".mp4")
         frames = decode_all_frames(video)
@@ -152,8 +154,8 @@ def main():
         if not math.isfinite(score):
             raise ValueError(f"Non-finite VBench score for {dim}")
         scores[dim] = score
-    if len(scores) != 16 or len(fixtures) != 15:
-        raise ValueError("The frozen protocol requires 15 clips and 16 dimensions")
+    if len(scores) != 16 or (args.fixtures is None and len(fixtures) != 15):
+        raise ValueError("Incomplete VBench coverage for the frozen protocol")
     metrics = {
         **{"vbench_" + k: v for k, v in scores.items()},
         args.metric_name: sum(scores.values()) / 16,

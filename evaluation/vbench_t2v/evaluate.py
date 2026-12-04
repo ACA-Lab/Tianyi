@@ -11,7 +11,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def evaluate_variant(model, dest, options, *, variant=None):
     dest.mkdir(parents=True, exist_ok=True)
-    fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
+    sample_count = options.get("vbench_sample_count", 15)
+    fixture_file = (
+        "fixtures.json" if sample_count == 15 else f"fixtures{sample_count}.json"
+    )
+    fixtures = json.loads(Path(__file__).with_name(fixture_file).read_text())
     with (dest / "requests.jsonl").open("w") as file:
         for row in fixtures:
             req = {
@@ -42,6 +46,8 @@ def evaluate_variant(model, dest, options, *, variant=None):
         "-m",
         f"evaluation.vbench_t2v.{score_module}",
     ]
+    if sample_count != 15:
+        cmd.extend(["--fixtures", f"/workspace/evaluation/vbench_t2v/{fixture_file}"])
     if dimensions := options.get("vbench_assigned_dimensions"):
         cmd.extend(["--assigned-dimensions", *dimensions])
     if metric := options.get("vbench_metric"):
@@ -68,7 +74,7 @@ def main():
     protocol = (
         "vbench-custom-pose15"
         if options.get("vbench_mode") == "custom_input"
-        else "vbench-t2v15"
+        else f"vbench-t2v{options.get('vbench_sample_count', 15)}"
     )
     dest = ((args.output_dir or Path("outputs") / args.model) / protocol).resolve()
     variants = options.get("vbench_variants")
