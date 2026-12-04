@@ -1,0 +1,5 @@
+{
+  "repo_id": "tencent/Hunyuan3D-1",
+  "revision": "7f7078deffe1426309a24b39e80909121ffeb4f4",
+  "allow_patterns": ["mvd_std/*", "svrm/svrm.safetensors"]
+}

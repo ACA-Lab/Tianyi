@@ -3,18 +3,12 @@
 import argparse
 import json
 from pathlib import Path
-from zipfile import ZipFile
 
 import numpy as np
 import torch
 from PIL import Image
 
-from evaluation.gso_registered_data import (
-    FIXTURES,
-    fetch_reference,
-    rendering_archive,
-    save_checked,
-)
+from evaluation.gso_registered_data import prepare_registered_rgb
 from evaluation.gso_similarity import score_mesh
 from tianyi.models.instantmesh.infer import (
     export_mesh,
@@ -25,31 +19,16 @@ from tianyi.models.instantmesh.infer import (
 )
 
 
-def prepare(output):
-    fixtures = [
-        row for row in json.loads(FIXTURES.read_text()) if "gt_transform" in row
-    ]
-    with ZipFile(rendering_archive()) as archive:
-        for row in fixtures[:10]:
-            key = row["object_key"]
-            directory = output / key.rsplit("/", 1)[-1]
-            directory.mkdir(parents=True, exist_ok=True)
-            rgb = archive.read(f"{key}/rgb/000000.png")
-            save_checked(directory / "input.png", rgb, row["rgb_sha256"])
-            fetch_reference(row, directory)
-            yield row, directory
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/gso_instantmesh")
     )
     output = parser.parse_args().output_dir
-    fixtures = list(prepare(output))
+    fixtures = list(prepare_registered_rgb(output, count=10))
     sources = load_sources()
     diffusion = load_diffusion(sources)
-    for row, directory in fixtures:
+    for _, row, directory in fixtures:
         with Image.open(directory / "input.png") as image:
             views = generate_views(diffusion, image, row["seed"], steps=8)
         views.save(directory / "views.png")
@@ -57,7 +36,7 @@ def main():
     torch.cuda.empty_cache()
     reconstructor = load_reconstructor(sources)
     scores = []
-    for row, directory in fixtures:
+    for _, row, directory in fixtures:
         mesh = directory / "mesh.obj"
         with Image.open(directory / "views.png") as views:
             export_mesh(reconstructor, views, mesh)

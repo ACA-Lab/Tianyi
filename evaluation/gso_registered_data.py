@@ -1,8 +1,10 @@
 """Fetch the public render archive and registered GSO reference meshes."""
 
 import hashlib
+import json
 from pathlib import Path
 from urllib.request import urlopen
+from zipfile import ZipFile
 
 import gdown
 
@@ -33,3 +35,19 @@ def fetch_reference(row, directory):
         with urlopen(row["mesh_url"], timeout=90) as stream:
             save_checked(path, stream.read(), row["mesh_sha256"])
     return path
+
+
+def prepare_registered_rgb(output, count):
+    fixtures = json.loads(FIXTURES.read_text())
+    registered = [
+        (index, row) for index, row in enumerate(fixtures) if "gt_transform" in row
+    ]
+    with ZipFile(rendering_archive()) as archive:
+        for index, row in registered[:count]:
+            key = row["object_key"]
+            directory = output / key.rsplit("/", 1)[-1]
+            directory.mkdir(parents=True, exist_ok=True)
+            rgb = archive.read(f"{key}/rgb/000000.png")
+            save_checked(directory / "input.png", rgb, row["rgb_sha256"])
+            fetch_reference(row, directory)
+            yield index, row, directory

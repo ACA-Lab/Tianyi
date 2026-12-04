@@ -1,0 +1,36 @@
+--- a/infer/gif_render.py
++++ b/infer/gif_render.py
+@@ -0,0 +1 @@
++# Modified by Tianyi to defer optional rendering and training imports.
+@@ -28 +28,0 @@
+-from svrm.ldm.vis_util import render_func
+@@ -49,0 +50,2 @@
++        from svrm.ldm.vis_util import render_func
++
+--- a/svrm/predictor.py
++++ b/svrm/predictor.py
+@@ -0,0 +1 @@
++# Modified by Tianyi to defer optional rendering and training imports.
+@@ -36 +36,0 @@
+-from .ldm.vis_util import render_func
+--- a/svrm/ldm/models/svrm.py
++++ b/svrm/ldm/models/svrm.py
+@@ -0,0 +1 @@
++# Modified by Tianyi to defer optional rendering and training imports.
+@@ -73 +73,0 @@
+-from ..vis_util import render_func
+--- a/svrm/ldm/utils/ops.py
++++ b/svrm/ldm/utils/ops.py
+@@ -0,0 +1 @@
++# Modified by Tianyi to defer optional rendering and training imports.
+@@ -11 +11,0 @@
+-from igl import fast_winding_number_for_meshes, point_mesh_squared_distance, read_obj
+@@ -441,0 +442,2 @@
++        from igl import fast_winding_number_for_meshes
++
+@@ -450,0 +453,2 @@
++        from igl import point_mesh_squared_distance
++
+@@ -479,0 +484,2 @@
++        from igl import read_obj
++
