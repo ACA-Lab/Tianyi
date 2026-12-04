@@ -1,0 +1,24 @@
+--- a/src/models/encoder/dino_wrapper.py
++++ b/src/models/encoder/dino_wrapper.py
+@@ -17 +17 @@
+-from transformers import ViTImageProcessor
++from transformers import ViTConfig, ViTImageProcessor
+@@ -67,14 +67,4 @@
+-    def _build_dino(model_name: str, proxy_error_retries: int = 3, proxy_error_cooldown: int = 5):
+-        import requests
+-        try:
+-            model = ViTModel.from_pretrained(model_name, add_pooling_layer=False)
+-            processor = ViTImageProcessor.from_pretrained(model_name)
+-            return model, processor
+-        except requests.exceptions.ProxyError as err:
+-            if proxy_error_retries > 0:
+-                print(f"Huggingface ProxyError: Retrying in {proxy_error_cooldown} seconds...")
+-                import time
+-                time.sleep(proxy_error_cooldown)
+-                return DinoWrapper._build_dino(model_name, proxy_error_retries - 1, proxy_error_cooldown)
+-            else:
+-                raise err
++    def _build_dino(model_name: str):
++        config = ViTConfig.from_pretrained(model_name)
++        model = ViTModel(config, add_pooling_layer=False)
++        return model, ViTImageProcessor.from_pretrained(model_name)

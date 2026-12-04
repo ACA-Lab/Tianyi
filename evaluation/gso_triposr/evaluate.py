@@ -5,14 +5,17 @@ import hashlib
 import io
 import json
 from pathlib import Path
-from urllib.request import urlopen
 from zipfile import ZipFile
 
-import gdown
 import numpy as np
 from PIL import Image
 
-from evaluation.gso_geometry._dataset import GSO_SHA256, GSO_URL
+from evaluation.gso_registered_data import (
+    FIXTURES,
+    fetch_reference,
+    rendering_archive,
+    save_checked,
+)
 from evaluation.gso_similarity import score_mesh
 from tianyi.models.triposr.infer import export_mesh, foreground_on_gray, load_model
 
@@ -26,22 +29,9 @@ def prepare_input(rgb_bytes, depth_bytes):
     return foreground_on_gray(image)
 
 
-def save_checked(path, data, digest):
-    if hashlib.sha256(data).hexdigest() != digest:
-        raise ValueError(f"Unexpected data for {path.name}")
-    path.write_bytes(data)
-
-
 def prepare(output):
-    cache = Path.home() / ".cache/torch/gso"
-    cache.mkdir(parents=True, exist_ok=True)
-    filename = gdown.cached_download(
-        GSO_URL,
-        path=str(cache / "google_scanned_objects_renderings.zip"),
-        hash="sha256:" + GSO_SHA256,
-    )
-    fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
-    with ZipFile(filename) as archive:
+    fixtures = json.loads(FIXTURES.read_text())
+    with ZipFile(rendering_archive()) as archive:
         for row in fixtures:
             key = row["object_key"]
             directory = output / key.rsplit("/", 1)[-1]
@@ -60,10 +50,7 @@ def prepare(output):
                 directory / "input.png", encoded.getvalue(), row["input_sha256"]
             )
             if "mesh_url" in row:
-                reference = directory / "reference.obj"
-                if not reference.exists():
-                    with urlopen(row["mesh_url"], timeout=90) as stream:
-                        save_checked(reference, stream.read(), row["mesh_sha256"])
+                fetch_reference(row, directory)
             yield row, directory
 
 

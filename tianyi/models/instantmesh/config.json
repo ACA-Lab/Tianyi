@@ -1,0 +1,30 @@
+{
+  "checkpoint": {
+    "repo_id": "TencentARC/InstantMesh",
+    "revision": "b785b4ecfb6636ef34a08c748f96f6a5686244d0",
+    "allow_patterns": ["diffusion_pytorch_model.bin", "instant_mesh_large.ckpt"]
+  },
+  "zero123plus": {
+    "repo_id": "sudo-ai/zero123plus-v1.2",
+    "revision": "2da07e89919e1a130c9b5add1584c70c7aa065fd",
+    "allow_patterns": [
+      "model_index.json",
+      "feature_extractor_clip/preprocessor_config.json",
+      "feature_extractor_vae/preprocessor_config.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/*",
+      "unet/config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors",
+      "vision_encoder/config.json",
+      "vision_encoder/model.safetensors"
+    ]
+  },
+  "image_encoder": {
+    "repo_id": "facebook/dino-vitb16",
+    "revision": "f205d5d8e640a89a2b8ef0369670dfc37cc07fc2",
+    "allow_patterns": ["config.json", "preprocessor_config.json"]
+  }
+}

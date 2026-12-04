@@ -3728,3 +3728,16 @@ RUN root=/opt/tianyi/triposr \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/triposr-inference.patch \
     && rm /tmp/triposr-inference.patch
 LABEL io.github.aca-lab.tianyi.triposr=1
+
+# InstantMesh shares the CUDA rasterizer and xatlas from the geometry environment.
+ARG INSTANTMESH_REVISION=08822c52fdc399b93ea00e4fa9e596344ed52ccc
+COPY instantmesh-inference.patch /tmp/instantmesh-inference.patch
+RUN root=/opt/tianyi/instantmesh \
+    && source="InstantMesh-$INSTANTMESH_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/InstantMesh/tar.gz/$INSTANTMESH_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src" "$source/zero123plus" \
+            "$source/configs/instant-mesh-large.yaml" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/instantmesh-inference.patch \
+    && rm /tmp/instantmesh-inference.patch
+LABEL io.github.aca-lab.tianyi.instantmesh=1

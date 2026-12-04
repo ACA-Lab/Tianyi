@@ -1578,6 +1578,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HY3D-Bench 2048-token baseline (M002031)](tianyi/models/hy3d_bench_2048/) | [infer.py](tianyi/models/hy3d_bench_2048/infer.py) | [evaluate.py · HY3D-Bench single-object Chamfer](evaluation/hy3d_test_object/evaluate.py) | 0.023751254824746184 |
 | [Tencent SRPO (M002032)](tianyi/models/tencent_srpo/) | [infer.py](tianyi/models/tencent_srpo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [TencentARC Flux-Mini (M002036)](tianyi/models/tencent_flux_mini/) | [infer.py](tianyi/models/tencent_flux_mini/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
+| [InstantMesh Large (M002039)](tianyi/models/instantmesh/) | [infer.py](tianyi/models/instantmesh/infer.py) | [evaluate.py · GSO10 symmetric squared Chamfer](evaluation/gso_instantmesh/evaluate.py) | 0.0057411405921107585 |
 | [MotionCrafter (M002040)](tianyi/models/motioncrafter/) | [infer.py](tianyi/models/motioncrafter/infer.py) | [evaluate.py · Sintel 8-frame RMSE](evaluation/sintel_motioncrafter/evaluate.py) | 0.2616516165 |
 | [PhotoMaker V1 (M002042)](tianyi/models/photomaker_v1/) | [infer.py](tianyi/models/photomaker_v1/infer.py) | [evaluate.py · COCO face identity](evaluation/coco_face_identity/evaluate.py) | 0.07022222574847768 |
 | [PhotoMaker V2 (M002043)](tianyi/models/photomaker_v2/) | [infer.py](tianyi/models/photomaker_v2/infer.py) | [evaluate.py · COCO face identity](evaluation/coco_face_identity/evaluate.py) | 0.09153604881602079 |
