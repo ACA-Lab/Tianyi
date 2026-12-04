@@ -1,6 +1,7 @@
 """Measure face detection coverage and reference identity on the 100 generated images."""
 
 import json
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,7 +12,7 @@ from insightface.app import FaceAnalysis
 from tianyi.models.insightface_models import extract_pack
 
 
-def embedding(detector, path):
+def embedding(detector, path, pack):
     image = cv2.imread(str(path))
     if image is None:
         raise ValueError(f"Could not decode {path}")
@@ -19,27 +20,32 @@ def embedding(detector, path):
     if not faces:
         return None
     face = max(faces, key=lambda item: np.prod(item.bbox[2:] - item.bbox[:2]))
+    if pack == "buffalo_l":
+        values = np.asarray(face.normed_embedding, dtype=np.float64)
+        return values if np.isfinite(values).all() else None
     values = np.asarray(face.embedding, dtype=np.float64)
     norm = np.linalg.norm(values)
     return values / norm if norm and np.isfinite(values).all() else None
 
 
-def cosines(output):
+def cosines(output, pack):
     with TemporaryDirectory(prefix="identity-score-") as directory:
-        extract_pack(Path(directory), "antelopev2")
+        extract_pack(Path(directory), pack)
         detector = FaceAnalysis(
-            name="antelopev2",
+            name=pack,
             root=directory,
             providers=["CPUExecutionProvider"],
             allowed_modules=["detection", "recognition"],
         )
         detector.prepare(ctx_id=-1, det_size=(640, 640))
-        reference = embedding(detector, output / "reference.png")
+        reference = embedding(detector, output / "reference.png", pack)
         if reference is None:
             raise ValueError("The reference image has no detectable face")
         scores = []
         for index in range(100):
-            candidate = embedding(detector, output / "images" / f"{index:03d}.png")
+            candidate = embedding(
+                detector, output / "images" / f"{index:03d}.png", pack
+            )
             scores.append(
                 None
                 if candidate is None
@@ -75,7 +81,7 @@ def summarize(scores):
 
 if __name__ == "__main__":
     output = Path("/outputs")
-    result = summarize(cosines(output))
+    result = summarize(cosines(output, sys.argv[1]))
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(
         json.dumps(

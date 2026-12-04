@@ -291,6 +291,11 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-photomaker-v1)
+                required_label=io.github.aca-lab.tianyi.photomaker
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/photomaker:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages)
+                ;;
             a100-cu124-photomaker)
                 required_label=io.github.aca-lab.tianyi.photomaker
                 required_value=1

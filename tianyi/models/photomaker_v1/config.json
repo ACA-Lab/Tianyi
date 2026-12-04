@@ -1,0 +1,16 @@
+{
+  "adapter": {
+    "repo_id": "TencentARC/PhotoMaker",
+    "revision": "f68f8e6309bf213d28d68230abff0ccc92de9f30",
+    "filename": "photomaker-v1.bin"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 768,
+    "num_inference_steps": 16,
+    "start_merge_step": 3,
+    "negative_prompt": "low quality, distorted, cartoon",
+    "num_images_per_prompt": 1
+  },
+  "face_model": "buffalo_l"
+}

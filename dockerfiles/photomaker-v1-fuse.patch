@@ -1,0 +1,9 @@
+--- a/photomaker/model.py
++++ b/photomaker/model.py
+@@ -48,4 +48,6 @@
+     def fuse_fn(self, prompt_embeds, id_embeds):
++        if prompt_embeds.shape[0] == 2 * id_embeds.shape[0]:
++            id_embeds = id_embeds.repeat_interleave(2, dim=0)
+         stacked_id_embeds = torch.cat([prompt_embeds, id_embeds], dim=-1)
+         stacked_id_embeds = self.mlp1(stacked_id_embeds) + prompt_embeds
+         stacked_id_embeds = self.mlp2(stacked_id_embeds)

@@ -7,14 +7,12 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import torch
-from diffusers import EulerDiscreteScheduler
-from huggingface_hub import hf_hub_download
-from photomaker import FaceAnalysis2, PhotoMakerStableDiffusionXLPipeline, analyze_faces
+from photomaker import FaceAnalysis2, analyze_faces
 from PIL import Image
 
 from tianyi.models.image_to_image import read_requests
 from tianyi.models.insightface_models import extract_pack
-from tianyi.models.modelscope_files import download_files
+from tianyi.models.photomaker_sdxl import load_pipeline
 
 
 @lru_cache(maxsize=1)
@@ -26,22 +24,6 @@ def read_identity(detector, path):
         raise ValueError(f"No face detected in {path}")
     embedding = torch.from_numpy(np.asarray(faces[0]["embedding"])).float()
     return reference, embedding.unsqueeze(0)
-
-
-def load_pipeline(config):
-    base = download_files(**config["base"])
-    adapter = Path(hf_hub_download(**config["adapter"]))
-    pipe = PhotoMakerStableDiffusionXLPipeline.from_pretrained(
-        base, torch_dtype=torch.float16, local_files_only=True
-    )
-    pipe.load_photomaker_adapter(
-        str(adapter.parent), subfolder="", weight_name=adapter.name, trigger_word="img"
-    )
-    pipe.fuse_lora()
-    pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config)
-    pipe.enable_model_cpu_offload()
-    pipe.id_encoder.to("cuda", dtype=torch.float16)
-    return pipe
 
 
 @torch.inference_mode()
@@ -58,7 +40,7 @@ def main():
             allowed_modules=["detection", "recognition"],
         )
         detector.prepare(ctx_id=0, det_size=(640, 640))
-        pipe = load_pipeline(config)
+        pipe = load_pipeline(config["adapter"], "v2")
         for row in requests:
             reference, embedding = read_identity(detector, Path(row["image"]))
             image = pipe(
