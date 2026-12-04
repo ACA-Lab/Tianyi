@@ -1,0 +1,155 @@
+{
+  "37": {
+    "class_type": "WanAlphaBase",
+    "inputs": {}
+  },
+  "59": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "37",
+        0
+      ],
+      "lora_name": "lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "65": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "59",
+        0
+      ],
+      "lora_name": "epoch-13-1500_changed.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "48": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "65",
+        0
+      ],
+      "shift": 5.0
+    }
+  },
+  "38": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp16.safetensors",
+      "type": "wan",
+      "device": "default"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "38",
+        0
+      ],
+      "text": "Medium shot. A little girl holds a bubble wand and blows out colorful bubbles that float and pop in the air. The background of this video is transparent. Realistic style."
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "38",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "40": {
+    "class_type": "EmptyHunyuanLatentVideo",
+    "inputs": {
+      "width": 832,
+      "height": 480,
+      "length": 33,
+      "batch_size": 1
+    }
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "48",
+        0
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "latent_image": [
+        "40",
+        0
+      ],
+      "seed": 129212191626761,
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "39": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan_alpha_2.1_vae_rgb_channel.safetensors.safetensors"
+    }
+  },
+  "51": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan_alpha_2.1_vae_alpha_channel.safetensors.safetensors"
+    }
+  },
+  "8": {
+    "class_type": "WanAlphaDecode",
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    }
+  },
+  "52": {
+    "class_type": "WanAlphaDecode",
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "51",
+        0
+      ]
+    }
+  },
+  "73": {
+    "class_type": "WanAlphaSave",
+    "inputs": {
+      "images_rgb": [
+        "8",
+        0
+      ],
+      "images_alpha": [
+        "52",
+        0
+      ],
+      "filename_prefix": "wan-alpha",
+      "fps": 16.0
+    }
+  }
+}

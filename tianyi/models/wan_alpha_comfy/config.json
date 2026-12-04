@@ -1,0 +1,80 @@
+{
+  "models": [
+    {
+      "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+      "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+      "filename": "diffusion_pytorch_model-00001-of-00006.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+      "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+      "filename": "diffusion_pytorch_model-00002-of-00006.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+      "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+      "filename": "diffusion_pytorch_model-00003-of-00006.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+      "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+      "filename": "diffusion_pytorch_model-00004-of-00006.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+      "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+      "filename": "diffusion_pytorch_model-00005-of-00006.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+      "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+      "filename": "diffusion_pytorch_model-00006-of-00006.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Kijai/WanVideo_comfy",
+      "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+      "filename": "Lightx2v/lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "htdong/Wan-Alpha_ComfyUI",
+      "revision": "388ad5e8edf7d6e8a4fae6635013824bdd883da3",
+      "filename": "epoch-13-1500_changed.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "htdong/Wan-Alpha_ComfyUI",
+      "revision": "388ad5e8edf7d6e8a4fae6635013824bdd883da3",
+      "filename": "wan_alpha_2.1_vae_rgb_channel.safetensors.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "htdong/Wan-Alpha_ComfyUI",
+      "revision": "388ad5e8edf7d6e8a4fae6635013824bdd883da3",
+      "filename": "wan_alpha_2.1_vae_alpha_channel.safetensors.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "custom_nodes": "wan_alpha_comfy/nodes",
+  "server_args": [
+    "--reserve-vram",
+    "12",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_decoded_frames": 33
+}
