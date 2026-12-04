@@ -1,0 +1,21 @@
+--- a/spar3d/system.py
++++ b/spar3d/system.py
+@@ -128,0 +129 @@
++        image_encoder: Optional[str] = None,
+@@ -146,0 +148,3 @@
++        if image_encoder is not None:
++            cfg.image_tokenizer.pretrained_model_name_or_path = image_encoder
++            cfg.pdiff_image_tokenizer.pretrained_model_name_or_path = image_encoder
+--- a/spar3d/utils.py
++++ b/spar3d/utils.py
+@@ -0,0 +1,2 @@
++from __future__ import annotations
++
+@@ -1,0 +4 @@
++from typing import TYPE_CHECKING
+@@ -7 +9,0 @@
+-from transparent_background import Remover
+@@ -9,0 +12,3 @@
++
++if TYPE_CHECKING:
++    from transparent_background import Remover

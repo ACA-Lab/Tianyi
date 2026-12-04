@@ -1586,6 +1586,17 @@ RUN . /opt/tianyi/model-sources.env \
         --wheel-dir /opt/sf3d-wheels "$root/texture_baker" "$root/uv_unwrapper" \
     && rm -rf "$root/texture_baker" "$root/uv_unwrapper"
 
+FROM geometry_build AS spar3d_build
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/stable-point-aware-3d && mkdir -p "$root" \
+    && source="stable-point-aware-3d-$SPAR3D_REVISION" \
+    && curl -fsSL "https://codeload.github.com/Stability-AI/stable-point-aware-3d/tar.gz/$SPAR3D_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/spar3d" "$source/load/tets/160_tets.npz" \
+            "$source/texture_baker" "$source/uv_unwrapper" "$source/LICENSE.md" \
+    && USE_CUDA=1 USE_NATIVE_ARCH=0 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /opt/spar3d-wheels "$root/texture_baker" "$root/uv_unwrapper" \
+    && rm -rf "$root/texture_baker" "$root/uv_unwrapper"
+
 FROM geometry_build AS pixelsplat_raster_build
 RUN . /opt/tianyi/model-sources.env \
     && mkdir -p /tmp/raster/third_party/glm /opt/pixelsplat-licenses \
@@ -3687,3 +3698,21 @@ RUN root=/opt/tianyi/wala \
         fasteners==0.19 backoff==2.2.1 setuptools==69.5.1 \
     && rm /tmp/wala-inference.patch
 LABEL io.github.aca-lab.tianyi.wala=1
+
+
+# The SPAR3D wheels target the shared Python 3.10 and Torch 2.6 runtime.
+COPY --from=spar3d_build /opt/tianyi/stable-point-aware-3d /opt/tianyi/stable-point-aware-3d
+COPY --from=spar3d_build /opt/spar3d-wheels /tmp/spar3d-wheels
+COPY stable-point-aware-3d/inference.patch /tmp/spar3d-inference.patch
+COPY stable-point-aware-3d/Notice /opt/tianyi/stable-point-aware-3d/Notice
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/stable-point-aware-3d \
+    && alpha="AlphaCLIP-$SPAR3D_ALPHACLIP_REVISION" \
+    && mkdir -p "$root/alphaclip" \
+    && curl -fsSL "https://codeload.github.com/SunzeY/AlphaCLIP/tar.gz/$SPAR3D_ALPHACLIP_REVISION" \
+        | tar xz -C "$root/alphaclip" --strip-components=1 "$alpha/alpha_clip" "$alpha/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/spar3d-inference.patch \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        /tmp/spar3d-wheels/*.whl loralib==0.1.2 \
+    && rm -rf /tmp/spar3d-wheels /tmp/spar3d-inference.patch
+LABEL io.github.aca-lab.tianyi.spar3d=1

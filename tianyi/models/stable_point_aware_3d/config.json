@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "stabilityai/stable-point-aware-3d",
+    "revision": "5699918cb34f55cd7d828493d2725f3038313761",
+    "allow_patterns": ["config.yaml", "model.safetensors"]
+  },
+  "image_encoder": {
+    "repo_id": "facebook/dinov2-large",
+    "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "allow_patterns": ["config.json", "model.safetensors"]
+  }
+}

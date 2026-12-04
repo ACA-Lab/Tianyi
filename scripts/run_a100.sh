@@ -677,6 +677,13 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/partcrafter:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-spar3d)
+                required_label=io.github.aca-lab.tianyi.spar3d
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(--shm-size=16g -e ALPHA_CLIP_PATH=/root/.cache/torch/alpha_clip
+                    -e PYTHONPATH=/opt/tianyi/stable-point-aware-3d:/opt/tianyi/stable-point-aware-3d/alphaclip:/opt/tianyi/stable-point-aware-3d/deps)
+                ;;
             a100-cu124-sf3d)
                 required_label=io.github.aca-lab.tianyi.sf3d
                 required_value=1
