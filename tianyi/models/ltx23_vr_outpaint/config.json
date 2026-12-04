@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "repo_id": "Muapi/vr-outpaint-ic-lora-ltx2.3-equirectangular-outpaint-lora",
+      "revision": "c0640187d613c33dc14e18a30c7dd1e0ecb59fb2",
+      "filename": "vr-outpaint-ic-lora-ltx2.3-equirectangular-outpaint-lora.safetensors",
+      "folder": "loras",
+      "sha256": "196ceecb5a26c437e06b74ae3572e790aaf56539d04c874d040a782c3f824386"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "c1521179de480464f366a98a9d9b2acc4cc097b9",
+      "filename": "ltx-2.3-22b-distilled-1.1.safetensors",
+      "folder": "checkpoints",
+      "sha256": "b33b7fe4bbfe084f484be4aaf90b0f1d95dca20d403ac4c0e037eb8c4f0af7cc"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "12"
+  ],
+  "custom_nodes": "ltx_restoration_nodes",
+  "vbench_decoded_frames": 97,
+  "vbench_metric": "vbench_macro_mean_16_proxy"
+}
