@@ -4011,3 +4011,12 @@ RUN root=/opt/tianyi/meshcoder \
     && curl -fsSL "https://download.blender.org/release/Blender4.0/blender-$BLENDER_VERSION-linux-x64.tar.xz" \
         | tar -xJ -C "/opt/blender-$BLENDER_VERSION" --strip-components=1
 LABEL io.github.aca-lab.tianyi.meshcoder=1
+
+ARG COGVIDEOX_CANNY_REVISION=e21a4a3407eee8f372373fa1593297d7526caeeb
+RUN root=/opt/tianyi/cogvideox-canny \
+    && source="cogvideox-controlnet-$COGVIDEOX_CANNY_REVISION" && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/TheDenk/cogvideox-controlnet/tar.gz/$COGVIDEOX_CANNY_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/cogvideo_controlnet.py" \
+            "$source/cogvideo_transformer.py" "$source/controlnet_pipeline.py" \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c 'from controlnet_pipeline import ControlnetCogVideoXPipeline'
+LABEL io.github.aca-lab.tianyi.cogvideox-canny=1

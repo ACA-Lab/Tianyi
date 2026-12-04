@@ -1,0 +1,18 @@
+{
+  "base": {
+    "repo_id": "zai-org/CogVideoX-2b",
+    "revision": "1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01"
+  },
+  "controlnet": {
+    "repo_id": "TheDenk/cogvideox-2b-controlnet-canny-v1",
+    "revision": "e65001a48a3e59c5bfa7e2dea355f06025e0fdc9"
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "guidance_scale": 6.0,
+    "use_dynamic_cfg": true,
+    "controlnet_weights": 0.8,
+    "controlnet_guidance_start": 0.0,
+    "controlnet_guidance_end": 0.5
+  }
+}

@@ -1493,6 +1493,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-aux/src:/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56)
                 ;;
+            a100-cu124-cogvideox-canny)
+                required_label=io.github.aca-lab.tianyi.cogvideox-canny
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/cogvideox-canny)
+                ;;
             a100-cu124-cogvideox039|a100-cu124-diffusers039-tr457)
                 required_label=io.github.aca-lab.tianyi.cogvideox039
                 required_value=1
