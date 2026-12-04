@@ -1,0 +1,13 @@
+{
+  "checkpoint": {
+    "repo_id": "rafacost/DreamOmni2-7.6B-GGUF",
+    "revision": "4e2a53811edad29226f307572e2bcf0b497c1625"
+  },
+  "vlm": "DreamOmni2-Vlm-Model-7.6B-F16.gguf",
+  "projector": "mmproj-DreamOmni2-7.6B-GGUF-f16.gguf",
+  "edit_lora": "DreamOmni2-7.6B-Edit-Lora.safetensors",
+  "sampling": {
+    "num_inference_steps": 30,
+    "guidance_scale": 3.5
+  }
+}

@@ -1338,6 +1338,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SD x4 Upscaler Img2Img (M001671)](tianyi/models/sd_x4_upscaler_img2img/) | [infer.py](tianyi/models/sd_x4_upscaler_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.416 |
 | [Rae Diffusion XL v2 (M001672)](tianyi/models/rae_diffusion_xl_v2/) | [infer.py](tianyi/models/rae_diffusion_xl_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48750000000000004 |
 | [Raena Qwen-Image (M001673)](tianyi/models/raena_qwen_image/) | [infer.py](tianyi/models/raena_qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
+| [DreamOmni2 7.6B GGUF (M001674)](tianyi/models/dreamomni2_gguf/) | [infer.py](tianyi/models/dreamomni2_gguf/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.68 |
 | [Pyramid-Flow MiniFlux (M001675)](tianyi/models/pyramid_flow_miniflux/) | [infer.py](tianyi/models/pyramid_flow_miniflux/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.746644 |
 | [Pyramid-Flow SD3 (M001676)](tianyi/models/pyramid_flow_sd3/) | [infer.py](tianyi/models/pyramid_flow_sd3/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.705534 |
 | [MiniSora DMLab (M001677)](tianyi/models/minisora_dmlab/) | [infer.py](tianyi/models/minisora_dmlab/infer.py) | [evaluate.py · VBench 16-dimension mean](evaluation/vbench_t2v/evaluate.py) | 0.261774 |

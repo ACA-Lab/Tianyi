@@ -1694,6 +1694,19 @@ RUN . /opt/tianyi/model-sources.env \
     && cp /tmp/llama-src/LICENSE "$root/" \
     && rm -rf /tmp/llama-src /tmp/llama-build /tmp/llama.tgz /tmp/llama-choice-log.patch
 
+FROM geometry_build AS llama_vision_build
+ARG LLAMA_VISION_REVISION=836d57176dc699a726c55418e4f96b8ca628e1bf
+RUN root=/opt/tianyi/llama-vision && mkdir -p /tmp/llama-src "$root" \
+    && python -m pip install cmake==3.30.5 \
+    && curl -fsSL "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/$LLAMA_VISION_REVISION" \
+        | tar xz -C /tmp/llama-src --strip-components=1 \
+    && cmake -S /tmp/llama-src -B /tmp/llama-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-10 \
+        -DGGML_CUDA=ON -DGGML_NATIVE=OFF -DCMAKE_CUDA_ARCHITECTURES=80 -DCUDAToolkit_ROOT="$CUDA_HOME" \
+        -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF \
+    && cmake --build /tmp/llama-build --target llama-server -j 2 \
+    && cp -a /tmp/llama-build/bin/llama-server /tmp/llama-build/bin/lib*.so* /tmp/llama-src/LICENSE "$root/" \
+    && rm -rf /tmp/llama-src /tmp/llama-build
+
 FROM llama_build AS sd_cpp_build
 # Build the image API used by the Ideogram 4 A100 run.
 RUN . /opt/tianyi/model-sources.env \
@@ -3593,6 +3606,9 @@ RUN root=/opt/tianyi/dreamomni2 \
         "$source/LICENSE" "$source/dreamomni2" "$source/utils/vprocess.py" \
     && rm /tmp/dreamomni2.tgz
 LABEL io.github.aca-lab.tianyi.dreamomni2=1
+
+COPY --from=llama_vision_build /opt/tianyi/llama-vision /opt/tianyi/llama-vision
+LABEL io.github.aca-lab.tianyi.dreamomni2-gguf=1
 
 ARG VIDEOCRAFTER2_REVISION=f6c7f7f28f71d3069a9ee0e002d2f4b019eb78f6
 RUN root=/opt/tianyi/videocrafter2 \

@@ -293,6 +293,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/varedit:/opt/tianyi/varedit/deps:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-dreamomni2-gguf)
+                required_label=io.github.aca-lab.tianyi.dreamomni2-gguf
+                required_value=1
+                nvidia=/opt/python310/lib/python3.10/site-packages/nvidia
+                libs=/opt/tianyi/llama-vision:$nvidia/cuda_runtime/lib:$nvidia/cublas/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/dreamomni2 -e LD_LIBRARY_PATH="$libs")
+                ;;
             a100-cu124-dreamomni2)
                 required_label=io.github.aca-lab.tianyi.dreamomni2
                 required_value=1
