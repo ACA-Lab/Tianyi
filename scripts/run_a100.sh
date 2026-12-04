@@ -175,6 +175,12 @@ case "$profile" in
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
                              -e IMAGEIO_FFMPEG_EXE=/usr/bin/ffmpeg)
                 ;;
+            a100-cu124-livetalk)
+                required_label=io.github.aca-lab.tianyi.livetalk
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/livetalk-deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn
+                             -e TOKENIZERS_PARALLELISM=false)
+                ;;
             a100-cu124-phantom)
                 required_label=io.github.aca-lab.tianyi.phantom
                 required_value=1

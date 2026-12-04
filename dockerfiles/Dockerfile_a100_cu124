@@ -679,13 +679,15 @@ COPY video-sources.env /opt/tianyi/video-sources.env
 
 # SkyReels V2 uses the published SDPA, FlashAttention and distributed execution routes.
 COPY skyreels /tmp/skyreels
+COPY xfuser-cpu-import.patch /tmp/xfuser-cpu-import.patch
 RUN python -m pip install --no-deps --target /opt/tianyi/skyreels-deps \
         decord==0.6.0 moviepy==1.0.3 proglog==0.1.12 decorator==5.3.1 \
     && python -m pip install --no-deps --target /opt/tianyi/skyreels-parallel \
         transformers==4.48.2 xfuser==0.4.1 yunchang==0.6.0 distvae==0.1.0 optimum-quanto==0.2.7 \
+    && patch --fuzz=0 -p1 -d /opt/tianyi/skyreels-parallel < /tmp/xfuser-cpu-import.patch \
     && . /opt/tianyi/video-sources.env \
     && SKYREELS_V2_REVISION="$SKYREELS_V2_REVISION" bash /tmp/skyreels/install.sh \
-    && rm -rf /tmp/skyreels \
+    && rm -rf /tmp/skyreels /tmp/xfuser-cpu-import.patch \
     && PYTHONPATH=/opt/tianyi/skyreels:/opt/tianyi/skyreels-deps python -c "from skyreels_v2_infer.pipelines import Image2VideoPipeline; from moviepy.editor import VideoFileClip" \
     && PYTHONPATH=/opt/tianyi/skyreels-df:/opt/tianyi/skyreels-deps:/opt/tianyi/skyreels-parallel python -c "from skyreels_v2_infer.distributed.xdit_context_parallel import usp_dit_forward; from xfuser.core.long_ctx_attention import xFuserLongContextAttention"
 LABEL io.github.aca-lab.tianyi.skyreels=1
@@ -4962,3 +4964,11 @@ COPY --from=xpose_artifacts /opt/tianyi/xpose /opt/tianyi/xpose
 RUN PYTHONPATH=/opt/tianyi/joyvasa:/opt/tianyi/xpose:/opt/tianyi/ort1202:/opt/tianyi/liveportrait/deps:/opt/tianyi/kairos/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages \
     python -c "import torch; from src.live_portrait_wmg_pipeline import LivePortraitPipeline; from src.live_portrait_wmg_pipeline_animal import LivePortraitPipelineAnimal; from src.utils.animal_landmark_runner import XPoseRunner"
 LABEL io.github.aca-lab.tianyi.joyvasa=1
+
+RUN shared=/opt/tianyi/skyreels-parallel \
+    && python -m pip install --no-deps --target /opt/tianyi/livetalk-deps soundfile==0.13.1 soxr==0.5.0.post1 \
+    && ln -s "$shared"/xfuser "$shared"/xfuser-*.dist-info "$shared"/yunchang "$shared"/yunchang-*.dist-info \
+        "$shared"/distvae "$shared"/optimum "$shared"/optimum_quanto-*.dist-info /opt/tianyi/livetalk-deps/ \
+    && PYTHONPATH=/opt/tianyi/livetalk-deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn \
+        python -c "from xfuser.core.distributed import get_sequence_parallel_world_size; import librosa, torchaudio"
+LABEL io.github.aca-lab.tianyi.livetalk=1

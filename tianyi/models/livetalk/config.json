@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "GAIR/LiveTalk-1.3B-V0.1",
+    "revision": "be14ffdf356e73e328db88595ccf62e7e1374b74",
+    "allow_patterns": ["model.safetensors"]
+  },
+  "wan": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "allow_patterns": [
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "Wan2.1_VAE.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "wav2vec": {
+    "repo_id": "facebook/wav2vec2-base-960h",
+    "revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "allow_patterns": ["config.json", "preprocessor_config.json", "model.safetensors"]
+  },
+  "author_audio": {
+    "url": "https://raw.githubusercontent.com/GAIR-NLP/LiveTalk/e0d555fc5edf8516fbed2c955f1c0f4b32476abb/examples/inference/example1.wav",
+    "sha256": "78027f7f136e1929b54f79b4b260edfaea9add355a00fca7cf5fe87df3d46eea"
+  },
+  "vbench_i2v_inference_args": ["--author-audio"]
+}

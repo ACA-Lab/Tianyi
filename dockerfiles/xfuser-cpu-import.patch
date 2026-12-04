@@ -1,0 +1,8 @@
+--- a/xfuser/envs.py
++++ b/xfuser/envs.py
+@@ -68,0 +69,2 @@
++        if not torch.cuda.is_available():
++            return False
+@@ -70 +72 @@
+-            device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++            device = torch.device("cuda")

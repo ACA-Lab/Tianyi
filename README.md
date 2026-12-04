@@ -589,6 +589,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Drawatoon v1 (M000700)](tianyi/models/drawatoon_v1/) | [infer.py](tianyi/models/drawatoon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [SSD-1B Anime v2 (M000702)](tianyi/models/ssd_1b_anime_v2/) | [infer.py](tianyi/models/ssd_1b_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [LTX-2.3 Black Magic (M000703)](tianyi/models/ltx23_black_magic/) | [infer.py](tianyi/models/ltx23_black_magic/infer.py) | [evaluate.py · PSNR/SSIM](evaluation/davis_underexposure/evaluate.py) | 生成输出 vs clean：mean PSNR=13.5584 dB，mean SSIM=0.6071；输入基线 vs clean：10.0613 dB / 0.3358（n=5） |
+| [LiveTalk-1.3B (M000704)](tianyi/models/livetalk/) | [infer.py](tianyi/models/livetalk/infer.py) | [evaluate.py · VBench I2V, fixed speech audio](evaluation/vbench_i2v/evaluate.py) | 0.7245655106462792 |
 | [LTX-2.3 Distilled INT4 · CUDA (M000706)](tianyi/models/ltx23_mlx_q4_cuda/) | [infer.py](tianyi/models/ltx23_mlx_q4_cuda/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.588605 |
 | [DreamX-World-5B (M000707)](tianyi/models/dreamx_world_5b/) | [infer.py](tianyi/models/dreamx_world_5b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7975556583525796 |
 | [DreamX-World-5B-Cam (M000708)](tianyi/models/dreamx_world_5b_cam/) | [infer.py](tianyi/models/dreamx_world_5b_cam/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7791594333929429 |
