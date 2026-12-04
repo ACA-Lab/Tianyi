@@ -4038,3 +4038,15 @@ RUN root=/opt/tianyi/anyline \
     && rm -rf /tmp/anyline-source /tmp/anyline.zip
 LABEL io.github.aca-lab.tianyi.anyline=1
 LABEL io.github.aca-lab.tianyi.skeleton-transfer=1
+
+ARG INSTANTIR_REVISION=183ccf559446f472e4a10a276f0ecf908df4adb7
+RUN root=/opt/tianyi/instantir \
+    && source="InstantIR-$INSTANTIR_REVISION" && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/instantX-research/InstantIR/tar.gz/$INSTANTIR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/infer.py" \
+            "$source/module" "$source/pipelines/sdxl_instantir.py" "$source/schedulers/lcm_single_step_scheduler.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.28.1 transformers==4.36.2 tokenizers==0.15.2 peft==0.10.0 \
+        accelerate==0.25.0 huggingface-hub==0.23.5 \
+    && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python -c 'from infer import resize_img; from pipelines.sdxl_instantir import InstantIRPipeline'
+LABEL io.github.aca-lab.tianyi.instantir=1
