@@ -1,0 +1,40 @@
+--- a/inference_nava.py
++++ b/inference_nava.py
+@@ -1018,4 +1018,13 @@
+     cleanup_dist(is_ddp)
+
+ if __name__ == "__main__":
+-    main()
+\ No newline at end of file
++    if int(os.environ.get("WORLD_SIZE", "1")) == 1:
++        # The joint dataset uses DistributedSampler even on a single GPU.
++        store = dist.TCPStore("127.0.0.1", 0, 1, True)
++        dist.init_process_group("gloo", store=store, rank=0, world_size=1)
++        try:
++            main()
++        finally:
++            dist.destroy_process_group()
++    else:
++        main()
+--- a/nava_src/pipeline_nava.py
++++ b/nava_src/pipeline_nava.py
+@@ -47,17 +47,8 @@
+             from nava_src.vae.local_audio_vae import LocalAudioVAEAdapter, init_ltx_vae
+             audio_vae_ckpt_dir = cfg["model"].get("audio_vae_ckpt_dir", "./params")
+             ltx_vae = init_ltx_vae(audio_vae_ckpt_dir, device=device)
+-            spk_model = None
+-            try:
+-                spk_model = torch.hub.load(
+-                    'IDRnD/ReDimNet', 'ReDimNet',
+-                    model_name='M', train_type='ft_mix', dataset='vb2+vox2+cnc'
+-                ).eval().to(device)
+-                print(f"[AudioVAE] ReDimNet speaker model loaded successfully on {device}")
+-            except Exception as e:
+-                print(f"[AudioVAE] WARNING: Failed to load ReDimNet speaker model: {e}")
+-                spk_model = None
+-            audio_vae = LocalAudioVAEAdapter(ltx_vae, spk_model=spk_model, sample_rate=16000)
++            # Text-only requests use no speaker reference or speaker embedding.
++            audio_vae = LocalAudioVAEAdapter(ltx_vae, spk_model=None, sample_rate=16000)
+
+         shift = cfg["model"].get('shift', 5.0)
+         shift_audio = cfg["model"].get('shift_audio', 5.0)

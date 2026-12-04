@@ -3096,3 +3096,19 @@ RUN root=/opt/tianyi/abot-world && mkdir -p "$root" \
         "$source/configs" "$source/pipeline" "$source/utils" "$source/wan" \
     && rm /tmp/abot-world.tgz
 LABEL io.github.aca-lab.tianyi.abot-world=1
+
+# NAVA shares the CUDA 12.4 Torch stack and uses matching torchaudio for its audio VAE.
+ARG NAVA_REVISION=168117080cd5a5142b94c2cea9dc4719bc5c27ca
+COPY nava-a100.patch /tmp/nava-a100.patch
+RUN root=/opt/tianyi/nava && mkdir -p "$root" \
+    && source="NAVA-$NAVA_REVISION" \
+    && curl -fsSL "https://codeload.github.com/ernie-research/NAVA/tar.gz/$NAVA_REVISION" -o /tmp/nava.tgz \
+    && tar -xzf /tmp/nava.tgz -C "$root" --strip-components=1 \
+        "$source/inference_nava.py" "$source/nava_src" "$source/NAVA_FP8" "$source/pe_src" \
+        "$source/README.md" "$source/pyproject.toml" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/nava-a100.patch \
+    && /opt/python310/bin/python -m pip install --target "$root/deps" aiohttp==3.13.3 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        --index-url https://download.pytorch.org/whl/cu124 torchaudio==2.6.0+cu124 \
+    && rm /tmp/nava.tgz /tmp/nava-a100.patch
+LABEL io.github.aca-lab.tianyi.nava=1
