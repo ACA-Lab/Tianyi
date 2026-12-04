@@ -38,9 +38,13 @@ jobs:
           printf '[worker.oci]\n  max-parallelism = 1\n' > "$RUNNER_TEMP/tianyi-buildkit.toml"
           docker buildx create --name tianyi-native --driver docker-container \
             --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
+          cache=(--cache-from "type=registry,ref=$CACHE-buildcache")
+          cache+=(--cache-from "type=registry,ref=$CACHE-${TARGET}_build-cache")
+          if [ "$TARGET" = turbowan13 ]; then
+            cache+=(--cache-from "type=registry,ref=$CACHE-turbodiffusion_flash_build-cache")
+          fi
           docker buildx build --builder tianyi-native --progress plain --push --provenance=false \
-            -f dockerfiles/Dockerfile_a100_cu124 --target "${TARGET}_artifacts" \
-            --cache-from "type=registry,ref=$CACHE-buildcache" \
+            -f dockerfiles/Dockerfile_a100_cu124 --target "${TARGET}_artifacts" "${cache[@]}" \
             -t "$CACHE-build-$TARGET" dockerfiles/
 
   publish:
