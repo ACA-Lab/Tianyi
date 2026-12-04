@@ -1478,6 +1478,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pidinet)
                 ;;
+            a100-cu124-stable-zero123)
+                required_label=io.github.aca-lab.tianyi.stable-zero123
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/stable-zero123:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint:/opt/tianyi/u2net)
+                ;;
             a100-cu124-zero123)
                 required_label=io.github.aca-lab.tianyi.zero123
                 required_value=1

@@ -6,7 +6,6 @@ import math
 from pathlib import Path
 
 import numpy as np
-import pooch
 import torch
 from huggingface_hub import hf_hub_download
 from ldm.models.diffusion.ddim import DDIMSampler
@@ -14,21 +13,20 @@ from ldm.util import instantiate_from_config
 from omegaconf import OmegaConf
 from PIL import Image
 
+from tianyi.models.zero123_clip import download_clip
+
 CONFIG = Path(__file__).with_name("config.json")
 NETWORK = Path("/opt/tianyi/zero123/configs/sd-objaverse-finetune-c_concat-256.yaml")
 DEVICE = torch.device("cuda:0")
+DEFAULT_SEED = 428
+NOMINAL_DISTANCE = 0.0
 
 
 def load_model(seed):
     config = json.loads(CONFIG.read_text())
     checkpoint = hf_hub_download(**config["checkpoint"])
-    clip_weights = pooch.retrieve(
-        **config["clip"],
-        path=Path(torch.hub.get_dir()) / "checkpoints",
-        fname="ViT-L-14.pt",
-    )
     model_config = OmegaConf.load(NETWORK).model
-    model_config.params.cond_stage_config.params = {"model": clip_weights}
+    model_config.params.cond_stage_config.params = {"model": download_clip()}
     torch.manual_seed(seed)
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
     model = instantiate_from_config(model_config)
@@ -92,8 +90,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--azimuth", type=float, default=90)
     parser.add_argument("--elevation", type=float, default=0)
-    parser.add_argument("--distance", type=float, default=0)
-    parser.add_argument("--seed", type=int, default=428)
+    parser.add_argument("--distance", type=float, default=NOMINAL_DISTANCE)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = parser.parse_args()
     model = load_model(args.seed)
     angles = [(args.elevation, args.azimuth, args.distance)]

@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "stabilityai/stable-zero123",
+    "revision": "cf432fdb51b0fdf05644d2408e898dc40b0fb21a",
+    "filename": "stable_zero123.ckpt"
+  },
+  "sampling": {
+    "steps": 50,
+    "guidance": 3.0,
+    "eta": 0.0
+  }
+}

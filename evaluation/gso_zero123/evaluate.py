@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+from importlib import import_module
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -10,10 +11,8 @@ import numpy as np
 from PIL import Image
 
 from evaluation.gso_registered_data import rendering_archive, save_checked
-from tianyi.models.zero123.infer import generate_views, load_model
 
 FIXTURES = Path(__file__).with_name("fixtures.json")
-NOMINAL_VIEWS = [(0, azimuth, 0) for azimuth in (0, 90, 180, 270)]
 
 
 def score_view(predicted, target):
@@ -34,8 +33,8 @@ def score_view(predicted, target):
     return {"psnr_db": psnr, "global_ssim": float(similarity.mean())}
 
 
-def evaluate(output, calibrated):
-    model = load_model(seed=428)
+def evaluate(pipeline, output, calibrated):
+    model = pipeline.load_model(seed=pipeline.DEFAULT_SEED)
     rows = []
     with ZipFile(rendering_archive()) as archive:
         for row in json.loads(FIXTURES.read_text()):
@@ -48,13 +47,13 @@ def evaluate(output, calibrated):
                 views, row["members"], row["sha256"], strict=True
             ):
                 save_checked(path, archive.read(member), digest)
-            cameras = NOMINAL_VIEWS
+            cameras = [(0, az, pipeline.NOMINAL_DISTANCE) for az in (0, 90, 180, 270)]
             if calibrated:
                 cameras = [
                     (cam["elevation_deg"], cam["azimuth_deg"], cam["distance_delta"])
                     for cam in row["relative_camera"]
                 ]
-            predictions = generate_views(model, views[0], cameras)
+            predictions = pipeline.generate_views(model, views[0], cameras)
             scores = []
             for index, (prediction, target) in enumerate(
                 zip(predictions, views[1:], strict=True), start=1
@@ -81,11 +80,16 @@ def evaluate(output, calibrated):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path("/outputs/gso_zero123"))
+    parser.add_argument(
+        "--model", choices=["zero123", "stable_zero123"], default="zero123"
+    )
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--calibrated", action="store_true")
     args = parser.parse_args()
-    metrics = evaluate(args.output_dir, args.calibrated)
-    (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    output = args.output_dir or Path("/outputs") / f"gso_{args.model}"
+    pipeline = import_module(f"tianyi.models.{args.model}.infer")
+    metrics = evaluate(pipeline, output, args.calibrated)
+    (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
 
 
 if __name__ == "__main__":

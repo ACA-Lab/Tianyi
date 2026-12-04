@@ -4,10 +4,6 @@
     "revision": "0d0449b53872071381da17c3335156202c1f2d62",
     "filename": "105000.ckpt"
   },
-  "clip": {
-    "url": "https://openaipublic.azureedge.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt",
-    "known_hash": "sha256:b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
-  },
   "sampling": {
     "steps": 50,
     "guidance": 3.0,
