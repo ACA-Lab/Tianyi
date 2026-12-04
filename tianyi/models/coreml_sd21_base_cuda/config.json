@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "repo_id": "AI-ModelScope/stable-diffusion-2-1-base",
+      "modelscope_revision": "b44e215aef84c7896415a2f82459cba9cc3cdfb9",
+      "filename": "v2-1_512-ema-pruned.safetensors",
+      "folder": "checkpoints",
+      "sha256": "df955bdf6b682338ea9b55dfc0d8f3475aadf4836e204893d28b82355e0956d2"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "6",
+    "--force-fp16"
+  ]
+}
