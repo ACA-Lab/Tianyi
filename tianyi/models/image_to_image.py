@@ -5,7 +5,13 @@ import json
 from pathlib import Path
 
 
-def read_requests(description, *, image_count=None, prompt_required=True):
+def read_requests(
+    description,
+    *,
+    image_count=None,
+    prompt_required=True,
+    source_description_required=False,
+):
     parser = argparse.ArgumentParser(description=description)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--image", type=Path, nargs=image_count)
@@ -17,6 +23,8 @@ def read_requests(description, *, image_count=None, prompt_required=True):
     parser.add_argument("--prompt")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path)
+    if source_description_required:
+        parser.add_argument("--source-description")
     args = parser.parse_args()
     if args.image is not None:
         if not args.output or (prompt_required and not args.prompt):
@@ -25,6 +33,10 @@ def read_requests(description, *, image_count=None, prompt_required=True):
         requests = [vars(args)]
     else:
         requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
+    if source_description_required and any(
+        not row.get("source_description") for row in requests
+    ):
+        parser.error("each request requires a source image description")
     return requests
 
 

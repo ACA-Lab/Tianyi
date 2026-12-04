@@ -1,0 +1,25 @@
+--- a/gradio_app_hf.py
++++ b/gradio_app_hf.py
+@@ -17 +16,0 @@
+-import gradio as gr
+@@ -79 +78 @@
+-def init_basemodel(vram_optimization):
++def init_basemodel(vram_optimization, i2v_model_root='ckpts/HunyuanVideo-I2V', **offload_options):
+@@ -87 +85,0 @@
+-    i2v_model_root = 'ckpts/HunyuanVideo-I2V'
+@@ -203 +201 @@
+-        offload.profile(pipe, optimization_type)
++        offload.profile(pipe, optimization_type, **offload_options)
+@@ -205 +203 @@
+-def process_image_and_text(condition_image, target_prompt, condition_image_prompt, task, random_seed, num_steps, inpainting, fill_x1, fill_x2, fill_y1, fill_y2):
++def process_image_and_text(condition_image, target_prompt, condition_image_prompt, task, random_seed, num_steps, inpainting, fill_x1, fill_x2, fill_y1, fill_y2, lora_path=None, export_video=True):
+@@ -210 +208 @@
+-        model_root = f'ckpts/{task}.safetensors'
++        model_root = lora_path if lora_path is not None else f'ckpts/{task}.safetensors'
+@@ -324,0 +323,3 @@
++    if not export_video:
++        return output_images[0], None
++
+@@ -486,0 +488,2 @@
++    import gradio as gr
++

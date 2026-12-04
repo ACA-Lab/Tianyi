@@ -1,9 +1,9 @@
 """Prepare the fixed 50 single-turn ImgEdit requests and their Judge rubrics."""
 
+import argparse
 import hashlib
 import json
 import re
-import sys
 import tarfile
 from pathlib import Path
 
@@ -35,7 +35,7 @@ def judge_prompt(original, schema):
     }
 
 
-def prepare(archive, output, ids, instructions=None):
+def prepare(archive, output, ids, instructions=None, source_descriptions=None):
     schema = json.loads((ROOT / "response_schema.json").read_text())
     output.mkdir(parents=True, exist_ok=True)
     (output / "inputs").mkdir(exist_ok=True)
@@ -66,15 +66,32 @@ def prepare(archive, output, ids, instructions=None):
                     "source_sha256": hashlib.sha256(image).hexdigest(),
                     "output": f"/outputs/images/{sample_id}.png",
                 }
+                if source_descriptions is not None:
+                    description = source_descriptions[str(sample_id)]
+                    if description["source_sha256"] != request["source_sha256"]:
+                        raise ValueError(
+                            f"Source description does not match image {sample_id}"
+                        )
+                    request["source_description"] = description["source_description"]
                 requests.write(json.dumps(request) + "\n")
 
 
 if __name__ == "__main__":
     from huggingface_hub import hf_hub_download
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("count", type=int)
+    parser.add_argument("instructions", type=Path, nargs="?")
+    parser.add_argument("--source-descriptions", type=Path)
+    args = parser.parse_args()
     archive = hf_hub_download(**DATASET, filename="Benchmark.tar")
     ids = json.loads((ROOT / "samples.json").read_text())
     instructions = (
-        json.loads(Path(sys.argv[2]).read_text()) if len(sys.argv) > 2 else None
+        json.loads(args.instructions.read_text()) if args.instructions else None
     )
-    prepare(archive, Path("/outputs"), ids[: int(sys.argv[1])], instructions)
+    descriptions = (
+        json.loads(args.source_descriptions.read_text())
+        if args.source_descriptions
+        else None
+    )
+    prepare(archive, Path("/outputs"), ids[: args.count], instructions, descriptions)

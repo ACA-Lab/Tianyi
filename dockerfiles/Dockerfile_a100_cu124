@@ -4794,3 +4794,16 @@ RUN root=/opt/tianyi/spatialedit \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/transformers457" python -c "from src.models import load_dit, load_pipeline; from src.config import load_config_class_from_pyfile" \
     && rm /tmp/spatialedit.tgz /tmp/spatialedit-a100.patch
 LABEL io.github.aca-lab.tianyi.spatialedit=1
+
+ARG DRA_CTRL_REVISION=9120077dacc1eadd1b95d1eaa5af4f2f5243ae86
+COPY dra-ctrl-headless.patch /tmp/dra-ctrl-headless.patch
+RUN root=/opt/tianyi/dra-ctrl \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Kunbyte-AI/DRA-Ctrl/tar.gz/$DRA_CTRL_REVISION" -o /tmp/dra-ctrl.tgz \
+    && tar -xzf /tmp/dra-ctrl.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/gradio_app_hf.py' '*/models' '*/pipelines' '*/utils' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dra-ctrl-headless.patch \
+    && python -m pip install --no-deps --target "$root/deps" \
+        transformers==4.45.0 tokenizers==0.20.3 mmgp==3.5.1 optimum-quanto==0.2.4 psutil==7.2.2 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" python -c "from gradio_app_hf import init_basemodel, process_image_and_text" \
+    && rm /tmp/dra-ctrl.tgz /tmp/dra-ctrl-headless.patch
+LABEL io.github.aca-lab.tianyi.dra-ctrl=1

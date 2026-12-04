@@ -1,0 +1,13 @@
+{
+  "base": {
+    "repo_id": "hunyuanvideo-community/HunyuanVideo-I2V",
+    "revision": "fb9d287ef02fe6d39f2e23df6dcec1294e6c28d2",
+    "allow_patterns": ["transformer/*", "vae/*", "text_encoder/*", "text_encoder_2/*", "tokenizer/*", "tokenizer_2/*", "image_processor/*"]
+  },
+  "lora": {
+    "repo_id": "Kunbyte/DRA-Ctrl",
+    "revision": "0accb2409f5ee79d017c5dc9e9799e30a18a047e",
+    "filename": "style_transfer.safetensors"
+  },
+  "num_steps": 50
+}

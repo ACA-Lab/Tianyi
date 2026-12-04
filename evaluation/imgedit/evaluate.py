@@ -36,6 +36,11 @@ def main(
     task_file = Path("tianyi/models") / args.model / settings
     if (ROOT / task_file).is_file():
         benchmark_args.append(str(task_file))
+    descriptions = (
+        Path("evaluation") / benchmark / "source_descriptions" / f"{args.model}.json"
+    )
+    if (ROOT / descriptions).is_file():
+        benchmark_args.extend(["--source-descriptions", str(descriptions)])
     subprocess.run(
         [
             launcher,
