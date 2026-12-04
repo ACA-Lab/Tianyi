@@ -212,6 +212,13 @@ case "$profile" in
                              -e PYTHONPATH="/workspace:$omniavatar:/opt/tianyi/livetalk-deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
                              -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-joyhallo)
+                required_label=io.github.aca-lab.tianyi.joyhallo
+                required_value=1
+                joyhallo=/opt/tianyi/joyhallo
+                runtime_env=(-e PYTHONPATH="$joyhallo:$joyhallo/deps:/opt/tianyi/vidxtend/deps:/opt/tianyi/mediapipe-face:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/ecomid/lib/python3.10/site-packages"
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-skyreels-v3-a2v)
                 required_label=io.github.aca-lab.tianyi.skyreels-v3-a2v
                 required_value=1
@@ -2605,7 +2612,7 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/qwen2vl-flux:/opt/tianyi/qwen2vl-flux/deps
                              -e OMP_NUM_THREADS=8 -e TORCH_COMPILE_DISABLE=1)
                 ;;
-            a100-cu124-latentsync|a100-cu124-latentsync-legacy)
+            a100-cu124-latentsync|a100-cu124-latentsync-cpu|a100-cu124-latentsync-legacy)
                 required_label=io.github.aca-lab.tianyi.latentsync
                 required_value=2
                 latentsync_root=/opt/tianyi/latentsync
@@ -2613,6 +2620,8 @@ case "$profile" in
                 if [ "$profile" = a100-cu124-latentsync-legacy ]; then
                     runtime=legacy
                     bin=/usr/bin
+                elif [ "$profile" = a100-cu124-latentsync-cpu ]; then
+                    use_gpu=false
                 fi
                 runtime_env=(-e PYTHONPATH="$latentsync_root/$runtime:$latentsync_root:$latentsync_root/$runtime/deps"
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)

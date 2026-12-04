@@ -5039,3 +5039,17 @@ RUN root=/opt/tianyi/skyreels-v3-a2v \
     && python -m pip install --no-deps --target "$root/deps" "$SKYREELS_V3_TORCHAO_WHEEL" \
     && ln -s /opt/tianyi/flashhead/deps/pyloudnorm /opt/tianyi/kolors-inpaint/kornia* "$root/deps/"
 LABEL io.github.aca-lab.tianyi.skyreels-v3-a2v=1
+
+ARG JOYHALLO_REVISION=dbbe5b2db754ff1e707bdde3fc41a23b585aea17
+COPY joyhallo_inference.py /tmp/joyhallo_inference.py
+RUN root=/opt/tianyi/joyhallo \
+    && source="JoyHallo-$JOYHALLO_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/jdh-algo/JoyHallo/tar.gz/$JOYHALLO_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/joyhallo" "$source/scripts/inference.py" \
+    && python /tmp/joyhallo_inference.py "$root" \
+    && rm /tmp/joyhallo_inference.py \
+    && python -m pip install --no-deps --target "$root/deps" \
+        audio-separator==0.17.2 mediapipe==0.10.14 onnx==1.16.2 \
+        onnx2torch==1.5.14 protobuf==4.25.9 pydub==0.25.1
+LABEL io.github.aca-lab.tianyi.joyhallo=1
