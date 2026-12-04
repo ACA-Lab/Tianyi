@@ -1473,6 +1473,11 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers500:/opt/tianyi/diffusers037)
                 ;;
+            a100-cu124-klein-style-transfer)
+                required_label=io.github.aca-lab.tianyi.mapanything
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56)
+                ;;
             a100-cu124-diffusers037-tr456)
                 required_label=io.github.aca-lab.tianyi.diffusers037
                 required_value=1
