@@ -4,16 +4,44 @@ import argparse
 import json
 import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def generate_shards(runner, output, env):
+    rows = (output / "requests.jsonl").read_text().splitlines(keepends=True)
+    devices = env.get("GPU_ID", "0").split(",")
+    shards = []
+    for index, device in enumerate(devices):
+        start, end = (len(rows) * i // len(devices) for i in (index, index + 1))
+        shard = f"requests-{index:02d}.jsonl"
+        (output / shard).write_text("".join(rows[start:end]))
+        shards.append((device, shard))
+
+    def generate(job):
+        device, shard = job
+        subprocess.run(
+            [runner, "--requests", f"/outputs/{shard}"],
+            check=True,
+            env={**env, "GPU_ID": device},
+        )
+
+    with ThreadPoolExecutor(max_workers=len(shards)) as pool:
+        list(pool.map(generate, shards))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("photomaker_v1", "photomaker_v2", "ip_adapter_faceid"),
+        choices=(
+            "photomaker_v1",
+            "photomaker_v2",
+            "ip_adapter_faceid",
+            "kolors_faceid_plus",
+        ),
         default="photomaker_v2",
     )
     parser.add_argument("--output-dir", type=Path)
@@ -25,7 +53,8 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     launcher = ROOT / "scripts/run_a100.sh"
     runner = model / "run.sh"
-    prompt_style = "faceid" if args.model == "ip_adapter_faceid" else "photomaker"
+    styles = {"ip_adapter_faceid": "faceid", "kolors_faceid_plus": "kolors_faceid_plus"}
+    prompt_style = styles.get(args.model, "photomaker")
     subprocess.run(
         [
             launcher,
@@ -39,9 +68,14 @@ def main():
         check=True,
         env=env,
     )
-    subprocess.run(
-        [runner, "--requests", "/outputs/requests.jsonl"], check=True, env=env
-    )
+    score_options = []
+    if args.model == "kolors_faceid_plus":
+        generate_shards(runner, output, env)
+        score_options = ["--bootstrap-seed", "2049"]
+    else:
+        subprocess.run(
+            [runner, "--requests", "/outputs/requests.jsonl"], check=True, env=env
+        )
     subprocess.run(
         [
             launcher,
@@ -50,6 +84,7 @@ def main():
             "-m",
             "evaluation.coco_face_identity._score",
             face_model,
+            *score_options,
         ],
         check=True,
         env=env,

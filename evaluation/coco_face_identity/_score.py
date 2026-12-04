@@ -1,7 +1,7 @@
 """Measure face detection coverage and reference identity on the 100 generated images."""
 
+import argparse
 import json
-import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -57,10 +57,10 @@ def cosines(output, pack):
         return scores
 
 
-def summarize(scores):
+def summarize(scores, bootstrap_seed=2042):
     found = [value for value in scores if value is not None]
     values = np.array([0.0 if value is None else value for value in scores])
-    random = np.random.default_rng(2042)
+    random = np.random.default_rng(bootstrap_seed)
     bootstrap = values[random.integers(0, len(values), size=(2000, len(values)))].mean(
         axis=1
     )
@@ -80,8 +80,12 @@ def summarize(scores):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pack", choices=("buffalo_l", "antelopev2"))
+    parser.add_argument("--bootstrap-seed", type=int, default=2042)
+    args = parser.parse_args()
     output = Path("/outputs")
-    result = summarize(cosines(output, sys.argv[1]))
+    result = summarize(cosines(output, args.pack), args.bootstrap_seed)
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(
         json.dumps(

@@ -21,6 +21,7 @@ PERSON_TERMS = re.compile(
 PROMPT_TEMPLATES = {
     "photomaker": "instagram photo, portrait photo of a {person} img, {caption}, natural skin, high quality",
     "faceid": "photorealistic portrait of a {person}, {caption}, daylight, clear face",
+    "kolors_faceid_plus": "instagram photo, portrait photo of a {person}, {caption}, natural skin, high quality",
 }
 
 
