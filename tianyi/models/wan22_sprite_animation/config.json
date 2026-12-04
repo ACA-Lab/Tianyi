@@ -1,0 +1,60 @@
+{
+  "models": [
+    {
+      "repo_id": "Comfy-Org/Wan-2.2",
+      "revision": "ee6f4a40737a995bf5818954cfce6d59443b0f04",
+      "filename": "split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.2",
+      "revision": "ee6f4a40737a995bf5818954cfce6d59443b0f04",
+      "filename": "split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.2",
+      "revision": "ee6f4a40737a995bf5818954cfce6d59443b0f04",
+      "filename": "split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.2",
+      "revision": "ee6f4a40737a995bf5818954cfce6d59443b0f04",
+      "filename": "split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Teluv/Wan_Video_Attack_Sprite_Animation",
+      "revision": "574ab3274f2d8f645563c3fa909ee816ed2e1488",
+      "filename": "Wan_i14b_Attack_Sprite_Animation_ver3_high_noise.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Teluv/Wan_Video_Attack_Sprite_Animation",
+      "revision": "574ab3274f2d8f645563c3fa909ee816ed2e1488",
+      "filename": "Wan_i14b_Attack_Sprite_Animation_ver3_low_noise.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.2",
+      "revision": "ee6f4a40737a995bf5818954cfce6d59443b0f04",
+      "filename": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "3",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}

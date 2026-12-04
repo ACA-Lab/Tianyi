@@ -7,14 +7,14 @@ from tempfile import TemporaryDirectory
 import imageio_ffmpeg
 
 
-def encode_frames(files, output, *, fps=8):
+def encode_frames(files, output, *, fps=8, crf=None, ffmpeg=None):
     with TemporaryDirectory() as folder:
         frames = Path(folder)
         for index, source in enumerate(files):
             (frames / f"{index:04d}.png").symlink_to(source)
         subprocess.run(
             [
-                imageio_ffmpeg.get_ffmpeg_exe(),
+                ffmpeg or imageio_ffmpeg.get_ffmpeg_exe(),
                 "-y",
                 "-framerate",
                 str(fps),
@@ -24,6 +24,7 @@ def encode_frames(files, output, *, fps=8):
                 "libx264",
                 "-pix_fmt",
                 "yuv420p",
+                *(("-crf", str(crf)) if crf is not None else ()),
                 output,
             ],
             check=True,
