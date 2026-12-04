@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "repo_id": "realrebelai/LingBot-30B-3B_GGUF_ComfyUI",
+      "revision": "9eabbc3603f6e1f2548f6dc9fa3a714124338f7a",
+      "filename": "LingBot-Video-30B-A3B-Q3_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "realrebelai/LingBot_ComfyUI",
+      "revision": "65ede0df6bf6f7800aa74622b5048c769298d966",
+      "filename": "LingBot_text-encoder.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "realrebelai/LingBot_ComfyUI",
+      "revision": "65ede0df6bf6f7800aa74622b5048c769298d966",
+      "filename": "LingBot_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--disable-all-custom-nodes",
+    "--whitelist-custom-nodes",
+    "ComfyUI_Rebels_LingBot",
+    "ComfyUI-GGUF"
+  ],
+  "vbench_decoded_frames": 21
+}

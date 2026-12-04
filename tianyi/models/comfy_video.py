@@ -212,6 +212,7 @@ def run_text_workflow(
     output_key="images",
     output_prefix="video",
     prompt_key="text",
+    format_prompt=str,
     encode=None,
 ):
     parser = argparse.ArgumentParser(description=description)
@@ -242,9 +243,9 @@ def run_text_workflow(
             prepare_adapter(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for index, request in enumerate(requests):
-                graph[prompt_node]["inputs"][prompt_key] = (
-                    config.get("prompt_prefix", "") + request["prompt"]
-                )
+                graph[prompt_node]["inputs"][prompt_key] = config.get(
+                    "prompt_prefix", ""
+                ) + format_prompt(request["prompt"])
                 for node in seed_nodes:
                     graph[node]["inputs"][seed_field] = request["seed"]
                 graph[save_node]["inputs"]["filename_prefix"] = (

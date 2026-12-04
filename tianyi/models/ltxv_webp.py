@@ -13,7 +13,15 @@ def encode_webp(files, output, *, fps=24):
 
 
 def encode_webp_h264(
-    files, output, *, fps, preset="medium", crf=18, faststart=False, ffmpeg="ffmpeg"
+    files,
+    output,
+    *,
+    fps,
+    preset="medium",
+    crf=18,
+    faststart=False,
+    ffmpeg="ffmpeg",
+    pixel_format="yuv420p",
 ):
     with Image.open(files[0]) as animation:
         encode_rgb_h264(
@@ -25,6 +33,7 @@ def encode_webp_h264(
             crf=crf,
             faststart=faststart,
             ffmpeg=ffmpeg,
+            pixel_format=pixel_format,
         )
 
 
@@ -38,6 +47,7 @@ def encode_rgb_h264(
     crf=18,
     faststart=False,
     ffmpeg="ffmpeg",
+    pixel_format="yuv420p",
 ):
     width, height = size
     command = [
@@ -63,7 +73,7 @@ def encode_rgb_h264(
         "-crf",
         str(crf),
         "-pix_fmt",
-        "yuv420p",
+        pixel_format,
     ]
     if faststart:
         command.extend(["-movflags", "+faststart"])

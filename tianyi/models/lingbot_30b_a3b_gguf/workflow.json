@@ -1,0 +1,55 @@
+{
+  "1": {
+    "class_type": "LingBotMoELoaderGGUF",
+    "inputs": {
+      "dit_gguf": "LingBot-Video-30B-A3B-Q3_K_M.gguf",
+      "vae_name": "LingBot_vae.safetensors",
+      "device": "cuda"
+    }
+  },
+  "2": {
+    "class_type": "LingBotTextEncode",
+    "inputs": {
+      "encoder_name": "LingBot_text-encoder.safetensors",
+      "prompt": "",
+      "negative_prompt": "",
+      "keep_encoder_loaded": "no (free after encode)"
+    }
+  },
+  "3": {
+    "class_type": "LingBotSampler",
+    "inputs": {
+      "lingbot_model": [
+        "1",
+        0
+      ],
+      "embeds": [
+        "2",
+        0
+      ],
+      "width": 832,
+      "height": 480,
+      "num_frames": 21,
+      "steps": 20,
+      "guidance": 3.0,
+      "shift": 3.0,
+      "seed": 42,
+      "offload_vae": "yes (low VRAM)",
+      "vae_tiling": "off (stable colors, needs ~6GB free at decode)"
+    }
+  },
+  "4": {
+    "class_type": "SaveAnimatedWEBP",
+    "inputs": {
+      "images": [
+        "3",
+        0
+      ],
+      "filename_prefix": "lingbot-30b-a3b",
+      "fps": 24,
+      "lossless": false,
+      "quality": 95,
+      "method": "default"
+    }
+  }
+}
