@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "TencentARC/BrushEdit",
+    "revision": "7e00da078a956ba2a9c2c91807c1f126b51489e6",
+    "allow_patterns": ["brushnetX/*", "base_model/dreamshaper_8/*"]
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "control_strength": 1.0,
+    "negative_prompt": "ugly, low quality",
+    "num_samples": 1,
+    "blending": true
+  }
+}

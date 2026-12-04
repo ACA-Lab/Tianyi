@@ -4319,3 +4319,19 @@ RUN root=/opt/tianyi/freesplatter \
     && PYTHONPATH="$root:/opt/tianyi/lgm/deps:/opt/tianyi/xformers-029p2" \
         /opt/python310/bin/python -c 'from freesplatter.models.model import FreeSplatterModel; from diff_gaussian_rasterization import _C'
 LABEL io.github.aca-lab.tianyi.freesplatter=1
+
+# BrushNetX is implemented by the author's Diffusers fork.
+ARG BRUSHEDIT_REVISION=0f415c52aa306b5d53f5cb54045fba4fe521fed5
+COPY brushedit-inference.patch /tmp/brushedit-inference.patch
+RUN root=/opt/tianyi/brushedit \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/TencentARC/BrushEdit.git \
+    && git -C "$root" sparse-checkout set --no-cone '/src/diffusers/' '/app/src/brushedit_all_in_one_pipeline.py' '/LICENSE*' \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$BRUSHEDIT_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/brushedit-inference.patch \
+    && rm /tmp/brushedit-inference.patch \
+    && PYTHONPATH="$root/src:$root" /opt/python310/bin/python -c \
+        'from diffusers import BrushNetModel, StableDiffusionBrushNetPipeline; from app.src.brushedit_all_in_one_pipeline import BrushEdit_Pipeline'
+LABEL io.github.aca-lab.tianyi.brushedit=1

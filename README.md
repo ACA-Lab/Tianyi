@@ -1628,6 +1628,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HY-Motion-1.0 (M002028)](tianyi/models/hy_motion_1_0/) | [infer.py](tianyi/models/hy_motion_1_0/infer.py) | [evaluate.py · SSAE Yes rate](evaluation/hy_motion_ssae/evaluate.py) | 0.7314814814814815 |
 | [HY3D-Bench 2048-token baseline (M002031)](tianyi/models/hy3d_bench_2048/) | [infer.py](tianyi/models/hy3d_bench_2048/infer.py) | [evaluate.py · HY3D-Bench single-object Chamfer](evaluation/hy3d_test_object/evaluate.py) | 0.023751254824746184 |
 | [Tencent SRPO (M002032)](tianyi/models/tencent_srpo/) | [infer.py](tianyi/models/tencent_srpo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
+| [BrushEdit (M002034)](tianyi/models/brushedit/) | [infer.py](tianyi/models/brushedit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.462 |
 | [TencentARC Flux-Mini (M002036)](tianyi/models/tencent_flux_mini/) | [infer.py](tianyi/models/tencent_flux_mini/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [FreeSplatter-S (M002037)](tianyi/models/freesplatter_scene/) | [infer.py](tianyi/models/freesplatter_scene/infer.py) | [evaluate.py · CO3D10 Pose AUC@20](evaluation/co3d_freesplatter/evaluate.py) | 0.6429871097224216 |
 | [InstantMesh Large (M002039)](tianyi/models/instantmesh/) | [infer.py](tianyi/models/instantmesh/infer.py) | [evaluate.py · GSO10 symmetric squared Chamfer](evaluation/gso_instantmesh/evaluate.py) | 0.0057411405921107585 |

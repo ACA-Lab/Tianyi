@@ -259,6 +259,12 @@ case "$profile" in
                              -e PYTHONPATH=/opt/tianyi/longlive-rag:/opt/tianyi/longlive-rag/deps:/opt/tianyi/wan22-torch25:/opt/tianyi/longlive2/deps
                              -e TOKENIZERS_PARALLELISM=false)
                 ;;
+            a100-cu124-brushedit)
+                required_label=io.github.aca-lab.tianyi.brushedit
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/brushedit/src:/opt/tianyi/brushedit
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-dreamomni2)
                 required_label=io.github.aca-lab.tianyi.dreamomni2
                 required_value=1
