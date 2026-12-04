@@ -1,0 +1,202 @@
+{
+  "683": {
+    "edit_type": "extract",
+    "prompt": "Extract rough brown brick texture from the castle tower. Extract into a texture image."
+  },
+  "723": {
+    "edit_type": "extract",
+    "prompt": "Extract short brown fur texture from the horse's coat. Extract into a texture image."
+  },
+  "696": {
+    "edit_type": "extract",
+    "prompt": "Extract rough dark bark texture from the leaning tree trunk. Extract into a texture image."
+  },
+  "662": {
+    "edit_type": "extract",
+    "prompt": "Extract pale cream floral wallpaper texture from the wall behind the armchair. Extract into a texture image."
+  },
+  "651": {
+    "edit_type": "extract",
+    "prompt": "Extract red brick texture from the unfinished building's infill walls. Extract into a texture image."
+  },
+  "74": {
+    "edit_type": "extract",
+    "prompt": "Extract white quilted fabric texture from the bedspread. Extract into a texture image."
+  },
+  "100": {
+    "edit_type": "extract",
+    "prompt": "Extract pale blue and white painted snow texture from the snow-covered field. Extract into a texture image."
+  },
+  "94": {
+    "edit_type": "extract",
+    "prompt": "Extract silver-blue vertically pleated fabric texture from the curtain backdrop. Extract into a texture image."
+  },
+  "40": {
+    "edit_type": "extract",
+    "prompt": "Extract brown painted foliage texture from the large tree on the left. Extract into a texture image."
+  },
+  "27": {
+    "edit_type": "extract",
+    "prompt": "Extract blue-green painted foliage texture from the trees on the hillside. Extract into a texture image."
+  },
+  "32": {
+    "edit_type": "extract",
+    "prompt": "Extract blue rippling water texture from the sea. Extract into a texture image."
+  },
+  "1155": {
+    "edit_type": "extract",
+    "prompt": "Extract blue-gray fabric texture from the man's suit jacket. Extract into a texture image."
+  },
+  "1169": {
+    "edit_type": "extract",
+    "prompt": "Extract white draped fabric texture from the round tablecloth. Extract into a texture image."
+  },
+  "1168": {
+    "edit_type": "extract",
+    "prompt": "Extract light brown wood grain texture from the floor beneath the alarm clock. Extract into a texture image."
+  },
+  "1146": {
+    "edit_type": "extract",
+    "prompt": "Extract light blue denim-like fabric texture from the man's button-up shirt. Extract into a texture image."
+  },
+  "1157": {
+    "edit_type": "extract",
+    "prompt": "Extract red and dark plaid fabric texture from the man's shirt. Extract into a texture image."
+  },
+  "1147": {
+    "edit_type": "extract",
+    "prompt": "Extract red wrapping paper with white polka dots texture from the gift box held by the woman in the middle. Extract into a texture image."
+  },
+  "1020": {
+    "edit_type": "extract",
+    "prompt": "Extract dark green ornamental patterned wallpaper texture from the wall behind the seated man. Extract into a texture image."
+  },
+  "1025": {
+    "edit_type": "extract",
+    "prompt": "Extract blue and white vertically striped fabric texture from the woman's shorts. Extract into a texture image."
+  },
+  "1019": {
+    "edit_type": "extract",
+    "prompt": "Extract white floral lace texture from the wedding dress sleeves. Extract into a texture image."
+  },
+  "1042": {
+    "edit_type": "extract",
+    "prompt": "Extract solid black fabric texture from the woman's shorts. Extract into a texture image."
+  },
+  "1011": {
+    "edit_type": "extract",
+    "prompt": "Extract burgundy fabric with multicolored floral and leaf motifs texture from the bartender's shirt. Extract into a texture image."
+  },
+  "1026": {
+    "edit_type": "extract",
+    "prompt": "Extract pale lavender fabric texture from the woman's T-shirt. Extract into a texture image."
+  },
+  "486": {
+    "edit_type": "extract",
+    "prompt": "Extract white and gray painted wool texture from the sheep's fleece. Extract into a texture image."
+  },
+  "491": {
+    "edit_type": "extract",
+    "prompt": "Extract orange fur with black stripes texture from the tiger's coat. Extract into a texture image."
+  },
+  "502": {
+    "edit_type": "extract",
+    "prompt": "Extract gray asphalt texture from the racetrack surface. Extract into a texture image."
+  },
+  "527": {
+    "edit_type": "extract",
+    "prompt": "Extract bright pink fabric with blue and white floral motifs texture from the hat. Extract into a texture image."
+  },
+  "485": {
+    "edit_type": "extract",
+    "prompt": "Extract coarse dark brown fur texture from the bear's coat. Extract into a texture image."
+  },
+  "547": {
+    "edit_type": "extract",
+    "prompt": "Extract dark navy fabric texture from the man's overcoat. Extract into a texture image."
+  },
+  "602": {
+    "edit_type": "extract",
+    "prompt": "Extract dense green leafy hedge texture from the hedge in front of the modern house. Extract into a texture image."
+  },
+  "585": {
+    "edit_type": "extract",
+    "prompt": "Extract black rubber tread texture from the scooter's front tire. Extract into a texture image."
+  },
+  "577": {
+    "edit_type": "extract",
+    "prompt": "Extract rough dark bark texture from the large tree trunk on the right. Extract into a texture image."
+  },
+  "578": {
+    "edit_type": "extract",
+    "prompt": "Extract tan polygonal scales texture from the tortoise's front legs. Extract into a texture image."
+  },
+  "1133": {
+    "edit_type": "extract",
+    "prompt": "Extract light brown wood grain texture from the rectangular cutting board beneath the steak. Extract into a texture image."
+  },
+  "1121": {
+    "edit_type": "extract",
+    "prompt": "Extract rough gray-brown pebbles texture from the beach in the foreground. Extract into a texture image."
+  },
+  "1122": {
+    "edit_type": "extract",
+    "prompt": "Extract weathered red paint texture from the telephone box frame. Extract into a texture image."
+  },
+  "1053": {
+    "edit_type": "extract",
+    "prompt": "Extract mottled gray fabric texture from the man's hoodie. Extract into a texture image."
+  },
+  "1135": {
+    "edit_type": "extract",
+    "prompt": "Extract warm brown wood grain texture from the round board beneath the cake pieces. Extract into a texture image."
+  },
+  "1085": {
+    "edit_type": "extract",
+    "prompt": "Extract gray cobblestone texture from the pavement beneath the motorcycle. Extract into a texture image."
+  },
+  "275": {
+    "edit_type": "extract",
+    "prompt": "Extract pale blue horizontal siding texture from the house's tower walls. Extract into a texture image."
+  },
+  "289": {
+    "edit_type": "extract",
+    "prompt": "Extract crumbly golden-brown cookie surface texture from the round cookie. Extract into a texture image."
+  },
+  "229": {
+    "edit_type": "extract",
+    "prompt": "Extract dark-spotted painted fish scales texture from the trout's skin. Extract into a texture image."
+  },
+  "258": {
+    "edit_type": "extract",
+    "prompt": "Extract dark blue-green choppy water texture from the sea surrounding the speedboat. Extract into a texture image."
+  },
+  "272": {
+    "edit_type": "extract",
+    "prompt": "Extract pale cream painted stone masonry texture from the gatehouse tower. Extract into a texture image."
+  },
+  "236": {
+    "edit_type": "extract",
+    "prompt": "Extract soft cream-colored fur texture from the dog's coat. Extract into a texture image."
+  },
+  "412": {
+    "edit_type": "extract",
+    "prompt": "Extract golden painted clouds texture from the sky above the windmill. Extract into a texture image."
+  },
+  "339": {
+    "edit_type": "extract",
+    "prompt": "Extract gray gravel texture from the path beneath the man's feet. Extract into a texture image."
+  },
+  "450": {
+    "edit_type": "extract",
+    "prompt": "Extract multicolored vertically striped knit-like fabric texture from the woman's sleeveless top. Extract into a texture image."
+  },
+  "433": {
+    "edit_type": "extract",
+    "prompt": "Extract plain white fabric texture from the woman's T-shirt. Extract into a texture image."
+  },
+  "419": {
+    "edit_type": "extract",
+    "prompt": "Extract brown wood grain texture from the wooden floor behind the baby bodysuit. Extract into a texture image."
+  }
+}

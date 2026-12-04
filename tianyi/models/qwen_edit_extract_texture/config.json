@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "tarn59/extract_texture_qwen_image_edit_2509",
+    "revision": "978ac823e7c222d8579b7a5bb6208a2b18159cf7",
+    "filename": "extract_texture_qwen_image_edit_2509.safetensors"
+  },
+  "adapter_name": "texture_extract",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "num_inference_steps": 40,
+    "true_cfg_scale": 4.0,
+    "guidance_scale": 1.0,
+    "negative_prompt": " ",
+    "num_images_per_prompt": 1
+  }
+}
