@@ -1730,6 +1730,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [TriplaneGaussian (M002156)](tianyi/models/triplanegaussian/) | [infer.py](tianyi/models/triplanegaussian/infer.py) | [evaluate.py · GSO10 similarity-ICP squared Chamfer](evaluation/gso_triplanegaussian/evaluate.py) | 0.01128846102255766 |
 | [TripoSF VAE (M002157)](tianyi/models/triposf/) | [infer.py](tianyi/models/triposf/infer.py) | [evaluate.py · Dora Level 1 Chamfer-L1](evaluation/dora_triposf/evaluate.py) | 0.004790750773807919 |
 | [TripoSG (M002158)](tianyi/models/triposg/) | [infer.py](tianyi/models/triposg/infer.py) | [evaluate.py · HY3D-Bench single-object Chamfer distance](evaluation/hy3d_test_object/evaluate.py) | 0.022808850174937032 |
+| [SEINE (M002161)](tianyi/models/seine/) | [infer.py](tianyi/models/seine/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.763497 |
 | [VDO Animov 512x (M002162)](tianyi/models/vdo_animov_512x/) | [infer.py](tianyi/models/vdo_animov_512x/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.675764 |
 | [VDO Hotshot-XL (M002163)](tianyi/models/vdo_hotshot_xl/) | [infer.py](tianyi/models/vdo_hotshot_xl/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.546161 |
 | [VDO Stable Video Diffusion XT 1.1 (M002164)](tianyi/models/vdo_svd_xt_1_1/) | [infer.py](tianyi/models/vdo_svd_xt_1_1/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8221326321652971 |

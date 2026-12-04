@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "Vchitect/SEINE",
+    "revision": "2ffbb98a71b84a0b47f769a5e618c5e82a1f95f9",
+    "filename": "seine.pt"
+  },
+  "base": {
+    "repo_id": "CompVis/stable-diffusion-v1-4",
+    "revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+    "allow_patterns": [
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin",
+      "tokenizer/*"
+    ]
+  },
+  "sampling": {
+    "model": "UNet",
+    "num_frames": 16,
+    "image_size": [240, 560],
+    "use_fp16": true,
+    "enable_xformers_memory_efficient_attention": false,
+    "cfg_scale": 8.0,
+    "sample_method": "ddpm",
+    "num_sampling_steps": 250,
+    "additional_prompt": "",
+    "negative_prompt": "",
+    "do_classifier_free_guidance": true,
+    "mask_type": "first1",
+    "use_mask": true
+  }
+}

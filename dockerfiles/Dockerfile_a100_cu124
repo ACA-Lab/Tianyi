@@ -4234,3 +4234,22 @@ RUN root=/opt/tianyi/phantom \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" \
         /opt/python310/bin/python -c 'from phantom_wan import Phantom_Wan_S2V'
 LABEL io.github.aca-lab.tianyi.phantom=1
+
+# SEINE uses the native SEINE UNet and the shared FP16 video stack.
+ARG SEINE_REVISION=bd8d519ef4e7ce761f0b1064f906bb96f4cd3ebe
+COPY seine-output-path.patch /tmp/seine-output-path.patch
+RUN root=/opt/tianyi/seine \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/Vchitect/SEINE.git \
+    && git -C "$root" sparse-checkout set models diffusion sample_scripts datasets \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$SEINE_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && sed -i 's/\r$//' "$root/sample_scripts/with_mask_sample.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/seine-output-path.patch \
+    && rm /tmp/seine-output-path.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        natsort==8.4.0 rotary-embedding-torch==0.3.5 \
+    && PYTHONPATH="$root:$root/deps" \
+        /opt/python310/bin/python -c 'from sample_scripts.with_mask_sample import main'
+LABEL io.github.aca-lab.tianyi.seine=1

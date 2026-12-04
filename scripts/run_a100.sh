@@ -144,6 +144,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/phantom:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-seine)
+                required_label=io.github.aca-lab.tianyi.seine
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/seine:/opt/tianyi/seine/deps)
+                ;;
             a100-cu124-alayaworld)
                 required_label=io.github.aca-lab.tianyi.alayaworld
                 required_value=1
