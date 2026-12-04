@@ -3085,3 +3085,14 @@ RUN root=/opt/tianyi/kairos-dmd && mkdir -p "$root" \
     && PYTHONPATH=/opt/tianyi/autoawq:/opt/python310/lib/python3.10/site-packages:/opt/tianyi/lm-eval /opt/python310/bin/python -c \
         'from awq.modules.linear.gemm import WQLinear_GEMM; from transformers import Qwen2_5_VLForConditionalGeneration'
 LABEL io.github.aca-lab.tianyi.kairos-dmd=1
+
+# ABot-World's A100 rollout uses the native BF16 pipeline and streaming decoder.
+ARG ABOT_WORLD_REVISION=d314f6bb668451b04089a7aba98dbe99d95d382d
+RUN root=/opt/tianyi/abot-world && mkdir -p "$root" \
+    && source="ABot-World-$ABOT_WORLD_REVISION" \
+    && curl -fsSL "https://codeload.github.com/amap-cvlab/ABot-World/tar.gz/$ABOT_WORLD_REVISION" -o /tmp/abot-world.tgz \
+    && tar -xzf /tmp/abot-world.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/NOTICE" "$source/THIRD_PARTY_NOTICES.md" \
+        "$source/configs" "$source/pipeline" "$source/utils" "$source/wan" \
+    && rm /tmp/abot-world.tgz
+LABEL io.github.aca-lab.tianyi.abot-world=1
