@@ -1,0 +1,5 @@
+{
+  "repo_id": "jc-builds/triposr-ios",
+  "revision": "f0c7507db372e147d97f7d3e502d67b022a0c751",
+  "allow_patterns": ["triposr_encoder.onnx*", "triposr_decoder.onnx*"]
+}
