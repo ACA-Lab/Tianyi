@@ -28,12 +28,12 @@ def reconstruct(images, output, seed=42, steps=8, *, config=CONFIG):
     generate(pipe, image, seed, output, steps)
 
 
-def main(config=CONFIG, description=__doc__):
+def main(config=CONFIG, description=__doc__, *, default_steps=8):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--steps", type=int, default=8)
+    parser.add_argument("--steps", type=int, default=default_steps)
     args = parser.parse_args()
     reconstruct(
         {"front": args.image}, args.output, args.seed, args.steps, config=config

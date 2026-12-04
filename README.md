@@ -1505,6 +1505,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SV3D_p (M001934)](tianyi/models/sv3d_p/) | [infer.py](tianyi/models/sv3d_p/infer.py) | [evaluate.py · GSO-15 paired-view PSNR](evaluation/sv3d_gso15/evaluate.py) | 15.464418313230823 |
 | [Stable Diffusion 1.5 Inpainting (M001937)](tianyi/models/sd15_inpainting/) | [infer.py](tianyi/models/sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.474 |
 | [Stable Diffusion 1.5 Diffusers img2img (M001938)](tianyi/models/sd15_diffusers_img2img/) | [infer.py](tianyi/models/sd15_diffusers_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.506 |
+| [TRELLIS Normal v0.1 (M001940)](tianyi/models/trellis_normal/) | [infer.py](tianyi/models/trellis_normal/infer.py) | [evaluate.py · HY3D-Bench Chamfer-L1](evaluation/hy3d_test_object/evaluate.py) | 0.02581199004596244 |
 | [ObjectVGGT (M001941)](tianyi/models/object_vggt/) | [infer.py](tianyi/models/object_vggt/infer.py) | [evaluate.py · Dora-5 relative rotation <15°](evaluation/dora_object_vggt/evaluate.py) | 0.8333333333333334 |
 | [StableDelight YOSO (M001942)](tianyi/models/yoso_delight/) | [infer.py](tianyi/models/yoso_delight/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.438 |
 | [Anything v5 (M001943)](tianyi/models/anything_v5/) | [infer.py](tianyi/models/anything_v5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75 |

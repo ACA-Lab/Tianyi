@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "Stable-X/trellis-normal-v0-1",
+    "revision": "fdfac1d0e0cb3f86adcac69239c1abdd82228e17"
+  },
+  "views": {"front": "000_camnorm.png"},
+  "mesh_filename": "mesh.ply",
+  "evaluation_profile": "a100-cu124-trellis-image"
+}
