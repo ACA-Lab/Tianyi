@@ -978,6 +978,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Nagayama Mistral 7B (M001316)](tianyi/models/nagayama_mistral/) | [infer.py](tianyi/models/nagayama_mistral/infer.py) | [evaluate.py · WikiText-2 token perplexity](evaluation/wikitext2_perplexity/evaluate.py) | 6.05860986613029 |
 | [DDPM Iris 256 (M001317)](tianyi/models/ddpm_iris_256/) | [infer.py](tianyi/models/ddpm_iris_256/infer.py) | [evaluate.py · Clean-FID KID (IDR0160)](evaluation/idr0160/evaluate.py) | 0.19375891768973222 |
 | [Qwen Image Edit 2511 Monochrome Charachange (M001319)](tianyi/models/qwen_monochrome_charachange/) | [infer.py](tianyi/models/qwen_monochrome_charachange/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/character_replacement/evaluate.py) | 0.716 |
+| [HimawariMix v8 (M001320)](tianyi/models/himawari_mix_v8/) | [infer.py](tianyi/models/himawari_mix_v8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Clarity v3 (M001324)](tianyi/models/clarity_v3/) | [infer.py](tianyi/models/clarity_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [FLUX Animation2K LoRA (M001325)](tianyi/models/nerijs_flux_animation2k/) | [infer.py](tianyi/models/nerijs_flux_animation2k/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.93125 |
 | [FLUX Dark Fantasy Illustration v2 LoRA (M001326)](tianyi/models/nerijs_flux_dark_fantasy/) | [infer.py](tianyi/models/nerijs_flux_dark_fantasy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9125 |
