@@ -3936,3 +3936,25 @@ RUN python -m venv --without-pip --system-site-packages /opt/tensorflow220 \
     && /opt/tensorflow220/bin/python -m pip install tensorflow==2.20.0 keras==3.12.4 \
         numpy==1.26.4 ml-dtypes==0.5.4 protobuf==7.36.2 rdkit==2024.3.2
 LABEL io.github.aca-lab.tianyi.tensorflow220=1
+
+ARG CHARACTERGEN_REVISION=f329a835dbd5003060a5653eafd83d4d8868b043
+COPY charactergen-inference.patch charactergen-diffusers024.patch /tmp/
+COPY --chmod=755 charactergen-views /opt/tianyi/character-gen/bin/charactergen-views
+RUN root=/opt/tianyi/character-gen \
+    && source="CharacterGen-$CHARACTERGEN_REVISION" \
+    && curl -fsSL "https://codeload.github.com/zjp-shadow/CharacterGen/tar.gz/$CHARACTERGEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/2D_Stage/tuneavideo" "$source/2D_Stage/configs/infer.yaml" \
+            "$source/2D_Stage/material/pose.json" "$source/2D_Stage/material/pose0.png" \
+            "$source/2D_Stage/material/pose1.png" "$source/2D_Stage/material/pose2.png" "$source/2D_Stage/material/pose3.png" \
+            "$source/3D_Stage/lrm" "$source/3D_Stage/configs/infer.yaml" "$source/3D_Stage/load/tets/256_tets.npz" \
+            "$source/3D_Stage/material/meta.json" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/charactergen-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/diffusers" diffusers==0.24.0 \
+    && patch --fuzz=0 -p1 -d "$root/diffusers" < /tmp/charactergen-diffusers024.patch \
+    && /opt/python310/bin/python -m venv --without-pip --system-site-packages "$root/geometry" \
+    && "$root/geometry/bin/python" -m pip install \
+        pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 \
+        lpips==0.1.4 wandb==0.20.1 typeguard==4.4.4 \
+    && rm /tmp/charactergen-inference.patch /tmp/charactergen-diffusers024.patch
+LABEL io.github.aca-lab.tianyi.charactergen=1

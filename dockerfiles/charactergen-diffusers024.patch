@@ -1,0 +1,20 @@
+--- a/diffusers/utils/dynamic_modules_utils.py
++++ b/diffusers/utils/dynamic_modules_utils.py
+@@ -25,7 +25,7 @@
+ from typing import Dict, Optional, Union
+ from urllib import request
+
+-from huggingface_hub import HfFolder, cached_download, hf_hub_download, model_info
++from huggingface_hub import HfFolder, hf_hub_download, model_info
+ from packaging import version
+
+ from .. import __version__
+@@ -280,6 +280,8 @@
+             )
+
+         # community pipeline on GitHub
++        from huggingface_hub import cached_download
++
+         github_url = COMMUNITY_PIPELINES_URL.format(revision=revision, pipeline=pretrained_model_name_or_path)
+         try:
+             resolved_module_file = cached_download(

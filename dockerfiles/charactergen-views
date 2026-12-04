@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+root=/opt/tianyi/character-gen
+export PYTHONPATH="$root/2D_Stage:$root/diffusers:/opt/tianyi/xformers-029p2"
+exec /opt/python310/bin/python -m tianyi.models.character_gen.views "$@"

@@ -1669,6 +1669,13 @@ case "$profile" in
                     -e XFORMERS_DISABLED=1
                     -e PYTHONPATH=/opt/tianyi/wala:/opt/tianyi/wala/deps:/opt/tianyi/trellis-text/deps)
                 ;;
+            a100-cu124-charactergen)
+                required_label=io.github.aca-lab.tianyi.charactergen
+                required_value=1
+                bin="/opt/tianyi/character-gen/bin:/opt/tianyi/character-gen/geometry/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/character-gen/3D_Stage:/opt/3dtopia-env/lib/python3.10/site-packages
+                    -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-physx-anything|a100-cu124-physx-omni)
                 required_label="io.github.aca-lab.tianyi.${profile#a100-cu124-}"
                 required_value=1

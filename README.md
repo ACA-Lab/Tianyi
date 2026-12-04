@@ -1839,6 +1839,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LLaMA-Mesh (language component) (M002339)](tianyi/models/llama_mesh/) | [infer.py](tianyi/models/llama_mesh/infer.py) | [evaluate.py · PIQA 100 accuracy](evaluation/piqa/evaluate.py) | 0.77 |
 | [Causal Forcing (M002341)](tianyi/models/causal_forcing/) | [infer.py](tianyi/models/causal_forcing/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.740837 |
 | [Ziyaad30 Pyramid-Flow SD3 (M002342)](tianyi/models/ziyaad_pyramid_flow_sd3/) | [infer.py](tianyi/models/ziyaad_pyramid_flow_sd3/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.732256 |
+| [CharacterGen (M002343)](tianyi/models/character_gen/) | [infer.py](tianyi/models/character_gen/infer.py) | [evaluate.py · normalized Chamfer-L1](evaluation/character_gen/evaluate.py) | 0.0413263757740102 |
 | [i1-3B (M002344)](tianyi/models/i1_3b/) | [infer.py](tianyi/models/i1_3b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.15 |
 | [Qwen 2511 Lighting Remap (M002345)](tianyi/models/qwen_lighting_remap/) | [infer.py](tianyi/models/qwen_lighting_remap/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
 | [OpenLRM Objaverse Base (M002347)](tianyi/models/openlrm_obj_base/) | [infer.py](tianyi/models/openlrm_obj_base/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.018074787341941886 |

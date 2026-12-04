@@ -1,0 +1,33 @@
+--- a/2D_Stage/tuneavideo/pipelines/pipeline_tuneavideo.py
++++ b/2D_Stage/tuneavideo/pipelines/pipeline_tuneavideo.py
+@@ -32,7 +32,6 @@
+ from ..models.unet import UNet3DConditionModel
+ from torchvision.transforms import InterpolationMode
+
+-import ipdb
+
+ logger = logging.get_logger(__name__)  # pylint: disable=invalid-name
+
+--- a/2D_Stage/tuneavideo/models/transformer_mv2d.py
++++ b/2D_Stage/tuneavideo/models/transformer_mv2d.py
+@@ -644,7 +644,8 @@
+         attention_mask=None,
+         temb=None,
+         num_views=1,
+-        multiview_attention=True
++        multiview_attention=True,
++        cross_domain_attention=False,
+     ):
+         residual = hidden_states
+
+--- a/3D_Stage/lrm/utils/misc.py
++++ b/3D_Stage/lrm/utils/misc.py
+@@ -40,7 +40,7 @@
+     if map_location is None:
+         map_location = get_device()
+
+-    ckpt = torch.load(path, map_location=map_location)
++    ckpt = torch.load(path, map_location=map_location, weights_only=False)
+     state_dict = ckpt["state_dict"]
+
+     if mapping is not None:
