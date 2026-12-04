@@ -84,13 +84,16 @@ case "$profile" in
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e PYTHONPATH=/opt/tianyi/wam
                      -e PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128)
         ;;
-    a100-cu117-vbench|a100-cu117-vbench-custom100|a100-cu117-xdance)
+    a100-cu117-vbench|a100-cu117-vbench-cpu|a100-cu117-vbench-custom100|a100-cu117-xdance)
         if [ "$profile" = a100-cu117-xdance ]; then
             required_label=io.github.aca-lab.tianyi.xdance-ffmpeg
             required_value=4.4.2
         fi
         eval_profile=$profile
         profile=a100-cu117
+        if [ "$eval_profile" = a100-cu117-vbench-cpu ]; then
+            use_gpu=false
+        fi
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
         if [ "$eval_profile" = a100-cu117-vbench-custom100 ]; then
@@ -418,7 +421,12 @@ case "$profile" in
             a100-cu124-show-1)
                 required_label=io.github.aca-lab.tianyi.show-1
                 required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/show-1)
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/show-1:/opt/tianyi/diffusers019)
+                ;;
+            a100-cu124-zero123plus)
+                required_label=io.github.aca-lab.tianyi.diffusers019
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers019)
                 ;;
             a100-cu124-causal-forcing)
                 required_label=io.github.aca-lab.tianyi.causal-forcing

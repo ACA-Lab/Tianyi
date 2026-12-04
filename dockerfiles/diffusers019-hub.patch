@@ -1,0 +1,11 @@
+--- a/diffusers/utils/dynamic_modules_utils.py
++++ b/diffusers/utils/dynamic_modules_utils.py
+@@ -28 +28,7 @@
+-from huggingface_hub import HfFolder, cached_download, hf_hub_download, model_info
++from huggingface_hub import HfFolder, hf_hub_download, model_info
++
++try:
++    from huggingface_hub import cached_download
++except ImportError:
++    cached_download = hf_hub_download
++
