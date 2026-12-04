@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "Finisha-LLM/Forza-ia",
+    "revision": "6dfe0097ea035267179b49bbe558488554f94cd6",
+    "filename": "forza_ia_vae.pth"
+  },
+  "latent_dim": 128
+}
