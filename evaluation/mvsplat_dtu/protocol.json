@@ -1,0 +1,635 @@
+{
+  "dataset": {
+    "repo_id": "saic3d/dtu_training",
+    "revision": "333e084ff4deeedaf0638a2c7ba4519ba349610c",
+    "filename": "dtu_training.rar",
+    "repo_type": "dataset"
+  },
+  "files": {
+    "Cameras/train/00000014_cam.txt": "2077e8c91c3a86bd5c9dc1b8fdffd7a17c00f89108b7800d02f4b20e3433f1be",
+    "Cameras/train/00000015_cam.txt": "2e2cd0b6d91f67ee195c65b68d0bd066d232543c5579373446d51187fe3ab615",
+    "Cameras/train/00000022_cam.txt": "b5418b76f152e8abdd856225980b6c3752afdf1082691f8e4dc61d81a9052a17",
+    "Cameras/train/00000023_cam.txt": "7a2e765b698ff8f1738f9d2b0f4060a2685297fbadb9408dbed2d32f00a381d1",
+    "Cameras/train/00000024_cam.txt": "9971d1ef9b55c0cb2777871166f0b6e81de73b450a70af117c1caf5e0eaa5399",
+    "Cameras/train/00000025_cam.txt": "98cae24149eadb3d4a8f2183177ee9f65839163ebb2874015eee6b90f4716d74",
+    "Cameras/train/00000031_cam.txt": "d664ea1dbcd9c72d9e1bf48631798d010dd89a1f3b5bcc278be348e3c0cf2059",
+    "Cameras/train/00000032_cam.txt": "c52cc4976d2e5e1da16be9713b1ff485ae8542e188ea886354633b3f42a8ee08",
+    "Cameras/train/00000033_cam.txt": "b09a9c766f22e5db48253a2a23a744abd3d38379c188350352ac58f6d487d303",
+    "Cameras/train/00000043_cam.txt": "7ee85cc2af0b1737ed48008b52e297f0e9b89b586e80f14a633208d96f09f45e",
+    "Cameras/train/00000044_cam.txt": "6572b94a1fe8c24dd963db07a07da1f3555d6f640f738775a4922465d519d45b",
+    "Rectified/scan103_train/rect_016_3_r5000.png": "f1396e0f2d885c5a78bf21938b215c438d0c84a031f2ee19be40bab71585adf4",
+    "Rectified/scan103_train/rect_023_3_r5000.png": "80276518ab5f159c2fff06b2273761ef9ad11811c3c062b1ca355fea8a22dc11",
+    "Rectified/scan103_train/rect_024_3_r5000.png": "1def320ad52c9780e0207f69b2783320ea46ae730b7945a89d49180c39e68e7d",
+    "Rectified/scan103_train/rect_026_3_r5000.png": "e4e939b150d378677c6587a3e4be23874e7fe17d2d30024cdd6561d6b0f9947c",
+    "Rectified/scan103_train/rect_032_3_r5000.png": "dead547d367217b8662434fd184ff6bce3b92be722a8af85810f427e5066a2fe",
+    "Rectified/scan103_train/rect_033_3_r5000.png": "03fb00ad79ab2ea6a5ac708b4381aca3a6a77524d857e7e3ef5e92e92fbe74e9",
+    "Rectified/scan103_train/rect_034_3_r5000.png": "7061fe46f49b16337df860835e60dd2d8ccc1cc4d286eb76d472e95fafe9eefa",
+    "Rectified/scan110_train/rect_015_3_r5000.png": "3102710cc89a4990341cc60aca5edcb3beeba57708b85c95db6585e69ae33bed",
+    "Rectified/scan110_train/rect_025_3_r5000.png": "cfa89c577353e80ff37d863291915820cbb1de3f334c6204214ea6adbd397eb5",
+    "Rectified/scan110_train/rect_026_3_r5000.png": "9db810365f11cc136c05bdeedd2c099210e0d2d95e1932eff181543959c68d92",
+    "Rectified/scan110_train/rect_034_3_r5000.png": "d16543b6e4289e678447a5c5a69b78a7bbb9f5e455ee79765d11f8d4a89870a5",
+    "Rectified/scan114_train/rect_016_3_r5000.png": "17ff8ef5cc52edce9405d0eef913045c4ac281645723bfd6709eb674320b68df",
+    "Rectified/scan114_train/rect_023_3_r5000.png": "67ca1eb3fcd8bc187c4ae522121a7c129e2bb37691c83bac17136fac243f2d21",
+    "Rectified/scan114_train/rect_024_3_r5000.png": "63bb73954d0a5fa3f94f7733bf1115a01d90233303140c850607f81a7aff5974",
+    "Rectified/scan114_train/rect_034_3_r5000.png": "128a7e65b3b35ef1b3675b36834d9b14645ffa25a62294f459c9cd55d26704f2",
+    "Rectified/scan1_train/rect_015_3_r5000.png": "42eac981f654e63a81510204208ff3cb77d7e7a382389c6405c9df742cbcaef9",
+    "Rectified/scan1_train/rect_025_3_r5000.png": "6b40387cb0789c5e1bde96fe4b31c48fe56c3e8cf03e4e827f54bce3bfbfafa5",
+    "Rectified/scan1_train/rect_026_3_r5000.png": "88e61daad851dde11f4db21bcd25fb3c8931a0cf948092f45b0824b8b68d8718",
+    "Rectified/scan1_train/rect_034_3_r5000.png": "2e735204d6f6c4f9a3b1d3d0486f3f6f1f3a7fa2c6ae2de418577ef702bf8c9d",
+    "Rectified/scan21_train/rect_016_3_r5000.png": "1217d2da601ca5b3d184bb3e21a259fac3c9982ea3204b16a90fb151d63441d0",
+    "Rectified/scan21_train/rect_023_3_r5000.png": "49574fed47f051e4655278343fe3fa2b5ff0f7be5f3b31b2b3207107388386ff",
+    "Rectified/scan21_train/rect_024_3_r5000.png": "eba5e44b0e9fa104e817b79fdc61b29ebce8fe80ae0f6fb5a02fc391387fd42c",
+    "Rectified/scan21_train/rect_034_3_r5000.png": "ea7f5c089f28bd31ea6b3cac436689f9f88ef72505301fcb543fe0ce2df11f79",
+    "Rectified/scan30_train/rect_016_3_r5000.png": "a8da7dd0a9f871019eebd9e63173cae2d4684ce1e57d48dbe94706f53bc8c927",
+    "Rectified/scan30_train/rect_023_3_r5000.png": "278ce41a81bb36105e932b777dd0176e9e3df1bc6e65d209f34e5ccf7130c007",
+    "Rectified/scan30_train/rect_024_3_r5000.png": "12471726cfba2c07473374d5cc237d0305e0bd4cd52aa47f4dea8fe1dc5a84e3",
+    "Rectified/scan30_train/rect_032_3_r5000.png": "145db985ad881becd47ade5cf3d9f3acc8ea113888d78ea02bba4b8548e433ea",
+    "Rectified/scan30_train/rect_034_3_r5000.png": "fdb35f5e0778d61777158415468753f7d84f86cf46344d81e3431dbfd664d88d",
+    "Rectified/scan30_train/rect_044_3_r5000.png": "d566c361870df3426796ef3ca76f39bafd66b98d95c62274ca4347ce0a4673e9",
+    "Rectified/scan30_train/rect_045_3_r5000.png": "93769cb659e3e0f59aeec60ed8c56a68bb27e98d88a1c2c7e810dcd5c4f6f80c",
+    "Rectified/scan31_train/rect_015_3_r5000.png": "6f71502f8a777fc9548da47287d6ca466084ac4f000fffa05b916f9b7c5dafc2",
+    "Rectified/scan31_train/rect_016_3_r5000.png": "be17011ee830753b648aef332489a08ed75506d6cd4ac65895984819f3a4dc96",
+    "Rectified/scan31_train/rect_023_3_r5000.png": "36e695c25d0210afb90c1d7a49cc5694ee88e009a43a769e7bcc913daebf6efd",
+    "Rectified/scan31_train/rect_024_3_r5000.png": "fb8e68b3e3eb0b4d957dbb4dc12963123cbcdb1de53aec20249c0c6430b3a334",
+    "Rectified/scan31_train/rect_025_3_r5000.png": "3562fe1ffde21789bd9cc1a5a5e3aa7cd722872ca146671913474218cde749cb",
+    "Rectified/scan31_train/rect_026_3_r5000.png": "83016c85f1b6ec3c59beb1ef3af50acb4b8858a043b61bf09b539858a4a4d975",
+    "Rectified/scan31_train/rect_034_3_r5000.png": "1993a841c6877762b97058ef605480d7ce0629053a9d976f457ef0ae1218c1c6",
+    "Rectified/scan34_train/rect_016_3_r5000.png": "bd60472b9d93c6dd7e5e7d41d4e5e51041077351371709c2919ca89ebe906aea",
+    "Rectified/scan34_train/rect_023_3_r5000.png": "d36eb12777aaf2cca5fe8cf453ab3f96e3e36ac24479e6f4c25561daffe48efc",
+    "Rectified/scan34_train/rect_024_3_r5000.png": "107bffbf8550c71eceda91bc0b920f4641cb9221503e8498f3fa0616168161e1",
+    "Rectified/scan34_train/rect_034_3_r5000.png": "e8bb5176d476c90a7342dd8670ddea5b4e3835fdf064cefdfe19a74a51c93835",
+    "Rectified/scan38_train/rect_015_3_r5000.png": "ec32f9b3426a7433184a18a31cf10e7a14fbb2f5426954d4f2c9afe1600a9314",
+    "Rectified/scan38_train/rect_025_3_r5000.png": "0ae380d3d8727203472aae7904705389caa02b55108816e40bc2489dc38501e1",
+    "Rectified/scan38_train/rect_026_3_r5000.png": "b412ad23c175f30bcae62173687c0b5f67297e27af9bf668800e9249b53d5170",
+    "Rectified/scan38_train/rect_032_3_r5000.png": "0e809b7740048c1feae8a0572d7538fcbc360f44c561d714ec672fd4df120d83",
+    "Rectified/scan38_train/rect_033_3_r5000.png": "f85b92713909b1c79e4e612ea3c5bddf79e93ffab71c59927bdd314a28e3cf68",
+    "Rectified/scan38_train/rect_034_3_r5000.png": "d2a6826c082079dfe82df54252b24e2f55327fe0af79f3b25dec4c56b075504a",
+    "Rectified/scan40_train/rect_015_3_r5000.png": "a75de6825fdfa25e91fc821bdf98bb55e0934a07e9364843bb9a7caa5a5e3d70",
+    "Rectified/scan40_train/rect_025_3_r5000.png": "9cf4576225856911b50f5556cb3c2aba20de656bbd52f557e048b16db733892d",
+    "Rectified/scan40_train/rect_026_3_r5000.png": "73a11f09c3dd0aa740d6fd2aad8abf97c2bf2ebbae27bda5dbae4d906b8c94f1",
+    "Rectified/scan40_train/rect_032_3_r5000.png": "7b610a69d9d9a4710868c18b91fcba218a6751b1563f0a35a61b44d77fc973e7",
+    "Rectified/scan40_train/rect_033_3_r5000.png": "e583c8ddb45cd023af97473e6a73ec8967fdd239913bd6b61a832a95df421e3a",
+    "Rectified/scan40_train/rect_034_3_r5000.png": "865b5212984b3ce7130cac2915a3a50e215fdbd36621af9e2806330c9ff39676",
+    "Rectified/scan41_train/rect_015_3_r5000.png": "66a0954dc8a774c2bb0ffe527cd8f7e88759a0010e9f4b7388fb6f8cc92b1925",
+    "Rectified/scan41_train/rect_025_3_r5000.png": "b8d942c6b9ed6ac39bd7aaa068b7c0e94ad2127fb4c357975acdc2451524f3a4",
+    "Rectified/scan41_train/rect_026_3_r5000.png": "a5d553b5496e3920a679d40c5c983e13968c932c9b3808997a4fb22df6822677",
+    "Rectified/scan41_train/rect_034_3_r5000.png": "87bc440b07fccfa759310a0ed7f9e3e3ff43956f6a596e402c2a3a198e783977",
+    "Rectified/scan45_train/rect_026_3_r5000.png": "4938206f7af3fbad76c1c32de0b7a9f406e0df9d49fd0d7acab47f02bcfb8da4",
+    "Rectified/scan45_train/rect_032_3_r5000.png": "7b10fba093a4d7792919dfbaf4d994f59713a7f912bd935058371bc97816eb0d",
+    "Rectified/scan45_train/rect_033_3_r5000.png": "10958e7f946b7ae4b59a875379b5c7d7125c3b78708de034c1227046cecdf69b",
+    "Rectified/scan45_train/rect_034_3_r5000.png": "857680554bfb330ea96a57857ecbd8ff7152ee0bd6f993418ba6f4628b1d2c94",
+    "Rectified/scan55_train/rect_015_3_r5000.png": "d53b3c2057cec6e8512e0ba3c6c841581f36a86c51984a304f79d275248e407c",
+    "Rectified/scan55_train/rect_016_3_r5000.png": "e23df8553ec2fa22bdea99a06c22b47ca207dd48a156e7018a6c52198a4fd3ba",
+    "Rectified/scan55_train/rect_023_3_r5000.png": "b4c00c4180d0301aa6cac3f8da737911804bb9313a58218ab5bebc4746a9dffc",
+    "Rectified/scan55_train/rect_024_3_r5000.png": "a64522449d509719e4055590167a33a4974981c19cd59ddd9ef811771dfa8ec0",
+    "Rectified/scan55_train/rect_025_3_r5000.png": "f01d1f7ae32bee7b0211d3e7f89371976caf2637f4aca32454d4458e1c7a402d",
+    "Rectified/scan55_train/rect_026_3_r5000.png": "e0f27857d7bbcbef2c7cbab8e2263abe7c99f87e9d1f2e672206b68eaa1d7156",
+    "Rectified/scan55_train/rect_034_3_r5000.png": "77dbd252facd6ee79157d2ae10207b3f4326414f85f6db50f3ba507eeee167c5",
+    "Rectified/scan63_train/rect_026_3_r5000.png": "0f27f6d8cbee0cd5c92ac71380bca67f186a75ccd172d19d5952652990a7f9d4",
+    "Rectified/scan63_train/rect_032_3_r5000.png": "063ce7fb9810799f3921ed9fd8fefa229198c19044d33b06583e120f002897a4",
+    "Rectified/scan63_train/rect_033_3_r5000.png": "3246b0d84b89c35c6d9b56ff01d12abd0b1872ad3fbb772b65aa252eba2c3834",
+    "Rectified/scan63_train/rect_034_3_r5000.png": "397a2df3173028187caea2a7b988b103c02f4298be719239b609eb96be75f88b",
+    "Rectified/scan63_train/rect_044_3_r5000.png": "c009eaee5afccfce943009f51c19bb90a671dba6cd75cea23571a160987e51b0",
+    "Rectified/scan63_train/rect_045_3_r5000.png": "bbc1b65d4e724f0d4df8782a89a3edf048f90e287ba929fc81ed15e86319f8a4",
+    "Rectified/scan82_train/rect_015_3_r5000.png": "27a4fc762eb164c4ae7725b57cc2bb83122bb78faa99a79afee36cb0f1820721",
+    "Rectified/scan82_train/rect_025_3_r5000.png": "496212adde4ed77b1791dcd077d88c8517e549d9c93032c34464f52957898b2f",
+    "Rectified/scan82_train/rect_026_3_r5000.png": "71c78f105cb3f81fac6c7d6ea84ac85d4ddadaf147bbcb04aa58de42da3139bf",
+    "Rectified/scan82_train/rect_032_3_r5000.png": "366fbd2ad50eb8189453fcb069525654bccc3457935f801dab2ed3796d9b7a32",
+    "Rectified/scan82_train/rect_033_3_r5000.png": "11ff1f419353ccf238fe4f5f8e061d37cf51a122b99eec4b98b782b430680570",
+    "Rectified/scan82_train/rect_034_3_r5000.png": "362847802bb1e7746ed597b00be24709ae2e09cbad5fab5e50756b0b44cf3d0f",
+    "Rectified/scan8_train/rect_015_3_r5000.png": "06e5f8fe8d8da0c8fae806455d26448a49503f47484d2841731eae9ce877155e",
+    "Rectified/scan8_train/rect_016_3_r5000.png": "8e65c3ffc770ff351420c244a5751c333c5ff29e83adcde7263ded53d5c8794a",
+    "Rectified/scan8_train/rect_023_3_r5000.png": "e54d8799448df8c263ca704a96c0c63450602d0099612521919c938c4e5d5b4e",
+    "Rectified/scan8_train/rect_024_3_r5000.png": "6a3aeddb6043c0d3836dbc4fb3ec7251f56c729c635375c0ed6d244eb5c1430b",
+    "Rectified/scan8_train/rect_025_3_r5000.png": "6138f92b7a1ca57578d680872f650f339729e58f6214dda340fd4b1fdadbaf29",
+    "Rectified/scan8_train/rect_026_3_r5000.png": "85f5810bd4acf2f5160f8d082003392f6683feb07f2aeab8cb0844c6c8f69fb2",
+    "Rectified/scan8_train/rect_034_3_r5000.png": "ee10bf0a022c928d36349d4252aeb51741f2becd84458e6a36beb291f3f9e15d"
+  },
+  "cases": [
+    {
+      "scene_key": "scan103_train_02",
+      "views": [
+        23,
+        15,
+        22,
+        33
+      ],
+      "images": [
+        "Rectified/scan103_train/rect_024_3_r5000.png",
+        "Rectified/scan103_train/rect_016_3_r5000.png",
+        "Rectified/scan103_train/rect_023_3_r5000.png",
+        "Rectified/scan103_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000023_cam.txt",
+        "Cameras/train/00000015_cam.txt",
+        "Cameras/train/00000022_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan30_train_02",
+      "views": [
+        23,
+        15,
+        22,
+        33
+      ],
+      "images": [
+        "Rectified/scan30_train/rect_024_3_r5000.png",
+        "Rectified/scan30_train/rect_016_3_r5000.png",
+        "Rectified/scan30_train/rect_023_3_r5000.png",
+        "Rectified/scan30_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000023_cam.txt",
+        "Cameras/train/00000015_cam.txt",
+        "Cameras/train/00000022_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan38_train_01",
+      "views": [
+        24,
+        14,
+        25,
+        33
+      ],
+      "images": [
+        "Rectified/scan38_train/rect_025_3_r5000.png",
+        "Rectified/scan38_train/rect_015_3_r5000.png",
+        "Rectified/scan38_train/rect_026_3_r5000.png",
+        "Rectified/scan38_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000024_cam.txt",
+        "Cameras/train/00000014_cam.txt",
+        "Cameras/train/00000025_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan40_train_01",
+      "views": [
+        24,
+        14,
+        25,
+        33
+      ],
+      "images": [
+        "Rectified/scan40_train/rect_025_3_r5000.png",
+        "Rectified/scan40_train/rect_015_3_r5000.png",
+        "Rectified/scan40_train/rect_026_3_r5000.png",
+        "Rectified/scan40_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000024_cam.txt",
+        "Cameras/train/00000014_cam.txt",
+        "Cameras/train/00000025_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan31_train_01",
+      "views": [
+        24,
+        14,
+        25,
+        33
+      ],
+      "images": [
+        "Rectified/scan31_train/rect_025_3_r5000.png",
+        "Rectified/scan31_train/rect_015_3_r5000.png",
+        "Rectified/scan31_train/rect_026_3_r5000.png",
+        "Rectified/scan31_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000024_cam.txt",
+        "Cameras/train/00000014_cam.txt",
+        "Cameras/train/00000025_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan82_train_00",
+      "views": [
+        32,
+        31,
+        33,
+        25
+      ],
+      "images": [
+        "Rectified/scan82_train/rect_033_3_r5000.png",
+        "Rectified/scan82_train/rect_032_3_r5000.png",
+        "Rectified/scan82_train/rect_034_3_r5000.png",
+        "Rectified/scan82_train/rect_026_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000032_cam.txt",
+        "Cameras/train/00000031_cam.txt",
+        "Cameras/train/00000033_cam.txt",
+        "Cameras/train/00000025_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan55_train_02",
+      "views": [
+        23,
+        15,
+        22,
+        33
+      ],
+      "images": [
+        "Rectified/scan55_train/rect_024_3_r5000.png",
+        "Rectified/scan55_train/rect_016_3_r5000.png",
+        "Rectified/scan55_train/rect_023_3_r5000.png",
+        "Rectified/scan55_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000023_cam.txt",
+        "Cameras/train/00000015_cam.txt",
+        "Cameras/train/00000022_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan63_train_00",
+      "views": [
+        32,
+        31,
+        33,
+        25
+      ],
+      "images": [
+        "Rectified/scan63_train/rect_033_3_r5000.png",
+        "Rectified/scan63_train/rect_032_3_r5000.png",
+        "Rectified/scan63_train/rect_034_3_r5000.png",
+        "Rectified/scan63_train/rect_026_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000032_cam.txt",
+        "Cameras/train/00000031_cam.txt",
+        "Cameras/train/00000033_cam.txt",
+        "Cameras/train/00000025_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan8_train_02",
+      "views": [
+        23,
+        15,
+        22,
+        33
+      ],
+      "images": [
+        "Rectified/scan8_train/rect_024_3_r5000.png",
+        "Rectified/scan8_train/rect_016_3_r5000.png",
+        "Rectified/scan8_train/rect_023_3_r5000.png",
+        "Rectified/scan8_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000023_cam.txt",
+        "Cameras/train/00000015_cam.txt",
+        "Cameras/train/00000022_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan110_train_01",
+      "views": [
+        24,
+        14,
+        25,
+        33
+      ],
+      "images": [
+        "Rectified/scan110_train/rect_025_3_r5000.png",
+        "Rectified/scan110_train/rect_015_3_r5000.png",
+        "Rectified/scan110_train/rect_026_3_r5000.png",
+        "Rectified/scan110_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000024_cam.txt",
+        "Cameras/train/00000014_cam.txt",
+        "Cameras/train/00000025_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan45_train_00",
+      "views": [
+        32,
+        31,
+        33,
+        25
+      ],
+      "images": [
+        "Rectified/scan45_train/rect_033_3_r5000.png",
+        "Rectified/scan45_train/rect_032_3_r5000.png",
+        "Rectified/scan45_train/rect_034_3_r5000.png",
+        "Rectified/scan45_train/rect_026_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000032_cam.txt",
+        "Cameras/train/00000031_cam.txt",
+        "Cameras/train/00000033_cam.txt",
+        "Cameras/train/00000025_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan34_train_02",
+      "views": [
+        23,
+        15,
+        22,
+        33
+      ],
+      "images": [
+        "Rectified/scan34_train/rect_024_3_r5000.png",
+        "Rectified/scan34_train/rect_016_3_r5000.png",
+        "Rectified/scan34_train/rect_023_3_r5000.png",
+        "Rectified/scan34_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000023_cam.txt",
+        "Cameras/train/00000015_cam.txt",
+        "Cameras/train/00000022_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan41_train_01",
+      "views": [
+        24,
+        14,
+        25,
+        33
+      ],
+      "images": [
+        "Rectified/scan41_train/rect_025_3_r5000.png",
+        "Rectified/scan41_train/rect_015_3_r5000.png",
+        "Rectified/scan41_train/rect_026_3_r5000.png",
+        "Rectified/scan41_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000024_cam.txt",
+        "Cameras/train/00000014_cam.txt",
+        "Cameras/train/00000025_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan21_train_02",
+      "views": [
+        23,
+        15,
+        22,
+        33
+      ],
+      "images": [
+        "Rectified/scan21_train/rect_024_3_r5000.png",
+        "Rectified/scan21_train/rect_016_3_r5000.png",
+        "Rectified/scan21_train/rect_023_3_r5000.png",
+        "Rectified/scan21_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000023_cam.txt",
+        "Cameras/train/00000015_cam.txt",
+        "Cameras/train/00000022_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan1_train_01",
+      "views": [
+        24,
+        14,
+        25,
+        33
+      ],
+      "images": [
+        "Rectified/scan1_train/rect_025_3_r5000.png",
+        "Rectified/scan1_train/rect_015_3_r5000.png",
+        "Rectified/scan1_train/rect_026_3_r5000.png",
+        "Rectified/scan1_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000024_cam.txt",
+        "Cameras/train/00000014_cam.txt",
+        "Cameras/train/00000025_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan114_train_02",
+      "views": [
+        23,
+        15,
+        22,
+        33
+      ],
+      "images": [
+        "Rectified/scan114_train/rect_024_3_r5000.png",
+        "Rectified/scan114_train/rect_016_3_r5000.png",
+        "Rectified/scan114_train/rect_023_3_r5000.png",
+        "Rectified/scan114_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000023_cam.txt",
+        "Cameras/train/00000015_cam.txt",
+        "Cameras/train/00000022_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan103_train_00",
+      "views": [
+        32,
+        31,
+        33,
+        25
+      ],
+      "images": [
+        "Rectified/scan103_train/rect_033_3_r5000.png",
+        "Rectified/scan103_train/rect_032_3_r5000.png",
+        "Rectified/scan103_train/rect_034_3_r5000.png",
+        "Rectified/scan103_train/rect_026_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000032_cam.txt",
+        "Cameras/train/00000031_cam.txt",
+        "Cameras/train/00000033_cam.txt",
+        "Cameras/train/00000025_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan30_train_03",
+      "views": [
+        44,
+        43,
+        33,
+        31
+      ],
+      "images": [
+        "Rectified/scan30_train/rect_045_3_r5000.png",
+        "Rectified/scan30_train/rect_044_3_r5000.png",
+        "Rectified/scan30_train/rect_034_3_r5000.png",
+        "Rectified/scan30_train/rect_032_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000044_cam.txt",
+        "Cameras/train/00000043_cam.txt",
+        "Cameras/train/00000033_cam.txt",
+        "Cameras/train/00000031_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan38_train_00",
+      "views": [
+        32,
+        31,
+        33,
+        25
+      ],
+      "images": [
+        "Rectified/scan38_train/rect_033_3_r5000.png",
+        "Rectified/scan38_train/rect_032_3_r5000.png",
+        "Rectified/scan38_train/rect_034_3_r5000.png",
+        "Rectified/scan38_train/rect_026_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000032_cam.txt",
+        "Cameras/train/00000031_cam.txt",
+        "Cameras/train/00000033_cam.txt",
+        "Cameras/train/00000025_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan40_train_00",
+      "views": [
+        32,
+        31,
+        33,
+        25
+      ],
+      "images": [
+        "Rectified/scan40_train/rect_033_3_r5000.png",
+        "Rectified/scan40_train/rect_032_3_r5000.png",
+        "Rectified/scan40_train/rect_034_3_r5000.png",
+        "Rectified/scan40_train/rect_026_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000032_cam.txt",
+        "Cameras/train/00000031_cam.txt",
+        "Cameras/train/00000033_cam.txt",
+        "Cameras/train/00000025_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan31_train_02",
+      "views": [
+        23,
+        15,
+        22,
+        33
+      ],
+      "images": [
+        "Rectified/scan31_train/rect_024_3_r5000.png",
+        "Rectified/scan31_train/rect_016_3_r5000.png",
+        "Rectified/scan31_train/rect_023_3_r5000.png",
+        "Rectified/scan31_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000023_cam.txt",
+        "Cameras/train/00000015_cam.txt",
+        "Cameras/train/00000022_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan82_train_01",
+      "views": [
+        24,
+        14,
+        25,
+        33
+      ],
+      "images": [
+        "Rectified/scan82_train/rect_025_3_r5000.png",
+        "Rectified/scan82_train/rect_015_3_r5000.png",
+        "Rectified/scan82_train/rect_026_3_r5000.png",
+        "Rectified/scan82_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000024_cam.txt",
+        "Cameras/train/00000014_cam.txt",
+        "Cameras/train/00000025_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan55_train_01",
+      "views": [
+        24,
+        14,
+        25,
+        33
+      ],
+      "images": [
+        "Rectified/scan55_train/rect_025_3_r5000.png",
+        "Rectified/scan55_train/rect_015_3_r5000.png",
+        "Rectified/scan55_train/rect_026_3_r5000.png",
+        "Rectified/scan55_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000024_cam.txt",
+        "Cameras/train/00000014_cam.txt",
+        "Cameras/train/00000025_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan63_train_03",
+      "views": [
+        44,
+        43,
+        33,
+        31
+      ],
+      "images": [
+        "Rectified/scan63_train/rect_045_3_r5000.png",
+        "Rectified/scan63_train/rect_044_3_r5000.png",
+        "Rectified/scan63_train/rect_034_3_r5000.png",
+        "Rectified/scan63_train/rect_032_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000044_cam.txt",
+        "Cameras/train/00000043_cam.txt",
+        "Cameras/train/00000033_cam.txt",
+        "Cameras/train/00000031_cam.txt"
+      ]
+    },
+    {
+      "scene_key": "scan8_train_01",
+      "views": [
+        24,
+        14,
+        25,
+        33
+      ],
+      "images": [
+        "Rectified/scan8_train/rect_025_3_r5000.png",
+        "Rectified/scan8_train/rect_015_3_r5000.png",
+        "Rectified/scan8_train/rect_026_3_r5000.png",
+        "Rectified/scan8_train/rect_034_3_r5000.png"
+      ],
+      "cameras": [
+        "Cameras/train/00000024_cam.txt",
+        "Cameras/train/00000014_cam.txt",
+        "Cameras/train/00000025_cam.txt",
+        "Cameras/train/00000033_cam.txt"
+      ]
+    }
+  ]
+}

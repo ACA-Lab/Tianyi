@@ -717,6 +717,13 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hy3d-bench:/opt/tianyi/hy3d-bench/deps:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-mvsplat)
+                required_label=io.github.aca-lab.tianyi.mvsplat
+                required_value=1
+                bin="/opt/tianyi/turbodiffusion/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/mvsplat:/opt/tianyi/mvsplat/deps:/opt/tianyi/pixelsplat/env/lib/python3.10/site-packages:/opt/tianyi/skimage025
+                    -e WANDB_MODE=disabled -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-pixelsplat)
                 required_label=io.github.aca-lab.tianyi.pixelsplat
                 required_value=1
