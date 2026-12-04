@@ -276,6 +276,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Edit-R1 Qwen Image Edit 2509 (M000346)](tianyi/models/edit_r1_qwen_2509/) | [infer.py](tianyi/models/edit_r1_qwen_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.79 |
 | [Kontext HiRes (M000347)](tianyi/models/kontext_hires/) | [infer.py](tianyi/models/kontext_hires/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.592 |
 | [TemporalDiff (M000351)](tianyi/models/temporal_diff/) | [infer.py](tianyi/models/temporal_diff/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.564712 |
+| [Unico Castagna 2.0 (M000352)](tianyi/models/unico_castagna_2/) | [infer.py](tianyi/models/unico_castagna_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [FastHunyuan Q4_0 (M000353)](tianyi/models/fast_hunyuan_q4_0/) | [infer.py](tianyi/models/fast_hunyuan_q4_0/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.606209598216 |
 | [City96 FLUX.1 Dev Q4_K_S (M000354)](tianyi/models/city96_flux_dev_q4_k_s/) | [infer.py](tianyi/models/city96_flux_dev_q4_k_s/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [City96 FLUX.1 Lite 8B Alpha Q4_K_S (M000355)](tianyi/models/city96_flux_lite_8b_alpha_q4_k_s/) | [infer.py](tianyi/models/city96_flux_lite_8b_alpha_q4_k_s/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |

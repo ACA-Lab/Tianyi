@@ -1,0 +1,28 @@
+{
+  "checkpoint": {
+    "repo_id": "Cinnamomo/unico",
+    "revision": "ad38205c42728b92db3ff3771b9bf104aae87034",
+    "filename": "legacy/unicocastagna2_0.safetensors"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1,
+    "clip_sample": false
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "generator_device": "cpu",
+    "negative_prompt": ""
+  }
+}
