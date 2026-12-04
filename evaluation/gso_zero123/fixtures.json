@@ -1,0 +1,392 @@
+[
+  {
+    "id": "object_000",
+    "members": [
+      "google_scanned_objects/06K3jXvzqIM/rgb/000000.png",
+      "google_scanned_objects/06K3jXvzqIM/rgb/000157.png",
+      "google_scanned_objects/06K3jXvzqIM/rgb/000049.png",
+      "google_scanned_objects/06K3jXvzqIM/rgb/000055.png",
+      "google_scanned_objects/06K3jXvzqIM/rgb/000187.png"
+    ],
+    "sha256": [
+      "fce1672caaeabe8b6021ee0c75643f09f237a461a14e5843f6ce455335bbdca3",
+      "ac4577be6f95a9c71024a580f7d95f86da6c59aa44690efc1941cc00d943a46f",
+      "9449b84b8bdf05ccf3ebed0288c1f8893b25a0ee5d9e33975c99409e8f40eef1",
+      "e315f8a916c6cabe207db3d070fe7a7950a7acc5e7b6a86e6748a5df2e54a043",
+      "f9cda909bc6a0b207fe50d14e598497610c09699e7fb2ed80f5a13116bbada04"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": -2.2428224751576704,
+        "azimuth_deg": 0.5174556756148055,
+        "distance_delta": -3.5515620393500313e-06
+      },
+      {
+        "elevation_deg": 0.4569865953843282,
+        "azimuth_deg": 89.21141759229376,
+        "distance_delta": 0.0014202903453934823
+      },
+      {
+        "elevation_deg": 2.272656514445539,
+        "azimuth_deg": 185.01673567605738,
+        "distance_delta": 0.0030492663786361174
+      },
+      {
+        "elevation_deg": 2.5177005386598714,
+        "azimuth_deg": 270.69837826962083,
+        "distance_delta": 0.0016238460030377766
+      }
+    ]
+  },
+  {
+    "id": "object_001",
+    "members": [
+      "google_scanned_objects/07VFzIVabgh/rgb/000000.png",
+      "google_scanned_objects/07VFzIVabgh/rgb/000063.png",
+      "google_scanned_objects/07VFzIVabgh/rgb/000202.png",
+      "google_scanned_objects/07VFzIVabgh/rgb/000141.png",
+      "google_scanned_objects/07VFzIVabgh/rgb/000020.png"
+    ],
+    "sha256": [
+      "f525469f51a0774b25b9edce83ac5b52e0b81d3c87df87574d68167b20d9d826",
+      "b83bbff90c0abb9af320cb288f3a0eaa89b03a6de4e17fa3e18b5e787658b183",
+      "97a7e2e944a7cd5d4e5ad4988cc4b2035648c0062171aff64e851584af9559f7",
+      "5b181aa21651ea2ed9127e3f2e6a65eb020eb416390ed39496cbb828ccd9b833",
+      "f6d44d7528acd12b26d38343f7e9f890837370df112a7d794f388f4a250f2fe6"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": -0.27570298183287706,
+        "azimuth_deg": 356.37758923170367,
+        "distance_delta": 0.0006001278855791714
+      },
+      {
+        "elevation_deg": 0.40353571778174996,
+        "azimuth_deg": 92.70614843034606,
+        "distance_delta": 0.004639167348051254
+      },
+      {
+        "elevation_deg": 0.08339847650165931,
+        "azimuth_deg": 143.95889054736685,
+        "distance_delta": 0.015326866460815491
+      },
+      {
+        "elevation_deg": 0.476632881795095,
+        "azimuth_deg": 355.32100093505045,
+        "distance_delta": 0.00018124176951372917
+      }
+    ]
+  },
+  {
+    "id": "object_002",
+    "members": [
+      "google_scanned_objects/0CVcQy3RjJ6/rgb/000000.png",
+      "google_scanned_objects/0CVcQy3RjJ6/rgb/000245.png",
+      "google_scanned_objects/0CVcQy3RjJ6/rgb/000224.png",
+      "google_scanned_objects/0CVcQy3RjJ6/rgb/000103.png",
+      "google_scanned_objects/0CVcQy3RjJ6/rgb/000179.png"
+    ],
+    "sha256": [
+      "471bf2f9b952805d136a5cda1dd4b06fbad79e780dca215f884f7ee4f1adde35",
+      "5df0471eab62072c1171ba55d9056afe92f3a5cd1cc09818571b12f9d76e3ca5",
+      "d7896cf69b4639c6ea0feded16a3e1d0d0cbac3739fe6acda1666ddc7e55aa23",
+      "552dbab3649e6dad91f6c496c99f14abfb8d422a372255c6dea757d04303c2c4",
+      "c0ebf203a8fdf032b226c39256b2cb19e6c2279b307de2f574898d53592a15ba"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": 2.827637075836532,
+        "azimuth_deg": 2.3852335083038163,
+        "distance_delta": -0.0025165700251224
+      },
+      {
+        "elevation_deg": 1.9758399772061148,
+        "azimuth_deg": 95.26899545554542,
+        "distance_delta": -0.007267178964059262
+      },
+      {
+        "elevation_deg": 4.700440409744152,
+        "azimuth_deg": 111.03823111776589,
+        "distance_delta": -0.009584509761348725
+      },
+      {
+        "elevation_deg": -4.410350611405853,
+        "azimuth_deg": 358.8400711604482,
+        "distance_delta": 0.0037393691757869885
+      }
+    ]
+  },
+  {
+    "id": "object_003",
+    "members": [
+      "google_scanned_objects/0F6dJwGpWZB/rgb/000000.png",
+      "google_scanned_objects/0F6dJwGpWZB/rgb/000204.png",
+      "google_scanned_objects/0F6dJwGpWZB/rgb/000083.png",
+      "google_scanned_objects/0F6dJwGpWZB/rgb/000020.png",
+      "google_scanned_objects/0F6dJwGpWZB/rgb/000012.png"
+    ],
+    "sha256": [
+      "3210f7d6e84ef08ec5c627ff506255e5b87f7c6d43d4f03066682c05aca9223c",
+      "12114f52ce7f000a08e37fba52c8fb330eb55a6640b6d8b18c21d92c8b033f3c",
+      "59b18b204aa993053d234b4f1a9103586625903268232ac995a8168ff7f4703c",
+      "2d3f73b5ef5b6503558514f2f889bb095d70bad4b09632e56d0627ad232faf08",
+      "9b978f7b6631b52e8eabfef798c3ef4b758cd3b4f953bf059e3f15481d90ff7e"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": -0.8542670670647309,
+        "azimuth_deg": 2.3372504665516205,
+        "distance_delta": -3.6540505769400156e-05
+      },
+      {
+        "elevation_deg": -50.289681174494255,
+        "azimuth_deg": 73.42564051997215,
+        "distance_delta": 0.00036488055774031025
+      },
+      {
+        "elevation_deg": 1.4358940206404747,
+        "azimuth_deg": 217.5501967928083,
+        "distance_delta": 0.0008930548176402375
+      },
+      {
+        "elevation_deg": -4.397198122146532,
+        "azimuth_deg": 268.0806119800949,
+        "distance_delta": 0.0013816747743620184
+      }
+    ]
+  },
+  {
+    "id": "object_004",
+    "members": [
+      "google_scanned_objects/0JmsKlmzoCS/rgb/000000.png",
+      "google_scanned_objects/0JmsKlmzoCS/rgb/000145.png",
+      "google_scanned_objects/0JmsKlmzoCS/rgb/000215.png",
+      "google_scanned_objects/0JmsKlmzoCS/rgb/000037.png",
+      "google_scanned_objects/0JmsKlmzoCS/rgb/000078.png"
+    ],
+    "sha256": [
+      "005a8d0872833d2e39ff69bf7cd685a905597c8eadbcdb1b7f2cab07e9e68706",
+      "6b765d1753218374db9a57b6cd082b033a18b95e66befecd6a64837fed6bdb6b",
+      "39d1f957f39e2794ecb144a18beebf49c2834630bc98d18d7858212087ee3be2",
+      "28ccfe795692f2b47f733e76ff14c46cf0794ad19834a51a60df74b415915bc4",
+      "f4e61e12575fbedde8cfda173855894e527472ad85b2463536fd06cd245aee29"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": -0.932345468799171,
+        "azimuth_deg": 2.944536855341143,
+        "distance_delta": 0.0006041191194861018
+      },
+      {
+        "elevation_deg": -1.3409534432115466,
+        "azimuth_deg": 93.80023939358753,
+        "distance_delta": 0.013812991647487394
+      },
+      {
+        "elevation_deg": 2.925104453333584,
+        "azimuth_deg": 174.4950732937188,
+        "distance_delta": 0.031715027548850916
+      },
+      {
+        "elevation_deg": 0.9085971206965383,
+        "azimuth_deg": 265.3066540643013,
+        "distance_delta": 0.019514502800813238
+      }
+    ]
+  },
+  {
+    "id": "object_005",
+    "members": [
+      "google_scanned_objects/0OxI9io8Yxd/rgb/000000.png",
+      "google_scanned_objects/0OxI9io8Yxd/rgb/000069.png",
+      "google_scanned_objects/0OxI9io8Yxd/rgb/000200.png",
+      "google_scanned_objects/0OxI9io8Yxd/rgb/000144.png",
+      "google_scanned_objects/0OxI9io8Yxd/rgb/000161.png"
+    ],
+    "sha256": [
+      "38686ffa2805f05fee742c361fdf1d192817a72e14dac369352c97893dfa00f9",
+      "27a9450553f903ed0860e0864670ed1b9fe1dce9991c6c9dcbf5408d8e756261",
+      "3eb48b815b7381cf73da2a1500d49c24141481627d64e4cb37fdc9b5e4c8781a",
+      "fac4108c430dd21039ca2784c93e668fdb44d50513712098972a708d2b160f7c",
+      "f11e0518d8223dbf1d0669066b20b7ab1b6e9b383b9b59cf161f168bccc3c98f"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": -1.6384175201570343,
+        "azimuth_deg": 3.0294554581046564,
+        "distance_delta": 0.0011160165693322455
+      },
+      {
+        "elevation_deg": 2.7576938689296955,
+        "azimuth_deg": 91.49189450869473,
+        "distance_delta": -0.029964938399759555
+      },
+      {
+        "elevation_deg": 1.6157425136905688,
+        "azimuth_deg": 101.68896072570632,
+        "distance_delta": -0.02902313039985338
+      },
+      {
+        "elevation_deg": 8.878954763347073,
+        "azimuth_deg": 353.5504500059823,
+        "distance_delta": -0.009754017507798585
+      }
+    ]
+  },
+  {
+    "id": "object_006",
+    "members": [
+      "google_scanned_objects/0U0mezsyXDq/rgb/000000.png",
+      "google_scanned_objects/0U0mezsyXDq/rgb/000179.png",
+      "google_scanned_objects/0U0mezsyXDq/rgb/000144.png",
+      "google_scanned_objects/0U0mezsyXDq/rgb/000112.png",
+      "google_scanned_objects/0U0mezsyXDq/rgb/000052.png"
+    ],
+    "sha256": [
+      "b9a443fe4c557ae3fdca81eb3b456c7aa80282262bef6f725aed3228d9327f64",
+      "b9f380bdbbcc8fb989bb4870b96bf31187bcf6ae5076addbb3b1c38f22b1fd8a",
+      "6a0f720b485d3cd8042894a21623463f6183e0ef297712b2ce89680c5ed26e7b",
+      "ae5e9666db109dfd0f2a58bfa072efd7e01d97fb02b77af79073e3e6bbb48e42",
+      "aa2688471a1ebf8d5dbccd45a3dca2c9a9d5c3c54b4ff234d1683ce01581eca0"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": -0.8994625778568559,
+        "azimuth_deg": 2.332214969289111,
+        "distance_delta": 0.0016873765235856375
+      },
+      {
+        "elevation_deg": 12.450186485945677,
+        "azimuth_deg": 11.3730178399495,
+        "distance_delta": 0.008874720666296465
+      },
+      {
+        "elevation_deg": -2.018282514017892,
+        "azimuth_deg": 278.30061554606147,
+        "distance_delta": -0.10631684490630611
+      },
+      {
+        "elevation_deg": -2.794655240073014,
+        "azimuth_deg": 277.90726529404895,
+        "distance_delta": -0.10645236788132273
+      }
+    ]
+  },
+  {
+    "id": "object_007",
+    "members": [
+      "google_scanned_objects/0U8oBJIs5jr/rgb/000000.png",
+      "google_scanned_objects/0U8oBJIs5jr/rgb/000026.png",
+      "google_scanned_objects/0U8oBJIs5jr/rgb/000113.png",
+      "google_scanned_objects/0U8oBJIs5jr/rgb/000205.png",
+      "google_scanned_objects/0U8oBJIs5jr/rgb/000020.png"
+    ],
+    "sha256": [
+      "d49b7dcfa154af176bfdf63c426e0c1c9cbc1cdc80a470e38435342b9d059133",
+      "c93d5ff24ce7bfdddd30742a8e9788d5ed3a238a0f2e633c82a4029022e7573e",
+      "aba2b0fc6e2050b564c9816a69132007104bc1c1509ac7f084355037048d8f21",
+      "5a02047c2269da03c979aa3871d6dfa3a0a1121f2db378e175af067934781478",
+      "d6713e0958b658d36a6c27bd2de9866f3ca7ce410f26b52813a339b4912ada4d"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": 2.010985788633244,
+        "azimuth_deg": 358.7320166407232,
+        "distance_delta": -5.908716028746319e-05
+      },
+      {
+        "elevation_deg": 2.8918770214609357,
+        "azimuth_deg": 90.29134823439762,
+        "distance_delta": -0.00045674220081814987
+      },
+      {
+        "elevation_deg": 2.7994488081145033,
+        "azimuth_deg": 94.51159142123426,
+        "distance_delta": -0.0004359892332814752
+      },
+      {
+        "elevation_deg": 4.922619102485448,
+        "azimuth_deg": 354.6664352333986,
+        "distance_delta": -0.00011839363210164322
+      }
+    ]
+  },
+  {
+    "id": "object_008",
+    "members": [
+      "google_scanned_objects/0X1fGvojr1Z/rgb/000000.png",
+      "google_scanned_objects/0X1fGvojr1Z/rgb/000112.png",
+      "google_scanned_objects/0X1fGvojr1Z/rgb/000108.png",
+      "google_scanned_objects/0X1fGvojr1Z/rgb/000025.png",
+      "google_scanned_objects/0X1fGvojr1Z/rgb/000231.png"
+    ],
+    "sha256": [
+      "dab02eb31e426f92434e028908ed611212406f474af0b972a9caa32fe7d67e2e",
+      "971f22b24219964c580e115a53c0433c683c1a1dd9c338b0eb6211492c82a8fe",
+      "13619de080bff1b3bb141e150514770db8aa0387ed50551651130ff30d8ed931",
+      "abaeb3c456f69d7ca0b14f724626ee1ea0a910afcc74c29e3baf32b28207e30d",
+      "da2c3db85ba68e84a7daf87a9db050d85a687d596853332dc47e5dfb8144b402"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": -1.2661545762807522,
+        "azimuth_deg": 2.1447059331230385,
+        "distance_delta": -0.0009844861862140508
+      },
+      {
+        "elevation_deg": -4.662248373128451,
+        "azimuth_deg": 358.31872000753884,
+        "distance_delta": 0.0098719096429849
+      },
+      {
+        "elevation_deg": -0.8577532687957807,
+        "azimuth_deg": 248.0147899336563,
+        "distance_delta": 0.11333517870857879
+      },
+      {
+        "elevation_deg": 1.8033944437970442,
+        "azimuth_deg": 268.2928015136404,
+        "distance_delta": 0.10717233508968138
+      }
+    ]
+  },
+  {
+    "id": "object_009",
+    "members": [
+      "google_scanned_objects/0XL2C1WEb3y/rgb/000000.png",
+      "google_scanned_objects/0XL2C1WEb3y/rgb/000190.png",
+      "google_scanned_objects/0XL2C1WEb3y/rgb/000003.png",
+      "google_scanned_objects/0XL2C1WEb3y/rgb/000144.png",
+      "google_scanned_objects/0XL2C1WEb3y/rgb/000067.png"
+    ],
+    "sha256": [
+      "d7e8b6e694fce35dfd8cd65866472bf39164513305d57dc2ca57cfb683424325",
+      "1157a717a3b53ac6132938ee3c55aede60eb1ad8d857674a8ead35831971b16e",
+      "5e55078ba7f75562636f3756aabb1ba481be060057c93186d7a8583747d0d2f4",
+      "f29eeccbcd489e169bba8c348a464c42431183b983ea6f34f42749b43c109c86",
+      "bd287c118f8fa52f650dd2a9995f80cbddceadc214a9e3eee6d7bfdb10ea817d"
+    ],
+    "relative_camera": [
+      {
+        "elevation_deg": -2.7585277649637137,
+        "azimuth_deg": 356.6876470838464,
+        "distance_delta": -0.0023174359752964335
+      },
+      {
+        "elevation_deg": 2.7109722607876834,
+        "azimuth_deg": 9.261953420810741,
+        "distance_delta": 0.00218460026051015
+      },
+      {
+        "elevation_deg": 6.217828517660853,
+        "azimuth_deg": 292.8400705261755,
+        "distance_delta": 0.007047122987397625
+      },
+      {
+        "elevation_deg": 8.09342797304219,
+        "azimuth_deg": 295.0008104769357,
+        "distance_delta": 0.00878230165144589
+      }
+    ]
+  }
+]

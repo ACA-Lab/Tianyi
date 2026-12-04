@@ -343,6 +343,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.1 Wallace and Gromit (M000424)](tianyi/models/wan21_wallace_gromit/) | [infer.py](tianyi/models/wan21_wallace_gromit/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.662169 |
 | [Wan2.2 Kinestasis LoRA (M000425)](tianyi/models/wan22_kinestasis_lora/) | [infer.py](tianyi/models/wan22_kinestasis_lora/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6823237678160625 |
 | [DCM Hunyuan (M000426)](tianyi/models/dcm_hunyuan/) | [infer.py](tianyi/models/dcm_hunyuan/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.673882 |
+| [Zero-1-to-3 (M000428)](tianyi/models/zero123/) | [infer.py](tianyi/models/zero123/infer.py) | [evaluate.py · GSO10 nominal-view PSNR](evaluation/gso_zero123/evaluate.py) | 14.867199337461335 |
 | [SiT-XL/2 Internal Guidance (M000429)](tianyi/models/sit_xl_internal_guidance/) | [infer.py](tianyi/models/sit_xl_internal_guidance/infer.py) | [evaluate.py · Clean-FID (ImageNet 100)](evaluation/imagenet_class_fid/evaluate.py) | 160.27966542951353 |
 | [CyberRealistic V6 (M000430)](tianyi/models/cyberrealistic_v6/) | [infer.py](tianyi/models/cyberrealistic_v6/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [CyberRealistic Pony (M000431)](tianyi/models/cyberrealistic_pony/) | [infer.py](tianyi/models/cyberrealistic_pony/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |

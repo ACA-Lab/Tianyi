@@ -1,0 +1,7 @@
+--- a/ldm/util.py
++++ b/ldm/util.py
+@@ -18 +17,0 @@
+-from carvekit.api.high import HiInterface
+@@ -47,0 +47,2 @@
++    from carvekit.api.high import HiInterface
++

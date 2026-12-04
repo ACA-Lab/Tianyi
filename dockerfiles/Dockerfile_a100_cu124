@@ -3824,3 +3824,21 @@ RUN root=/opt/tianyi/apple-sharp \
         markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 ninja==1.13.2 \
     && rm -rf /tmp/sharp-wheels
 LABEL io.github.aca-lab.tianyi.apple-sharp=1
+
+ARG ZERO123_REVISION=f426883b1a7353d91ddc34a551dd91b6223e4ce8
+ARG ZERO123_CLIP_REVISION=a1d071733d7111c9c014f024669f959182114e33
+COPY zero123-inference.patch /tmp/zero123-inference.patch
+RUN root=/opt/tianyi/zero123 \
+    && source="zero123-$ZERO123_REVISION" \
+    && clip="CLIP-$ZERO123_CLIP_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/cvlab-columbia/zero123/tar.gz/$ZERO123_REVISION" \
+        | tar -xz -C "$root" --strip-components=2 "$source/zero123/ldm" "$source/zero123/configs" \
+    && curl -fsSL "https://raw.githubusercontent.com/cvlab-columbia/zero123/$ZERO123_REVISION/LICENSE" -o "$root/LICENSE" \
+    && curl -fsSL "https://codeload.github.com/openai/CLIP/tar.gz/$ZERO123_CLIP_REVISION" -o /tmp/zero123-clip.tgz \
+    && tar -xzf /tmp/zero123-clip.tgz -C "$root" --strip-components=1 "$clip/clip" \
+    && tar -xOzf /tmp/zero123-clip.tgz "$clip/LICENSE" > "$root/clip/LICENSE" \
+    && ln -s /opt/tianyi/diffree/taming "$root/taming" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/zero123-inference.patch \
+    && rm /tmp/zero123-inference.patch /tmp/zero123-clip.tgz
+LABEL io.github.aca-lab.tianyi.zero123=1
