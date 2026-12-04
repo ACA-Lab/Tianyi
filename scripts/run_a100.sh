@@ -212,6 +212,20 @@ case "$profile" in
                              -e PYTHONPATH="/workspace:$omniavatar:/opt/tianyi/livetalk-deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
                              -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-live-avatar)
+                required_label=io.github.aca-lab.tianyi.live-avatar
+                required_value=1
+                avatar=/opt/tianyi/live-avatar
+                runtime_env=(--shm-size=32g -e PYTHONPATH="$avatar:$avatar/deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/yume-deps:/opt/tianyi/flash-attn"
+                             -e NCCL_CUMEM_ENABLE=0 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e LIVEAVATAR_DIT_FSDP_RANKS=4 -e LIVEAVATAR_DEFER_LORA_FSDP=1 -e ENABLE_COMPILE=false
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                ;;
+            a100-cu124-mochabench-syncnet)
+                required_label=io.github.aca-lab.tianyi.mochabench-syncnet
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/mochabench-syncnet:/opt/tianyi/syncnet-cpu:/opt/tianyi/syncnet/deps:/opt/tianyi/musev/deps)
+                ;;
             a100-cu124-joyhallo)
                 required_label=io.github.aca-lab.tianyi.joyhallo
                 required_value=1

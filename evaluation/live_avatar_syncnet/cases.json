@@ -1,0 +1,86 @@
+[
+  {
+    "id": "sa.v1.141.avatar_performance",
+    "prompt": "Fixed camera. Preserve the portrait's original adult character, rendering style, clothes, setting and framing. Begin from the pose shown: Left hand rests on hip, right hand is a closed fist raised near the shoulder. Left and right refer to the performer. When an instruction is cancelled, relax naturally at the current position. The mouth follows only the actual currently supplied audio.\nAt 0 ms: Raise left hand from hip to chest level. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 5500 ms: Open right hand into a flat forward-facing palm and lock it still. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 10500 ms: Lower left hand from chest back to hip while keeping right hand locked. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.",
+    "image": {
+      "path": "data/v1/images/133.png",
+      "sha256": "89a451515c5cda6f60b2972d3685884e9600cd4a630a0781f4dabdef0d348c2f"
+    },
+    "audio": {
+      "path": "data/v1/audio/123.wav",
+      "sha256": "aaf317691493c778aa01b267c387b468597551f78222babc02643c3d544fbcc6"
+    }
+  },
+  {
+    "id": "sa.v1.142.avatar_performance",
+    "prompt": "Fixed camera. Preserve the portrait's original adult character, rendering style, clothes, setting and framing. Begin from the pose shown: Both hands rest flat on the table beside an unfolded square paper, palms down, fingers relaxed and spread. Left and right refer to the performer. When an instruction is cancelled, relax naturally at the current position. The mouth follows only the actual currently supplied audio.\nAt 0 ms: Lift both hands inward toward the paper center as if beginning a fold. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 5500 ms: Stop right hand movement entirely while left hand continues pressing downward. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 10500 ms: Hold right hand suspended while left hand completes the crease press. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.",
+    "image": {
+      "path": "data/v1/images/134.png",
+      "sha256": "b4e7cd841d201a593612a92b6784772b50992ba026af7c5a9fc999343b20dc98"
+    },
+    "audio": {
+      "path": "data/v1/audio/124.wav",
+      "sha256": "496763e90c8914cccaa78ce3df53346584347974f3517758c242440678e06188"
+    }
+  },
+  {
+    "id": "sa.v1.143.avatar_performance",
+    "prompt": "Fixed camera. Preserve the portrait's original adult character, rendering style, clothes, setting and framing. Begin from the pose shown: Both hands resting flat on workbench, head tilted down, eyes gazing at table surface. Left and right refer to the performer. When an instruction is cancelled, relax naturally at the current position. The mouth follows only the actual currently supplied audio.\nAt 0 ms: Turn eyes fully left keeping mouth closed. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 5500 ms: Return eyes to center without changing mouth. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 10500 ms: Lift both hands showing open palms. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.",
+    "image": {
+      "path": "data/v1/images/135.png",
+      "sha256": "c9650a44aab1255de493486a5f07f7747f4475c05f84e040346a34eb646d86f7"
+    },
+    "audio": {
+      "path": "data/v1/audio/125.wav",
+      "sha256": "94ea0d6958aa7136d99acbc3c338bbf69c99528167cd838076d0b3bc8b5c4c73"
+    }
+  },
+  {
+    "id": "sa.v1.144.avatar_performance",
+    "prompt": "Fixed camera. Preserve the portrait's original adult character, rendering style, clothes, setting and framing. Begin from the pose shown: Both hands raised at shoulder height with open palms facing forward, head tilted slightly right, eyes wide open. Left and right refer to the performer. When an instruction is cancelled, relax naturally at the current position. The mouth follows only the actual currently supplied audio.\nAt 0 ms: Drop right hand to side while keeping left hand raised and still. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 5500 ms: Hold left hand raised steadily at shoulder height. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 10500 ms: Squint eyes tightly while locking head orientation completely fixed. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.",
+    "image": {
+      "path": "data/v1/images/136.png",
+      "sha256": "703750643b64d4c37a28dcc23130d209fffbe3e2e2357683795209637101b634"
+    },
+    "audio": {
+      "path": "data/v1/audio/126.wav",
+      "sha256": "a1a6e49d7ec666360cf65dc4e520bdf955e4e15163d5f582619e1fc024c09a5e"
+    }
+  },
+  {
+    "id": "sa.v1.145.avatar_performance",
+    "prompt": "Fixed camera. Preserve the portrait's original adult character, rendering style, clothes, setting and framing. Begin from the pose shown: Left hand rests near waist, right hand held close to chest with closed fist, weight shifted slightly back. Left and right refer to the performer. When an instruction is cancelled, relax naturally at the current position. The mouth follows only the actual currently supplied audio.\nAt 0 ms: Raise right arm outward in a slow deliberate horizontal sweep. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 5500 ms: Stop the sweep when the arm reaches shoulder height. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 10500 ms: Keep the right palm fully open and fingers extended while holding position. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.",
+    "image": {
+      "path": "data/v1/images/137.png",
+      "sha256": "2cdeba861f48f327f86cd83a5b51ce1d206911fdb8a60ea26c6486f7355a46a6"
+    },
+    "audio": {
+      "path": "data/v1/audio/127.wav",
+      "sha256": "74e3d49283b4d4cdf13437584efae237db38eef1d92e02272712d3186e98c633"
+    }
+  },
+  {
+    "id": "sa.v1.146.avatar_performance",
+    "prompt": "Fixed camera. Preserve the portrait's original adult character, rendering style, clothes, setting and framing. Begin from the pose shown: Both hands rest flat on the workbench surface, palms down, fingers spread wide apart. Left and right refer to the performer. When an instruction is cancelled, relax naturally at the current position. The mouth follows only the actual currently supplied audio.\nAt 0 ms: Raise left hand to shoulder height while keeping right hand low on the bench. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 5500 ms: Raise right hand to chest level while lowering left hand back down. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 10500 ms: Cancel the next left hand raise but complete the right hand rise fully. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.",
+    "image": {
+      "path": "data/v1/images/138.png",
+      "sha256": "871f532e9d09cb51ef5705020d8345689e4b717694cdc5f33299534908b12d49"
+    },
+    "audio": {
+      "path": "data/v1/audio/128.wav",
+      "sha256": "b5dfe66643cdc05d0c53d8caef88f7d6dd27864aa471ec3501cc90d7ace59fc8"
+    }
+  },
+  {
+    "id": "sa.v1.147.avatar_performance",
+    "prompt": "Fixed camera. Preserve the portrait's original adult character, rendering style, clothes, setting and framing. Begin from the pose shown: Both hands resting flat on the desk surface, head facing directly forward toward the camera. Left and right refer to the performer. When an instruction is cancelled, relax naturally at the current position. The mouth follows only the actual currently supplied audio.\nAt 0 ms: Raise left palm flat toward camera and turn gaze sharply right. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 5500 ms: Snap gaze back to center while keeping left palm raised and flat. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.\nAt 10500 ms: Lower left palm back to the desk surface. Perform the action only as many times as stated, then hold the completed pose. Lips follow only the supplied audio; stay silent otherwise.",
+    "image": {
+      "path": "data/v1/images/139.png",
+      "sha256": "1a5bd5da429d20f02fc57ac09f5c05f9dff3ae96d0d7c53ba18aff51f2c9998d"
+    },
+    "audio": {
+      "path": "data/v1/audio/129.wav",
+      "sha256": "dbcaf22466ea1393571cf19e412c2512bce5cf76db02c995da23cbb4f4832112"
+    }
+  }
+]

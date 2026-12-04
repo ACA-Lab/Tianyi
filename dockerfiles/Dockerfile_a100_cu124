@@ -5053,3 +5053,26 @@ RUN root=/opt/tianyi/joyhallo \
         audio-separator==0.17.2 mediapipe==0.10.14 onnx==1.16.2 \
         onnx2torch==1.5.14 protobuf==4.25.9 pydub==0.25.1
 LABEL io.github.aca-lab.tianyi.joyhallo=1
+
+ARG LIVE_AVATAR_REVISION=c3c47d031d8bf3247428333c1fe610579c71a551
+COPY live-avatar-a100.patch /tmp/live-avatar-a100.patch
+RUN root=/opt/tianyi/live-avatar \
+    && source="LiveAvatar-$LIVE_AVATAR_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Alibaba-Quark/LiveAvatar/tar.gz/$LIVE_AVATAR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/liveavatar" "$source/minimal_inference" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/live-avatar-a100.patch \
+    && rm /tmp/live-avatar-a100.patch \
+    && python -m pip install --no-deps --target "$root/deps" peft==0.17.1
+LABEL io.github.aca-lab.tianyi.live-avatar=1
+
+ARG MOCHABENCH_REVISION=a4508a139a12dc6149964538c9e545563983c698
+RUN root=/opt/tianyi/mochabench-syncnet \
+    && source="https://raw.githubusercontent.com/congwei1230/MoChaBench/$MOCHABENCH_REVISION" \
+    && mkdir -p "$root/detectors/s3fd" \
+    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
+    && for file in SyncNetInstance.py SyncNetModel.py syncnet_pipeline.py detectors/__init__.py \
+        detectors/s3fd/__init__.py detectors/s3fd/box_utils.py detectors/s3fd/nets.py; do \
+            curl -fsSL "$source/eval-lipsync/script/$file" -o "$root/$file" || exit 1; \
+        done
+LABEL io.github.aca-lab.tianyi.mochabench-syncnet=1

@@ -1,0 +1,566 @@
+--- a/liveavatar/models/wan/causal_model_s2v.py
++++ b/liveavatar/models/wan/causal_model_s2v.py
+@@ -526,12 +526,16 @@
+         # buffers (don't use register_buffer otherwise dtype will be changed in to())
+         assert (dim % num_heads) == 0 and (dim // num_heads) % 2 == 0
+         d = dim // num_heads
+-        self.freqs = torch.cat([
+-            rope_params(45000, d - 4 * (d // 6)),
+-            rope_params(45000, 2 * (d // 6)),
+-            rope_params(45000, 2 * (d // 6))
+-        ],
+-                               dim=1).to("cuda")
++        # Keep this non-persistent RoPE tensor on CPU during construction.
++        # FSDP rank-local/meta construction must not allocate a second full
++        # model on CUDA; the pipeline moves this plain attribute to the rank
++        # device after FSDP wrapping.
++        with torch.device("cpu"):
++            self.freqs = torch.cat([
++                rope_params(45000, d - 4 * (d // 6)),
++                rope_params(45000, 2 * (d // 6)),
++                rope_params(45000, 2 * (d // 6))
++            ], dim=1)
+         self.rope_cache = {}
+ 
+         # initialize weights
+--- a/liveavatar/models/wan/causal_motioner.py
++++ b/liveavatar/models/wan/causal_motioner.py
+@@ -46,21 +46,24 @@
+             16, inner_dim, kernel_size=(2, 4, 4), stride=(2, 4, 4))
+         self.proj_4x = nn.Conv3d(
+             16, inner_dim, kernel_size=(4, 8, 8), stride=(4, 8, 8))
+-        self.zip_frame_buckets = torch.tensor(
+-            zip_frame_buckets, dtype=torch.long)
++        # These are runtime metadata, not checkpoint parameters. Keep them
++        # materialized on CPU even when the enclosing module is constructed on
++        # meta for rank0-only checkpoint loading.
++        with torch.device("cpu"):
++            self.zip_frame_buckets = torch.tensor(
++                zip_frame_buckets, dtype=torch.long)
+ 
+-        self.inner_dim = inner_dim
+-        self.num_heads = num_heads
++            self.inner_dim = inner_dim
++            self.num_heads = num_heads
+ 
+-        assert (inner_dim %
+-                num_heads) == 0 and (inner_dim // num_heads) % 2 == 0
+-        d = inner_dim // num_heads
+-        self.freqs = torch.cat([
+-            rope_params(1024, d - 4 * (d // 6)),
+-            rope_params(1024, 2 * (d // 6)),
+-            rope_params(1024, 2 * (d // 6))
+-        ],
+-                               dim=1)
++            assert (inner_dim %
++                    num_heads) == 0 and (inner_dim // num_heads) % 2 == 0
++            d = inner_dim // num_heads
++            self.freqs = torch.cat([
++                rope_params(1024, d - 4 * (d // 6)),
++                rope_params(1024, 2 * (d // 6)),
++                rope_params(1024, 2 * (d // 6))
++            ], dim=1)
+         self.drop_mode = drop_mode
+         self.slide_motion_frames = slide_motion_frames
+ 
+--- a/liveavatar/models/wan/causal_s2v_pipeline.py
++++ b/liveavatar/models/wan/causal_s2v_pipeline.py
+@@ -161,7 +161,7 @@
+             self.noise_model = CausalWanModel_S2V.from_pretrained(
+                 checkpoint_dir, torch_dtype=self.param_dtype)
+         
+-        self.noise_model.freqs.to(device=self.device)
++        self.noise_model.freqs = self.noise_model.freqs.to(device=self.device)
+ 
+         self.noise_model = self._configure_model(
+             model=self.noise_model,
+--- a/liveavatar/models/wan/causal_s2v_pipeline_tpp.py
++++ b/liveavatar/models/wan/causal_s2v_pipeline_tpp.py
+@@ -48,6 +48,23 @@
+     from .wan_2_2.modules.vae2_1 import Wan2_1_VAE
+ 
+ 
++def broadcast_ref_latents(ref_latents, source_rank):
++    """Broadcast a reference tensor with a stable FP32 dtype on every rank.
++
++    The VAE encoder returns FP32 latents while the rank3 DiT output is BF16.
++    Widening BF16 to FP32 is exact and preserves the original VAE-encoded
++    reference dtype, while ensuring NCCL sees identical collective metadata.
++    """
++    rank = dist.get_rank()
++    target_dtype = torch.float32
++    if rank == source_rank:
++        buffer = ref_latents.to(dtype=target_dtype).contiguous()
++    else:
++        buffer = torch.empty_like(ref_latents, dtype=target_dtype)
++    dist.broadcast(buffer, src=source_rank)
++    return buffer
++
++
+ 
+ def load_safetensors(path):
+     tensors = {}
+@@ -107,6 +124,7 @@
+         self.config = config
+         self.rank = rank
+         self.t5_cpu = t5_cpu
++        self.t5_fsdp = t5_fsdp
+         self.init_on_cpu = init_on_cpu
+         self.is_training = is_training
+         self.num_train_timesteps = config.num_train_timesteps # 1000
+@@ -118,7 +136,19 @@
+         if t5_fsdp or dit_fsdp or use_sp:
+             self.init_on_cpu = False
+ 
+-        shard_fn = partial(shard_model, device_id=device_id)
++        # This four-rank candidate uses the same all-rank group for T5 and DiT
++        # FSDP; rank 3 reuses its local VAE after its last denoising step.
++        dit_group_size = int(os.environ.get('LIVEAVATAR_DIT_FSDP_RANKS', '0'))
++        self._dit_fsdp_group = (dist.new_group(ranks=list(range(dit_group_size)))
++                                if dit_group_size and dist.is_initialized() else None)
++        # For meta-initialized non-source ranks, materialize only the current
++        # FSDP unit directly on its target device. Rank 0 carries the real
++        # checkpoint and sync_module_states broadcasts its (LoRA-merged) values.
++        def fsdp_param_init_fn(module):
++            module.to_empty(device=self.device, recurse=False)
++        shard_fn = partial(shard_model, device_id=device_id,
++                           process_group=self._dit_fsdp_group if rank < dit_group_size else None,
++                           param_init_fn=fsdp_param_init_fn)
+         self.text_encoder = T5EncoderModel(
+             text_len=config.text_len,
+             dtype=config.t5_dtype,
+@@ -161,18 +191,37 @@
+                 torch_dtype=self.param_dtype,
+                 device_map=self.device)
+         else:
+-            self.noise_model = CausalWanModel_S2V.from_pretrained(
+-                checkpoint_dir, torch_dtype=self.param_dtype)
+-        
+-        self.noise_model.freqs.to(device=self.device)
+-
+-        self.noise_model = self._configure_model(
+-            model=self.noise_model,
+-            use_sp=use_sp,
+-            sp_size=sp_size,
+-            dit_fsdp=dit_fsdp,
+-            shard_fn=shard_fn,
+-            convert_model_dtype=convert_model_dtype)
++            # Rank 0 reads the actual fixed checkpoint. Other ranks instantiate
++            # the exact config on meta and receive every parameter from rank 0
++            # through nested FSDP sync_module_states during block-wise wrapping.
++            if rank == 0:
++                self.noise_model = CausalWanModel_S2V.from_pretrained(
++                    checkpoint_dir, torch_dtype=self.param_dtype)
++            else:
++                dit_config = CausalWanModel_S2V.load_config(checkpoint_dir)
++                with torch.device("meta"):
++                    self.noise_model = CausalWanModel_S2V.from_config(dit_config)
++                self.noise_model.to(dtype=self.param_dtype)
++
++        self.noise_model.freqs = self.noise_model.freqs.to(device=self.device)
++
++        # A100 reproduction: PEFT merge_and_unload cannot safely update an
++        # already sharded FSDP FlatParameter. Merge the released LoRA into the
++        # CPU base model first, then apply the original sharding configuration.
++        self._deferred_lora_fsdp = None
++        if os.environ.get('LIVEAVATAR_DEFER_LORA_FSDP') == '1' and dit_fsdp:
++            self._deferred_lora_fsdp = dict(
++                use_sp=use_sp, sp_size=sp_size, dit_fsdp=dit_fsdp,
++                shard_fn=shard_fn, convert_model_dtype=convert_model_dtype)
++            logging.info('Deferring FSDP until released LoRA is merged on CPU')
++        else:
++            self.noise_model = self._configure_model(
++                model=self.noise_model,
++                use_sp=use_sp,
++                sp_size=sp_size,
++                dit_fsdp=dit_fsdp,
++                shard_fn=shard_fn,
++                convert_model_dtype=convert_model_dtype)
+         self.noise_model.num_frame_per_block = self.num_frames_per_block
+ 
+         if not self.is_training:
+@@ -197,6 +246,15 @@
+         self.audio_sample_m = 0
+         self.tgt_gpu_id = 0
+     
++    def finalize_deferred_lora_fsdp(self):
++        if self._deferred_lora_fsdp is None:
++            return
++        self.noise_model = self._configure_model(
++            model=self.noise_model, **self._deferred_lora_fsdp)
++        self.noise_model.num_frame_per_block = self.num_frames_per_block
++        self._deferred_lora_fsdp = None
++        logging.info('Released LoRA merged; FSDP sharding now complete')
++
+     def add_lora_to_model(self, model, lora_rank=4, lora_alpha=4, lora_target_modules="q,k,v,o,ffn.0,ffn.2", init_lora_weights="kaiming", pretrained_lora_path=None, state_dict_converter=None, load_only=False, load_lora_weight_only=False):
+         if not load_only:
+             self.lora_alpha = lora_alpha
+@@ -312,7 +370,7 @@
+             model.use_context_parallel = True
+ 
+         if dist.is_initialized():
+-            dist.barrier()
++            dist.barrier(group=self._dit_fsdp_group)
+ 
+         if dit_fsdp:
+             model = shard_fn(model)
+@@ -530,7 +588,13 @@
+         if n_prompt == "": #case 3
+             n_prompt = self.sample_neg_prompt
+             
+-        if not self.t5_cpu:
++        if self.t5_fsdp:
++            # T5 FSDP ranks all share the same four-rank DiT process group.
++            # Keep the sharded wrapper resident; .to()/.cpu() on FSDP is unsafe.
++            context = self.text_encoder([input_prompt], self.device)
++            if n_prompt is not None:
++                context_null = self.text_encoder([n_prompt], self.device)
++        elif not self.t5_cpu:
+             self.text_encoder.model.to(self.device)
+             context = self.text_encoder([input_prompt], self.device)
+             if n_prompt is not None:
+@@ -924,6 +988,7 @@
+         else:
+             raise NotImplementedError("Unsupported solver.")
+         self._initialize_comm_group(num_gpus_dit=num_gpus_dit, enable_vae_parallel=enable_vae_parallel)
++        vae_rank = num_gpus_dit - 1 + int(enable_vae_parallel)
+         in_dit_device = dist.get_rank() < num_gpus_dit
+         dist.barrier() # wait all ranks to finish initialization
+ 
+@@ -995,10 +1060,10 @@
+ 
+                 #-----------------------------------------------Temporal denoising loop in single clip---------------------------------
+                 # 2.2.0 prefill cond caching
+-                if (r==0 or r==1) and (dist.get_rank() != num_gpus_dit-1+int(enable_vae_parallel)): #考虑要不要r==1的时候替换一下ref cond，如果要的话clip r=0的时候还不能并行，要让每卡都有clean的latent0
+-                    if r==1:
+-                        ref_latents = torch.empty_like(ref_latents).type_as(clip_latents[0])
+-                        dist.broadcast(ref_latents, src=num_gpus_dit-1+int(enable_vae_parallel))
++                if r == 1 and active_nr > 1:
++                    ref_latents = broadcast_ref_latents(ref_latents, vae_rank)
++
++                if (r == 0 or r == 1) and in_dit_device: # all FSDP ranks, including reused-VAE rank, join prefill
+                     block_index = 0
+                     block_latents = clip_latents[0][:, block_index *
+                                     self.num_frames_per_block:(block_index + 1) * self.num_frames_per_block] #[16,f,h,w]
+@@ -1018,6 +1083,7 @@
+                     }
+                     timestep = torch.ones(
+                         [1, self.num_frames_per_block], device=self.device, dtype=self.param_dtype) * 0
++                    torch.cuda.empty_cache()  # allow FSDP layer unshard after CPU offload
+                     self.noise_model( #update clean kv cache
+                         [block_latents], t=timestep*0, **block_arg_c, 
+                         kv_cache=self.kv_cache1, crossattn_cache=self.crossattn_cache,
+@@ -1059,13 +1125,21 @@
+                         }
+ 
+                     for i, t in enumerate(tqdm(timesteps)):
+-                        if i != dist.get_rank():
++                        # TPP assigns one sampler step to each DiT rank. FSDP shards
++                        # the DiT across all four ranks, so every rank must join every
++                        # model forward; only the step owner updates/sends the latent.
++                        if not in_dit_device:
+                             continue
+-                        if self.src_gpu is None:
+-                            latent_model_input = block_latents #[16,num_frames_per_block,h,w]
+-                        else:  
+-                            latent_model_input = torch.empty_like(block_latents)  # 创建空tensor接收
+-                            dist.recv(latent_model_input, self.src_gpu)
++                        if i == dist.get_rank():
++                            if self.src_gpu is None:
++                                latent_model_input = block_latents
++                            else:
++                                latent_model_input = torch.empty_like(block_latents, memory_format=torch.contiguous_format)
++                                dist.recv(latent_model_input, self.src_gpu)
++                        else:
++                            latent_model_input = torch.empty_like(block_latents, memory_format=torch.contiguous_format)
++                        latent_model_input = latent_model_input.contiguous()
++                        dist.broadcast(latent_model_input, src=i, group=self._dit_fsdp_group)
+ 
+                         timestep = [t] * self.num_frames_per_block
+                         timestep = torch.tensor(timestep).to(self.device).unsqueeze(0)
+@@ -1078,42 +1152,48 @@
+                             current_end=(block_index + 1) * self.num_frames_per_block * frame_seq_length + r * num_blocks *self.num_frames_per_block * frame_seq_length,
+                             mask=mask)
+ 
+-                        noise_pred = [torch.cat(noise_pred_cond, dim=0)]
++                        if i != dist.get_rank():
++                            del noise_pred_cond
++                            continue
++                        noise_pred = torch.cat(noise_pred_cond, dim=0)
++                        del noise_pred_cond
+ 
+                         temp_x0 = sample_scheduler.step(
+-                            noise_pred[0].unsqueeze(0),# [16,f,h,w]
++                            noise_pred.unsqueeze(0),# [16,f,h,w]
+                             t,
+                             latent_model_input.unsqueeze(0), #[1,16,f,h,w]
+                             return_dict=False,
+                             generator=seed_g)[0]
+-                        block_latents = temp_x0.squeeze(0) #[16,num_frames_per_block,h,w]
+-                        if self.tgt_gpu is None:
+-                            pass
+-                        else:
+-                            dist.send(block_latents.contiguous(), self.tgt_gpu)
++                        del noise_pred, latent_model_input, timestep
++                        block_latents = temp_x0.squeeze(0).contiguous() #[16,num_frames_per_block,h,w]
++                        del temp_x0
++                        if self.tgt_gpu is not None:
++                            torch.cuda.empty_cache()
++                            free_bytes, total_bytes = torch.cuda.mem_get_info()
++                            print(f'R30 pre-send rank={dist.get_rank()} free={free_bytes} total={total_bytes}', flush=True)
++                            dist.send(block_latents, self.tgt_gpu)
+  
+-                    if enable_vae_parallel and dist.get_rank() == num_gpus_dit-1+int(enable_vae_parallel):
++                    if enable_vae_parallel and dist.get_rank() == vae_rank:
+                             vae_wait_start = time.time()
+-                            block_latents = torch.empty_like(block_latents)
++                            block_latents = torch.empty_like(block_latents, memory_format=torch.contiguous_format)
+                             dist.recv(block_latents, self.src_gpu)
+                             torch.cuda.synchronize()
+                             if time.time() - vae_wait_start < 0.01:
+                                 print(f"WARNING: VAE serves as a bottleneck!")
+ 
+                     #----------------------------------------------Step 2.3: block-level postprocess for vae---------------------------------
+-                    if enable_vae_parallel and dist.get_rank() == num_gpus_dit-1+int(enable_vae_parallel):
+-                        if offload_model:
++                    if dist.get_rank() == vae_rank:
++                        # With no extra VAE process, the final DiT rank retains
++                        # its final block latents and decodes them locally.
++                        # In the separate-VAE layout, only the VAE rank needs
++                        # to offload its unused FSDP wrapper.
++                        if offload_model and enable_vae_parallel:
+                             print(f"offloading model to cpu")
+                             self.noise_model.cpu()
+                             torch.cuda.synchronize()
+                             torch.cuda.empty_cache()
+-                        if r == 0 and active_nr != 1:
+-                            if block_index == 0: #cache new ref
+-                                ref_latents = block_latents.unsqueeze(0)[:,:,0:1] # 更新attention sink anchor到generated image，broadcast到所有rank
+-                            elif block_index == num_blocks-1: #broadcast ref to all ranks
+-                                dist.broadcast(ref_latents.contiguous(), src=num_gpus_dit-1+int(enable_vae_parallel))
+-                            else:
+-                                pass
++                        if r == 0 and active_nr != 1 and block_index == 0:
++                            ref_latents = block_latents.unsqueeze(0)[:, :, 0:1]
+ 
+                         # decode to rgb
+                         if r == 0 and block_index == 0:
+@@ -1121,7 +1201,8 @@
+                             self.vae.stream_decode(decode_latents)
+                         decode_latents = block_latents.unsqueeze(0)
+ 
+-                        image = torch.stack(self.vae.stream_decode(decode_latents))
++                        decoded = self.vae.stream_decode(decode_latents)
++                        image = torch.stack(decoded)
+                         image = image[:, :, -(infer_frames)//num_blocks:] # 3
+                         
+                         if r == 0 and block_index == 0:
+@@ -1129,10 +1210,15 @@
+                  
+                         out.append(image.cpu())
+ 
++                    # All ranks must enter this broadcast. The VAE rank (or the
++                    # reused final DiT rank) publishes the next-clip reference.
++                    if r == 0 and active_nr != 1 and block_index == num_blocks - 1:
++                        ref_latents = broadcast_ref_latents(ref_latents, vae_rank)
++
+         #-------------------------------------- Step 3: full-video postprocess--------------------------------------
+         if dist.is_initialized():
+-                dist.barrier()
+-        if dist.get_rank() == num_gpus_dit-1+int(enable_vae_parallel):
++            dist.barrier()
++        if dist.get_rank() == vae_rank:
+             videos = torch.cat(out, dim=2)
+             del clip_noise, clip_latents, clip_output,block_latents
+             self._sampler_timesteps = None
+@@ -1173,4 +1259,4 @@
+         sys.path.append('CosyVoice')
+         sys.path.append('CosyVoice/third_party/Matcha-TTS')
+         from cosyvoice.cli.cosyvoice import CosyVoice2
+-        self.cosyvoice = CosyVoice2('CosyVoice2-0.5B')
+\ No newline at end of file
++        self.cosyvoice = CosyVoice2('CosyVoice2-0.5B')
+--- a/liveavatar/models/wan/causal_s2v_pipeline_tpp_blockwise.py
++++ b/liveavatar/models/wan/causal_s2v_pipeline_tpp_blockwise.py
+@@ -164,7 +164,7 @@
+             self.noise_model = CausalWanModel_S2V.from_pretrained(
+                 checkpoint_dir, torch_dtype=self.param_dtype)
+         
+-        self.noise_model.freqs.to(device=self.device)
++        self.noise_model.freqs = self.noise_model.freqs.to(device=self.device)
+ 
+         self.noise_model = self._configure_model(
+             model=self.noise_model,
+--- a/liveavatar/models/wan/wan_2_2/distributed/fsdp.py
++++ b/liveavatar/models/wan/wan_2_2/distributed/fsdp.py
+@@ -18,6 +18,7 @@
+     process_group=None,
+     sharding_strategy=ShardingStrategy.FULL_SHARD,
+     sync_module_states=True,
++    param_init_fn=None,
+ ):
+     model = FSDP(
+         module=model,
+@@ -30,7 +31,8 @@
+             reduce_dtype=reduce_dtype,
+             buffer_dtype=buffer_dtype),
+         device_id=device_id,
+-        sync_module_states=sync_module_states)
++        sync_module_states=sync_module_states,
++        param_init_fn=param_init_fn)
+     return model
+ 
+ 
+--- a/liveavatar/models/wan/wan_2_2/modules/attention.py
++++ b/liveavatar/models/wan/wan_2_2/modules/attention.py
+@@ -80,6 +80,31 @@
+     deterministic:  bool. If True, slightly slower and uses more memory.
+     dtype:          torch.dtype. Apply when dtype of q/k/v is not float16/bfloat16.
+     """
++    # A100 fixed-image fallback when the optional FlashAttention extension is absent.
++    # Keep the publisher's q/k/v, sequence lengths, scale, and causal semantics.
++    if not FLASH_ATTN_2_AVAILABLE and not FLASH_ATTN_3_AVAILABLE:
++        assert window_size == (-1, -1), window_size
++        original_dtype = q.dtype
++        outputs = []
++        for i in range(q.shape[0]):
++            q_len = int(q_lens[i]) if q_lens is not None else q.shape[1]
++            k_len = int(k_lens[i]) if k_lens is not None else k.shape[1]
++            qi = q[i, :q_len].to(dtype)
++            ki = k[i, :k_len].to(dtype)
++            vi = v[i, :k_len].to(dtype)
++            if q_scale is not None:
++                qi = qi * q_scale
++            yi = torch.nn.functional.scaled_dot_product_attention(
++                qi.transpose(0, 1).unsqueeze(0),
++                ki.transpose(0, 1).unsqueeze(0),
++                vi.transpose(0, 1).unsqueeze(0),
++                dropout_p=dropout_p, is_causal=causal, scale=softmax_scale,
++            ).squeeze(0).transpose(0, 1)
++            if q_len != q.shape[1]:
++                yi = torch.nn.functional.pad(yi, (0, 0, 0, 0, 0, q.shape[1] - q_len))
++            outputs.append(yi)
++        return torch.stack(outputs).to(original_dtype)
++
+     half_dtypes = (torch.float16, torch.bfloat16)
+     assert dtype in half_dtypes
+     assert q.device.type == 'cuda' and q.size(-1) <= 256
+--- a/liveavatar/models/wan/wan_2_2/modules/t5.py
++++ b/liveavatar/models/wan/wan_2_2/modules/t5.py
+@@ -4,6 +4,7 @@
+ import math
+ 
+ import torch
++import torch.distributed as dist
+ import torch.nn as nn
+ import torch.nn.functional as F
+ 
+@@ -487,16 +488,23 @@
+         self.tokenizer_path = tokenizer_path
+ 
+         # init model
++        meta_source_rank = (shard_fn is not None and dist.is_initialized()
++                            and dist.get_rank() != 0)
++        model_device = 'meta' if meta_source_rank else device
+         model = umt5_xxl(
+             encoder_only=True,
+             return_tokenizer=False,
+             dtype=dtype,
+-            device=device).eval().requires_grad_(False)
+-        logging.info(f'loading {checkpoint_path}')
+-        model.load_state_dict(torch.load(checkpoint_path, map_location='cpu'))
++            device=model_device).eval().requires_grad_(False)
++        if not meta_source_rank:
++            logging.info(f'loading {checkpoint_path}')
++            state_dict = torch.load(checkpoint_path, map_location='cpu')
++            model.load_state_dict(state_dict)
++            del state_dict
+         self.model = model
+         if shard_fn is not None:
+-            self.model = shard_fn(self.model, sync_module_states=False)
++            # FSDP source rank broadcasts the exact checkpoint to meta ranks.
++            self.model = shard_fn(self.model, sync_module_states=True)
+         else:
+             self.model.to(self.device)
+         # init tokenizer
+--- a/minimal_inference/batch_eval.py
++++ b/minimal_inference/batch_eval.py
+@@ -22,7 +22,6 @@
+ from liveavatar.models.wan.causal_s2v_pipeline_tpp import WanS2V
+ from liveavatar.models.wan.wan_2_2.configs import MAX_AREA_CONFIGS, SIZE_CONFIGS, SUPPORTED_SIZES, WAN_CONFIGS
+ from liveavatar.models.wan.wan_2_2.distributed.util import init_distributed_group
+-from liveavatar.models.wan.wan_2_2.utils.prompt_extend import DashScopePromptExpander, QwenPromptExpander
+ from liveavatar.models.wan.wan_2_2.utils.utils import merge_video_audio, save_video, str2bool
+ from liveavatar.utils.args_config import parse_args_for_training_config as training_config_parser
+ from liveavatar.utils.router.synthesize_audio import merge_multiple_audio_files
+@@ -408,6 +407,8 @@
+     logging.info(f"  Image: {sample_data['image']}")
+     logging.info(f"  Audio: {sample_data['audio']}")
+     logging.info(f"  Num_clip: {sample_data['num_clip']}")
++    sample_seed = args.base_seed + sample_idx - 1
++    logging.info(f"  Seed: {sample_seed} (base_seed + zero_based_sample_position)")
+     
+     video, dataset_info = wan_s2v.generate(
+         input_prompt=sample_data['prompt'],
+@@ -426,7 +427,7 @@
+         sample_solver=args.sample_solver,
+         sampling_steps=args.sample_steps,
+         guide_scale=args.sample_guide_scale,
+-        seed=args.base_seed,
++        seed=sample_seed,
+         offload_model=args.offload_model,
+         init_first_frame=args.start_from_ref,
+         use_dataset=args.use_dataset,
+@@ -528,9 +529,16 @@
+         rank=rank,
+         world_size=world_size)
+     if world_size > 1:
+-        assert world_size >= 5, "At least 5 GPUs are supported for distributed inference."
+-        assert args.num_gpus_dit == 4, "Only 4 GPUs are supported for distributed inference."
+-        assert args.enable_vae_parallel is True, "VAE parallel is required for distributed inference."
++        assert world_size >= 4, "At least 4 GPUs are required for distributed inference."
++        assert args.num_gpus_dit == 4, "Exactly 4 GPUs are supported for DiT FSDP."
++        if args.enable_vae_parallel:
++            assert world_size >= 5, "VAE parallel requires a fifth GPU rank."
++        if args.t5_fsdp or args.dit_fsdp:
++            dit_fsdp_ranks = int(os.environ.get("LIVEAVATAR_DIT_FSDP_RANKS", "0"))
++            assert dit_fsdp_ranks == world_size, (
++                "Four-GPU Live-Avatar requires T5 and DiT FSDP to use "
++                "the same all-rank process group; set LIVEAVATAR_DIT_FSDP_RANKS=world_size."
++            )
+         args.single_gpu = False
+         from liveavatar.models.wan.causal_s2v_pipeline_tpp import WanS2V
+         print(f"Using TPP distributed inference.")
+@@ -587,6 +595,8 @@
+ 
+     # prompt extend
+     if args.use_prompt_extend:
++        from liveavatar.models.wan.wan_2_2.utils.prompt_extend import DashScopePromptExpander, QwenPromptExpander
++
+         logging.info("Extending prompt ...")
+         if rank == 0:
+             prompt_output = prompt_expander(
+@@ -626,11 +636,9 @@
+             offload_kv_cache=args.offload_kv_cache,
+         )
+         if args.load_lora and args.lora_path_dmd is not None:
+-            print(f'Use LoRA: lora path: {args.lora_path_dmd}, lora rank:', training_settings['lora_rank'] ,", lora alpha: ",training_settings['lora_alpha'])
+-            # for version <1.5.0, using ckpt not merged 还需要把ckpt path改了
+-
+-
+-            if args.lora_path_dmd is not None:
++            # The released LoRA is merged on rank 0; FSDP sync_module_states
++            # broadcasts the identical merged base to the other three ranks.
++            if rank == 0:
+                 wan_s2v.noise_model = wan_s2v.add_lora_to_model(
+                     wan_s2v.noise_model,
+                     lora_rank=training_settings['lora_rank'],
+@@ -640,6 +648,8 @@
+                     pretrained_lora_path=args.lora_path_dmd,
+                     load_lora_weight_only=False,
+                 )
++            if hasattr(wan_s2v, 'finalize_deferred_lora_fsdp'):
++                wan_s2v.finalize_deferred_lora_fsdp()
+ 
+     else:
+         assert False, "Only s2v is supported for now."
