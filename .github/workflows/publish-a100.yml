@@ -13,44 +13,39 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: publish-a100-${{ inputs.cuda }}
+
 jobs:
-  cache-cuda-extensions:
+  build-cuda-extensions:
     if: inputs.cuda == 'cu124'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        target: [candle_video_build, turbowan13_build, trellis2_build, triplanegaussian_build, transformer_engine_build]
+        target: [candle_video, turbowan13, trellis2, triplanegaussian, transformer_engine, pmrf_natten, mvsplat_raster, ffmpeg44]
     env:
       CACHE: ghcr.io/aca-lab/tianyi:a100-cu124
       TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v7
-      - name: Cache native build
+      - name: Publish compiled artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /usr/local/swift
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           printf '[worker.oci]\n  max-parallelism = 1\n' > "$RUNNER_TEMP/tianyi-buildkit.toml"
           docker buildx create --name tianyi-native --driver docker-container \
             --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
-          cache_target() {
-            local target=$1
-            docker buildx build --builder tianyi-native --progress plain \
-              -f dockerfiles/Dockerfile_a100_cu124 --target "$target" \
-              --cache-from "type=registry,ref=$CACHE-buildcache" \
-              --cache-from "type=registry,ref=$CACHE-$target-cache" \
-              --cache-to "type=registry,ref=$CACHE-$target-cache,mode=max" \
-              --output type=cacheonly dockerfiles/
-          }
-          if [ "$TARGET" = turbowan13_build ]; then
-            cache_target turbodiffusion_flash_build
-          fi
-          cache_target "$TARGET"
+          docker buildx build --builder tianyi-native --progress plain --push --provenance=false \
+            -f dockerfiles/Dockerfile_a100_cu124 --target "${TARGET}_artifacts" \
+            --cache-from "type=registry,ref=$CACHE-buildcache" \
+            -t "$CACHE-build-$TARGET" dockerfiles/
 
   publish:
-    needs: cache-cuda-extensions
-    if: ${{ !cancelled() && (inputs.cuda == 'cu117' || needs.cache-cuda-extensions.result == 'success') }}
+    needs: build-cuda-extensions
+    if: ${{ !cancelled() && (inputs.cuda == 'cu117' || needs.build-cuda-extensions.result == 'success') }}
     runs-on: ubuntu-latest
     env:
       IMAGE: ghcr.io/aca-lab/tianyi:a100-${{ inputs.cuda }}
@@ -69,23 +64,15 @@ jobs:
           printf '[worker.oci]\n  max-parallelism = 1\n' > "$RUNNER_TEMP/tianyi-buildkit.toml"
           docker buildx create --name tianyi-a100 --driver docker-container \
             --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
-      - name: Cache CUDA 12.4 inference layers
-        if: inputs.cuda == 'cu124'
-        run: |
-          cache="${IMAGE}-buildcache"
-          docker buildx build --builder tianyi-a100 --progress plain \
-            -f dockerfiles/Dockerfile_a100_cu124 --target geometry_source \
-            --cache-from "type=registry,ref=$cache" \
-            --cache-to "type=registry,ref=$cache,mode=max,ignore-error=true" \
-            --output type=cacheonly dockerfiles/
       - name: Build and publish the CUDA 12.4 image
         if: inputs.cuda == 'cu124'
         run: |
-          cache=(--cache-from "type=registry,ref=$IMAGE-buildcache")
-          for target in candle_video_build turbowan13_build trellis2_build triplanegaussian_build transformer_engine_build; do
-            cache+=(--cache-from "type=registry,ref=$IMAGE-$target-cache")
+          contexts=()
+          for target in candle_video turbowan13 trellis2 triplanegaussian transformer_engine pmrf_natten mvsplat_raster ffmpeg44; do
+            contexts+=(--build-context "${target}_artifacts=docker-image://$IMAGE-build-$target")
           done
-          docker buildx build --builder tianyi-a100 --push --progress plain "${cache[@]}" \
+          docker buildx build --builder tianyi-a100 --push --progress plain "${contexts[@]}" \
+            --cache-from "type=registry,ref=$IMAGE-buildcache" \
             -f dockerfiles/Dockerfile_a100_cu124 \
             --label org.opencontainers.image.source=https://github.com/ACA-Lab/Tianyi \
             --label org.opencontainers.image.revision="${GITHUB_SHA}" \

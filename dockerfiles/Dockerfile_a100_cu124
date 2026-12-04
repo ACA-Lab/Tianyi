@@ -1774,10 +1774,41 @@ RUN mkdir -p /tmp/natten \
     && FORCE_CUDA=1 NATTEN_CUDA_ARCH=8.0 NATTEN_N_WORKERS=2 NATTEN_IS_BUILDING_DIST=1 \
         python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/natten-wheels /tmp/natten
 
+# Export only the compiled files when native builds run on separate CI workers.
+
+FROM scratch AS candle_video_artifacts
+COPY --from=candle_video_build /opt/candle-video /opt/candle-video
+
+FROM scratch AS trellis2_artifacts
+COPY --from=trellis2_build /opt/trellis2-src /opt/trellis2-src
+COPY --from=trellis2_build /opt/trellis2-wheels /opt/trellis2-wheels
+COPY --from=trellis2_build /opt/trellis2-licenses /opt/trellis2-licenses
+COPY --from=trellis2_build /root/.flex_gemm/autotune_cache.json /root/.flex_gemm/autotune_cache.json
+
+FROM scratch AS turbowan13_artifacts
+COPY --from=turbowan13_build /opt/tianyi/turbodiffusion /opt/tianyi/turbodiffusion
+COPY --from=turbowan13_build /opt/tianyi/turbowan13 /opt/tianyi/turbowan13
+
+FROM scratch AS triplanegaussian_artifacts
+COPY --from=triplanegaussian_build /opt/tianyi/triplanegaussian /opt/tianyi/triplanegaussian
+COPY --from=triplanegaussian_build /tmp/tgs-wheels /tmp/tgs-wheels
+
+FROM scratch AS transformer_engine_artifacts
+COPY --from=transformer_engine_build /opt/te-wheels /opt/te-wheels
+
+FROM scratch AS pmrf_natten_artifacts
+COPY --from=pmrf_natten_build /opt/natten-wheels /opt/natten-wheels
+
+FROM scratch AS mvsplat_raster_artifacts
+COPY --from=mvsplat_raster_build /opt/mvsplat-wheels /opt/mvsplat-wheels
+
+FROM scratch AS ffmpeg44_artifacts
+COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/ffmpeg44
+
 FROM geometry_source
 COPY --from=dfloat11_build /opt/tianyi/dfloat11 /opt/tianyi/dfloat11
 LABEL io.github.aca-lab.tianyi.dfloat11=1
-COPY --from=candle_video_build /opt/candle-video /opt/tianyi/candle-video
+COPY --from=candle_video_artifacts /opt/candle-video /opt/tianyi/candle-video
 LABEL io.github.aca-lab.tianyi.candle-video=1
 COPY --from=sageattention_build /opt/sage-wheels /tmp/sage-wheels
 RUN root=/opt/tianyi/sulphur-i2v && nodes="$root/custom_nodes" \
@@ -1811,7 +1842,7 @@ RUN . /opt/tianyi/model-sources.env \
     && rm -rf /tmp/flashvsr-wheels
 LABEL io.github.aca-lab.tianyi.flashvsr=1
 
-COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
+COPY --from=ffmpeg44_artifacts /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 LABEL io.github.aca-lab.tianyi.gguf-ffmpeg44=1 io.github.aca-lab.tianyi.davis-jpeg=1 io.github.aca-lab.tianyi.davis-restoration=2 io.github.aca-lab.tianyi.ffmpeg44-aac=1 io.github.aca-lab.tianyi.ffmpeg44-zscale=1
 COPY --from=geometry_build /opt/wheels /tmp/geometry-wheels
 COPY requirements-3dtopia.txt /opt/tianyi/requirements-3dtopia.txt
@@ -2192,10 +2223,10 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from baselines.scripts_infer import infer; from baselines.core.models.diffusion.flow_matching_sit import Diffuser"
 LABEL io.github.aca-lab.tianyi.hy3d-bench=1
 
-COPY --from=trellis2_build /opt/trellis2-src /opt/tianyi/trellis2
-COPY --from=trellis2_build /opt/trellis2-wheels /tmp/trellis2-wheels
-COPY --from=trellis2_build /opt/trellis2-licenses /usr/share/doc/trellis2
-COPY --from=trellis2_build /root/.flex_gemm/autotune_cache.json /root/.flex_gemm/autotune_cache.json
+COPY --from=trellis2_artifacts /opt/trellis2-src /opt/tianyi/trellis2
+COPY --from=trellis2_artifacts /opt/trellis2-wheels /tmp/trellis2-wheels
+COPY --from=trellis2_artifacts /opt/trellis2-licenses /usr/share/doc/trellis2
+COPY --from=trellis2_artifacts /root/.flex_gemm/autotune_cache.json /root/.flex_gemm/autotune_cache.json
 COPY trellis2-inference.patch /tmp/trellis2-inference.patch
 RUN root=/opt/tianyi/trellis2 \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis2-inference.patch \
@@ -2473,9 +2504,9 @@ RUN . /opt/tianyi/video-sources.env \
     && rm /tmp/minisora-python.tgz /tmp/minisora.tgz
 LABEL io.github.aca-lab.tianyi.minisora=1
 
-COPY --from=turbowan13_build /opt/tianyi/turbodiffusion /opt/tianyi/turbodiffusion
+COPY --from=turbowan13_artifacts /opt/tianyi/turbodiffusion /opt/tianyi/turbodiffusion
 LABEL io.github.aca-lab.tianyi.turbodiffusion=1
-COPY --from=turbowan13_build /opt/tianyi/turbowan13 /opt/tianyi/turbowan13
+COPY --from=turbowan13_artifacts /opt/tianyi/turbowan13 /opt/tianyi/turbowan13
 LABEL io.github.aca-lab.tianyi.turbowan13=1
 
 
@@ -3684,7 +3715,7 @@ RUN root=/opt/tianyi/hunyuan-video15 \
 LABEL io.github.aca-lab.tianyi.hunyuan-video15-t2v=1
 
 # Harmonizer's TorchScript graph uses the Transformer Engine 1.13 operators.
-RUN --mount=type=bind,from=transformer_engine_build,source=/opt/te-wheels,target=/tmp/te-wheels \
+RUN --mount=type=bind,from=transformer_engine_artifacts,source=/opt/te-wheels,target=/tmp/te-wheels \
     root=/opt/tianyi/transformer-engine \
     && nvidia=/opt/python310/lib/python3.10/site-packages/nvidia \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root" \
@@ -3875,8 +3906,8 @@ RUN root=/opt/tianyi/hunyuan3d1 \
     && rm /tmp/hunyuan3d1-inference.patch
 LABEL io.github.aca-lab.tianyi.hunyuan3d1=1
 
-COPY --from=triplanegaussian_build /opt/tianyi/triplanegaussian /opt/tianyi/triplanegaussian
-COPY --from=triplanegaussian_build /tmp/tgs-wheels /tmp/tgs-wheels
+COPY --from=triplanegaussian_artifacts /opt/tianyi/triplanegaussian /opt/tianyi/triplanegaussian
+COPY --from=triplanegaussian_artifacts /tmp/tgs-wheels /tmp/tgs-wheels
 RUN root=/opt/tianyi/triplanegaussian \
     && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
         /tmp/tgs-wheels/*.whl iopath==0.1.10 portalocker==3.2.0 plyfile==1.1 \
@@ -4031,7 +4062,7 @@ RUN root=/opt/tianyi/character-gen \
 LABEL io.github.aca-lab.tianyi.charactergen=1
 
 ARG MVSPLAT_REVISION=01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01
-COPY --from=mvsplat_raster_build /opt/mvsplat-wheels /tmp/mvsplat-wheels
+COPY --from=mvsplat_raster_artifacts /opt/mvsplat-wheels /tmp/mvsplat-wheels
 COPY mvsplat-inference.patch /tmp/mvsplat-inference.patch
 RUN root=/opt/tianyi/mvsplat \
     && mkdir -p "$root" \
@@ -4437,7 +4468,7 @@ LABEL io.github.aca-lab.tianyi.fixer=1
 
 # PMRF's archived result uses native non-fused NATTEN and the author's degradation.
 ARG PMRF_REVISION=b6f16a41af45646a6a726f4fd55459b382594633
-RUN --mount=type=bind,from=pmrf_natten_build,source=/opt/natten-wheels,target=/tmp/natten-wheels \
+RUN --mount=type=bind,from=pmrf_natten_artifacts,source=/opt/natten-wheels,target=/tmp/natten-wheels \
     root=/opt/tianyi/pmrf && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/ohayonguy/PMRF/tar.gz/$PMRF_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/arch' '*/lightning_models' '*/utils' '*/LICENSE' \
