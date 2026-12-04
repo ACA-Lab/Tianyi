@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repo_id": "ali-vilab/text-to-video-ms-1.7b",
+    "revision": "8227dddca75a8561bf858d604cc5dae52b954d01",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.fp16.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "yhzhai/mcm",
+    "revision": "bdd0be7b07c5e6a1e0b8ca3995ea5de2691fd1d6",
+    "allow_patterns": [
+      "modelscopet2v-laion/adapter_config.json",
+      "modelscopet2v-laion/adapter_model.safetensors"
+    ]
+  },
+  "timestep_scaling": 4.0,
+  "sampling": {
+    "num_inference_steps": 4,
+    "num_frames": 16,
+    "guidance_scale": 1.0,
+    "output_type": "np"
+  },
+  "generator_device": "cpu",
+  "placement": "model",
+  "fps": 7,
+  "vbench_decoded_frames": 16
+}

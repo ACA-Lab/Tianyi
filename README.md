@@ -1771,6 +1771,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Anime Pencil Diffusion (M002299)](tianyi/models/anime_pencil_diffusion/) | [infer.py](tianyi/models/anime_pencil_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
 | [ShapeLLM-Omni 3DVQVAE (M002300)](tianyi/models/shape_3d_vqvae/) | [infer.py](tianyi/models/shape_3d_vqvae/infer.py) | [evaluate.py · GSO5 surface voxel IoU](evaluation/gso_voxel/evaluate.py) | 0.8433165521828577 |
 | [ShapeLLM 7B Omni (language component) (M002301)](tianyi/models/shapellm_7b_omni/) | [infer.py](tianyi/models/shapellm_7b_omni/infer.py) | [evaluate.py · PIQA 100 accuracy](evaluation/piqa/evaluate.py) | 0.52 |
+| [Motion Consistency Model (M002303)](tianyi/models/motion_consistency_model/) | [infer.py](tianyi/models/motion_consistency_model/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.678529 |
 | [OneReward FP8 (M002304)](tianyi/models/onereward_fp8/) | [infer.py](tianyi/models/onereward_fp8/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.49 |
 | [Krea2 Outpaint (M002305)](tianyi/models/krea2_outpaint/) | [infer.py](tianyi/models/krea2_outpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.49 |
 | [Krea2 ReID (M002306)](tianyi/models/krea2_reid/) | [infer.py](tianyi/models/krea2_reid/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.578 |
