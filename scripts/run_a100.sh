@@ -208,6 +208,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hunyuan-video15:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/diffusers039:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-hunyuan-video15-t2v)
+                required_label=io.github.aca-lab.tianyi.hunyuan-video15-t2v
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/hunyuan-video15:/opt/tianyi/hunyuan-video15/t2v-deps:/opt/tianyi/transformers457:/opt/tianyi/diffusers035:/opt/tianyi/hunyuanimage21:/opt/tianyi/hunyuan-video15/deps)
+                ;;
             a100-cu124-yume-i2v-540p)
                 required_label=io.github.aca-lab.tianyi.yume-i2v-540p
                 required_value=1

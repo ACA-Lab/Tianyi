@@ -1,0 +1,126 @@
+{
+  "checkpoints": [
+    {
+      "download": {
+        "repo_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+        "allow_patterns": [
+          "chat_template.json",
+          "config.json",
+          "generation_config.json",
+          "merges.txt",
+          "model-00001-of-00005.safetensors",
+          "model-00002-of-00005.safetensors",
+          "model-00003-of-00005.safetensors",
+          "model-00004-of-00005.safetensors",
+          "model-00005-of-00005.safetensors",
+          "model.safetensors.index.json",
+          "preprocessor_config.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "vocab.json"
+        ]
+      },
+      "links": {
+        "text_encoder/llm": "."
+      }
+    },
+    {
+      "download": {
+        "repo_id": "tencent/HunyuanVideo-1.5",
+        "revision": "9b49404b3f5df2a8f0b31df27a0c7ab872e7b038",
+        "allow_patterns": [
+          "config.json",
+          "vae/config.json",
+          "transformer/480p_t2v/config.json",
+          "scheduler/scheduler_config.json",
+          "transformer/480p_t2v/diffusion_pytorch_model.safetensors",
+          "vae/diffusion_pytorch_model.safetensors"
+        ]
+      },
+      "links": {
+        "config.json": "config.json",
+        "vae": "vae",
+        "scheduler": "scheduler",
+        "transformer/480p_t2v": "transformer/480p_t2v"
+      }
+    },
+    {
+      "download": {
+        "repo_id": "google/byt5-small",
+        "revision": "4b9e78c98e1c43d315fa10826a5131b73d0a21c2",
+        "files": {
+          "config.json": "7845fb21b320f3fa05392ce151143502cf08729c8c89732da3293615885d3e83",
+          "tokenizer_config.json": "3b791189b080dc37ab27ebd5cba352720ff150146217f93da1612ee8f41a846e",
+          "special_tokens_map.json": "bda1d200ddf8b187ed2f2ff89a69c540e1bfde26993b762d534c20d82bfc8ec8",
+          "pytorch_model.bin": "5c5aaf56299d6f2d4eaadad550a40765198828ead4d74f0a15f91cbe0961931a",
+          "generation_config.json": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a"
+        }
+      },
+      "links": {
+        "text_encoder/byt5-small": "."
+      }
+    },
+    {
+      "download": {
+        "repo_id": "AI-ModelScope/Glyph-SDXL-v2",
+        "revision": "b51a8604c03c9a4e71a389f4c7deeb526320f2e6",
+        "files": {
+          "checkpoints/byt5_model.pt": "ca8c97c89136f767d4534449bbf3f25296d390574e0af1cc16f09774a901d6db",
+          "assets/multilingual_10-lang_idx.json": "3753b9e132a4b4dac714e55ac90bd6f791874a83fa0f716b1f6f457a9c5a33a1",
+          "assets/color_idx.json": "d52364d14204f0fb658575ac92f094210b485aeb6579ac9814097a0e8c4eb513"
+        }
+      },
+      "links": {
+        "text_encoder/Glyph-SDXL-v2": "."
+      }
+    },
+    {
+      "download": {
+        "repo_id": "black-forest-labs/FLUX.1-Redux-dev",
+        "revision": "5fc805369ca240e6b3f5e49164352df89b1276c7",
+        "files": {
+          "image_encoder/config.json": "b626aa9623e88440ce20623debc3f0d85e4ee61f38846deca16738784b8ac4e2",
+          "feature_extractor/preprocessor_config.json": "ec1f371074fb4867ea1c654e00bc5ea99d706f409aaebf8dc614d67c0735aff8",
+          "image_encoder/model.safetensors": "d769e3a32a6a9bac72d4d93b989e44491f71b50f02bfa14cd9187758d4a68ff1"
+        }
+      },
+      "links": {
+        "vision_encoder/siglip": "."
+      }
+    }
+  ],
+  "author_args": [
+    "--image_path",
+    "none",
+    "--resolution",
+    "480p",
+    "--aspect_ratio",
+    "16:9",
+    "--num_inference_steps",
+    "50",
+    "--video_length",
+    "49",
+    "--rewrite",
+    "false",
+    "--cfg_distilled",
+    "false",
+    "--enable_step_distill",
+    "false",
+    "--sparse_attn",
+    "false",
+    "--use_sageattn",
+    "false",
+    "--enable_cache",
+    "false",
+    "--overlap_group_offloading",
+    "false",
+    "--sr",
+    "false",
+    "--offloading",
+    "true",
+    "--group_offloading",
+    "true"
+  ],
+  "vbench_decoded_frames": 49
+}

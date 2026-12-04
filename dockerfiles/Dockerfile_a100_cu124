@@ -3539,3 +3539,10 @@ RUN root=/opt/tianyi/raven \
     && rm /tmp/raven.tgz \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" tabulate==0.10.0
 LABEL io.github.aca-lab.tianyi.raven=1
+
+# HunyuanVideo 1.5 480p T2V uses the shared Diffusers 0.35 and Transformers 4.57 overlays.
+RUN root=/opt/tianyi/hunyuan-video15 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/t2v-deps" peft==0.17.0 tiktoken==0.14.0 \
+    && PYTHONPATH="$root:$root/t2v-deps:/opt/tianyi/transformers457:/opt/tianyi/diffusers035:/opt/tianyi/hunyuanimage21:$root/deps" /opt/python310/bin/python -c \
+        "import diffusers, transformers; from hyvideo.pipelines.hunyuan_video_pipeline import HunyuanVideo_1_5_Pipeline; assert diffusers.__version__ == '0.35.0' and transformers.__version__ == '4.57.1'"
+LABEL io.github.aca-lab.tianyi.hunyuan-video15-t2v=1
