@@ -1,0 +1,54 @@
+{
+  "base": {
+    "repo_id": "cerspense/zeroscope_v2_576w",
+    "revision": "6963642a64dbefa93663d1ecebb4ceda2d9ecb28",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin"
+    ]
+  },
+  "xl": {
+    "repo_id": "cerspense/zeroscope_v2_XL",
+    "revision": "6934ce594c2a8b39eec8bfece9d630a7ec93f642",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin"
+    ]
+  },
+  "base_sampling": {
+    "height": 320,
+    "width": 576,
+    "num_frames": 24,
+    "num_inference_steps": 40,
+    "guidance_scale": 9.0
+  },
+  "xl_size": [
+    1024,
+    576
+  ],
+  "xl_sampling": {
+    "strength": 0.7,
+    "num_inference_steps": 30,
+    "guidance_scale": 15.0
+  }
+}

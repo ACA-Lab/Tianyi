@@ -269,6 +269,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Bored Apes DDPM 128 (M000334)](tianyi/models/ddpm_bored_apes_128/) | [infer.py](tianyi/models/ddpm_bored_apes_128/infer.py) | [evaluate.py · MAYC FID / KID](evaluation/clean_fid/evaluate.py) | 112.14686083052385 |
 | [FakeVace2.2 (M000335)](tianyi/models/fakevace_22/) | [infer.py](tianyi/models/fakevace_22/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.682957 |
 | [Zeroscope v2 576w (M000336)](tianyi/models/zeroscope_v2_576w/) | [infer.py](tianyi/models/zeroscope_v2_576w/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.636595 |
+| [Zeroscope v2 XL (M000337)](tianyi/models/zeroscope_v2_xl/) | [infer.py](tianyi/models/zeroscope_v2_xl/infer.py) | [evaluate.py · VBench100 overall consistency](evaluation/vbench_t2v_100/evaluate.py) | 0.22263288237154483 |
 | [ceyda/butterfly_cropped_uniq1K_512 (M000338)](tianyi/models/ceyda_butterfly_gan/) | [infer.py](tianyi/models/ceyda_butterfly_gan/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 191.13469759004994 |
 | [DocuGAN (M000339)](tianyi/models/docugan/) | [infer.py](tianyi/models/docugan/infer.py) | [evaluate.py · RVL-CDIP-N invoice FID](evaluation/rvlcdn_invoice/evaluate.py) | 254.14273135181728 |
 | [CLEAR CogVideoX-2b (M000341)](tianyi/models/clear_cogvideox/) | [infer.py](tianyi/models/clear_cogvideox/infer.py) | [evaluate.py · DAVIS subtitle-region PSNR (dB)](evaluation/davis_subtitle_removal/evaluate.py) | 11.306767 |

@@ -95,3 +95,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends libportaudio2 \
     && curl -fsSL https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task \
         -o /opt/tianyi/handpose/hand_landmarker.task
 LABEL io.github.aca-lab.tianyi.handpose-eval=1
+
+
+# VBench's source revision for the seven-dimension, 100-clip benchmark.
+ARG VBENCH_CUSTOM_REVISION=fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490
+RUN root=/opt/tianyi/vbench-custom100 \
+    && mkdir -p "$root" \
+    && cp -a /opt/vbench/lib/python3.10/site-packages/vbench "$root/vbench" \
+    && upstream="https://raw.githubusercontent.com/Vchitect/VBench/${VBENCH_CUSTOM_REVISION}" \
+    && for file in __init__.py aesthetic_quality.py motion_smoothness.py utils.py cli/evaluate.py; do \
+        curl -fsSL --retry 3 "$upstream/vbench/$file" -o "$root/vbench/$file" || exit 1; \
+    done \
+    && curl -fsSL --retry 3 "$upstream/LICENSE" -o "$root/LICENSE" \
+    && PYTHONPATH="$root" /opt/vbench/bin/python -c "from vbench import VBench, imaging_quality, motion_smoothness, overall_consistency"
+LABEL io.github.aca-lab.tianyi.vbench-custom100=1
