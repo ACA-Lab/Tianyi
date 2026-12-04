@@ -5136,3 +5136,18 @@ RUN root=/opt/tianyi/steadydancer \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/steadydancer-dwpose.patch \
     && rm /tmp/steadydancer-a100.patch /tmp/steadydancer-dwpose.patch
 LABEL io.github.aca-lab.tianyi.steadydancer=1
+
+# The quantized SteadyDancer workflow shares the pinned ComfyUI core and video nodes.
+ARG STEADYDANCER_WRAPPER_REVISION=088128b224242e110d3906c6750e9a3a348a659b
+RUN root=/opt/tianyi/steadydancer-gguf \
+    && mkdir -p "$root" \
+    && cp -al /opt/ComfyUI/. "$root/" \
+    && rm -rf "$root/custom_nodes" \
+    && mkdir -p "$root/custom_nodes/ComfyUI-WanVideoWrapper" \
+    && ln -s /opt/ComfyUI/custom_nodes/ComfyUI-GGUF "$root/custom_nodes/ComfyUI-GGUF" \
+    && ln -s /opt/tianyi/ltx-workflow-nodes/ComfyUI_VideoHelperSuite "$root/custom_nodes/ComfyUI-VideoHelperSuite" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$STEADYDANCER_WRAPPER_REVISION" \
+        | tar xz -C "$root/custom_nodes/ComfyUI-WanVideoWrapper" --strip-components=1 \
+    && /opt/comfy/bin/python -m pip install --no-deps --target "$root/deps" gguf==0.17.1 \
+    && ln -s /opt/tianyi/flashhead/deps/pyloudnorm "$root/deps/"
+LABEL io.github.aca-lab.tianyi.steadydancer-gguf=1

@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "repo_id": "MCG-NJU/SteadyDancer-GGUF",
+      "revision": "1dca5b5ff360d7d44f565839eb0910d6b83fb902",
+      "filename": "Wan21_I2V_SteadyDancer_fp16-Q6_K_fix_5d_tensor.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-I2V-14B-720P",
+      "revision": "8823af45fcc58a8aa999a54b04be9abc7d2aac98",
+      "filename": "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "folder": "clip_vision"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-I2V-14B-720P",
+      "revision": "8823af45fcc58a8aa999a54b04be9abc7d2aac98",
+      "filename": "models_t5_umt5-xxl-enc-bf16.pth",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-I2V-14B-720P",
+      "revision": "8823af45fcc58a8aa999a54b04be9abc7d2aac98",
+      "filename": "Wan2.1_VAE.pth",
+      "folder": "vae"
+    }
+  ]
+}

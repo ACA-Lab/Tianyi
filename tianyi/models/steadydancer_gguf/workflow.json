@@ -1,0 +1,231 @@
+{
+  "1": {
+    "class_type": "WanVideoModelLoader",
+    "inputs": {
+      "model": "Wan21_I2V_SteadyDancer_fp16-Q6_K_fix_5d_tensor.gguf",
+      "base_precision": "bf16",
+      "quantization": "disabled",
+      "load_device": "offload_device",
+      "attention_mode": "sdpa"
+    }
+  },
+  "2": {
+    "class_type": "WanVideoVAELoader",
+    "inputs": {
+      "model_name": "Wan2.1_VAE.pth",
+      "precision": "bf16"
+    }
+  },
+  "3": {
+    "class_type": "WanVideoTextEncodeCached",
+    "inputs": {
+      "model_name": "models_t5_umt5-xxl-enc-bf16.pth",
+      "precision": "bf16",
+      "positive_prompt": "",
+      "negative_prompt": "static, blurry, distorted anatomy, extra limbs, low quality",
+      "quantization": "disabled",
+      "use_disk_cache": false,
+      "device": "gpu"
+    }
+  },
+  "4": {
+    "class_type": "LoadWanVideoClipTextEncoder",
+    "inputs": {
+      "model_name": "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "precision": "bf16",
+      "load_device": "offload_device"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": ""
+    }
+  },
+  "6": {
+    "class_type": "WanVideoClipVisionEncode",
+    "inputs": {
+      "clip_vision": [
+        "4",
+        0
+      ],
+      "image_1": [
+        "5",
+        0
+      ],
+      "strength_1": 1.0,
+      "strength_2": 1.0,
+      "crop": "center",
+      "combine_embeds": "average",
+      "force_offload": true
+    }
+  },
+  "7": {
+    "class_type": "WanVideoImageToVideoEncode",
+    "inputs": {
+      "vae": [
+        "2",
+        0
+      ],
+      "clip_embeds": [
+        "6",
+        0
+      ],
+      "start_image": [
+        "5",
+        0
+      ],
+      "width": 480,
+      "height": 832,
+      "num_frames": 81,
+      "noise_aug_strength": 0.0,
+      "start_latent_strength": 1.0,
+      "end_latent_strength": 1.0,
+      "force_offload": true
+    }
+  },
+  "8": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "",
+      "force_rate": 16,
+      "custom_width": 480,
+      "custom_height": 832,
+      "frame_load_cap": 81,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "format": "Wan"
+    }
+  },
+  "9": {
+    "class_type": "VHS_LoadVideo",
+    "inputs": {
+      "video": "",
+      "force_rate": 16,
+      "custom_width": 480,
+      "custom_height": 832,
+      "frame_load_cap": 81,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "format": "Wan"
+    }
+  },
+  "10": {
+    "class_type": "WanVideoEncode",
+    "inputs": {
+      "vae": [
+        "2",
+        0
+      ],
+      "image": [
+        "8",
+        0
+      ],
+      "enable_vae_tiling": true,
+      "tile_x": 272,
+      "tile_y": 272,
+      "tile_stride_x": 144,
+      "tile_stride_y": 128
+    }
+  },
+  "11": {
+    "class_type": "WanVideoEncode",
+    "inputs": {
+      "vae": [
+        "2",
+        0
+      ],
+      "image": [
+        "9",
+        0
+      ],
+      "enable_vae_tiling": true,
+      "tile_x": 272,
+      "tile_y": 272,
+      "tile_stride_x": 144,
+      "tile_stride_y": 128
+    }
+  },
+  "12": {
+    "class_type": "WanVideoAddSteadyDancerEmbeds",
+    "inputs": {
+      "embeds": [
+        "7",
+        0
+      ],
+      "pose_latents_positive": [
+        "10",
+        0
+      ],
+      "pose_latents_negative": [
+        "11",
+        0
+      ],
+      "clip_vision_embeds": [
+        "6",
+        0
+      ],
+      "pose_strength_spatial": 1.0,
+      "pose_strength_temporal": 1.0,
+      "start_percent": 0.0,
+      "end_percent": 1.0
+    }
+  },
+  "13": {
+    "class_type": "WanVideoSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "image_embeds": [
+        "12",
+        0
+      ],
+      "text_embeds": [
+        "3",
+        0
+      ],
+      "steps": 40,
+      "cfg": 5.0,
+      "shift": 5.0,
+      "seed": 42,
+      "force_offload": true,
+      "scheduler": "unipc",
+      "riflex_freq_index": 0
+    }
+  },
+  "14": {
+    "class_type": "WanVideoDecode",
+    "inputs": {
+      "vae": [
+        "2",
+        0
+      ],
+      "samples": [
+        "13",
+        0
+      ],
+      "enable_vae_tiling": true,
+      "tile_x": 272,
+      "tile_y": 272,
+      "tile_stride_x": 144,
+      "tile_stride_y": 128
+    }
+  },
+  "15": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "frame_rate": 16,
+      "loop_count": 0,
+      "filename_prefix": "",
+      "format": "video/h264-mp4",
+      "pingpong": false,
+      "save_output": true
+    }
+  }
+}

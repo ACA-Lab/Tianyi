@@ -428,6 +428,14 @@ case "$profile" in
                                  -e TOKENIZERS_PARALLELISM=false)
                 fi
                 ;;
+            a100-cu124-steadydancer-gguf)
+                required_label=io.github.aca-lab.tianyi.steadydancer-gguf
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                comfy=/opt/tianyi/steadydancer-gguf
+                runtime_env=(--shm-size=32g -e TIANYI_COMFY_ROOT="$comfy"
+                             -e PYTHONPATH="$comfy/deps" -e TOKENIZERS_PARALLELISM=false)
+                ;;
             a100-cu124-wan-dancer)
                 required_label=io.github.aca-lab.tianyi.wan-dancer
                 required_value=1
