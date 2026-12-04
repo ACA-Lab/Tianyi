@@ -168,6 +168,13 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/stable-avatar:/opt/tianyi/stable-avatar/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages
                              -e TOKENIZERS_PARALLELISM=false)
                 ;;
+            a100-cu124-joyvasa)
+                required_label=io.github.aca-lab.tianyi.joyvasa
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/joyvasa:/opt/tianyi/xpose:/opt/tianyi/ort1202:/opt/tianyi/liveportrait/deps:/opt/tianyi/kairos/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages
+                             -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+                             -e IMAGEIO_FFMPEG_EXE=/usr/bin/ffmpeg)
+                ;;
             a100-cu124-phantom)
                 required_label=io.github.aca-lab.tianyi.phantom
                 required_value=1

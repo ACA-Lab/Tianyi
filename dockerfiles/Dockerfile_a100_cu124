@@ -1774,7 +1774,38 @@ RUN mkdir -p /tmp/natten \
     && FORCE_CUDA=1 NATTEN_CUDA_ARCH=8.0 NATTEN_N_WORKERS=2 NATTEN_IS_BUILDING_DIST=1 \
         python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/natten-wheels /tmp/natten
 
+FROM inference AS joyvasa_source
+ARG JOYVASA_REVISION=916a90f8de490e8648fee460c1200bd5d9a795af
+COPY joyvasa-checkpoints.patch /tmp/joyvasa-checkpoints.patch
+RUN root=/opt/tianyi/joyvasa \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/jdh-algo/JoyVASA.git \
+    && git -C "$root" sparse-checkout set src \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$JOYVASA_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/joyvasa-checkpoints.patch \
+    && rm /tmp/joyvasa-checkpoints.patch
+
+FROM joyvasa_source AS xpose_build
+COPY --from=toolkit /usr/local/cuda-12.4 /usr/local/cuda-12.4
+ENV CUDA_HOME=/usr/local/cuda-12.4 \
+    PATH=/opt/python310/bin:/usr/local/cuda-12.4/bin:$PATH \
+    CC=gcc-10 \
+    CXX=g++-10 \
+    TORCH_CUDA_ARCH_LIST=8.0 \
+    MAX_JOBS=2
+RUN python -m pip install ninja==1.13.0 \
+    && cd /opt/tianyi/joyvasa/src/utils/dependencies/XPose/models/UniPose/ops \
+    && sed -i 's/torch.cuda.is_available() and CUDA_HOME is not None/CUDA_HOME is not None/' setup.py \
+    && sed -i 's/AT_DISPATCH_FLOATING_TYPES(value.type()/AT_DISPATCH_FLOATING_TYPES(value.scalar_type()/g' src/cuda/ms_deform_attn_cuda.cu \
+    && python setup.py build_ext --build-lib /opt/tianyi/xpose \
+    && PYTHONPATH=/opt/tianyi/xpose python -c "import torch; from MultiScaleDeformableAttention import ms_deform_attn_forward"
+
 # Export only the compiled files when native builds run on separate CI workers.
+
+FROM scratch AS xpose_artifacts
+COPY --from=xpose_build /opt/tianyi/xpose /opt/tianyi/xpose
 
 FROM scratch AS candle_video_artifacts
 COPY --from=candle_video_build /opt/candle-video /opt/candle-video
@@ -4925,3 +4956,9 @@ RUN root=/opt/tianyi/stable-avatar \
         python -c "import torch; from wan.pipeline.wan_inference_long_pipeline import WanI2VTalkingInferenceLongPipeline; assert torch.__version__ == '2.7.0+cu126'" \
     && rm -rf "$root/.git"
 LABEL io.github.aca-lab.tianyi.stable-avatar=1
+
+COPY --from=joyvasa_source /opt/tianyi/joyvasa /opt/tianyi/joyvasa
+COPY --from=xpose_artifacts /opt/tianyi/xpose /opt/tianyi/xpose
+RUN PYTHONPATH=/opt/tianyi/joyvasa:/opt/tianyi/xpose:/opt/tianyi/ort1202:/opt/tianyi/liveportrait/deps:/opt/tianyi/kairos/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages \
+    python -c "import torch; from src.live_portrait_wmg_pipeline import LivePortraitPipeline; from src.live_portrait_wmg_pipeline_animal import LivePortraitPipelineAnimal; from src.utils.animal_landmark_runner import XPoseRunner"
+LABEL io.github.aca-lab.tianyi.joyvasa=1

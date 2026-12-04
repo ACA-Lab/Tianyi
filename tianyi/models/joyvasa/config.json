@@ -1,0 +1,42 @@
+{
+  "motion": {
+    "repo_id": "jdh-algo/JoyVASA",
+    "revision": "b8f13fe9c23679c56f21b1baafb92ed00dc087c3",
+    "allow_patterns": [
+      "motion_generator/motion_generator_hubert_chinese.pt",
+      "motion_template/motion_template.pkl"
+    ]
+  },
+  "renderer": {
+    "repo_id": "KlingTeam/LivePortrait",
+    "revision": "82a4fa6735ca58432b6ce39301b4b9ee066dea47",
+    "allow_patterns": [
+      "insightface/models/buffalo_l/*.onnx",
+      "liveportrait/base_models/*.pth",
+      "liveportrait/landmark.onnx",
+      "liveportrait/retargeting_models/stitching_retargeting_module.pth",
+      "liveportrait_animals/base_models/*.pth",
+      "liveportrait_animals/xpose.pth"
+    ]
+  },
+  "audio_encoder": {
+    "repo_id": "TencentGameMate/chinese-hubert-base",
+    "revision": "fce0375452b1dd6c080ac3248d423d4d037bc831",
+    "allow_patterns": ["config.json", "preprocessor_config.json", "pytorch_model.bin"]
+  },
+  "sampling": {
+    "cfg_scale": 2.0
+  },
+  "author_audio": {
+    "url": "https://raw.githubusercontent.com/jdh-algo/JoyVASA/916a90f8de490e8648fee460c1200bd5d9a795af/assets/examples/audios/joyvasa_003.wav",
+    "sha256": "c200e0641ba5657d09d0f0a2d72b7ecc7fbe5fce1a0196780aa735c51ff8d351"
+  },
+  "animal_fixtures": [
+    "vbench-i2v-15-000",
+    "vbench-i2v-15-001",
+    "vbench-i2v-15-002",
+    "vbench-i2v-15-003",
+    "vbench-i2v-15-004"
+  ],
+  "vbench_i2v_inference_args": ["--author-audio", "--vbench-modes"]
+}

@@ -1,0 +1,16 @@
+--- a/src/utils/helper.py
++++ b/src/utils/helper.py
+@@ -161 +161 @@
+-        model_data = torch.load(ckpt_path, map_location=device)
++        model_data = torch.load(ckpt_path, map_location=device, weights_only=False)
+@@ -181 +181 @@
+-        checkpoint = torch.load(ckpt_path, map_location=lambda storage, loc: storage)
++        checkpoint = torch.load(ckpt_path, map_location=lambda storage, loc: storage, weights_only=False)
+@@ -206 +206 @@
+-    model.load_state_dict(torch.load(ckpt_path, map_location=lambda storage, loc: storage))
++    model.load_state_dict(torch.load(ckpt_path, map_location=lambda storage, loc: storage, weights_only=False))
+--- a/src/utils/animal_landmark_runner.py
++++ b/src/utils/animal_landmark_runner.py
+@@ -46 +46 @@
+-        checkpoint = torch.load(model_checkpoint_path, map_location=lambda storage, loc: storage)
++        checkpoint = torch.load(model_checkpoint_path, map_location=lambda storage, loc: storage, weights_only=False)

@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [candle_video, turbowan13, trellis2, triplanegaussian, transformer_engine, pmrf_natten, mvsplat_raster, ffmpeg44]
+        target: [candle_video, turbowan13, trellis2, triplanegaussian, transformer_engine, pmrf_natten, mvsplat_raster, ffmpeg44, xpose]
     env:
       CACHE: ghcr.io/aca-lab/tianyi:a100-cu124
       TARGET: ${{ matrix.target }}
@@ -72,7 +72,7 @@ jobs:
         if: inputs.cuda == 'cu124'
         run: |
           contexts=()
-          for target in candle_video turbowan13 trellis2 triplanegaussian transformer_engine pmrf_natten mvsplat_raster ffmpeg44; do
+          for target in candle_video turbowan13 trellis2 triplanegaussian transformer_engine pmrf_natten mvsplat_raster ffmpeg44 xpose; do
             contexts+=(--build-context "${target}_artifacts=docker-image://$IMAGE-build-$target")
           done
           docker buildx build --builder tianyi-a100 --push --progress plain "${contexts[@]}" \
