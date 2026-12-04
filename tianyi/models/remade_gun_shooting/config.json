@@ -1,0 +1,17 @@
+{
+  "adapter": {
+    "repo_id": "Remade-AI/Gun-Shooting",
+    "revision": "f550e62c10ad9a25dbab34df34094ccc60b98de3",
+    "filename": "gun_20_epochs.safetensors",
+    "folder": "loras"
+  },
+  "negative_prompt": "blurry, static view, distortions, duplicate subject, captions, watermark",
+  "server_args": [
+    "--disable-dynamic-vram",
+    "--lowvram",
+    "--disable-async-offload",
+    "--reserve-vram",
+    "8"
+  ],
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+}

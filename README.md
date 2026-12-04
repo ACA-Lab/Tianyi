@@ -1335,6 +1335,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Remade Eye Close Up (M001704)](tianyi/models/remade_eye_close_up/) | [infer.py](tianyi/models/remade_eye_close_up/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.687646 |
 | [Remade Fantasy Landscapes (M001705)](tianyi/models/remade_fantasy_landscapes/) | [infer.py](tianyi/models/remade_fantasy_landscapes/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7456461005961951 |
 | [Remade Fire (M001706)](tianyi/models/remade_fire/) | [infer.py](tianyi/models/remade_fire/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6064475084843826 |
+| [Remade Gun-Shooting (M001707)](tianyi/models/remade_gun_shooting/) | [infer.py](tianyi/models/remade_gun_shooting/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7822093525711042 |
 | [Remade Inflate (M001708)](tianyi/models/remade_inflate/) | [infer.py](tianyi/models/remade_inflate/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7632969441265673 |
 | [Remade Jungle (M001709)](tianyi/models/remade_jungle/) | [infer.py](tianyi/models/remade_jungle/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.778253700886472 |
 | [Remade Kissing (M001710)](tianyi/models/remade_kissing/) | [infer.py](tianyi/models/remade_kissing/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.82119019633456 |
