@@ -1399,6 +1399,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Waifu-Inpaint-XL (M001855)](tianyi/models/waifu_inpaint_xl/) | [infer.py](tianyi/models/waifu_inpaint_xl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.402 |
 | [OmniGen v1 (M001856)](tianyi/models/omnigen_v1/) | [infer.py](tianyi/models/omnigen_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
 | [OpenNiji (M001858)](tianyi/models/open_niji/) | [infer.py](tianyi/models/open_niji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
+| [OpenNiji-V2 (M001859)](tianyi/models/open_niji_v2/) | [infer.py](tianyi/models/open_niji_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [Shuttle 3 Diffusion (M001865)](tianyi/models/shuttle_3_diffusion/) | [infer.py](tianyi/models/shuttle_3_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.90625 |
 | [Shuttle 3 Diffusion Q8_0 (M001866)](tianyi/models/shuttle_3_diffusion_q8_0/) | [infer.py](tianyi/models/shuttle_3_diffusion_q8_0/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Shuttle 3.1 Aesthetic (M001867)](tianyi/models/shuttle_31_aesthetic/) | [infer.py](tianyi/models/shuttle_31_aesthetic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
