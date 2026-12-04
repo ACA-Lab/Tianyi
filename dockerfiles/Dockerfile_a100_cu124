@@ -3998,3 +3998,16 @@ RUN root=/opt/tianyi/hi3d \
         open-clip-torch==2.24.0 timm==0.6.12 webdataset==0.2.111 braceexpand==0.1.7 \
     && rm /tmp/hi3d-inference.patch
 LABEL io.github.aca-lab.tianyi.hi3d=1
+
+ARG MESHCODER_REVISION=2f7b3e45ee515caf6bb152a2fad06a1298612496
+ARG BLENDER_VERSION=4.0.2
+RUN root=/opt/tianyi/meshcoder \
+    && apt-get update && apt-get install -y --no-install-recommends \
+        libxfixes3 libxi6 libxkbcommon0 libxrandr2 libxxf86vm1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p "$root" "/opt/blender-$BLENDER_VERSION" \
+    && curl -fsSL "https://codeload.github.com/InternRobotics/MeshCoder/tar.gz/$MESHCODER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "MeshCoder-$MESHCODER_REVISION/LICENSE" "MeshCoder-$MESHCODER_REVISION/src" \
+    && curl -fsSL "https://download.blender.org/release/Blender4.0/blender-$BLENDER_VERSION-linux-x64.tar.xz" \
+        | tar -xJ -C "/opt/blender-$BLENDER_VERSION" --strip-components=1
+LABEL io.github.aca-lab.tianyi.meshcoder=1

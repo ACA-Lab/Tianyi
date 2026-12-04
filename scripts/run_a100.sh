@@ -1690,6 +1690,13 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/character-gen/3D_Stage:/opt/3dtopia-env/lib/python3.10/site-packages
                     -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-meshcoder)
+                required_label=io.github.aca-lab.tianyi.meshcoder
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/meshcoder/src:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/xformers-029p2
+                    -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-physx-anything|a100-cu124-physx-omni)
                 required_label="io.github.aca-lab.tianyi.${profile#a100-cu124-}"
                 required_value=1
