@@ -3137,3 +3137,19 @@ RUN root=/opt/tianyi/omniweaving \
         decord==0.6.0 loguru==0.7.2 psutil==7.2.2 qwen-vl-utils==0.0.11 \
     && rm /tmp/omniweaving.tgz
 LABEL io.github.aca-lab.tianyi.omniweaving=1
+
+# XVerse uses the original Diffusers 0.32.2 FLUX interfaces.
+ARG XVERSE_REVISION=65e2581aac0faffe4607881a10cc486186f6499d
+RUN root=/opt/tianyi/xverse \
+    && mkdir -p "$root" \
+    && source="XVerse-$XVERSE_REVISION" \
+    && curl -fsSL "https://codeload.github.com/bytedance/XVerse/tar.gz/$XVERSE_REVISION" -o /tmp/xverse.tgz \
+    && tar -xzf /tmp/xverse.tgz -C "$root" --strip-components=1 \
+        "$source/src" "$source/LICENCE" "$source/inference_single_sample.py" \
+        "$source/train/config/XVerse_config_demo.yaml" \
+    && sed -i -e '/^import gradio as gr$/d' -e '/^from eval.tools.face_id import FaceID$/d' \
+        -e '/^from eval.tools.florence_sam import ObjectDetector$/d' "$root/inference_single_sample.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.32.2 optimum-quanto==0.2.7 webdataset==0.2.111 braceexpand==0.1.7 \
+    && rm /tmp/xverse.tgz
+LABEL io.github.aca-lab.tianyi.xverse=1

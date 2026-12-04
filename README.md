@@ -235,6 +235,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SDXL-Lightning 4-Step UNet (M000298)](tianyi/models/sdxl_lightning_4step_unet/) | [infer.py](tianyi/models/sdxl_lightning_4step_unet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Video-As-Prompt CogVideoX-5B (M000299)](tianyi/models/video_as_prompt_cogvideox_5b/) | [infer.py](tianyi/models/video_as_prompt_cogvideox_5b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8400728424886277 |
 | [Video-As-Prompt Wan2.1-14B (M000300)](tianyi/models/video_as_prompt_wan21_14b/) | [infer.py](tianyi/models/video_as_prompt_wan21_14b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8380687978493245 |
+| [XVerse (M000301)](tianyi/models/xverse/) | [infer.py](tianyi/models/xverse/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Animagine XL 3.0 (M000302)](tianyi/models/animagine_xl_3_0/) | [infer.py](tianyi/models/animagine_xl_3_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Animagine XL 3.0 Base (M000303)](tianyi/models/animagine_xl_3_0_base/) | [infer.py](tianyi/models/animagine_xl_3_0_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [Animagine XL 3.1 (M000304)](tianyi/models/animagine_xl_3_1/) | [infer.py](tianyi/models/animagine_xl_3_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8374999999999999 |

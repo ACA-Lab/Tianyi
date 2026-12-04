@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "ByteDance/XVerse",
+    "revision": "50c5a98e589e1f02e51dc2610b9e3060fe4f0ebb",
+    "allow_patterns": [
+      "modulation_adapter/*",
+      "pytorch_lora_weights.safetensors"
+    ]
+  },
+  "vision_encoder": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": [
+      "config.json",
+      "model.safetensors",
+      "preprocessor_config.json",
+      "merges.txt",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ]
+  },
+  "sampling": {
+    "cond_size": 256,
+    "target_height": 768,
+    "target_width": 768,
+    "num_inference_steps": 28,
+    "vae_skip_iter": "0-0.05:1,0.8-1:1",
+    "control_weight_lambda": "1-0:0/0/0",
+    "latent_dblora_scale_str": 0.85,
+    "latent_sblora_scale_str": "0-1:0.85",
+    "vae_lora_scale_str": "0-1:1.3"
+  }
+}
