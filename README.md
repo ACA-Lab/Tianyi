@@ -1555,6 +1555,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HARDblend (M002072)](tianyi/models/hardblend/) | [infer.py](tianyi/models/hardblend/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [HRRZG Style (M002073)](tianyi/models/hrrzg_style/) | [infer.py](tianyi/models/hrrzg_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Papercut SDXL (M002074)](tianyi/models/papercut_sdxl/) | [infer.py](tianyi/models/papercut_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.650000 |
+| [MistoLine SDXL (M002075)](tianyi/models/mistoline_sdxl/) | [infer.py](tianyi/models/mistoline_sdxl/infer.py) | [evaluate.py · Canny-conditioned GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [MistoLine FLUX.dev (M002076)](tianyi/models/mistoline_flux_dev/) | [infer.py](tianyi/models/mistoline_flux_dev/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.25 |
 | [Thibaud OpenPose ControlNet SDXL (M002077)](tianyi/models/thibaud_openpose_sdxl/) | [infer.py](tianyi/models/thibaud_openpose_sdxl/infer.py) | [evaluate.py · COCO val2014 pose OKS](evaluation/coco_openpose/evaluate.py) | 0.3583492844327691 |
 | [SDXL DPO Turbo (M002078)](tianyi/models/sdxl_dpo_turbo/) | [infer.py](tianyi/models/sdxl_dpo_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8125 |
