@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/Fixer",
+    "revision": "ca20a25b55baa15dfc557db4c9b99168da8c2e14",
+    "allow_patterns": [
+      "base/model_fast_tokenizer.pt",
+      "base/tokenizer_fast.pth",
+      "pretrained/pretrained_fixer.pkl"
+    ]
+  },
+  "sampling": {
+    "timestep": 250,
+    "height": 576,
+    "width": 1024
+  }
+}
