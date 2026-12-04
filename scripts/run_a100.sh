@@ -690,6 +690,12 @@ case "$profile" in
                 bin="/opt/tianyi/stable-fast-3d/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/stable-fast-3d)
                 ;;
+            a100-cu124-lgm)
+                required_label=io.github.aca-lab.tianyi.lgm
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e OMP_NUM_THREADS=4 -e PYTHONPATH=/opt/tianyi/lgm:/opt/tianyi/lgm/deps)
+                ;;
             a100-cu124-pixal3d)
                 required_label=io.github.aca-lab.tianyi.pixal3d
                 required_value=1

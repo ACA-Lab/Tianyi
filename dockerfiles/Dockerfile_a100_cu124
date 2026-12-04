@@ -1438,6 +1438,19 @@ RUN /opt/python310/bin/python -m pip install 'setuptools>=64' wheel ninja \
     && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels \
         /opt/3dtopia-xl/dva/mvp/extensions/mvpraymarch /opt/3dtopia-xl/dva/mvp/extensions/utils /tmp/nvdiffrast
 
+FROM geometry_build AS lgm_raster_build
+ARG LGM_RASTER_REVISION=8829d14f814fccdaf840b7b0f3021a616583c0a1
+RUN root=/tmp/lgm-raster \
+    && git init "$root" \
+    && git -C "$root" remote add origin https://github.com/ashawkey/diff-gaussian-rasterization.git \
+    && git -C "$root" fetch --depth=1 origin "$LGM_RASTER_REVISION" \
+    && git -C "$root" checkout --detach FETCH_HEAD \
+    && git -C "$root" submodule update --init --depth 1 \
+    && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/lgm-wheels "$root" \
+    && cp "$root/LICENSE.md" /tmp/lgm-wheels/RASTER_LICENSE.md \
+    && cp "$root/third_party/glm/copying.txt" /tmp/lgm-wheels/GLM_LICENSE.txt \
+    && rm -rf "$root"
+
 FROM geometry_build AS sharp_build
 RUN git clone --depth 1 --branch v1.5.3 --recurse-submodules --shallow-submodules \
         https://github.com/nerfstudio-project/gsplat.git /tmp/gsplat \
@@ -3873,3 +3886,17 @@ RUN root=/opt/tianyi/pixal3d \
         "https://github.com/SHI-Labs/NATTEN/releases/download/v0.17.5/natten-0.17.5%2Btorch260cu124-cp310-cp310-linux_x86_64.whl" \
     && rm /tmp/pixal3d-inference.patch
 LABEL io.github.aca-lab.tianyi.pixal3d=1
+
+ARG LGM_REVISION=fe8d12cff8c827df7bb77a3c8e8b37408cb6fe4c
+COPY --from=lgm_raster_build /tmp/lgm-wheels /tmp/lgm-wheels
+RUN root=/opt/tianyi/lgm \
+    && source="LGM-$LGM_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/3DTopia/LGM/tar.gz/$LGM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/core" "$source/LICENSE" \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        /tmp/lgm-wheels/*.whl kiui==0.2.3 roma==1.6.1 tyro==1.0.16 docstring-parser==0.17.0 \
+        typeguard==4.4.4 plyfile==1.1.5 \
+    && cp /tmp/lgm-wheels/*LICENSE* "$root/" \
+    && rm -rf /tmp/lgm-wheels
+LABEL io.github.aca-lab.tianyi.lgm=1

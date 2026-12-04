@@ -1,0 +1,7 @@
+{
+  "checkpoint": {
+    "repo_id": "ashawkey/LGM",
+    "revision": "bc0097d24ffc5efc2e6a216edd579128f85f53ab",
+    "filename": "model_fp16_fixrot.safetensors"
+  }
+}
