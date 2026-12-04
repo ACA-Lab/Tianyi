@@ -144,6 +144,11 @@ RUN python -m venv --without-pip --system-site-packages /opt/tensorflow217 \
     && /opt/tensorflow217/bin/python -c "import cv2; import tensorflow as tf; print(tf.sysconfig.get_build_info())"
 LABEL io.github.aca-lab.tianyi.tensorflow217="1"
 
+RUN python -m venv --without-pip --system-site-packages /opt/tensorflow220 \
+    && /opt/tensorflow220/bin/python -m pip install tensorflow==2.20.0 keras==3.12.4 \
+        numpy==1.26.4 ml-dtypes==0.5.4 protobuf==7.36.2 rdkit==2024.3.2
+LABEL io.github.aca-lab.tianyi.tensorflow220=1
+
 # The Kontext Chinese Ink edit uses the pinned 0.41 development source with Transformers 5.8.1.
 COPY model-sources.env /opt/tianyi/model-sources.env
 

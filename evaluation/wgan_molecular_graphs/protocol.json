@@ -1,0 +1,6 @@
+{
+  "seed": 1008,
+  "sample_count": 1000,
+  "latent_size": 64,
+  "batch_size": 128
+}

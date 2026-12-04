@@ -838,6 +838,16 @@ case "$profile" in
                 bin="/opt/tensorflow217/bin:$bin"
                 runtime_env=(-e LD_LIBRARY_PATH=/opt/tianyi/tensorflow-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-tensorflow220)
+                required_label=io.github.aca-lab.tianyi.tensorflow220
+                required_value=1
+                bin="/opt/tensorflow220/bin:$bin"
+                libs=/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+                for lib in cublas cuda_runtime cuda_cupti cuda_nvrtc cudnn cufft curand cusolver cusparse nccl nvjitlink nvtx; do
+                    libs="$libs:/usr/local/lib/python3.8/dist-packages/nvidia/$lib/lib"
+                done
+                runtime_env=(-e LD_LIBRARY_PATH="$libs")
+                ;;
             a100-cu124-tuneavideo-018|a100-cu124-tuneavideo-018-tr426)
                 required_label=io.github.aca-lab.tianyi.tuneavideo018
                 required_value=1
