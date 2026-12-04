@@ -1781,12 +1781,10 @@ FROM inference AS joyvasa_source
 ARG JOYVASA_REVISION=916a90f8de490e8648fee460c1200bd5d9a795af
 COPY joyvasa-checkpoints.patch /tmp/joyvasa-checkpoints.patch
 RUN root=/opt/tianyi/joyvasa \
-    && git init --quiet "$root" \
-    && git -C "$root" remote add origin https://github.com/jdh-algo/JoyVASA.git \
-    && git -C "$root" sparse-checkout set src \
-    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$JOYVASA_REVISION" \
-    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
-    && rm -rf "$root/.git" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/jdh-algo/JoyVASA/tar.gz/$JOYVASA_REVISION" -o /tmp/joyvasa.tgz \
+    && tar -xzf /tmp/joyvasa.tgz -C "$root" --strip-components=1 "JoyVASA-$JOYVASA_REVISION/src" \
+    && rm /tmp/joyvasa.tgz \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/joyvasa-checkpoints.patch \
     && rm /tmp/joyvasa-checkpoints.patch
 
@@ -3723,6 +3721,7 @@ ARG LONGCAT_VIDEO_REVISION=6b3f4b8582a8bc3f20f795735f5383716c4ba794
 RUN root=/opt/tianyi/longcat-video \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/meituan-longcat/LongCat-Video.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout init --cone \
     && git -C "$root" sparse-checkout set longcat_video \
     && git -C "$root" fetch --quiet --depth=1 --filter=blob:none origin "$LONGCAT_VIDEO_REVISION" \
@@ -4312,6 +4311,7 @@ COPY ati-a100.patch /tmp/ati-a100.patch
 RUN root=/opt/tianyi/ati \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/bytedance/ATI.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set wan examples/tracks \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$ATI_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
@@ -4346,6 +4346,7 @@ COPY phantom-a100.patch /tmp/phantom-a100.patch
 RUN root=/opt/tianyi/phantom \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/Phantom-video/Phantom.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set phantom_wan \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$PHANTOM_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
@@ -4362,6 +4363,7 @@ COPY seine-output-path.patch /tmp/seine-output-path.patch
 RUN root=/opt/tianyi/seine \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/Vchitect/SEINE.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set models diffusion sample_scripts datasets \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$SEINE_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
@@ -4444,6 +4446,7 @@ COPY brushedit-inference.patch /tmp/brushedit-inference.patch
 RUN root=/opt/tianyi/brushedit \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/TencentARC/BrushEdit.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone '/src/diffusers/' '/app/src/brushedit_all_in_one_pipeline.py' '/LICENSE*' \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$BRUSHEDIT_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
@@ -4475,6 +4478,7 @@ COPY ic-custom-cpu-decode.patch /tmp/ic-custom-cpu-decode.patch
 RUN root=/opt/tianyi/ic-custom \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/TencentARC/IC-Custom.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone '/src/ic_custom/' '/src/inference/inference.py' '/LICENSE' '/NOTICE' \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$IC_CUSTOM_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
@@ -4523,6 +4527,7 @@ COPY diffusionlight-inference.patch /tmp/diffusionlight.patch
 RUN root=/opt/tianyi/diffusionlight \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/DiffusionLight/DiffusionLight.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone '/relighting/' '/inpaint.py' '/LICENSE' \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$DIFFUSIONLIGHT_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
@@ -4603,6 +4608,7 @@ COPY wan-dancer-inference.patch /tmp/wan-dancer.patch
 RUN root=/opt/tianyi/wan-dancer \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/Wan-Video/Wan-Dancer.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone '/diffsynth/' '/LICENSE' '/gen_video/gen_video_global.py' '/gen_video/gen_video_local.py' \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$WAN_DANCER_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
@@ -4663,6 +4669,7 @@ ARG SVI_REVISION=bab066229ea530a09587bed52c41ed6089bd509f
 RUN root=/opt/tianyi/svi-wan22 \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/vita-epfl/Stable-Video-Infinity.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone '/diffsynth/' '/LICENSE' \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$SVI_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
@@ -4674,6 +4681,7 @@ COPY sana-wm-a100.patch /tmp/sana-wm-a100.patch
 RUN root=/opt/tianyi/sana-wm \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/NVlabs/Sana.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone '/LICENSE' '/diffusion/' '/sana/tools/' \
         '/tools/download.py' '/inference_video_scripts/wm/' \
         '/asset/sana_wm/demo_0_pose.npy' '/asset/sana_wm/demo_0_intrinsics.npy' \
@@ -4723,6 +4731,7 @@ RUN root=/opt/tianyi/lingbot-world \
     && git init -q "$root" \
     && git -C "$root" config http.version HTTP/1.1 \
     && git -C "$root" remote add origin https://github.com/Robbyant/lingbot-world.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone /wan/ /LICENSE.txt \
     && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_REVISION" \
     && git -C "$root" checkout -q --detach FETCH_HEAD \
@@ -4740,6 +4749,7 @@ RUN root=/opt/tianyi/lingbot-world-v2 \
     && git init -q "$root" \
     && git -C "$root" config http.version HTTP/1.1 \
     && git -C "$root" remote add origin https://github.com/Robbyant/lingbot-world-v2.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone /wan/ /LICENSE.txt /examples/03/poses.npy /examples/03/intrinsics.npy \
     && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_V2_REVISION" \
     && git -C "$root" checkout -q --detach FETCH_HEAD \
@@ -4778,6 +4788,7 @@ COPY puffin-understanding.patch /tmp/puffin-understanding.patch
 RUN root=/opt/tianyi/puffin && checkout=/tmp/puffin-src \
     && git init -q "$checkout" \
     && git -C "$checkout" remote add origin https://github.com/KangLiao929/Puffin.git \
+    && git -C "$checkout" config extensions.partialClone origin \
     && git -C "$checkout" sparse-checkout set --no-cone /Puffin/src/ /LICENSE \
     && git -C "$checkout" -c http.version=HTTP/1.1 fetch -q --depth=1 --filter=blob:none origin "$PUFFIN_REVISION" \
     && git -C "$checkout" checkout -q --detach FETCH_HEAD \
@@ -4940,6 +4951,7 @@ COPY stable-animator-model-paths.patch /tmp/stable-animator-model-paths.patch
 RUN root=/opt/tianyi/stable-animator \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/Francis-Rings/StableAnimator.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set animation \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$STABLE_ANIMATOR_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
@@ -4957,6 +4969,7 @@ RUN root=/opt/tianyi/stable-avatar \
     && torch_runtime=/opt/tianyi/lbm/env/lib/python3.10/site-packages \
     && git init --quiet "$root" \
     && git -C "$root" remote add origin https://github.com/Francis-Rings/StableAvatar.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set wan deepspeed_config \
     && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$STABLE_AVATAR_REVISION" \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
