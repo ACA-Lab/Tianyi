@@ -1,0 +1,37 @@
+{
+  "checkpoint": {
+    "repo_id": "stdstu123/Yume-I2V-540P",
+    "revision": "4eb626b3f5c92e65f8b173c571b760a9ca7b1020",
+    "allow_patterns": [
+      "config.json",
+      "Wan2.1_VAE.pth",
+      "Yume-Dit/config.json",
+      "Yume-Dit/*.safetensors",
+      "Yume-Dit/diffusion_pytorch_model.safetensors.index.json",
+      "google/umt5-xxl/*",
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "xlm-roberta-large/*"
+    ]
+  },
+  "gpu_count": 6,
+  "author_args": [
+    "--seed",
+    "42",
+    "--gradient_checkpointing",
+    "--train_batch_size",
+    "1",
+    "--max_sample_steps",
+    "600000",
+    "--mixed_precision",
+    "bf16",
+    "--allow_tf32",
+    "--num_euler_timesteps",
+    "50",
+    "--rand_num_img",
+    "0.6",
+    "--t5_cpu",
+    "--master_weight_type",
+    "bf16"
+  ]
+}

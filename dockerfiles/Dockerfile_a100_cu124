@@ -3413,18 +3413,33 @@ RUN root=/opt/tianyi/rolling-forcing \
         "from pipeline import CausalInferencePipeline; from flash_attn import flash_attn_varlen_func; from torchvision.io import write_video; import av"
 LABEL io.github.aca-lab.tianyi.rolling-forcing=1
 
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/yume-deps decord==0.6.0
+
 # Yume uses Torch 2.5.1 and FlashAttention 2.7.3 for the released 5B checkpoint.
-ARG YUME_5B_REVISION=111c3fab7fb020d1e261a68be6ec78a3fecc8d5b
+ARG YUME_REVISION=111c3fab7fb020d1e261a68be6ec78a3fecc8d5b
 COPY yume-5b-i2v.patch /tmp/yume-5b-i2v.patch
 RUN root=/opt/tianyi/yume-5b \
     && mkdir -p "$root" \
-    && source="YUME-$YUME_5B_REVISION" \
-    && curl -fsSL "https://codeload.github.com/stdstu12/YUME/tar.gz/$YUME_5B_REVISION" -o /tmp/yume-5b.tgz \
+    && source="YUME-$YUME_REVISION" \
+    && curl -fsSL "https://codeload.github.com/stdstu12/YUME/tar.gz/$YUME_REVISION" -o /tmp/yume-5b.tgz \
     && tar -xzf /tmp/yume-5b.tgz -C "$root" --strip-components=1 \
         "$source/LICENSE" "$source/fastvideo" "$source/wan23" \
     && patch --fuzz=0 -p1 -d "$root" -i /tmp/yume-5b-i2v.patch \
     && rm /tmp/yume-5b.tgz /tmp/yume-5b-i2v.patch \
-    && /opt/python310/bin/python -m pip install --no-deps --target "$root" decord==0.6.0 \
-    && PYTHONPATH="$root:/opt/tianyi/wan22-torch25" /opt/python310/bin/python -c \
+    && PYTHONPATH="$root:/opt/tianyi/wan22-torch25:/opt/tianyi/yume-deps" /opt/python310/bin/python -c \
         "from wan23 import Yume; from flash_attn import flash_attn_varlen_func; from decord import VideoReader; from fastvideo.utils.fsdp_util import get_dit_fsdp_kwargs"
 LABEL io.github.aca-lab.tianyi.yume-5b=1
+
+# Yume 540p uses the original Wan I2V loader with the Torch 2.6 FSDP runtime.
+COPY yume-i2v-540p.patch /tmp/yume-i2v-540p.patch
+RUN root=/opt/tianyi/yume-i2v-540p \
+    && mkdir -p "$root" \
+    && source="YUME-$YUME_REVISION" \
+    && curl -fsSL "https://codeload.github.com/stdstu12/YUME/tar.gz/$YUME_REVISION" -o /tmp/yume-i2v-540p.tgz \
+    && tar -xzf /tmp/yume-i2v-540p.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/fastvideo" "$source/wan" "$source/hyvideo" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/yume-i2v-540p.patch \
+    && rm /tmp/yume-i2v-540p.tgz /tmp/yume-i2v-540p.patch \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn:/opt/tianyi/yume-deps" /opt/python310/bin/python -c \
+        "from wan import Yume; from hyvideo.diffusion import load_denoiser; from flash_attn import flash_attn_varlen_func; from decord import VideoReader"
+LABEL io.github.aca-lab.tianyi.yume-i2v-540p=1

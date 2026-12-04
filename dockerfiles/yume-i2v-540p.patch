@@ -1,0 +1,206 @@
+--- a/fastvideo/sample/sample.py
++++ b/fastvideo/sample/sample.py
+@@ -4 +3,0 @@
+-import math
+@@ -6 +4,0 @@
+-import torchvision
+@@ -8,0 +7 @@
++import json
+@@ -9,0 +9 @@
++from pathlib import Path
+@@ -15,3 +14,0 @@
+-from scipy.spatial.transform import Rotation
+-from os.path import join as opj
+-from einops import rearrange
+@@ -19 +15,0 @@
+-from pathlib import Path
+@@ -21 +16,0 @@
+-from copy import deepcopy
+@@ -24,3 +18,0 @@
+-from accelerate.utils import set_seed
+-from diffusers import FlowMatchEulerDiscreteScheduler
+-from diffusers.optimization import get_scheduler
+@@ -28 +19,0 @@
+-import bitsandbytes as bnb
+@@ -32,3 +22,0 @@
+-from torch.utils.data import DataLoader
+-from torch.utils.data.distributed import DistributedSampler
+-from tqdm.auto import tqdm
+@@ -40,3 +27,0 @@
+-from fastvideo.distill.solver import EulerSolver, extract_into_tensor
+-from fastvideo.models.mochi_hf.mochi_latents_utils import normalize_dit_input
+-from fastvideo.models.mochi_hf.pipeline_mochi import linear_quadratic_schedule
+@@ -45,3 +29,0 @@
+-from fastvideo.utils.communications import (broadcast,
+-                                            sp_parallel_dataloader_wrapper)
+-from fastvideo.utils.dataset_utils import LengthGroupedSampler
+@@ -51 +32,0 @@
+-from fastvideo.utils.load import load_transformer,load_transformer_small
+@@ -657,0 +639 @@
++    fixture_map=None,
+@@ -667,0 +650 @@
++    sample_seed = None
+@@ -672 +655 @@
+-        # Read image files and caption.txt (for text conditioning).
++        # Frozen B2 adapter: bind each image id to its exact manifest prompt/seed.
+@@ -675,6 +658,17 @@
+-        caption = []
+-        with open(caption_path, 'r', encoding='utf-8') as file:
+-            for line in file:
+-                caption.append(line.rstrip('\n'))
+-        main_print(
+-            f"  Caption: {str(caption)}")
++        if fixture_map is not None:
++            fx = fixture_map[videoid]
++            caption = [fx["prompt"]]
++            caption_ori = fx["fixture_id"]
++            sample_seed = int(fx["seed"])
++            # The publisher CLI seed is otherwise ignored upstream. Seed all
++            # RNGs before generate(), which creates its latent with randn_like.
++            torch.manual_seed(sample_seed)
++            torch.cuda.manual_seed_all(sample_seed)
++        else:
++            caption = []
++            with open(caption_path, 'r', encoding='utf-8') as file:
++                for line in file:
++                    caption.append(line.rstrip('\n'))
++            sample_seed = None
++            caption_ori = caption[0][:caption[0].find("Actual distance moved:")].strip()
++        main_print(f"  Caption: {str(caption)}; seed={sample_seed}")
+@@ -682 +675,0 @@
+-        caption_ori = caption[0][:caption[0].find("Actual distance moved:")].strip()
+@@ -730 +723 @@
+-                seed=None,
++                seed=sample_seed,
+@@ -860 +853,2 @@
+-                                        videoid_str+"_"+str(caption_ori)+"_"+str(step_sample)+"_"+str(repeat_num)+".mp4",
++                                        (str(caption_ori)+"_rank"+str(rank)+".mp4") if fixture_map is not None else
++                                        (videoid_str+"_"+str(caption_ori)+"_"+str(step_sample)+"_"+str(repeat_num)+".mp4"),
+@@ -934 +928 @@
+-    ckpt_dir = "./Yume-I2V-540P"
++    ckpt_dir = os.environ["YUME_MODEL_ROOT"]
+@@ -977 +971 @@
+-    transformer = transformer.to(device)
++    transformer = transformer.to(dtype=torch.bfloat16)
+@@ -1010,0 +1005,5 @@
++    fixture_map = None
++    if args.fixture_manifest:
++        with open(args.fixture_manifest, "r", encoding="utf-8") as f:
++            fixture_manifest = json.load(f)
++        fixture_map = {Path(fx["fixture_id"]).stem: fx for fx in fixture_manifest["fixtures"]}
+@@ -1023 +1022,2 @@
+-    for step in range(1, (int(dataset_length)//world_size) + 2):
++    total_steps = (int(dataset_length) + world_size - 1) // world_size
++    for step in range(1, total_steps + 1):
+@@ -1043 +1043,2 @@
+-            caption_path = args.caption_path
++            caption_path = args.caption_path,
++            fixture_map = fixture_map
+@@ -1103,0 +1105 @@
++    parser.add_argument("--fixture_manifest", type=str, default=None)
+--- a/fastvideo/utils/fsdp_util.py
++++ b/fastvideo/utils/fsdp_util.py
+@@ -12,2 +12,4 @@
+-from fastvideo.models.mochi_hf.modeling_mochi import MochiTransformerBlock
+-from fastvideo.utils.load import get_no_split_modules
++from wan.modules.model import WanAttentionBlock as MochiTransformerBlock
++from wan.modules.model import WanAttentionBlock
++def get_no_split_modules(transformer):
++    return (WanAttentionBlock,)
+--- a/wan/__init__.py
++++ b/wan/__init__.py
+@@ -3 +2,0 @@
+-from .text2video import WanT2V
+--- a/wan/image2video.py
++++ b/wan/image2video.py
+@@ -2,2 +1,0 @@
+-import gc
+-import logging
+@@ -7,2 +4,0 @@
+-import sys
+-import types
+@@ -10,3 +6 @@
+-from functools import partial
+-
+-import numpy as np
++
+@@ -14,2 +7,0 @@
+-import torch.cuda.amp as amp
+-import torch.distributed as dist
+@@ -17,3 +9 @@
+-from tqdm import tqdm
+-
+-from .distributed.fsdp import shard_model
++
+@@ -24,6 +14 @@
+-from .utils.fm_solvers import (FlowDPMSolverMultistepScheduler,
+-                               get_sampling_sigmas, retrieve_timesteps,EulerSolver)
+-from .utils.fm_solvers_unipc import FlowUniPCMultistepScheduler
+-
+-from .checkpoint import (resume_lora_optimizer, save_checkpoint,
+-                                        save_lora_checkpoint, resume_checkpoint, resume_training)
++
+@@ -34,2 +18,0 @@
+-import numpy as np
+-from diffusers.utils import export_to_video
+@@ -69 +52 @@
+-from fastvideo.utils.checkpoint import resume_checkpoint_yume
++from inference_loader import resume_checkpoint_yume
+@@ -154,6 +137,8 @@
+-        self.model = WanModel.from_config(config_wan)  
+-        self.model.patch_embedding_2x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,4,4))
+-        self.model.patch_embedding_2x_f = torch.nn.Conv3d(36, 36, kernel_size=(1,4,4), stride=(1,4,4))
+-        self.model.patch_embedding_4x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,8,8))
+-        self.model.patch_embedding_8x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,16,16))
+-        self.model.patch_embedding_16x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,32,32))
++        with torch.device("meta"):
++            self.model = WanModel.from_config(config_wan)
++        with torch.device("meta"):
++            self.model.patch_embedding_2x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,4,4))
++            self.model.patch_embedding_2x_f = torch.nn.Conv3d(36, 36, kernel_size=(1,4,4), stride=(1,4,4))
++            self.model.patch_embedding_4x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,8,8))
++            self.model.patch_embedding_8x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,16,16))
++            self.model.patch_embedding_16x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,32,32))
+--- /dev/null
++++ b/inference_loader.py
+@@ -0,0 +1,40 @@
++import json
++from pathlib import Path
++
++import torch
++from safetensors.torch import load_file
++
++
++def resume_checkpoint_yume(model, checkpoint_dir):
++    root = Path(checkpoint_dir)
++    index = json.loads((root / "diffusion_pytorch_model.safetensors.index.json").read_text())
++    weights = {}
++    for shard in sorted(set(index["weight_map"].values())):
++        state = load_file(str(root / shard), device="cpu")
++        weights.update(
++            (key, value.to(torch.bfloat16) if value.is_floating_point() else value)
++            for key, value in state.items()
++        )
++        del state
++
++    result = model.load_state_dict(weights, strict=False, assign=True)
++    training_prefixes = ("sideblock.", "DoubleFCWithNorm.", "DoubleFCWithNorm1.")
++    unexpected = [
++        key
++        for key in result.unexpected_keys
++        if key != "mask_token" and not key.startswith(training_prefixes)
++    ]
++    if result.missing_keys or unexpected:
++        raise ValueError(f"Missing inference keys: {result.missing_keys}; unexpected keys: {unexpected}")
++    if any(param.is_meta for param in model.parameters()):
++        raise ValueError("The checkpoint did not initialize all inference parameters")
++
++    from wan.modules.model import rope_params
++
++    dim = model.d
++    band = 2 * (dim // 6)
++    model.freqs1 = torch.cat(
++        [rope_params(1024, dim - 2 * band), rope_params(1024, band), rope_params(1024, band)],
++        dim=1,
++    )
++    return model
