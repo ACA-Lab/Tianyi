@@ -67,7 +67,9 @@ def score(mesh, ground_truth):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs/physx_gso"))
-    parser.add_argument("--model", choices=["physx_anything"], default="physx_anything")
+    parser.add_argument(
+        "--model", choices=["physx_anything", "physx_omni"], default="physx_anything"
+    )
     args = parser.parse_args()
     output = args.output_dir
     (output / "inputs").mkdir(parents=True, exist_ok=True)

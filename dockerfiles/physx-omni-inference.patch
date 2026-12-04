@@ -1,0 +1,19 @@
+--- a/trellis/models/sparse_structure_flow.py
++++ b/trellis/models/sparse_structure_flow.py
+@@ -9 +8,0 @@
+-import ipdb
+--- a/trellis/pipelines/base.py
++++ b/trellis/pipelines/base.py
+@@ -5 +4,0 @@
+-import ipdb
+--- a/trellis/pipelines/samplers/flow_euler.py
++++ b/trellis/pipelines/samplers/flow_euler.py
+@@ -9 +8,0 @@
+-import ipdb
+--- a/trellis/pipelines/trellis_image_to_3d.py
++++ b/trellis/pipelines/trellis_image_to_3d.py
+@@ -14 +13,0 @@
+-import ipdb
+@@ -77 +76 @@
+-        dinov2_model = torch.hub.load('facebookresearch/dinov2', name, pretrained=True)
++        dinov2_model = torch.hub.load("/opt/tianyi/mapanything/dinov2", name, source="local", pretrained=True)

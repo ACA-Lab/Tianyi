@@ -18,7 +18,7 @@ from tianyi.models.physx import (
     mesh_arrays,
     part_query,
     respond,
-    seed_decoder,
+    seed_generation,
 )
 
 CONFIG = Path(__file__).with_name("config.json")
@@ -38,11 +38,8 @@ def voxel_coords(text):
 
 
 def predict_voxels(image, checkpoint, processor, output):
-    seed_decoder(42)
-    vlm = load_vlm(checkpoint / "vlm", processor, min_pixels=65536, max_pixels=262144)
-    image_processor = vlm[1].image_processor
-    image_processor.min_pixels = image_processor.size["shortest_edge"] = 65536
-    image_processor.max_pixels = image_processor.size["longest_edge"] = 262144
+    seed_generation(42)
+    vlm = load_vlm(checkpoint / "vlm", processor)
     messages = image_query(image, PROMPT.read_text())
     overview = respond(vlm, messages, max_new_tokens=2048)
     (output / "object_description.txt").write_text(overview)
@@ -64,7 +61,7 @@ def predict_voxels(image, checkpoint, processor, output):
 
 @torch.inference_mode()
 def decode_mesh(image, coords, checkpoint, trellis):
-    seed_decoder(42)
+    seed_generation(42)
     with TemporaryDirectory() as directory:
         root = Path(directory)
         # Resolve the decoder's sibling references from a real directory.

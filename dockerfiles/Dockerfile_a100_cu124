@@ -3914,3 +3914,15 @@ RUN root=/opt/tianyi/physx-anything \
     && ln -s /opt/tianyi/trellis2/deps/utils3d /opt/tianyi/physx-deps/utils3d \
     && rm /tmp/physx-anything-inference.patch
 LABEL io.github.aca-lab.tianyi.physx-anything=1
+
+ARG PHYSX_OMNI_REVISION=46fa1cd0b6883d4d14431d51c3326ef80a85ef64
+COPY physx-omni-inference.patch /tmp/physx-omni-inference.patch
+RUN root=/opt/tianyi/physx-omni \
+    && source="PhysX-Omni-$PHYSX_OMNI_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ziangcao0312/PhysX-Omni/tar.gz/$PHYSX_OMNI_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/trellis" "$source/dataset/example_64_finetune_rle.txt" "$source/1vlm_demo.py" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-omni-inference.patch \
+    && mv "$root/1vlm_demo.py" "$root/physx_omni_voxels.py" \
+    && rm /tmp/physx-omni-inference.patch
+LABEL io.github.aca-lab.tianyi.physx-omni=1

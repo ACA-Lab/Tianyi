@@ -9,7 +9,7 @@ from qwen_vl_utils import process_vision_info
 from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
 
 
-def seed_decoder(seed):
+def seed_generation(seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -23,7 +23,7 @@ def foreground_image(path):
     return Image.fromarray(np.dstack([rgb, alpha]))
 
 
-def load_vlm(checkpoint, processor_config, **processor_options):
+def load_vlm(checkpoint, processor_config):
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         checkpoint,
         torch_dtype=torch.bfloat16,
@@ -33,8 +33,12 @@ def load_vlm(checkpoint, processor_config, **processor_options):
     processor = AutoProcessor.from_pretrained(
         processor_config["repo_id"],
         revision=processor_config["revision"],
-        **processor_options,
+        min_pixels=65536,
+        max_pixels=262144,
     )
+    image_processor = processor.image_processor
+    image_processor.min_pixels = image_processor.size["shortest_edge"] = 65536
+    image_processor.max_pixels = image_processor.size["longest_edge"] = 262144
     return model, processor
 
 
