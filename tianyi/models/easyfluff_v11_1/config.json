@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "zatochu/EasyFluff",
+    "revision": "44fc3bd8c631119ea6f731e624009c62a7f1f99e",
+    "filename": "EasyFluffV11.1.safetensors"
+  },
+  "scheduler": {
+    "prediction_type": "v_prediction",
+    "timestep_spacing": "leading"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
