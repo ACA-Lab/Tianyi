@@ -4622,8 +4622,16 @@ LABEL io.github.aca-lab.tianyi.dreamx-world-cam=1
 
 ARG LINGBOT_WORLD_REVISION=a43bec7f8091c83e9b30b16b912f6fc906236fa6
 RUN root=/opt/tianyi/lingbot-world \
-    && mkdir -p "$root" \
-    && curl -fsSL "https://codeload.github.com/Robbyant/lingbot-world/tar.gz/$LINGBOT_WORLD_REVISION" -o /tmp/lingbot-world.tgz \
-    && tar -xzf /tmp/lingbot-world.tgz -C "$root" --strip-components=1 --wildcards '*/wan' '*/LICENSE.txt' \
-    && rm /tmp/lingbot-world.tgz
+    && git init -q "$root" \
+    && git -C "$root" config http.version HTTP/1.1 \
+    && git -C "$root" remote add origin https://github.com/Robbyant/lingbot-world.git \
+    && git -C "$root" sparse-checkout set --no-cone /wan/ /LICENSE.txt \
+    && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_REVISION" \
+    && git -C "$root" checkout -q --detach FETCH_HEAD \
+    && rm -rf "$root/.git"
 LABEL io.github.aca-lab.tianyi.lingbot-world=1
+
+COPY lingbot-fast-optional-camera.patch /tmp/lingbot-fast-optional-camera.patch
+RUN patch --fuzz=0 -p1 -d /opt/tianyi/lingbot-world < /tmp/lingbot-fast-optional-camera.patch \
+    && rm /tmp/lingbot-fast-optional-camera.patch
+LABEL io.github.aca-lab.tianyi.lingbot-world-fast=1

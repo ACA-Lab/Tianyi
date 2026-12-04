@@ -1,0 +1,38 @@
+--- a/wan/image2video_fast.py
++++ b/wan/image2video_fast.py
+@@ -499,6 +499,7 @@
+ 
+         # cam preparation (only if action_path is provided)
+         dit_cond_dict = None
++        c2ws_plucker_emb = None
+         if action_path is not None:
+             Ks = torch.from_numpy(np.load(os.path.join(action_path, "intrinsics.npy"))).float()
+ 
+@@ -599,17 +600,21 @@
+             latent = noise
+             latents_chunk = latent.split(chunk_size, dim=1) # [c, f, h, w]
+             condition_chunk = y.split(chunk_size, dim=1)
+-            c2ws_plucker_emb_chunk = c2ws_plucker_emb.split(chunk_size, dim=2)
++            c2ws_plucker_emb_chunk = (
++                c2ws_plucker_emb.split(chunk_size, dim=2)
++                if c2ws_plucker_emb is not None else None
++            )
+             num_inference_chunk = len(latents_chunk)
+             pred_latent_chunks = []
+             for chunk_id in tqdm(range(num_inference_chunk)):
+                 current_latent = latents_chunk[chunk_id]
+                 current_condition = condition_chunk[chunk_id]
+-                current_c2ws_plucker_emb = c2ws_plucker_emb_chunk[chunk_id]
+-
+-                dit_cond_dict = {
+-                    "c2ws_plucker_emb": current_c2ws_plucker_emb.chunk(1, dim=0),
+-                }
++                dit_cond_dict = None
++                if c2ws_plucker_emb_chunk is not None:
++                    current_c2ws_plucker_emb = c2ws_plucker_emb_chunk[chunk_id]
++                    dit_cond_dict = {
++                        "c2ws_plucker_emb": current_c2ws_plucker_emb.chunk(1, dim=0),
++                    }
+ 
+                 kwargs = {
+                     'context': [context[0]],

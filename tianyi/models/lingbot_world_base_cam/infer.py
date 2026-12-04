@@ -1,31 +1,23 @@
 """Generate video from an image and prompt with LingBot World Base Cam."""
 
 import json
-import os
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
+from tianyi.models.lingbot_world import init_workers, save_clip
 from tianyi.models.video_diffusion import read_requests
 
 
 def main():
     requests = read_requests(__doc__, image_conditioned=True)
-    import torch
     import torch.distributed as dist
     from huggingface_hub import snapshot_download
     from PIL import Image
     from wan.configs import MAX_AREA_CONFIGS, WAN_CONFIGS
-    from wan.distributed.util import init_distributed_group
     from wan.image2video import WanI2V
-    from wan.utils.utils import save_video
 
     recipe = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**recipe["checkpoint"])
-    rank = int(os.environ["RANK"])
-    local_rank = int(os.environ["LOCAL_RANK"])
-    torch.cuda.set_device(local_rank)
-    dist.init_process_group("nccl")
-    init_distributed_group()
+    rank, local_rank = init_workers()
     config = WAN_CONFIGS["i2v-A14B"]
     pipeline = WanI2V(
         config=config,
@@ -52,19 +44,7 @@ def main():
             offload_model=False,
         )
         if rank == 0:
-            output = Path(request["output"])
-            output.parent.mkdir(parents=True, exist_ok=True)
-            with TemporaryDirectory(dir=output.parent) as folder:
-                rendered = Path(folder) / output.name
-                save_video(
-                    video[None],
-                    str(rendered),
-                    fps=config.sample_fps,
-                    nrow=1,
-                    normalize=True,
-                    value_range=(-1, 1),
-                )
-                rendered.replace(output)
+            save_clip(video, request["output"], config.sample_fps)
         del video
         dist.barrier()
     dist.destroy_process_group()

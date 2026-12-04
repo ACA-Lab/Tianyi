@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "robbyant/lingbot-world-fast",
+    "revision": "b7a1db2da9bd3ba675ee01c228f41db0309b981e",
+    "allow_patterns": ["config.json", "diffusion_pytorch_model.safetensors.index.json", "*.safetensors"]
+  },
+  "base": {
+    "repo_id": "robbyant/lingbot-world-base-cam",
+    "revision": "6fc824ffc338d64c97c77e2eb8c0f4cfc24d82bd",
+    "allow_patterns": ["models_t5_umt5-xxl-enc-bf16.pth", "Wan2.1_VAE.pth", "google/umt5-xxl/*"]
+  },
+  "size": "480*832",
+  "frames": 81,
+  "chunk_size": 3
+}
