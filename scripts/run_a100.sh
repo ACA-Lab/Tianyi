@@ -243,6 +243,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/xverse:/opt/tianyi/xverse/deps)
                 ;;
+            a100-cu124-omniweaving-i2v)
+                required_label=io.github.aca-lab.tianyi.omniweaving-i2v
+                required_value=1
+                omniweaving=/opt/tianyi/omniweaving
+                runtime_env=(--shm-size=16g
+                    -e PYTHONPATH="$omniweaving:$omniweaving/i2v-deps:$omniweaving/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn"
+                    -e MASTER_ADDR=127.0.0.1 -e MASTER_PORT=29629 -e RANK=0 -e WORLD_SIZE=1 -e LOCAL_RANK=0)
+                ;;
             a100-cu124-omniweaving)
                 required_label=io.github.aca-lab.tianyi.omniweaving
                 required_value=1

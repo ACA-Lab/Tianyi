@@ -1666,6 +1666,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HunyuanVideo-I2V (M002024)](tianyi/models/hunyuan_video_i2v/) | [infer.py](tianyi/models/hunyuan_video_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7531778955140513 |
 | [HunyuanWorld-Mirror (M002026)](tianyi/models/hunyuanworld_mirror/) | [infer.py](tianyi/models/hunyuanworld_mirror/infer.py) | [evaluate.py · ETH3D scene-aligned AbsRel](evaluation/eth3d_scene_depth/evaluate.py) | 0.037435470956067245 |
 | [HY-Motion-1.0 (M002028)](tianyi/models/hy_motion_1_0/) | [infer.py](tianyi/models/hy_motion_1_0/infer.py) | [evaluate.py · SSAE Yes rate](evaluation/hy_motion_ssae/evaluate.py) | 0.7314814814814815 |
+| [HY-OmniWeaving (M002029)](tianyi/models/hy_omniweaving/) | [infer.py](tianyi/models/hy_omniweaving/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8091686218908756 |
 | [HY3D-Bench 2048-token baseline (M002031)](tianyi/models/hy3d_bench_2048/) | [infer.py](tianyi/models/hy3d_bench_2048/infer.py) | [evaluate.py · HY3D-Bench single-object Chamfer](evaluation/hy3d_test_object/evaluate.py) | 0.023751254824746184 |
 | [Tencent SRPO (M002032)](tianyi/models/tencent_srpo/) | [infer.py](tianyi/models/tencent_srpo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [BrushEdit (M002034)](tianyi/models/brushedit/) | [infer.py](tianyi/models/brushedit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.462 |

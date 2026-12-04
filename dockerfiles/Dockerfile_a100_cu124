@@ -4775,3 +4775,10 @@ RUN root=/opt/tianyi/qwen2vl-flux \
     && PYTHONPATH="$root:$root/deps" python -c "from model import FluxModel" \
     && rm /tmp/qwen2vl-flux.tgz /tmp/qwen2vl-flux-a100.patch
 LABEL io.github.aca-lab.tianyi.qwen2vl-flux=1
+
+RUN root=/opt/tianyi/omniweaving \
+    && python -m pip install --no-deps --target "$root/i2v-deps" \
+        huggingface-hub==0.34.0 loguru==0.7.3 peft==0.17.0 qwen-vl-utils==0.0.8 \
+    && PYTHONPATH="$root:$root/i2v-deps:$root/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn" \
+        python -c "from hyvideo.pipelines.hunyuan_video_pipeline import HunyuanVideo_1_5_Pipeline; from flash_attn import flash_attn_varlen_func"
+LABEL io.github.aca-lab.tianyi.omniweaving-i2v=1
