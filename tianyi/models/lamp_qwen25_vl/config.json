@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "burakkizil/LAMP-Qwen-2.5-VL",
+    "revision": "8427f761855a720eaa0b8a6abcc98f97f9dfe03c"
+  },
+  "generation": {
+    "max_new_tokens": 1024,
+    "temperature": 0.2,
+    "do_sample": true,
+    "repetition_penalty": 1.0
+  }
+}

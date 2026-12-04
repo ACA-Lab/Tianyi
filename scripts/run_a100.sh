@@ -1478,6 +1478,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pidinet)
                 ;;
+            a100-cu124-lamp)
+                required_label=io.github.aca-lab.tianyi.nunchaku-qwen
+                required_value=1
+                runtime_env=(-e OMP_NUM_THREADS=8 -e PYTHONPATH=/opt/tianyi/nunchaku-tr4562)
+                ;;
             a100-cu124-nunchaku-qwen036)
                 required_label=io.github.aca-lab.tianyi.nunchaku-qwen
                 required_value=1

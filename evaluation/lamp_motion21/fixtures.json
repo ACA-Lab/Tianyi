@@ -1,0 +1,370 @@
+{
+  "name": "Synthetic controlled camera motion tags 21",
+  "creation": "21 manually specified unambiguous prompts, 7 motion classes × 3 paraphrases; all request a single constant translation with no rotation",
+  "reference": "author camera trajectory parser conventions, manually specified translations and zero rotations",
+  "sampling": "all 21 hand-authored prompts, ordered by class",
+  "limitations": [
+    "synthetic exact-tag proxy, not an official video or camera benchmark",
+    "no final video generated",
+    "training text overlap unknown"
+  ],
+  "samples": [
+    {
+      "sample_index": 0,
+      "motion": "forward",
+      "prompt": "Move the camera straight forward for the entire shot without any rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "no",
+        "in"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 42
+    },
+    {
+      "sample_index": 1,
+      "motion": "forward",
+      "prompt": "The camera smoothly advances toward the scene, with no rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "no",
+        "in"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 43
+    },
+    {
+      "sample_index": 2,
+      "motion": "forward",
+      "prompt": "A steady forward camera move, keep x and y fixed and do not rotate. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "no",
+        "in"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 44
+    },
+    {
+      "sample_index": 3,
+      "motion": "backward",
+      "prompt": "Move the camera straight backward for the entire shot without any rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "no",
+        "out"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 45
+    },
+    {
+      "sample_index": 4,
+      "motion": "backward",
+      "prompt": "The camera smoothly retreats away from the scene, without rotating. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "no",
+        "out"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 46
+    },
+    {
+      "sample_index": 5,
+      "motion": "backward",
+      "prompt": "A steady backward camera move, keep x and y fixed and do not rotate. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "no",
+        "out"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 47
+    },
+    {
+      "sample_index": 6,
+      "motion": "left",
+      "prompt": "Move the camera straight left for the entire shot without any rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "left",
+        "no",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 48
+    },
+    {
+      "sample_index": 7,
+      "motion": "left",
+      "prompt": "The camera smoothly translates left, without rotating or changing height. Generate Camera Tags: ",
+      "expected_translation": [
+        "left",
+        "no",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 49
+    },
+    {
+      "sample_index": 8,
+      "motion": "left",
+      "prompt": "A steady lateral leftward camera move with no rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "left",
+        "no",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 50
+    },
+    {
+      "sample_index": 9,
+      "motion": "right",
+      "prompt": "Move the camera straight right for the entire shot without any rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "right",
+        "no",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 51
+    },
+    {
+      "sample_index": 10,
+      "motion": "right",
+      "prompt": "The camera smoothly translates right, without rotating or changing height. Generate Camera Tags: ",
+      "expected_translation": [
+        "right",
+        "no",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 52
+    },
+    {
+      "sample_index": 11,
+      "motion": "right",
+      "prompt": "A steady lateral rightward camera move with no rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "right",
+        "no",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 53
+    },
+    {
+      "sample_index": 12,
+      "motion": "up",
+      "prompt": "Move the camera straight up for the entire shot without any rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "up",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 54
+    },
+    {
+      "sample_index": 13,
+      "motion": "up",
+      "prompt": "The camera smoothly rises vertically with no rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "up",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 55
+    },
+    {
+      "sample_index": 14,
+      "motion": "up",
+      "prompt": "A steady upward camera move with no sideways movement or rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "up",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 56
+    },
+    {
+      "sample_index": 15,
+      "motion": "down",
+      "prompt": "Move the camera straight down for the entire shot without any rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "down",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 57
+    },
+    {
+      "sample_index": 16,
+      "motion": "down",
+      "prompt": "The camera smoothly descends vertically with no rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "down",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 58
+    },
+    {
+      "sample_index": 17,
+      "motion": "down",
+      "prompt": "A steady downward camera move with no sideways movement or rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "down",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 59
+    },
+    {
+      "sample_index": 18,
+      "motion": "still",
+      "prompt": "Keep the camera completely stationary without rotation for the entire shot. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "no",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 60
+    },
+    {
+      "sample_index": 19,
+      "motion": "still",
+      "prompt": "The camera remains fixed in place and does not rotate. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "no",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 61
+    },
+    {
+      "sample_index": 20,
+      "motion": "still",
+      "prompt": "A locked-off camera shot, with no translation or rotation. Generate Camera Tags: ",
+      "expected_translation": [
+        "no",
+        "no",
+        "no"
+      ],
+      "expected_rotations": [
+        0,
+        0,
+        0
+      ],
+      "expected_segments": 4,
+      "seed": 62
+    }
+  ]
+}
