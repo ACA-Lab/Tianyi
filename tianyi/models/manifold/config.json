@@ -1,0 +1,11 @@
+{
+  "checkpoint": {
+    "repo_id": "SVECTOR-CORPORATION/ManiFold",
+    "revision": "9edbf6471903e28f2d098a9b17a730ffc6d90829"
+  },
+  "views": {
+    "front": "000.png"
+  },
+  "mesh_filename": "mesh.ply",
+  "evaluation_profile": "a100-cu124-trellis-image"
+}

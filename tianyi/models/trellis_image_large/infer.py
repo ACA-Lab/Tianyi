@@ -14,13 +14,13 @@ from tianyi.models.trellis_text import generate
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def reconstruct(images, output, seed=42, steps=8):
+def reconstruct(images, output, seed=42, steps=8, *, config=CONFIG):
     with Image.open(images["front"]) as source:
         image = source.convert("RGBA")
     if image.getchannel("A").getextrema() == (255, 255):
         raise ValueError("The input image needs a foreground alpha mask")
 
-    checkpoint = json.loads(CONFIG.read_text())["checkpoint"]
+    checkpoint = json.loads(config.read_text())["checkpoint"]
     torch.set_num_threads(4)
     model = snapshot_download(**checkpoint, allow_patterns=["pipeline.json", "ckpts/*"])
     pipe = TrellisImageTo3DPipeline.from_pretrained(model)
@@ -28,14 +28,16 @@ def reconstruct(images, output, seed=42, steps=8):
     generate(pipe, image, seed, output, steps)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(config=CONFIG, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--steps", type=int, default=8)
     args = parser.parse_args()
-    reconstruct({"front": args.image}, args.output, args.seed, args.steps)
+    reconstruct(
+        {"front": args.image}, args.output, args.seed, args.steps, config=config
+    )
 
 
 if __name__ == "__main__":
