@@ -18,6 +18,7 @@ jobs:
     if: inputs.cuda == 'cu124'
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         target: [candle_video_build, turbowan13_build, trellis2_build, triplanegaussian_build]
     env:
@@ -33,12 +34,19 @@ jobs:
           printf '[worker.oci]\n  max-parallelism = 1\n' > "$RUNNER_TEMP/tianyi-buildkit.toml"
           docker buildx create --name tianyi-native --driver docker-container \
             --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
-          docker buildx build --builder tianyi-native --progress plain \
-            -f dockerfiles/Dockerfile_a100_cu124 --target "$TARGET" \
-            --cache-from "type=registry,ref=$CACHE-buildcache" \
-            --cache-from "type=registry,ref=$CACHE-$TARGET-cache" \
-            --cache-to "type=registry,ref=$CACHE-$TARGET-cache,mode=max" \
-            --output type=cacheonly dockerfiles/
+          cache_target() {
+            local target=$1
+            docker buildx build --builder tianyi-native --progress plain \
+              -f dockerfiles/Dockerfile_a100_cu124 --target "$target" \
+              --cache-from "type=registry,ref=$CACHE-buildcache" \
+              --cache-from "type=registry,ref=$CACHE-$target-cache" \
+              --cache-to "type=registry,ref=$CACHE-$target-cache,mode=max" \
+              --output type=cacheonly dockerfiles/
+          }
+          if [ "$TARGET" = turbowan13_build ]; then
+            cache_target turbodiffusion_flash_build
+          fi
+          cache_target "$TARGET"
 
   publish:
     needs: cache-cuda-extensions

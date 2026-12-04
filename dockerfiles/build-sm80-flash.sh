@@ -25,5 +25,5 @@ curl -fsSL "$source_url" -o "$work/flash-attn.tgz"
 tar -xzf "$work/flash-attn.tgz" --strip-components=1 -C "$work/flash-attn"
 cd "$work/flash-attn"
 export TORCH_CUDA_ARCH_LIST=8.0 FLASH_ATTN_CUDA_ARCHS=80 FLASH_ATTENTION_FORCE_BUILD=TRUE
-MAX_JOBS=4 NVCC_THREADS=4 "$python" setup.py bdist_wheel --dist-dir "$work/wheels"
+MAX_JOBS=2 NVCC_THREADS=2 "$python" setup.py bdist_wheel --dist-dir "$work/wheels"
 "$python" -m pip install --no-cache-dir --no-deps "$work"/wheels/*.whl
