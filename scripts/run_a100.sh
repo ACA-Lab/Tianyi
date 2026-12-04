@@ -288,6 +288,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ic-custom/src:/opt/tianyi/ic-custom/deps
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-varedit)
+                required_label=io.github.aca-lab.tianyi.varedit
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/varedit:/opt/tianyi/varedit/deps:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-dreamomni2)
                 required_label=io.github.aca-lab.tianyi.dreamomni2
                 required_value=1

@@ -663,6 +663,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HiDream O1 Image (M000816)](tianyi/models/hidream_o1_image/) | [infer.py](tianyi/models/hidream_o1_image/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.778 |
 | [HiDream O1 Image Dev (M000817)](tianyi/models/hidream_o1_dev/) | [infer.py](tianyi/models/hidream_o1_dev/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [HiDream O1 Image Dev 2604 (M000818)](tianyi/models/hidream_o1_dev_2604/) | [infer.py](tianyi/models/hidream_o1_dev_2604/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
+| [VAREdit 2B (M000820)](tianyi/models/varedit/) | [infer.py](tianyi/models/varedit/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.678 |
 | [LTX 2.3 FP8 Quants (M000821)](tianyi/models/ltx23_quants/) | [infer.py](tianyi/models/ltx23_quants/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.559336 |
 | [T2V Sketch Checkpoint 2500 (M000823)](tianyi/models/t2v_sketch_checkpoint/) | [infer.py](tianyi/models/t2v_sketch_checkpoint/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.581961 |
 | [AOM3 HLL4 Final (M000824)](tianyi/models/aom3_hll4_final/) | [infer.py](tianyi/models/aom3_hll4_final/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |

@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "HiDream-ai/VAREdit",
+    "revision": "290181d9b28d6f98ea47afa9cde6b78c48f8145a",
+    "allow_patterns": ["2B-512.pth", "flan-t5-xl/*"]
+  },
+  "vae": {
+    "repo_id": "FoundationVision/Infinity",
+    "revision": "e7108923249fb3c836ebfbc3f4b4d318d6131293",
+    "filename": "infinity_vae_d32reg.pth"
+  },
+  "sampling": {
+    "cfg": 3.0,
+    "tau": 0.1
+  }
+}
