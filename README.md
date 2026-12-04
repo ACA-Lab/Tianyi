@@ -146,6 +146,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [isoCities (M000175)](tianyi/models/iso_cities/) | [infer.py](tianyi/models/iso_cities/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Ovis Image 7B (M000176)](tianyi/models/ovis_image_7b/) | [infer.py](tianyi/models/ovis_image_7b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Qwen Edit 2509 Photo to Anime (M000177)](tianyi/models/qwen_edit_photo_to_anime/) | [infer.py](tianyi/models/qwen_edit_photo_to_anime/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
+| [BrickGPT (M000178)](tianyi/models/brickgpt/) | [infer.py](tianyi/models/brickgpt/infer.py) | [evaluate.py · StableText2Brick test25 connectivity](evaluation/stable_text2brick/evaluate.py) | 1.0 |
 | [AWPortrait XL (M000180)](tianyi/models/awportrait_xl/) | [infer.py](tianyi/models/awportrait_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Knollingcase (M000181)](tianyi/models/knollingcase/) | [infer.py](tianyi/models/knollingcase/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Pixel-Art JRPG Background Generator (M000182)](tianyi/models/pixel_art_jrpg_background/) | [infer.py](tianyi/models/pixel_art_jrpg_background/infer.py) | [evaluate.py · Clean-FID (100 vs 20)](evaluation/clean_fid/evaluate.py) | 324.14646676035716 |

@@ -1478,6 +1478,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pidinet)
                 ;;
+            a100-cu124-brickgpt)
+                required_label=io.github.aca-lab.tianyi.brickgpt
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/brickgpt/src:/opt/tianyi/parquet19)
+                ;;
             a100-cu124-lamp)
                 required_label=io.github.aca-lab.tianyi.nunchaku-qwen
                 required_value=1

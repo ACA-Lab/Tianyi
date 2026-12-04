@@ -1,0 +1,31 @@
+--- a/brickgpt/models/brickgpt.py
++++ b/brickgpt/models/brickgpt.py
+@@ -25,0 +26 @@
++    base_model_name_or_path: str | None = field(default=None, kw_only=True)
+@@ -134 +135 @@
+-        self.llm = LLM(cfg.model_name_or_path, self.device)
++        self.llm = LLM(cfg.model_name_or_path, self.device, cfg.base_model_name_or_path)
+--- a/brickgpt/models/llm.py
++++ b/brickgpt/models/llm.py
+@@ -13 +13 @@
+-    def __init__(self, model_name: str, device: str = 'cuda' if torch.cuda.is_available() else 'cpu'):
++    def __init__(self, model_name: str, device: str = 'cuda' if torch.cuda.is_available() else 'cpu', base_model_name: str | None = None):
+@@ -16 +16,7 @@
+-        self.model = AutoModelForCausalLM.from_pretrained(model_name).to(device)
++        if base_model_name is None:
++            self.model = AutoModelForCausalLM.from_pretrained(model_name).to(device)
++        else:
++            from peft import PeftModel
++
++            base = AutoModelForCausalLM.from_pretrained(base_model_name)
++            self.model = PeftModel.from_pretrained(base, model_name).to(device)
+--- a/brickgpt/stability_analysis/stability_analysis.py
++++ b/brickgpt/stability_analysis/stability_analysis.py
+@@ -3,3 +2,0 @@
+-
+-import gurobipy as gp
+-from gurobipy import GRB
+@@ -23,0 +21,3 @@
++    import gurobipy as gp
++    from gurobipy import GRB
++

@@ -3787,3 +3787,14 @@ RUN root=/opt/tianyi/triplanegaussian \
         "https://data.pyg.org/whl/torch-2.6.0%2Bcu124/torch_scatter-2.1.2%2Bpt26cu124-cp310-cp310-linux_x86_64.whl" \
     && rm -rf /tmp/tgs-wheels
 LABEL io.github.aca-lab.tianyi.triplanegaussian=1
+
+ARG BRICKGPT_REVISION=da01aab83f646a700e2270b66b4c00180523448b
+COPY brickgpt-inference.patch /tmp/brickgpt-inference.patch
+RUN root=/opt/tianyi/brickgpt \
+    && source="BrickGPT-$BRICKGPT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/AvaLovelace1/BrickGPT/tar.gz/$BRICKGPT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src/brickgpt" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root/src" < /tmp/brickgpt-inference.patch \
+    && rm /tmp/brickgpt-inference.patch
+LABEL io.github.aca-lab.tianyi.brickgpt=1
