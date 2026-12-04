@@ -18,7 +18,7 @@ VAE = {
 }
 
 
-def load_pipeline(work):
+def load_pipeline(work, model):
     import torch
     from diffusers import AutoencoderKL, DDIMScheduler
     from huggingface_hub import hf_hub_download, snapshot_download
@@ -34,7 +34,7 @@ def load_pipeline(work):
     torch.hub.set_dir(str(checkpoints.parent))
     for name in ("2DFAN4-cd938726ad.zip", "s3fd-619a316812.pth"):
         (checkpoints / name).symlink_to(
-            hf_hub_download(**MODEL, filename=f"auxiliary/{name}")
+            hf_hub_download(**model, filename=f"auxiliary/{name}")
         )
 
     dtype = torch.float16
@@ -46,12 +46,12 @@ def load_pipeline(work):
     vae.config.shift_factor = 0
     unet, _ = UNet3DConditionModel.from_pretrained(
         OmegaConf.to_container(config.model),
-        hf_hub_download(**MODEL, filename="latentsync_unet.pt"),
+        hf_hub_download(**model, filename="latentsync_unet.pt"),
         device="cpu",
     )
     unet.to(dtype=dtype)
     audio_encoder = Audio2Feature(
-        model_path=hf_hub_download(**MODEL, filename="whisper/tiny.pt"),
+        model_path=hf_hub_download(**model, filename="whisper/tiny.pt"),
         device="cuda",
         num_frames=config.data.num_frames,
     )
@@ -61,7 +61,7 @@ def load_pipeline(work):
     return pipeline.to("cuda"), config.data
 
 
-def generate(requests, steps, guidance):
+def generate(requests, steps, guidance, model):
     import torch
     from accelerate.utils import set_seed
 
@@ -70,7 +70,7 @@ def generate(requests, steps, guidance):
         (work / "latentsync").symlink_to(
             SOURCE / "latentsync", target_is_directory=True
         )
-        pipeline, config = load_pipeline(work)
+        pipeline, config = load_pipeline(work, model)
         current = Path.cwd()
         os.chdir(work)
         try:
@@ -97,7 +97,7 @@ def generate(requests, steps, guidance):
             os.chdir(current)
 
 
-def main():
+def main(model=MODEL):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--requests", type=Path)
@@ -117,7 +117,7 @@ def main():
     for request in requests:
         for key in ("video", "audio", "output"):
             request[key] = Path(request[key]).resolve()
-    generate(requests, args.steps, args.guidance)
+    generate(requests, args.steps, args.guidance, model)
 
 
 if __name__ == "__main__":

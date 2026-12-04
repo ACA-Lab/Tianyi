@@ -6,14 +6,19 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+MODELS = {
+    "bytedance": ("latentsync", "a100-cu124-latentsync"),
+    "chunyu": ("latentsync_chunyu", "a100-cu124-latentsync-legacy"),
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/latentsync/cremad"
-    )
-    output = parser.parse_args().output_dir.resolve()
+    parser.add_argument("--variant", choices=MODELS, default="bytedance")
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    model, profile = MODELS[args.variant]
+    output = (args.output_dir or ROOT / "outputs" / model / "cremad").resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     launch = ROOT / "scripts/run_a100.sh"
@@ -30,7 +35,7 @@ def main():
     )
     subprocess.run(
         [
-            ROOT / "tianyi/models/latentsync/run.sh",
+            ROOT / "tianyi/models" / model / "run.sh",
             "--requests",
             "/outputs/requests.jsonl",
         ],
@@ -40,8 +45,8 @@ def main():
     subprocess.run(
         [
             launch,
-            "a100-cu124-latentsync",
-            "python",
+            profile,
+            "python3",
             "-m",
             "evaluation.cremad_syncnet.score",
         ],

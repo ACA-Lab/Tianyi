@@ -298,6 +298,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [ChenkinNoob XL V0.5 (M000345)](tianyi/models/chenkinnoob_xl_v0_5/) | [infer.py](tianyi/models/chenkinnoob_xl_v0_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45625 |
 | [Edit-R1 Qwen Image Edit 2509 (M000346)](tianyi/models/edit_r1_qwen_2509/) | [infer.py](tianyi/models/edit_r1_qwen_2509/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.79 |
 | [Kontext HiRes (M000347)](tianyi/models/kontext_hires/) | [infer.py](tianyi/models/kontext_hires/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.592 |
+| [LatentSync (chunyu-li) (M000348)](tianyi/models/latentsync_chunyu/) | [infer.py](tianyi/models/latentsync_chunyu/infer.py) | [evaluate.py · CREMA-D SyncNet LSE-C](evaluation/cremad_syncnet/evaluate.py) | 6.5872255421 |
 | [TemporalNetXL (M000349)](tianyi/models/temporalnet_xl/) | [infer.py](tianyi/models/temporalnet_xl/infer.py) | [evaluate.py · LOVEU-TGVE15 CLIP alignment proxy](evaluation/loveu_tgve/evaluate.py) | 0.19465897617240746 |
 | [IP-Adapter-Instruct (M000350)](tianyi/models/ip_adapter_instruct/) | [infer.py](tianyi/models/ip_adapter_instruct/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.43 |
 | [TemporalDiff (M000351)](tianyi/models/temporal_diff/) | [infer.py](tianyi/models/temporal_diff/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.564712 |

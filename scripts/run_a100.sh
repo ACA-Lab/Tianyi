@@ -2450,10 +2450,16 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
-            a100-cu124-latentsync)
+            a100-cu124-latentsync|a100-cu124-latentsync-legacy)
                 required_label=io.github.aca-lab.tianyi.latentsync
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/latentsync:/opt/tianyi/latentsync/deps
+                required_value=2
+                latentsync_root=/opt/tianyi/latentsync
+                runtime=current
+                if [ "$profile" = a100-cu124-latentsync-legacy ]; then
+                    runtime=legacy
+                    bin=/usr/bin
+                fi
+                runtime_env=(-e PYTHONPATH="$latentsync_root/$runtime:$latentsync_root:$latentsync_root/$runtime/deps"
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
             a100-cu124-syncnet)
