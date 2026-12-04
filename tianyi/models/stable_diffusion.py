@@ -87,12 +87,12 @@ def load_single_file(
     return pipe
 
 
-def load_embedded_single_file(config, *, scheduler_class):
+def load_embedded_single_file(config, *, scheduler_class, upcast_vae=True):
     """Load the checkpoint's own CLIP, UNet and VAE using an external Diffusers config."""
     checkpoint = hf_hub_download(**config["checkpoint"])
     base = download_files(**config["pipeline_config"])
     scheduler = scheduler_class.from_config(config["scheduler"])
-    return _load_embedded_pipeline(checkpoint, base, scheduler)
+    return _load_embedded_pipeline(checkpoint, base, scheduler, upcast_vae=upcast_vae)
 
 
 def load_sd15_single_file(config, *, scheduler_class=PNDMScheduler, upcast_vae=True):
