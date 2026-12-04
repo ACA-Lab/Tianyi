@@ -1,0 +1,135 @@
+{
+  "checkpoints": {
+    "base": {
+      "repo_id": "showlab/show-1-base",
+      "revision": "02c7cbcec48f841e4b4bdbc972077c8420b1ae11",
+      "allow_patterns": [
+        "feature_extractor/preprocessor_config.json",
+        "model_index.json",
+        "scheduler/scheduler_config.json",
+        "text_encoder/config.json",
+        "text_encoder/pytorch_model-00001-of-00002.bin",
+        "text_encoder/pytorch_model-00002-of-00002.bin",
+        "text_encoder/pytorch_model.bin.index.json",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/spiece.model",
+        "tokenizer/tokenizer_config.json",
+        "unet/config.json",
+        "unet/diffusion_pytorch_model.bin"
+      ]
+    },
+    "interpolation": {
+      "repo_id": "showlab/show-1-interpolation",
+      "revision": "db0295e235766dc9a79dba14b528f0eb7c823dcb",
+      "allow_patterns": [
+        "feature_extractor/preprocessor_config.json",
+        "model_index.json",
+        "scheduler/scheduler_config.json",
+        "text_encoder/config.json",
+        "text_encoder/pytorch_model-00001-of-00002.bin",
+        "text_encoder/pytorch_model-00002-of-00002.bin",
+        "text_encoder/pytorch_model.bin.index.json",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/spiece.model",
+        "tokenizer/tokenizer_config.json",
+        "unet/config.json",
+        "unet/diffusion_pytorch_model.bin"
+      ]
+    },
+    "image_sr": {
+      "repo_id": "DeepFloyd/IF-II-L-v1.0",
+      "revision": "609476ce702b2d94aff7d1f944dcc54d4f972901",
+      "allow_patterns": [
+        "feature_extractor/preprocessor_config.json",
+        "image_noising_scheduler/scheduler_config.json",
+        "model_index.json",
+        "safety_checker/config.json",
+        "safety_checker/model.fp16.safetensors",
+        "scheduler/scheduler_config.json",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/spiece.model",
+        "tokenizer/tokenizer_config.json",
+        "unet/config.json",
+        "unet/diffusion_pytorch_model.fp16.safetensors",
+        "watermarker/config.json",
+        "watermarker/diffusion_pytorch_model.safetensors"
+      ]
+    },
+    "sr1": {
+      "repo_id": "showlab/show-1-sr1",
+      "revision": "51def10fcf940f078b6c6377565937d5458d77ca",
+      "allow_patterns": [
+        "feature_extractor/preprocessor_config.json",
+        "image_noising_scheduler/scheduler_config.json",
+        "model_index.json",
+        "scheduler/scheduler_config.json",
+        "text_encoder/config.json",
+        "text_encoder/pytorch_model-00001-of-00002.bin",
+        "text_encoder/pytorch_model-00002-of-00002.bin",
+        "text_encoder/pytorch_model.bin.index.json",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/spiece.model",
+        "tokenizer/tokenizer_config.json",
+        "unet/config.json",
+        "unet/diffusion_pytorch_model.bin"
+      ]
+    },
+    "sr2": {
+      "repo_id": "showlab/show-1-sr2",
+      "revision": "2d1824a622b57748f8a75a3c5d4b111711036103",
+      "allow_patterns": [
+        "model_index.json",
+        "scheduler/scheduler_config.json",
+        "text_encoder/config.json",
+        "text_encoder/pytorch_model.bin",
+        "tokenizer/merges.txt",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/tokenizer_config.json",
+        "tokenizer/vocab.json",
+        "unet/config.json",
+        "unet/diffusion_pytorch_model.bin",
+        "vae/config.json",
+        "vae/diffusion_pytorch_model.bin"
+      ]
+    }
+  },
+  "sampling": {
+    "keyframes": {
+      "height": 40,
+      "width": 64,
+      "num_frames": 8,
+      "num_inference_steps": 75,
+      "guidance_scale": 9.0
+    },
+    "interpolation": {
+      "stride": 4,
+      "steps": 75,
+      "guidance": 4.0
+    },
+    "sr1": {
+      "scale": 4,
+      "window": 8,
+      "image": {
+        "num_inference_steps": 70,
+        "guidance_scale": 4.0,
+        "noise_level": 150
+      },
+      "video": {
+        "num_inference_steps": 125,
+        "guidance_scale": 7.0,
+        "noise_level": 250
+      }
+    },
+    "sr2": {
+      "negative_prompt": "low resolution, blur",
+      "strength": 0.8,
+      "num_inference_steps": 50
+    },
+    "size": [
+      576,
+      320
+    ],
+    "fps": 8
+  },
+  "vbench_decoded_frames": 29
+}

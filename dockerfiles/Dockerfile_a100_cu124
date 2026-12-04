@@ -3381,3 +3381,17 @@ RUN root=/opt/tianyi/causal-forcing \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root" omegaconf==2.3.1 \
     && /opt/python310/bin/python -m compileall -q "$root"
 LABEL io.github.aca-lab.tianyi.causal-forcing=1
+
+# Show-1 uses the Diffusers 0.19.3 pixel-video modules and CPU offload API.
+ARG SHOW_1_REVISION=35a71b6b107d7b73b730d26eeaacf64aa0e58d39
+RUN root=/opt/tianyi/show-1 \
+    && mkdir -p "$root" \
+    && source="Show-1-$SHOW_1_REVISION" \
+    && curl -fsSL "https://codeload.github.com/showlab/Show-1/tar.gz/$SHOW_1_REVISION" -o /tmp/show-1.tgz \
+    && tar -xzf /tmp/show-1.tgz --strip-components=1 -C "$root" "$source/LICENSE" "$source/showone" \
+    && rm /tmp/show-1.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" \
+        diffusers==0.19.3 transformers==4.29.1 accelerate==0.18.0 huggingface-hub==0.25.2 tokenizers==0.13.3 \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c \
+        "from showone.pipelines import TextToVideoIFPipeline, TextToVideoIFInterpPipeline; from showone.pipelines.pipeline_t2v_sr_pixel_cond import TextToVideoIFSuperResolutionPipeline_Cond; from diffusers import IFSuperResolutionPipeline, VideoToVideoSDPipeline"
+LABEL io.github.aca-lab.tianyi.show-1=1
