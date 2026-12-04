@@ -1169,6 +1169,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ursa)
                 ;;
+            a100-cu124-hunyuan-video-fp8)
+                required_label=io.github.aca-lab.tianyi.hunyuan-video-fp8
+                required_value=1
+                runtime_env=(--shm-size=16g
+                             -e PYTHONPATH=/opt/tianyi/hunyuan-video-fp8:/opt/tianyi/hunyuan-video:/opt/tianyi/flash-attn
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-hunyuan-video)
                 required_label=io.github.aca-lab.tianyi.hunyuan-video
                 required_value=1

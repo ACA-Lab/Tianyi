@@ -4172,3 +4172,15 @@ RUN root=/opt/tianyi/depthcrafter \
     && PYTHONPATH="$root:$root/deps" /opt/comfy/bin/python \
         -c "from depthcrafter.depth_crafter_ppl import DepthCrafterPipeline; from depthcrafter.unet import DiffusersUNetSpatioTemporalConditionModelDepthCrafter"
 LABEL io.github.aca-lab.tianyi.depthcrafter=1
+
+# HunyuanVideo's two-rank sampler uses xFuser 0.4.0 with Yunchang's torch_attn API.
+COPY skyreels/xfuser-cpu.patch /tmp/xfuser-cpu.patch
+RUN deps=/opt/tianyi/hunyuan-video-fp8 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$deps" \
+        xfuser==0.4.0 yunchang==0.5.0 distvae==0.1.0 optimum-quanto==0.2.7 \
+        transformers==4.54.1 beautifulsoup4==4.13.4 soupsieve==2.7 \
+    && patch --fuzz=0 -d "$deps" -p1 < /tmp/xfuser-cpu.patch \
+    && rm /tmp/xfuser-cpu.patch \
+    && PYTHONPATH="$deps:/opt/tianyi/hunyuan-video:/opt/tianyi/flash-attn" /opt/python310/bin/python \
+        -c "from xfuser.core.long_ctx_attention import xFuserLongContextAttention; from hyvideo.inference import HunyuanVideoSampler, xfuser; assert xfuser is not None"
+LABEL io.github.aca-lab.tianyi.hunyuan-video-fp8=1

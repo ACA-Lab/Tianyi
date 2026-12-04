@@ -1,0 +1,32 @@
+{
+  "base": {
+    "repo_id": "tencent/HunyuanVideo",
+    "revision": "6204ad6aea1a77ff5aba337c88278bb9500eb37d",
+    "allow_patterns": [
+      "hunyuan-video-t2v-720p/transformers/mp_rank_00_model_states_fp8*.pt",
+      "hunyuan-video-t2v-720p/vae/config.json",
+      "hunyuan-video-t2v-720p/vae/pytorch_model.pt"
+    ]
+  },
+  "llama": {
+    "repo_id": "hunyuanvideo-community/HunyuanVideo",
+    "revision": "e8c2aaa66fe3742a32c11a6766aecbf07c56e773",
+    "allow_patterns": ["text_encoder/*", "tokenizer/*"]
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": ["*.json", "merges.txt", "model.safetensors"]
+  },
+  "sampling": {
+    "height": 720,
+    "width": 1280,
+    "video_length": 17,
+    "infer_steps": 50,
+    "guidance_scale": 1.0
+  },
+  "fps": 24,
+  "vbench_decoded_frames": 17,
+  "vbench_background_frame_batch": 1,
+  "vbench_metric": "vbench_16dim_macro_mean_15fixture_proxy17f"
+}
