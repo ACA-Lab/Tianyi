@@ -3504,3 +3504,13 @@ RUN root=/opt/tianyi/videocrafter2 \
     && rm /tmp/videocrafter2.tgz \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" open-clip-torch==2.20.0
 LABEL io.github.aca-lab.tianyi.videocrafter2=1
+
+ARG TRANSPIXAR_REVISION=a704f8037f5ceb93770eb432f9db847ad5a49c27
+RUN root=/opt/tianyi/transpixar \
+    && mkdir -p "$root" \
+    && source="TransPixeler-$TRANSPIXAR_REVISION" \
+    && curl -fsSL "https://codeload.github.com/wileewang/TransPixeler/tar.gz/$TRANSPIXAR_REVISION" -o /tmp/transpixar.tgz \
+    && tar -xzf /tmp/transpixar.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE.md" "$source/CogVideoX/pipeline_rgba.py" "$source/CogVideoX/rgba_utils.py" \
+    && rm /tmp/transpixar.tgz
+LABEL io.github.aca-lab.tianyi.transpixar=1
