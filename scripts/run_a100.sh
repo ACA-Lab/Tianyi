@@ -212,6 +212,12 @@ case "$profile" in
                              -e LD_LIBRARY_PATH="$te:$nvidia/cudnn/lib:$nvidia/cuda_nvrtc/lib:$nvidia/cublas/lib:$nvidia/cuda_runtime/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib"
                              -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
                 ;;
+            a100-cu124-kandinsky-5)
+                required_label=io.github.aca-lab.tianyi.kandinsky-5
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/kandinsky-5:/opt/tianyi/transformers457:/opt/tianyi/sana-video-deps
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                ;;
             a100-cu124-hunyuan-video15)
                 required_label=io.github.aca-lab.tianyi.hunyuan-video15
                 required_value=1
