@@ -4588,3 +4588,23 @@ LABEL io.github.aca-lab.tianyi.sana-wm=1
 
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/psi-05-deps tiktoken==0.14.0
 LABEL io.github.aca-lab.tianyi.psi-05=1
+
+ARG DIFFUSION_AS_SHADER_REVISION=81890a7594976b5cba6da525dfacc014243486a6
+ARG MOGE_V1_REVISION=a8c37341bc0325ca99b9d57981cc3bb2bd3e255b
+ARG MOGE_UTILS3D_REVISION=3913c65d81e05e47b9f367250cf8c0f7462a0900
+COPY diffusion-as-shader-i2v.patch /tmp/diffusion-as-shader-i2v.patch
+RUN root=/opt/tianyi/diffusion-as-shader \
+    && mkdir -p "$root/models" "$root/licenses" \
+    && upstream="https://raw.githubusercontent.com/IGL-HKUST/DiffusionAsShader/$DIFFUSION_AS_SHADER_REVISION" \
+    && curl -fsSL "$upstream/models/pipelines.py" -o "$root/models/pipelines.py" \
+    && curl -fsSL "$upstream/models/cogvideox_tracking.py" -o "$root/models/cogvideox_tracking.py" \
+    && curl -fsSL "$upstream/LICENSE" -o "$root/licenses/DiffusionAsShader.txt" \
+    && curl -fsSL "https://codeload.github.com/microsoft/MoGe/tar.gz/$MOGE_V1_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/moge' '*/LICENSE' \
+    && mv "$root/LICENSE" "$root/licenses/MoGe.txt" \
+    && curl -fsSL "https://codeload.github.com/EasternJournalist/utils3d/tar.gz/$MOGE_UTILS3D_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/utils3d' '*/LICENSE' \
+    && mv "$root/LICENSE" "$root/licenses/utils3d.txt" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/diffusion-as-shader-i2v.patch \
+    && rm /tmp/diffusion-as-shader-i2v.patch
+LABEL io.github.aca-lab.tianyi.diffusion-as-shader=1

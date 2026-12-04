@@ -1,0 +1,100 @@
+--- a/models/pipelines.py
++++ b/models/pipelines.py
+@@ -1,31 +1,16 @@
+ import os
+-import sys
+ import math
++
++import numpy as np
++import torch
++import torchvision.transforms as transforms
++from diffusers import CogVideoXDPMScheduler
++from diffusers.utils import export_to_video
++from PIL import Image, ImageDraw
+ from tqdm import tqdm
+-from PIL import Image, ImageDraw
+-project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+-try:
+-    sys.path.append(os.path.join(project_root, "submodules/MoGe"))
+-    sys.path.append(os.path.join(project_root, "submodules/vggt"))
+-    os.environ["TOKENIZERS_PARALLELISM"] = "false"
+-except:
+-    print("Warning: MoGe not found, motion transfer will not be applied")
+-    
+-import torch
+-import numpy as np
+-from PIL import Image
+-import torchvision.transforms as transforms
+-from diffusers import FluxControlPipeline, CogVideoXDPMScheduler
+-from diffusers.utils import export_to_video, load_image, load_video
+-
+-from models.spatracker.predictor import SpaTrackerPredictor
+-from models.spatracker.utils.visualizer import Visualizer
++
+ from models.cogvideox_tracking import CogVideoXImageToVideoPipelineTracking
+ 
+-from submodules.MoGe.moge.model.v1 import MoGeModel
+-
+-from image_gen_aux import DepthPreprocessor
+-from moviepy.editor import ImageSequenceClip
+ 
+ class DiffusionAsShaderPipeline:
+     def __init__(self, gpu_id=0, output_dir='outputs'):
+@@ -184,6 +169,9 @@
+         """
+         print("Loading tracking models...")
+         # Load tracking model
++        from image_gen_aux import DepthPreprocessor
++        from models.spatracker.predictor import SpaTrackerPredictor
++
+         tracker = SpaTrackerPredictor(
+             checkpoint=os.path.join(project_root, 'checkpoints/spaT_final.pth'),
+             interp_shape=(384, 576),
+@@ -230,6 +218,9 @@
+         video = video.unsqueeze(0).to(self.device)
+         pred_tracks = pred_tracks.unsqueeze(0).detach().cpu()
+         pred_visibility = pred_visibility.unsqueeze(0).detach().cpu()
++        from models.spatracker.utils.visualizer import Visualizer
++        from moviepy.editor import ImageSequenceClip
++
+         vis = Visualizer(save_dir=self.output_dir, grayscale=False, fps=24, pad_value=0)
+         
+         T_Firsts = T_Firsts.detach().cpu() if isinstance(T_Firsts, torch.Tensor) else T_Firsts
+@@ -395,6 +386,8 @@
+                 tracking_path = os.path.join(self.output_dir, "tracking_video_moge.mp4")
+                 # Convert back to uint8 for saving
+                 uint8_frames = [frame.astype(np.uint8) for frame in frames]
++                from moviepy.editor import ImageSequenceClip
++
+                 clip = ImageSequenceClip(uint8_frames, fps=self.fps)
+                 clip.write_videofile(tracking_path, codec="libx264", fps=self.fps, logger=None)
+                 print(f"Video saved to {tracking_path}")
+@@ -424,6 +417,8 @@
+         
+         # Load depth model
+         if not hasattr(self, 'depth_preprocessor') or self.depth_preprocessor is None:
++            from image_gen_aux import DepthPreprocessor
++
+             self.depth_preprocessor = DepthPreprocessor.from_pretrained("Intel/zoedepth-nyu-kitti").to(self.device)
+         
+         try:
+@@ -566,6 +561,8 @@
+                 tracking_path = os.path.join(self.output_dir, "tracking_video_cotracker.mp4")
+                 # Convert back to uint8 for saving
+                 uint8_frames = [frame.astype(np.uint8) for frame in frames]
++                from moviepy.editor import ImageSequenceClip
++
+                 clip = ImageSequenceClip(uint8_frames, fps=self.fps)
+                 clip.write_videofile(tracking_path, codec="libx264", fps=self.fps, logger=None)
+                 print(f"Video saved to {tracking_path}")
+@@ -643,6 +640,10 @@
+         """
+         print("Loading Flux model...")
+         # Load Flux model
++        from diffusers import FluxControlPipeline
++        from image_gen_aux import DepthPreprocessor
++        from moge.model.v1 import MoGeModel
++
+         flux_pipe = FluxControlPipeline.from_pretrained(
+             "black-forest-labs/FLUX.1-Depth-dev", 
+             torch_dtype=torch.bfloat16

@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "EXCAI/Diffusion-As-Shader",
+    "revision": "0e2f9962e1eaf7dac350712c8f292597a66826e1",
+    "allow_patterns": ["scheduler/*", "text_encoder/*", "tokenizer/*", "transformer/*", "vae/*"]
+  },
+  "geometry": {
+    "repo_id": "Ruicheng/moge-vitl",
+    "revision": "ad326bfb61facd6c52b5a825bc1e34d7c97d9672",
+    "filename": "model.pt"
+  },
+  "sampling": {
+    "frames": 49,
+    "fps": 8,
+    "steps": 50,
+    "guidance_scale": 6.0
+  }
+}

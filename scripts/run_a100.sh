@@ -594,6 +594,11 @@ case "$profile" in
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/skyreels-parallel:/opt/tianyi/psi-05-deps
                              -e TORCH_COMPILE_DISABLE=1 -e OMP_NUM_THREADS=8)
                 ;;
+            a100-cu124-diffusion-as-shader)
+                required_label=io.github.aca-lab.tianyi.diffusion-as-shader
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/diffusion-as-shader -e TOKENIZERS_PARALLELISM=false)
+                ;;
             a100-cu124-image-gen-aux)
                 required_label=io.github.aca-lab.tianyi.image-gen-aux
                 required_value=1
