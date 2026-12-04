@@ -115,6 +115,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/abot-world:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-omniweaving)
+                required_label=io.github.aca-lab.tianyi.omniweaving
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/omniweaving:/opt/tianyi/omniweaving/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-contentv)
                 required_label=io.github.aca-lab.tianyi.contentv
                 required_value=1

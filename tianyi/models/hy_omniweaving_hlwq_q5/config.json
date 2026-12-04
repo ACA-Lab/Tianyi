@@ -1,0 +1,28 @@
+{
+  "checkpoint": {
+    "repo_id": "caiovicentino1/HY-OmniWeaving-HLWQ-Q5",
+    "revision": "9157544bcb44075e98c41de7a012160ac766b846"
+  },
+  "original": {
+    "repo_id": "tencent/HY-OmniWeaving",
+    "revision": "ddb4e6debe169398701dcc39b175f6a3c1a7538e"
+  },
+  "sampling": {
+    "task": "t2v",
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "video_length": 49,
+    "fps": 16,
+    "num_inference_steps": 30,
+    "negative_prompt": "",
+    "pipeline_config": "omniweaving",
+    "dtype": "bf16",
+    "sparse_attn": "false",
+    "use_sageattn": "false",
+    "enable_cache": "false",
+    "offloading": "true",
+    "group_offloading": "false",
+    "overlap_group_offloading": "false"
+  },
+  "vbench_decoded_frames": 49
+}

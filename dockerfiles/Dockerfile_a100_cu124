@@ -3122,3 +3122,18 @@ RUN root=/opt/tianyi/contentv \
         curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
     done
 LABEL io.github.aca-lab.tianyi.contentv=1
+
+# OmniWeaving uses the native Tencent generator and the Q5 publisher's dequantizer.
+ARG OMNIWEAVING_REVISION=8a741ab251939eff1f0ee25f3de59fbf7b8ac3fe
+ARG OMNIWEAVING_Q5_REVISION=9157544bcb44075e98c41de7a012160ac766b846
+RUN root=/opt/tianyi/omniweaving \
+    && mkdir -p "$root" \
+    && source="OmniWeaving-$OMNIWEAVING_REVISION" \
+    && curl -fsSL "https://codeload.github.com/Tencent-Hunyuan/OmniWeaving/tar.gz/$OMNIWEAVING_REVISION" -o /tmp/omniweaving.tgz \
+    && tar -xzf /tmp/omniweaving.tgz -C "$root" --strip-components=1 \
+        "$source/hyvideo" "$source/generate.py" "$source/License.txt" "$source/Notice.txt" \
+    && curl -fsSL "https://huggingface.co/caiovicentino1/HY-OmniWeaving-HLWQ-Q5/resolve/$OMNIWEAVING_Q5_REVISION/setup.py" -o "$root/omniweaving_quant.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        decord==0.6.0 loguru==0.7.2 psutil==7.2.2 qwen-vl-utils==0.0.11 \
+    && rm /tmp/omniweaving.tgz
+LABEL io.github.aca-lab.tianyi.omniweaving=1
