@@ -1,0 +1,36 @@
+{
+  "checkpoint": {
+    "repo_id": "FrancisRing/StableAvatar",
+    "revision": "140cbd9e2b7b331898e66a8f07e74e1d04359f2f",
+    "allow_patterns": [
+      "Wan2.1-Fun-V1.1-1.3B-InP/config.json",
+      "Wan2.1-Fun-V1.1-1.3B-InP/*.pth",
+      "Wan2.1-Fun-V1.1-1.3B-InP/diffusion_pytorch_model.safetensors",
+      "Wan2.1-Fun-V1.1-1.3B-InP/google/umt5-xxl/*",
+      "Wan2.1-Fun-V1.1-1.3B-InP/xlm-roberta-large/*",
+      "StableAvatar-1.3B/transformer3d-square.pt",
+      "wav2vec2-base-960h/*.json",
+      "wav2vec2-base-960h/model.safetensors"
+    ]
+  },
+  "author_audio": {
+    "url": "https://raw.githubusercontent.com/Francis-Rings/StableAvatar/38625187dc10913ba4facc32341a841ce0a8f29b/examples/case-1/audio.wav",
+    "sha256": "d12a8745971f1472c1ac5b3e3e5349163be7555b187ef3ad3cc4718393174458"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "clip_length": 81,
+    "num_inference_steps": 50,
+    "guidance_scale": 6.0,
+    "text_guide_scale": 3.0,
+    "audio_guide_scale": 5.0,
+    "motion_frame": 25,
+    "fps": 25,
+    "sr": 16000,
+    "overlap_window_length": 5,
+    "overlapping_weight_scheme": "uniform",
+    "negative_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+  },
+  "vbench_i2v_inference_args": ["--author-audio"]
+}

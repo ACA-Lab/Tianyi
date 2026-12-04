@@ -4905,3 +4905,23 @@ RUN root=/opt/tianyi/stable-animator \
         python -c "from animation.pipelines.inference_pipeline_animation import InferenceAnimationPipeline; from animation.modules.face_model import FaceModel; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None" \
     && rm -rf "$root/.git" /tmp/stable-animator-model-paths.patch
 LABEL io.github.aca-lab.tianyi.stable-animator=1
+
+# StableAvatar shares LBM's Torch 2.7 CUDA 12.6 libraries and uses Diffusers 0.30.1.
+ARG STABLE_AVATAR_REVISION=38625187dc10913ba4facc32341a841ce0a8f29b
+RUN root=/opt/tianyi/stable-avatar \
+    && torch_runtime=/opt/tianyi/lbm/env/lib/python3.10/site-packages \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/Francis-Rings/StableAvatar.git \
+    && git -C "$root" sparse-checkout set wan deepspeed_config \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$STABLE_AVATAR_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.30.1 librosa==0.10.2.post1 soundfile==0.13.1 soxr==0.5.0.post1 decorator==5.2.1 \
+    && ln -s "$torch_runtime"/torch "$torch_runtime"/torch-*.dist-info \
+        "$torch_runtime"/torchvision "$torch_runtime"/torchvision-*.dist-info "$torch_runtime"/torchvision.libs \
+        "$torch_runtime"/torchgen "$torch_runtime"/functorch "$torch_runtime"/nvidia \
+        "$torch_runtime"/triton "$torch_runtime"/triton-*.dist-info "$torch_runtime"/sympy "$root/deps/" \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages" \
+        python -c "import torch; from wan.pipeline.wan_inference_long_pipeline import WanI2VTalkingInferenceLongPipeline; assert torch.__version__ == '2.7.0+cu126'" \
+    && rm -rf "$root/.git"
+LABEL io.github.aca-lab.tianyi.stable-avatar=1
