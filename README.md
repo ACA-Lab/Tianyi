@@ -972,6 +972,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Diffusion-DPO SD1.5 (M001263)](tianyi/models/dpo_sd15_text2image_v1/) | [infer.py](tianyi/models/dpo_sd15_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Diffusion-DPO SDXL (M001264)](tianyi/models/dpo_sdxl_text2image_v1/) | [infer.py](tianyi/models/dpo_sdxl_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [TRELLIS Text Base (M001267)](tianyi/models/trellis_text_base/) | [infer.py](tianyi/models/trellis_text_base/infer.py) | [evaluate.py · GSO2 Chamfer-L1](evaluation/gso_trellis_text/evaluate.py) | 0.05268464356510315 |
+| [TRELLIS Text Large (M001268)](tianyi/models/trellis_text_large/) | [infer.py](tianyi/models/trellis_text_large/infer.py) | [evaluate.py · GSO2 Chamfer-L1](evaluation/gso_trellis_text/evaluate.py) | 0.07192337390459003 |
 | [TRELLIS.2-4B (M001270)](tianyi/models/trellis2_4b/) | [infer.py](tianyi/models/trellis2_4b/infer.py) | [evaluate.py · GSO1 Chamfer-L1](evaluation/gso_ovoxel/evaluate.py) | 0.2085851365277568 |
 | [Midu Chinese Style Stable Diffusion 2 v0.1 (M001271)](tianyi/models/chinese_style_sd2_v0_1/) | [infer.py](tianyi/models/chinese_style_sd2_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2875 |
 | [PixelWave FLUX.1-dev 03 (M001273)](tianyi/models/pixelwave_flux_dev_03/) | [infer.py](tianyi/models/pixelwave_flux_dev_03/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
