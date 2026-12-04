@@ -1,0 +1,26 @@
+"""Generate images with the CUDA checkpoint linked by the Apple SD 2 Base release."""
+
+from pathlib import Path
+
+import torch
+from diffusers import StableDiffusionPipeline
+
+from tianyi.models.modelscope_files import download_files
+from tianyi.models.text_to_image import run_cli
+
+
+def load_pipeline(config):
+    checkpoint = download_files(**config["checkpoint"])
+    return StableDiffusionPipeline.from_pretrained(
+        checkpoint,
+        variant="fp16",
+        torch_dtype=torch.float16,
+        use_safetensors=True,
+        local_files_only=True,
+        safety_checker=None,
+        requires_safety_checker=False,
+    ).to("cuda:0")
+
+
+if __name__ == "__main__":
+    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)

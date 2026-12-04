@@ -122,6 +122,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Genshin Landscape Diffusion (M000147)](tianyi/models/genshin_landscape_diffusion/) | [infer.py](tianyi/models/genshin_landscape_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.737500 |
 | [Shoe Generator (M000148)](tianyi/models/shoe_generator/) | [infer.py](tianyi/models/shoe_generator/infer.py) | [evaluate.py · UT-Zappos subset FID](evaluation/clean_fid/evaluate.py) | 182.10095731863785 |
 | [Vishu the Cat (M000149)](tianyi/models/vishu_the_cat/) | [infer.py](tianyi/models/vishu_the_cat/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [Apple SD 2 Base · CUDA (M000151)](tianyi/models/apple_sd2_base_cuda/) | [infer.py](tianyi/models/apple_sd2_base_cuda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Apple SDXL Base · CUDA (M000153)](tianyi/models/apple_sdxl_base_cuda/) | [infer.py](tianyi/models/apple_sdxl_base_cuda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [UltraWan 1K (M000157)](tianyi/models/ultrawan_1k/) | [infer.py](tianyi/models/ultrawan_1k/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.693477 |
 | [Arm Neural Super Sampling (M000158)](tianyi/models/arm_nss/) | [infer.py](tianyi/models/arm_nss/infer.py) | [evaluate.py · official NSS test PSNR](evaluation/arm_nss/evaluate.py) | 26.35283279 dB |
