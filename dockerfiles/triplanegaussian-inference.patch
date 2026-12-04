@@ -1,0 +1,16 @@
+--- a/tgs/models/snowflake/pointnet2_ops_lib/setup.py
++++ b/tgs/models/snowflake/pointnet2_ops_lib/setup.py
+@@ -2 +1,0 @@
+-import os
+@@ -6 +4,0 @@
+-import torch
+@@ -20,2 +17,0 @@
+-os.environ["TORCH_CUDA_ARCH_LIST"] = ".".join(map(str, torch.cuda.get_device_capability()))
+-# os.environ["TORCH_CUDA_ARCH_LIST"] = "5.0;6.0;6.1;6.2;7.0;7.5;8.0;8.6"
+--- a/tgs/models/renderer.py
++++ b/tgs/models/renderer.py
+@@ -3 +2,0 @@
+-from diff_gaussian_rasterization import GaussianRasterizationSettings, GaussianRasterizer
+@@ -229,0 +229,2 @@
++        from diff_gaussian_rasterization import GaussianRasterizationSettings, GaussianRasterizer
++

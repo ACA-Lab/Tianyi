@@ -1393,12 +1393,20 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffree:/opt/tianyi/diffree/stable_diffusion:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint)
                 ;;
+            a100-cu124-triplanegaussian)
+                required_label=io.github.aca-lab.tianyi.triplanegaussian
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                root=/opt/tianyi/triplanegaussian
+                runtime_env=(--shm-size=8g -e OMP_NUM_THREADS=4 -e U2NET_HOME=/root/.cache/torch/u2net
+                    -e PYTHONPATH="$root:$root/deps:$root/point-e:/opt/tianyi/u2net")
+                ;;
             a100-cu124-hunyuan3d1)
                 required_label=io.github.aca-lab.tianyi.hunyuan3d1
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(--shm-size=8g -e OMP_NUM_THREADS=4 -e U2NET_HOME=/root/.cache/torch/u2net
-                    -e PYTHONPATH=/opt/tianyi/hunyuan3d1:/opt/tianyi/hunyuan3d1/deps)
+                    -e PYTHONPATH=/opt/tianyi/hunyuan3d1:/opt/tianyi/u2net)
                 ;;
             a100-cu124-instantmesh)
                 required_label=io.github.aca-lab.tianyi.instantmesh

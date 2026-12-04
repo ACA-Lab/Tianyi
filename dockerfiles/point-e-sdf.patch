@@ -1,0 +1,7 @@
+--- a/point_e/util/pc_to_mesh.py
++++ b/point_e/util/pc_to_mesh.py
+@@ -66,3 +66 @@
+-        # The volume is invalid for some reason, which will break
+-        # marching cubes unless we center it.
+-        volume_np -= np.mean(volume_np)
++        raise ValueError("SDF has no zero surface")

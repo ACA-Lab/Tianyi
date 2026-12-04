@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        target: [candle_video_build, turbowan13_build, trellis2_build]
+        target: [candle_video_build, turbowan13_build, trellis2_build, triplanegaussian_build]
     env:
       CACHE: ghcr.io/aca-lab/tianyi:a100-cu124
       TARGET: ${{ matrix.target }}
@@ -70,7 +70,7 @@ jobs:
         run: |
           cache=()
           if [ "$CUDA_PROFILE" = cu124 ]; then
-            for target in candle_video_build turbowan13_build trellis2_build; do
+            for target in candle_video_build turbowan13_build trellis2_build triplanegaussian_build; do
               cache+=(--cache-from "type=registry,ref=$IMAGE-$target-cache")
             done
           fi

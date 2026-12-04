@@ -1,0 +1,20 @@
+{
+  "checkpoint": {
+    "repo_id": "VAST-AI/TriplaneGaussian",
+    "revision": "096247f52595824ab0fa32b3beedcf686d889453",
+    "filename": "model_lvis_rel.ckpt"
+  },
+  "dino": {
+    "repo_id": "facebook/dinov2-base",
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "allow_patterns": ["config.json", "model.safetensors"]
+  },
+  "sam": {
+    "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth",
+    "known_hash": "sha256:a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e"
+  },
+  "sdf": {
+    "url": "https://openaipublic.azureedge.net/main/point-e/sdf.pt",
+    "known_hash": "sha256:fb57517e81dfc8ecb78d4ab8a75175cd27a6b0cf399800da751cc651add94d30"
+  }
+}
