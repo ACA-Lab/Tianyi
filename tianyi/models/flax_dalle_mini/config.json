@@ -1,0 +1,24 @@
+{
+  "checkpoint": {
+    "repo_id": "flax-community/dalle-mini",
+    "revision": "dd70b87b3a1cd945142036e7b9a50093796e7299",
+    "allow_patterns": [
+      "config.json",
+      "flax_model.msgpack",
+      "merges.txt",
+      "special_tokens_map.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ]
+  },
+  "decoder": {
+    "repo_id": "flax-community/vqgan_f16_16384",
+    "revision": "38503412bfd13702a4a96b986366a86a62eb322d",
+    "allow_patterns": ["config.json", "flax_model.msgpack"]
+  },
+  "sampling": {
+    "do_sample": true,
+    "num_beams": 1,
+    "max_length": 257
+  }
+}

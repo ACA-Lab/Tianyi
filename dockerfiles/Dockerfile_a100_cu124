@@ -3221,3 +3221,16 @@ RUN . /opt/tianyi/model-sources.env \
     && python -m pip install --no-deps --target /opt/tianyi/sana-video-deps diffusers==0.37.1 \
     && rm /tmp/sana-video.tgz
 LABEL io.github.aca-lab.tianyi.sana-video=1
+
+# The 2021 DALL-E Mini checkpoint predates the DalleBart layout.
+ARG DALLE_LEGACY_REVISION=783de86a45cc0feee6dfd10a0e4d51014005b619
+RUN root=/opt/tianyi/dalle-legacy \
+    && mkdir -p "$root/dalle_mini" \
+    && source="https://raw.githubusercontent.com/borisdayma/dalle-mini/$DALLE_LEGACY_REVISION" \
+    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
+    && curl -fsSL "$source/dalle_mini/model.py" -o "$root/dalle_mini/model.py" \
+    && touch "$root/dalle_mini/__init__.py" \
+    && printf '%s\n' 'import jax' 'import jax.numpy as jnp' '' \
+        'jnp.DeviceArray = jax.Array' 'jax.experimental.PartitionSpec = jax.sharding.PartitionSpec' \
+        'jax.tree_map = jax.tree_util.tree_map' > "$root/sitecustomize.py"
+LABEL io.github.aca-lab.tianyi.dalle-legacy=1

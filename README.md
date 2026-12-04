@@ -513,6 +513,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Crush Smol v0 (M000662)](tianyi/models/crush_smol_v0/) | [infer.py](tianyi/models/crush_smol_v0/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.620957 |
 | [FireRed Image Edit 1.0 (M000665)](tianyi/models/firered_image_edit_1/) | [infer.py](tianyi/models/firered_image_edit_1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.674 |
 | [FireRed Image Edit 1.1 (M000667)](tianyi/models/firered_image_edit_1_1/) | [infer.py](tianyi/models/firered_image_edit_1_1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.818 |
+| [Flax Community DALL·E Mini (M000668)](tianyi/models/flax_dalle_mini/) | [infer.py](tianyi/models/flax_dalle_mini/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.19375 |
 | [Flax Midjourney v4 Diffusion (M000669)](tianyi/models/flax_midjourney_v4/) | [infer.py](tianyi/models/flax_midjourney_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Fluently XL Final (M000670)](tianyi/models/fluently_xl_final/) | [infer.py](tianyi/models/fluently_xl_final/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Fluently XL v4 (M000672)](tianyi/models/fluently_xl_v4/) | [infer.py](tianyi/models/fluently_xl_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
