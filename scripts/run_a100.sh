@@ -168,7 +168,7 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lumen:/opt/tianyi/tooncomposer/deps:/opt/tianyi/swiftvr:/opt/tianyi/flash-attn
                              -e TOKENIZERS_PARALLELISM=false)
                 ;;
-            a100-cu124-tooncomposer)
+            a100-cu124-tooncomposer|a100-cu124-diffsynth117)
                 required_label=io.github.aca-lab.tianyi.tooncomposer
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/tooncomposer:/opt/tianyi/tooncomposer/deps:/opt/tianyi/flash-attn)
