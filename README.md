@@ -1686,6 +1686,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [InstructPix2Pix (M002086)](tianyi/models/instruct_pix2pix/) | [infer.py](tianyi/models/instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
 | [Qwen Edit Skin (M002088)](tianyi/models/qwen_edit_skin/) | [infer.py](tianyi/models/qwen_edit_skin/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.692 |
 | [Qwen Edit 2509 Flat Log Color (M002089)](tianyi/models/qwen_edit_flat_log_color/) | [infer.py](tianyi/models/qwen_edit_flat_log_color/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.594 |
+| [MuseV ReferenceNet (M002090)](tianyi/models/musev/) | [infer.py](tianyi/models/musev/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.711341 |
 | [Z-Image (M002091)](tianyi/models/z_image/) | [infer.py](tianyi/models/z_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.975 |
 | [Z-Image Turbo (M002092)](tianyi/models/z_image_turbo/) | [infer.py](tianyi/models/z_image_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
 | [Cornflower v7 (M002093)](tianyi/models/cornflower_v7/) | [infer.py](tianyi/models/cornflower_v7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5874999999999999 |

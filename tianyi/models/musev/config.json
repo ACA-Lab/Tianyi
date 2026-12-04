@@ -1,0 +1,42 @@
+{
+  "checkpoint": {
+    "repo_id": "TMElyralab/MuseV",
+    "revision": "740152c82f8d10409656034b8c857d34d21ab4e0",
+    "allow_patterns": [
+      "IP-Adapter/models/image_encoder/config.json",
+      "IP-Adapter/models/image_encoder/model.safetensors",
+      "motion/musev_referencenet/ip_adapter_image_proj.bin",
+      "motion/musev_referencenet/referencenet/config.json",
+      "motion/musev_referencenet/referencenet/diffusion_pytorch_model.bin",
+      "motion/musev_referencenet/unet/config.json",
+      "motion/musev_referencenet/unet/diffusion_pytorch_model.bin",
+      "t2i/sd1.5/majicmixRealv6Fp16/feature_extractor/preprocessor_config.json",
+      "t2i/sd1.5/majicmixRealv6Fp16/model_index.json",
+      "t2i/sd1.5/majicmixRealv6Fp16/scheduler/scheduler_config.json",
+      "t2i/sd1.5/majicmixRealv6Fp16/text_encoder/config.json",
+      "t2i/sd1.5/majicmixRealv6Fp16/text_encoder/pytorch_model.bin",
+      "t2i/sd1.5/majicmixRealv6Fp16/tokenizer/merges.txt",
+      "t2i/sd1.5/majicmixRealv6Fp16/tokenizer/special_tokens_map.json",
+      "t2i/sd1.5/majicmixRealv6Fp16/tokenizer/tokenizer_config.json",
+      "t2i/sd1.5/majicmixRealv6Fp16/tokenizer/vocab.json",
+      "t2i/sd1.5/majicmixRealv6Fp16/unet/config.json",
+      "t2i/sd1.5/majicmixRealv6Fp16/unet/diffusion_pytorch_model.bin",
+      "t2i/sd1.5/majicmixRealv6Fp16/vae/config.json",
+      "t2i/sd1.5/majicmixRealv6Fp16/vae/diffusion_pytorch_model.bin",
+      "embedding/EasyNegativeV2.safetensors",
+      "embedding/bad_prompt_version2-neg.pt",
+      "embedding/badhandv4.pt",
+      "embedding/ng_deepnegative_v1_75t.pt"
+    ]
+  },
+  "base_folder": "t2i/sd1.5/majicmixRealv6Fp16",
+  "reference_model": "musev_referencenet",
+  "sampling": {
+    "height": 320,
+    "width": 512,
+    "time_size": 12,
+    "fps": 12,
+    "n_batch": 1
+  },
+  "vbench_decoded_frames": 12
+}

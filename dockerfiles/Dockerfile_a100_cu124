@@ -4482,3 +4482,12 @@ RUN root=/opt/tianyi/trackdiffusion && mkdir -p "$root" \
     && PYTHONPATH="$root/third_party/diffusers/src:$root:$root/deps" /opt/python310/bin/python -c \
         'from models.unet_3d_condition_gligen import UNet3DConditionModel; from pipelines.pipeline_text_to_video_synth import TextToVideoSDPipeline'
 LABEL io.github.aca-lab.tianyi.trackdiffusion=1
+
+COPY install-musev.sh /tmp/install-musev.sh
+RUN bash /tmp/install-musev.sh && rm /tmp/install-musev.sh \
+    && /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/musev/deps \
+        huggingface-hub==0.23.5 accelerate==0.25.0 peft==0.8.2 \
+        pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 \
+        webp==0.3.0 ffmpeg-python==0.2.0 future==1.0.0 scikit-learn==1.6.1 joblib==1.5.3 \
+        threadpoolctl==3.6.0 pytube==15.0.0
+LABEL io.github.aca-lab.tianyi.musev=1

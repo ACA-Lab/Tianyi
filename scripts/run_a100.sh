@@ -293,6 +293,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/varedit:/opt/tianyi/varedit/deps:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-musev)
+                required_label=io.github.aca-lab.tianyi.musev
+                required_value=1
+                musev=/opt/tianyi/musev
+                musev_sources=$musev:$musev/MMCM:$musev/diffusers/src:$musev/controlnet_aux/src:$musev/ip-adapter
+                musev_deps=$musev/deps:/opt/tianyi/tuneavideo/transformers426:/opt/tianyi/xformers-029p2:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/mediapipe-face:/opt/tianyi/ort1202
+                runtime_env=(--shm-size=32g -e PYTHONPATH="$musev_sources:$musev_deps" -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1)
+                ;;
             a100-cu124-trackdiffusion)
                 required_label=io.github.aca-lab.tianyi.trackdiffusion
                 required_value=1
