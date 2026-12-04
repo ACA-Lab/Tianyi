@@ -1,0 +1,54 @@
+--- a/generate.py
++++ b/generate.py
+@@ -3,6 +3,7 @@
+ import json
+ import logging
+ import os
++from types import SimpleNamespace
+
+ from diffusers.models import AutoencoderKLCogVideoX
+ import imageio
+@@ -51,9 +52,10 @@
+
+
+ class VideoSampler:
+-    def __init__(self, args):
++    def __init__(self, args, *, gemma_revision=None, vae_revision=None, vae_device="cuda"):
+         # ************ prepare everything **********
+-        train_args = torch.load(os.path.join(args.ckpt, "model_args.pth"))
++        with torch.serialization.safe_globals([SimpleNamespace]):
++            train_args = torch.load(os.path.join(args.ckpt, "model_args.pth"), weights_only=True)
+         logger.info("Loaded model arguments:", json.dumps(train_args.__dict__, indent=2))
+
+         logger.info(f"Creating lm: Gemma-2-2B")
+@@ -61,14 +63,16 @@
+         dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[args.precision]
+
+         text_encoder = AutoModel.from_pretrained(
+-            "google/gemma-2-2b", torch_dtype=dtype, device_map="cuda", token=args.hf_token
++            "google/gemma-2-2b", revision=gemma_revision, torch_dtype=dtype, device_map="cuda", token=args.hf_token
+         ).eval()
+         cap_feat_dim = text_encoder.config.hidden_size
+
+-        tokenizer = AutoTokenizer.from_pretrained("google/gemma-2-2b", token=args.hf_token)
++        tokenizer = AutoTokenizer.from_pretrained("google/gemma-2-2b", revision=gemma_revision, token=args.hf_token)
+         tokenizer.padding_side = "right"
+
+-        vae = AutoencoderKLCogVideoX.from_pretrained("THUDM/CogVideoX-2b", subfolder="vae", torch_dtype=dtype).cuda()
++        vae = AutoencoderKLCogVideoX.from_pretrained(
++            "THUDM/CogVideoX-2b", revision=vae_revision, subfolder="vae", torch_dtype=dtype
++        ).to(vae_device)
+
+         logger.info(f"Creating DiT: {train_args.model}")
+         # latent_size = train_args.image_size // 8
+@@ -167,8 +171,8 @@
+
+         factor = 1.15258426
+         sample = sample[:1]
+-        sample = self.vae.decode((sample / factor).to(self.dtype)).sample.float()[0]
+-        self.vae._clear_fake_context_parallel_cache()
++        vae_device = next(self.vae.parameters()).device
++        sample = self.vae.decode((sample / factor).to(device=vae_device, dtype=self.dtype)).sample.float()[0].cpu()
+
+         sample = (sample + 1.0) / 2.0
+         sample.clamp_(0.0, 1.0)

@@ -1,0 +1,6 @@
+{
+  "revision": "233fed1320ad44962eae54205baf20c70a92386b",
+  "gemma_revision": "c5ebcd40d208330abc697524c919956e692655cf",
+  "vae_revision": "1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01",
+  "vbench_decoded_frames": 96
+}

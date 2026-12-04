@@ -89,6 +89,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Lumina-mGPT-2.0 (M000114)](tianyi/models/lumina_mgpt_2/) | [infer.py](tianyi/models/lumina_mgpt_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Lumina Next SFT (M000115)](tianyi/models/lumina_next_sft/) | [infer.py](tianyi/models/lumina_next_sft/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Lumina Next T2I (M000116)](tianyi/models/lumina_next_t2i/) | [infer.py](tianyi/models/lumina_next_t2i/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
+| [Lumina-Video f24R960 (M000117)](tianyi/models/lumina_video/) | [infer.py](tianyi/models/lumina_video/infer.py) | [evaluate.py · VBench 16-dimension macro mean](evaluation/vbench_t2v/evaluate.py) | 0.776082190553601 |
 | [Ghibli Characters FLUX LoRA (M000118)](tianyi/models/ghibli_characters_flux_lora/) | [infer.py](tianyi/models/ghibli_characters_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
 | [Archfey Anime (M000119)](tianyi/models/archfey_anime/) | [infer.py](tianyi/models/archfey_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [BandW Manga (M000120)](tianyi/models/bandw_manga/) | [infer.py](tianyi/models/bandw_manga/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875000000000001 |

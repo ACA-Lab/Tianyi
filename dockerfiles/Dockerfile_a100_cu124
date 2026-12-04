@@ -3013,3 +3013,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends libegl1 libegl-
     && PYOPENGL_PLATFORM=egl PYTHONPATH="$root" /opt/python310/bin/python -c \
         "import pyrender; from remotezip import RemoteZip"
 LABEL io.github.aca-lab.tianyi.dora-render=1
+
+# Lumina-Video keeps the native sampler and splits decoding onto a second A100.
+ARG LUMINA_VIDEO_REVISION=1910f80b11366c0bfb754b0c781068aae875c28e
+COPY lumina-video/inference.patch /tmp/lumina-video.patch
+RUN root=/opt/tianyi/lumina-video && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Alpha-VLLM/Lumina-Video/tar.gz/$LUMINA_VIDEO_REVISION" -o /tmp/lumina-video.tgz \
+    && tar -xzf /tmp/lumina-video.tgz -C "$root" --strip-components=1 \
+    && patch -p1 -d "$root" -i /tmp/lumina-video.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" torchdiffeq==0.2.5 \
+    && rm /tmp/lumina-video.tgz /tmp/lumina-video.patch \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
+        'from generate import VideoSampler; from flash_attn import flash_attn_varlen_func'
+LABEL io.github.aca-lab.tianyi.lumina-video=1

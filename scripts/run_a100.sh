@@ -82,6 +82,12 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-lumina-video)
+                required_label=io.github.aca-lab.tianyi.lumina-video
+                required_value=1
+                GPU_ID=${GPU_ID:-0,1}
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/lumina-video:/opt/tianyi/lumina-video/deps:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-void|a100-cu124-void-score)
                 required_label=io.github.aca-lab.tianyi.void
                 required_value=1
