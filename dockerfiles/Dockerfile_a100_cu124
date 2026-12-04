@@ -4887,3 +4887,21 @@ RUN root=/opt/tianyi/mova \
         python -c "from mova.diffusion.pipelines.pipeline_mova import MOVA; from mova.utils.data import save_video_with_audio" \
     && rm /tmp/mova-inference.patch
 LABEL io.github.aca-lab.tianyi.mova=1
+
+# StableAnimator shares Torch 2.5 and uses its matching xFormers operators.
+ARG STABLE_ANIMATOR_REVISION=020e7f23a768410e0183ce943397d96a609f4ec1
+ARG STABLE_ANIMATOR_XFORMERS=https://download.pytorch.org/whl/cu124/xformers-0.0.28.post3-cp310-cp310-manylinux_2_28_x86_64.whl
+COPY stable-animator-model-paths.patch /tmp/stable-animator-model-paths.patch
+RUN root=/opt/tianyi/stable-animator \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/Francis-Rings/StableAnimator.git \
+    && git -C "$root" sparse-checkout set animation \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$STABLE_ANIMATOR_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && sed -i 's/\r$//' "$root/animation/modules/face_model.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stable-animator-model-paths.patch \
+    && python -m pip install --no-deps --target "$root/deps" "$STABLE_ANIMATOR_XFORMERS" \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/wan22-torch25:/opt/tianyi/ort1202:/opt/tianyi/facexlib:/opt/ecomid/lib/python3.10/site-packages" \
+        python -c "from animation.pipelines.inference_pipeline_animation import InferenceAnimationPipeline; from animation.modules.face_model import FaceModel; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None" \
+    && rm -rf "$root/.git" /tmp/stable-animator-model-paths.patch
+LABEL io.github.aca-lab.tianyi.stable-animator=1

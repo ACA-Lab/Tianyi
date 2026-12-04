@@ -156,6 +156,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/mova:/opt/tianyi/mova/deps:/opt/tianyi/transformers457:/opt/tianyi/kairos/deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages)
                 ;;
+            a100-cu124-stable-animator)
+                required_label=io.github.aca-lab.tianyi.stable-animator
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/stable-animator:/opt/tianyi/stable-animator/deps:/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/wan22-torch25:/opt/tianyi/ort1202:/opt/tianyi/facexlib:/opt/ecomid/lib/python3.10/site-packages
+                             -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-phantom)
                 required_label=io.github.aca-lab.tianyi.phantom
                 required_value=1

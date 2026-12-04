@@ -1,0 +1,34 @@
+{
+  "checkpoint": {
+    "repo_id": "FrancisRing/StableAnimator",
+    "revision": "172658c01f49905d09f33c8872cc701e3f6d9ec5",
+    "allow_patterns": [
+      "Animation/pose_net.pth",
+      "Animation/face_encoder.pth",
+      "Animation/unet.pth",
+      "models/antelopev2/*.onnx",
+      "stable-video-diffusion-img2vid-xt/*/config.json",
+      "stable-video-diffusion-img2vid-xt/*/scheduler_config.json",
+      "stable-video-diffusion-img2vid-xt/*/preprocessor_config.json",
+      "stable-video-diffusion-img2vid-xt/image_encoder/model.safetensors",
+      "stable-video-diffusion-img2vid-xt/unet/diffusion_pytorch_model.safetensors",
+      "stable-video-diffusion-img2vid-xt/vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "height": 512,
+    "width": 512,
+    "tile_size": 16,
+    "tile_overlap": 4,
+    "decode_chunk_size": 4,
+    "motion_bucket_id": 127.0,
+    "fps": 7,
+    "min_guidance_scale": 3.0,
+    "max_guidance_scale": 3.0,
+    "noise_aug_strength": 0.02,
+    "num_inference_steps": 25,
+    "output_type": "pil"
+  },
+  "output_fps": 8,
+  "vbench_i2v_inference_args": ["--author-poses"]
+}

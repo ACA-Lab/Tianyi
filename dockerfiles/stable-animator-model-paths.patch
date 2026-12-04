@@ -1,0 +1,23 @@
+--- a/animation/modules/face_model.py
++++ b/animation/modules/face_model.py
+@@ -0,0 +1,2 @@
++from pathlib import Path
++
+@@ -1,0 +4 @@
++from torch.hub import get_dir
+@@ -9 +12 @@
+-    def __init__(self):
++    def __init__(self, model_root):
+@@ -12 +15 @@
+-            name='antelopev2', root='.', providers=['CUDAExecutionProvider', 'CPUExecutionProvider', ]
++            name='antelopev2', root=str(model_root), providers=['CUDAExecutionProvider', 'CPUExecutionProvider', ]
+@@ -15 +18 @@
+-        self.handler_ante = insightface.model_zoo.get_model('models/antelopev2/glintr100.onnx')
++        self.handler_ante = insightface.model_zoo.get_model(str(model_root / 'models/antelopev2/glintr100.onnx'))
+@@ -17,0 +21 @@
++        cache = str(Path(get_dir()) / 'checkpoints')
+@@ -24,0 +29 @@
++            model_rootpath=cache,
+@@ -26 +31 @@
+-        self.face_helper.face_parse = init_parsing_model(model_name='bisenet', device="cpu")
++        self.face_helper.face_parse = init_parsing_model(model_name='bisenet', device="cpu", model_rootpath=cache)
