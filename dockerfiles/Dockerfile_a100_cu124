@@ -3112,3 +3112,13 @@ RUN root=/opt/tianyi/nava && mkdir -p "$root" \
         --index-url https://download.pytorch.org/whl/cu124 torchaudio==2.6.0+cu124 \
     && rm /tmp/nava.tgz /tmp/nava-a100.patch
 LABEL io.github.aca-lab.tianyi.nava=1
+
+# ContentV uses its native video transformer with the shared Diffusers stack.
+ARG CONTENTV_REVISION=8ad3ca206e4c9f0a29885de87476ce190a6c746d
+RUN root=/opt/tianyi/contentv \
+    && mkdir -p "$root" \
+    && source="https://raw.githubusercontent.com/bytedance/ContentV/$CONTENTV_REVISION" \
+    && for file in contentv_pipeline.py contentv_transformer.py LICENSE.txt Notice; do \
+        curl -fsSL "$source/$file" -o "$root/$file"; \
+    done
+LABEL io.github.aca-lab.tianyi.contentv=1
