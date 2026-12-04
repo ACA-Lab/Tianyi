@@ -1,0 +1,14 @@
+{
+  "controlnet": {
+    "pretrained_model_name_or_path": "brad-twinkl/controlnet-union-sdxl-1.0-promax",
+    "revision": "811781bc9f43d0471d806551de923eeecdf14068"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.5
+  },
+  "negative_prompt": "worst quality, low quality",
+  "batch_size": 4
+}

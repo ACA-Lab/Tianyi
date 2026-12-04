@@ -221,6 +221,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Boogu Image 0.1 Edit Turbo (M000256)](tianyi/models/boogu_image_01_edit_turbo/) | [infer.py](tianyi/models/boogu_image_01_edit_turbo/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.552 |
 | [Boogu Image 0.1 Turbo (M000257)](tianyi/models/boogu_image_01_turbo/) | [infer.py](tianyi/models/boogu_image_01_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [Boogu Image 0.1 Turbo FP8 (M000258)](tianyi/models/boogu_image_01_turbo_fp8/) | [infer.py](tianyi/models/boogu_image_01_turbo_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
+| [ControlNet Union SDXL ProMax (M000260)](tianyi/models/controlnet_union_promax/) | [infer.py](tianyi/models/controlnet_union_promax/infer.py) | [evaluate.py · MultiGen Depth RMSE](evaluation/multigen_depth/evaluate.py) | 61.68033210754395 |
 | [Ligne Claire Anime Diffusion (M000261)](tianyi/models/ligne_claire_anime_diffusion/) | [infer.py](tianyi/models/ligne_claire_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Bria FIBO (M000262)](tianyi/models/bria_fibo/) | [infer.py](tianyi/models/bria_fibo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [Bria FIBO Edit RMBG (M000263)](tianyi/models/fibo_edit_rmbg/) | [infer.py](tianyi/models/fibo_edit_rmbg/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.386 |
