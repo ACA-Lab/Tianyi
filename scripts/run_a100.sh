@@ -413,6 +413,21 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/mobilewan/scripts:/opt/tianyi/mobilewan
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-steadydancer|a100-cu124-steadydancer-cpu)
+                required_label=io.github.aca-lab.tianyi.steadydancer
+                required_value=1
+                steadydancer=/opt/tianyi/steadydancer
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                    runtime_env=(-e STEADYDANCER_SOURCE="$steadydancer"
+                                 -e PYTHONPATH="$steadydancer:/opt/tianyi/ort1202:/opt/tianyi/skyreels-deps"
+                                 -e OMP_NUM_THREADS=1)
+                else
+                    runtime_env=(--shm-size=32g
+                                 -e PYTHONPATH="$steadydancer:/opt/tianyi/transformers457:/opt/tianyi/skyreels-parallel:/opt/tianyi/flash-attn"
+                                 -e TOKENIZERS_PARALLELISM=false)
+                fi
+                ;;
             a100-cu124-wan-dancer)
                 required_label=io.github.aca-lab.tianyi.wan-dancer
                 required_value=1

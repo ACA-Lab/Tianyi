@@ -1,0 +1,143 @@
+--- a/wan/distributed/xdit_context_parallel_dancer.py
++++ b/wan/distributed/xdit_context_parallel_dancer.py
+@@ -138,6 +138,11 @@
+     x = [u.flatten(2).transpose(1, 2) for u in x]
+     seq_lens = torch.tensor([u.size(1) for u in x], dtype=torch.long)
+     seq_len = seq_lens.max()
++    # torch.chunk produces unequal shards when the token count is not a
++    # multiple of the sequence-parallel world size.  RoPE and all-to-all below
++    # require every rank to hold the same number of tokens.
++    sp_size = get_sequence_parallel_world_size()
++    seq_len = ((seq_len + sp_size - 1) // sp_size) * sp_size
+     assert seq_lens.max() <= seq_len
+     x = torch.cat([
+         torch.cat([u, u.new_zeros(1, seq_len - u.size(1), u.size(2))],
+--- a/preprocess/pose_align.py
++++ b/preprocess/pose_align.py
+@@ -4,6 +4,7 @@
+ import copy
+ import cv2
+ import os
++import json
+ import moviepy.video.io.ImageSequenceClip
+ 
+ from pose.script.dwpose import DWposeDetector, draw_pose
+@@ -510,6 +511,20 @@
+         pose_list.append(pose)
+ 
+     # stack
++    pose_jsonl = os.environ.get("STEADYDANCER_POSE_JSONL")
++    if pose_jsonl:
++        with open(pose_jsonl, "w", encoding="utf-8") as stream:
++            for frame_index, pose in enumerate(pose_list):
++                xy = np.asarray(pose["bodies"]["candidate"][:18], dtype=float).reshape(-1, 2)
++                subset = np.asarray(pose["bodies"]["subset"], dtype=float).reshape(-1)[:18]
++                valid = (subset >= 0) & (xy[:, 0] >= 0) & (xy[:, 1] >= 0)
++                row = {
++                    "frame_index": frame_index,
++                    "keypoints_xy_normalized": xy.tolist(),
++                    "valid": valid.tolist(),
++                }
++                stream.write(json.dumps(row) + "\n")
++
+     body_list  = [pose['bodies']['candidate'][:18] for pose in pose_list]
+     body_list_subset = [pose['bodies']['subset'][:1] for pose in pose_list]
+     hands_list = [pose['hands'][:2] for pose in pose_list]
+--- a/preprocess/pose_align_withdiffaug.py
++++ b/preprocess/pose_align_withdiffaug.py
+@@ -4,6 +4,7 @@
+ import copy
+ import cv2
+ import os
++import random
+ import moviepy.video.io.ImageSequenceClip
+ 
+ from pose.script.dwpose import DWposeDetector, draw_pose
+@@ -661,6 +662,10 @@
+     os.makedirs(os.path.dirname(args.outfn), exist_ok=True)
+     os.makedirs(os.path.dirname(args.outfn_align_pose_video), exist_ok=True)
+ 
++    aug_seed = int(os.environ.get("STEADYDANCER_POSE_SEED", "42"))
++    random.seed(aug_seed)
++    np.random.seed(aug_seed)
++    torch.manual_seed(aug_seed)
+     run_align_video_with_filterPose_translate_smooth(args)
+ 
+ 
+--- a/preprocess/pose_align.py
++++ b/preprocess/pose_align.py
+@@ -293,15 +293,7 @@
+     H_out, W_out = size_calculate(H_in,W_in,args.detect_resolution) 
+     H_out, W_out = size_calculate(H_out,W_out,args.image_resolution) 
+ 
+-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+-    detector = DWposeDetector(
+-        det_config = args.yolox_config, 
+-        det_ckpt = args.yolox_ckpt,
+-        pose_config = args.dwpose_config, 
+-        pose_ckpt = args.dwpose_ckpt, 
+-        keypoints_only=False
+-        )    
+-    detector = detector.to(device)
++    detector = DWposeDetector()
+ 
+     #### refer_img 的精确处理 在前边直接处理完毕，就不需要考虑后续 pose 的二次处理 ####
+     refer_img = cv2.imread(imgfn_refer)
+--- a/preprocess/pose_align_withdiffaug.py
++++ b/preprocess/pose_align_withdiffaug.py
+@@ -293,15 +293,7 @@
+     H_out, W_out = size_calculate(H_in,W_in,args.detect_resolution) 
+     H_out, W_out = size_calculate(H_out,W_out,args.image_resolution) 
+ 
+-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+-    detector = DWposeDetector(
+-        det_config = args.yolox_config, 
+-        det_ckpt = args.yolox_ckpt,
+-        pose_config = args.dwpose_config, 
+-        pose_ckpt = args.dwpose_ckpt, 
+-        keypoints_only=False
+-        )    
+-    detector = detector.to(device)
++    detector = DWposeDetector()
+ 
+     #### refer_img 的精确处理 在前边直接处理完毕，就不需要考虑后续 pose 的二次处理 ####
+     refer_img = cv2.imread(imgfn_refer)
+--- a/preprocess/pose_extra.py
++++ b/preprocess/pose_extra.py
+@@ -32,15 +32,7 @@
+     H_out, W_out = size_calculate(H_in,W_in,args.detect_resolution) 
+     H_out, W_out = size_calculate(H_out,W_out,args.image_resolution) 
+ 
+-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+-    detector = DWposeDetector(
+-        det_config = args.yolox_config, 
+-        det_ckpt = args.yolox_ckpt,
+-        pose_config = args.dwpose_config, 
+-        pose_ckpt = args.dwpose_ckpt, 
+-        keypoints_only=False
+-        )    
+-    detector = detector.to(device)
++    detector = DWposeDetector()
+ 
+     skip_frames = args.align_frame
+     max_frame = args.max_frame
+--- a/preprocess/pose/script/dwpose.py
++++ b/preprocess/pose/script/dwpose.py
+@@ -68,14 +68,11 @@
+     return canvas
+ 
+ class DWposeDetector:
+-    def __init__(self, det_config=None, det_ckpt=None, pose_config=None, pose_ckpt=None, device="cpu", keypoints_only=False):
+-        from pose.script.wholebody import Wholebody
++    def __init__(self, keypoints_only=False):
++        from dwpose.wholebody import Wholebody
+ 
+-        self.pose_estimation = Wholebody(det_config, det_ckpt, pose_config, pose_ckpt, device)
++        self.pose_estimation = Wholebody()
+         self.keypoints_only = keypoints_only
+-    def to(self, device):
+-        self.pose_estimation.to(device)
+-        return self
+     '''
+         detect_resolution: 短边resize到多少 这是 draw pose 时的原始渲染分辨率。建议1024
+         image_resolution: 短边resize到多少 这是 save pose 时的文件分辨率。建议768
