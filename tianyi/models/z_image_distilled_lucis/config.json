@@ -1,0 +1,20 @@
+{
+  "base": {
+    "repo_id": "Tongyi-MAI/Z-Image",
+    "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021",
+    "allow_patterns": ["model_index.json", "scheduler/*", "text_encoder/*", "tokenizer/*", "transformer/*", "vae/*"]
+  },
+  "adapter": {
+    "repo_id": "coolrna/ZIT_LORA",
+    "revision": "273cb3171ffe2a9fe7337f2aa9b06bccd726ee98",
+    "filename": "RedCraft-RedZDX-v3-ZIB-Distilled-Lucis-LoRA-r256.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "height": 512,
+    "width": 512,
+    "num_inference_steps": 5,
+    "guidance_scale": 1.0,
+    "num_images_per_prompt": 1
+  }
+}
