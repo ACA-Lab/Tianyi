@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "robbyant/lingbot-world-base-cam",
+    "revision": "6fc824ffc338d64c97c77e2eb8c0f4cfc24d82bd",
+    "allow_patterns": ["*.pth", "google/umt5-xxl/*", "high_noise_model/*", "low_noise_model/*"]
+  },
+  "size": "480*832",
+  "frames": 161
+}

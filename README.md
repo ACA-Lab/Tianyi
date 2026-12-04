@@ -1404,6 +1404,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Nail Set Diffuser (M001737)](tianyi/models/nail_set_diffuser/) | [infer.py](tianyi/models/nail_set_diffuser/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
 | [Japanese Stable Diffusion (M001738)](tianyi/models/japanese_stable_diffusion/) | [infer.py](tianyi/models/japanese_stable_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.13125 |
 | [ICEdit Normal LoRA (M001739)](tianyi/models/icedit_normal_lora/) | [infer.py](tianyi/models/icedit_normal_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.622 |
+| [LingBot World Base Cam (M001742)](tianyi/models/lingbot_world_base_cam/) | [infer.py](tianyi/models/lingbot_world_base_cam/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8820859716044029 |
 | [SemiRealMix (M001747)](tianyi/models/semi_real_mix/) | [infer.py](tianyi/models/semi_real_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [rockerBOO FLUX.1-dev SRPO (M001748)](tianyi/models/rockerboo_flux_srpo/) | [infer.py](tianyi/models/rockerboo_flux_srpo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Romixerr Z-Image Turbo LoRA (M001749)](tianyi/models/romixerr_z_image_turbo_lora/) | [infer.py](tianyi/models/romixerr_z_image_turbo_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |

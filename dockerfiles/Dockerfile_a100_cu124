@@ -4619,3 +4619,11 @@ RUN root=/opt/tianyi/dreamx-world \
     && rm /tmp/dreamx-world.tgz
 LABEL io.github.aca-lab.tianyi.dreamx-world=1
 LABEL io.github.aca-lab.tianyi.dreamx-world-cam=1
+
+ARG LINGBOT_WORLD_REVISION=a43bec7f8091c83e9b30b16b912f6fc906236fa6
+RUN root=/opt/tianyi/lingbot-world \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Robbyant/lingbot-world/tar.gz/$LINGBOT_WORLD_REVISION" -o /tmp/lingbot-world.tgz \
+    && tar -xzf /tmp/lingbot-world.tgz -C "$root" --strip-components=1 --wildcards '*/wan' '*/LICENSE.txt' \
+    && rm /tmp/lingbot-world.tgz
+LABEL io.github.aca-lab.tianyi.lingbot-world=1
