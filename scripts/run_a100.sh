@@ -1049,6 +1049,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH="/opt/tianyi/lightx-${profile##*-}:/opt/tianyi/flash-attn:/opt/tianyi/lightx2v:/opt/tianyi/gguf:/opt/tianyi/diffusers038:/opt/tianyi/transformers457")
                 ;;
+            a100-cu124-lightx2v-hunyuan15)
+                required_label=io.github.aca-lab.tianyi.lightx2v
+                required_value=1
+                runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+                             -e PYTHONPATH=/opt/tianyi/lightx2v:/opt/tianyi/gguf:/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-lightx2v)
                 required_label=io.github.aca-lab.tianyi.lightx2v
                 required_value=1
