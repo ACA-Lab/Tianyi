@@ -1571,6 +1571,14 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039)
                 ;;
+            a100-cu124-wala)
+                required_label=io.github.aca-lab.tianyi.wala
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(--shm-size=16g -e WALA_DINO_SOURCE=/opt/tianyi/mapanything/dinov2
+                    -e XFORMERS_DISABLED=1
+                    -e PYTHONPATH=/opt/tianyi/wala:/opt/tianyi/wala/deps:/opt/tianyi/trellis-text/deps)
+                ;;
             a100-cu124-trellis-text|a100-cu124-trellis-image)
                 required_label="io.github.aca-lab.tianyi.${profile#a100-cu124-}"
                 required_value=1

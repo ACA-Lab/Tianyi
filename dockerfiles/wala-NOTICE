@@ -1,0 +1,4 @@
+The Materials are licensed under the Autodesk Non-Commercial License (3D Generative) v1.0, Copyright Autodesk, Inc. All Rights Reserved.
+
+Tianyi uses the bundled DINOv2 source for inference and imports the S3 client
+when the optional S3 loading path is used.
