@@ -586,6 +586,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Replicant Test01 (M000766)](tianyi/models/replicant_test01/) | [infer.py](tianyi/models/replicant_test01/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
 | [Replicant v1.0 (M000767)](tianyi/models/replicant_v1_0/) | [infer.py](tianyi/models/replicant_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.06875 |
 | [Replicant v2.0 (M000768)](tianyi/models/replicant_v2_0/) | [infer.py](tianyi/models/replicant_v2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [Replicant v3.0 (M000769)](tianyi/models/replicant_v3_0/) | [infer.py](tianyi/models/replicant_v3_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [MosaicArt (M000772)](tianyi/models/mosaic_art/) | [infer.py](tianyi/models/mosaic_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [AnimateDiff Motion Adapter v1.4 (M000773)](tianyi/models/animatediff_motion_v14/) | [infer.py](tianyi/models/animatediff_motion_v14/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.647012 |
 | [AnimateDiff Motion Adapter v1.5 (M000774)](tianyi/models/animatediff_motion_v15/) | [infer.py](tianyi/models/animatediff_motion_v15/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.728362 |
