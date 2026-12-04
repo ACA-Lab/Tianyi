@@ -196,6 +196,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d:/opt/tianyi/sv3d/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/kolors-inpaint)
                 ;;
+            a100-cu124-sdxl-watermark)
+                required_label=io.github.aca-lab.tianyi.sv3d
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d/deps)
+                ;;
             a100-cu124-ominicontrol)
                 required_label=io.github.aca-lab.tianyi.ominicontrol
                 required_value=1
