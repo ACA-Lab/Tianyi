@@ -1,0 +1,44 @@
+--- a/tsr/system.py
++++ b/tsr/system.py
+@@ -53 +53,5 @@
+-        cls, pretrained_model_name_or_path: str, config_name: str, weight_name: str
++        cls,
++        pretrained_model_name_or_path: str,
++        config_name: str,
++        weight_name: str,
++        image_encoder: str | None = None,
+@@ -66,0 +71,2 @@
++        if image_encoder is not None:
++            cfg.image_tokenizer.pretrained_model_name_or_path = image_encoder
+--- a/tsr/models/tokenizers/image.py
++++ b/tsr/models/tokenizers/image.py
+@@ -6 +5,0 @@
+-from huggingface_hub import hf_hub_download
+@@ -22,6 +21 @@
+-            ViTModel.config_class.from_pretrained(
+-                hf_hub_download(
+-                    repo_id=self.cfg.pretrained_model_name_or_path,
+-                    filename="config.json",
+-                )
+-            )
++            ViTModel.config_class.from_pretrained(self.cfg.pretrained_model_name_or_path)
+--- a/tsr/models/isosurface.py
++++ b/tsr/models/isosurface.py
+@@ -2,0 +3 @@
++import mcubes
+@@ -6 +7,8 @@
+-from torchmcubes import marching_cubes
++
++
++def marching_cubes(volume: torch.Tensor, isovalue: float):
++    data = volume.detach().to(device="cpu", dtype=torch.float32).numpy()
++    vertices, faces = mcubes.marching_cubes(data, float(isovalue))
++    vertices = torch.from_numpy(np.asarray(vertices, dtype=np.float32))
++    faces = torch.from_numpy(np.asarray(faces, dtype=np.int64))
++    return vertices.to(volume.device), faces.to(volume.device)
+--- a/tsr/utils.py
++++ b/tsr/utils.py
+@@ -10 +9,0 @@
+-import rembg
+@@ -412,0 +412 @@
++        import rembg

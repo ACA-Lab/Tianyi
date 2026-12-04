@@ -3716,3 +3716,15 @@ RUN . /opt/tianyi/model-sources.env \
         /tmp/spar3d-wheels/*.whl loralib==0.1.2 \
     && rm -rf /tmp/spar3d-wheels /tmp/spar3d-inference.patch
 LABEL io.github.aca-lab.tianyi.spar3d=1
+
+# TripoSR uses the existing PyMCubes build for the archived surface extraction route.
+ARG TRIPOSR_REVISION=107cefdc244c39106fa830359024f6a2f1c78871
+COPY triposr-inference.patch /tmp/triposr-inference.patch
+RUN root=/opt/tianyi/triposr \
+    && source="TripoSR-$TRIPOSR_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/VAST-AI-Research/TripoSR/tar.gz/$TRIPOSR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/tsr" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/triposr-inference.patch \
+    && rm /tmp/triposr-inference.patch
+LABEL io.github.aca-lab.tianyi.triposr=1

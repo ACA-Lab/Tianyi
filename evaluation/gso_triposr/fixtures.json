@@ -1,0 +1,1584 @@
+[
+  {
+    "object_key": "google_scanned_objects/5pYaaCZLC4v",
+    "seed": 157,
+    "rgb_sha256": "a96c18ee39c11e03e4f5db589b91dbb9fe015c387ee8796c8feec735fc15d114",
+    "depth_sha256": "39e6048a8315316f9864f8120fb99ad77fe3697f94d142f6dff636954b2a04a4",
+    "input_sha256": "69846da04a3193ac3ee26ede0c71236cda9ec0b42c0b230a98a5a58b5190d3f8",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/TABLEWARE_SET/1/files/meshes/model.obj",
+    "mesh_sha256": "a6726cac3771011522f5a4336319d3b5d7192fd108024713fd3a10f050c0f5ed",
+    "gt_transform": [
+      [
+        0.19447322891393118,
+        -2.4876940962779055,
+        0.009337316633292285,
+        0.020898598382814767
+      ],
+      [
+        2.487329381438457,
+        0.1946061546183213,
+        0.04301083258571322,
+        -0.052671709742009916
+      ],
+      [
+        -0.04360791637805934,
+        0.00595540349521257,
+        2.494913189211287,
+        -0.04224810447665946
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/9d05GG33QQQ",
+    "seed": 215,
+    "rgb_sha256": "9ef333fd03548da5b93a83ecc9273e22b8b6715cf073be15fd05afa242c05b58",
+    "depth_sha256": "67e4bc78b8902cba55fee0339b495c78cbc812844f4c68e55d0ff848eaa07f8f",
+    "input_sha256": "d3ec94c6ce4ca59c5ed52de73903baffc38c078d2697c57401cd9dc36fb3e36c",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Mens_Mako_Canoe_Moc_2Eye_Boat_Shoe_in_Coffee_9d05GG33QQQ/1/files/meshes/model.obj",
+    "mesh_sha256": "c9d3464069a314c14fe6d9d8f957b4b19507a89f9cae638364148479e733cdaa",
+    "gt_transform": [
+      [
+        -2.8097171906456073,
+        -1.0452514225512848,
+        1.1048216845556862,
+        -0.0451569336628872
+      ],
+      [
+        0.9358675674800245,
+        -3.0176647959036296,
+        -0.4749139481235815,
+        0.06102928424968694
+      ],
+      [
+        1.1988883964527195,
+        -0.09402566478266304,
+        2.9599861434865877,
+        -0.1289595108906177
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/2Lw5orzRbJx",
+    "seed": 88,
+    "rgb_sha256": "afd281f59873ae020ecd6cbad7d7a952ea1ebc4bde44cf80e9af493bc1e7242c",
+    "depth_sha256": "2caed964f5394f8fbc2ece65efa7960070df9a87422f6d840f081f46537eb46e",
+    "input_sha256": "f3efb6e19e62a9ba5c56b6b9488c9651b9bc5bb3d370f6308ccde6b259fd75cf",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Reebok_CLASSIC_JOGGER/1/files/meshes/model.obj",
+    "mesh_sha256": "978c5c95f8e97679811d5ea02ae2556559c32d30cacd44c11e2c39f07981e736",
+    "gt_transform": [
+      [
+        -0.21828370680904202,
+        -4.070210680390226,
+        0.26919015461120616,
+        -0.04171957189678141
+      ],
+      [
+        4.076565929099441,
+        -0.20816680364321782,
+        0.1581230733547131,
+        -0.012345259803335434
+      ],
+      [
+        -0.1438351410743468,
+        0.27708788832943876,
+        4.072991511542076,
+        -0.1628967147082181
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/8v0q2ExAvi5",
+    "seed": 203,
+    "rgb_sha256": "25147dc9b47bae5f04fb96aa6406046835501c081f2e8c72be62c260157894fd",
+    "depth_sha256": "95e281abfadce1e9962659d1d005b2d200074ad00aeb26e8af9d7cfede282b0a",
+    "input_sha256": "d38abfa2bec8976354a7b7966206cc0c036c7c56ce11909e738e82c944dfe670",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/TERREX_FAST_X_GTX/1/files/meshes/model.obj",
+    "mesh_sha256": "79c493b2fd65eae1b30f81849db92b7207687d3497464338d54c61dd3aaf5eca",
+    "gt_transform": [
+      [
+        -0.3697562814911557,
+        -2.841209049662811,
+        0.1906611838911797,
+        -0.08222119384657399
+      ],
+      [
+        2.839553738388211,
+        -0.3534419927132631,
+        0.23990327889215693,
+        -0.015383702364206872
+      ],
+      [
+        -0.21390445936016214,
+        0.21943143013668467,
+        2.855106826086338,
+        -0.17794973805690417
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/6RYlM3L1EQQ",
+    "seed": 171,
+    "rgb_sha256": "ad24b01a495601ff0627c3ab944d6bd7d404d31f3180383992f10b4cb3aa4c37",
+    "depth_sha256": "c5cd892db142a7d0b398ff550cda53e6cf15f1083a15aea494779014f417a7f9",
+    "input_sha256": "4e00a9beaa211858ada7e6967024a49d914d91204d613cbe38f5bc77af342a20",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Shaxon_100_Molded_Category_6_RJ45RJ45_Shielded_Patch_Cord_White/1/files/meshes/model.obj",
+    "mesh_sha256": "568db5b7f81529cdecea205835c9383ce7a1ea1d980e513a4a03f4d5e5f04e9b",
+    "gt_transform": [
+      [
+        -3.502963389678606,
+        -3.2745824652766164,
+        0.0459626933012616,
+        0.03071074276957007
+      ],
+      [
+        3.2747391258082628,
+        -3.5031183609193,
+        0.0008987723868928439,
+        0.009881342799028147
+      ],
+      [
+        0.03296284230934697,
+        0.03204415694316829,
+        4.795168612628119,
+        -0.14944350409154272
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/7rt4bEk8igq",
+    "seed": 186,
+    "rgb_sha256": "c68daaa1f670c46c9560bb2c0d0c4bdfe01e7261a8d4dbca3789e603bbd56c11",
+    "depth_sha256": "0125a1f935543bcea482847668c273a1d078cead2364325b26f64db594054a5e",
+    "input_sha256": "e6b55e129472d612dd9551bec72da4fd3908e268c55dc7ab7f161110d292ad56",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/MINI_ROLLER/1/files/meshes/model.obj",
+    "mesh_sha256": "cd36e36cae377990be9aee5a804291ce5895a093dbb14666e41e8505c351361a",
+    "gt_transform": [
+      [
+        -1.6682623949824869,
+        4.90026516721737,
+        2.2208545210910495,
+        -0.061322647113791956
+      ],
+      [
+        -5.377279157693183,
+        -1.4442799360772807,
+        -0.852535781002913,
+        -0.018813143536584587
+      ],
+      [
+        -0.17222767818483445,
+        -2.3726250627960304,
+        5.105769370982827,
+        -0.3119333609953915
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/5RPSq71IZZS",
+    "seed": 152,
+    "rgb_sha256": "a9e9320de24c62aecc7ef18910d6308ba1ca6ff5cbd64b98151d222b89b291ba",
+    "depth_sha256": "25180e94619e750aecf72350ac041cdcb0e6edfe37b78790243e524fb71bcef5",
+    "input_sha256": "de50f5e3688c57f0d8ac56cb86c07172569a77a8749727b1029ceb9ac5813e84",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Organic_Whey_Protein_Unflavored/1/files/meshes/model.obj",
+    "mesh_sha256": "869e56af33da892c24b945f861ee60b6f877e611502ca49abdec6dd837a4a3af",
+    "gt_transform": [
+      [
+        -0.4274196511532069,
+        0.45271152656761876,
+        -2.975381852635694,
+        0.2588442557055124
+      ],
+      [
+        0.7796799540699229,
+        -2.885984588608854,
+        -0.5511121274356392,
+        0.040796556697865985
+      ],
+      [
+        -2.9068787495357458,
+        -0.8406412323327531,
+        0.2896734497196417,
+        0.17758368005786443
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/0F6dJwGpWZB",
+    "seed": 45,
+    "rgb_sha256": "3210f7d6e84ef08ec5c627ff506255e5b87f7c6d43d4f03066682c05aca9223c",
+    "depth_sha256": "8489060b8a75192dde9f3b7ea87644f8adec6f3ff044012e7b1675c946f3e542",
+    "input_sha256": "d8f7660409a8f149cf4a81dfc607630d0a634680f0bc21daaf317737ab60a1cd",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_The_Crease_Cure_Duo/1/files/meshes/model.obj",
+    "mesh_sha256": "ffdfab767fdb2dbfa91919a5c860efba69ebed0e39ba7ce7b3d4b3a92590fb96",
+    "gt_transform": [
+      [
+        0.23372703224440092,
+        4.3246280888260245,
+        -0.15455055110278096,
+        0.009427331702016567
+      ],
+      [
+        4.327360777537515,
+        -0.23413358761755526,
+        -0.007243568889538711,
+        0.0036829264928238317
+      ],
+      [
+        -0.015578207186656024,
+        -0.153933952061526,
+        -4.330933382421689,
+        0.2946252603717243
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/0dwAfYFQmmq",
+    "seed": 54,
+    "rgb_sha256": "dade1cd26ff32f4a22802abcad30ab8086fe5b2f5fbcf49326c1b779d0f93690",
+    "depth_sha256": "680149a93a354beed1b7413a9cad28f4c72cd0f140c9bf25328b76a7a40c861b",
+    "input_sha256": "ea69b018e2b4985495ccc7bc46c9f134da91566d9203d1773b5df9101f70fc51"
+  },
+  {
+    "object_key": "google_scanned_objects/12eXGU18BWP",
+    "seed": 63,
+    "rgb_sha256": "24e58bc36a2c9180cd00ffdd0a26eaf6ed81012b5a55cc940c5d275be0c574d8",
+    "depth_sha256": "0a4dd2afcb31e2ad18ad77877b03a1c3dd8a1bcbdc1f622e52f0c87422f2d207",
+    "input_sha256": "7cb73716888a09f05d38790686f7c1d4936e76a86f2457dd59ea0fd3e9a99e14",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/RESCUE_CREW/1/files/meshes/model.obj",
+    "mesh_sha256": "a34fa8fafcc9f46fdd44c7ced1f27ca8fe5d1b6f7087cc371f4b6eca3bb9b850",
+    "gt_transform": [
+      [
+        -4.992489042183786,
+        -6.889372171799388,
+        0.557661194957129,
+        -0.003065234809890696
+      ],
+      [
+        6.908942821353957,
+        -4.994219349730268,
+        0.15383089511333162,
+        0.01708967964257427
+      ],
+      [
+        0.2023462902709588,
+        0.5419464285941575,
+        8.506746253039273,
+        -0.20814591907590885
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/0rVqLMxImmM",
+    "seed": 59,
+    "rgb_sha256": "27c4e31683ee90599dfd084f6443b51cb0f1ea5f1e6078ea2e6bb460794135f6",
+    "depth_sha256": "e7f1cf127716db5f5d84038230e9f70e3418c43be08d78e2830fa8c538e3801f",
+    "input_sha256": "fb7df19e5c5d9b3599db70629f39f5ed2da6dd78398dd646a0b4d771c582ba78",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/3D_Dollhouse_Swing/1/files/meshes/model.obj",
+    "mesh_sha256": "460f0445511e1438f324645fbc5d3200f6703bae7b242c61b0fba1de1bb80924",
+    "gt_transform": [
+      [
+        -1.281002791681476,
+        -6.911173084580746,
+        0.03478071490304018,
+        0.08085255818449136
+      ],
+      [
+        6.812990460552551,
+        -1.2687163157675452,
+        -1.1747387581856097,
+        -0.0014052643179735536
+      ],
+      [
+        1.161328587257931,
+        -0.1803794903256325,
+        6.930026724865182,
+        -0.17046803439270733
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/0ZzPH0GTFV1",
+    "seed": 52,
+    "rgb_sha256": "c7f91d30a684298d7600ff0f936f35e5eb94b383dbab42d5299dc884fe75e606",
+    "depth_sha256": "95a10185d64cd1c49f2a7a3628b3d7d79167e76d67afbfac5de59d310c47cc95",
+    "input_sha256": "f1494999f56105ca93659197e9e292e112b56c6999fd8e2e11e64e1806f39bba",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Olive_Kids_Trains_Planes_Trucks_Bogo_Backpack/1/files/meshes/model.obj",
+    "mesh_sha256": "c6124834764ae08c881578c14212b8efa9f03d8edc61cf20fba50636f74cf488",
+    "gt_transform": [
+      [
+        -0.650638692833811,
+        -0.5768776218943035,
+        1.189424270524752,
+        -0.1989323349928515
+      ],
+      [
+        -1.3065747301736854,
+        0.07911281197371055,
+        -0.6763521508958392,
+        0.05199153747170546
+      ],
+      [
+        0.2009486512204694,
+        -1.3534407881054278,
+        -0.546503675407118,
+        0.33178057713317116
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/AAJpiaq9jZw",
+    "seed": 224,
+    "rgb_sha256": "86a3d0f19215e1eb6fb97464ab2dbc403cd3cc44356c16968fa69449898ef184",
+    "depth_sha256": "009c8633175b32e41cb68d25707a35c6ccdcfbf71cd2f035fa37445cd40d67c7",
+    "input_sha256": "7fd94cc95f0dd53c25a453c371b9b6287283690d07da8c4ede3886d07311f1f6",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Epson_LabelWorks_LC5WBN9_Tape_reel_labels_071_x_295_Roll_Black_on_White/1/files/meshes/model.obj",
+    "mesh_sha256": "1175a882549b8b9b52e23130aa4d2c937444bff0a47fbcdcaedfca5a74296782",
+    "gt_transform": [
+      [
+        -3.2162052948209974,
+        -0.10035730890728575,
+        -0.15265856079665713,
+        0.01622340882125957
+      ],
+      [
+        0.1534731307130182,
+        -0.02391795750852606,
+        -3.217643027672275,
+        0.1651947658810063
+      ],
+      [
+        0.09910713286521794,
+        -3.219737421891382,
+        0.02866067615615539,
+        -0.31146641045614565
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/07VFzIVabgh",
+    "seed": 43,
+    "rgb_sha256": "f525469f51a0774b25b9edce83ac5b52e0b81d3c87df87574d68167b20d9d826",
+    "depth_sha256": "162fd5fe73eeec028862899d04453e919a030122b25ed7a125d470be76d50f67",
+    "input_sha256": "b11122331e21ab71f0af673194e9af5d40f1338cd96d57b97da4cfdfd5196994",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Razer_BlackWidow_Stealth_2014_Keyboard_07VFzIVabgh/1/files/meshes/model.obj",
+    "mesh_sha256": "7a0e6979c9c3000b02af40ae835e399285d1f030232668023fbd4b8542b0e572",
+    "gt_transform": [
+      [
+        0.0568728480449386,
+        -1.9226089431328102,
+        0.002219150643363847,
+        -0.005579081229670314
+      ],
+      [
+        1.9225970745301912,
+        0.05688063220655813,
+        0.007048147012719216,
+        0.02094922632126084
+      ],
+      [
+        -0.007110685746675097,
+        0.00200976468843421,
+        1.9234370259207056,
+        -0.042857637998398035
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/9ZN1D4gyGeh",
+    "seed": 214,
+    "rgb_sha256": "9bd775e9e7e1410c58b4f6824f7d50fdb90d0ae094d7fe71bfcea2d6c5d72ee7",
+    "depth_sha256": "820f134f98d5e61810ac44ea5c16b45e8e803cd292692a14a3617f6d2cebb50f",
+    "input_sha256": "aa4687d3506ddea7a1f14d4375dcfbaeb799e752d89978becc97bf59ccc96867",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Cole_Hardware_Plant_Saucer_Glazed_9/1/files/meshes/model.obj",
+    "mesh_sha256": "2f3d094b04a16e37925338b3226a75a6a78887a5e86adc4b39c90aa31abde417",
+    "gt_transform": [
+      [
+        1.9839978680163528,
+        3.396509646147201,
+        -0.1714178393377296,
+        -0.009408361369831938
+      ],
+      [
+        -3.4005080853231346,
+        1.9785457267489635,
+        -0.1543080073199041,
+        0.008971972954696135
+      ],
+      [
+        -0.04697460661029251,
+        0.22580616267069306,
+        3.9304852570059796,
+        -0.04070412988169457
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/6Lb6FlpVXjj",
+    "seed": 170,
+    "rgb_sha256": "860aa231a4d9adbd035ab3ee19f650fbc0a5500edb7b31937496f8b33631572f",
+    "depth_sha256": "1a8d0f772d510eaf45bc570a82edb88bb26981d6b35944e80178946c77c5f455",
+    "input_sha256": "ed057340cac1ac20e73bd86c8c03f7e140b84d4fc08bc98595cd3fcc117089af",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Victor_Reversible_Bookend/1/files/meshes/model.obj",
+    "mesh_sha256": "7b7e740402532a5782185c1007a1faa37aaf9928a8ae871f039f48aa5ef60813",
+    "gt_transform": [
+      [
+        0.20779195857842067,
+        -2.9965314922094746,
+        0.010011971531590821,
+        0.010355269665098595
+      ],
+      [
+        2.9616880390366815,
+        0.20384709239276547,
+        -0.4575249105535429,
+        0.007669502739804573
+      ],
+      [
+        0.4557468406957508,
+        0.041522289758882475,
+        2.968678062383319,
+        -0.22930972556635532
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/2fTQGN1hlaz",
+    "seed": 96,
+    "rgb_sha256": "8c4d4716c834d1bf68a3611cc8ca65e6f52e49ce309a96d2515a357f49311a9b",
+    "depth_sha256": "5ddea8b89406d67099dcdd1acc19a6162a21e5d0dbb26a0b2520e9894cf43db6",
+    "input_sha256": "2ee65a9b0722688f81f7a9de502e26fcc2eb5bb5f78c77777236870576501525",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nestle_Candy_19_oz_Butterfinger_Singles_116567/1/files/meshes/model.obj",
+    "mesh_sha256": "517dc4a298a7686cc40641027fdd010e1b9b6014342535783d9a319b9f257686",
+    "gt_transform": [
+      [
+        0.02391652819117638,
+        -5.0258426356183,
+        -0.013798088040924169,
+        0.006586726622194943
+      ],
+      [
+        5.02584655810636,
+        0.023950098713794644,
+        -0.012220994029736053,
+        0.010093040839518305
+      ],
+      [
+        0.01228656187694233,
+        -0.013739735292355764,
+        5.025884682881649,
+        -0.04710317556556535
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/3iJOAfZA4SO",
+    "seed": 109,
+    "rgb_sha256": "f8160840e08b47126e3f58734af1268ff26ec0d7151f1f15016074536fd577a6",
+    "depth_sha256": "1979ceaf520d3b5639e467fd67a9cab0bde1a8959643320a662f585dbe19db92",
+    "input_sha256": "f6a155ed25ed43eecf1b6a805f2a670dd8649e8848cd4341b1d19e78fe817397",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Womens_Sparkle_Suede_Angelfish_in_Grey_Sparkle_Suede_Silver/1/files/meshes/model.obj",
+    "mesh_sha256": "4a98bb1f0ceca99ff7bcc6016f3b07662cce32939115672c6032d65230047723",
+    "gt_transform": [
+      [
+        -0.25690618900247836,
+        -3.4338833121787005,
+        -0.07050309294674582,
+        0.08026575523769569
+      ],
+      [
+        3.431922596098116,
+        -0.2594460110492711,
+        0.13084777210175635,
+        -0.0425668195795456
+      ],
+      [
+        -0.1357666459981792,
+        -0.060491680530929494,
+        3.4409932072213065,
+        -0.1040086034338872
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/82ep3pKPFRd",
+    "seed": 189,
+    "rgb_sha256": "695875b6236dfdee1b5147ba3ac7c1903e04a3a1bea1c553bc56b5a9150c401a",
+    "depth_sha256": "c4b24f896dfa282612271fbb4d438d30500b777fff46ee9acc3a8ec899866c73",
+    "input_sha256": "613db1413b91370eed2e8cd7a33ecdefdfb2aa79fc549d1c5eb7b9ec83115010",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Squirtin_Barnyard_Friends_4pk/1/files/meshes/model.obj",
+    "mesh_sha256": "bdc15e218c0f26f391ef60b616db619a38ad9f5821d89e363c2bfe5be0eae81a",
+    "gt_transform": [
+      [
+        -0.38644470644045165,
+        -3.8594598014152206,
+        0.9204238913855962,
+        -0.022195559461548588
+      ],
+      [
+        3.966987883525512,
+        -0.39330440102893915,
+        0.016382606701207326,
+        0.05645568904265618
+      ],
+      [
+        0.07494818566991253,
+        0.9175136506344317,
+        3.878724156223737,
+        -0.14061668745089873
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/5w0BYsiogeV",
+    "seed": 159,
+    "rgb_sha256": "fd1e35a071f0b7a0cbf64c37aeeebaf82efc6e322aba96465ca2636dded0f7e4",
+    "depth_sha256": "29a41fea730bc98150ef76622a8a949df08be888c87a281cfc9d9fb7ae6d3e2c",
+    "input_sha256": "48bc3af214228f8cacc952a8e6c06b1aa0b2ede2720025dde015a0c1318e01f0",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/PureConnect_2_Color_FernNightlifeSilverBlack_Size_70_5w0BYsiogeV/1/files/meshes/model.obj",
+    "mesh_sha256": "2004ce50c1b7366597e467093aabdcec002e8f56e96025a76c47e36d76618cda",
+    "gt_transform": [
+      [
+        2.892171217939682,
+        -0.0912188549332393,
+        0.4935985013081283,
+        -0.020946635773858184
+      ],
+      [
+        0.07681160896531967,
+        2.9329607759336174,
+        0.09195530126478181,
+        0.012812514612236998
+      ],
+      [
+        -0.49604469225778475,
+        -0.07768475530763139,
+        2.892147896623431,
+        -0.07631861556886778
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/2Xo2XXwaGee",
+    "seed": 92,
+    "rgb_sha256": "68b21588fc3bf72eb227d193aef30be8732f56c1938c076f1b06d59874a22a32",
+    "depth_sha256": "2a6e6ce9a158f3b5d9af8587bf32f79cf7b2c7875ef2ccfd3d6949ed6b6b5542",
+    "input_sha256": "d7314bde465fbc678b7748e7da8f10c5deebfaedb73526e73c364af6951d854e",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/The_Scooper_Hooper/1/files/meshes/model.obj",
+    "mesh_sha256": "6aa35b4d65f01947bf8ab3dab91f10fc516e22059d40f0751cb2c35980bcbea8",
+    "gt_transform": [
+      [
+        0.06878580045166618,
+        -3.555681642937428,
+        -0.00537269028071426,
+        0.009312359671578188
+      ],
+      [
+        3.5556852152431935,
+        0.06878852442470201,
+        -0.001757007479738829,
+        0.009020640076146495
+      ],
+      [
+        0.0018605977628984335,
+        -0.00533770101270486,
+        3.5563464883487836,
+        -0.05314933732304286
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/4drjxhyRiMm",
+    "seed": 130,
+    "rgb_sha256": "e24e07b3df9a392d75bbad96763edd7589d34085a850ac5ec13a9ed10f6487cf",
+    "depth_sha256": "f005e2f9a2e36ae94168ae0eef9042bbcf54acc4282b7723bd0c4a8b36670099",
+    "input_sha256": "658b40f8685b977caabc382b63b43d9d8b75ff45ed10e9778d5a0027d7b26141"
+  },
+  {
+    "object_key": "google_scanned_objects/1vZGMYeeIVP",
+    "seed": 80,
+    "rgb_sha256": "d965cf939811a3dcce4c2c1e0637bc2488b022abc3d3bfae062a935e7cd7126a",
+    "depth_sha256": "61387267564b8df8baabc4e0e2186a53bec94615e58bf4b7f01ddc7c7b2d9708",
+    "input_sha256": "6eb5893cc61ec8c99e35b9266850534c236005e8420a9cbcbede367c37304fb2",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_No_Mascara_Mascara/1/files/meshes/model.obj",
+    "mesh_sha256": "28494573f853ef807ffd683d8d7ae411ffb44561157ad0b5c838a87ff30724fe",
+    "gt_transform": [
+      [
+        -0.24673532824727687,
+        -5.547381028493594,
+        0.0020673900283818512,
+        0.0007191233761362787
+      ],
+      [
+        5.547246475811339,
+        -0.24674374337847457,
+        -0.03863849505030288,
+        0.009968212168816867
+      ],
+      [
+        0.03869219547768129,
+        0.0003484399498919747,
+        5.552731009530015,
+        -0.13510839377004982
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/3cEtKeCPWJ0",
+    "seed": 106,
+    "rgb_sha256": "7d8ea7658a99d26cf8a572186974eb9c1ec769448c4afa166ec4adb8fb15f2bd",
+    "depth_sha256": "79d0b2e18b483dce40e46d7fd695ce2b178f26793e87ea5e99294580592e97f2",
+    "input_sha256": "2e15f651ac9b9c1c88893c1c844f5aacbf0fbd40a7967b714b6dcc0072c29be2",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Canon_225226_Ink_Cartridges_BlackColor_Cyan_Magenta_Yellow_6_count/1/files/meshes/model.obj",
+    "mesh_sha256": "7a9656c77de958641900f2e63c20cd4da6cbce0a576bdc883b691933d6dc6fa8",
+    "gt_transform": [
+      [
+        -0.06442874677829447,
+        -3.765858813431481,
+        0.027139458636941984,
+        -0.014011646500798142
+      ],
+      [
+        3.7621468434181815,
+        -0.06314127545419893,
+        0.16983675756063563,
+        0.057181165570909756
+      ],
+      [
+        -0.16935253606979592,
+        0.030013213099313964,
+        3.762578788795293,
+        -0.2886124567006975
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/0uVJxBmgWoN",
+    "seed": 62,
+    "rgb_sha256": "b45c415f81e9914c27be8dd6231dd97c5c21b89afa77d640cea0394353069df8",
+    "depth_sha256": "5ab6f2d54bc2bc2800e2be884514c6106bcf853a12acc1b6866d7f47085ed391",
+    "input_sha256": "3b8189bce2fd0981648f794af89abc649817bcb08cf79ce6439d804eda33e25f",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Ecoforms_Plant_Plate_S11Turquoise/1/files/meshes/model.obj",
+    "mesh_sha256": "997202e76f7bea576bdcf3cec03cb65d2ed6cf91305ad273c127a4ef36f6ad4b",
+    "gt_transform": [
+      [
+        -0.7011947699350689,
+        7.660942500697025,
+        0.8552607829596904,
+        -0.06676310011382358
+      ],
+      [
+        -7.65633554939923,
+        -0.7919197307558526,
+        0.8164399587748865,
+        -0.07213189046235349
+      ],
+      [
+        0.8955651628220339,
+        -0.7720157072836624,
+        7.649518932461446,
+        -0.08751334351490073
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/3Kj7WMofYmx",
+    "seed": 100,
+    "rgb_sha256": "c425ea17d74318785c1b6f07b96a9d261ad3234d16af36cff95024aad1fb2de1",
+    "depth_sha256": "01778fd9ed874f459322b2182a3d34e10e1e785b34ea52bb89b277c77f0ca1b9",
+    "input_sha256": "f03b368044579ba7efdce4d930b3cac0916b38bd440c5d71beab747df647ffb8",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/JS_WINGS_20_BLACK_FLAG/1/files/meshes/model.obj",
+    "mesh_sha256": "21ab0542f2236bdf460b2502567f6150fae6a3a9966cbb98f03b3166cba1c307",
+    "gt_transform": [
+      [
+        -0.15165228673604633,
+        -1.7162402508646135,
+        -0.6555015521279628,
+        0.17180663669402144
+      ],
+      [
+        -1.6363723638504568,
+        0.4251771927797391,
+        -0.7346231286644072,
+        0.09520937355424708
+      ],
+      [
+        0.8351337439934217,
+        0.5214451607354136,
+        -1.5584633051796322,
+        -0.05509978502784307
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/0jVRGFVnpYx",
+    "seed": 57,
+    "rgb_sha256": "e929a19603a059ed34e9c8d37543a4ccf2f48ef200cbb0aec3cb3b2a804b4b89",
+    "depth_sha256": "f4ecddbcb1ac5339f21618a3224b5411d0825ef30dfb577e2428a472eaca12a5",
+    "input_sha256": "7a8fa770bf55a3688796a56e4477aaed6dfdcca3314a9a5d7f7af07a05f999d5"
+  },
+  {
+    "object_key": "google_scanned_objects/4eAA3nTZCQI",
+    "seed": 131,
+    "rgb_sha256": "e13c16fbe458f0e580d0effccda6428d49b1f889f9eed917272f798997eee98d",
+    "depth_sha256": "b8b576cea63a42eee9bcd4e23bc0aeadb8ac1df4ef169507b6401832613a31f0",
+    "input_sha256": "4300232970a5f62b3327d18ffb74c3fbab41801125f879a1b4db7cf9d0ce2a9a"
+  },
+  {
+    "object_key": "google_scanned_objects/551QMeye6pk",
+    "seed": 141,
+    "rgb_sha256": "8dd8cadfac580ede17aab1d4ef07a620414082946ba908e3c98560bb41688089",
+    "depth_sha256": "4e1acd411f1c32c5945fea65228983f2a7c0a12477057856e39955c92cfb02f6",
+    "input_sha256": "b3203cdde1798c693decd2a2f59931ea18b54083af8f8381f20a592645ca48e6",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/SCHOOL_BUS/1/files/meshes/model.obj",
+    "mesh_sha256": "b694ddf8e8a7bf1435a93194b2f2e39213fd0e8212f399a24f5e098c1a48f610",
+    "gt_transform": [
+      [
+        -0.14329280601188527,
+        7.080762308736469,
+        0.04119311985934665,
+        -0.008014159731151263
+      ],
+      [
+        7.071141495441855,
+        0.1409328924998214,
+        0.37218334924262325,
+        -0.010398705463514573
+      ],
+      [
+        0.3712811567896478,
+        0.048658207839380845,
+        -7.072425839528074,
+        0.18525498581056643
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/4TMZbhifP4m",
+    "seed": 126,
+    "rgb_sha256": "dded13c8f24d2fbf27164dd19a64f7ef10dfb944d9c2c15792b4e1f9f20d4627",
+    "depth_sha256": "c69bac6a13dcd0811364ebdac11e5dd52f2bb4a1b7d5b24aa8c0104f1818adef",
+    "input_sha256": "99247fbb67f6fec816456920ed02b9337d9bec987cba661265bbee7ae55fa03c",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nintendo_Wii_Party_U_with_Controller_Wii_U_Game/1/files/meshes/model.obj",
+    "mesh_sha256": "dc52969ce31efd8edd5eee089f91502553d20bc9f116609dcd547d03e5a48dcb",
+    "gt_transform": [
+      [
+        -0.29320821400791464,
+        -3.4501544271463356,
+        -0.051244953296643365,
+        0.0135747152984011
+      ],
+      [
+        -3.208424930416592,
+        0.29152994550711586,
+        -1.2701111880112854,
+        0.0695393152529663
+      ],
+      [
+        1.269724805726464,
+        -0.060061575676178994,
+        -3.221234887121353,
+        0.42714148309747524
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/8qiRg0KkUej",
+    "seed": 202,
+    "rgb_sha256": "49e1ffe21c491dacda8bbd3add52ebbf55b029a60dc997b593ab11a1b0d8a021",
+    "depth_sha256": "7a2f87d360d71e2d8f7a509bfbb78d6793281299a6195443e72562ca63aec05b",
+    "input_sha256": "67fe9d780bf90c9e808f5bb73f8afb911e51b6ad3a576cea853a4d9a3ad9ba51",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count/1/files/meshes/model.obj",
+    "mesh_sha256": "3270c0acbca865dff3130e0d6cd1c03c1d1f9a77c2d5000fe3f9d34c34d9037e",
+    "gt_transform": [
+      [
+        0.2942547304581545,
+        -5.683701724382965,
+        0.20883990544777886,
+        -0.009666213803108607
+      ],
+      [
+        5.664449339381797,
+        0.3116859840359201,
+        0.5015284370711498,
+        -0.019502407738011276
+      ],
+      [
+        -0.5119502704740639,
+        0.18180153976244826,
+        5.6691728113508635,
+        -0.392900495102664
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/3itLfefFhn8",
+    "seed": 110,
+    "rgb_sha256": "adddbf23475c1538a85f3c15837ff5f14513a7d7a792c914703cbb46773d6bfd",
+    "depth_sha256": "49247bfa8eb2044dc3a0bfcb051c07b8715847dcc552bb1e9284cf2156208462",
+    "input_sha256": "8363dff37670f2aa3c2f3cf7c03c3ccccb5cc4a3bdd85a9648503a58842c1d66",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Brother_Ink_Cartridge_Magenta_LC75M/1/files/meshes/model.obj",
+    "mesh_sha256": "4f9a36859781eed8e900f1442ad193385bed6a856b21a8586a0522c55b351ec1",
+    "gt_transform": [
+      [
+        -0.020049702128603294,
+        -5.578605319572067,
+        -0.022344026693518537,
+        0.013159895234118497
+      ],
+      [
+        5.576234268896185,
+        -0.02069836231380137,
+        0.1640777676208018,
+        -0.005364421073701466
+      ],
+      [
+        -0.16415829395572465,
+        -0.02174451383344515,
+        5.576227917534016,
+        -0.25688466485638445
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/8zb5JeuLHMK",
+    "seed": 204,
+    "rgb_sha256": "d6bdf80a79b0513b917d4054cf3c297d3bc339185be7a1ec4d918a93452d0a8c",
+    "depth_sha256": "e9da43d44772b84e3328b8b71fa4185d26cec1284c9c3fb5208356274d4cab1f",
+    "input_sha256": "5e961d3035aeebaa5fb33977ae808da3f8306316df762ed134b62ac6678a8fff",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Kanex_MultiSync_Wireless_Keyboard/1/files/meshes/model.obj",
+    "mesh_sha256": "e4ded2f0d70c1109833b95593c17e4d170d8582951578a189973a1dedf3eaf6f",
+    "gt_transform": [
+      [
+        0.10453815638497865,
+        -1.9988756879699665,
+        -0.031809819801278096,
+        -0.01762971304022317
+      ],
+      [
+        1.999113815620146,
+        0.10440089038189988,
+        0.009408135718560797,
+        0.07847040593135161
+      ],
+      [
+        -0.007735165794088107,
+        -0.03225747763893853,
+        2.0015853039728486,
+        -0.021991332600264212
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/5zL5VGk2dZY",
+    "seed": 163,
+    "rgb_sha256": "b245c4973ea54f4305d04327cd8684cf4ec52ab6384f2d4b4c21e331024f236b",
+    "depth_sha256": "29008dd315fe4d4beff12d287a1c6d4bcc782c25361b70a27c534de4e71c08cf",
+    "input_sha256": "52c59ffc7e0d93cb8bee61f358b2a28cea459e7427ca2890167a5caddd01c0b6",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Transformers_Age_of_Extinction_Stomp_and_Chomp_Grimlock_Figure/1/files/meshes/model.obj",
+    "mesh_sha256": "894683532b51b23f9a3be6d22fc37fbe93eb4ffbb139e5c054aafd22be43eeff",
+    "gt_transform": [
+      [
+        0.9188427746881606,
+        -2.273897507458722,
+        0.23157626461698816,
+        -0.10392293008008262
+      ],
+      [
+        2.2845353577629264,
+        0.9214906168441939,
+        -0.01620887277757592,
+        -0.0012943164689787519
+      ],
+      [
+        -0.07166337901588252,
+        0.2208045606383686,
+        2.452472057224488,
+        -0.4305801174429373
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/4TM0C7yJ4Y7",
+    "seed": 125,
+    "rgb_sha256": "3fd050b0b47d6b0a1a5e7f300249f337bbd5c461d115ff2bad5325435e9aa297",
+    "depth_sha256": "5c306c022ff8695a4496eb7203c72e0598ff3a38e6efb5702a74a0f787cc56bd",
+    "input_sha256": "a590b5fed10a6530b7b99699de0d84513ce753dc24ecc27e987f165b249241ec",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Object/1/files/meshes/model.obj",
+    "mesh_sha256": "96c2a9eb8ed41696b9afbb7e90d2f524fc796ccad4be2404479b90678ffbbf24",
+    "gt_transform": [
+      [
+        -0.3713747557049672,
+        -6.316905777418472,
+        -0.2362947991609104,
+        0.007829032192177832
+      ],
+      [
+        6.320191552779345,
+        -0.37552847670967227,
+        0.10587795533087359,
+        -0.021304408670553672
+      ],
+      [
+        -0.11963514980979201,
+        -0.2296362437977305,
+        6.326927190076772,
+        -0.21261203586732402
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/5fHjcdO1KeY",
+    "seed": 156,
+    "rgb_sha256": "39a25b2a30910a4046bc6b29768380745e0dd34d097ec294b20fb2e15944a49e",
+    "depth_sha256": "7a063212fd92ccc7445293b234bbf99d148f07cd4fbc5806c1d9c0e35cf7acdc",
+    "input_sha256": "fb4556a7a001e30ec3f56109e5ea2b922d4cf5050a34690178555279446e16dc",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Chefmate_8_Frypan/1/files/meshes/model.obj",
+    "mesh_sha256": "52189648223560d1f14975b74138cc50e5785b6e22b8628c6fec56c34e53af30",
+    "gt_transform": [
+      [
+        -0.04472457093509519,
+        -3.122199598848337,
+        0.015060129266136556,
+        0.006290528266800742
+      ],
+      [
+        3.121997371769554,
+        -0.044534452507825485,
+        0.038813953565559875,
+        0.1557817058915278
+      ],
+      [
+        -0.038594730290970665,
+        0.015613368588148985,
+        3.1222786709873698,
+        -0.05608980039804563
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/7U3JjM592ZE",
+    "seed": 182,
+    "rgb_sha256": "8dc8595ac56f7b8a7558f57a071fcd62af97809c7103b9a60eba27062b0e6829",
+    "depth_sha256": "55284e1202d00c77238a8f40129be5b91432cd7be86f1b758f5773d322710d5e",
+    "input_sha256": "d927089c0c87bb37913bdc695fe85e12e2e9046ea2190d3caf0bc8f484063f39",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Central_Garden_Flower_Pot_Goo_425/1/files/meshes/model.obj",
+    "mesh_sha256": "744194360bd542c7ec0c27da97519261e0b23dcff9eb0b6e2363c22d245e049f",
+    "gt_transform": [
+      [
+        -1.8296206479931312,
+        -7.914251068443958,
+        -0.14603929221029358,
+        0.019282986400061087
+      ],
+      [
+        7.739850371409476,
+        -1.7572836923109285,
+        -1.7351885827566524,
+        0.1272286921589501
+      ],
+      [
+        1.658738580195254,
+        -0.5298992500184834,
+        7.935490046128219,
+        -0.303348476429835
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/5Byskz6Ryaq",
+    "seed": 143,
+    "rgb_sha256": "d43b77c98587069a5f0b58ccfbcdb7f1a1413ea1d107fee5b9d136da05b0a4ea",
+    "depth_sha256": "d8d76f3d427ab680b78788001fbf3201a4be2615e5b3689438f02e488cdf5f14",
+    "input_sha256": "c94d80e71e9672a8930bf1fe22619026d39d9219ac6702be48de7308f7db2dfc"
+  },
+  {
+    "object_key": "google_scanned_objects/2eZY2JqYPQE",
+    "seed": 95,
+    "rgb_sha256": "4df33a37ff2d94f366e63fb07e575adf9e46875b072c3cfabef2da30853070de",
+    "depth_sha256": "aedc2c1e48e3718ae1e5374798bc2a696c7f4b7811cd745b13b332d8eb9e8e4d",
+    "input_sha256": "e5aa7150b715ac73f24de90df3ea545705591c5e4fc6571430203f472a9f095b",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Ecoforms_Plant_Container_Quadra_Sand_QP6/1/files/meshes/model.obj",
+    "mesh_sha256": "081feea610d4b8393fcb4b3ce4c71d824b74487d7fc9383d253c8a439c2b87e0",
+    "gt_transform": [
+      [
+        -0.17500990360158497,
+        -3.953152390648265,
+        0.1089928818789975,
+        -0.015747082003845662
+      ],
+      [
+        3.9544332905362563,
+        -0.1737793527131587,
+        0.046688602637095324,
+        -0.009702224703150986
+      ],
+      [
+        -0.04184044319761365,
+        0.11094436096314732,
+        3.9567489766764994,
+        -0.2948867496063252
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/6FT7F0eBeM5",
+    "seed": 166,
+    "rgb_sha256": "99671ed011914404f5b37589f073872606af7998718b06488598989980559ded",
+    "depth_sha256": "41a36704e482a9fbd37c2e8d7264491478f566016580c1fcffb92ef6d01329af",
+    "input_sha256": "eb93a5d22467224da7f5475f31901698affd0a26ac34b5d95ec85bec6bfac795",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Office_Depot_Canon_CL211XL_Remanufactured_Ink_Cartridge_TriColor/1/files/meshes/model.obj",
+    "mesh_sha256": "c1fbbd3e6145a33258d83e2d81e21999d94884344d69a69a50951b9d4642795d",
+    "gt_transform": [
+      [
+        -0.17993038931334263,
+        6.017422474997915,
+        0.04175871875346286,
+        0.0037950799912492665
+      ],
+      [
+        -5.809452041832696,
+        -0.1845954392559618,
+        1.5683378066131757,
+        -0.042355176363588105
+      ],
+      [
+        1.5688798573657157,
+        0.006577187566172644,
+        5.812234055159537,
+        -0.40282735528914326
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/6kZdCNtKbI9",
+    "seed": 173,
+    "rgb_sha256": "1b8663add9b823f428cab1c191e4e71986fe5bffe6665512c40155e32bbdfb23",
+    "depth_sha256": "b0220d514ef3ba1d4752afef6b4c327d2a27f454ed1e0230e460e066c6c0050e",
+    "input_sha256": "edef69d06b2b3c6fc00744c466800e61f6e05a407b188dc8e96858e8fa7bae18"
+  },
+  {
+    "object_key": "google_scanned_objects/0JmsKlmzoCS",
+    "seed": 46,
+    "rgb_sha256": "005a8d0872833d2e39ff69bf7cd685a905597c8eadbcdb1b7f2cab07e9e68706",
+    "depth_sha256": "e43d7fc2ea122b70c447c11672caf1a6c0ef707399d85b3f69155d16ba0a6578",
+    "input_sha256": "f1163aa49ee1cf2f299c68fdf0056b9da62f2fd83f48a2311134b430ad92a79b",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Dino_4/1/files/meshes/model.obj",
+    "mesh_sha256": "848c0129cd26ca5b27eb36dd43767194363cc01819a0cc932f90d3b9efb9757f",
+    "gt_transform": [
+      [
+        -0.01793324185821912,
+        -6.064289900337574,
+        0.9964904755298901,
+        -0.005618989401628558
+      ],
+      [
+        6.047251021979259,
+        -0.1949887286375572,
+        -1.0778039419099952,
+        0.04219291998645737
+      ],
+      [
+        1.0951531127330434,
+        0.9773915616014094,
+        5.9677694542687485,
+        -0.16698632835769292
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/49DvaTKpFsM",
+    "seed": 120,
+    "rgb_sha256": "c2803f737352614f5ffa11867f8e198654982bba8a4aa8b66a8e2aa071eeb110",
+    "depth_sha256": "fdea7240034997bca121eec0e86a5d7a211f61812696b48e51d09cfc86171b9e",
+    "input_sha256": "d7cf6cec5b0be6f1502e91cb17535664d80e1cf5daebc3872a0048cca379dc4a",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/3D_Dollhouse_TablePurple/1/files/meshes/model.obj",
+    "mesh_sha256": "8ac88d19b6436eb8c138ad28d843e4cb901f9f6c1efcfcf174195ca2457c711a",
+    "gt_transform": [
+      [
+        1.5765656970846798,
+        -9.409094601716316,
+        0.43190493839352834,
+        -0.006282079567451845
+      ],
+      [
+        9.418585343614822,
+        1.5789577332460292,
+        0.017467076074278613,
+        -0.003869840105916905
+      ],
+      [
+        -0.08861842302769325,
+        0.42307652931283135,
+        9.540247141585203,
+        -0.406300896182832
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/9kN2nO1dS4v",
+    "seed": 217,
+    "rgb_sha256": "34322d4ce2f06edda11322ef028fdf6445a582eac6676d053bc72f5a0e3de11c",
+    "depth_sha256": "2d28e6af326abc1c320651dcc4cce2d2ce5fe9e1cb754559d23651f48b1deb25",
+    "input_sha256": "01ffe967d75dc38583d312d28b311a4f1ff69623bc15defb3d90c31a16037a18",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Glycerin_11_Color_AqrsDrsdnBluBlkSlvShckOrng_Size_50/1/files/meshes/model.obj",
+    "mesh_sha256": "e1aef231b7b3fa7d300cee038c6a71617fa45d4bdf27afbd73d0e049c1a9e460",
+    "gt_transform": [
+      [
+        3.1581614825677007,
+        -0.2892945400056239,
+        0.1984507965526184,
+        -0.02835912440184227
+      ],
+      [
+        0.29283412940777936,
+        3.163696750110837,
+        -0.04826018540949611,
+        -0.031479926925441895
+      ],
+      [
+        -0.19318960164414178,
+        0.0662536185027308,
+        3.171016593358591,
+        -0.1266913088160329
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/9gTA7IeXa6R",
+    "seed": 216,
+    "rgb_sha256": "65cc49a3d92bb153bb862584bfc296d1f630a24e0d15f954530fb7f761e6a5b6",
+    "depth_sha256": "2e9b267fbd8c4e0ad86791d55763b1fb6309733532b862cbd1c0ea86bdeb6ad6",
+    "input_sha256": "cae61be4153d7303706648c2c519bc5c5dd782f08cd1e049cafb8f1171224973",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_No_Foundation_Foundation_No_1/1/files/meshes/model.obj",
+    "mesh_sha256": "9e84856dc0258486e5da1a305a8acc50460c967d6f18f3cb0ae793a55df1bb01",
+    "gt_transform": [
+      [
+        -3.353998695093311,
+        -0.013915679417501757,
+        -0.3973914554422174,
+        -0.0008676585178432755
+      ],
+      [
+        -0.3976076580074808,
+        0.07776609557315091,
+        3.353100273829115,
+        -0.2039845225082575
+      ],
+      [
+        -0.004665328063615379,
+        3.376563289785255,
+        -0.07886346726084331,
+        0.30690304273858066
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/48QlfF75rHV",
+    "seed": 119,
+    "rgb_sha256": "dbcdd32ed927ba403720169ab27a4afb258cf5e86beb3b004bf4877fdf0642cc",
+    "depth_sha256": "59e4b6f99a8b91c9a4d6aeae17dd2a43e27f8b39a87fd7e83e1d99cfbc4e224a",
+    "input_sha256": "65b730964beaf84af7c42223525d945804349d4f41fc1d688a126817f609ed3c",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Marc_Anthony_Strictly_Curls_Curl_Envy_Perfect_Curl_Cream_6_fl_oz_bottle/1/files/meshes/model.obj",
+    "mesh_sha256": "c4ceb7eebe1972af0a3ca6e2cd73f76480788f0927d4436c527606791e272b37",
+    "gt_transform": [
+      [
+        0.09024883464794682,
+        -3.4953370263479164,
+        0.032426250712735825,
+        -0.005565733107035127
+      ],
+      [
+        3.495487249902379,
+        0.0902344673213971,
+        -0.0019668061458923253,
+        -0.0012167125021732006
+      ],
+      [
+        0.001129275820665086,
+        0.03246621009328905,
+        3.4965013816081334,
+        -0.24756591470789793
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/7l46Ooqj5a0",
+    "seed": 184,
+    "rgb_sha256": "a52d9def2a06cdeaeac315f31f7afd79ab667f1fb2d5adc904310b8752b15d8b",
+    "depth_sha256": "2f8dffbd9b63936f97461bea3d66af590a7a7c426cbb6b75ba042315846a1ce4",
+    "input_sha256": "faff86d51df22aecf380e91c842a52bded6832d428f87e8e06622cd028aa087b",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Canon_Pixma_Ink_Cartridge_8_Green/1/files/meshes/model.obj",
+    "mesh_sha256": "099be055b77646bf17be30613631899df738ee9cf0d5d54e212b64f13761bc78",
+    "gt_transform": [
+      [
+        0.454255589718301,
+        5.926102501199116,
+        -3.116620946026118,
+        0.21419822483408688
+      ],
+      [
+        -6.193469717917972,
+        1.558856191164473,
+        2.0613746251516103,
+        -0.07127590923644603
+      ],
+      [
+        2.544199251073011,
+        2.7367209644512998,
+        5.574564884391411,
+        -0.2560384488865631
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/3QGeqHXAZuB",
+    "seed": 103,
+    "rgb_sha256": "1ca6b9eb2481398ee1c6a8c2d07a1290744ed17ec4fc90c1f23965b6605ccd8f",
+    "depth_sha256": "f955698c43abfca556a6cb8d53d56f07d6ae9cd4882514853a87e988a1960b82",
+    "input_sha256": "78805f3b3f9cef8953625228938f281754f8afaf98890b557ceca7d91c961bb6",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Olive_Kids_Trains_Planes_Trucks_Munch_n_Lunch_Bag/1/files/meshes/model.obj",
+    "mesh_sha256": "c6cde2206726dadbcb9831c593fe98cc0200ec2f0f4e6bceba8a53150857f896",
+    "gt_transform": [
+      [
+        -2.2446333079404406,
+        -0.09759920667425227,
+        0.04502293433892671,
+        -0.01088339071231759
+      ],
+      [
+        0.031311964869302336,
+        0.306715169795008,
+        2.2259552381728662,
+        -0.28870211924869715
+      ],
+      [
+        -0.10282135291832328,
+        2.224034971925968,
+        -0.3050042129379023,
+        -0.19189371170034158
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/4GyHiivU8QV",
+    "seed": 122,
+    "rgb_sha256": "bc6820cf0e8277dcb8dad95b4990f11607a9b84a301acbaf3e0655f4b7abd93b",
+    "depth_sha256": "0042708ad538d12ffd76f9580711124cd79d855a60f59c9d8a9d254c1a34d6b1",
+    "input_sha256": "da552b86f1ae8aedec6169dc200ff616856a6e9710d927e5b9e4c19be9abef85",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/SANDWICH_MEAL/1/files/meshes/model.obj",
+    "mesh_sha256": "d0ba35733ef07a5519e3e68dc77124cdd318926c737b46ca9aa3897556740f0d",
+    "gt_transform": [
+      [
+        2.944792619073227,
+        -5.966020769932537,
+        -0.5348973643287193,
+        0.06872609082449511
+      ],
+      [
+        5.977171151143924,
+        2.965685043813259,
+        -0.171638683913381,
+        0.025377195618278444
+      ],
+      [
+        0.3910806151741664,
+        -0.40327531615054496,
+        6.650995982467508,
+        -0.1352435095609295
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "object_key": "google_scanned_objects/3PmkYzhv3CO",
+    "seed": 101,
+    "rgb_sha256": "0f80ca639ac20390a207de942229c398d4638e9387cdff2690b853036f3f107e",
+    "depth_sha256": "56f5e49c08a700e1273e036c8e7163d120967839fae7e0e63f8577f55fa1bccd",
+    "input_sha256": "8f36344d314120c22d69c4685ba0fcc96b5e129776a67e91d5b361693e6e8dcb",
+    "mesh_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Razer_Taipan_White_Ambidextrous_Gaming_Mouse/1/files/meshes/model.obj",
+    "mesh_sha256": "2f42948ebdf4e34fc55380cddddeff3526797d0fd7cea030a2f1b083755ea582",
+    "gt_transform": [
+      [
+        -0.055107319131507126,
+        -4.40641851461104,
+        -0.17221687069261588,
+        0.023037009873492376
+      ],
+      [
+        4.406287241630927,
+        -0.06187773262766125,
+        0.17327285859408045,
+        -0.002984237446825605
+      ],
+      [
+        -0.17554350087269655,
+        -0.16990177567606074,
+        4.403355250147721,
+        -0.06275639690144214
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  }
+]

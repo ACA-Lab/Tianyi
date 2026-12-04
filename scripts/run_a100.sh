@@ -1393,6 +1393,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffree:/opt/tianyi/diffree/stable_diffusion:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint)
                 ;;
+            a100-cu124-triposr)
+                required_label=io.github.aca-lab.tianyi.triposr
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/triposr)
+                ;;
             a100-cu124-ort1202|a100-cu124-triposr-ios)
                 required_label=io.github.aca-lab.tianyi.ort1202
                 required_value=1

@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "stabilityai/TripoSR",
+    "revision": "5b521936b01fbe1890f6f9baed0254ab6351c04a",
+    "allow_patterns": ["config.yaml", "model.ckpt"]
+  },
+  "image_encoder": {
+    "repo_id": "facebook/dino-vitb16",
+    "revision": "f205d5d8e640a89a2b8ef0369670dfc37cc07fc2",
+    "allow_patterns": ["config.json"]
+  }
+}
