@@ -637,6 +637,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Evt V4 Preview (M000800)](tianyi/models/evt_v4_preview/) | [infer.py](tianyi/models/evt_v4_preview/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [HassanBlend 1.4 (M000802)](tianyi/models/hassanblend_1_4/) | [infer.py](tianyi/models/hassanblend_1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [HassanBlend 1.5.1.2 (M000803)](tianyi/models/hassanblend_1_5_1_2/) | [infer.py](tianyi/models/hassanblend_1_5_1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
+| [Hi3D (M000804)](tianyi/models/hi3d/) | [infer.py](tianyi/models/hi3d/infer.py) | [evaluate.py · GSO5 approximate-orbit PSNR](evaluation/hi3d_gso/evaluate.py) | 11.271393830925703 |
 | [e621 Rising v3 (M000805)](tianyi/models/e621_rising_v3/) | [infer.py](tianyi/models/e621_rising_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2 |
 | [NSFW Uncensored (M000807)](tianyi/models/nsfw_uncensored/) | [infer.py](tianyi/models/nsfw_uncensored/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [DateMix (M000808)](tianyi/models/datemix/) | [infer.py](tianyi/models/datemix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |

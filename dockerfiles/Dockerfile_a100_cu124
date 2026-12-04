@@ -3983,3 +3983,18 @@ RUN root=/opt/tianyi/mvsplat \
         "$py" -c 'import torch; from diff_gaussian_rasterization import _C; from src.main import train; assert torch.version.cuda == "12.6"' \
     && rm -rf /tmp/mvsplat-wheels /tmp/mvsplat-inference.patch
 LABEL io.github.aca-lab.tianyi.mvsplat=1
+
+ARG HI3D_REVISION=aeb275b084c17c8f8ab30a4bc17e9ebc703fa83e
+COPY hi3d-inference.patch /tmp/hi3d-inference.patch
+RUN root=/opt/tianyi/hi3d \
+    && source="Hi3D-Official-$HI3D_REVISION" && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/yanghb22-fdu/Hi3D-Official/tar.gz/$HI3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/annotator" "$source/configs" \
+            "$source/dataset" "$source/sgm" "$source/tools" "$source/vtdm" \
+    && sed -i 's/\r$//' "$root/vtdm/encoders.py" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hi3d-inference.patch \
+    && ln -s /opt/tianyi/zero123/clip "$root/clip" \
+    && /opt/lhm-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        open-clip-torch==2.24.0 timm==0.6.12 webdataset==0.2.111 braceexpand==0.1.7 \
+    && rm /tmp/hi3d-inference.patch
+LABEL io.github.aca-lab.tianyi.hi3d=1

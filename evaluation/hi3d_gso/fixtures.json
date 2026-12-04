@@ -1,0 +1,87 @@
+[
+  {
+    "position": 2,
+    "elevation": 2,
+    "seed": 44,
+    "views": [
+      {
+        "target": 2,
+        "frame": 4,
+        "nominal_azimuth": 90,
+        "relative_camera": {
+          "elevation_deg": 1.9758399772061148,
+          "azimuth_deg": 95.26899545554542,
+          "distance_delta": -0.007267178964059262
+        }
+      }
+    ]
+  },
+  {
+    "position": 3,
+    "elevation": 29,
+    "seed": 45,
+    "views": [
+      {
+        "target": 4,
+        "frame": 12,
+        "nominal_azimuth": 270,
+        "relative_camera": {
+          "elevation_deg": -4.397198122146532,
+          "azimuth_deg": 268.0806119800949,
+          "distance_delta": 0.0013816747743620184
+        }
+      }
+    ]
+  },
+  {
+    "position": 5,
+    "elevation": 4,
+    "seed": 47,
+    "views": [
+      {
+        "target": 2,
+        "frame": 4,
+        "nominal_azimuth": 90,
+        "relative_camera": {
+          "elevation_deg": 2.7576938689296955,
+          "azimuth_deg": 91.49189450869473,
+          "distance_delta": -0.029964938399759555
+        }
+      }
+    ]
+  },
+  {
+    "position": 7,
+    "elevation": 24,
+    "seed": 49,
+    "views": [
+      {
+        "target": 2,
+        "frame": 4,
+        "nominal_azimuth": 90,
+        "relative_camera": {
+          "elevation_deg": 2.8918770214609357,
+          "azimuth_deg": 90.29134823439762,
+          "distance_delta": -0.00045674220081814987
+        }
+      }
+    ]
+  },
+  {
+    "position": 8,
+    "elevation": 8,
+    "seed": 50,
+    "views": [
+      {
+        "target": 4,
+        "frame": 12,
+        "nominal_azimuth": 270,
+        "relative_camera": {
+          "elevation_deg": 1.8033944437970442,
+          "azimuth_deg": 268.2928015136404,
+          "distance_delta": 0.10717233508968138
+        }
+      }
+    ]
+  }
+]

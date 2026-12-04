@@ -1509,6 +1509,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pidinet)
                 ;;
+            a100-cu124-hi3d)
+                required_label=io.github.aca-lab.tianyi.hi3d
+                required_value=1
+                bin="/opt/lhm-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/hi3d:/opt/tianyi/hi3d/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint:/opt/tianyi/u2net:/opt/tianyi/dfloat11/python
+                    -e U2NET_HOME=/root/.cache/torch/u2net -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-stable-zero123)
                 required_label=io.github.aca-lab.tianyi.stable-zero123
                 required_value=1

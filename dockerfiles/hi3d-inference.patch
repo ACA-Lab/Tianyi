@@ -1,0 +1,37 @@
+--- a/vtdm/encoders.py
++++ b/vtdm/encoders.py
+@@ -1,3 +1,5 @@
++from pathlib import Path
++
+ import torch
+ from annotator.midas.api import MiDaSInference
+ from einops import rearrange, repeat
+@@ -13,9 +15,9 @@
+
+
+ class DepthEmbedder(AbstractEmbModel):
+-    def __init__(self, freeze=True, use_3d=False, shuffle_size=3, scale_factor=2.6666):
++    def __init__(self, freeze=True, use_3d=False, shuffle_size=3, scale_factor=2.6666, weights_dir="ckpts"):
+         super().__init__()
+-        self.model = MiDaSInference(model_type="dpt_hybrid", model_path="ckpts/dpt_hybrid_384.pt").cuda()
++        self.model = MiDaSInference(model_type="dpt_hybrid", model_path=str(Path(weights_dir) / "dpt_hybrid_384.pt")).cuda()
+         self.use_3d = use_3d
+         self.shuffle_size = shuffle_size
+         self.scale_factor = scale_factor
+@@ -54,13 +56,13 @@
+
+
+ class AesEmbedder(AbstractEmbModel):
+-    def __init__(self, freeze=True):
++    def __init__(self, freeze=True, weights_dir="ckpts"):
+         super().__init__()
+-        aesthetic_model, _ = clip.load("ckpts/ViT-L-14.pt")
++        aesthetic_model, _ = clip.load(str(Path(weights_dir) / "ViT-L-14.pt"))
+         del aesthetic_model.transformer
+         self.aesthetic_model = aesthetic_model
+         self.aesthetic_mlp = MLP(768)
+-        self.aesthetic_mlp.load_state_dict(torch.load("ckpts/metric_models/sac+logos+ava1-l14-linearMSE.pth"))
++        self.aesthetic_mlp.load_state_dict(torch.load(Path(weights_dir) / "metric_models/sac+logos+ava1-l14-linearMSE.pth"))
+
+         if freeze:
+             self.freeze()
