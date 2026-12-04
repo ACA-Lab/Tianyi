@@ -265,6 +265,12 @@ case "$profile" in
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/brushedit/src:/opt/tianyi/brushedit
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-lbm)
+                required_label=io.github.aca-lab.tianyi.lbm
+                required_value=1
+                bin=/opt/tianyi/lbm/env/bin
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/lbm/src)
+                ;;
             a100-cu124-dreamomni2)
                 required_label=io.github.aca-lab.tianyi.dreamomni2
                 required_value=1

@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "jasperai/LBM_relighting",
+    "revision": "9bd5091f1768acac248528738c11c064cdc83b9c"
+  },
+  "backbone": {
+    "repo_id": "AI-ModelScope/stable-diffusion-xl-base-1.0",
+    "revision": "3bc892782d6062ef9e880390ee8b2d5d69273f38",
+    "files": {
+      "scheduler/scheduler_config.json": "af3e45a949aff8b8341ab8b811429ec03fee857a700a1d9477363e4fff9666e2",
+      "vae/config.json": "89a914a415bc3211fe15306c5b1d89774d928d6cc6c91dc8e86208710829355c",
+      "vae/diffusion_pytorch_model.safetensors": "27ed3b02e09638568e99d4398c67bc654dde04e6c0db61fb2d21dba630e7058a"
+    }
+  },
+  "sampling": {
+    "num_sampling_steps": 1
+  }
+}

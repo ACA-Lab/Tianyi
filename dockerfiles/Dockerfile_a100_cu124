@@ -4336,3 +4336,17 @@ RUN root=/opt/tianyi/brushedit \
     && PYTHONPATH="$root/src:$root" /opt/python310/bin/python -c \
         'from diffusers import BrushNetModel, StableDiffusionBrushNetPipeline; from app.src.brushedit_all_in_one_pipeline import BrushEdit_Pipeline'
 LABEL io.github.aca-lab.tianyi.brushedit=1
+
+# LBM uses its recorded Torch 2.7 CUDA 12.6 runtime inside the A100 image.
+ARG LBM_REVISION=cafebc46a9ac16dcc61691d289cc4676b5c75380
+RUN root=/opt/tianyi/lbm && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/gojasper/LBM/tar.gz/$LBM_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src/lbm' '*/LICENCE.txt' \
+    && /opt/python310/bin/python -m venv --system-site-packages "$root/env" \
+    && py="$root/env/bin/python" \
+    && "$py" -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu126 \
+        torch==2.7.0 torchvision==0.22.0 \
+    && "$py" -m pip install --no-cache-dir --no-deps accelerate==1.4.0 diffusers==0.32.2 \
+        einops==0.7.0 lpips==0.1.4 peft==0.9.0 tokenizers==0.19.1 transformers==4.42.3 \
+    && PYTHONPATH="$root/src" "$py" -c 'from lbm.inference import evaluate, get_model'
+LABEL io.github.aca-lab.tianyi.lbm=1
