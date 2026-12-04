@@ -1,0 +1,205 @@
+{
+  "scenes": [
+    {
+      "id": "5d4be66dcf0b3a0f3f343a87",
+      "original_url": "https://media.dollarstreet.org/5d4be66dcf0b3a0f3f343a87/5d4be66dcf0b3a0f3f343a87.jpg",
+      "sha256": "482fe9f96ba2f39a7d928f1efb162b1761f1bd750befb3d4fca0169beeae47ff",
+      "bbox_xyxy": [
+        2886,
+        3259,
+        3968,
+        4361
+      ],
+      "photographer": "Moa Karlberg",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5d4be66dcf0b3a0f3f343a87",
+      "license": "CC BY 4.0",
+      "guide_sha256": "b61e241db4269380bee0162150bb6eb5801f140e9853b7b6bee6ae37fba3070c"
+    },
+    {
+      "id": "5d4be15fcf0b3a0f3f33af4f",
+      "original_url": "https://media.dollarstreet.org/5d4be15fcf0b3a0f3f33af4f/5d4be15fcf0b3a0f3f33af4f.JPG",
+      "sha256": "db86f3c59e2b338723da4391e0df4d87a49829555d419db4d473dfedcbe5f964",
+      "bbox_xyxy": [
+        1613,
+        2177,
+        2304,
+        3041
+      ],
+      "photographer": "Diego Funari",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5d4be15fcf0b3a0f3f33af4f",
+      "license": "CC BY 4.0",
+      "guide_sha256": "26993142dc3e3b46a925b5b518c5a70a832b66d2aae2ea7eb8f03c4bcdf070fc"
+    },
+    {
+      "id": "5ec4f903f0611d7ddd7413b5",
+      "original_url": "https://media.dollarstreet.org/5ec4f903f0611d7ddd7413b5/5ec4f903f0611d7ddd7413b5.jpg",
+      "sha256": "8e97c7472a7b8c5611d036d0d32f3eda57f3e0a45e7ec2f74d5ca725f8214c77",
+      "bbox_xyxy": [
+        4032,
+        2458,
+        4838,
+        3494
+      ],
+      "photographer": "Omar Havana",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5ec4f903f0611d7ddd7413b5",
+      "license": "CC BY 4.0",
+      "guide_sha256": "2a79fe4ef44c23c7d92506a1fb3005c5a5f8fdea0e6c7d4fba503e3366a27acc"
+    },
+    {
+      "id": "5d4be0ebcf0b3a0f3f33a1e5",
+      "original_url": "https://media.dollarstreet.org/5d4be0ebcf0b3a0f3f33a1e5/5d4be0ebcf0b3a0f3f33a1e5.jpg",
+      "sha256": "65472ded441c571a63e31cd6d7d0d09b28bd8179c7f878dd8ee93a1243f9b1e8",
+      "bbox_xyxy": [
+        1872,
+        2090,
+        2454,
+        2808
+      ],
+      "photographer": "Satyabrata Rana",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5d4be0ebcf0b3a0f3f33a1e5",
+      "license": "CC BY 4.0",
+      "guide_sha256": "4a9bbae04541b361f5390340caea7c874b796eced323910a1c9280877d4da04d"
+    },
+    {
+      "id": "5d4be4cbcf0b3a0f3f340bd8",
+      "original_url": "https://media.dollarstreet.org/5d4be4cbcf0b3a0f3f340bd8/5d4be4cbcf0b3a0f3f340bd8.jpg",
+      "sha256": "e7d497558994f825a2d7451cdc5fde1c5fd0561c2214b25ecfb522576aa29222",
+      "bbox_xyxy": [
+        768,
+        1447,
+        1344,
+        1987
+      ],
+      "photographer": "Rosine Fidele",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5d4be4cbcf0b3a0f3f340bd8",
+      "license": "CC BY 4.0",
+      "guide_sha256": "e12e22b1cb5415381cd7a68417ed0dbbbf2e7d97901eaf1349556a81444f737f"
+    },
+    {
+      "id": "5ec4fb34f0611d7ddd742621",
+      "original_url": "https://media.dollarstreet.org/5ec4fb34f0611d7ddd742621/5ec4fb34f0611d7ddd742621.JPG",
+      "sha256": "c5510cdfba19e7f290f39a4c441637e6e6cfd9db1944661b8d3347652f59a759",
+      "bbox_xyxy": [
+        1613,
+        2087,
+        2177,
+        2843
+      ],
+      "photographer": "Valentina Garces Atehortua",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5ec4fb34f0611d7ddd742621",
+      "license": "CC BY 4.0",
+      "guide_sha256": "aff3a967c54cd581fea0d079c5de71a3e6fbb25b660308cfb3cdfb22448bbc76"
+    },
+    {
+      "id": "5d4be138cf0b3a0f3f33aad1",
+      "original_url": "https://media.dollarstreet.org/5d4be138cf0b3a0f3f33aad1/5d4be138cf0b3a0f3f33aad1.jpg",
+      "sha256": "d8e8bf87ee76295857250f6c82b6f79612ae5c6e55ff2679ee2ef187f4455b8e",
+      "bbox_xyxy": [
+        192,
+        691,
+        384,
+        912
+      ],
+      "photographer": "Vanshika Sharma",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5d4be138cf0b3a0f3f33aad1",
+      "license": "CC BY 4.0",
+      "guide_sha256": "6a14f07f99943e811e4f622ef91d862f7e159f6c0397a23bdcdd45a5691034c9"
+    },
+    {
+      "id": "5d4bee47cf0b3a0f3f3511a4",
+      "original_url": "https://media.dollarstreet.org/5d4bee47cf0b3a0f3f3511a4/5d4bee47cf0b3a0f3f3511a4.jpg",
+      "sha256": "f32529dfbf62af16d27d0bc49334eabc152d8408ba3b9f6ae3b41e68a71487cb",
+      "bbox_xyxy": [
+        2246,
+        2434,
+        3089,
+        3370
+      ],
+      "photographer": "Johan Eriksson",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5d4bee47cf0b3a0f3f3511a4",
+      "license": "CC BY 4.0",
+      "guide_sha256": "1f7902d69ab6c23f4c2c3b2575429db6507eeb83f7f6f63b171dcab52a4389a7"
+    },
+    {
+      "id": "5d4be130cf0b3a0f3f33a9df",
+      "original_url": "https://media.dollarstreet.org/5d4be130cf0b3a0f3f33a9df/5d4be130cf0b3a0f3f33a9df.jpg",
+      "sha256": "1dedcc30553168d18b7625234727cdcd0018eeb828c09269bcd89fbca8d7c61c",
+      "bbox_xyxy": [
+        1895,
+        1966,
+        2460,
+        2722
+      ],
+      "photographer": "Akshay Jain",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5d4be130cf0b3a0f3f33a9df",
+      "license": "CC BY 4.0",
+      "guide_sha256": "654f4b0b988af5e1567acd0337e9db34193285958773ce38e2f069f60aef277b"
+    },
+    {
+      "id": "5d4bf13acf0b3a0f3f3562fe",
+      "original_url": "https://media.dollarstreet.org/5d4bf13acf0b3a0f3f3562fe/5d4bf13acf0b3a0f3f3562fe.jpg",
+      "sha256": "4adc19a0ed3674092b2bfa9daf7c34449258026ef3acfae3d7360fadc22d5c9d",
+      "bbox_xyxy": [
+        380,
+        630,
+        530,
+        890
+      ],
+      "photographer": "Gito Nirboyo",
+      "attribution_page": "https://www.gapminder.org/dollar-street?active=5d4bf13acf0b3a0f3f3562fe",
+      "license": "CC BY 4.0",
+      "guide_sha256": "019d83719361004b7bbabe0a2828575ccba58c2d57678143dd745c4ab719b766"
+    }
+  ],
+  "product_dataset": {
+    "dataset": "huggingface/amazon-berkeley-objects",
+    "revision": "b3eef2456b77d99ff7d6a9a3be758168f2e4ffa8"
+  },
+  "products": [
+    {
+      "image_id": "00880fde",
+      "row_index": 12,
+      "sha256": "685a74ed0ddb98860988a293ffe1e25f87a8d4030baefbaf77a4b0491d60364f",
+      "derived_rgba_sha256": "ab0a9e8508548e485b41987c0d2c284b89a60381a4eaa4859be5729c0a171fed",
+      "creator": "Amazon.com / Amazon Berkeley Objects",
+      "original_dataset_path": "images/original/00/00880fde.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "image_id": "0006f69c",
+      "row_index": 23,
+      "sha256": "0eef8743cad9fdb13ef207b9def21d2bfdeb7f44e668123d1cab207d8ad988ee",
+      "derived_rgba_sha256": "7b2e2065993b40a82c6c0d2e64a65eb22e00d5d794d96e059d7abc277488a279",
+      "creator": "Amazon.com / Amazon Berkeley Objects",
+      "original_dataset_path": "images/original/00/0006f69c.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "image_id": "00beb7d8",
+      "row_index": 26,
+      "sha256": "51bc6892c8ad3b2a64f2234b1e740f0a3feea19dd03f24cd798f7deac36e7f43",
+      "derived_rgba_sha256": "17fc694e731a71007574f76ad57d9702226bc9ea7d1c634b595b45de6f7209c3",
+      "creator": "Amazon.com / Amazon Berkeley Objects",
+      "original_dataset_path": "images/original/00/00beb7d8.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "image_id": "002cba04",
+      "row_index": 50,
+      "sha256": "fe8559fe762a6ffbb69b91abcb9777542dda38f5f81898ab7f801e9598be1669",
+      "derived_rgba_sha256": "6099095a7e897ae5f1950560431650a738e8b42cede5ed9e51b65d55afc3b1c8",
+      "creator": "Amazon.com / Amazon Berkeley Objects",
+      "original_dataset_path": "images/original/00/002cba04.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "image_id": "00ea628c",
+      "row_index": 77,
+      "sha256": "d6676fa52c21c71c0d2afd3ea21b7aaa4ea3acb61e454dd77ab57781d4ddc907",
+      "derived_rgba_sha256": "b4eff1e577fce41b9726c6eaff5a582c6e400f8e3cf04fccfd3e6636585d2446",
+      "creator": "Amazon.com / Amazon Berkeley Objects",
+      "original_dataset_path": "images/original/00/00ea628c.jpg",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

@@ -2463,6 +2463,13 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-finegrain-placement)
+                required_label=io.github.aca-lab.tianyi.finegrain-placement
+                required_value=1
+                bin="/opt/tianyi/turbodiffusion/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/finegrain-placement:/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56
+                             -e OMP_NUM_THREADS=8)
+                ;;
             a100-cu124-shotstream)
                 required_label=io.github.aca-lab.tianyi.shotstream
                 required_value=1

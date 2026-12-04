@@ -1,0 +1,8 @@
+{
+  "lora": {
+    "repo_id": "finegrain/finegrain-product-placement-lora",
+    "revision": "09dfb581883a842a4e8ed0596462365f9397d285",
+    "filename": "finegrain-placement-v1-rank8.safetensors"
+  },
+  "num_steps": 28
+}

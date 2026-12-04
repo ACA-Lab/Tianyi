@@ -555,6 +555,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Microscopic Diffusion (M000658)](tianyi/models/microscopic_diffusion/) | [infer.py](tianyi/models/microscopic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.49375 |
 | [Paper Cut Diffusion (M000659)](tianyi/models/paper_cut_diffusion/) | [infer.py](tianyi/models/paper_cut_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Voxel Art Diffusion (M000660)](tianyi/models/voxel_art_diffusion/) | [infer.py](tianyi/models/voxel_art_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
+| [Finegrain Product Placement (M000661)](tianyi/models/finegrain_product_placement/) | [infer.py](tianyi/models/finegrain_product_placement/infer.py) | [evaluate.py · Product placement 50](evaluation/finegrain_placement/evaluate.py) | 0.864 |
 | [Crush Smol v0 (M000662)](tianyi/models/crush_smol_v0/) | [infer.py](tianyi/models/crush_smol_v0/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.620957 |
 | [Syn-dragonsMY (M000664)](tianyi/models/syn_dragons_my/) | [infer.py](tianyi/models/syn_dragons_my/infer.py) | [evaluate.py · shape accuracy / RGB MAE](evaluation/syn_dragons_control/evaluate.py) | 0.50 / 60.8433 of 255 |
 | [FireRed Image Edit 1.0 (M000665)](tianyi/models/firered_image_edit_1/) | [infer.py](tianyi/models/firered_image_edit_1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.674 |

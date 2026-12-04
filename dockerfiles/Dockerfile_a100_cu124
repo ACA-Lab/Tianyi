@@ -4849,3 +4849,9 @@ RUN root=/opt/tianyi/shotstream \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" python -c "from pipeline import CausalInferenceArPipeline" \
     && rm /tmp/shotstream.tgz /tmp/shotstream-inference.patch
 LABEL io.github.aca-lab.tianyi.shotstream=1
+
+RUN /opt/tianyi/turbodiffusion/env/bin/python -m pip install --no-deps \
+        --target /opt/tianyi/finegrain-placement protobuf==5.29.5 \
+    && PYTHONPATH=/opt/tianyi/finegrain-placement:/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56 \
+        /opt/tianyi/turbodiffusion/env/bin/python -c "from diffusers import FluxTransformer2DModel; from transformers import CLIPTextModel, T5EncoderModel"
+LABEL io.github.aca-lab.tianyi.finegrain-placement=1
