@@ -4614,6 +4614,8 @@ RUN root=/opt/tianyi/dreamx-world \
     && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/AMAP-ML/DreamX-World/tar.gz/$DREAMX_WORLD_REVISION" -o /tmp/dreamx-world.tgz \
     && tar -xzf /tmp/dreamx-world.tgz -C "$root" --strip-components=1 --wildcards \
-        '*/inference_ar_forcing.py' '*/configs/dreamx-ar' '*/pipeline' '*/utils' '*/wan' '*/LICENSE' \
+        '*/inference_ar_forcing.py' '*/configs/dreamx-ar' '*/configs/wan2.2' \
+        '*/pipeline' '*/utils' '*/wan' '*/models' '*/dist' '*/LICENSE' \
     && rm /tmp/dreamx-world.tgz
 LABEL io.github.aca-lab.tianyi.dreamx-world=1
+LABEL io.github.aca-lab.tianyi.dreamx-world-cam=1

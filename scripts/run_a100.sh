@@ -604,6 +604,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/dreamx-world:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-dreamx-world-cam)
+                required_label=io.github.aca-lab.tianyi.dreamx-world-cam
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/dreamx-world:/opt/tianyi/flash-attn:/opt/python310/lib/python3.10/site-packages:/opt/tianyi/skyreels-parallel)
+                ;;
             a100-cu124-image-gen-aux)
                 required_label=io.github.aca-lab.tianyi.image-gen-aux
                 required_value=1
