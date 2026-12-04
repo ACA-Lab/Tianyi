@@ -52,6 +52,24 @@ def write_requests(directory, prompts, *, with_references=False, overrides=None)
             requests.write(json.dumps(request) + "\n")
 
 
+def record_refusals(directory, results, prompts):
+    with results.open("a") as file:
+        for index, metadata in enumerate(prompts):
+            output = Path("images") / f"{index:05d}" / "samples/00000.png"
+            refusal = directory / output.with_suffix(".refusal.txt")
+            if refusal.is_file():
+                row = {
+                    "filename": str(Path("/outputs") / output),
+                    "tag": metadata["tag"],
+                    "prompt": metadata["prompt"],
+                    "correct": False,
+                    "reason": refusal.read_text().strip(),
+                    "metadata": json.dumps(metadata),
+                    "details": "{}",
+                }
+                file.write(json.dumps(row) + "\n")
+
+
 def summarize(results, prompts):
     rows = [json.loads(line) for line in results.read_text().splitlines()]
     rows.sort(key=lambda row: int(Path(row["filename"]).parents[1].name))
@@ -124,7 +142,9 @@ def evaluate(model, directory, *, smoke=False, full=False):
         env=env,
         check=True,
     )
-    metrics = summarize(directory / "geneval_results.jsonl", prompts)
+    results = directory / "geneval_results.jsonl"
+    record_refusals(directory, results, prompts)
+    metrics = summarize(results, prompts)
     (directory / "geneval_metrics.json").write_text(
         json.dumps(metrics, indent=2) + "\n"
     )

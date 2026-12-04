@@ -1,0 +1,34 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/Cosmos-Predict2-2B-Text2Image",
+    "revision": "acdb5fde992a73ef0355f287977d002cbfd127e0",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*.json",
+      "tokenizer/spiece.model",
+      "transformer/*",
+      "vae/*"
+    ]
+  },
+  "guardrail": {
+    "repo_id": "nvidia/Cosmos-1.0-Guardrail",
+    "revision": "cf03c0395fac8c4de386c0bdab12cc4fc8d66362",
+    "allow_patterns": [
+      "blocklist/**",
+      "face_blur_filter/Resnet50_Final.pth"
+    ]
+  },
+  "guardrail_text": {
+    "repo_id": "Qwen/Qwen3Guard-Gen-0.6B",
+    "revision": "fada3b2f655b89601929198343c94cd2f64d93cc"
+  },
+  "sampling": {
+    "width": 1360,
+    "height": 768,
+    "num_inference_steps": 35,
+    "negative_prompt": "The video captures a series of frames showing ugly scenes, static with no motion, motion blur, over-saturation, shaky footage, low resolution, grainy texture, pixelated images, poorly lit areas, underexposed and overexposed scenes, poor color balance, washed out colors, choppy sequences, jerky movements, low frame rate, artifacting, color banding, unnatural transitions, outdated special effects, fake elements, unconvincing visuals, poorly edited content, jump cuts, visual noise, and flickering. Overall, the video is of poor quality.",
+    "generator_device": "cpu"
+  }
+}
