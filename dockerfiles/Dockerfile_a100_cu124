@@ -1552,15 +1552,20 @@ RUN . /opt/tianyi/video-sources.env \
     done \
     && curl -fsSL "https://codeload.github.com/FerrisMind/candle-video/tar.gz/$CANDLE_VIDEO_REVISION" | tar -xz -C "$root" --strip-components=1 \
     && cp /tmp/candle-video.lock "$root/Cargo.lock" \
+    && cutlass_revision=7d49e6c7e2f8896c47f586706e67e1fb215529dc \
+    && cutlass="/tmp/candle-cudaforge/git/checkouts/cutlass-$(printf '%.16s' "$cutlass_revision")" \
+    && git init --quiet "$cutlass" \
+    && git -C "$cutlass" fetch --quiet --depth=1 https://github.com/NVIDIA/cutlass.git "$cutlass_revision" \
+    && git -C "$cutlass" checkout --quiet --detach FETCH_HEAD \
     && cudnn=/opt/python310/lib/python3.10/site-packages/nvidia/cudnn \
     && mkdir /tmp/candle-libs && ln -s "$cudnn/lib/libcudnn.so.9" /tmp/candle-libs/libcudnn.so \
-    && cd "$root" && PATH="/tmp/candle-rust/bin:$PATH" CARGO_HOME=/tmp/candle-cargo \
+    && cd "$root" && PATH="/tmp/candle-rust/bin:$PATH" CARGO_HOME=/tmp/candle-cargo CUDAFORGE_HOME=/tmp/candle-cudaforge \
         CUDA_ROOT="$CUDA_HOME" CUDA_COMPUTE_CAP=80 \
         CUDNN_INCLUDE_DIR="$cudnn/include" CUDNN_LIB_DIR="$cudnn/lib" LD_LIBRARY_PATH="$cudnn/lib:$CUDA_HOME/lib64" \
         LIBRARY_PATH="/tmp/candle-libs:$cudnn/lib:$CUDA_HOME/lib64:$CUDA_HOME/lib64/stubs" \
         cargo build --locked --release --example ltx-video --features gpu --jobs 1 \
     && cp "$root/target/release/examples/ltx-video" "$root/LICENSE" /opt/candle-video/ \
-    && cd / && rm -rf "$root" /tmp/candle-rust /tmp/candle-cargo /tmp/candle-libs
+    && cd / && rm -rf "$root" /tmp/candle-rust /tmp/candle-cargo /tmp/candle-cudaforge /tmp/candle-libs
 
 FROM geometry_build AS flashvsr_build
 RUN . /opt/tianyi/model-sources.env \
