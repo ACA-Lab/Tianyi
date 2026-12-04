@@ -15,6 +15,7 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from PIL import Image
 from safetensors.torch import load_file
 
+from tianyi.models.comfy_qwen_image import load_text_encoder, load_vae
 from tianyi.models.comfy_video import image_requests
 
 
@@ -32,22 +33,8 @@ def load_pipeline(config):
     del model, lora
 
     base = Path(snapshot_download(**config["base"]))
-    encoder = base / "text_encoder"
-    index = json.loads((encoder / "model.safetensors.index.json").read_text())
-    state = {}
-    for filename in sorted(set(index["weight_map"].values())):
-        state.update(load_file(encoder / filename))
-    clip = comfy.sd.load_text_encoder_state_dicts(
-        [state],
-        clip_type=comfy.sd.CLIPType.QWEN_IMAGE,
-        model_options={"dtype": torch.bfloat16},
-        disable_dynamic=True,
-    )
-    del state
-
-    tensors = load_file(base / "vae" / "diffusion_pytorch_model.safetensors")
-    names = json.loads(Path(__file__).with_name("vae_keys.json").read_text())
-    vae = comfy.sd.VAE(sd={names[key]: tensor for key, tensor in tensors.items()})
+    clip = load_text_encoder(base / "text_encoder")
+    vae = load_vae(base / "vae")
     return patched, clip, vae
 
 

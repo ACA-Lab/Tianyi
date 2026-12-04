@@ -1,0 +1,32 @@
+{
+  "base": {
+    "repo_id": "Qwen/Qwen-Image-Edit-2509",
+    "revision": "d3968ef930e841f4c73640fb8afa3b306a78167e",
+    "allow_patterns": [
+      "transformer/*.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "text_encoder/*.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "controlnet": {
+    "repo_id": "dx8152/Qwen-Edit-2509-workflow",
+    "revision": "fde42efefb0e283ffa7ecbd09fe7d24a4c2ef6ce",
+    "filename": "model_patches/qwen_image_inpaint_diffsynth_controlnet.safetensors"
+  },
+  "lightning": {
+    "repo_id": "lightx2v/Qwen-Image-Lightning",
+    "revision": "e74da8d4e71a54b341de86aa9f8d2509165aa513",
+    "filename": "Qwen-Image-Lightning-8steps-V1.1.safetensors"
+  },
+  "sampling": {
+    "num_inference_steps": 8,
+    "guidance_scale": 1.0,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1.0,
+    "sampling_shift": 3.0,
+    "control_strength": 1.0
+  }
+}
