@@ -421,6 +421,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX-2.3 Distilled I2V (M000503)](tianyi/models/ltx23_distilled_diffusers_i2v/) | [infer.py](tianyi/models/ltx23_distilled_diffusers_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8141098574252439 |
 | [SDXL InstructPix2Pix 768 (M000504)](tianyi/models/sdxl_instructpix2pix_768/) | [infer.py](tianyi/models/sdxl_instructpix2pix_768/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.526 |
 | [SDXL 1.0 Inpainting 0.1 (M000505)](tianyi/models/sdxl_inpainting_0_1/) | [infer.py](tianyi/models/sdxl_inpainting_0_1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.452 |
+| [DiffusionLight (M000506)](tianyi/models/diffusionlight/) | [infer.py](tianyi/models/diffusionlight/infer.py) | [evaluate.py · Poly Haven light probe 50](evaluation/diffusionlight_polyhaven/evaluate.py) | 0.848 |
 | [AbsoluteReality v1.8.1 (M000508)](tianyi/models/absolute_reality_v1_8_1/) | [infer.py](tianyi/models/absolute_reality_v1_8_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [majicMIX realistic v6 (M000509)](tianyi/models/majicmix_realistic_v6/) | [infer.py](tianyi/models/majicmix_realistic_v6/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Photon v1 (M000510)](tianyi/models/photon_v1/) | [infer.py](tianyi/models/photon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |

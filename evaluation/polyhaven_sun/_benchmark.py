@@ -22,8 +22,7 @@ WORKFLOW = {
 INSTRUCTION = "Match the sun direction and lighting shown in the reference sphere while preserving the scene."
 
 
-def perspective_maps(source_width, source_height):
-    height, width = 768, 1024
+def perspective_maps(source_width, source_height, *, height=768, width=1024):
     focal = (height / 2) / math.tan(math.radians(60) / 2)
     x = (np.arange(width, dtype=np.float32)[None, :] - (width - 1) / 2) / focal
     y = ((height - 1) / 2 - np.arange(height, dtype=np.float32)[:, None]) / focal
@@ -35,7 +34,7 @@ def perspective_maps(source_width, source_height):
     ).astype(np.float32)
 
 
-def perspective(raw):
+def perspective(raw, *, crop_height=768, crop_width=1024):
     image = cv2.imread(str(raw), cv2.IMREAD_UNCHANGED)
     rgb = np.maximum(
         np.ascontiguousarray(image[..., :3][..., ::-1], dtype=np.float32), 0
@@ -43,7 +42,7 @@ def perspective(raw):
     height, width = rgb.shape[:2]
     view = cv2.remap(
         rgb,
-        *perspective_maps(width, height),
+        *perspective_maps(width, height, height=crop_height, width=crop_width),
         cv2.INTER_LINEAR,
         borderMode=cv2.BORDER_WRAP,
     )

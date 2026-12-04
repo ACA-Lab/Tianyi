@@ -1,0 +1,24 @@
+--- a/inpaint.py
++++ b/inpaint.py
+@@ -213,5 +213,8 @@
+         print(f"using lora path {args.lora_path}")
+         print(f"using lora scale {args.lora_scale}")
+-        pipe.pipeline.load_lora_weights(args.lora_path)
++        if os.path.isfile(args.lora_path):
++            pipe.pipeline.load_lora_weights(os.path.dirname(args.lora_path), weight_name=os.path.basename(args.lora_path))
++        else:
++            pipe.pipeline.load_lora_weights(args.lora_path)
+         pipe.pipeline.fuse_lora(lora_scale=args.lora_scale) # fuse lora weight w' = w + \alpha \Delta w
+         enabled_lora = True
+--- a/relighting/inpainter.py
++++ b/relighting/inpainter.py
+@@ -46,5 +46,8 @@
+     def process_sdxl_depth(self, input_image, normal_ball=None, mask_ball=None, x=None, y=None, r=None):
+         if getattr(self, 'depth_estimator', None) is None:
+-            self.depth_estimator = transformers_pipeline("depth-estimation", model=DEPTH_ESTIMATOR, device=self.device.index)
++            depth_device = self.device.index
++            if self.device.type == "cuda" and depth_device is None:
++                depth_device = torch.cuda.current_device()
++            self.depth_estimator = transformers_pipeline("depth-estimation", model=DEPTH_ESTIMATOR, device=depth_device)
+ 
+         control_image = estimate_scene_depth(input_image, depth_estimator=self.depth_estimator)

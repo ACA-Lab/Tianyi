@@ -1,0 +1,39 @@
+{
+  "base": "sdxl_base_1_0",
+  "controlnet": {
+    "repo_id": "diffusers/controlnet-depth-sdxl-1.0",
+    "revision": "17bb97973f29801224cd66f192c5ffacf82648b4",
+    "allow_patterns": ["config.json", "diffusion_pytorch_model.fp16.safetensors"]
+  },
+  "vae": {
+    "repo_id": "madebyollin/sdxl-vae-fp16-fix",
+    "revision": "207b116dae70ace3637169f1ddd2434b91b3a8cd",
+    "allow_patterns": ["config.json", "diffusion_pytorch_model.safetensors"]
+  },
+  "depth": {
+    "repo_id": "Intel/dpt-hybrid-midas",
+    "revision": "11eaf7a1cf4bd70740697dbc216f98980c0aeb03",
+    "allow_patterns": ["config.json", "preprocessor_config.json", "pytorch_model.bin"]
+  },
+  "lora": {
+    "repo_id": "DiffusionLight/DiffusionLight",
+    "revision": "bda34823e932601b3eb9aff0276f00925cdeea46",
+    "filename": "pytorch_lora_weights.safetensors"
+  },
+  "sampling": {
+    "negative_prompt": "matte, diffuse, flat, dull",
+    "model_option": "sdxl",
+    "img_height": 1024,
+    "img_width": 1024,
+    "denoising_step": 30,
+    "control_scale": 0.5,
+    "guidance_scale": 5.0,
+    "ball_size": 256,
+    "ball_dilate": 20,
+    "lora_scale": 0.75,
+    "algorithm": "iterative",
+    "num_iteration": 2,
+    "ball_per_iteration": 30,
+    "ev": "0,-2.5,-5"
+  }
+}

@@ -4413,3 +4413,21 @@ RUN --mount=type=bind,from=pmrf_natten_build,source=/opt/natten-wheels,target=/t
     && PYTHONPATH="$root:$root/deps:$root/wandb" /opt/python310/bin/python -c \
         'import natten; from lightning_models.mmse_rectified_flow import MMSERectifiedFlow; from utils.create_degradation import create_degradation; assert not natten.has_fused_na()'
 LABEL io.github.aca-lab.tianyi.pmrf=1
+
+# DiffusionLight uses the archived SDXL inpainting API from Diffusers 0.21.
+ARG DIFFUSIONLIGHT_REVISION=7130ec43739d6c9fe1e70cf5f0389b8f72f5ddbc
+COPY diffusionlight-inference.patch /tmp/diffusionlight.patch
+RUN root=/opt/tianyi/diffusionlight \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/DiffusionLight/DiffusionLight.git \
+    && git -C "$root" sparse-checkout set --no-cone '/relighting/' '/inpaint.py' '/LICENSE' \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$DIFFUSIONLIGHT_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffusionlight.patch \
+    && rm /tmp/diffusionlight.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.21.0 transformers==4.36.0 huggingface-hub==0.19.4 \
+        accelerate==0.21.0 tokenizers==0.15.2 natsort==8.4.0 \
+    && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python -c 'import inpaint'
+LABEL io.github.aca-lab.tianyi.diffusionlight=1
