@@ -2463,6 +2463,13 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-spatialedit)
+                GPU_ID=${GPU_ID:-0,1}
+                required_label=io.github.aca-lab.tianyi.spatialedit
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/spatialedit:/opt/tianyi/spatialedit/deps:/opt/tianyi/transformers457
+                             -e OMP_NUM_THREADS=8)
+                ;;
             a100-cu124-qwen2vl-flux)
                 required_label=io.github.aca-lab.tianyi.qwen2vl-flux
                 required_value=1

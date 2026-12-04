@@ -1,0 +1,23 @@
+{
+  "model": {
+    "repo_id": "EasonXiao-888/SpatialEdit-16B",
+    "revision": "37c8c2ea0318ca034192a8bfd324b73f47a30a58",
+    "allow_patterns": ["CKPT_PT.pth", "CKPT_CT_lora/adapter_config.json", "CKPT_CT_lora/adapter_model.safetensors"]
+  },
+  "text_encoder": {
+    "repo_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "allow_patterns": ["*.json", "*.safetensors", "merges.txt", "chat_template.jinja"]
+  },
+  "vae": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "filename": "Wan2.1_VAE.pth"
+  },
+  "base_size": 1024,
+  "sampling": {
+    "num_frames": 1,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0
+  }
+}

@@ -4782,3 +4782,15 @@ RUN root=/opt/tianyi/omniweaving \
     && PYTHONPATH="$root:$root/i2v-deps:$root/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn" \
         python -c "from hyvideo.pipelines.hunyuan_video_pipeline import HunyuanVideo_1_5_Pipeline; from flash_attn import flash_attn_varlen_func"
 LABEL io.github.aca-lab.tianyi.omniweaving-i2v=1
+
+ARG SPATIALEDIT_REVISION=8b0b3519e88a7f91213f8ad4cf079f8f27f1d91d
+COPY spatialedit-a100.patch /tmp/spatialedit-a100.patch
+RUN root=/opt/tianyi/spatialedit \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/EasonXiao-888/SpatialEdit/tar.gz/$SPATIALEDIT_REVISION" -o /tmp/spatialedit.tgz \
+    && tar -xzf /tmp/spatialedit.tgz -C "$root" --strip-components=1 --wildcards '*/License' '*/src' '*/configs/spatialedit_base_config.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/spatialedit-a100.patch \
+    && python -m pip install --no-deps --target "$root/deps" loguru==0.7.3 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/transformers457" python -c "from src.models import load_dit, load_pipeline; from src.config import load_config_class_from_pyfile" \
+    && rm /tmp/spatialedit.tgz /tmp/spatialedit-a100.patch
+LABEL io.github.aca-lab.tianyi.spatialedit=1
