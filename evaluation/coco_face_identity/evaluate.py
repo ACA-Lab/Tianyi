@@ -1,4 +1,4 @@
-"""Generate 100 PhotoMaker outputs and score face identity on CPU."""
+"""Generate 100 reference-conditioned images and score face identity on CPU."""
 
 import argparse
 import json
@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", choices=("photomaker_v1", "photomaker_v2"), default="photomaker_v2"
+        "--model",
+        choices=("photomaker_v1", "photomaker_v2", "ip_adapter_faceid"),
+        default="photomaker_v2",
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -23,6 +25,7 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     launcher = ROOT / "scripts/run_a100.sh"
     runner = model / "run.sh"
+    prompt_style = "faceid" if args.model == "ip_adapter_faceid" else "photomaker"
     subprocess.run(
         [
             launcher,
@@ -30,6 +33,8 @@ def main():
             "python",
             "-m",
             "evaluation.coco_face_identity._dataset",
+            "--prompt-style",
+            prompt_style,
         ],
         check=True,
         env=env,

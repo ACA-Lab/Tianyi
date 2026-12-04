@@ -4100,3 +4100,11 @@ RUN set -e; \
     rm /tmp/wan-alpha.tgz /tmp/wan-alpha-merged-dit.patch /tmp/wan-alpha-latent-mask.patch
 LABEL io.github.aca-lab.tianyi.wan-alpha-v1=1 \
       io.github.aca-lab.tianyi.wan-alpha-v2=1
+
+RUN . /opt/tianyi/ip-adapter.env \
+    && release="https://raw.githubusercontent.com/tencent-ailab/IP-Adapter/$IP_ADAPTER_REVISION/ip_adapter" \
+    && package="$(/opt/python310/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')/ip_adapter" \
+    && for file in ip_adapter_faceid.py attention_processor_faceid.py; do curl -fsSL "$release/$file" -o "$package/$file" || exit 1; done \
+    && PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages /opt/python310/bin/python \
+        -c "from ip_adapter.ip_adapter_faceid import IPAdapterFaceID; from insightface.app import FaceAnalysis"
+LABEL io.github.aca-lab.tianyi.ip-adapter-faceid=1

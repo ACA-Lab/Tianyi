@@ -1,0 +1,40 @@
+{
+  "base": {
+    "repo_id": "SG161222/Realistic_Vision_V5.1_noVAE",
+    "revision": "1e9f017a7b1eaefb63a1900ea6c5953d2739fd21",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "vae": {
+    "repo_id": "stabilityai/sd-vae-ft-mse",
+    "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "h94/IP-Adapter-FaceID",
+    "revision": "43907e6f44d079bf1a9102d9a6e56aef7a219bae",
+    "filename": "ip-adapter-faceid_sd15.bin"
+  },
+  "sampling": {
+    "height": 768,
+    "width": 512,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "scale": 1.0,
+    "num_samples": 1
+  },
+  "face_model": "antelopev2"
+}

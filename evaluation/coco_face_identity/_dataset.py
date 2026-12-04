@@ -1,5 +1,6 @@
 """Prepare the 100 COCO person-caption requests for face identity evaluation."""
 
+import argparse
 import hashlib
 import json
 import random
@@ -17,6 +18,10 @@ CAPTIONS_SHA256 = "ee4c7a657443714cc448e12e6193c4d4616de8ad2382a07b8f702ee5e3c46
 PERSON_TERMS = re.compile(
     r"\b(?:man|men|woman|women|boy|boys|girl|girls|person|people)\b", re.I
 )
+PROMPT_TEMPLATES = {
+    "photomaker": "instagram photo, portrait photo of a {person} img, {caption}, natural skin, high quality",
+    "faceid": "photorealistic portrait of a {person}, {caption}, daylight, clear face",
+}
 
 
 def select_captions(annotations):
@@ -30,17 +35,22 @@ def select_captions(annotations):
     )
 
 
-def caption_prompt(caption):
+def caption_prompt(caption, style="photomaker"):
     if re.search(r"\b(?:woman|women|girl|girls)\b", caption, re.I):
         person = "woman"
     elif re.search(r"\b(?:man|men|boy|boys)\b", caption, re.I):
         person = "man"
     else:
         person = "person"
-    return f"instagram photo, portrait photo of a {person} img, {caption}, natural skin, high quality"
+    return PROMPT_TEMPLATES[style].format(person=person, caption=caption)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--prompt-style", choices=PROMPT_TEMPLATES, default="photomaker"
+    )
+    args = parser.parse_args()
     output = Path("/outputs")
     with annotation_archive() as archive:
         captions = archive.read("annotations/captions_val2014.json")
@@ -55,7 +65,7 @@ def main():
         for index, row in enumerate(samples):
             request = {
                 "image": str(reference),
-                "prompt": caption_prompt(row["caption"].strip()),
+                "prompt": caption_prompt(row["caption"].strip(), args.prompt_style),
                 "seed": 42 + index,
                 "output": str(output / "images" / f"{index:03d}.png"),
             }

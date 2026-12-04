@@ -1210,6 +1210,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/boogu:/opt/tianyi/transformers457:/opt/tianyi/flash-attn -e device=cuda:0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-ip-adapter-faceid)
+                required_label=io.github.aca-lab.tianyi.ip-adapter-faceid
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages
+                             -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-ip-adapter)
                 required_label=io.github.aca-lab.tianyi.ip-adapter
                 required_value=1

@@ -632,6 +632,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SwiftVR (M000786)](tianyi/models/swiftvr/) | [infer.py](tianyi/models/swiftvr/infer.py) | [evaluate.py · REDS validation PSNR / SSIM](evaluation/reds_swiftvr/evaluate.py) | 22.22380670 dB / 0.58190441 |
 | [TCD SDXL LoRA (M000787)](tianyi/models/tcd_sdxl_lora_h1t/) | [infer.py](tianyi/models/tcd_sdxl_lora_h1t/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325000 |
 | [IP-Adapter SD1.5 with Kandinsky text prior (M000788)](tianyi/models/ip_adapter_sd15_text_prior/) | [infer.py](tianyi/models/ip_adapter_sd15_text_prior/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
+| [IP-Adapter FaceID (M000789)](tianyi/models/ip_adapter_faceid/) | [infer.py](tianyi/models/ip_adapter_faceid/infer.py) | [evaluate.py · COCO face identity](evaluation/coco_face_identity/evaluate.py) | 0.4587178631654285 |
 | [Artstation Diffusion (M000790)](tianyi/models/artstation_diffusion/) | [infer.py](tianyi/models/artstation_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.50625 |
 | [Waifu Diffusion (M000791)](tianyi/models/waifu_diffusion/) | [infer.py](tianyi/models/waifu_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.41250000000000003 |
 | [Waifu Diffusion v1.3 (M000792)](tianyi/models/waifu_diffusion_v1_3/) | [infer.py](tianyi/models/waifu_diffusion_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6 |
