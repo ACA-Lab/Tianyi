@@ -581,6 +581,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [BigLoveKlein1 FP8 (M000761)](tianyi/models/biglove_klein_1_fp8/) | [infer.py](tianyi/models/biglove_klein_1_fp8/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.00000 |
 | [Counterfeit v2.0 (M000762)](tianyi/models/counterfeit_v2_0/) | [infer.py](tianyi/models/counterfeit_v2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6875 |
 | [Counterfeit v2.5 (M000763)](tianyi/models/counterfeit_v2_5/) | [infer.py](tianyi/models/counterfeit_v2_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
+| [Counterfeit v3.0 (M000764)](tianyi/models/counterfeit_v3_0/) | [infer.py](tianyi/models/counterfeit_v3_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [CounterfeitXL (M000765)](tianyi/models/counterfeit_xl/) | [infer.py](tianyi/models/counterfeit_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [Replicant Test01 (M000766)](tianyi/models/replicant_test01/) | [infer.py](tianyi/models/replicant_test01/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
 | [Replicant v1.0 (M000767)](tianyi/models/replicant_v1_0/) | [infer.py](tianyi/models/replicant_v1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.06875 |
