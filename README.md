@@ -589,6 +589,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX-2.3 Distilled INT4 · CUDA (M000706)](tianyi/models/ltx23_mlx_q4_cuda/) | [infer.py](tianyi/models/ltx23_mlx_q4_cuda/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.588605 |
 | [DreamX-World-5B (M000707)](tianyi/models/dreamx_world_5b/) | [infer.py](tianyi/models/dreamx_world_5b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7975556583525796 |
 | [DreamX-World-5B-Cam (M000708)](tianyi/models/dreamx_world_5b_cam/) | [infer.py](tianyi/models/dreamx_world_5b_cam/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7791594333929429 |
+| [FLUX-Text (M000709)](tianyi/models/flux_text/) | [infer.py](tianyi/models/flux_text/infer.py) | [evaluate.py · VDEBench word-fill 50](evaluation/vde_wordfill/evaluate.py) | 0.73 |
 | [Self-Forcing DMD (M000710)](tianyi/models/self_forcing_dmd/) | [infer.py](tianyi/models/self_forcing_dmd/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.740359 |
 | [Mochi 1 Preview (M000712)](tianyi/models/mochi_1_preview/) | [infer.py](tianyi/models/mochi_1_preview/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.68379 |
 | [FLUX.2-dev IQ4_NL (M000715)](tianyi/models/gguf_org_flux2_dev_iq4_nl/) | [infer.py](tianyi/models/gguf_org_flux2_dev_iq4_nl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |

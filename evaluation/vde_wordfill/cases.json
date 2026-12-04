@@ -1,0 +1,1861 @@
+[
+  {
+    "id": "m000709-wordfill-00-55065",
+    "seed": 42,
+    "target": "CellProfiler：细胞图像定量分析",
+    "prompt": "将页首标题改为“CellProfiler：细胞图像定量分析”，保持原颜色、字号以及下方来源行。",
+    "model_prompt": "a document with the text in chinese, that reads \"CellProfiler：细胞图像定量分析\"",
+    "source": {
+      "shard": 0,
+      "offset": 275138560,
+      "length": 217922,
+      "sha256": "fa315c70d3aa5ac12d7ad9eedd239fe0c954ae9d7b7213040fe617623c727d16"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176366080,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "44dd35ba62a9a0a671f8730e2a76fdf9c2d3e690fe76cad91bd080d687af1e63",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1794559/",
+      "title": "CellProfiler: image analysis software for identifying and quantifying cell phenotypes",
+      "authors": [
+        "Anne E Carpenter",
+        "Thouis R Jones",
+        "Michael R Lamprecht",
+        "Colin Clarke",
+        "In Han Kang",
+        "Ola Friman",
+        "David A Guertin",
+        "Joo Han Chang",
+        "Robert A Lindquist",
+        "Jason Moffat",
+        "Polina Golland",
+        "David M Sabatini"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/2.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-01-55073",
+    "seed": 43,
+    "target": "Workflow focus: whole-slide tissue image analysis.",
+    "prompt": "Add \"Workflow focus: whole-slide tissue image analysis.\" below Processing requirements and above the table caption, without moving either section.",
+    "model_prompt": "quantitative document generation rate template, that reads \"Workflow focus: whole-slide tissue image analysis.\"",
+    "source": {
+      "shard": 0,
+      "offset": 43185664,
+      "length": 166590,
+      "sha256": "29042980fbbd8ad37da89d122900ba414c2f47ee93bdf2345475920f168df8b2"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176392704,
+      "length": 2150,
+      "sha256": "63f8ae2094c274b0590a0858c22a5ba8f51912079c076c95ddfe506daf2d4999"
+    },
+    "glyph_sha256": "6d75fad430c4f2ce6534445aa38d1250de9baf15d01eb550f54e7f21f4b0f1c8",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715110/",
+      "title": "QuPath: Open source software for digital pathology image analysis",
+      "authors": [
+        "Peter Bankhead",
+        "Maurice B Loughrey",
+        "José A Fernández",
+        "Yvonne Dombrowski",
+        "Darragh G McArt",
+        "Philip D Dunne",
+        "Stephen McQuaid",
+        "Ronan T Gray",
+        "Liam J Murray",
+        "Helen G Coleman",
+        "Jacqueline A James",
+        "Manuel Salto-Tellez",
+        "Peter W Hamilton"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-02-55079",
+    "seed": 44,
+    "target": "QuPath：数字病理分析流程",
+    "prompt": "把页首标题换成“QuPath：数字病理分析流程”，保留标题样式及来源标识。",
+    "model_prompt": "the document is a document with the text, that reads \"QuPath：数字病理分析流程\"",
+    "source": {
+      "shard": 0,
+      "offset": 229607936,
+      "length": 215419,
+      "sha256": "d3937bfda111a2cc5f808a416fbf089d8afd63e51b864ae45fa0860b9fa16029"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176413184,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "357bbce32ae63931b9a9295e1f9638f185bfc853743921cfb94c76663c988dd1",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715110/",
+      "title": "QuPath: Open source software for digital pathology image analysis",
+      "authors": [
+        "Peter Bankhead",
+        "Maurice B Loughrey",
+        "José A Fernández",
+        "Yvonne Dombrowski",
+        "Darragh G McArt",
+        "Philip D Dunne",
+        "Stephen McQuaid",
+        "Ronan T Gray",
+        "Liam J Murray",
+        "Helen G Coleman",
+        "Jacqueline A James",
+        "Manuel Salto-Tellez",
+        "Peter W Hamilton"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-03-55087",
+    "seed": 45,
+    "target": "Data organization: annotated matrices with AnnData.",
+    "prompt": "Insert \"Data organization: annotated matrices with AnnData.\" beneath the existing Processing requirements and before Table 1.",
+    "model_prompt": "strategy document template, that reads \"Data organization: annotated matrices with AnnData.\"",
+    "source": {
+      "shard": 0,
+      "offset": 135590400,
+      "length": 166055,
+      "sha256": "7c2368d68ed7303af6e4daadea50169e6f9e815303ac37ebe76c276ab718f5d0"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176439808,
+      "length": 2150,
+      "sha256": "63f8ae2094c274b0590a0858c22a5ba8f51912079c076c95ddfe506daf2d4999"
+    },
+    "glyph_sha256": "e32677fa873ccf49cedc03826131230ba1e0a2fa80279a878eb5d1416f9d733f",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802054/",
+      "title": "SCANPY: large-scale single-cell gene expression data analysis",
+      "authors": [
+        "F. Alexander Wolf",
+        "Philipp Angerer",
+        "Fabian J. Theis"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-04-55093",
+    "seed": 46,
+    "target": "Scanpy：单细胞数据分析流程",
+    "prompt": "将主标题改成“Scanpy：单细胞数据分析流程”，保留其颜色、字号和下方来源行。",
+    "model_prompt": "the document is a white page with chinese characters, that reads \"Scanpy：单细胞数据分析流程\"",
+    "source": {
+      "shard": 0,
+      "offset": 75354112,
+      "length": 212430,
+      "sha256": "4231830574b4273d3a1edd72f5d7512a690b70a82c53bfd706512b511534343c"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176460288,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "09feb2728a3cb27f16b7316d9e50cd66c04367625ea3a9626a980ce17b2ac324",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802054/",
+      "title": "SCANPY: large-scale single-cell gene expression data analysis",
+      "authors": [
+        "F. Alexander Wolf",
+        "Philipp Angerer",
+        "Fabian J. Theis"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-05-55107",
+    "seed": 47,
+    "target": "CellProfiler 3.0：三维图像分析",
+    "prompt": "把主标题替换为“CellProfiler 3.0：三维图像分析”，保持原标题格式、来源和其余版面。",
+    "model_prompt": "the document is a document with the text in chinese, that reads \"CellProfiler 3.0：三维图像分析\"",
+    "source": {
+      "shard": 0,
+      "offset": 119644160,
+      "length": 213815,
+      "sha256": "6da59b56ff13748dc18d9852ffc295bf8f43d05c572164d4f25875b6fc421e51"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176507392,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "462252e176415bb162df11a57c8ba2bdf6918c3dcc65da2d8944c6694150fccd",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6029841/",
+      "title": "CellProfiler 3.0: Next-generation image processing for biology",
+      "authors": [
+        "Claire McQuin",
+        "Allen Goodman",
+        "Vasiliy Chernyshev",
+        "Lee Kamentsky",
+        "Beth A. Cimini",
+        "Kyle W. Karhohs",
+        "Minh Doan",
+        "Liya Ding",
+        "Susanne M. Rafelski",
+        "Derek Thirstrup",
+        "Winfried Wiegraebe",
+        "Shantanu Singh",
+        "Tim Becker",
+        "Juan C. Caicedo",
+        "Anne E. Carpenter"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-06-55115",
+    "seed": 48,
+    "target": "Examples: optimization, integration, and linear algebra.",
+    "prompt": "Add \"Examples: optimization, integration, and linear algebra.\" below Processing requirements, above the table caption.",
+    "model_prompt": "document generating rate template, that reads \"Examples: optimization, integration, and linear algebra.\"",
+    "source": {
+      "shard": 0,
+      "offset": 71053312,
+      "length": 167434,
+      "sha256": "3d87a5fc562e4d0a5ab023cff943f0aa0ebb137a02e6febbc41b95c27a461227"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176534016,
+      "length": 2150,
+      "sha256": "63f8ae2094c274b0590a0858c22a5ba8f51912079c076c95ddfe506daf2d4999"
+    },
+    "glyph_sha256": "c1077d1620ba79abcfb4b01fe6955be71044954f9e6395616f11c939d5bca122",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056644/",
+      "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+      "authors": [
+        "Pauli Virtanen",
+        "Ralf Gommers",
+        "Travis E. Oliphant",
+        "Matt Haberland",
+        "Tyler Reddy",
+        "David Cournapeau",
+        "Evgeni Burovski",
+        "Pearu Peterson",
+        "Warren Weckesser",
+        "Jonathan Bright",
+        "Stéfan J. van der Walt",
+        "Matthew Brett",
+        "Joshua Wilson",
+        "K. Jarrod Millman",
+        "Nikolay Mayorov",
+        "Andrew R. J. Nelson",
+        "Eric Jones",
+        "Robert Kern",
+        "Eric Larson",
+        "C J Carey",
+        "İlhan Polat",
+        "Yu Feng",
+        "Eric W. Moore",
+        "Jake VanderPlas",
+        "Denis Laxalde",
+        "Josef Perktold",
+        "Robert Cimrman",
+        "Ian Henriksen",
+        "E. A. Quintero",
+        "Charles R. Harris",
+        "Anne M. Archibald",
+        "Antônio H. Ribeiro",
+        "Fabian Pedregosa",
+        "Paul van Mulbregt",
+        "SciPy 1.0 Contributors"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-07-55122",
+    "seed": 49,
+    "target": "计算示例：优化、积分与线性代数。",
+    "prompt": "在处理要求和表1之间添加“计算示例：优化、积分与线性代数。”，保持其他区域位置不变。",
+    "model_prompt": "china-based company profile, that reads \"计算示例：优化、积分与线性代数。\"",
+    "source": {
+      "shard": 0,
+      "offset": 42291712,
+      "length": 211301,
+      "sha256": "28437af2626c686f164d8c223769d974b1b47962186f1041ac9af48f374e89a1"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176557568,
+      "length": 2150,
+      "sha256": "63f8ae2094c274b0590a0858c22a5ba8f51912079c076c95ddfe506daf2d4999"
+    },
+    "glyph_sha256": "f20dc557ac5b8650f9d28bcd8d53662f97916c8aaa23d911cff691f2aead7af1",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056644/",
+      "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+      "authors": [
+        "Pauli Virtanen",
+        "Ralf Gommers",
+        "Travis E. Oliphant",
+        "Matt Haberland",
+        "Tyler Reddy",
+        "David Cournapeau",
+        "Evgeni Burovski",
+        "Pearu Peterson",
+        "Warren Weckesser",
+        "Jonathan Bright",
+        "Stéfan J. van der Walt",
+        "Matthew Brett",
+        "Joshua Wilson",
+        "K. Jarrod Millman",
+        "Nikolay Mayorov",
+        "Andrew R. J. Nelson",
+        "Eric Jones",
+        "Robert Kern",
+        "Eric Larson",
+        "C J Carey",
+        "İlhan Polat",
+        "Yu Feng",
+        "Eric W. Moore",
+        "Jake VanderPlas",
+        "Denis Laxalde",
+        "Josef Perktold",
+        "Robert Cimrman",
+        "Ian Henriksen",
+        "E. A. Quintero",
+        "Charles R. Harris",
+        "Anne M. Archibald",
+        "Antônio H. Ribeiro",
+        "Fabian Pedregosa",
+        "Paul van Mulbregt",
+        "SciPy 1.0 Contributors"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-08-55135",
+    "seed": 50,
+    "target": "NumPy：数组处理工作流程",
+    "prompt": "把页首标题改成“NumPy：数组处理工作流程”，保留颜色、字号和来源标识。",
+    "model_prompt": "china-based company's annual report, that reads \"NumPy：数组处理工作流程\"",
+    "source": {
+      "shard": 0,
+      "offset": 84752896,
+      "length": 215752,
+      "sha256": "4a23b0421d1023d603f6eb96d1fd78cc42fc1eb06ef17788419b65730a1f00ff"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176601600,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "f27d2eee5805ae1bcf9882800c9d216fd1c6d3d596c6f9f8d025260680179cf4",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7759461/",
+      "title": "Array programming with NumPy",
+      "authors": [
+        "Charles R Harris",
+        "K Jarrod Millman",
+        "Stéfan J van der Walt",
+        "Ralf Gommers",
+        "Pauli Virtanen",
+        "David Cournapeau",
+        "Eric Wieser",
+        "Julian Taylor",
+        "Sebastian Berg",
+        "Nathaniel J Smith",
+        "Robert Kern",
+        "Matti Picus",
+        "Stephan Hoyer",
+        "Marten H van Kerkwijk",
+        "Matthew Brett",
+        "Allan Haldane",
+        "Jaime Fernández del Río",
+        "Mark Wiebe",
+        "Pearu Peterson",
+        "Pierre Gérard-Marchant",
+        "Kevin Sheppard",
+        "Tyler Reddy",
+        "Warren Weckesser",
+        "Hameer Abbasi",
+        "Christoph Gohlke",
+        "Travis E Oliphant"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-09-55143",
+    "seed": 51,
+    "target": "Mapping strategy: transfer learning with a reference atlas.",
+    "prompt": "Add \"Mapping strategy: transfer learning with a reference atlas.\" below the processing requirements and above the table.",
+    "model_prompt": "a document with the following information, that reads \"Mapping strategy: transfer learning with a reference atlas.\"",
+    "source": {
+      "shard": 0,
+      "offset": 137984000,
+      "length": 165219,
+      "sha256": "7f4ec6c85fdf887270e584ff1da9654a6641c1fb9c94a40a62b61ea96ce7139d"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176628224,
+      "length": 2150,
+      "sha256": "63f8ae2094c274b0590a0858c22a5ba8f51912079c076c95ddfe506daf2d4999"
+    },
+    "glyph_sha256": "f4070108bc86742fe574cde0675dc1a87e7f7c59b7958c2cfbb9b0db0c825052",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8763644/",
+      "title": "Mapping single-cell data to reference atlases by transfer learning",
+      "authors": [
+        "Mohammad Lotfollahi",
+        "Mohsen Naghipourfar",
+        "Malte D. Luecken",
+        "Matin Khajavi",
+        "Maren Büttner",
+        "Marco Wagenstetter",
+        "Žiga Avsec",
+        "Adam Gayoso",
+        "Nir Yosef",
+        "Marta Interlandi",
+        "Sergei Rybakov",
+        "Alexander V. Misharin",
+        "Fabian J. Theis"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-10-55149",
+    "seed": 52,
+    "target": "scArches：单细胞参考图谱映射",
+    "prompt": "将文档主标题换为“scArches：单细胞参考图谱映射”，保持标题样式、来源行和其他区域。",
+    "model_prompt": "a document with chinese text and an image of a computer, that reads \"scArches：单细胞参考图谱映射\"",
+    "source": {
+      "shard": 0,
+      "offset": 18107392,
+      "length": 220606,
+      "sha256": "14588e6e37586d9289c75b72f7a65104aecade401015f0e00de6beb8368e35a5"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176648704,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "7d8768f78649376c3ab71a30f0a5cceab4931aacc6fe83b8baca6ab17891a2c4",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8763644/",
+      "title": "Mapping single-cell data to reference atlases by transfer learning",
+      "authors": [
+        "Mohammad Lotfollahi",
+        "Mohsen Naghipourfar",
+        "Malte D. Luecken",
+        "Matin Khajavi",
+        "Maren Büttner",
+        "Marco Wagenstetter",
+        "Žiga Avsec",
+        "Adam Gayoso",
+        "Nir Yosef",
+        "Marta Interlandi",
+        "Sergei Rybakov",
+        "Alexander V. Misharin",
+        "Fabian J. Theis"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-11-55156",
+    "seed": 53,
+    "target": "ImageJ2: image workflow record",
+    "prompt": "Replace the top heading “ImageJ2: document processing note” with “ImageJ2: image workflow record”; retain its blue bold styling.",
+    "model_prompt": "a document with the text document, that reads \"ImageJ2: image workflow record\"",
+    "source": {
+      "shard": 0,
+      "offset": 257032704,
+      "length": 172142,
+      "sha256": "ec07f794b1d761fd0e8f23ca512a69559d7c10756a66aa94a466351f09b24946"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176672256,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "21dc26364d3905011b80f996fb57681dd7b2cad26b2da7d94c8fb5d20ca7fe6a",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5708080/",
+      "title": "ImageJ2: ImageJ for the next generation of scientific image data",
+      "authors": [
+        "Curtis T. Rueden",
+        "Johannes Schindelin",
+        "Mark C. Hiner",
+        "Barry E. DeZonia",
+        "Alison E. Walter",
+        "Ellen T. Arena",
+        "Kevin W. Eliceiri"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-12-55163",
+    "seed": 54,
+    "target": "多维科学图像：图像流程记录",
+    "prompt": "将顶部蓝色粗体标题“多维科学图像：文档处理记录”替换为“多维科学图像：图像流程记录”，保留原样式。",
+    "model_prompt": "the document is in chinese and contains the information, that reads \"多维科学图像：图像流程记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 138149888,
+      "length": 216249,
+      "sha256": "7f76232a9418e03199ccc6d361a5e401c66e87a0e7c801adc505f127949b9a0a"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176695808,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "8418f123c203cb75c690f02cfb5969ceb6c7309411bed7418286225607c25eb7",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5708080/",
+      "title": "ImageJ2: ImageJ for the next generation of scientific image data",
+      "authors": [
+        "Curtis T. Rueden",
+        "Johannes Schindelin",
+        "Mark C. Hiner",
+        "Barry E. DeZonia",
+        "Alison E. Walter",
+        "Ellen T. Arena",
+        "Kevin W. Eliceiri"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-13-55170",
+    "seed": 55,
+    "target": "Cellpose 2.0: annotation workflow",
+    "prompt": "Change the blue heading “Cellpose 2.0: document processing note” to “Cellpose 2.0: annotation workflow”.",
+    "model_prompt": "a document with the text, callere rr document processing, that reads \"Cellpose 2.0: annotation workflow\"",
+    "source": {
+      "shard": 0,
+      "offset": 40376320,
+      "length": 170944,
+      "sha256": "25d4f941fca574efe9b26f09ac3f91ce44aaa69a2fbff1c79a4287e8070fdd4b"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176719360,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "df49c8cecf5bbd5cc31d575f8f32c32dc59da343eeb4c59e5f283ae9f51b905f",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9718665/",
+      "title": "Cellpose 2.0: how to train your own model",
+      "authors": [
+        "Marius Pachitariu",
+        "Carsen Stringer"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-14-55177",
+    "seed": 56,
+    "target": "可定制细胞分割：标注流程记录",
+    "prompt": "将页面标题“可定制细胞分割：文档处理记录”改为“可定制细胞分割：标注流程记录”，沿用蓝色粗体。",
+    "model_prompt": "the document is in chinese and contains the following information, that reads \"可定制细胞分割：标注流程记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 42503680,
+      "length": 212578,
+      "sha256": "284d43df9a71c509f9f737d5bc77c49c50ac43159cdff094dce703f74f383aa4"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176742912,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "23638b932c4a15e8601e98ac4b0211e5066079d266721d5e249fe0f8c90a9248",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9718665/",
+      "title": "Cellpose 2.0: how to train your own model",
+      "authors": [
+        "Marius Pachitariu",
+        "Carsen Stringer"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-15-55184",
+    "seed": 57,
+    "target": "Omnipose: morphology record",
+    "prompt": "Replace “Omnipose: document processing note” at the top with “Omnipose: morphology record”.",
+    "model_prompt": "a document processing sheet with the text, that reads \"Omnipose: morphology record\"",
+    "source": {
+      "shard": 0,
+      "offset": 162640896,
+      "length": 168568,
+      "sha256": "97ac43d2ee24c06c67fea478545eecaf6c1c1264c77f227fdfc8e1008b42eae6"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176766464,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "1b15d6e329cbcf35e78e3f3e1916265bf6a19f3b27bc4193d7bd5e350605a89e",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9636021/",
+      "title": "Omnipose: a high-precision morphology-independent solution for bacterial cell segmentation",
+      "authors": [
+        "Kevin J Cutler",
+        "Carsen Stringer",
+        "Teresa W Lo",
+        "Luca Rappez",
+        "Nicholas Stroustrup",
+        "S Brook Peterson",
+        "Paul A Wiggins",
+        "Joseph D Mougous"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-16-55191",
+    "seed": 58,
+    "target": "细胞形态与分割：形态处理记录",
+    "prompt": "把顶端“细胞形态与分割：文档处理记录”替换为“细胞形态与分割：形态处理记录”。",
+    "model_prompt": "the document is a document with the text, that reads \"细胞形态与分割：形态处理记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 130208768,
+      "length": 217555,
+      "sha256": "764d9df3bfca4b16cf7b04092327f4ca130e4f641e8db90a019d0fb2d7a05d78"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176790016,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "eaa3f997fa63a703844b6d97c427a622f043c7b207efcb33cc02473d689c895e",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9636021/",
+      "title": "Omnipose: a high-precision morphology-independent solution for bacterial cell segmentation",
+      "authors": [
+        "Kevin J Cutler",
+        "Carsen Stringer",
+        "Teresa W Lo",
+        "Luca Rappez",
+        "Nicholas Stroustrup",
+        "S Brook Peterson",
+        "Paul A Wiggins",
+        "Joseph D Mougous"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-17-55198",
+    "seed": 59,
+    "target": "Squidpy: spatial analysis record",
+    "prompt": "Set the top title to “Squidpy: spatial analysis record” in place of “Squidpy: document processing note”.",
+    "model_prompt": "a document with the text, the document is in the form of a document, that reads \"Squidpy: spatial analysis record\"",
+    "source": {
+      "shard": 0,
+      "offset": 130695680,
+      "length": 169946,
+      "sha256": "76c8c3d1d98c958babe10ff00e55ed42b6508715cc0ab25c41f86b9530bb14aa"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176813568,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "6c22bf19ee4a1eb7a3511d33498a133037e177a3866dd25726718c710de34dce",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8828470/",
+      "title": "Squidpy: a scalable framework for spatial omics analysis",
+      "authors": [
+        "Giovanni Palla",
+        "Hannah Spitzer",
+        "Michal Klein",
+        "David Fischer",
+        "Anna Christina Schaar",
+        "Louis Benedikt Kuemmerle",
+        "Sergei Rybakov",
+        "Ignacio L. Ibarra",
+        "Olle Holmberg",
+        "Isaac Virshup",
+        "Mohammad Lotfollahi",
+        "Sabrina Richter",
+        "Fabian J. Theis"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-18-55205",
+    "seed": 60,
+    "target": "空间组学数据分析：空间分析记录",
+    "prompt": "把“空间组学数据分析：文档处理记录”改成“空间组学数据分析：空间分析记录”。",
+    "model_prompt": "a document with the text, chinese language, that reads \"空间组学数据分析：空间分析记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 274650624,
+      "length": 216560,
+      "sha256": "f9ba5020acf239cc7127c6f07b440b61d7683922cee75ce84df1d225b2d420b2"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176837120,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "35bd32fb9e491a626e0379b2bd05b750ce1476a800f628ddc9280d135469f776",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8828470/",
+      "title": "Squidpy: a scalable framework for spatial omics analysis",
+      "authors": [
+        "Giovanni Palla",
+        "Hannah Spitzer",
+        "Michal Klein",
+        "David Fischer",
+        "Anna Christina Schaar",
+        "Louis Benedikt Kuemmerle",
+        "Sergei Rybakov",
+        "Ignacio L. Ibarra",
+        "Olle Holmberg",
+        "Isaac Virshup",
+        "Mohammad Lotfollahi",
+        "Sabrina Richter",
+        "Fabian J. Theis"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-19-55212",
+    "seed": 61,
+    "target": "Bioconductor: analysis inventory",
+    "prompt": "Replace the heading “Bioconductor: document processing note” with “Bioconductor: analysis inventory”.",
+    "model_prompt": "microsoft document persisting mode, that reads \"Bioconductor: analysis inventory\"",
+    "source": {
+      "shard": 0,
+      "offset": 84313088,
+      "length": 172621,
+      "sha256": "49b87579040317eed787e80dbb4aa84d36441b358490d31493d22d3f88f06860"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176860672,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "d819b3776131fd82e989428f3bfd2cb4122ff45d08f98a8baf2f7d71619f9e83",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC545600/",
+      "title": "Bioconductor: open software development for computational biology and bioinformatics",
+      "authors": [
+        "Robert C Gentleman",
+        "Vincent J Carey",
+        "Douglas M Bates",
+        "Ben Bolstad",
+        "Marcel Dettling",
+        "Sandrine Dudoit",
+        "Byron Ellis",
+        "Laurent Gautier",
+        "Yongchao Ge",
+        "Jeff Gentry",
+        "Kurt Hornik",
+        "Torsten Hothorn",
+        "Wolfgang Huber",
+        "Stefano Iacus",
+        "Rafael Irizarry",
+        "Friedrich Leisch",
+        "Cheng Li",
+        "Martin Maechler",
+        "Anthony J Rossini",
+        "Gunther Sawitzki",
+        "Colin Smith",
+        "Gordon Smyth",
+        "Luke Tierney",
+        "Jean YH Yang",
+        "Jianhua Zhang"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/2.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-20-55219",
+    "seed": 62,
+    "target": "开放生物信息软件：分析配置记录",
+    "prompt": "将标题“开放生物信息软件：文档处理记录”替换成“开放生物信息软件：分析配置记录”。",
+    "model_prompt": "the document is a document with chinese text, that reads \"开放生物信息软件：分析配置记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 184627712,
+      "length": 213076,
+      "sha256": "ac132a0c1c73363f8e55912b599fab9a3e3299427098939c012ddc7238e8a42c"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176884224,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "f0c37baf5b2c3ba52986613e0e629f5b5b39ba2c41307cb0a44f24caaaf3ecd5",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC545600/",
+      "title": "Bioconductor: open software development for computational biology and bioinformatics",
+      "authors": [
+        "Robert C Gentleman",
+        "Vincent J Carey",
+        "Douglas M Bates",
+        "Ben Bolstad",
+        "Marcel Dettling",
+        "Sandrine Dudoit",
+        "Byron Ellis",
+        "Laurent Gautier",
+        "Yongchao Ge",
+        "Jeff Gentry",
+        "Kurt Hornik",
+        "Torsten Hothorn",
+        "Wolfgang Huber",
+        "Stefano Iacus",
+        "Rafael Irizarry",
+        "Friedrich Leisch",
+        "Cheng Li",
+        "Martin Maechler",
+        "Anthony J Rossini",
+        "Gunther Sawitzki",
+        "Colin Smith",
+        "Gordon Smyth",
+        "Luke Tierney",
+        "Jean YH Yang",
+        "Jianhua Zhang"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/2.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-21-55227",
+    "seed": 63,
+    "target": "Keep the workflow history with each exported analysis.",
+    "prompt": "In the blank requirements space, add “Keep the workflow history with each exported analysis.” before the table caption.",
+    "model_prompt": "a sample of the data sheet for the data sheet, that reads \"Keep the workflow history with each exported analysis.\"",
+    "source": {
+      "shard": 0,
+      "offset": 59886080,
+      "length": 171244,
+      "sha256": "35a1e7cd9693adaca5a858f81d1a3098fefd97b760c9df15dcefa6c3d0d42e0f"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176910848,
+      "length": 2150,
+      "sha256": "63f8ae2094c274b0590a0858c22a5ba8f51912079c076c95ddfe506daf2d4999"
+    },
+    "glyph_sha256": "74e9ada3987f6fd79c3b7192311602a95bd43762109a9c5f99100a61aeb65d5e",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2945788/",
+      "title": "Galaxy: a comprehensive approach for supporting accessible, reproducible, and transparent computational research in the life sciences",
+      "authors": [
+        "Jeremy Goecks",
+        "Anton Nekrutenko",
+        "James Taylor"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/2.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-22-55233",
+    "seed": 64,
+    "target": "可复现计算流程：工作流记录",
+    "prompt": "将“可复现计算流程：文档处理记录”修改为“可复现计算流程：工作流记录”。",
+    "model_prompt": "the document is a page with the text, that reads \"可复现计算流程：工作流记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 166218240,
+      "length": 214338,
+      "sha256": "9ca92e75e752af4ce43b59d35609ca9158fde94166de53d5aaf2f76cff237817"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176931328,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "bd62e6d37e74c9e345fa30af24c99c718f7c79f2fe8d160a02e302a7436259bc",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2945788/",
+      "title": "Galaxy: a comprehensive approach for supporting accessible, reproducible, and transparent computational research in the life sciences",
+      "authors": [
+        "Jeremy Goecks",
+        "Anton Nekrutenko",
+        "James Taylor"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/2.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-23-55240",
+    "seed": 65,
+    "target": "DESeq2: count analysis record",
+    "prompt": "Replace “DESeq2: document processing note” with the blue title “DESeq2: count analysis record”.",
+    "model_prompt": "a document with the text, document processing, that reads \"DESeq2: count analysis record\"",
+    "source": {
+      "shard": 0,
+      "offset": 40204288,
+      "length": 171511,
+      "sha256": "2586abcc190a8d008e53cd8ce2599d2752cf67fae2ea5b9595542824af7637b1"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176954880,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "52dbef4520fc9e61195a96d63780a8180ab19e3adaf9fcf7be9e45065e979cbd",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4302049/",
+      "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+      "authors": [
+        "Michael I Love",
+        "Wolfgang Huber",
+        "Simon Anders"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-24-55247",
+    "seed": 66,
+    "target": "计数数据差异分析：计数分析记录",
+    "prompt": "将蓝色标题“计数数据差异分析：文档处理记录”换成“计数数据差异分析：计数分析记录”。",
+    "model_prompt": "a document with the text in chinese, that reads \"计数数据差异分析：计数分析记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 60403200,
+      "length": 215524,
+      "sha256": "378daee55eb566ffc48ddb4006cd9f0a5203361114675494f08b6cf9c0b93d82"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 176978432,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "9cf5ed1ae7f29a571154a2adc3b806fad254d8dc9e016c39fc709a62b579c256",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4302049/",
+      "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+      "authors": [
+        "Michael I Love",
+        "Wolfgang Huber",
+        "Simon Anders"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-25-55254",
+    "seed": 67,
+    "target": "PAGA: topology workflow record",
+    "prompt": "Replace the heading “PAGA: document processing note” with “PAGA: topology workflow record”.",
+    "model_prompt": "a document with the text, pfa document processing rate, that reads \"PAGA: topology workflow record\"",
+    "source": {
+      "shard": 0,
+      "offset": 195436544,
+      "length": 172653,
+      "sha256": "b50a8118058d3b3e027d162614be62f15fc82c8eecfeab3f0a73945c639566eb"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177001984,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "286e35d2f4f45d7e01ad0728360a21f553906c34e39180beb958177942218a87",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425583/",
+      "title": "PAGA: graph abstraction reconciles clustering with trajectory inference through a topology preserving map of single cells",
+      "authors": [
+        "F Alexander Wolf",
+        "Fiona K Hamey",
+        "Mireya Plass",
+        "Jordi Solana",
+        "Joakim S Dahlin",
+        "Berthold Göttgens",
+        "Nikolaus Rajewsky",
+        "Lukas Simon",
+        "Fabian J Theis"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-26-55261",
+    "seed": 68,
+    "target": "单细胞图结构抽象：拓扑流程记录",
+    "prompt": "将“单细胞图结构抽象：文档处理记录”替换为“单细胞图结构抽象：拓扑流程记录”。",
+    "model_prompt": "chinese language version of the document, that reads \"单细胞图结构抽象：拓扑流程记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 239063552,
+      "length": 217234,
+      "sha256": "db972632dccb85dd64725c9cf4c2e61edb9c96682f8da827d630d24fdbbcffbc"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177025536,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "054e10c7f5ac9fdc7dab90d40053d8d65fb7c631d930cb15486864510c808cca",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425583/",
+      "title": "PAGA: graph abstraction reconciles clustering with trajectory inference through a topology preserving map of single cells",
+      "authors": [
+        "F Alexander Wolf",
+        "Fiona K Hamey",
+        "Mireya Plass",
+        "Jordi Solana",
+        "Joakim S Dahlin",
+        "Berthold Göttgens",
+        "Nikolaus Rajewsky",
+        "Lukas Simon",
+        "Fabian J Theis"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-27-55268",
+    "seed": 69,
+    "target": "SCTransform: normalization record",
+    "prompt": "Set the blue title to “SCTransform: normalization record”, replacing “SCTransform: document processing note”.",
+    "model_prompt": "documents - document generation - document generation, that reads \"SCTransform: normalization record\"",
+    "source": {
+      "shard": 0,
+      "offset": 193798656,
+      "length": 173166,
+      "sha256": "b31cdc1890a24d9c62e7318f40d4a378aeea9b88dd7860a48d08cf2267ec1dd7"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177049088,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "2b1a2e59c5f0e029fe0887da9b24c8d04927eb18e019279288f6d4a3f35408d2",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927181/",
+      "title": "Normalization and variance stabilization of single-cell RNA-seq data using regularized negative binomial regression",
+      "authors": [
+        "Christoph Hafemeister",
+        "Rahul Satija"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-28-55275",
+    "seed": 70,
+    "target": "单细胞计数标准化：标准化记录",
+    "prompt": "将蓝色标题“单细胞计数标准化：文档处理记录”改为“单细胞计数标准化：标准化记录”。",
+    "model_prompt": "china-based company's business plan template, that reads \"单细胞计数标准化：标准化记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 111322624,
+      "length": 215999,
+      "sha256": "68928b0c541ae51caaa8e298c87d34799bdf6f28911603de3c5438d8e35ec950"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177072640,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "20f97eb9900ddf3c9e6d8fa21dc3f10e40954d04911f6ad5e9fd6fb85dc0de04",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927181/",
+      "title": "Normalization and variance stabilization of single-cell RNA-seq data using regularized negative binomial regression",
+      "authors": [
+        "Christoph Hafemeister",
+        "Rahul Satija"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-29-55282",
+    "seed": 71,
+    "target": "MultiQC: combined quality report",
+    "prompt": "Change “MultiQC: document processing note” to “MultiQC: combined quality report” at the top of the page.",
+    "model_prompt": "nadq document processing zone, that reads \"MultiQC: combined quality report\"",
+    "source": {
+      "shard": 0,
+      "offset": 178936832,
+      "length": 171226,
+      "sha256": "a5edd32f9074deb662b7f4293007a97258c8df3f1fcfaf5f016c74c32905f8f5"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177096192,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "a5ba8024997bbc9bc19873bad93003c68e575601c9ae220830f8c500674261ca",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5039924/",
+      "title": "MultiQC: summarize analysis results for multiple tools and samples in a single report",
+      "authors": [
+        "Philip Ewels",
+        "Måns Magnusson",
+        "Sverker Lundin",
+        "Max Käller"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-30-55289",
+    "seed": 72,
+    "target": "跨样本质控报告：汇总质控记录",
+    "prompt": "把页面顶部“跨样本质控报告：文档处理记录”改成“跨样本质控报告：汇总质控记录”。",
+    "model_prompt": "a document with the text, hong kong, that reads \"跨样本质控报告：汇总质控记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 123545600,
+      "length": 209612,
+      "sha256": "71483d077add089d43a11c2665beef3360d277e2ee726402e177e974c2f84e25"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177119744,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "c53113717dbbb510025d759af18f998544a4213d24ac96dbed3b0c52550604ea",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5039924/",
+      "title": "MultiQC: summarize analysis results for multiple tools and samples in a single report",
+      "authors": [
+        "Philip Ewels",
+        "Måns Magnusson",
+        "Sverker Lundin",
+        "Max Käller"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-31-55297",
+    "seed": 73,
+    "target": "Inspect size factors before saving normalized values.",
+    "prompt": "Add “Inspect size factors before saving normalized values.” in the available requirements space above Table 1.",
+    "model_prompt": "a document template for the document, that reads \"Inspect size factors before saving normalized values.\"",
+    "source": {
+      "shard": 0,
+      "offset": 38777344,
+      "length": 168142,
+      "sha256": "248611cec3beaf5664612d4aa884822ac8625d6372161f7112c1ff79f00882e1"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177146368,
+      "length": 2150,
+      "sha256": "63f8ae2094c274b0590a0858c22a5ba8f51912079c076c95ddfe506daf2d4999"
+    },
+    "glyph_sha256": "f5bd30970a148071b0c8b9972d72eee1b6a889e5089fc7912dbaa744849eeb1e",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4848819/",
+      "title": "Pooling across cells to normalize single-cell RNA sequencing data with many zero counts",
+      "authors": [
+        "Aaron T L Lun",
+        "Karsten Bach",
+        "John C Marioni"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-32-55303",
+    "seed": 74,
+    "target": "单细胞池化标准化：池化处理记录",
+    "prompt": "把标题“单细胞池化标准化：文档处理记录”替换为“单细胞池化标准化：池化处理记录”。",
+    "model_prompt": "china-based company's business plan template, that reads \"单细胞池化标准化：池化处理记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 227784192,
+      "length": 210353,
+      "sha256": "d2fc86441d6a8e90306ef2662dfcbd843a8d61013fdebff0b884c944682d7a52"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177166848,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "c3f1affb11fc8db3867df1119687ba5bd63bbcd1ee3d0d38ea6a7bf94b69cae9",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4848819/",
+      "title": "Pooling across cells to normalize single-cell RNA sequencing data with many zero counts",
+      "authors": [
+        "Aaron T L Lun",
+        "Karsten Bach",
+        "John C Marioni"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-33-55310",
+    "seed": 75,
+    "target": "alevin: barcode processing record",
+    "prompt": "Change the heading “alevin: document processing note” to “alevin: barcode processing record”.",
+    "model_prompt": "a document processing sheet with the text, that reads \"alevin: barcode processing record\"",
+    "source": {
+      "shard": 0,
+      "offset": 208212480,
+      "length": 170570,
+      "sha256": "c1fbb36abbe97e2a68f9f6293ac19edca3ba96d338547f9954c0741e95a62c3c"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177190400,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "f6137fe60138c346cc419bb9d2bb976c2331bc0cad4133ae1fdf68034b4b586f",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437997/",
+      "title": "Alevin efficiently estimates accurate gene abundances from dscRNA-seq data",
+      "authors": [
+        "Avi Srivastava",
+        "Laraib Malik",
+        "Tom Smith",
+        "Ian Sudbery",
+        "Rob Patro"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-34-55317",
+    "seed": 76,
+    "target": "液滴单细胞计数：条形码处理记录",
+    "prompt": "将标题“液滴单细胞计数：文档处理记录”改为“液滴单细胞计数：条形码处理记录”。",
+    "model_prompt": "[chinese] 中国科学研究�, that reads \"液滴单细胞计数：条形码处理记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 22305792,
+      "length": 218153,
+      "sha256": "17d40e2a02d14a6db8cd7afdf27c3320bb8e4ba49989ded92fb05b5facabc782"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177213952,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "0955af0fee071f702b3817bc3659889a5fcd46049dfe727033f92a3919077b23",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6437997/",
+      "title": "Alevin efficiently estimates accurate gene abundances from dscRNA-seq data",
+      "authors": [
+        "Avi Srivastava",
+        "Laraib Malik",
+        "Tom Smith",
+        "Ian Sudbery",
+        "Rob Patro"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-35-55324",
+    "seed": 77,
+    "target": "Enrichr: gene-list analysis record",
+    "prompt": "Replace the top title “Enrichr: document processing note” with “Enrichr: gene-list analysis record”.",
+    "model_prompt": "kontrakt document persisting date, that reads \"Enrichr: gene-list analysis record\"",
+    "source": {
+      "shard": 0,
+      "offset": 185925632,
+      "length": 166449,
+      "sha256": "ad5628d8f04a205701a7b5b50ac22709f347b75aef7cc0ef3a193d1e6c9591df"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177237504,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "da86ea99b36c051905eae308b84271292f2949a493b41a83e572de7ac2627abe",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3637064/",
+      "title": "Enrichr: interactive and collaborative HTML5 gene list enrichment analysis tool",
+      "authors": [
+        "Edward Y Chen",
+        "Christopher M Tan",
+        "Yan Kou",
+        "Qiaonan Duan",
+        "Zichen Wang",
+        "Gabriela Vaz Meirelles",
+        "Neil R Clark",
+        "Avi Ma’ayan"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/2.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-36-55331",
+    "seed": 78,
+    "target": "基因列表富集分析：基因列表分析记录",
+    "prompt": "把顶部标题“基因列表富集分析：文档处理记录”换成“基因列表富集分析：基因列表分析记录”。",
+    "model_prompt": "chinese language version of the document, that reads \"基因列表富集分析：基因列表分析记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 262013440,
+      "length": 209955,
+      "sha256": "f047cad6219a9b6c9f134e0b326b647c3278e9d59fc5fdd09cdbb52ee9d4d7e0"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177261056,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "ec94c7e392b8a9dae88b55ac2847dd3daa027fdf063dcbc75df2295cc55f01e2",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3637064/",
+      "title": "Enrichr: interactive and collaborative HTML5 gene list enrichment analysis tool",
+      "authors": [
+        "Edward Y Chen",
+        "Christopher M Tan",
+        "Yan Kou",
+        "Qiaonan Duan",
+        "Zichen Wang",
+        "Gabriela Vaz Meirelles",
+        "Neil R Clark",
+        "Avi Ma’ayan"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/2.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-37-55338",
+    "seed": 79,
+    "target": "scater: quality-control workflow",
+    "prompt": "Change “scater: document processing note” to “scater: quality-control workflow” while keeping the heading's position and color.",
+    "model_prompt": "a document with the text, document processing data, that reads \"scater: quality-control workflow\"",
+    "source": {
+      "shard": 0,
+      "offset": 126266368,
+      "length": 170520,
+      "sha256": "741397346ac8fbe492dd0db65cde2aea0a9c1166d1827df3bf6c37c673d26573"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177284608,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "77d93e1d1dd681b8bafdb65e31984ce5cd2a321fe3d019cb5766e49e2b505d22",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5408845/",
+      "title": "Scater: pre-processing, quality control, normalization and visualization of single-cell RNA-seq data in R",
+      "authors": [
+        "Davis J McCarthy",
+        "Kieran R Campbell",
+        "Aaron T L Lun",
+        "Quin F Wills",
+        "Ivo Hofacker"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-38-55345",
+    "seed": 80,
+    "target": "单细胞数据质量控制：质控流程记录",
+    "prompt": "将“单细胞数据质量控制：文档处理记录”改为“单细胞数据质量控制：质控流程记录”，保留标题位置和颜色。",
+    "model_prompt": "the document is a document with chinese text, that reads \"单细胞数据质量控制：质控流程记录\"",
+    "source": {
+      "shard": 0,
+      "offset": 259206144,
+      "length": 219283,
+      "sha256": "ee2be72866c46cc413d182c03e49bbb51aec5562e4c7dee81c0d06fa9c5d631a"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 177308160,
+      "length": 2221,
+      "sha256": "e08aa5b77d44982d431c6b2bf431099861d396597713c42687ac1f1040b62e20"
+    },
+    "glyph_sha256": "1bbe1ec64b78fce3234fd04550fb2ab273216679473163b3a21ce239a4e415ff",
+    "attribution": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5408845/",
+      "title": "Scater: pre-processing, quality control, normalization and visualization of single-cell RNA-seq data in R",
+      "authors": [
+        "Davis J McCarthy",
+        "Kieran R Campbell",
+        "Aaron T L Lun",
+        "Quin F Wills",
+        "Ivo Hofacker"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-39-55849",
+    "seed": 81,
+    "target": "The table reports three human annotation experiments.",
+    "prompt": "Add \"The table reports three human annotation experiments.\" above the annotation-results table.",
+    "model_prompt": "a paper with the text \"the number of people in a country\", that reads \"The table reports three human annotation experiments.\"",
+    "source": {
+      "shard": 0,
+      "offset": 29509632,
+      "length": 104126,
+      "sha256": "1d31edab13e03ee1a7f30337517e231616fc1c6bba64ddf4084d6299dccf2d25"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 179569664,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "9359e6b6d78a375433b332a059126504a4c8c7203391c9a0f3b70c4ca8ccc56c",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/2104.07831",
+      "title": "Human-like informative conversations: Better acknowledgements using conditional mutual information",
+      "authors": [
+        "Paranjape, Ashwin",
+        "Manning, Christopher D."
+      ],
+      "licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-40-55861",
+    "seed": 82,
+    "target": "Weighted and unweighted macro F1 are compared.",
+    "prompt": "Above the Legal-BERT table, add \"Weighted and unweighted macro F1 are compared.\"",
+    "model_prompt": "a document with the text \"the average number of people in a group is x\", that reads \"Weighted and unweighted macro F1 are compared.\"",
+    "source": {
+      "shard": 0,
+      "offset": 101333504,
+      "length": 69881,
+      "sha256": "5d6de5b489d50feb29178779e5eb9513f94bbb6f851d4173de0bd2d7a9788078"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 179625984,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "ca3110d6647cb05242bf35bd92fcb044267ab450c43eec471db87e42573d6c66",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/2104.08671",
+      "title": "When Does Pretraining Help? Assessing Self-Supervised Learning for Law and the CaseHOLD Dataset",
+      "authors": [
+        "Zheng, Lucia",
+        "Guha, Neel",
+        "Anderson, Brandon R.",
+        "Henderson, Peter",
+        "Ho, Daniel E."
+      ],
+      "licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-41-55885",
+    "seed": 83,
+    "target": "The summary uses several units of dataset volume.",
+    "prompt": "Add \"The summary uses several units of dataset volume.\" above the Masader volume table.",
+    "model_prompt": "a document with the text \"the bp as a company\", that reads \"The summary uses several units of dataset volume.\"",
+    "source": {
+      "shard": 0,
+      "offset": 277123072,
+      "length": 93284,
+      "sha256": "fc1fdb0ae958137f469ddc0e11456875da23f01f4b2f6cf78e36c9f261ce6a54"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 179738624,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "939575e07b9d18e13380f3c740c87cf2ccc385efe03c658bed18d96fc57e0c35",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/2110.06744",
+      "title": "Masader: Metadata Sourcing for Arabic Text and Speech Data Resources",
+      "authors": [
+        "Alyafeai, Zaid",
+        "Masoud, Maraim",
+        "Ghaleb, Mustafa",
+        "Al-shaibani, Maged S."
+      ],
+      "licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-42-56070",
+    "seed": 84,
+    "target": "AER, runtime and phrase-table size are compared.",
+    "prompt": "Above the alignment table add \"AER, runtime and phrase-table size are compared.\"",
+    "model_prompt": "a document with the text \"the results of the study\", that reads \"AER, runtime and phrase-table size are compared.\"",
+    "source": {
+      "shard": 0,
+      "offset": 200632320,
+      "length": 112729,
+      "sha256": "ba32fd916a26a9e7cbd6a3d1d0fdd0eec14e96846b075e8e59e5d3f3abdecce1"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 180675584,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "e056845240e9a124eb51512c0c64355215eb80fad2efb430beebd9baff107948",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/1711.07265",
+      "title": "Fast BTG-Forest-Based Hierarchical Sub-sentential Alignment",
+      "authors": [
+        "Wang, Hao",
+        "Lepage, Yves"
+      ],
+      "licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-43-56118",
+    "seed": 85,
+    "target": "Amazon and Yelp provide the review examples.",
+    "prompt": "Insert \"Amazon and Yelp provide the review examples.\" in the gap above the dataset table.",
+    "model_prompt": "a document with a table of data, that reads \"Amazon and Yelp provide the review examples.\"",
+    "source": {
+      "shard": 0,
+      "offset": 104136704,
+      "length": 83494,
+      "sha256": "6037368d0bfcff1064e370fd8f4a5d67929a08c296fda2cc1f14065c7e0621a3"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 180903936,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "b81f4b54fc0c1d80b4a5a9a8ea1f7b297cff1e30c820c248e7a5822719323c4e",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/1508.00189",
+      "title": "Class Vectors: Embedding representation of Document Classes",
+      "authors": [
+        "Sachan, Devendra Singh",
+        "Kumar, Shailesh"
+      ],
+      "licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-44-56166",
+    "seed": 86,
+    "target": "Document and reference counts vary by DUC edition.",
+    "prompt": "Above the DUC table add \"Document and reference counts vary by DUC edition.\"",
+    "model_prompt": "a document with the text \"the number of people in the world\", that reads \"Document and reference counts vary by DUC edition.\"",
+    "source": {
+      "shard": 0,
+      "offset": 272753664,
+      "length": 71228,
+      "sha256": "f7927ede297b0ff6586db9eaa1540172e20c66ceb99fbefe7d3daff055e311b2"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 181133312,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "10a1716a75331201c93d94319689cd19c0fdb9f1e091f05b7996b42f63a5553a",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/1611.09238",
+      "title": "Improving Multi-Document Summarization via Text Classification",
+      "authors": [
+        "Cao, Ziqiang",
+        "Li, Wenjie",
+        "Li, Sujian",
+        "Wei, Furu"
+      ],
+      "licenses": [
+        "http://creativecommons.org/publicdomain/zero/1.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-45-56178",
+    "seed": 87,
+    "target": "Results are grouped by the 2001, 2002 and 2004 editions.",
+    "prompt": "Above the ROUGE table add \"Results are grouped by the 2001, 2002 and 2004 editions.\"",
+    "model_prompt": "a table with the number of people in each category, that reads \"Results are grouped by the 2001, 2002 and 2004 editions.\"",
+    "source": {
+      "shard": 0,
+      "offset": 240720896,
+      "length": 186803,
+      "sha256": "ddb3005c374f91f03d32276803dd9e680875da711125700971c088e2a67bda9c"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 181189632,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "4cba254c1e3ac5042818a3796183a9eb1d5c47ee059daa0bada6d09d51570d40",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/1611.09238",
+      "title": "Improving Multi-Document Summarization via Text Classification",
+      "authors": [
+        "Cao, Ziqiang",
+        "Li, Wenjie",
+        "Li, Sujian",
+        "Wei, Furu"
+      ],
+      "licenses": [
+        "http://creativecommons.org/publicdomain/zero/1.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-46-56249",
+    "seed": 88,
+    "target": "Four related-language pairs are listed.",
+    "prompt": "Above the language-pair table insert \"Four related-language pairs are listed.\"",
+    "model_prompt": "a document with the text \"language and culture\", that reads \"Four related-language pairs are listed.\"",
+    "source": {
+      "shard": 0,
+      "offset": 43353088,
+      "length": 80470,
+      "sha256": "298b266d0e46f789ccbe8ea82d142a1145d440e3bc90629bf268a3f6f303f009"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 181526528,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "7e25be0dc74352741815cfb338a76481fb386d8adbb5e986f17a21713bb1dc5f",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/1805.04570",
+      "title": "Neural Factor Graph Models for Cross-lingual Morphological Tagging",
+      "authors": [
+        "Malaviya, Chaitanya",
+        "Gormley, Matthew R.",
+        "Neubig, Graham"
+      ],
+      "licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-47-56273",
+    "seed": 89,
+    "target": "Four language pairs compare Baseline and Ours.",
+    "prompt": "Above the table add \"Four language pairs compare Baseline and Ours.\"",
+    "model_prompt": "a table with the number of patients in the hospital, that reads \"Four language pairs compare Baseline and Ours.\"",
+    "source": {
+      "shard": 0,
+      "offset": 80478208,
+      "length": 159282,
+      "sha256": "45ba74fcbd0af8f8f678f2707434dae1f2392847b76fe0e635ac7841092fd7ba"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 181639168,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "9c5645ed7cf0ab5356d4a0be9eb7e8250c58322530e6f4b7ef3c2e5ec2cb2ad5",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/1805.04570",
+      "title": "Neural Factor Graph Models for Cross-lingual Morphological Tagging",
+      "authors": [
+        "Malaviya, Chaitanya",
+        "Gormley, Matthew R.",
+        "Neubig, Graham"
+      ],
+      "licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-48-56285",
+    "seed": 90,
+    "target": "Transition and Pairwise are toggled independently.",
+    "prompt": "Above the ablation table add \"Transition and Pairwise are toggled independently.\"",
+    "model_prompt": "a table with the text \"the table of contents\", that reads \"Transition and Pairwise are toggled independently.\"",
+    "source": {
+      "shard": 0,
+      "offset": 135865344,
+      "length": 76294,
+      "sha256": "7ce3e2359e84d4b7ea018839b7f59c2daaaf3168993f7fd13ef33a068a3d9e69"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 181695488,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "3c64c4db6bc97b90ef4905a1d202950ce54ca3627a9580d5bc6f6228ee47678b",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/1805.04570",
+      "title": "Neural Factor Graph Models for Cross-lingual Morphological Tagging",
+      "authors": [
+        "Malaviya, Chaitanya",
+        "Gormley, Matthew R.",
+        "Neubig, Graham"
+      ],
+      "licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  },
+  {
+    "id": "m000709-wordfill-49-56645",
+    "seed": 91,
+    "target": "Six embedding probes follow the label-count column.",
+    "prompt": "Above the results table add \"Six embedding probes follow the label-count column.\"",
+    "model_prompt": "a table with the data for the project, that reads \"Six embedding probes follow the label-count column.\"",
+    "source": {
+      "shard": 0,
+      "offset": 127571968,
+      "length": 218115,
+      "sha256": "75a098301bb6311afa89289e61458060dfcd4164816f644b41adeb9ebd8248fc"
+    },
+    "mask": {
+      "shard": 3,
+      "offset": 183398400,
+      "length": 3867,
+      "sha256": "28b94c0f4c468d3ade0f6ddb2c935baccb8f305bb611c15e03fc916f909c3da9"
+    },
+    "glyph_sha256": "b93d570225821852592474e9530cdfe07cb720aff447838fc72b36ab684c87bf",
+    "attribution": {
+      "source_url": "https://arxiv.org/abs/2011.08951",
+      "title": "Exploring Neural Entity Representations for Semantic Information",
+      "authors": [
+        "Runge, Andrew",
+        "Hovy, Eduard"
+      ],
+      "licenses": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    }
+  }
+]

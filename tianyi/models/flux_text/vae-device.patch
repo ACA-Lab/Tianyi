@@ -1,0 +1,10 @@
+--- a/src/flux/generate_fill.py
++++ b/src/flux/generate_fill.py
+@@ -18 +17,0 @@
+-from ..text_encoder.byt5_encoder import GlyphByt5Encoder
+@@ -495 +494 @@
+-        images = images.to(self.device).to(self.dtype)
++        images = images.to(next(self.vae.parameters()).device).to(self.dtype)
+@@ -507 +506 @@
+-            self.device,
++            next(self.vae.parameters()).device,
