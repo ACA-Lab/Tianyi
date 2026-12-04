@@ -10,16 +10,7 @@ import torch
 from vggt.utils.geometry import closed_form_inverse_se3
 from vggt.utils.rotation import mat_to_quat
 
-from evaluation.co3d_pose.data import scenes
-
-
-def opencv_extrinsic(annotation):
-    view = annotation["viewpoint"]
-    rotation = np.array(view["R"]).T.copy()
-    translation = np.array(view["T"])[:, None]
-    camera = np.concatenate([rotation, translation], axis=1)
-    camera[:2] *= -1
-    return camera
+from evaluation.co3d_pose.data import opencv_extrinsic, scenes
 
 
 def relative_poses(cameras, first, second):

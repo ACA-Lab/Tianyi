@@ -814,6 +814,11 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-reloc3r)
+                required_label=io.github.aca-lab.tianyi.reloc3r
+                required_value=1
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/reloc3r:/opt/tianyi/parquet19 -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-vggt)
                 required_label=io.github.aca-lab.tianyi.vggt
                 required_value=1

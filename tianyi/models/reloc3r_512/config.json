@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "siyan824/reloc3r-512",
+    "revision": "55014aae1798ec830df51d7d2cd47c41f4388187",
+    "allow_patterns": ["config.json", "model.safetensors"]
+  },
+  "image_size": 512,
+  "evaluation_profile": "a100-cu124-reloc3r"
+}

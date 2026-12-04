@@ -3,8 +3,18 @@
 import json
 from pathlib import Path
 
+import numpy as np
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
+
+
+def opencv_extrinsic(annotation):
+    view = annotation["viewpoint"]
+    rotation = np.array(view["R"]).T.copy()
+    translation = np.array(view["T"])[:, None]
+    camera = np.concatenate([rotation, translation], axis=1)
+    camera[:2] *= -1
+    return camera
 
 
 def scenes(output, limit=None):

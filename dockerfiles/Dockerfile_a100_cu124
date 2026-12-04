@@ -4269,3 +4269,16 @@ RUN root=/opt/tianyi/longlive-rag \
         diffusers==0.31.0 peft==0.13.2 transformers==4.46.3 tokenizers==0.20.3 \
     && /opt/python310/bin/python -m compileall -q "$root/inference.py" "$root/ae" "$root/pipeline" "$root/utils" "$root/wan"
 LABEL io.github.aca-lab.tianyi.longlive-rag=1
+
+# Reloc3r uses the original CroCo blocks and PyTorch RoPE.
+ARG RELOC3R_REVISION=761fac648e9c21fd7dcda01ab2ccd4fc20058102
+ARG RELOC3R_CROCO_REVISION=d7de0705845239092414480bd829228723bf20de
+RUN root=/opt/tianyi/reloc3r \
+    && mkdir -p "$root/croco" \
+    && curl -fsSL "https://codeload.github.com/ffrivera0/reloc3r/tar.gz/$RELOC3R_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/reloc3r' \
+    && curl -fsSL "https://codeload.github.com/naver/croco/tar.gz/$RELOC3R_CROCO_REVISION" \
+        | tar -xz -C "$root/croco" --strip-components=1 --wildcards '*/LICENSE' '*/NOTICE' '*/models' \
+    && PYTHONPATH="$root:/opt/tianyi/parquet19" \
+        /opt/python310/bin/python -c 'import pyarrow.parquet; from reloc3r.reloc3r_relpose import Reloc3rRelpose'
+LABEL io.github.aca-lab.tianyi.reloc3r=1
