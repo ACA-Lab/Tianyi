@@ -105,6 +105,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/kairos:/opt/tianyi/kairos/deps:/opt/tianyi/transformers457:/opt/tianyi/autoawq:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/lm-eval:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-kairos-dmd)
+                required_label=io.github.aca-lab.tianyi.kairos-dmd
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/kairos-dmd:/opt/tianyi/kairos/deps:/opt/tianyi/autoawq:/opt/python310/lib/python3.10/site-packages:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/lm-eval:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-void|a100-cu124-void-score)
                 required_label=io.github.aca-lab.tianyi.void
                 required_value=1

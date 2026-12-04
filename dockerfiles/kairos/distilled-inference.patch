@@ -1,0 +1,21 @@
+--- a/kairos/modules/vaes/wan_video_vae.py
++++ b/kairos/modules/vaes/wan_video_vae.py
+@@ -48,9 +48,10 @@
+             cache_x = cache_x.to(x.device)
+             x = torch.cat([cache_x, x], dim=2)
+             padding[4] -= cache_x.shape[2]
+-        x = F.pad(x, padding)
+-
+-        return super().forward(x)
++        if padding[4] or padding[5]:
++            x = F.pad(x, (0, 0, 0, 0, padding[4], padding[5]))
++        return F.conv3d(x, self.weight, self.bias, self.stride,
++                        (0, padding[2], padding[0]), self.dilation, self.groups)
+
+
+ class RMS_norm(nn.Module):
+--- a/kairos/modules/text_encoders/text_encoder_qwenvl.py
++++ b/kairos/modules/text_encoders/text_encoder_qwenvl.py
+@@ -33 +33 @@
+-        self.text_encoder = Qwen2_5_VLForConditionalGeneration.from_pretrained(text_encoder_path, dtype=dtype)
++        self.text_encoder = Qwen2_5_VLForConditionalGeneration.from_pretrained(text_encoder_path, torch_dtype=dtype)

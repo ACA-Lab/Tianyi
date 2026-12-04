@@ -3075,3 +3075,13 @@ RUN root=/opt/tianyi/kairos && mkdir -p "$root" \
     && PYTHONPATH="$root/deps:/opt/tianyi/transformers457:/opt/tianyi/autoawq:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/lm-eval" /opt/python310/bin/python -c \
         'from mmengine import Config; from modelscope import snapshot_download; from transformers import activations; activations.PytorchGELUTanh = getattr(activations, "PytorchGELUTanh", activations.GELUActivation); from awq.modules.linear.gemm import WQLinear_GEMM'
 LABEL io.github.aca-lab.tianyi.kairos=1
+
+# The scored DMD route uses Transformers 4.51.3 and implicit spatial VAE padding.
+COPY kairos/distilled-inference.patch /tmp/kairos-dmd.patch
+RUN root=/opt/tianyi/kairos-dmd && mkdir -p "$root" \
+    && cp -a /opt/tianyi/kairos/kairos "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/kairos-dmd.patch \
+    && rm /tmp/kairos-dmd.patch \
+    && PYTHONPATH=/opt/tianyi/autoawq:/opt/python310/lib/python3.10/site-packages:/opt/tianyi/lm-eval /opt/python310/bin/python -c \
+        'from awq.modules.linear.gemm import WQLinear_GEMM; from transformers import Qwen2_5_VLForConditionalGeneration'
+LABEL io.github.aca-lab.tianyi.kairos-dmd=1

@@ -1,4 +1,7 @@
 {
+  "repository": "ACERobotics/kairos-sensenova-4B-480P-pretrained",
+  "checkpoint": "kairos-common-4B-480P.safetensors",
+  "architecture": "kairos_4b_config.py",
   "revision": "0afb530f52600f65b4184e75f5bb62fefb38f706",
   "awq_revision": "536a35794df8831aa814970ee8f89eff577e7718",
   "vae_revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",

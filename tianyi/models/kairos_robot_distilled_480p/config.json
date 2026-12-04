@@ -1,0 +1,9 @@
+{
+  "repository": "ACERobotics/kairos-sensenova-robot-4B-480P-distilled",
+  "checkpoint": "kairos-robot-4B-480P-distilled.safetensors",
+  "architecture": "kairos_4b_config_DMD.py",
+  "revision": "2bd664a08c1db64a9c38eea38f6d6ab58b379b5f",
+  "awq_revision": "536a35794df8831aa814970ee8f89eff577e7718",
+  "vae_revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+  "vbench_decoded_frames": 81
+}
