@@ -1,0 +1,25 @@
+{
+  "author_config": "configs/sana_video_config/Sana_2000M_720px_ltx2vae_AdamW_fsdp.yaml",
+  "checkpoint": {
+    "repo_id": "Efficient-Large-Model/SANA-Video_2B_720p",
+    "revision": "dee6b63d48ebbc47682b30fcb3fb6525ea0018a6",
+    "filename": "checkpoints/SANA_Video_2B_720p.pth"
+  },
+  "vae": {
+    "repo_id": "Lightricks/LTX-2",
+    "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+    "allow_patterns": ["vae/config.json", "vae/diffusion_pytorch_model.safetensors"]
+  },
+  "sampling": {
+    "custom_height_width": [704, 1280],
+    "num_frames": 81,
+    "fps": 16,
+    "step": 50,
+    "cfg_scale": 6,
+    "motion_score": 30,
+    "flow_shift": 8,
+    "sampling_algo": "flow_dpm-solver",
+    "use_resolution_binning": false
+  },
+  "vbench_decoded_frames": 81
+}
