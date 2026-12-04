@@ -1,0 +1,54 @@
+{
+  "base": {
+    "repo_id": "porupo/EpicRealism",
+    "revision": "ba44eb6489dddf6f78db07e512aa03af5f94e9e7",
+    "filename": "epicrealism_naturalSinRC1VAE.safetensors"
+  },
+  "pipeline_config": {
+    "repo_id": "AI-ModelScope/stable-diffusion-v1-5",
+    "revision": "1da7e88f8131250f694a8cbeaf0999d34c580318",
+    "files": {
+      "model_index.json": "72435d612b1363ac5f0727052e7fc74bcdc08f625603e147bb4850e0aa404fea",
+      "unet/config.json": "78f474de6bab3d893868f37be97b636ae65c0df3073ed3256ca458ff599b5f96",
+      "vae/config.json": "786a7d21647ddea6a04b9675c03d3cb45e90a2f3c6da5fbda2c54ade040036de",
+      "text_encoder/config.json": "845df614cb9327ae7bbea027316246fae917827407da6df13572e41b5f93b4cc",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "tokenizer/tokenizer_config.json": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882",
+      "tokenizer/special_tokens_map.json": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+      "scheduler/scheduler_config.json": "699cce92eb7c122e2eb7dfdea78e6187fda76a5ed4a8e42319b85610e620e091"
+    }
+  },
+  "motion": {
+    "repo_id": "guoyww/animatediff-motion-adapter-v1-5-3",
+    "revision": "2e8139b1d1269fd8a21deb96ad19455e187692eb",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "DREX-Institute/SHINE_SHUTTLE-V1",
+    "revision": "8d47ea92ceeacc4f1ce989275be003e9e9dc5d89",
+    "filename": "1500_SHINEV1_temporal_unet.safetensors"
+  },
+  "adapter_scale": 0.5,
+  "scheduler": {
+    "clip_sample": false,
+    "beta_schedule": "linear",
+    "timestep_spacing": "linspace",
+    "steps_offset": 1
+  },
+  "sampling": {
+    "width": 848,
+    "height": 480,
+    "num_frames": 49,
+    "num_inference_steps": 30,
+    "guidance_scale": 7.5,
+    "negative_prompt": "low quality, blurry, distorted, static, watermark, text"
+  },
+  "fps": 16,
+  "generator_device": "cpu",
+  "placement": "model",
+  "vbench_decoded_frames": 49
+}
