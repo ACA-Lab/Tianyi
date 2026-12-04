@@ -1103,6 +1103,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Illustrious XL v0.1 (M001455)](tianyi/models/illustrious_xl_v0_1/) | [infer.py](tianyi/models/illustrious_xl_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.14375 |
 | [CLIP ViT-L/14 (M001456)](tianyi/models/clip_vit_l14/) | [infer.py](tianyi/models/clip_vit_l14/infer.py) | [evaluate.py · iNaturalist image-to-text Recall@1](evaluation/inaturalist_text/evaluate.py) | 0.45 |
 | [Shap-E (M001457)](tianyi/models/shap_e/) | [infer.py](tianyi/models/shap_e/infer.py) | [evaluate.py · CLIP score](evaluation/gpteval3d/evaluate.py) | 20.356953125000004 |
+| [Shap-E Img2Img (M001458)](tianyi/models/shap_e_img2img/) | [infer.py](tianyi/models/shap_e_img2img/infer.py) | [evaluate.py · CLIP R-Precision@1](evaluation/coco_shap_e/evaluate.py) | 0.16 |
 | [FLUX Boris Yeltsin LoRA (M001460)](tianyi/models/openfree_flux_boris_yeltsin/) | [infer.py](tianyi/models/openfree_flux_boris_yeltsin/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [FLUX Claude Monet LoRA (M001461)](tianyi/models/openfree_flux_claude_monet/) | [infer.py](tianyi/models/openfree_flux_claude_monet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
 | [FLUX ChatGPT Ghibli LoRA (M001462)](tianyi/models/openfree_flux_ghibli/) | [infer.py](tianyi/models/openfree_flux_ghibli/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8125 |

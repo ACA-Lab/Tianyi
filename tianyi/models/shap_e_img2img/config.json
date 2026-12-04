@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "pretrained_model_name_or_path": "openai/shap-e-img2img",
+    "revision": "0e0aba80f08d368aaf6af9cb93583707481cc29b",
+    "variant": "fp16"
+  },
+  "sampling": {
+    "num_inference_steps": 64,
+    "guidance_scale": 3.0,
+    "frame_size": 128
+  }
+}

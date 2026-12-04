@@ -21,9 +21,9 @@ def load_pipeline(checkpoint):
 
 
 @torch.inference_mode()
-def generate(pipe, prompt, seed, output, sampling):
+def generate(pipe, condition, seed, output, sampling):
     frames = pipe(
-        prompt,
+        condition,
         generator=torch.Generator("cuda").manual_seed(seed),
         output_type="pil",
         **sampling,
