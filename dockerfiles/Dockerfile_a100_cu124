@@ -3395,3 +3395,20 @@ RUN root=/opt/tianyi/show-1 \
     && PYTHONPATH="$root" /opt/python310/bin/python -c \
         "from showone.pipelines import TextToVideoIFPipeline, TextToVideoIFInterpPipeline; from showone.pipelines.pipeline_t2v_sr_pixel_cond import TextToVideoIFSuperResolutionPipeline_Cond; from diffusers import IFSuperResolutionPipeline, VideoToVideoSDPipeline"
 LABEL io.github.aca-lab.tianyi.show-1=1
+
+# RollingForcing reuses the main Torch 2.6 and FlashAttention 2.7.4 stack.
+ARG ROLLING_FORCING_REVISION=a1477d09e85dc759a6a6728f55f77f59342ce388
+COPY rolling-forcing-seed.patch /tmp/rolling-forcing-seed.patch
+RUN root=/opt/tianyi/rolling-forcing \
+    && mkdir -p "$root" \
+    && source="RollingForcing-$ROLLING_FORCING_REVISION" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/RollingForcing/tar.gz/$ROLLING_FORCING_REVISION" -o /tmp/rolling-forcing.tgz \
+    && tar -xzf /tmp/rolling-forcing.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs" \
+        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/rolling-forcing-seed.patch \
+    && rm /tmp/rolling-forcing.tgz /tmp/rolling-forcing-seed.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" omegaconf==2.3.1 \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
+        "from pipeline import CausalInferencePipeline; from flash_attn import flash_attn_varlen_func; from torchvision.io import write_video; import av"
+LABEL io.github.aca-lab.tianyi.rolling-forcing=1

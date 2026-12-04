@@ -1,0 +1,11 @@
+--- a/inference.py
++++ b/inference.py
+@@ -126,6 +126,8 @@
+
+ for i, batch_data in tqdm(enumerate(dataloader), disable=(local_rank != 0)):
+     idx = batch_data['idx'].item()
++    # Contract: independent sample seed is 42 + frozen subset position.
++    set_seed(args.seed + idx)
+
+     # For DataLoader batch_size=1, the batch_data is already a single item, but in a batch container
+     # Unpack the batch data for convenience

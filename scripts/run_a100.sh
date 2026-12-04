@@ -154,6 +154,12 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/longlive2:/opt/tianyi/longlive2/deps:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-rolling-forcing)
+                required_label=io.github.aca-lab.tianyi.rolling-forcing
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/rolling-forcing:/opt/tianyi/flash-attn
+                             -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                ;;
             a100-cu124-show-1)
                 required_label=io.github.aca-lab.tianyi.show-1
                 required_value=1

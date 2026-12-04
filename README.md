@@ -1537,6 +1537,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Tencent SRPO (M002032)](tianyi/models/tencent_srpo/) | [infer.py](tianyi/models/tencent_srpo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [TencentARC Flux-Mini (M002036)](tianyi/models/tencent_flux_mini/) | [infer.py](tianyi/models/tencent_flux_mini/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [MotionCrafter (M002040)](tianyi/models/motioncrafter/) | [infer.py](tianyi/models/motioncrafter/infer.py) | [evaluate.py · Sintel 8-frame RMSE](evaluation/sintel_motioncrafter/evaluate.py) | 0.2616516165 |
+| [RollingForcing (M002045)](tianyi/models/rolling_forcing/) | [infer.py](tianyi/models/rolling_forcing/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.689741 |
 | [T2I-Adapter Canny for SDXL (M002047)](tianyi/models/t2i_adapter_canny_sdxl/) | [infer.py](tianyi/models/t2i_adapter_canny_sdxl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.54 |
 | [SDXL T2I-Adapter MiDaS Depth (M002048)](tianyi/models/t2i_adapter_midas_sdxl/) | [infer.py](tianyi/models/t2i_adapter_midas_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [TencentARC T2I Adapter Zoe Depth SDXL (M002049)](tianyi/models/t2i_adapter_zoe_sdxl/) | [infer.py](tianyi/models/t2i_adapter_zoe_sdxl/infer.py) | [evaluate.py · Synthetic15 foreground Spearman](evaluation/synthetic_depth/evaluate.py) | 0.53664331 |
