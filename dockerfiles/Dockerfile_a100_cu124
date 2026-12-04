@@ -3059,3 +3059,19 @@ RUN root=/opt/tianyi/hummingbird && mkdir -p "$root" \
     && PYTHONPATH="$root/t2v/acceleration/t2v-turbo:$root/deps:/opt/tianyi/kolors-inpaint" /opt/python310/bin/python -c \
         'from pipeline.t2v_turbo_vc2_pipeline import T2VTurboVC2Pipeline; from lvdm.modules.networks.openaimodel3d_t2v_jun_09B import UNetModel; from lvdm.modules.encoders.condition import FrozenOpenCLIPEmbedder'
 LABEL io.github.aca-lab.tianyi.hummingbird=1
+
+# Kairos uses its bundled FLA video layers and the recorded AWQ backend.
+ARG KAIROS_REVISION=1bd040c44c6d6b0b651f7060edadc4ecb963167a
+COPY kairos/native-inference.patch /tmp/kairos.patch
+RUN root=/opt/tianyi/kairos && mkdir -p "$root" \
+    && source="kairos-$KAIROS_REVISION" \
+    && curl -fsSL "https://codeload.github.com/DAXIAORobotics/kairos/tar.gz/$KAIROS_REVISION" -o /tmp/kairos.tgz \
+    && tar -xzf /tmp/kairos.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/kairos" "$source/examples/example_t2v_480P.json" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/kairos.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        mmengine==0.10.7 addict==2.4.0 yapf==0.43.0 termcolor==3.1.0 rich==14.3.3 markdown-it-py==4.0.0 mdurl==0.1.2 \
+    && rm /tmp/kairos.tgz /tmp/kairos.patch \
+    && PYTHONPATH="$root/deps:/opt/tianyi/transformers457:/opt/tianyi/autoawq:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/lm-eval" /opt/python310/bin/python -c \
+        'from mmengine import Config; from modelscope import snapshot_download; from transformers import activations; activations.PytorchGELUTanh = getattr(activations, "PytorchGELUTanh", activations.GELUActivation); from awq.modules.linear.gemm import WQLinear_GEMM'
+LABEL io.github.aca-lab.tianyi.kairos=1

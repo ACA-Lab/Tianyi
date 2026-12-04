@@ -100,6 +100,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hummingbird/t2v/acceleration/t2v-turbo:/opt/tianyi/hummingbird/deps:/opt/tianyi/kolors-inpaint
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-kairos)
+                required_label=io.github.aca-lab.tianyi.kairos
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/kairos:/opt/tianyi/kairos/deps:/opt/tianyi/transformers457:/opt/tianyi/autoawq:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/lm-eval:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-void|a100-cu124-void-score)
                 required_label=io.github.aca-lab.tianyi.void
                 required_value=1

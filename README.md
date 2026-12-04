@@ -27,6 +27,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX 2.3 Distilled Q6_K (M000022)](tianyi/models/ltx_distilled_gguf/) | [infer.py](tianyi/models/ltx_distilled_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.644847 |
 | [Sulphur 2 Q4_K_M (Abiray) (M000024)](tianyi/models/abiray_sulphur_2_q4_k_m/) | [infer.py](tianyi/models/abiray_sulphur_2_q4_k_m/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.569649 |
 | [Wan 2.2 Bernini FP8 (M000025)](tianyi/models/wan22_bernini_fp8/) | [infer.py](tianyi/models/wan22_bernini_fp8/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.781802 |
+| [Kairos 4B 480p Pretrained (M000026)](tianyi/models/kairos_pretrained_480p/) | [infer.py](tianyi/models/kairos_pretrained_480p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.591414 |
 | [Anything-Preservation (M000032)](tianyi/models/anything_preservation/) | [infer.py](tianyi/models/anything_preservation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.62500 |
 | [FLUX CineStill (M000034)](tianyi/models/flux_cinestill/) | [infer.py](tianyi/models/flux_cinestill/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [Anything v3.0 (M000035)](tianyi/models/anything_v3/) | [infer.py](tianyi/models/anything_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
