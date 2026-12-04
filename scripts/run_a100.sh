@@ -576,6 +576,13 @@ case "$profile" in
                 bin="/opt/tianyi/sdxl-tensorrt/env/bin:$bin"
                 runtime_env=(--shm-size=4g -e PYTHONPATH=/opt/tianyi/sdxl-tensorrt)
                 ;;
+            a100-cu124-svd-xt-tensorrt)
+                required_label=io.github.aca-lab.tianyi.svd-xt-tensorrt
+                required_value=1
+                svd=/opt/tianyi/svd-xt-tensorrt
+                libs=$svd/deps/tensorrt_libs:/opt/tianyi/tf-cudnn8/nvidia/cudnn/lib:/usr/local/cuda-12.4/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+                runtime_env=(--shm-size=32g -e PYTHONPATH="$svd:$svd/deps" -e LD_LIBRARY_PATH="$libs")
+                ;;
             a100-cu124-image-gen-aux)
                 required_label=io.github.aca-lab.tianyi.image-gen-aux
                 required_value=1

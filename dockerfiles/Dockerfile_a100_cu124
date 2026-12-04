@@ -4535,3 +4535,18 @@ RUN root=/opt/tianyi/flexiact \
         curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
     done
 LABEL io.github.aca-lab.tianyi.flexiact=1
+
+ARG SVD_TENSORRT_REVISION=2fbf0a441dab256b7c2847ca04ec02f9296cf644
+RUN root=/opt/tianyi/svd-xt-tensorrt \
+    && source="https://raw.githubusercontent.com/rajeevsrao/TensorRT/$SVD_TENSORRT_REVISION" \
+    && mkdir -p "$root" \
+    && for file in LICENSE NOTICE; do curl -fsSL "$source/$file" -o "$root/$file" || exit 1; done \
+    && for file in models.py stable_video_diffusion_pipeline.py utilities.py; do \
+        curl -fsSL "$source/demo/Diffusion/$file" -o "$root/$file" || exit 1; \
+    done \
+    && PIP_EXTRA_INDEX_URL=https://pypi.nvidia.com /opt/python310/bin/python -m pip install \
+        --no-deps --target "$root/deps" tensorrt==8.6.1.post1 tensorrt-bindings==8.6.1 tensorrt-libs==8.6.1 \
+        cuda-python==12.4.0 diffusers==0.26.3 transformers==4.36.2 tokenizers==0.15.2 huggingface-hub==0.25.2 \
+        accelerate==0.26.1 peft==0.8.2 onnx==1.14.0 onnx-graphsurgeon==0.5.8 polygraphy==0.49.26 \
+        protobuf==4.25.8 nvtx==0.2.10
+LABEL io.github.aca-lab.tianyi.svd-xt-tensorrt=1
