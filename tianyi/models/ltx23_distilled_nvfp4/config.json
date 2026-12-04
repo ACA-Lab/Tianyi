@@ -1,0 +1,27 @@
+{
+  "models": [
+    {
+      "repo_id": "protoLabsAI/LTX-2.3-22B-distilled-NVFP4",
+      "revision": "9901f20df6a9776fc774b662bdfac40fb411915d",
+      "filename": "ltx-2.3-22b-distilled-1.1-fp4.safetensors",
+      "folder": "checkpoints"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders"
+    }
+  ],
+  "server_args": [
+    "--lowvram",
+    "--reserve-vram",
+    "5",
+    "--cpu-vae",
+    "--disable-cuda-malloc",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_metric": "vbench_macro_mean_16_proxy_15prompts_1video_each",
+  "vbench_decoded_frames": 33
+}
