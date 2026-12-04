@@ -1478,6 +1478,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pidinet)
                 ;;
+            a100-cu124-sharp)
+                required_label=io.github.aca-lab.tianyi.apple-sharp
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                root=/opt/tianyi/apple-sharp
+                runtime_env=(-e PYTHONPATH="$root:$root/src:$root/deps")
+                ;;
             a100-cu124-brickgpt)
                 required_label=io.github.aca-lab.tianyi.brickgpt
                 required_value=1

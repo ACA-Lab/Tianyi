@@ -1438,6 +1438,13 @@ RUN /opt/python310/bin/python -m pip install 'setuptools>=64' wheel ninja \
     && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels \
         /opt/3dtopia-xl/dva/mvp/extensions/mvpraymarch /opt/3dtopia-xl/dva/mvp/extensions/utils /tmp/nvdiffrast
 
+FROM geometry_build AS sharp_build
+RUN git clone --depth 1 --branch v1.5.3 --recurse-submodules --shallow-submodules \
+        https://github.com/nerfstudio-project/gsplat.git /tmp/gsplat \
+    && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /tmp/sharp-wheels /tmp/gsplat \
+    && rm -rf /tmp/gsplat
+
 FROM geometry_build AS triplanegaussian_build
 ARG TRIPLANEGAUSSIAN_REVISION=e6a4939158bf91fa480c3dbcd295cc928059c607
 ARG PYTORCH3D_REVISION=33824be3cbc87a7dd1db0f6a9a9de9ac81b2d0ba
@@ -3798,3 +3805,22 @@ RUN root=/opt/tianyi/brickgpt \
     && patch -p1 --fuzz=0 -d "$root/src" < /tmp/brickgpt-inference.patch \
     && rm /tmp/brickgpt-inference.patch
 LABEL io.github.aca-lab.tianyi.brickgpt=1
+
+ARG SHARP_REVISION=aed6527499ef91cba3b54c18d49a870f25947190
+ARG DISTS_REVISION=1267d8cb626c98706db3697422701c56a85ebf2e
+COPY --from=sharp_build /tmp/sharp-wheels /tmp/sharp-wheels
+RUN root=/opt/tianyi/apple-sharp \
+    && source="ml-sharp-$SHARP_REVISION" \
+    && mkdir -p "$root/DISTS_pytorch" \
+    && curl -fsSL "https://codeload.github.com/apple/ml-sharp/tar.gz/$SHARP_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src/sharp" "$source/LICENSE" \
+            "$source/LICENSE_MODEL" "$source/ACKNOWLEDGEMENTS" \
+    && release="https://raw.githubusercontent.com/dingkeyan93/DISTS/$DISTS_REVISION" \
+    && curl -fsSL "$release/LICENSE" -o "$root/DISTS_LICENSE" \
+    && curl -fsSL "$release/DISTS_pytorch/__init__.py" -o "$root/DISTS_pytorch/__init__.py" \
+    && curl -fsSL "$release/DISTS_pytorch/DISTS_pt.py" -o "$root/DISTS_pytorch/DISTS_pt.py" \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        /tmp/sharp-wheels/*.whl pillow-heif==1.8.0 plyfile==1.1 lpips==0.1.4 rich==13.9.4 \
+        markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 ninja==1.13.2 \
+    && rm -rf /tmp/sharp-wheels
+LABEL io.github.aca-lab.tianyi.apple-sharp=1
