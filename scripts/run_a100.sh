@@ -11,6 +11,14 @@ required_value=
 system_path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 case "$profile" in
     a100-cu124) runtime_env=(-e PATH="/usr/local/cuda-12.4/bin:$system_path") ;;
+    a100-cu124-anyline)
+        profile=a100-cu124
+        use_gpu=false
+        required_label=io.github.aca-lab.tianyi.anyline
+        required_value=1
+        runtime_env=(-e PYTHONPATH=/opt/tianyi/anyline/src)
+        case "$1" in python|python3) shift; set -- /usr/bin/python3 "$@" ;; esac
+        ;;
     a100-cu124-dexined)
         profile=a100-cu124
         required_label=io.github.aca-lab.tianyi.dexined

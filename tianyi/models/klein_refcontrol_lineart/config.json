@@ -1,0 +1,15 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+  "revision": "32773329fbe7e81a90ef971740e8ba4b0364ecf3",
+  "lora": {
+    "repo_id": "thedeoxen/refcontrol-FLUX.2-klein-9B-reference-lineart-lora",
+    "revision": "140f26de5b6006f6d455ecee417be774a1c054e8",
+    "weight_name": "flux2_klein_9b_refcontrol_lineart.safetensors"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0
+  }
+}

@@ -23,7 +23,8 @@ def judge_prompt(original, schema):
         value.strip()
         for value in LABELS.findall(example.split("Example Response Format:")[1])
     ]
-    substitutions = dict(zip(("d0", "d1", "d2"), labels, strict=True))
+    d0, d1, d2 = labels
+    substitutions = {"d0": d0, "d1": d1, "d2": d2}
     return {
         "labels": labels,
         "text": example
