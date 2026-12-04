@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "Nichonauta/Self-Forcing2.1-I2V-1.3B-GGUF",
+      "revision": "ece66d0279c54c6fb7192807586198d15b2c944d",
+      "filename": "Self-Forcing2.1-I2V-1.3B-F16.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "modelscope_revision": "28eb857b47db293db0455bfba5bdefdcafa4036c",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders",
+      "sha256": "7b8850f1961e1cf8a77cca4c964a358d303f490833c6c087d0cff4b2f99db2af"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "modelscope_revision": "28eb857b47db293db0455bfba5bdefdcafa4036c",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae",
+      "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}
