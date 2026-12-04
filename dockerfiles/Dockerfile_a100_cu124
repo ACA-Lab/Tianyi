@@ -4807,3 +4807,15 @@ RUN root=/opt/tianyi/dra-ctrl \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" python -c "from gradio_app_hf import init_basemodel, process_image_and_text" \
     && rm /tmp/dra-ctrl.tgz /tmp/dra-ctrl-headless.patch
 LABEL io.github.aca-lab.tianyi.dra-ctrl=1
+
+ARG ARC2FACE_REVISION=8f3acd701d17fda7fde4c9f1d170fc88fecbe9ad
+RUN root=/opt/tianyi/arc2face \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/foivospar/Arc2Face/tar.gz/$ARC2FACE_REVISION" -o /tmp/arc2face.tgz \
+    && tar -xzf /tmp/arc2face.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/arc2face' \
+    && python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.29.2 transformers==4.36.0 tokenizers==0.15.2 peft==0.8.2 onnxruntime-gpu==1.19.2 \
+    && PYTHONPATH="$root:$root/deps:/opt/ecomid/lib/python3.10/site-packages" \
+        python -c "from arc2face import CLIPTextModelWrapper, project_face_embs; from insightface.app import FaceAnalysis; from facexlib.recognition.arcface_arch import Backbone" \
+    && rm /tmp/arc2face.tgz
+LABEL io.github.aca-lab.tianyi.arc2face=1

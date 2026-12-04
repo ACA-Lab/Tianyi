@@ -572,6 +572,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kontext Make Person Real (M000680)](tianyi/models/kontext_make_person_real/) | [infer.py](tianyi/models/kontext_make_person_real/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.698 |
 | [fofr SDXL Emoji (M000681)](tianyi/models/fofr_sdxl_emoji/) | [infer.py](tianyi/models/fofr_sdxl_emoji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.512500 |
 | [Wan2.1 Cyberpunk Realistic (M000682)](tianyi/models/wan21_cyberpunk_realistic/) | [infer.py](tianyi/models/wan21_cyberpunk_realistic/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.7806450712526631 |
+| [Arc2Face (M000683)](tianyi/models/arc2face/) | [infer.py](tianyi/models/arc2face/infer.py) | [evaluate.py · Commons portraits ID cosine](evaluation/arc2face_identity/evaluate.py) | 0.1340987036625544 |
 | [FoxBaze Qwen Edit Virtual Try-On (M000686)](tianyi/models/qwen_tryon_alpha/) | [infer.py](tianyi/models/qwen_tryon_alpha/infer.py) | [evaluate.py · Fashion-TB Judge](evaluation/fashion_tb/evaluate.py) | 0.686 |
 | [FrankCCCCC/cfm-cifar10-32 (M000691)](tianyi/models/cfm_cifar10_32/) | [infer.py](tianyi/models/cfm_cifar10_32/infer.py) | [evaluate.py · CIFAR-10 Clean-FID](evaluation/clean_fid/evaluate.py) | 163.73532366429407 |
 | [DDPM EMA CIFAR-10 (M000692)](tianyi/models/ddpm_ema_cifar10/) | [infer.py](tianyi/models/ddpm_ema_cifar10/infer.py) | [evaluate.py · Polynomial KID](evaluation/cifar10_kid/evaluate.py) | 0.0014461672387941972 |

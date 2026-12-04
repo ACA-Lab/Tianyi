@@ -2463,6 +2463,12 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-arc2face)
+                required_label=io.github.aca-lab.tianyi.arc2face
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/arc2face:/opt/tianyi/arc2face/deps:/opt/ecomid/lib/python3.10/site-packages
+                             -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-dra-ctrl)
                 required_label=io.github.aca-lab.tianyi.dra-ctrl
                 required_value=1

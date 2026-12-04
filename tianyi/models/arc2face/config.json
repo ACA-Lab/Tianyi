@@ -1,0 +1,31 @@
+{
+  "model": {
+    "repo_id": "FoivosPar/Arc2Face",
+    "revision": "321709b2e9697ea2a5bd06c8a51b340592333e1e",
+    "allow_patterns": [
+      "arc2face/*",
+      "encoder/*",
+      "arcface.onnx"
+    ]
+  },
+  "base": {
+    "repo_id": "AI-ModelScope/stable-diffusion-v1-5",
+    "revision": "1da7e88f8131250f694a8cbeaf0999d34c580318",
+    "files": {
+      "model_index.json": "72435d612b1363ac5f0727052e7fc74bcdc08f625603e147bb4850e0aa404fea",
+      "scheduler/scheduler_config.json": "699cce92eb7c122e2eb7dfdea78e6187fda76a5ed4a8e42319b85610e620e091",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+      "tokenizer/tokenizer_config.json": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "vae/config.json": "786a7d21647ddea6a04b9675c03d3cb45e90a2f3c6da5fbda2c54ade040036de",
+      "vae/diffusion_pytorch_model.safetensors": "a2b5134f4dbc140d9c11f11cba3233099e00af40f262f136c691fb7d38d2194c",
+      "feature_extractor/preprocessor_config.json": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2"
+    }
+  },
+  "sampling": {
+    "num_inference_steps": 25,
+    "guidance_scale": 3.0,
+    "num_images_per_prompt": 1
+  }
+}
