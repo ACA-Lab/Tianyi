@@ -1,0 +1,105 @@
+{
+  "dataset": {
+    "repo_id": "MotionCrafterevaluation/GeometryCrafter-benchmark",
+    "revision": "f1f27d3e986794c872fb4d5309ad0a0a9819cc8a",
+    "repo_type": "dataset"
+  },
+  "prompt": "3DREAL. Make the 3D rendered scene photorealistic. Preserve the objects, object positions, scene layout, and camera motion from the input video, with realistic materials, natural lighting, and coherent temporal movement.",
+  "frames": 17,
+  "size": [
+    640,
+    320
+  ],
+  "samples": [
+    {
+      "id": "kubric_00",
+      "source": "Kubric_video/0000/00000_00018_rgb_320_640.mp4",
+      "sha256": "0aed3ae016d4e2519b98e93d756bd257ee3c733401b47eab42600c69de39812f",
+      "seed": 42
+    },
+    {
+      "id": "kubric_01",
+      "source": "Kubric_video/0001/00000_00018_rgb_320_640.mp4",
+      "sha256": "b24ec0768f07fcccfc0ae94a6badc7bbda5d23ab2a1f260d481b116d4ae74d5c",
+      "seed": 43
+    },
+    {
+      "id": "kubric_02",
+      "source": "Kubric_video/0002/00000_00018_rgb_320_640.mp4",
+      "sha256": "06f941660dcac1e50b4aa80271b2aef00b08f9b9a7060bc24e657b7a39acd3c0",
+      "seed": 44
+    },
+    {
+      "id": "kubric_03",
+      "source": "Kubric_video/0003/00000_00018_rgb_320_640.mp4",
+      "sha256": "2e15d4b561ab2113fefce3c69c4115f9ea65b11212445335fa7bb977ac371955",
+      "seed": 45
+    },
+    {
+      "id": "kubric_04",
+      "source": "Kubric_video/0004/00000_00018_rgb_320_640.mp4",
+      "sha256": "3030afe1591c40c0a885c276c9f4e56ea0ee560bfe52a908976c50f41e2f444e",
+      "seed": 46
+    },
+    {
+      "id": "kubric_05",
+      "source": "Kubric_video/0005/00000_00018_rgb_320_640.mp4",
+      "sha256": "2a11141e924ef2313cb5855c21a80f7dfbaf35b51b52b31398a2cc2085c7dd6a",
+      "seed": 47
+    },
+    {
+      "id": "kubric_06",
+      "source": "Kubric_video/0006/00000_00018_rgb_320_640.mp4",
+      "sha256": "e3dd5f9dd56a2edc58d37d3a6eb55b72913eb003308c7e649797ad5e93e8163c",
+      "seed": 48
+    },
+    {
+      "id": "kubric_07",
+      "source": "Kubric_video/0007/00000_00018_rgb_320_640.mp4",
+      "sha256": "d9109cbe7f95f33bcbb0e6bb47d7eef8bf2401cf3e0e60747036c202d156df2b",
+      "seed": 49
+    },
+    {
+      "id": "kubric_08",
+      "source": "Kubric_video/0008/00000_00018_rgb_320_640.mp4",
+      "sha256": "53e629acb7694a5b85136f074dbbcd3fdf3a4550f011c737e19baf1c9a043873",
+      "seed": 50
+    },
+    {
+      "id": "kubric_09",
+      "source": "Kubric_video/0009/00000_00018_rgb_320_640.mp4",
+      "sha256": "cd3dba1e749bf848ddbb8891ad0ed18b337540bc06b400ff05616b37b291ef2e",
+      "seed": 51
+    },
+    {
+      "id": "kubric_10",
+      "source": "Kubric_video/0010/00000_00018_rgb_320_640.mp4",
+      "sha256": "356aa9f1cb8b4112c4a746fdb8270ea4ed0eadd93379319b06ef92f7ed9bf20e",
+      "seed": 52
+    },
+    {
+      "id": "kubric_11",
+      "source": "Kubric_video/0011/00000_00018_rgb_320_640.mp4",
+      "sha256": "2b13337aea52eab185f6a5f8314525a4aa6dc70f6ff9fe9e53a7b4e33cd5a849",
+      "seed": 53
+    },
+    {
+      "id": "kubric_12",
+      "source": "Kubric_video/0012/00000_00018_rgb_320_640.mp4",
+      "sha256": "97fb3ccd18495af75b7e4745a85960847b77650fafc9e95c7ace257e6577a941",
+      "seed": 54
+    },
+    {
+      "id": "kubric_13",
+      "source": "Kubric_video/0013/00000_00018_rgb_320_640.mp4",
+      "sha256": "11a4b1311697dadee234e5bf65bf1f6f9b8839d829be4cacc327d45c659f8633",
+      "seed": 55
+    },
+    {
+      "id": "kubric_14",
+      "source": "Kubric_video/0014/00000_00018_rgb_320_640.mp4",
+      "sha256": "0673893a417896100304be296d985788d9b5871a0c4bb01bc4f5ca9ecbe98875",
+      "seed": 56
+    }
+  ]
+}
