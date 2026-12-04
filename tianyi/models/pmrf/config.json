@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "ohayonguy/PMRF_blind_face_image_restoration",
+    "revision": "67e0aa382ab4ddc56fdbb576ca8ca5928768113c"
+  },
+  "sampling": {
+    "num_flow_steps": 50
+  }
+}

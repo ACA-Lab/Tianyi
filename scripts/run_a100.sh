@@ -271,6 +271,12 @@ case "$profile" in
                 bin=/opt/tianyi/lbm/env/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lbm/src)
                 ;;
+            a100-cu124-pmrf)
+                required_label=io.github.aca-lab.tianyi.pmrf
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/pmrf:/opt/tianyi/pmrf/deps:/opt/tianyi/pmrf/wandb
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                ;;
             a100-cu124-ic-custom)
                 required_label=io.github.aca-lab.tianyi.ic-custom
                 required_value=1

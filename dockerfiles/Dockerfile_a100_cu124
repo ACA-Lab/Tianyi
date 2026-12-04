@@ -1746,6 +1746,20 @@ RUN /opt/python310/bin/python -m pip install ninja==1.13.0 wheel==0.45.1 \
         /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/te-wheels \
         transformer-engine-torch==1.13.0
 
+FROM inference AS pmrf_natten_build
+COPY --from=toolkit /usr/local/cuda-12.4 /usr/local/cuda-12.4
+ENV CUDA_HOME=/usr/local/cuda-12.4 \
+    PATH=/opt/python310/bin:/usr/local/cuda-12.4/bin:$PATH \
+    CC=gcc-10 \
+    CXX=g++-10
+ARG NATTEN0171_SOURCE=https://files.pythonhosted.org/packages/06/64/c5a2773705d2cd09284d03368ac4a8fc85fb9da02514fc3aefa43692a775/natten-0.17.1.tar.gz
+RUN mkdir -p /tmp/natten \
+    && curl -fsSL "$NATTEN0171_SOURCE" | tar xz -C /tmp/natten --strip-components=1 \
+    && sed -i 's/-DNATTEN_WITH_CUTLASS=1/-DNATTEN_WITH_CUTLASS=0/' /tmp/natten/setup.py \
+    && python -m pip install cmake==3.31.6 wheel==0.45.1 setuptools==79.0.1 \
+    && FORCE_CUDA=1 NATTEN_CUDA_ARCH=8.0 NATTEN_N_WORKERS=2 NATTEN_IS_BUILDING_DIST=1 \
+        python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/natten-wheels /tmp/natten
+
 FROM geometry_source
 COPY --from=dfloat11_build /opt/tianyi/dfloat11 /opt/tianyi/dfloat11
 LABEL io.github.aca-lab.tianyi.dfloat11=1
@@ -4385,3 +4399,17 @@ RUN root=/opt/tianyi/fixer && mkdir -p "$root" \
         termcolor==2.5.0 \
     && PYTHONPATH="$root/deps" /opt/python310/bin/python -c 'import cosmos_predict2, hydra, natsort'
 LABEL io.github.aca-lab.tianyi.fixer=1
+
+# PMRF's archived result uses native non-fused NATTEN and the author's degradation.
+ARG PMRF_REVISION=b6f16a41af45646a6a726f4fd55459b382594633
+RUN --mount=type=bind,from=pmrf_natten_build,source=/opt/natten-wheels,target=/tmp/natten-wheels \
+    root=/opt/tianyi/pmrf && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ohayonguy/PMRF/tar.gz/$PMRF_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/arch' '*/lightning_models' '*/utils' '*/LICENSE' \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        /tmp/natten-wheels/*.whl basicsr-fixed==1.4.2 pytorch-lightning==2.2.4 \
+        lightning-utilities==0.11.8 torchmetrics==1.4.3 torch-ema==0.3 torch-fidelity==0.4.0 \
+    && /opt/python310/bin/python -m pip install --target "$root/wandb" wandb==0.17.5 \
+    && PYTHONPATH="$root:$root/deps:$root/wandb" /opt/python310/bin/python -c \
+        'import natten; from lightning_models.mmse_rectified_flow import MMSERectifiedFlow; from utils.create_degradation import create_degradation; assert not natten.has_fused_na()'
+LABEL io.github.aca-lab.tianyi.pmrf=1
