@@ -1,0 +1,44 @@
+--- a/model_scope/unet_3d_condition.py
++++ b/model_scope/unet_3d_condition.py
+@@ -25,7 +25,7 @@
+ from diffusers.utils import BaseOutput, logging
+ from diffusers.models.embeddings import TimestepEmbedding, Timesteps
+ from diffusers.models.modeling_utils import ModelMixin
+-from diffusers.models.transformer_temporal import TransformerTemporalModel
++from diffusers.models.transformers.transformer_temporal import TransformerTemporalModel
+ from .unet_3d_blocks import (
+     CrossAttnDownBlock3D,
+     CrossAttnUpBlock3D,
+--- a/model_scope/unet_3d_blocks.py
++++ b/model_scope/unet_3d_blocks.py
+@@ -17,8 +17,8 @@
+ import torch.utils.checkpoint as checkpoint
+ from torch import nn
+ from diffusers.models.resnet import Downsample2D, ResnetBlock2D, TemporalConvLayer, Upsample2D
+-from diffusers.models.transformer_2d import Transformer2DModel
+-from diffusers.models.transformer_temporal import TransformerTemporalModel
++from diffusers.models.transformers.transformer_2d import Transformer2DModel
++from diffusers.models.transformers.transformer_temporal import TransformerTemporalModel
+
+ # Assign gradient checkpoint function to simple variable for readability.
+ g_c = checkpoint.checkpoint
+--- a/pipeline/t2v_turbo_ms_pipeline.py
++++ b/pipeline/t2v_turbo_ms_pipeline.py
+@@ -186,7 +186,7 @@
+
+         # 6. Get Guidance Scale Embedding
+         w = torch.tensor(guidance_scale).repeat(bs)
+-        w_embedding = self.get_w_embedding(w, embedding_dim=256).to(device)
++        w_embedding = self.get_w_embedding(w, embedding_dim=256).to(device=device, dtype=self.unet.dtype)
+
+         # 7. LCM MultiStep Sampling Loop:
+         with self.progress_bar(total=num_inference_steps) as progress_bar:
+@@ -199,7 +199,7 @@
+                     latents,
+                     ts,
+                     timestep_cond=w_embedding,
+-                    encoder_hidden_states=prompt_embeds.float(),
++                    encoder_hidden_states=prompt_embeds.to(dtype=self.unet.dtype),
+                 ).sample
+                 # compute the previous noisy sample x_t -> x_t-1
+                 latents, denoised = self.scheduler.step(

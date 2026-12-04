@@ -1,0 +1,34 @@
+{
+  "base": {
+    "repo_id": "ali-vilab/text-to-video-ms-1.7b",
+    "revision": "8227dddca75a8561bf858d604cc5dae52b954d01",
+    "allow_patterns": [
+      "text_encoder/config.json",
+      "text_encoder/model.fp16.safetensors",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.fp16.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
+    ]
+  },
+  "lora": {
+    "repo_id": "jiachenli-ucsb/T2V-Turbo-MS",
+    "revision": "2c7a54678e803377949a3147db5d6b843b67a4fa",
+    "filename": "unet_lora.pt"
+  },
+  "sampling": {
+    "height": 256,
+    "width": 256,
+    "frames": 16,
+    "num_inference_steps": 4,
+    "guidance_scale": 7.5,
+    "num_videos_per_prompt": 1
+  },
+  "fps": 8,
+  "vbench_decoded_frames": 16,
+  "vbench_background_frame_batch": 1
+}

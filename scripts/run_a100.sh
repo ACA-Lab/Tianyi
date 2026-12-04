@@ -161,11 +161,15 @@ case "$profile" in
                 runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/raven:/opt/tianyi/raven/deps:/opt/tianyi/flash-attn
                              -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1)
                 ;;
+            a100-cu124-t2v-turbo-ms)
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers-4.56)
+                set -- bash /workspace/scripts/t2v_turbo_source.sh ms "$@"
+                ;;
             a100-cu124-t2v-turbo-vc2)
                 required_label=io.github.aca-lab.tianyi.hummingbird
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hummingbird/deps:/opt/tianyi/kolors-inpaint)
-                set -- bash /workspace/tianyi/models/t2v_turbo_vc2/author_source.sh "$@"
+                set -- bash /workspace/scripts/t2v_turbo_source.sh vc2 "$@"
                 ;;
             a100-cu124-videocrafter2)
                 required_label=io.github.aca-lab.tianyi.videocrafter2
