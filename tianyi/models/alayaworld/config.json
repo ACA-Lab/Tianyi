@@ -1,0 +1,20 @@
+{
+  "weights": {
+    "repo_id": "AlayaLab/AlayaWorld",
+    "revision": "f9699009a00f93214d8d2942d6546f3fa5398bea",
+    "filename": "merged_infer.safetensors"
+  },
+  "gemma": {
+    "repo_id": "google/gemma-3-12b-it-qat-q4_0-unquantized",
+    "revision": "68f7ee4fbd59087436ada77ed2d62f373fdd4482",
+    "allow_patterns": ["*.json", "*.safetensors", "tokenizer.model"]
+  },
+  "depth": {
+    "repo_id": "depth-anything/DA3NESTED-GIANT-LARGE-1.1",
+    "revision": "b2359bdf726fb44ef62acca04d629dcf158053e7",
+    "allow_patterns": ["config.json", "model.safetensors"]
+  },
+  "gpu_count": 4,
+  "rounds": 1,
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10"
+}

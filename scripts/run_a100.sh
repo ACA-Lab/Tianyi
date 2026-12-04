@@ -126,6 +126,13 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-alayaworld)
+                required_label=io.github.aca-lab.tianyi.alayaworld
+                required_value=1
+                bin="/opt/tianyi/alayaworld/env/bin:$bin"
+                runtime_env=(-e LD_LIBRARY_PATH=/usr/local/lib -e OMP_NUM_THREADS=8
+                             -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-lumina-video)
                 required_label=io.github.aca-lab.tianyi.lumina-video
                 required_value=1

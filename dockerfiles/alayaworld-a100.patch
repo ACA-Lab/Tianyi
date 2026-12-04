@@ -1,0 +1,50 @@
+--- a/alaya/model/loader.py
++++ b/alaya/model/loader.py
+@@ -334,9 +334,8 @@
+     gemma = Gemma3ForConditionalGeneration.from_pretrained(
+         gemma_root,
+         local_files_only=True,
+-        dtype=dtype,
+         torch_dtype=dtype,
+-    ).to(device).eval()
++    ).to('cpu').eval()
+     text_encoder = AVGemmaTextEncoderModel(
+         feature_extractor,
+         connector,
+@@ -365,7 +364,10 @@
+     if ec:
+         text_encoder.embeddings_connector.load_state_dict(ec, strict=False)
+
+-    text_encoder.to(device).eval()
++    # Four-way context parallelism replicates the 33 GB DiT on each A100.
++    # Keep the Gemma encoder on host RAM; encode_caption transfers its small
++    # output tensor back to the current GPU before diffusion sampling.
++    text_encoder.to('cpu').eval()
+     for param in text_encoder.parameters():
+         param.requires_grad_(False)
+
+--- a/inference/run.py
++++ b/inference/run.py
+@@ -284,6 +284,11 @@
+                 flush=True,
+             )
+
++    if not is_rank0:
++        # Release DiT on worker ranks before the final NCCL barrier. The A100
++        # has too little free VRAM for NCCL's final allocation otherwise.
++        free_generation_models(engine)
++
+     if is_rank0:  # only rank0 decodes + saves
+         free_generation_models(engine)
+         t0 = time.perf_counter()
+--- a/ltx2/modules/model_ltx_2_3.py
++++ b/ltx2/modules/model_ltx_2_3.py
+@@ -700,7 +700,7 @@
+
+         super().__init__()
+
+-        attention_type = AttentionFunction.FLASH_ATTENTION_3
++        # Honor the configured backend. A100 uses PyTorch attention when FA3 is absent.
+         self.model_type = LTX23ModelType.VideoOnly
+         self.patch_size = patch_size
+         self.text_len = text_len
