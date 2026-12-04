@@ -386,6 +386,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [El Dorado (M000468)](tianyi/models/el_dorado/) | [infer.py](tianyi/models/el_dorado/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [El Zipang (M000469)](tianyi/models/el_zipang/) | [infer.py](tianyi/models/el_zipang/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [Zipatrious XL v1.0b (M000470)](tianyi/models/zipatrious_xl_v1_0b/) | [infer.py](tianyi/models/zipatrious_xl_v1_0b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
+| [Lucy-Edit-Dev (M000473)](tianyi/models/lucy_edit_dev/) | [infer.py](tianyi/models/lucy_edit_dev/infer.py) | [evaluate.py · FiVE-Bench](evaluation/fivebench/evaluate.py) | 23.4780836951 dB PSNR |
 | [DeciDiffusion v1.0 (M000474)](tianyi/models/deci_diffusion_v1/) | [infer.py](tianyi/models/deci_diffusion_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [DeepFloyd IF-II-L v1.0 (M000476)](tianyi/models/deepfloyd_if_ii_l_v1/) | [infer.py](tianyi/models/deepfloyd_if_ii_l_v1/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/portrait_sr/evaluate.py) | 25.600120 |
 | [DeepFloyd IF-II-M v1.0 (M000477)](tianyi/models/deepfloyd_if_ii_m_v1/) | [infer.py](tianyi/models/deepfloyd_if_ii_m_v1/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/portrait_sr/evaluate.py) | 25.600615 |

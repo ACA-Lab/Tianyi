@@ -1,0 +1,613 @@
+{
+  "dataset": {
+    "repo_id": "LIMinghan/FiVE-Fine-Grained-Video-Editing-Benchmark",
+    "repo_type": "dataset",
+    "revision": "be3604dadf40579fe55e44f43477eef90aebab81"
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
+  },
+  "samples": [
+    {
+      "global_position": 2,
+      "video_name": "0003_ocean-birds",
+      "editing_type_id": 1,
+      "source_video_sha256": "ed235fda5e8e82aca2ba6c8608f22f7f9708edd8e3aaf5eb8b5e65ac4e09a716"
+    },
+    {
+      "global_position": 12,
+      "video_name": "0013_golf",
+      "editing_type_id": 1,
+      "source_video_sha256": "3769cd67e753c6f24f218f2afd036f17f12352f3a179f643edb08e5ed12fabdc"
+    },
+    {
+      "global_position": 17,
+      "video_name": "0018_breakdance-flare",
+      "editing_type_id": 1,
+      "source_video_sha256": "82953d3ce41d5c79693b962943735b6591c6a395662e5a65e79c01dd7766b42d"
+    },
+    {
+      "global_position": 21,
+      "video_name": "0022_skate-jump",
+      "editing_type_id": 1,
+      "source_video_sha256": "fdef01ab518b4afcd37b06bb9a2d408ce8e3785084149a6a251e52c5d24dcd59"
+    },
+    {
+      "global_position": 30,
+      "video_name": "0031_soccerball",
+      "editing_type_id": 1,
+      "source_video_sha256": "4ac3cc3751f9c80a13e5e8b6744347f18f3072bd2a3bb33700577987bbf66422"
+    },
+    {
+      "global_position": 39,
+      "video_name": "0040_tennis",
+      "editing_type_id": 1,
+      "source_video_sha256": "4e6b075bb1698242837203ae319f07a5e4cd57f27b8db142c781f5bb8c5b8f47"
+    },
+    {
+      "global_position": 43,
+      "video_name": "0044_snowboard",
+      "editing_type_id": 1,
+      "source_video_sha256": "65fca926b9c10bd66cd392c1e63602f6d5948492568e534e19843a929c1ff0aa"
+    },
+    {
+      "global_position": 44,
+      "video_name": "0045_butterfly",
+      "editing_type_id": 1,
+      "source_video_sha256": "f0d050077eae0bfcca6a3eeac86a29b4728e926f25f08170f7f7ad6457c46cd7"
+    },
+    {
+      "global_position": 48,
+      "video_name": "0049_speed-skating",
+      "editing_type_id": 1,
+      "source_video_sha256": "8e9b5fe010ae51357bfa106ce888a4d425d3991d4dec25fa0c9b6a024958dbab"
+    },
+    {
+      "global_position": 58,
+      "video_name": "0059_drift-straight",
+      "editing_type_id": 1,
+      "source_video_sha256": "05b48fee8dddeea097d4306d01a2553e983dcf8d9df7a03d24744667973f0363"
+    },
+    {
+      "global_position": 64,
+      "video_name": "0065_twist-dance",
+      "editing_type_id": 1,
+      "source_video_sha256": "a1f867828a024616ee2cdf7a5626aeea2d380927c3b424f90dded5b3ff7a2af7"
+    },
+    {
+      "global_position": 65,
+      "video_name": "0066_deer",
+      "editing_type_id": 1,
+      "source_video_sha256": "c2287d544f12ff19e39a1d10ce44baaaf88138e0bf298630c54f3ca935ca7885"
+    },
+    {
+      "global_position": 67,
+      "video_name": "0068_planes-water",
+      "editing_type_id": 1,
+      "source_video_sha256": "faa71b56e817e2eed1d4c1f0256f5bed12e056bf2a18e39ebb8441605f3ffd91"
+    },
+    {
+      "global_position": 69,
+      "video_name": "0070_dance-twirl",
+      "editing_type_id": 1,
+      "source_video_sha256": "df210474987e5b5a00524aefa89aafd6b95963b934b60fdb53165673b7508a1c"
+    },
+    {
+      "global_position": 72,
+      "video_name": "0073_bmx-rider",
+      "editing_type_id": 1,
+      "source_video_sha256": "b5706bb8be75e602ec1c48027f23e8ca80ee1e1290260efd5df4a9dd0373bf17"
+    },
+    {
+      "global_position": 73,
+      "video_name": "0074_rhino",
+      "editing_type_id": 1,
+      "source_video_sha256": "5f8fcb35badd01af909b34018f74aed950d0f329403cac26490b9d71f7debd06"
+    },
+    {
+      "global_position": 75,
+      "video_name": "0076_A_rabbit",
+      "editing_type_id": 1,
+      "source_video_sha256": "def92df90ad3ba0110d51e265273baf852439a0268205580696bc7eecdcb2594"
+    },
+    {
+      "global_position": 80,
+      "video_name": "0081_A_horse",
+      "editing_type_id": 1,
+      "source_video_sha256": "6d940de905e833cf7b0dd92b6543e58017d6e3d675d96b144eafb431a31531ca"
+    },
+    {
+      "global_position": 82,
+      "video_name": "0083_A_boat",
+      "editing_type_id": 1,
+      "source_video_sha256": "e4f0a5030ccc6c4829d4371196a0483b0237b681b85d11b2b5c7277c3d2ab6f2"
+    },
+    {
+      "global_position": 89,
+      "video_name": "0090_A_deer",
+      "editing_type_id": 1,
+      "source_video_sha256": "4fae35a919d75657d9bdefa9e0325db78308626a8b3a161ce182674ed333a67c"
+    },
+    {
+      "global_position": 96,
+      "video_name": "0097_A_bird",
+      "editing_type_id": 1,
+      "source_video_sha256": "96001d823aabd0676db21577e9aaabef4c5b7d9779006cef87d1a6fa9da40980"
+    },
+    {
+      "global_position": 103,
+      "video_name": "0004_car-roundabout",
+      "editing_type_id": 2,
+      "source_video_sha256": "c42c059e6401c83663defa0ef1be6b9e714adc35965995fdfade41d7d91afbe1"
+    },
+    {
+      "global_position": 111,
+      "video_name": "0012_goat",
+      "editing_type_id": 2,
+      "source_video_sha256": "041d13f330304370bb7f5060752ec7ef77aa7187405bf3862ed7c207a93f2311"
+    },
+    {
+      "global_position": 122,
+      "video_name": "0023_kayak-race",
+      "editing_type_id": 2,
+      "source_video_sha256": "cafce1305041d7ab26dcf21c3051ab7d43261b843103c3aa8d6b8bc9372fbb97"
+    },
+    {
+      "global_position": 125,
+      "video_name": "0026_table-tennis",
+      "editing_type_id": 2,
+      "source_video_sha256": "6ddbe3e4548120df0750dcf488911b4a3fdff5de075cab24504283eaf09bdfd4"
+    },
+    {
+      "global_position": 126,
+      "video_name": "0027_dance-jump",
+      "editing_type_id": 2,
+      "source_video_sha256": "a21c47daab5cbbfd3a04ce1be28c1317b9d6cc973054e6c796b5581e361a1cc1"
+    },
+    {
+      "global_position": 127,
+      "video_name": "0028_kite-walk",
+      "editing_type_id": 2,
+      "source_video_sha256": "c5a0370a340a1844f70308ccf45abad219574e14e412bce0c54a4f8cb512028c"
+    },
+    {
+      "global_position": 129,
+      "video_name": "0030_rallye",
+      "editing_type_id": 2,
+      "source_video_sha256": "cb9b3dc5921a28958191c9475bb865e32db449e2c06f339ee3b25f14f43577f0"
+    },
+    {
+      "global_position": 131,
+      "video_name": "0032_mermaid",
+      "editing_type_id": 2,
+      "source_video_sha256": "2ed6bb5ede1b4036cab2fd61c668b2f0db58e56436f6d8b06aab4ebd6d2cc3a6"
+    },
+    {
+      "global_position": 151,
+      "video_name": "0052_mallard-fly",
+      "editing_type_id": 2,
+      "source_video_sha256": "9ff7436d72081dd30201f708c26d19d334e8972e98158d943c0ac5c3abfaba4b"
+    },
+    {
+      "global_position": 152,
+      "video_name": "0053_swing",
+      "editing_type_id": 2,
+      "source_video_sha256": "a9c2840dd43cc4ede653a24e94f2576592a883e09d010ac807b9ec5ce77486fe"
+    },
+    {
+      "global_position": 153,
+      "video_name": "0054_train",
+      "editing_type_id": 2,
+      "source_video_sha256": "bf5d83129ce8a59077c3796b6ed0d55cf8f60206f8d869323e18eff4b4ba16fb"
+    },
+    {
+      "global_position": 157,
+      "video_name": "0058_boat",
+      "editing_type_id": 2,
+      "source_video_sha256": "11614359ebb7b7fc971458c93cd1d7d47a25d88cd887c47a2a2de00418a9d508"
+    },
+    {
+      "global_position": 161,
+      "video_name": "0062_elephant",
+      "editing_type_id": 2,
+      "source_video_sha256": "92d8fabfa382ce52e53fd16f6e57695269541264e9c5aadeabc11f39137b9083"
+    },
+    {
+      "global_position": 171,
+      "video_name": "0072_dog-agility",
+      "editing_type_id": 2,
+      "source_video_sha256": "b8fc992b00db5038d19356ed461a888d22e756e0156d10799d508f05996bc5b8"
+    },
+    {
+      "global_position": 174,
+      "video_name": "0075_A_bicycle",
+      "editing_type_id": 2,
+      "source_video_sha256": "059c0edd894aa9c9e358b44d894ade3b2c6a5ef5316905b925ebf44cffe0f7bf"
+    },
+    {
+      "global_position": 178,
+      "video_name": "0079_A_bus",
+      "editing_type_id": 2,
+      "source_video_sha256": "76961f17c9ac7be5fcbe6fdddee90e6c7dfd4043beb89d4a1e8b75c29c1d4627"
+    },
+    {
+      "global_position": 179,
+      "video_name": "0080_A_motorcycle",
+      "editing_type_id": 2,
+      "source_video_sha256": "091c67371f8a7ba626815eb34152784473f403fbe7610af751e877dd6952c9bd"
+    },
+    {
+      "global_position": 183,
+      "video_name": "0084_A_squirrel",
+      "editing_type_id": 2,
+      "source_video_sha256": "88f52b2ed6338bb8e9c3a8a0f6624f434ac7cb85afc6e266a1f281cfb6c7de57"
+    },
+    {
+      "global_position": 185,
+      "video_name": "0086_A_red_sports_car",
+      "editing_type_id": 2,
+      "source_video_sha256": "86ec1e3fa42103c82fb4d1c6d65db5d8c75aed69c0f1ec50d81fc83c11e8d8f9"
+    },
+    {
+      "global_position": 197,
+      "video_name": "0098_A_squirrel",
+      "editing_type_id": 2,
+      "source_video_sha256": "7d61ad876d7c4bb0f217e75d2fb8cd46f696499333c4316f5ecfdfdd3276e055"
+    },
+    {
+      "global_position": 200,
+      "video_name": "0001_bus",
+      "editing_type_id": 3,
+      "source_video_sha256": "3ff7686c958d01ced78b44956feeb5d5c4b8767e0edba497a8b17f8791d4d31a"
+    },
+    {
+      "global_position": 207,
+      "video_name": "0008_snowboard-race",
+      "editing_type_id": 3,
+      "source_video_sha256": "177982393115eb3bc981002be5a6bdbb10696235e4170c1664d85c6ce6a201cf"
+    },
+    {
+      "global_position": 209,
+      "video_name": "0010_giant-slalom",
+      "editing_type_id": 3,
+      "source_video_sha256": "48fb7b3e00b012f80223bc7f9c5d0935f01f9db1ea94290fe57ab6b10d803574"
+    },
+    {
+      "global_position": 213,
+      "video_name": "0014_burnout",
+      "editing_type_id": 3,
+      "source_video_sha256": "3ea0e0ba4c0ad8c2bd025d85ed0c9800019a957cda8a8d8a52e18541c44d63d1"
+    },
+    {
+      "global_position": 214,
+      "video_name": "0015_car-shadow",
+      "editing_type_id": 3,
+      "source_video_sha256": "5f74b903deb4aa0d6b0f8a7a964f39284a37b90ea8ff7b2a865d9381da6c4356"
+    },
+    {
+      "global_position": 228,
+      "video_name": "0029_horsejump-stick",
+      "editing_type_id": 3,
+      "source_video_sha256": "230148a2e3dd1f61a073a6be80d3178f48f1f3552762574999357b4a12c76eaa"
+    },
+    {
+      "global_position": 234,
+      "video_name": "0035_helicopter",
+      "editing_type_id": 3,
+      "source_video_sha256": "d9358ab2eb09f291d0912c06db47cc7e41bef424e0adb3fd0650e7131a8f41e0"
+    },
+    {
+      "global_position": 245,
+      "video_name": "0046_blackswan",
+      "editing_type_id": 3,
+      "source_video_sha256": "d1bacc588e30744464b332ce8b3e8e60ccd28ab61cb70bfb23b067cf5404f297"
+    },
+    {
+      "global_position": 249,
+      "video_name": "0050_slackline",
+      "editing_type_id": 3,
+      "source_video_sha256": "4409eaa012baf9adb6b3e1411de072646704c7072187457c146806d550a764f4"
+    },
+    {
+      "global_position": 259,
+      "video_name": "0060_motocross-bumps",
+      "editing_type_id": 3,
+      "source_video_sha256": "b4effbd00034a2adfcff2f64f583bc0d0b50eff7cd7eaa6c069e4cbc564acfda"
+    },
+    {
+      "global_position": 262,
+      "video_name": "0063_drift-turn",
+      "editing_type_id": 3,
+      "source_video_sha256": "1b9fadd66df4f129c80a382ac590d13220396638bd05360b38f681ff8801bcdd"
+    },
+    {
+      "global_position": 263,
+      "video_name": "0064_rollerblade",
+      "editing_type_id": 3,
+      "source_video_sha256": "9b30213c06160e052b7d988b85e2f68010b0bead3d58d174a83051515341455f"
+    },
+    {
+      "global_position": 266,
+      "video_name": "0067_mbike-trick",
+      "editing_type_id": 3,
+      "source_video_sha256": "e834f64d3ccc706da6492c9948ca6d915cd424f9aa680a5fb6ef6358844ee8c1"
+    },
+    {
+      "global_position": 276,
+      "video_name": "0077_A_hawk",
+      "editing_type_id": 3,
+      "source_video_sha256": "99ad0601ae065caff709ce9798daf500da696cf62e9412b295b2f1ec62e1f859"
+    },
+    {
+      "global_position": 284,
+      "video_name": "0085_A_tram",
+      "editing_type_id": 3,
+      "source_video_sha256": "0ec9f5118c465a7f24cbcf2d6e29e228fccba8b33924189f6bc4933ccaa1249b"
+    },
+    {
+      "global_position": 290,
+      "video_name": "0091_A_hawk",
+      "editing_type_id": 3,
+      "source_video_sha256": "e8de16d42029c664d20991477741ccd733506eedff12f4c9f8a815281612a1f1"
+    },
+    {
+      "global_position": 293,
+      "video_name": "0094_A_swan",
+      "editing_type_id": 3,
+      "source_video_sha256": "0fbe5a3b4fe1581274733e28b28a858651f219c0218ee71dee7fb788d27325a0"
+    },
+    {
+      "global_position": 294,
+      "video_name": "0095_A_crow",
+      "editing_type_id": 3,
+      "source_video_sha256": "e17c8c141e423b5119ed310446f2ef82963b7a0f38200c0c4eb6242dba07581d"
+    },
+    {
+      "global_position": 295,
+      "video_name": "0096_A_car",
+      "editing_type_id": 3,
+      "source_video_sha256": "5605c30816f1751c2dc974c9b141c9a644a9ca2e9a67e429106a3b99d7374920"
+    },
+    {
+      "global_position": 299,
+      "video_name": "0100_A_deer",
+      "editing_type_id": 3,
+      "source_video_sha256": "9d8f53efc763d25607dce2d44e3bd6d58bbd0110f911a5534d326a99df63e529"
+    },
+    {
+      "global_position": 304,
+      "video_name": "0005_breakdance",
+      "editing_type_id": 4,
+      "source_video_sha256": "bcc1c1bd60be82a2f32d2a03c06fe04b9a30e1946c1bbf3f0b0aa69ffcec4988"
+    },
+    {
+      "global_position": 305,
+      "video_name": "0006_paragliding",
+      "editing_type_id": 4,
+      "source_video_sha256": "8d2488a8cfdc7581d80eade61e1204815c87488e19436255ba62a4baaef316e9"
+    },
+    {
+      "global_position": 315,
+      "video_name": "0016_horsejump-high",
+      "editing_type_id": 4,
+      "source_video_sha256": "42777ac05455acdc013d639adbc8131fc92e6b819cac7af619a56730e2d65349"
+    },
+    {
+      "global_position": 319,
+      "video_name": "0020_monkeys",
+      "editing_type_id": 4,
+      "source_video_sha256": "42d25d1e0a2d913151cb2acd3ee52d7380705482b1ae734843f9e75ddcda1b79"
+    },
+    {
+      "global_position": 320,
+      "video_name": "0021_landing",
+      "editing_type_id": 4,
+      "source_video_sha256": "0e73c22ad03ec28c59ae91941a64fa3df71983d76a65aa92a84a41c57ebf5dde"
+    },
+    {
+      "global_position": 323,
+      "video_name": "0024_hockey",
+      "editing_type_id": 4,
+      "source_video_sha256": "4851ae873a96c5f857ba396be559a50c77907ce3b2342b1ff5af091fa4f43f6d"
+    },
+    {
+      "global_position": 332,
+      "video_name": "0033_horsejump-low",
+      "editing_type_id": 4,
+      "source_video_sha256": "648ba5095d7c187f5cdc2fafb5babd5ffeeecb87d257570ea684b14f99ef29aa"
+    },
+    {
+      "global_position": 336,
+      "video_name": "0037_snowboard-sand",
+      "editing_type_id": 4,
+      "source_video_sha256": "6300d73d98f3cb6e08ac919d23e0e114b37dd138773657e8795ea313c6dc05ce"
+    },
+    {
+      "global_position": 337,
+      "video_name": "0038_motorbike",
+      "editing_type_id": 4,
+      "source_video_sha256": "145d68e78c41fac23cab17b5cfef6ee461bb952c67dfc1b46b57df8fe0c73b1b"
+    },
+    {
+      "global_position": 338,
+      "video_name": "0039_chamaleon",
+      "editing_type_id": 4,
+      "source_video_sha256": "6b764ead96b43726d58c4a65532d34f8ab0cff61a39f889fb530c94fe6a9b2af"
+    },
+    {
+      "global_position": 342,
+      "video_name": "0043_parkour",
+      "editing_type_id": 4,
+      "source_video_sha256": "d0b8f88e308e2896d8ea674bed0c7047d9f501c3fdd1bf78563bcde172785fae"
+    },
+    {
+      "global_position": 346,
+      "video_name": "0047_judo",
+      "editing_type_id": 4,
+      "source_video_sha256": "73c4b78b44b0ec2a69328f13e676b3cc809c63224efaeca69fd3ca425bf29df2"
+    },
+    {
+      "global_position": 355,
+      "video_name": "0056_kart-turn",
+      "editing_type_id": 4,
+      "source_video_sha256": "c89b857bb25ea2f6bc0990dd3a5c247aa74031695cf58c87930e72bc3805d162"
+    },
+    {
+      "global_position": 360,
+      "video_name": "0061_mbike-santa",
+      "editing_type_id": 4,
+      "source_video_sha256": "665cc2e609686c5213f30f001e394eaab6d3a3761ef360be2ca50899dce2a882"
+    },
+    {
+      "global_position": 370,
+      "video_name": "0071_mallard-water",
+      "editing_type_id": 4,
+      "source_video_sha256": "e4a282a38fd3725a92ffb1b9a90b9020b2b083fbdf1709c7edd9c7b61e19cbf2"
+    },
+    {
+      "global_position": 381,
+      "video_name": "0082_A_tram",
+      "editing_type_id": 4,
+      "source_video_sha256": "ebb6d1c9fc20ef8634fa5f767548b69e9199e433df845d5edcd0724b1e995f7e"
+    },
+    {
+      "global_position": 386,
+      "video_name": "0087_A_seagull",
+      "editing_type_id": 4,
+      "source_video_sha256": "1f42ab990bd3df5544a36012d56049f2fd7b8d6a4a48928da34a08d53dd70cb6"
+    },
+    {
+      "global_position": 391,
+      "video_name": "0092_A_fox",
+      "editing_type_id": 4,
+      "source_video_sha256": "7456dd0962999f86512b2a430bbd610f6fe6f7b39998b0c28d9cd69740076c8b"
+    },
+    {
+      "global_position": 392,
+      "video_name": "0093_A_helicopter",
+      "editing_type_id": 4,
+      "source_video_sha256": "ac7c1e07cd7d3b80b188b5ec3f9c6f019b71d160fdbb6b5e3246670d025b5e0a"
+    },
+    {
+      "global_position": 398,
+      "video_name": "0099_A_jogger",
+      "editing_type_id": 4,
+      "source_video_sha256": "c16ac7acb8f22f3052b0ab3148cefef9cc5573148a86d783823bd2b3a7381e5e"
+    },
+    {
+      "global_position": 400,
+      "video_name": "0007_guitar-violin",
+      "editing_type_id": 5,
+      "source_video_sha256": "8229cb39cad91a670c34a8c37894755b0d0c65bb0595a7c13545e76b8af16d35"
+    },
+    {
+      "global_position": 401,
+      "video_name": "0009_bear",
+      "editing_type_id": 5,
+      "source_video_sha256": "82fa41e35c4a5e3a3db8500b71698ba29f4f0efc1ac449ade1965ca1adb90556"
+    },
+    {
+      "global_position": 402,
+      "video_name": "0011_lucia",
+      "editing_type_id": 5,
+      "source_video_sha256": "e732145b842e13d2095c5fe5d740ae4f800c93165d5697b6f05d1c3d476a10ee"
+    },
+    {
+      "global_position": 403,
+      "video_name": "0019_tennis-vest",
+      "editing_type_id": 5,
+      "source_video_sha256": "53e3b6626fff01108e137351727e2043c51dfbad29b5cdd0775d4ce6b43ff6e2"
+    },
+    {
+      "global_position": 404,
+      "video_name": "0034_cows",
+      "editing_type_id": 5,
+      "source_video_sha256": "726c4b1c17771a098d41523ea5d7abacfe55b60e24177b8ca63e7ef5a09f40d8"
+    },
+    {
+      "global_position": 405,
+      "video_name": "0036_camel",
+      "editing_type_id": 5,
+      "source_video_sha256": "119820826b00a9fc54f94c316e5a470d0669e2f526f73cc119df15e969c60eb2"
+    },
+    {
+      "global_position": 406,
+      "video_name": "0057_dog",
+      "editing_type_id": 5,
+      "source_video_sha256": "ac6afede5ba62ff6fb00f0873dab680e8907695b3749b16d2d4dd5b4efac7a66"
+    },
+    {
+      "global_position": 407,
+      "video_name": "0069_car-turn",
+      "editing_type_id": 5,
+      "source_video_sha256": "6d35efae5e769bd8e249f8f865ec2d638e8ad3430b5c7503008e26411d99a1eb"
+    },
+    {
+      "global_position": 408,
+      "video_name": "0089_A_dog",
+      "editing_type_id": 5,
+      "source_video_sha256": "aec594b5b90bf1d5cc640cf5def342a766768313a0d2e0e1dbff6326d4c1b9ab"
+    },
+    {
+      "global_position": 409,
+      "video_name": "0002_girl-dog",
+      "editing_type_id": 6,
+      "source_video_sha256": "14a1c256a03f23be75849301377e72fa5f039a8f2a786664ce9352bcd074cdd3"
+    },
+    {
+      "global_position": 410,
+      "video_name": "0017_kid-football",
+      "editing_type_id": 6,
+      "source_video_sha256": "cbef32d4be1aa993047521892ad1039c706a3b53bf9378ae9950f218606a960f"
+    },
+    {
+      "global_position": 411,
+      "video_name": "0025_baseball",
+      "editing_type_id": 6,
+      "source_video_sha256": "72b5fc8fe5e939646e7dfc8d5fe77d144d62b736d4e198f0ca38bafd3ca1bfa4"
+    },
+    {
+      "global_position": 412,
+      "video_name": "0041_longboard",
+      "editing_type_id": 6,
+      "source_video_sha256": "01b03a002f55204a45f60bf3d8d49c3424edfd8858c0a347d13fc7bb68a381eb"
+    },
+    {
+      "global_position": 413,
+      "video_name": "0042_gym-ball",
+      "editing_type_id": 6,
+      "source_video_sha256": "72be566074478c1537a1c6fff6bb198066198125ccae2db625b6de12669670f6"
+    },
+    {
+      "global_position": 414,
+      "video_name": "0048_hike",
+      "editing_type_id": 6,
+      "source_video_sha256": "63a51b06a185e466160058f08a57778db2ee2e6be51ab811bbc8c48171dface8"
+    },
+    {
+      "global_position": 415,
+      "video_name": "0051_dogs-jump",
+      "editing_type_id": 6,
+      "source_video_sha256": "66d6998b49a3afa038d143b4068c24c9199470725900756fa1eb7bebc9b16166"
+    },
+    {
+      "global_position": 416,
+      "video_name": "0055_pigs",
+      "editing_type_id": 6,
+      "source_video_sha256": "76cbede26fc505e1c1891cc3af5923e94213dc6136bb58ff736adf7dd06cb464"
+    },
+    {
+      "global_position": 417,
+      "video_name": "0078_A_cat",
+      "editing_type_id": 6,
+      "source_video_sha256": "1cb7f5e82cdd5c272718cd77cb83c938f9b7d05c66b991466504daeae7c8e465"
+    },
+    {
+      "global_position": 418,
+      "video_name": "0088_A_cyclist",
+      "editing_type_id": 6,
+      "source_video_sha256": "db4928d76e1c2de2ba04b68771acc9f04f97b51b11eeb3ff50b092b7eea215cc"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "model": {
+    "repo_id": "decart-ai/Lucy-Edit-Dev",
+    "revision": "cb201fdec1bca6e7c362e127392c1632c92d2576"
+  },
+  "num_inference_steps": 50,
+  "guidance_scale": 5.0,
+  "fps": 16
+}

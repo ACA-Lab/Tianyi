@@ -4020,3 +4020,7 @@ RUN root=/opt/tianyi/cogvideox-canny \
             "$source/cogvideo_transformer.py" "$source/controlnet_pipeline.py" \
     && PYTHONPATH="$root" /opt/python310/bin/python -c 'from controlnet_pipeline import ControlnetCogVideoXPipeline'
 LABEL io.github.aca-lab.tianyi.cogvideox-canny=1
+
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/fivebench \
+        torchmetrics==1.4.3 lightning-utilities==0.11.8
+LABEL io.github.aca-lab.tianyi.fivebench=1

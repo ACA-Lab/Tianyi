@@ -94,6 +94,11 @@ case "$profile" in
         case "$profile" in
             a100-cu124-py310) ;;
             a100-cu124-py310-cpu) use_gpu=false ;;
+            a100-cu124-fivebench)
+                required_label=io.github.aca-lab.tianyi.fivebench
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/fivebench)
+                ;;
             a100-cu124-py310-ffmpeg44|a100-cu124-py310-ffmpeg44-cpu)
                 required_label=io.github.aca-lab.tianyi.gguf-ffmpeg44
                 required_value=1
