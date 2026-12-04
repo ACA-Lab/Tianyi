@@ -1,0 +1,44 @@
+{
+  "models": [
+    {
+      "repo_id": "Remade-AI/Laughing",
+      "revision": "bdd8ff128de62ee33640554c6250d2d4bccd0607",
+      "filename": "laughing_15_epochs.safetensors",
+      "folder": "loras",
+      "sha256": "5c22fa4ea852a10ccd167955e60436486626e2d2effd55f4a1f8e7547348e62f"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/diffusion_models/wan2.1_i2v_480p_14B_fp8_scaled.safetensors",
+      "folder": "diffusion_models",
+      "sha256": "b2de21b99b2e72cb0ff15253b07e926f26e7cf1b7e229efc32f94ad1f1ed9395"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae",
+      "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-I2V-14B-480P",
+      "revision": "6b73f84e66371cdfe870c72acd6826e1d61cf279",
+      "filename": "models_t5_umt5-xxl-enc-bf16.pth",
+      "folder": "text_encoders",
+      "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d"
+    },
+    {
+      "repo_id": "Wan-AI/Wan2.1-I2V-14B-480P",
+      "revision": "6b73f84e66371cdfe870c72acd6826e1d61cf279",
+      "filename": "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "folder": "text_encoders",
+      "sha256": "628c9998b613391f193eb67ff68da9667d75f492911e4eb3decf23460a158c38"
+    }
+  ],
+  "legacy_server": true,
+  "server_args": [
+    "--front-end-root",
+    "/opt/comfy/lib/python3.10/site-packages/comfyui_frontend_package/static"
+  ]
+}
