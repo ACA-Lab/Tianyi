@@ -4285,3 +4285,24 @@ RUN root=/opt/tianyi/reloc3r \
     && PYTHONPATH="$root:/opt/tianyi/parquet19" \
         /opt/python310/bin/python -c 'import pyarrow.parquet; from reloc3r.reloc3r_relpose import Reloc3rRelpose'
 LABEL io.github.aca-lab.tianyi.reloc3r=1
+
+# VGGSfM uses the shared DINOv2 backbone and the original COLMAP bindings.
+ARG VGGSFM_REVISION=e1d9d2eb2b3575525792206fb94b2c749c58dc50
+ARG VGGSFM_LIGHTGLUE_REVISION=eb42fee2d71449efb0aa5c10549752b5d75384d8
+COPY vggsfm-inference.patch /tmp/vggsfm-inference.patch
+RUN root=/opt/tianyi/vggsfm \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/vggsfm/tar.gz/$VGGSFM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE.txt' '*/cfgs/demo.yaml' '*/vggsfm' '*/minipytorch3d' \
+    && mkdir -p "$root/lightglue-source" \
+    && curl -fsSL "https://codeload.github.com/jytime/LightGlue/tar.gz/$VGGSFM_LIGHTGLUE_REVISION" \
+        | tar -xz -C "$root/lightglue-source" --strip-components=1 --wildcards '*/LICENSE' '*/lightglue' \
+    && ln -s lightglue-source/lightglue "$root/lightglue" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/vggsfm-inference.patch \
+    && rm /tmp/vggsfm-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        hydra-core==1.3.2 poselib==2.0.2 pyceres==2.3 pycolmap==3.10.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/kolors-inpaint" \
+        /opt/python310/bin/python -c 'import poselib, pyceres, pycolmap; from vggsfm.runners.runner import VGGSfMRunner'
+LABEL io.github.aca-lab.tianyi.vggsfm=1

@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "facebook/VGGSfM",
+    "revision": "643a1eb2069dad9b4cff071960323542477272e3",
+    "filename": "vggsfm_v2_0_0.bin"
+  },
+  "seed": 417,
+  "evaluation_profile": "a100-cu124-vggsfm"
+}

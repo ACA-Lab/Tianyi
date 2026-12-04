@@ -819,6 +819,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/reloc3r:/opt/tianyi/parquet19 -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-vggsfm)
+                required_label=io.github.aca-lab.tianyi.vggsfm
+                required_value=1
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/vggsfm:/opt/tianyi/vggsfm/deps:/opt/tianyi/kolors-inpaint:/opt/tianyi/parquet19)
+                ;;
             a100-cu124-vggt)
                 required_label=io.github.aca-lab.tianyi.vggt
                 required_value=1

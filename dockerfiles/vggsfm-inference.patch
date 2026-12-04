@@ -1,0 +1,30 @@
+--- a/vggsfm/runners/runner.py
++++ b/vggsfm/runners/runner.py
+@@ -14,7 +14,10 @@
+ 
+ import time
+ import numpy as np
+-from visdom import Visdom
++try:
++    from visdom import Visdom
++except ImportError:
++    Visdom = None  # viz_visualize=False; no visualization server in offline runner
+ from torch.cuda.amp import autocast
+ from hydra.utils import instantiate
+ from lightglue import SuperPoint, SIFT, ALIKED
+--- a/vggsfm/models/camera_predictor.py
++++ b/vggsfm/models/camera_predictor.py
+@@ -226,11 +226,11 @@
+         """
+         if backbone == "dinov2s":
+             return torch.hub.load(
+-                "facebookresearch/dinov2", "dinov2_vits14_reg"
++                "/opt/tianyi/mapanything/dinov2", "dinov2_vits14_reg", source="local"
+             )
+         elif backbone == "dinov2b":
+             return torch.hub.load(
+-                "facebookresearch/dinov2", "dinov2_vitb14_reg"
++                "/opt/tianyi/mapanything/dinov2", "dinov2_vitb14_reg", source="local"
+             )
+         else:
+             raise NotImplementedError(f"Backbone '{backbone}' not implemented")
