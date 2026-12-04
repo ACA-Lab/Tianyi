@@ -1099,6 +1099,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Advanced Vision SigLIP2 SO400M/16 (M001478)](tianyi/models/siglip2_advanced_vision/) | [infer.py](tianyi/models/siglip2_advanced_vision/infer.py) | [evaluate.py · COCO bidirectional mean recall](evaluation/coco2017_retrieval/evaluate.py) | 0.9487 |
 | [Flex.1 Alpha (M001479)](tianyi/models/flex_1_alpha/) | [infer.py](tianyi/models/flex_1_alpha/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.7875 |
 | [Flex.1 Alpha Redux (M001480)](tianyi/models/flex_1_alpha_redux/) | [infer.py](tianyi/models/flex_1_alpha_redux/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.74375 |
+| [Flex.2 Preview Inpaint (M001481)](tianyi/models/flex2_preview_inpaint/) | [infer.py](tianyi/models/flex2_preview_inpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.482 |
 | [Ideogram 4 Unconditional LoRA (M001482)](tianyi/models/ideogram_4_unconditional_lora/) | [infer.py](tianyi/models/ideogram_4_unconditional_lora/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.3375 |
 | [Ikea Instructions SDXL LoRA (M001483)](tianyi/models/ikea_instructions_xl/) | [infer.py](tianyi/models/ikea_instructions_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5125 |
 | [Kontext Big Head LoRA (M001485)](tianyi/models/kontext_big_head_lora/) | [infer.py](tianyi/models/kontext_big_head_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.568 |

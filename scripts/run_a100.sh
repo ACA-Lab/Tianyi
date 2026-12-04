@@ -1323,6 +1323,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/kolors-inpaint)
                 ;;
+            a100-cu124-flextools)
+                required_label=io.github.aca-lab.tianyi.flextools
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                ;;
             a100-cu124-diffusers0371-flash)
                 required_label=io.github.aca-lab.tianyi.pano-erp
                 required_value=1
