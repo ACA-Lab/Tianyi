@@ -1577,6 +1577,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OmniGenXL NSFW/SFW (M001947)](tianyi/models/omnigenxl_nsfw_sfw/) | [infer.py](tianyi/models/omnigenxl_nsfw_sfw/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Realistic Vision v5.1 (M001948)](tianyi/models/realistic_vision_v51/) | [infer.py](tianyi/models/realistic_vision_v51/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |
 | [StableDiffusionVN FLUX Dev v1 (M001949)](tianyi/models/sdvn_flux_dev_v1/) | [infer.py](tianyi/models/sdvn_flux_dev_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
+| [PSI-0.5 (M001951)](tianyi/models/psi_05/) | [infer.py](tianyi/models/psi_05/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7342647592581614 |
 | [iOS Emoji Kontext LoRA (M001952)](tianyi/models/ios_emoji_kontext_lora/) | [infer.py](tianyi/models/ios_emoji_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.458 |
 | [General Remover Kontext LoRA (M001953)](tianyi/models/general_remover_kontext_lora/) | [infer.py](tianyi/models/general_remover_kontext_lora/infer.py) | [evaluate.py · ImgEdit Judge · object removal 50](evaluation/imgedit/evaluate.py) | 0.646 |
 | [Qwen Edit 2509 Upscale2K (M001954)](tianyi/models/qwen_edit_2509_upscale_2k/) | [infer.py](tianyi/models/qwen_edit_2509_upscale_2k/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.404 |

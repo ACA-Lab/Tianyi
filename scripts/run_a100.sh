@@ -588,6 +588,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/svi-wan22:/opt/tianyi/krea2-diffsynth/deps)
                 ;;
+            a100-cu124-psi-05)
+                required_label=io.github.aca-lab.tianyi.psi-05
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/skyreels-parallel:/opt/tianyi/psi-05-deps
+                             -e TORCH_COMPILE_DISABLE=1 -e OMP_NUM_THREADS=8)
+                ;;
             a100-cu124-image-gen-aux)
                 required_label=io.github.aca-lab.tianyi.image-gen-aux
                 required_value=1

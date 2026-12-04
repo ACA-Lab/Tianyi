@@ -1,0 +1,94 @@
+{
+  "checkpoint": {
+    "repo_id": "StanfordNeuroAILab/psi0_5",
+    "revision": "a2e2408f984ab4a250c6154a9e633595e4062617",
+    "allow_patterns": [
+      "config.json",
+      "*.py",
+      "checkpoints/*",
+      "quantizers/*"
+    ]
+  },
+  "sampling": {
+    "frame_gap_seconds": 0.2,
+    "temp": 1.0,
+    "top_k": 1000,
+    "top_p": 0.9,
+    "num_seq_patches": 32
+  },
+  "trajectory": [
+    {
+      "fov_x": 60.0,
+      "fov_y": 45.0,
+      "axis_angle": [
+        0,
+        0.0,
+        0
+      ],
+      "translation": [
+        0.2,
+        0,
+        0.5
+      ]
+    },
+    {
+      "fov_x": 60.0,
+      "fov_y": 45.0,
+      "axis_angle": [
+        0,
+        5.7,
+        0
+      ],
+      "translation": [
+        0.2,
+        0,
+        0.5
+      ]
+    },
+    {
+      "fov_x": 60.0,
+      "fov_y": 45.0,
+      "axis_angle": [
+        0,
+        11.4,
+        0
+      ],
+      "translation": [
+        0.2,
+        0,
+        0.5
+      ]
+    },
+    {
+      "fov_x": 60.0,
+      "fov_y": 45.0,
+      "axis_angle": [
+        0,
+        17.1,
+        0
+      ],
+      "translation": [
+        0.2,
+        0,
+        0.5
+      ]
+    },
+    {
+      "fov_x": 60.0,
+      "fov_y": 45.0,
+      "axis_angle": [
+        0,
+        22.8,
+        0
+      ],
+      "translation": [
+        0.2,
+        0,
+        0.5
+      ]
+    }
+  ],
+  "width": 512,
+  "height": 512,
+  "fps": 5
+}
