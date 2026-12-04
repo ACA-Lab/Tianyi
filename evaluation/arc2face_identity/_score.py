@@ -10,23 +10,14 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from facexlib.recognition.arcface_arch import Backbone
-from filelock import FileLock
 from insightface.utils.face_align import norm_crop
-from torch.hub import download_url_to_file, get_dir
 
 from tianyi.models.arc2face.face_analysis import largest_face, load_detector
-
-WEIGHT = "recognition_arcface_ir_se50.pth"
-WEIGHT_URL = f"https://github.com/xinntao/facexlib/releases/download/v0.1.0/{WEIGHT}"
-WEIGHT_SHA256 = "a035c768259b98ab1ce0e646312f48b9e1e218197a0f80ac6765e88f8b6ddf28"
+from tianyi.models.facexlib_weights import arcface_weights
 
 
 def load_scorer():
-    path = Path(get_dir()) / "checkpoints" / WEIGHT
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with FileLock(str(path) + ".lock"):
-        if not path.is_file():
-            download_url_to_file(WEIGHT_URL, str(path), hash_prefix=WEIGHT_SHA256)
+    path = arcface_weights()
     model = Backbone(num_layers=50, drop_ratio=0.6, mode="ir_se").cuda().eval()
     model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
     return model

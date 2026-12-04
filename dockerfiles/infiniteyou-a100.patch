@@ -1,0 +1,82 @@
+diff --git a/pipelines/pipeline_flux_infusenet.py b/pipelines/pipeline_flux_infusenet.py
+index 2d85194..2f7e9cd 100644
+--- a/pipelines/pipeline_flux_infusenet.py
++++ b/pipelines/pipeline_flux_infusenet.py
+@@ -539,7 +539,10 @@ class FluxInfuseNetPipeline(FluxControlNetPipeline):
+                 guidance = guidance.expand(latents.shape[0]) if guidance is not None else None
+
+                 if isinstance(controlnet_keep[i], list):
+-                    cond_scale = [c * s for c, s in zip(controlnet_conditioning_scale, controlnet_keep[i])]
++                    scale_values = controlnet_conditioning_scale
++                    if not isinstance(scale_values, (list, tuple)):
++                        scale_values = [scale_values] * len(controlnet_keep[i])
++                    cond_scale = [c * s for c, s in zip(scale_values, controlnet_keep[i])]
+                 else:
+                     controlnet_cond_scale = controlnet_conditioning_scale
+                     if isinstance(controlnet_cond_scale, list):
+--- a/pipelines/pipeline_infu_flux.py
++++ b/pipelines/pipeline_infu_flux.py
+@@ -25 +24,0 @@
+-from huggingface_hub import snapshot_download
+@@ -136,0 +136 @@
++            arcface_model_root=None,
+@@ -143,10 +143,2 @@
+-        try:
+-            infusenet_path = os.path.join(infu_model_path, 'InfuseNetModel')
+-            self.infusenet = FluxControlNetModel.from_pretrained(infusenet_path, torch_dtype=torch.bfloat16)
+-        except:
+-            print("No InfiniteYou model found. Downloading from HuggingFace `ByteDance/InfiniteYou` to `./models/InfiniteYou` ...")
+-            snapshot_download(repo_id='ByteDance/InfiniteYou', local_dir='./models/InfiniteYou', local_dir_use_symlinks=False)
+-            infu_model_path = os.path.join('./models/InfiniteYou', f'infu_flux_{infu_flux_version}', model_version)
+-            infusenet_path = os.path.join(infu_model_path, 'InfuseNetModel')
+-            self.infusenet = FluxControlNetModel.from_pretrained(infusenet_path, torch_dtype=torch.bfloat16)
+-            insightface_root_path = './models/InfiniteYou/supports/insightface'
++        infusenet_path = os.path.join(infu_model_path, "InfuseNetModel")
++        self.infusenet = FluxControlNetModel.from_pretrained(infusenet_path, torch_dtype=torch.bfloat16)
+@@ -156,23 +148,18 @@
+-        try:
+-            transformer = FluxTransformer2DModel.from_pretrained(base_model_path, subfolder="transformer", torch_dtype=torch.bfloat16)
+-            text_encoder_2 = T5EncoderModel.from_pretrained(base_model_path, subfolder="text_encoder_2", torch_dtype=torch.bfloat16)
+-            if quantize_8bit:
+-                quantize(transformer, weights=qint8)
+-                freeze(transformer)
+-                quantize(text_encoder_2, weights=qint8)
+-                freeze(text_encoder_2)
+-            pipe = FluxInfuseNetPipeline.from_pretrained(
+-                base_model_path,
+-                transformer=transformer,
+-                text_encoder_2=text_encoder_2,
+-                controlnet=self.infusenet,
+-                torch_dtype=torch.bfloat16,
+-            )
+-        except Exception as e:
+-            print(e)
+-            print('\nIf you are using `black-forest-labs/FLUX.1-dev` and have not downloaded it into a local directory, '
+-                    'please accept the agreement and obtain access at https://huggingface.co/black-forest-labs/FLUX.1-dev. '
+-                    'Then, use `huggingface-cli login` and your access tokens at https://huggingface.co/settings/tokens to authenticate. '
+-                    'After that, run the code again. If you have downloaded it, please use `base_model_path` to specify the correct path.')
+-            print('\nIf you are using other models, please download them to a local directory and use `base_model_path` to specify the correct path.')
+-            exit()
++        transformer = FluxTransformer2DModel.from_pretrained(
++            base_model_path, subfolder="transformer", torch_dtype=torch.bfloat16
++        )
++        text_encoder_2 = T5EncoderModel.from_pretrained(
++            base_model_path, subfolder="text_encoder_2", torch_dtype=torch.bfloat16
++        )
++        if quantize_8bit:
++            quantize(transformer, weights=qint8)
++            freeze(transformer)
++            quantize(text_encoder_2, weights=qint8)
++            freeze(text_encoder_2)
++        pipe = FluxInfuseNetPipeline.from_pretrained(
++            base_model_path,
++            transformer=transformer,
++            text_encoder_2=text_encoder_2,
++            controlnet=self.infusenet,
++            torch_dtype=torch.bfloat16,
++        )
+@@ -218 +205,3 @@
+-        self.arcface_model = init_recognition_model('arcface', device='cuda')
++        self.arcface_model = init_recognition_model(
++            'arcface', device='cuda', model_rootpath=arcface_model_root
++        )

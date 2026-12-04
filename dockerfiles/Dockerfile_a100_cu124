@@ -4808,14 +4808,32 @@ RUN root=/opt/tianyi/dra-ctrl \
     && rm /tmp/dra-ctrl.tgz /tmp/dra-ctrl-headless.patch
 LABEL io.github.aca-lab.tianyi.dra-ctrl=1
 
+RUN python -m pip install --no-deps --target /opt/tianyi/ort1192-py310 onnxruntime-gpu==1.19.2
+
 ARG ARC2FACE_REVISION=8f3acd701d17fda7fde4c9f1d170fc88fecbe9ad
 RUN root=/opt/tianyi/arc2face \
     && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/foivospar/Arc2Face/tar.gz/$ARC2FACE_REVISION" -o /tmp/arc2face.tgz \
     && tar -xzf /tmp/arc2face.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/arc2face' \
     && python -m pip install --no-deps --target "$root/deps" \
-        diffusers==0.29.2 transformers==4.36.0 tokenizers==0.15.2 peft==0.8.2 onnxruntime-gpu==1.19.2 \
-    && PYTHONPATH="$root:$root/deps:/opt/ecomid/lib/python3.10/site-packages" \
+        diffusers==0.29.2 transformers==4.36.0 tokenizers==0.15.2 peft==0.8.2 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/ort1192-py310:/opt/ecomid/lib/python3.10/site-packages" \
         python -c "from arc2face import CLIPTextModelWrapper, project_face_embs; from insightface.app import FaceAnalysis; from facexlib.recognition.arcface_arch import Backbone" \
     && rm /tmp/arc2face.tgz
 LABEL io.github.aca-lab.tianyi.arc2face=1
+
+ARG INFINITEYOU_REVISION=aaa6ea5f75ba2ff58b9025fa7df45e4a139ed717
+COPY infiniteyou-a100.patch /tmp/infiniteyou-a100.patch
+RUN root=/opt/tianyi/infiniteyou \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/bytedance/InfiniteYou/tar.gz/$INFINITEYOU_REVISION" -o /tmp/infiniteyou.tgz \
+    && tar -xzf /tmp/infiniteyou.tgz -C "$root" --strip-components=1 \
+        --wildcards '*/LICENSE' '*/pipelines' '*/assets/examples/man.jpg' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/infiniteyou-a100.patch \
+    && python -m pip install --no-deps --target "$root/deps" \
+        accelerate==1.6.0 diffusers==0.31.0 huggingface-hub==0.28.1 optimum-quanto==0.2.7 \
+        peft==0.14.0 tokenizers==0.21.0 transformers==4.48.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/ort1192-py310:/opt/ecomid/lib/python3.10/site-packages" \
+        python -c "from pipelines.pipeline_infu_flux import InfUFluxPipeline" \
+    && rm /tmp/infiniteyou.tgz /tmp/infiniteyou-a100.patch
+LABEL io.github.aca-lab.tianyi.infiniteyou=1
