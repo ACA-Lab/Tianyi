@@ -3628,3 +3628,13 @@ RUN root=/opt/tianyi/instantx-csgo \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/instantx-csgo-content.patch \
     && rm /tmp/instantx-csgo-content.patch
 LABEL io.github.aca-lab.tianyi.instantx-csgo=1
+
+# PhotoMaker uses the existing SDXL Diffusers and CUDA ONNX Runtime installations.
+ARG PHOTOMAKER_REVISION=060b4fcb10b76a4554edf565d6106b7e36c968f0
+RUN root=/opt/tianyi/photomaker \
+    && source="PhotoMaker-$PHOTOMAKER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/PhotoMaker/tar.gz/$PHOTOMAKER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/photomaker" \
+    && sed -i '/resume_download = kwargs.pop("resume_download", False)/d; /resume_download=resume_download,/d' "$root/photomaker/pipeline.py"
+LABEL io.github.aca-lab.tianyi.photomaker=1
