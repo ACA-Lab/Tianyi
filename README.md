@@ -1772,6 +1772,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Waifu Diffusion 1.5 Beta (M002189)](tianyi/models/wd_1_5_beta/) | [infer.py](tianyi/models/wd_1_5_beta/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [Waifu Diffusion 1.5 Beta 2 (M002190)](tianyi/models/wd_1_5_beta2/) | [infer.py](tianyi/models/wd_1_5_beta2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Waifu Diffusion 1.5 Beta 3 (M002191)](tianyi/models/wd_1_5_beta3/) | [infer.py](tianyi/models/wd_1_5_beta3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
+| [Wan-Dancer 14B (M002192)](tianyi/models/wan_dancer/) | [infer.py](tianyi/models/wan_dancer/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.659116 |
 | [Wan2.1 I2V 14B (LightX2V) (M002193)](tianyi/models/wan21_lightx2v_i2v_14b/) | [infer.py](tianyi/models/wan21_lightx2v_i2v_14b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.80281 |
 | [Wan2.1 I2V 14B 480P Diffusers (M002194)](tianyi/models/wan21_i2v_14b_480p/) | [infer.py](tianyi/models/wan21_i2v_14b_480p/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.767572 |
 | [Wan2.1 I2V 14B 720P Diffusers (M002196)](tianyi/models/wan21_i2v_14b_720p/) | [infer.py](tianyi/models/wan21_i2v_14b_720p/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7830360994536399 |

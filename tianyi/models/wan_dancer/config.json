@@ -1,0 +1,29 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan-Dancer-14B",
+    "revision": "85ce88dd8d025459dcf0fe93982d6da8b9002957",
+    "allow_patterns": [
+      "global_model.safetensors",
+      "local_model.safetensors",
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "google/umt5-xxl/*",
+      "xlm-roberta-large/*"
+    ]
+  },
+  "music": {
+    "url": "https://raw.githubusercontent.com/Wan-Video/Wan-Dancer/e6c87a94ec733230dac15b924c015f6e6501e618/gen_video/music/KPopDance.WAV",
+    "seconds": 5
+  },
+  "sampling": {
+    "target_height": 1280,
+    "target_width": 720,
+    "num_frames": 149,
+    "input_fps": 30,
+    "cfg_scale": 5,
+    "sigma_shift": 5
+  },
+  "global_steps": 48,
+  "local_steps": 24
+}

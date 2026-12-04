@@ -1,0 +1,125 @@
+--- a/diffsynth/models/downloader.py
++++ b/diffsynth/models/downloader.py
+@@ -2 +1,0 @@
+-from modelscope import snapshot_download
+@@ -9,0 +9 @@
++    from modelscope.hub.snapshot_download import snapshot_download
+--- a/diffsynth/pipelines/wan_video_new.py
++++ b/diffsynth/pipelines/wan_video_new.py
+@@ -7 +6,0 @@
+-from modelscope import snapshot_download
+@@ -196,0 +196 @@
++                from modelscope.hub.snapshot_download import snapshot_download
+--- a/gen_video/gen_video_global.py
++++ b/gen_video/gen_video_global.py
+@@ -2,0 +3 @@
++import subprocess
+@@ -7 +7,0 @@
+-import moviepy as mpy
+@@ -16,0 +17,11 @@
++MODEL_DIR = os.getcwd()
++
++
++def encode_video(input_path, output_path, fps):
++    """Keep the contract-sized canvas; do not crop away letterboxed regions."""
++    subprocess.run([
++        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
++        "-i", str(input_path),
++        "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "23",
++        "-r", str(fps), "-pix_fmt", "yuv420p", str(output_path),
++    ], check=True)
+@@ -120 +131 @@
+-    assert world_size == 8, "WORLD_SIZE must be 8"
++    assert world_size in (2, 4, 8), "Wan-Dancer sequence parallelism requires 2, 4, or 8 GPUs"
+@@ -139,20 +150,4 @@
+-            ModelConfig(
+-                model_id="Wan-AI/Wan-Dancer-14B",
+-                origin_file_pattern="global_model.safetensors",
+-                offload_device="cpu",
+-            ),
+-            ModelConfig(
+-                model_id="Wan-AI/Wan-Dancer-14B",
+-                origin_file_pattern="models_t5_umt5-xxl-enc-bf16.pth",
+-                offload_device="cpu",
+-            ),
+-            ModelConfig(
+-                model_id="Wan-AI/Wan-Dancer-14B",
+-                origin_file_pattern="Wan2.1_VAE.pth",
+-                offload_device="cpu",
+-            ),
+-            ModelConfig(
+-                model_id="Wan-AI/Wan-Dancer-14B",
+-                origin_file_pattern="models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+-                offload_device="cpu",
+-            ),
++            ModelConfig(path=f"{MODEL_DIR}/global_model.safetensors", offload_device="cpu"),
++            ModelConfig(path=f"{MODEL_DIR}/models_t5_umt5-xxl-enc-bf16.pth", offload_device="cpu"),
++            ModelConfig(path=f"{MODEL_DIR}/Wan2.1_VAE.pth", offload_device="cpu"),
++            ModelConfig(path=f"{MODEL_DIR}/models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth", offload_device="cpu"),
+@@ -160,3 +155 @@
+-        tokenizer_config=ModelConfig(
+-            model_id="Wan-AI/Wan-Dancer-14B", origin_file_pattern="google/umt5-xxl/"
+-        ),
++        tokenizer_config=ModelConfig(path=f"{MODEL_DIR}/google/umt5-xxl/"),
+@@ -175 +168 @@
+-    pipe.enable_vram_management()
++    pipe.enable_vram_management(vram_limit=28.0)
+@@ -323,6 +316 @@
+-        ## crop generated video
+-        video = mpy.VideoFileClip(tmp_video_path)
+-        croper = mpy.video.fx.Crop(x1=tl_x, y1=tl_y, x2=br_x, y2=br_y)
+-        video = croper.apply(video)
+-
+-        video.write_videofile(save_video_path, codec="libx264", audio_codec="aac")
++        encode_video(tmp_video_path, save_video_path, fps)
+--- a/gen_video/gen_video_local.py
++++ b/gen_video/gen_video_local.py
+@@ -9 +9 @@
+-import moviepy as mpy
++import moviepy.editor as mpy
+@@ -16 +16 @@
+-from moviepy import AudioFileClip
++from moviepy.editor import AudioFileClip
+@@ -21,0 +22 @@
++MODEL_DIR = os.getcwd()
+@@ -23,0 +25 @@
++
+@@ -339,11 +340,0 @@
+-        ## crop generated video
+-        video = mpy.VideoFileClip(save_video_path)
+-        croper = mpy.video.fx.Crop(x1=tl_x, y1=tl_y, x2=br_x, y2=br_y)
+-        video = croper.apply(video)
+-
+-        ## add music
+-        music_path = input_config['music_path']
+-        video.audio = mpy.AudioFileClip(music_path)
+-        save_video_path = save_video_path[:-4] + "_music.mp4"
+-        video.write_videofile(save_video_path, codec='libx264', audio_codec='aac')
+-
+@@ -372,12 +363,4 @@
+-            ModelConfig(model_id="Wan-AI/Wan-Dancer-14B",
+-                        origin_file_pattern="local_model.safetensors",
+-                        offload_device="cpu"),
+-            ModelConfig(model_id="Wan-AI/Wan-Dancer-14B",
+-                        origin_file_pattern="models_t5_umt5-xxl-enc-bf16.pth",
+-                        offload_device="cpu"),
+-            ModelConfig(model_id="Wan-AI/Wan-Dancer-14B",
+-                        origin_file_pattern="Wan2.1_VAE.pth",
+-                        offload_device="cpu"),
+-            ModelConfig(model_id="Wan-AI/Wan-Dancer-14B",
+-                        origin_file_pattern="models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+-                        offload_device="cpu"),
++            ModelConfig(path=f"{MODEL_DIR}/local_model.safetensors", offload_device="cpu"),
++            ModelConfig(path=f"{MODEL_DIR}/models_t5_umt5-xxl-enc-bf16.pth", offload_device="cpu"),
++            ModelConfig(path=f"{MODEL_DIR}/Wan2.1_VAE.pth", offload_device="cpu"),
++            ModelConfig(path=f"{MODEL_DIR}/models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth", offload_device="cpu"),
+@@ -385 +368 @@
+-        tokenizer_config=ModelConfig(model_id="Wan-AI/Wan-Dancer-14B",origin_file_pattern="google/umt5-xxl/"),
++        tokenizer_config=ModelConfig(path=f"{MODEL_DIR}/google/umt5-xxl/"),
+@@ -398 +381 @@
+-    pipe.enable_vram_management()
++    pipe.enable_vram_management(vram_limit=28.0)
+@@ -526 +509 @@
+-    main()
+\ No newline at end of file
++    main()

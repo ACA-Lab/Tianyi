@@ -299,6 +299,15 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/mobilewan/scripts:/opt/tianyi/mobilewan
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-wan-dancer)
+                required_label=io.github.aca-lab.tianyi.wan-dancer
+                required_value=1
+                wan_dancer=/opt/tianyi/wan-dancer
+                dancer_deps=/opt/tianyi/wan22-torch25:/opt/tianyi/diffusers038:/opt/tianyi/skyreels-parallel:/opt/tianyi/humo/env/lib/python3.10/site-packages
+                runtime_env=(--shm-size=32g -e PYTHONPATH="$wan_dancer:$wan_dancer/deps:$dancer_deps"
+                             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+                             -e TOKENIZERS_PARALLELISM=false)
+                ;;
             a100-cu124-opensora-v2)
                 required_label=io.github.aca-lab.tianyi.opensora-v2
                 required_value=1

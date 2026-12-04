@@ -4510,3 +4510,18 @@ RUN root=/opt/tianyi/mobilewan && mkdir -p "$root" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/mobilewan' '*/scripts/sample.py' '*/LICENSE.txt' \
     && PYTHONPATH="$root/scripts:$root" /opt/python310/bin/python -c 'from sample import set_scheduler, write_video'
 LABEL io.github.aca-lab.tianyi.mobilewan=1
+
+ARG WAN_DANCER_REVISION=e6c87a94ec733230dac15b924c015f6e6501e618
+COPY wan-dancer-inference.patch /tmp/wan-dancer.patch
+RUN root=/opt/tianyi/wan-dancer \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/Wan-Video/Wan-Dancer.git \
+    && git -C "$root" sparse-checkout set --no-cone '/diffsynth/' '/LICENSE' '/gen_video/gen_video_global.py' '/gen_video/gen_video_local.py' \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$WAN_DANCER_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -l -p1 -d "$root" < /tmp/wan-dancer.patch \
+    && rm /tmp/wan-dancer.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        loguru==0.7.2 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4
+LABEL io.github.aca-lab.tianyi.wan-dancer=1
