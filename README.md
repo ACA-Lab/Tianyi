@@ -1588,6 +1588,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MotionCrafter (M002040)](tianyi/models/motioncrafter/) | [infer.py](tianyi/models/motioncrafter/infer.py) | [evaluate.py · Sintel 8-frame RMSE](evaluation/sintel_motioncrafter/evaluate.py) | 0.2616516165 |
 | [PhotoMaker V1 (M002042)](tianyi/models/photomaker_v1/) | [infer.py](tianyi/models/photomaker_v1/infer.py) | [evaluate.py · COCO face identity](evaluation/coco_face_identity/evaluate.py) | 0.07022222574847768 |
 | [PhotoMaker V2 (M002043)](tianyi/models/photomaker_v2/) | [infer.py](tianyi/models/photomaker_v2/infer.py) | [evaluate.py · COCO face identity](evaluation/coco_face_identity/evaluate.py) | 0.09153604881602079 |
+| [Pixal3D (M002044)](tianyi/models/pixal3d/) | [infer.py](tianyi/models/pixal3d/infer.py) | [evaluate.py · registered GSO Chamfer-L1 (1 object)](evaluation/gso_pixal3d/evaluate.py) | 0.031838023278815936 |
 | [RollingForcing (M002045)](tianyi/models/rolling_forcing/) | [infer.py](tianyi/models/rolling_forcing/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.689741 |
 | [T2I-Adapter Canny for SDXL (M002047)](tianyi/models/t2i_adapter_canny_sdxl/) | [infer.py](tianyi/models/t2i_adapter_canny_sdxl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.54 |
 | [SDXL T2I-Adapter MiDaS Depth (M002048)](tianyi/models/t2i_adapter_midas_sdxl/) | [infer.py](tianyi/models/t2i_adapter_midas_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |

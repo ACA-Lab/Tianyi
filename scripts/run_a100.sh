@@ -690,6 +690,14 @@ case "$profile" in
                 bin="/opt/tianyi/stable-fast-3d/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/stable-fast-3d)
                 ;;
+            a100-cu124-pixal3d)
+                required_label=io.github.aca-lab.tianyi.pixal3d
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/pixal3d:/opt/tianyi/pixal3d/deps:/opt/tianyi/trellis2/deps:/opt/tianyi/flash-attn:/opt/tianyi/u2net
+                             -e ATTN_BACKEND=flash_attn -e SPARSE_CONV_BACKEND=flex_gemm -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e FLEX_GEMM_AUTOTUNE_CACHE_PATH=/root/.cache/torch/pixal3d_flex_gemm.json)
+                ;;
             a100-cu124-trellis2)
                 required_label=io.github.aca-lab.tianyi.trellis2
                 required_value=1

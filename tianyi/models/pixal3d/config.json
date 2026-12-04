@@ -1,0 +1,28 @@
+{
+  "checkpoint": {
+    "repo_id": "TencentARC/Pixal3D",
+    "revision": "0b31f9160aa400719af409098bff7936a932f726",
+    "allow_patterns": ["pipeline.json", "ckpts/*"]
+  },
+  "dino": {
+    "repo_id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "revision": "bab39f7f4023c45534a5326e9378edc5b2016e48",
+    "files": {
+      "config.json": "135ecd23e34a70b6fbed8b083fdecb319b7e3a54e3d849258bbe4ddcf1783bb5",
+      "preprocessor_config.json": "960c41d1f3a7778b936365769a2d90550b318a6c0a53a0296957adacfe5e0dd7",
+      "model.safetensors": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+    }
+  },
+  "naf": {
+    "url": "https://github.com/valeoai/NAF/releases/download/model/naf_release.pth",
+    "known_hash": "sha256:c096c1ab2217a5c3ac136365f721685e2201379cb69d509cfb0261183847c98f"
+  },
+  "sampling": {
+    "manual_fov": 0.2,
+    "resolution": 1024,
+    "low_vram": true,
+    "ss_sampling_steps": 8,
+    "shape_slat_sampling_steps": 8,
+    "tex_slat_sampling_steps": 8
+  }
+}

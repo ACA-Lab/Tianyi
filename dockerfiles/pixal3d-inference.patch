@@ -1,0 +1,73 @@
+--- a/inference.py
++++ b/inference.py
+@@ -9,6 +8,0 @@
+-
+-os.environ['OPENCV_IO_ENABLE_OPENEXR'] = '1'
+-os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+-os.environ.setdefault("ATTN_BACKEND", "flash_attn")
+-os.environ["FLEX_GEMM_AUTOTUNE_CACHE_PATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'autotune_cache.json')
+-os.environ["FLEX_GEMM_AUTOTUNER_VERBOSE"] = '1'
+@@ -74 +68 @@
+-def init_pipeline(model_path=MODEL_PATH, device="cuda", low_vram=False):
++def init_pipeline(model_path=MODEL_PATH, device="cuda", low_vram=False, dino_path=None, naf_checkpoint=None, remove_background=True):
+@@ -76 +70 @@
+-    pipeline = Pixal3DImageTo3DPipeline.from_pretrained(model_path)
++    pipeline = Pixal3DImageTo3DPipeline.from_pretrained(model_path, remove_background=remove_background)
+@@ -79,4 +73,5 @@
+-    pipeline.image_cond_model_ss = build_image_cond_model(IMAGE_COND_CONFIGS["ss"])
+-    pipeline.image_cond_model_shape_512 = build_image_cond_model(IMAGE_COND_CONFIGS["shape_512"])
+-    pipeline.image_cond_model_shape_1024 = build_image_cond_model(IMAGE_COND_CONFIGS["shape_1024"])
+-    pipeline.image_cond_model_tex_1024 = build_image_cond_model(IMAGE_COND_CONFIGS["tex_1024"])
++    for stage, settings in IMAGE_COND_CONFIGS.items():
++        config = dict(settings, naf_checkpoint=naf_checkpoint)
++        if dino_path is not None:
++            config["model_name"] = dino_path
++        setattr(pipeline, f"image_cond_model_{stage}", build_image_cond_model(config))
+@@ -184,0 +180,3 @@
++    dino_path: str | None = None,
++    naf_checkpoint: str | None = None,
++    remove_background: bool = True,
+@@ -187 +185,4 @@
+-    pipeline = init_pipeline(model_path, low_vram=low_vram)
++    pipeline = init_pipeline(
++        model_path, low_vram=low_vram, dino_path=dino_path,
++        naf_checkpoint=naf_checkpoint, remove_background=remove_background,
++    )
+--- a/pixal3d/pipelines/pixal3d_image_to_3d.py
++++ b/pixal3d/pipelines/pixal3d_image_to_3d.py
+@@ -95 +95 @@
+-    def from_pretrained(cls, path: str, config_file: str = "pipeline.json") -> "Pixal3DImageTo3DPipeline":
++    def from_pretrained(cls, path: str, config_file: str = "pipeline.json", *, remove_background: bool = True) -> "Pixal3DImageTo3DPipeline":
+@@ -123 +123,2 @@
+-        pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
++        if remove_background:
++            pipeline.rembg_model = getattr(rembg, args['rembg_model']['name'])(**args['rembg_model']['args'])
+@@ -162,2 +163,2 @@
+-        if has_alpha:
+-            output = input
++        if has_alpha or self.rembg_model is None:
++            output = input.convert('RGBA')
+--- a/pixal3d/trainers/flow_matching/mixins/image_conditioned_proj.py
++++ b/pixal3d/trainers/flow_matching/mixins/image_conditioned_proj.py
+@@ -466,0 +467 @@
++        naf_checkpoint: str | None = None,
+@@ -472,0 +474 @@
++        self.naf_checkpoint = naf_checkpoint
+@@ -516,3 +518,11 @@
+-            self.naf_model = torch.hub.load(
+-                "valeoai/NAF", "naf", pretrained=True, device=device, trust_repo=True
+-            )
++            if self.naf_checkpoint is None:
++                self.naf_model = torch.hub.load(
++                    "valeoai/NAF", "naf", pretrained=True, device=device, trust_repo=True
++                )
++            else:
++                self.naf_model = torch.hub.load(
++                    "/opt/tianyi/pixal3d/naf", "naf", pretrained=False,
++                    device=device, source="local",
++                )
++                state = torch.load(self.naf_checkpoint, map_location=device, weights_only=True)
++                self.naf_model.load_state_dict(state)
+@@ -552 +562 @@
+-        for layer_module in self.model.layer:
++        for layer_module in self.model.model.layer:

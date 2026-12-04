@@ -3855,3 +3855,21 @@ RUN root=/opt/tianyi/stable-zero123 \
     && curl -fsSL "https://huggingface.co/stabilityai/stable-zero123/resolve/$STABLE_ZERO123_MODEL_REVISION/LICENSE_stable_zero123.md" -o "$root/LICENSE_MODEL.md" \
     && printf '%s\n' 'This Stability AI Model is licensed under the Stability AI Non-Commercial Research Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.' > "$root/Notice"
 LABEL io.github.aca-lab.tianyi.stable-zero123=1
+
+ARG PIXAL3D_REVISION=f7cf38429b0bd264f1995f0f8743a88b1c728b94
+ARG PIXAL3D_NAF_REVISION=37f2dfc180f2de53d98bd601109c0da0dd6b0f43
+COPY pixal3d-inference.patch /tmp/pixal3d-inference.patch
+RUN root=/opt/tianyi/pixal3d \
+    && source="Pixal3D-$PIXAL3D_REVISION" \
+    && naf="NAF-$PIXAL3D_NAF_REVISION" \
+    && mkdir -p "$root/naf" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/Pixal3D/tar.gz/$PIXAL3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/inference.py" "$source/pixal3d" "$source/LICENSE" "$source/NOTICE" \
+    && curl -fsSL "https://codeload.github.com/valeoai/NAF/tar.gz/$PIXAL3D_NAF_REVISION" \
+        | tar -xz -C "$root/naf" --strip-components=1 "$naf/hubconf.py" "$naf/src" "$naf/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/pixal3d-inference.patch \
+    && mv "$root/inference.py" "$root/pixal3d_inference.py" \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        "https://github.com/SHI-Labs/NATTEN/releases/download/v0.17.5/natten-0.17.5%2Btorch260cu124-cp310-cp310-linux_x86_64.whl" \
+    && rm /tmp/pixal3d-inference.patch
+LABEL io.github.aca-lab.tianyi.pixal3d=1
