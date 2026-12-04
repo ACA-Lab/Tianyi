@@ -3492,3 +3492,15 @@ RUN root=/opt/tianyi/dreamomni2 \
         "$source/LICENSE" "$source/dreamomni2" "$source/utils/vprocess.py" \
     && rm /tmp/dreamomni2.tgz
 LABEL io.github.aca-lab.tianyi.dreamomni2=1
+
+ARG VIDEOCRAFTER2_REVISION=f6c7f7f28f71d3069a9ee0e002d2f4b019eb78f6
+RUN root=/opt/tianyi/videocrafter2 \
+    && mkdir -p "$root" \
+    && source="VideoCrafter-$VIDEOCRAFTER2_REVISION" \
+    && curl -fsSL "https://codeload.github.com/AILab-CVC/VideoCrafter/tar.gz/$VIDEOCRAFTER2_REVISION" -o /tmp/videocrafter2.tgz \
+    && tar -xzf /tmp/videocrafter2.tgz -C "$root" --strip-components=1 \
+        "$source/License" "$source/lvdm" "$source/utils" \
+        "$source/configs/inference_t2v_512_v2.0.yaml" "$source/scripts/evaluation/funcs.py" \
+    && rm /tmp/videocrafter2.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" open-clip-torch==2.20.0
+LABEL io.github.aca-lab.tianyi.videocrafter2=1

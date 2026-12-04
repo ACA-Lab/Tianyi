@@ -1651,6 +1651,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [VBVR-LTX 2.3 DiffSynth (M002166)](tianyi/models/vbvr_ltx23/) | [infer.py](tianyi/models/vbvr_ltx23/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.827683 |
 | [VBVR-Wan2.2 (M002167)](tianyi/models/vbvr_wan22/) | [infer.py](tianyi/models/vbvr_wan22/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.889229522912 |
 | [FLUX Realism LoRA (M002168)](tianyi/models/videoaditor_flux_realism/) | [infer.py](tianyi/models/videoaditor_flux_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.1625 |
+| [VideoCrafter2 (M002169)](tianyi/models/videocrafter2/) | [infer.py](tianyi/models/videocrafter2/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.692638 |
 | [BG Visual Novel v0.3 (M002170)](tianyi/models/bg_visualnovel_v03/) | [infer.py](tianyi/models/bg_visualnovel_v03/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [ViscoseBean SD 1.5 Brightness ControlNet (M002171)](tianyi/models/viscose_brightness_controlnet/) | [infer.py](tianyi/models/viscose_brightness_controlnet/infer.py) | [evaluate.py · Synthetic100 luminance Pearson r](evaluation/synthetic_brightness/evaluate.py) | 0.82410235 |
 | [ControlNet Hands (M002172)](tianyi/models/controlnet_hands/) | [infer.py](tianyi/models/controlnet_hands/infer.py) | [evaluate.py · MediaPipe peace-sign finger states](evaluation/hands_pose100/evaluate.py) | 0.255 |

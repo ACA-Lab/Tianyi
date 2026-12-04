@@ -108,6 +108,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/magictime:/opt/tianyi/magictime/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/xformers-029p2
                              -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1)
                 ;;
+            a100-cu124-videocrafter2)
+                required_label=io.github.aca-lab.tianyi.videocrafter2
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/videocrafter2:/opt/tianyi/videocrafter2/scripts/evaluation:/opt/tianyi/videocrafter2/deps:/opt/tianyi/lightning19:/opt/tianyi/yume-deps:/opt/tianyi/kolors-inpaint)
+                ;;
             a100-cu124-hummingbird)
                 required_label=io.github.aca-lab.tianyi.hummingbird
                 required_value=1
