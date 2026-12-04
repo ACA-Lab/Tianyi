@@ -3,9 +3,8 @@
 import argparse
 import hashlib
 import json
-import tarfile
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import numpy as np
 import trimesh
@@ -19,27 +18,18 @@ CONFIGS = Path(__file__).resolve().parents[2] / "tianyi/models"
 
 def references(fixtures, output):
     output.mkdir(parents=True, exist_ok=True)
-    pending = {
-        row["mesh"]: row["sha256"]
-        for row in fixtures
-        if not (output / row["mesh"]).exists()
-    }
-    if pending:
-        with (
-            urlopen(SHARD, timeout=60) as stream,
-            tarfile.open(fileobj=stream, mode="r|") as archive,
-        ):
-            for member in archive:
-                if member.name not in pending:
-                    continue
-                data = archive.extractfile(member).read()
-                if hashlib.sha256(data).hexdigest() != pending.pop(member.name):
-                    raise ValueError(f"Unexpected reference mesh: {member.name}")
-                (output / member.name).write_bytes(data)
-                if not pending:
-                    break
-        if pending:
-            raise ValueError(f"Missing reference meshes: {', '.join(pending)}")
+    for row in fixtures:
+        target = output / row["mesh"]
+        if target.is_file():
+            continue
+        start = row["offset"]
+        end = start + row["bytes"] - 1
+        request = Request(SHARD, headers={"Range": f"bytes={start}-{end}"})
+        with urlopen(request, timeout=60) as stream:
+            data = stream.read(row["bytes"])
+        if hashlib.sha256(data).hexdigest() != row["sha256"]:
+            raise ValueError(f"Unexpected reference mesh: {target.name}")
+        target.write_bytes(data)
 
 
 def points(path, seed):
