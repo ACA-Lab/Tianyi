@@ -55,6 +55,13 @@ case "$profile" in
         runtime_env=(-e PYTHONPATH=/opt/tianyi/annotators-openpose)
         ;;
     a100-cu117-eval) profile=a100-cu117 ;;
+    a100-cu117-handpose-eval)
+        profile=a100-cu117
+        use_gpu=false
+        required_label=io.github.aca-lab.tianyi.handpose-eval
+        required_value=1
+        runtime_env=(-e PATH="/opt/tianyi/handpose/bin:$system_path")
+        ;;
     a100-cu117-watermark|a100-cu117-watermark-eval)
         if [[ "$profile" == a100-cu117-watermark-eval ]]; then
             GPU_ID=${GPU_ID:-0,1,2,3}

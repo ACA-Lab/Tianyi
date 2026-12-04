@@ -86,3 +86,12 @@ COPY install-openpose.sh /tmp/install-openpose.sh
 RUN sh /tmp/install-openpose.sh \
     && PYTHONPATH=/opt/tianyi/annotators-openpose /opt/vbench/bin/python -c "from annotator.openpose.body import Body"
 LABEL io.github.aca-lab.tianyi.annotators-openpose=1
+
+COPY requirements-handpose.txt /opt/tianyi/requirements-handpose.txt
+RUN apt-get update && apt-get install -y --no-install-recommends libportaudio2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m venv /opt/tianyi/handpose \
+    && /opt/tianyi/handpose/bin/python -m pip install -r /opt/tianyi/requirements-handpose.txt \
+    && curl -fsSL https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task \
+        -o /opt/tianyi/handpose/hand_landmarker.task
+LABEL io.github.aca-lab.tianyi.handpose-eval=1

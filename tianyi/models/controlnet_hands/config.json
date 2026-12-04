@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "vllab/controlnet-hands",
+    "revision": "a98aae5dbdb92ef5787f70bd633fe19dd28a2be0"
+  },
+  "sampling": {
+    "num_inference_steps": 24,
+    "guidance_scale": 7.5
+  }
+}
