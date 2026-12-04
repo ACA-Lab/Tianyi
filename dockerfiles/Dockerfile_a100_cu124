@@ -3119,6 +3119,6 @@ RUN root=/opt/tianyi/contentv \
     && mkdir -p "$root" \
     && source="https://raw.githubusercontent.com/bytedance/ContentV/$CONTENTV_REVISION" \
     && for file in contentv_pipeline.py contentv_transformer.py LICENSE.txt Notice; do \
-        curl -fsSL "$source/$file" -o "$root/$file"; \
+        curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
     done
 LABEL io.github.aca-lab.tianyi.contentv=1
