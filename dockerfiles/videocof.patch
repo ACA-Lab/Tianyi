@@ -1,0 +1,58 @@
+--- a/fast_infer.py
++++ b/fast_infer.py
+@@ -4,0 +5 @@
++import re
+@@ -38 +38,0 @@
+-from videox_fun.data.dataset_image_video import derive_ground_object_from_instruction
+@@ -42,0 +43,21 @@
++def _derive_ground_object_from_instruction(edit_instruction_text: str) -> str:
++    """VideoCoF training-compatible target phrase extraction (copied verbatim)."""
++    s = (edit_instruction_text or '').strip()
++    if not s:
++        return 'the target area'
++    s = s.rstrip('.').strip()
++    for pat in (r"\breplace\s+(.*?)\s+(?:with|by)\b", r"\bswap\s+(.*?)\s+with\b"):
++        m = re.search(pat, s, flags=re.IGNORECASE)
++        if m and m.group(1).strip():
++            return m.group(1).strip(' .,:;')
++    m = re.search(r"\b(?:remove|delete|erase|eliminate)\s+(.*?)(?:\s+(?:from|in|at|on|over|under|near|by)\b|[.,;]|$)", s, flags=re.IGNORECASE)
++    if m and m.group(1).strip():
++        return m.group(1).strip(' .,:;')
++    if re.search(r"^\s*(?:add|insert)\b", s, flags=re.IGNORECASE):
++        return 'the target area'
++    m = re.search(r"\b(?:change|make)\s+(?:(the|a|an)\s+)?([A-Za-z][A-Za-z0-9\-]*)", s, flags=re.IGNORECASE)
++    if m:
++        return ((m.group(1) or '') + ' ' + m.group(2)).strip()
++    return 'the target area'
++
++
+@@ -210,2 +231 @@
+-    # Keep wrapper for backward compatibility; reuse the same rule as training dataset
+-    return derive_ground_object_from_instruction(edit_instruction_text)
++    return _derive_ground_object_from_instruction(edit_instruction_text)
+@@ -390,2 +409,0 @@
+-    generator = torch.Generator(device=device).manual_seed(args.seed + rank)
+-
+@@ -399,0 +418,8 @@
++        sample_seed = int(item.get("seed", args.seed + rank))
++        # Seed both the CPU RNG used to choose source frames and the CUDA
++        # generator used by the diffusion pipeline. This preserves a stable
++        # per-sample seed when tasks are sharded across ranks.
++        torch.manual_seed(sample_seed)
++        np.random.seed(sample_seed % (2**32))
++        generator = torch.Generator(device=device).manual_seed(sample_seed)
++        print(f"[GPU {rank}] sample_seed={sample_seed}")
+--- a/metric/compute_clip_score.py
++++ b/metric/compute_clip_score.py
+@@ -523 +523,4 @@
+-        dino_model = torch.hub.load(_DINO_REPO, model_name)
++        if os.path.isdir(_DINO_REPO):
++            dino_model = torch.hub.load(_DINO_REPO, model_name, source="local")
++        else:
++            dino_model = torch.hub.load(_DINO_REPO, model_name)
+@@ -530 +533,4 @@
+-        dino_transforms = torch.hub.load(_DINO_REPO, "dinov2_transforms")
++        if os.path.isdir(_DINO_REPO):
++            dino_transforms = torch.hub.load(_DINO_REPO, "dinov2_transforms", source="local")
++        else:
++            dino_transforms = torch.hub.load(_DINO_REPO, "dinov2_transforms")

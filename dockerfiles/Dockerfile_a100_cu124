@@ -4983,3 +4983,15 @@ RUN shared=/opt/tianyi/skyreels-parallel \
     && PYTHONPATH=/opt/tianyi/livetalk-deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn \
         python -c "from xfuser.core.distributed import get_sequence_parallel_world_size; import librosa, torchaudio"
 LABEL io.github.aca-lab.tianyi.livetalk=1
+
+ARG VIDEOCOF_REVISION=f45b8009616b3ef8e2024a7da585249b4c74fc2b
+COPY videocof.patch /tmp/videocof.patch
+RUN root=/opt/tianyi/videocof \
+    && source="VideoCoF-$VIDEOCOF_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/knightyxp/VideoCoF/tar.gz/$VIDEOCOF_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fast_infer.py" \
+            "$source/config/wan2.1/wan_civitai.yaml" "$source/videox_fun" "$source/metric/compute_clip_score.py" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/videocof.patch \
+    && rm /tmp/videocof.patch
+LABEL io.github.aca-lab.tianyi.videocof=1

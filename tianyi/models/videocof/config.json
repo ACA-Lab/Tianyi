@@ -1,0 +1,26 @@
+{
+  "base": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+    "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+    "allow_patterns": [
+      "config.json",
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "diffusion_pytorch_model*",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "videocof": {
+    "repo_id": "XiangpengYang/VideoCoF",
+    "revision": "766ff88960ec689d86695d96edb8a570ad16cfc0",
+    "filename": "videocof.safetensors"
+  },
+  "fusionx": {
+    "repo_id": "MonsterMMORPG/Wan_GGUF",
+    "revision": "353141016f8a47cd0242a0e92b87570626887934",
+    "filename": "Wan2.1_Text_to_Video_14B_FusionX_LoRA.safetensors"
+  },
+  "source_frames": 33,
+  "num_frames": 65,
+  "reasoning_frames": 4
+}

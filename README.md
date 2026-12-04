@@ -1881,6 +1881,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [APISR GRL-GAN x4 ONNX (M002262)](tianyi/models/apisr_grl_gan_x4_onnx/) | [infer.py](tianyi/models/apisr_grl_gan_x4_onnx/infer.py) | [evaluate.py · Luma PSNR (dB)](evaluation/set14_center_sr/evaluate.py) | 20.24048164570073 |
 | [SRKay Man (M002263)](tianyi/models/srkay_man/) | [infer.py](tianyi/models/srkay_man/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.51875 |
 | [DreamOmni2 (M002264)](tianyi/models/dreamomni2/) | [infer.py](tianyi/models/dreamomni2/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.726 |
+| [VideoCoF (M002265)](tianyi/models/videocof/) | [infer.py](tianyi/models/videocof/infer.py) | [evaluate.py · VideoCoF-Bench CLIP-T, 100 videos](evaluation/videocof/evaluate.py) | 26.897969 |
 | [Gf_style (M002266)](tianyi/models/gf_style/) | [infer.py](tianyi/models/gf_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Gf_style2 (M002267)](tianyi/models/gf_style2/) | [infer.py](tianyi/models/gf_style2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75625 |
 | [GuoFeng 3.4 (M002268)](tianyi/models/guofeng_3_4/) | [infer.py](tianyi/models/guofeng_3_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |

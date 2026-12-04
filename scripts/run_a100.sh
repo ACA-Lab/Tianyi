@@ -181,6 +181,13 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/livetalk-deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn
                              -e TOKENIZERS_PARALLELISM=false)
                 ;;
+            a100-cu124-videocof)
+                required_label=io.github.aca-lab.tianyi.videocof
+                required_value=1
+                runtime_env=(-e VIDEOCOF_SOURCE=/opt/tianyi/videocof -e PYTHONPATH=/opt/tianyi/openai-clip
+                             -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-phantom)
                 required_label=io.github.aca-lab.tianyi.phantom
                 required_value=1
