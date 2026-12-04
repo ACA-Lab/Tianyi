@@ -212,6 +212,13 @@ case "$profile" in
                              -e PYTHONPATH="/workspace:$omniavatar:/opt/tianyi/livetalk-deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
                              -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-skyreels-v3-a2v)
+                required_label=io.github.aca-lab.tianyi.skyreels-v3-a2v
+                required_value=1
+                skyreels=/opt/tianyi/skyreels-v3-a2v
+                runtime_env=(-e PYTHONPATH="$skyreels:$skyreels/deps:/opt/tianyi/livetalk-deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
+                             -e TOKENIZERS_PARALLELISM=false -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-phantom)
                 required_label=io.github.aca-lab.tianyi.phantom
                 required_value=1

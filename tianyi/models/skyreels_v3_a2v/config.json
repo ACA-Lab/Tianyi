@@ -1,0 +1,30 @@
+{
+  "checkpoint": {
+    "repo_id": "Skywork/SkyReels-V3-A2V-19B",
+    "revision": "fdad4053f492aba389b5a8c3c6982118c6a1ecf3",
+    "allow_patterns": [
+      "config.json",
+      "Wan2.1_VAE.pth",
+      "diffusion_pytorch_model*",
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*",
+      "xlm-roberta-large/*",
+      "chinese-wav2vec2-base/config.json",
+      "chinese-wav2vec2-base/preprocessor_config.json",
+      "chinese-wav2vec2-base/pytorch_model.bin"
+    ]
+  },
+  "sampling": {
+    "size_buckget": "720P",
+    "motion_frame": 5,
+    "frame_num": 81,
+    "drop_frame": 12,
+    "shift": 11,
+    "text_guide_scale": 1.0,
+    "audio_guide_scale": 1.0,
+    "sampling_steps": 4,
+    "max_frames_num": 5000
+  },
+  "fps": 25
+}

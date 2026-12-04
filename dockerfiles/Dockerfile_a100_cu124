@@ -5028,3 +5028,14 @@ RUN root=/opt/tianyi/omniavatar \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/OmniAvatar" \
             "$source/scripts/inference.py" "$source/configs/inference.yaml"
 LABEL io.github.aca-lab.tianyi.omniavatar=1
+
+ARG SKYREELS_V3_A2V_REVISION=28c771e8456341be6a213e3d1133ed1fd19bf75d
+ARG SKYREELS_V3_TORCHAO_WHEEL=https://files.pythonhosted.org/packages/da/3a/afb970951d5512d22d0288016ef737afb4ee5af159823c5886dbb3ede1d4/torchao-0.10.0-py3-none-any.whl
+RUN root=/opt/tianyi/skyreels-v3-a2v \
+    && source="SkyReels-V3-$SKYREELS_V3_A2V_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/SkyworkAI/SkyReels-V3/tar.gz/$SKYREELS_V3_A2V_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/skyreels_v3" \
+    && python -m pip install --no-deps --target "$root/deps" "$SKYREELS_V3_TORCHAO_WHEEL" \
+    && ln -s /opt/tianyi/flashhead/deps/pyloudnorm /opt/tianyi/kolors-inpaint/kornia* "$root/deps/"
+LABEL io.github.aca-lab.tianyi.skyreels-v3-a2v=1
