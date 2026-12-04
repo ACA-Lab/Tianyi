@@ -1,0 +1,27 @@
+{
+  "checkpoint": {
+    "repo_id": "bytedance-research/Phantom",
+    "revision": "926cb19b8273d3841edcf905ca4ddb57f8e43207",
+    "filename": "Phantom-Wan-1.3B.pth"
+  },
+  "wan_components": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "sampling": {
+    "size": [832, 480],
+    "frame_num": 81,
+    "shift": 5.0,
+    "sample_solver": "unipc",
+    "sampling_steps": 50,
+    "guide_scale_img": 5.0,
+    "guide_scale_text": 7.5,
+    "offload_model": true
+  },
+  "fps": 16
+}

@@ -1,0 +1,23 @@
+--- a/phantom_wan/modules/model.py
++++ b/phantom_wan/modules/model.py
+@@ -51,3 +51,3 @@
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].reshape(
++        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+             seq_len, n, -1, 2))
+--- a/phantom_wan/subject2video.py
++++ b/phantom_wan/subject2video.py
+@@ -107,10 +107,11 @@
+                              qk_norm=config.qk_norm,
+                              cross_attn_norm=config.cross_attn_norm,
+-                             eps=config.eps)
++                             eps=config.eps).to(dtype=config.param_dtype)
+         if phantom_ckpt.endswith('.pth'):
+             logging.info(f"loading ckpt.")
+-            state = torch.load(phantom_ckpt, map_location=self.device)
++            state = torch.load(phantom_ckpt, map_location='cpu')
+             logging.info(f"loading state dict.")
+             self.model.load_state_dict(state, strict=False)
++            del state
+         else:
+             from safetensors.torch import load_file

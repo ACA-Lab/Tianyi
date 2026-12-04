@@ -4218,3 +4218,19 @@ RUN root=/opt/tianyi/humo \
     && PYTHONPATH="$root:$root/humo:/opt/tianyi/flash-attn" \
         "$root/env/bin/python" -c 'from humo.generate_1_7B import Generator; from librosa import load'
 LABEL io.github.aca-lab.tianyi.humo=1
+
+# Phantom loads the 1.3B subject-to-video checkpoint in BF16 on one A100.
+ARG PHANTOM_REVISION=bd84b602dcc949e23c89cbbf266b6f5975f2f025
+COPY phantom-a100.patch /tmp/phantom-a100.patch
+RUN root=/opt/tianyi/phantom \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/Phantom-video/Phantom.git \
+    && git -C "$root" sparse-checkout set phantom_wan \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$PHANTOM_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/phantom-a100.patch \
+    && rm /tmp/phantom-a100.patch \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn" \
+        /opt/python310/bin/python -c 'from phantom_wan import Phantom_Wan_S2V'
+LABEL io.github.aca-lab.tianyi.phantom=1
