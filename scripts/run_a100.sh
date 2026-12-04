@@ -1576,7 +1576,7 @@ case "$profile" in
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(--shm-size=12g -e ATTN_BACKEND=flash_attn -e SPARSE_BACKEND=spconv
-                    -e TRELLIS_DINO_SOURCE=/opt/tianyi/mapanything/dinov2
+                    -e TRELLIS_DINO_SOURCE=/opt/tianyi/mapanything/dinov2 -e XFORMERS_DISABLED=1
                     -e PYTHONPATH=/opt/tianyi/trellis-text:/opt/tianyi/trellis-text/deps:/opt/tianyi/trellis2/deps:/opt/tianyi/flash-attn)
                 ;;
             a100-cu124-openai-clip)
