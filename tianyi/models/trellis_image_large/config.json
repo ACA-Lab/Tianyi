@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "JeffreyXiang/TRELLIS-image-large",
+    "revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96"
+  },
+  "views": {"front": "000.png"},
+  "mesh_filename": "mesh.ply",
+  "evaluation_profile": "a100-cu124-trellis-image"
+}

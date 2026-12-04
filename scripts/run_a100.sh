@@ -1571,11 +1571,12 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039)
                 ;;
-            a100-cu124-trellis-text)
-                required_label=io.github.aca-lab.tianyi.trellis-text
+            a100-cu124-trellis-text|a100-cu124-trellis-image)
+                required_label="io.github.aca-lab.tianyi.${profile#a100-cu124-}"
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(--shm-size=12g -e ATTN_BACKEND=flash_attn -e SPARSE_BACKEND=spconv
+                    -e TRELLIS_DINO_SOURCE=/opt/tianyi/mapanything/dinov2
                     -e PYTHONPATH=/opt/tianyi/trellis-text:/opt/tianyi/trellis-text/deps:/opt/tianyi/trellis2/deps:/opt/tianyi/flash-attn)
                 ;;
             a100-cu124-openai-clip)

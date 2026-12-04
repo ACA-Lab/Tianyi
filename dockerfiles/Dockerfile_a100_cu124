@@ -3650,7 +3650,7 @@ RUN root=/opt/tianyi/openai-clip \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/clip"
 LABEL io.github.aca-lab.tianyi.openai-clip=1
 
-# TRELLIS text generation uses the original spconv and FlexiCubes mesh decoder.
+# TRELLIS uses the original spconv and FlexiCubes mesh decoder.
 ARG TRELLIS_TEXT_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
 ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
 COPY trellis-text-inference.patch /tmp/trellis-text-inference.patch
@@ -3669,4 +3669,5 @@ RUN root=/opt/tianyi/trellis-text \
         ninja==1.13.0 pybind11==2.13.6 fire==0.7.1 lark==1.2.2 plyfile==1.1.5 \
         portalocker==4.3.2 termcolor==3.3.0 \
     && rm /tmp/trellis-text-inference.patch
-LABEL io.github.aca-lab.tianyi.trellis-text=1
+LABEL io.github.aca-lab.tianyi.trellis-text=1 \
+      io.github.aca-lab.tianyi.trellis-image=1

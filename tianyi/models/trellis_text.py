@@ -66,10 +66,10 @@ def load_pipeline(checkpoint):
 
 
 @torch.inference_mode()
-def generate(pipe, prompt, seed, output, steps=None):
+def generate(pipe, condition, seed, output, steps=None):
     sampler = {} if steps is None else {"steps": steps}
     mesh = pipe.run(
-        prompt,
+        condition,
         seed=seed,
         num_samples=1,
         formats=["mesh"],

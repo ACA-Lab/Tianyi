@@ -971,6 +971,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Krea 2 M87 (M001262)](tianyi/models/krea_2_m87/) | [infer.py](tianyi/models/krea_2_m87/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |
 | [Diffusion-DPO SD1.5 (M001263)](tianyi/models/dpo_sd15_text2image_v1/) | [infer.py](tianyi/models/dpo_sd15_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Diffusion-DPO SDXL (M001264)](tianyi/models/dpo_sdxl_text2image_v1/) | [infer.py](tianyi/models/dpo_sdxl_text2image_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
+| [TRELLIS Image Large (M001266)](tianyi/models/trellis_image_large/) | [infer.py](tianyi/models/trellis_image_large/infer.py) | [evaluate.py · HY3D-Bench Chamfer-L1](evaluation/hy3d_test_object/evaluate.py) | 0.02382912413690777 |
 | [TRELLIS Text Base (M001267)](tianyi/models/trellis_text_base/) | [infer.py](tianyi/models/trellis_text_base/infer.py) | [evaluate.py · GSO2 Chamfer-L1](evaluation/gso_trellis_text/evaluate.py) | 0.05268464356510315 |
 | [TRELLIS Text Large (M001268)](tianyi/models/trellis_text_large/) | [infer.py](tianyi/models/trellis_text_large/infer.py) | [evaluate.py · GSO2 Chamfer-L1](evaluation/gso_trellis_text/evaluate.py) | 0.07192337390459003 |
 | [TRELLIS Text XLarge (M001269)](tianyi/models/trellis_text_xlarge/) | [infer.py](tianyi/models/trellis_text_xlarge/infer.py) | [evaluate.py · GSO2 Chamfer-L1](evaluation/gso_trellis_text/evaluate.py) | 0.07578921454912119 |

@@ -1,8 +1,15 @@
 --- a/trellis/pipelines/trellis_image_to_3d.py
 +++ b/trellis/pipelines/trellis_image_to_3d.py
-@@ -9 +8,0 @@
+@@ -0,0 +1 @@
++import os
+@@ -9 +9,0 @@
 -import rembg
-@@ -94,0 +94 @@
+@@ -74 +74,3 @@
+-        dinov2_model = torch.hub.load('facebookresearch/dinov2', name, pretrained=True)
++        dinov2_model = torch.hub.load(
++            os.environ["TRELLIS_DINO_SOURCE"], name, source="local", pretrained=True
++        )
+@@ -94,0 +97 @@
 +            import rembg
 --- a/trellis/pipelines/trellis_text_to_3d.py
 +++ b/trellis/pipelines/trellis_text_to_3d.py
