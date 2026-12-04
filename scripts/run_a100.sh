@@ -2463,6 +2463,12 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-shotstream)
+                required_label=io.github.aca-lab.tianyi.shotstream
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/shotstream:/opt/tianyi/shotstream/deps:/opt/tianyi/flash-attn
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-infiniteyou)
                 required_label=io.github.aca-lab.tianyi.infiniteyou
                 required_value=1

@@ -1,0 +1,62 @@
+--- a/model/__init__.py
++++ b/model/__init__.py
+@@ -1,7 +1 @@
+-from .dmd import DMD
+-from .dmd_switch import DMDSwitch
+-from .dmd_frameconcat import DMDFrameConcat
+-__all__ = [
+-    "DMD",
+-    "DMDSwitch",
+-]
++# Run-local inference-only namespace; model submodules are imported explicitly.
+--- a/model/base.py
++++ b/model/base.py
+@@ -5 +4,0 @@
+-from flask import config
+--- a/pipeline/__init__.py
++++ b/pipeline/__init__.py
+@@ -1,7 +1,2 @@
+-from .causal_inference import CausalInferencePipeline
+-from .interactive_causal_inference import InteractiveCausalInferencePipeline
+-from .switch_causal_inference import SwitchCausalInferencePipeline
+-from .streaming_training import StreamingTrainingPipeline
+-from .streaming_switch_training import StreamingSwitchTrainingPipeline
+-from .self_forcing_training import SelfForcingTrainingPipeline
+-from .self_forcing_frameconcat_training import SelfForcingFrameconcatTrainingPipeline
++# Run-local inference-only import shim. The author inference CLI uses
++# CausalInferenceArPipeline; other package exports are training/demo workflows.
+@@ -10,13 +5 @@
+-# from .frameconcat_inference import FrameConcatInferencePipeline
+-
+-__all__ = [
+-    "CausalInferencePipeline",
+-    "SwitchCausalInferencePipeline",
+-    "InteractiveCausalInferencePipeline",
+-    "StreamingTrainingPipeline",
+-    "StreamingSwitchTrainingPipeline",
+-    "SelfForcingTrainingPipeline",
+-    "SelfForcingFrameconcatTrainingPipeline",
+-    "CausalInferenceArPipeline",
+-    # "FrameConcatInferencePipeline",
+-]
++__all__ = ["CausalInferenceArPipeline"]
+--- a/utils/dataset.py
++++ b/utils/dataset.py
+@@ -6 +6,5 @@
+-import datasets
++try:
++    import datasets
++except ModuleNotFoundError:
++    # MultiShots_FrameConcat_Dataset uses pandas/json only; datasets is unused in inference.
++    datasets = None
+@@ -90,0 +95,2 @@
++        if datasets is None:
++            raise ImportError("huggingface datasets is required only for MultiTextDataset")
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -478 +478 @@
+-        device=torch.cuda.current_device(),
++        device=None,
+@@ -482,0 +483,2 @@
++        if device is None:
++            device = torch.cuda.current_device()
