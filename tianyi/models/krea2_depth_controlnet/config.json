@@ -1,0 +1,53 @@
+{
+  "checkpoint": {
+    "repo_id": "krea/Krea-2-Turbo",
+    "revision": "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7",
+    "filename": "turbo.safetensors"
+  },
+  "encoder": {
+    "repo_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "allow_patterns": [
+      "config.json",
+      "generation_config.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "model.safetensors.index.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "merges.txt",
+      "vocab.json",
+      "chat_template.json",
+      "preprocessor_config.json",
+      "video_preprocessor_config.json"
+    ]
+  },
+  "vae": {
+    "repo_id": "Qwen/Qwen-Image",
+    "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+    "allow_patterns": [
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "source": "https://raw.githubusercontent.com/Tanmaypatil123/Krea-2-controlnet/909682ae0bdd9eb87c8258894c0003224db00d0b",
+  "adapter": {
+    "repo_id": "Patil/Krea-2-depth-controlnet",
+    "revision": "21889413aa7282a6e78bd510247cceccad034b24",
+    "filename": "depth-control-lora.safetensors"
+  },
+  "depth": {
+    "repo_id": "depth-anything/Depth-Anything-V2-Large-hf",
+    "revision": "7581137eff8d4e94f6e796d3baea0e9fa79b22d2",
+    "allow_patterns": [
+      "config.json",
+      "preprocessor_config.json",
+      "model.safetensors"
+    ]
+  },
+  "sampling": {
+    "steps": 8,
+    "cfg": 0.0,
+    "mu": 1.15
+  }
+}

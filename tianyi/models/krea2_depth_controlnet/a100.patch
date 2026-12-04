@@ -1,0 +1,29 @@
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -158 +158 @@
+-    def __init__(self, device="cuda", dtype=torch.bfloat16):
++    def __init__(self, model_id, device="cuda", dtype=torch.bfloat16):
+@@ -163 +163 @@
+-                   .from_pretrained("Qwen/Qwen-Image", subfolder="vae",
++                   .from_pretrained(model_id, subfolder="vae",
+@@ -185 +185 @@
+-    def __init__(self, device="cuda"):
++    def __init__(self, mid, device="cuda"):
+@@ -188 +187,0 @@
+-        mid = "depth-anything/Depth-Anything-V2-Large-hf"
+@@ -267 +266,2 @@
+-    def __init__(self, base_ckpt, lora_ckpt, rank=64, lora_scale=1.0, device="cuda"):
++    def __init__(self, base_ckpt, lora_ckpt, rank=64, lora_scale=1.0, device="cuda",
++                 *, encoder, vae, depth):
+@@ -270,3 +270,3 @@
+-        self.text = TextConditioner(device=device)
+-        self.vae = VAE(device=device)
+-        self.depth = DepthEstimator(device=device)
++        self.text = TextConditioner(model_id=encoder, device=device)
++        self.vae = VAE(vae, device=device)
++        self.depth = DepthEstimator(depth, device=device)
+--- a/mmdit.py
++++ b/mmdit.py
+@@ -40 +40 @@
+-    with sdpa_kernel(SDPBackend.CUDNN_ATTENTION):
++    with sdpa_kernel(SDPBackend.MATH):
