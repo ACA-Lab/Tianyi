@@ -2,7 +2,7 @@
   "checkpoint": {
     "repo_id": "Deyo/SEmix",
     "revision": "a6d6d9288f88c84b82ee41815419e9ab60154ccc",
-    "filename": "SE_V3_A.safetensors"
+    "filename": "SE_V1_B.ckpt"
   },
   "pipeline_config": {
     "repo_id": "AI-ModelScope/stable-diffusion-v1-5",

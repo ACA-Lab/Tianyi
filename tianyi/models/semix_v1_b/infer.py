@@ -1,4 +1,4 @@
-"""Generate images with SEmix V3 A."""
+"""Generate images with SEmix V1 B."""
 
 from functools import partial
 from pathlib import Path
