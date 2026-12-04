@@ -3607,3 +3607,13 @@ RUN projection=/opt/tianyi/erp-projection \
     && curl -fsSL "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$PANORAMA_CUTOUT_REVISION" \
         | tar -xz -C "$plugin" --strip-components=1
 LABEL io.github.aca-lab.tianyi.klein-9b-erp=1
+
+# InstantX supplies the FLUX transformer, attention processor and SigLIP adapter.
+ARG INSTANTX_FLUX_IP_ADAPTER_REVISION=e44c6d889c951cac03ac806991e8d46c9ce1ddba
+RUN root=/opt/tianyi/instantx-flux-ip-adapter \
+    && source="https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter/raw/$INSTANTX_FLUX_IP_ADAPTER_REVISION" \
+    && mkdir -p "$root" \
+    && for file in attention_processor.py infer_flux_ipa_siglip.py pipeline_flux_ipa.py transformer_flux.py; do \
+        curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
+    done
+LABEL io.github.aca-lab.tianyi.instantx-flux-ip-adapter=1
