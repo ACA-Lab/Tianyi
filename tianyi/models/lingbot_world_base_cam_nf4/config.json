@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "cahlen/lingbot-world-base-cam-nf4",
+    "revision": "12a8e992005c076c14e2387d5ae9bb4cf25c05d5",
+    "allow_patterns": ["*.py", "*.pth", "*_bnb_nf4/*", "tokenizer/*"]
+  },
+  "sampling": {
+    "max_area": 399360,
+    "frame_num": 81,
+    "shift": 5.0,
+    "sampling_steps": 40,
+    "guide_scale": 5.0
+  },
+  "fps": 16
+}
