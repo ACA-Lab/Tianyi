@@ -2991,3 +2991,25 @@ RUN root=/opt/tianyi/followyourpose && mkdir -p "$root" \
     && PYTHONPATH="$root:/opt/tianyi/tuneavideo/diffusers011:/opt/tianyi/swiftvr" /opt/python310/bin/python -c \
         "from followyourpose.pipelines.pipeline_followyourpose import FollowYourPosePipeline; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None"
 LABEL io.github.aca-lab.tianyi.followyourpose=1
+
+# ObjectVGGT uses the alpha-aware VGGT fork from ReconViaGen.
+ARG OBJECT_VGGT_REVISION=f6720923260927333e22761fa722144d214733d9
+RUN root=/opt/tianyi/object-vggt && mkdir -p "$root" \
+    && source="ReconViaGen-$OBJECT_VGGT_REVISION" \
+    && curl -fsSL "https://codeload.github.com/GAP-LAB-CUHK-SZ/ReconViaGen/tar.gz/$OBJECT_VGGT_REVISION" -o /tmp/object-vggt.tgz \
+    && tar -xzf /tmp/object-vggt.tgz -C "$root" --strip-components=3 "$source/wheels/vggt/vggt" \
+    && tar -xzf /tmp/object-vggt.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+    && rm /tmp/object-vggt.tgz \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c \
+        "from vggt.models.vggt import VGGT; from vggt.utils.load_fn import load_and_preprocess_images"
+LABEL io.github.aca-lab.tianyi.object-vggt=1
+
+# The Dora pose fixtures use the recorded PyRender stack with software EGL.
+RUN apt-get update && apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri \
+    && rm -rf /var/lib/apt/lists/* \
+    && root=/opt/tianyi/dora-render \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" \
+        pyrender==0.1.45 PyOpenGL==3.1.10 pyglet==2.1.19 freetype-py==2.5.1 trimesh==4.4.9 remotezip==0.12.3 \
+    && PYOPENGL_PLATFORM=egl PYTHONPATH="$root" /opt/python310/bin/python -c \
+        "import pyrender; from remotezip import RemoteZip"
+LABEL io.github.aca-lab.tianyi.dora-render=1

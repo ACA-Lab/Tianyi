@@ -455,6 +455,17 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/vggt:/opt/tianyi/parquet19 -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-object-vggt)
+                required_label=io.github.aca-lab.tianyi.object-vggt
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/object-vggt -e OMP_NUM_THREADS=4)
+                ;;
+            a100-cu124-dora-render)
+                required_label=io.github.aca-lab.tianyi.dora-render
+                required_value=1
+                use_gpu=false
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/dora-render -e PYOPENGL_PLATFORM=egl -e LIBGL_ALWAYS_SOFTWARE=1)
+                ;;
             a100-cu124-omnivggt)
                 required_label=io.github.aca-lab.tianyi.omnivggt
                 required_value=1
