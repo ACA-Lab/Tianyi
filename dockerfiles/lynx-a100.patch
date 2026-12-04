@@ -1,0 +1,195 @@
+--- a/modules/common/face_encoder.py
++++ b/modules/common/face_encoder.py
+@@ -2,4 +2,6 @@
+ # SPDX-License-Identifier: Apache-2.0
+ 
++import os
++
+ import torch
+ import torchvision.transforms as T
+@@ -33,5 +35,9 @@
+     global detector
+     if detector is None:
+-        detector = FaceAnalysis()
++        detector = FaceAnalysis(
++            root=os.environ["LYNX_FACE_ROOT"],
++            allowed_modules=["detection"],
++            providers=["CPUExecutionProvider"],
++        )
+         detector.prepare(ctx_id=0, det_size=(640, 640))
+ 
+@@ -60,5 +66,5 @@
+     def init_encoder_model(self, device, eval_mode=True):
+         self.device = device
+-        self.encoder_model = init_recognition_model('arcface', device=device)
++        self.encoder_model = init_recognition_model('arcface', device=device, model_rootpath=os.path.join(os.environ["LYNX_FACE_ROOT"], "facexlib"))
+ 
+         if eval_mode:
+--- a/modules/full/attention_processor.py
++++ b/modules/full/attention_processor.py
+@@ -17,4 +17,15 @@
+ from modules.common.navit_utils import vector_to_list, list_to_vector, merge_token_lists
+ 
++class _AttentionReference:
++    """Delegate attribute access without moving an offloaded parent module."""
++    def __init__(self, module):
++        self._module = module
++
++    def __getattr__(self, name):
++        if name == 'to':
++            raise AttributeError(name)
++        return getattr(self._module, name)
++
++
+ def new_forward(
+     self,
+@@ -24,6 +35,9 @@
+     **cross_attention_kwargs,
+ ) -> torch.Tensor:
++    # Accelerate's CPU-offload hook otherwise tries to call .to() on this
++    # entire parent Attention module as an ordinary positional argument.
++    parent = _AttentionReference(self) if torch.cuda.device_count() == 1 else self
+     return self.processor(
+-        self,
++        parent,
+         hidden_states,
+         encoder_hidden_states=encoder_hidden_states,
+--- a/modules/full/lynx_infer.py
++++ b/modules/full/lynx_infer.py
+@@ -4,4 +4,5 @@
+ from typing import Union
+ 
++import gc
+ import os
+ import torch
+@@ -45,5 +46,5 @@
+         logger.info("Initializing NSFW classifier")
+         from transformers import pipeline
+-        self.nsfw_classifier = pipeline("image-classification", model="Falconsai/nsfw_image_detection")
++        self.nsfw_classifier = pipeline("image-classification", model=os.environ["LYNX_SAFETY_MODEL"], device="cpu", framework="pt")
+ 
+     def generate_t2v(
+@@ -64,5 +65,5 @@
+         if hasattr(self.pipe, "resampler"):
+             arcface_embed = torch.from_numpy(subject_info.face_embeds)
+-            arcface_embed = arcface_embed.to(device=self.pipe.device, dtype=self.pipe.dtype)
++            arcface_embed = arcface_embed.to(device=next(self.pipe.resampler.parameters()).device, dtype=self.pipe.dtype)
+             arcface_embed = arcface_embed[None,None,:]
+             face_embeds = self.pipe.resampler(arcface_embed)
+@@ -78,8 +79,16 @@
+             aligned_face_image_pil = align_face(subject_info.image_pil, subject_info.landmarks, extend_face_crop=True, face_size=256)
+             aligned_face_image_np = np.array(aligned_face_image_pil)
++            # The reference VAE is only needed for two 256x256 encodes. Run
++            # those on A100, then release its VRAM before video denoising.
++            # After the first sample the text encoder may be offloaded to CPU,
++            # so pipeline.device can no longer identify the inference GPU.
++            self.pipe.vae.to(device=torch.device('cuda:0'))
++            self.pipe.text_encoder.to(device=torch.device('cuda:0'))
+             ref_generator = torch.Generator().manual_seed(style_info.seed + 1) if style_info.seed >= 0 else None
+             ref_buffer = self.pipe.encode_reference_images([aligned_face_image_pil], generator=ref_generator)
+             ref_generator = torch.Generator().manual_seed(style_info.seed + 1) if style_info.seed >= 0 else None
+             ref_buffer_uncond = self.pipe.encode_reference_images([aligned_face_image_pil], drop=True, generator=ref_generator)
++            self.pipe.vae.to("cpu")
++            torch.cuda.empty_cache()
+         else:
+             ref_buffer = None
+@@ -103,4 +112,13 @@
+         ).frames[0]
+ 
++        # Video frames are PIL objects on CPU. Keep the distributed transformer
++        # resident for the batch; clear per-sample reference tensors before the
++        # author's two CPU safety classifiers.
++        ip_hidden_states = ip_hidden_states_uncond = None
++        ref_buffer = ref_buffer_uncond = None
++        arcface_embed = face_embeds = face_embeds_uncond = None
++        gc.collect()
++        torch.cuda.empty_cache()
++
+         # Safety check
+         logger.info("Running first NSFW classifier")
+@@ -160,9 +178,21 @@
+             pipe.init_ref_adapter_modules(adapter_path)
+ 
+-        pipe.to(device)
+-
+-        if save_memory:
+-            pipe.vae.enable_slicing()
+-            pipe.vae.enable_tiling()
++        # Place the transformer separately from the text encoder and VAE.
++        pipe.text_encoder.to(device=device)
++        pipe.vae.to("cpu")
++        from accelerate import dispatch_model, infer_auto_device_map
++        # The original A100 adaptation uses two GPUs. For a single A100,
++        # optionally let Accelerate place remaining blocks in CPU memory.
++        single = torch.cuda.device_count() == 1
++        max_memory = {0: '20GiB', 'cpu': '120GiB'} if single else {0: '18GiB', 1: '18GiB', 'cpu': '160GiB'}
++        device_map = infer_auto_device_map(
++            pipe.transformer,
++            max_memory=max_memory,
++            no_split_module_classes=["WanTransformerBlock"],
++            dtype=torch.bfloat16,
++        )
++        if not single and "cpu" in device_map.values():
++            raise RuntimeError(f"Transformer did not fit across the two A100s: {device_map}")
++        pipe.transformer = dispatch_model(pipe.transformer, device_map=device_map)
+ 
+         loaded["pipe"] = pipe
+--- a/modules/full/lynx_pipeline.py
++++ b/modules/full/lynx_pipeline.py
+@@ -144,12 +144,12 @@
+             num_videos_per_prompt=1,
+             max_sequence_length=512,
+-            device=device,
++            device=self.text_encoder.device,
+             dtype=weight_dtype,
+         )
+         ref_text_embeds_list = [embed[None] for embed in ref_text_embeds]
+         ref_buffer = transformer(
+-            hidden_states=vae_feat_list,
++            hidden_states=[feat.to(self.device) for feat in vae_feat_list],
+             encoder_hidden_states=ref_text_embeds_list,
+-            timestep=torch.LongTensor([0]).to(device),
++            timestep=torch.LongTensor([0]).to(self.device),
+             attention_kwargs={"ref_feature_extractor": True},
+             return_dict=False,
+@@ -298,4 +298,8 @@
+         )
+ 
++        if self.text_encoder.device.type == "cuda":
++            self.text_encoder.to("cpu")
++            torch.cuda.empty_cache()
++
+         transformer_dtype = self.transformer.dtype
+         prompt_embeds = prompt_embeds.to(transformer_dtype)
+@@ -340,5 +344,5 @@
+                     attention_kwargs=attention_kwargs,
+                     return_dict=False,
+-                )[0]
++                )[0].to(latents.device)
+ 
+                 if self.do_classifier_free_guidance:
+@@ -349,5 +353,5 @@
+                         attention_kwargs=attention_kwargs_uncond,
+                         return_dict=False,
+-                    )[0]
++                    )[0].to(latents.device)
+                     
+                     if guidance_scale_i is not None:
+@@ -358,5 +362,5 @@
+                             attention_kwargs=attention_kwargs,
+                             return_dict=False,
+-                        )[0]
++                        )[0].to(latents.device)
+                         noise_pred = noise_uncond + guidance_scale_i * (noise_i - noise_uncond) + guidance_scale * (noise_pred - noise_i)
+                     else:
+@@ -386,5 +390,9 @@
+ 
+         if not output_type == "latent":
+-            latents = latents.to(self.vae.dtype)
++            # Keep the author's VAE and output resolution; decode on A100.
++            # AutoencoderKLWan streams latent frames through its temporal
++            # cache and does not expose enable_tiling().
++            self.vae.to(device)
++            latents = latents.to(device=self.vae.device, dtype=self.vae.dtype)
+             latents_mean = (
+                 torch.tensor(self.vae.config.latents_mean)

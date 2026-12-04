@@ -433,6 +433,17 @@ case "$profile" in
                                  -e TOKENIZERS_PARALLELISM=false)
                 fi
                 ;;
+            a100-cu124-lynx)
+                required_label=io.github.aca-lab.tianyi.lynx
+                required_value=1
+                runtime_env=(--shm-size=16g
+                             -e PYTHONPATH=/opt/tianyi/lynx:/opt/tianyi/lynx/deps:/opt/tianyi/dcm/deps:/opt/tianyi/ort1202:/opt/tianyi/facexlib:/opt/tianyi/flash-attn:/opt/ecomid/lib/python3.10/site-packages:/opt/tensorflow220/lib/python3.10/site-packages
+                             -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/cuda/lib64
+                             -e OPENNSFW2_HOME=/root/.cache/torch/lynx -e USE_TF=0
+                             -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+                             -e TF_CPP_MIN_LOG_LEVEL=3 -e TOKENIZERS_PARALLELISM=false
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-steadydancer|a100-cu124-steadydancer-cpu)
                 required_label=io.github.aca-lab.tianyi.steadydancer
                 required_value=1

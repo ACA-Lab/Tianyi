@@ -5177,3 +5177,17 @@ RUN root=/opt/tianyi/onlyflow \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/onlyflow-freenoise.patch \
     && rm /tmp/onlyflow-freenoise.patch
 LABEL io.github.aca-lab.tianyi.onlyflow=1
+
+# Lynx shares the pinned Diffusers, CUDA ArcFace, and TensorFlow runtimes.
+ARG LYNX_REVISION=f98a55056b2c3c1dbfee0d9ae95046c2d812fdd3
+COPY lynx-a100.patch /tmp/lynx-a100.patch
+RUN root=/opt/tianyi/lynx \
+    && source="lynx-$LYNX_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/lynx/tar.gz/$LYNX_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/infer.py" "$source/modules" "$source/utix" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/lynx-a100.patch \
+    && python -m pip install --no-deps --target "$root/deps" \
+        opennsfw2==0.14.0 gdown==5.2.0 beautifulsoup4==4.12.3 soupsieve==2.5 colorama==0.4.6 \
+    && rm /tmp/lynx-a100.patch
+LABEL io.github.aca-lab.tianyi.lynx=1

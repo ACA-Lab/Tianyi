@@ -255,6 +255,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Hyper-SD 8-step CFG LoRA (SDXL) (M000294)](tianyi/models/hyper_sdxl_8step_cfg/) | [infer.py](tianyi/models/hyper_sdxl_8step_cfg/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [InfiniteYou (M000295)](tianyi/models/infiniteyou/) | [infer.py](tianyi/models/infiniteyou/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
 | [LatentSync (M000296)](tianyi/models/latentsync/) | [infer.py](tianyi/models/latentsync/infer.py) | [evaluate.py · CREMA-D SyncNet LSE-C](evaluation/cremad_syncnet/evaluate.py) | 6.5883392620 |
+| [Lynx Full (M000297)](tianyi/models/lynx_full/) | [infer.py](tianyi/models/lynx_full/infer.py) | [evaluate.py · VBench-I2V ArcFace identity](evaluation/lynx_identity/evaluate.py) | 0.7567184233003191 |
 | [SDXL-Lightning 4-Step UNet (M000298)](tianyi/models/sdxl_lightning_4step_unet/) | [infer.py](tianyi/models/sdxl_lightning_4step_unet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Video-As-Prompt CogVideoX-5B (M000299)](tianyi/models/video_as_prompt_cogvideox_5b/) | [infer.py](tianyi/models/video_as_prompt_cogvideox_5b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8400728424886277 |
 | [Video-As-Prompt Wan2.1-14B (M000300)](tianyi/models/video_as_prompt_wan21_14b/) | [infer.py](tianyi/models/video_as_prompt_wan21_14b/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8380687978493245 |
