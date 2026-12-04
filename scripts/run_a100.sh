@@ -599,6 +599,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/diffusion-as-shader -e TOKENIZERS_PARALLELISM=false)
                 ;;
+            a100-cu124-dreamx-world)
+                required_label=io.github.aca-lab.tianyi.dreamx-world
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/dreamx-world:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-image-gen-aux)
                 required_label=io.github.aca-lab.tianyi.image-gen-aux
                 required_value=1
