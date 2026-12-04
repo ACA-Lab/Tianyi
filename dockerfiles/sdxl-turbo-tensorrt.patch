@@ -1,0 +1,17 @@
+--- a/stable_diffusion_pipeline.py
++++ b/stable_diffusion_pipeline.py
+@@ -18,2 +18,3 @@
+-import ammo.torch.quantization as atq
+-import calibration
++# The non-int8 TensorRT path does not use NVIDIA ammo; its optional imports are deferred.
++atq = None
++calibration = None
+@@ -257,0 +259,2 @@
++                if model_name in self.torch_models:
++                    continue
+@@ -406 +409 @@
+-        torch_fallback = dict(zip(model_names, [self.torch_inference for model_name in model_names]))
++        torch_fallback = dict(zip(model_names, [self.torch_inference or model_name == 'vae' for model_name in model_names]))
+@@ -786 +789 @@
+-        if self.torch_inference:
++        if self.torch_inference or 'vae' in self.torch_models:

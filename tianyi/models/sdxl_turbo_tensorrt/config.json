@@ -1,0 +1,30 @@
+{
+  "base": {
+    "repo_id": "stabilityai/sdxl-turbo",
+    "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+    "allow_patterns": [
+      "scheduler/scheduler_config.json",
+      "tokenizer/*",
+      "tokenizer_2/*",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "onnx": {
+    "repo_id": "stabilityai/sdxl-turbo-tensorrt",
+    "revision": "2125cd5e10d66d62fbf794c9b2e379642978a2bb",
+    "allow_patterns": [
+      "clip.opt/model.onnx",
+      "clip2.opt/model.onnx",
+      "unetxl.opt/model.onnx",
+      "unetxl.opt/86fa0306-8ebf-11ee-ad41-0242ac110003"
+    ]
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 4,
+    "guidance_scale": 0.0,
+    "negative_prompt": ""
+  }
+}

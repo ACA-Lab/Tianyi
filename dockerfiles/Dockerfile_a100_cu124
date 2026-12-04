@@ -4637,6 +4637,17 @@ RUN root=/opt/tianyi/svd-xt-tensorrt \
         protobuf==4.25.8 nvtx==0.2.10
 LABEL io.github.aca-lab.tianyi.svd-xt-tensorrt=1
 
+COPY sdxl-turbo-tensorrt.patch /tmp/sdxl-turbo-tensorrt.patch
+RUN root=/opt/tianyi/sdxl-turbo-tensorrt \
+    && source="https://raw.githubusercontent.com/rajeevsrao/TensorRT/$SVD_TENSORRT_REVISION" \
+    && mkdir -p "$root" \
+    && for file in demo_txt2img_xl.py stable_diffusion_pipeline.py; do \
+        curl -fsSL "$source/demo/Diffusion/$file" -o "$root/$file" || exit 1; \
+    done \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/sdxl-turbo-tensorrt.patch \
+    && rm /tmp/sdxl-turbo-tensorrt.patch
+LABEL io.github.aca-lab.tianyi.sdxl-turbo-tensorrt=1
+
 ARG BINDWEAVE_WRAPPER_REVISION=f685ee33acaeebfae08dfb38ec7573138a74f938
 COPY bindweave-reference-latents.patch /tmp/bindweave-reference-latents.patch
 RUN root=/opt/tianyi/bindweave/plugins/ComfyUI-WanVideoWrapper \
