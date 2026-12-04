@@ -1,0 +1,98 @@
+--- a/diffusers/models/attention.py
++++ b/diffusers/models/attention.py
+@@ -1599,6 +1599,9 @@
+             weights *= frame_weights
+ 
+             hidden_states_chunk = hidden_states[:, frame_start:frame_end]
++            window_kwargs = dict(cross_attention_kwargs)
++            if "flow_feature" in window_kwargs:
++                window_kwargs["flow_feature"] = window_kwargs["flow_feature"][:, frame_start:frame_end]
+ 
+             # Notice that normalization is always applied before the real computation in the following blocks.
+             # 1. Self-Attention
+@@ -1611,7 +1614,7 @@
+                 norm_hidden_states,
+                 encoder_hidden_states=encoder_hidden_states if self.only_cross_attention else None,
+                 attention_mask=attention_mask,
+-                **cross_attention_kwargs,
++                **window_kwargs,
+             )
+ 
+             hidden_states_chunk = attn_output + hidden_states_chunk
+@@ -1629,7 +1632,7 @@
+                     norm_hidden_states,
+                     encoder_hidden_states=encoder_hidden_states,
+                     attention_mask=encoder_attention_mask,
+-                    **cross_attention_kwargs,
++                    **window_kwargs,
+                 )
+                 hidden_states_chunk = attn_output + hidden_states_chunk
+ 
+--- a/diffusers/pipelines/free_noise_utils.py
++++ b/diffusers/pipelines/free_noise_utils.py
+@@ -34,6 +34,28 @@
+ logger = logging.get_logger(__name__)  # pylint: disable=invalid-name
+ 
+ 
++def _split_leaves(value):
++    if torch.is_tensor(value):
++        return [value]
++    if isinstance(value, dict):
++        value = value.values()
++    elif not isinstance(value, (tuple, list)):
++        return []
++    return [tensor for child in value for tensor in _split_leaves(child)]
++
++
++def _slice_conditioning(value, offset, size, dim):
++    if torch.is_tensor(value):
++        return value.narrow(dim, offset, size)
++    if isinstance(value, tuple):
++        return tuple(_slice_conditioning(child, offset, size, dim) for child in value)
++    if isinstance(value, list):
++        return [_slice_conditioning(child, offset, size, dim) for child in value]
++    if isinstance(value, dict):
++        return {key: _slice_conditioning(child, offset, size, dim) for key, child in value.items()}
++    return value
++
++
+ class SplitInferenceModule(nn.Module):
+     r"""
+     A wrapper module class that splits inputs along a specified dimension before performing a forward pass.
+@@ -113,23 +135,20 @@
+                 - If the underlying module returns a tuple of tensors, each element of the tuple will be concatenated
+                 along the `split_dim` across all splits, and the final result will be a tuple of concatenated tensors.
+         """
+-        split_inputs = {}
+-
+-        # 1. Split inputs that were specified during initialization and also present in passed kwargs
+-        for key in list(kwargs.keys()):
+-            if key not in self.input_kwargs_to_split or not torch.is_tensor(kwargs[key]):
+-                continue
+-            split_inputs[key] = torch.split(kwargs[key], self.split_size, self.split_dim)
+-            kwargs.pop(key)
+-
+-        # 2. Invoke forward pass across each split
++        split_inputs = {key: value for key, value in kwargs.items()
++                        if key in self.input_kwargs_to_split and _split_leaves(value)}
++        lengths = {leaf.shape[self.split_dim] for value in split_inputs.values()
++                   for leaf in _split_leaves(value)}
++        if len(lengths) != 1:
++            raise ValueError("Split conditioning tensors must share the batch length")
++        length = lengths.pop()
+         results = []
+-        for split_input in zip(*split_inputs.values()):
+-            inputs = dict(zip(split_inputs.keys(), split_input))
+-            inputs.update(kwargs)
+-
+-            intermediate_tensor_or_tensor_tuple = self.module(*args, **inputs)
+-            results.append(intermediate_tensor_or_tensor_tuple)
++        for offset in range(0, length, self.split_size):
++            size = min(self.split_size, length - offset)
++            inputs = dict(kwargs)
++            for key, value in split_inputs.items():
++                inputs[key] = _slice_conditioning(value, offset, size, self.split_dim)
++            results.append(self.module(*args, **inputs))
+ 
+         # 3. Concatenate split restuls to obtain final outputs
+         if isinstance(results[0], torch.Tensor):

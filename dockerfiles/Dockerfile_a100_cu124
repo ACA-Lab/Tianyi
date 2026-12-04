@@ -5164,3 +5164,16 @@ RUN root=/opt/tianyi/unianimate \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/unianimate-dwpose.patch \
     && rm /tmp/unianimate-dwpose.patch
 LABEL io.github.aca-lab.tianyi.unianimate=1
+
+# OnlyFlow's FreeNoise windows also carry IP-Adapter embeddings and optical flow.
+ARG ONLYFLOW_REVISION=d7f323e37b68be078eb744ee9dd427d3c10e9af4
+COPY onlyflow-freenoise.patch /tmp/onlyflow-freenoise.patch
+RUN root=/opt/tianyi/onlyflow \
+    && source="OnlyFlow-$ONLYFLOW_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/obvious-research/OnlyFlow/tar.gz/$ONLYFLOW_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/onlyflow" "$source/tools/optical_flow.py" "$source/LICENSE.txt" \
+    && cp -al /opt/python310/lib/python3.10/site-packages/diffusers "$root/diffusers" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/onlyflow-freenoise.patch \
+    && rm /tmp/onlyflow-freenoise.patch
+LABEL io.github.aca-lab.tianyi.onlyflow=1

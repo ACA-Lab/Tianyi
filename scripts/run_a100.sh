@@ -413,6 +413,13 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/mobilewan/scripts:/opt/tianyi/mobilewan
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-onlyflow)
+                required_label=io.github.aca-lab.tianyi.onlyflow
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/onlyflow
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+                             -e TOKENIZERS_PARALLELISM=false)
+                ;;
             a100-cu124-unianimate|a100-cu124-unianimate-cpu)
                 required_label=io.github.aca-lab.tianyi.unianimate
                 required_value=1
