@@ -1,0 +1,35 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a"
+  },
+  "components": [
+    "diffusion_pytorch_model.safetensors",
+    "models_t5_umt5-xxl-enc-bf16.pth",
+    "Wan2.1_VAE.pth"
+  ],
+  "lora": {
+    "repo_id": "Eyeline-Labs/CineScale",
+    "revision": "a23c31a77922c98c2266374a72252481400b67b6",
+    "filename": "t2v_1.3b_ntk20.ckpt"
+  },
+  "lora_alpha": 1.0,
+  "ntk": [
+    1,
+    20,
+    20
+  ],
+  "sampling": {
+    "negative_prompt": "Bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards",
+    "num_inference_steps": 50,
+    "tiled": true,
+    "height": 1088,
+    "width": 1920,
+    "num_frames": 17,
+    "cfg_scale": 5.0,
+    "sigma_shift": 7.0
+  },
+  "fps": 15,
+  "vbench_decoded_frames": 17,
+  "vbench_metric": "vbench_macro_mean_16_proxy_17f_1of5"
+}

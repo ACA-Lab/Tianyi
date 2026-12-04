@@ -3459,3 +3459,15 @@ RUN root=/opt/tianyi/hunyuan-video15 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/diffusers039:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
         "from hyvideo.pipelines.hunyuan_video_pipeline import HunyuanVideo_1_5_Pipeline; from flash_attn import flash_attn_varlen_func"
 LABEL io.github.aca-lab.tianyi.hunyuan-video15=1
+
+# CineScale pins the author's DiffSynth implementation and reuses the Wan FlashAttention stack.
+ARG CINESCALE_REVISION=01d0dcb91c6acc300714878f3d02d3d3cc83485b
+RUN root=/opt/tianyi/cinescale \
+    && mkdir -p "$root" \
+    && source="CineScale-$CINESCALE_REVISION" \
+    && curl -fsSL "https://codeload.github.com/Eyeline-Labs/CineScale/tar.gz/$CINESCALE_REVISION" -o /tmp/cinescale.tgz \
+    && tar -xzf /tmp/cinescale.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+    && rm /tmp/cinescale.tgz \
+    && PYTHONPATH="$root:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
+        "from diffsynth import ModelManager, WanVideoPipeline, save_video; from flash_attn import flash_attn_func"
+LABEL io.github.aca-lab.tianyi.cinescale=1

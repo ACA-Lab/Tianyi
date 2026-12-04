@@ -154,6 +154,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/longlive2:/opt/tianyi/longlive2/deps:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-cinescale)
+                required_label=io.github.aca-lab.tianyi.cinescale
+                required_value=1
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/cinescale:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-hunyuan-video15)
                 required_label=io.github.aca-lab.tianyi.hunyuan-video15
                 required_value=1
