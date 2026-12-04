@@ -934,6 +934,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/deci-v1)
                 ;;
+            a100-cu124-stablesr-turbo)
+                required_label=io.github.aca-lab.tianyi.stablesr-turbo
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/stablesr-turbo:/opt/tianyi/stablesr-turbo/deps:/opt/tianyi/lightning19:/opt/tianyi/videocrafter2/deps:/opt/tianyi/kolors-inpaint
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                ;;
             a100-cu124-diffbir-v1)
                 required_label=io.github.aca-lab.tianyi.diffbir-v1
                 required_value=1

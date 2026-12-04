@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "Iceclear/StableSR",
+    "revision": "932e2863fb9f40f111d1c03c160a5fc94921cb62",
+    "filename": "stablesr_turbo.ckpt"
+  },
+  "decoder": {
+    "repo_id": "Iceclear/StableSR",
+    "revision": "932e2863fb9f40f111d1c03c160a5fc94921cb62",
+    "filename": "vqgan_cfw_00011.ckpt"
+  },
+  "author_args": [
+    "--ddpm_steps", "4",
+    "--dec_w", "0.5",
+    "--n_samples", "1",
+    "--colorfix_type", "wavelet"
+  ]
+}

@@ -1,0 +1,25 @@
+--- a/basicsr/data/degradations.py
++++ b/basicsr/data/degradations.py
+@@ -8 +8 @@
+-from torchvision.transforms.functional_tensor import rgb_to_grayscale
++from torchvision.transforms.functional import rgb_to_grayscale
+--- a/configs/autoencoder/autoencoder_kl_64x64x4_resi.yaml
++++ b/configs/autoencoder/autoencoder_kl_64x64x4_resi.yaml
+@@ -13,6 +13 @@
+-      target: ldm.modules.losses.LPIPSWithDiscriminator
+-      params:
+-        disc_start: 501
+-        kl_weight: 0
+-        disc_weight: 0.025
+-        disc_factor: 1.0
++      target: torch.nn.Identity
+--- a/ldm/modules/encoders/modules.py
++++ b/ldm/modules/encoders/modules.py
+@@ -153 +153 @@
+-        model, _, _ = open_clip.create_model_and_transforms(arch, device=torch.device('cpu'), pretrained=version)
++        model, _, _ = open_clip.create_model_and_transforms(arch, device=torch.device('cpu'), pretrained=None)
+--- a/scripts/sr_val_ddpm_text_T_vqganfin_old.py
++++ b/scripts/sr_val_ddpm_text_T_vqganfin_old.py
+@@ -84 +84 @@
+-	pl_sd = torch.load(ckpt, map_location="cpu")
++	pl_sd = torch.load(ckpt, map_location="cpu", weights_only=False)

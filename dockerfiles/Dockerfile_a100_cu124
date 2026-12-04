@@ -3566,3 +3566,21 @@ RUN --mount=type=bind,from=transformer_engine_build,source=/opt/te-wheels,target
     && PYTHONPATH="$root" LD_LIBRARY_PATH="$root:$nvidia/cudnn/lib:$nvidia/cuda_nvrtc/lib:$nvidia/cublas/lib:$nvidia/cuda_runtime/lib" \
         /opt/python310/bin/python -c "import torch, transformer_engine.pytorch; assert hasattr(torch.ops.tex_ts, 'rmsnorm_fwd_inf_ts')"
 LABEL io.github.aca-lab.tianyi.harmonizer=1
+
+# StableSR Turbo uses the original CFW decoder and the shared Lightning 1.9 runtime.
+ARG STABLESR_REVISION=398ee9383777e255540ea027a704c8ce1f32145b
+COPY stablesr-turbo.patch /tmp/stablesr-turbo.patch
+RUN root=/opt/tianyi/stablesr-turbo \
+    && mkdir -p "$root" \
+    && source="StableSR-$STABLESR_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/IceClear/StableSR/tar.gz/$STABLESR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/ldm" "$source/basicsr" \
+          "$source/scripts/sr_val_ddpm_text_T_vqganfin_old.py" "$source/scripts/wavelet_color_fix.py" \
+          "$source/configs/stableSRNew/v2-finetune_text_T_512.yaml" "$source/configs/autoencoder/autoencoder_kl_64x64x4_resi.yaml" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/stablesr-turbo.patch \
+    && ln -s /opt/tianyi/diffree/clip /opt/tianyi/diffree/taming "$root/" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        scikit-learn==1.7.2 joblib==1.6.0 threadpoolctl==3.7.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/lightning19:/opt/tianyi/videocrafter2/deps:/opt/tianyi/kolors-inpaint" \
+        /opt/python310/bin/python -c "from scripts.sr_val_ddpm_text_T_vqganfin_old import load_model_from_config; from ldm.models.diffusion.ddpm import LatentDiffusionSRTextWT"
+LABEL io.github.aca-lab.tianyi.stablesr-turbo=1
