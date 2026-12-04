@@ -3248,3 +3248,17 @@ RUN root=/opt/tianyi/longlive2 \
     && python -m pip install --no-deps --target "$root/deps" av==13.1.0 \
     && rm /tmp/longlive2.tgz /tmp/longlive2-generator.patch
 LABEL io.github.aca-lab.tianyi.longlive2=1
+
+# The archived Self-Forcing A100 run used PyTorch SDPA for Wan attention.
+ARG SELF_FORCING_REVISION=33593df3e81fa3ec10239271dd2c100facac6de1
+COPY self-forcing-a100.patch /tmp/self-forcing-a100.patch
+RUN root=/opt/tianyi/self-forcing \
+    && mkdir -p "$root" \
+    && source="Self-Forcing-$SELF_FORCING_REVISION" \
+    && curl -fsSL "https://codeload.github.com/guandeh17/Self-Forcing/tar.gz/$SELF_FORCING_REVISION" -o /tmp/self-forcing.tgz \
+    && tar -xzf /tmp/self-forcing.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs" "$source/demo_utils/memory.py" \
+        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/self-forcing-a100.patch \
+    && rm /tmp/self-forcing.tgz /tmp/self-forcing-a100.patch
+LABEL io.github.aca-lab.tianyi.self-forcing=1

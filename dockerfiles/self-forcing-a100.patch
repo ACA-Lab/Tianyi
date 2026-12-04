@@ -1,0 +1,25 @@
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -63,0 +64,22 @@
++    # A100 runtime fallback: the fixed Docker image has PyTorch SDPA but no
++    # flash-attn extension. Keep the official Q/K/V tensors and sequence lengths.
++    if not FLASH_ATTN_2_AVAILABLE and not FLASH_ATTN_3_AVAILABLE:
++        outputs = []
++        for i in range(q.shape[0]):
++            qn = int(q_lens[i]) if q_lens is not None else q.shape[1]
++            kn = int(k_lens[i]) if k_lens is not None else k.shape[1]
++            qi = q[i:i+1, :qn].transpose(1, 2).to(dtype)
++            ki = k[i:i+1, :kn].transpose(1, 2).to(dtype)
++            vi = v[i:i+1, :kn].transpose(1, 2).to(dtype)
++            if q_scale is not None:
++                qi = qi * q_scale
++            kwargs = {'dropout_p': dropout_p, 'is_causal': causal}
++            if softmax_scale is not None:
++                kwargs['scale'] = softmax_scale
++            result = torch.nn.functional.scaled_dot_product_attention(qi, ki, vi, **kwargs)
++            result = result.transpose(1, 2).to(q.dtype)
++            if qn < q.shape[1]:
++                result = torch.nn.functional.pad(result, (0, 0, 0, 0, 0, q.shape[1]-qn))
++            outputs.append(result)
++        return torch.cat(outputs, dim=0)
++

@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "repo_id": "gdhe17/Self-Forcing",
+    "revision": "2f8b779212da279d212c22a509b66ad6552f350e",
+    "filename": "checkpoints/self_forcing_dmd.pt"
+  },
+  "wan": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "allow_patterns": [
+      "diffusion_pytorch_model.safetensors",
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "config.json",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json"
+    ]
+  },
+  "sampling": {
+    "author_config": "configs/self_forcing_dmd.yaml",
+    "latent_frames": 21
+  },
+  "vbench_decoded_frames": 81
+}
