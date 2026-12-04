@@ -122,6 +122,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/abot-world:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-ipadapter-instruct)
+                required_label=io.github.aca-lab.tianyi.ipadapter-instruct
+                required_value=1
+                bin="/opt/tianyi/ipadapter-instruct/env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ipadapter-instruct)
+                ;;
             a100-cu124-xverse)
                 required_label=io.github.aca-lab.tianyi.xverse
                 required_value=1
