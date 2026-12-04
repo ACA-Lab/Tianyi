@@ -14,7 +14,35 @@ permissions:
   packages: write
 
 jobs:
+  cache-cuda-extensions:
+    if: inputs.cuda == 'cu124'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [candle_video_build, turbowan13_build, trellis2_build]
+    env:
+      CACHE: ghcr.io/aca-lab/tianyi:a100-cu124
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cache native build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          printf '[worker.oci]\n  max-parallelism = 1\n' > "$RUNNER_TEMP/tianyi-buildkit.toml"
+          docker buildx create --name tianyi-native --driver docker-container \
+            --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
+          docker buildx build --builder tianyi-native --progress plain \
+            -f dockerfiles/Dockerfile_a100_cu124 --target "$TARGET" \
+            --cache-from "type=registry,ref=$CACHE-buildcache" \
+            --cache-from "type=registry,ref=$CACHE-$TARGET-cache" \
+            --cache-to "type=registry,ref=$CACHE-$TARGET-cache,mode=max" \
+            --output type=cacheonly dockerfiles/
+
   publish:
+    needs: cache-cuda-extensions
+    if: ${{ !cancelled() && (inputs.cuda == 'cu117' || needs.cache-cuda-extensions.result == 'success') }}
     runs-on: ubuntu-latest
     env:
       CUDA_PROFILE: ${{ inputs.cuda }}
@@ -40,7 +68,13 @@ jobs:
             --output type=cacheonly dockerfiles/
       - name: Build the A100 image
         run: |
-          docker buildx build --builder tianyi-a100 --load --progress plain \
+          cache=()
+          if [ "$CUDA_PROFILE" = cu124 ]; then
+            for target in candle_video_build turbowan13_build trellis2_build; do
+              cache+=(--cache-from "type=registry,ref=$IMAGE-$target-cache")
+            done
+          fi
+          docker buildx build --builder tianyi-a100 --load --progress plain "${cache[@]}" \
             -f "dockerfiles/Dockerfile_a100_$CUDA_PROFILE" \
             --label org.opencontainers.image.source=https://github.com/ACA-Lab/Tianyi \
             --label org.opencontainers.image.revision="${GITHUB_SHA}" \
