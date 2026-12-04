@@ -488,6 +488,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [ChilloutMix (M000582)](tianyi/models/chilloutmix/) | [infer.py](tianyi/models/chilloutmix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.768750 |
 | [epiCRealism (M000583)](tianyi/models/epic_realism/) | [infer.py](tianyi/models/epic_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Inkpunk Diffusion (M000586)](tianyi/models/inkpunk_diffusion/) | [infer.py](tianyi/models/inkpunk_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
+| [Stable Video Infinity 2.0 Wan2.2 (M000588)](tianyi/models/svi_wan22/) | [infer.py](tianyi/models/svi_wan22/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8373613590169556 |
 | [FLUX.2 Klein 9B Sun Direction (M000590)](tianyi/models/klein_sun_direction/) | [infer.py](tianyi/models/klein_sun_direction/infer.py) | [evaluate.py · Poly Haven relighting](evaluation/polyhaven_sun/evaluate.py) | 0.204 |
 | [KOALA 700M (M000591)](tianyi/models/koala_700m/) | [infer.py](tianyi/models/koala_700m/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.325 |
 | [ArtiWaifu Diffusion 1.0 (M000592)](tianyi/models/artiwaifu_diffusion_1_0/) | [infer.py](tianyi/models/artiwaifu_diffusion_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |

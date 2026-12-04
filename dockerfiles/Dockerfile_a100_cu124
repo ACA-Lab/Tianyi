@@ -4560,3 +4560,13 @@ RUN root=/opt/tianyi/bindweave/plugins/ComfyUI-WanVideoWrapper \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/bindweave-reference-latents.patch \
     && rm /tmp/bindweave-reference-latents.patch
 LABEL io.github.aca-lab.tianyi.bindweave=1
+
+ARG SVI_REVISION=bab066229ea530a09587bed52c41ed6089bd509f
+RUN root=/opt/tianyi/svi-wan22 \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/vita-epfl/Stable-Video-Infinity.git \
+    && git -C "$root" sparse-checkout set --no-cone '/diffsynth/' '/LICENSE' \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$SVI_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git"
+LABEL io.github.aca-lab.tianyi.svi-wan22=1

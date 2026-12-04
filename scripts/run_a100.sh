@@ -583,6 +583,11 @@ case "$profile" in
                 libs=$svd/deps/tensorrt_libs:/opt/tianyi/tf-cudnn8/nvidia/cudnn/lib:/usr/local/cuda-12.4/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
                 runtime_env=(--shm-size=32g -e PYTHONPATH="$svd:$svd/deps" -e LD_LIBRARY_PATH="$libs")
                 ;;
+            a100-cu124-svi-wan22)
+                required_label=io.github.aca-lab.tianyi.svi-wan22
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/svi-wan22:/opt/tianyi/krea2-diffsynth/deps)
+                ;;
             a100-cu124-image-gen-aux)
                 required_label=io.github.aca-lab.tianyi.image-gen-aux
                 required_value=1
