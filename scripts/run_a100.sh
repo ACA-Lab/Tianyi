@@ -151,6 +151,11 @@ case "$profile" in
                 bin="/opt/tianyi/humo/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/humo:/opt/tianyi/humo/humo:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-mova)
+                required_label=io.github.aca-lab.tianyi.mova
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/mova:/opt/tianyi/mova/deps:/opt/tianyi/transformers457:/opt/tianyi/kairos/deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages)
+                ;;
             a100-cu124-phantom)
                 required_label=io.github.aca-lab.tianyi.phantom
                 required_value=1

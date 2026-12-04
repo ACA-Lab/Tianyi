@@ -1,0 +1,5 @@
+--- a/mova/diffusion/pipelines/__init__.py
++++ b/mova/diffusion/pipelines/__init__.py
+@@ -2,2 +1,0 @@
+-from .mova_train import MOVATrain
+-from .mova_lora import MOVALoRA

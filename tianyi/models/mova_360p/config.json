@@ -1,0 +1,28 @@
+{
+  "checkpoint": {
+    "repo_id": "OpenMOSS-Team/MOVA-360p",
+    "revision": "eab4aa91d6d5eb515e259a0c8533c90062b117a5",
+    "allow_patterns": [
+      "model_index.json",
+      "audio_dit/*",
+      "audio_vae/*",
+      "dual_tower_bridge/*",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "video_dit/*",
+      "video_dit_2/*",
+      "video_vae/*"
+    ]
+  },
+  "sampling": {
+    "height": 352,
+    "width": 640,
+    "num_frames": 193,
+    "video_fps": 24.0,
+    "num_inference_steps": 50,
+    "sigma_shift": 5.0,
+    "cfg_scale": 5.0,
+    "negative_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指"
+  }
+}

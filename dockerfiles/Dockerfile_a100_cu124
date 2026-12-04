@@ -4867,3 +4867,23 @@ LABEL io.github.aca-lab.tianyi.idm-vton=1
 
 RUN python -m pip install --no-deps --target /opt/tianyi/kontext-tryon blend-modes==2.2.0
 LABEL io.github.aca-lab.tianyi.kontext-tryon=1
+
+# MOVA uses the native video and audio pipeline with the shared CUDA 12.4 Torch stack.
+ARG MOVA_REVISION=1591b2557b42030a3421442c998dd6f5602ed9bd
+COPY mova-inference.patch /tmp/mova-inference.patch
+RUN root=/opt/tianyi/mova \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/OpenMOSS/MOVA/tar.gz/$MOVA_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/mova' \
+    && sed -i 's/\r$//' "$root/mova/diffusion/pipelines/__init__.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mova-inference.patch \
+    && python -m pip install --no-deps --target "$root/deps" \
+        yunchang==0.6.0 descript-audiotools==0.7.2 pyloudnorm==0.1.1 julius==0.2.7 \
+        ffmpy==0.6.3 pystoi==0.4.1 torch-stoi==0.2.3 flatten-dict==0.4.2 \
+        markdown2==2.5.4 randomname==0.2.1 argbind==0.3.9 fire==0.7.1 \
+        importlib-resources==6.5.2 tensorboard==2.21.0 tensorboard-data-server==0.7.2 \
+        grpcio==1.84.0 werkzeug==3.1.8 absl-py==2.5.0 markdown==3.10.3 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/transformers457:/opt/tianyi/kairos/deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages" \
+        python -c "from mova.diffusion.pipelines.pipeline_mova import MOVA; from mova.utils.data import save_video_with_audio" \
+    && rm /tmp/mova-inference.patch
+LABEL io.github.aca-lab.tianyi.mova=1

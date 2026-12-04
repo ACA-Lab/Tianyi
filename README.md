@@ -1197,6 +1197,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Van Gogh LoRA (M001472)](tianyi/models/openfree_flux_van_gogh/) | [infer.py](tianyi/models/openfree_flux_van_gogh/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95625 |
 | [FLUX Voice Crown Necklace LoRA (M001473)](tianyi/models/openfree_flux_voice_crown_necklace/) | [infer.py](tianyi/models/openfree_flux_voice_crown_necklace/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
 | [FLUX Winslow Homer LoRA (M001474)](tianyi/models/openfree_flux_winslow_homer/) | [infer.py](tianyi/models/openfree_flux_winslow_homer/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8625 |
+| [MOVA-360p (M001475)](tianyi/models/mova_360p/) | [infer.py](tianyi/models/mova_360p/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8850598031921099 |
 | [Qwen-Image-Edit-Pruning (M001476)](tianyi/models/qwen_image_edit_pruning/) | [infer.py](tianyi/models/qwen_image_edit_pruning/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.71 |
 | [OOO Anima v10 (M001477)](tianyi/models/ooo_anima/) | [infer.py](tianyi/models/ooo_anima/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Advanced Vision SigLIP2 SO400M/16 (M001478)](tianyi/models/siglip2_advanced_vision/) | [infer.py](tianyi/models/siglip2_advanced_vision/infer.py) | [evaluate.py · COCO bidirectional mean recall](evaluation/coco2017_retrieval/evaluate.py) | 0.9487 |
