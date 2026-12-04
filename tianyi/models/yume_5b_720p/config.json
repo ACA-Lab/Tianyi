@@ -1,0 +1,32 @@
+{
+  "checkpoint": {
+    "repo_id": "stdstu123/Yume-5B-720P",
+    "revision": "b117c778405246a0b932d7ec5873b01a4840da3a",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors",
+      "Wan2.2_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json"
+    ]
+  },
+  "author_args": [
+    "--gradient_checkpointing",
+    "--train_batch_size",
+    "1",
+    "--max_sample_steps",
+    "600000",
+    "--mixed_precision",
+    "bf16",
+    "--allow_tf32",
+    "--num_euler_timesteps",
+    "4",
+    "--rand_num_img",
+    ".6",
+    "--master_weight_type",
+    "bf16"
+  ]
+}

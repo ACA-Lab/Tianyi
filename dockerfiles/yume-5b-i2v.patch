@@ -1,0 +1,164 @@
+--- a/fastvideo/sample/sample_5b.py
++++ b/fastvideo/sample/sample_5b.py
+@@ -30 +29,0 @@
+-import bitsandbytes as bnb
+@@ -38 +37 @@
+-from hyvideo.diffusion import load_denoiser
++# Removed: the author sample passes a denoiser argument that is unused by this Yume path.
+@@ -42,3 +40,0 @@
+-from fastvideo.distill.solver import EulerSolver, extract_into_tensor
+-from fastvideo.models.mochi_hf.mochi_latents_utils import normalize_dit_input
+-from fastvideo.models.mochi_hf.pipeline_mochi import linear_quadratic_schedule
+@@ -47,3 +42,0 @@
+-from fastvideo.utils.communications import (broadcast,
+-                                            sp_parallel_dataloader_wrapper)
+-from fastvideo.utils.dataset_utils import LengthGroupedSampler
+@@ -53 +45,0 @@
+-from fastvideo.utils.load import load_transformer,load_transformer_small
+@@ -772,0 +765 @@
++    seed=None,
+@@ -794,11 +787 @@
+-        # set the max number of tiles in `max_num`
+-        pixel_values = load_image(img_path, max_num=12).to(torch.bfloat16).to(device)
+-        generation_config = dict(max_new_tokens=1024, do_sample=True)
+-        # single-image single-round conversation (单图单轮对话)
+-        if prompt1 == None:
+-            question = '<image>\nWe want to generate a video using this image. Please generate a prompt word for the video of this image. Don\'t split it into points; just write a paragraph directly' 
+-        else: 
+-            question = '<image>\nWe want to generate a video using this prompt: \"'+prompt1+'\". Please modify and refine this prompt for the video of this image (<image>). Note that  \"'+prompt1+'\" must appear and revolve around the extension. Don\'t split it into points; just write a paragraph directly'
+-        #'<image>\nWe want to generate a video using this image. Please generate a prompt word for the video of this image. Don\'t split it into points; just write a paragraph directly' 
+-        
+-        response = camption_model.chat(tokenizer, pixel_values, question, generation_config)
++        # Optional author VLM prompt rewrite is bypassed so each frozen prompt is verbatim.
+@@ -807,5 +789,0 @@
+-        #rot = "First-person perspective. The camera's movement direction remains stationary (·). The camera pans to the right (→). Actual distance moved:4 at 100 meters per second. Angular change rate (turn speed):0. View rotation speed:0."
+-
+-        #for i in range(3):
+-        #    caption.append( rot + "A sophisticated robot is walking with purposeful strides, its sensors actively scanning the environment for any signs of activity.") #response )
+-        
+@@ -813,5 +791,4 @@
+-            for line in file:
+-                #if prompt1!=None:
+-                #    caption.append(line.rstrip('\n') + prompt1 + response )
+-                #else:
+-                caption.append(line.rstrip('\n') + response )
++            prompts = [line.rstrip('\n') for line in file]
++        if len(prompts) != len(dataset_ddp):
++            raise ValueError(f"prompt/image count mismatch: {len(prompts)} != {len(dataset_ddp)}")
++        caption.append(prompts[index])
+@@ -821 +798 @@
+-        caption_ori = caption[0][:caption[0].find("Actual distance moved:")].strip()
++        caption_ori = caption[0]
+@@ -870 +847 @@
+-    max_area = 704 * 1280
++    max_area = 480 * 832
+@@ -898 +875 @@
+-
++            main_print(f"I2V_GENERATE index={index} seed={seed + index} frame_num={frame} latent_shape={tuple(img.shape)}")
+@@ -906 +883,2 @@
+-                            img=img)
++                            img=img,
++                            seed=seed + index)
+@@ -1052 +1030 @@
+-                    video_cat = scale(vae, model_input[:,-latent_frame_zero:,:,:]) 
++                    video_cat = scale(vae, model_input[:,-latent_frame_zero:,:,:]).cpu()
+@@ -1059 +1037,2 @@
+-                        model_input_de = torch.cat([model_input_de, video[:,-frame_zero:,:,:]],dim=1)
++                        # Decoded video is deliberately on CPU; this bookkeeping tensor is unused by sampling.
++                        model_input_de = torch.cat([model_input_de.cpu(), video[:,-frame_zero:,:,:]],dim=1)
+@@ -1064 +1043,2 @@
+-                            model_input_de = torch.cat([model_input_de[:,:-frame_zero,:,:], video[:,-frame_zero:,:,:]],dim=1)
++                            # Decoded video is deliberately on CPU; this bookkeeping tensor is unused by sampling.
++                            model_input_de = torch.cat([model_input_de[:,:-frame_zero,:,:].cpu(), video[:,-frame_zero:,:,:]],dim=1)
+@@ -1078 +1058 @@
+-                                        videoid_str+"_"+str(caption_ori)+"_"+str(repeat_num)+"_"+str(rank)+"_"+str(step_sample)+".mp4",
++                                        videoid_str+".mp4",
+@@ -1093 +1073,2 @@
+-                                        img=img
++                                        img=img,
++                                        seed=seed + index
+@@ -1146 +1126,0 @@
+-    ckpt_dir = "./Yume-5B-720P"
+@@ -1151 +1131 @@
+-        checkpoint_dir=ckpt_dir,
++        checkpoint_dir=args.checkpoint_dir,
+@@ -1152,0 +1133 @@
++        t5_cpu=args.t5_cpu,
+@@ -1267 +1248 @@
+-    denoiser = load_denoiser()
++    denoiser = None  # unused by sample_one / Yume.generate; avoids unrelated HyVideo extras import.
+@@ -1275,3 +1256,3 @@
+-                                        total_frames=33, 
+-                                        H1=704, 
+-                                        W1=1280)
++                                        total_frames=17,
++                                        H1=480,
++                                        W1=832)
+@@ -1283 +1263,0 @@
+-    print(dataset_ddp,"dataset_ddpdataset_ddpdataset_ddp")
+@@ -1288,8 +1268,3 @@
+-    path = '/mnt/petrelfs/maoxiaofeng/Yume_v2_release/InternVL3-2B-Instruct'
+-    camption_model = AutoModel.from_pretrained(
+-        path,
+-        torch_dtype=torch.bfloat16,
+-        low_cpu_mem_usage=True,
+-        use_flash_attn=True,
+-        trust_remote_code=True).eval().to(device)
+-    tokenizer = AutoTokenizer.from_pretrained(path, trust_remote_code=True, use_fast=False)
++    # The native T2V branch uses prompt1 directly and never calls the captioner.
++    # Adapted to the author-supported --jpg_dir I2V route; image conditions stay active.
++    camption_model = tokenizer = None
+@@ -1331,0 +1307 @@
++            seed = args.seed,
+@@ -1333 +1308,0 @@
+-
+@@ -1374,0 +1350 @@
++    parser.add_argument("--checkpoint-dir", required=True)
+--- a/fastvideo/utils/fsdp_util.py
++++ b/fastvideo/utils/fsdp_util.py
+@@ -12,2 +12,4 @@
+-from fastvideo.models.mochi_hf.modeling_mochi import MochiTransformerBlock
+-from fastvideo.utils.load import get_no_split_modules
++from wan23.modules.model import WanAttentionBlock as MochiTransformerBlock
++from wan23.modules.model import WanAttentionBlock
++def get_no_split_modules(transformer):
++    return (WanAttentionBlock,)
+--- a/wan23/textimage2video.py
++++ b/wan23/textimage2video.py
+@@ -144,16 +144,15 @@
+-        self.model = WanModel.from_config(config_wan)
+-        self.model.patch_embedding_2x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,4,4))
+-        self.model.patch_embedding_4x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,8,8))
+-        self.model.patch_embedding_8x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,16,16))
+-        self.model.patch_embedding_16x = upsample_conv3d_weights(deepcopy(self.model.patch_embedding),(1,32,32))
+-        self.model.patch_embedding_2x_f = torch.nn.Conv3d(48, 48, kernel_size=(1,4,4), stride=(1,4,4))
+-        self.model.sideblock = WanAttentionBlock(self.model.dim, self.model.ffn_dim, self.model.num_heads, self.model.window_size, \
+-                                                    self.model.qk_norm, self.model.cross_attn_norm, self.model.eps)
+-        self.model.mask_token = torch.nn.Parameter(
+-            torch.zeros(1, 1, self.model.dim, device=self.model.device)
+-        )
+-
+-        self.model = WanModel.from_pretrained(checkpoint_dir)
+-        state_dict = load_file(checkpoint_dir+"/diffusion_pytorch_model.safetensors")
+-        self.model.load_state_dict(state_dict)
+-
++        # Construct the exact released config without allocating random FP32 weights.
++        import json
++        from pathlib import Path
++        from .modules.model import rope_params
++        native_config = json.loads(Path(checkpoint_dir, 'config.json').read_text())
++        with torch.device('meta'):
++            self.model = WanModel.from_config(native_config)
++        state_dict = load_file(checkpoint_dir + '/diffusion_pytorch_model.safetensors', device='cpu')
++        state_dict = {k: v.to(torch.bfloat16) if v.is_floating_point() else v for k,v in state_dict.items()}
++        info = self.model.load_state_dict(state_dict, strict=True, assign=True)
++        assert not info.missing_keys and not info.unexpected_keys
++        assert not any(p.is_meta for p in self.model.parameters())
++        d = self.model.d
++        self.model.freqs = torch.cat([rope_params(1024,d-4*(d//6)),rope_params(1024,2*(d//6)),rope_params(1024,2*(d//6))],dim=1)
++        del state_dict
+@@ -477,2 +476,2 @@
+-            #if offload_model:
+-            #    self.text_encoder.model.cpu()
++            if offload_model:
++                self.text_encoder.model.cpu()
