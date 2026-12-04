@@ -1,0 +1,60 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.2-T2V-A14B",
+    "revision": "c8c270b13ee05bfa474194ac9fb07a5868a97cea",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json",
+      "high_noise_model/config.json",
+      "high_noise_model/diffusion_pytorch_model-00001-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00002-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00003-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00004-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00005-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model-00006-of-00006.safetensors",
+      "high_noise_model/diffusion_pytorch_model.safetensors.index.json",
+      "low_noise_model/config.json",
+      "low_noise_model/diffusion_pytorch_model-00001-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00002-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00003-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00004-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00005-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model-00006-of-00006.safetensors",
+      "low_noise_model/diffusion_pytorch_model.safetensors.index.json",
+      "models_t5_umt5-xxl-enc-bf16.pth"
+    ]
+  },
+  "adapter": {
+    "repo_id": "RaphaelLiu/Pusa-Wan2.2-V1",
+    "revision": "d66132768e8783a60a53fb05e64938c75e21b2a4"
+  },
+  "lora": [
+    {
+      "filename": "high_noise_pusa.safetensors",
+      "model_type": "high",
+      "alpha": 1.5
+    },
+    {
+      "filename": "low_noise_pusa.safetensors",
+      "model_type": "low",
+      "alpha": 1.4
+    }
+  ],
+  "condition_frame": 0,
+  "condition_noise": 0.2,
+  "persistent_dit_parameters": 6000000000,
+  "sampling": {
+    "negative_prompt": "Bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards",
+    "height": 256,
+    "width": 256,
+    "num_frames": 49,
+    "num_inference_steps": 30,
+    "cfg_scale": 3.0,
+    "tiled": true,
+    "switch_DiT_boundary": 0.875
+  },
+  "fps": 24
+}
