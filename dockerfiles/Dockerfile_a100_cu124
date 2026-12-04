@@ -3191,3 +3191,18 @@ RUN root=/opt/tianyi/ipadapter-instruct \
         numpy==1.26.4 pillow==10.4.0 einops==0.8.1 \
     && rm /tmp/ipadapter-instruct.tgz
 LABEL io.github.aca-lab.tianyi.ipadapter-instruct=1
+
+# DCM uses the original Hunyuan sampler and the recorded Diffusers stack.
+ARG DCM_REVISION=c7039e8aaa1cc5e7959f1d7221c4323fe60c92c9
+RUN root=/opt/tianyi/dcm \
+    && mkdir -p "$root" \
+    && source="DCM-$DCM_REVISION" \
+    && curl -fsSL "https://codeload.github.com/Vchitect/DCM/tar.gz/$DCM_REVISION" -o /tmp/dcm.tgz \
+    && tar -xzf /tmp/dcm.tgz -C "$root" --strip-components=1 "$source/fastvideo" "$source/README.md" "$source/pyproject.toml" \
+    && sed -i -e 's/pipe.enable_model_cpu_offload(device)/pipe.enable_sequential_cpu_offload()/' \
+        -e 's/for prompt in prompts:/for index, prompt in enumerate(prompts):/' \
+        -e 's/suffix = prompt.split("\.").*/suffix = f"sample-{index}"/' "$root/fastvideo/sample/inference_hy.py" \
+    && python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.33.1 transformers==4.50.2 liger-kernel==0.4.1 \
+    && rm /tmp/dcm.tgz
+LABEL io.github.aca-lab.tianyi.dcm=1
