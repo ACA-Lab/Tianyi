@@ -1335,6 +1335,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Runway Stable Diffusion v1.5 (M001762)](tianyi/models/runway_stable_diffusion_v1_5/) | [infer.py](tianyi/models/runway_stable_diffusion_v1_5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [Waifu Diffusion JiT (M001763)](tianyi/models/ruwwww_waifu_diffusion/) | [infer.py](tianyi/models/ruwwww_waifu_diffusion/infer.py) | [evaluate.py · AniGAN FID / KID](evaluation/clean_fid/evaluate.py) | 213.082659839655 |
 | [Bernini-R LightX2V 4-step (M001764)](tianyi/models/bernini_r_lightx2v_4step/) | [infer.py](tianyi/models/bernini_r_lightx2v_4step/infer.py) | [evaluate.py · VBench 16D](evaluation/vbench_t2v/evaluate.py) | 0.6198438551923338 |
+| [ReV Animated v1.2.2 (M001766)](tianyi/models/rev_animated_v122/) | [infer.py](tianyi/models/rev_animated_v122/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.825 |
 | [Evo-Ukiyoe v1 (M001767)](tianyi/models/evo_ukiyoe/) | [infer.py](tianyi/models/evo_ukiyoe/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [EvoSDXL-JP v1 (M001768)](tianyi/models/evo_sdxl_jp/) | [infer.py](tianyi/models/evo_sdxl_jp/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.4 |
 | [Wan2.1 T2V 1.3B F16 GGUF (M001769)](tianyi/models/wan21_t2v_1_3b_f16_gguf/) | [infer.py](tianyi/models/wan21_t2v_1_3b_f16_gguf/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.722469 |
