@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "PYY2001/BizGen",
+    "revision": "daf08c54e880b5e503b4bc41d0d1b51b115c354f",
+    "allow_patterns": "spo/*"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1
+  }
+}
