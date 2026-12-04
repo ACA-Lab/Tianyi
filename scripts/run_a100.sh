@@ -341,12 +341,15 @@ case "$profile" in
                              -e dynamic_size=disable -e enc_only=false -e dec_only=false -e injector_on=dec_fuse
                              -e self_on=false -e track_query=false)
                 ;;
-            a100-cu124-dreamomni2-gguf)
-                required_label=io.github.aca-lab.tianyi.dreamomni2-gguf
+            a100-cu124-dreamomni2-gguf|a100-cu124-llama-mtmd)
+                required_label=io.github.aca-lab.tianyi.${profile#a100-cu124-}
                 required_value=1
                 nvidia=/opt/python310/lib/python3.10/site-packages/nvidia
                 libs=/opt/tianyi/llama-vision:$nvidia/cuda_runtime/lib:$nvidia/cublas/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/dreamomni2 -e LD_LIBRARY_PATH="$libs")
+                runtime_env=(-e LD_LIBRARY_PATH="$libs")
+                if [[ "$profile" == a100-cu124-dreamomni2-gguf ]]; then
+                    runtime_env+=(-e PYTHONPATH=/opt/tianyi/dreamomni2)
+                fi
                 ;;
             a100-cu124-dreamomni2)
                 required_label=io.github.aca-lab.tianyi.dreamomni2

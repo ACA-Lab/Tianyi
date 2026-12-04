@@ -1,0 +1,9 @@
+{
+  "repo_id": "prithivMLmods/Qwen3-VL-8B-Thinking-Unredacted-MAX-GGUF",
+  "revision": "d551ee757e87be0c7f2de20fbe3176d526ffa181",
+  "model": "Qwen3-VL-8B-Thinking-Unredacted-MAX.Q8_0.gguf",
+  "projector": "Qwen3-VL-8B-Thinking-Unredacted-MAX.mmproj-q8_0.gguf",
+  "context_size": 4096,
+  "max_tokens": 512,
+  "image_min_tokens": 1024
+}

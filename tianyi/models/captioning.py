@@ -5,12 +5,8 @@ import json
 import random
 from pathlib import Path
 
-import numpy as np
-import torch
-from PIL import Image
 
-
-def run_cli(load, config_file, description):
+def read_requests(description):
     parser = argparse.ArgumentParser(description=description)
     input_group = parser.add_mutually_exclusive_group(required=True)
     input_group.add_argument("--image", type=Path)
@@ -23,11 +19,24 @@ def run_cli(load, config_file, description):
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.requests:
-        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
-    elif args.output:
-        requests = [vars(args)]
-    else:
+        return [json.loads(line) for line in args.requests.read_text().splitlines()]
+    if not args.output:
         parser.error("--image requires --output")
+    return [vars(args)]
+
+
+def write_caption(output, text):
+    target = Path(output)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text.strip() + "\n")
+
+
+def run_cli(load, config_file, description):
+    import numpy as np
+    import torch
+    from PIL import Image
+
+    requests = read_requests(description)
     caption = load(json.loads(config_file.read_text()))
     with torch.inference_mode():
         for request in requests:
@@ -39,6 +48,4 @@ def run_cli(load, config_file, description):
             path = Path(request["image"]).resolve()
             with Image.open(path) as image:
                 text = caption(image.convert("RGB"), path, request["prompt"])
-            target = Path(request["output"])
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text.strip() + "\n")
+            write_caption(request["output"], text)
