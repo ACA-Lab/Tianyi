@@ -475,6 +475,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SANA-Video 2B 480p (M000567)](tianyi/models/sana_video_2b_480p/) | [infer.py](tianyi/models/sana_video_2b_480p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.755928 |
 | [SANA-Video 2B 720p Native (M000568)](tianyi/models/sana_video_2b_720p_native/) | [infer.py](tianyi/models/sana_video_2b_720p_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.756304 |
 | [SANA-Video 2B 720p (M000569)](tianyi/models/sana_video_2b_720p/) | [infer.py](tianyi/models/sana_video_2b_720p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6789802014078797 |
+| [SANA-WM Bidirectional (M000570)](tianyi/models/sana_wm/) | [infer.py](tianyi/models/sana_wm/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.726766 |
 | [SANA-1600M 1024px (M000571)](tianyi/models/sana_1600m_1024/) | [infer.py](tianyi/models/sana_1600m_1024/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.24375000000000002 |
 | [SANA-1600M 512px (M000572)](tianyi/models/sana_1600m_512/) | [infer.py](tianyi/models/sana_1600m_512/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.9437500000000001 |
 | [SANA-Sprint 0.6B Teacher (M000573)](tianyi/models/sana_sprint_0_6b_teacher/) | [infer.py](tianyi/models/sana_sprint_0_6b_teacher/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925000 |

@@ -1,0 +1,70 @@
+--- a/diffusion/model/builder.py
++++ b/diffusion/model/builder.py
+@@ -131 +131 @@
+-        "gemma-2-2b-it": "Efficient-Large-Model/gemma-2-2b-it",
++        "gemma-2-2b-it": os.environ.get("SANA_GEMMA_PATH", "Efficient-Large-Model/gemma-2-2b-it"),
+--- a/diffusion/model/ops/fused_gdn.py
++++ b/diffusion/model/ops/fused_gdn.py
+@@ -34 +34 @@
+-    smem = torch.cuda.get_device_properties(0).shared_memory_per_multiprocessor
++    smem = getattr(torch.cuda.get_device_properties(0), "shared_memory_per_multiprocessor", 0)
+--- a/diffusion/model/ops/fused_gdn_chunkwise.py
++++ b/diffusion/model/ops/fused_gdn_chunkwise.py
+@@ -993,2 +993,3 @@
+-            if is_lead and LOAD_INIT_STATE:
+-                z = tl.load(init_state_z_ptr + bh * BLOCK_D + offs_d_full).to(tl.float32)
++            if LOAD_INIT_STATE:
++                if is_lead:
++                    z = tl.load(init_state_z_ptr + bh * BLOCK_D + offs_d_full).to(tl.float32)
+@@ -1016,6 +1017,7 @@
+-            if is_lead and not SKIP_Z:
+-                I_P_z_f = tl.load(I_P_z_ptr + bh * F * BLOCK_D * BLOCK_D + f * BLOCK_D * BLOCK_D + offs_dd_full)
+-                B_f = tl.load(B_ptr + bh * F * BLOCK_D + f * BLOCK_D + offs_d_full)
+-                z_temp = tl.sum(I_P_z_f * z[None, :], axis=1)
+-                z = g_f * z_temp + B_f
+-                tl.store(z_fwd_ptr + bh * F * BLOCK_D + f * BLOCK_D + offs_d_full, z)
++            if not SKIP_Z:
++                if is_lead:
++                    I_P_z_f = tl.load(I_P_z_ptr + bh * F * BLOCK_D * BLOCK_D + f * BLOCK_D * BLOCK_D + offs_dd_full)
++                    B_f = tl.load(B_ptr + bh * F * BLOCK_D + f * BLOCK_D + offs_d_full)
++                    z_temp = tl.sum(I_P_z_f * z[None, :], axis=1)
++                    z = g_f * z_temp + B_f
++                    tl.store(z_fwd_ptr + bh * F * BLOCK_D + f * BLOCK_D + offs_d_full, z)
+@@ -1025,2 +1027,3 @@
+-            if is_lead and not SKIP_Z:
+-                tl.store(final_state_z_ptr + bh * BLOCK_D + offs_d_full, z)
++            if not SKIP_Z:
++                if is_lead:
++                    tl.store(final_state_z_ptr + bh * BLOCK_D + offs_d_full, z)
+@@ -1035,2 +1038,3 @@
+-            if is_lead and not SKIP_Z:
+-                tl.store(z_rev_ptr + bh * F * BLOCK_D + (F - 1) * BLOCK_D + offs_d_full, z)
++            if not SKIP_Z:
++                if is_lead:
++                    tl.store(z_rev_ptr + bh * F * BLOCK_D + (F - 1) * BLOCK_D + offs_d_full, z)
+@@ -1058,5 +1062,6 @@
+-            if is_lead and not SKIP_Z:
+-                I_P_z_f = tl.load(I_P_z_ptr + bh * F * BLOCK_D * BLOCK_D + f_src * BLOCK_D * BLOCK_D + offs_dd_full)
+-                B_f = tl.load(B_ptr + bh * F * BLOCK_D + f_src * BLOCK_D + offs_d_full)
+-                z_temp = tl.sum(I_P_z_f * z[None, :], axis=1)
+-                z = g_f * z_temp + B_f
++            if not SKIP_Z:
++                if is_lead:
++                    I_P_z_f = tl.load(I_P_z_ptr + bh * F * BLOCK_D * BLOCK_D + f_src * BLOCK_D * BLOCK_D + offs_dd_full)
++                    B_f = tl.load(B_ptr + bh * F * BLOCK_D + f_src * BLOCK_D + offs_d_full)
++                    z_temp = tl.sum(I_P_z_f * z[None, :], axis=1)
++                    z = g_f * z_temp + B_f
+@@ -1067,3 +1072,4 @@
+-                if is_lead and not SKIP_Z:
+-                    z_addr = z_fwd_ptr + bh * F * BLOCK_D + f_dst * BLOCK_D + offs_d_full
+-                    tl.store(z_addr, tl.load(z_addr) + z)
++                if not SKIP_Z:
++                    if is_lead:
++                        z_addr = z_fwd_ptr + bh * F * BLOCK_D + f_dst * BLOCK_D + offs_d_full
++                        tl.store(z_addr, tl.load(z_addr) + z)
+@@ -1072,2 +1078,3 @@
+-                if is_lead and not SKIP_Z:
+-                    tl.store(z_rev_ptr + bh * F * BLOCK_D + f_dst * BLOCK_D + offs_d_full, z)
++                if not SKIP_Z:
++                    if is_lead:
++                        tl.store(z_rev_ptr + bh * F * BLOCK_D + f_dst * BLOCK_D + offs_d_full, z)

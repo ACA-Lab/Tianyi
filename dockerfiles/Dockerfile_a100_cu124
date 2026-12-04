@@ -4570,3 +4570,18 @@ RUN root=/opt/tianyi/svi-wan22 \
     && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
     && rm -rf "$root/.git"
 LABEL io.github.aca-lab.tianyi.svi-wan22=1
+
+ARG SANA_WM_REVISION=f9178744c096dcf2a2ea773da183e341bcbeb044
+COPY sana-wm-a100.patch /tmp/sana-wm-a100.patch
+RUN root=/opt/tianyi/sana-wm \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/NVlabs/Sana.git \
+    && git -C "$root" sparse-checkout set --no-cone '/LICENSE' '/diffusion/' '/sana/tools/' \
+        '/tools/download.py' '/inference_video_scripts/wm/' \
+        '/asset/sana_wm/demo_0_pose.npy' '/asset/sana_wm/demo_0_intrinsics.npy' \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$SANA_WM_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sana-wm-a100.patch \
+    && rm /tmp/sana-wm-a100.patch
+LABEL io.github.aca-lab.tianyi.sana-wm=1

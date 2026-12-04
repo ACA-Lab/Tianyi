@@ -720,6 +720,12 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sana:/opt/tianyi/sana-deps:/opt/tianyi/native-gemma-deps:/opt/tianyi/sana-video-deps:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-sana-wm)
+                required_label=io.github.aca-lab.tianyi.sana-wm
+                required_value=1
+                sana_deps=/opt/tianyi/sana-deps:/opt/tianyi/native-gemma-deps:/opt/tianyi/diffusers038:/opt/tianyi/transformers457
+                runtime_env=(-e PYTHONPATH="/opt/tianyi/sana-wm:$sana_deps" -e SANA_WM_REFINER_FP8_STORAGE=1)
+                ;;
             a100-cu124-pixeldit-c2i)
                 required_label=io.github.aca-lab.tianyi.pixeldit-c2i
                 required_value=1
