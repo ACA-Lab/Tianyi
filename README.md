@@ -915,6 +915,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen-Image Rebalance V1 (M001205)](tianyi/models/qwen_image_rebalance_v1/) | [infer.py](tianyi/models/qwen_image_rebalance_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.99375 |
 | [HunyuanVideo HeyGen-6 (M001206)](tianyi/models/hunyuan_musubi_heygen_6/) | [infer.py](tianyi/models/hunyuan_musubi_heygen_6/infer.py) | [evaluate.py · VBench 33-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.5944023671600333 |
 | [FuzzyHazel (M001207)](tianyi/models/fuzzyhazel/) | [infer.py](tianyi/models/fuzzyhazel/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6187499999999999 |
+| [OctaFuzz (M001208)](tianyi/models/octafuzz/) | [infer.py](tianyi/models/octafuzz/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [TriPhaze C (M001209)](tianyi/models/triphaze_c/) | [infer.py](tianyi/models/triphaze_c/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [TerDiT 600M EMA ternary (M001210)](tianyi/models/terdit_600m/) | [infer.py](tianyi/models/terdit_600m/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 162.542626 |
 | [StyleGAN2 OmniArt (M001211)](tianyi/models/stylegan2_omniart/) | [infer.py](tianyi/models/stylegan2_omniart/infer.py) | [evaluate.py · NGA KID / FID](evaluation/clean_fid/evaluate.py) | 0.041220 |
