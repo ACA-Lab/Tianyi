@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "FreedomIntelligence/BlenderLLM",
+    "revision": "095b8f8cdc606b59afa3128805aea233c1ba77b0"
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 512
+  }
+}
