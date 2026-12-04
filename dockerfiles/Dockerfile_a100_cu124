@@ -4666,3 +4666,14 @@ RUN nodes=/opt/ComfyUI/custom_nodes \
     && mv "$nodes/README.md" "$nodes/ComfyUI_Rebels_LingBotWorld/README.md" \
     && cp /opt/tianyi/lingbot-world-v2/LICENSE.txt "$nodes/ComfyUI_Rebels_LingBotWorld/LICENSE-WAN.txt"
 LABEL io.github.aca-lab.tianyi.lingbot-world-v2-comfy=1
+
+# The LingBot video nodes reuse the shared Qwen3-VL and Diffusers 0.37.1 layers.
+ARG LINGBOT_COMFY_REVISION=731856c050fb097101030cf467b59f11d43ca015
+RUN nodes=/opt/ComfyUI/custom_nodes \
+    && curl -fsSL "https://codeload.github.com/RealRebelAI/ComfyUI_Rebels_LingBot/tar.gz/$LINGBOT_COMFY_REVISION" \
+        | tar xz -C "$nodes" --strip-components=1 --wildcards '*/ComfyUI_Rebels_LingBot' '*/README.md' \
+    && mv "$nodes/README.md" "$nodes/ComfyUI_Rebels_LingBot/README.md" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$nodes/ComfyUI_Rebels_LingBot/LICENSE-LINGBOT-VIDEO.txt" \
+    && PYTHONPATH=/opt/tianyi/pano-erp:/opt/tianyi/cosmos-predict2 /opt/comfy/bin/python -c \
+        "from diffusers import AutoencoderKLWan; from transformers import Qwen3VLForConditionalGeneration"
+LABEL io.github.aca-lab.tianyi.lingbot-comfy=1

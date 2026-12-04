@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "repo_id": "realrebelai/LingBot_ComfyUI",
+      "revision": "65ede0df6bf6f7800aa74622b5048c769298d966",
+      "filename": "LingBot_1.3b_DiT.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "realrebelai/LingBot_ComfyUI",
+      "revision": "65ede0df6bf6f7800aa74622b5048c769298d966",
+      "filename": "LingBot_text-encoder.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "realrebelai/LingBot_ComfyUI",
+      "revision": "65ede0df6bf6f7800aa74622b5048c769298d966",
+      "filename": "LingBot_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--disable-all-custom-nodes",
+    "--whitelist-custom-nodes",
+    "ComfyUI_Rebels_LingBot"
+  ]
+}

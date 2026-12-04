@@ -1,0 +1,72 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.jpg"
+    }
+  },
+  "2": {
+    "class_type": "LingBotLoader",
+    "inputs": {
+      "transformer_name": "LingBot_1.3b_DiT.safetensors",
+      "vae_name": "LingBot_vae.safetensors",
+      "device": "cuda",
+      "dtype": "bf16"
+    }
+  },
+  "3": {
+    "class_type": "LingBotTextEncode",
+    "inputs": {
+      "encoder_name": "LingBot_text-encoder.safetensors",
+      "prompt": "",
+      "negative_prompt": "",
+      "keep_encoder_loaded": "no (free after encode)",
+      "image": [
+        "1",
+        0
+      ],
+      "i2v_width": 832,
+      "i2v_height": 480
+    }
+  },
+  "4": {
+    "class_type": "LingBotSampler",
+    "inputs": {
+      "lingbot_model": [
+        "2",
+        0
+      ],
+      "embeds": [
+        "3",
+        0
+      ],
+      "width": 832,
+      "height": 480,
+      "num_frames": 41,
+      "steps": 20,
+      "guidance": 3.0,
+      "shift": 3.0,
+      "seed": 42,
+      "offload_vae": "yes (low VRAM)",
+      "vae_tiling": "off (stable colors, needs ~6GB free at decode)",
+      "image": [
+        "1",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "SaveAnimatedWEBP",
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ],
+      "filename_prefix": "lingbot-13b",
+      "fps": 24.0,
+      "lossless": false,
+      "quality": 95,
+      "method": "default"
+    }
+  }
+}

@@ -1455,6 +1455,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/lingbot-world:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-lingbot-comfy)
+                required_label=io.github.aca-lab.tianyi.lingbot-comfy
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/pano-erp:/opt/tianyi/cosmos-predict2
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-lingbot-world-v2-comfy)
                 required_label=io.github.aca-lab.tianyi.lingbot-world-v2-comfy
                 required_value=1
