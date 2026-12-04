@@ -1734,6 +1734,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [TurboWan 2.2 A14B I2V (M002105)](tianyi/models/turbowan22_a14b_i2v/) | [infer.py](tianyi/models/turbowan22_a14b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.795785915907018 |
 | [Supermarionation (M002107)](tianyi/models/supermarionation/) | [infer.py](tianyi/models/supermarionation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [SD Class Butterflies 32 (M002108)](tianyi/models/sd_class_butterflies_32/) | [infer.py](tianyi/models/sd_class_butterflies_32/infer.py) | [evaluate.py · Clean-FID](evaluation/butterfly/evaluate.py) | 324.7670363146152 |
+| [GPT-Image-Edit (M002109)](tianyi/models/gpt_image_edit/) | [infer.py](tianyi/models/gpt_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.71 |
 | [FLUX Modern Pixel Art LoRA (M002110)](tianyi/models/umeairt_flux_modern_pixel_art/) | [infer.py](tianyi/models/umeairt_flux_modern_pixel_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9375 |
 | [UnfilteredAI NSFW-gen (M002111)](tianyi/models/unfilteredai_gen/) | [infer.py](tianyi/models/unfilteredai_gen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [UnfilteredAI NSFW-GEN Anime (M002112)](tianyi/models/unfilteredai_anime/) | [infer.py](tianyi/models/unfilteredai_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |

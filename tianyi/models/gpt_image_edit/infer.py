@@ -1,0 +1,178 @@
+"""Edit an image with GPT-Image-Edit on three A100 GPUs."""
+
+import io
+import json
+import sys
+import tarfile
+from functools import partial
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
+
+import numpy as np
+import torch
+from huggingface_hub import snapshot_download
+from PIL import Image
+from qwen_vl_utils import process_vision_info
+from transformers import AutoProcessor, set_seed
+
+from tianyi.models.image_to_image import run_cli
+from tianyi.models.modelscope_files import download_files
+
+ROOT = Path(__file__).resolve().parent
+VLM, TEXT, DIFFUSION = map(torch.device, ("cuda:0", "cuda:1", "cuda:2"))
+
+
+def prepare_source(url, directory):
+    with urlopen(url, timeout=60) as response:
+        source = io.BytesIO(response.read())
+    with tarfile.open(fileobj=source, mode="r:gz") as archive:
+        for member in archive:
+            path = Path(member.name)
+            if (
+                member.isfile()
+                and path.parts[1:2] == ("univa",)
+                and path.suffix == ".py"
+            ):
+                local = directory.joinpath(*path.parts[1:])
+                local.parent.mkdir(parents=True, exist_ok=True)
+                local.write_bytes(archive.extractfile(member).read())
+
+
+def load_pipeline(config, source_dir):
+    prepare_source(config["source"], source_dir)
+    sys.path.insert(0, str(source_dir))
+
+    from univa.models.qwen2p5vl.modeling_univa_qwen2p5vl import (
+        UnivaQwen2p5VLForConditionalGeneration,
+    )
+    from univa.utils.flux_pipeline import FluxKontextPipeline
+
+    set_seed(42)
+    torch.cuda.manual_seed_all(42)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    checkpoint = (
+        Path(
+            snapshot_download(
+                **config["checkpoint"],
+                allow_patterns=["final_checkpoint/*"],
+                ignore_patterns=["final_checkpoint/task_head_final.pt"],
+            )
+        )
+        / "final_checkpoint"
+    )
+    model = UnivaQwen2p5VLForConditionalGeneration.from_pretrained(
+        checkpoint,
+        torch_dtype=torch.bfloat16,
+        attn_implementation="flash_attention_2",
+        low_cpu_mem_usage=True,
+        local_files_only=True,
+    ).eval()
+    for component in (
+        model.visual,
+        model.model,
+        model.lm_head,
+        model.denoise_tower.denoise_projector,
+    ):
+        component.to(VLM)
+    model.denoise_tower.denoiser.to(DIFFUSION)
+    processor = AutoProcessor.from_pretrained(
+        checkpoint, min_pixels=448 * 448, max_pixels=448 * 448, local_files_only=True
+    )
+
+    kontext = json.loads((ROOT.parent / "kontext_dev/base.json").read_text())
+    kontext["files"] = {
+        name: digest
+        for name, digest in kontext["files"].items()
+        if not name.startswith("transformer/")
+    }
+    base = download_files(**kontext)
+    pipe = FluxKontextPipeline.from_pretrained(
+        base,
+        transformer=model.denoise_tower.denoiser,
+        torch_dtype=torch.bfloat16,
+        local_files_only=True,
+    )
+    pipe.vae.to(DIFFUSION)
+    text_encoders = [pipe.text_encoder.to(TEXT), pipe.text_encoder_2.to(TEXT)]
+    tokenizers = [pipe.tokenizer, pipe.tokenizer_2]
+    pipe.text_encoder = None
+    pipe.text_encoder_2 = None
+    if pipe._execution_device != DIFFUSION:
+        raise RuntimeError("FLUX denoising must run on the third GPU")
+    return model, processor, pipe, text_encoders, tokenizers
+
+
+@torch.inference_mode()
+def edit(components, request, sampling):
+    from univa.utils.anyres_util import dynamic_resize
+    from univa.utils.denoiser_prompt_embedding_flux import encode_prompt
+
+    model, processor, pipe, text_encoders, tokenizers = components
+    prompt = request["prompt"]
+    path = str(request["image"])
+    conversation = [
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": prompt},
+                {
+                    "type": "image",
+                    "image": path,
+                    "min_pixels": 448 * 448,
+                    "max_pixels": 448 * 448,
+                },
+            ],
+        }
+    ]
+    template = processor.apply_chat_template(
+        conversation, tokenize=False, add_generation_prompt=True
+    )
+    delimiter = "<|im_end|>\n"
+    text = delimiter.join(template.split(delimiter)[1:])
+    images, videos = process_vision_info(conversation)
+    inputs = processor(
+        text=[text], images=images, videos=videos, padding=True, return_tensors="pt"
+    ).to(VLM)
+    vlm_embeddings = model(
+        inputs.input_ids,
+        pixel_values=inputs.pixel_values,
+        attention_mask=inputs.attention_mask,
+        image_grid_thw=inputs.image_grid_thw,
+        output_type="denoise_embeds",
+    )
+    prompt_embeddings, pooled = encode_prompt(
+        text_encoders, tokenizers, prompt, 256, TEXT, 1
+    )
+    prompt_embeddings = torch.cat(
+        [vlm_embeddings.to(DIFFUSION), prompt_embeddings.to(DIFFUSION)], dim=1
+    )
+
+    with Image.open(path) as source:
+        width, height = source.size
+        image = (
+            torch.tensor(np.array(source.convert("RGB")), dtype=torch.float32) / 255.0
+        )
+    image = ((image.permute(2, 0, 1) - 0.5) / 0.5).unsqueeze(0).to(DIFFUSION)
+    height, width = dynamic_resize(
+        height, width, "any_11ratio", anchor_pixels=1024 * 1024
+    )
+    result = pipe(
+        image=image,
+        prompt_embeds=prompt_embeddings,
+        pooled_prompt_embeds=pooled.to(DIFFUSION),
+        height=height,
+        width=width,
+        generator=torch.Generator(DIFFUSION).manual_seed(request["seed"]),
+        **sampling,
+    ).images[0]
+    target = Path(request["output"])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    result.save(target)
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory(prefix="gpt-image-edit-") as work:
+        load = partial(load_pipeline, source_dir=Path(work))
+        run_cli(load, edit, ROOT / "config.json", __doc__)

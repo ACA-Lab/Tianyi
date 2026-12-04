@@ -1,0 +1,11 @@
+{
+  "source": "https://codeload.github.com/wyhlovecpp/GPT-Image-Edit/tar.gz/60eb6c8d37c1b069bb210bfa08085a58496594d2",
+  "checkpoint": {
+    "repo_id": "UCSC-VLAA/gpt-image-edit-training",
+    "revision": "9d4db443c838b0d0fa9e2c61ecc5efa99112a99a"
+  },
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5
+  }
+}

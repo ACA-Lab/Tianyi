@@ -175,6 +175,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/magictime:/opt/tianyi/magictime/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/xformers-029p2
                              -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1)
                 ;;
+            a100-cu124-gpt-image-edit)
+                required_label=io.github.aca-lab.tianyi.wan22-a14b
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan22-torch25)
+                ;;
             a100-cu124-longcat-video)
                 required_label=io.github.aca-lab.tianyi.longcat-video
                 required_value=1
