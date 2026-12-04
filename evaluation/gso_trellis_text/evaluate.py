@@ -61,7 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=["trellis_text_base", "trellis_text_large"],
+        choices=["trellis_text_base", "trellis_text_large", "trellis_text_xlarge"],
         default="trellis_text_base",
     )
     parser.add_argument(
