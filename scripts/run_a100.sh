@@ -2450,6 +2450,12 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-latentsync)
+                required_label=io.github.aca-lab.tianyi.latentsync
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/latentsync:/opt/tianyi/latentsync/deps
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-syncnet)
                 required_label=io.github.aca-lab.tianyi.syncnet
                 required_value=1

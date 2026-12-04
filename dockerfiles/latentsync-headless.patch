@@ -1,0 +1,11 @@
+--- a/latentsync/models/attention.py
++++ b/latentsync/models/attention.py
+@@ -4 +3,0 @@
+-from turtle import forward
+--- a/latentsync/utils/image_processor.py
++++ b/latentsync/utils/image_processor.py
+@@ -18 +17,0 @@
+-import mediapipe as mp
+@@ -48,0 +48,2 @@
++            import mediapipe as mp
++

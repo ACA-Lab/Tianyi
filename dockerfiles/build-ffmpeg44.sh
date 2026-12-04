@@ -20,8 +20,8 @@ cd /tmp/ffmpeg
 rm /usr/lib/x86_64-linux-gnu/libx264.so /usr/lib/x86_64-linux-gnu/libzimg.so
 ./configure --disable-autodetect --disable-doc --disable-debug --disable-ffplay --disable-ffprobe \
     --disable-network --disable-everything --enable-ffmpeg --enable-gpl --enable-zlib --enable-libdav1d --enable-libx264 --enable-libzimg \
-    --pkg-config-flags=--static --enable-protocol=file,pipe --enable-demuxer=mov,rawvideo,image2,matroska,wav \
-    --enable-decoder=libdav1d,h264,hevc,rawvideo,mjpeg,png,ffv1,aac,pcm_s16le \
+    --pkg-config-flags=--static --enable-protocol=file,pipe --enable-demuxer=mov,rawvideo,image2,matroska,wav,flv \
+    --enable-decoder=libdav1d,h264,hevc,rawvideo,mjpeg,png,ffv1,aac,pcm_s16le,vp6f \
     --enable-parser=av1,h264,hevc,mjpeg,png,aac --enable-encoder=libx264,png,rawvideo,ffv1,aac,wrapped_avframe \
     --enable-muxer=mp4,image2,hash,rawvideo,matroska,null --enable-filter=fps,scale,pad,format,crop,setsar,colorbalance,eq,gblur,aresample,aformat,anull,select,setpts,asetpts,trim,atrim,ssim,zscale \
     --extra-ldflags=-static --extra-libs="-lpthread -lm -ldl"
