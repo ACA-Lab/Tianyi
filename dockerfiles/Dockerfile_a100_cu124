@@ -3482,3 +3482,13 @@ RUN root=/opt/tianyi/linum-v2 \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/linum-v2-decode-offload.patch \
     && rm /tmp/linum-v2.tgz /tmp/linum-v2-decode-offload.patch
 LABEL io.github.aca-lab.tianyi.linum-v2=1
+
+ARG DREAMOMNI2_REVISION=b0b98e03bfc95c2bf0f27a5f9ca33d9b16a525b5
+RUN root=/opt/tianyi/dreamomni2 \
+    && mkdir -p "$root" \
+    && source="DreamOmni2-$DREAMOMNI2_REVISION" \
+    && curl -fsSL "https://codeload.github.com/dvlab-research/DreamOmni2/tar.gz/$DREAMOMNI2_REVISION" -o /tmp/dreamomni2.tgz \
+    && tar -xzf /tmp/dreamomni2.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/dreamomni2" "$source/utils/vprocess.py" \
+    && rm /tmp/dreamomni2.tgz
+LABEL io.github.aca-lab.tianyi.dreamomni2=1
