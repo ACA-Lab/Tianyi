@@ -1656,6 +1656,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Gf_style2 (M002267)](tianyi/models/gf_style2/) | [infer.py](tianyi/models/gf_style2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75625 |
 | [GuoFeng 3.4 (M002268)](tianyi/models/guofeng_3_4/) | [infer.py](tianyi/models/guofeng_3_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [HXHY Realistic Kontext LoRA (M002269)](tianyi/models/hxhy_realistic_kontext_lora/) | [infer.py](tianyi/models/hxhy_realistic_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.574 |
+| [Anything V3.0 collection checkpoint (M002270)](tianyi/models/anything_v3_xiaolxl/) | [infer.py](tianyi/models/anything_v3_xiaolxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [CatVTON-FLUX garment extraction (M002271)](tianyi/models/cat_tryoff_flux/) | [infer.py](tianyi/models/cat_tryoff_flux/infer.py) | [evaluate.py · VITON-HD extraction](evaluation/viton_hd_edit/evaluate.py) | 0.968 |
 | [CatVTON-FLUX Beta (M002272)](tianyi/models/catvton_flux_beta/) | [infer.py](tianyi/models/catvton_flux_beta/infer.py) | [evaluate.py · VITON-HD try-on](evaluation/viton_hd_edit/evaluate.py) | 0.61 |
 | [Xinsir Anime Painter (M002273)](tianyi/models/xinsir_anime_painter/) | [infer.py](tianyi/models/xinsir_anime_painter/infer.py) | [evaluate.py · GenEval100 (neutral map)](evaluation/geneval/evaluate.py) | 0.16875 |

@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "xiaolxl/Stable-diffusion-models",
+    "revision": "04b1404d4c2c891bc9941746a13fb8ac4e19dbbc",
+    "filename": "Anything-V3.0.ckpt"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
