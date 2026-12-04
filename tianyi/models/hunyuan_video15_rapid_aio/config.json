@@ -1,0 +1,12 @@
+{
+  "models": [
+    {
+      "repo_id": "Phr00t/HunyuanVideo-1.5-Rapid-AIO",
+      "revision": "5235cdcd600d6a14367c4794d541dd90df22822c",
+      "filename": "HV15-Rapid-AIO-v1.safetensors",
+      "folder": "checkpoints"
+    }
+  ],
+  "server_args": [],
+  "vbench_decoded_frames": 121
+}
