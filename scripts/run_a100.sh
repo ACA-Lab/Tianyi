@@ -1455,6 +1455,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/lingbot-world:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-lingbot-world-v2-comfy)
+                required_label=io.github.aca-lab.tianyi.lingbot-world-v2-comfy
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-lingbot-world-v2)
                 required_label=io.github.aca-lab.tianyi.lingbot-world-v2
                 required_value=1

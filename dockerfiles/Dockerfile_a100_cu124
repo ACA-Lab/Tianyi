@@ -4657,3 +4657,12 @@ RUN root=/opt/tianyi/lingbot-world-v2 \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/lingbot-world-v2-a100.patch \
     && rm -rf "$root/.git" /tmp/lingbot-world-v2-a100.patch
 LABEL io.github.aca-lab.tianyi.lingbot-world-v2=1
+
+# The LingBot GGUF loader uses the sibling city96 dequantization kernels.
+ARG LINGBOT_WORLD_V2_COMFY_REVISION=f310acc1109e7af447d5c6efb94f29fe746408a1
+RUN nodes=/opt/ComfyUI/custom_nodes \
+    && curl -fsSL "https://codeload.github.com/RealRebelAI/Rebels_LingBot-World-V2_GGUF_ComfyUI/tar.gz/$LINGBOT_WORLD_V2_COMFY_REVISION" \
+        | tar xz -C "$nodes" --strip-components=1 --wildcards '*/ComfyUI_Rebels_LingBotWorld' '*/README.md' \
+    && mv "$nodes/README.md" "$nodes/ComfyUI_Rebels_LingBotWorld/README.md" \
+    && cp /opt/tianyi/lingbot-world-v2/LICENSE.txt "$nodes/ComfyUI_Rebels_LingBotWorld/LICENSE-WAN.txt"
+LABEL io.github.aca-lab.tianyi.lingbot-world-v2-comfy=1
