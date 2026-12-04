@@ -1,0 +1,14 @@
+{
+  "edit_type": "tryon",
+  "roles": [
+    "condition_image",
+    "agnostic_mask",
+    "unpaired_garment"
+  ],
+  "instruction": "Put the supplied garment onto the person using the provided agnostic mask. Preserve the person identity, pose, and non-garment appearance. The garment reference is an unpaired model input, not ground truth.",
+  "labels": [
+    "Prompt Compliance",
+    "Visual Naturalness",
+    "Physical & Detail Integrity"
+  ]
+}

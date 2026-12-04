@@ -2323,6 +2323,12 @@ case "$profile" in
                 required_value=1
                 bin="/opt/ecomid/bin:$bin"
                 ;;
+            a100-cu124-kontext-tryon)
+                required_label=io.github.aca-lab.tianyi.kontext-tryon
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/kontext-tryon:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages
+                             -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-davis-pose)
                 required_label=io.github.aca-lab.tianyi.davis-pose
                 required_value=1

@@ -1,0 +1,92 @@
+{
+  "sampling": {
+    "steps": 12,
+    "cfg": 1,
+    "guidance": 2.5,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1,
+    "pulid_weight": 1,
+    "pulid_start": 0,
+    "pulid_end": 1
+  },
+  "assets": {
+    "loras/kontext-my-tryon.safetensors": {
+      "repo_id": "xuminglong/kontext-tryon",
+      "revision": "93efcd8531bd23c27b152e6895f62261c7fe92e9",
+      "filename": "my-tryon-lora-80-1458.safetensors"
+    },
+    "diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors": {
+      "repo_id": "Comfy-Org/Flux-1-Kontext-Dev",
+      "revision": "795e390e4a1200720e40af3780d5d8b96bc13ae3",
+      "filename": "split_files/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors"
+    },
+    "loras/Flux-Turbo-Alpha.safetensors": {
+      "repo_id": "alimama-creative/FLUX.1-Turbo-Alpha",
+      "revision": "7b29bf041b413949089d78b826a5c9726e3c8e50",
+      "filename": "diffusion_pytorch_model.safetensors"
+    },
+    "text_encoders/clip_l.safetensors": {
+      "repo_id": "hunyuanvideo-community/HunyuanVideo",
+      "revision": "e8c2aaa66fe3742a32c11a6766aecbf07c56e773",
+      "filename": "text_encoder_2/model.safetensors"
+    },
+    "text_encoders/t5xxl_fp8_e4m3fn.safetensors": {
+      "repo_id": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "filename": "t5xxl_fp8_e4m3fn.safetensors"
+    },
+    "pulid/pulid_flux_v0.9.1.safetensors": {
+      "repo_id": "guozinan/PuLID",
+      "revision": "492b1451255dc9d9bc3c857259690b5f8b998d4a",
+      "filename": "pulid_flux_v0.9.1.safetensors"
+    },
+    "vae/ae.sft": {
+      "repo_id": "SG161222/SPARK.Chroma_preview",
+      "revision": "b23f3f761302b9b33ad6de7c1f5ae4d7fc3646f2",
+      "filename": "ae.safetensors"
+    },
+    "text_encoders/EVA02_CLIP_L_336_psz14_s6B.pt": {
+      "repo_id": "QuanSun/EVA-CLIP",
+      "revision": "11afd202f2ae80869d6cef18b1ec775e79bd8d12",
+      "filename": "EVA02_CLIP_L_336_psz14_s6B.pt"
+    },
+    "facexlib/detection_Resnet50_Final.pth": {
+      "url": "https://github.com/xinntao/facexlib/releases/download/v0.1.0/detection_Resnet50_Final.pth",
+      "sha256": "6d1de9c2944f2ccddca5f5e010ea5ae64a39845a86311af6fdf30841b0a5a16d"
+    },
+    "facexlib/parsing_bisenet.pth": {
+      "url": "https://github.com/xinntao/facexlib/releases/download/v0.2.0/parsing_bisenet.pth",
+      "sha256": "468e13ca13a9b43cc0881a9f99083a430e9c0a38abd935431d1c28ee94b26567"
+    }
+  },
+  "face_pack": {
+    "filenames": [
+      "1k3d68.onnx",
+      "2d106det.onnx",
+      "genderage.onnx",
+      "glintr100.onnx",
+      "scrfd_10g_bnkps.onnx"
+    ],
+    "name": "antelopev2"
+  },
+  "garment_segmenter": {
+    "repo_id": "1038lab/segformer_clothes",
+    "revision": "2634bcc40712620e414ffb0efd5f5e4ea732ec5d",
+    "allow_patterns": [
+      "config.json",
+      "model.safetensors",
+      "preprocessor_config.json"
+    ]
+  },
+  "loras": [
+    {
+      "filename": "Flux-Turbo-Alpha.safetensors",
+      "strength": 1.0
+    },
+    {
+      "filename": "kontext-my-tryon.safetensors",
+      "strength": 1.2
+    }
+  ]
+}

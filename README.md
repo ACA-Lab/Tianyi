@@ -1898,6 +1898,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [XLabs FLUX Realism LoRA (M002289)](tianyi/models/xlabs_flux_realism_lora/) | [infer.py](tianyi/models/xlabs_flux_realism_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [XLabs FLUX Text Encoder (M002290)](tianyi/models/xlabs_xflux_text_encoders/) | [infer.py](tianyi/models/xlabs_xflux_text_encoders/infer.py) | [evaluate.py · STS-B subset100 Spearman](evaluation/glue_stsb100/evaluate.py) | 0.67741547042624 |
 | [LLaVA Llama 3 8B v1.1 (M002291)](tianyi/models/llava_llama3_8b_v11/) | [infer.py](tianyi/models/llava_llama3_8b_v11/infer.py) | [evaluate.py · COCO25 CIDEr-D](evaluation/coco_caption/evaluate.py) | 0.843775 |
+| [Kontext Try-On (M002292)](tianyi/models/kontext_tryon/) | [infer.py](tianyi/models/kontext_tryon/infer.py) | [evaluate.py · VITON-HD try-on](evaluation/viton_hd_edit/evaluate.py) | 0.604 |
 | [TryOn7 Kontext LoRA (M002293)](tianyi/models/tryon7_kontext_lora/) | [infer.py](tianyi/models/tryon7_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
 | [Anything v4.0 (M002294)](tianyi/models/anything_v4/) | [infer.py](tianyi/models/anything_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Xynon Experimental12b (M002295)](tianyi/models/xynon_experimental12b/) | [infer.py](tianyi/models/xynon_experimental12b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7 |

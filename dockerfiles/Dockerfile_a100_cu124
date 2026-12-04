@@ -4861,3 +4861,6 @@ LABEL io.github.aca-lab.tianyi.magicquill=1
 
 RUN python -m pip install --no-deps --target /opt/tianyi/idm-vton diffusers==0.25.1
 LABEL io.github.aca-lab.tianyi.idm-vton=1
+
+RUN python -m pip install --no-deps --target /opt/tianyi/kontext-tryon blend-modes==2.2.0
+LABEL io.github.aca-lab.tianyi.kontext-tryon=1
