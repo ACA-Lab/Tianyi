@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/Harmonizer",
+    "revision": "20ca33d4612b1e98e0526b3a7ee604af5b289f58",
+    "filename": "harmonizer_nontemporal.pt"
+  },
+  "sampling": {
+    "input_size": [1024, 576]
+  }
+}

@@ -203,6 +203,15 @@ case "$profile" in
                 required_value=1
                 runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/cinescale:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-harmonizer)
+                required_label=io.github.aca-lab.tianyi.harmonizer
+                required_value=1
+                te=/opt/tianyi/transformer-engine
+                nvidia=/opt/python310/lib/python3.10/site-packages/nvidia
+                runtime_env=(-e PYTHONPATH="$te"
+                             -e LD_LIBRARY_PATH="$te:$nvidia/cudnn/lib:$nvidia/cuda_nvrtc/lib:$nvidia/cublas/lib:$nvidia/cuda_runtime/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib"
+                             -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
+                ;;
             a100-cu124-hunyuan-video15)
                 required_label=io.github.aca-lab.tianyi.hunyuan-video15
                 required_value=1
