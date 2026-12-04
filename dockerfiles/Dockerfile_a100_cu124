@@ -4032,8 +4032,9 @@ RUN root=/opt/tianyi/anyline \
     && /usr/bin/python3 -m zipfile -e /tmp/anyline.zip /tmp/anyline-source \
     && source=/tmp/anyline-source/src/custom_controlnet_aux \
     && mkdir -p "$root/src/custom_controlnet_aux" \
-    && cp -r "$source/__init__.py" "$source/util.py" "$source/manga_line" "$source/teed" \
+    && cp -r "$source/__init__.py" "$source/util.py" "$source/manga_line" "$source/teed" "$source/dwpose" \
         "$root/src/custom_controlnet_aux/" \
     && cp /tmp/anyline-source/LICENSE.txt "$root/" \
     && rm -rf /tmp/anyline-source /tmp/anyline.zip
 LABEL io.github.aca-lab.tianyi.anyline=1
+LABEL io.github.aca-lab.tianyi.skeleton-transfer=1

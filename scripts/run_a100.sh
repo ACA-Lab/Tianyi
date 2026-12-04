@@ -102,6 +102,12 @@ case "$profile" in
         case "$profile" in
             a100-cu124-py310) ;;
             a100-cu124-py310-cpu) use_gpu=false ;;
+            a100-cu124-skeleton-transfer)
+                use_gpu=false
+                required_label=io.github.aca-lab.tianyi.skeleton-transfer
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/anyline/src:/opt/tianyi/davis-pose/deps -e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-fivebench)
                 required_label=io.github.aca-lab.tianyi.fivebench
                 required_value=1

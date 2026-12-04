@@ -1622,6 +1622,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX.2 Klein RefControl Canny (M002066)](tianyi/models/klein_refcontrol_canny/) | [infer.py](tianyi/models/klein_refcontrol_canny/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.754 |
 | [FLUX.2 Klein RefControl Depth (M002067)](tianyi/models/klein_refcontrol_depth/) | [infer.py](tianyi/models/klein_refcontrol_depth/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [FLUX.2 Klein RefControl Lineart (M002068)](tianyi/models/klein_refcontrol_lineart/) | [infer.py](tianyi/models/klein_refcontrol_lineart/infer.py) | [evaluate.py · Pepper&Carrot AnyLine](evaluation/peppercarrot_lineart/evaluate.py) | 0.458 |
+| [FLUX.2 Klein RefControl Pose (M002069)](tianyi/models/klein_refcontrol_pose/) | [infer.py](tianyi/models/klein_refcontrol_pose/infer.py) | [evaluate.py · DWPose skeleton transfer](evaluation/pose_skeleton_transfer/evaluate.py) | 0.608 |
 | [EveryJourney SDXL 0.9 (M002070)](tianyi/models/everyjourney_sdxl_0_9/) | [infer.py](tianyi/models/everyjourney_sdxl_0_9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.80625 |
 | [FantasyMix (M002071)](tianyi/models/fantasy_mix/) | [infer.py](tianyi/models/fantasy_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [HARDblend (M002072)](tianyi/models/hardblend/) | [infer.py](tianyi/models/hardblend/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
