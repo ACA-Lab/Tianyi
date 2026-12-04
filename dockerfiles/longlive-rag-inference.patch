@@ -1,0 +1,56 @@
+--- a/pipeline/causal_inference.py
++++ b/pipeline/causal_inference.py
+@@ -1,5 +1,6 @@
+ # Adopted from https://github.com/guandeh17/Self-Forcing
+ # SPDX-License-Identifier: Apache-2.0
++from __future__ import annotations
+ from typing import List, Optional
+ import torch
+ import os
+--- a/wan/modules/causal_model.py
++++ b/wan/modules/causal_model.py
+@@ -1,5 +1,6 @@
+ # Adopted from https://github.com/guandeh17/Self-Forcing
+ # SPDX-License-Identifier: CC-BY-NC-SA-4.0
++from __future__ import annotations
+ from wan.modules.attention import attention
+ from wan.modules.model import (
+     WanRMSNorm,
+--- a/wan/modules/causal_model_latentmem.py
++++ b/wan/modules/causal_model_latentmem.py
+@@ -1,5 +1,6 @@
+ # Adopted from https://github.com/guandeh17/Self-Forcing
+ # SPDX-License-Identifier: CC-BY-NC-SA-4.0
++from __future__ import annotations
+ from wan.modules.attention import attention
+ from wan.modules.model import (
+     WanRMSNorm,
+--- a/inference.py
++++ b/inference.py
+@@ -148,8 +148,15 @@
+ pipeline.generator.to(device=device)
+ pipeline.vae.to(device=device)
+ 
+-extended_prompt_path = config.data_path
+-dataset = TextDataset(prompt_path=config.data_path, extended_prompt_path=extended_prompt_path)
++if "request_prompts" in config:
++    dataset = [
++        {"idx": idx, "prompts": prompt}
++        for idx, prompt in enumerate(config.request_prompts)
++    ]
++else:
++    dataset = TextDataset(
++        prompt_path=config.data_path, extended_prompt_path=config.data_path
++    )
+ num_prompts = len(dataset)
+ print(f"Number of prompts: {num_prompts}")
+ 
+@@ -184,6 +191,8 @@
+ 
+ for i, batch_data in tqdm(enumerate(dataloader), disable=(local_rank != 0)):
+     idx = batch_data['idx'].item() + idx_offset
++    seed = config.request_seeds[idx] if "request_seeds" in config else config.seed + idx
++    set_seed(seed)
+ 
+     # For DataLoader batch_size=1, the batch_data is already a single item, but in a batch container
+     # Unpack the batch data for convenience

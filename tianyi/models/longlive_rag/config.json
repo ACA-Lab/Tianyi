@@ -1,0 +1,54 @@
+{
+  "checkpoint": {
+    "repo_id": "qixinhu11/LongLive-RAG",
+    "revision": "aaafe325726e0204ada9d1f019356fde97e08c2e",
+    "allow_patterns": [
+      "checkpoints/ae_latent_mem.pt",
+      "checkpoints/longlive_base.pt",
+      "checkpoints/longlive_lora.pt"
+    ]
+  },
+  "wan": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors",
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "sampling": {
+    "denoising_step_list": [1000, 750, 500, 250],
+    "warp_denoising_step": true,
+    "num_frame_per_block": 3,
+    "model_name": "Wan2.1-T2V-1.3B",
+    "model_kwargs": {
+      "local_attn_size": 12,
+      "timestep_shift": 5.0,
+      "sink_size": 1,
+      "memory_size": 6,
+      "recent_exclude": 5,
+      "use_latentmem": true,
+      "compression_method": "ae"
+    },
+    "adapter": {
+      "type": "lora",
+      "rank": 256,
+      "alpha": 256,
+      "dropout": 0.0,
+      "dtype": "bfloat16",
+      "verbose": false
+    },
+    "inference_iter": -1,
+    "skip_existing": false,
+    "num_output_frames": 24,
+    "use_ema": false,
+    "num_samples": 1,
+    "save_with_index": true,
+    "global_sink": true,
+    "context_noise": 0
+  },
+  "vbench_decoded_frames": 93
+}

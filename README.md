@@ -1284,6 +1284,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Pony V7 Base (M001614)](tianyi/models/pony_v7_base/) | [infer.py](tianyi/models/pony_v7_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [BizGen SPO (M001616)](tianyi/models/bizgen/) | [infer.py](tianyi/models/bizgen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [FancyVideo I2V (M001618)](tianyi/models/fancyvideo_i2v/) | [infer.py](tianyi/models/fancyvideo_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.708009635928621 |
+| [LongLive-RAG (M001620)](tianyi/models/longlive_rag/) | [infer.py](tianyi/models/longlive_rag/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6769286360877116 |
 | [Qualcomm Real-ESRGAN General x4v3 (M001622)](tianyi/models/qai_realesrgan_general_x4v3/) | [infer.py](tianyi/models/qai_realesrgan_general_x4v3/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/commons_portraits/evaluate.py) | 26.380808834160167 |
 | [Qualcomm Real-ESRGAN x4plus (M001623)](tianyi/models/qai_realesrgan_x4plus/) | [infer.py](tianyi/models/qai_realesrgan_x4plus/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/div2k_grid_sr/evaluate.py) | 25.97223887583304 |
 | [Qualcomm Stable Diffusion 1.5 · CUDA (M001624)](tianyi/models/qai_sd15_cuda/) | [infer.py](tianyi/models/qai_sd15_cuda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |

@@ -4253,3 +4253,19 @@ RUN root=/opt/tianyi/seine \
     && PYTHONPATH="$root:$root/deps" \
         /opt/python310/bin/python -c 'from sample_scripts.with_mask_sample import main'
 LABEL io.github.aca-lab.tianyi.seine=1
+
+# LongLive-RAG shares the Torch 2.5, FlashAttention and PyAV video stack.
+ARG LONGLIVE_RAG_REVISION=973884a3cd3ad4b314c3d4ab42274c52e7a0b22a
+COPY longlive-rag-inference.patch /tmp/longlive-rag-inference.patch
+RUN root=/opt/tianyi/longlive-rag \
+    && source="LongLive-RAG-$LONGLIVE_RAG_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/qixinhu11/LongLive-RAG/tar.gz/$LONGLIVE_RAG_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference.py" \
+            "$source/ae" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/longlive-rag-inference.patch \
+    && rm /tmp/longlive-rag-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.31.0 peft==0.13.2 transformers==4.46.3 tokenizers==0.20.3 \
+    && /opt/python310/bin/python -m compileall -q "$root/inference.py" "$root/ae" "$root/pipeline" "$root/utils" "$root/wan"
+LABEL io.github.aca-lab.tianyi.longlive-rag=1
