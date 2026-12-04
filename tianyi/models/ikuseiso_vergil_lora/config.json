@@ -1,0 +1,29 @@
+{
+  "adapter": {
+    "repo_id": "ikuseiso/Personal_Lora_collections",
+    "revision": "3bb101f288339ad7b39c36e5f30833c2107d58ca",
+    "filename": "character/vergil_devil_may_cry.safetensors"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1,
+    "clip_sample": false
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
