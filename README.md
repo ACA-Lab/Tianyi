@@ -269,6 +269,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Calcuis Wan2.1 T2V Q4_K_M (M000327)](tianyi/models/calcuis_wan21_t2v_q4_k_m/) | [infer.py](tianyi/models/calcuis_wan21_t2v_q4_k_m/infer.py) | [evaluate.py · VBench T2V diagnostic (81/125 frames)](evaluation/vbench_t2v/evaluate.py) | 0.700044517505299 |
 | [DINOv3 ViT-L/16 (M000328)](tianyi/models/dinov3_vitl16/) | [infer.py](tianyi/models/dinov3_vitl16/infer.py) | [evaluate.py · EuroSAT 10-NN accuracy](evaluation/eurosat_knn/evaluate.py) | 0.80 |
 | [Potat1 (M000329)](tianyi/models/potat1/) | [infer.py](tianyi/models/potat1/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.735506 |
+| [PhysX-Anything (M000330)](tianyi/models/physx_anything/) | [infer.py](tianyi/models/physx_anything/infer.py) | [evaluate.py · GSO1 geometry Chamfer-L1](evaluation/physx_gso/evaluate.py) | 0.05924347098188917 |
 | [Cosmos (M000331)](tianyi/models/cosmos/) | [infer.py](tianyi/models/cosmos/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Hasbulla (M000332)](tianyi/models/hasbulla/) | [infer.py](tianyi/models/hasbulla/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [LaMa ONNX (M000333)](tianyi/models/lama_onnx/) | [infer.py](tianyi/models/lama_onnx/infer.py) | [evaluate.py · ImgEdit50 Judge (masked reconstruction)](evaluation/lama_imgedit/evaluate.py) | 0.462 |

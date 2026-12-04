@@ -1659,6 +1659,14 @@ case "$profile" in
                     -e XFORMERS_DISABLED=1
                     -e PYTHONPATH=/opt/tianyi/wala:/opt/tianyi/wala/deps:/opt/tianyi/trellis-text/deps)
                 ;;
+            a100-cu124-physx-anything)
+                required_label=io.github.aca-lab.tianyi.physx-anything
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(--shm-size=12g -e SPCONV_ALGO=native -e SPARSE_BACKEND=spconv
+                    -e ATTN_BACKEND=flash_attn -e XFORMERS_DISABLED=1
+                    -e PYTHONPATH=/opt/tianyi/physx-anything:/opt/tianyi/physx-deps:/opt/tianyi/trellis-text/deps:/opt/tianyi/flash-attn:/opt/tianyi/u2net)
+                ;;
             a100-cu124-trellis-text|a100-cu124-trellis-image)
                 required_label="io.github.aca-lab.tianyi.${profile#a100-cu124-}"
                 required_value=1

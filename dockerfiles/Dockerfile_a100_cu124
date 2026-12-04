@@ -3900,3 +3900,17 @@ RUN root=/opt/tianyi/lgm \
     && cp /tmp/lgm-wheels/*LICENSE* "$root/" \
     && rm -rf /tmp/lgm-wheels
 LABEL io.github.aca-lab.tianyi.lgm=1
+
+ARG PHYSX_ANYTHING_REVISION=e221826e6176d940905126d1894f9c1c933b70a8
+COPY physx-anything-inference.patch /tmp/physx-anything-inference.patch
+RUN root=/opt/tianyi/physx-anything \
+    && source="PhysX-Anything-$PHYSX_ANYTHING_REVISION" \
+    && mkdir -p "$root" /opt/tianyi/physx-deps \
+    && curl -fsSL "https://codeload.github.com/ziangcao0312/PhysX-Anything/tar.gz/$PHYSX_ANYTHING_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/trellis" "$source/dataset/overall_prompt.txt" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/physx-anything-inference.patch \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target /opt/tianyi/physx-deps \
+        spconv-cu120==2.3.6 cumm-cu120==0.4.11 \
+    && ln -s /opt/tianyi/trellis2/deps/utils3d /opt/tianyi/physx-deps/utils3d \
+    && rm /tmp/physx-anything-inference.patch
+LABEL io.github.aca-lab.tianyi.physx-anything=1
