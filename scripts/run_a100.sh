@@ -418,6 +418,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/rolling-forcing:/opt/tianyi/flash-attn
                              -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-puffin)
+                required_label=io.github.aca-lab.tianyi.puffin
+                required_value=1
+                runtime_env=(--shm-size=12g -e PYTHONPATH=/opt/tianyi/puffin:/opt/tianyi/kairos/deps -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-show-1)
                 required_label=io.github.aca-lab.tianyi.show-1
                 required_value=1

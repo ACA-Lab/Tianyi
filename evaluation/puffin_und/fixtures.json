@@ -1,0 +1,10 @@
+{
+  "repo_id": "KangLiao/Puffin-4M",
+  "revision": "5b947ce126d7fea59b46213f1b2730639521f769",
+  "camera_csv_sha256": "0b3661b0ec13d3f00ed905e6c71813787285f78ef8b5297af524a075b4ae678a",
+  "images": {
+    "images/0000001.jpg": "6293913ecf6462b8aeb11516568e20b117fdf8498db71f13c02afc05e2c04a4a",
+    "images/0000002.jpg": "8069daa02ee5b111cba47a5da3da5f3372e262d1c0855a8f202a8a6d6b3d301c",
+    "images/0000003.jpg": "5a73fff9442619e77535c2a1bd1530b4a2e3f4b437f2b8c336eec34659cea919"
+  }
+}

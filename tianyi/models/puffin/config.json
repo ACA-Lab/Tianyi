@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "KangLiao/Puffin",
+    "revision": "b56171f03e35a0be50b8d8b09dc4ccd09aa679ec",
+    "filename": "Puffin-Base.pth"
+  },
+  "radio": {
+    "repo_id": "nvidia/C-RADIOv3-H",
+    "revision": "d7fd0e2b0a1761f1af150582e06c41e9a99b0bf8",
+    "filename": "config.json"
+  },
+  "qwen": {
+    "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "allow_patterns": ["*.json", "merges.txt"]
+  },
+  "prompt": "Describe the image in detail. Then reason its spatial distribution and estimate its camera parameters (roll, pitch, and field-of-view).",
+  "max_new_tokens": 256
+}

@@ -1,0 +1,90 @@
+--- a/src/models/puffin/model.py
++++ b/src/models/puffin/model.py
+@@ -14,4 +14,2 @@
+-from xtuner.utils import IGNORE_INDEX
+-from xtuner.registry import BUILDER
+-from xtuner.model.utils import guess_load_checkpoint
+-from xtuner.dataset.map_fns.template_map_fn import template_map_fn
++from src.xtuner_constants import IGNORE_INDEX
++from src.models.puffin.template_map_fn import template_map_fn
+@@ -21,2 +18,0 @@
+-from src.models.connector import ConnectorConfig, ConnectorEncoder
+-from src.models.stable_diffusion3.pipeline_stable_diffusion_3_dynamic import StableDiffusion3Pipeline
+--- a/src/datasets/utils.py
++++ b/src/datasets/utils.py
+@@ -3,2 +3,2 @@
+-from xtuner.dataset.utils import get_bos_eos_token_ids
+-from xtuner.utils import DEFAULT_IMAGE_TOKEN, IGNORE_INDEX, IMAGE_TOKEN_INDEX
++from src.datasets.xtuner_compat import get_bos_eos_token_ids
++from src.xtuner_constants import DEFAULT_IMAGE_TOKEN, IGNORE_INDEX, IMAGE_TOKEN_INDEX
+--- /dev/null
++++ b/src/datasets/xtuner_compat.py
+@@ -0,0 +1,21 @@
++# Exact xtuner 0.1.23 tokenizer helper, copied for inference without importing training datasets.
++def get_bos_eos_token_ids(tokenizer):
++    if tokenizer.__class__.__name__ in [
++            'QWenTokenizer', 'QWen2Tokenizer', 'Qwen2TokenizerFast'
++    ]:
++        bos_token_id = []
++        eos_token_id = tokenizer.eos_token_id
++        assert eos_token_id is not None, \
++            'Please set eos_token for Qwen tokenizer!'
++    elif tokenizer.__class__.__name__ == 'ChatGLMTokenizer':
++        bos_token_id = [64790, 64792]
++        eos_token_id = tokenizer.eos_token_id
++    else:
++        bos_token_id = tokenizer.bos_token_id
++        eos_token_id = tokenizer.eos_token_id
++    if isinstance(bos_token_id, int):
++        bos_token_id = [bos_token_id]
++    if isinstance(eos_token_id, int):
++        eos_token_id = [eos_token_id]
++    return bos_token_id, eos_token_id
++
+--- /dev/null
++++ b/src/xtuner_constants.py
+@@ -0,0 +1,5 @@
++# Copyright (c) OpenMMLab. All rights reserved.
++IGNORE_INDEX = -100
++DEFAULT_PAD_TOKEN_INDEX = 0
++IMAGE_TOKEN_INDEX = -200
++DEFAULT_IMAGE_TOKEN = '<image>'
+--- /dev/null
++++ b/src/models/puffin/template_map_fn.py
+@@ -0,0 +1,36 @@
++# Copyright (c) OpenMMLab. All rights reserved.
++from functools import partial
++
++from mmengine.utils.misc import get_object_from_string
++
++
++def template_map_fn(example, template):
++    conversation = example.get('conversation', [])
++    for i, single_turn_conversation in enumerate(conversation):
++        input = single_turn_conversation.get('input', '')
++        if input is None:
++            input = ''
++        input_text = template.INSTRUCTION.format(input=input, round=i + 1)
++        system = single_turn_conversation.get('system', '')
++        if system != '' and system is not None:
++            system = template.SYSTEM.format(system=system)
++            input_text = system + input_text
++        single_turn_conversation['input'] = input_text
++
++        if template.get('SUFFIX', None):
++            output_text = single_turn_conversation.get('output', '')
++            output_text += template.SUFFIX
++            single_turn_conversation['output'] = output_text
++
++        # SUFFIX_AS_EOS is False ==> need_eos_token is True
++        single_turn_conversation['need_eos_token'] = \
++            not template.get('SUFFIX_AS_EOS', False)
++        single_turn_conversation['sep'] = template.get('SEP', '')
++
++    return {'conversation': conversation}
++
++
++def template_map_fn_factory(template):
++    if isinstance(template, str):  # for resume
++        template = get_object_from_string(template)
++    return partial(template_map_fn, template=template)

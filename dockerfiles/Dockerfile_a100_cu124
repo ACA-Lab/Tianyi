@@ -4692,3 +4692,20 @@ LABEL io.github.aca-lab.tianyi.lingbot-comfy=1
 # Verify the final image before exporting it to the registry.
 RUN --network=none python3 -m pip check \
     && python3 -c 'import torch, torchvision; assert torch.version.cuda == "12.4"; assert torchvision.extension._has_ops()'
+
+# Puffin camera understanding uses the shared mmengine runtime.
+ARG PUFFIN_REVISION=c6d9ae5e63bc79d5d01554235b7c1d3772c327c8
+COPY puffin-understanding.patch /tmp/puffin-understanding.patch
+RUN root=/opt/tianyi/puffin && checkout=/tmp/puffin-src \
+    && git init -q "$checkout" \
+    && git -C "$checkout" remote add origin https://github.com/KangLiao929/Puffin.git \
+    && git -C "$checkout" sparse-checkout set --no-cone /Puffin/src/ /LICENSE \
+    && git -C "$checkout" -c http.version=HTTP/1.1 fetch -q --depth=1 --filter=blob:none origin "$PUFFIN_REVISION" \
+    && git -C "$checkout" checkout -q --detach FETCH_HEAD \
+    && mkdir -p "$root" \
+    && mv "$checkout/Puffin/src" "$checkout/LICENSE" "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/puffin-understanding.patch \
+    && rm -rf "$checkout" /tmp/puffin-understanding.patch \
+    && PYTHONPATH="$root:/opt/tianyi/kairos/deps" /opt/python310/bin/python -c \
+        "from src.models.puffin.model import Qwen2p5RadioStableDiffusion3HFDynamic; from src.models.radiov3.hf_model import RADIOModel"
+LABEL io.github.aca-lab.tianyi.puffin=1
