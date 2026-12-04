@@ -3274,3 +3274,16 @@ RUN root=/opt/tianyi/hiar \
         "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
     && rm /tmp/hiar.tgz
 LABEL io.github.aca-lab.tianyi.hiar=1
+
+# Self Gradient Forcing uses the framewise long-video sampler with Wan 2.1.
+ARG SGF_REVISION=ba16e1b70d537b2b9f542efc9c6ef4cef1819d8c
+RUN root=/opt/tianyi/self-gradient-forcing \
+    && mkdir -p "$root" \
+    && source="Self_Gradient_Forcing-$SGF_REVISION" \
+    && curl -fsSL "https://codeload.github.com/zhuang2002/Self_Gradient_Forcing/tar.gz/$SGF_REVISION" -o /tmp/sgf.tgz \
+    && tar -xzf /tmp/sgf.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs" "$source/demo_utils/memory.py" \
+        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && sed -i "s/f'{prompt\[:100\]}.mp4'/'sample.mp4'/g" "$root/inference.py" \
+    && rm /tmp/sgf.tgz
+LABEL io.github.aca-lab.tianyi.self-gradient-forcing=1

@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "repo_id": "JunhaoZhuang/Self_Gradient_Forcing",
+    "revision": "4c01df53cddfb45da0a5d12885d90de1d7b570ba",
+    "filename": "framewise/ar/model.pt"
+  },
+  "wan": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "allow_patterns": [
+      "diffusion_pytorch_model.safetensors",
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "config.json",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json"
+    ]
+  },
+  "sampling": {
+    "author_config": "configs/self_gradient_forcing_framewise.yaml",
+    "latent_frames": 963,
+    "output_filename": "sample.mp4",
+    "author_args": [
+      "--long_video",
+      "--kv_cache_max_frames",
+      "21",
+      "--kv_cache_sink",
+      "4",
+      "--kv_cache_train_frames",
+      "21",
+      "--kv_cache_position_mode",
+      "top_aligned"
+    ]
+  },
+  "vbench_decoded_frames": 3849,
+  "vbench_background_frame_batch": 1
+}

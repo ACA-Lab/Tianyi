@@ -730,6 +730,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [JujoHotaru Comic 1 eye LoRA (M000972)](tianyi/models/jujohotaru_comic_eye/) | [infer.py](tianyi/models/jujohotaru_comic_eye/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [FlashVSR v1 Tiny (M000974)](tianyi/models/flashvsr_tiny/) | [infer.py](tianyi/models/flashvsr_tiny/infer.py) | [evaluate.py · REDS PSNR and SSIM](evaluation/reds_flashvsr/evaluate.py) | 19.83840516894419 |
 | [FlashVSR v1.1 Tiny (M000975)](tianyi/models/flashvsr_v11_tiny/) | [infer.py](tianyi/models/flashvsr_v11_tiny/infer.py) | [evaluate.py · REDS PSNR and SSIM](evaluation/reds_flashvsr/evaluate.py) | 20.40897812228184 |
+| [Self Gradient Forcing (M000976)](tianyi/models/self_gradient_forcing/) | [infer.py](tianyi/models/self_gradient_forcing/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.703003 |
 | [VOXO (M000977)](tianyi/models/voxo/) | [infer.py](tianyi/models/voxo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
 | [LoGeR (M000978)](tianyi/models/loger/) | [infer.py](tianyi/models/loger/infer.py) | [evaluate.py · 7-Scenes two-frame AbsRel](evaluation/seven_scenes_depth/evaluate.py) | 0.06703013554215431 |
 | [MonST3R (M000979)](tianyi/models/monst3r/) | [infer.py](tianyi/models/monst3r/infer.py) | [evaluate.py · NYUv2 repeated-frame AbsRel](evaluation/nyuv2_repeated_frame/evaluate.py) | 0.05073030665516853 |

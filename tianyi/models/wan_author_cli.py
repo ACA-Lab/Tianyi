@@ -20,6 +20,7 @@ def generate(source, prompt, seed, output, checkpoint, wan, sampling):
         prompt_path = work / "prompt.txt"
         prompt_path.write_text(prompt + "\n", encoding="utf-8")
         videos = work / "videos"
+        filename = sampling.get("output_filename")
         subprocess.run(
             [
                 sys.executable,
@@ -37,14 +38,14 @@ def generate(source, prompt, seed, output, checkpoint, wan, sampling):
                 "--seed",
                 str(seed),
                 "--use_ema",
-                "--save_with_index",
+                *(("--save_with_index",) if filename is None else ()),
                 *sampling.get("author_args", ()),
             ],
             cwd=work,
             check=True,
         )
         output.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(videos / "0-0_ema.mp4", output)
+        shutil.move(videos / (filename or "0-0_ema.mp4"), output)
 
 
 def run_cli(source, config, description, default_output):
