@@ -84,14 +84,20 @@ def load_original(config):
     return load_single(config, base=EDIT, pipeline_class=QwenImageEditPipeline)
 
 
-def edit_rgb(pipe, request, sampling, *, prompt_prefix="", size=None):
+def edit_rgb(pipe, request, sampling, *, prompt_prefix="", size=None, image_list=False):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
     if size is not None:
         image = image.resize(size)
     if prompt_prefix:
         request = {**request, "prompt": prompt_prefix + request["prompt"]}
-    sample_image(pipe, request, sampling, image, generator_device="cpu")
+    sample_image(
+        pipe,
+        request,
+        sampling,
+        [image] if image_list else image,
+        generator_device="cpu",
+    )
 
 
 def edit_rgb_pair(pipe, request, sampling, *, size=None, generator_device="cpu"):

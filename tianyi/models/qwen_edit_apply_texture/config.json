@@ -1,0 +1,16 @@
+{
+  "lora": {
+    "repo_id": "tarn59/apply_texture_qwen_image_edit_2509",
+    "revision": "5353e31d3b017e2dc76f6047c36e9c2e0d240703",
+    "filename": "apply_texture_v2_qwen_image_edit_2509.safetensors"
+  },
+  "adapter_name": "texture_apply",
+  "adapter_weight": 1.0,
+  "sampling": {
+    "num_inference_steps": 40,
+    "true_cfg_scale": 4.0,
+    "guidance_scale": 1.0,
+    "negative_prompt": " ",
+    "num_images_per_prompt": 1
+  }
+}
