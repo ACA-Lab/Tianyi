@@ -2053,6 +2053,12 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/davis-pose:/opt/tianyi/davis-pose/deps:/opt/tianyi/skimage025
                              -e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-depthcrafter)
+                required_label=io.github.aca-lab.tianyi.depthcrafter
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/depthcrafter:/opt/tianyi/depthcrafter/deps)
+                ;;
             a100-cu124-ltx23-deblur)
                 required_label=io.github.aca-lab.tianyi.ffmpeg44-zscale
                 required_value=1

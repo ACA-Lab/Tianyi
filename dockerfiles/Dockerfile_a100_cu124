@@ -4161,3 +4161,14 @@ RUN root=/opt/tianyi/alayaworld \
     && PYTHONPATH="$root:/opt/tianyi/da3/src" "$py" \
         -c "import av, flash_attn; from inference.run import main; from depth_anything_3.api import DepthAnything3"
 LABEL io.github.aca-lab.tianyi.alayaworld=1
+
+ARG DEPTHCRAFTER_NODES_REVISION=f469414d48cd0393ed43ae47af692009ca071706
+RUN root=/opt/tianyi/depthcrafter \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/akatz-ai/ComfyUI-DepthCrafter-Nodes/tar.gz/$DEPTHCRAFTER_NODES_REVISION" -o /tmp/depthcrafter.tgz \
+    && tar -xzf /tmp/depthcrafter.tgz -C "$root" --strip-components=1 --wildcards '*/depthcrafter' '*/LICENSE' \
+    && rm /tmp/depthcrafter.tgz \
+    && /opt/comfy/bin/python -m pip install --no-deps --target "$root/deps" accelerate==1.15.0 \
+    && PYTHONPATH="$root:$root/deps" /opt/comfy/bin/python \
+        -c "from depthcrafter.depth_crafter_ppl import DepthCrafterPipeline; from depthcrafter.unet import DiffusersUNetSpatioTemporalConditionModelDepthCrafter"
+LABEL io.github.aca-lab.tianyi.depthcrafter=1

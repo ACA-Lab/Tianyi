@@ -862,6 +862,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MergeStove 2.5D (M001091)](tianyi/models/mergestove_2_5d/) | [infer.py](tianyi/models/mergestove_2_5d/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [LongAnimateDiff (M001092)](tianyi/models/long_animatediff/) | [infer.py](tianyi/models/long_animatediff/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.691704 |
 | [LTX-2 19B (M001093)](tianyi/models/ltx_2_19b/) | [infer.py](tianyi/models/ltx_2_19b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.666995 |
+| [LTX-2 19B Depth Control (M001094)](tianyi/models/ltx2_depth_control/) | [infer.py](tianyi/models/ltx2_depth_control/infer.py) | [evaluate.py · Sobel boundary F1 (33 frames)](evaluation/ltx_depth_alignment/evaluate.py) | 0.15520387117374324 |
 | [LTX-2 IC-LoRA Detailer (M001095)](tianyi/models/ltx2_ic_lora_detailer/) | [infer.py](tianyi/models/ltx2_ic_lora_detailer/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7508710290422188 |
 | [LTX-2 19B Pose Control (M001096)](tianyi/models/ltx2_pose_control/) | [infer.py](tianyi/models/ltx2_pose_control/infer.py) | [evaluate.py · OpenPose PCK@0.10 (33 frames)](evaluation/ltx_pose_alignment/evaluate.py) | 0.9343434343434344 |
 | [LTX-2 Camera Control Dolly Left (M001098)](tianyi/models/ltx2_camera_dolly_left/) | [infer.py](tianyi/models/ltx2_camera_dolly_left/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.642156 |
