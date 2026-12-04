@@ -816,6 +816,16 @@ RUN . /opt/tianyi/video-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" python -c "from wan.textimage2video import WanTI2V; from wan.text2video import WanT2V; from wan.modules.attention import FLASH_ATTN_2_AVAILABLE; assert FLASH_ATTN_2_AVAILABLE"
 LABEL io.github.aca-lab.tianyi.wan22-native=1
 
+COPY morphic-frames-to-video-bf16.patch /tmp/morphic-frames-to-video-bf16.patch
+RUN root=/opt/tianyi/morphic-frames-to-video \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://codeload.github.com/morphicfilms/frames-to-video/tar.gz/d2525c97a97bd1574bffa172c514c32554c6ed23 \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/wan' '*/LICENSE.txt' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/morphic-frames-to-video-bf16.patch \
+    && sed -i '/^from \.animate import/d; /^from \.speech2video import/d' "$root/wan/__init__.py" \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn" python -c "from wan.image2video import WanI2V; from wan.modules.attention import FLASH_ATTN_2_AVAILABLE; assert FLASH_ATTN_2_AVAILABLE"
+LABEL io.github.aca-lab.tianyi.morphic-frames-to-video=1
+
 # ByteDance's two Video-As-Prompt variants use its MOT-specific Diffusers fork.
 RUN . /opt/tianyi/video-sources.env \
     && root=/opt/tianyi/video-as-prompt \

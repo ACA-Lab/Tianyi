@@ -1,0 +1,96 @@
+{
+  "dataset": "MotionCrafterevaluation/GeometryCrafter-benchmark",
+  "revision": "f1f27d3e986794c872fb4d5309ad0a0a9819cc8a",
+  "samples": [
+    {
+      "sample_id": "0000",
+      "seed": 42,
+      "filename": "Kubric_video/0000/00000_00018_rgb_320_640.mp4",
+      "sha256": "0aed3ae016d4e2519b98e93d756bd257ee3c733401b47eab42600c69de39812f"
+    },
+    {
+      "sample_id": "0004",
+      "seed": 43,
+      "filename": "Kubric_video/0004/00000_00018_rgb_320_640.mp4",
+      "sha256": "3030afe1591c40c0a885c276c9f4e56ea0ee560bfe52a908976c50f41e2f444e"
+    },
+    {
+      "sample_id": "0008",
+      "seed": 44,
+      "filename": "Kubric_video/0008/00000_00018_rgb_320_640.mp4",
+      "sha256": "53e629acb7694a5b85136f074dbbcd3fdf3a4550f011c737e19baf1c9a043873"
+    },
+    {
+      "sample_id": "0012",
+      "seed": 45,
+      "filename": "Kubric_video/0012/00000_00018_rgb_320_640.mp4",
+      "sha256": "97fb3ccd18495af75b7e4745a85960847b77650fafc9e95c7ace257e6577a941"
+    },
+    {
+      "sample_id": "0016",
+      "seed": 46,
+      "filename": "Kubric_video/0016/00000_00018_rgb_320_640.mp4",
+      "sha256": "85121a2b797dc0a6babbec283218425e79d7955affc747508c0099020173fdea"
+    },
+    {
+      "sample_id": "0020",
+      "seed": 47,
+      "filename": "Kubric_video/0020/00000_00018_rgb_320_640.mp4",
+      "sha256": "9601e7f3a2c9e7954326c50d140d88a53335d2b88c4318164440af7516d09b28"
+    },
+    {
+      "sample_id": "0024",
+      "seed": 48,
+      "filename": "Kubric_video/0024/00000_00018_rgb_320_640.mp4",
+      "sha256": "aed7766359b04cb1736147c4bafe5b635b621bfa4ecb566d85f84cfe4ea7693f"
+    },
+    {
+      "sample_id": "0028",
+      "seed": 49,
+      "filename": "Kubric_video/0028/00000_00018_rgb_320_640.mp4",
+      "sha256": "5117dfc0cf6fffdbea7d4ece34d4763c6f46cc8f4e038093bfe8765f62b418be"
+    },
+    {
+      "sample_id": "0032",
+      "seed": 50,
+      "filename": "Kubric_video/0032/00000_00018_rgb_320_640.mp4",
+      "sha256": "91a5a8ef68119b5b68c0faff7e14014bffd3b84627f85ab162b0f1bc6daa57b2"
+    },
+    {
+      "sample_id": "0036",
+      "seed": 51,
+      "filename": "Kubric_video/0036/00000_00018_rgb_320_640.mp4",
+      "sha256": "529e610d3013e9e109d3a774ecb69c97405814852cf6a1aa4fdf0b31b0edfe0b"
+    },
+    {
+      "sample_id": "0040",
+      "seed": 52,
+      "filename": "Kubric_video/0040/00000_00018_rgb_320_640.mp4",
+      "sha256": "b26d10fb946bc26468eae522bcaab3d0660b5f60414ea504a717a01ac752ab48"
+    },
+    {
+      "sample_id": "0044",
+      "seed": 53,
+      "filename": "Kubric_video/0044/00000_00018_rgb_320_640.mp4",
+      "sha256": "49cbf83a57879b62b92c39cdbae7474b51a55c70adedafe0ef19106cd0a4d26e"
+    },
+    {
+      "sample_id": "0048",
+      "seed": 54,
+      "filename": "Kubric_video/0048/00000_00018_rgb_320_640.mp4",
+      "sha256": "6ca7b146362d036a99eb240f765f1758a685c6fac2214d71543125116a767fdd"
+    },
+    {
+      "sample_id": "0052",
+      "seed": 55,
+      "filename": "Kubric_video/0052/00000_00018_rgb_320_640.mp4",
+      "sha256": "ce62d9b1cdf1119545a05605093a0d6459a8b52e68bab96399080f0c489b3268"
+    },
+    {
+      "sample_id": "0056",
+      "seed": 56,
+      "filename": "Kubric_video/0056/00000_00018_rgb_320_640.mp4",
+      "sha256": "fbcce4e6bf14bda38f2be3282925591e8b833d5fecf52a838ad9bfa7e07bb054"
+    }
+  ]
+}

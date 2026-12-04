@@ -1,0 +1,21 @@
+{
+  "base": {
+    "repo_id": "Wan-AI/Wan2.2-I2V-A14B",
+    "revision": "206a9ee1b7bfaaf8f7e4d81335650533490646a3",
+    "allow_patterns": [
+      "low_noise_model/*",
+      "high_noise_model/*",
+      "google/umt5-xxl/*",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "Wan2.1_VAE.pth"
+    ]
+  },
+  "adapter": {
+    "repo_id": "morphic/Wan2.2-frames-to-video",
+    "revision": "c049ebedf0b45c94c187baf808e62f91268fbd2f",
+    "filename": "lora_interpolation_high_noise_final.safetensors"
+  },
+  "steps": 40,
+  "frames": 81,
+  "prompt": "A smooth, coherent transition from the first input frame to the final input frame."
+}

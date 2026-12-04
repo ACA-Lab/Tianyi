@@ -848,6 +848,13 @@ case "$profile" in
                 runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/wan22-torch25:/opt/tianyi/wan22-a14b:/opt/tianyi/diffusers038
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
                 ;;
+            a100-cu124-morphic-frames-to-video)
+                required_label=io.github.aca-lab.tianyi.morphic-frames-to-video
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/morphic-frames-to-video:/opt/tianyi/flash-attn
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+                             -e TOKENIZERS_PARALLELISM=false)
+                ;;
             a100-cu124-wan22-native)
                 required_label=io.github.aca-lab.tianyi.wan22-native
                 required_value=1

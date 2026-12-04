@@ -1,0 +1,11 @@
+--- a/wan/image2video.py
++++ b/wan/image2video.py
+@@ -139 +139 @@
+-            checkpoint_dir, subfolder="low_noise_model")
++            checkpoint_dir, subfolder="low_noise_model", torch_dtype=self.param_dtype)
+@@ -148 +148 @@
+-            checkpoint_dir, subfolder="high_noise_model")
++            checkpoint_dir, subfolder="high_noise_model", torch_dtype=self.param_dtype)
+@@ -226,0 +227,2 @@
++            if convert_model_dtype:
++                model.to(self.param_dtype)
