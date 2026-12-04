@@ -1,0 +1,12 @@
+[
+  {
+    "prompt": "lamp",
+    "mesh": "3D_Dollhouse_Lamp.glb",
+    "sha256": "444819f8ec4acbfd7eca628ea31a413bb1e719c47eb8557f13b0fe1dd63298fd"
+  },
+  {
+    "prompt": "table",
+    "mesh": "3D_Dollhouse_TablePurple.glb",
+    "sha256": "0f8d3f9e78076bd4f697c81394fa703e697c3f3de8054fd41ea2920538bfde69"
+  }
+]

@@ -3649,3 +3649,24 @@ RUN root=/opt/tianyi/openai-clip \
     && curl -fsSL "https://codeload.github.com/openai/CLIP/tar.gz/$OPENAI_CLIP_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/clip"
 LABEL io.github.aca-lab.tianyi.openai-clip=1
+
+# TRELLIS text generation uses the original spconv and FlexiCubes mesh decoder.
+ARG TRELLIS_TEXT_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
+ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
+COPY trellis-text-inference.patch /tmp/trellis-text-inference.patch
+RUN root=/opt/tianyi/trellis-text \
+    && mesh="$root/trellis/representations/mesh/flexicubes" \
+    && source="TRELLIS-$TRELLIS_TEXT_REVISION" \
+    && flex="FlexiCubes-$TRELLIS_FLEXICUBES_REVISION" \
+    && mkdir -p "$mesh" \
+    && curl -fsSL "https://codeload.github.com/microsoft/TRELLIS/tar.gz/$TRELLIS_TEXT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/trellis" "$source/LICENSE" \
+    && curl -fsSL "https://codeload.github.com/MaxtirError/FlexiCubes/tar.gz/$TRELLIS_FLEXICUBES_REVISION" \
+        | tar -xz -C "$mesh" --strip-components=1 "$flex/flexicubes.py" "$flex/tables.py" "$flex/LICENSE.txt" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis-text-inference.patch \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        spconv-cu121==2.3.8 cumm-cu121==0.8.2 pccm==0.4.16 ccimport==0.4.4 \
+        ninja==1.13.0 pybind11==2.13.6 fire==0.7.1 lark==1.2.2 plyfile==1.1.5 \
+        portalocker==4.3.2 termcolor==3.3.0 \
+    && rm /tmp/trellis-text-inference.patch
+LABEL io.github.aca-lab.tianyi.trellis-text=1

@@ -1,0 +1,22 @@
+--- a/trellis/pipelines/trellis_image_to_3d.py
++++ b/trellis/pipelines/trellis_image_to_3d.py
+@@ -9 +8,0 @@
+-import rembg
+@@ -94,0 +94 @@
++            import rembg
+--- a/trellis/pipelines/trellis_text_to_3d.py
++++ b/trellis/pipelines/trellis_text_to_3d.py
+@@ -0,0 +1 @@
++from __future__ import annotations
+@@ -6 +6,0 @@
+-import open3d as o3d
+@@ -229,0 +230 @@
++        import open3d as o3d
+--- a/trellis/representations/mesh/flexicubes/flexicubes.py
++++ b/trellis/representations/mesh/flexicubes/flexicubes.py
+@@ -17 +17,4 @@
+-from kaolin.utils.testing import check_tensor
++def check_tensor(tensor, shape, throw=False):
++    ok = isinstance(tensor, torch.Tensor) and tensor.ndim == len(shape) and all(n is None or n == d for n, d in zip(shape, tensor.shape))
++    if throw and not ok: raise ValueError('unexpected tensor shape')
++    return ok
