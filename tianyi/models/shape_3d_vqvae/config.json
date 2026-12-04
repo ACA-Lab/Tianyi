@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "yejunliang23/3DVQVAE",
+    "revision": "32f548827d77c57bb5ea13e26375449133ebc218",
+    "filename": "3DVQVAE.bin"
+  },
+  "num_embeddings": 8192,
+  "resolution": 64
+}

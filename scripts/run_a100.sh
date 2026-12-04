@@ -201,6 +201,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d/deps)
                 ;;
+            a100-cu124-shape-vqvae)
+                required_label=io.github.aca-lab.tianyi.shape-vqvae
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/shape-vqvae:/opt/tianyi/dora-render)
+                ;;
             a100-cu124-facexlib)
                 required_label=io.github.aca-lab.tianyi.facexlib
                 required_value=1
