@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "leonelhs/facexlib",
+    "revision": "d3ad6bbf8333a8f4286c9cdd71b12dc7cd66fd8a",
+    "filename": "detection_Resnet50_Final.pth"
+  },
+  "detection": {
+    "conf_threshold": 0.02,
+    "nms_threshold": 0.4,
+    "use_origin_size": false
+  }
+}

@@ -3326,3 +3326,9 @@ LABEL io.github.aca-lab.tianyi.vbvr-ltx23=1
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/hunyuanimage21 \
         loguru==0.7.3 qwen-vl-utils==0.0.8 webcolors==1.13
 LABEL io.github.aca-lab.tianyi.hunyuanimage21=1
+
+# FaceXLib RetinaFace shares the CUDA PyTorch and OpenCV stack.
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/facexlib \
+        facexlib==0.3.0 filterpy==1.4.5 numba==0.61.2 llvmlite==0.44.0 \
+    && PYTHONPATH=/opt/tianyi/facexlib /opt/python310/bin/python -c "from facexlib.detection import init_detection_model"
+LABEL io.github.aca-lab.tianyi.facexlib=1
