@@ -1,0 +1,23 @@
+{
+  "checkpoint": {
+    "repo_id": "meituan-longcat/LongCat-Video",
+    "revision": "03b55529b1d1d4045f5fbe14d65c8c6e8116b278",
+    "allow_patterns": [
+      "dit/*",
+      "vae/*",
+      "text_encoder/*",
+      "scheduler/*",
+      "tokenizer/*"
+    ]
+  },
+  "sampling": {
+    "negative_prompt": "Bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards",
+    "height": 480,
+    "width": 832,
+    "num_inference_steps": 50,
+    "guidance_scale": 4.0,
+    "num_frames": 93
+  },
+  "fps": 15,
+  "vbench_decoded_frames": 93
+}

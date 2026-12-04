@@ -3514,3 +3514,17 @@ RUN root=/opt/tianyi/transpixar \
         "$source/LICENSE.md" "$source/CogVideoX/pipeline_rgba.py" "$source/CogVideoX/rgba_utils.py" \
     && rm /tmp/transpixar.tgz
 LABEL io.github.aca-lab.tianyi.transpixar=1
+
+ARG LONGCAT_VIDEO_REVISION=6b3f4b8582a8bc3f20f795735f5383716c4ba794
+RUN root=/opt/tianyi/longcat-video \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/meituan-longcat/LongCat-Video.git \
+    && git -C "$root" sparse-checkout init --cone \
+    && git -C "$root" sparse-checkout set longcat_video \
+    && git -C "$root" fetch --quiet --depth=1 --filter=blob:none origin "$LONGCAT_VIDEO_REVISION" \
+    && git -C "$root" checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.35.1 transformers==4.41.0 tokenizers==0.19.1 \
+        einops==0.8.0 ftfy==6.2.0 loguru==0.7.2 av==12.0.0
+LABEL io.github.aca-lab.tianyi.longcat-video=1
