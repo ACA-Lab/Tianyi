@@ -188,6 +188,14 @@ case "$profile" in
                              -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-flashhead)
+                required_label=io.github.aca-lab.tianyi.flashhead
+                required_value=1
+                flashhead=/opt/tianyi/flashhead
+                runtime_env=(--shm-size=8g -e FLASHHEAD_SOURCE="$flashhead"
+                             -e PYTHONPATH="$flashhead:$flashhead/deps:/opt/tianyi/mediapipe-face:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-phantom)
                 required_label=io.github.aca-lab.tianyi.phantom
                 required_value=1
@@ -2590,6 +2598,13 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.syncnet
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/syncnet:/opt/tianyi/syncnet/deps)
+                ;;
+            a100-cu124-syncnet-cpu)
+                use_gpu=false
+                required_label=io.github.aca-lab.tianyi.flashhead
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/syncnet:/opt/tianyi/syncnet-cpu:/opt/tianyi/syncnet/deps
+                             -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2)
                 ;;
             a100-cu124-ltx-gguf)
                 required_label=io.github.aca-lab.tianyi.gguf

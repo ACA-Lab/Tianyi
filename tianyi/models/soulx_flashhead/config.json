@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "Soul-AILab/SoulX-FlashHead-1_3B",
+    "revision": "59119b6c681230c3eeee157e224ae1941746711e",
+    "allow_patterns": ["Model_Lite/*", "VAE_LTX/*"]
+  },
+  "wav2vec": {
+    "repo_id": "facebook/wav2vec2-base-960h",
+    "revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "allow_patterns": ["config.json", "preprocessor_config.json", "model.safetensors"]
+  }
+}
