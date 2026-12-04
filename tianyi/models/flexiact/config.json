@@ -1,0 +1,28 @@
+{
+  "base": {
+    "repo_id": "zai-org/CogVideoX-5b-I2V",
+    "revision": "a6f0f4858a8395e7429d82493864ce92bf73af11",
+    "allow_patterns": ["model_index.json", "scheduler/*", "text_encoder/*", "tokenizer/*", "transformer/*", "vae/*"]
+  },
+  "adapters": {
+    "repo_id": "shiyi0408/FlexiAct",
+    "revision": "4a0e85e700659fc68c94224eaf06d0d05b98e027",
+    "allow_patterns": ["ckpts/refnetlora_step40000_model.pt", "ckpts/FAE/motion_ckpts/rotate.pt"]
+  },
+  "refadapter": {
+    "rank": 64,
+    "network_alpha": 32,
+    "lora_weight": 0.7
+  },
+  "sampling": {
+    "height": 480,
+    "width": 720,
+    "num_frames": 49,
+    "num_inference_steps": 20,
+    "guidance_scale": 6.0,
+    "use_dynamic_cfg": false,
+    "high_timesteps": 0.8,
+    "reweight_scale": 1.0
+  },
+  "fps": 8
+}

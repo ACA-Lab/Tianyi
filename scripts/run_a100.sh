@@ -308,6 +308,11 @@ case "$profile" in
                              -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
                              -e TOKENIZERS_PARALLELISM=false)
                 ;;
+            a100-cu124-flexiact)
+                required_label=io.github.aca-lab.tianyi.flexiact
+                required_value=1
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/flexiact:/opt/tianyi/yume-deps)
+                ;;
             a100-cu124-opensora-v2)
                 required_label=io.github.aca-lab.tianyi.opensora-v2
                 required_value=1

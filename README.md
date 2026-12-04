@@ -1499,6 +1499,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Realistic Skin Style (M001854)](tianyi/models/realistic_skin_style/) | [infer.py](tianyi/models/realistic_skin_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45625 |
 | [Waifu-Inpaint-XL (M001855)](tianyi/models/waifu_inpaint_xl/) | [infer.py](tianyi/models/waifu_inpaint_xl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.402 |
 | [OmniGen v1 (M001856)](tianyi/models/omnigen_v1/) | [infer.py](tianyi/models/omnigen_v1/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
+| [FlexiAct (M001857)](tianyi/models/flexiact/) | [infer.py](tianyi/models/flexiact/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.800132904993149 |
 | [OpenNiji (M001858)](tianyi/models/open_niji/) | [infer.py](tianyi/models/open_niji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [OpenNiji-V2 (M001859)](tianyi/models/open_niji_v2/) | [infer.py](tianyi/models/open_niji_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7125 |
 | [OmniConsistency (M001860)](tianyi/models/omniconsistency/) | [infer.py](tianyi/models/omniconsistency/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.468 |

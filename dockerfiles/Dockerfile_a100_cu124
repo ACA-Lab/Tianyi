@@ -4525,3 +4525,13 @@ RUN root=/opt/tianyi/wan-dancer \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
         loguru==0.7.2 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4
 LABEL io.github.aca-lab.tianyi.wan-dancer=1
+
+ARG FLEXIACT_REVISION=de9fe1d536732c4d1a384577b5ae54f8fc1730d7
+RUN root=/opt/tianyi/flexiact \
+    && source="https://raw.githubusercontent.com/shiyi-zh0408/FlexiAct/$FLEXIACT_REVISION" \
+    && mkdir -p "$root/models" "$root/scripts" \
+    && for file in LICENSE models/FlexiAct_processor.py models/attention_processor.py \
+        models/autoencoder_kl_cogvideox.py models/my_CogVideoI2V.py models/my_pipeline_i2v.py scripts/utils.py; do \
+        curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
+    done
+LABEL io.github.aca-lab.tianyi.flexiact=1
