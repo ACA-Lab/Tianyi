@@ -2,7 +2,7 @@
   "checkpoint": {
     "repo_id": "sazyou-roukaku/BracingEvoMix",
     "revision": "fc6b0c84c209824bcf961185ec3f4b9c1c591699",
-    "filename": "BracingEvoMix_v2.safetensors"
+    "filename": "BracingEvoMix_v1.safetensors"
   },
   "pipeline_config": {
     "repo_id": "AI-ModelScope/stable-diffusion-v1-5",

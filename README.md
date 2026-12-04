@@ -1350,7 +1350,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX.1 Merged (M001777)](tianyi/models/flux_1_merged/) | [infer.py](tianyi/models/flux_1_merged/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.95 |
 | [Mochi Dissolve LoRA (M001778)](tianyi/models/mochi_lora_dissolve/) | [infer.py](tianyi/models/mochi_lora_dissolve/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.675083 |
 | [White-box Cartoonizer (M001779)](tianyi/models/whitebox_cartoonizer/) | [infer.py](tianyi/models/whitebox_cartoonizer/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.398 |
-| [BracingEvoMix v2 (M001780)](tianyi/models/bracing_evo_mix_v2/) | [infer.py](tianyi/models/bracing_evo_mix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
+| [BracingEvoMix v1 (M001780)](tianyi/models/bracing_evo_mix_v1/) | [infer.py](tianyi/models/bracing_evo_mix_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [Chilled Remix v2 (M001781)](tianyi/models/chilled_remix/) | [infer.py](tianyi/models/chilled_remix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [LittleStepMix v1 (M001782)](tianyi/models/little_step_mix_v1/) | [infer.py](tianyi/models/little_step_mix_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [Pokémon DDPM 32 (M001783)](tianyi/models/pokemon_ddpm_32/) | [infer.py](tianyi/models/pokemon_ddpm_32/infer.py) | [evaluate.py · PyTorch FID/KID (Gen IX)](evaluation/clean_fid/evaluate.py) | FID=191.524630; KID=0.07250556 ± 0.00757875（生成100/参考240；跨来源探索性小样本估计） |

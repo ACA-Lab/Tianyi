@@ -1,4 +1,4 @@
-"""Generate images with BracingEvoMix v2."""
+"""Generate images with BracingEvoMix v1."""
 
 from functools import partial
 from pathlib import Path
