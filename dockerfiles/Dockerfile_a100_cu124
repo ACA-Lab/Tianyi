@@ -3206,3 +3206,18 @@ RUN root=/opt/tianyi/dcm \
         diffusers==0.33.1 transformers==4.50.2 liger-kernel==0.4.1 \
     && rm /tmp/dcm.tgz
 LABEL io.github.aca-lab.tianyi.dcm=1
+
+# Native SANA-Video shares the SANA source and MMCV/FLA packages.
+RUN . /opt/tianyi/model-sources.env \
+    && root=/opt/tianyi/sana \
+    && source="Sana-$SANA_IMAGE_REVISION" \
+    && curl -fsSL "https://codeload.github.com/NVlabs/Sana/tar.gz/$SANA_IMAGE_REVISION" -o /tmp/sana-video.tgz \
+    && tar -xzf /tmp/sana-video.tgz -C "$root" --strip-components=1 \
+        "$source/inference_video_scripts/inference_sana_video.py" \
+        "$source/configs/sana_video_config/Sana_2000M_480px_AdamW_fsdp.yaml" \
+        "$source/configs/sana_video_config/Sana_2000M_720px_ltx2vae_AdamW_fsdp.yaml" \
+    && sed -i 's|"gemma-2-2b-it": "Efficient-Large-Model/gemma-2-2b-it",|"gemma-2-2b-it": os.environ.get("SANA_GEMMA_PATH", "Efficient-Large-Model/gemma-2-2b-it"),|' \
+        "$root/diffusion/model/builder.py" \
+    && python -m pip install --no-deps --target /opt/tianyi/sana-video-deps diffusers==0.37.1 \
+    && rm /tmp/sana-video.tgz
+LABEL io.github.aca-lab.tianyi.sana-video=1

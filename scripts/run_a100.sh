@@ -360,6 +360,12 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sana:/opt/tianyi/sana-deps:/opt/tianyi/native-gemma-deps:/opt/tianyi/diffusers039)
                 ;;
+            a100-cu124-sana-video)
+                required_label=io.github.aca-lab.tianyi.sana-video
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sana:/opt/tianyi/sana-deps:/opt/tianyi/native-gemma-deps:/opt/tianyi/sana-video-deps:/opt/tianyi/flash-attn
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-pixeldit-c2i)
                 required_label=io.github.aca-lab.tianyi.pixeldit-c2i
                 required_value=1

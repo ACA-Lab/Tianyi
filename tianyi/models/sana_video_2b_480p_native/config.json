@@ -1,0 +1,25 @@
+{
+  "author_config": "configs/sana_video_config/Sana_2000M_480px_AdamW_fsdp.yaml",
+  "checkpoint": {
+    "repo_id": "Efficient-Large-Model/SANA-Video_2B_480p",
+    "revision": "7dd4f2fcddc7db57597238d728e1f430129827ff",
+    "filename": "checkpoints/SANA_Video_2B_480p.pth"
+  },
+  "vae": {
+    "repo_id": "Efficient-Large-Model/SANA-Video_2B_480p",
+    "revision": "7dd4f2fcddc7db57597238d728e1f430129827ff",
+    "filename": "vae/Wan2.1_VAE.pth"
+  },
+  "sampling": {
+    "custom_height_width": [480, 832],
+    "num_frames": 81,
+    "fps": 16,
+    "step": 50,
+    "cfg_scale": 6,
+    "motion_score": 30,
+    "flow_shift": 8,
+    "sampling_algo": "flow_dpm-solver",
+    "use_resolution_binning": true
+  },
+  "vbench_decoded_frames": 81
+}
