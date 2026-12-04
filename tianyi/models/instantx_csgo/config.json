@@ -1,0 +1,70 @@
+{
+  "base": {
+    "repo_id": "AI-ModelScope/stable-diffusion-xl-base-1.0",
+    "revision": "3bc892782d6062ef9e880390ee8b2d5d69273f38",
+    "files": {
+      "model_index.json": "a40ca00944bb33ea9281580f50d009d1e23a434173c0e4e234bb90bd75178874",
+      "scheduler/scheduler_config.json": "af3e45a949aff8b8341ab8b811429ec03fee857a700a1d9477363e4fff9666e2",
+      "text_encoder/config.json": "39b8b2e4b1949e36969caa425b6c81c68bace99198dd9078ce05d16ad401fe7f",
+      "text_encoder/model.safetensors": "5c3d6454dd2d23414b56aa1b5858a72487a656937847b6fea8d0606d7a42cdbc",
+      "text_encoder_2/config.json": "a892d1c3a69a7e9247a24de2bc1d5891e3109a54696e53be20093af671072c34",
+      "text_encoder_2/model.safetensors": "3a6032f63d37ae02bbc74ccd6a27440578cd71701f96532229d0154f55a8d3ff",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+      "tokenizer/tokenizer_config.json": "19d7b034cb0cc3ce9766c2231373ab8aa8991fc72e2c8f76558bfaae3de0d563",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "tokenizer_2/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer_2/special_tokens_map.json": "f118ab3a983206e4f32583448de6bd6aae4ee21869135cef1f5848a753cdaab6",
+      "tokenizer_2/tokenizer_config.json": "c9d23941f76a41cbd50eda9290f57be7828f0a7a677939e9ef181f7e12bd1bdf",
+      "tokenizer_2/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "unet/config.json": "30ebc70750223e59006f7f2b4e1e6c102570aa19a9c4ae3e1fbe7591332dbae6",
+      "unet/diffusion_pytorch_model.safetensors": "357650fbfb3c7b4d94c1f5fd7664da819ad1ff5a839430484b4ec422d03f710a"
+    }
+  },
+  "vae": {
+    "repo_id": "madebyollin/sdxl-vae-fp16-fix",
+    "revision": "207b116dae70ace3637169f1ddd2434b91b3a8cd",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "tile": {
+    "config": {
+      "repo_id": "TTPlanet/TTPLanet_SDXL_Controlnet_Tile_Realistic",
+      "revision": "37f1c4575b543fb2036e39f5763d082fdd135318",
+      "filename": "config.json"
+    },
+    "weights": {
+      "repo_id": "TTPlanet/TTPLanet_SDXL_Controlnet_Tile_Realistic",
+      "revision": "37f1c4575b543fb2036e39f5763d082fdd135318",
+      "filename": "TTPLANET_Controlnet_Tile_realistic_v2_fp16.safetensors"
+    }
+  },
+  "encoder": {
+    "repo_id": "h94/IP-Adapter",
+    "revision": "018e402774aeeddd60609b4ecdb7e298259dc729",
+    "allow_patterns": [
+      "sdxl_models/image_encoder/config.json",
+      "sdxl_models/image_encoder/model.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "InstantX/CSGO",
+    "revision": "e45bee79a03704a0a210551fde2d1d84c0007dd2",
+    "filename": "csgo_4_32.bin"
+  },
+  "style_reference": "https://raw.githubusercontent.com/instantX-research/CSGO/fefec09cf680d9796b92a64282ceb12501b9f977/assets/img_1.png",
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 10.0,
+    "content_scale": 1.0,
+    "style_scale": 1.0,
+    "controlnet_conditioning_scale": 0.01,
+    "negative_prompt": "text, watermark, lowres, low quality, worst quality, deformed, glitch, low contrast, noisy, saturation, blurry",
+    "num_samples": 1,
+    "num_images_per_prompt": 1
+  }
+}

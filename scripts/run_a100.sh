@@ -935,6 +935,11 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.f-lite
                 required_value=1
                 ;;
+            a100-cu124-instantx-csgo)
+                required_label=io.github.aca-lab.tianyi.instantx-csgo
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/instantx-csgo:/opt/tianyi/live2diff/deps)
+                ;;
             a100-cu124-instantx-flux-ip-adapter)
                 required_label=io.github.aca-lab.tianyi.instantx-flux-ip-adapter
                 required_value=1

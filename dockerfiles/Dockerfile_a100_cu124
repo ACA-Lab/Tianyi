@@ -3617,3 +3617,14 @@ RUN root=/opt/tianyi/instantx-flux-ip-adapter \
         curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
     done
 LABEL io.github.aca-lab.tianyi.instantx-flux-ip-adapter=1
+
+# CSGO and Live2Diff use the same Diffusers 0.25.1 runtime.
+ARG INSTANTX_CSGO_REVISION=fefec09cf680d9796b92a64282ceb12501b9f977
+COPY instantx-csgo-content.patch /tmp/instantx-csgo-content.patch
+RUN root=/opt/tianyi/instantx-csgo \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/instantX-research/CSGO/tar.gz/$INSTANTX_CSGO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "CSGO-$INSTANTX_CSGO_REVISION/ip_adapter" "CSGO-$INSTANTX_CSGO_REVISION/README.md" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/instantx-csgo-content.patch \
+    && rm /tmp/instantx-csgo-content.patch
+LABEL io.github.aca-lab.tianyi.instantx-csgo=1

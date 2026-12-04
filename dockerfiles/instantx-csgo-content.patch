@@ -1,0 +1,10 @@
+--- a/ip_adapter/ip_adapter.py
++++ b/ip_adapter/ip_adapter.py
+@@ -368,6 +368,7 @@
+                     if block_name in name:
+                         # selected = True
+                         if selected is False:
++                            selected = True
+                             attn_procs[name] = IP_CS_AttnProcessor(
+                                 hidden_size=hidden_size,
+                                 cross_attention_dim=cross_attention_dim,
