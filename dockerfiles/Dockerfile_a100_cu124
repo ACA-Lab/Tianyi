@@ -4124,3 +4124,15 @@ RUN root=/opt/tianyi/omniconsistency \
     && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python \
         -c "from src_inference.pipeline import FluxPipeline; from src_inference.lora_helper import set_single_lora"
 LABEL io.github.aca-lab.tianyi.omniconsistency=1
+
+ARG SYNCNET_REVISION=907c0b579c2e2d83f0eae1b2ac9e720cde4e5623
+RUN root=/opt/tianyi/syncnet \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/joonson/syncnet_python/tar.gz/$SYNCNET_REVISION" -o /tmp/syncnet.tgz \
+    && tar -xzf /tmp/syncnet.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/SyncNetInstance.py' '*/SyncNetModel.py' '*/run_pipeline.py' '*/detectors' '*/LICENSE.md' \
+    && rm /tmp/syncnet.tgz \
+    && /usr/bin/python3 -m pip install --no-deps --target "$root/deps" \
+        scenedetect==0.6.7.1 python_speech_features==0.6 click==8.1.8 tqdm==4.70.1 \
+    && PYTHONPATH="$root:$root/deps" /usr/bin/python3 -c "from SyncNetInstance import SyncNetInstance; from scenedetect import SceneManager"
+LABEL io.github.aca-lab.tianyi.syncnet=1

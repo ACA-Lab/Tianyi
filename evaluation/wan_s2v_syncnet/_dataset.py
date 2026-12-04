@@ -1,0 +1,73 @@
+"""Prepare the 15 fixed speech clips and portrait for the SyncNet evaluation."""
+
+import hashlib
+import json
+import subprocess
+import tarfile
+from pathlib import Path
+
+from torch.hub import download_url_to_file, get_dir
+
+from evaluation.commons_portraits.data import references
+
+FIXTURES = Path(__file__).with_name("fixtures.json")
+
+
+def prepare(output):
+    fixture = json.loads(FIXTURES.read_text())
+    cache = Path(get_dir()) / "datasets" / "librispeech-test-clean.tar.gz"
+    if not cache.is_file():
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        source = fixture["archive"]
+        download_url_to_file(source["url"], str(cache), hash_prefix=source["sha256"])
+
+    inputs = output / "inputs"
+    inputs.mkdir(parents=True, exist_ok=True)
+    portrait = inputs / "portrait.png"
+    _, image = next(references(positions={fixture["portrait_position"]}))
+    image.save(portrait)
+
+    selected = {clip["source_member"] for clip in fixture["clips"]}
+    with tarfile.open(cache, "r|gz") as archive:
+        speech = {
+            member.name: archive.extractfile(member).read()
+            for member in archive
+            if member.name in selected
+        }
+    with (output / "requests.jsonl").open("w") as requests:
+        for position, clip in enumerate(fixture["clips"]):
+            data = speech[clip["source_member"]]
+            if hashlib.sha256(data).hexdigest() != clip["sha256"]:
+                raise ValueError(f"LibriSpeech source changed: {clip['source_member']}")
+            audio = inputs / f"speech-{position:02d}.wav"
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-y",
+                    "-i",
+                    "pipe:0",
+                    "-c:a",
+                    "pcm_s16le",
+                    "-ar",
+                    "16000",
+                    "-ac",
+                    "1",
+                    str(audio),
+                ],
+                input=data,
+                check=True,
+            )
+            request = {
+                "image": str(portrait),
+                "audio": str(audio),
+                "prompt": fixture["prompt"],
+                "seed": 42 + position,
+                "output": str(output / "videos" / f"{position:02d}.mp4"),
+            }
+            requests.write(json.dumps(request) + "\n")
+
+
+if __name__ == "__main__":
+    prepare(Path("/outputs"))

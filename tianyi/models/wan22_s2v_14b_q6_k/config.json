@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "repo_id": "QuantStack/Wan2.2-S2V-14B-GGUF",
+      "revision": "f3e3bb574e18741431bc6ba84892f06286c29328",
+      "filename": "Wan2.2-S2V-14B-Q6_K.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.2",
+      "revision": "69124d79c2ca0c667ba55f901081947c94f3dcce",
+      "filename": "split_files/audio_encoders/wav2vec2_large_english_fp16.safetensors",
+      "folder": "audio_encoders"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2"
+  ]
+}

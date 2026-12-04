@@ -23,7 +23,7 @@ rm /usr/lib/x86_64-linux-gnu/libx264.so /usr/lib/x86_64-linux-gnu/libzimg.so
     --pkg-config-flags=--static --enable-protocol=file,pipe --enable-demuxer=mov,rawvideo,image2,matroska,wav \
     --enable-decoder=libdav1d,h264,hevc,rawvideo,mjpeg,png,ffv1,aac,pcm_s16le \
     --enable-parser=av1,h264,hevc,mjpeg,png,aac --enable-encoder=libx264,png,rawvideo,ffv1,aac,wrapped_avframe \
-    --enable-muxer=mp4,image2,hash,rawvideo,matroska,null --enable-filter=fps,scale,pad,format,crop,setsar,colorbalance,eq,gblur,aresample,aformat,anull,select,setpts,ssim,zscale \
+    --enable-muxer=mp4,image2,hash,rawvideo,matroska,null --enable-filter=fps,scale,pad,format,crop,setsar,colorbalance,eq,gblur,aresample,aformat,anull,select,setpts,asetpts,trim,atrim,ssim,zscale \
     --extra-ldflags=-static --extra-libs="-lpthread -lm -ldl"
 make -j4 ffmpeg
 cp ffmpeg /opt/ffmpeg44/bin/
