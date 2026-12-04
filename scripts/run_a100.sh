@@ -293,6 +293,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/varedit:/opt/tianyi/varedit/deps:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-trackdiffusion)
+                required_label=io.github.aca-lab.tianyi.trackdiffusion
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/trackdiffusion/third_party/diffusers/src:/opt/tianyi/trackdiffusion:/opt/tianyi/trackdiffusion/deps
+                             -e ADD_INS_EMBED=true -e open_time_embedding=learnable_frame -e open_box_attn=disable
+                             -e dynamic_size=disable -e enc_only=false -e dec_only=false -e injector_on=dec_fuse
+                             -e self_on=false -e track_query=false)
+                ;;
             a100-cu124-dreamomni2-gguf)
                 required_label=io.github.aca-lab.tianyi.dreamomni2-gguf
                 required_value=1

@@ -4470,3 +4470,15 @@ RUN root=/opt/tianyi/varedit && mkdir -p "$root" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
         'from infer import generate_image, load_model; from infinity.models.bsq_vae.vae import vae_model'
 LABEL io.github.aca-lab.tianyi.varedit=1
+
+ARG TRACKDIFFUSION_REVISION=a5258136604621ae5a41ffafd338cb29812dee7c
+RUN root=/opt/tianyi/trackdiffusion && mkdir -p "$root" \
+    && source="TrackDiffusion-$TRACKDIFFUSION_REVISION" \
+    && curl -fsSL "https://codeload.github.com/pixeli99/TrackDiffusion/tar.gz/$TRACKDIFFUSION_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/models" "$source/pipelines" "$source/third_party/diffusers/src" "$source/third_party/diffusers/LICENSE" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        transformers==4.40.2 tokenizers==0.19.1 huggingface-hub==0.25.2 accelerate==0.30.1 \
+    && PYTHONPATH="$root/third_party/diffusers/src:$root:$root/deps" /opt/python310/bin/python -c \
+        'from models.unet_3d_condition_gligen import UNet3DConditionModel; from pipelines.pipeline_text_to_video_synth import TextToVideoSDPipeline'
+LABEL io.github.aca-lab.tianyi.trackdiffusion=1

@@ -1,0 +1,38 @@
+{
+  "checkpoint": {
+    "repo_id": "pengxiang/trackdiffusion_ytvis",
+    "revision": "d5a6bc0c500da9a341e78c26cd93dcc476775c00",
+    "allow_patterns": ["modelscope_ft/unet/*"]
+  },
+  "base": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "allow_patterns": ["vae/config.json", "vae/diffusion_pytorch_model.fp16.safetensors"]
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": ["config.json", "model.safetensors", "merges.txt", "vocab.json"]
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1
+  },
+  "sampling": {
+    "width": 384,
+    "height": 256,
+    "num_frames": 16,
+    "num_inference_steps": 50,
+    "guidance_scale": 1.2
+  },
+  "track_slots": 20,
+  "vbench_decoded_frames": 16
+}
