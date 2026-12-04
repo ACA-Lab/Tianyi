@@ -1,0 +1,46 @@
+{
+  "controlnet": {
+    "repo_id": "BertChristiaens/controlnet-seg-room",
+    "revision": "eec5f17a97c1f266172d3ab531d675fbe6682ce9",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model.bin"
+    ]
+  },
+  "inpainting": {
+    "repo_id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+    "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+    "allow_patterns": [
+      "model_index.json",
+      "feature_extractor/preprocessor_config.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/pytorch_model.bin",
+      "tokenizer/merges.txt",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/tokenizer_config.json",
+      "tokenizer/vocab.json",
+      "unet/config.json",
+      "unet/diffusion_pytorch_model.bin",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.bin"
+    ]
+  },
+  "segmentation": {
+    "repo_id": "openmmlab/upernet-convnext-small",
+    "revision": "550b68d291f9a7e4874065c6eec0676b2ba821e6",
+    "allow_patterns": [
+      "config.json",
+      "preprocessor_config.json",
+      "pytorch_model.bin"
+    ]
+  },
+  "sampling": {
+    "negative_prompt": "lowres, watermark, banner, logo, watermark, contactinfo, text, deformed, blurry, blur, out of focus, out of frame, surreal, ugly",
+    "guidance_scale": 7.0,
+    "num_inference_steps": 50,
+    "strength": 1.0,
+    "controlnet_conditioning_scale": 1.0,
+    "num_images_per_prompt": 1
+  }
+}

@@ -3153,3 +3153,20 @@ RUN root=/opt/tianyi/xverse \
         diffusers==0.32.2 optimum-quanto==0.2.7 webdataset==0.2.111 braceexpand==0.1.7 \
     && rm /tmp/xverse.tgz
 LABEL io.github.aca-lab.tianyi.xverse=1
+
+# The room ControlNet's original inpainting pipeline uses Torch 1.13 and xFormers 0.0.16.
+ARG SEG_ROOM_REVISION=ba749e75940f6f90a123e8b0824fbd1fd2ab1379
+RUN root=/opt/tianyi/seg-room \
+    && mkdir -p "$root" \
+    && source="https://huggingface.co/spaces/controlnet-interior-design/controlnet-seg/resolve/$SEG_ROOM_REVISION" \
+    && for file in README.md colors.py helpers.py stable_diffusion_controlnet_inpaint_img2img.py; do \
+        curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && /usr/bin/python3 -m pip install --no-deps --target "$root/deps" \
+        torch==1.13.1 torchvision==0.14.1 xformers==0.0.16 \
+        nvidia-cublas-cu11==11.10.3.66 nvidia-cuda-runtime-cu11==11.7.99 \
+        nvidia-cudnn-cu11==8.5.0.96 nvidia-cuda-nvrtc-cu11==11.7.99 \
+        diffusers==0.15.0 transformers==4.28.0 tokenizers==0.13.3 \
+        accelerate==0.18.0 huggingface-hub==0.14.1 scipy==1.10.0 \
+        opencv-python-headless==4.7.0.72 pyre-extensions==0.0.23 typing-inspect==0.8.0
+LABEL io.github.aca-lab.tianyi.seg-room=1

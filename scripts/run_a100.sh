@@ -35,6 +35,13 @@ case "$profile" in
         runtime_env=(-e PATH="/usr/local/cuda-12.4/bin:$system_path" -e LD_LIBRARY_PATH="$libs" -e BNB_CUDA_VERSION=123 -e OMP_NUM_THREADS=1)
         case "$1" in python|python3) shift; set -- /usr/bin/python3 "$@" ;; esac
         ;;
+    a100-cu124-seg-room)
+        profile=a100-cu124
+        required_label=io.github.aca-lab.tianyi.seg-room
+        required_value=1
+        runtime_env=(-e PYTHONPATH=/opt/tianyi/seg-room:/opt/tianyi/seg-room/deps)
+        case "$1" in python|python3) shift; set -- /usr/bin/python3 "$@" ;; esac
+        ;;
     a100-cu124-loger)
         profile=a100-cu124
         runtime_env=(-e PATH="/usr/local/cuda-12.4/bin:$system_path")

@@ -164,6 +164,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [CLIP4Clip WebVid150K (M001791)](tianyi/models/clip4clip/) | [infer.py](tianyi/models/clip4clip/infer.py) | [evaluate.py · MSR-VTT-15 text-to-video R@1](evaluation/msrvtt_clip4clip/evaluate.py) | 0.6 |
 | [VidXTend (M000203)](tianyi/models/vidxtend/) | [infer.py](tianyi/models/vidxtend/infer.py) | [evaluate.py · MSR-VTT next-eight-frame PSNR](evaluation/msrvtt_vidxtend/evaluate.py) | 12.96001432575204 dB |
 | [Modern Architecture 32 (M000204)](tianyi/models/modern_architecture_32/) | [infer.py](tianyi/models/modern_architecture_32/infer.py) | [evaluate.py · External architecture FID](evaluation/clean_fid/evaluate.py) | 354.31983698750037 |
+| [Room Segmentation ControlNet (M000207)](tianyi/models/controlnet_seg_room/) | [infer.py](tianyi/models/controlnet_seg_room/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.502 |
 | [KoolCogVideoX-2B (M000208)](tianyi/models/kool_cogvideox_2b/) | [infer.py](tianyi/models/kool_cogvideox_2b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.658795 |
 | [Helios-Base (M000211)](tianyi/models/helios_base/) | [infer.py](tianyi/models/helios_base/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.583533 |
 | [Helios-Distilled (M000212)](tianyi/models/helios_distilled/) | [infer.py](tianyi/models/helios_distilled/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.314385 |
