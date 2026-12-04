@@ -1000,6 +1000,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [CharHelper (M001234)](tianyi/models/charhelper/) | [infer.py](tianyi/models/charhelper/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.312500 |
 | [Mann-E Dreams (M001235)](tianyi/models/mann_e_dreams/) | [infer.py](tianyi/models/mann_e_dreams/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Manojb Stable Diffusion 2.1 Base (M001236)](tianyi/models/manojb_sd21_base/) | [infer.py](tianyi/models/manojb_sd21_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [FLUX.1 Layout ControlNet (M001237)](tianyi/models/flux_1_layout_controlnet/) | [infer.py](tianyi/models/flux_1_layout_controlnet/infer.py) | [evaluate.py · SpatialGen single-image PSNR](evaluation/spatialgen_layout/evaluate.py) | 10.85311857587945 dB |
 | [InstructIR (M001239)](tianyi/models/instructir/) | [infer.py](tianyi/models/instructir/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.434 |
 | [InfiniteZoom Mochi (M001241)](tianyi/models/infinite_zoom_mochi/) | [infer.py](tianyi/models/infinite_zoom_mochi/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.721542 |
 | [Cinemo (M001243)](tianyi/models/cinemo/) | [infer.py](tianyi/models/cinemo/infer.py) | [evaluate.py · VBench-I2V 10-dimension mean](evaluation/vbench_i2v/evaluate.py) | 0.811726 |

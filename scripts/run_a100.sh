@@ -63,6 +63,10 @@ case "$profile" in
         runtime_env=(-e PYTHONPATH=/opt/tianyi/annotators-openpose)
         ;;
     a100-cu117-eval) profile=a100-cu117 ;;
+    a100-cu117-eval-cpu)
+        profile=a100-cu117
+        use_gpu=false
+        ;;
     a100-cu117-handpose-eval)
         profile=a100-cu117
         use_gpu=false

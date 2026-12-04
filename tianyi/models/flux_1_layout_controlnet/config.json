@@ -1,0 +1,14 @@
+{
+  "controlnet": {
+    "repo_id": "manycore-research/FLUX.1-Layout-ControlNet",
+    "revision": "959cc24751d52088a6d70f6e9fe521c793324e6c"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 8,
+    "guidance_scale": 7,
+    "controlnet_conditioning_scale": 0.7,
+    "max_sequence_length": 256
+  }
+}
