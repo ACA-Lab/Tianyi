@@ -3042,3 +3042,20 @@ RUN root=/opt/tianyi/magictime && mkdir -p "$root" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/xformers-029p2" /opt/python310/bin/python -c \
         'from inference_magictime import MagicTimePipeline; from swift import Swift; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None'
 LABEL io.github.aca-lab.tianyi.magictime=1
+
+# The Hummingbird 0.9B checkpoint references the upstream VideoCrafter classes.
+ARG HUMMINGBIRD_REVISION=cef62066c1d4ddc7475518d5d10a5abb48ddefc2
+RUN root=/opt/tianyi/hummingbird && mkdir -p "$root" \
+    && source="Hummingbird-$HUMMINGBIRD_REVISION" \
+    && turbo="$source/t2v/acceleration/t2v-turbo" \
+    && curl -fsSL "https://codeload.github.com/AMD-AGI/Hummingbird/tar.gz/$HUMMINGBIRD_REVISION" -o /tmp/hummingbird.tgz \
+    && tar -xzf /tmp/hummingbird.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/NOTICES" \
+        "$source/t2v/configs/inference_t2v_512_v2.0_distil_09B.yaml" \
+        "$turbo/lvdm" "$turbo/pipeline" "$turbo/scheduler" "$turbo/utils" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        open-clip-torch==2.24.0 pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
+    && rm /tmp/hummingbird.tgz \
+    && PYTHONPATH="$root/t2v/acceleration/t2v-turbo:$root/deps:/opt/tianyi/kolors-inpaint" /opt/python310/bin/python -c \
+        'from pipeline.t2v_turbo_vc2_pipeline import T2VTurboVC2Pipeline; from lvdm.modules.networks.openaimodel3d_t2v_jun_09B import UNetModel; from lvdm.modules.encoders.condition import FrozenOpenCLIPEmbedder'
+LABEL io.github.aca-lab.tianyi.hummingbird=1
