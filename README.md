@@ -197,6 +197,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX.2 Small Decoder (M000245)](tianyi/models/flux2_small_decoder/) | [infer.py](tianyi/models/flux2_small_decoder/infer.py) | [evaluate.py · 42-portrait reconstruction](evaluation/commons_football_reconstruction/evaluate.py) | 33.518531 |
 | [Graphic Novel Illustration (M000246)](tianyi/models/graphic_novel_illustration/) | [infer.py](tianyi/models/graphic_novel_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Storyboard Sketch (M000247)](tianyi/models/storyboard_sketch/) | [infer.py](tianyi/models/storyboard_sketch/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.40625 |
+| [Anima Pencil XL v5 (M000248)](tianyi/models/anima_pencil_xl/) | [infer.py](tianyi/models/anima_pencil_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8875 |
 | [Blue Pencil v9b (M000249)](tianyi/models/blue_pencil_v9b/) | [infer.py](tianyi/models/blue_pencil_v9b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.71875 |
 | [CoMPaSS FLUX.1 (M000251)](tianyi/models/compass_flux_1/) | [infer.py](tianyi/models/compass_flux_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
 | [Vec2Face (M000253)](tianyi/models/vec2face/) | [infer.py](tianyi/models/vec2face/infer.py) | [evaluate.py · Clean-FID](evaluation/clean_fid/evaluate.py) | 222.622681 |

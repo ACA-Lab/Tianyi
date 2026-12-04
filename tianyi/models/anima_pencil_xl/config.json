@@ -1,0 +1,19 @@
+{
+  "checkpoint": {
+    "repo_id": "bluepen5805/anima_pencil-XL",
+    "revision": "d5cf6661bd6a7dbb18158b6e1d766a8dd7aa1a7e",
+    "filename": "anima_pencil-XL-v5.0.0.safetensors"
+  },
+  "torch_dtype": "float16",
+  "load_options": {
+    "use_safetensors": true
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "generator_device": "cpu"
+  }
+}
