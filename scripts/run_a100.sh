@@ -88,6 +88,12 @@ case "$profile" in
                 GPU_ID=${GPU_ID:-0,1}
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lumina-video:/opt/tianyi/lumina-video/deps:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-magictime)
+                required_label=io.github.aca-lab.tianyi.magictime
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/magictime:/opt/tianyi/magictime/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/xformers-029p2
+                             -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1)
+                ;;
             a100-cu124-void|a100-cu124-void-score)
                 required_label=io.github.aca-lab.tianyi.void
                 required_value=1

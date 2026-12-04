@@ -3026,3 +3026,19 @@ RUN root=/opt/tianyi/lumina-video && mkdir -p "$root" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
         'from generate import VideoSampler; from flash_attn import flash_attn_varlen_func'
 LABEL io.github.aca-lab.tianyi.lumina-video=1
+
+# MagicTime uses the original Diffusers pipeline and Swift LoRA loaders.
+ARG MAGICTIME_REVISION=3b8f6bdad9b02a96da828cde9d242267538faa8b
+COPY magictime/text-encoder.patch /tmp/magictime.patch
+RUN root=/opt/tianyi/magictime && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/PKU-YuanGroup/MagicTime/tar.gz/$MAGICTIME_REVISION" -o /tmp/magictime.tgz \
+    && tar -xzf /tmp/magictime.tgz -C "$root" --strip-components=1 \
+    && patch -p1 --fuzz=0 -d "$root" -i /tmp/magictime.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        ms-swift==2.0.0 diffusers==0.11.1 transformers==4.38.2 tokenizers==0.15.2 \
+        huggingface-hub==0.25.2 peft==0.9.0 accelerate==0.28.0 \
+        nltk==3.9.2 rouge==1.0.1 joblib==1.5.3 tensorboard==2.21.0 absl-py==2.3.1 \
+    && rm /tmp/magictime.tgz /tmp/magictime.patch \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/xformers-029p2" /opt/python310/bin/python -c \
+        'from inference_magictime import MagicTimePipeline; from swift import Swift; from xformers import _cpp_lib; assert _cpp_lib._cpp_library_load_exception is None'
+LABEL io.github.aca-lab.tianyi.magictime=1

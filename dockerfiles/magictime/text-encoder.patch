@@ -1,0 +1,5 @@
+--- a/utils/util.py
++++ b/utils/util.py
+@@ -131 +131 @@
+-        magictime_pipeline.text_encoder = convert_ldm_clip_checkpoint(dreambooth_state_dict)
++        magictime_pipeline.text_encoder = convert_ldm_clip_text_model(magictime_pipeline.text_encoder, dreambooth_state_dict)

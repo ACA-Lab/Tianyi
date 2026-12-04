@@ -162,6 +162,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Helios-Base (M000211)](tianyi/models/helios_base/) | [infer.py](tianyi/models/helios_base/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.583533 |
 | [Helios-Distilled (M000212)](tianyi/models/helios_distilled/) | [infer.py](tianyi/models/helios_distilled/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.314385 |
 | [Helios-Mid (M000213)](tianyi/models/helios_mid/) | [infer.py](tianyi/models/helios_mid/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.302630 |
+| [MagicTime (M000214)](tianyi/models/magictime/) | [infer.py](tianyi/models/magictime/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.718455 |
 | [Golf Course Generator (M000215)](tianyi/models/golf_course_generator/) | [infer.py](tianyi/models/golf_course_generator/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [JiT-H/32 Diffusers (M000216)](tianyi/models/jit_h_32/) | [infer.py](tianyi/models/jit_h_32/infer.py) | [evaluate.py · Clean-FID (ImageNet 207)](evaluation/clean_fid/evaluate.py) | 87.90062678914127 |
 | [FLUX Dreamscape LoRA (M000217)](tianyi/models/flux_dreamscape/) | [infer.py](tianyi/models/flux_dreamscape/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.83125 |
