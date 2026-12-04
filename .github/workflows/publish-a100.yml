@@ -53,10 +53,14 @@ jobs:
     if: ${{ !cancelled() && (inputs.cuda == 'cu117' || needs.cache-cuda-extensions.result == 'success') }}
     runs-on: ubuntu-latest
     env:
-      CUDA_PROFILE: ${{ inputs.cuda }}
       IMAGE: ghcr.io/aca-lab/tianyi:a100-${{ inputs.cuda }}
     steps:
       - uses: actions/checkout@v7
+      - name: Free disk space for the CUDA 12.4 build
+        if: inputs.cuda == 'cu124'
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /usr/local/swift
+          df -h /
       - name: Set up the builder
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -74,33 +78,29 @@ jobs:
             --cache-from "type=registry,ref=$cache" \
             --cache-to "type=registry,ref=$cache,mode=max,ignore-error=true" \
             --output type=cacheonly dockerfiles/
-      - name: Build the A100 image
+      - name: Build and publish the CUDA 12.4 image
+        if: inputs.cuda == 'cu124'
         run: |
-          cache=()
-          if [ "$CUDA_PROFILE" = cu124 ]; then
-            for target in candle_video_build turbowan13_build trellis2_build triplanegaussian_build transformer_engine_build; do
-              cache+=(--cache-from "type=registry,ref=$IMAGE-$target-cache")
-            done
-          fi
-          docker buildx build --builder tianyi-a100 --load --progress plain "${cache[@]}" \
-            -f "dockerfiles/Dockerfile_a100_$CUDA_PROFILE" \
+          cache=(--cache-from "type=registry,ref=$IMAGE-buildcache")
+          for target in candle_video_build turbowan13_build trellis2_build triplanegaussian_build transformer_engine_build; do
+            cache+=(--cache-from "type=registry,ref=$IMAGE-$target-cache")
+          done
+          docker buildx build --builder tianyi-a100 --push --progress plain "${cache[@]}" \
+            -f dockerfiles/Dockerfile_a100_cu124 \
+            --label org.opencontainers.image.source=https://github.com/ACA-Lab/Tianyi \
+            --label org.opencontainers.image.revision="${GITHUB_SHA}" \
+            -t "$IMAGE" dockerfiles/
+          docker buildx imagetools inspect "$IMAGE"
+      - name: Build and publish the CUDA 11.7 image
+        if: inputs.cuda == 'cu117'
+        run: |
+          docker buildx build --builder tianyi-a100 --load --progress plain \
+            -f dockerfiles/Dockerfile_a100_cu117 \
             --label org.opencontainers.image.source=https://github.com/ACA-Lab/Tianyi \
             --label org.opencontainers.image.revision="${GITHUB_SHA}" \
             -t "$IMAGE" dockerfiles/
           docker buildx rm tianyi-a100
-      - name: Check the image runtime
-        run: |
-          case "$CUDA_PROFILE" in
-            cu124)
-              docker run --rm --network none "$IMAGE" python3 -m pip check
-              expected_cuda=12.4
-              ;;
-            cu117)
-              docker run --rm --network none "$IMAGE" /opt/tianyi/xdance/bin/ffmpeg -version
-              expected_cuda=11.7
-              ;;
-          esac
+          docker run --rm --network none "$IMAGE" /opt/tianyi/xdance/bin/ffmpeg -version
           docker run --rm --network none "$IMAGE" python3 -c \
-            'import sys, torch, torchvision; assert torch.version.cuda == sys.argv[1]; assert torchvision.extension._has_ops()' "$expected_cuda"
-      - name: Push to GitHub Container Registry
-        run: docker push "$IMAGE"
+            'import torch, torchvision; assert torch.version.cuda == "11.7"; assert torchvision.extension._has_ops()'
+          docker push "$IMAGE"

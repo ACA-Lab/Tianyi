@@ -4687,3 +4687,8 @@ RUN nodes=/opt/ComfyUI/custom_nodes \
     && PYTHONPATH=/opt/tianyi/pano-erp:/opt/tianyi/cosmos-predict2 /opt/comfy/bin/python -c \
         "from diffusers import AutoencoderKLWan; from transformers import Qwen3VLForConditionalGeneration"
 LABEL io.github.aca-lab.tianyi.lingbot-comfy=1
+
+
+# Verify the final image before exporting it to the registry.
+RUN --network=none python3 -m pip check \
+    && python3 -c 'import torch, torchvision; assert torch.version.cuda == "12.4"; assert torchvision.extension._has_ops()'
