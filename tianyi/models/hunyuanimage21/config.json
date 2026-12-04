@@ -1,0 +1,65 @@
+{
+  "checkpoint": {
+    "repo_id": "tencent/HunyuanImage-2.1",
+    "revision": "e435da11d9e8795a25e224c5ba27b099ed45c55b",
+    "allow_patterns": [
+      "dit/hunyuanimage-refiner_fp8.safetensors",
+      "dit/hunyuanimage-refiner_fp8_scale.safetensors",
+      "dit/hunyuanimage2.1_fp8.safetensors",
+      "dit/hunyuanimage2.1_fp8_scale.safetensors",
+      "vae/vae_2_1/config.json",
+      "vae/vae_2_1/pytorch_model.ckpt",
+      "vae/vae_refiner/config.json",
+      "vae/vae_refiner/pytorch_model.pt"
+    ]
+  },
+  "qwen": {
+    "repo_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "allow_patterns": [
+      "chat_template.json",
+      "config.json",
+      "generation_config.json",
+      "merges.txt",
+      "model-00001-of-00005.safetensors",
+      "model-00002-of-00005.safetensors",
+      "model-00003-of-00005.safetensors",
+      "model-00004-of-00005.safetensors",
+      "model-00005-of-00005.safetensors",
+      "model.safetensors.index.json",
+      "preprocessor_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ]
+  },
+  "byt5": {
+    "repo_id": "google/byt5-small",
+    "revision": "68377bdc18a2ffec8a0533fef03b1c513a4dd49d",
+    "allow_patterns": [
+      "config.json",
+      "pytorch_model.bin",
+      "special_tokens_map.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "glyph": {
+    "repo_id": "AI-ModelScope/Glyph-SDXL-v2",
+    "revision": "b51a8604c03c9a4e71a389f4c7deeb526320f2e6",
+    "files": {
+      "assets/color_idx.json": "d52364d14204f0fb658575ac92f094210b485aeb6579ac9814097a0e8c4eb513",
+      "assets/multilingual_10-lang_idx.json": "3753b9e132a4b4dac714e55ac90bd6f791874a83fa0f716b1f6f457a9c5a33a1",
+      "checkpoints/byt5_model.pt": "ca8c97c89136f767d4534449bbf3f25296d390574e0af1cc16f09774a901d6db"
+    }
+  },
+  "sampling": {
+    "width": 2048,
+    "height": 2048,
+    "num_inference_steps": 50,
+    "guidance_scale": 3.5,
+    "shift": 5,
+    "negative_prompt": "",
+    "use_refiner": true,
+    "use_reprompt": false
+  }
+}

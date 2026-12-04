@@ -201,6 +201,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d/deps)
                 ;;
+            a100-cu124-hunyuanimage21)
+                required_label=io.github.aca-lab.tianyi.hunyuanimage21
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/hunyuanimage21:/opt/tianyi/deepfloyd-if:/opt/tianyi/transformers-4.56:/opt/tianyi/flash-attn
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-vbvr-ltx23)
                 required_label=io.github.aca-lab.tianyi.vbvr-ltx23
                 required_value=1
