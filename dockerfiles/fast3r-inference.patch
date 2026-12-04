@@ -1,0 +1,17 @@
+--- a/fast3r/models/fast3r.py
++++ b/fast3r/models/fast3r.py
+@@ -35 +35 @@
+-from fast3r.utils import pylogger
++import logging
+@@ -37 +37 @@
+-log = pylogger.RankedLogger(__name__, rank_zero_only=True)
++log = logging.getLogger(__name__)
+--- a/fast3r/utils/__init__.py
++++ b/fast3r/utils/__init__.py
+@@ -6,6 +5,0 @@
+-
+-from fast3r.utils.instantiators import instantiate_callbacks, instantiate_loggers
+-from fast3r.utils.logging_utils import log_hyperparameters
+-from fast3r.utils.pylogger import RankedLogger
+-from fast3r.utils.rich_utils import enforce_tags, print_config_tree
+-from fast3r.utils.utils import extras, get_metric_value, task_wrapper

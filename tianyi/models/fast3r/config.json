@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "jedyang97/Fast3R_ViT_Large_512",
+    "revision": "a2c770b768ceb3a53c36c4f7a3619db0413dc3a1",
+    "allow_patterns": ["config.json", "model.safetensors"]
+  },
+  "image_size": 512,
+  "pnp_iterations": 100
+}

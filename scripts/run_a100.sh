@@ -855,6 +855,12 @@ case "$profile" in
                 runtime_env=(--shm-size=8g -e OMP_NUM_THREADS=4
                              -e PYTHONPATH=/opt/tianyi/freesplatter:/opt/tianyi/lgm/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/parquet19)
                 ;;
+            a100-cu124-fast3r)
+                required_label=io.github.aca-lab.tianyi.fast3r
+                required_value=1
+                runtime_env=(-e OMP_NUM_THREADS=4
+                             -e PYTHONPATH=/opt/tianyi/fast3r:/opt/tianyi/fast3r/deps:/opt/tianyi/parquet19)
+                ;;
             a100-cu124-reloc3r)
                 required_label=io.github.aca-lab.tianyi.reloc3r
                 required_value=1

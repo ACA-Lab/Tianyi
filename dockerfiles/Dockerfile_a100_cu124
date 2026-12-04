@@ -4431,3 +4431,16 @@ RUN root=/opt/tianyi/diffusionlight \
         accelerate==0.21.0 tokenizers==0.15.2 natsort==8.4.0 \
     && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python -c 'import inpaint'
 LABEL io.github.aca-lab.tianyi.diffusionlight=1
+
+ARG FAST3R_REVISION=33104d4b5b8df43795ecded236194958bbdac572
+COPY fast3r-inference.patch fast3r-camera.py /tmp/
+RUN root=/opt/tianyi/fast3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/fast3r/tar.gz/$FAST3R_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/fast3r' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/fast3r-inference.patch \
+    && /opt/python310/bin/python /tmp/fast3r-camera.py "$root" \
+    && rm /tmp/fast3r-inference.patch /tmp/fast3r-camera.py \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" roma==1.6.1 trimesh==4.4.9 \
+    && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python -c \
+        'from fast3r.camera_pose_api import estimate_camera_poses; from fast3r.models.fast3r import Fast3R'
+LABEL io.github.aca-lab.tianyi.fast3r=1
