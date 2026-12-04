@@ -4858,3 +4858,6 @@ LABEL io.github.aca-lab.tianyi.finegrain-placement=1
 
 RUN python -m pip install --no-deps --target /opt/tianyi/magicquill webcolors==1.13
 LABEL io.github.aca-lab.tianyi.magicquill=1
+
+RUN python -m pip install --no-deps --target /opt/tianyi/idm-vton diffusers==0.25.1
+LABEL io.github.aca-lab.tianyi.idm-vton=1

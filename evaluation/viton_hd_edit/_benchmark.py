@@ -21,6 +21,7 @@ def prepare(count, config_file, output):
     (output / "rubrics.json").write_text(json.dumps({settings["edit_type"]: rubric}))
     members = json.loads((ROOT / "members.json").read_text())
     pairs = json.loads((ROOT / "pairs.json").read_text())
+    descriptions = settings.get("garment_descriptions")
     with (
         requests.Session() as session,
         (output / "requests.jsonl").open("w") as requests_file,
@@ -31,6 +32,7 @@ def prepare(count, config_file, output):
                 "condition_image": f"test/image/{person}.jpg",
                 "agnostic_mask": f"test/agnostic-mask/{person}_mask.png",
                 "unpaired_garment": f"test/cloth/{pair['garment']}.jpg",
+                "densepose": f"test/image-densepose/{person}.jpg",
             }
             names["person"] = names["condition_image"]
             names["garment_reference"] = names["unpaired_garment"]
@@ -60,6 +62,8 @@ def prepare(count, config_file, output):
                 "seed": 42 + index,
                 "output": str(output / "images" / f"{sample_id}.png"),
             }
+            if descriptions is not None:
+                request["garment_description"] = descriptions[index]
             requests_file.write(json.dumps(request) + "\n")
 
 

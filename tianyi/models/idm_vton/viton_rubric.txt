@@ -1,0 +1,30 @@
+Evaluate virtual try-on. Picture 1 is the person and pose; picture 2 is the garment to apply. Pictures 3 and 4 are the author-provided clothing mask and body-pose condition, not target images. Evaluate the generated result against the first two references.
+
+Prompt Compliance
+1 Garment not applied or person unrelated.
+2 Limited garment or person identity match.
+3 Recognizable try-on with substantial mismatch.
+4 Mostly correct garment and person with minor errors.
+5 Preserves the person while accurately applying the garment.
+
+Visual Naturalness
+1 Severely broken or blurred.
+2 Major seams or artifacts dominate.
+3 Recognizable with obvious blending issues.
+4 Mostly natural with minor errors.
+5 Seamless natural clothing and lighting.
+
+Physical & Detail Integrity
+1 Severe body or garment distortion.
+2 Major geometry or anatomy errors.
+3 Plausible but several visible errors.
+4 Mostly coherent anatomy and garment details.
+5 Coherent anatomy, pose, and garment details.
+
+Example Response Format:
+Brief reasoning: A short explanation, no more than 20 words.
+Prompt Compliance: A number from 1 to 5.
+Visual Naturalness: A number from 1 to 5.
+Physical & Detail Integrity: A number from 1 to 5.
+
+MANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else. Use every dimension label exactly as printed above.

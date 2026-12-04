@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "yisol/IDM-VTON",
+    "revision": "585a32e74aee241cbc0d0cc3ab21392ca58c916a"
+  },
+  "sampling": {
+    "num_inference_steps": 30,
+    "guidance_scale": 2.0
+  }
+}

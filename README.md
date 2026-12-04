@@ -1911,6 +1911,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OneReward FP8 (M002304)](tianyi/models/onereward_fp8/) | [infer.py](tianyi/models/onereward_fp8/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.49 |
 | [Krea2 Outpaint (M002305)](tianyi/models/krea2_outpaint/) | [infer.py](tianyi/models/krea2_outpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.49 |
 | [Krea2 ReID (M002306)](tianyi/models/krea2_reid/) | [infer.py](tianyi/models/krea2_reid/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.578 |
+| [IDM-VTON (M002307)](tianyi/models/idm_vton/) | [infer.py](tianyi/models/idm_vton/infer.py) | [evaluate.py · VITON-HD try-on](evaluation/viton_hd_edit/evaluate.py) | 0.706 |
 | [epiCPhotoGasm (M002310)](tianyi/models/epic_photogasm/) | [infer.py](tianyi/models/epic_photogasm/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Clandestine XL 1.0 (M002311)](tianyi/models/clandestine_xl_1_0/) | [infer.py](tianyi/models/clandestine_xl_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Holodayo XL 2.1 (M002312)](tianyi/models/holodayo_xl_2_1/) | [infer.py](tianyi/models/holodayo_xl_2_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |

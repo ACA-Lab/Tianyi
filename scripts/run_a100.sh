@@ -113,6 +113,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/instantir:/opt/tianyi/instantir/deps)
                 ;;
+            a100-cu124-idm-vton)
+                required_label=io.github.aca-lab.tianyi.idm-vton
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/idm-vton:/opt/tianyi/instantir/deps)
+                ;;
             a100-cu124-py310-cpu) use_gpu=false ;;
             a100-cu124-skeleton-transfer)
                 use_gpu=false
