@@ -1736,6 +1736,9 @@ RUN root=/opt/tianyi/direct3d-s2 \
 FROM inference AS transformer_engine_build
 COPY --from=toolkit /usr/local/cuda-12.4 /usr/local/cuda-12.4
 ENV CUDA_HOME=/usr/local/cuda-12.4 \
+    PATH=/opt/python310/bin:/usr/local/cuda-12.4/bin:$PATH \
+    CC=gcc-10 \
+    CXX=g++-10 \
     NVTE_CUDA_ARCHS=80 \
     MAX_JOBS=2
 RUN /opt/python310/bin/python -m pip install ninja==1.13.0 wheel==0.45.1 \
