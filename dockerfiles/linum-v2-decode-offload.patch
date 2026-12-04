@@ -1,0 +1,14 @@
+--- a/linum_v2/models/text2video.py
++++ b/linum_v2/models/text2video.py
+@@ -363,6 +363,11 @@
+                 bias=self.video_data_bias,
+             )
+
++            # Run-local placement fix: retire completed DiT and T5 before VAE decoding.
++            self.model.cpu()
++            text_encoder.model.cpu()
++            torch.cuda.empty_cache()
++
+             # Decode Latents + Normalize to 0-255 (RGB)
+             samples: torch.Tensor = vae.decode(x_t)
+             samples = ((samples + 1) * 127.5).clamp(0, 255)

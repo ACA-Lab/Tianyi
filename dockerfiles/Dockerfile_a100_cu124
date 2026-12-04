@@ -3471,3 +3471,14 @@ RUN root=/opt/tianyi/cinescale \
     && PYTHONPATH="$root:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
         "from diffsynth import ModelManager, WanVideoPipeline, save_video; from flash_attn import flash_attn_func"
 LABEL io.github.aca-lab.tianyi.cinescale=1
+
+ARG LINUM_V2_REVISION=298b1bb9186b5b9ff60331ee44de746734a79075
+COPY linum-v2-decode-offload.patch /tmp/linum-v2-decode-offload.patch
+RUN root=/opt/tianyi/linum-v2 \
+    && mkdir -p "$root" \
+    && source="linum-v2-$LINUM_V2_REVISION" \
+    && curl -fsSL "https://codeload.github.com/Linum-AI/linum-v2/tar.gz/$LINUM_V2_REVISION" -o /tmp/linum-v2.tgz \
+    && tar -xzf /tmp/linum-v2.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/linum_v2" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/linum-v2-decode-offload.patch \
+    && rm /tmp/linum-v2.tgz /tmp/linum-v2-decode-offload.patch
+LABEL io.github.aca-lab.tianyi.linum-v2=1

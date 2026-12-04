@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "Linum-AI/linum-v2-720p",
+    "revision": "e125ae2bec02b352d1c55b265a8a34d5b6ca1eac"
+  },
+  "sampling": {
+    "size": [720, 1280],
+    "frame_num": 49,
+    "sampling_steps": 50,
+    "guide_scale": 7.0,
+    "n_prompt": "",
+    "apg_rescale": 20.0
+  },
+  "fps": 24,
+  "vbench_decoded_frames": 49
+}
