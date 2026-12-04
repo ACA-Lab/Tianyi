@@ -1,0 +1,53 @@
+{
+  "workflow": "https://raw.githubusercontent.com/Lightricks/ComfyUI-LTXVideo/61ee82b23b18b6d7665c665bef47dbc270215f7d/example_workflows/2.3/LTX-2.3_ICLoRA_Ingredients_Single_Stage_Distilled.json",
+  "reference": "https://media.githubusercontent.com/media/Lightricks/ComfyUI-LTXVideo/61ee82b23b18b6d7665c665bef47dbc270215f7d/example_workflows/assets/ingredients_input.jpg",
+  "prompt_node": 2483,
+  "seed": 1107,
+  "frames": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120
+  ],
+  "attributes": [
+    {
+      "name": "woman_character",
+      "positive": "a young Asian woman with two dark braids, an olive green shirt and khaki pants",
+      "negative": "an old man with short gray hair wearing a black suit"
+    },
+    {
+      "name": "blue_external_frame_backpack",
+      "positive": "a blue hiking backpack with a visible external metal frame beside the woman",
+      "negative": "a red hard-shell wheeled suitcase beside the woman"
+    },
+    {
+      "name": "wooden_walking_stick",
+      "positive": "a thick natural wooden walking stick with rough bark",
+      "negative": "a shiny metal umbrella with a curved handle"
+    },
+    {
+      "name": "white_shaggy_yak_and_blanket",
+      "positive": "a large white shaggy yak with curved horns and a colorful blue red and yellow patterned saddle blanket",
+      "negative": "a small brown horse without a saddle"
+    },
+    {
+      "name": "mountain_landscape",
+      "positive": "a green rocky mountain path with distant snow capped peaks under a blue sky",
+      "negative": "a crowded city street with tall buildings"
+    },
+    {
+      "name": "stone_shrine",
+      "positive": "a small stone shrine with blue window trim, a red door, and a yellow roof valance",
+      "negative": "a modern glass office tower with a revolving door"
+    }
+  ]
+}
