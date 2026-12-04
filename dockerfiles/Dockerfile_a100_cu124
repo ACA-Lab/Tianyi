@@ -4140,5 +4140,24 @@ LABEL io.github.aca-lab.tianyi.syncnet=1
 # AlayaWorld's four-rank A100 run used the CUDA 12.8 PyTorch wheels.
 ARG ALAYAWORLD_REVISION=7e7dcfe5b82419d665ffdd458815553e459a8a39
 COPY alayaworld-a100.patch /tmp/alayaworld-a100.patch
-RUN root=/opt/tianyi/alayaworld     && mkdir -p "$root"     && curl -fsSL "https://codeload.github.com/AlayaLab/AlayaWorld/tar.gz/$ALAYAWORLD_REVISION" -o /tmp/alayaworld.tgz     && tar -xzf /tmp/alayaworld.tgz -C "$root" --strip-components=1 --wildcards         '*/alaya' '*/inference' '*/ltx2' '*/fastvideo' '*/playground/case1/case1_camera.pt'         '*/LICENSE' '*/NOTICE' '*/THIRD_PARTY_LICENSES.md'     && patch --fuzz=0 -d "$root" -p1 < /tmp/alayaworld-a100.patch     && rm /tmp/alayaworld.tgz /tmp/alayaworld-a100.patch     && /opt/python310/bin/python -m venv "$root/env"     && py="$root/env/bin/python"     && "$py" -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.7.1 torchvision==0.22.1     && "$py" -m pip install         transformers==4.51.3 tokenizers==0.21.4 huggingface-hub==0.36.2         diffusers==0.36.0 safetensors==0.8.0 numpy==1.26.4 scipy==1.15.3         av==17.1.0 pillow==12.3.0 pyyaml==6.0.3 opencv-python-headless==4.11.0.86         easydict==1.13 einops==0.8.2 sentencepiece==0.2.2 addict==2.4.0 omegaconf==2.3.1     && "$py" -m pip install --no-deps         'https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3%2Bcu12torch2.7cxx11abiTRUE-cp310-cp310-linux_x86_64.whl'     && PYTHONPATH="$root:/opt/tianyi/da3/src" "$py"         -c "import av, flash_attn_2_cuda; from inference.run import main; from depth_anything_3.api import DepthAnything3"
+RUN root=/opt/tianyi/alayaworld \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/AlayaLab/AlayaWorld/tar.gz/$ALAYAWORLD_REVISION" -o /tmp/alayaworld.tgz \
+    && tar -xzf /tmp/alayaworld.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/alaya' '*/inference' '*/ltx2' '*/fastvideo' '*/playground/case1/case1_camera.pt' \
+        '*/LICENSE' '*/NOTICE' '*/THIRD_PARTY_LICENSES.md' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/alayaworld-a100.patch \
+    && rm /tmp/alayaworld.tgz /tmp/alayaworld-a100.patch \
+    && /opt/python310/bin/python -m venv "$root/env" \
+    && py="$root/env/bin/python" \
+    && "$py" -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.7.1 torchvision==0.22.1 \
+    && "$py" -m pip install \
+        transformers==4.51.3 tokenizers==0.21.4 huggingface-hub==0.36.2 \
+        diffusers==0.36.0 safetensors==0.8.0 numpy==1.26.4 scipy==1.15.3 \
+        av==17.1.0 pillow==12.3.0 pyyaml==6.0.3 opencv-python-headless==4.11.0.86 \
+        easydict==1.13 einops==0.8.2 sentencepiece==0.2.2 addict==2.4.0 omegaconf==2.3.1 \
+        ninja==1.11.1.3 wheel==0.45.1 setuptools==80.9.0 packaging==25.0 \
+    && /bin/bash /opt/tianyi/build-sm80-flash.sh "$py" \
+    && PYTHONPATH="$root:/opt/tianyi/da3/src" "$py" \
+        -c "import av, flash_attn; from inference.run import main; from depth_anything_3.api import DepthAnything3"
 LABEL io.github.aca-lab.tianyi.alayaworld=1
