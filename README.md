@@ -423,6 +423,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Dreamlike Diffusion 1.0 (M000531)](tianyi/models/dreamlike_diffusion_1_0/) | [infer.py](tianyi/models/dreamlike_diffusion_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [Dreamlike Photoreal 1.0 (M000532)](tianyi/models/dreamlike_photoreal_1_0/) | [infer.py](tianyi/models/dreamlike_photoreal_1_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5375 |
 | [Dreamlike Photoreal 2.0 (M000533)](tianyi/models/dreamlike_photoreal_2_0/) | [infer.py](tianyi/models/dreamlike_photoreal_2_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
+| [DREX Potat1 (M000534)](tianyi/models/drex_potat1/) | [infer.py](tianyi/models/drex_potat1/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6225500369877031 |
 | [Dahi Puri (M000537)](tianyi/models/dahi_puri/) | [infer.py](tianyi/models/dahi_puri/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.643750 |
 | [DucHaiten AIart (M000538)](tianyi/models/duchaiten_aiart/) | [infer.py](tianyi/models/duchaiten_aiart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Colage DDPM (M000539)](tianyi/models/ddpm_colage/) | [infer.py](tianyi/models/ddpm_colage/infer.py) | [evaluate.py · Clean-FID (100 vs 333)](evaluation/clean_fid/evaluate.py) | 284.1429297045225 |

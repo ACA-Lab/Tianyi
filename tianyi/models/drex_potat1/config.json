@@ -1,0 +1,17 @@
+{
+  "checkpoint": {
+    "repo_id": "DREX-Institute/potat1.pth",
+    "revision": "a7543f11ae5b17e50972c01bc4b6ae93ca8eec57",
+    "filename": "text2video_pytorch_model.pth"
+  },
+  "base": {
+    "repo_id": "ali-vilab/modelscope-damo-text-to-video-synthesis",
+    "revision": "be1226886fc784c82239d75da687258d78cfd3bd",
+    "allow_patterns": [
+      "configuration.json",
+      "VQGAN_autoencoder.pth",
+      "open_clip_pytorch_model.bin"
+    ]
+  },
+  "vbench_decoded_frames": 16
+}
