@@ -1042,6 +1042,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SomethingV2 (M001364)](tianyi/models/something_v2/) | [infer.py](tianyi/models/something_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75 |
 | [SomethingV2.2 (M001365)](tianyi/models/something_v2_2/) | [infer.py](tianyi/models/something_v2_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [FLUX.2 Klein 4B 360° ERP Outpaint (M001366)](tianyi/models/klein_360_erp_outpaint/) | [infer.py](tianyi/models/klein_360_erp_outpaint/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.464 |
+| [FLUX.2 Klein Base 9B 360° ERP Outpaint (M001367)](tianyi/models/klein_9b_360_erp_outpaint/) | [infer.py](tianyi/models/klein_9b_360_erp_outpaint/infer.py) | [evaluate.py · ImgEdit ERP50](evaluation/imgedit_erp/evaluate.py) | 0.81 |
 | [FLUX.2 Klein Schematic Relative Depth (M001368)](tianyi/models/klein_schematic_depth/) | [infer.py](tianyi/models/klein_schematic_depth/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.61 |
 | [FLUX Paper Cutout Style (M001369)](tianyi/models/flux_paper_cutout_style/) | [infer.py](tianyi/models/flux_paper_cutout_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8187500000000001 |
 | [SDXL PaperCutouts DreamBooth (M001370)](tianyi/models/sdxl_paper_cutouts/) | [infer.py](tianyi/models/sdxl_paper_cutouts/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.2125 |

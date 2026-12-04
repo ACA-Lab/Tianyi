@@ -3594,3 +3594,16 @@ RUN root=/opt/tianyi/kandinsky-5 \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/kandinsky" \
           "$source/configs/k5_lite_i2v_5s_sft_sd.yaml"
 LABEL io.github.aca-lab.tianyi.kandinsky-5=1
+
+# The Klein 9B ERP benchmark uses the original NumPy projection and PanoramaCutout node.
+ARG ERP_PROJECTION_REVISION=e28d873e8ad7c965a62d4177f87e36510b313162
+ARG PANORAMA_CUTOUT_REVISION=2663addf35cedcca1539d5f65190146d4d6637cb
+RUN projection=/opt/tianyi/erp-projection \
+    && plugin=/opt/tianyi/erp-nodes/PanoramaStickers \
+    && mkdir -p "$projection" "$plugin" \
+    && source="ComfyUI-Panorama-Stickers-$ERP_PROJECTION_REVISION" \
+    && curl -fsSL "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$ERP_PROJECTION_REVISION" \
+        | tar -xz -C "$projection" --strip-components=1 "$source/LICENSE" "$source/comfyui_pano_suite" \
+    && curl -fsSL "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$PANORAMA_CUTOUT_REVISION" \
+        | tar -xz -C "$plugin" --strip-components=1
+LABEL io.github.aca-lab.tianyi.klein-9b-erp=1
