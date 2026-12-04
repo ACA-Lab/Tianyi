@@ -2,30 +2,15 @@
 
 import argparse
 import json
-import shutil
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
-from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_output
+from tianyi.models.comfy_video import run_png_guided_workflow
 
 MODEL = Path(__file__).parent
 
 
 def deblur(requests):
-    config = json.loads((MODEL / "config.json").read_text())
-    graph = json.loads((MODEL / "workflow.json").read_text())
-    with TemporaryDirectory(prefix="ltx-deblur-") as directory:
-        work = Path(directory)
-        prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
-        with comfy_server(work, config["server_args"]) as server:
-            for index, request in enumerate(requests):
-                guide = f"guides-{index:03d}"
-                shutil.copytree(request["guides"], work / "input" / guide)
-                graph["24"]["inputs"]["folder"] = guide
-                graph["5"]["inputs"]["text"] = request["prompt"]
-                graph["12"]["inputs"]["noise_seed"] = request["seed"]
-                graph["21"]["inputs"]["filename_prefix"] = f"deblurred-{index:03d}"
-                save_output(server, work, graph, request["output"], save_node="21")
+    run_png_guided_workflow(MODEL, requests, "deblurred")
 
 
 def main():

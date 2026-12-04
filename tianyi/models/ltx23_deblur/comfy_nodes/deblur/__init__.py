@@ -17,21 +17,24 @@ from safetensors import safe_open
 class LockedRestorationFixture:
     @classmethod
     def INPUT_TYPES(cls):
-        return {"required": {"folder": ("STRING",)}}
+        return {
+            "required": {"folder": ("STRING",)},
+            "optional": {"count": ("INT", {"default": 33, "min": 1})},
+        }
 
     RETURN_TYPES = ("IMAGE",)
     FUNCTION = "load"
     CATEGORY = "ltx/deblur"
 
-    def load(self, folder):
+    def load(self, folder, count=33):
         guide = Path(folder_paths.get_input_directory()) / folder
         frames = []
         for path in sorted(guide.glob("*.png")):
             with Image.open(path) as image:
                 pixels = np.asarray(image.convert("RGB"), dtype=np.float32)
             frames.append(torch.from_numpy(pixels / 255.0))
-        if len(frames) != 33:
-            raise ValueError(f"{guide} must contain 33 guide frames")
+        if len(frames) != count:
+            raise ValueError(f"{guide} must contain {count} guide frames")
         return (torch.stack(frames),)
 
 

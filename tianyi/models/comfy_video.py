@@ -175,6 +175,25 @@ def save_output(
         shutil.copyfile(files[0], dest)
 
 
+def run_png_guided_workflow(model_dir, requests, filename_prefix):
+    config = json.loads((model_dir / "config.json").read_text())
+    graph = json.loads((model_dir / "workflow.json").read_text())
+    with TemporaryDirectory(prefix="ltx-guide-") as directory:
+        work = Path(directory)
+        prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
+        with comfy_server(work, config["server_args"]) as server:
+            for index, request in enumerate(requests):
+                guide = f"guides-{index:03d}"
+                shutil.copytree(request["guides"], work / "input" / guide)
+                graph["24"]["inputs"]["folder"] = guide
+                graph["5"]["inputs"]["text"] = request["prompt"]
+                graph["12"]["inputs"]["noise_seed"] = request["seed"]
+                graph["21"]["inputs"]["filename_prefix"] = (
+                    f"{filename_prefix}-{index:03d}"
+                )
+                save_output(server, work, graph, request["output"], save_node="21")
+
+
 def run_text_workflow(
     model_dir,
     prompt_node,

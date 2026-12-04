@@ -1,0 +1,9 @@
+{
+  "video_url": "https://media.githubusercontent.com/media/Lightricks/ComfyUI-LTXVideo/ba2626426fb6b4255c92706c01ce31f5e795619d/example_workflows/ic_lora/man_walking.mp4",
+  "video_sha256": "346eeff236979002921588066d80fff8bd2e0cf51d34b1061aac8d7bac3554b7",
+  "frames": 89,
+  "width": 1280,
+  "height": 544,
+  "prompt": "char_0_person. Framed in a wide eye level shot, with natural light. An adult man walks slowly forward beside stone buildings in a Han dynasty palace courtyard. Live-action photorealistic, cinematic Chinese drama. Preserve the walking man silhouette and the architecture layout of the supplied edge video.",
+  "seed": 42
+}
