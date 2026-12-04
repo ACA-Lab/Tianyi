@@ -5089,3 +5089,16 @@ RUN root=/opt/tianyi/mochabench-syncnet \
             curl -fsSL "$source/eval-lipsync/script/$file" -o "$root/$file" || exit 1; \
         done
 LABEL io.github.aca-lab.tianyi.mochabench-syncnet=1
+
+COPY wan22-animate-a100.patch /tmp/wan22-animate-a100.patch
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/wan22-animate \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Wan-Video/Wan2.2/tar.gz/$WAN22_REVISION" -o /tmp/wan22-animate.tgz \
+    && tar -xzf /tmp/wan22-animate.tgz -C "$root" --strip-components=1 --wildcards '*/wan' '*/generate.py' '*/LICENSE.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wan22-animate-a100.patch \
+    && rm /tmp/wan22-animate.tgz /tmp/wan22-animate-a100.patch \
+    && python -m pip install --no-deps --target "$root/deps" \
+        onnxruntime-gpu==1.20.0 moviepy==2.1.1 decorator==5.2.1 proglog==0.1.12 loguru==0.7.3 \
+    && printf '%s\n' 'import cv2' > "$root/deps/sitecustomize.py"
+LABEL io.github.aca-lab.tianyi.wan22-animate=1

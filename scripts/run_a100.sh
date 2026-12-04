@@ -1207,6 +1207,17 @@ case "$profile" in
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
                              -e TOKENIZERS_PARALLELISM=false)
                 ;;
+            a100-cu124-wan22-animate|a100-cu124-wan22-animate-cpu)
+                required_label=io.github.aca-lab.tianyi.wan22-animate
+                required_value=1
+                animate=/opt/tianyi/wan22-animate
+                if [ "$profile" = a100-cu124-wan22-animate-cpu ]; then
+                    use_gpu=false
+                fi
+                runtime_env=(--shm-size=32g -e PYTHONPATH="$animate:$animate/deps:$animate/wan/modules/animate/preprocess:/opt/tianyi/wan22-torch25:/opt/tianyi/diffusers038:/opt/tianyi/ort1202:/opt/tianyi/yume-deps:/opt/tianyi/humo/env/lib/python3.10/site-packages"
+                             -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+                ;;
             a100-cu124-wan22-native)
                 required_label=io.github.aca-lab.tianyi.wan22-native
                 required_value=1
