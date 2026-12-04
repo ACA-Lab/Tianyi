@@ -36,10 +36,12 @@ def decode_all_frames(video):
     return len(reader)
 
 
-def summarize(raw, annotations, metric_name="vbench_i2v_macro_mean_10"):
+def summarize(
+    raw, annotations, metric_name="vbench_i2v_macro_mean_10", dimensions=DIMENSIONS
+):
     scores = {}
     counts = {}
-    for name in DIMENSIONS:
+    for name in dimensions:
         expected = Counter(
             Path(row["video_list"][0]).name
             for row in annotations
@@ -52,7 +54,7 @@ def summarize(raw, annotations, metric_name="vbench_i2v_macro_mean_10"):
             raise ValueError(f"Incomplete VBench-I2V result for {name}")
         scores[f"vbench_{name}"] = score
         counts[name] = len(expected)
-    scores[metric_name] = sum(scores.values()) / len(DIMENSIONS)
+    scores[metric_name] = sum(scores.values()) / len(dimensions)
     return {**scores, "dimension_sample_counts": counts}
 
 
@@ -60,8 +62,14 @@ def main():
     import torch
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--metric-name", default="vbench_i2v_macro_mean_10")
+    parser.add_argument("--metric-name")
+    parser.add_argument("--exclude-camera-motion", action="store_true")
     args = parser.parse_args()
+    dimensions = DIMENSIONS
+    metric_name = args.metric_name or "vbench_i2v_macro_mean_10"
+    if args.exclude_camera_motion:
+        dimensions = tuple(name for name in DIMENSIONS if name != "camera_motion")
+        metric_name = args.metric_name or "vbench_i2v_macro_mean_9_proxy"
     outputs = Path("/outputs")
     work = outputs / "vbench"
     videos = work / "official_videos"
@@ -107,16 +115,18 @@ def main():
         evaluator.evaluate(
             str(videos),
             name="vbench_i2v",
-            dimension_list=DIMENSIONS,
+            dimension_list=dimensions,
             local=True,
             resolution="1-1",
         )
     raw = json.loads((work / "vbench_i2v_eval_results.json").read_text())
     metrics = {
-        **summarize(raw, annotations, args.metric_name),
+        **summarize(raw, annotations, metric_name, dimensions),
         "decodable_rate": 1.0,
         "videos": len(fixtures),
     }
+    if args.exclude_camera_motion:
+        metrics["vbench_camera_motion"] = None
     (outputs / "vbench_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))
 

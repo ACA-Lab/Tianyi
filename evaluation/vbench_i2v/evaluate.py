@@ -18,6 +18,8 @@ def main():
         "--output-dir", type=Path, help="Parent directory for the evaluation"
     )
     args = parser.parse_args()
+    model = ROOT / "tianyi/models" / args.model
+    config = json.loads((model / "config.json").read_text())
     output = (args.output_dir or Path("outputs") / args.model) / "vbench-i2v15"
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
@@ -25,19 +27,19 @@ def main():
     subprocess.run([*judge, "evaluation.vbench_i2v._dataset"], env=env, check=True)
     subprocess.run(
         [
-            ROOT / "tianyi/models" / args.model / "run.sh",
+            model / "run.sh",
             "--requests",
             "/outputs/requests.jsonl",
+            *config.get("vbench_i2v_inference_args", []),
         ],
         env=env,
         check=True,
     )
     score = [*judge, "evaluation.vbench_i2v._score"]
-    config = json.loads(
-        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
-    )
     if "vbench_i2v_metric" in config:
         score.extend(["--metric-name", config["vbench_i2v_metric"]])
+    if config.get("vbench_i2v_exclude_camera_motion", False):
+        score.append("--exclude-camera-motion")
     subprocess.run(score, env=env, check=True)
 
 

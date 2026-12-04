@@ -4635,3 +4635,16 @@ COPY lingbot-fast-optional-camera.patch /tmp/lingbot-fast-optional-camera.patch
 RUN patch --fuzz=0 -p1 -d /opt/tianyi/lingbot-world < /tmp/lingbot-fast-optional-camera.patch \
     && rm /tmp/lingbot-fast-optional-camera.patch
 LABEL io.github.aca-lab.tianyi.lingbot-world-fast=1
+
+ARG LINGBOT_WORLD_V2_REVISION=1895d300d8ac936401689b26389f51cbd36530eb
+COPY lingbot-world-v2-a100.patch /tmp/lingbot-world-v2-a100.patch
+RUN root=/opt/tianyi/lingbot-world-v2 \
+    && git init -q "$root" \
+    && git -C "$root" config http.version HTTP/1.1 \
+    && git -C "$root" remote add origin https://github.com/Robbyant/lingbot-world-v2.git \
+    && git -C "$root" sparse-checkout set --no-cone /wan/ /LICENSE.txt /examples/03/poses.npy /examples/03/intrinsics.npy \
+    && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_V2_REVISION" \
+    && git -C "$root" checkout -q --detach FETCH_HEAD \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lingbot-world-v2-a100.patch \
+    && rm -rf "$root/.git" /tmp/lingbot-world-v2-a100.patch
+LABEL io.github.aca-lab.tianyi.lingbot-world-v2=1

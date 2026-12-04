@@ -1,0 +1,135 @@
+--- a/wan/distributed/fsdp.py
++++ b/wan/distributed/fsdp.py
+@@ -15,7 +15,7 @@
+     reduce_dtype=torch.float32,
+     buffer_dtype=torch.float32,
+     process_group=None,
+-    sharding_strategy=ShardingStrategy.SHARD_GRAD_OP,
++    sharding_strategy=ShardingStrategy.FULL_SHARD,
+     sync_module_states=True,
+     use_lora=False
+ ):
+--- a/wan/image2video.py
++++ b/wan/image2video.py
+@@ -142,13 +142,43 @@
+         f"config.json not found in {dit_dir}; building {model_cls.__name__} "
+         "from the task config and loading safetensors weights."
+     )
+-    model = model_cls(**_dit_kwargs_from_config(config, extra))
+-    state = _load_safetensors_state_dict(dit_dir)
+-    missing, unexpected = model.load_state_dict(state, strict=False)
+-    if missing:
+-        logging.warning(f"Missing keys when loading DiT: {missing}")
+-    if unexpected:
+-        logging.warning(f"Unexpected keys when loading DiT: {unexpected}")
++    # A100 host-memory adaptation: construct directly in the checkpoint's
++    # BF16 dtype, then load one publisher safetensors shard at a time.  This
++    # keeps the original tensors and sampler intact while avoiding four
++    # simultaneous FP32 model copies plus full checkpoint dictionaries.
++    old_default_dtype = torch.get_default_dtype()
++    try:
++        torch.set_default_dtype(torch_dtype)
++        with torch.device("meta"):
++            model = model_cls(**_dit_kwargs_from_config(config, extra))
++    finally:
++        torch.set_default_dtype(old_default_dtype)
++    index_path = os.path.join(dit_dir, "diffusion_pytorch_model.safetensors.index.json")
++    if os.path.isfile(index_path):
++        from safetensors.torch import load_file
++        with open(index_path) as stream:
++            index = json.load(stream)
++        present = set()
++        unexpected = set()
++        for shard in sorted(set(index["weight_map"].values())):
++            state = {k: v.to(dtype=torch_dtype) for k, v in load_file(os.path.join(dit_dir, shard)).items()}
++            present.update(state)
++            _, shard_unexpected = model.load_state_dict(state, strict=False, assign=True)
++            unexpected.update(shard_unexpected)
++            del state
++            gc.collect()
++            logging.info(f"Streaming BF16 DiT loaded shard {shard}")
++        missing = sorted(set(model.state_dict()) - present)
++        unexpected = sorted(unexpected)
++    else:
++        state = _load_safetensors_state_dict(dit_dir)
++        missing, unexpected = model.load_state_dict(state, strict=False, assign=True)
++        del state
++    assert not missing and not unexpected, (missing, unexpected)
++    assert not any(p.is_meta for p in model.parameters()), "unloaded meta parameters"
++    from wan.modules.model import rope_params
++    d = model.dim // model.num_heads
++    model.freqs = torch.cat([rope_params(1024, d - 4 * (d // 6)), rope_params(1024, 2 * (d // 6)), rope_params(1024, 2 * (d // 6))], dim=1)
+     return model.to(dtype=torch_dtype)
+ 
+ 
+@@ -726,15 +756,41 @@
+             wasd_action_tensor = rearrange(wasd_action_tensor, 'b (f h w) c -> b c f h w', f=lat_f, h=lat_h, w=lat_w).to(self.param_dtype)
+             c2ws_plucker_emb = torch.cat([c2ws_plucker_emb, wasd_action_tensor], dim=1)
+ 
+-        y = self.vae.encode([
+-            torch.concat([
+-                torch.nn.functional.interpolate(
+-                    img[None].cpu(), size=(h, w), mode='bicubic').transpose(
+-                        0, 1),
+-                torch.zeros(3, F - 1, h, w)
+-            ],
+-                         dim=1).to(self.device)
+-        ])[0]
++        # Encode author FP32 conditioning once on the extra GPU, then broadcast
++        # the identical latent to all four DiT ranks. No VAE precision change.
++        import torch.distributed as dist
++        if self.rank == 0:
++            vae_device = self.device
++            logging.info("Starting FP32 VAE on rank0 GPU before KV allocation")
++            self.vae.model.to(vae_device)
++            self.vae.mean = self.vae.mean.to(vae_device)
++            self.vae.std = self.vae.std.to(vae_device)
++            self.vae.scale = [self.vae.mean, 1.0 / self.vae.std]
++            self.vae.device = vae_device
++            y = self.vae.encode([
++                torch.concat([
++                    torch.nn.functional.interpolate(img[None].cpu(),size=(h,w),mode='bicubic').transpose(0,1),
++                    torch.zeros(3,F-1,h,w)
++                ],dim=1).to(vae_device)
++            ])[0].to(self.device).contiguous()
++            assert tuple(y.shape)==tuple(noise.shape),(y.shape,noise.shape)
++            self.vae.model.cpu()
++            self.vae.mean=self.vae.mean.cpu()
++            self.vae.std=self.vae.std.cpu()
++            self.vae.scale=[self.vae.mean,1.0/self.vae.std]
++            self.vae.device=torch.device('cpu')
++            with torch.cuda.device(vae_device):torch.cuda.empty_cache()
++            logging.info("Dedicated GPU VAE complete; broadcasting conditioning")
++        else:
++            y=torch.empty_like(noise,dtype=torch.float32,device=self.device)
++        dist.broadcast(y,src=0)
++        # Non-root VAE instances are unused during sampling; offload all ranks.
++        self.vae.model.cpu()
++        self.vae.mean=self.vae.mean.cpu()
++        self.vae.std=self.vae.std.cpu()
++        self.vae.scale=[self.vae.mean,1.0/self.vae.std]
++        self.vae.device=torch.device("cpu")
++        torch.cuda.empty_cache()
+         y = torch.concat([msk, y])
+ 
+         @contextmanager
+@@ -845,6 +901,12 @@
+                 torch.cuda.empty_cache()
+ 
+             if self.rank == 0:
++                # Restore the same publisher VAE to A100 after DiT offload.
++                self.vae.model.to(self.device)
++                self.vae.mean = self.vae.mean.to(self.device)
++                self.vae.std = self.vae.std.to(self.device)
++                self.vae.scale = [self.vae.mean, 1.0 / self.vae.std]
++                self.vae.device = self.device
+                 videos = self.vae.decode([pred_latent_chunks])
+ 
+         # del noise, latent, x0
+@@ -1162,4 +1224,4 @@
+                 'is_init': False,
+             })
+ 
+-        return crossattn_cache
+\ No newline at end of file
++        return crossattn_cache
