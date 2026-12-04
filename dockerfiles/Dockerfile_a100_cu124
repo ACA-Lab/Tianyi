@@ -4184,3 +4184,19 @@ RUN deps=/opt/tianyi/hunyuan-video-fp8 \
     && PYTHONPATH="$deps:/opt/tianyi/hunyuan-video:/opt/tianyi/flash-attn" /opt/python310/bin/python \
         -c "from xfuser.core.long_ctx_attention import xFuserLongContextAttention; from hyvideo.inference import HunyuanVideoSampler, xfuser; assert xfuser is not None"
 LABEL io.github.aca-lab.tianyi.hunyuan-video-fp8=1
+
+# ATI uses the same four-rank Ulysses stack as the native Wan routes.
+ARG ATI_REVISION=1a002caf7bb55cfb016dcc670c357bd803af3a0d
+COPY ati-a100.patch /tmp/ati-a100.patch
+RUN root=/opt/tianyi/ati \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/bytedance/ATI.git \
+    && git -C "$root" sparse-checkout set wan examples/tracks \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$ATI_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ati-a100.patch \
+    && rm /tmp/ati-a100.patch \
+    && PYTHONPATH="$root:/opt/tianyi/transformers457:/opt/tianyi/skyreels-parallel:/opt/tianyi/flash-attn" \
+        /opt/python310/bin/python -c "from wan import WanATI; from wan.distributed.xdit_context_parallel import usp_dit_forward"
+LABEL io.github.aca-lab.tianyi.ati=1

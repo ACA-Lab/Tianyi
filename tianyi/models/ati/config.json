@@ -1,0 +1,28 @@
+{
+  "checkpoint": {
+    "repo_id": "bytedance-research/ATI",
+    "revision": "a92e2fac1f89b68f0c251942888dbdc0c15bcc4e",
+    "allow_patterns": ["config.json", "diffusion_pytorch_model*"]
+  },
+  "wan_components": {
+    "repo_id": "Wan-AI/Wan2.1-I2V-14B-480P",
+    "revision": "6b73f84e66371cdfe870c72acd6826e1d61cf279",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "google/umt5-xxl/*",
+      "xlm-roberta-large/*"
+    ]
+  },
+  "gpu_count": 4,
+  "size": "832*480",
+  "sampling": {
+    "frame_num": 81,
+    "sampling_steps": 40,
+    "shift": 5.0,
+    "guide_scale": 5.0,
+    "sample_solver": "unipc",
+    "offload_model": true
+  }
+}

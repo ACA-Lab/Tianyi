@@ -126,6 +126,13 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-ati)
+                required_label=io.github.aca-lab.tianyi.ati
+                required_value=1
+                runtime_env=(--shm-size=32g
+                             -e PYTHONPATH=/opt/tianyi/ati:/opt/tianyi/transformers457:/opt/tianyi/skyreels-parallel:/opt/tianyi/flash-attn
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-alayaworld)
                 required_label=io.github.aca-lab.tianyi.alayaworld
                 required_value=1
