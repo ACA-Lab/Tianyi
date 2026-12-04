@@ -155,6 +155,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Pixel-Art JRPG Background Generator (M000182)](tianyi/models/pixel_art_jrpg_background/) | [infer.py](tianyi/models/pixel_art_jrpg_background/infer.py) | [evaluate.py · Clean-FID (100 vs 20)](evaluation/clean_fid/evaluate.py) | 324.14646676035716 |
 | [AltDiffusion (M000183)](tianyi/models/alt_diffusion/) | [infer.py](tianyi/models/alt_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55 |
 | [AltDiffusion-m9 (M000184)](tianyi/models/alt_diffusion_m9/) | [infer.py](tianyi/models/alt_diffusion_m9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45 |
+| [Emu3.5-Image (M000186)](tianyi/models/emu35_image/) | [infer.py](tianyi/models/emu35_image/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.778 |
 | [Emu3.5 VisionTokenizer (M000187)](tianyi/models/emu35_vision_tokenizer/) | [infer.py](tianyi/models/emu35_vision_tokenizer/infer.py) | [evaluate.py · NYUv2 RGB PSNR](evaluation/nyuv2_reconstruction/evaluate.py) | 22.397153709076647 |
 | [NOVA D48W1024 OSP480 (M000189)](tianyi/models/nova_d48w1024_osp480/) | [infer.py](tianyi/models/nova_d48w1024_osp480/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.650439 |
 | [URSA-0.6B-FSQ320 (M000190)](tianyi/models/ursa_06b_fsq320/) | [infer.py](tianyi/models/ursa_06b_fsq320/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.677252 |
