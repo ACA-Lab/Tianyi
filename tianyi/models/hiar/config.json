@@ -1,0 +1,30 @@
+{
+  "checkpoint": {
+    "repo_id": "jackyhate/HiAR",
+    "revision": "f3f141d74e1a55f3e8c695118bd969b15cedf59a",
+    "filename": "hiar.pt"
+  },
+  "wan": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "allow_patterns": [
+      "diffusion_pytorch_model.safetensors",
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "config.json",
+      "google/umt5-xxl/special_tokens_map.json",
+      "google/umt5-xxl/spiece.model",
+      "google/umt5-xxl/tokenizer.json",
+      "google/umt5-xxl/tokenizer_config.json"
+    ]
+  },
+  "sampling": {
+    "author_config": "configs/hiar.yaml",
+    "latent_frames": 21,
+    "author_args": [
+      "--inference_method",
+      "timestep_first"
+    ]
+  },
+  "vbench_decoded_frames": 81
+}

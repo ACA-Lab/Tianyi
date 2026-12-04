@@ -692,6 +692,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SynthwavePunk v2 (M000914)](tianyi/models/synthwave_punk_v2/) | [infer.py](tianyi/models/synthwave_punk_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [Valorant Diffusion (M000915)](tianyi/models/valorant_diffusion/) | [infer.py](tianyi/models/valorant_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.706250 |
 | [Grapefruit v3.1 (M000917)](tianyi/models/grapefruit_v3_1/) | [infer.py](tianyi/models/grapefruit_v3_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
+| [HiAR (M000918)](tianyi/models/hiar/) | [infer.py](tianyi/models/hiar/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.682091 |
 | [MAR-Base (M000919)](tianyi/models/mar_base/) | [infer.py](tianyi/models/mar_base/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 171.217350 |
 | [Jade Choghari VFusion3D (M000920)](tianyi/models/jade_vfusion3d/) | [infer.py](tianyi/models/jade_vfusion3d/infer.py) | [evaluate.py · GSO5 Chamfer-L1](evaluation/gso_vfusion/evaluate.py) | 0.03296748785913492 |
 | [VidToMe (M000921)](tianyi/models/vidtome/) | [infer.py](tianyi/models/vidtome/infer.py) | [evaluate.py · DAVIS edit-caption CLIP cosine](evaluation/davis_vidtome/evaluate.py) | 0.2837505559126536 |

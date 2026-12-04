@@ -3262,3 +3262,15 @@ RUN root=/opt/tianyi/self-forcing \
     && patch --fuzz=0 -p1 -d "$root" -i /tmp/self-forcing-a100.patch \
     && rm /tmp/self-forcing.tgz /tmp/self-forcing-a100.patch
 LABEL io.github.aca-lab.tianyi.self-forcing=1
+
+# HiAR uses its own timestep-first sampler with the shared Torch and FlashAttention stack.
+ARG HIAR_REVISION=a3d8b5ada470aacca5139384798e666f37f8cab2
+RUN root=/opt/tianyi/hiar \
+    && mkdir -p "$root" \
+    && source="HiAR-$HIAR_REVISION" \
+    && curl -fsSL "https://codeload.github.com/Jacky-hate/HiAR/tar.gz/$HIAR_REVISION" -o /tmp/hiar.tgz \
+    && tar -xzf /tmp/hiar.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs" \
+        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && rm /tmp/hiar.tgz
+LABEL io.github.aca-lab.tianyi.hiar=1
