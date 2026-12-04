@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "robbyant/lingbot-world-v2-14b-causal-fast-diffusers",
+    "revision": "59cccf49f2d2dd27418ae7a04b82b10868d455c2",
+    "allow_patterns": ["transformer/*.safetensors", "transformer/diffusion_pytorch_model.safetensors.index.json"]
+  },
+  "native_assets": {
+    "repo_id": "robbyant/lingbot-world-v2-14b-causal-fast",
+    "revision": "5c33dd40b213598c418fd25bff30fdbd23fd38a7",
+    "allow_patterns": ["models_t5_umt5-xxl-enc-bf16.pth", "Wan2.1_VAE.pth", "google/umt5-xxl/*"]
+  },
+  "size": "480*832",
+  "frames": 61,
+  "chunk_size": 4,
+  "local_attn_size": 18,
+  "sink_size": 6,
+  "vbench_i2v_exclude_camera_motion": true
+}

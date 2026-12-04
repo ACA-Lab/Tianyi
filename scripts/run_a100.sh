@@ -1449,7 +1449,7 @@ case "$profile" in
             a100-cu124-lingbot-world-v2)
                 required_label=io.github.aca-lab.tianyi.lingbot-world-v2
                 required_value=1
-                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/lingbot-world-v2:/opt/tianyi/flash-attn
+                runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/lingbot-world-v2:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=8 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
             a100-cu124-sd-cpp)
