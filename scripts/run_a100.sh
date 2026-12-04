@@ -74,6 +74,14 @@ case "$profile" in
         case "$profile" in
             a100-cu124-py310) ;;
             a100-cu124-py310-cpu) use_gpu=false ;;
+            a100-cu124-py310-ffmpeg44|a100-cu124-py310-ffmpeg44-cpu)
+                required_label=io.github.aca-lab.tianyi.gguf-ffmpeg44
+                required_value=1
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-void|a100-cu124-void-score)
                 required_label=io.github.aca-lab.tianyi.void
                 required_value=1

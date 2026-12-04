@@ -1,0 +1,152 @@
+[
+  {
+    "video_id": "video7165",
+    "caption": "a cook prepares food items in a metal bowl",
+    "start_seconds": 70.37,
+    "end_seconds": 86.39,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/nHZsE7T7hwI.mp4",
+    "source_sha256": "2a96c1581bbe872740e0bb8fda083948241d3812e184ed32df6c854d20a9afda",
+    "clip_sha256": "e03e32ceb29b76d7b0bcb364c85a9e02cd407c75d3ab242ff94aaa8d8d727f6a",
+    "encoder_threads": 15
+  },
+  {
+    "video_id": "video8999",
+    "caption": "showing anushka sharma bollywood actress",
+    "start_seconds": 33.64,
+    "end_seconds": 46.05,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/klN00Yudh8E.mp4",
+    "source_sha256": "3d003ae07c8d43c037e284240c988540c117d2c66bbf53423161b8a5a4ae3e5d",
+    "clip_sha256": "8fb2f55a55954d4cdc51fc7c4384ce87e8ab9451c7714c55f5272371473ca37e",
+    "encoder_threads": 15
+  },
+  {
+    "video_id": "video9254",
+    "caption": "band playing music and people dancing",
+    "start_seconds": 158.96,
+    "end_seconds": 169.04,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/oPjwKQo8nmQ.mp4",
+    "source_sha256": "067a81042c5096b5e06470d6d960c0036550ab965408ad2b7e0e00b19ea9c84f",
+    "clip_sha256": "d94b4a0b3c7a3253b18052c1191725062c97d805e49ee7ca278bfb1d6f5ab739",
+    "encoder_threads": 15
+  },
+  {
+    "video_id": "video8485",
+    "caption": "foreign language music video",
+    "start_seconds": 29.01,
+    "end_seconds": 41.65,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/iuK4_qDcf4I.mp4",
+    "source_sha256": "c2b001bf41a6b2f458289c53e5c425675f9a31df535ac9c30276aa784bab5c60",
+    "clip_sha256": "8f3407779cf64c33f813aa1a99e1464474dc8ffcea30e6ff419123240486baa8",
+    "encoder_threads": 34
+  },
+  {
+    "video_id": "video8014",
+    "caption": "a group of people are singing while holding coke in their hands",
+    "start_seconds": 28.05,
+    "end_seconds": 39.45,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/2msbfN81Gm0.mp4",
+    "source_sha256": "1948d96753d8389cdf9913c5da77a536c6bf562aadd9f0aa5980f4c7d242774f",
+    "clip_sha256": "41f3b6ced1ed6a9566576ae114b5eff692d53b375d88707b2980ea06524d30f2",
+    "encoder_threads": 7
+  },
+  {
+    "video_id": "video7376",
+    "caption": "broth is being added to a soup pot and stirred with a rubber spatula",
+    "start_seconds": 130.28,
+    "end_seconds": 140.55,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/XKpq5vjMDHs.mp4",
+    "source_sha256": "2e75a0250e0a34641b4d2e495093e353079242b10dd44e1c87bcb38cfe424af4",
+    "clip_sha256": "ba340bc0beaf4cb76d251e2b7d9412045f5d3c8333100248ce058ab7d66ac277",
+    "encoder_threads": 11
+  },
+  {
+    "video_id": "video8260",
+    "caption": "man in white hoodie turns a page to tell you about an online store the url is available in the description",
+    "start_seconds": 219.38,
+    "end_seconds": 230.61,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/uVvTGQuMmOk.mp4",
+    "source_sha256": "6d2f66e132f3230aa377af314e7436c2f8c87aa16b4d10c147b53339460ffa3b",
+    "clip_sha256": "eabaca86b2bee0ea6547a6d69020b8dc6c94298ef886f705de3134431f9bb331",
+    "encoder_threads": 15
+  },
+  {
+    "video_id": "video9300",
+    "caption": "a squid is talking",
+    "start_seconds": 4.01,
+    "end_seconds": 14.42,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/qx6RbGjAZnY.mp4",
+    "source_sha256": "d33bdaa9e1af198e36cf488f0d406a12e97b4fb2acdeb743783d8f3969c29bd7",
+    "clip_sha256": "e250acdecab148b846298f1d221fe44764dc88a420d6c980dfcedcb93e917efe",
+    "encoder_threads": 15
+  },
+  {
+    "video_id": "video9307",
+    "caption": "the lady came their room go to the kitchen try to make their food",
+    "start_seconds": 0.0,
+    "end_seconds": 19.69,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/uzck6KsKL-U.mp4",
+    "source_sha256": "852d46956fbdbd0e721159b59d4bf0c9b8187bd75cef62aa9ca4069e565d4958",
+    "clip_sha256": "8704b2f8ddaafe33577e060242080748dea7d11e47b53af333d6b6a31df162c8",
+    "encoder_threads": 34
+  },
+  {
+    "video_id": "video8653",
+    "caption": "a man and woman are talking in a car",
+    "start_seconds": 52.89,
+    "end_seconds": 64.61,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/0SwgAb1effg.mp4",
+    "source_sha256": "cfe9cf5a8f7dbbb2771ad5986ba3e86f124a859eb333f3c8257bfbc03126c37e",
+    "clip_sha256": "6f6b1c97220494b179d4c8a575784b646cf629a846f0bb8b4c157afdfed6b0f2",
+    "encoder_threads": 22
+  },
+  {
+    "video_id": "video7973",
+    "caption": "someone is frying food",
+    "start_seconds": 121.29,
+    "end_seconds": 134.01,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/nqXz8hhAYGo.mp4",
+    "source_sha256": "4608c4334c92bc9da4c864003e98c668bf628d335abc83ede93e65e7bf6f6bcb",
+    "clip_sha256": "f685f38b8ec6875338d50183cf2d4a658baa58d9fe1c6d6f788e41fcbc98ab59",
+    "encoder_threads": 22
+  },
+  {
+    "video_id": "video7528",
+    "caption": "a girl singing a song and her group were playing music",
+    "start_seconds": 112.57,
+    "end_seconds": 125.09,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/ttqhw6Njyuo.mp4",
+    "source_sha256": "d8e5cdeb186976b3316ee95021927aded92bb4675a8c1d9d26e03f5ff22d535c",
+    "clip_sha256": "303b3ad280ac334eecbca5d181b0188882b239c16b1205736820709805f9c899",
+    "encoder_threads": 9
+  },
+  {
+    "video_id": "video7568",
+    "caption": "the queen of england is seen walking with an entourage including a few islamic women a woman narrates how the queen created an outfit similar to the women in islam",
+    "start_seconds": 5.78,
+    "end_seconds": 24.11,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/uZsG806bpuo.mp4",
+    "source_sha256": "d0fbe4cbc683b7bb5c5dd67d744664c64142cc1d308a4c937f85a2347941c90e",
+    "clip_sha256": "5453a4a0554f8ef4450f8ef5024029407ae1ffb51b7fec74e0b609fdde7effec",
+    "encoder_threads": 9
+  },
+  {
+    "video_id": "video9581",
+    "caption": "serene music plays over scenery of mountains while a woman speaks",
+    "start_seconds": 125.91,
+    "end_seconds": 138.51,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/uNQ-n3R2vVo.mp4",
+    "source_sha256": "00cfd7ad9e85eb48363a1628b9293479e762eb3450da72193f26b676ff645b8b",
+    "clip_sha256": "edbc0b3374b23620fdfb5f833b94727af53eb019a182a7411034471ed3bd8061",
+    "encoder_threads": 7
+  },
+  {
+    "video_id": "video7578",
+    "caption": "people are on stage talking",
+    "start_seconds": 63.73,
+    "end_seconds": 77.11,
+    "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/LvsfVyJo194.mp4",
+    "source_sha256": "995d239ca0357a5adfc23c6f74cad16ced17932dd4a170a20621ce506bb3cd4b",
+    "clip_sha256": "a11bc4f466a4d34459a45c0c6c6d1c400b594f463bcbcc1b0dd8b7be9677839a",
+    "encoder_threads": 15
+  }
+]
