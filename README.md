@@ -438,6 +438,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DSINE (M000557)](tianyi/models/dsine/) | [infer.py](tianyi/models/dsine/infer.py) | [evaluate.py · Mean angular error (degrees)](evaluation/dsine_normals/evaluate.py) | 16.077906386372423 |
 | [pixelSplat (M000562)](tianyi/models/pixelsplat/) | [infer.py](tianyi/models/pixelsplat/infer.py) | [evaluate.py · PSNR](evaluation/re10k_subset/evaluate.py) | 12.694924011157124 |
 | [Gemma 2 2B IT (M000564)](tianyi/models/gemma_2_2b_it/) | [infer.py](tianyi/models/gemma_2_2b_it/infer.py) | [evaluate.py · MMLU five-shot](evaluation/mmlu/evaluate.py) | 0.5761287565873807 |
+| [LongLive 2.0 5B (M000565)](tianyi/models/longlive2_5b/) | [infer.py](tianyi/models/longlive2_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.681615 |
 | [SANA-Video 2B 480p Native (M000566)](tianyi/models/sana_video_2b_480p_native/) | [infer.py](tianyi/models/sana_video_2b_480p_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.759864 |
 | [SANA-Video 2B 480p (M000567)](tianyi/models/sana_video_2b_480p/) | [infer.py](tianyi/models/sana_video_2b_480p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.755928 |
 | [SANA-Video 2B 720p Native (M000568)](tianyi/models/sana_video_2b_720p_native/) | [infer.py](tianyi/models/sana_video_2b_720p_native/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.756304 |

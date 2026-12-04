@@ -3234,3 +3234,17 @@ RUN root=/opt/tianyi/dalle-legacy \
         'jnp.DeviceArray = jax.Array' 'jax.experimental.PartitionSpec = jax.sharding.PartitionSpec' \
         'jax.tree_map = jax.tree_util.tree_map' > "$root/sitecustomize.py"
 LABEL io.github.aca-lab.tianyi.dalle-legacy=1
+
+# The full BF16 checkpoint initializes the causal Wan generator from its architecture config.
+ARG LONGLIVE_REVISION=6b36d20ec6f7958d29d11a704dfa64611a9f2572
+COPY longlive2-generator.patch /tmp/longlive2-generator.patch
+RUN root=/opt/tianyi/longlive2 \
+    && mkdir -p "$root" \
+    && source="LongLive-$LONGLIVE_REVISION" \
+    && curl -fsSL "https://codeload.github.com/NVlabs/LongLive/tar.gz/$LONGLIVE_REVISION" -o /tmp/longlive2.tgz \
+    && tar -xzf /tmp/longlive2.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/configs/inference.yaml" "$source/pipeline" "$source/utils" "$source/wan_5b" \
+    && patch --fuzz=0 -p1 -d "$root" -i /tmp/longlive2-generator.patch \
+    && python -m pip install --no-deps --target "$root/deps" av==13.1.0 \
+    && rm /tmp/longlive2.tgz /tmp/longlive2-generator.patch
+LABEL io.github.aca-lab.tianyi.longlive2=1
