@@ -1,0 +1,45 @@
+{
+  "models": [
+    {
+      "repo_id": "Kijai/WanVideo_comfy",
+      "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+      "filename": "Bindweave/Wan2_1-I2V-14B-Bindweave_fp16.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "modelscope_revision": "28eb857b47db293db0455bfba5bdefdcafa4036c",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "sha256": "7b8850f1961e1cf8a77cca4c964a358d303f490833c6c087d0cff4b2f99db2af",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "modelscope_revision": "28eb857b47db293db0455bfba5bdefdcafa4036c",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "modelscope_revision": "28eb857b47db293db0455bfba5bdefdcafa4036c",
+      "filename": "split_files/clip_vision/clip_vision_h.safetensors",
+      "sha256": "64a7ef761bfccbadbaa3da77366aac4185a6c58fa5de5f589b42a65bcc21f161",
+      "folder": "clip_vision"
+    }
+  ],
+  "qwen": {
+    "repo_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "allow_patterns": [
+      "*.json",
+      "*.safetensors",
+      "*.txt",
+      "*.jinja"
+    ]
+  },
+  "server_args": [
+    "--front-end-root",
+    "/opt/comfy/lib/python3.10/site-packages/comfyui_frontend_package/static"
+  ]
+}

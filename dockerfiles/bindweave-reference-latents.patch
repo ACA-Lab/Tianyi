@@ -1,0 +1,5 @@
+--- a/nodes.py
++++ b/nodes.py
+@@ -796 +796 @@
+-        ref_latents = [ref_latent for ref_latent in reference_latents["samples"]]
++        ref_latents = [ref_latent.to(device=image_embeds.device, dtype=image_embeds.dtype) for ref_latent in reference_latents["samples"]]

@@ -249,6 +249,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AnimateDiff-Lightning 8-Step (M000287)](tianyi/models/animatediff_lightning_8step/) | [infer.py](tianyi/models/animatediff_lightning_8step/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.693581 |
 | [Bernini-Diffusers (M000288)](tianyi/models/bernini_diffusers/) | [infer.py](tianyi/models/bernini_diffusers/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Bernini-R 1.3B Diffusers (M000290)](tianyi/models/bernini_r_1_3b_diffusers/) | [infer.py](tianyi/models/bernini_r_1_3b_diffusers/infer.py) | [evaluate.py · VBench 16D macro mean (15 prompts, 1/5)](evaluation/vbench_t2v/evaluate.py) | 0.7061756256911258 |
+| [BindWeave 14B (M000291)](tianyi/models/bindweave/) | [infer.py](tianyi/models/bindweave/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7392695514238852 |
 | [ContentV-8B (M000292)](tianyi/models/contentv_8b/) | [infer.py](tianyi/models/contentv_8b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.720992 |
 | [Hyper-SD 8-step CFG LoRA (SDXL) (M000294)](tianyi/models/hyper_sdxl_8step_cfg/) | [infer.py](tianyi/models/hyper_sdxl_8step_cfg/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [SDXL-Lightning 4-Step UNet (M000298)](tianyi/models/sdxl_lightning_4step_unet/) | [infer.py](tianyi/models/sdxl_lightning_4step_unet/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |

@@ -4550,3 +4550,13 @@ RUN root=/opt/tianyi/svd-xt-tensorrt \
         accelerate==0.26.1 peft==0.8.2 onnx==1.14.0 onnx-graphsurgeon==0.5.8 polygraphy==0.49.26 \
         protobuf==4.25.8 nvtx==0.2.10
 LABEL io.github.aca-lab.tianyi.svd-xt-tensorrt=1
+
+ARG BINDWEAVE_WRAPPER_REVISION=f685ee33acaeebfae08dfb38ec7573138a74f938
+COPY bindweave-reference-latents.patch /tmp/bindweave-reference-latents.patch
+RUN root=/opt/tianyi/bindweave/plugins/ComfyUI-WanVideoWrapper \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$BINDWEAVE_WRAPPER_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/bindweave-reference-latents.patch \
+    && rm /tmp/bindweave-reference-latents.patch
+LABEL io.github.aca-lab.tianyi.bindweave=1

@@ -2167,6 +2167,12 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(-e TIANYI_COMFY_ROOT=/opt/tianyi/wan21-wrapper -e OMP_NUM_THREADS=1)
                 ;;
+            a100-cu124-bindweave)
+                required_label=io.github.aca-lab.tianyi.bindweave
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e NVIDIA_TF32_OVERRIDE=0)
+                ;;
             a100-cu124-comfy0185)
                 required_label=io.github.aca-lab.tianyi.comfy0185
                 required_value=1
