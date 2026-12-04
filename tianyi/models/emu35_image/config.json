@@ -1,0 +1,16 @@
+{
+  "model": {
+    "repo_id": "BAAI/Emu3.5-Image",
+    "revision": "b94be7d41ff2b9c971e4e0dd43bcbb5b21c28e6b"
+  },
+  "vision_tokenizer": {
+    "repo_id": "BAAI/Emu3.5-VisionTokenizer",
+    "revision": "a5c45bdb8084763048e094ae124778bfeca7d5ee"
+  },
+  "max_memory": {
+    "0": "20GiB",
+    "1": "26GiB",
+    "2": "28GiB",
+    "cpu": 0
+  }
+}

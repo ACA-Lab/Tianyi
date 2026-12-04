@@ -1,0 +1,17 @@
+--- a/configs/example_config_x2i.py
++++ b/configs/example_config_x2i.py
+@@ -5 +4,0 @@
+-from src.utils.logging_utils import setup_logger
+@@ -22 +20,0 @@
+-setup_logger(save_path)
+--- a/src/utils/model_utils.py
++++ b/src/utils/model_utils.py
+@@ -18,0 +19 @@
++    max_memory=None,
+@@ -37,0 +39 @@
++        max_memory=max_memory,
+--- a/src/vision_tokenizer/modules/diffusionmodules/model.py
++++ b/src/vision_tokenizer/modules/diffusionmodules/model.py
+@@ -31 +31 @@
+-    return x*torch.sigmoid(x)
++    return torch.sigmoid(x).mul_(x)

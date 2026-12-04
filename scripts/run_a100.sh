@@ -823,6 +823,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/emu35)
                 ;;
+            a100-cu124-emu35-image)
+                required_label=io.github.aca-lab.tianyi.emu35-image
+                required_value=1
+                GPU_ID=${GPU_ID:-0,1,2}
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/emu35-image:/opt/tianyi/skyreels-parallel:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-da3)
                 required_label=io.github.aca-lab.tianyi.da3
                 required_value=1
