@@ -4108,3 +4108,6 @@ RUN . /opt/tianyi/ip-adapter.env \
     && PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages /opt/python310/bin/python \
         -c "from ip_adapter.ip_adapter_faceid import IPAdapterFaceID; from insightface.app import FaceAnalysis"
 LABEL io.github.aca-lab.tianyi.ip-adapter-faceid=1
+
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/bernini-mlx         diffusers==0.35.2 accelerate==0.34.2 transformers==4.57.3     && PYTHONPATH=/opt/tianyi/bernini-mlx:/opt/tianyi/bernini-renderer/renderer:/opt/tianyi/bernini-renderer/veomni:/opt/tianyi/bernini-renderer/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn         /opt/python310/bin/python -c "from bernini.cli import build_pipeline; from diffusers import AutoencoderKLWan, WanTransformer3DModel"
+LABEL io.github.aca-lab.tianyi.bernini-mlx=1

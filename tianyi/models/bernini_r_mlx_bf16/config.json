@@ -1,0 +1,55 @@
+{
+  "model": {
+    "repo_id": "mlx-community/Bernini-R-bf16",
+    "revision": "960f9e1c94a44b4b039a7a65f31c5fe75502933b",
+    "allow_patterns": [
+      "high_noise_model.safetensors",
+      "low_noise_model.safetensors",
+      "t5_encoder.safetensors",
+      "vae.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+    "revision": "5be7df9619b54f4e2667b2755bc6a756675b5cd7",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer_2/config.json",
+      "vae/config.json"
+    ]
+  },
+  "renderer": {
+    "model_type": "bernini_renderer",
+    "architectures": [
+      "BerniniRendererModel"
+    ],
+    "scratch": true,
+    "skip_transformer_1": false,
+    "skip_transformer_2": false,
+    "switch_dit_boundary": 0.875,
+    "max_sequence_length": 512,
+    "shift": 3.0,
+    "use_unipc": true,
+    "use_src_id_rotary_emb": true,
+    "interpolate_src_id": true,
+    "max_trained_src_id": 5
+  },
+  "sampling": {
+    "task_type": "t2v",
+    "guidance_mode": "t2v_apg",
+    "num_frames": 33,
+    "height": 384,
+    "width": 640,
+    "num_inference_steps": 20,
+    "fps": 16,
+    "flow_shift": 5.0
+  },
+  "vbench_metric": "vbench_macro_mean_16_proxy_15prompts_33f",
+  "vbench_decoded_frames": 33
+}
