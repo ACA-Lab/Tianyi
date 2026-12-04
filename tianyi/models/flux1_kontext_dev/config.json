@@ -1,0 +1,6 @@
+{
+  "sampling": {
+    "num_inference_steps": 28,
+    "guidance_scale": 2.5
+  }
+}
