@@ -729,6 +729,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [JoyAI Image Edit (M000939)](tianyi/models/joyai_image_edit/) | [infer.py](tianyi/models/joyai_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.822 |
 | [JoyAI Image Edit Plus ComfyUI (M000940)](tianyi/models/joyai_image_edit_plus_comfyui/) | [infer.py](tianyi/models/joyai_image_edit_plus_comfyui/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.734 |
 | [TRELLIS Image Large, JeffreyXiang (M000942)](tianyi/models/trellis_image_large/) | [infer.py](tianyi/models/trellis_image_large/infer.py) | [evaluate.py · HY3D-Bench Chamfer-L1](evaluation/hy3d_test_object/evaluate.py) | 0.02435497088317585 |
+| [TRELLIS Text XLarge, JeffreyXiang (M000943)](tianyi/models/trellis_text_xlarge/) | [infer.py](tianyi/models/trellis_text_xlarge/infer.py) | [evaluate.py · GSO2 Chamfer-L1](evaluation/gso_trellis_text/evaluate.py) | 0.07568912497681599 |
 | [Azzy (M000944)](tianyi/models/azzy/) | [infer.py](tianyi/models/azzy/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.650000 |
 | [ResAdapter v1 SDXL (M000947)](tianyi/models/resadapter_v1_sdxl/) | [infer.py](tianyi/models/resadapter_v1_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [LibreFLUX (M000948)](tianyi/models/libreflux/) | [infer.py](tianyi/models/libreflux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.775 |
