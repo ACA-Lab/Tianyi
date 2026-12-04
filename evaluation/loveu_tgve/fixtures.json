@@ -1,0 +1,130 @@
+{
+  "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1D7ZVm66IwlKhS6UINoDgFiFJp_mLIQ0W",
+  "sha256": "ed2e7166c566c54d92bab1b5c0bae580ac9a3e768b88024e55181413321a0503",
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "e9dc81c5b40afe41c7c6034bd3cecac7b9d7cb0f"
+  },
+  "samples": [
+    {
+      "sample_id": "LOVEU15-000",
+      "seed": 42,
+      "source_member": "loveu-tgve-2023/DAVIS_480p/480p_videos/ice-hockey.mp4",
+      "source_video_sha256": "75db0ceef96780a4f15523841ddf1f380f91e0bc2a9b89770a581e693f7c0cf4",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: People play hockey on an ice rink, brightly colored cyberpunk style.",
+      "official_target_caption": "People play hockey on an ice rink, brightly colored cyberpunk style."
+    },
+    {
+      "sample_id": "LOVEU15-001",
+      "seed": 43,
+      "source_member": "loveu-tgve-2023/DAVIS_480p/480p_videos/juggling-selfie.mp4",
+      "source_video_sha256": "7e0f61fa934edb8fea678b47f54c6600a45cfd954a834b859d60b63b4a82c305",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: A man juggles watermelons in the street.",
+      "official_target_caption": "A man juggles watermelons in the street."
+    },
+    {
+      "sample_id": "LOVEU15-002",
+      "seed": 44,
+      "source_member": "loveu-tgve-2023/DAVIS_480p/480p_videos/dog-competition.mp4",
+      "source_video_sha256": "ce3439b1ee77f08037067c3759386cdccee9896fb4de9a74cfe618f0174627f3",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: Dog jumps over a bar in outer space.",
+      "official_target_caption": "Dog jumps over a bar in outer space."
+    },
+    {
+      "sample_id": "LOVEU15-003",
+      "seed": 45,
+      "source_member": "loveu-tgve-2023/DAVIS_480p/480p_videos/hurdles-race.mp4",
+      "source_video_sha256": "09f845cce380b61df4d782d72a4151112a1fb9ef3c2c43041a69bf44ac2e58c7",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: Teddy bears jump over hurdles on a racetrack, vibrant colors.",
+      "official_target_caption": "Teddy bears jump over hurdles on a racetrack, vibrant colors."
+    },
+    {
+      "sample_id": "LOVEU15-004",
+      "seed": 46,
+      "source_member": "loveu-tgve-2023/DAVIS_480p/480p_videos/trucks-race.mp4",
+      "source_video_sha256": "0ee14a4157cb65432b147e2c3c63d07c49d9dc79ba3d1ee696d068d133b9beba",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: Trucks drive on a racetrack, autumn, fall colors.",
+      "official_target_caption": "Trucks drive on a racetrack, autumn, fall colors."
+    },
+    {
+      "sample_id": "LOVEU15-005",
+      "seed": 47,
+      "source_member": "loveu-tgve-2023/youtube_480p/480p_videos/salsa.mp4",
+      "source_video_sha256": "498c1af34093374d0db7bea367178ec7d651b8d4cb4e99ddba51d92dc592b56e",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: A panda bear and a dolphin dancing salsa among people on the dance floor.",
+      "official_target_caption": "A panda bear and a dolphin dancing salsa among people on the dance floor."
+    },
+    {
+      "sample_id": "LOVEU15-006",
+      "seed": 48,
+      "source_member": "loveu-tgve-2023/youtube_480p/480p_videos/audi-snow-trail.mp4",
+      "source_video_sha256": "94f7c47012e73f74171a6f4bc1eb7e4b6a7c4f65e4db7bef025b706571322b2c",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: An Audi Q7 goes on a desert trail.",
+      "official_target_caption": "An Audi Q7 goes on a desert trail."
+    },
+    {
+      "sample_id": "LOVEU15-007",
+      "seed": 49,
+      "source_member": "loveu-tgve-2023/youtube_480p/480p_videos/airbrush-painting.mp4",
+      "source_video_sha256": "e0100b2a60632b9bdab0603cf27ed947d5cd53a54f31ab6d2e6c9dbfe60d39f8",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: Man airbrush painting a turtle on a wall, very realistic.",
+      "official_target_caption": "Man airbrush painting a turtle on a wall, very realistic."
+    },
+    {
+      "sample_id": "LOVEU15-008",
+      "seed": 50,
+      "source_member": "loveu-tgve-2023/youtube_480p/480p_videos/daytime-crowd.mp4",
+      "source_video_sha256": "c04a1195406e493ff2f9e8841d8e70a63beb2a7b6e0896ec3c0dee67cc0ab0b9",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: People walking in a busy street, daytime, minecraft style.",
+      "official_target_caption": "People walking in a busy street, daytime, minecraft style."
+    },
+    {
+      "sample_id": "LOVEU15-009",
+      "seed": 51,
+      "source_member": "loveu-tgve-2023/youtube_480p/480p_videos/mallard-duck-flight.mp4",
+      "source_video_sha256": "0ce8a3a8b7ca16596b1063aa227959ecfaa9ad8abb77dda9566396dc2f46b53d",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: Lawn darts flying over a fence from a lake.",
+      "official_target_caption": "Lawn darts flying over a fence from a lake."
+    },
+    {
+      "sample_id": "LOVEU15-010",
+      "seed": 52,
+      "source_member": "loveu-tgve-2023/videvo_480p/480p_videos/earth-full-view.mp4",
+      "source_video_sha256": "350b59f1ac6f9efb03718de67002256bc75155fe4e819e1c359e326fc4a96b64",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: Full view of the Earth as it moves slowly through a fireworks display.",
+      "official_target_caption": "Full view of the Earth as it moves slowly through a fireworks display."
+    },
+    {
+      "sample_id": "LOVEU15-011",
+      "seed": 53,
+      "source_member": "loveu-tgve-2023/videvo_480p/480p_videos/las-vegas-time-lapse.mp4",
+      "source_video_sha256": "8508c6832cbd4391082e4a6d5e6fad1745ad0dae14fac579c864f380ce75da0a",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: A mesmerizing time-lapse showcasing iconic architectures amidst the cityscape of Las Vegas in night, transitioning to day.",
+      "official_target_caption": "A mesmerizing time-lapse showcasing iconic architectures amidst the cityscape of Las Vegas in night, transitioning to day."
+    },
+    {
+      "sample_id": "LOVEU15-012",
+      "seed": 54,
+      "source_member": "loveu-tgve-2023/videvo_480p/480p_videos/red-roses-sunny-day.mp4",
+      "source_video_sha256": "614826f410c8c0d6366b5c873051f1f38abb11dc6a128c9a414d728eeed139de",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: A static shot of red roses in sunlight, gently swaying in the breeze, origami style.",
+      "official_target_caption": "A static shot of red roses in sunlight, gently swaying in the breeze, origami style."
+    },
+    {
+      "sample_id": "LOVEU15-013",
+      "seed": 55,
+      "source_member": "loveu-tgve-2023/videvo_480p/480p_videos/raindrops.mp4",
+      "source_video_sha256": "9f34e640efcbe0500cfdba2b74abae5e9ca77d976446e797ad1af3a2a7f3a887",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: Snow falling on a stone pathway in super slow motion.",
+      "official_target_caption": "Snow falling on a stone pathway in super slow motion."
+    },
+    {
+      "sample_id": "LOVEU15-014",
+      "seed": 56,
+      "source_member": "loveu-tgve-2023/videvo_480p/480p_videos/boxer-punching-towards-camera.mp4",
+      "source_video_sha256": "265fc4d5e53bfdc1b8fb8b7792815bd86d8d5bd14b1463f41e5df7d9fc500525",
+      "edit_instruction": "Edit the video to match this target description while preserving its temporal structure: A boxer wearing black boxing gloves punches towards the camera in a boxing ring.",
+      "official_target_caption": "A boxer wearing black boxing gloves punches towards the camera in a boxing ring."
+    }
+  ]
+}
