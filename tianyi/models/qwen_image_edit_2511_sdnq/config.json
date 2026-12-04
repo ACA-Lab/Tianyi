@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "repo_id": "kanttouchthis/Qwen-Image-Edit-2511-ComfyUI-SDNQ",
+      "revision": "82dd404592f0461cd708e53c0b1b045a71c88d1e",
+      "filename": "qwen_image_edit_2511_sdnq_uint4_r128.safetensors",
+      "folder": "diffusion_models",
+      "sha256": "9688a7a6540a9abedf348862dd635441b0401c8f17877bf182569575f7fb8ac0"
+    },
+    {
+      "repo_id": "Comfy-Org/Qwen-Image_ComfyUI",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "filename": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "folder": "text_encoders",
+      "sha256": "cb5636d852a0ea6a9075ab1bef496c0db7aef13c02350571e388aea959c5c0b4"
+    },
+    {
+      "repo_id": "circlestone-labs/Anima",
+      "revision": "f973fc41ec7545364ac9776c2440285f43ff2a30",
+      "filename": "split_files/vae/qwen_image_vae.safetensors",
+      "folder": "vae",
+      "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
+    }
+  ],
+  "server_args": [],
+  "sdnq_source": "https://raw.githubusercontent.com/kanttouchthis/ComfyUI-SDNQ/911fe65f103870901e41058e1cd5b9bdcb85bf11",
+  "hqqsvd_source": "https://codeload.github.com/kanttouchthis/hqqsvd/tar.gz/3e687d53b22f4c8c81dc26dafc64173e25bea201"
+}

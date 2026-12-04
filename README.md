@@ -813,6 +813,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kandinsky 3 (M000992)](tianyi/models/kandinsky_3/) | [infer.py](tianyi/models/kandinsky_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Kandinsky 5.0 I2V Lite 5s (M000993)](tianyi/models/kandinsky_5_i2v_lite_5s/) | [infer.py](tianyi/models/kandinsky_5_i2v_lite_5s/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.808047 |
 | [Puffin Base (M000995)](tianyi/models/puffin/) | [infer.py](tianyi/models/puffin/infer.py) | [evaluate.py · Puffin-Und roll MAE](evaluation/puffin_und/evaluate.py) | 1.037054° |
+| [Qwen-Image-Edit-2511 SDNQ (M000996)](tianyi/models/qwen_image_edit_2511_sdnq/) | [infer.py](tianyi/models/qwen_image_edit_2511_sdnq/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.74 |
 | [KappaNeuro Studio Ghibli Style (M000997)](tianyi/models/kappaneuro_studio_ghibli_style/) | [infer.py](tianyi/models/kappaneuro_studio_ghibli_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.568750 |
 | [HDM XUT 340M Anime (M000999)](tianyi/models/hdm_xut_340m_anime/) | [infer.py](tianyi/models/hdm_xut_340m_anime/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.0125 |
 | [Kohaku XL Delta (M001000)](tianyi/models/kohaku_xl_delta/) | [infer.py](tianyi/models/kohaku_xl_delta/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.20625 |
