@@ -1,0 +1,39 @@
+--- a/nodes.py
++++ b/nodes.py
+@@ -290,7 +289,0 @@
+-        torch.backends.cuda.matmul.allow_fp16_accumulation = True
+-        if base_dtype == torch.float16:
+-            try:
+-                torch.backends.cuda.matmul.allow_fp16_accumulation = True
+-            except:
+-                log.warning("torch.backends.cuda.matmul.allow_fp16_accumulation is not available in this version of torch")
+-
+@@ -339,7 +332 @@
+-            if quantization == "fp8_e4m3fn" or quantization == "fp8_e4m3fn_fast" or quantization == "fp8_scaled":
+-                dtype = torch.float8_e4m3fn
+-            elif quantization == "fp8_e5m2":
+-                dtype = torch.float8_e5m2
+-            else:
+-                dtype = base_dtype
+-            params_to_keep = {"norm", "head", "bias", "time_in", "vector_in", "patch_embedding", "time_", "img_emb", "modulation"}
++            fp8_scale_loaded = 0
+@@ -347,3 +334,16 @@
+-                #print("Assigning Parameter name: ", name)
+-                dtype_to_use = base_dtype if any(keyword in name for keyword in params_to_keep) else dtype
+-                set_module_tensor_to_device(transformer, name, device=transformer_load_device, dtype=dtype_to_use, value=sd[name])
++                # This checkpoint stores FP8 weights as q and a separate F32 scale_weight.
++                # WanModel uses ordinary diffusers nn.Linear layers, so those scale keys
++                # are not model parameters and must be applied explicitly before loading.
++                value = sd[name]
++                scale_key = name.rsplit(".", 1)[0] + ".scale_weight"
++                if value.dtype == torch.float8_e4m3fn:
++                    if scale_key not in sd:
++                        raise RuntimeError(f"Scaled FP8 tensor has no scale key: {name} -> {scale_key}")
++                    scale = sd[scale_key].to(device=value.device, dtype=torch.float32)
++                    value = (value.to(torch.float32) * scale).to(dtype=base_dtype)
++                    fp8_scale_loaded += 1
++                else:
++                    value = value.to(dtype=base_dtype)
++                set_module_tensor_to_device(transformer, name, device=transformer_load_device, dtype=base_dtype, value=value)
++            if fp8_scale_loaded:
++                log.info(f"Applied checkpoint F32 scale_weight values to {fp8_scale_loaded} FP8 tensors; loaded as {base_dtype}")

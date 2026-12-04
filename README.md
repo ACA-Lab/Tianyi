@@ -171,6 +171,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LTX-2.3 3DREAL (M000631)](tianyi/models/ltx23_3dreal/) | [infer.py](tianyi/models/ltx23_3dreal/infer.py) | [evaluate.py · Kubric motion direction](evaluation/kubric_motion_preservation/evaluate.py) | 0.7243574184 |
 | [Forza-ia (M000663)](tianyi/models/forza_ia/) | [infer.py](tianyi/models/forza_ia/infer.py) | [evaluate.py · Child drawing HOG](evaluation/child_drawing_hog/evaluate.py) | 283.923748 FID · 1.919416 KID |
 | [PhysX-Omni (M001542)](tianyi/models/physx_omni/) | [infer.py](tianyi/models/physx_omni/infer.py) | [evaluate.py · GSO1 geometry Chamfer-L1](evaluation/physx_gso/evaluate.py) | 0.04856093268950129 |
+| [Remade Cakeify (M001693)](tianyi/models/remade_cakeify/) | [infer.py](tianyi/models/remade_cakeify/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7786239998 |
 | [CLIP4Clip WebVid150K (M001791)](tianyi/models/clip4clip/) | [infer.py](tianyi/models/clip4clip/infer.py) | [evaluate.py · MSR-VTT-15 text-to-video R@1](evaluation/msrvtt_clip4clip/evaluate.py) | 0.6 |
 | [VidXTend (M000203)](tianyi/models/vidxtend/) | [infer.py](tianyi/models/vidxtend/infer.py) | [evaluate.py · MSR-VTT next-eight-frame PSNR](evaluation/msrvtt_vidxtend/evaluate.py) | 12.96001432575204 dB |
 | [Modern Architecture 32 (M000204)](tianyi/models/modern_architecture_32/) | [infer.py](tianyi/models/modern_architecture_32/infer.py) | [evaluate.py · External architecture FID](evaluation/clean_fid/evaluate.py) | 354.31983698750037 |

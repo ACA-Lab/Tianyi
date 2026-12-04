@@ -69,12 +69,11 @@ def api(path, payload=None):
 
 
 @contextmanager
-def comfy_server(work, args):
+def comfy_server(work, args, *, legacy=False):
     command = [
         sys.executable,
         COMFY / "main.py",
         "--disable-auto-launch",
-        "--disable-api-nodes",
         "--listen",
         "127.0.0.1",
         "--port",
@@ -89,10 +88,16 @@ def comfy_server(work, args):
         work / "temp",
         "--extra-model-paths-config",
         work / "paths.yaml",
-        "--database-url",
-        f"sqlite:///{work}/user/comfyui.db",
-        *args,
     ]
+    if not legacy:
+        command.extend(
+            (
+                "--disable-api-nodes",
+                "--database-url",
+                f"sqlite:///{work}/user/comfyui.db",
+            )
+        )
+    command.extend(args)
     with subprocess.Popen(command, cwd=COMFY) as server:
         try:
             while True:
@@ -324,7 +329,9 @@ def run_image_workflow(
             (work / "input" / audio).symlink_to(model_dir / audio)
         if prepare_adapter:
             prepare_adapter(work, config)
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(
+            work, config["server_args"], legacy=config.get("legacy_server", False)
+        ) as server:
             for i, request in enumerate(requests):
                 if configure_input:
                     configure_input(graph, request)

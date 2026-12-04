@@ -1956,6 +1956,12 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-wan21-wrapper)
+                required_label=io.github.aca-lab.tianyi.wan21-wrapper
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e TIANYI_COMFY_ROOT=/opt/tianyi/wan21-wrapper -e OMP_NUM_THREADS=1)
+                ;;
             a100-cu124-comfy0185)
                 required_label=io.github.aca-lab.tianyi.comfy0185
                 required_value=1

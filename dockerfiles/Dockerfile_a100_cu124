@@ -4050,3 +4050,22 @@ RUN root=/opt/tianyi/instantir \
         accelerate==0.25.0 huggingface-hub==0.23.5 \
     && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python -c 'from infer import resize_img; from pipelines.sdxl_instantir import InstantIRPipeline'
 LABEL io.github.aca-lab.tianyi.instantir=1
+
+ARG WAN21_COMFY_VERSION=v0.3.18
+ARG WAN21_WRAPPER_REVISION=4ce7e41492822e25f513f219ae11b1e0ff204b2a
+ARG WAN21_VHS_REVISION=565208bfe0a8050193ae3c8e61c96b6200dd9506
+COPY wan21-wrapper-scaled-fp8.patch wan21-wrapper-LICENSE /tmp/
+RUN root=/opt/tianyi/wan21-wrapper \
+    && wrapper="$root/custom_nodes/ComfyUI-WanVideoWrapper" \
+    && vhs="$root/custom_nodes/ComfyUI-VideoHelperSuite" \
+    && mkdir -p "$wrapper" "$vhs" \
+    && curl -fsSL "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$WAN21_COMFY_VERSION" \
+        | tar -xz --strip-components=1 -C "$root" \
+    && curl -fsSL "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$WAN21_WRAPPER_REVISION" \
+        | tar -xz --strip-components=1 -C "$wrapper" \
+    && curl -fsSL "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/$WAN21_VHS_REVISION" \
+        | tar -xz --strip-components=1 -C "$vhs" \
+    && patch --fuzz=0 -p1 -d "$wrapper" < /tmp/wan21-wrapper-scaled-fp8.patch \
+    && cp /tmp/wan21-wrapper-LICENSE "$wrapper/LICENSE" \
+    && rm /tmp/wan21-wrapper-scaled-fp8.patch /tmp/wan21-wrapper-LICENSE
+LABEL io.github.aca-lab.tianyi.wan21-wrapper=1
