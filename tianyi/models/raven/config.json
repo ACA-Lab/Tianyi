@@ -1,0 +1,17 @@
+{
+  "checkpoint": {
+    "repo_id": "mvp-lab/RAVEN",
+    "revision": "c565789dc653861a2704ee64b01c63d3d2221341",
+    "filename": "raven_model.pt"
+  },
+  "base": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "allow_patterns": [
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "vbench_decoded_frames": 81
+}

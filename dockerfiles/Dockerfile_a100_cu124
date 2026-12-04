@@ -3528,3 +3528,14 @@ RUN root=/opt/tianyi/longcat-video \
         diffusers==0.35.1 transformers==4.41.0 tokenizers==0.19.1 \
         einops==0.8.0 ftfy==6.2.0 loguru==0.7.2 av==12.0.0
 LABEL io.github.aca-lab.tianyi.longcat-video=1
+
+ARG RAVEN_REVISION=927255c3c7f52ff4513a456f1cfe68726f68d919
+RUN root=/opt/tianyi/raven \
+    && mkdir -p "$root" \
+    && source="RAVEN-$RAVEN_REVISION" \
+    && curl -fsSL "https://codeload.github.com/YanzuoLu/RAVEN/tar.gz/$RAVEN_REVISION" -o /tmp/raven.tgz \
+    && tar -xzf /tmp/raven.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/common" "$source/engines" "$source/utils" "$source/projects/wan_t2v" \
+    && rm /tmp/raven.tgz \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" tabulate==0.10.0
+LABEL io.github.aca-lab.tianyi.raven=1

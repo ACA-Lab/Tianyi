@@ -118,6 +118,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/transpixar/CogVideoX)
                 ;;
+            a100-cu124-raven)
+                required_label=io.github.aca-lab.tianyi.raven
+                required_value=1
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/raven:/opt/tianyi/raven/deps:/opt/tianyi/flash-attn
+                             -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1)
+                ;;
             a100-cu124-videocrafter2)
                 required_label=io.github.aca-lab.tianyi.videocrafter2
                 required_value=1

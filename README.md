@@ -986,6 +986,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Product Design (M001306)](tianyi/models/multimodalart_product_design/) | [infer.py](tianyi/models/multimodalart_product_design/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [SDXL Perturbed Attention Guidance (M001307)](tianyi/models/sdxl_perturbed_attention_guidance/) | [infer.py](tianyi/models/sdxl_perturbed_attention_guidance/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8125 |
 | [FLUX Vintage Ads LoRA (M001308)](tianyi/models/multimodalart_flux_vintage_ads/) | [infer.py](tianyi/models/multimodalart_flux_vintage_ads/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9624999999999999 |
+| [RAVEN 1.3B (M001309)](tianyi/models/raven/) | [infer.py](tianyi/models/raven/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.742928 |
 | [MyneFactory Base (M001310)](tianyi/models/mf_base/) | [infer.py](tianyi/models/mf_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [TrinArt Characters 19.2M (M001312)](tianyi/models/trinart_characters/) | [infer.py](tianyi/models/trinart_characters/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.63125 |
 | [TrinArt Derrida Characters v2 (M001313)](tianyi/models/trinart_derrida/) | [infer.py](tianyi/models/trinart_derrida/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
