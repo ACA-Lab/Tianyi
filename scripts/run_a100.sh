@@ -271,6 +271,12 @@ case "$profile" in
                 bin=/opt/tianyi/lbm/env/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lbm/src)
                 ;;
+            a100-cu124-ic-custom)
+                required_label=io.github.aca-lab.tianyi.ic-custom
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ic-custom/src:/opt/tianyi/ic-custom/deps
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-dreamomni2)
                 required_label=io.github.aca-lab.tianyi.dreamomni2
                 required_value=1

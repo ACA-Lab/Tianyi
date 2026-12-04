@@ -4350,3 +4350,23 @@ RUN root=/opt/tianyi/lbm && mkdir -p "$root" \
         einops==0.7.0 lpips==0.1.4 peft==0.9.0 tokenizers==0.19.1 transformers==4.42.3 \
     && PYTHONPATH="$root/src" "$py" -c 'from lbm.inference import evaluate, get_model'
 LABEL io.github.aca-lab.tianyi.lbm=1
+
+# IC-Custom uses the author position-free pipeline and its Torch 2.6 attention wheel.
+ARG IC_CUSTOM_REVISION=660fd76463651420633c822ac117df0c9d55a31a
+ARG IC_CUSTOM_FLASH_WHEEL=https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+COPY ic-custom-cpu-decode.patch /tmp/ic-custom-cpu-decode.patch
+RUN root=/opt/tianyi/ic-custom \
+    && git init --quiet "$root" \
+    && git -C "$root" remote add origin https://github.com/TencentARC/IC-Custom.git \
+    && git -C "$root" sparse-checkout set --no-cone '/src/ic_custom/' '/src/inference/inference.py' '/LICENSE' '/NOTICE' \
+    && git -C "$root" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$IC_CUSTOM_REVISION" \
+    && git -C "$root" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD \
+    && rm -rf "$root/.git" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/ic-custom-cpu-decode.patch \
+    && wheel=/tmp/flash_attn-2.7.3-cp310-cp310-linux_x86_64.whl \
+    && curl -fsSL --retry 3 "$IC_CUSTOM_FLASH_WHEEL" -o "$wheel" \
+    && /opt/python310/bin/python -m pip install --no-deps --no-cache-dir --target "$root/deps" "$wheel" \
+    && rm "$wheel" /tmp/ic-custom-cpu-decode.patch \
+    && PYTHONPATH="$root/src:$root/deps" /opt/python310/bin/python -c \
+        'from flash_attn import flash_attn_func; from inference.inference import prepare_input_images'
+LABEL io.github.aca-lab.tianyi.ic-custom=1

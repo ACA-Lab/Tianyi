@@ -1,0 +1,12 @@
+--- a/src/ic_custom/pipelines/ic_custom_pipeline.py
++++ b/src/ic_custom/pipelines/ic_custom_pipeline.py
+@@ -446,6 +446,7 @@
+ 
+             x = unpack(x.float(), height, width)
+-            self.ae.decoder = self.ae.decoder.to(x.device)
+-            x = self.ae.decode(x)
++            # Tianyi uses the archived CPU decode route for full-sized outputs.
++            self.ae.decoder = self.ae.decoder.to("cpu")
++            x = self.ae.decode(x.to("cpu"))
+ 
+             if self.offload:

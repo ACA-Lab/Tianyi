@@ -1,0 +1,51 @@
+{
+  "checkpoint": {
+    "repo_id": "TencentARC/IC-Custom",
+    "revision": "bdf818a39c045bfedacf8d12d97d99a291860ee8"
+  },
+  "fill": {
+    "repo_id": "black-forest-labs/FLUX.1-Fill-dev",
+    "revision": "358293da0354175698b67ec8299acf928313a78a"
+  },
+  "clip": {
+    "repo_id": "black-forest-labs/FLUX.1-dev",
+    "revision": "7a2a78fe44f3a51c8ab95f1b6de4de8148def560",
+    "files": {
+      "text_encoder/config.json": "d79d5c8c6ce85112a923d621a5412886ddbbb0636210fc0f72f450582e675542",
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    }
+  },
+  "redux": {
+    "repo_id": "black-forest-labs/FLUX.1-Redux-dev",
+    "revision": "c95859fbf7703ca4d6824b4da4407d7cd0434f81",
+    "filename": "flux1-redux-dev.safetensors"
+  },
+  "t5": {
+    "repo_id": "google/t5-v1_1-xxl",
+    "revision": "3db67ab1af984cf10548a73467f0e5bca2aaaeb2",
+    "allow_patterns": ["*.json", "spiece.model", "pytorch_model.bin"]
+  },
+  "siglip": {
+    "repo_id": "google/siglip-so400m-patch14-384",
+    "revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+    "allow_patterns": ["*.json", "spiece.model", "model.safetensors"]
+  },
+  "network": {
+    "network_alpha": 64,
+    "double_blocks_idx": "0,1,2,3,4,5,6,7,8,9",
+    "single_blocks_idx": "0,1,2,3,4,5,6,7,8,9"
+  },
+  "sampling": {
+    "guidance": 40,
+    "num_steps": 30,
+    "true_gs": 3,
+    "neg_prompt": "worst quality, normal quality, low quality, low res, blurry,",
+    "use_background_preservation": false,
+    "use_progressive_background_preservation": false,
+    "background_blend_threshold": 0.0
+  }
+}

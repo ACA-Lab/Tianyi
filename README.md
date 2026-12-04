@@ -1632,6 +1632,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [BrushEdit (M002034)](tianyi/models/brushedit/) | [infer.py](tianyi/models/brushedit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.462 |
 | [TencentARC Flux-Mini (M002036)](tianyi/models/tencent_flux_mini/) | [infer.py](tianyi/models/tencent_flux_mini/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [FreeSplatter-S (M002037)](tianyi/models/freesplatter_scene/) | [infer.py](tianyi/models/freesplatter_scene/infer.py) | [evaluate.py · CO3D10 Pose AUC@20](evaluation/co3d_freesplatter/evaluate.py) | 0.6429871097224216 |
+| [IC-Custom (M002038)](tianyi/models/ic_custom/) | [infer.py](tianyi/models/ic_custom/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.502 |
 | [InstantMesh Large (M002039)](tianyi/models/instantmesh/) | [infer.py](tianyi/models/instantmesh/infer.py) | [evaluate.py · GSO10 symmetric squared Chamfer](evaluation/gso_instantmesh/evaluate.py) | 0.0057411405921107585 |
 | [MotionCrafter (M002040)](tianyi/models/motioncrafter/) | [infer.py](tianyi/models/motioncrafter/infer.py) | [evaluate.py · Sintel 8-frame RMSE](evaluation/sintel_motioncrafter/evaluate.py) | 0.2616516165 |
 | [PhotoMaker V1 (M002042)](tianyi/models/photomaker_v1/) | [infer.py](tianyi/models/photomaker_v1/infer.py) | [evaluate.py · COCO face identity](evaluation/coco_face_identity/evaluate.py) | 0.07022222574847768 |
