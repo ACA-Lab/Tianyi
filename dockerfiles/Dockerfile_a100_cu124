@@ -1704,6 +1704,7 @@ RUN root=/opt/tianyi/llama-vision && mkdir -p /tmp/llama-src "$root" \
         | tar xz -C /tmp/llama-src --strip-components=1 \
     && cmake -S /tmp/llama-src -B /tmp/llama-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-10 \
         -DGGML_CUDA=ON -DGGML_NATIVE=OFF -DCMAKE_CUDA_ARCHITECTURES=80 -DCUDAToolkit_ROOT="$CUDA_HOME" \
+        -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,$CUDA_HOME/targets/x86_64-linux/lib" \
         -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF \
     && cmake --build /tmp/llama-build --target llama-server llama-mtmd-cli -j 2 \
     && cp -a /tmp/llama-build/bin/llama-server /tmp/llama-build/bin/llama-mtmd-cli \
