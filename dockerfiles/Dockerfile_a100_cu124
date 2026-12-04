@@ -4080,3 +4080,17 @@ RUN root=/opt/tianyi/wan21-wrapper \
     && cp /tmp/wan21-wrapper-LICENSE "$wrapper/LICENSE" \
     && rm /tmp/wan21-wrapper-scaled-fp8.patch /tmp/wan21-wrapper-LICENSE
 LABEL io.github.aca-lab.tianyi.wan21-wrapper=1
+
+ARG WAN_ALPHA_REVISION=58044108cd4b9896c41d6149f0f2e7195feec166
+COPY wan-alpha-merged-dit.patch /tmp/wan-alpha-merged-dit.patch
+RUN root=/opt/tianyi/wan-alpha-v1 \
+    && source="Wan-Alpha-$WAN_ALPHA_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/WeChatCV/Wan-Alpha/tar.gz/$WAN_ALPHA_REVISION" -o /tmp/wan-alpha.tgz \
+    && tar -xzf /tmp/wan-alpha.tgz -C "$root" --strip-components=2 "$source/Wan-Alpha_v1.0/wan" \
+    && tar -xzf /tmp/wan-alpha.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/wan22-lazy-device.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/wan-alpha-merged-dit.patch \
+    && rm /tmp/wan-alpha.tgz /tmp/wan-alpha-merged-dit.patch \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn" /opt/python310/bin/python -c "from wan import WanT2V_dora_lightx2v"
+LABEL io.github.aca-lab.tianyi.wan-alpha-v1=1

@@ -1,0 +1,40 @@
+{
+  "base": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+    "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model-*-of-00006.safetensors",
+      "diffusion_pytorch_model.safetensors.index.json",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "Wan2.1_VAE.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "target": {
+    "repo_id": "htdong/Wan-Alpha",
+    "revision": "9935a1a87e265d569065086460e7f60a5048ab11"
+  },
+  "dora": "epoch-13-1500.safetensors",
+  "decoder": "decoder.bin",
+  "lightx2v": {
+    "repo_id": "Kijai/WanVideo_comfy",
+    "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+    "filename": "Lightx2v/lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors"
+  },
+  "sampling": {
+    "size": [
+      848,
+      480
+    ],
+    "frame_num": 49,
+    "sample_solver": "unipc",
+    "sampling_steps": 4,
+    "shift": 5.0,
+    "guide_scale": 1.0,
+    "n_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+    "offload_model": false
+  },
+  "fps": 16,
+  "vbench_decoded_frames": 49
+}

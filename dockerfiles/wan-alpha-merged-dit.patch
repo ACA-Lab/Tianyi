@@ -1,0 +1,11 @@
+--- a/wan/text2video_dora_lightx2v.py
++++ b/wan/text2video_dora_lightx2v.py
+@@ -45,0 +46 @@
++        merged_dit_path=None,
+@@ -92,2 +93,4 @@
+-        logging.info(f"Creating WanModel from {checkpoint_dir}")
+-        self.model = WanModel_dora_lightx2v.from_pretrained(checkpoint_dir)
++        dit_path = merged_dit_path or checkpoint_dir
++        logging.info(f"Creating WanModel from {dit_path}")
++        self.model = WanModel_dora_lightx2v.from_pretrained(
++            dit_path, low_cpu_mem_usage=True)
