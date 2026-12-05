@@ -1,25 +1,22 @@
 """Run the official ImgEdit Judge with Cambricon FlashAttention."""
 
+import os
 from pathlib import Path
 
-import torch
-import torch_mlu  # noqa: F401
+from tianyi.platforms.MLU_590.precision import set_precision
 
 from ._judge import judge
 
 
 def move_rotary_buffers(model):
-    device = next(model.visual.patch_embed.parameters()).device
-    vision = model.visual.rotary_pos_emb
-    language = model.model.rotary_emb
-    vision.inv_freq = vision.inv_freq.to(device)
-    language.inv_freq = language.inv_freq.to(device)
-    language.original_inv_freq = language.inv_freq
+    for module in model.modules():
+        if "inv_freq" in module._non_persistent_buffers_set:
+            module.inv_freq = module.inv_freq.to(model.device)
+            if hasattr(module, "original_inv_freq"):
+                module.original_inv_freq = module.inv_freq
 
 
 if __name__ == "__main__":
-    torch.set_float32_matmul_precision("highest")
-    torch.backends.mlu.matmul.allow_tf32 = False
-    torch.backends.mlu.custom.allow_tf32 = False
-    torch.backends.cnnl.allow_tf32 = True
+    if os.environ.get("TIANYI_IMGEDIT_FAST") != "1":
+        set_precision()
     judge(Path("/outputs"), prepare_model=move_rotary_buffers)

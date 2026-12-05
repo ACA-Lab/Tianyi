@@ -16,6 +16,15 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card")
         shift
         ;;
+    --qwen-edit|--imgedit-fast)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-qwen-edit --device "/dev/cambricon_ipcm$card")
+        if [ "$1" = --imgedit-fast ]; then
+            runtime+=(-e TIANYI_IMGEDIT_FAST=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1)
+        else
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        fi
+        shift
+        ;;
     --comfy-ltx-fp8)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_FP8=1)
         shift
@@ -38,7 +47,7 @@ case "${1:-}" in
             -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --flux2|--flux2-kv|--wan-vace|--qwen-edit|--vbench|--ltx|--comfy-ltx)
+    --flux2|--flux2-kv|--wan-vace|--qwen-edit-causal|--vbench|--ltx|--comfy-ltx)
         runtime=(--entrypoint "/usr/local/bin/tianyi-mlu-${1#--}" --device "/dev/cambricon_ipcm$card")
         shift
         ;;

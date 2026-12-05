@@ -1,6 +1,7 @@
 """Run the 50-image ImgEdit protocol on MLU590."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -18,6 +19,9 @@ def main():
     launcher = MODELS / args.model / "run.sh"
     if not launcher.is_file():
         parser.error(f"Model {args.model!r} has no MLU590 inference entry")
+    config = launcher.with_name("config.json")
+    options = json.loads(config.read_text()) if config.is_file() else {}
+    judge = "--imgedit-fast" if options.get("imgedit_fast_judge") else "--imgedit"
 
     output = (args.output_dir or Path("outputs") / args.model) / "imgedit50-mlu590"
     output.mkdir(parents=True, exist_ok=True)
@@ -35,7 +39,7 @@ def main():
         [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
     subprocess.run(
-        [CONTAINER, "--imgedit", "-m", "evaluation.imgedit._judge_MLU590"],
+        [CONTAINER, judge, "-m", "evaluation.imgedit._judge_MLU590"],
         env=env,
         check=True,
     )

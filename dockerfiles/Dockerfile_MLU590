@@ -75,10 +75,25 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/w
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/wan-vace:${PYTHONPATH}\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-wan-vace \
     && chmod 755 /usr/local/bin/tianyi-mlu-wan-vace
-RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qwen-edit tokenizers==0.22.1 \
-    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/qwen-edit:$PYTHONPATH\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nexec /usr/local/bin/tianyi-mlu-wan-vace "$@"\n' \
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qwen-edit \
+        tokenizers==0.22.1 qwen-vl-utils==0.0.14 \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/qwen-edit:$PYTHONPATH\nexec /usr/local/bin/tianyi-mlu-wan-vace "$@"\n' \
         > /usr/local/bin/tianyi-mlu-qwen-edit \
     && chmod 755 /usr/local/bin/tianyi-mlu-qwen-edit
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/qwen-edit-causal \
+    && mkdir -p "$root/qwen_edit_causal" \
+    && url="https://raw.githubusercontent.com/ModelTC/Qwen-Image-Edit-Causal/$QWEN_EDIT_CAUSAL_REVISION" \
+    && for module in pipeline_qwenimage_edit_plus_causal transformer_qwenimage_edit_causal; do \
+        curl -fsSL "$url/src/$module.py" -o "$root/qwen_edit_causal/$module.py" || exit 1; \
+    done \
+    && curl -fsSL "$url/LICENSE" -o "$root/LICENSE" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==1.15.0 tokenizers==0.22.2 \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/qwen-edit-causal:$PYTHONPATH\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1\nexec /usr/local/bin/tianyi-mlu-wan-vace "$@"\n' \
+        > /usr/local/bin/tianyi-mlu-qwen-edit-causal \
+    && chmod 755 /usr/local/bin/tianyi-mlu-qwen-edit-causal
 COPY video-sources.env wan21-native_MLU590.patch /tmp/
 RUN . /tmp/video-sources.env \
     && mkdir /opt/tianyi/wan21 \
