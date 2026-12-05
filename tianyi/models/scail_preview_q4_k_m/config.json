@@ -1,0 +1,45 @@
+{
+  "models": [
+    {
+      "repo_id": "vantagewithai/SCAIL-Preview-GGUF",
+      "revision": "f94f521f007df8701f7f2d5e53f3fa424050b764",
+      "filename": "Wan21-14B-SCAIL-preview_comfy-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/clip_vision/clip_vision_h.safetensors",
+      "folder": "clip_vision"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v",
+      "revision": "fef288b326f4fed6d2983b9800c35363da31fcfe",
+      "filename": "loras/Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors",
+      "folder": "loras"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "5",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "custom_nodes": [
+    "comfy_nodes"
+  ]
+}
