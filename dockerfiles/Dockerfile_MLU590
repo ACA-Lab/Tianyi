@@ -79,6 +79,21 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --target /opt/tianyi/ltx \
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/ltx:${PYTHONPATH}\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-ltx \
     && chmod 755 /usr/local/bin/tianyi-mlu-ltx
+ARG COMFYUI_LTX_REVISION=93810483a4739a1588236919a3128d3070244146
+ARG COMFYUI_LTX_NODES_REVISION=61ee82b23b18b6d7665c665bef47dbc270215f7d
+COPY comfyui-ltx_MLU590.patch /tmp/
+RUN mkdir -p /opt/ComfyUI-LTX \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/${COMFYUI_LTX_REVISION}" \
+        | tar -xz -C /opt/ComfyUI-LTX --strip-components=1 \
+    && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-ltx_MLU590.patch \
+    && mkdir /opt/ComfyUI-LTX/custom_nodes/LTXVideo \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/${COMFYUI_LTX_NODES_REVISION}" \
+        | tar -xz -C /opt/ComfyUI-LTX/custom_nodes/LTXVideo --strip-components=1 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx \
+        comfy-aimdo==0.5.5 comfy-kitchen==0.2.35 colour-science==0.4.6 PyOpenGL==3.1.10 \
+    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nexec "%s" "$@"\n' \
+        "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-comfy-ltx \
+    && chmod 755 /usr/local/bin/tianyi-mlu-comfy-ltx
 COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch /tmp/
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/dino /opt/cotracker \

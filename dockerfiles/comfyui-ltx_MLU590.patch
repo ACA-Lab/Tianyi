@@ -1,0 +1,86 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -147,6 +147,9 @@
+     import torch_mlu  # noqa: F401
+     _ = torch.mlu.device_count()
+     mlu_available = torch.mlu.is_available()
++    if mlu_available:
++        torch.backends.mlu.matmul.allow_tf32 = False
++        torch.backends.mlu.custom.allow_tf32 = False
+ except:
+     mlu_available = False
+
+@@ -810,6 +813,15 @@
+             return self.model_memory()
+
+     def model_load(self, lowvram_model_memory=0, force_patch_weights=False):
++        budget_file = os.environ.get("TIANYI_LTX_WEIGHT_BUDGET")
++        if budget_file and lowvram_model_memory > 0:
++            from comfy.model_base import LTXAV
++
++            if isinstance(self.model.model, LTXAV):
++                with open(budget_file, encoding="utf-8") as stream:
++                    budget = int(stream.read())
++                remaining = max(1, budget - self.model.loaded_size())
++                lowvram_model_memory = min(lowvram_model_memory, remaining)
+         self.model.model_patches_to(self.device)
+         self.model.model_patches_to(self.model.model_dtype())
+
+@@ -1391,6 +1403,8 @@
+         return torch.cuda.current_stream()
+     elif is_device_xpu(device):
+         return torch.xpu.current_stream()
++    elif is_device_type(device, "mlu"):
++        return torch.mlu.current_stream(device)
+     else:
+         return None
+
+@@ -1513,11 +1527,12 @@
+         s = ss[stream_counter]
+         stream_counters[device] = stream_counter
+         return s
+-    elif is_device_xpu(device):
++    elif is_device_xpu(device) or is_device_type(device, "mlu"):
++        accelerator = torch.xpu if is_device_xpu(device) else torch.mlu
+         ss = []
+         for k in range(NUM_STREAMS):
+-            s1 = torch.xpu.Stream(device=device, priority=0)
+-            s1.as_context = torch.xpu.stream
++            s1 = accelerator.Stream(device=device, priority=0)
++            s1.as_context = accelerator.stream
+             ss.append(s1)
+         STREAMS[device] = ss
+         s = ss[stream_counter]
+@@ -1973,12 +1988,10 @@
+                 return True
+             return False
+
++    if is_mlu():
++        return torch.mlu.get_device_properties(device).major > 3
++
+     props = torch.cuda.get_device_properties(device)
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+-
+     if props.major >= 8:
+         return True
+
+--- a/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
++++ b/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
+@@ -264,9 +264,11 @@
+                 sample = torch.cat([sample, repeated_last_channel], dim=1)
+             elif num_dims == 5:
+                 # For shape (B, C, F, H, W)
+-                repeated_last_channel = last_channel.repeat(
+-                    1, sample.shape[1] - 2, 1, 1, 1
+-                )
++                copies = sample.shape[1] - 2
++                if sample.device.type == "mlu" and copies > 0:
++                    repeated_last_channel = torch.cat((last_channel,) * copies, dim=1).contiguous()
++                else:
++                    repeated_last_channel = last_channel.repeat(1, copies, 1, 1, 1)
+                 sample = torch.cat([sample, repeated_last_channel], dim=1)
+             else:
+                 raise ValueError(f"Invalid input shape: {sample.shape}")
