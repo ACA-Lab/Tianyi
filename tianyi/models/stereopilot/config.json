@@ -2,7 +2,7 @@
   "source_revision": "ec87563542eafda33f667da3215e1f4d8b078f49",
   "base": {
     "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
-    "revision": "020b9e59db399efa534e408fb295b14a75700daf",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
     "allow_patterns": [
       "config.json",
       "Wan2.1_VAE.pth",
