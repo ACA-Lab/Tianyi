@@ -1316,6 +1316,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Krea 2 Depth ControlNet (M001525)](tianyi/models/krea2_depth_controlnet/) | [infer.py](tianyi/models/krea2_depth_controlnet/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.55 |
 | [Mickey 1928 (M001526)](tianyi/models/mickey_1928/) | [infer.py](tianyi/models/mickey_1928/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.337500 |
 | [ImageDream (M001528)](tianyi/models/imagedream/) | [infer.py](tianyi/models/imagedream/infer.py) | [evaluate.py · SDXL example CLIP cosine](evaluation/imagedream_sdxl/evaluate.py) | 0.8551467061042786 |
+| [SHARP CoreML CUDA companion (M001527)](tianyi/models/sharp_coreml_cuda/) | [infer.py](tianyi/models/sharp_coreml_cuda/infer.py) | [evaluate.py · DTU masked PSNR](evaluation/sharp_dtu/evaluate.py) | 14.851389 |
 | [TrackDiffusion YTVIS (M001529)](tianyi/models/trackdiffusion_ytvis/) | [infer.py](tianyi/models/trackdiffusion_ytvis/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.450205 |
 | [FACM stage 2 (100 epochs) (M001530)](tianyi/models/facm_stage2/) | [infer.py](tianyi/models/facm_stage2/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 174.930886 |
 | [InScene Kontext LoRA (M001531)](tianyi/models/inscene_kontext_lora/) | [infer.py](tianyi/models/inscene_kontext_lora/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.69 |
