@@ -2401,6 +2401,18 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-sama)
+                required_label=io.github.aca-lab.tianyi.sama
+                required_value=1
+                sama=/opt/tianyi/sama
+                runtime_env=(--shm-size=16g -e TORCH_COMPILE_DISABLE=1 -e OMP_NUM_THREADS=8
+                             -e PYTHONPATH="$sama:$sama/deps:/opt/tianyi/transformers-4.56:/opt/tianyi/wan22-torch25")
+                ;;
+            a100-cu124-sama-score)
+                required_label=io.github.aca-lab.tianyi.wan22-a14b
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan22-torch25)
+                ;;
             a100-cu124-game-editing)
                 required_label=io.github.aca-lab.tianyi.game-editing
                 required_value=1

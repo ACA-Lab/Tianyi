@@ -5365,6 +5365,22 @@ RUN root=/opt/tianyi/mtvcraft \
     && rm /tmp/mtvcraft-local-audio.patch
 LABEL io.github.aca-lab.tianyi.mtvcraft=1
 
+# SAMA-14B uses the author's semantic Wan pipeline with the shared Torch 2.5 runtime.
+ARG SAMA_REVISION=85441d5d42e6335f66282b92016eae7266df436e
+COPY sama-inference.patch /tmp/sama-inference.patch
+RUN root=/opt/tianyi/sama \
+    && source="SAMA-$SAMA_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Cynthiazxy123/SAMA/tar.gz/$SAMA_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+            "$source/infer_sh/inference.py" "$source/examples/wanvideo/model_training/custom_utils.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sama-inference.patch \
+    && python -m pip install --no-deps --target "$root/deps" modelscope==1.29.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/transformers-4.56:/opt/tianyi/wan22-torch25" \
+        python -c "from infer_sh.inference import init_pipeline" \
+    && rm /tmp/sama-inference.patch
+LABEL io.github.aca-lab.tianyi.sama=1
+
 # MusicInfuser's Mochi fork supplies the audio cross-attention layers.
 ARG MUSICINFUSER_REVISION=41954c98e73b28ae2415e6f67dac0cfd766f86b8
 COPY musicinfuser-inference.patch /tmp/musicinfuser-inference.patch

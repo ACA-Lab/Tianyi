@@ -1,0 +1,25 @@
+--- a/infer_sh/inference.py
++++ b/infer_sh/inference.py
+@@ -74,9 +74,9 @@
+         device=device,
+         source_concat_mode="token",
+         model_configs=[
+-            ModelConfig(path=dit_weights),
+-            ModelConfig(path=os.path.join(model_root, "models_t5_umt5-xxl-enc-bf16.pth")),
+-            ModelConfig(path=os.path.join(model_root, "Wan2.1_VAE.pth")),
++            ModelConfig(path=dit_weights, offload_device="cpu"),
++            ModelConfig(path=os.path.join(model_root, "models_t5_umt5-xxl-enc-bf16.pth"), offload_device="cpu"),
++            ModelConfig(path=os.path.join(model_root, "Wan2.1_VAE.pth"), offload_device="cpu"),
+         ],
+         tokenizer_config=ModelConfig(
+             local_model_path="/",
+@@ -89,8 +89,7 @@
+ 
+     if state_dict and state_dict.strip():
+         dit_sd = load_state_dict(state_dict)
+-        missing, unexpected = pipe.dit.load_state_dict(dit_sd, strict=False)
+-        print(f"[Info] Loaded state dict: missing={len(missing)}, unexpected={len(unexpected)}", flush=True)
++        pipe.dit.load_state_dict(dit_sd, strict=True)
+ 
+     pipe.enable_vram_management()
+ 

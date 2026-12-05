@@ -1,0 +1,162 @@
+[
+  {
+    "case_position": 12,
+    "task": "add",
+    "seed": 54,
+    "prompt": "Add a small, blue butterfly fluttering in the air to the left of the monkey.",
+    "source_video": "ori_videos/2436088-uhd_3840_2160_25fps.mp4",
+    "source_sha256": "288ab3d4dbb1d4276557659ba2b78f1ae3aa029e27978fc5fc5686acefa0fd3b"
+  },
+  {
+    "case_position": 36,
+    "task": "add",
+    "seed": 78,
+    "prompt": "Add a large, green leaf lying on the ground in the foreground.",
+    "source_video": "ori_videos/4704244-hd_1920_1080_25fps.mp4",
+    "source_sha256": "004ecbe070b778803a2563065c0656cc993469cb4bc76afe1cee5df66f4d7a09"
+  },
+  {
+    "case_position": 60,
+    "task": "add",
+    "seed": 102,
+    "prompt": "Add a pair of tiny, round sunglasses to the squirrel's face.",
+    "source_video": "ori_videos/12003967_1920_1080_30fps.mp4",
+    "source_sha256": "395831e5eb42adf66aff5fe0f413576f5891fc8f2692cc69a16a20b1edb6d707"
+  },
+  {
+    "case_position": 84,
+    "task": "add",
+    "seed": 126,
+    "prompt": "Add a framed abstract painting on the wall in the far left.",
+    "source_video": "ori_videos/3201691-hd_1920_1080_25fps.mp4",
+    "source_sha256": "cf3f6c1dd329e83b2a99a20ac5b8e65080230c6657952e5f667b8836ddd14b8e"
+  },
+  {
+    "case_position": 108,
+    "task": "add",
+    "seed": 150,
+    "prompt": "Add a small, green parrot perched on the man's left shoulder.",
+    "source_video": "ori_videos/14562434_2560_1440_30fps.mp4",
+    "source_sha256": "a6f32c2990088ff8620fcdcd079ef1ca42c6ee0ff3b919785fdd154b5887177a"
+  },
+  {
+    "case_position": 131,
+    "task": "remove",
+    "seed": 173,
+    "prompt": "Remove the orange patterned headwrap.",
+    "source_video": "ori_videos/3044074-uhd_3840_2160_24fps.mp4",
+    "source_sha256": "839e1dfcd24834d0b19738b61a4d37e17f48d2a1e86a8e23db48bcececf9d9a2"
+  },
+  {
+    "case_position": 154,
+    "task": "remove",
+    "seed": 196,
+    "prompt": "Remove the blue party hat from the dog on the left.",
+    "source_video": "ori_videos/4772989-uhd_3840_2160_24fps.mp4",
+    "source_sha256": "ecbfce40645a9595f3c8b1d0775a2c3250f05cfe2e62d786aae85bf2b47ca17b"
+  },
+  {
+    "case_position": 176,
+    "task": "remove",
+    "seed": 218,
+    "prompt": "Remove the man in the cowboy hat.",
+    "source_video": "ori_videos/8625209-hd_1920_1080_30fps.mp4",
+    "source_sha256": "29634c7ba34e2b8bdc82e6392504685efe631fb5bdf2156a0682130b798c77a7"
+  },
+  {
+    "case_position": 199,
+    "task": "remove",
+    "seed": 241,
+    "prompt": "Remove the credit card terminal from the counter.",
+    "source_video": "ori_videos/3192364-uhd_3840_2160_25fps.mp4",
+    "source_sha256": "8640fabba4966fb4ed7d046feed6d495bb7ccb4791649b9c2151fe06f920a198"
+  },
+  {
+    "case_position": 225,
+    "task": "remove",
+    "seed": 267,
+    "prompt": "Remove all the computer monitors in the background.",
+    "source_video": "ori_videos/5377684-uhd_3840_2160_25fps.mp4",
+    "source_sha256": "07b55e9ce05cc983fd200357bfeb4ab33377b8ff1232049aebdd0c167cb5503d"
+  },
+  {
+    "case_position": 252,
+    "task": "replace",
+    "seed": 294,
+    "prompt": "Replace the fluffy brown dog on the chair with a small child sitting on the chair.",
+    "source_video": "ori_videos/2796086-uhd_3840_2160_25fps.mp4",
+    "source_sha256": "3b2e617e3cf942e107d0d03486f19bc273be70400d57716cd125e6d68b5eb566"
+  },
+  {
+    "case_position": 276,
+    "task": "replace",
+    "seed": 318,
+    "prompt": "Replace the grey Weimaraner dog with a small, playful seal sitting on the sand.",
+    "source_video": "ori_videos/4747171-hd_1920_1080_25fps.mp4",
+    "source_sha256": "7435c6c72fc008ba46066f5c7d5a5dc6751a005210b1f03541c00e7c82625f98"
+  },
+  {
+    "case_position": 300,
+    "task": "replace",
+    "seed": 342,
+    "prompt": "Replace the vase of pink tulips with a brightly lit lava lamp.",
+    "source_video": "ori_videos/7275094-hd_1920_1080_24fps.mp4",
+    "source_sha256": "b3b81be6044a72f279509e648359ae9e8b8f4b1265370767a5c35d1d7e91d98a"
+  },
+  {
+    "case_position": 324,
+    "task": "replace",
+    "seed": 366,
+    "prompt": "Replace the computer monitor on the desk with a colorful parrot perched on the counter.",
+    "source_video": "ori_videos/3192364-uhd_3840_2160_25fps.mp4",
+    "source_sha256": "8640fabba4966fb4ed7d046feed6d495bb7ccb4791649b9c2151fe06f920a198"
+  },
+  {
+    "case_position": 348,
+    "task": "replace",
+    "seed": 390,
+    "prompt": "Replace the computer monitor they are looking at with a ornate fish tank.",
+    "source_video": "ori_videos/8348912-uhd_3840_2160_25fps.mp4",
+    "source_sha256": "fb3b24c6c535f9678196c70cc847cc719006c967a892430490d2221e19cd8f94"
+  },
+  {
+    "case_position": 362,
+    "task": "style",
+    "seed": 404,
+    "prompt": "Convert the video into a Sketch style.",
+    "source_video": "ori_videos/3873059-hd_1920_1080_25fps.mp4",
+    "source_sha256": "56ef7de03e1a031164e468adc5faa8d2e53cef5c2e58d40f5639080d9fd70cb4"
+  },
+  {
+    "case_position": 369,
+    "task": "style",
+    "seed": 411,
+    "prompt": "Convert the video into a Ukiyo-e style.",
+    "source_video": "ori_videos/3873059-hd_1920_1080_25fps.mp4",
+    "source_sha256": "56ef7de03e1a031164e468adc5faa8d2e53cef5c2e58d40f5639080d9fd70cb4"
+  },
+  {
+    "case_position": 376,
+    "task": "style",
+    "seed": 418,
+    "prompt": "Convert the video into a American Cartoon style.",
+    "source_video": "ori_videos/3129424-uhd_3840_2160_24fps.mp4",
+    "source_sha256": "72a20a52a13ef33d6cf067d59166e2ad4f2e7fd34f78c69e65db4a0605fa64a6"
+  },
+  {
+    "case_position": 384,
+    "task": "style",
+    "seed": 426,
+    "prompt": "Convert the video into a Monet style.",
+    "source_video": "ori_videos/8730832-uhd_3840_2160_25fps.mp4",
+    "source_sha256": "26610a1eedc8a9596bd7355b70264823e06801a31ca95d4341bb0eb04d0187b5"
+  },
+  {
+    "case_position": 392,
+    "task": "style",
+    "seed": 434,
+    "prompt": "Convert the video into a Sketch style.",
+    "source_video": "ori_videos/9631752-uhd_4096_2160_24fps.mp4",
+    "source_sha256": "b3ea9870070af99cb73980ff731c121f47e474c8051997f67905724e65e18f57"
+  }
+]
