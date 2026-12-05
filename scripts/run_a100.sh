@@ -115,6 +115,13 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-easyvolcap|a100-cu124-easyvolcap-cpu)
+                required_label=io.github.aca-lab.tianyi.easyvolcap
+                required_value=1
+                easyvolcap=/opt/tianyi/easyvolcap
+                runtime_env=(--shm-size=16g -e PYTHONPATH="$easyvolcap:$easyvolcap/deps:/opt/tianyi/vggsfm/deps:/opt/tianyi/mova/deps:/opt/tianyi/dora-render")
+                if [[ "$profile" == *-cpu ]]; then use_gpu=false; fi
+                ;;
             a100-cu124-sat3dgen|a100-cu124-sat3dgen-cpu)
                 required_label=io.github.aca-lab.tianyi.sat3dgen
                 required_value=1

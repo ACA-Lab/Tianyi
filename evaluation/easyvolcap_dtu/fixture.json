@@ -1,0 +1,50 @@
+{
+  "dataset": {
+    "repo_id": "saic3d/dtu_training",
+    "revision": "333e084ff4deeedaf0638a2c7ba4519ba349610c",
+    "filename": "dtu_training.rar",
+    "repo_type": "dataset"
+  },
+  "views": [
+    {
+      "view": 15,
+      "image": "Rectified/scan103_train/rect_016_3_r5000.png",
+      "image_sha256": "f1396e0f2d885c5a78bf21938b215c438d0c84a031f2ee19be40bab71585adf4",
+      "camera": "Cameras/train/00000015_cam.txt",
+      "camera_sha256": "2e2cd0b6d91f67ee195c65b68d0bd066d232543c5579373446d51187fe3ab615",
+      "depth_sha256": "d0fbdb9b20a599f82872c5d6ddda36f5de6acbacd693c37b28191d7464a76d71",
+      "jpeg_sha256": "c6aa2923dbea7c0216f8996d948267f2e9b0dbd2fe2e37d49448d2db4cda43d0",
+      "mask_sha256": "d41eef63c2de75f322aa13091f0ad7031bf7323914f537e6d44dfe6277204c9b"
+    },
+    {
+      "view": 22,
+      "image": "Rectified/scan103_train/rect_023_3_r5000.png",
+      "image_sha256": "80276518ab5f159c2fff06b2273761ef9ad11811c3c062b1ca355fea8a22dc11",
+      "camera": "Cameras/train/00000022_cam.txt",
+      "camera_sha256": "b5418b76f152e8abdd856225980b6c3752afdf1082691f8e4dc61d81a9052a17",
+      "depth_sha256": "1858d4f9397167cff8b1eb7ea7c0da34c4daa04a593af406bf7b00f0056b8d01",
+      "jpeg_sha256": "05eaa64d4f3412fa87fd3d473c49ef66b95780f97fe66548bbf07d2b78176eda",
+      "mask_sha256": "7e4c44be0cc89b64adfb2d70ae07d235410ae1dc6e8fec12f332106dc9355c3a"
+    },
+    {
+      "view": 33,
+      "image": "Rectified/scan103_train/rect_034_3_r5000.png",
+      "image_sha256": "7061fe46f49b16337df860835e60dd2d8ccc1cc4d286eb76d472e95fafe9eefa",
+      "camera": "Cameras/train/00000033_cam.txt",
+      "camera_sha256": "b09a9c766f22e5db48253a2a23a744abd3d38379c188350352ac58f6d487d303",
+      "depth_sha256": "8c06037a17108fec8d5ab78f604d5f6b05404077ac95758111ba6973f5d34f2e",
+      "jpeg_sha256": "de2c9f7cbc7ffa31eeaa96db41a3e701c9790056c606996f3b8a3caba949affa",
+      "mask_sha256": "bad16ce38f909969bb253730072b91560383b1551e8f30a407e2a169372f04de"
+    },
+    {
+      "view": 23,
+      "image": "Rectified/scan103_train/rect_024_3_r5000.png",
+      "image_sha256": "1def320ad52c9780e0207f69b2783320ea46ae730b7945a89d49180c39e68e7d",
+      "camera": "Cameras/train/00000023_cam.txt",
+      "camera_sha256": "7a2e765b698ff8f1738f9d2b0f4060a2685297fbadb9408dbed2d32f00a381d1",
+      "depth_sha256": "f9fc4356987d01659df312136637bb45ef7188b260795c978bf8399f99157c30",
+      "jpeg_sha256": "ea34874c61fb83bb5ad8aebcace425f7d63f54e64d73e2efca21330b528b6d15",
+      "mask_sha256": "766f01a3e52547685d20d397110f7dfb1650e0082ec11b6567dcc177cf81ddf6"
+    }
+  ]
+}

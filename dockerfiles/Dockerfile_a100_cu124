@@ -6520,3 +6520,18 @@ RUN root=/opt/tianyi/sat3dgen \
     && PYTHONPATH="$root:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/dora-render:/opt/tianyi/tooncomposer/deps" \
         /opt/python310/bin/python -c 'from source.generator import Sat3DGen; from DSM_processing.calculate_DSM_metric2 import single_evaluation_run; from remotezip import RemoteZip'
 LABEL io.github.aca-lab.tianyi.sat3dgen=1
+
+ARG EASYVOLCAP_REVISION=c8410c7d41b813a4fdc08fd38e47a4e5f4046656
+RUN root=/opt/tianyi/easyvolcap \
+    && source="EasyVolcap-$EASYVOLCAP_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/zju3dv/EasyVolcap/tar.gz/$EASYVOLCAP_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/license" "$source/configs" "$source/easyvolcap" \
+    && sed -i 's/setup_deterministic(fix_random, allow_tf32, deterministic, benchmark)/setup_deterministic(fix_random, allow_tf32, deterministic, benchmark, seed=42)/' "$root/easyvolcap/scripts/main.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        pdbr==0.9.8 rich==13.9.4 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
+        ujson==5.11.0 ruamel.yaml==0.18.16 ruamel.yaml.clib==0.2.15 addict==2.4.0 \
+        h5py==3.14.0 yapf==0.40.1 platformdirs==4.11.0 tomli==2.4.1 lpips==0.1.4 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/vggsfm/deps:/opt/tianyi/mova/deps:/opt/tianyi/dora-render" \
+        /opt/python310/bin/python -c 'from easyvolcap.utils.console_utils import log; from easyvolcap.utils.metric_utils import psnr, ssim; from remotezip import RemoteZip'
+LABEL io.github.aca-lab.tianyi.easyvolcap=1
