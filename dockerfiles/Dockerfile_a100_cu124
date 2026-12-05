@@ -6122,6 +6122,24 @@ RUN root=/opt/tianyi/imagedream \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" open-clip-torch==2.20.0
 LABEL io.github.aca-lab.tianyi.imagedream=1
 
+ARG MESHGPT_BGE_REVISION=a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+COPY requirements-meshgpt-preview.txt /opt/tianyi/requirements-meshgpt-preview.txt
+RUN root=/opt/tianyi/meshgpt-preview \
+    && /opt/python310/bin/python -m pip install --target "$root" aiohttp==3.13.3 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root" \
+        -r /opt/tianyi/requirements-meshgpt-preview.txt \
+    && sed -i -e 's/from packaging import version$/from packaging import version as packaging_version/' \
+        -e 's/version\.parse/packaging_version.parse/g' \
+        -e 's/self.print(/print(/' -e 's/{__version__}/{version}/' \
+        -e "s/map_location = 'cpu')/map_location = 'cpu', weights_only = False)/" \
+        "$root/pytorch_custom_utils/save_load.py" \
+    && sed -i "s/from_pretrained(name)/from_pretrained(name, revision='$MESHGPT_BGE_REVISION')/g" \
+        "$root/classifier_free_guidance_pytorch/bge.py" \
+    && sed -i '/AutoModel.from_pretrained/s/)$/, use_safetensors=True)/' \
+        "$root/classifier_free_guidance_pytorch/bge.py" \
+    && PYTHONPATH="$root" /opt/python310/bin/python -c 'from meshgpt_pytorch import MeshTransformer'
+LABEL io.github.aca-lab.tianyi.meshgpt-preview=1
+
 ARG NVCOMPOSER_REVISION=41a43ffb1c39585014ea7b0e46749862d2d9a43a
 COPY nvcomposer-sdpa.patch /tmp/nvcomposer-sdpa.patch
 RUN root=/opt/tianyi/nvcomposer \

@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "MarcusLoren/MeshGPT-preview",
+    "revision": "9946fdecfc29fbe58d82f75696e73b5a9969a9e4",
+    "filename": "mesh-transformer.bin"
+  },
+  "temperature": 0.0,
+  "max_seq_len": 1500
+}

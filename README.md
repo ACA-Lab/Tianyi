@@ -1079,6 +1079,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Manojb Stable Diffusion 2.1 Base (M001236)](tianyi/models/manojb_sd21_base/) | [infer.py](tianyi/models/manojb_sd21_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [FLUX.1 Layout ControlNet (M001237)](tianyi/models/flux_1_layout_controlnet/) | [infer.py](tianyi/models/flux_1_layout_controlnet/infer.py) | [evaluate.py · SpatialGen single-image PSNR](evaluation/spatialgen_layout/evaluate.py) | 10.85311857587945 dB |
 | [InstructIR (M001239)](tianyi/models/instructir/) | [infer.py](tianyi/models/instructir/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.434 |
+| [MeshGPT-preview (M001240)](tianyi/models/meshgpt_preview/) | [infer.py](tianyi/models/meshgpt_preview/infer.py) | [evaluate.py · GSO2 Chamfer-L1](evaluation/meshgpt_gso/evaluate.py) | 0.15322751242617286 |
 | [InfiniteZoom Mochi (M001241)](tianyi/models/infinite_zoom_mochi/) | [infer.py](tianyi/models/infinite_zoom_mochi/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.721542 |
 | [Cinemo (M001243)](tianyi/models/cinemo/) | [infer.py](tianyi/models/cinemo/infer.py) | [evaluate.py · VBench-I2V 10-dimension mean](evaluation/vbench_i2v/evaluate.py) | 0.811726 |
 | [LTX-Video 0.9 2B BF16 (M001245)](tianyi/models/ltx_video_quants_bf16/) | [infer.py](tianyi/models/ltx_video_quants_bf16/infer.py) | [evaluate.py · VBench-I2V 97-frame proxy](evaluation/vbench_i2v/evaluate.py) | 0.7197244294501943 |

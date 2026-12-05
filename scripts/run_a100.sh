@@ -1858,6 +1858,11 @@ case "$profile" in
                 runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/lingbot-world-v2:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=8 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-meshgpt-preview)
+                required_label=io.github.aca-lab.tianyi.meshgpt-preview
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/meshgpt-preview)
+                ;;
             a100-cu124-nvcomposer)
                 required_label=io.github.aca-lab.tianyi.nvcomposer
                 required_value=1
