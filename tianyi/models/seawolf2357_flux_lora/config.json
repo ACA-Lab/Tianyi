@@ -1,0 +1,16 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "seawolf2357/nsfw-detection",
+    "revision": "968a2a3a0b085e622e1f40c786553bb42acc4c0f",
+    "filename": "nsfw-detection.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256
+  }
+}
