@@ -157,6 +157,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AltDiffusion-m9 (M000184)](tianyi/models/alt_diffusion_m9/) | [infer.py](tianyi/models/alt_diffusion_m9/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.45 |
 | [Emu3.5-Image (M000186)](tianyi/models/emu35_image/) | [infer.py](tianyi/models/emu35_image/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.778 |
 | [Emu3.5 VisionTokenizer (M000187)](tianyi/models/emu35_vision_tokenizer/) | [infer.py](tianyi/models/emu35_vision_tokenizer/infer.py) | [evaluate.py · NYUv2 RGB PSNR](evaluation/nyuv2_reconstruction/evaluate.py) | 22.397153709076647 |
+| [MTVCraft single speaker (M000188)](tianyi/models/mtvcraft/) | [infer.py](tianyi/models/mtvcraft/infer.py) | [evaluate.py · VBench single-clip custom-input](evaluation/mtvcraft_vbench/evaluate.py) | 0.6474667281839016 |
 | [NOVA D48W1024 OSP480 (M000189)](tianyi/models/nova_d48w1024_osp480/) | [infer.py](tianyi/models/nova_d48w1024_osp480/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.650439 |
 | [URSA-0.6B-FSQ320 (M000190)](tianyi/models/ursa_06b_fsq320/) | [infer.py](tianyi/models/ursa_06b_fsq320/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.677252 |
 | [URSA-1.7B-FSQ320 (M000191)](tianyi/models/ursa_17b_fsq320/) | [infer.py](tianyi/models/ursa_17b_fsq320/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.74638 |

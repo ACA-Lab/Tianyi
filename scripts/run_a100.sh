@@ -2127,6 +2127,18 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/consisid-preview:/opt/tianyi/ort1192-py310:/opt/ecomid/lib/python3.10/site-packages
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-mtvcraft|a100-cu124-mtvcraft-audio)
+                required_label=io.github.aca-lab.tianyi.mtvcraft
+                required_value=1
+                mtv=/opt/tianyi/mtvcraft
+                runtime_env=(--shm-size=16g -e TIANYI_MTVCRAFT_SOURCE="$mtv"
+                             -e PYTHONPATH="/workspace:$mtv/mtv:$mtv/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages"
+                             -e TORCH_CUDA_ARCH_LIST=8.0)
+                if [[ "$profile" == *-audio ]]; then
+                    bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-kolors-faceid)
                 required_label=io.github.aca-lab.tianyi.kolors-inpaint
                 required_value=1

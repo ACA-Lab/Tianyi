@@ -1,0 +1,177 @@
+--- a/mtv/sample_video.py
++++ b/mtv/sample_video.py
+@@ -1,5 +1,6 @@
+ import os
+ import math
++import subprocess
+ import argparse
+ from typing import List, Union
+ from tqdm import tqdm
+@@ -18,12 +19,10 @@
+ from diffusion_video import SATVideoDiffusionEngine
+ from arguments import get_args
+ 
+-import moviepy.editor as mp
+ 
+ from sgm.utils.audio_processor import AudioProcessor
+ from icecream import ic
+ 
+-from utils import enhance_prompt_one, enhance_prompt_two, enhance_prompt_effect, generate_audio_prompt_one, generate_audio_prompt_two, generate_audio_prompt_effect, label_prompt
+ 
+ 
+ def read_from_cli():
+@@ -88,22 +87,18 @@
+             for frame in gif_frames:
+                 writer.append_data(frame)
+ 
+-        video_clip = mp.VideoFileClip(now_save_path)
+-        audio_clip = mp.AudioFileClip(audio_path)
+-
+-        if audio_clip.duration > video_clip.duration:
+-            audio_clip = audio_clip.subclip(0, video_clip.duration)
+-
+-        video_with_audio = video_clip.set_audio(audio_clip)
+- 
+         final_save_path = os.path.join(save_path, f"{name}_with_audio.mp4")
+-        video_with_audio.write_videofile(final_save_path, fps=fps)
+-        
++        subprocess.run(
++            [
++                "ffmpeg", "-loglevel", "error", "-y",
++                "-i", now_save_path, "-i", audio_path,
++                "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
++                final_save_path,
++            ],
++            check=True,
++        )
+         os.remove(now_save_path)
+ 
+-        video_clip.close()
+-        audio_clip.close()
+-
+ 
+ def process_audio_emb(audio_emb):
+     concatenated_tensors = []
+@@ -160,94 +155,17 @@
+     ic(device)
+     model = model.to("cuda")
+     
+-    pre_label = "one_person_conversation"
+ 
+     with torch.no_grad():
+         for prompt, cnt in tqdm(data_iter):
+             if (cnt < args.start_index):
+                 continue
+ 
+-            # import pdb; pdb.set_trace()
+-            
+-            labels = label_prompt(prompt)
+-            
+-            if (labels != pre_label):
+-                model=model.to('cpu')
+-                torch.cuda.empty_cache()
+-                gc.collect()
+-                del model
+-                
+-                
+-                if (labels == "no_conversation"):
+-                    args.base[0] = './configs/cogvideox_5b.yaml'
+-                    args.base[1] = './configs/inference_accm.yaml'
+-                    args.load = './pretrained_models/mtv/accm'
+-                    args.model_config['network_config']['params']['transformer_args']['is_multi_person'] = False
+-                    if isinstance(model_cls, type):
+-                        model = get_model(args, model_cls)
+-                    else:
+-                        model = model_cls
+-
+-                    step = None
+-                    load_checkpoint(model, args, specific_iteration=step)
+-                    model.eval()
+-                elif (labels == "two_person_conversation"):
+-                    args.base[0] = './configs/cogvideox_5b_multi.yaml'
+-                    args.base[1] = './configs/inference_multi.yaml'
+-                    args.load = './pretrained_models/mtv/multi'
+-                    args.model_config['network_config']['params']['transformer_args']['is_multi_person'] = True
+-                    if isinstance(model_cls, type):
+-                        model = get_model(args, model_cls)
+-                    else:
+-                        model = model_cls
++            labels = "one_person_conversation"
++            text = prompt
++            vocal_audio_path = combine_audio_path = args.speech
++            accm_audio_path = music_audio_path = args.silence
+ 
+-                    step = None
+-                    load_checkpoint(model, args, specific_iteration=step)
+-                    model.eval()
+-                    
+-                else:
+-                    args.base[0] = './configs/cogvideox_5b.yaml'
+-                    args.base[1] = './configs/inference.yaml'
+-                    args.load = './pretrained_models/mtv/single'
+-                    args.model_config['network_config']['params']['transformer_args']['is_multi_person'] = False
+-                    if isinstance(model_cls, type):
+-                        model = get_model(args, model_cls)
+-                    else:
+-                        model = model_cls
+-
+-                    step = None
+-                    load_checkpoint(model, args, specific_iteration=step)
+-                    model.eval()
+-                    
+-                model = model.to("cuda") 
+-                device = model.device
+-                ic(device)
+-                
+-                pre_label = labels
+-
+-            
+-            if (labels == 'no_conversation'):
+-                enhanced_prompt, enhanced_prompt1 = enhance_prompt_effect(prompt)
+-            elif (labels == 'two_person_conversation'):
+-                enhanced_prompt, enhanced_prompt1 = enhance_prompt_two(prompt)
+-            else:
+-                enhanced_prompt, enhanced_prompt1 = enhance_prompt_one(prompt)
+-                
+-            if (labels == 'two_person_conversation'):
+-                text, vocal_audio_path, vocal_1_audio_path, accm_audio_path, music_audio_path, combine_audio_path = generate_audio_prompt_two(
+-                    prompt, enhanced_prompt
+-                )
+-            elif (labels == 'no_conversation'):
+-                text, vocal_audio_path, accm_audio_path, music_audio_path, combine_audio_path = generate_audio_prompt_effect(
+-                    prompt, enhanced_prompt
+-                )
+-            else:
+-                text, vocal_audio_path, accm_audio_path, music_audio_path, combine_audio_path = generate_audio_prompt_one(
+-                    prompt, enhanced_prompt
+-                )
+-            
+-            
+-            
+             model.conditioner = model.conditioner.to('cuda')
+ 
+             name = str(cnt).zfill(2) + f"-seed_{args.seed}"
+@@ -459,6 +377,8 @@
+         os.environ["WORLD_SIZE"] = os.environ["OMPI_COMM_WORLD_SIZE"]
+         os.environ["RANK"] = os.environ["OMPI_COMM_WORLD_RANK"]
+     py_parser = argparse.ArgumentParser(add_help=False)
++    py_parser.add_argument("--speech", required=True)
++    py_parser.add_argument("--silence", required=True)
+     known, args_list = py_parser.parse_known_args()
+ 
+     args = get_args(args_list)
+--- a/mtv/sgm/utils/audio_processor.py
++++ b/mtv/sgm/utils/audio_processor.py
+@@ -11,12 +11,10 @@
+ import librosa
+ import numpy as np
+ import torch
+-from audio_separator.separator import Separator
+ from einops import rearrange
+ from transformers import Wav2Vec2FeatureExtractor
+ 
+ from sgm.models.wav2vec import Wav2VecModel
+-from .util import resample_audio
+ 
+ 
+ class AudioProcessor:
