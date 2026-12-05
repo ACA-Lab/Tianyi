@@ -28,7 +28,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/controlnet-shuffle:/workspace)
         shift
         ;;
-    --controlnet-depth|--controlnet-openpose)
+    --controlnet-depth|--controlnet-openpose|--sd-controlnet-canny)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/controlnet-depth:/opt/tianyi/controlnet-shuffle:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
         shift
