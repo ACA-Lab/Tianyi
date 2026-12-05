@@ -1471,6 +1471,22 @@ RUN git clone --depth 1 --branch v1.5.3 --recurse-submodules --shallow-submodule
         --wheel-dir /tmp/sharp-wheels /tmp/gsplat \
     && rm -rf /tmp/gsplat
 
+FROM geometry_build AS hairfastgan_build
+ARG HAIRFASTGAN_REVISION=49e98019c9243d1991c19d45764fc3340a498de2
+RUN root=/opt/tianyi/hairfastgan \
+    && source="HairFastGAN-$HAIRFASTGAN_REVISION" \
+    && mkdir -p "$root" /tmp/hairfastgan-ops "$root/extensions" \
+    && curl -fsSL "https://codeload.github.com/AIRI-Institute/HairFastGAN/tar.gz/$HAIRFASTGAN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/hair_swap.py" "$source/models" "$source/utils" "$source/losses" "$source/datasets" \
+    && nvidia=/opt/python310/lib/python3.10/site-packages/nvidia \
+    && CPATH="$nvidia/cusparse/include:$nvidia/cublas/include:$nvidia/cusolver/include:$nvidia/cudnn/include" \
+        TORCH_EXTENSIONS_DIR=/tmp/hairfastgan-ops PYTHONPATH="$root" \
+        /opt/python310/bin/python -c "import models.stylegan2.op" \
+    && cp /tmp/hairfastgan-ops/fused/fused.so /tmp/hairfastgan-ops/upfirdn2d/upfirdn2d.so "$root/extensions/" \
+    && find "$root" -name '__pycache__' -type d -prune -exec rm -rf {} + \
+    && rm -rf /tmp/hairfastgan-ops
+
 FROM geometry_build AS diso_build
 RUN FORCE_CUDA=1 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
     --no-binary diso --wheel-dir /tmp/diso-wheels diso==0.1.4
@@ -5619,3 +5635,19 @@ RUN root=/opt/tianyi/chronomagic \
         -o "$root/CHScore/cotracker/LICENSE.md" \
     && PYTHONPATH="$root/CHScore" /opt/python310/bin/python -c "from chronomagic_author_score import get_score, process_video; from cotracker.predictor import CoTrackerPredictor"
 LABEL io.github.aca-lab.tianyi.chronomagic-chscore=1
+
+ARG HAIRFAST_CLIP_REVISION=a1d071733d7111c9c014f024669f959182114e33
+COPY --from=hairfastgan_build /opt/tianyi/hairfastgan /opt/tianyi/hairfastgan
+COPY hairfastgan-native.patch /tmp/hairfastgan-native.patch
+RUN root=/opt/tianyi/hairfastgan \
+    && clip="CLIP-$HAIRFAST_CLIP_REVISION" \
+    && mkdir -p "$root/openai-clip" \
+    && curl -fsSL "https://codeload.github.com/openai/CLIP/tar.gz/$HAIRFAST_CLIP_REVISION" \
+        | tar xz -C "$root/openai-clip" --strip-components=1 "$clip/LICENSE" "$clip/clip" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hairfastgan-native.patch \
+    && rm /tmp/hairfastgan-native.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        addict==2.4.0 dill==0.3.6 face-alignment==1.3.4 gdown==3.12.2 \
+    && PYTHONPATH="$root:$root/extensions:$root/deps:$root/openai-clip:/opt/tianyi/kdtalker/deps" \
+        /opt/python310/bin/python -c "from hair_swap import HairFast; from utils.shape_predictor import align_face"
+LABEL io.github.aca-lab.tianyi.hairfastgan=1

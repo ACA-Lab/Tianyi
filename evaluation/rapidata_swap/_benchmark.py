@@ -31,11 +31,10 @@ def image_data(row, asset, field):
     return data
 
 
-def fetch_photos(pairs, inputs):
+def fetch_photo_assets(assets, inputs):
     groups = defaultdict(lambda: defaultdict(dict))
-    for pair in pairs:
-        for asset, field in zip(pair, ("reference_face", "resized_image"), strict=True):
-            groups[asset["shard"]][asset["group"]][asset["photo_id"]] = (asset, field)
+    for asset, field in assets:
+        groups[asset["shard"]][asset["group"]][asset["photo_id"]] = (asset, field)
     files, credits = {}, {}
     fs = HfFileSystem()
     for shard, selections in groups.items():
@@ -62,6 +61,15 @@ def fetch_photos(pairs, inputs):
                         files[photo] = str(path)
                         credits[photo] = {key: row[key] for key in CREDITS}
     return files, credits
+
+
+def fetch_photos(pairs, inputs):
+    assets = (
+        (asset, field)
+        for pair in pairs
+        for asset, field in zip(pair, ("reference_face", "resized_image"), strict=True)
+    )
+    return fetch_photo_assets(assets, inputs)
 
 
 def swap_rubric(original, schema):

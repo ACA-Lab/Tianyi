@@ -1,0 +1,72 @@
+[
+  {
+    "photo_id": "wc10677986",
+    "shard": 0,
+    "group": 4,
+    "sha256": "7bf7f9486e1c0d06ee1253bb196d25b932f7ca04fa61a9362c0e7fc90ae72a33",
+    "aligned_sha256": "b23bf7711014be070d404248dcba621cbc850fcef55954c6cbf6b7653129fb17"
+  },
+  {
+    "photo_id": "wc110020707",
+    "shard": 0,
+    "group": 4,
+    "sha256": "8c2f366c7c1357ac0e7fe18cb677c574e3220c079ac2a2a24228369a78d5f289",
+    "aligned_sha256": "ca396e2f53db673013655bbe4bf4e1842415d08eae66b6434ad640e063e5fc73"
+  },
+  {
+    "photo_id": "wc110020721",
+    "shard": 0,
+    "group": 4,
+    "sha256": "7d0d6dbedbe792ba9ffee8f4bd77cd1649813e0e2d33aba9eb6e9a452083598b",
+    "aligned_sha256": "2f3d151173ec0330cc9218dc0a09bb9aec64a18e5e095c4937b5ddf70c9103e1"
+  },
+  {
+    "photo_id": "wc113139332",
+    "shard": 0,
+    "group": 5,
+    "sha256": "0d3eb438706194370dee20cda149fd2f763ce19ce1a67e57ee5e691de005d065",
+    "aligned_sha256": "29d24d93feb453bceee1825e2c7e834c431b3a32de6555141ae25305b53b6c6c"
+  },
+  {
+    "photo_id": "wc122361298",
+    "shard": 0,
+    "group": 6,
+    "sha256": "685e4b80f0525e472381a75bcb17cd0ad3b85532bfd421f4d42c9b10ba49dc2a",
+    "aligned_sha256": "8b138495dbb165477f440ccb8c8acc5b3355de71314ddf1161daf4d1d9d51c90"
+  },
+  {
+    "photo_id": "wc133986767",
+    "shard": 1,
+    "group": 0,
+    "sha256": "c95a679981e9f9e35c79b5888a54a22201faef7e4cf1aa785de3f37f1f0e515d",
+    "aligned_sha256": "babb5914feb2f697a30da28be38b71956830c327facd901c8ebcb4d04bdf2e7c"
+  },
+  {
+    "photo_id": "wc135875647",
+    "shard": 1,
+    "group": 0,
+    "sha256": "d56cb09611df8a46d58a723390e28c693dc80ddafd184b4f9c3b030a7a0203ec",
+    "aligned_sha256": "0f0213ba3228b1c3a11d767c3e00a794e1f1b0f4a7efc0bb92f2824d527be070"
+  },
+  {
+    "photo_id": "wc145940545",
+    "shard": 1,
+    "group": 1,
+    "sha256": "f16ab12a84b1f3aac6aa8a01690e1e9d8a83084f1ff98f43a81c78bafca1c1da",
+    "aligned_sha256": "69c27877811150775ee3e7d9915a79890557553ee43011375aaa24231802c841"
+  },
+  {
+    "photo_id": "wc149960906",
+    "shard": 1,
+    "group": 2,
+    "sha256": "7f34ea0bd09a3e6db37e5028cf4810770f380e6b7c211b8955708595d5f5df54",
+    "aligned_sha256": "bb7fe8a88823265e352aee9822c3afe50063171772c957792e79b450721f9c90"
+  },
+  {
+    "photo_id": "wc181130944",
+    "shard": 1,
+    "group": 6,
+    "sha256": "501514f512b45554763a00c06169e6ede2896f76f6a2337bc8f46f57b1b77129",
+    "aligned_sha256": "771cc9766b25a8d63cf8b3ccac5d35fa817ec87a195df34e4dc253925dcfb477"
+  }
+]

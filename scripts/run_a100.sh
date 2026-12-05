@@ -2715,6 +2715,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/energy-matching)
                 ;;
+            a100-cu124-hairfastgan|a100-cu124-hairfastgan-cpu)
+                if [[ "$profile" == *-cpu ]]; then use_gpu=false; fi
+                required_label=io.github.aca-lab.tianyi.hairfastgan
+                required_value=1
+                hairfast=/opt/tianyi/hairfastgan
+                runtime_env=(-e PYTHONPATH="$hairfast:$hairfast/extensions:$hairfast/deps:$hairfast/openai-clip:/opt/tianyi/kdtalker/deps:/opt/tianyi/huggingnft")
+                ;;
             a100-cu124-huggingnft)
                 required_label=io.github.aca-lab.tianyi.huggingnft
                 required_value=1
