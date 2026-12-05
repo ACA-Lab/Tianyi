@@ -5298,3 +5298,25 @@ LABEL io.github.aca-lab.tianyi.motionpro=1
 # Preserve the legacy Diffusers module import used by the LVD UNet.
 COPY lvd/sitecustomize.py /opt/tianyi/lvd/sitecustomize.py
 LABEL io.github.aca-lab.tianyi.lvd=1
+
+# DiGIT uses Fairseq's Python 3.10 extensions and DINOv2 attention.
+ARG DIGIT_REVISION=cd6d8ca30a89d88cd5e4173ed4ec4e5f0d9493a1
+ARG FAIRSEQ_REVISION=4a388e64cd646ed7d7ad8de8fae55df2b8eea91d
+COPY digit-sample-seed.patch /tmp/digit-sample-seed.patch
+RUN root=/opt/tianyi/digit \
+    && py=/opt/python310/bin/python \
+    && mkdir -p "$root" /tmp/fairseq \
+    && curl -fsSL --retry 3 "https://codeload.github.com/DAMO-NLP-SG/DiGIT/tar.gz/$DIGIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/config' '*/fairseq_user' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/digit-sample-seed.patch \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/fairseq/tar.gz/$FAIRSEQ_REVISION" \
+        | tar xz -C /tmp/fairseq --strip-components=1 \
+    && "$py" -m pip install --no-deps --target /tmp/digit-build pip==23.3.2 setuptools==79.0.1 wheel==0.45.1 Cython==0.29.37 \
+    && PYTHONPATH=/tmp/digit-build MAX_JOBS=2 env -u CUDA_HOME "$py" -m pip install \
+        --no-build-isolation --no-deps --target "$root/deps" /tmp/fairseq \
+        hydra-core==1.0.7 omegaconf==2.0.6 antlr4-python3-runtime==4.8 \
+        cffi==1.17.1 pycparser==2.22 bitarray==2.9.3 sacrebleu==2.4.3 colorama==0.4.6 portalocker==2.10.1 tabulate==0.9.0 lxml==5.4.0 \
+        pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 torch-fidelity==0.4.0 pytorch-fid==0.3.0 \
+    && ln -s /opt/tianyi/live2diff/deps/xformers* "$root/deps/" \
+    && rm -rf /tmp/digit-build /tmp/fairseq
+LABEL io.github.aca-lab.tianyi.digit=1

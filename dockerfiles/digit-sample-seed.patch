@@ -1,0 +1,10 @@
+--- a/fairseq_user/image_generation_stage1/generator.py
++++ b/fairseq_user/image_generation_stage1/generator.py
+@@ -31,0 +32,2 @@
++        torch.manual_seed(42 + sample["id"].item())
++
+--- a/fairseq_user/image_generation_stage2/generator.py
++++ b/fairseq_user/image_generation_stage2/generator.py
+@@ -59,0 +60,2 @@
++        torch.manual_seed(42 + sample["id"].item())
++

@@ -1457,6 +1457,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Romixerr Z-Image Turbo LoRA (M001749)](tianyi/models/romixerr_z_image_turbo_lora/) | [infer.py](tianyi/models/romixerr_z_image_turbo_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Qwen Edit 2509 Chibi Style (M001752)](tianyi/models/qwen_edit_chibi_style/) | [infer.py](tianyi/models/qwen_edit_chibi_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.55 |
 | [Krea 2 Realism V2 (M001753)](tianyi/models/krea_2_realism_v2/) | [infer.py](tianyi/models/krea_2_realism_v2/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
+| [DiGIT (M000441)](tianyi/models/digit/) | [infer.py](tianyi/models/digit/infer.py) | [evaluate.py · ImageNetV2-1000 FID/KID](evaluation/digit_imagenetv2/evaluate.py) | 65.20946226471587 |
 | [FHDR FLUX (M001030)](tianyi/models/fhdr_flux/) | [infer.py](tianyi/models/fhdr_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85625 |
 | [lexa862 FLUX LoRA (M001084)](tianyi/models/lexa862_flux_lora/) | [infer.py](tianyi/models/lexa862_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [seawolf2357 FLUX LoRA (M001795)](tianyi/models/seawolf2357_flux_lora/) | [infer.py](tianyi/models/seawolf2357_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9375 |
