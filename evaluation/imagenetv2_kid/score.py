@@ -6,12 +6,7 @@ import tarfile
 import tempfile
 from pathlib import Path, PurePosixPath
 
-import numpy as np
-import torch
-from cleanfid import fid
 from huggingface_hub import hf_hub_download
-
-from evaluation.clean_fid.metrics import prepare_inception
 
 
 def extract_reference(destination):
@@ -36,6 +31,12 @@ def extract_reference(destination):
 
 
 def main():
+    import numpy as np
+    import torch
+    from cleanfid import fid
+
+    from evaluation.clean_fid.metrics import prepare_inception
+
     root = Path("/outputs")
     generated = root / "generated"
     expected = {f"{shard}/{i:03d}.png" for shard in range(4) for i in range(25)}

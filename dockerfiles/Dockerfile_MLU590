@@ -265,6 +265,18 @@ RUN root=/opt/tianyi/clip-cpu \
         --index-url https://download.pytorch.org/whl/cpu torch==2.4.1+cpu torchvision==0.19.1+cpu \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         transformers==4.46.3 tokenizers==0.20.3 opencv-python-headless==4.10.0.84 Pillow==10.4.0
+ARG STABLE_VELOCITY_REVISION=e7d620ad60b01f5dcddebb79a8c9203c61c96600
+COPY stable-velocity_MLU590.patch /tmp/
+RUN root=/opt/tianyi/stable-velocity \
+    && source="StableVelocity-$STABLE_VELOCITY_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/linYDTHU/StableVelocity/tar.gz/$STABLE_VELOCITY_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/StableVM/models/sit.py" "$source/StableVM/samplers.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/stable-velocity_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/StableVM" timm==1.0.19
+RUN root=/opt/tianyi/pool3-fid \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" pytorch-fid==0.3.0 \
+    && ln -s /opt/tianyi/comfy-ltx/PIL /opt/tianyi/comfy-ltx/pillow* /opt/tianyi/comfy-ltx/scipy* "$root/"
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

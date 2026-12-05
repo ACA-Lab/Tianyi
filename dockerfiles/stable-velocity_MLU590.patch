@@ -1,0 +1,7 @@
+--- a/StableVM/samplers.py
++++ b/StableVM/samplers.py
+@@ -218,3 +218,3 @@ def euler_maruyama_sampler(
+         t_steps = torch.cat([t_steps, torch.tensor([0.], dtype=torch.float64)])
+-    x_next = latents.to(torch.float64)
++    x_next = latents.to("cpu").to(torch.float64)
+     device = x_next.device

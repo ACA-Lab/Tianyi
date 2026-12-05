@@ -8,6 +8,17 @@ outputs=${TIANYI_OUTPUT_DIR:-"$root/outputs"}
 cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 runtime=()
 case "${1:-}" in
+    --stable-velocity)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/stable-velocity/StableVM:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        shift
+        ;;
+    --pool3-fid)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/pool3-fid:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        shift
+        ;;
     --clip-cpu)
         runtime=(-e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
             -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
