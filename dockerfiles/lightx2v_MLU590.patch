@@ -1,0 +1,73 @@
+--- a/lightx2v/common/ops/rope/torch_rope.py
++++ b/lightx2v/common/ops/rope/torch_rope.py
+@@ -11,6 +11,10 @@
+     magi_register_custom_op = None
+
+ from .template import RopeTemplate, broadcast_freqs
++
++
++def _pack_mlu_complex_freqs(cos: torch.Tensor, sin: torch.Tensor):
++    return torch.view_as_complex(torch.stack((cos, sin), dim=-1).contiguous())
+
+
+ @ROPE_REGISTER("torch_complex_rope")
+@@ -44,7 +48,11 @@
+                 raise ValueError(f"RoPE frequency width must be {rotary_dim // 2} or {rotary_dim}, got {cos.shape[-1]}.")
+         else:
+             raise TypeError(f"Unsupported RoPE frequency type: {type(freqs)!r}")
+-        return torch.complex(cos.to(self.compute_dtype), sin.to(self.compute_dtype)).contiguous()
++        cos, sin = cos.to(self.compute_dtype), sin.to(self.compute_dtype)
++        if cos.device.type == "mlu":
++            # The candidate's complex.out dispatch uses the MLU backend fallback.
++            return _pack_mlu_complex_freqs(cos, sin)
++        return torch.complex(cos, sin).contiguous()
+
+     def apply(self, q: torch.Tensor, k: torch.Tensor, freqs, **kwargs):
+         rotary_dim = kwargs.get("rotary_dim", q.shape[-1])
+--- a/lightx2v/common/ops/norm/triton_ops.py
++++ b/lightx2v/common/ops/norm/triton_ops.py
+@@ -848,20 +848,28 @@
+     if N > BLOCK_N:
+         raise RuntimeError("This layer norm doesn't support feature dim >= 64KB.")
+     num_warps = min(max(BLOCK_N // 256, 1), 8)
+-    _norm_infer_kernel[(M,)](
+-        x,
+-        out,
+-        weight if weight is not None else x,  # dummy when HAS_WEIGHT=False
+-        bias if bias is not None else x,  # dummy when HAS_BIAS=False
+-        x.stride(0),
+-        out.stride(0),
+-        M,
+-        N,
+-        eps,
+-        IS_RMS_NORM=is_rms_norm,
+-        HAS_WEIGHT=weight is not None,
+-        HAS_BIAS=bias is not None,
+-        BLOCK_N=BLOCK_N,
+-        num_warps=num_warps,
+-    )
++    rows_per_launch = max(M, 1)
++    if x.device.type == "mlu":
++        # BANG checks grid_x * compiled num_warps. The pinned compiler
++        # maps 1/2 requested warps to 1 and 4/8 requested warps to 4.
++        rows_per_launch = 65535 // (4 if num_warps >= 4 else 1)
++    for start in range(0, max(M, 1), rows_per_launch):
++        stop = min(start + rows_per_launch, M)
++        x_rows, out_rows = (x, out) if start == 0 and stop == M else (x[start:stop], out[start:stop])
++        _norm_infer_kernel[(stop - start,)](
++            x_rows,
++            out_rows,
++            weight if weight is not None else x_rows,  # dummy when HAS_WEIGHT=False
++            bias if bias is not None else x_rows,  # dummy when HAS_BIAS=False
++            x.stride(0),
++            out.stride(0),
++            M,
++            N,
++            eps,
++            IS_RMS_NORM=is_rms_norm,
++            HAS_WEIGHT=weight is not None,
++            HAS_BIAS=bias is not None,
++            BLOCK_N=BLOCK_N,
++            num_warps=num_warps,
++        )
+     return out

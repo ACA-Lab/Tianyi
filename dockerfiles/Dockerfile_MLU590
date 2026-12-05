@@ -82,6 +82,19 @@ RUN . /tmp/video-sources.env \
         | tar -xz -C /opt/tianyi/wan21 --strip-components=1 --wildcards '*/wan' '*/generate.py' '*/LICENSE' \
     && patch -d /opt/tianyi/wan21 -p1 < /tmp/wan21-native_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir dashscope==1.24.9 easydict==1.13
+COPY lightx2v_MLU590.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && package=/opt/tianyi/lightx2v \
+    && mkdir -p "$package" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX2V_REVISION" \
+        | tar -xz -C "$package" --strip-components=1 --wildcards '*/lightx2v' '*/lightx2v_platform' '*/LICENSE' \
+    && patch --fuzz=0 -d "$package" -p1 < /tmp/lightx2v_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$package" \
+        antlr4-python3-runtime==4.9.3 gguf==0.19.0 huggingface-hub==0.36.0 \
+        omegaconf==2.3.1 prometheus-client==0.21.1 tokenizers==0.22.1 \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/lightx2v:/workspace\nexport PLATFORM=cambricon_mlu DTYPE=BF16 SENSITIVE_LAYER_DTYPE=None\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 OMP_NUM_THREADS=8 TOKENIZERS_PARALLELISM=false\nexec "%s" "$@"\n' \
+        "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-lightx2v \
+    && chmod 755 /usr/local/bin/tianyi-mlu-lightx2v
 COPY ltx2-vae_MLU590.patch /tmp/
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --target /opt/tianyi/ltx \
         diffusers==0.38.0 transformers==5.8.1 huggingface-hub==1.5.0 \
@@ -165,7 +178,7 @@ RUN nodes=/opt/tianyi/ltx097-depth/custom_nodes \
         ln -s "/opt/ComfyUI-LTX/custom_nodes/LTXVideo/$module.py" "$nodes/LTXVideo/$module.py" || exit 1; \
     done \
     && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/VideoHelperSuite "$nodes/VideoHelperSuite"
-COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch /tmp/
+COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch vbench_t2v_MLU590.patch /tmp/
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/dino /opt/cotracker \
     && curl -fsSL --max-time 120 "https://codeload.github.com/facebookresearch/dino/tar.gz/${DINO_REVISION}" \
@@ -182,12 +195,23 @@ RUN . /tmp/evaluator-sources.env \
         dreamsim==0.2.1 open-clip-torch==3.3.0 peft==0.5.0 transformers==4.33.2 vbench==0.1.5 \
     && ln -s /opt/cotracker "$packages/cotracker" \
     && patch -d "$packages" -p1 < /tmp/vbench_i2v_MLU590.patch \
+    && patch --fuzz=0 -d "$packages" -p1 < /tmp/vbench_t2v_MLU590.patch \
     && rm "$packages/cotracker" \
     && mkdir -p "$packages/vbench2_beta_i2v/third_party" \
     && ln -s /opt/cotracker/cotracker "$packages/vbench2_beta_i2v/third_party/cotracker" \
     && sed -i 's/tokenizers>=0.11.1,!=0.11.3,<0.14/tokenizers==0.22.2/' "$packages/transformers/dependency_versions_table.py" \
     && printf '#!/bin/sh\nexec "%s" "$@"\n' "$judge" > /usr/local/bin/tianyi-mlu-vbench \
     && chmod 755 /usr/local/bin/tianyi-mlu-vbench
+ARG DETECTRON2_REVISION=d1e04565d3bec8719335b88be9e9b961bf3ec464
+RUN judge=/opt/tianyi/vbench/bin/python \
+    && "$judge" -m pip install --no-cache-dir -c /tmp/vbench-torch.txt \
+        cloudpickle==3.1.2 iopath==0.1.10 lvis==0.5.3 lmdb==2.3.0 pycocotools==2.0.11 \
+    && mkdir /tmp/detectron2 \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/facebookresearch/detectron2/tar.gz/$DETECTRON2_REVISION" \
+        | tar -xz -C /tmp/detectron2 --strip-components=1 \
+    && sed -i 's/interp=Image.LINEAR/interp=Image.Resampling.BILINEAR/' /tmp/detectron2/detectron2/data/transforms/transform.py \
+    && MAX_JOBS=2 "$judge" -m pip install --no-cache-dir --no-build-isolation --no-deps /tmp/detectron2 \
+    && rm -r /tmp/detectron2
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

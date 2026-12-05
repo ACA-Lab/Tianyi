@@ -88,7 +88,7 @@ def framewise_background():
     module.background_consistency = chunked
 
 
-def main():
+def main(device="cuda"):
     import torch
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -144,7 +144,7 @@ def main():
         info.write_text(json.dumps(rows, indent=2) + "\n")
         dest = work / ("out_" + dim)
         judge = VBench(
-            torch.device("cuda") if dim in GRIT else "cuda", str(info), str(dest)
+            torch.device(device) if dim in GRIT else device, str(info), str(dest)
         )
         try:
             judge.evaluate(

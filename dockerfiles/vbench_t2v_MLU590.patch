@@ -1,0 +1,80 @@
+--- a/vbench/motion_smoothness.py
++++ b/vbench/motion_smoothness.py
+@@ -94,5 +94,5 @@
+
+     def initialization(self):
+-        if self.device == 'mlu:0':
++        if self.device == 'mlu:0' and os.environ.get('TIANYI_VBENCH_T2V') != '1':
+             self.anchor_resolution = 1024 * 512
+             self.anchor_memory = 1500 * 1024**2
+--- a/vbench/third_party/amt/utils/flow_utils.py
++++ b/vbench/third_party/amt/utils/flow_utils.py
+@@ -1,2 +1,4 @@
++import os
++
+ import numpy as np
+ import torch
+@@ -9,4 +11,6 @@
+
+ def warp(img, flow):
++    if img.device.type == "mlu" and os.environ.get("TIANYI_VBENCH_T2V") == "1":
++        return warp(img.cpu(), flow.cpu()).to(img.device)
+     B, _, H, W = flow.shape
+     xx = torch.linspace(-1.0, 1.0, W).view(1, 1, 1, W).expand(B, -1, H, -1)
+--- a/vbench/third_party/grit_src/image_dense_captions.py
++++ b/vbench/third_party/grit_src/image_dense_captions.py
+@@ -87,6 +87,5 @@
+ def get_parser(device, model_weight=f"{CACHE_DIR}/grit_model/grit_b_densecap_objectdet.pth"):
+     arg_dict = {'config_file': f"{CUR_DIR}/configs/GRiT_B_DenseCap_ObjectDet.yaml", 'cpu': False, 'confidence_threshold': 0.5, 'test_task': 'DenseCap', 'opts': ["MODEL.WEIGHTS", model_weight]}
+-    if device.type == "cpu":
+-        arg_dict["cpu"] = True
++    arg_dict["opts"].extend(("MODEL.DEVICE", str(device)))
+     return arg_dict
+
+--- a/vbench/human_action.py
++++ b/vbench/human_action.py
+@@ -15,5 +15,5 @@
+ )
+ from vbench.third_party.umt.datasets.volume_transforms import ClipToTensor
+-from timm.models import create_model
++from timm.layers import set_layer_config
+ from vbench.third_party.umt.models.modeling_finetune import vit_large_patch16_224
+ from tqdm import tqdm
+@@ -44,21 +44,20 @@
+ def human_action(umt_path, video_list, device):
+     state_dict = torch.load(umt_path, map_location='cpu')
+-    model = create_model(
+-        "vit_large_patch16_224",
+-        pretrained=False,
+-        num_classes=400,
+-        all_frames=16,
+-        tubelet_size=1,
+-        use_learnable_pos_emb=False,
+-        fc_drop_rate=0.,
+-        drop_rate=0.,
+-        drop_path_rate=0.2,
+-        attn_drop_rate=0.,
+-        drop_block_rate=None,
+-        use_checkpoint=False,
+-        checkpoint_num=16,
+-        use_mean_pooling=True,
+-        init_scale=0.001,
+-    )
++    with set_layer_config(scriptable=None, exportable=None, no_jit=None):
++        model = vit_large_patch16_224(
++            pretrained=False,
++            num_classes=400,
++            all_frames=16,
++            tubelet_size=1,
++            use_learnable_pos_emb=False,
++            fc_drop_rate=0.,
++            drop_rate=0.,
++            drop_path_rate=0.2,
++            attn_drop_rate=0.,
++            use_checkpoint=False,
++            checkpoint_num=16,
++            use_mean_pooling=True,
++            init_scale=0.001,
++        )
+     data_transform = Compose([
+         Resize(256, interpolation='bilinear'),
