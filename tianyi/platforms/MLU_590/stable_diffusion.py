@@ -5,7 +5,9 @@ from pathlib import Path
 
 import torch
 import torch_mlu  # noqa: F401
+from diffusers import PNDMScheduler
 
+from tianyi.models.stable_diffusion import load_embedded_single_file
 from tianyi.models.stable_diffusion import load_pipeline as load_sd_pipeline
 from tianyi.models.text_to_image import generate_image, run_cli
 
@@ -44,6 +46,16 @@ def run(model, description, *, scheduler=None):
 def run_pretrained(model, description, *, scheduler=None):
     run_cli(
         partial(load_pretrained, scheduler=scheduler),
+        MODELS / model / "config.json",
+        description,
+    )
+
+
+def run_single_file(model, description):
+    run_cli(
+        partial(
+            load_embedded_single_file, scheduler_class=PNDMScheduler, device="mlu:0"
+        ),
         MODELS / model / "config.json",
         description,
     )
