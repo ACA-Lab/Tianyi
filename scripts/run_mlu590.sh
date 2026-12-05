@@ -20,6 +20,26 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card")
         shift
         ;;
+    --imgedit-slow)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
+            -e TIANYI_IMGEDIT_SLOW=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
+    --qwen-edit-dual)
+        second=${MLU_CARD2:-1}
+        if [ "$card" = "$second" ]; then
+            echo "MLU_CARD and MLU_CARD2 must identify different cards" >&2
+            exit 2
+        fi
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            --device "/dev/cambricon_dev$second:/dev/cambricon_dev1"
+            --device "/dev/cambricon_ipcm$second:/dev/cambricon_ipcm1"
+            -e CN_VISIBLE_DEVICES=0,1 -e MLU_VISIBLE_DEVICES=0,1 -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/qwen-edit-dual:/opt/tianyi/qwen-edit:/workspace)
+        shift
+        ;;
     --qwen-edit|--imgedit-fast)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-qwen-edit --device "/dev/cambricon_ipcm$card")
         if [ "$1" = --imgedit-fast ]; then

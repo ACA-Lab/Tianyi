@@ -47,7 +47,7 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/i
         diffusers==0.36.0 peft==0.21.0 transformers==4.51.3 \
         tokenizers==0.21.4 qwen-vl-utils==0.0.14 \
     && patch --fuzz=0 -d /opt/tianyi/imgedit -p1 < /tmp/ltxv-encoder-repeat_MLU590.patch \
-    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imgedit:${PYTHONPATH}\nexec "%s" "$@"\n' \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imgedit:${PYTHONPATH}\nif [ "$TIANYI_IMGEDIT_SLOW" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/imgedit-slow:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-imgedit \
     && chmod 755 /usr/local/bin/tianyi-mlu-imgedit
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux2 \
@@ -80,6 +80,10 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/q
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/qwen-edit:$PYTHONPATH\nexec /usr/local/bin/tianyi-mlu-wan-vace "$@"\n' \
         > /usr/local/bin/tianyi-mlu-qwen-edit \
     && chmod 755 /usr/local/bin/tianyi-mlu-qwen-edit
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
+        --target /opt/tianyi/qwen-edit-dual huggingface-hub==0.36.0 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
+        --target /opt/tianyi/imgedit-slow pillow==12.3.0
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/qwen-edit-causal \

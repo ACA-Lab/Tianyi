@@ -43,7 +43,7 @@ def summarize(rows):
     }
 
 
-def judge(output, *, prepare_model=None):
+def judge(output, *, prepare_model=None, processor_options=None):
     import torch
     from huggingface_hub import snapshot_download
     from qwen_vl_utils import process_vision_info
@@ -63,7 +63,11 @@ def judge(output, *, prepare_model=None):
         / "ImgEdit_Judge"
     )
     processor = AutoProcessor.from_pretrained(
-        base, min_pixels=MIN_PIXELS, max_pixels=MAX_PIXELS, local_files_only=True
+        base,
+        min_pixels=MIN_PIXELS,
+        max_pixels=MAX_PIXELS,
+        local_files_only=True,
+        **(processor_options or {}),
     )
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         base,

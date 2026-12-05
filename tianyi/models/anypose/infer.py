@@ -25,7 +25,7 @@ def pose_state(path):
     }
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, place=None):
     torch.set_num_threads(4)
     transformer = QwenImageTransformer2DModel.from_pretrained(
         **EDIT_2511,
@@ -51,6 +51,9 @@ def load_pipeline(config):
     pipe.set_adapters(
         [*source["files"], "lightning"], adapter_weights=config["adapter_weights"]
     )
+    if place is not None:
+        return place(pipe)
+
     devices = infer_auto_device_map(
         transformer,
         max_memory={0: "18GiB", 1: "24GiB"},

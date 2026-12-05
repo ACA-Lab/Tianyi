@@ -1,6 +1,7 @@
 """Run the official ImgEdit Judge with Cambricon FlashAttention."""
 
 import os
+import sys
 from pathlib import Path
 
 from tianyi.platforms.MLU_590.precision import set_precision
@@ -16,7 +17,25 @@ def move_rotary_buffers(model):
                 module.original_inv_freq = module.inv_freq
 
 
-if __name__ == "__main__":
+def main():
+    output = Path("/outputs")
+    if os.environ.get("TIANYI_IMGEDIT_SLOW") == "1":
+        for backend in ("deepspeed", "transformer_engine", "xformers"):
+            sys.modules[backend] = None
+        from triton.runtime.driver import driver
+
+        from ._rotary_MLU590 import install
+
+        set_precision()
+        install()
+        driver.active.get_current_device()
+        judge(output, processor_options={"use_fast": False})
+        return
+
     if os.environ.get("TIANYI_IMGEDIT_FAST") != "1":
         set_precision()
-    judge(Path("/outputs"), prepare_model=move_rotary_buffers)
+    judge(output, prepare_model=move_rotary_buffers)
+
+
+if __name__ == "__main__":
+    main()
