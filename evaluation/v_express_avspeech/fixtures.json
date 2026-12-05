@@ -1,0 +1,272 @@
+[
+  {
+    "id": "AVS01",
+    "youtube_id": "u5MPyrRJPmc",
+    "start": 108.49,
+    "end": 109.69,
+    "center": [
+      0.849219,
+      0.305556
+    ],
+    "seed": 42,
+    "raw_sha256": "fad06854514e2d039243ac01c91c47ba50616bc8ff02dff60a9f50b9466c2b38",
+    "prepared_sha256": {
+      "reference.jpg": "0ae697704bdfcfd6f3074e8fb237d02a089df2a5c5e06680462a0c00a74650ee",
+      "audio_16k_mono.wav": "e61edb542ade74a8f91059825c8fad2f6900ebfed63f99b3bfb4eaa266a2f6da",
+      "kps.pth": "1cb2f819d19dec759ed16db9dc18653e17d5bb6b43b847b59a666111e49e6cac",
+      "target_facecrop_30fps.mp4": "26fdf66a4eeb125d7e9c3158c8317b657865513435a09bb41eef4da633ef9791"
+    }
+  },
+  {
+    "id": "AVS02",
+    "youtube_id": "npK5HSxukyA",
+    "start": 77.564,
+    "end": 78.764,
+    "center": [
+      0.624219,
+      0.354167
+    ],
+    "seed": 43,
+    "raw_sha256": "115e3086e4fcb760eceebc161f6d8594dc04994217e0ad58be2686e321c2cd97",
+    "prepared_sha256": {
+      "reference.jpg": "a0645d8aa18a0a44535bd8e941c5e6ceac7bde7455cf6405c869c6e22008f483",
+      "audio_16k_mono.wav": "f9b19095e41181c80772da73603964dc829a77493472c88e8b9bd24ab7c071e6",
+      "kps.pth": "19f92ce4dbe110fca4d3e6c5cdddc0aaad727a7254ec7cf8c5d7167e4c3cdfa2",
+      "target_facecrop_30fps.mp4": "59d1e28bd581d19ef2a7285ea0f160c960b9f232d51b37daf3e51a679ad4569e"
+    }
+  },
+  {
+    "id": "AVS03",
+    "youtube_id": "lxdVHWF1a_0",
+    "start": 40.790522,
+    "end": 41.990522,
+    "center": [
+      0.420312,
+      0.218056
+    ],
+    "seed": 44,
+    "raw_sha256": "9b2e10ca5f6847d1e251c794df191d97d85441751b5a8dcedf65a06106efcea5",
+    "prepared_sha256": {
+      "reference.jpg": "188cd48b4d55a6de7ed309afc4287c77c3065f48276861eca5194e88137cd5e4",
+      "audio_16k_mono.wav": "9989537d623b035f1e706183c088d2e550e7c70c79e0f1176312849e76b9dd73",
+      "kps.pth": "1e853c61bf7ff1fe6da37d8bef2af3bcc968e53e6d6d09e15f2e432147568604",
+      "target_facecrop_30fps.mp4": "52c3a916b890ee6a9ecd728cbfc4be8320002d5fb0dcabd0b13beb787bcde690"
+    }
+  },
+  {
+    "id": "AVS04",
+    "youtube_id": "OG97I2NagvY",
+    "start": 128.93,
+    "end": 130.13,
+    "center": [
+      0.264583,
+      0.346296
+    ],
+    "seed": 45,
+    "raw_sha256": "f0deba4495d0a21474812fed6fa69a088b82a279dec2dd1194b30c6eb9405881",
+    "prepared_sha256": {
+      "reference.jpg": "6604b6b321a84d1046d0d3cb17ccf6c5cc3ea7131a95c9535468c457ebcf2901",
+      "audio_16k_mono.wav": "bdb91f4f95a35d93d9ababcbb8a69071d2c1f899fdc2568847a97e8c7c01a65a",
+      "kps.pth": "e8ef9d8dd0b4ed6515aff7190ad8ffe7bf8d8c26faf1d2ceae7cc5c97cb7ef58",
+      "target_facecrop_30fps.mp4": "bb09cbd86a42f7aef22d4c902960c2b1a4d78add3bb69a667fba290d6f68ab4c"
+    }
+  },
+  {
+    "id": "AVS05",
+    "youtube_id": "vvGEnsAqt6Y",
+    "start": 116.24,
+    "end": 117.44,
+    "center": [
+      0.731771,
+      0.44537
+    ],
+    "seed": 46,
+    "raw_sha256": "2675bb2f593240b8116927f1ab682d77eeff11c6184b245a70cb78f6db2d1ff7",
+    "prepared_sha256": {
+      "reference.jpg": "feabbe52cbe62a9d200e076c228858236f2c2b89863abed4e878bb8d12115bc0",
+      "audio_16k_mono.wav": "06157de18ebe09b0f914873b6ddd67e121fcb1a1540230f9e8b6851401336085",
+      "kps.pth": "2b0ab4025e91915ba666144a9b8a5f787b71e3116aca249e1180a6e8303b54fd",
+      "target_facecrop_30fps.mp4": "82378b3b2821d9ca15dca649176ed6c5256bbae4ad472def3bc0de1397184377"
+    }
+  },
+  {
+    "id": "AVS06",
+    "youtube_id": "ujwa10Scihc",
+    "start": 279.86,
+    "end": 281.06,
+    "center": [
+      0.451562,
+      0.175
+    ],
+    "seed": 47,
+    "raw_sha256": "cd6ace9780f85d5be173051453b64b242f2527dc5cf3c1ed41dea172abc08fbf",
+    "prepared_sha256": {
+      "reference.jpg": "34960b8663140b68077acc4120f75f5d5c9abccfa55a445f09574dc5fe1948b6",
+      "audio_16k_mono.wav": "009de4f608ebc178d9e57e9b8d5ce8324f82df0c31c437a1060b4eec9125bcb8",
+      "kps.pth": "5b3eec8213ad10c9e28a207d7260f383e99607ac31cf30e8bcb855391f333e54",
+      "target_facecrop_30fps.mp4": "54761c4969236de601864543ad1be4c2fb68d8640b867b682ec614641e70d4b4"
+    }
+  },
+  {
+    "id": "AVS07",
+    "youtube_id": "WuC_u74OzTc",
+    "start": 24.274,
+    "end": 25.474,
+    "center": [
+      0.485417,
+      0.377778
+    ],
+    "seed": 48,
+    "raw_sha256": "8fc932073878a75c2f8d4f5f51797687b69271abf7cfc07f4c6b0358ae3d41cf",
+    "prepared_sha256": {
+      "reference.jpg": "c36104008aed1f4fe562149c20d5d350e9212fd991c41292570c54eb9dae430c",
+      "audio_16k_mono.wav": "a31900b79ec0ecdf3dce6b920130dc63bfdf94d6e88eba2cc8acb04757e4c9e3",
+      "kps.pth": "bf15c3451923348de00ae9bc1014d3e003d847c25e93136d5a2e5a88f0a8d200",
+      "target_facecrop_30fps.mp4": "e9be4962276048745fee105b2eff4ebadb812dc441c9cb9588fe087a4e5e10b1"
+    }
+  },
+  {
+    "id": "AVS08",
+    "youtube_id": "DZT4LsEAcR8",
+    "start": 226.709567,
+    "end": 227.909567,
+    "center": [
+      0.244531,
+      0.35
+    ],
+    "seed": 49,
+    "raw_sha256": "83efe394eae83eb5d97c9ed3bcbc98ed80d10af328c4cd0dc1a0fc8047a5bab2",
+    "prepared_sha256": {
+      "reference.jpg": "02f3ff82895b38d5e48ac7b318f3b98a701c2db2fdcd2bcdfd0388c2b6695b47",
+      "audio_16k_mono.wav": "6b3b67037cb714022ae7877688b0ed28e4dc553cfbfa12878564e92ab0fb52e0",
+      "kps.pth": "8a209dc06906882275d59e0c1201e31380816daae30ecd36aebdc43c0a59f900",
+      "target_facecrop_30fps.mp4": "5b514eaa0ba6785fb237a5a6b01eed2cefba67d05db75f0177a2c7b1290041ae"
+    }
+  },
+  {
+    "id": "AVS09",
+    "youtube_id": "LkIcZVXPd4U",
+    "start": 290.066666,
+    "end": 291.266667,
+    "center": [
+      0.292969,
+      0.802778
+    ],
+    "seed": 50,
+    "raw_sha256": "24697894a88a4f5c9a303b0878ad2aae3c8b225f88f60fc59da2771a3f378bbb",
+    "prepared_sha256": {
+      "reference.jpg": "4613368219f6e9db89a98ec6c1b14bb67e12d43071b1cc7e9918dc185491eedf",
+      "audio_16k_mono.wav": "5b1123304776868ab940238d8f3e02e71bf4fc758142fa1b30e38f30a5a6f313",
+      "kps.pth": "ccd1501a8cc174642a7bc6651734c83373066d6d0e563fb12cb3fe67ee09dc9a",
+      "target_facecrop_30fps.mp4": "26275c88b899d56acde2f6b9875202a4264ff046588881d87083e4d6800d5cc5"
+    }
+  },
+  {
+    "id": "AVS10",
+    "youtube_id": "6XaEpqaV4wE",
+    "start": 190.509733,
+    "end": 191.709733,
+    "center": [
+      0.709896,
+      0.323148
+    ],
+    "seed": 51,
+    "raw_sha256": "c89008b653f87d9a80ad3ebc2c7a179b4ff7d67fc8d03a975be7c9c5de3d0ce9",
+    "prepared_sha256": {
+      "reference.jpg": "0fcb67ba1db1b13be382cdb86355fa064a5fe9b47e34a5c950aa8dc0a1669b5f",
+      "audio_16k_mono.wav": "1c777750abae3757449ab63ddcbcc6caa4c105de497b310b517c379f07e1e9ca",
+      "kps.pth": "52958dba24e59a415fcf07659e1fccb1455c9de4fa8378b1afd3667062de4ae1",
+      "target_facecrop_30fps.mp4": "0e93f0bbede363fc142681d7c8d2a490acaec48e6ada9c070101b0183f2110ee"
+    }
+  },
+  {
+    "id": "AVS11",
+    "youtube_id": "uMcejfJ60kE",
+    "start": 153.60405,
+    "end": 154.80405,
+    "center": [
+      0.352083,
+      0.238889
+    ],
+    "seed": 52,
+    "raw_sha256": "689e9467459cdcaf8dbd59ec68e69ccc5ff3460c1bb54f20b8e314f344e6183a",
+    "prepared_sha256": {
+      "reference.jpg": "c51aab939136130dd0e2106ea9d5cc6657ca60285f3054ee97e3e9b072163e70",
+      "audio_16k_mono.wav": "9827f13e9de0987ae82b88c07c9374bf69969fc531290d6fc68cb4387451e847",
+      "kps.pth": "f0617f7be70c1ed2508290d169eeb88e3b5d72c92ad4e2376363e8b17ad2ed6f",
+      "target_facecrop_30fps.mp4": "f1a7b4288081f554c9a4def6b7aad725a824e87c6b6e5b22f5fc9518f6febe21"
+    }
+  },
+  {
+    "id": "AVS12",
+    "youtube_id": "b3eZkAToEqg",
+    "start": 131.89,
+    "end": 133.09,
+    "center": [
+      0.371194,
+      0.389583
+    ],
+    "seed": 53,
+    "raw_sha256": "184a168c4673a351c02067027e32f709e3d4aa1955b34b816e89f5d366fa1b2b",
+    "prepared_sha256": {
+      "reference.jpg": "b19223885a2bd547c93511bb61396a31cb274f4e538cfbbfdf61f6d7c4f00179",
+      "audio_16k_mono.wav": "59a80f108b4f4db656f6ab59bed50eee3c1cc635b3a28cd583bf0a88f2442970",
+      "kps.pth": "e789a7f74a0a0dfcb734ba54e4323ec038608a7122733625f55110b5e910f74a",
+      "target_facecrop_30fps.mp4": "b6dc5e3e2dd27cd145e0f8acc90910589e2af569b63f1ca9f15bd641c35f656f"
+    }
+  },
+  {
+    "id": "AVS13",
+    "youtube_id": "ZTXYwtPxNMQ",
+    "start": 168.2178,
+    "end": 169.4178,
+    "center": [
+      0.408594,
+      0.369444
+    ],
+    "seed": 54,
+    "raw_sha256": "b013d8fb63542bbb28c0e8290d88b5438b9506e77d89daf31024144087c97a3f",
+    "prepared_sha256": {
+      "reference.jpg": "04bcabd0a55ac71c530804ed8f4ffa5276cb9617f1804c1159835ad424539c9e",
+      "audio_16k_mono.wav": "092af859b900e93373ec0bca00a2f0bc510fbb050e8b5f07ca585efc32893161",
+      "kps.pth": "14b68637bb066cb035f1c3c880c034cc941d3c01c7e182dedfdbdf7541c1130a",
+      "target_facecrop_30fps.mp4": "57470c94ea583ac836e09446f510d0e74bd054fd3b0d88146df2703b7e470199"
+    }
+  },
+  {
+    "id": "AVS14",
+    "youtube_id": "fWxce7Jjxsk",
+    "start": 289.235,
+    "end": 290.435,
+    "center": [
+      0.300781,
+      0.165278
+    ],
+    "seed": 55,
+    "raw_sha256": "48b0a7c0205e92886da6fc20308188549f17105bb5059acd56b600c51e060f7a",
+    "prepared_sha256": {
+      "reference.jpg": "40755acbf100b19f6a6f886a412d48fc6a98881092421fde337f6ab250de1461",
+      "audio_16k_mono.wav": "39c1f74a773079f171413f60e0e0fc6a07dfb1c4950e5e629170aeceaa9060cd",
+      "kps.pth": "949c0a5efb3e90e64df27299768a105c2eb3ed9cb117d4debf0e3ff4ad3c18ed",
+      "target_facecrop_30fps.mp4": "cf600c91cb570f6b74f7ce7ec7c096c6e9c17daea1fe851a5894d461afb0d396"
+    }
+  },
+  {
+    "id": "AVS15",
+    "youtube_id": "LsmFkm22UT0",
+    "start": 136.13,
+    "end": 137.33,
+    "center": [
+      0.214062,
+      0.273148
+    ],
+    "seed": 56,
+    "raw_sha256": "6954819eb812503685cc72e7272e26091c91b084975fbb0893b9a62af050c462",
+    "prepared_sha256": {
+      "reference.jpg": "11a7b08390ad32143e989590e8bdfd9865279a88aaa5c45524ef64fe2543d417",
+      "audio_16k_mono.wav": "7a673075cd2e0e6aabff6a8e4b9b08cdf635d5a113de43713a420be4bb7ff738",
+      "kps.pth": "bdb30d85f11818ab049098ff289e644630615aad78e952e14f45b71590b389c6",
+      "target_facecrop_30fps.mp4": "aee2459f875dd048525e77967c9bb9493fdae0f63f86b2bac22118dd72b0d317"
+    }
+  }
+]

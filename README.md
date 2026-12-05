@@ -1864,6 +1864,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DMD2 (M002084)](tianyi/models/dmd2/) | [infer.py](tianyi/models/dmd2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.900000 |
 | [China Chic Illustration (M002085)](tianyi/models/china_chic_illustration/) | [infer.py](tianyi/models/china_chic_illustration/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6625 |
 | [InstructPix2Pix (M002086)](tianyi/models/instruct_pix2pix/) | [infer.py](tianyi/models/instruct_pix2pix/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.518 |
+| [V-Express (M002087)](tianyi/models/v_express/) | [infer.py](tianyi/models/v_express/infer.py) | [evaluate.py · AVSpeech 15 paired SSIM](evaluation/v_express_avspeech/evaluate.py) | 0.7377890809700415 |
 | [Qwen Edit Skin (M002088)](tianyi/models/qwen_edit_skin/) | [infer.py](tianyi/models/qwen_edit_skin/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.692 |
 | [Qwen Edit 2509 Flat Log Color (M002089)](tianyi/models/qwen_edit_flat_log_color/) | [infer.py](tianyi/models/qwen_edit_flat_log_color/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.594 |
 | [MuseV ReferenceNet (M002090)](tianyi/models/musev/) | [infer.py](tianyi/models/musev/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.711341 |

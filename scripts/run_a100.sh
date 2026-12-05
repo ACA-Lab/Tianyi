@@ -2407,6 +2407,13 @@ case "$profile" in
                 runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                              -e PYTHONPATH=/opt/tianyi/magicmotion)
                 ;;
+            a100-cu124-v-express|a100-cu124-v-express-cpu)
+                [[ "$profile" != *-cpu ]] || use_gpu=false
+                required_label=io.github.aca-lab.tianyi.v-express
+                required_value=1
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/v-express/deps)
+                case "$1" in python|python3) shift; set -- /usr/bin/python3 "$@" ;; esac
+                ;;
             a100-cu124-meigen-multitalk)
                 required_label=io.github.aca-lab.tianyi.meigen-multitalk
                 required_value=1

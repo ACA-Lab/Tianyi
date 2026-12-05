@@ -6400,3 +6400,22 @@ RUN root=/opt/tianyi/meigen-multitalk \
         "$acceleration"/xformers-*.dist-info "$root/deps/" \
     && rm /tmp/multitalk-local-audio.patch
 LABEL io.github.aca-lab.tianyi.meigen-multitalk=1
+
+ARG V_EXPRESS_REVISION=6814f7db362dc9e26644162034b4d28c5277651a
+RUN root=/opt/tianyi/v-express \
+    && source="V-Express-$V_EXPRESS_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/tencent-ailab/V-Express/tar.gz/$V_EXPRESS_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/README.md" "$source/inference.py" \
+            "$source/inference_v2.yaml" "$source/datasets" "$source/modules" "$source/pipelines" \
+    && /usr/bin/python3 -m pip install --no-deps --target "$root/deps" \
+        --index-url https://download.pytorch.org/whl/cu124 torchaudio==2.4.1+cu124 \
+    && /usr/bin/python3 -m pip install --no-deps --target "$root/deps" \
+        albumentations==1.3.1 easydict==1.14 onnx==1.16.2 onnxruntime==1.18.1 \
+        prettytable==3.11.0 qudida==0.0.4 \
+    && /usr/bin/python3 -m pip install --no-deps --target /tmp/v-express-build Cython==0.29.37 \
+    && PYTHONPATH=/tmp/v-express-build /usr/bin/python3 -m pip install --no-deps --no-build-isolation \
+        --target "$root/deps" insightface==0.7.3 \
+    && /opt/python310/bin/python -m pip install --no-deps yt-dlp==2025.11.12 \
+    && rm -r /tmp/v-express-build
+LABEL io.github.aca-lab.tianyi.v-express=1
