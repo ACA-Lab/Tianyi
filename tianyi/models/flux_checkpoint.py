@@ -15,7 +15,7 @@ from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     if "threads" in config:
         torch.set_num_threads(config["threads"])
     if "external_transformer" in config:
@@ -56,7 +56,7 @@ def load_pipeline(config):
     if config["cpu_offload"]:
         pipe.enable_model_cpu_offload()
     else:
-        pipe.to("cuda")
+        pipe.to(device)
     if config.get("upcast_vae"):
         pipe.vae.float()
     return pipe
