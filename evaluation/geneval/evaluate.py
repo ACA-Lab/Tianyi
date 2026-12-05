@@ -35,7 +35,15 @@ def load_prompts(count, indices=None):
     return [rows[index] for index in indices] if indices else rows
 
 
-def write_requests(directory, prompts, *, with_references=False, overrides=None):
+def write_requests(
+    directory,
+    prompts,
+    *,
+    with_references=False,
+    overrides=None,
+    fixed_reference=None,
+    prompt_suffix="",
+):
     with (directory / "requests.jsonl").open("w") as requests:
         for index, metadata in enumerate(prompts):
             sample = Path("images") / f"{index:05d}"
@@ -44,12 +52,14 @@ def write_requests(directory, prompts, *, with_references=False, overrides=None)
                 json.dumps(metadata) + "\n"
             )
             request = {
-                "prompt": metadata["prompt"],
+                "prompt": metadata["prompt"] + prompt_suffix,
                 "seed": 42 + index,
                 "output": str(Path("/outputs") / sample / "samples/00000.png"),
             }
             if with_references:
                 request["image"] = str(Path("/outputs/references") / f"{index:05d}.png")
+            if fixed_reference is not None:
+                request["image"] = str(fixed_reference)
             if overrides:
                 request.update(overrides.get(str(index), {}))
             requests.write(json.dumps(request) + "\n")
@@ -95,7 +105,9 @@ def summarize(results, prompts):
     }
 
 
-def evaluate(model, directory, *, smoke=False, full=False):
+def evaluate(
+    model, directory, *, smoke=False, full=False, fixed_reference=None, prompt_suffix=""
+):
     count = 1 if smoke else (553 if full else 100)
     config_path = ROOT / "tianyi/models" / model / "config.json"
     config = json.loads(config_path.read_text()) if config_path.is_file() else {}
@@ -108,6 +120,8 @@ def evaluate(model, directory, *, smoke=False, full=False):
         prompts,
         with_references=bool(fixture),
         overrides=config.get("geneval_request_overrides"),
+        fixed_reference=fixed_reference,
+        prompt_suffix=prompt_suffix,
     )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     if fixture:

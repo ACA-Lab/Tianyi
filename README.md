@@ -180,6 +180,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [SAIL-Recon (M000822)](tianyi/models/sail_recon/) | [infer.py](tianyi/models/sail_recon/infer.py) | [evaluate.py · CO3D50 relative pose AUC@30°](evaluation/co3d_sail_recon/evaluate.py) | 0.9590476190476189 |
 | [StoryMem (M001009)](tianyi/models/storymem/) | [infer.py](tianyi/models/storymem/infer.py) | [evaluate.py · VBench I2V memory proxy](evaluation/vbench_i2v/evaluate.py) | 0.7687255904512751 |
 | [AnySplat (M001087)](tianyi/models/anysplat/) | [infer.py](tianyi/models/anysplat/infer.py) | [evaluate.py · CO3D10 relative pose AUC@30°](evaluation/co3d_anysplat/evaluate.py) | 0.9183333333333333 |
+| [Krea 2 Turbo Style Reference (M001486)](tianyi/models/krea2_style_reference/) | [infer.py](tianyi/models/krea2_style_reference/infer.py) | [evaluate.py · GenEval100 with style reference](evaluation/krea2_style/evaluate.py) | 0.3875 |
 | [PhysX-Omni (M001542)](tianyi/models/physx_omni/) | [infer.py](tianyi/models/physx_omni/infer.py) | [evaluate.py · GSO1 geometry Chamfer-L1](evaluation/physx_gso/evaluate.py) | 0.04856093268950129 |
 | [ChronoEdit 14B Q3_K_S (M001628)](tianyi/models/chronoedit_14b_q3_k_s/) | [infer.py](tianyi/models/chronoedit_14b_q3_k_s/infer.py) | [evaluate.py · VBench I2V 15 pairs (5 frames)](evaluation/vbench_i2v/evaluate.py) | 0.7628539061576916 |
 | [Remade Cakeify (M001693)](tianyi/models/remade_cakeify/) | [infer.py](tianyi/models/remade_cakeify/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7786239998 |
