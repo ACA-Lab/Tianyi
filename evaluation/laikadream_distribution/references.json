@@ -1,0 +1,485 @@
+[
+  {
+    "filename": "000.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_%26_Toulouse_busking_jazz_band,_New_Orleans_January_2026.jpg",
+    "artist": "ksjantz",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "rgb_sha256": "f6f1fd715e031f5124da27f2320ace34b5d505783e3f4acff43c1eba88313c86",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Royal_%26_Toulouse_busking_jazz_band%2C_New_Orleans_January_2026.jpg/960px-Royal_%26_Toulouse_busking_jazz_band%2C_New_Orleans_January_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      567,
+      219,
+      255,
+      255
+    ]
+  },
+  {
+    "filename": "001.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Lafayette_Square,_New_Orleans_13.jpg",
+    "artist": "Ktkvtsh",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "rgb_sha256": "6f486755db9765d4c2fba08acca802e84157eeb06eddab3319cf0cb1ea7ddb72",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Lafayette_Square%2C_New_Orleans_13.jpg/960px-Lafayette_Square%2C_New_Orleans_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      108,
+      12,
+      516,
+      516
+    ]
+  },
+  {
+    "filename": "002.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Lafayette_Square,_New_Orleans_02.jpg",
+    "artist": "Ktkvtsh",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "rgb_sha256": "bebc16fbe6a07a3378e5cbb2c55e9abcacc36cd73ea1895523f8e8455f6546f8"
+  },
+  {
+    "filename": "003.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_07.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "9425f04d7570df3ef83f84804fd8693c7bae78d3120af74f46da22ef440fb382",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/San_Francisco_Three_Legged_Dog_Picnic_2026_07.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      250,
+      131,
+      509,
+      509
+    ]
+  },
+  {
+    "filename": "004.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_14.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "419af9cf54ea18f854068b4ba78d9ecf07110c37fe16c28a1d9e3a499243923a",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/San_Francisco_Three_Legged_Dog_Picnic_2026_14.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      172,
+      479,
+      484,
+      484
+    ]
+  },
+  {
+    "filename": "006.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_24.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "c36159c77b344ff34babc8d83dd596a3a7ca70d4a6b6d09f0741db3a802a2e77",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/San_Francisco_Three_Legged_Dog_Picnic_2026_24.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      127,
+      5,
+      763,
+      763
+    ]
+  },
+  {
+    "filename": "007.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_25.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "ad9d1f48005134f8e82e92fdd1aa7f784676a9db4d8593fb5d9473b4ef7bc3cc",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/San_Francisco_Three_Legged_Dog_Picnic_2026_25.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      463,
+      653,
+      497,
+      497
+    ]
+  },
+  {
+    "filename": "008.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_26.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "e63cca954eeba52fc1c792b3f55caf88b8594014d64e9299b6fcbed0c77808c5",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/San_Francisco_Three_Legged_Dog_Picnic_2026_26.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      155,
+      90,
+      340,
+      340
+    ]
+  },
+  {
+    "filename": "009.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_30.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "f84ab145936494af779a1db249c92a30913c5b605fe25bdcb308035efab1179f",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/San_Francisco_Three_Legged_Dog_Picnic_2026_30.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      79,
+      410,
+      540,
+      540
+    ]
+  },
+  {
+    "filename": "010.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_35.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "cd201879ba2798b0977516f21d876f8f34f30f80df7d8bab2fb876ca69a2bf8f",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/San_Francisco_Three_Legged_Dog_Picnic_2026_35.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      150,
+      801,
+      726,
+      726
+    ]
+  },
+  {
+    "filename": "011.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_41.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "610b69f1c1e9f55e3a923d726a944e989c040e48d2938b6e93728b4b0daf9152",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/San_Francisco_Three_Legged_Dog_Picnic_2026_41.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_41.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      280,
+      85,
+      521,
+      521
+    ]
+  },
+  {
+    "filename": "012.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_54.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "c635cae212d92054d095c3122de79f3205248bf5095c8ea8aa419896cf85a83f",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/San_Francisco_Three_Legged_Dog_Picnic_2026_54.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_54.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      1,
+      541,
+      959,
+      959
+    ]
+  },
+  {
+    "filename": "013.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_59.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "88c65e9cc3849977abead8599713e479b62c3a287aabc9f46def71bdd4e0ee18",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/San_Francisco_Three_Legged_Dog_Picnic_2026_59.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_59.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      149,
+      741,
+      386,
+      386
+    ]
+  },
+  {
+    "filename": "014.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_63.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "17ce97b11cb27bff026656b314ee3157ee04fd6f456f2aa6f367078a62b66b29",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/San_Francisco_Three_Legged_Dog_Picnic_2026_63.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_63.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      98,
+      236,
+      546,
+      546
+    ]
+  },
+  {
+    "filename": "015.png",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Francisco_Three_Legged_Dog_Picnic_2026_66.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "4b1877e730453e2ae0dcde254de4b6c04c5e0f97507620b8e43e97b225d12d8d",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/San_Francisco_Three_Legged_Dog_Picnic_2026_66.jpg/960px-San_Francisco_Three_Legged_Dog_Picnic_2026_66.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      203,
+      143,
+      552,
+      552
+    ]
+  },
+  {
+    "filename": "016.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Surfing_Championship_2026_07.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "039a56407690e5704176b26c31344995d96cd87b89e68f686e8ea4eaf7629744",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/World_Dog_Surfing_Championship_2026_07.jpg/960px-World_Dog_Surfing_Championship_2026_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      289,
+      103,
+      584,
+      584
+    ]
+  },
+  {
+    "filename": "017.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Surfing_Championship_2026_09.jpg",
+    "artist": "Jesse Kornblum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "4484ba4d16c5dcc5a76e56cb04fa66f869c3603c88fa5001374fa015bfc99392",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/World_Dog_Surfing_Championship_2026_09.jpg/960px-World_Dog_Surfing_Championship_2026_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      0,
+      321,
+      687,
+      687
+    ]
+  },
+  {
+    "filename": "018.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55333941911).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "82306a5d36a280d481a44ec11aa65c5fefce810747120c7374b53c8ec5073022",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855333941911%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855333941911%29.jpg",
+    "crop_xywh": [
+      131,
+      28,
+      612,
+      612
+    ]
+  },
+  {
+    "filename": "021.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55332804478).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "2e9c22cd490563820a432074bc7346783f68010672bdf7b087200694a0d72055",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332804478%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332804478%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      389,
+      134,
+      471,
+      471
+    ]
+  },
+  {
+    "filename": "022.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55332718446).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "423222a50c5a2d8ed2cf8f02fa1684235186b094dc64a43a794c8d5d84d55745",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332718446%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332718446%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      100,
+      457,
+      860,
+      860
+    ]
+  },
+  {
+    "filename": "023.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55332934784).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "3fffae501ffee2c868d1749de19092a5693800c8f21ec395044be80f96713912",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332934784%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332934784%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      101,
+      443,
+      761,
+      761
+    ]
+  },
+  {
+    "filename": "026.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55331777717).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "c35c23607663fa95b7979d7c8d0d460f3ef19cf3f5ca59cd73797642f9eb1f9a",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855331777717%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855331777717%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      520,
+      313,
+      200,
+      200
+    ]
+  },
+  {
+    "filename": "027.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55332872404).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "2745936e8e183943cf1cf9d870c4821c0593dff804370864560fcc4317c3c63b",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332872404%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332872404%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      231,
+      199,
+      441,
+      441
+    ]
+  },
+  {
+    "filename": "028.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55331775107).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "90439a0ba211d954720b5c247d1d4dce731cdf6b3e4c4d7e50e34155c6e3254e",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855331775107%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855331775107%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      465,
+      307,
+      208,
+      208
+    ]
+  },
+  {
+    "filename": "029.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55332697091).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "17dd352ef0278ff01405b824ff23b489228018d7b561ee7d1c6f78d58cec5d8a",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332697091%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332697091%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      317,
+      322,
+      293,
+      293
+    ]
+  },
+  {
+    "filename": "030.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Kazakh_Tazies_compete_at_the_World_Dog_Show_2026,_Bologna,_Italy_(55332850553).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "45e98119dca68d4f3f806edd2e985a65ec90904a168e55e63483e234d75fb452",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kazakh_Tazies_compete_at_the_World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332850553%29.jpg/960px-Kazakh_Tazies_compete_at_the_World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332850553%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      289,
+      724,
+      566,
+      566
+    ]
+  },
+  {
+    "filename": "031.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Kazakh_Tazies_compete_at_the_World_Dog_Show_2026,_Bologna,_Italy_(55331763862).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "fab6a61bae872460c0860a0f383c403c621d1cf5d3c7c59ca9c2d0775f378947",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Kazakh_Tazies_compete_at_the_World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855331763862%29.jpg/960px-Kazakh_Tazies_compete_at_the_World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855331763862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      147,
+      444,
+      783,
+      783
+    ]
+  },
+  {
+    "filename": "035.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Afghan_Hounds_at_the_World_Dog_Show_2026,_Bologna,_Italy_(55332838573).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "041da1b2caf48f5e99053a590b45549d734282ee6e90a45efe8dc04b7e2978e7",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Afghan_Hounds_at_the_World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332838573%29.jpg/960px-Afghan_Hounds_at_the_World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332838573%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      454,
+      237,
+      403,
+      403
+    ]
+  },
+  {
+    "filename": "038.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55333103680).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "df2b1e1e7878aa123fd71583c3c06b9cac162ddd49ee73a813e35609f8be7c78",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855333103680%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855333103680%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      133,
+      674,
+      666,
+      666
+    ]
+  },
+  {
+    "filename": "039.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55332679551).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "2de43bf1ba20423544aa123989878597a0064db36f17080c858c796fed520afe",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332679551%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332679551%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      214,
+      794,
+      609,
+      609
+    ]
+  },
+  {
+    "filename": "040.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55333100685).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "3060af72fd7bbdfe6aa090c9763e9f6dcefd8aeb84b541806d95c943b81ce0fb",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855333100685%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855333100685%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      548,
+      278,
+      253,
+      253
+    ]
+  },
+  {
+    "filename": "042.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55333097825).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "02499ca0effc28e68f66819e94b29dfc83226d1d22a734df0a774a1d4f9811ef",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855333097825%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855333097825%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      408,
+      262,
+      266,
+      266
+    ]
+  },
+  {
+    "filename": "045.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55332652196).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "c6764b1b8b37db3c32db4cba626102bc0a33531a82db0386d940bde76d5d5603",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332652196%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332652196%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      246,
+      460,
+      606,
+      606
+    ]
+  },
+  {
+    "filename": "046.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55332814128).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "4e61502771d5c69f447cebe802eebbbdec152d649368f7dec47d65a1a8c00d07",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332814128%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332814128%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      347,
+      228,
+      296,
+      296
+    ]
+  },
+  {
+    "filename": "047.png",
+    "page": "https://commons.wikimedia.org/wiki/File:World_Dog_Show_2026,_Bologna,_Italy_(55332813818).jpg",
+    "artist": "Erin Brierley",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "rgb_sha256": "c94cead0c50988b631bfce931f0dc16898a5faf9d93f01dc90a020ba7f3ad604",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332813818%29.jpg/960px-World_Dog_Show_2026%2C_Bologna%2C_Italy_%2855332813818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      151,
+      305,
+      307,
+      307
+    ]
+  }
+]
