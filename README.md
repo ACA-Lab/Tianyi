@@ -296,6 +296,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Zeroscope v2 XL (M000337)](tianyi/models/zeroscope_v2_xl/) | [infer.py](tianyi/models/zeroscope_v2_xl/infer.py) | [evaluate.py · VBench100 overall consistency](evaluation/vbench_t2v_100/evaluate.py) | 0.22263288237154483 |
 | [ceyda/butterfly_cropped_uniq1K_512 (M000338)](tianyi/models/ceyda_butterfly_gan/) | [infer.py](tianyi/models/ceyda_butterfly_gan/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 191.13469759004994 |
 | [DocuGAN (M000339)](tianyi/models/docugan/) | [infer.py](tianyi/models/docugan/infer.py) | [evaluate.py · RVL-CDIP-N invoice FID](evaluation/rvlcdn_invoice/evaluate.py) | 254.14273135181728 |
+| [KDTalker (M000340)](tianyi/models/kdtalker/) | [infer.py](tianyi/models/kdtalker/infer.py) | [evaluate.py · VBench single-clip 9D](evaluation/kdtalker_vbench/evaluate.py) | 0.6046442793917737 |
 | [CLEAR CogVideoX-2b (M000341)](tianyi/models/clear_cogvideox/) | [infer.py](tianyi/models/clear_cogvideox/infer.py) | [evaluate.py · DAVIS subtitle-region PSNR (dB)](evaluation/davis_subtitle_removal/evaluate.py) | 11.306767 |
 | [NitroSD-Realism (M000342)](tianyi/models/nitrofusion_realism/) | [infer.py](tianyi/models/nitrofusion_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [ChenkinNoob XL v0.1 (M000343)](tianyi/models/chenkinnoob_xl_v0_1/) | [infer.py](tianyi/models/chenkinnoob_xl_v0_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.1625 |

@@ -11,7 +11,9 @@ from evaluation.vbench_t2v._custom_score import DIMENSIONS
 from evaluation.vbench_t2v._score import framewise_background, judges
 
 
-def score_clip(video, prompt, work, *, expected_frames, framewise=False):
+def score_clip(
+    video, prompt, work, *, expected_frames, device, dimensions, framewise=False
+):
     import torch
 
     decoded = decode_all_frames(video)
@@ -26,9 +28,9 @@ def score_clip(video, prompt, work, *, expected_frames, framewise=False):
     if framewise:
         framewise_background()
     info = Path(vbench.__file__).with_name("VBench_full_info.json")
-    evaluator = VBench(torch.device("cuda:0"), str(info), str(work))
+    evaluator = VBench(torch.device(device), str(info), str(work))
     scores = {}
-    for dimension in DIMENSIONS:
+    for dimension in dimensions:
         evaluator.evaluate(
             str(video),
             name=dimension,
@@ -45,7 +47,7 @@ def score_clip(video, prompt, work, *, expected_frames, framewise=False):
     return {
         "videos": 1,
         "decoded_frames": decoded,
-        "macro_mean_10": sum(scores.values()) / len(scores),
+        f"macro_mean_{len(scores)}": sum(scores.values()) / len(scores),
         "dimensions": scores,
     }
 
@@ -55,6 +57,10 @@ def main():
     parser.add_argument("--video", required=True, type=Path)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--expected-frames", required=True, type=int)
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument(
+        "--exclude-dimension", action="append", choices=DIMENSIONS, default=[]
+    )
     parser.add_argument("--framewise-background", action="store_true")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
@@ -64,6 +70,8 @@ def main():
         args.prompt,
         output.parent / "vbench",
         expected_frames=args.expected_frames,
+        device=args.device,
+        dimensions=[name for name in DIMENSIONS if name not in args.exclude_dimension],
         framewise=args.framewise_background,
     )
     output.write_text(json.dumps(metrics, indent=2) + "\n")

@@ -2139,6 +2139,14 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-kdtalker)
+                required_label=io.github.aca-lab.tianyi.kdtalker
+                required_value=1
+                kdtalker=/opt/tianyi/kdtalker
+                runtime_env=(-e TIANYI_KDTALKER_SOURCE="$kdtalker/upstream"
+                             -e PYTHONPATH="$kdtalker/deps:/opt/tianyi/hunyuanportrait/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/ort1192-py310:/opt/tianyi/humo/env/lib/python3.10/site-packages"
+                             -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-kolors-faceid)
                 required_label=io.github.aca-lab.tianyi.kolors-inpaint
                 required_value=1

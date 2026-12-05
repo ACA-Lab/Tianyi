@@ -1,0 +1,61 @@
+--- a/inference.py
++++ b/inference.py
+@@ -1,12 +1,9 @@
+ # -*- coding: UTF-8 -*-
+ import os
+ os.environ['HYDRA_FULL_ERROR']='1'
+-os.environ['CUDA_VISIBLE_DEVICES'] = '0'
+ 
+ import argparse
+-import shutil
+-import uuid
+-import os
++import subprocess
+ import numpy as np
+ from tqdm import tqdm
+ import cv2
+@@ -119,11 +116,12 @@
+         dct[key] = torch.tensor(dct[key]).to(device)
+     return dct
+ 
+-def save_video_with_watermark(video, audio, save_path):
+-    temp_file = str(uuid.uuid4())+'.mp4'
+-    cmd = r'ffmpeg -y -i "%s" -i "%s" -vcodec copy "%s"' % (video, audio, temp_file)
+-    os.system(cmd)
+-    shutil.move(temp_file, save_path)
++def mux_video(video, audio, save_path):
++    subprocess.run(
++        ["ffmpeg", "-y", "-i", video, "-i", audio, "-vcodec", "copy", save_path],
++        check=True,
++    )
++
+ 
+ class Inferencer(object):
+     def __init__(self):
+@@ -133,7 +131,7 @@
+ 
+         from model import get_model
+         self.point_diffusion = get_model()
+-        ckpt = torch.load('KDTalker.pth')
++        ckpt = torch.load('KDTalker.pth', weights_only=False)
+ 
+         self.point_diffusion.load_state_dict(ckpt['model'])
+         self.point_diffusion.eval()
+@@ -151,7 +149,7 @@
+ 
+         # set tyro theme
+         tyro.extras.set_accent_color("bright_cyan")
+-        args = tyro.cli(ArgumentConfig)
++        args = tyro.cli(ArgumentConfig, args=[])
+ 
+         # specify configs for inference
+         self.inf_cfg = partial_fields(InferenceConfig, args.__dict__)  # use attribute of args to initial InferenceConfig
+@@ -362,7 +360,7 @@
+         word = word1[start_time:end_time]
+         word.export(new_audio_path, format="wav")
+ 
+-        save_video_with_watermark(path, new_audio_path, save_path, watermark=False)
++        mux_video(path, new_audio_path, save_path)
+         print(f'The generated video is named {video_save_dir}/{video_name}')
+ 
+         os.remove(path)

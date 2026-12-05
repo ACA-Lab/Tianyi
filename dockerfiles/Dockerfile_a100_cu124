@@ -5253,3 +5253,19 @@ RUN root=/opt/tianyi/mtvcraft \
         soundfile==0.13.1 soxr==0.5.0.post1 \
     && rm /tmp/mtvcraft-local-audio.patch
 LABEL io.github.aca-lab.tianyi.mtvcraft=1
+
+# KDTalker uses the pinned LivePortrait and Diffusers runtimes.
+ARG KDTALKER_REVISION=f78bf4c9c48d5ee639f45249be86977f7ef5a8dd
+COPY kdtalker-inference.patch /tmp/kdtalker-inference.patch
+RUN root=/opt/tianyi/kdtalker \
+    && source="KDTalker-$KDTALKER_REVISION" \
+    && mkdir -p "$root/upstream" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/chaolongy/KDTalker/tar.gz/$KDTALKER_REVISION" \
+        | tar xz -C "$root/upstream" --strip-components=1 "$source/README.md" "$source/inference.py" \
+            "$source/model" "$source/src" "$source/dataset_process/audio.py" \
+            "$source/dataset_process/croper.py" "$source/dataset_process/norm.npz" \
+    && patch --fuzz=0 -p1 -d "$root/upstream" < /tmp/kdtalker-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        dlib-bin==19.24.6 einops-exts==0.0.4 rotary-embedding-torch==0.3.0 pydub==0.25.1 \
+    && rm /tmp/kdtalker-inference.patch
+LABEL io.github.aca-lab.tianyi.kdtalker=1
