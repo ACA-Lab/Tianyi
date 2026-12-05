@@ -25,6 +25,7 @@ from evaluation.clean_fid._reference import (
     shoe_photos,
 )
 from evaluation.clean_fid.aurora import aurora_photos
+from evaluation.clean_fid.clinicdb import clinicdb_frames
 from evaluation.clean_fid.inaturalist import cat_photos
 from evaluation.clean_fid.metrics import prepare_inception, score_folders
 from evaluation.commons_portraits.data import references
@@ -86,6 +87,8 @@ def main():
                 count = celeba_hq_faces(reference)
             elif dataset == "modern_architecture":
                 count = architecture_photos(reference)
+            elif dataset == "cvc_clinicdb":
+                count = clinicdb_frames(reference)
             elif dataset == "commons_aurora":
                 count = aurora_photos(reference, protocol["reference_size"])
             elif dataset == "ut_zappos":

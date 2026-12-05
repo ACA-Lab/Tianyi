@@ -1,0 +1,9 @@
+{
+  "evaluation": {
+    "profile": "a100-cu117-eval",
+    "reference": "cvc_clinicdb",
+    "reference_count": 29,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}
