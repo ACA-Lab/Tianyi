@@ -42,6 +42,7 @@ def main():
             "ip_adapter_faceid",
             "kolors_faceid_plus",
             "storymaker",
+            "instantid",
         ),
         default="photomaker_v2",
     )
@@ -58,6 +59,7 @@ def main():
         "ip_adapter_faceid": "faceid",
         "kolors_faceid_plus": "kolors_faceid_plus",
         "storymaker": "storymaker",
+        "instantid": "instantid",
     }
     prompt_style = styles.get(args.model, "photomaker")
     subprocess.run(
@@ -74,7 +76,11 @@ def main():
         env=env,
     )
     score_options = []
-    bootstrap_seeds = {"kolors_faceid_plus": "2049", "storymaker": "1686"}
+    bootstrap_seeds = {
+        "kolors_faceid_plus": "2049",
+        "storymaker": "1686",
+        "instantid": "899",
+    }
     if args.model in bootstrap_seeds:
         generate_shards(runner, output, env)
         score_options = ["--bootstrap-seed", bootstrap_seeds[args.model]]
@@ -82,6 +88,8 @@ def main():
         subprocess.run(
             [runner, "--requests", "/outputs/requests.jsonl"], check=True, env=env
         )
+    if args.model == "instantid":
+        score_options.append("--native-normalization")
     subprocess.run(
         [
             launcher,

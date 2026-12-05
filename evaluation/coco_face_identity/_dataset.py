@@ -16,6 +16,7 @@ from evaluation.coco_images import annotation_archive
 HERE = Path(__file__).resolve().parent
 
 REFERENCE = "https://raw.githubusercontent.com/TencentARC/PhotoMaker/060b4fcb10b76a4554edf565d6106b7e36c968f0/examples/lenna_woman/lenna.jpg"
+INSTANTID_REFERENCE = "https://raw.githubusercontent.com/instantX-research/InstantID/2145b67f9607da6234702063692330185f374486/examples/yann-lecun_resize.jpg"
 STORYMAKER_EXAMPLES = "https://raw.githubusercontent.com/RedAIGC/StoryMaker/a7ce766dc30753c126c14247989f8664daca0369/examples"
 STORYMAKER_INPUTS = (
     (
@@ -37,6 +38,7 @@ PROMPT_TEMPLATES = {
     "photomaker": "instagram photo, portrait photo of a {person} img, {caption}, natural skin, high quality",
     "faceid": "photorealistic portrait of a {person}, {caption}, daylight, clear face",
     "kolors_faceid_plus": "instagram photo, portrait photo of a {person}, {caption}, natural skin, high quality",
+    "instantid": "A realistic photograph of a {person}. {caption}",
     "storymaker": "A photograph of the same person from the identity reference. {caption}",
 }
 
@@ -93,9 +95,15 @@ def main():
         samples = storymaker_inputs(output, annotations)
         extras["mask"] = str(output / "mask.png")
     else:
-        with urlopen(REFERENCE, timeout=60) as response:
+        is_instantid = args.prompt_style == "instantid"
+        with urlopen(
+            INSTANTID_REFERENCE if is_instantid else REFERENCE, timeout=60
+        ) as response:
             with Image.open(BytesIO(response.read())) as source:
-                source.convert("RGB").save(reference)
+                image = source.convert("RGB")
+        if is_instantid:
+            image = image.resize((768, 768))
+        image.save(reference)
         samples = select_captions(annotations)
     with (output / "requests.jsonl").open("w") as manifest:
         for index, row in enumerate(samples):

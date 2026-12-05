@@ -5979,3 +5979,14 @@ RUN root=/opt/tianyi/memflow \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/memflow-inference.patch \
     && rm /tmp/memflow-inference.patch
 LABEL io.github.aca-lab.tianyi.memflow=1
+
+ARG INSTANTID_REVISION=2145b67f9607da6234702063692330185f374486
+RUN root=/opt/tianyi/instantid \
+    && source="InstantID-$INSTANTID_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/instantX-research/InstantID/tar.gz/$INSTANTID_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" \
+            "$source/pipeline_stable_diffusion_xl_instantid.py" "$source/ip_adapter" \
+    && PYTHONPATH="$root:/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages" \
+        /opt/python310/bin/python -c "from pipeline_stable_diffusion_xl_instantid import StableDiffusionXLInstantIDPipeline; from insightface.app import FaceAnalysis"
+LABEL io.github.aca-lab.tianyi.instantid=1
