@@ -1,0 +1,12 @@
+{
+  "checkpoint": {
+    "repo_id": "linyq/kiwi-edit-5b-instruct-reference-diffusers",
+    "revision": "2760d8197b6bdb49181bce8cceb2da781568b766"
+  },
+  "max_pixels": 230400,
+  "sampling": {
+    "num_inference_steps": 50,
+    "guidance_scale": 5.0,
+    "tiled": true
+  }
+}

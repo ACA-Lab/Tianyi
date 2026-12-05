@@ -277,6 +277,12 @@ RUN root=/opt/tianyi/stable-velocity \
 RUN root=/opt/tianyi/pool3-fid \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" pytorch-fid==0.3.0 \
     && ln -s /opt/tianyi/comfy-ltx/PIL /opt/tianyi/comfy-ltx/pillow* /opt/tianyi/comfy-ltx/scipy* "$root/"
+RUN root=/opt/tianyi/kiwi-edit \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/pyav12 av==12.3.0 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==1.10.1 decord==0.6.0 einops==0.8.1 numpy==2.2.6 \
+        Pillow==11.3.0 safetensors==0.7.0 tqdm==4.67.1 \
+    && ln -s /opt/tianyi/imgedit/diffusers* /opt/tianyi/qwen-edit/tokenizers* "$root/"
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

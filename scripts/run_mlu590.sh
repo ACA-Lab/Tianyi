@@ -6,8 +6,23 @@ card=${MLU_CARD:-0}
 image=${TIANYI_MLU_IMAGE:-tianyi:mlu590-comfyui}
 outputs=${TIANYI_OUTPUT_DIR:-"$root/outputs"}
 cache=${HF_HOME:-"$HOME/.cache/huggingface"}
+devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0")
 runtime=()
 case "${1:-}" in
+    --kiwi-edit)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/kiwi-edit:/opt/tianyi/pyav12:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e FORCE_QWENVL_VIDEO_READER=torchvision
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        shift
+        ;;
+    --pickscore)
+        devices=()
+        runtime=(-e PYTHONPATH=/opt/tianyi/pyav12:/workspace -e CUDA_VISIBLE_DEVICES=
+            -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        shift
+        ;;
     --stable-velocity)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/stable-velocity/StableVM:/workspace
@@ -116,7 +131,7 @@ esac
 
 mkdir -p "$outputs" "$cache"
 exec docker run --rm --ipc host \
-    --device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0" \
+    "${devices[@]}" \
     -v "$root:/workspace:ro" -v "$outputs:/outputs" -v "$cache:/hf-cache" \
     -e HF_HOME=/hf-cache -e TORCH_HOME=/hf-cache/torch \
     -e HF_TOKEN -e HF_ENDPOINT -e HF_HUB_OFFLINE -e GENEVAL_CLIP_WEIGHTS \
