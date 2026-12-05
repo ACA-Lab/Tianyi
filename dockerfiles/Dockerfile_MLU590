@@ -423,4 +423,17 @@ RUN . /tmp/model-sources.env \
     && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/deps/" \
     && rm /tmp/diffbir-v1.tgz
 
+ARG MOTIONSTREAMER_REVISION=8aace3f6f5f564ae1518aa77d925ae1380070c80
+COPY motionstreamer_MLU590.patch /tmp/
+RUN root=/opt/tianyi/motionstreamer && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/zju3dv/MotionStreamer/tar.gz/$MOTIONSTREAMER_REVISION" -o /tmp/motionstreamer.tgz \
+    && tar -xzf /tmp/motionstreamer.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/models' '*/Evaluator_272/mld' '*/reference_end_latent_t2m_272.npy' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/motionstreamer_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        sentence-transformers==3.4.1 transformers==4.57.0 tokenizers==0.22.1 \
+        safetensors==0.7.0 timm==0.9.16 numpy==2.2.6 scipy==1.15.3 \
+        scikit-learn==1.6.1 joblib==1.4.2 threadpoolctl==3.5.0 pytorch-lightning==2.5.5 \
+    && rm /tmp/motionstreamer.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

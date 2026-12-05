@@ -86,6 +86,17 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid)
         shift
         ;;
+    --motionstreamer|--motionstreamer-cpu)
+        runtime=(-e PYTHONPATH=/opt/tianyi/motionstreamer/deps:/opt/tianyi/motionstreamer:/opt/tianyi/motionstreamer/Evaluator_272:/workspace
+            -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        if [ "$1" = --motionstreamer-cpu ]; then
+            devices=()
+            runtime+=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card")
+        fi
+        shift
+        ;;
     --cpu-image-metrics)
         devices=()
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench
