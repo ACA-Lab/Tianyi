@@ -1458,6 +1458,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Edit 2509 Chibi Style (M001752)](tianyi/models/qwen_edit_chibi_style/) | [infer.py](tianyi/models/qwen_edit_chibi_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.55 |
 | [Krea 2 Realism V2 (M001753)](tianyi/models/krea_2_realism_v2/) | [infer.py](tianyi/models/krea_2_realism_v2/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
 | [DeepFake ECG (M000482)](tianyi/models/deepfake_ecg/) | [infer.py](tianyi/models/deepfake_ecg/infer.py) | [evaluate.py · PTB-XL100 ECG-feature FID/KID](evaluation/ptbxl_ecg/evaluate.py) | 211.16040274464484 |
+| [WSI Generator (M000998)](tianyi/models/wsi_generator/) | [infer.py](tianyi/models/wsi_generator/infer.py) | [evaluate.py · CRC-VAL-HE-7K FID/KID](evaluation/wsi_crc_fid/evaluate.py) | 130.63025794676247 |
 | [GI FastGAN (M000483)](tianyi/models/gi_fastgan/) | [infer.py](tianyi/models/gi_fastgan/infer.py) | [evaluate.py · CVC-ClinicDB subset FID/KID](evaluation/clean_fid/evaluate.py) | 237.4235626950856 |
 | [Stable Velocity (M001158)](tianyi/models/stable_velocity/) | [infer.py](tianyi/models/stable_velocity/infer.py) | [evaluate.py · ImageNetV2-10k FID/KID](evaluation/stable_velocity_imagenetv2/evaluate.py) | 11.596789047570784 |
 | [Luma IMM (M001212)](tianyi/models/luma_imm/) | [infer.py](tianyi/models/luma_imm/infer.py) | [evaluate.py · ImageNetV2-100 KID/FID](evaluation/imm_imagenetv2/evaluate.py) | 0.003622068 |

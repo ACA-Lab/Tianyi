@@ -1,0 +1,31 @@
+"""Run disjoint sample ranges on individual A100 GPUs."""
+
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+
+
+def run_shards(runner, env, count):
+    devices = env.get("GPU_ID", "0").split(",")
+    with ThreadPoolExecutor(max_workers=len(devices)) as pool:
+        jobs = []
+        for index, device in enumerate(devices):
+            start = count * index // len(devices)
+            stop = count * (index + 1) // len(devices)
+            jobs.append(
+                pool.submit(
+                    subprocess.run,
+                    [
+                        runner,
+                        "--start",
+                        str(start),
+                        "--count",
+                        str(stop - start),
+                        "--output-dir",
+                        "/outputs/generated",
+                    ],
+                    env={**env, "GPU_ID": device},
+                    check=True,
+                )
+            )
+        for job in jobs:
+            job.result()
