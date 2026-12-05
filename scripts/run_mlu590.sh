@@ -9,6 +9,11 @@ cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0")
 runtime=()
 case "${1:-}" in
+    --controlnet-shuffle)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/controlnet-shuffle:/workspace)
+        shift
+        ;;
     --openpose)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/annotators-openpose:/workspace)

@@ -347,6 +347,11 @@ RUN root=/opt/tianyi/annotators-openpose \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         pycocotools==2.0.11 scipy==1.14.1 \
     && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless* "$root/"
+RUN root=/opt/tianyi/controlnet-shuffle \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.30.2 controlnet-aux==0.0.10 \
+    && printf '__version__="0.0.10"\n' > "$root/controlnet_aux/__init__.py" \
+    && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless* "$root/"
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

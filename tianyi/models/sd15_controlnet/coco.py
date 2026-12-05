@@ -18,7 +18,7 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     if "cpu_threads" in config:
         torch.set_num_threads(config["cpu_threads"])
     source = json.loads(Path(__file__).with_name("base.json").read_text())
@@ -55,12 +55,12 @@ def load_pipeline(config):
             cache_dir=config_cache,
             config=metadata,
             local_files_only=True,
-        ).to("cuda:0")
+        ).to(device)
     pipeline.scheduler = UniPCMultistepScheduler.from_config(pipeline.scheduler.config)
     return pipeline
 
 
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         condition = source.convert("RGB").resize((512, 512), Image.Resampling.NEAREST)
-    sample_image(pipe, request, sampling, condition)
+    sample_image(pipe, request, sampling, condition, generator_device=generator_device)
