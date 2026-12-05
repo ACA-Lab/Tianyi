@@ -81,7 +81,7 @@
 +        if ltx_fp8:
 +            torch.set_float32_matmul_precision("highest")
 +            torch.backends.cnnl.allow_tf32 = True
-+        elif LTX_GGUF:
++        elif LTX_GGUF or "TIANYI_MLU_LTX_CNNL_TF32" in os.environ:
 +            torch.set_float32_matmul_precision("highest")
 +            torch.backends.cnnl.allow_tf32 = os.environ.get("TIANYI_MLU_LTX_CNNL_TF32") == "1"
  except:

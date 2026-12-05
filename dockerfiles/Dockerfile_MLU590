@@ -101,10 +101,13 @@ RUN mkdir -p /opt/ComfyUI-LTX \
         | tar -xz -C /opt/ComfyUI-LTX/custom_nodes/LTXVideo --strip-components=1 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx \
         comfy-aimdo==0.5.5 comfy-kitchen==0.2.35 colour-science==0.4.6 PyOpenGL==3.1.10 \
+        Pillow==12.3.0 opencv-python-headless==4.11.0.86 scipy==1.15.3 \
+    && patch --fuzz=0 -d /opt/tianyi/comfy-ltx -p1 < /tmp/comfy-kitchen_MLU590.patch \
     && patch --fuzz=0 -d /opt/tianyi/comfy-ltx -p1 < /tmp/comfy-kitchen-ltx_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-video \
-        av==17.1.0 Pillow==12.3.0 transformers==4.51.3 tokenizers==0.21.4 \
-    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nif [ "${TIANYI_MLU_LTX_FP8:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_GGUF:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/imgedit:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
+        av==17.1.0 transformers==4.51.3 tokenizers==0.21.4 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-control av==18.0.0 \
+    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nif [ "${TIANYI_MLU_LTX_FP8:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_GGUF:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/imgedit:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_CONTROL:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-control:/opt/tianyi/imgedit:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-comfy-ltx \
     && chmod 755 /usr/local/bin/tianyi-mlu-comfy-ltx
 COPY ltx-distilled-core.patch /tmp/
@@ -124,7 +127,7 @@ RUN . /tmp/video-sources.env \
     && mkdir -p /opt/tianyi/ltx-gguf/custom_nodes \
     && ln -s "$nodes/GGUF" /opt/tianyi/ltx-gguf/custom_nodes/GGUF \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-gguf \
-        gguf==0.13.0 opencv-python-headless==4.11.0.86 scipy==1.15.3
+        gguf==0.13.0
 COPY --from=ltx_ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 COPY --from=ltx_ffmpeg42 /opt/ffmpeg42 /opt/tianyi/ffmpeg42
 COPY ltx097-tricks.py /tmp/
@@ -137,6 +140,20 @@ RUN . /tmp/video-sources.env \
     && curl -fsSL --max-time 120 "https://codeload.github.com/calcuis/gguf/tar.gz/${LTX097_CALCUIS_REVISION}" \
         | tar -xz -C "$nodes/calcuis_gguf" --strip-components=1 \
     && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF "$nodes/GGUF" \
+    && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/VideoHelperSuite "$nodes/VideoHelperSuite"
+COPY ltx097-control-core.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && nodes=/opt/tianyi/ltx097-controls \
+    && mkdir -p "$nodes/LTXVideo" "$nodes/Essentials" "$nodes/KJNodes" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/${LTX097_CONTROL_REVISION}" \
+        | tar -xz -C "$nodes/LTXVideo" --strip-components=1 \
+    && patch --fuzz=0 -d "$nodes/LTXVideo" -p1 < /tmp/ltx097-control-core.patch \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/cubiq/ComfyUI_essentials/tar.gz/${COMFY_ESSENTIALS_REVISION}" \
+        | tar -xz -C "$nodes/Essentials" --strip-components=1 \
+    && printf 'from .image import ImageResize\n\nNODE_CLASS_MAPPINGS = {"ImageResize+": ImageResize}\n' > "$nodes/Essentials/__init__.py" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/${KJ_NODES_REVISION}" \
+        | tar -xz -C "$nodes/KJNodes" --strip-components=1 \
+    && printf 'from .nodes.curve_nodes import FloatToSigmas\nfrom .nodes.nodes import StringToFloatList\n\nNODE_CLASS_MAPPINGS = {"FloatToSigmas": FloatToSigmas, "StringToFloatList": StringToFloatList}\n' > "$nodes/KJNodes/__init__.py" \
     && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/VideoHelperSuite "$nodes/VideoHelperSuite"
 COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch /tmp/
 RUN . /tmp/evaluator-sources.env \

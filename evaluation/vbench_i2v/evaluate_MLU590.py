@@ -34,16 +34,15 @@ def main():
     subprocess.run(
         [runner, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
-    subprocess.run(
-        [
-            *judge,
-            "evaluation.vbench_i2v._score_MLU590",
-            "--expected-frames",
-            str(frames),
-        ],
-        env=env,
-        check=True,
-    )
+    score = [
+        *judge,
+        "evaluation.vbench_i2v._score_MLU590",
+        "--expected-frames",
+        str(frames),
+    ]
+    if metric := settings.get("vbench_i2v_metric"):
+        score.extend(("--metric-name", metric))
+    subprocess.run(score, env=env, check=True)
 
 
 if __name__ == "__main__":
