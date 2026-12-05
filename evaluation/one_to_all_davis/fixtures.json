@@ -1,0 +1,80 @@
+{
+  "reference": "DAVIS/JPEGImages/480p/lab-coat/00000.jpg",
+  "samples": [
+    {
+      "name": "sample_00_bike-packing_00000",
+      "sequence": "bike-packing",
+      "start": 0
+    },
+    {
+      "name": "sample_01_bmx-trees_00000",
+      "sequence": "bmx-trees",
+      "start": 0
+    },
+    {
+      "name": "sample_02_breakdance_00000",
+      "sequence": "breakdance",
+      "start": 0
+    },
+    {
+      "name": "sample_03_breakdance_00043",
+      "sequence": "breakdance",
+      "start": 43
+    },
+    {
+      "name": "sample_04_dance-twirl_00000",
+      "sequence": "dance-twirl",
+      "start": 0
+    },
+    {
+      "name": "sample_05_dance-twirl_00049",
+      "sequence": "dance-twirl",
+      "start": 49
+    },
+    {
+      "name": "sample_06_india_00000",
+      "sequence": "india",
+      "start": 0
+    },
+    {
+      "name": "sample_07_india_00040",
+      "sequence": "india",
+      "start": 40
+    },
+    {
+      "name": "sample_08_kite-surf_00000",
+      "sequence": "kite-surf",
+      "start": 0
+    },
+    {
+      "name": "sample_09_mbike-trick_00000",
+      "sequence": "mbike-trick",
+      "start": 0
+    },
+    {
+      "name": "sample_10_mbike-trick_00038",
+      "sequence": "mbike-trick",
+      "start": 38
+    },
+    {
+      "name": "sample_11_paragliding-launch_00000",
+      "sequence": "paragliding-launch",
+      "start": 0
+    },
+    {
+      "name": "sample_12_parkour_00000",
+      "sequence": "parkour",
+      "start": 0
+    },
+    {
+      "name": "sample_13_parkour_00059",
+      "sequence": "parkour",
+      "start": 59
+    },
+    {
+      "name": "sample_14_soapbox_00000",
+      "sequence": "soapbox",
+      "start": 0
+    }
+  ]
+}

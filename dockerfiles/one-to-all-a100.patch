@@ -1,0 +1,57 @@
+--- a/opensora/dataset/__init__.py
++++ b/opensora/dataset/__init__.py
+@@ -1,12 +1,8 @@
+-from torchvision.transforms import Compose
+-from transformers import AutoTokenizer, AutoImageProcessor
++"""Lazy dataset imports for inference-only use.
+ 
+-from torchvision import transforms
++The upstream eager imports load training datasets (and DeepSpeed) when the
++inference code only needs ``opensora.dataset.utils``. Keep dataset construction
++available for training callers without requiring those dependencies at import.
++"""
+ from torchvision.transforms import Lambda
+-
+-from opensora.dataset.t2v_multires_datasets import T2VMultiRes_dataset
+-from opensora.dataset.bodydance_dataset_3 import BodyDance_dataset_3
+-from opensora.dataset.bodydance_dataset_refmask import BodyDance_dataset as BodyDance_dataset_RefMask
+-from opensora.dataset.transform import ToTensorVideo, TemporalRandomCrop, RandomHorizontalFlipVideo, CenterCropResizeVideo, LongSideResizeVideo, SpatialStrideCropVideo
+-# from opensora.models.causalvideovae import ae_norm, ae_denorm
+ 
+@@ -16,2 +12,3 @@
+ def getdataset(args):
++    from opensora.dataset.transform import TemporalRandomCrop
+     temporal_sample = TemporalRandomCrop()  # 16 x 简单地时序上的随机采样
+@@ -22,2 +19,3 @@
+     elif args.dataset == 't2v_multi_res':
++        from opensora.dataset.t2v_multires_datasets import T2VMultiRes_dataset
+         #TODO: 优化下
+@@ -30,2 +28,3 @@
+     elif args.dataset == 'bodydance_3':
++        from opensora.dataset.bodydance_dataset_3 import BodyDance_dataset_3
+         return BodyDance_dataset_3(
+@@ -38,2 +37,3 @@
+     elif args.dataset == 'bodydance_refmask':
++        from opensora.dataset.bodydance_dataset_refmask import BodyDance_dataset as BodyDance_dataset_RefMask
+         return BodyDance_dataset_RefMask(
+--- a/infer_utils.py
++++ b/infer_utils.py
+@@ -22,3 +22,3 @@
+ 
+-wanpose2d = Pose2d(checkpoint=pose2d_checkpoint_path, detector_checkpoint=det_checkpoint_path)
++wanpose2d = Pose2d(checkpoint=pose2d_checkpoint_path, detector_checkpoint=det_checkpoint_path, device="cpu")
+ 
+--- a/dwpose_utils/wholebody.py
++++ b/dwpose_utils/wholebody.py
+@@ -6,3 +6,2 @@
+ from .onnxpose import inference_pose
+-import torch
+ 
+@@ -10,6 +9,3 @@
+     def __init__(self):
+-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+-        # device = 'cuda'
+-        providers = ['CPUExecutionProvider'
+-                 ] if device == 'cpu' else ['CUDAExecutionProvider']
++        providers = ["CPUExecutionProvider"]
+         onnx_det = '../pretrained_models/DWPose/yolox_l.onnx'

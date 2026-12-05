@@ -5819,3 +5819,25 @@ RUN root=/opt/tianyi/ltx-iced-insight \
         'from run_pipeline import build_pipeline, run_inference' \
     && rm /tmp/ltx-iced-insight.tar.gz
 LABEL io.github.aca-lab.tianyi.ltx-iced-insight=1
+
+# One-to-All uses the archived Torch 2.5 SDPA path and CPU ONNX pose estimators.
+ARG ONE_TO_ALL_REVISION=b3c9d886c93c43e767b995e93968708ee2d410cb
+COPY one-to-all-a100.patch /tmp/one-to-all-a100.patch
+RUN root=/opt/tianyi/one-to-all \
+    && source="One-to-All-Animation-$ONE_TO_ALL_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ssj9596/One-to-All-Animation/tar.gz/$ONE_TO_ALL_REVISION" -o /tmp/one-to-all.tar.gz \
+    && tar -xzf /tmp/one-to-all.tar.gz -C "$root" --strip-components=1 "$source/LICENSE" "$source/video-generation" \
+    && patch --fuzz=0 -d "$root/video-generation" -p1 < /tmp/one-to-all-a100.patch \
+    && mv "$root/video-generation/inference_1.3b.py" "$root/video-generation/one_to_all_author.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.33.0 transformers==4.40.1 tokenizers==0.19.1 peft==0.13.2 accelerate==0.29.3 \
+        onnxruntime==1.20.2 decord==0.6.0 imageio==2.37.0 timm==1.0.12 \
+    && torch_stack=/opt/tianyi/wan22-torch25 \
+    && ln -s "$torch_stack"/torch "$torch_stack"/torch-*.dist-info "$torch_stack"/torchvision \
+        "$torch_stack"/torchvision.libs "$torch_stack"/torchvision-*.dist-info "$torch_stack"/triton \
+        "$torch_stack"/triton-*.dist-info "$torch_stack"/nvidia "$root/deps/" \
+    && PYTHONPATH="$root/video-generation:$root/deps:/opt/tianyi/ort1202:/opt/tianyi/davis-pose/deps" \
+        /opt/python310/bin/python -c "import one_to_all_author; from wanpose_utils.pose2d import Pose2d" \
+    && rm /tmp/one-to-all.tar.gz /tmp/one-to-all-a100.patch
+LABEL io.github.aca-lab.tianyi.one-to-all=1
