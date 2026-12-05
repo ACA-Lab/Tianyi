@@ -46,7 +46,9 @@ def run(model, description, *, image_node, format_prompt=str, server_args=()):
                 with Image.open(request["image"]) as source:
                     source.convert("RGB").save(work / "input" / name)
                 graph[image_node]["inputs"]["image"] = name
-                graph["5"]["inputs"]["text"] = format_prompt(request["prompt"])
+                graph["5"]["inputs"]["text"] = config.get(
+                    "prompt_prefix", ""
+                ) + format_prompt(request["prompt"])
                 graph["12"]["inputs"]["noise_seed"] = request["seed"]
                 graph["21"]["inputs"]["filename_prefix"] = f"video-{index:03d}"
                 save_output(server, work, graph, request["output"])
