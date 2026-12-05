@@ -2121,6 +2121,12 @@ case "$profile" in
                              -e PYTHONPATH="$anidoc:$anidoc/deps:/opt/tianyi/vidxtend/deps:/opt/tianyi/hunyuanportrait/deps"
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-consisid-preview)
+                required_label=io.github.aca-lab.tianyi.consisid-preview
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/consisid-preview:/opt/tianyi/ort1192-py310:/opt/ecomid/lib/python3.10/site-packages
+                             -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-kolors-faceid)
                 required_label=io.github.aca-lab.tianyi.kolors-inpaint
                 required_value=1

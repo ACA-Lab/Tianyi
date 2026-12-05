@@ -5227,3 +5227,7 @@ RUN root=/opt/tianyi/anidoc \
             "$source/cotracker/predictor.py" "$source/cotracker/models" "$source/cotracker/utils" \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" diffusers==0.24.0
 LABEL io.github.aca-lab.tianyi.anidoc=1
+
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/consisid-preview \
+        consisid-eva-clip==1.0.2
+LABEL io.github.aca-lab.tianyi.consisid-preview=1

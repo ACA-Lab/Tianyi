@@ -1,0 +1,6 @@
+{
+  "image_url": "https://raw.githubusercontent.com/PKU-YuanGroup/ConsisID/60429e4b0d24d36ce8df7fb58f7ab42b86e2b70e/asserts/example_images/2.png",
+  "image_sha256": "2ac6f12cdfd71d6d1398ff3bbb79f3a077aa1aed3f1157ce20b193077b92384c",
+  "prompt": "The video shows the same boy as in the reference photograph walking slowly along a sunlit city street. He has medium brown skin, short dark hair brushed upwards, the same facial features, dark eyes, and a gentle smile. He wears the same light grey and white printed V-neck T-shirt with a black ROCK SHOW pocket, with sunglasses hanging from the neckline. The camera stays near his face and upper body as he takes a few natural steps, glances at the camera and smiles subtly. Keep the same boy, his face, skin tone, haircut and clothing consistent throughout. Natural daylight, realistic colour photography, a softly blurred street and buildings behind him, stable identity and smooth motion.",
+  "seed": 42
+}
