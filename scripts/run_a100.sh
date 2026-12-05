@@ -2407,6 +2407,14 @@ case "$profile" in
                 runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                              -e PYTHONPATH=/opt/tianyi/magicmotion)
                 ;;
+            a100-cu124-longcat-avatar)
+                required_label=io.github.aca-lab.tianyi.longcat-avatar
+                required_value=1
+                GPU_ID=${GPU_ID:-0,1,2,3}
+                avatar=/opt/tianyi/longcat-avatar
+                runtime_env=(--shm-size=16g -e TORCH_NCCL_ASYNC_ERROR_HANDLING=1 -e TORCH_NCCL_BLOCKING_WAIT=1
+                             -e PYTHONPATH="$avatar/deps:/opt/tianyi/longcat-video/deps:/opt/tianyi/flash-attn")
+                ;;
             a100-cu124-v-express|a100-cu124-v-express-cpu)
                 [[ "$profile" != *-cpu ]] || use_gpu=false
                 required_label=io.github.aca-lab.tianyi.v-express

@@ -6419,3 +6419,21 @@ RUN root=/opt/tianyi/v-express \
     && /opt/python310/bin/python -m pip install --no-deps yt-dlp==2025.11.12 \
     && rm -r /tmp/v-express-build
 LABEL io.github.aca-lab.tianyi.v-express=1
+
+ARG LONGCAT_AVATAR_REVISION=fc778719a1785732754899116a4e1439dbfd0c56
+COPY longcat-avatar-mlx.patch /tmp/longcat-avatar-mlx.patch
+RUN root=/opt/tianyi/longcat-avatar \
+    && source="LongCat-Video-$LONGCAT_AVATAR_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/meituan-longcat/LongCat-Video/tar.gz/$LONGCAT_AVATAR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/run_demo_avatar_single_audio_to_video.py" "$source/longcat_video" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/longcat-avatar-mlx.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        audio-separator==0.30.2 onnx==1.18.0 onnx2torch==1.5.14 onnxruntime==1.18.0 pydub==0.25.1 \
+        librosa==0.11.0 pyloudnorm==0.1.1 soundfile==0.13.1 soxr==0.5.0.post1 \
+    && shared=/opt/tianyi/meigen-multitalk/deps \
+    && for dep in audioread decorator joblib lazy_loader llvmlite numba pooch loguru; do \
+        ln -s "$shared/$dep" "$root/deps/"; \
+    done \
+    && rm /tmp/longcat-avatar-mlx.patch
+LABEL io.github.aca-lab.tianyi.longcat-avatar=1

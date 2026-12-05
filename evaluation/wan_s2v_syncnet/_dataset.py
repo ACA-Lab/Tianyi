@@ -70,7 +70,7 @@ def prepare(output, fixtures=FIXTURES):
             request = {
                 "image": str(portrait),
                 "audio": str(audio),
-                "prompt": fixture["prompt"],
+                "prompt": clip["prompt"] if "prompt" in clip else fixture["prompt"],
                 "seed": 42 + position,
                 "output": str(output / "videos" / f"{position:02d}.mp4"),
             }

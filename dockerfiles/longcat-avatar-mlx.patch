@@ -1,0 +1,666 @@
+--- a/run_demo_avatar_single_audio_to_video.py
++++ b/run_demo_avatar_single_audio_to_video.py
+@@ -5,0 +6 @@
++from shutil import move
+@@ -50,2 +51 @@
+-    cmd = f"mv '{default_vocal_path}' '{target_path}'"
+-    os.system(cmd)    
++    move(default_vocal_path, target_path)
+@@ -57,0 +58 @@
++    input_json_list_path = args.input_json_list
+@@ -90,4 +91 @@
+-    # case setup
+-    with open(input_json, 'r', encoding='utf-8') as f:
+-        input_data = json.load(f)
+-    prompt = input_data['prompt']
++    # Per-sample JSON is loaded inside the post-initialization loop below.
+@@ -95 +92,0 @@
+-    raw_speech_path = input_data['cond_audio']['person1']
+@@ -107,0 +105,4 @@
++    # The publisher's 82-second sample audio takes more than NCCL's default
++    # ten-minute subgroup timeout to encode with A100-40GB capacity offload.
++    # Keep subgroup timeout aligned with the 24-hour world group above.
++    dist.distributed_c10d._set_pg_timeout(datetime.timedelta(hours=24), context_parallel_util.get_cp_group())
+@@ -157,0 +159,3 @@
++    # cuFFT fails under the shared A100 runtime; use the same ONNX model on CPU.
++    vocal_separator.torch_device = torch.device("cpu")
++    vocal_separator.onnx_execution_provider = ["CPUExecutionProvider"]
+@@ -172,29 +176,73 @@
+-    pipe.to(local_rank)
+-
+-    global_seed = 42
+-    seed = global_seed + global_rank
+-
+-    generator = torch.Generator(device=local_rank)
+-    generator.manual_seed(seed)
+-
+-    if cp_rank == 0:
+-        # extract vocal
+-        temp_vocal_path = extract_vocal_from_speech(raw_speech_path, f"/tmp/temp_speech_{generate_random_uid()}_{global_rank}_vocal.wav", vocal_separator, audio_output_dir_temp)
+-        assert temp_vocal_path is not None and os.path.exists(temp_vocal_path), f"No vocal detected"    
+-
+-        # audio padding to target length
+-        generate_duration = num_frames / save_fps + (num_segments-1)*(num_frames-num_cond_frames) / save_fps
+-        speech_array, sr = librosa.load(temp_vocal_path, sr=16000)
+-        source_duraion = len(speech_array) / sr
+-        added_sample_nums = math.ceil((generate_duration - source_duraion) * sr)
+-        if added_sample_nums > 0:
+-            speech_array = np.append(speech_array, [0.]*added_sample_nums)
+-
+-        # audio embedding
+-        full_audio_emb = pipe.get_audio_embedding(speech_array, fps=save_fps*audio_stride, device=local_rank, sample_rate=sr, model_type=model_type)
+-        if torch.isnan(full_audio_emb).any():
+-            raise ValueError(f"broken audio embedding with nan values")
+-
+-        if context_parallel_util.get_cp_size() > 1:
+-            full_audio_emb_shape_list = list(full_audio_emb.size())
+-            full_audio_emb_tensor_shape_list = torch.tensor(full_audio_emb_shape_list, dtype=torch.int64, device=full_audio_emb.device)
++    # A100-40GB capacity adaptation: keep T5 and VAE on CPU during denoising.
++    # The publisher BF16 DiT, DMD LoRA, sampler, guidance, and input remain exact.
++    pipe.device = local_rank
++    # Register the publisher DMD LoRA modules on their matching Linear layers
++    # so Accelerate moves each base layer and its LoRA together.
++    for lora_network in pipe.dit.lora_dict.values():
++        for lora in lora_network.loras:
++            module_name = lora.lora_name.replace("lora___lorahyphen___", "").replace("___lorahyphen___", ".")
++            target = pipe.dit._get_module_by_name(module_name)
++            target.add_module("_active_dmd_lora", lora)
++    from accelerate import cpu_offload
++    cpu_offload(pipe.dit, execution_device=torch.device(f"cuda:{local_rank}"))
++
++    if input_json_list_path:
++        with open(input_json_list_path, 'r', encoding='utf-8') as f:
++            input_json_paths = json.load(f)
++        if not isinstance(input_json_paths, list) or not input_json_paths:
++            raise ValueError("input_json_list must contain a nonempty JSON list of input paths")
++    else:
++        input_json_paths = [input_json]
++    base_output_dir = output_dir
++    for input_json in input_json_paths:
++        with open(input_json, 'r', encoding='utf-8') as f:
++            input_data = json.load(f)
++        prompt = input_data['prompt']
++        raw_speech_path = input_data['cond_audio']['person1']
++        sample_position = int(input_data.get("position", -1))
++        global_seed = int(input_data.get("seed", -1))
++        output_dir = os.path.join(base_output_dir, f"position_{sample_position:03d}")
++        os.makedirs(output_dir, exist_ok=True)
++        seed = global_seed + global_rank
++
++        generator = torch.Generator(device=local_rank)
++        generator.manual_seed(seed)
++
++        if cp_rank == 0:
++            # extract vocal
++            temp_vocal_path = extract_vocal_from_speech(raw_speech_path, f"/tmp/temp_speech_{generate_random_uid()}_{global_rank}_vocal.wav", vocal_separator, audio_output_dir_temp)
++            assert temp_vocal_path is not None and os.path.exists(temp_vocal_path), f"No vocal detected"    
++
++            # audio padding to target length
++            generate_duration = num_frames / save_fps + (num_segments-1)*(num_frames-num_cond_frames) / save_fps
++            speech_array, sr = librosa.load(temp_vocal_path, sr=16000)
++            source_duraion = len(speech_array) / sr
++            added_sample_nums = math.ceil((generate_duration - source_duraion) * sr)
++            if added_sample_nums > 0:
++                speech_array = np.append(speech_array, [0.]*added_sample_nums)
++
++            # audio embedding
++            full_audio_emb = pipe.get_audio_embedding(speech_array, fps=save_fps*audio_stride, device=local_rank, sample_rate=sr, model_type=model_type)
++            if torch.isnan(full_audio_emb).any():
++                raise ValueError(f"broken audio embedding with nan values")
++
++            if context_parallel_util.get_cp_size() > 1:
++                # Carry tensor dtype as well as shape: audio encoder may return BF16.
++                _m1_dtype_to_code = {torch.float16: 1, torch.bfloat16: 2, torch.float32: 3, torch.float64: 4}
++                _m1_shape = list(full_audio_emb.size())
++                if len(_m1_shape) != 3:
++                    raise ValueError(f"expected 3D audio embedding, got shape={_m1_shape}")
++                if full_audio_emb.dtype not in _m1_dtype_to_code:
++                    raise TypeError(f"unsupported audio embedding dtype: {full_audio_emb.dtype}")
++                full_audio_emb_tensor_shape_list = torch.tensor(
++                    [_m1_shape[0], _m1_shape[1], _m1_shape[2], _m1_dtype_to_code[full_audio_emb.dtype]],
++                    dtype=torch.int64, device=full_audio_emb.device
++                )
++                context_parallel_util.cp_broadcast(full_audio_emb_tensor_shape_list)
++                context_parallel_util.cp_broadcast(full_audio_emb)
++        
++            if os.path.exists(temp_vocal_path):
++                os.remove(temp_vocal_path)
++
++        elif context_parallel_util.get_cp_size() > 1:
++            full_audio_emb_tensor_shape_list = torch.zeros(4, dtype=torch.int64, device=local_rank)
+@@ -201,0 +250,6 @@
++            full_audio_emb_shape_list = [int(x) for x in full_audio_emb_tensor_shape_list[:3].tolist()]
++            _m1_code_to_dtype = {1: torch.float16, 2: torch.bfloat16, 3: torch.float32, 4: torch.float64}
++            _m1_dtype_code = int(full_audio_emb_tensor_shape_list[3].item())
++            if _m1_dtype_code not in _m1_code_to_dtype:
++                raise TypeError(f"unsupported broadcast audio dtype code: {_m1_dtype_code}")
++            full_audio_emb = torch.zeros(*full_audio_emb_shape_list, dtype=_m1_code_to_dtype[_m1_dtype_code], device=local_rank)
+@@ -203,108 +257,6 @@
+-        
+-        if os.path.exists(temp_vocal_path):
+-            os.remove(temp_vocal_path)
+-
+-    elif context_parallel_util.get_cp_size() > 1:
+-        full_audio_emb_tensor_shape_list = torch.zeros(3, dtype=torch.int64, device=local_rank)
+-        context_parallel_util.cp_broadcast(full_audio_emb_tensor_shape_list)
+-        full_audio_emb_shape_list = full_audio_emb_tensor_shape_list.tolist()
+-        full_audio_emb = torch.zeros(*full_audio_emb_shape_list, dtype=torch.float32, device=local_rank)
+-        context_parallel_util.cp_broadcast(full_audio_emb)
+-
+-    # prepare audio embedding for the first clip
+-    indices = torch.arange(2 * 2 + 1) - 2
+-    audio_start_idx = 0
+-    audio_end_idx = audio_start_idx + audio_stride * num_frames
+-
+-    center_indices = torch.arange(audio_start_idx, audio_end_idx, audio_stride).unsqueeze(1) + indices.unsqueeze(0)
+-    center_indices = torch.clamp(center_indices, min=0, max=full_audio_emb.shape[0]-1)
+-    audio_emb = full_audio_emb[center_indices][None,...].to(local_rank)
+-
+-
+-    if local_rank == 0:
+-        print(f"Generating segment 1/{num_segments}...")
+-
+-    if stage_1 == 'at2v':
+-        # ==============================
+-        #          at2v (480P)
+-        # ==============================
+-        output_tuple = pipe.generate_at2v(
+-            prompt=prompt,
+-            negative_prompt=negative_prompt,
+-            height=height,
+-            width=width,
+-            num_frames=num_frames,
+-            num_inference_steps=num_inference_steps,
+-            text_guidance_scale=text_guidance_scale,
+-            audio_guidance_scale=audio_guidance_scale,
+-            generator=generator,
+-            output_type='both',
+-            audio_emb=audio_emb,
+-            use_distill=use_distill,
+-        )
+-        output, latent = output_tuple 
+-        output = output[0] 
+-        video = [(output[i] * 255).astype(np.uint8) for i in range(output.shape[0])]
+-        video = [PIL.Image.fromarray(img) for img in video]
+-
+-        if cp_rank == 0:
+-            output_tensor = torch.from_numpy(np.array(video))
+-            save_video_ffmpeg(output_tensor, os.path.join(output_dir, "at2v_demo_1"), raw_speech_path, fps=save_fps, quality=5)
+-        del output
+-        torch_gc()
+-    
+-    elif stage_1 == 'ai2v':
+-        # ==============================
+-        #          ai2v (480P)
+-        # ==============================
+-        image_path = input_data['cond_image']
+-        image = load_image(image_path)
+-        output_tuple = pipe.generate_ai2v(
+-            image=image,
+-            prompt=prompt,
+-            negative_prompt=negative_prompt,
+-            resolution=resolution,
+-            num_frames=num_frames,
+-            num_inference_steps=num_inference_steps,
+-            text_guidance_scale=text_guidance_scale,
+-            audio_guidance_scale=audio_guidance_scale,
+-            output_type='both',
+-            generator=generator,
+-            audio_emb=audio_emb,
+-            use_distill=use_distill,
+-        )
+-        output, latent = output_tuple
+-        output = output[0]
+-        video = [(output[i] * 255).astype(np.uint8) for i in range(output.shape[0])]
+-        video = [PIL.Image.fromarray(img) for img in video]
+-
+-        if cp_rank == 0:
+-            output_tensor = torch.from_numpy(np.array(video))
+-            save_video_ffmpeg(output_tensor, os.path.join(output_dir, "ai2v_demo_1"), raw_speech_path, fps=save_fps, quality=5)
+-        del output
+-        torch_gc()
+-    else:
+-        raise NotImplementedError(f"Not supported type of stage_1: {stage_1}")
+-
+-    if context_parallel_util.get_cp_size() > 1:
+-        torch.distributed.barrier(group=context_parallel_util.get_cp_group())
+-
+-    # =========================================
+-    #         long video generation (480P)
+-    # =========================================
+-    # load parsed long video args
+-    ref_img_index = args.ref_img_index
+-    mask_frame_range = args.mask_frame_range
+-
+-    width, height = video[0].size
+-    current_video = video
+-    ref_latent = latent[:, :, :1].clone()
+-    all_generated_frames = video
+-
+-    for segment_idx in range(1, num_segments):
+-        if local_rank == 0:
+-            print(f"Generating segment {segment_idx+1}/{num_segments}...")
+-        
+-        # prepare audio embedding for the next clip
+-        audio_start_idx = audio_start_idx + audio_stride * (num_frames - num_cond_frames)
+-        audio_end_idx   = audio_start_idx + audio_stride * num_frames
++
++        # prepare audio embedding for the first clip
++        indices = torch.arange(2 * 2 + 1) - 2
++        audio_start_idx = 0
++        audio_end_idx = audio_start_idx + audio_stride * num_frames
++
+@@ -313,0 +266,85 @@
++
++
++        if local_rank == 0:
++            print(f"Generating segment 1/{num_segments}...")
++
++        if stage_1 == 'at2v':
++            # ==============================
++            #          at2v (480P)
++            # ==============================
++            output_tuple = pipe.generate_at2v(
++                prompt=prompt,
++                negative_prompt=negative_prompt,
++                height=height,
++                width=width,
++                num_frames=num_frames,
++                num_inference_steps=num_inference_steps,
++                text_guidance_scale=text_guidance_scale,
++                audio_guidance_scale=audio_guidance_scale,
++                generator=generator,
++                output_type='both',
++                audio_emb=audio_emb,
++                use_distill=use_distill,
++            )
++            output, latent = output_tuple 
++            output = output[0] 
++            video = [(output[i] * 255).astype(np.uint8) for i in range(output.shape[0])]
++            video = [PIL.Image.fromarray(img) for img in video]
++
++            if cp_rank == 0:
++                output_tensor = torch.from_numpy(np.array(video))
++                save_video_ffmpeg(output_tensor, os.path.join(output_dir, "at2v_demo_1"), raw_speech_path, fps=save_fps, quality=5)
++            del output
++            torch_gc()
++    
++        elif stage_1 == 'ai2v':
++            # ==============================
++            #          ai2v (480P)
++            # ==============================
++            image_path = input_data['cond_image']
++            image = load_image(image_path)
++            output_tuple = pipe.generate_ai2v(
++                image=image,
++                prompt=prompt,
++                negative_prompt=negative_prompt,
++                resolution=resolution,
++                num_frames=num_frames,
++                num_inference_steps=num_inference_steps,
++                text_guidance_scale=text_guidance_scale,
++                audio_guidance_scale=audio_guidance_scale,
++                output_type='both',
++                generator=generator,
++                audio_emb=audio_emb,
++                use_distill=use_distill,
++            )
++            output, latent = output_tuple
++            output = output[0]
++            video = [(output[i] * 255).astype(np.uint8) for i in range(output.shape[0])]
++            video = [PIL.Image.fromarray(img) for img in video]
++
++            if cp_rank == 0:
++                output_tensor = torch.from_numpy(np.array(video))
++                save_video_ffmpeg(output_tensor, os.path.join(output_dir, "ai2v_demo_1"), raw_speech_path, fps=save_fps, quality=5)
++            del output
++            torch_gc()
++        else:
++            raise NotImplementedError(f"Not supported type of stage_1: {stage_1}")
++
++        if context_parallel_util.get_cp_size() > 1:
++            torch.distributed.barrier(group=context_parallel_util.get_cp_group())
++
++        # =========================================
++        #         long video generation (480P)
++        # =========================================
++        # load parsed long video args
++        ref_img_index = args.ref_img_index
++        mask_frame_range = args.mask_frame_range
++
++        width, height = video[0].size
++        current_video = video
++        ref_latent = latent[:, :, :1].clone()
++        all_generated_frames = video
++
++        for segment_idx in range(1, num_segments):
++            if local_rank == 0:
++                print(f"Generating segment {segment_idx+1}/{num_segments}...")
+@@ -315,38 +352,45 @@
+-        output_tuple = pipe.generate_avc(
+-            video=current_video,
+-            video_latent=latent, 
+-            prompt=prompt,
+-            negative_prompt=negative_prompt,
+-            height=height,
+-            width=width,
+-            num_frames=num_frames,
+-            num_cond_frames=num_cond_frames,
+-            num_inference_steps=num_inference_steps,
+-            text_guidance_scale=text_guidance_scale,
+-            audio_guidance_scale=audio_guidance_scale,
+-            generator=generator,
+-            output_type='both',
+-            use_kv_cache=True,
+-            offload_kv_cache=False,
+-            enhance_hf=True if not use_distill else False,
+-            audio_emb=audio_emb,
+-            ref_latent=ref_latent,
+-            ref_img_index=ref_img_index,
+-            mask_frame_range=mask_frame_range,
+-            use_distill=use_distill,
+-        )
+-        output, latent = output_tuple
+-
+-        output = output[0]
+-        new_video = [(output[i] * 255).astype(np.uint8) for i in range(output.shape[0])]
+-        new_video = [PIL.Image.fromarray(img) for img in new_video]
+-        del output
+-
+-        all_generated_frames.extend(new_video[num_cond_frames:])
+-
+-        current_video = new_video
+-
+-        if cp_rank == 0:
+-            output_tensor = torch.from_numpy(np.array(all_generated_frames))
+-            save_video_ffmpeg(output_tensor, os.path.join(output_dir, f"video_continue_{segment_idx+1}"), raw_speech_path, fps=save_fps, quality=5)
+-            del output_tensor
++            # prepare audio embedding for the next clip
++            audio_start_idx = audio_start_idx + audio_stride * (num_frames - num_cond_frames)
++            audio_end_idx   = audio_start_idx + audio_stride * num_frames
++            center_indices = torch.arange(audio_start_idx, audio_end_idx, audio_stride).unsqueeze(1) + indices.unsqueeze(0)
++            center_indices = torch.clamp(center_indices, min=0, max=full_audio_emb.shape[0]-1)
++            audio_emb = full_audio_emb[center_indices][None,...].to(local_rank)
++        
++            output_tuple = pipe.generate_avc(
++                video=current_video,
++                video_latent=latent, 
++                prompt=prompt,
++                negative_prompt=negative_prompt,
++                height=height,
++                width=width,
++                num_frames=num_frames,
++                num_cond_frames=num_cond_frames,
++                num_inference_steps=num_inference_steps,
++                text_guidance_scale=text_guidance_scale,
++                audio_guidance_scale=audio_guidance_scale,
++                generator=generator,
++                output_type='both',
++                use_kv_cache=True,
++                offload_kv_cache=False,
++                enhance_hf=True if not use_distill else False,
++                audio_emb=audio_emb,
++                ref_latent=ref_latent,
++                ref_img_index=ref_img_index,
++                mask_frame_range=mask_frame_range,
++                use_distill=use_distill,
++            )
++            output, latent = output_tuple
++
++            output = output[0]
++            new_video = [(output[i] * 255).astype(np.uint8) for i in range(output.shape[0])]
++            new_video = [PIL.Image.fromarray(img) for img in new_video]
++            del output
++
++            all_generated_frames.extend(new_video[num_cond_frames:])
++
++            current_video = new_video
++
++            if cp_rank == 0:
++                output_tensor = torch.from_numpy(np.array(all_generated_frames))
++                save_video_ffmpeg(output_tensor, os.path.join(output_dir, f"video_continue_{segment_idx+1}"), raw_speech_path, fps=save_fps, quality=5)
++                del output_tensor
+@@ -360,0 +405,6 @@
++    )
++    parser.add_argument(
++        '--input_json_list',
++        type=str,
++        default=None,
++        help='JSON array of per-sample input JSON paths; one model load is reused across the list'
+--- a/longcat_video/audio_process/__init__.py
++++ b/longcat_video/audio_process/__init__.py
+@@ -2,0 +3 @@
++from .mlx_source_whisper import MlxSourceWhisperEncoder
+@@ -10 +11,4 @@
+-        model = WhisperModel.from_pretrained(checkpoint_path).eval()
++        # The exact target MLX snapshot stores only Whisper's encoder; the
++        # decoder is unused by avatar inference. Load those source tensors
++        # strictly instead of substituting the separate CUDA replacement.
++        model = MlxSourceWhisperEncoder(checkpoint_path).eval()
+--- /dev/null
++++ b/longcat_video/audio_process/mlx_source_whisper.py
+@@ -0,0 +1,48 @@
++"""Load the exact Whisper encoder-only tensors from the target MLX artifact."""
++import json
++from pathlib import Path
++
++import torch
++from safetensors.torch import load_file
++from transformers import WhisperConfig
++from transformers.models.whisper.modeling_whisper import WhisperEncoder
++
++
++class MlxSourceWhisperEncoder(torch.nn.Module):
++    """Wrapper compatible with LongCat's use of ``audio_encoder.encoder``.
++
++    The merged MLX artifact contains only the encoder because avatar inference
++    never uses Whisper's decoder. The conversion script restores Conv1d layouts
++    and retains every source tensor/dtype; load strictly and keep BF16 weights.
++    """
++    def __init__(self, checkpoint_path: str):
++        super().__init__()
++        root = Path(checkpoint_path)
++        config = WhisperConfig.from_pretrained(str(root), local_files_only=True)
++        self.encoder = WhisperEncoder(config).to(dtype=torch.bfloat16)
++        weight_path = root / "diffusion_pytorch_model.safetensors"
++        state = load_file(str(weight_path), device="cpu")
++        target = self.encoder.state_dict()
++        if set(state) != set(target):
++            missing = sorted(set(target) - set(state))[:20]
++            unexpected = sorted(set(state) - set(target))[:20]
++            raise RuntimeError(f"Whisper encoder key mismatch missing={missing} unexpected={unexpected}")
++        for key, tensor in state.items():
++            if tuple(tensor.shape) != tuple(target[key].shape):
++                raise RuntimeError(f"Whisper encoder shape mismatch for {key}: {tuple(tensor.shape)} != {tuple(target[key].shape)}")
++            if tensor.dtype != target[key].dtype:
++                raise RuntimeError(f"Whisper encoder dtype mismatch for {key}: {tensor.dtype} != {target[key].dtype}")
++        self.encoder.load_state_dict(state, strict=True)
++        self.encoder.eval()
++        print(json.dumps({
++            "event": "m001290_mlx_whisper_encoder_loaded",
++            "path": str(weight_path),
++            "tensor_count": len(state),
++            "dtype_counts": {str(dtype): sum(1 for t in state.values() if t.dtype == dtype)
++                             for dtype in sorted({t.dtype for t in state.values()}, key=str)},
++            "strict_keys_shapes_dtypes": True,
++        }), flush=True)
++
++    @property
++    def dtype(self):
++        return next(self.encoder.parameters()).dtype
+--- a/longcat_video/context_parallel/context_parallel_util.py
++++ b/longcat_video/context_parallel/context_parallel_util.py
+@@ -83,0 +84,2 @@
++_cp_bcast_debug_seq = 0
++
+@@ -86,0 +89 @@
++    global _cp_bcast_debug_seq
+@@ -87,0 +91,7 @@
++    seq = _cp_bcast_debug_seq
++    _cp_bcast_debug_seq += 1
++    global_rank = torch.distributed.get_rank()
++    local_cp_rank = get_cp_rank()
++    stream = torch.cuda.current_stream(tensor.device) if tensor.device.type == 'cuda' else None
++    stream_id = getattr(stream, 'stream_id', None)
++    stream_ptr = getattr(stream, 'cuda_stream', None)
+--- a/longcat_video/pipeline_longcat_video_avatar.py
++++ b/longcat_video/pipeline_longcat_video_avatar.py
+@@ -4,0 +5 @@
++import time
+@@ -174 +175,18 @@
+-        prompt_embeds = self.text_encoder(text_input_ids.to(device), mask.to(device)).last_hidden_state
++        text_encoder_parameter = next(self.text_encoder.parameters())
++        original_encoder_device = text_encoder_parameter.device
++        if isinstance(device, int):
++            target_encoder_device = torch.device("cuda", device)
++        else:
++            target_encoder_device = torch.device(device) if device is not None else original_encoder_device
++        moved_encoder = original_encoder_device != target_encoder_device
++        encode_started = time.perf_counter()
++        if moved_encoder:
++            self.text_encoder.to(target_encoder_device, non_blocking=True)
++        try:
++            encoder_device = next(self.text_encoder.parameters()).device
++            prompt_embeds = self.text_encoder(text_input_ids.to(encoder_device), mask.to(encoder_device)).last_hidden_state
++        finally:
++            if moved_encoder:
++                self.text_encoder.to(original_encoder_device, non_blocking=True)
++                if target_encoder_device.type == "cuda":
++                    torch.cuda.empty_cache()
+@@ -324,17 +342,40 @@
+-                is_image = image is not None
+-                cond_latents = []
+-                for i in range(batch_size):
+-                    gen = generator[i] if isinstance(generator, list) else generator
+-                    if is_image:
+-                        encoded_input = condition_data[i].unsqueeze(0).unsqueeze(2)
+-                    else:
+-                        encoded_input = condition_data[i][:, -(num_cond_frames-num_cond_frames_added):].unsqueeze(0)
+-                    if num_cond_frames_added > 0:
+-                        pad_front = encoded_input[:, :, 0:1].repeat(1, 1, num_cond_frames_added, 1, 1)
+-                        encoded_input = torch.cat([pad_front, encoded_input], dim=2)
+-                    assert encoded_input.shape[2] == num_cond_frames
+-                    latent = retrieve_latents(self.vae.encode(encoded_input), gen, sample_mode="argmax")
+-                    cond_latents.append(latent)
+-
+-                cond_latents = torch.cat(cond_latents, dim=0).to(dtype)
+-                cond_latents = self.normalize_latents(cond_latents)
++                cp_root_only = context_parallel_util.get_cp_size() > 1 and context_parallel_util.get_cp_rank() != 0
++                if cp_root_only:
++                    # The caller broadcasts rank 0's condition noise+latent immediately after prepare_latents.
++                    cond_latents = torch.zeros_like(latents[:, :, :num_cond_latents])
++                else:
++                    is_image = image is not None
++                    cond_latents = []
++                    original_vae_device = next(self.vae.parameters()).device
++                    target_vae_device = torch.device("cuda", int(device)) if isinstance(device, int) else torch.device(device)
++                    moved_vae = original_vae_device != target_vae_device
++                    if moved_vae:
++                        self.vae.to(target_vae_device, non_blocking=True)
++                    try:
++                        for i in range(batch_size):
++                            gen = generator[i] if isinstance(generator, list) else generator
++                            if is_image:
++                                encoded_input = condition_data[i].unsqueeze(0).unsqueeze(2)
++                            else:
++                                encoded_input = condition_data[i][:, -(num_cond_frames-num_cond_frames_added):].unsqueeze(0)
++                            if num_cond_frames_added > 0:
++                                pad_front = encoded_input[:, :, 0:1].repeat(1, 1, num_cond_frames_added, 1, 1)
++                                encoded_input = torch.cat([pad_front, encoded_input], dim=2)
++                            assert encoded_input.shape[2] == num_cond_frames
++                            vae_parameter = next(self.vae.parameters())
++                            encoded_input = encoded_input.to(device=vae_parameter.device, dtype=vae_parameter.dtype)
++                            if encoded_input.device != vae_parameter.device or encoded_input.dtype != vae_parameter.dtype:
++                                raise RuntimeError(f"M001290 VAE encode device mismatch: input={encoded_input.device}/{encoded_input.dtype} parameter={vae_parameter.device}/{vae_parameter.dtype}")
++                            latent = retrieve_latents(self.vae.encode(encoded_input), gen, sample_mode="argmax")
++                            if latent.device != vae_parameter.device or latent.dtype != vae_parameter.dtype or not torch.isfinite(latent).all():
++                                raise RuntimeError(f"M001290 invalid VAE encoded latent: shape={tuple(latent.shape)} device={latent.device} dtype={latent.dtype}")
++                            cond_latents.append(latent)
++                    finally:
++                        if moved_vae:
++                            self.vae.to(original_vae_device, non_blocking=True)
++                            if target_vae_device.type == "cuda":
++                                torch.cuda.empty_cache()
++                    cond_latents = torch.cat(cond_latents, dim=0).to(device=device, dtype=dtype)
++                    cond_latents = self.normalize_latents(cond_latents)
++                    if cond_latents.device != latents.device or cond_latents.dtype != latents.dtype or not torch.isfinite(cond_latents).all():
++                        raise RuntimeError(f"M001290 invalid normalized condition latent: shape={tuple(cond_latents.shape)} device={cond_latents.device} dtype={cond_latents.dtype}")
+@@ -858,3 +899,19 @@
+-        latents = latents.to(self.vae.dtype)
+-        latents = self.denormalize_latents(latents)
+-        output_video = self.vae.decode(latents, return_dict=False)[0]
++        # DiT blocks are returned to CPU by Accelerate's offload hooks.
++        torch.cuda.empty_cache()
++        original_vae_device = next(self.vae.parameters()).device
++        target_vae_device = torch.device("cuda", int(device)) if isinstance(device, int) else torch.device(device)
++        moved_vae = original_vae_device != target_vae_device
++        if moved_vae:
++            self.vae.to(target_vae_device, non_blocking=True)
++        try:
++            vae_parameter = next(self.vae.parameters())
++            latents = latents.to(device=vae_parameter.device, dtype=vae_parameter.dtype)
++            latents = self.denormalize_latents(latents)
++            output_video = self.vae.decode(latents, return_dict=False)[0]
++        finally:
++            if moved_vae:
++                self.vae.to(original_vae_device, non_blocking=True)
++                if target_vae_device.type == "cuda":
++                    torch.cuda.empty_cache()
++        if not torch.isfinite(output_video).all():
++            raise RuntimeError("M001290 VAE decode returned non-finite video values")
+@@ -1044,0 +1102,4 @@
++            cp_rank = context_parallel_util.get_cp_rank()
++            cp_ranks = context_parallel_util.get_cp_rank_list()
++            cp_src = cp_ranks[0]
++            cp_stream = torch.cuda.current_stream(latents.device)
+@@ -1053 +1114,7 @@
+-            torch.distributed.barrier(group=context_parallel_util.get_cp_group())
++            _m1_rank = torch.distributed.get_rank()
++            _m1_cp_rank = context_parallel_util.get_cp_rank()
++            _m1_group = context_parallel_util.get_cp_group()
++            _m1_stream = torch.cuda.current_stream(latents.device)
++            # Explicitly wait for preceding CUDA/NCCL work before the next collective.
++            torch.cuda.synchronize(latents.device)
++            torch.distributed.barrier(group=_m1_group)
+@@ -1140,3 +1207,17 @@
+-        latents = latents.to(self.vae.dtype)
+-        latents = self.denormalize_latents(latents)
+-        output_video = self.vae.decode(latents, return_dict=False)[0]
++        original_vae_device = next(self.vae.parameters()).device
++        target_vae_device = torch.device("cuda", int(device)) if isinstance(device, int) else torch.device(device)
++        moved_vae = original_vae_device != target_vae_device
++        if moved_vae:
++            self.vae.to(target_vae_device, non_blocking=True)
++        try:
++            vae_parameter = next(self.vae.parameters())
++            latents = latents.to(device=vae_parameter.device, dtype=vae_parameter.dtype)
++            latents = self.denormalize_latents(latents)
++            output_video = self.vae.decode(latents, return_dict=False)[0]
++        finally:
++            if moved_vae:
++                self.vae.to(original_vae_device, non_blocking=True)
++                if target_vae_device.type == "cuda":
++                    torch.cuda.empty_cache()
++        if not torch.isfinite(output_video).all():
++            raise RuntimeError("M001290 VAE decode returned non-finite video values")
+@@ -1507,3 +1588,17 @@
+-        latents = latents.to(self.vae.dtype)
+-        latents = self.denormalize_latents(latents)
+-        output_video = self.vae.decode(latents, return_dict=False)[0]
++        original_vae_device = next(self.vae.parameters()).device
++        target_vae_device = torch.device("cuda", int(device)) if isinstance(device, int) else torch.device(device)
++        moved_vae = original_vae_device != target_vae_device
++        if moved_vae:
++            self.vae.to(target_vae_device, non_blocking=True)
++        try:
++            vae_parameter = next(self.vae.parameters())
++            latents = latents.to(device=vae_parameter.device, dtype=vae_parameter.dtype)
++            latents = self.denormalize_latents(latents)
++            output_video = self.vae.decode(latents, return_dict=False)[0]
++        finally:
++            if moved_vae:
++                self.vae.to(original_vae_device, non_blocking=True)
++                if target_vae_device.type == "cuda":
++                    torch.cuda.empty_cache()
++        if not torch.isfinite(output_video).all():
++            raise RuntimeError("M001290 VAE decode returned non-finite video values")
