@@ -1,0 +1,54 @@
+{
+  "checkpoint": {
+    "repo_id": "TencentARC/AnimeGamer",
+    "revision": "a9a2384ac0aae03d32df2b1c6ce6e9c3291baa26",
+    "allow_patterns": [
+      "MLLM-Qiqi/pytorch_model.bin",
+      "VDM_Decoder-Qiqi/latest",
+      "VDM_Decoder-Qiqi/10000/mp_rank_00_model_states.pt"
+    ]
+  },
+  "mistral": {
+    "repo_id": "AI-ModelScope/Mistral-7B-Instruct-v0.1",
+    "revision": "732a151e395127cfd44ddbb4576b06bc8139f158",
+    "files": {
+      "config.json": "cf25cdf4719f181d1d1d371973285d9afe9afde0d0c6a6fd48de857555ce1e0d",
+      "generation_config.json": "afcf2a1da583dbeb66bb367a759713901e23ce19ed83ed8f5a21b0e877addd5b",
+      "pytorch_model-00001-of-00002.bin": "2f237251ac3ecb3bcbd8978b3eb7b55b5e83c06cd5224b276d2d8462773488c8",
+      "pytorch_model-00002-of-00002.bin": "d9e54fbaabfe2c5d00d2a642398c5959c1eb31e9d9d40c80bd5d7c2c4067d3e1",
+      "pytorch_model.bin.index.json": "f2d239108d89fb1568b9041e23f8526879c3fd500f65ac8d7c3204b270b648ef",
+      "special_tokens_map.json": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+      "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+      "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+      "tokenizer_config.json": "cac26b20a968b2e3cfbe92bdf5623e84c31de6abc82109336018f8ac214a51d9"
+    }
+  },
+  "t5": {
+    "repo_id": "AI-ModelScope/t5-v1_1-xxl",
+    "revision": "22edc26d1d0426b6ae2a98471d5f66946da76ae8",
+    "files": {
+      "config.json": "34c6692e6035d443962c23be0d130444479e37be10d20ba555d8f9c2fa02c842",
+      "pytorch_model-00001-of-00002.bin": "2f71ad0624095dae788b1023081dda1b4040bd24f7244a5b5b46eebc09825839",
+      "pytorch_model-00002-of-00002.bin": "4f68f80678299ac59f69b3550ebd47b966571920d8f9e71f42ab61fabaaed868",
+      "pytorch_model.bin.index.json": "7751e0a541f76c327abd714ac25eba8a35909cdcdd173ce06c0880a2c311958c",
+      "special_tokens_map.json": "4720c0fddbe4c5991334f85ad7073d9bd0a294a8ba4641a2f8dab614ca825949",
+      "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "tokenizer_config.json": "b971dce1d2805c2a66da8657156e7114a30501c6ba602fc947c8bf607a3ead2d"
+    }
+  },
+  "open_clip": {
+    "repo_id": "laion/CLIP-ViT-B-16-laion2B-s34B-b88K",
+    "revision": "29e4a4f7b7e8b76736ae7ede19e44cae0c1f1f36",
+    "files": {
+      "open_clip_pytorch_model.bin": "1f16b1274ca25493b1f36225efe81d05f66a3f33c487acd1a07c5ba87920de6f"
+    }
+  },
+  "vae": {
+    "repo_id": "xiaoche/Tora",
+    "revision": "8a9b2a16d16d7b35fb1f6b846ca71ab8df290937",
+    "files": {
+      "vae/3d-vae.pt": "cdf2683a98192fc35ebb1f86ff0bfd620eb0f8905efa4e8eb818af759e2bc418"
+    }
+  },
+  "vbench_decoded_frames": 17
+}

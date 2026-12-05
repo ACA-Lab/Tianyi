@@ -1825,6 +1825,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [HY-OmniWeaving (M002029)](tianyi/models/hy_omniweaving/) | [infer.py](tianyi/models/hy_omniweaving/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8091686218908756 |
 | [HY3D-Bench 2048-token baseline (M002031)](tianyi/models/hy3d_bench_2048/) | [infer.py](tianyi/models/hy3d_bench_2048/infer.py) | [evaluate.py · HY3D-Bench single-object Chamfer](evaluation/hy3d_test_object/evaluate.py) | 0.023751254824746184 |
 | [Tencent SRPO (M002032)](tianyi/models/tencent_srpo/) | [infer.py](tianyi/models/tencent_srpo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
+| [AnimeGamer (M002033)](tianyi/models/animegamer/) | [infer.py](tianyi/models/animegamer/infer.py) | [evaluate.py · VBench T2V-15](evaluation/vbench_t2v/evaluate.py) | 0.456929 |
 | [BrushEdit (M002034)](tianyi/models/brushedit/) | [infer.py](tianyi/models/brushedit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.462 |
 | [TencentARC Flux-Mini (M002036)](tianyi/models/tencent_flux_mini/) | [infer.py](tianyi/models/tencent_flux_mini/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [FreeSplatter-S (M002037)](tianyi/models/freesplatter_scene/) | [infer.py](tianyi/models/freesplatter_scene/infer.py) | [evaluate.py · CO3D10 Pose AUC@20](evaluation/co3d_freesplatter/evaluate.py) | 0.6429871097224216 |

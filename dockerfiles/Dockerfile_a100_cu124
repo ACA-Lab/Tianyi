@@ -6556,3 +6556,20 @@ RUN root=/opt/tianyi/stdgen \
     && apt-get update && apt-get install -y --no-install-recommends xvfb xauth \
     && rm -rf /var/lib/apt/lists/* /tmp/stdgen-inference.patch
 LABEL io.github.aca-lab.tianyi.stdgen=1
+
+ARG ANIMEGAMER_REVISION=5971114910913cdb5837418dc42aacccbb408a6d
+COPY animegamer-inference.patch /tmp/animegamer-inference.patch
+RUN root=/opt/tianyi/animegamer \
+    && source="AnimeGamer-$ANIMEGAMER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/AnimeGamer/tar.gz/$ANIMEGAMER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --exclude='*/adapter_model.safetensors' \
+            "$source/License.txt" "$source/inference_MLLM.py" "$source/inference_Decoder.py" "$source/MLLM" "$source/VDM_Decoder" \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/animegamer-inference.patch \
+    && touch "$root/MLLM/.project-root" \
+    && /opt/python310/bin/python -m pip install --no-build-isolation --no-deps --target "$root/deps" \
+        accelerate==0.34.2 peft==0.10.0 hydra-core==1.3.2 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        pyrootutils==1.0.4 python-dotenv==1.0.1 fairscale==0.4.13 timm==0.9.16 decord==0.6.0 beartype==0.18.5 \
+        open-clip-torch==2.22.0 kornia==0.7.3 kornia-rs==0.1.2 imageio==2.34.2 imageio-ffmpeg==0.5.1 \
+    && rm /tmp/animegamer-inference.patch
+LABEL io.github.aca-lab.tianyi.animegamer=1

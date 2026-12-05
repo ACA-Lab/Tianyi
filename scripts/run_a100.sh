@@ -115,6 +115,14 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-animegamer)
+                required_label=io.github.aca-lab.tianyi.animegamer
+                required_value=1
+                animegamer=/opt/tianyi/animegamer
+                runtime_env=(--shm-size=16g -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e PYTHONPATH="/workspace:$animegamer:$animegamer/deps:/opt/tianyi/qwen2vl-flux/deps:/opt/tianyi/mtvcraft/deps:/opt/tianyi/xformers-029p2")
+                ;;
             a100-cu124-stdgen|a100-cu124-stdgen-cpu)
                 required_label=io.github.aca-lab.tianyi.stdgen
                 required_value=1
