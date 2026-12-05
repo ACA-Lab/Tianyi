@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-14B",
+    "revision": "a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+    "allow_patterns": [
+      "diffusion_pytorch_model-*-of-00006.safetensors",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "Wan2.1_VAE.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "adapter": {
+    "repo_id": "RaphaelLiu/PusaV1",
+    "revision": "4a8240defdf358d3ac2c7c6a2bc9feb46ff7c516",
+    "filename": "pusa_v1.safetensors"
+  },
+  "lora_alpha": 1.4,
+  "condition_frame": 0,
+  "condition_noise": 0.2,
+  "persistent_dit_parameters": 6000000000,
+  "sampling": {
+    "negative_prompt": "Bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards",
+    "height": 256,
+    "width": 256,
+    "num_frames": 49,
+    "num_inference_steps": 10,
+    "cfg_scale": 3.0,
+    "tiled": true
+  },
+  "fps": 25
+}

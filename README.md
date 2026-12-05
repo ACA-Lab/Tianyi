@@ -1418,6 +1418,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Pyramid-Flow SD3 (M001676)](tianyi/models/pyramid_flow_sd3/) | [infer.py](tianyi/models/pyramid_flow_sd3/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.705534 |
 | [MiniSora DMLab (M001677)](tianyi/models/minisora_dmlab/) | [infer.py](tianyi/models/minisora_dmlab/infer.py) | [evaluate.py · VBench 16-dimension mean](evaluation/vbench_t2v/evaluate.py) | 0.261774 |
 | [Pusa Wan2.2 V1 (M001678)](tianyi/models/pusa_wan22_v1/) | [infer.py](tianyi/models/pusa_wan22_v1/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8519029504356844 |
+| [Pusa V1 (M001679)](tianyi/models/pusa_v1/) | [infer.py](tianyi/models/pusa_v1/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8586943865289989 |
 | [Raulc FLUX OpenPose ControlNet (M001680)](tianyi/models/raulc_flux_openpose/) | [infer.py](tianyi/models/raulc_flux_openpose/infer.py) | [evaluate.py · COCO val2014 pose OKS](evaluation/coco_openpose/evaluate.py) | 0.10106478297722649 |
 | [LingBot 30B-A3B Q3_K_M (M001682)](tianyi/models/lingbot_30b_a3b_gguf/) | [infer.py](tianyi/models/lingbot_30b_a3b_gguf/infer.py) | [evaluate.py · VBench T2V 16D](evaluation/vbench_t2v/evaluate.py) | 0.553115 |
 | [LingBot 1.3B ComfyUI (M001683)](tianyi/models/lingbot_13b_comfy/) | [infer.py](tianyi/models/lingbot_13b_comfy/infer.py) | [evaluate.py · VBench I2V 10D](evaluation/vbench_i2v/evaluate.py) | 0.8575959945069023 |
