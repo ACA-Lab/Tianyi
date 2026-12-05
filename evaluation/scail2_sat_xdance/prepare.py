@@ -161,9 +161,11 @@ def main():
         snapshot_download(**spec["dataset"], allow_patterns=list(spec["files"]))
     )
     for filename, expected in spec["files"].items():
+        digest = hashlib.sha256()
         with (dataset / filename).open("rb") as asset:
-            digest = hashlib.file_digest(asset, "sha256").hexdigest()
-        if digest != expected:
+            for block in iter(lambda: asset.read(8 * 1024 * 1024), b""):
+                digest.update(block)
+        if digest.hexdigest() != expected:
             raise ValueError(
                 f"X-Dance asset differs from the evaluated revision: {filename}"
             )
