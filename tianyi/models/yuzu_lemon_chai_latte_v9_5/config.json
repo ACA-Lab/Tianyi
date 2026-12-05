@@ -1,0 +1,29 @@
+{
+  "checkpoint": {
+    "repo_id": "thiros/YuzuLemonTea",
+    "revision": "77a62ead3dc9cc4ce2eba10452c22b89b9ec7e2d",
+    "filename": "YuzuLemonChaiLatte_v9.5-pruned.safetensors"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1,
+    "clip_sample": false
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
