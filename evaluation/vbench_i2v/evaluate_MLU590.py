@@ -1,6 +1,7 @@
 """Generate and score the 15 VBench I2V fixtures on MLU590."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -20,6 +21,12 @@ def main():
     if not runner.is_file():
         parser.error(f"Model {args.model!r} has no MLU590 inference entry")
 
+    config = model / "config.json"
+    if not config.is_file():
+        config = ROOT / "tianyi/models" / args.model / "config.json"
+    settings = json.loads(config.read_text()) if config.is_file() else {}
+    frames = settings.get("sampling", {}).get("num_frames", 81)
+
     output = (args.output_dir or Path("outputs") / args.model) / "vbench-i2v15-mlu590"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     judge = [RUN_MLU, "--vbench", "-m"]
@@ -28,7 +35,12 @@ def main():
         [runner, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
     subprocess.run(
-        [*judge, "evaluation.vbench_i2v._score_MLU590", "--expected-frames", "81"],
+        [
+            *judge,
+            "evaluation.vbench_i2v._score_MLU590",
+            "--expected-frames",
+            str(frames),
+        ],
         env=env,
         check=True,
     )

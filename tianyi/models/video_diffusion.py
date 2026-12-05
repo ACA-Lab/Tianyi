@@ -18,13 +18,14 @@ def load_cogvideox(config):
     return pipe
 
 
-def write_video(frames, output, fps):
+def write_video(frames, output, fps, *, format=None):
     import imageio.v2 as imageio
     import numpy as np
     from PIL import Image
 
     with imageio.get_writer(
         str(output),
+        format=format,
         fps=fps,
         codec="libx264",
         quality=8,
@@ -43,11 +44,11 @@ def write_truncated_video(frames, output, fps):
     write_video(pixels, output, fps)
 
 
-def write_rounded_video(frames, output, fps):
+def write_rounded_video(frames, output, fps, *, format=None):
     import numpy as np
 
     pixels = (np.rint(frame * 255).astype(np.uint8) for frame in frames)
-    write_video(pixels, output, fps)
+    write_video(pixels, output, fps, format=format)
 
 
 def parse_video_requests(parser, *, image_conditioned=False, image_only=False):

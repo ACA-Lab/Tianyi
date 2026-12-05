@@ -16,7 +16,7 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card")
         shift
         ;;
-    --flux2|--flux2-kv|--wan-vace|--vbench)
+    --flux2|--flux2-kv|--wan-vace|--vbench|--ltx)
         runtime=(--entrypoint "/usr/local/bin/tianyi-mlu-${1#--}" --device "/dev/cambricon_ipcm$card")
         shift
         ;;
