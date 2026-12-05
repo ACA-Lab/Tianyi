@@ -622,6 +622,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [F-Lite (M000695)](tianyi/models/f_lite/) | [infer.py](tianyi/models/f_lite/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Freepik FLUX Lite 8B (M000696)](tianyi/models/flux_lite_8b/) | [infer.py](tianyi/models/flux_lite_8b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Freepik FLUX Lite 8B Alpha (M000697)](tianyi/models/flux_lite_8b_alpha/) | [infer.py](tianyi/models/flux_lite_8b_alpha/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7 |
+| [SceneDreamer (M000698)](tianyi/models/scenedreamer/) | [infer.py](tianyi/models/scenedreamer/infer.py) | [evaluate.py · Commons landscapes KID proxy](evaluation/scenedreamer_kid/evaluate.py) | 0.04137081668724685 |
 | [Drawatoon v1 (M000700)](tianyi/models/drawatoon_v1/) | [infer.py](tianyi/models/drawatoon_v1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.55625 |
 | [SSD-1B Anime v2 (M000702)](tianyi/models/ssd_1b_anime_v2/) | [infer.py](tianyi/models/ssd_1b_anime_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [LTX-2.3 Black Magic (M000703)](tianyi/models/ltx23_black_magic/) | [infer.py](tianyi/models/ltx23_black_magic/infer.py) | [evaluate.py · PSNR/SSIM](evaluation/davis_underexposure/evaluate.py) | 生成输出 vs clean：mean PSNR=13.5584 dB，mean SSIM=0.6071；输入基线 vs clean：10.0613 dB / 0.3358（n=5） |

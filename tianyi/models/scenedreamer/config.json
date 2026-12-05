@@ -1,0 +1,7 @@
+{
+  "checkpoint": {
+    "repo_id": "FrozenBurning/SceneDreamer",
+    "revision": "a5c51c788161ae1cce5befe3ee063e20d082a055",
+    "filename": "scenedreamer_released.pt"
+  }
+}

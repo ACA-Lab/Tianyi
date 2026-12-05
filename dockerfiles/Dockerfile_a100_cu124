@@ -1464,6 +1464,19 @@ RUN root=/tmp/lgm-raster \
     && cp "$root/third_party/glm/copying.txt" /tmp/lgm-wheels/GLM_LICENSE.txt \
     && rm -rf "$root"
 
+FROM geometry_build AS scenedreamer_build
+ARG SCENEDREAMER_REVISION=e0ead8a70ea2497942e9e3481b0e3ff2f7001b68
+RUN root=/opt/tianyi/scenedreamer \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/FrozenBurning/SceneDreamer/tar.gz/$SCENEDREAMER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && for extension in gridencoder imaginaire/model_utils/gancraft/voxlib \
+        imaginaire/third_party/upfirdn2d imaginaire/third_party/bias_act; do \
+        (cd "$root/$extension" && CUDA_VERSION=12.4 /opt/python310/bin/python setup.py build_ext --inplace \
+            && rm -rf build) || exit 1; \
+    done \
+    && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/scenedreamer-wheels noise==1.2.2
+
 FROM geometry_build AS sharp_build
 RUN git clone --depth 1 --branch v1.5.3 --recurse-submodules --shallow-submodules \
         https://github.com/nerfstudio-project/gsplat.git /tmp/gsplat \
@@ -6085,3 +6098,11 @@ RUN root=/opt/tianyi/imagedream \
     && curl -fsSL "https://raw.githubusercontent.com/ByteDance/ImageDream/$IMAGEDREAM_REVISION/LICENSE" -o "$root/LICENSE" \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" open-clip-torch==2.20.0
 LABEL io.github.aca-lab.tianyi.imagedream=1
+
+COPY --from=scenedreamer_build /opt/tianyi/scenedreamer /opt/tianyi/scenedreamer
+COPY --from=scenedreamer_build /tmp/scenedreamer-wheels /tmp/scenedreamer-wheels
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/scenedreamer/deps \
+        /tmp/scenedreamer-wheels/*.whl matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 \
+        fonttools==4.65.0 kiwisolver==1.5.1 pyparsing==3.3.2 python-dateutil==2.9.0.post0 \
+    && rm -rf /tmp/scenedreamer-wheels
+LABEL io.github.aca-lab.tianyi.scenedreamer=1

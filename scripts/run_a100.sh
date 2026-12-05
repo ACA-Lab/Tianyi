@@ -727,6 +727,13 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/photomaker:/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-scenedreamer)
+                required_label=io.github.aca-lab.tianyi.scenedreamer
+                required_value=1
+                scene=/opt/tianyi/scenedreamer
+                runtime_env=(-e PYTHONPATH="$scene:$scene/deps:$scene/gridencoder:$scene/imaginaire/model_utils/gancraft/voxlib:$scene/imaginaire/third_party/upfirdn2d:$scene/imaginaire/third_party/bias_act"
+                             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+                ;;
             a100-cu124-imagedream)
                 required_label=io.github.aca-lab.tianyi.imagedream
                 required_value=1
