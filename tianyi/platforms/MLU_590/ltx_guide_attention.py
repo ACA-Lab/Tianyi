@@ -6,11 +6,12 @@ from os import environ
 
 GUIDE_ATTENTION = ContextVar("ltx_guide_attention", default=False)
 LTX_GGUF = environ.get("TIANYI_MLU_LTX_GGUF") == "1"
+LIMIT_GUIDE_ATTENTION = environ.get("TIANYI_MLU_LTX_LIMIT_GUIDE_ATTENTION") == "1"
 LOGITS_BYTES = 256 * 1024**2
 
 
 def track_guide_attention(attention):
-    if not LTX_GGUF:
+    if not LIMIT_GUIDE_ATTENTION:
         return attention
 
     @wraps(attention)
@@ -25,7 +26,7 @@ def track_guide_attention(attention):
 
 
 def limit_guide_sdpa(sdpa):
-    if not LTX_GGUF:
+    if not LIMIT_GUIDE_ATTENTION:
         return sdpa
 
     @wraps(sdpa)

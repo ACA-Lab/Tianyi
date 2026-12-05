@@ -5,6 +5,11 @@ COPY stage-ubuntu-ffmpeg.sh /tmp/stage-ubuntu-ffmpeg.sh
 RUN sh /tmp/stage-ubuntu-ffmpeg.sh 7:4.4.2-0ubuntu0.22.04.1 \
         libx264-163=2:0.163.3060+git5db6aa6-2build1 /opt/ffmpeg44
 
+FROM ubuntu:20.04 AS ltx_ffmpeg42
+COPY stage-ubuntu-ffmpeg.sh /tmp/stage-ubuntu-ffmpeg.sh
+RUN sh /tmp/stage-ubuntu-ffmpeg.sh 7:4.2.7-0ubuntu0.1 \
+        libx264-155=2:0.155.2917+git0a84d98-2 /opt/ffmpeg42
+
 FROM ${MLU_BASE_IMAGE} AS comfyui
 ARG MLU_PYTHON=/torch/venv3/pytorch/bin/python
 ARG COMFYUI_REVISION=1332fabfcc507aa7c548cd5152071ed494c207e8
@@ -121,6 +126,18 @@ RUN . /tmp/video-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-gguf \
         gguf==0.13.0 opencv-python-headless==4.11.0.86 scipy==1.15.3
 COPY --from=ltx_ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
+COPY --from=ltx_ffmpeg42 /opt/ffmpeg42 /opt/tianyi/ffmpeg42
+COPY ltx097-tricks.py /tmp/
+RUN . /tmp/video-sources.env \
+    && nodes=/opt/tianyi/ltx097-dev/custom_nodes \
+    && mkdir -p "$nodes/LTXVideo" "$nodes/calcuis_gguf" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/${LTX097_DEV_NODES_REVISION}" \
+        | tar -xz -C "$nodes/LTXVideo" --strip-components=1 \
+    && cp /tmp/ltx097-tricks.py "$nodes/LTXVideo/tricks/__init__.py" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/calcuis/gguf/tar.gz/${LTX097_CALCUIS_REVISION}" \
+        | tar -xz -C "$nodes/calcuis_gguf" --strip-components=1 \
+    && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF "$nodes/GGUF" \
+    && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/VideoHelperSuite "$nodes/VideoHelperSuite"
 COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch /tmp/
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/dino /opt/cotracker \

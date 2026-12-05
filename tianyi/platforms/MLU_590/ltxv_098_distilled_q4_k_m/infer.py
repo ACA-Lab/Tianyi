@@ -12,6 +12,7 @@ from tianyi.platforms.MLU_590.comfy_ltx import headless_server
 def prepare_server(work, config):
     headless_server(work, config)
     os.environ["VHS_FORCE_FFMPEG_PATH"] = get_ffmpeg_exe()
+    os.environ["TIANYI_MLU_LTX_LIMIT_GUIDE_ATTENTION"] = "1"
 
 
 if __name__ == "__main__":
