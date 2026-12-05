@@ -7,10 +7,16 @@ image=${TIANYI_MLU_IMAGE:-tianyi:mlu590-comfyui}
 outputs=${TIANYI_OUTPUT_DIR:-"$root/outputs"}
 cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 runtime=()
-if [[ "${1:-}" == --score ]]; then
-    runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
-    shift
-fi
+case "${1:-}" in
+    --score)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
+        shift
+        ;;
+    --imgedit-score)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit-score --device "/dev/cambricon_ipcm$card")
+        shift
+        ;;
+esac
 
 mkdir -p "$outputs" "$cache"
 exec docker run --rm --ipc host \

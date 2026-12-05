@@ -11,11 +11,11 @@ from torchvision.transforms import ToPILImage, ToTensor
 from .network import Transformer
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     weights = hf_hub_download(**config["checkpoint"])
     model = Transformer()
     model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
-    return model.eval().to("cuda:0")
+    return model.eval().to(device)
 
 
 @torch.inference_mode()
@@ -27,7 +27,7 @@ def edit(model, request, sampling):
         image.thumbnail((limit, limit), Image.Resampling.LANCZOS)
     bgr = np.asarray(image)[:, :, [2, 1, 0]]
     inputs = -1 + 2 * ToTensor()(bgr).unsqueeze(0)
-    generated = model(inputs.to("cuda:0"))[0]
+    generated = model(inputs.to(next(model.parameters()).device))[0]
     rgb = generated[[2, 1, 0], :, :].cpu().float() * 0.5 + 0.5
     output = Path(request["output"])
     output.parent.mkdir(parents=True, exist_ok=True)

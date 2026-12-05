@@ -1,0 +1,45 @@
+"""Run the 50-image ImgEdit protocol on MLU590."""
+
+import argparse
+import os
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CONTAINER = ROOT / "scripts/run_mlu590.sh"
+MODELS = ROOT / "tianyi/platforms/MLU_590"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    launcher = MODELS / args.model / "run.sh"
+    if not launcher.is_file():
+        parser.error(f"Model {args.model!r} has no MLU590 inference entry")
+
+    output = (args.output_dir or Path("outputs") / args.model) / "imgedit50-mlu590"
+    output.mkdir(parents=True, exist_ok=True)
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    prepare = [CONTAINER, "-m", "evaluation.imgedit._benchmark", "50"]
+    instructions = Path("tianyi/models") / args.model / "imgedit_instructions.json"
+    if (ROOT / instructions).is_file():
+        prepare.append(instructions)
+    sources = Path("evaluation/imgedit/source_descriptions") / f"{args.model}.json"
+    if (ROOT / sources).is_file():
+        prepare.extend(["--source-descriptions", sources])
+
+    subprocess.run(prepare, env=env, check=True)
+    subprocess.run(
+        [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+    )
+    subprocess.run(
+        [CONTAINER, "--imgedit-score", "-m", "evaluation.imgedit._judge_MLU590"],
+        env=env,
+        check=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

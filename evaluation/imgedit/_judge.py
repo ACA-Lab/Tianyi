@@ -43,7 +43,7 @@ def summarize(rows):
     }
 
 
-def judge(output):
+def judge(output, *, prepare_model=None):
     import torch
     from huggingface_hub import snapshot_download
     from qwen_vl_utils import process_vision_info
@@ -72,6 +72,8 @@ def judge(output):
         device_map="auto",
         local_files_only=True,
     ).eval()
+    if prepare_model is not None:
+        prepare_model(model)
     rubrics = json.loads((output / "rubrics.json").read_text())
     requests = [
         json.loads(line)

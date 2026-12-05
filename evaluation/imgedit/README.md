@@ -11,3 +11,11 @@ The Judge is the authors' Qwen2.5-VL checkpoint from the dataset's `ImgEdit_Judg
 Each response must contain all three named integer ratings from 1 to 5. Their mean is rounded to two decimals for each example. The dataset score averages those rounded means, rounds to two decimals and divides by five. An ordering violation is recorded whenever rating two or three exceeds rating one under a rubric that requests this constraint. The raw ratings are retained. If the three required scores cannot be parsed, the response is recorded and the run stops without publishing a final score.
 
 For a model-specific protocol on these 50 images, the model directory can include `imgedit_instructions.json`. Its entries bind each source ID to the archived instruction and rubric category used by both inference and scoring. The model README identifies the protocol and its score.
+
+## MLU590
+
+```bash
+python3 evaluation/imgedit/evaluate_MLU590.py --model anime_background_gan_hosoda
+```
+
+Build the [shared MLU590 image](../../dockerfiles/README.md#mlu590-images) before the first run. The Judge runs on MLU with Cambricon FlashAttention 2. Results go to `outputs/<model>/imgedit50-mlu590/`.
