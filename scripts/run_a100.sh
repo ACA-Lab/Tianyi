@@ -2185,6 +2185,14 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-anysplat|a100-cu124-anysplat-cpu)
+                required_label=io.github.aca-lab.tianyi.anysplat
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/anysplat:/opt/tianyi/apple-sharp/deps:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/pixelsplat/env/lib/python3.10/site-packages)
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-sail-recon)
                 required_label=io.github.aca-lab.tianyi.sail-recon
                 required_value=1

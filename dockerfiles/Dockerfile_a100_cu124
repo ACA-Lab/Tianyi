@@ -5463,3 +5463,16 @@ RUN root=/opt/tianyi/sail-recon \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/sailrecon" \
     && PYTHONPATH="$root" python -c "from sailrecon.models.sail_recon import SailRecon"
 LABEL io.github.aca-lab.tianyi.sail-recon=1
+
+# The AnySplat checkpoint includes the complete VGGT encoder.
+ARG ANYSPLAT_REVISION=5f5e208a7dd57d52e43ea0d553a95eab526e8775
+RUN root=/opt/tianyi/anysplat \
+    && source="AnySplat-$ANYSPLAT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Sage-PhysicalAI/AnySplat/tar.gz/$ANYSPLAT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
+    && sed -i 's/VGGT.from_pretrained("facebook\/VGGT-1B")/VGGT()/' "$root/src/model/encoder/anysplat.py" \
+    && ln -s /opt/tianyi/live2diff/deps/xformers* "$root/" \
+    && PYTHONPATH="$root:/opt/tianyi/apple-sharp/deps:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/pixelsplat/env/lib/python3.10/site-packages" \
+        python -c "from src.model.model.anysplat import AnySplat; from src.utils.pose import calculate_auc_np"
+LABEL io.github.aca-lab.tianyi.anysplat=1
