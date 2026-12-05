@@ -1,0 +1,34 @@
+--- a/inference.py
++++ b/inference.py
+@@ -58,10 +58,10 @@
+             os.remove(temp_filename)
+         return False
+ 
+-def process_audio_wav2vec(audio_path, duration, output_dir, use_cuda=True, save_crop=True):
++def process_audio_wav2vec(audio_path, duration, output_dir, audio_encoder, use_cuda=True, save_crop=True):
+     print(f"Processing audio from {audio_path}")
+-    processor = Wav2Vec2Processor.from_pretrained("facebook/wav2vec2-base-960h")
+-    model = Wav2Vec2Model.from_pretrained("facebook/wav2vec2-base-960h")
++    processor = Wav2Vec2Processor.from_pretrained(audio_encoder, local_files_only=True)
++    model = Wav2Vec2Model.from_pretrained(audio_encoder, local_files_only=True)
+     if use_cuda and torch.cuda.is_available():
+         model = model.cuda()
+     
+@@ -119,7 +119,7 @@
+     
+     return outputs.last_hidden_state
+ 
+-def process_audio(input_path, num_frames, output_dir):
++def process_audio(input_path, num_frames, output_dir, audio_encoder="facebook/wav2vec2-base-960h"):
+     input_ext = os.path.splitext(input_path)[1].lower()
+     if input_ext in ['.mp4', '.mov']:
+         audio_path, _ = extract_audio_from_video(input_path, output_dir)
+@@ -141,7 +141,7 @@
+     
+     duration = num_frames / 30 + 0.09
+     audio_embeddings = process_audio_wav2vec(
+-        audio_path, duration=duration, output_dir=output_dir,
++        audio_path, duration=duration, output_dir=output_dir, audio_encoder=audio_encoder,
+         use_cuda=torch.cuda.is_available(), save_crop=True
+     )
+     

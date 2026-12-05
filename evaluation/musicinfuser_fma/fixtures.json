@@ -1,0 +1,245 @@
+{
+  "url": "https://os.unil.cloud.switch.ch/fma/fma_small.zip",
+  "fixtures": [
+    {
+      "id": "m1986-fma15-00",
+      "prompt": "A solo dancer performs precise electronic dance choreography in a neon-lit club",
+      "seed": 42,
+      "audio": "audio/052632.mp3",
+      "title": "Boom",
+      "artist": "Jason Shaw",
+      "source": "http://freemusicarchive.org/music/Jason_Shaw/Audionautix_Tech_Urban_Dance/TU-Boom",
+      "license": "http://creativecommons.org/licenses/by/3.0/us/",
+      "member": {
+        "offset": 1934974178,
+        "length": 887753,
+        "compression": "bzip2",
+        "sha256": "944667a1688ee7298af420e77c7b6d3bc0a3b3a73ece262ecfc6ad6a17b2b255"
+      }
+    },
+    {
+      "id": "m1986-fma15-01",
+      "prompt": "A solo dancer performs energetic club dance choreography on a modern stage",
+      "seed": 43,
+      "audio": "audio/108422.mp3",
+      "title": "YearBear",
+      "artist": "UncleBibby",
+      "source": "http://freemusicarchive.org/music/UncleBibby/Free_Music_Project_Vol_2/YearBear",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 4492504201,
+        "length": 1168667,
+        "compression": "bzip2",
+        "sha256": "55cf7a5e39cab1be6d10d4e4420548a2c9eaeacf2fa1c1f298c7741ec506e27d"
+      }
+    },
+    {
+      "id": "m1986-fma15-02",
+      "prompt": "A solo dancer performs sharp hip-hop popping and locking on a city rooftop at dusk",
+      "seed": 44,
+      "audio": "audio/121323.mp3",
+      "title": "idiotik",
+      "artist": "Coin Locker Kid",
+      "source": "http://freemusicarchive.org/music/Coin_Locker_Kid/The_Lars_Demos/Coin_locker_kid_-_The_Lars_Demos_-_12_idiotik",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 5523722920,
+        "length": 897549,
+        "compression": "bzip2",
+        "sha256": "82c142c59058e58c60d322fe5c95ddae1049feb717e69131ef87a68c86e2694a"
+      }
+    },
+    {
+      "id": "m1986-fma15-03",
+      "prompt": "A solo dancer performs rhythmic hip-hop footwork in an urban dance studio",
+      "seed": 45,
+      "audio": "audio/141562.mp3",
+      "title": "I Think I Can",
+      "artist": "Yshwa",
+      "source": "http://freemusicarchive.org/music/Yshwa/ThankGodItsFriday/Yshwa_-_ThankGodItsFriday_-_02_I_Think_I_Can",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 7098897698,
+        "length": 1200055,
+        "compression": "bzip2",
+        "sha256": "a94ade775ea3758c5f43f45c438584a95031226e467f62cc370e9672b99ea937"
+      }
+    },
+    {
+      "id": "m1986-fma15-04",
+      "prompt": "A solo dancer performs upbeat pop choreography on a bright concert stage",
+      "seed": 46,
+      "audio": "audio/127296.mp3",
+      "title": "First Glance",
+      "artist": "Oh Yeah, the Future",
+      "source": "http://freemusicarchive.org/music/Oh_Yeah_the_Future_1152/New_brave_face/Oh_Yeah_the_Future_-_New_Brave_Face_-_03_First_Glance",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 6136119929,
+        "length": 981029,
+        "compression": "bzip2",
+        "sha256": "1ff7bbb5c2a5d655bc429378945c8717e2410adfa9e7b7e9a7d709fd33c67b2f"
+      }
+    },
+    {
+      "id": "m1986-fma15-05",
+      "prompt": "A solo dancer performs synchronized pop dance moves in a colorful rehearsal studio",
+      "seed": 47,
+      "audio": "audio/022475.mp3",
+      "title": "On My Mind",
+      "artist": "Ergo Phizmiz",
+      "source": "http://freemusicarchive.org/music/Ergo_Phizmiz/Live_in_Warsaw/04_On-My-Mind",
+      "license": "http://creativecommons.org/licenses/by/3.0/us/",
+      "member": {
+        "offset": 817795667,
+        "length": 1064997,
+        "compression": "bzip2",
+        "sha256": "af2b2c851aee0b22a50333a5900bc74121735ec1daf2ae5fa8939e21ae14a962"
+      }
+    },
+    {
+      "id": "m1986-fma15-06",
+      "prompt": "A solo dancer performs energetic rock choreography on an industrial rehearsal stage",
+      "seed": 48,
+      "audio": "audio/114414.mp3",
+      "title": "We Used To Paint Stars In The Sky",
+      "artist": "Scott Holmes",
+      "source": "http://freemusicarchive.org/music/Scott_Holmes/We_Used_To_Paint_Stars_In_The_Sky/8_We_Used_To_Paint_Stars_In_The_Sky",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 5068302523,
+        "length": 911738,
+        "compression": "bzip2",
+        "sha256": "bb0dc1351aa6030ac8fa7f98869eda91a72e722ac359e7295876bd909666a5ac"
+      }
+    },
+    {
+      "id": "m1986-fma15-07",
+      "prompt": "A solo dancer performs expressive rock dance moves beneath concert lights",
+      "seed": 49,
+      "audio": "audio/138060.mp3",
+      "title": "One Knife",
+      "artist": "Every Now and Every Then",
+      "source": "http://freemusicarchive.org/music/Every_Now_and_Every_Then/Bergwald_Bergwald/Every_Now_and_Every_Then_-_Bergwald_Bergwald_-_07_One_Knife",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 6912362236,
+        "length": 943997,
+        "compression": "bzip2",
+        "sha256": "a5750e6d520132bc052f475a00c9bfb73462d3fa80d281676a53eb15183602cf"
+      }
+    },
+    {
+      "id": "m1986-fma15-08",
+      "prompt": "A solo dancer performs lively folk dance steps in a sunlit village square",
+      "seed": 50,
+      "audio": "audio/122364.mp3",
+      "title": "Hannahlove",
+      "artist": "David Mumford",
+      "source": "http://freemusicarchive.org/music/David_Mumford/Bonfire_Music/David_Mumford_-_Bonfire_Music_-_13_Hannahlove",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 5620008545,
+        "length": 1199000,
+        "compression": "bzip2",
+        "sha256": "f18b71f12d275471b9a992ac25d1a322d7f4d747d871968d64dafcac95c757ea"
+      }
+    },
+    {
+      "id": "m1986-fma15-09",
+      "prompt": "A solo dancer performs traditional folk dance in a warm community hall",
+      "seed": 51,
+      "audio": "audio/061007.mp3",
+      "title": "Week Two",
+      "artist": "Ben von Wildenhaus",
+      "source": "http://freemusicarchive.org/music/BenWildenhaus/Instrumental_Quaalude_vol_1/02_Week_Two",
+      "license": "http://creativecommons.org/licenses/by/3.0/",
+      "member": {
+        "offset": 2390538815,
+        "length": 916712,
+        "compression": "bzip2",
+        "sha256": "94d6539a1723d910d6e6ef9dac027fbedb403d1940ee2d8b37d8991daa16d044"
+      }
+    },
+    {
+      "id": "m1986-fma15-10",
+      "prompt": "A solo dancer performs graceful contemporary dance in a quiet art gallery",
+      "seed": 52,
+      "audio": "audio/050956.mp3",
+      "title": "Devastation and Revenge",
+      "artist": "Kevin MacLeod",
+      "source": "http://freemusicarchive.org/music/Kevin_MacLeod/Contemporary_Sampler/Devastation_and_Revenge",
+      "license": "http://creativecommons.org/licenses/by/3.0/",
+      "member": {
+        "offset": 1843443178,
+        "length": 1095823,
+        "compression": "bzip2",
+        "sha256": "cf32c71fe262464bc841c5c2afe1f435f5372f318180c0fc6007dc334f2d3f13"
+      }
+    },
+    {
+      "id": "m1986-fma15-11",
+      "prompt": "A solo dancer performs fluid contemporary dance in a sunlit studio",
+      "seed": 53,
+      "audio": "audio/124180.mp3",
+      "title": "No Doubt",
+      "artist": "Jelsonic",
+      "source": "http://freemusicarchive.org/music/Jelsonic/Various_Moods_II/jelsonic-no-doubt",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 5776470638,
+        "length": 599879,
+        "compression": "bzip2",
+        "sha256": "ae0eeb8bdd4c4fd8ecd6f1c9d7a6af7d1a4341c67e1c845bb09357ad368f561b"
+      }
+    },
+    {
+      "id": "m1986-fma15-12",
+      "prompt": "A solo dancer performs expressive world dance at a colorful cultural festival",
+      "seed": 54,
+      "audio": "audio/004079.mp3",
+      "title": "Extranjero",
+      "artist": "Pistolera",
+      "source": "http://freemusicarchive.org/music/Pistolera/Pistolera_Live_at_Barbes_on_Rob_Weisbergs_Show_5172008/Extranjero",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 171381014,
+        "length": 923638,
+        "compression": "bzip2",
+        "sha256": "1ee281bb9d9beeaeff41a805cf0efae888181a63a9497a3cb06f9533d5021a37"
+      }
+    },
+    {
+      "id": "m1986-fma15-13",
+      "prompt": "A solo dancer performs a lively international dance performance on an open stage",
+      "seed": 55,
+      "audio": "audio/134919.mp3",
+      "title": "Fidayda",
+      "artist": "Turku, Nomads of the Silk Road",
+      "source": "http://freemusicarchive.org/music/Turku_Nomads_of_the_Silk_Road/Nomads_of_the_Silk_Road/02_Fidayda",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 6744629130,
+        "length": 596693,
+        "compression": "bzip2",
+        "sha256": "e97edbfc4e7aa32c3348ca519ee489267cfcfd9ddc45b74e4f3702cf06f769f0"
+      }
+    },
+    {
+      "id": "m1986-fma15-14",
+      "prompt": "A solo dancer performs fluid experimental choreography in a dark minimalist studio",
+      "seed": 56,
+      "audio": "audio/118499.mp3",
+      "title": "8",
+      "artist": "Jesse Olsen Bay",
+      "source": "http://freemusicarchive.org/music/Jesse_Olsen_Bay/2-10/Jesse_Olsen_Bay_-_8_-_01_8_1023",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "member": {
+        "offset": 5336709544,
+        "length": 1201373,
+        "compression": "bzip2",
+        "sha256": "1dccb80a672b470c82492fb41adca75b33db10846af9c864ae80bfc4d9561cfc"
+      }
+    }
+  ]
+}

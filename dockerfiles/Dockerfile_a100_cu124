@@ -5365,6 +5365,22 @@ RUN root=/opt/tianyi/mtvcraft \
     && rm /tmp/mtvcraft-local-audio.patch
 LABEL io.github.aca-lab.tianyi.mtvcraft=1
 
+# MusicInfuser's Mochi fork supplies the audio cross-attention layers.
+ARG MUSICINFUSER_REVISION=41954c98e73b28ae2415e6f67dac0cfd766f86b8
+COPY musicinfuser-inference.patch /tmp/musicinfuser-inference.patch
+RUN root=/opt/tianyi/musicinfuser \
+    && source="MusicInfuser-$MUSICINFUSER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SusungHong/MusicInfuser/tar.gz/$MUSICINFUSER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference.py" "$source/mochi/src/genmo" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/musicinfuser-inference.patch \
+    && mv "$root/inference.py" "$root/musicinfuser_source.py" \
+    && python -m pip install --no-deps --target "$root/deps" soundfile==0.13.1 \
+    && python -m pip install --no-deps --target "$root/deps" \
+        --index-url https://download.pytorch.org/whl/cu124 torchaudio==2.6.0+cu124 \
+    && rm /tmp/musicinfuser-inference.patch
+LABEL io.github.aca-lab.tianyi.musicinfuser=1
+
 # SkyReels-A1 uses the author landmark pipeline and the CUDA PyTorch3D rasterizer.
 ARG SKYREELS_A1_REVISION=ff6892892e1406f6f8c6e8164544b4c374824a8e
 COPY --from=skyreels_a1_build /opt/skyreels-a1-wheels /tmp/skyreels-a1-wheels

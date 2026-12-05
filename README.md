@@ -1770,6 +1770,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen Image Edit LoRA Collection (M001982)](tianyi/models/qwen_edit_lora_collection/) | [infer.py](tianyi/models/qwen_edit_lora_collection/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.748 |
 | [Zero123++ v1.1 (M001984)](tianyi/models/zero123plus_v11/) | [infer.py](tianyi/models/zero123plus_v11/infer.py) | [evaluate.py · GSO100 KID / FID](evaluation/gso_zero123plus/evaluate.py) | 0.0101229 / 176.5939 |
 | [Sulphur 2 Base (M001985)](tianyi/models/sulphur_2_base/) | [infer.py](tianyi/models/sulphur_2_base/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.651859 |
+| [MusicInfuser (M001986)](tianyi/models/musicinfuser/) | [infer.py](tianyi/models/musicinfuser/infer.py) | [evaluate.py · FMA15 audio-motion Pearson r](evaluation/musicinfuser_fma/evaluate.py) | 0.011265848144525904 |
 | [ManiFold (M001987)](tianyi/models/manifold/) | [infer.py](tianyi/models/manifold/infer.py) | [evaluate.py · HY3D-Bench Chamfer-L1](evaluation/hy3d_test_object/evaluate.py) | 0.024162308829167395 |
 | [Spectro-2B (M001988)](tianyi/models/spectro_2b/) | [infer.py](tianyi/models/spectro_2b/infer.py) | [evaluate.py · VBench T2V proxy](evaluation/vbench_t2v/evaluate.py) | 0.42422261235296566 |
 | [SvenN SDXL Emoji (M001989)](tianyi/models/svenn_sdxl_emoji/) | [infer.py](tianyi/models/svenn_sdxl_emoji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.512500 |

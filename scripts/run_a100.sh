@@ -2051,6 +2051,13 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-musicinfuser)
+                required_label=io.github.aca-lab.tianyi.musicinfuser
+                required_value=1
+                music=/opt/tianyi/musicinfuser
+                runtime_env=(--shm-size=16g
+                             -e PYTHONPATH="$music:$music/mochi/src:$music/deps:/opt/tianyi/mochi-native:/opt/tianyi/transformers-4.56:/opt/tianyi/skyreels-deps:/opt/tianyi/flash-attn")
+                ;;
             a100-cu124-mochi-native)
                 required_label=io.github.aca-lab.tianyi.mochi-native
                 required_value=1

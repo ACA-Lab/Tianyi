@@ -1,5 +1,6 @@
 """Fetch a verified member from an HTTP-accessible ZIP."""
 
+import bz2
 import hashlib
 import zlib
 from pathlib import Path
@@ -32,7 +33,11 @@ def download_member(session, url, name, spec, output):
             raise OSError(
                 f"The ZIP server did not return the selected bytes for {name}"
             )
-        decoder = None if spec.get("stored") else zlib.decompressobj(-zlib.MAX_WBITS)
+        decoder = None
+        if spec.get("compression") == "bzip2":
+            decoder = bz2.BZ2Decompressor()
+        elif not spec.get("stored"):
+            decoder = zlib.decompressobj(-zlib.MAX_WBITS)
         digest = hashlib.sha256()
         with TemporaryDirectory(dir=path.parent) as directory:
             temporary = Path(directory) / path.name
