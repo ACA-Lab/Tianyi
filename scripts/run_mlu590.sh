@@ -97,6 +97,11 @@ case "${1:-}" in
             -e TIANYI_MLU_SEEDVR2=1 -e TIANYI_MLU_LTX_CNNL_TF32=1)
         shift
         ;;
+    --diffbir-v1)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/diffbir-v1/deps:/opt/tianyi/diffbir-v1:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

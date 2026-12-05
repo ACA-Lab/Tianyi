@@ -410,4 +410,17 @@ RUN plugin=/opt/tianyi/seedvr2-1p4b/nodes/ComfyUI-SeedVR2-1.4B \
     && curl -fsSL --retry 3 --max-time 120 "https://huggingface.co/lvladikov/SeedVR2-1.4B/resolve/$SEEDVR2_14_REV/comfyui/ComfyUI-SeedVR2-1.4B/__init__.py" -o "$plugin/__init__.py" \
     && patch --fuzz=0 -d "$plugin" -p1 < /tmp/seedvr2-1p4b_MLU590.patch
 
+COPY diffbir-validation-lpips.patch diffbir-v1_MLU590.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/diffbir-v1 && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/XPixelGroup/DiffBIR/tar.gz/$DIFFBIR_V1_REVISION" -o /tmp/diffbir-v1.tgz \
+    && tar -xzf /tmp/diffbir-v1.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/inference.py' '*/configs/model/*' '*/ldm/*' '*/model/*' '*/utils/*' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffbir-validation-lpips.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffbir-v1_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        open-clip-torch==2.20.0 timm==0.9.16 lpips==0.1.4 einops==0.8.1 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/deps/" \
+    && rm /tmp/diffbir-v1.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

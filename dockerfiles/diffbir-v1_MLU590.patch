@@ -1,0 +1,30 @@
+diff --git a/ldm/models/diffusion/ddpm.py b/ldm/models/diffusion/ddpm.py
+index 8d20a81..6f94b49 100755
+--- a/ldm/models/diffusion/ddpm.py
++++ b/ldm/models/diffusion/ddpm.py
+@@ -20 +20 @@ from torchvision.utils import make_grid
+-from pytorch_lightning.utilities.distributed import rank_zero_only
++from pytorch_lightning.utilities.rank_zero import rank_zero_only
+diff --git a/ldm/modules/attention.py b/ldm/modules/attention.py
+index e321fa6..275cf9d 100755
+--- a/ldm/modules/attention.py
++++ b/ldm/modules/attention.py
+@@ -176 +176 @@ class CrossAttention(nn.Module):
+-            with torch.autocast(enabled=False, device_type=str(x.device)):
++            with torch.autocast(enabled=False, device_type=x.device.type):
+diff --git a/model/callbacks.py b/model/callbacks.py
+index 0574fd0..a90a743 100644
+--- a/model/callbacks.py
++++ b/model/callbacks.py
+@@ -12 +12 @@ from pytorch_lightning.callbacks import Callback
+-from pytorch_lightning.utilities.distributed import rank_zero_only
++from pytorch_lightning.utilities.rank_zero import rank_zero_only
+diff --git a/model/ddim_sampler.py b/model/ddim_sampler.py
+index 6c040b3..b6d7e93 100755
+--- a/model/ddim_sampler.py
++++ b/model/ddim_sampler.py
+@@ -19,2 +19,2 @@ class DDIMSampler(object):
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++            if attr.device != self.model.device:
++                attr = attr.to(self.model.device)
