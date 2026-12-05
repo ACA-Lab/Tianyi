@@ -1,0 +1,11 @@
+{
+  "url": "https://huggingface.co/datasets/global-optima-research/HDTF/resolve/6f9ed465f761b8378c690be4f86f090634281584/clips.zip",
+  "clip": "clips/RD_Radio10_000_1944_2024.mp4",
+  "member": {
+    "offset": 3125263878,
+    "length": 169974,
+    "sha256": "71067c15e226a2770cbc5a16dca974087b07f978ee0880c21b5ad3cba775b082"
+  },
+  "prompt": "The video consists of a series of images showing a man in a suit and tie, with a background that appears to be an interior space with architectural features such as columns and a balcony. The man is wearing glasses and has short hair. His facial expressions change slightly across the images, suggesting he is speaking or reacting to something. The lighting in the room is even, and there are no other people or moving objects visible in the frames provided.",
+  "seed": 42
+}

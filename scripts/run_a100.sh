@@ -2407,6 +2407,12 @@ case "$profile" in
                 runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                              -e PYTHONPATH=/opt/tianyi/magicmotion)
                 ;;
+            a100-cu124-meigen-multitalk)
+                required_label=io.github.aca-lab.tianyi.meigen-multitalk
+                required_value=1
+                multitalk=/opt/tianyi/meigen-multitalk
+                runtime_env=(--shm-size=16g -e PYTHONPATH="$multitalk:$multitalk/deps:/opt/tianyi/flash-attn")
+                ;;
             a100-cu124-sama)
                 required_label=io.github.aca-lab.tianyi.sama
                 required_value=1

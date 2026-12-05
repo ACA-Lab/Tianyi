@@ -1,0 +1,8 @@
+--- a/generate_multitalk.py
++++ b/generate_multitalk.py
+@@ -23 +22,0 @@
+-from kokoro import KPipeline
+@@ -358,0 +358 @@
++    from kokoro import KPipeline
+@@ -381,0 +382 @@
++    from kokoro import KPipeline

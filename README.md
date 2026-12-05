@@ -1093,6 +1093,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [PixNerd XL/16 ImageNet (M001246)](tianyi/models/pixnerd_xl_p16/) | [infer.py](tianyi/models/pixnerd_xl_p16/infer.py) | [evaluate.py · ImageNet FID / KID](evaluation/clean_fid/evaluate.py) | 173.82174728871152 |
 | [SteadyDancer 14B (M001247)](tianyi/models/steadydancer_14b/) | [infer.py](tianyi/models/steadydancer_14b/infer.py) | [evaluate.py · DAVIS pose PCK](evaluation/steadydancer_davis/evaluate.py) | 0.63510101010101 |
 | [SteadyDancer Q6_K (M001248)](tianyi/models/steadydancer_gguf/) | [infer.py](tianyi/models/steadydancer_gguf/infer.py) | [evaluate.py · X-Dance VBench I2V proxy](evaluation/steadydancer_xdance/evaluate.py) | 0.8523861350030817 |
+| [MeiGen MultiTalk (M001249)](tianyi/models/meigen_multitalk/) | [infer.py](tianyi/models/meigen_multitalk/infer.py) | [evaluate.py · HDTF SyncNet distance](evaluation/multitalk_hdtf/evaluate.py) | 8.206215 |
 | [MeinaMix V10 (M001250)](tianyi/models/meina_mix_v10/) | [infer.py](tianyi/models/meina_mix_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [MeinaMix v11 (M001251)](tianyi/models/meina_mix_v11/) | [infer.py](tianyi/models/meina_mix_v11/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [Meissonic (M001252)](tianyi/models/meissonic/) | [infer.py](tianyi/models/meissonic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.48124999999999996 |

@@ -6381,3 +6381,22 @@ RUN root=/opt/tianyi/magicmotion \
     && tar xzf /tmp/magicmotion.tar.gz -C "$root" --strip-components=2 "$source/models" "$source/pipelines" \
     && rm /tmp/magicmotion.tar.gz
 LABEL io.github.aca-lab.tianyi.magicmotion=1
+
+ARG MEIGEN_MULTITALK_REVISION=c1ad84009b99ed36c97ab18e4517ca5f98692438
+COPY multitalk-local-audio.patch /tmp/multitalk-local-audio.patch
+RUN root=/opt/tianyi/meigen-multitalk \
+    && source="MultiTalk-$MEIGEN_MULTITALK_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/MeiGen-AI/MultiTalk/tar.gz/$MEIGEN_MULTITALK_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/generate_multitalk.py" "$source/src" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/multitalk-local-audio.patch \
+    && python -m pip install --no-deps --target "$root/deps" \
+        librosa==0.10.2.post1 audioread==3.0.1 decorator==5.2.1 joblib==1.5.3 lazy-loader==0.4 \
+        llvmlite==0.44.0 numba==0.61.2 pooch==1.8.2 soundfile==0.13.1 soxr==0.5.0.post1 \
+        pyloudnorm==0.1.1 loguru==0.7.2 optimum-quanto==0.2.6 \
+    && parallel=/opt/tianyi/skyreels-parallel \
+    && acceleration=/opt/tianyi/lucidfusion/deps \
+    && ln -s "$parallel/xfuser" "$parallel/yunchang" "$parallel/distvae" "$acceleration/xformers" \
+        "$acceleration"/xformers-*.dist-info "$root/deps/" \
+    && rm /tmp/multitalk-local-audio.patch
+LABEL io.github.aca-lab.tianyi.meigen-multitalk=1
