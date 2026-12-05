@@ -5778,3 +5778,20 @@ RUN plugin=/opt/tianyi/bernini-r-s2v/nodes/ComfyUI-WanBerniniS2V_v2 \
         curl -fsSL "$source/$file" -o "$plugin/$file" || exit 1; \
     done
 LABEL io.github.aca-lab.tianyi.bernini-r-s2v=1
+
+COPY storymem.env storymem-a100.patch /tmp/
+RUN . /tmp/storymem.env \
+    && root=/opt/tianyi/storymem \
+    && source="StoryMem-$STORYMEM_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Kevin-thu/StoryMem/tar.gz/$STORYMEM_REVISION" -o /tmp/storymem.tar.gz \
+    && tar -xzf /tmp/storymem.tar.gz -C "$root" --strip-components=1 "$source/LICENSE.md" "$source/wan" \
+    && find "$root/wan" -name '*.py' -exec sed -i 's/\r$//' {} + \
+    && patch -d "$root" -p1 < /tmp/storymem-a100.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.32.2 transformers==4.45.2 tokenizers==0.20.3 peft==0.14.0 \
+        accelerate==1.1.1 decord==0.6.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
+        'from wan import WanM2V; from wan.configs import WAN_CONFIGS' \
+    && rm /tmp/storymem.tar.gz
+LABEL io.github.aca-lab.tianyi.storymem=1

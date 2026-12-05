@@ -120,6 +120,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/instantir:/opt/tianyi/instantir/deps)
                 ;;
+            a100-cu124-storymem)
+                required_label=io.github.aca-lab.tianyi.storymem
+                required_value=1
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/storymem:/opt/tianyi/storymem/deps:/opt/tianyi/flash-attn
+                             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-cointeract)
                 required_label=io.github.aca-lab.tianyi.cointeract
                 required_value=1

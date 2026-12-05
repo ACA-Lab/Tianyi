@@ -17,6 +17,7 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, help="Parent directory for the evaluation"
     )
+    parser.add_argument("--expected-frames", type=int)
     args = parser.parse_args()
     model = ROOT / "tianyi/models" / args.model
     config = json.loads((model / "config.json").read_text())
@@ -36,6 +37,8 @@ def main():
         check=True,
     )
     score = [*judge, "evaluation.vbench_i2v._score"]
+    if args.expected_frames is not None:
+        score.extend(["--expected-frames", str(args.expected_frames)])
     if "vbench_i2v_metric" in config:
         score.extend(["--metric-name", config["vbench_i2v_metric"]])
     if config.get("vbench_i2v_exclude_camera_motion", False):
