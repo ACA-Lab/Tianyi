@@ -2176,6 +2176,14 @@ case "$profile" in
                 runtime_env=(--shm-size=24g -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
                              -e PYTHONPATH=/opt/tianyi/digit:/opt/tianyi/digit/deps:/opt/tianyi/lightning19)
                 ;;
+            a100-cu124-meshanythingv2|a100-cu124-meshanythingv2-cpu)
+                required_label=io.github.aca-lab.tianyi.meshanythingv2
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/meshanythingv2:/opt/tianyi/meshanythingv2/deps:/opt/tianyi/flash-attn)
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-motionpro)
                 required_label=io.github.aca-lab.tianyi.motionpro
                 required_value=1

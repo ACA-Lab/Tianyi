@@ -5339,3 +5339,19 @@ RUN root=/opt/tianyi/stable-velocity \
     && curl -fsSL --retry 3 "https://codeload.github.com/linYDTHU/StableVelocity/tar.gz/$STABLE_VELOCITY_REVISION" \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/StableVM/models/sit.py" "$source/StableVM/samplers.py"
 LABEL io.github.aca-lab.tianyi.stable-velocity=1
+
+# MeshAnything V2 uses native OPT FlashAttention and a separate Transformers 4.39 runtime.
+ARG MESHANYTHINGV2_REVISION=461d3b6ed750ab3443281b2e4a0e30e8ee98097e
+COPY meshanythingv2-inference.patch /tmp/meshanythingv2-inference.patch
+RUN root=/opt/tianyi/meshanythingv2 \
+    && source="MeshAnythingV2-$MESHANYTHINGV2_REVISION" \
+    && py=/opt/python310/bin/python \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/buaacyw/MeshAnythingV2/tar.gz/$MESHANYTHINGV2_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE.txt" "$source/MeshAnything" "$source/main.py" "$source/mesh_to_pc.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/meshanythingv2-inference.patch \
+    && "$py" -m pip install --no-deps --target "$root/deps" \
+        transformers==4.39.3 tokenizers==0.15.2 trimesh==4.4.9 mesh2sdf==1.1.0 \
+    && rm /tmp/meshanythingv2-inference.patch
+LABEL io.github.aca-lab.tianyi.meshanythingv2=1
