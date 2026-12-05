@@ -62,7 +62,7 @@
                  raise ValueError(f"Invalid input shape: {sample.shape}")
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -38,6 +38,11 @@
+@@ -38,6 +38,12 @@
  from comfy.internal_logging import detail
 
  from typing import TYPE_CHECKING
@@ -71,26 +71,29 @@
 +
 +ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
 +ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
++flux_gguf = os.environ.get("TIANYI_MLU_FLUX_GGUF") == "1"
  if TYPE_CHECKING:
      from comfy.model_patcher import ModelPatcher
 
-@@ -147,6 +152,15 @@
+@@ -147,6 +153,17 @@
      import torch_mlu  # noqa: F401
      _ = torch.mlu.device_count()
      mlu_available = torch.mlu.is_available()
 +    if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1":
 +        torch.backends.mlu.matmul.allow_tf32 = False
 +        torch.backends.mlu.custom.allow_tf32 = False
-+        if ltx_fp8 or ltx_ingredients:
++        if ltx_fp8 or ltx_ingredients or flux_gguf:
 +            torch.set_float32_matmul_precision("highest")
 +            torch.backends.cnnl.allow_tf32 = True
++            if flux_gguf:
++                torch.backends.cnnl.benchmark = False
 +        elif LTX_GGUF or "TIANYI_MLU_LTX_CNNL_TF32" in os.environ:
 +            torch.set_float32_matmul_precision("highest")
 +            torch.backends.cnnl.allow_tf32 = os.environ.get("TIANYI_MLU_LTX_CNNL_TF32") == "1"
  except:
      mlu_available = False
 
-@@ -810,6 +824,15 @@
+@@ -810,6 +827,15 @@
              return self.model_memory()
 
      def model_load(self, lowvram_model_memory=0, force_patch_weights=False):
@@ -106,7 +109,7 @@
          self.model.model_patches_to(self.device)
          self.model.model_patches_to(self.model.model_dtype())
 
-@@ -1391,6 +1414,8 @@
+@@ -1391,6 +1417,8 @@
          return torch.cuda.current_stream()
      elif is_device_xpu(device):
          return torch.xpu.current_stream()
@@ -115,7 +118,7 @@
      else:
          return None
 
-@@ -1513,11 +1538,12 @@
+@@ -1513,11 +1541,12 @@
          s = ss[stream_counter]
          stream_counters[device] = stream_counter
          return s
@@ -131,7 +134,7 @@
              ss.append(s1)
          STREAMS[device] = ss
          s = ss[stream_counter]
-@@ -1973,12 +1999,10 @@
+@@ -1973,12 +2002,10 @@
                  return True
              return False
 
@@ -147,6 +150,15 @@
      if props.major >= 8:
          return True
 
+@@ -2041,6 +2068,8 @@
+ def supports_fp64(device=None):
++    if flux_gguf and is_mlu() and (device is None or is_device_type(device, "mlu")):
++        return False
+     if (device is not None and is_device_mps(device)) or mps_mode():
+         return False
+
+     if is_intel_xpu():
+         return False
 --- a/comfy/ops.py
 +++ b/comfy/ops.py
 @@ -33,6 +33,8 @@
