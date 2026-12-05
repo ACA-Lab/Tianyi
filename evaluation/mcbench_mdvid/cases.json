@@ -1,0 +1,77 @@
+[
+  {
+    "seed": 42,
+    "category": "Fine_grained_control",
+    "sample_id": "JH_2023-09-14-1821-58_04"
+  },
+  {
+    "seed": 43,
+    "category": "Fine_grained_control",
+    "sample_id": "JH_2023-09-14-1836-56_01"
+  },
+  {
+    "seed": 44,
+    "category": "Fine_grained_control",
+    "sample_id": "JH_2023-09-14-1838-08_05"
+  },
+  {
+    "seed": 45,
+    "category": "Fine_grained_control",
+    "sample_id": "JH_2024-07-06-1434-39_01"
+  },
+  {
+    "seed": 46,
+    "category": "Fine_grained_control",
+    "sample_id": "JH_2024-07-06-1436-39_02"
+  },
+  {
+    "seed": 47,
+    "category": "Fine_grained_control",
+    "sample_id": "JH_2024-07-06-1440-39_01"
+  },
+  {
+    "seed": 48,
+    "category": "Fine_grained_control",
+    "sample_id": "YAN_2023-09-16-1419-44_02"
+  },
+  {
+    "seed": 49,
+    "category": "Fine_grained_control",
+    "sample_id": "ZZW_2024-07-06-1665-55_02"
+  },
+  {
+    "seed": 50,
+    "category": "object_control",
+    "sample_id": "ZZW_2024_07_08_1629_20_01"
+  },
+  {
+    "seed": 51,
+    "category": "object_control",
+    "sample_id": "ZZW_2024_07_08_1630_20_01"
+  },
+  {
+    "seed": 52,
+    "category": "object_control",
+    "sample_id": "ZZW_2024_07_08_1659_20_02"
+  },
+  {
+    "seed": 53,
+    "category": "object_control",
+    "sample_id": "ZZW_2024_07_08_1708_20_01"
+  },
+  {
+    "seed": 54,
+    "category": "object_control",
+    "sample_id": "ZZW_2024_07_09_0414_20_01"
+  },
+  {
+    "seed": 55,
+    "category": "object_control",
+    "sample_id": "ZZW_2024_07_09_0514_20_01"
+  },
+  {
+    "seed": 56,
+    "category": "object_control",
+    "sample_id": "ZZW_2024_07_09_0535_20_02"
+  }
+]

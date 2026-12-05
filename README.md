@@ -1457,6 +1457,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Romixerr Z-Image Turbo LoRA (M001749)](tianyi/models/romixerr_z_image_turbo_lora/) | [infer.py](tianyi/models/romixerr_z_image_turbo_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Qwen Edit 2509 Chibi Style (M001752)](tianyi/models/qwen_edit_chibi_style/) | [infer.py](tianyi/models/qwen_edit_chibi_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.55 |
 | [Krea 2 Realism V2 (M001753)](tianyi/models/krea_2_realism_v2/) | [infer.py](tianyi/models/krea_2_realism_v2/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
+| [MotionPro (M000819)](tianyi/models/motionpro/) | [infer.py](tianyi/models/motionpro/infer.py) | [evaluate.py · MC-Bench15 MD-Vid (px)](evaluation/mcbench_mdvid/evaluate.py) | 6.826238 |
 | [Wan-Move 14B (M001754)](tianyi/models/wan_move_14b/) | [infer.py](tianyi/models/wan_move_14b/infer.py) | [evaluate.py · MoveBench15 PSNR (dB)](evaluation/movebench_psnr/evaluate.py) | 15.831322416847135 |
 | [Juggernaut X v10 (M001755)](tianyi/models/juggernaut_x_v10/) | [infer.py](tianyi/models/juggernaut_x_v10/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [Juggernaut XI v11 (M001756)](tianyi/models/juggernaut_xi_v11/) | [infer.py](tianyi/models/juggernaut_xi_v11/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |

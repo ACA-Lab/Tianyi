@@ -1,0 +1,61 @@
+--- a/eval_mc_bench.py
++++ b/eval_mc_bench.py
+@@ -1,0 +2 @@
++import subprocess
+@@ -8,0 +10,2 @@
++from einops import repeat
++from torchvision import transforms
+@@ -72 +75,11 @@
+-        torchvision.io.write_video(video_path, concat_video, fps=8, video_codec='h264', options={'crf': '10'})
++        _, height, width, _ = concat_video.shape
++        subprocess.run(
++            [
++                "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo",
++                "-pix_fmt", "rgb24", "-s:v", f"{width}x{height}", "-r", "8",
++                "-i", "pipe:0", "-an", "-c:v", "libx264", "-crf", "10",
++                "-pix_fmt", "yuv420p", video_path,
++            ],
++            input=concat_video.contiguous().numpy().tobytes(),
++            check=True,
++        )
+--- a/sgm/modules/diffusionmodules/video_model_flow.py
++++ b/sgm/modules/diffusionmodules/video_model_flow.py
+@@ -9 +8,0 @@
+-import deepspeed
+--- a/sgm/modules/encoders/modules.py
++++ b/sgm/modules/encoders/modules.py
+@@ -10,0 +11 @@
++from huggingface_hub import hf_hub_download
+@@ -591,0 +593,6 @@
++        if arch == "ViT-H-14" and version == "laion2b_s32b_b79k":
++            version = hf_hub_download(
++                "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
++                "open_clip_model.safetensors",
++                revision="1c2b8495b28150b8a4922ee1c8edee224c284c0c",
++            )
+--- a/sgm/modules/attention.py
++++ b/sgm/modules/attention.py
+@@ -417 +417,7 @@
+-        if version.parse(xformers.__version__) >= version.parse("0.0.21"):
++        if not XFORMERS_IS_AVAILABLE:
++            qh = q.reshape(b, self.heads, q.shape[1], self.dim_head)
++            kh = k.reshape(b, self.heads, k.shape[1], self.dim_head)
++            vh = v.reshape(b, self.heads, v.shape[1], self.dim_head)
++            out = F.scaled_dot_product_attention(qh, kh, vh)
++            out = out.reshape(b * self.heads, out.shape[2], self.dim_head)
++        elif version.parse(xformers.__version__) >= version.parse("0.0.21"):
+--- a/sgm/modules/diffusionmodules/model.py
++++ b/sgm/modules/diffusionmodules/model.py
+@@ -249,3 +249,9 @@
+-        out = xformers.ops.memory_efficient_attention(
+-            q, k, v, attn_bias=None, op=self.attention_op
+-        )
++        if XFORMERS_IS_AVAILABLE:
++            out = xformers.ops.memory_efficient_attention(
++                q, k, v, attn_bias=None, op=self.attention_op
++            )
++        else:
++            # PyTorch SDPA is the mathematically equivalent one-head fallback.
++            out = torch.nn.functional.scaled_dot_product_attention(
++                q.unsqueeze(1), k.unsqueeze(1), v.unsqueeze(1)
++            ).squeeze(1)

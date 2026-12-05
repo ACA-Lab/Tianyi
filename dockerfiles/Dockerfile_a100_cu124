@@ -5278,3 +5278,19 @@ RUN root=/opt/tianyi/wan-move \
     && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/Wan-Move/tar.gz/$WAN_MOVE_REVISION" \
         | tar xz -C "$root" --strip-components=1 --exclude='*/__pycache__' "$source/wan" "$source/LICENSE.txt"
 LABEL io.github.aca-lab.tianyi.wan-move=1
+
+# MotionPro uses SDPA and the CoTracker implementation shipped with MC-Bench.
+ARG MOTIONPRO_REVISION=347097c0d1e76d299a089b00fcc247e927d9159a
+COPY motionpro-inference.patch /tmp/motionpro-inference.patch
+RUN root=/opt/tianyi/motionpro \
+    && source="MotionPro-$MOTIONPRO_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HiDream-ai/MotionPro/tar.gz/$MOTIONPRO_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/eval_mc_bench.py" "$source/sgm" "$source/vtdm" \
+            "$source/tools/co-tracker/LICENSE.md" "$source/tools/co-tracker/cotracker" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/motionpro-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        colorlog==6.12.0 open-clip-torch==3.3.0 kornia==0.7.3 kornia-rs==0.2.0 \
+        pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8
+LABEL io.github.aca-lab.tianyi.motionpro=1
