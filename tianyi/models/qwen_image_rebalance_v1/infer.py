@@ -64,8 +64,9 @@ def generate(model, clip, vae, prompt, seed, sampling):
     return Image.fromarray(pixels)
 
 
-def main():
-    requests = image_requests(__doc__)
+def main(requests=None):
+    if requests is None:
+        requests = image_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     model, clip, vae = load_pipeline(config)
     for request in requests:
