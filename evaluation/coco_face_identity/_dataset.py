@@ -13,7 +13,22 @@ from PIL import Image
 
 from evaluation.coco_images import annotation_archive
 
+HERE = Path(__file__).resolve().parent
+
 REFERENCE = "https://raw.githubusercontent.com/TencentARC/PhotoMaker/060b4fcb10b76a4554edf565d6106b7e36c968f0/examples/lenna_woman/lenna.jpg"
+STORYMAKER_EXAMPLES = "https://raw.githubusercontent.com/RedAIGC/StoryMaker/a7ce766dc30753c126c14247989f8664daca0369/examples"
+STORYMAKER_INPUTS = (
+    (
+        "ldh.png",
+        "reference.png",
+        "69a8fe59930d0c1d128aa5a807d21645c069d9a5e63735169fc412d6d0394b40",
+    ),
+    (
+        "ldh_mask.png",
+        "mask.png",
+        "556e6bc69492250108af568cabca433f2d02e4159b544b88799f482c96f39fa9",
+    ),
+)
 CAPTIONS_SHA256 = "ee4c7a657443714cc448e12e6193c4d4616de8ad2382a07b8f702ee5e3c46d2b"
 PERSON_TERMS = re.compile(
     r"\b(?:man|men|woman|women|boy|boys|girl|girls|person|people)\b", re.I
@@ -22,6 +37,7 @@ PROMPT_TEMPLATES = {
     "photomaker": "instagram photo, portrait photo of a {person} img, {caption}, natural skin, high quality",
     "faceid": "photorealistic portrait of a {person}, {caption}, daylight, clear face",
     "kolors_faceid_plus": "instagram photo, portrait photo of a {person}, {caption}, natural skin, high quality",
+    "storymaker": "A photograph of the same person from the identity reference. {caption}",
 }
 
 
@@ -46,6 +62,19 @@ def caption_prompt(caption, style="photomaker"):
     return PROMPT_TEMPLATES[style].format(person=person, caption=caption)
 
 
+def storymaker_inputs(output, annotations):
+    for filename, local, digest in STORYMAKER_INPUTS:
+        with urlopen(f"{STORYMAKER_EXAMPLES}/{filename}", timeout=60) as response:
+            data = response.read()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f"StoryMaker input differs from the archive: {filename}")
+        (output / local).write_bytes(data)
+    by_id = {row["id"]: row for row in annotations}
+    ids = json.loads(HERE.joinpath("storymaker_caption_ids.json").read_text())
+    samples = [by_id[index] for index in ids]
+    return [{**row, "caption": " ".join(row["caption"].split())} for row in samples]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -58,10 +87,16 @@ def main():
     if hashlib.sha256(captions).hexdigest() != CAPTIONS_SHA256:
         raise ValueError("COCO val2014 captions differ from the frozen dataset")
     reference = output / "reference.png"
-    with urlopen(REFERENCE, timeout=60) as response:
-        with Image.open(BytesIO(response.read())) as source:
-            source.convert("RGB").save(reference)
-    samples = select_captions(json.loads(captions)["annotations"])
+    annotations = json.loads(captions)["annotations"]
+    extras = {}
+    if args.prompt_style == "storymaker":
+        samples = storymaker_inputs(output, annotations)
+        extras["mask"] = str(output / "mask.png")
+    else:
+        with urlopen(REFERENCE, timeout=60) as response:
+            with Image.open(BytesIO(response.read())) as source:
+                source.convert("RGB").save(reference)
+        samples = select_captions(annotations)
     with (output / "requests.jsonl").open("w") as manifest:
         for index, row in enumerate(samples):
             request = {
@@ -69,6 +104,7 @@ def main():
                 "prompt": caption_prompt(row["caption"].strip(), args.prompt_style),
                 "seed": 42 + index,
                 "output": str(output / "images" / f"{index:03d}.png"),
+                **extras,
             }
             manifest.write(json.dumps(request) + "\n")
 

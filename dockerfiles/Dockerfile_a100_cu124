@@ -5191,3 +5191,13 @@ RUN root=/opt/tianyi/lynx \
         opennsfw2==0.14.0 gdown==5.2.0 beautifulsoup4==4.12.3 soupsieve==2.5 colorama==0.4.6 \
     && rm /tmp/lynx-a100.patch
 LABEL io.github.aca-lab.tianyi.lynx=1
+
+# StoryMaker uses the shared SDXL Diffusers and CPU InsightFace runtime.
+ARG STORYMAKER_REVISION=a7ce766dc30753c126c14247989f8664daca0369
+RUN root=/opt/tianyi/storymaker \
+    && source="StoryMaker-$STORYMAKER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/RedAIGC/StoryMaker/tar.gz/$STORYMAKER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/pipeline_sdxl_storymaker.py" "$source/ip_adapter" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
+LABEL io.github.aca-lab.tianyi.storymaker=1

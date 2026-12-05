@@ -2097,6 +2097,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/xformers-029p2)
                 ;;
+            a100-cu124-storymaker)
+                required_label=io.github.aca-lab.tianyi.storymaker
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/storymaker:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages)
+                ;;
             a100-cu124-kolors-faceid)
                 required_label=io.github.aca-lab.tianyi.kolors-inpaint
                 required_value=1

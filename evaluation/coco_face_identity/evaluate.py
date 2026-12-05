@@ -41,6 +41,7 @@ def main():
             "photomaker_v2",
             "ip_adapter_faceid",
             "kolors_faceid_plus",
+            "storymaker",
         ),
         default="photomaker_v2",
     )
@@ -53,7 +54,11 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     launcher = ROOT / "scripts/run_a100.sh"
     runner = model / "run.sh"
-    styles = {"ip_adapter_faceid": "faceid", "kolors_faceid_plus": "kolors_faceid_plus"}
+    styles = {
+        "ip_adapter_faceid": "faceid",
+        "kolors_faceid_plus": "kolors_faceid_plus",
+        "storymaker": "storymaker",
+    }
     prompt_style = styles.get(args.model, "photomaker")
     subprocess.run(
         [
@@ -69,9 +74,10 @@ def main():
         env=env,
     )
     score_options = []
-    if args.model == "kolors_faceid_plus":
+    bootstrap_seeds = {"kolors_faceid_plus": "2049", "storymaker": "1686"}
+    if args.model in bootstrap_seeds:
         generate_shards(runner, output, env)
-        score_options = ["--bootstrap-seed", "2049"]
+        score_options = ["--bootstrap-seed", bootstrap_seeds[args.model]]
     else:
         subprocess.run(
             [runner, "--requests", "/outputs/requests.jsonl"], check=True, env=env

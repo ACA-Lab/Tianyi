@@ -1,0 +1,25 @@
+{
+  "adapter": {
+    "repo_id": "RED-AIGC/StoryMaker",
+    "revision": "1891de38afa5dc40f5397e4ec123246ef078b487",
+    "filename": "mask.bin"
+  },
+  "image_encoder": {
+    "repo_id": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+    "allow_patterns": [
+      "config.json",
+      "model.safetensors"
+    ]
+  },
+  "face_model": "buffalo_l",
+  "sampling": {
+    "negative_prompt": "bad quality, NSFW, low quality, ugly, disfigured, deformed",
+    "ip_adapter_scale": 0.8,
+    "lora_scale": 0.8,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.5,
+    "height": 1280,
+    "width": 960
+  }
+}
