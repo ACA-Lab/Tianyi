@@ -16,7 +16,8 @@ def load_pipeline(config, device="cuda:0"):
     japanese = snapshot_download(**config["japanese_clip"])
     sources = [load_weights(source, device=device) for source in config["unets"]]
     merged = merge_unets(sources, config["mix"])
-    torch.cuda.empty_cache()
+    if torch.device(device).type == "cuda":
+        torch.cuda.empty_cache()
     architecture = UNet2DConditionModel.load_config(base, subfolder="unet")
     unet = UNet2DConditionModel.from_config(architecture).to(device)
     unet.load_state_dict(merged)

@@ -13,6 +13,7 @@ peft==0.20.0
 pydantic-settings==2.16.2
 pytorch-lightning==2.5.3
 safetensors==0.8.0
+sentencepiece==0.2.2
 simpleeval==1.0.8
 spandrel==0.4.2
 torchmetrics==1.7.4
