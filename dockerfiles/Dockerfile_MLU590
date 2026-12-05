@@ -307,6 +307,19 @@ RUN . /tmp/model-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         omegaconf==2.1.1 torchdiffeq==0.2.5 transformers==4.56.0 \
     && ln -s /opt/tianyi/lightx2v/antlr4* "$root/"
+COPY magicquill_MLU590.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/magicquill && source="MagicQuill-$MAGICQUILL_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/robbyant-research/MagicQuill/tar.gz/$MAGICQUILL_REVISION" -o /tmp/magicquill.tgz \
+    && tar -xzf /tmp/magicquill.tgz -C "$root" --strip-components=1 "$source/MagicQuill" "$source/LICENSE" \
+    && rm /tmp/magicquill.tgz \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/magicquill_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==4.57.0 peft==0.17.1 opencv-python-headless==4.12.0.88 webcolors==1.13 \
+    && ln -s /opt/tianyi/imgedit/diffusers* /opt/tianyi/comfy-ltx/scipy* \
+        /opt/tianyi/kiwi-edit/PIL /opt/tianyi/kiwi-edit/pillow* \
+        /opt/tianyi/kiwi-edit/numpy* /opt/tianyi/kiwi-edit/accelerate* "$root/"
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

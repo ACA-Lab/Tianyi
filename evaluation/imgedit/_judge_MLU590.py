@@ -25,6 +25,16 @@ def main():
     output = Path("/outputs")
     slow = os.environ.get("TIANYI_IMGEDIT_SLOW") == "1"
     processor_options = {"use_fast": False} if slow or args.slow_processor else None
+    if os.environ.get("TIANYI_IMGEDIT_SDPA") == "1":
+        set_precision()
+        judge(
+            output,
+            processor_options=processor_options,
+            attention="sdpa",
+            device_map={"": "mlu:0"},
+        )
+        return
+
     if slow or os.environ.get("TIANYI_IMGEDIT_NATIVE") == "1":
         for backend in ("deepspeed", "transformer_engine", "xformers"):
             sys.modules[backend] = None

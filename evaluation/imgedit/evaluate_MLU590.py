@@ -21,7 +21,10 @@ def main():
         parser.error(f"Model {args.model!r} has no MLU590 inference entry")
     config = launcher.with_name("config.json")
     options = json.loads(config.read_text()) if config.is_file() else {}
-    judge = "--imgedit-fast" if options.get("imgedit_fast_judge") else "--imgedit"
+    if options.get("imgedit_sdpa_judge"):
+        judge = "--imgedit-sdpa"
+    else:
+        judge = "--imgedit-fast" if options.get("imgedit_fast_judge") else "--imgedit"
     score = [CONTAINER, judge, "-m", "evaluation.imgedit._judge_MLU590"]
     if options.get("imgedit_slow_processor"):
         score.append("--slow-processor")

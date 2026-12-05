@@ -43,7 +43,14 @@ def summarize(rows):
     }
 
 
-def judge(output, *, prepare_model=None, processor_options=None):
+def judge(
+    output,
+    *,
+    prepare_model=None,
+    processor_options=None,
+    attention="flash_attention_2",
+    device_map="auto",
+):
     import torch
     from huggingface_hub import snapshot_download
     from qwen_vl_utils import process_vision_info
@@ -72,8 +79,8 @@ def judge(output, *, prepare_model=None, processor_options=None):
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         base,
         torch_dtype=torch.bfloat16,
-        attn_implementation="flash_attention_2",
-        device_map="auto",
+        attn_implementation=attention,
+        device_map=device_map,
         local_files_only=True,
     ).eval()
     if prepare_model is not None:

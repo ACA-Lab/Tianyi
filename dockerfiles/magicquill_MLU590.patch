@@ -1,0 +1,131 @@
+--- a/MagicQuill/latent_preview.py
++++ b/MagicQuill/latent_preview.py
+@@ -11 +11 @@
+-import gradio as gr
++from tqdm.auto import tqdm
+@@ -86,2 +86 @@
+-    gradio_progress = gr.Progress()
+-    gradio_bar = gradio_progress.tqdm(range(steps))
++    gradio_bar = tqdm(total=steps)
+--- a/MagicQuill/brushnet_nodes.py
++++ b/MagicQuill/brushnet_nodes.py
+@@ -107 +107 @@
+-            device_map="sequential",
++            device_map={"": "mlu:0"},
+@@ -1009 +1009 @@
+-            layer_list.append(type(layer))
++            layer_list.append(tp if tp is comfy.ops.manual_cast.Conv2d and isinstance(layer, torch.nn.Conv2d) else type(layer))
+--- a/MagicQuill/pidi.py
++++ b/MagicQuill/pidi.py
+@@ -333,4 +333 @@
+-            if weights.is_cuda:
+-                buffer = torch.cuda.FloatTensor(shape[0], shape[1], 5 * 5).fill_(0)
+-            else:
+-                buffer = torch.zeros(shape[0], shape[1], 5 * 5).to(weights.device)
++            buffer = weights.new_zeros(shape[0], shape[1], 5 * 5)
+--- a/MagicQuill/comfyui_utils.py
++++ b/MagicQuill/comfyui_utils.py
+@@ -85,0 +86,2 @@
++        from tianyi.platforms.MLU_590.magicquill.weights import quantize_weights
++        quantize_weights(out[0].model.diffusion_model)
+@@ -91,0 +94,3 @@
++        from tianyi.platforms.MLU_590.magicquill.weights import quantize_weights
++        controlnet.control_model.to(comfy.model_management.get_torch_device())
++        quantize_weights(controlnet.control_model)
+@@ -265 +270 @@
+-        model.load_state_dict(torch.load(model_path, map_location=torch.device('cpu')))
++        model.load_state_dict(torch.load(model_path, map_location=torch.device('cpu'), weights_only=False))
+@@ -339 +344 @@
+-        netNetwork.load_state_dict({k.replace('module.', ''): v for k, v in torch.load(model_path)['state_dict'].items()})
++        netNetwork.load_state_dict({k.replace('module.', ''): v for k, v in torch.load(model_path, weights_only=False)['state_dict'].items()})
+--- a/MagicQuill/comfy/model_management.py
++++ b/MagicQuill/comfy/model_management.py
+@@ -88 +88 @@
+-            return torch.device(torch.cuda.current_device())
++            return torch.device("mlu", torch.mlu.current_device())
+@@ -108 +108 @@
+-            stats = torch.cuda.memory_stats(dev)
++            stats = torch.mlu.memory_stats(dev)
+@@ -110 +110 @@
+-            _, mem_total_cuda = torch.cuda.mem_get_info(dev)
++            _, mem_total_cuda = torch.mlu.mem_get_info(dev)
+@@ -129 +129 @@
+-    OOM_EXCEPTION = torch.cuda.OutOfMemoryError
++    OOM_EXCEPTION = torch.mlu.OutOfMemoryError
+@@ -178 +178 @@
+-            if torch.cuda.is_bf16_supported() and torch.cuda.get_device_properties(torch.cuda.current_device()).major >= 8:
++            if torch.mlu.is_bf16_supported() and torch.mlu.get_device_properties(torch.mlu.current_device()).major >= 8:
+@@ -192,5 +191,0 @@
+-
+-if ENABLE_PYTORCH_ATTENTION:
+-    torch.backends.cuda.enable_math_sdp(True)
+-    torch.backends.cuda.enable_flash_sdp(True)
+-    torch.backends.cuda.enable_mem_efficient_sdp(True)
+@@ -236 +231 @@
+-        if device.type == "cuda":
++        if device.type == "mlu":
+@@ -238 +233 @@
+-                allocator_backend = torch.cuda.get_allocator_backend()
++                allocator_backend = torch.mlu.get_allocator_backend()
+@@ -241 +236 @@
+-            return "{} {} : {}".format(device, torch.cuda.get_device_name(device), allocator_backend)
++            return "{} {} : {}".format(device, torch.mlu.get_device_name(device), allocator_backend)
+@@ -247 +242 @@
+-        return "CUDA {}: {}".format(device, torch.cuda.get_device_name(device))
++        return "MLU {}: {}".format(device, torch.mlu.get_device_name(device))
+@@ -634 +629 @@
+-    return "cuda"
++    return "mlu"
+@@ -693 +688 @@
+-        if hasattr(device, 'type') and device.type.startswith("cuda"):
++        if hasattr(device, 'type') and device.type.startswith("mlu"):
+@@ -775 +770 @@
+-            stats = torch.cuda.memory_stats(dev)
++            stats = torch.mlu.memory_stats(dev)
+@@ -778 +773 @@
+-            mem_free_cuda, _ = torch.cuda.mem_get_info(dev)
++            mem_free_cuda, _ = torch.mlu.mem_get_info(dev)
+@@ -807,2 +802,2 @@
+-def is_device_cuda(device):
+-    return is_device_type(device, 'cuda')
++def is_device_mlu(device):
++    return is_device_type(device, 'mlu')
+@@ -842 +837,3 @@
+-    props = torch.cuda.get_device_properties("cuda")
++    if device is None or getattr(device, "type", None) == "mlu":
++        return True  # MLU590 native FP16 support.
++    props = torch.mlu.get_device_properties("mlu")
+@@ -896,3 +893,5 @@
+-        device = torch.device("cuda")
+-
+-    props = torch.cuda.get_device_properties(device)
++        device = torch.device("mlu")
++
++    if getattr(device, "type", None) == "mlu":
++        return torch.mlu.is_bf16_supported()
++    props = torch.mlu.get_device_properties(device)
+@@ -902 +901 @@
+-    bf16_works = torch.cuda.is_bf16_supported()
++    bf16_works = torch.mlu.is_bf16_supported()
+@@ -917,4 +916,4 @@
+-    elif torch.cuda.is_available():
+-        if force or is_nvidia(): #This seems to make things worse on ROCm so I only do it for cuda
+-            torch.cuda.empty_cache()
+-            torch.cuda.ipc_collect()
++    elif torch.mlu.is_available():
++        if force or get_torch_device().type == "mlu": #This seems to make things worse on ROCm so I only do it for cuda
++            torch.mlu.empty_cache()
++            torch.mlu.ipc_collect()
+--- a/MagicQuill/comfy/ldm/modules/sub_quadratic_attention.py
++++ b/MagicQuill/comfy/ldm/modules/sub_quadratic_attention.py
+@@ -68 +68 @@
+-        with torch.autocast(enabled=False, device_type = 'cuda'):
++        with torch.autocast(enabled=False, device_type = 'mlu'):
+@@ -149 +149 @@
+-        with torch.autocast(enabled=False, device_type = 'cuda'):
++        with torch.autocast(enabled=False, device_type = 'mlu'):
+--- a/MagicQuill/comfy/ldm/modules/attention.py
++++ b/MagicQuill/comfy/ldm/modules/attention.py
+@@ -293 +293 @@
+-                    with torch.autocast(enabled=False, device_type = 'cuda'):
++                    with torch.autocast(enabled=False, device_type = 'mlu'):
