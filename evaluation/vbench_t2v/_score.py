@@ -96,6 +96,7 @@ def main():
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--framewise-background", action="store_true")
+    parser.add_argument("--omit-undefined-color", action="store_true")
     parser.add_argument("--dynamic-degree-dir", type=Path)
     args = parser.parse_args()
     output = Path("/outputs")
@@ -158,18 +159,19 @@ def main():
             if dim != "color":
                 raise
             # The official color score divides by the count of clips with a target detection.
-            score = 0.0
+            score = None if args.omit_undefined_color else 0.0
         else:
             raw = json.loads((dest / (dim + "_eval_results.json")).read_text())
             score = float(raw[dim][0])
-        if not math.isfinite(score):
+        if score is not None and not math.isfinite(score):
             raise ValueError(f"Non-finite VBench score for {dim}")
         scores[dim] = score
     if len(scores) != 16 or (args.fixtures is None and len(fixtures) != 15):
         raise ValueError("Incomplete VBench coverage for the frozen protocol")
+    defined = [score for score in scores.values() if score is not None]
     metrics = {
         **{"vbench_" + k: v for k, v in scores.items()},
-        args.metric_name: sum(scores.values()) / 16,
+        args.metric_name: sum(defined) / len(defined),
         "videos": len(fixtures),
         "decodable_rate": 1.0,
         "dimension_sample_counts": {dim: len(rows) for dim, rows in groups.items()},

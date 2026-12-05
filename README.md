@@ -839,6 +839,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [WAI Illustrious v8.0 (M000956)](tianyi/models/wai_illustrious_v80/) | [infer.py](tianyi/models/wai_illustrious_v80/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Epic Diffusion (M000957)](tianyi/models/epic_diffusion/) | [infer.py](tianyi/models/epic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [Epic Diffusion v1.1 (M000958)](tianyi/models/epic_diffusion_v1_1/) | [infer.py](tianyi/models/epic_diffusion_v1_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
+| [EchoShot (M000960)](tianyi/models/echoshot/) | [infer.py](tianyi/models/echoshot/infer.py) | [evaluate.py · VBench T2V (15 defined dimensions)](evaluation/vbench_t2v/evaluate.py) | 0.631725 |
 | [A Certain Model (M000961)](tianyi/models/a_certain_model/) | [infer.py](tianyi/models/a_certain_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |
 | [A Certain Thing (M000962)](tianyi/models/a_certain_thing/) | [infer.py](tianyi/models/a_certain_thing/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |
 | [A Certainty (M000963)](tianyi/models/a_certainty/) | [infer.py](tianyi/models/a_certainty/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
