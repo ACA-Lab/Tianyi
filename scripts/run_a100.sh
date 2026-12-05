@@ -1952,6 +1952,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffree:/opt/tianyi/diffree/stable_diffusion:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint)
                 ;;
+            a100-cu124-actionmesh)
+                required_label=io.github.aca-lab.tianyi.actionmesh
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                actionmesh=/opt/tianyi/actionmesh
+                runtime_env=(--shm-size=16g
+                             -e PYTHONPATH="$actionmesh:$actionmesh/deps:/opt/tianyi/triposg:/opt/tianyi/triposg/deps:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/skimage025")
+                ;;
             a100-cu124-triplanegaussian)
                 required_label=io.github.aca-lab.tianyi.triplanegaussian
                 required_value=1

@@ -1471,6 +1471,10 @@ RUN git clone --depth 1 --branch v1.5.3 --recurse-submodules --shallow-submodule
         --wheel-dir /tmp/sharp-wheels /tmp/gsplat \
     && rm -rf /tmp/gsplat
 
+FROM geometry_build AS diso_build
+RUN FORCE_CUDA=1 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+    --no-binary diso --wheel-dir /tmp/diso-wheels diso==0.1.4
+
 FROM geometry_build AS triplanegaussian_build
 ARG TRIPLANEGAUSSIAN_REVISION=e6a4939158bf91fa480c3dbcd295cc928059c607
 ARG PYTORCH3D_REVISION=33824be3cbc87a7dd1db0f6a9a9de9ac81b2d0ba
@@ -5570,3 +5574,18 @@ RUN root=/opt/tianyi/t3-video \
     && PYTHONPATH="$root:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/skyreels-deps" \
         /opt/python310/bin/python -c "from diffsynth import load_state_dict, save_video; from diffsynth.pipelines.wan_video_new import WanVideoPipeline, ModelConfig"
 LABEL io.github.aca-lab.tianyi.t3-video=1
+
+ARG ACTIONMESH_REVISION=d5c01f5045df55819e337369c9617f603c667e00
+COPY --from=diso_build /tmp/diso-wheels /tmp/diso-wheels
+RUN root=/opt/tianyi/actionmesh \
+    && source="actionmesh-$ACTIONMESH_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/actionmesh/tar.gz/$ACTIONMESH_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/actionmesh" "$source/actionbench" \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        /tmp/diso-wheels/*.whl fast-simplification==0.1.12 hydra-core==1.3.2 antlr4-python3-runtime==4.9.3 \
+        jaxtyping==0.3.7 wadler-lindig==0.1.8 natsort==8.4.0 \
+    && rm -rf /tmp/diso-wheels \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/triposg:/opt/tianyi/triposg/deps:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/skimage025" \
+        /opt/3dtopia-env/bin/python -c "from actionmesh.pipeline import ActionMeshPipeline; from diso import DiffDMC; from pytorch3d import _C"
+LABEL io.github.aca-lab.tianyi.actionmesh=1
