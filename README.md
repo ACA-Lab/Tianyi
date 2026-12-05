@@ -1467,6 +1467,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LingBot 30B-A3B Q3_K_M (M001682)](tianyi/models/lingbot_30b_a3b_gguf/) | [infer.py](tianyi/models/lingbot_30b_a3b_gguf/infer.py) | [evaluate.py · VBench T2V 16D](evaluation/vbench_t2v/evaluate.py) | 0.553115 |
 | [LingBot 1.3B ComfyUI (M001683)](tianyi/models/lingbot_13b_comfy/) | [infer.py](tianyi/models/lingbot_13b_comfy/infer.py) | [evaluate.py · VBench I2V 10D](evaluation/vbench_i2v/evaluate.py) | 0.8575959945069023 |
 | [LingBot World V2 ComfyUI (M001684)](tianyi/models/lingbot_world_v2_comfy/) | [infer.py](tianyi/models/lingbot_world_v2_comfy/infer.py) | [evaluate.py · VBench I2V 10D](evaluation/vbench_i2v/evaluate.py) | 0.8404229491788108 |
+| [SCAIL-2 Q6_K (M001685)](tianyi/models/scail2_q6_k/) | [infer.py](tianyi/models/scail2_q6_k/infer.py) | [evaluate.py · X-Dance DINO subject proxy](evaluation/scail2_xdance/evaluate.py) | 0.9085328490907947 |
 | [StoryMaker (M001686)](tianyi/models/storymaker/) | [infer.py](tianyi/models/storymaker/infer.py) | [evaluate.py · COCO ArcFace identity](evaluation/coco_face_identity/evaluate.py) | 0.7275244960406901 |
 | [Furception VAE (M001688)](tianyi/models/furception_vae/) | [infer.py](tianyi/models/furception_vae/infer.py) | [evaluate.py · Set14 RGB PSNR](evaluation/set14_vae/evaluate.py) | 25.923914458824083 |
 | [Remade 360 Orbit (M001689)](tianyi/models/remade_360_orbit/) | [infer.py](tianyi/models/remade_360_orbit/infer.py) | [evaluate.py · VBench I2V proxy](evaluation/vbench_i2v/evaluate.py) | 0.7397543310836218 |

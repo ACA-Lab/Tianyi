@@ -8,8 +8,8 @@ from huggingface_hub import hf_hub_download
 from PIL import Image
 
 
-def prepare(output):
-    fixture = json.loads(Path(__file__).with_name("pose_fixtures.json").read_text())
+def prepare(output, fixture_path=Path(__file__).with_name("pose_fixtures.json")):
+    fixture = json.loads(fixture_path.read_text())
     samples = fixture.pop("samples")
     reference_dir = output / "references"
     reference_dir.mkdir(parents=True, exist_ok=True)

@@ -41,5 +41,15 @@
   ],
   "custom_nodes": [
     "comfy_nodes"
-  ]
+  ],
+  "workflow_nodes": {
+    "conditioning": "9",
+    "video": "16",
+    "control": "5",
+    "image": "18",
+    "prompt": "7",
+    "sampler": "14",
+    "seed_key": "noise_seed",
+    "save": "17"
+  }
 }
