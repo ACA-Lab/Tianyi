@@ -2113,6 +2113,14 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-anidoc)
+                required_label=io.github.aca-lab.tianyi.anidoc
+                required_value=1
+                anidoc=/opt/tianyi/anidoc
+                runtime_env=(-e TIANYI_ANIDOC_SOURCE="$anidoc"
+                             -e PYTHONPATH="$anidoc:$anidoc/deps:/opt/tianyi/vidxtend/deps:/opt/tianyi/hunyuanportrait/deps"
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-kolors-faceid)
                 required_label=io.github.aca-lab.tianyi.kolors-inpaint
                 required_value=1

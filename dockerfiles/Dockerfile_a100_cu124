@@ -5214,3 +5214,16 @@ RUN root=/opt/tianyi/hunyuanportrait \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
         diffusers==0.29.0 moviepy==1.0.1 decorator==4.4.2 proglog==0.1.10 imageio==2.37.0 sk-video==1.1.10
 LABEL io.github.aca-lab.tianyi.hunyuanportrait=1
+
+# AniDoc uses the older Diffusers API with VidXTend's compatible runtime.
+ARG ANIDOC_REVISION=77e0696cea9df7bb1cd2c254ba21639d3a6ab8f8
+RUN root=/opt/tianyi/anidoc \
+    && source="AniDoc-$ANIDOC_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/yihao-meng/AniDoc/tar.gz/$ANIDOC_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/license.txt" "$source/utils.py" \
+            "$source/models_diffusers" "$source/pipelines" "$source/scripts_infer" "$source/lineart_extractor" \
+            "$source/LightGlue/lightglue" "$source/LightGlue/LICENSE" "$source/cotracker/__init__.py" \
+            "$source/cotracker/predictor.py" "$source/cotracker/models" "$source/cotracker/utils" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" diffusers==0.24.0
+LABEL io.github.aca-lab.tianyi.anidoc=1

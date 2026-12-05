@@ -1,0 +1,44 @@
+{
+  "anidoc": {
+    "repo_id": "Yhmeng1106/anidoc",
+    "revision": "cd1d29fcab5e86fefb3d12d090f9630465f05185",
+    "allow_patterns": [
+      "anidoc/unet/*.json",
+      "anidoc/unet/*.safetensors",
+      "anidoc/controlnet/*.json",
+      "anidoc/controlnet/*.safetensors"
+    ]
+  },
+  "svd": {
+    "repo_id": "stabilityai/stable-video-diffusion-img2vid-xt",
+    "revision": "db3632554d55a248ecedaf784d0d61aa64caec57",
+    "files": {
+      "feature_extractor/preprocessor_config.json": "4db495644e3e5bd8fcac52f70e7fc0b413c911086021acf73ac30e5911166e95",
+      "image_encoder/config.json": "65da4496f116d2b297fe864e0f31242fbc57e26a5d95b93310f2034e1e90d0ec",
+      "image_encoder/model.fp16.safetensors": "ae616c24393dd1854372b0639e5541666f7521cbe219669255e865cb7f89466a",
+      "model_index.json": "9119b8837600736ae38009c5dc80c76112307cb2d229a2cfb477d54c329ff53d",
+      "scheduler/scheduler_config.json": "59aa43afc33395efd40fe94c7369c0477b81698f4b65b63e3ae06f26269876d5",
+      "vae/config.json": "8f34272db69f7e2c615da6142ca3f9fdcd7b682bcfd903ceb15035fea79a8303",
+      "vae/diffusion_pytorch_model.fp16.safetensors": "af602cd0eb4ad6086ec94fbf1438dfb1be5ec9ac03fd0215640854e90d6463a3"
+    }
+  },
+  "cotracker": {
+    "repo_id": "facebook/cotracker",
+    "revision": "df070de1bb0cada71bdf7cafef9ab1c63f9e9426",
+    "files": {
+      "cotracker2.pth": "362f5274376d610dc987b6daf2c2fefe63e06e1835f4ec1a10d0a15c5a4eef4f"
+    }
+  },
+  "lineart": {
+    "repo_id": "lllyasviel/Annotators",
+    "revision": "f5e83cf0ecc6743882efc3131f3c2257304e536c",
+    "files": {
+      "sk_model.pth": "c686ced2a666b4850b4bb6ccf0748031c3eda9f822de73a34b8979970d90f0c6",
+      "sk_model2.pth": "30a534781061f34e83bb9406b4335da4ff2616c95d22a585c1245aa8363e74e0"
+    }
+  },
+  "lightglue": {
+    "superpoint_v1.pth": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e",
+    "superpoint_lightglue.pth": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a"
+  }
+}
