@@ -105,15 +105,7 @@ def summarize(results, prompts):
     }
 
 
-def evaluate(
-    model, directory, *, smoke=False, full=False, fixed_reference=None, prompt_suffix=""
-):
-    count = 1 if smoke else (553 if full else 100)
-    config_path = ROOT / "tianyi/models" / model / "config.json"
-    config = json.loads(config_path.read_text()) if config_path.is_file() else {}
-    indices = config.get("geneval_rows") if not full else None
-    prompts = load_prompts(count, indices[:count] if indices is not None else None)
-    directory.mkdir(parents=True, exist_ok=True)
+def generate(model, directory, prompts, config, env, fixed_reference, prompt_suffix):
     fixture = config.get("geneval_references")
     write_requests(
         directory,
@@ -123,7 +115,6 @@ def evaluate(
         fixed_reference=fixed_reference,
         prompt_suffix=prompt_suffix,
     )
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     if fixture:
         subprocess.run(
             [
@@ -147,6 +138,9 @@ def evaluate(
         env=env,
         check=True,
     )
+
+
+def score(directory, prompts, env):
     subprocess.run(
         [
             ROOT / "scripts/run_a100.sh",
@@ -169,6 +163,28 @@ def evaluate(
     return metrics
 
 
+def evaluate(
+    model,
+    directory,
+    *,
+    smoke=False,
+    full=False,
+    fixed_reference=None,
+    prompt_suffix="",
+    score_only=False,
+):
+    count = 1 if smoke else (553 if full else 100)
+    config_path = ROOT / "tianyi/models" / model / "config.json"
+    config = json.loads(config_path.read_text()) if config_path.is_file() else {}
+    indices = config.get("geneval_rows") if not full else None
+    prompts = load_prompts(count, indices[:count] if indices is not None else None)
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
+    if not score_only:
+        directory.mkdir(parents=True, exist_ok=True)
+        generate(model, directory, prompts, config, env, fixed_reference, prompt_suffix)
+    return score(directory, prompts, env)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -184,13 +200,22 @@ def main():
         action="store_true",
         help="Check the first image in a separate smoke directory",
     )
+    parser.add_argument(
+        "--score-only", action="store_true", help="Score images from an existing run"
+    )
     args = parser.parse_args()
     base = args.output_dir or Path("outputs") / args.model
     run_name = (
         "geneval-smoke" if args.smoke else ("geneval553" if args.full else "geneval100")
     )
     directory = base / run_name
-    metrics = evaluate(args.model, directory, smoke=args.smoke, full=args.full)
+    metrics = evaluate(
+        args.model,
+        directory,
+        smoke=args.smoke,
+        full=args.full,
+        score_only=args.score_only,
+    )
     print(
         f"GenEval ({metrics['geneval_records']} images): {metrics['geneval_overall']:.5f} · {directory}"
     )

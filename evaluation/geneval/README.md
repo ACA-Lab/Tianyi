@@ -8,6 +8,12 @@ This command reproduces the A100 evaluation from the repository root. By default
 
 The evaluator sends the full batch to the model's inference script, then runs the official Mask2Former and OpenCLIP evaluator in its scoring image. The overall score is the unweighted mean of the accuracy in each represented category. HighRiseMixV2 scored `(77/80 + 8/20) / 2 = 0.68125` in its archived 100-image run. [Image definitions and versions](../../dockerfiles/README.md)
 
+To score images from a previous run, keep its `images/` directory and select the same model and coverage.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model highrise_mix --score-only
+```
+
 The default output directory is `outputs/<model>/geneval100/`.
 
 | File | Contents |
