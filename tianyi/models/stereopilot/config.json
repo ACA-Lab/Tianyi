@@ -1,0 +1,29 @@
+{
+  "source_revision": "ec87563542eafda33f667da3215e1f4d8b078f49",
+  "base": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "020b9e59db399efa534e408fb295b14a75700daf",
+    "allow_patterns": [
+      "config.json",
+      "Wan2.1_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "checkpoint": {
+    "repo_id": "KlingTeam/StereoPilot",
+    "revision": "f589e22a5e75d9dc0ece1c2d431881f0fec14994",
+    "filename": "StereoPilot.safetensors"
+  },
+  "sampling": {
+    "size": [832, 480],
+    "frame_num": 81,
+    "shift": 5.0,
+    "sample_solver": "unipc",
+    "sampling_steps": 30,
+    "guide_scale": 5.0,
+    "n_prompt": "",
+    "domain_label": 0
+  },
+  "fps": 16
+}

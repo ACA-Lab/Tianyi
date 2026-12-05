@@ -896,6 +896,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [LivePortrait (M001018)](tianyi/models/liveportrait/) | [infer.py](tianyi/models/liveportrait/infer.py) | [evaluate.py · Author example face-crop SSIM](evaluation/liveportrait/evaluate.py) | 0.6328098635279985 |
 | [MemFlow (M001019)](tianyi/models/memflow/) | [infer.py](tianyi/models/memflow/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6761922143100959 |
 | [ShotStream (M001020)](tianyi/models/shotstream/) | [infer.py](tianyi/models/shotstream/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.642734 |
+| [StereoPilot (M001021)](tianyi/models/stereopilot/) | [infer.py](tianyi/models/stereopilot/infer.py) | [evaluate.py · VKITTI2 SIoU](evaluation/stereopilot_vkitti2/evaluate.py) | 0.2184226546 |
 | [SVG-T2I (M001022)](tianyi/models/svg_t2i/) | [infer.py](tianyi/models/svg_t2i/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8375 |
 | [Kohbanye Pixel Art Style (M001023)](tianyi/models/kohbanye_pixel_art_style/) | [infer.py](tianyi/models/kohbanye_pixel_art_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [PanelPainter V3 (M001024)](tianyi/models/panelpainter/) | [infer.py](tianyi/models/panelpainter/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.768 |
