@@ -75,6 +75,10 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/w
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/wan-vace:${PYTHONPATH}\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-wan-vace \
     && chmod 755 /usr/local/bin/tianyi-mlu-wan-vace
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qwen-edit tokenizers==0.22.1 \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/qwen-edit:$PYTHONPATH\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nexec /usr/local/bin/tianyi-mlu-wan-vace "$@"\n' \
+        > /usr/local/bin/tianyi-mlu-qwen-edit \
+    && chmod 755 /usr/local/bin/tianyi-mlu-qwen-edit
 COPY video-sources.env wan21-native_MLU590.patch /tmp/
 RUN . /tmp/video-sources.env \
     && mkdir /opt/tianyi/wan21 \
