@@ -34,7 +34,9 @@ BASE_CONFIG = {
 }
 
 
-def load_pipeline(config, device="cuda:0", *, upcast_vae=False):
+def load_pipeline(
+    config, device="cuda:0", *, upcast_vae=False, single_file_config=None
+):
     cpu_threads = config.get("cpu_threads", 4)
     if cpu_threads is not None:
         torch.set_num_threads(cpu_threads)
@@ -46,7 +48,7 @@ def load_pipeline(config, device="cuda:0", *, upcast_vae=False):
     }
     if "filename" in repo:
         checkpoint = hf_hub_download(**repo)
-        base = snapshot_download(**BASE_CONFIG)
+        base = single_file_config or snapshot_download(**BASE_CONFIG)
         if upcast_vae:
             options["vae"] = Float32Decoder.from_single_file(
                 checkpoint, config=base, subfolder="vae", **options
