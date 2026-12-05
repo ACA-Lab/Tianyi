@@ -5201,3 +5201,16 @@ RUN root=/opt/tianyi/storymaker \
         | tar xz -C "$root" --strip-components=1 "$source/pipeline_sdxl_storymaker.py" "$source/ip_adapter" \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
 LABEL io.github.aca-lab.tianyi.storymaker=1
+
+# HunyuanPortrait uses the upstream Diffusers and MoviePy versions.
+ARG HUNYUANPORTRAIT_REVISION=48bae74f79b1ab84e84e95a0ca99d0b176781a80
+RUN root=/opt/tianyi/hunyuanportrait \
+    && source="HunyuanPortrait-$HUNYUANPORTRAIT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanPortrait/tar.gz/$HUNYUANPORTRAIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/src" "$source/inference.py" \
+            "$source/config/hunyuan-portrait.yaml" "$source/LICENSE" "$source/LICENSE_MODEL" "$source/NOTICE" \
+    && sed -i 's/CUDAExecutionProvider/CPUExecutionProvider/' "$root/inference.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.29.0 moviepy==1.0.1 decorator==4.4.2 proglog==0.1.10 imageio==2.37.0 sk-video==1.1.10
+LABEL io.github.aca-lab.tianyi.hunyuanportrait=1

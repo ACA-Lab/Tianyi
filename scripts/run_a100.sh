@@ -2102,6 +2102,17 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/storymaker:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages)
                 ;;
+            a100-cu124-hunyuanportrait|a100-cu124-hunyuanportrait-cpu)
+                required_label=io.github.aca-lab.tianyi.hunyuanportrait
+                required_value=1
+                portrait=/opt/tianyi/hunyuanportrait
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                runtime_env=(-e PYTHONPATH="$portrait:$portrait/deps:/opt/tianyi/ort1202:/opt/tianyi/skyreels-deps"
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-kolors-faceid)
                 required_label=io.github.aca-lab.tianyi.kolors-inpaint
                 required_value=1
