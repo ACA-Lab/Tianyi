@@ -357,6 +357,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Complex Lineart (M000404)](tianyi/models/complex_lineart/) | [infer.py](tianyi/models/complex_lineart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.375000 |
 | [CutAway (M000405)](tianyi/models/cutaway/) | [infer.py](tianyi/models/cutaway/infer.py) | [evaluate.py · GenEval100 (unmodified prompts)](evaluation/geneval/evaluate.py) | 0.10625 |
 | [Kipaki Egyptian Sci-Fi (M000406)](tianyi/models/kipaki_egyptian_scifi/) | [infer.py](tianyi/models/kipaki_egyptian_scifi/infer.py) | [evaluate.py · GenEval100 (unmodified prompts)](evaluation/geneval/evaluate.py) | 0.10625 |
+| [MoCha Demo (M000409)](tianyi/models/mocha_demo/) | [infer.py](tianyi/models/mocha_demo/infer.py) | [evaluate.py · VCTK15 SyncNet short-track confidence](evaluation/mocha_vctk_syncnet/evaluate.py) | 4.573989 |
 | [Scaled LTXV FP16 (M000410)](tianyi/models/scaled_ltxv_fp16/) | [infer.py](tianyi/models/scaled_ltxv_fp16/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.615354 |
 | [seek.art MEGA (M000411)](tianyi/models/seek_art_mega/) | [infer.py](tianyi/models/seek_art_mega/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Stable Diffusion 2.1 Base · CUDA (M000414)](tianyi/models/coreml_sd21_base_cuda/) | [infer.py](tianyi/models/coreml_sd21_base_cuda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.73125 |

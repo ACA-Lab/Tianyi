@@ -1,0 +1,122 @@
+[
+  {
+    "id": "vctk15-01",
+    "row": "p247_215_mic1",
+    "seed": 42,
+    "transcript": "And they were being paid?",
+    "sha256": "d5cf1fddfc57993e0b18c3267ec7805f9e95ff9ff683b7e4b6ed71946fe3cde2",
+    "row_index": 0
+  },
+  {
+    "id": "vctk15-02",
+    "row": "p334_059_mic1",
+    "seed": 43,
+    "transcript": "It was totally my fault.",
+    "sha256": "b342e18420b11cfb938361b8eedc4981678c62eae2a5bb17f318ba89eec8904e",
+    "row_index": 1000
+  },
+  {
+    "id": "vctk15-03",
+    "row": "p251_351_mic2",
+    "seed": 44,
+    "transcript": "We haven't had any adverse reaction to the project.",
+    "sha256": "93bdd121bbc706c8a15fc29c655ef21be30939644ceff0b66476184bb24767d2",
+    "row_index": 2000
+  },
+  {
+    "id": "vctk15-04",
+    "row": "p326_039_mic1",
+    "seed": 45,
+    "transcript": "There is nothing like this back home.",
+    "sha256": "03fb7354ffe92310449a12e116bde930ed7e5898d2c48e7b15aaaa1f2dff4d9c",
+    "row_index": 3000
+  },
+  {
+    "id": "vctk15-05",
+    "row": "p285_128_mic1",
+    "seed": 46,
+    "transcript": "We work well together.",
+    "sha256": "90f84b8d42a454464996aa36c0d78a7d4b608773651c336b528f1ae3b8ff0430",
+    "row_index": 4000
+  },
+  {
+    "id": "vctk15-06",
+    "row": "p249_038_mic1",
+    "seed": 47,
+    "transcript": "He did not know his daughter.",
+    "sha256": "5ac1b87b647c5f2954cb64e898e5b326e8eeee6aaaf4dd6f52c39bd3e1a6ca72",
+    "row_index": 5000
+  },
+  {
+    "id": "vctk15-07",
+    "row": "p276_197_mic2",
+    "seed": 48,
+    "transcript": "The feedback from them has been fantastic.",
+    "sha256": "5d9bc4fa694514d8ea5363aab19b514719a0e21a3ccf6d6bab856e2e01ca3e54",
+    "row_index": 6000
+  },
+  {
+    "id": "vctk15-08",
+    "row": "p312_315_mic2",
+    "seed": 49,
+    "transcript": "She has left the island.",
+    "sha256": "ee91a3003ebb9520f063ec16370cf5f72b5304f63dc9a46bc90f23e77ce3c947",
+    "row_index": 7000
+  },
+  {
+    "id": "vctk15-09",
+    "row": "p308_006_mic2",
+    "seed": 50,
+    "transcript": "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow.",
+    "sha256": "8a467bb6986a09ded23c60555b2aa2838b77ff3a8387962c7b4469905ab772b4",
+    "row_index": 8000
+  },
+  {
+    "id": "vctk15-10",
+    "row": "p335_069_mic1",
+    "seed": 51,
+    "transcript": "It is a family day out.",
+    "sha256": "8ef08201f76bc328fbce394200b512d6b30030d4590c855058bea04f74086239",
+    "row_index": 8021
+  },
+  {
+    "id": "vctk15-11",
+    "row": "p269_257_mic2",
+    "seed": 52,
+    "transcript": "Special measures were needed.",
+    "sha256": "c7937028f98fc9ffdd9292f18920fd743468ba8e7a3fe8d40c0225bea08ebeff",
+    "row_index": 9000
+  },
+  {
+    "id": "vctk15-12",
+    "row": "p280_360_mic1",
+    "seed": 53,
+    "transcript": "They have the cash and the fire power.",
+    "sha256": "9609e304ceb13871b653136fc4ec3e8d82ac932ae80fa3022261639e5e594fd5",
+    "row_index": 10000
+  },
+  {
+    "id": "vctk15-13",
+    "row": "p253_402_mic1",
+    "seed": 54,
+    "transcript": "He got his degree.",
+    "sha256": "4005d0455b221d49d581da54c50b1daa45704d57da6154c96176e9f0418cae8e",
+    "row_index": 10070
+  },
+  {
+    "id": "vctk15-14",
+    "row": "p271_298_mic1",
+    "seed": 55,
+    "transcript": "I have tonight resigned as a member of the European Commission.",
+    "sha256": "bcb0d2999c910a5bf4635c09377faa0943f40d4c74cb77e8d36c4b7c438c115d",
+    "row_index": 11000
+  },
+  {
+    "id": "vctk15-15",
+    "row": "p297_396_mic1",
+    "seed": 56,
+    "transcript": "It's not a party, no, no.",
+    "sha256": "41d5d2c2e7925ab6d52cad279d030dea6cb1404e5c2122ce38b65f209954f01d",
+    "row_index": 13000
+  }
+]

@@ -5528,3 +5528,19 @@ RUN root=/opt/tianyi/imontage \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn:/opt/tianyi/skyreels-deps" /opt/python310/bin/python -c \
         "from fastvideo.models.hunyuan.inference import HunyuanVideoSampler"
 LABEL io.github.aca-lab.tianyi.imontage=1
+
+ARG MOCHA_DEMO_REVISION=7cb2420a055f9380d03f63ef366c5c5f03171bdb
+COPY mocha-audio.patch /tmp/mocha-audio.patch
+RUN root=/opt/tianyi/mocha \
+    && source="https://raw.githubusercontent.com/congwei1230/MoCha-Demo/$MOCHA_DEMO_REVISION" \
+    && mkdir -p "$root" \
+    && for file in embed_audio.py pipeline_hunyuan_video_mocha.py transformer_hunyuan_video_mocha.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mocha-audio.patch \
+    && rm /tmp/mocha-audio.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        transformers==4.53.3 httpx==0.28.1 httpcore==1.0.9 h11==0.16.0 anyio==4.16.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/wan22-torch25" /opt/python310/bin/python -c \
+        "from pipeline_hunyuan_video_mocha import HunyuanVideoMoChaPipeline; from transformer_hunyuan_video_mocha import HunyuanVideoTransformer3DModelMoCha; from embed_audio import Wav2VecEmbedder"
+LABEL io.github.aca-lab.tianyi.mocha=1

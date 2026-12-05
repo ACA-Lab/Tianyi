@@ -228,7 +228,13 @@ case "$profile" in
                              -e LIVEAVATAR_DIT_FSDP_RANKS=4 -e LIVEAVATAR_DEFER_LORA_FSDP=1 -e ENABLE_COMPILE=false
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
-            a100-cu124-mochabench-syncnet)
+            a100-cu124-mocha)
+                required_label=io.github.aca-lab.tianyi.mocha
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/mocha:/opt/tianyi/mocha/deps:/opt/tianyi/wan22-torch25)
+                ;;
+            a100-cu124-mochabench-syncnet|a100-cu124-mochabench-syncnet-cpu)
+                if [[ "$profile" == a100-cu124-mochabench-syncnet-cpu ]]; then use_gpu=false; fi
                 required_label=io.github.aca-lab.tianyi.mochabench-syncnet
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/mochabench-syncnet:/opt/tianyi/syncnet-cpu:/opt/tianyi/syncnet/deps:/opt/tianyi/musev/deps)

@@ -1,0 +1,49 @@
+--- a/embed_audio.py
++++ b/embed_audio.py
+@@ -10,17 +10,16 @@
+ """
+
+-import os
+ import torch
+-import librosa
++from scipy.io import wavfile
++from scipy.signal import resample_poly
++import numpy as np
+ from transformers import Wav2Vec2Processor, Wav2Vec2ForCTC
+
+-MODEL_ID = "facebook/wav2vec2-base-960h"
+-
+ class Wav2VecEmbedder:
+-    def __init__(self, device="cuda"):
++    def __init__(self, model_path, device="cuda"):
+         self.device = torch.device(device)
+-        print(f"Loading Wav2Vec2 model: {MODEL_ID}")
+-        self.processor = Wav2Vec2Processor.from_pretrained(MODEL_ID)
+-        self.model = Wav2Vec2ForCTC.from_pretrained(MODEL_ID).to(self.device)
++        print(f"Loading Wav2Vec2 model: {model_path}")
++        self.processor = Wav2Vec2Processor.from_pretrained(model_path, local_files_only=True)
++        self.model = Wav2Vec2ForCTC.from_pretrained(model_path, local_files_only=True).to(self.device)
+         self.model.eval()
+         print(f"Model loaded on device: {self.device}")
+@@ -42,6 +41,19 @@
+             feat: Tensor of shape [T, 12, 768]
+         """
+-        # Load audio @ 16kHz
+-        audio, sr = librosa.load(audio_path, sr=16000)
++        # Author-path adaptation: scipy reads the frozen mono PCM WAV directly,
++        # then polyphase-resamples to the same 16kHz input contract as librosa.load.
++        sr, audio = wavfile.read(audio_path)
++        if audio.ndim == 2:
++            audio = audio.astype(np.float32).mean(axis=1)
++        if np.issubdtype(audio.dtype, np.integer):
++            info = np.iinfo(audio.dtype)
++            audio = audio.astype(np.float32) / max(abs(info.min), info.max)
++        else:
++            audio = audio.astype(np.float32)
++        if sr != 16000:
++            from math import gcd
++            divisor = gcd(int(sr), 16000)
++            audio = resample_poly(audio, 16000 // divisor, int(sr) // divisor).astype(np.float32)
++            sr = 16000
+
+         # default 24 fps and one feature per frame
