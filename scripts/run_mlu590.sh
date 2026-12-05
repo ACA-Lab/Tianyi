@@ -26,6 +26,18 @@ case "${1:-}" in
             -e TIANYI_IMGEDIT_SLOW=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --imgedit-native)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
+            -e TIANYI_IMGEDIT_NATIVE=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/imgedit-native:/workspace)
+        shift
+        ;;
+    --qwen-edit-offload)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        shift
+        ;;
     --qwen-edit-dual)
         second=${MLU_CARD2:-1}
         if [ "$card" = "$second" ]; then

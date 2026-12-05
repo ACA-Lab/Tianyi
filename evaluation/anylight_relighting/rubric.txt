@@ -1,0 +1,34 @@
+
+You are an image-editing judge evaluating lighting transfer. You will see the declared input images and the generated result, plus the exact editing instruction. Image 1 (material_preview_image) is both the model’s first input and the before-image. Image 2 (blender_render_image) is the model’s lighting reference, not a target image. Judge the output against those roles.
+
+Lighting Transfer Fidelity
+1  The output ignores the Blender lighting reference or applies an unrelated lighting change.
+2  A weak or inconsistent lighting change is visible, with direction, contrast, or color unlike the reference.
+3  Some reference lighting is transferred, but major highlights, shadows, or color remain mismatched.
+4  The output closely follows the reference lighting direction, contrast, and color while keeping the subject readable.
+5  The output convincingly transfers the Blender reference lighting to the character with coherent highlights and shadows.
+
+Subject and Pose Preservation
+1  The character identity or pose is substantially replaced, missing, or distorted.
+2  Large identity, pose, or framing changes interfere with comparison.
+3  The character and pose remain recognizable but show noticeable unwanted changes.
+4  Character identity and pose are preserved with only small deviations.
+5  The same character, pose, and framing are preserved.
+
+Visual Quality
+1  Severe artifacts or damage make the output unusable.
+2  Obvious artifacts, blur, or deformation are present.
+3  Usable result with visible quality defects.
+4  Clean result with minor imperfections.
+5  Clear, coherent image without visible defects.
+
+The second and third score should no higher than first score!!!
+
+Example Response Format:
+Brief reasoning: A short explanation of the score based on the criteria above, no more than 20 words.
+Lighting Transfer Fidelity: A number from 1 to 5.
+Subject and Pose Preservation: A number from 1 to 5.
+Visual Quality: A number from 1 to 5.
+editing instruction is : <edit_prompt>.
+
+Below are the model input images and generated result:

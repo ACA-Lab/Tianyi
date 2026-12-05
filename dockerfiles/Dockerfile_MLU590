@@ -50,6 +50,8 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/i
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imgedit:${PYTHONPATH}\nif [ "$TIANYI_IMGEDIT_SLOW" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/imgedit-slow:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-imgedit \
     && chmod 755 /usr/local/bin/tianyi-mlu-imgedit
+RUN mkdir /opt/tianyi/imgedit-native \
+    && ln -s /opt/tianyi/imgedit/qwen_vl_utils* /opt/tianyi/imgedit-native/
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux2 \
         accelerate==1.15.0 peft==0.21.0 transformers==4.56.0 tokenizers==0.22.1 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux2-kv \

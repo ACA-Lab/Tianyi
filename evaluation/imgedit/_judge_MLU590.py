@@ -19,7 +19,8 @@ def move_rotary_buffers(model):
 
 def main():
     output = Path("/outputs")
-    if os.environ.get("TIANYI_IMGEDIT_SLOW") == "1":
+    slow = os.environ.get("TIANYI_IMGEDIT_SLOW") == "1"
+    if slow or os.environ.get("TIANYI_IMGEDIT_NATIVE") == "1":
         for backend in ("deepspeed", "transformer_engine", "xformers"):
             sys.modules[backend] = None
         from triton.runtime.driver import driver
@@ -29,7 +30,7 @@ def main():
         set_precision()
         install()
         driver.active.get_current_device()
-        judge(output, processor_options={"use_fast": False})
+        judge(output, processor_options={"use_fast": False} if slow else None)
         return
 
     if os.environ.get("TIANYI_IMGEDIT_FAST") != "1":
