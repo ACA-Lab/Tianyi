@@ -88,14 +88,14 @@ def load_single_file(
 
 
 def load_embedded_single_file(
-    config, *, scheduler_class, upcast_vae=True, **components
+    config, *, scheduler_class, upcast_vae=True, device="cuda:0", **components
 ):
     """Load the checkpoint's own CLIP, UNet and VAE using an external Diffusers config."""
     checkpoint = hf_hub_download(**config["checkpoint"])
     base = download_files(**config["pipeline_config"])
     scheduler = scheduler_class.from_config(config["scheduler"])
     return _load_embedded_pipeline(
-        checkpoint, base, scheduler, upcast_vae=upcast_vae, **components
+        checkpoint, base, scheduler, upcast_vae=upcast_vae, device=device, **components
     )
 
 
@@ -120,7 +120,7 @@ def load_sd15_single_file(config, *, scheduler_class=PNDMScheduler, upcast_vae=T
 
 
 def _load_embedded_pipeline(
-    checkpoint, base, scheduler, *, upcast_vae=True, **components
+    checkpoint, base, scheduler, *, upcast_vae=True, device="cuda:0", **components
 ):
     processor = CLIPImageProcessor.from_pretrained(
         base, subfolder="feature_extractor", local_files_only=True
@@ -143,7 +143,7 @@ def _load_embedded_pipeline(
         torch_dtype=torch.float16,
         local_files_only=True,
         **components,
-    ).to("cuda:0")
+    ).to(device)
     if upcast_vae:
         pipe.vae.float()
         pipe.vae.register_to_config(force_upcast=False)
