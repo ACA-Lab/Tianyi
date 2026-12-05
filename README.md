@@ -1378,6 +1378,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Openjourney v4 (M001602)](tianyi/models/openjourney_v4/) | [infer.py](tianyi/models/openjourney_v4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.70625 |
 | [Poolsuite Diffusion (M001603)](tianyi/models/poolsuite_diffusion/) | [infer.py](tianyi/models/poolsuite_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.656250 |
 | [LTX-2.3 22B Distilled NVFP4 (M001604)](tianyi/models/ltx23_distilled_nvfp4/) | [infer.py](tianyi/models/ltx23_distilled_nvfp4/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6206045555924169 |
+| [GigaTIME (M001605)](tianyi/models/gigatime/) | [infer.py](tianyi/models/gigatime/infer.py) | [evaluate.py · COMET50 block-count Pearson](evaluation/gigatime/evaluate.py) | 0.432812416834887 |
 | [Dark Victorian Artstyle (M001606)](tianyi/models/dark_victorian_artstyle/) | [infer.py](tianyi/models/dark_victorian_artstyle/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
 | [Fantassified Icons (M001607)](tianyi/models/fantassified_icons/) | [infer.py](tianyi/models/fantassified_icons/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Kawaiinimal Icons (M001608)](tianyi/models/kawaiinimal_icons/) | [infer.py](tianyi/models/kawaiinimal_icons/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |

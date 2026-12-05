@@ -6018,3 +6018,11 @@ RUN root=/opt/tianyi/renderformer \
         h5py==3.12.1 roma==1.6.1 trimesh==4.5.3 \
     && rm /tmp/renderformer-scene.patch
 LABEL io.github.aca-lab.tianyi.renderformer=1
+
+ARG GIGATIME_REVISION=acc49b2567fd15ce95b5a82caaab5f0a295b88f7
+RUN root=/opt/tianyi/gigatime \
+    && source="GigaTIME-$GIGATIME_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/prov-gigatime/GigaTIME/tar.gz/$GIGATIME_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/scripts/archs.py"
+LABEL io.github.aca-lab.tianyi.gigatime=1

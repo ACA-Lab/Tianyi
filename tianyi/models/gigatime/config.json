@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "prov-gigatime/GigaTIME",
+    "revision": "2bc2e86fd3c7ec402f189457b2d5e29509ed94d4",
+    "files": {
+      "model.pth": "d200308302c7fefd13b259c62de546f2c859c28d1079e9f67dc8808915d95d0c"
+    }
+  }
+}

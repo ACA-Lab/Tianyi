@@ -1,0 +1,27 @@
+"""GigaTIME output channels in checkpoint order."""
+
+CHANNELS = (
+    "DAPI",
+    "TRITC",
+    "Cy5",
+    "PD-1",
+    "CD14",
+    "CD4",
+    "T-bet",
+    "CD34",
+    "CD68",
+    "CD16",
+    "CD11c",
+    "CD138",
+    "CD20",
+    "CD3",
+    "CD8",
+    "PD-L1",
+    "CK",
+    "Ki67",
+    "Tryptase",
+    "Actin-D",
+    "Caspase3-D",
+    "PHH3-B",
+    "Transgelin",
+)
