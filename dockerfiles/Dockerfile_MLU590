@@ -347,9 +347,11 @@ RUN root=/opt/tianyi/annotators-openpose \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         pycocotools==2.0.11 scipy==1.14.1 \
     && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless* "$root/"
+COPY controlnet-aux_MLU590.patch /tmp/
 RUN root=/opt/tianyi/controlnet-shuffle \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         diffusers==0.30.2 controlnet-aux==0.0.10 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/controlnet-aux_MLU590.patch \
     && printf '__version__="0.0.10"\n' > "$root/controlnet_aux/__init__.py" \
     && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless* "$root/"
 COPY unipc-0302_MLU590.patch /tmp/

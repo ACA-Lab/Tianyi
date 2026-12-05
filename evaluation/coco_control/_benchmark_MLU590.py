@@ -12,6 +12,7 @@ CHECK_OUTPUT_CONTRAST = {
     "sd_controlnet_canny_coco25",
     "sd_controlnet_depth_coco25",
     "sd_controlnet_hed_coco25",
+    "sd_controlnet_mlsd_coco25",
 }
 
 
@@ -38,7 +39,7 @@ def load_protocol(name):
 
 if __name__ == "__main__":
     mode, model = sys.argv[1:]
-    if model == "sd_controlnet_hed_coco25":
+    if model in {"sd_controlnet_hed_coco25", "sd_controlnet_mlsd_coco25"}:
         configure()
     run(
         mode,
