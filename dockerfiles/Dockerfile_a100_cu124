@@ -5427,3 +5427,15 @@ RUN root=/opt/tianyi/up2you \
     && printf 'from . import utils\n' > "$root/deps/kaolin/__init__.py" \
     && rm /tmp/up2you-dinov2.patch
 LABEL io.github.aca-lab.tianyi.up2you=1
+
+# VoxTell uses nnU-Net's NIfTI reader and the precomputed v1.1 embedding bank.
+ARG VOXTELL_REVISION=14f459ee30a92fd3c3668a667fc33ff9b7b8d981
+RUN root=/opt/tianyi/voxtell \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        "https://codeload.github.com/MIC-DKFZ/VoxTell/tar.gz/$VOXTELL_REVISION" \
+        nnunetv2==2.7.0 acvl-utils==0.2.6 dynamic-network-architectures==0.4.2 \
+        batchgenerators==0.25.1 batchgeneratorsv2==0.3.2 SimpleITK==2.3.1 \
+        blosc2==3.5.1 msgpack==1.1.1 ndindex==1.10.0 numexpr==2.10.2 py-cpuinfo==9.0.0 \
+        positional-encodings==6.0.3 connected-components-3d==3.26.1 \
+        pydicom==3.0.2 rt-utils==2.5.0
+LABEL io.github.aca-lab.tianyi.voxtell=1

@@ -2176,6 +2176,15 @@ case "$profile" in
                 runtime_env=(--shm-size=24g -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
                              -e PYTHONPATH=/opt/tianyi/digit:/opt/tianyi/digit/deps:/opt/tianyi/lightning19)
                 ;;
+            a100-cu124-voxtell|a100-cu124-voxtell-cpu)
+                required_label=io.github.aca-lab.tianyi.voxtell
+                required_value=1
+                runtime_env=(--shm-size=12g -e PYTHONPATH=/opt/tianyi/voxtell/deps:/opt/tianyi/transformers457:/opt/tianyi/nv-generate/deps
+                             -e OMP_NUM_THREADS=8)
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-up2you|a100-cu124-up2you-cpu)
                 required_label=io.github.aca-lab.tianyi.up2you
                 required_value=1

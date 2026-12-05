@@ -1460,6 +1460,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DeepFake ECG (M000482)](tianyi/models/deepfake_ecg/) | [infer.py](tianyi/models/deepfake_ecg/infer.py) | [evaluate.py · PTB-XL100 ECG-feature FID/KID](evaluation/ptbxl_ecg/evaluate.py) | 211.16040274464484 |
 | [WSI Generator (M000998)](tianyi/models/wsi_generator/) | [infer.py](tianyi/models/wsi_generator/infer.py) | [evaluate.py · CRC-VAL-HE-7K FID/KID](evaluation/wsi_crc_fid/evaluate.py) | 130.63025794676247 |
 | [ARPG-XXL (M000833)](tianyi/models/arpg/) | [infer.py](tianyi/models/arpg/infer.py) | [evaluate.py · ImageNetV2-10k FID/KID](evaluation/arpg_imagenetv2/evaluate.py) | 30.11819047217687 |
+| [VoxTell v1.1 (M001301)](tianyi/models/voxtell/) | [infer.py](tianyi/models/voxtell/infer.py) | [evaluate.py · Pediatric-CT-SEG Dice](evaluation/voxtell_pediatric_ct/evaluate.py) | 0.9659927800860194 |
 | [UP2You (M000380)](tianyi/models/up2you/) | [infer.py](tianyi/models/up2you/infer.py) | [evaluate.py · Rocketbox8 aligned Chamfer](evaluation/rocketbox_up2you/evaluate.py) | 0.0007566738498203215 m² |
 | [NV-Generate-MR (M001424)](tianyi/models/nv_generate_mr/) | [infer.py](tianyi/models/nv_generate_mr/infer.py) | [evaluate.py · IXI T1 2.5D FID](evaluation/ixi_fid/evaluate.py) | 14.968380737319038 |
 | [NV-Generate-MR-Brain (M001425)](tianyi/models/nv_generate_mr_brain/) | [infer.py](tianyi/models/nv_generate_mr_brain/infer.py) | [evaluate.py · IXI T1 2.5D FID](evaluation/ixi_fid/evaluate.py) | 20.19136087162788 |
