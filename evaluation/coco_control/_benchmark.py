@@ -95,12 +95,12 @@ def score(output, protocol, *, numpy_mean=False):
     print(result["mean"])
 
 
-if __name__ == "__main__":
-    mode, model = sys.argv[1:]
+def run(mode, model, *, protocol=None):
     config = json.loads(
         (HERE.parents[1] / "tianyi/models" / model / "config.json").read_text()
     )
-    protocol = load_protocol(config["coco_condition"])
+    if protocol is None:
+        protocol = load_protocol(config["coco_condition"])
     if mode == "prepare":
         fixtures = json.loads(
             (HERE / config.get("condition_fixtures", "samples.json")).read_text()
@@ -111,3 +111,7 @@ if __name__ == "__main__":
         write_requests(OUTPUT, protocol, coco_sources(OUTPUT, fixtures))
     else:
         score(OUTPUT, protocol, numpy_mean=config.get("numpy_mean", False))
+
+
+if __name__ == "__main__":
+    run(*sys.argv[1:])

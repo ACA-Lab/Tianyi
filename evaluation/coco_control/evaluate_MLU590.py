@@ -6,23 +6,27 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+BENCHMARKS = {
+    "controlnet_sd15_shuffle_coco25": (
+        "--controlnet-shuffle",
+        "evaluation.coco_control._benchmark",
+    ),
+    "controlnet_sd15_depth_coco25": (
+        "--controlnet-depth",
+        "evaluation.coco_control._benchmark_MLU590",
+    ),
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--model", required=True, choices=("controlnet_sd15_shuffle_coco25",)
-    )
+    parser.add_argument("--model", required=True, choices=BENCHMARKS)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or Path("outputs") / args.model / "coco-control-mlu590"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    benchmark = [
-        ROOT / "scripts/run_mlu590.sh",
-        "--controlnet-shuffle",
-        "-m",
-        "evaluation.coco_control._benchmark",
-    ]
+    runtime, module = BENCHMARKS[args.model]
+    benchmark = [ROOT / "scripts/run_mlu590.sh", runtime, "-m", module]
     subprocess.run([*benchmark, "prepare", args.model], env=env, check=True)
     subprocess.run(
         [

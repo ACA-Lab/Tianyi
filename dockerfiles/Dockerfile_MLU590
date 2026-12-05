@@ -352,6 +352,13 @@ RUN root=/opt/tianyi/controlnet-shuffle \
         diffusers==0.30.2 controlnet-aux==0.0.10 \
     && printf '__version__="0.0.10"\n' > "$root/controlnet_aux/__init__.py" \
     && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless* "$root/"
+COPY unipc-0302_MLU590.patch /tmp/
+RUN root=/opt/tianyi/controlnet-depth \
+    && schedulers=/opt/tianyi/controlnet-shuffle/diffusers/schedulers \
+    && cp "$schedulers/scheduling_unipc_multistep.py" "$schedulers/scheduling_unipc_multistep_mlu.py" \
+    && patch --fuzz=0 -d "$schedulers" -p1 < /tmp/unipc-0302_MLU590.patch \
+    && mkdir "$root" \
+    && ln -s /opt/tianyi/flux2/accelerate* "$root/"
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
