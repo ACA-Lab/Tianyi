@@ -1,0 +1,56 @@
+{
+  "checkpoint": {
+    "repo_id": "hakurei/waifu-diffusion-v1-4",
+    "revision": "6b239e9a5f0cdeba45131cde0fade1753179da4f",
+    "filename": "wd-1-4-anime_e1.ckpt"
+  },
+  "pipeline_config": {
+    "repo_id": "AI-ModelScope/stable-diffusion-2",
+    "revision": "10c1b4bed6a95ccc82f3710e71e072b1bdf54643",
+    "files": {
+      "feature_extractor/preprocessor_config.json": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2",
+      "model_index.json": "14d34c52a8afbe01d22767226074ebb4367b59fe817cd7428e1d099125b7e34b",
+      "scheduler/scheduler_config.json": "4cd9b9597ca64549df35016ca02bd3450ecbac70ccd8b0465b018be4ba54fe4b",
+      "text_encoder/config.json": "6b34b0bf6cff02e2afe88145740ef5e0316caf7add8307c8ec0b021a7923cc42",
+      "unet/config.json": "f1f1490e14c8653a58521fe42d26d23ff4df9a760ff0f803c913a2372b3e2999",
+      "vae/config.json": "d69281aa3f6a0f3c41aaf6778e35464fc6ee8a92e6ac8a8b1eb679f6df6423eb"
+    }
+  },
+  "tokenizer": {
+    "repo_id": "black-forest-labs/FLUX.1-Kontext-dev",
+    "revision": "5c690de7673c75afa6fa81d0f5f198216f088d33",
+    "files": {
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "42f7827770491fb6c61962b9be49cb0552a93c17140d74098631861d90d5fd0c",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    }
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "v_prediction",
+    "timestep_spacing": "leading",
+    "steps_offset": 1,
+    "clip_sample": false,
+    "clip_sample_range": 1.0,
+    "dynamic_thresholding_ratio": 0.995,
+    "rescale_betas_zero_snr": false,
+    "sample_max_value": 1.0,
+    "thresholding": false
+  },
+  "sampling": {
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "num_images_per_prompt": 1,
+    "generator_device": "cpu"
+  }
+}
