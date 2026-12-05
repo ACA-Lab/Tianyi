@@ -5453,3 +5453,12 @@ RUN root=/opt/tianyi/zipmo \
         fire==0.7.1 termcolor==2.5.0 jaxtyping==0.3.7 wadler-lindig==0.1.7 \
     && PYTHONPATH="$root:$root/deps" python -c "from zipmo.planner import ZipMoPlanner_Sparse; from scripts.eval import compute_metrics"
 LABEL io.github.aca-lab.tianyi.zipmo=1
+
+ARG SAIL_RECON_REVISION=9045ec5ebe3f5b16af62376ee0782907532b5120
+RUN root=/opt/tianyi/sail-recon \
+    && source="sail-recon-$SAIL_RECON_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HKUST-SAIL/sail-recon/tar.gz/$SAIL_RECON_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/sailrecon" \
+    && PYTHONPATH="$root" python -c "from sailrecon.models.sail_recon import SailRecon"
+LABEL io.github.aca-lab.tianyi.sail-recon=1

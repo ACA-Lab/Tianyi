@@ -2185,6 +2185,11 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-sail-recon)
+                required_label=io.github.aca-lab.tianyi.sail-recon
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sail-recon)
+                ;;
             a100-cu124-zipmo|a100-cu124-zipmo-cpu)
                 required_label=io.github.aca-lab.tianyi.zipmo
                 required_value=1
