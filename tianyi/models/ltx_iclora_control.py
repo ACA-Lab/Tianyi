@@ -35,10 +35,12 @@ def run_control_workflow(
     graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory() as directory:
         work = Path(directory)
-        prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
-        controls = prepare_controls(requests, work / "input", config)
         if prepare_server:
             prepare_server(work, config)
+        prepare_workspace(
+            work, config["models"], custom_nodes=config.get("custom_nodes")
+        )
+        controls = prepare_controls(requests, work / "input", config)
         with comfy_server(work, config["server_args"]) as server:
             for index, (request, (reference, clip)) in enumerate(
                 zip(requests, controls, strict=True)
