@@ -21,6 +21,15 @@ RUN . /tmp/ip-adapter.env \
         curl -fsSL "$release/ip_adapter/$file" -o "$package/$file" || exit 1; \
     done \
     && curl -fsSL "$release/LICENSE" -o "$package/LICENSE"
+COPY deci-v1.env /tmp/deci-v1.env
+RUN . /tmp/deci-v1.env \
+    && release="https://huggingface.co/Deci/DeciDiffusion-v1-0/resolve/$DECI_V1_REVISION" \
+    && packages=$("$MLU_PYTHON" -c 'import sysconfig; print(sysconfig.get_path("purelib"))') \
+    && mkdir -p "$packages/deci_v1" \
+    && curl -fsSL --max-time 60 "$release/pipeline.py" -o "$packages/deci_v1/__init__.py" \
+    && sed -i '1i# Modified by Tianyi to use the current Diffusers import path.' "$packages/deci_v1/__init__.py" \
+    && sed -i 's/from diffusers.models.transformer_2d import/from diffusers.models.transformers.transformer_2d import/' "$packages/deci_v1/__init__.py" \
+    && curl -fsSL --max-time 60 "$release/LICENSE-MODEL.md" -o "$packages/deci_v1/LICENSE-MODEL.md"
 RUN printf '#!/bin/sh\nexec "%s" "$@"\n' "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-python \
     && chmod 755 /usr/local/bin/tianyi-mlu-python
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/imgedit \
