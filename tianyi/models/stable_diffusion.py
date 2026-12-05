@@ -37,7 +37,13 @@ def load_pipeline(config, device="cuda:0", *, upcast_vae=False, **components):
 
 
 def load_single_file(
-    config, device="cuda:0", *, scheduler_class=None, upcast_vae=False, **components
+    config,
+    device="cuda:0",
+    *,
+    scheduler_class=None,
+    upcast_vae=False,
+    clip_directory=None,
+    **components,
 ):
     checkpoint = hf_hub_download(**config["checkpoint"])
     original_config = hf_hub_download(**config["original_config"])
@@ -49,19 +55,21 @@ def load_single_file(
             torch_dtype=torch.float16,
             local_files_only=True,
         )
-    encoder = download_component(
-        config["clip"], "text_encoder", ["config.json", "model.safetensors"]
-    )
-    tokens = download_component(
-        config["clip"],
-        "tokenizer",
-        [
-            "vocab.json",
-            "merges.txt",
-            "special_tokens_map.json",
-            "tokenizer_config.json",
-        ],
-    )
+    encoder = tokens = clip_directory
+    if encoder is None:
+        encoder = download_component(
+            config["clip"], "text_encoder", ["config.json", "model.safetensors"]
+        )
+        tokens = download_component(
+            config["clip"],
+            "tokenizer",
+            [
+                "vocab.json",
+                "merges.txt",
+                "special_tokens_map.json",
+                "tokenizer_config.json",
+            ],
+        )
     text_encoder = CLIPTextModel.from_pretrained(
         encoder, torch_dtype=torch.float16, local_files_only=True
     )
