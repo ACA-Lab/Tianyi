@@ -1,0 +1,27 @@
+{
+  "checkpoint": {
+    "repo_id": "kpsss34/FHDR_Uncensored",
+    "revision": "c18209de1387d7de8c0b34e13f6c536e5b469d3d",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_encoder/*",
+      "text_encoder_2/*",
+      "tokenizer/*",
+      "tokenizer_2/*",
+      "transformer/*",
+      "vae/*"
+    ]
+  },
+  "dtype": "float16",
+  "cpu_offload": true,
+  "upcast_vae": true,
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": ""
+  }
+}
