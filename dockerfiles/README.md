@@ -25,4 +25,4 @@ docker build -f dockerfiles/Dockerfile_MLU590 \
 
 The MLU590 image uses the vendor's MMCV build in `/torch/venv3/pytorch_infer` for [GenEval scoring](../evaluation/geneval/README.md#mlu590). [ImgEdit scoring](../evaluation/imgedit/README.md#mlu590) uses Cambricon FlashAttention `2.7.4+mlu0.16.1.pt2.9` from the base image and its own pinned Transformers packages.
 
-[Flex.1-alpha-Redux inference](../tianyi/platforms/MLU_590/flex_1_alpha_redux/README.md) · [GenEval on MLU590](../evaluation/geneval/README.md#mlu590)
+[Flex.1-alpha-Redux inference](../tianyi/platforms/MLU_590/flex_1_alpha_redux/README.md) · [GenEval on MLU590](../evaluation/geneval/README.md#mlu590) · [VBench I2V on MLU590](../evaluation/vbench_i2v/README.md#mlu590)

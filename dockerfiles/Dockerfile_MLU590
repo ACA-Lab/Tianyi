@@ -79,11 +79,12 @@ RUN . /tmp/evaluator-sources.env \
         | tar -xz -C /opt/cotracker --strip-components=1 --wildcards '*/hubconf.py' '*/cotracker' '*/LICENSE.md' \
     && "$MLU_PYTHON" -m venv --without-pip --system-site-packages /opt/tianyi/vbench \
     && judge=/opt/tianyi/vbench/bin/python \
+    && packages=$("$judge" -c 'import sysconfig; print(sysconfig.get_path("purelib"))') \
+    && "$MLU_PYTHON" -c 'import sysconfig; print(sysconfig.get_path("purelib"))' > "$packages/cambricon-runtime.pth" \
     && "$MLU_PYTHON" -c 'from importlib.metadata import version; print("torch==" + version("torch")); print("torchvision==" + version("torchvision"))' > /tmp/vbench-torch.txt \
     && "$judge" -m pip install --no-cache-dir -c /tmp/vbench-torch.txt -r /tmp/requirements-vbench-i2v_MLU590.txt \
     && "$judge" -m pip install --no-cache-dir --no-deps \
         dreamsim==0.2.1 open-clip-torch==3.3.0 peft==0.5.0 transformers==4.33.2 vbench==0.1.5 \
-    && packages=$("$judge" -c 'import sysconfig; print(sysconfig.get_path("purelib"))') \
     && ln -s /opt/cotracker "$packages/cotracker" \
     && patch -d "$packages" -p1 < /tmp/vbench_i2v_MLU590.patch \
     && rm "$packages/cotracker" \
