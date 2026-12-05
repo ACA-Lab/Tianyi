@@ -2383,6 +2383,14 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-game-editing)
+                required_label=io.github.aca-lab.tianyi.game-editing
+                required_value=1
+                game=/opt/tianyi/game-editing
+                runtime_env=(--shm-size=16g
+                             -e PYTHONPATH="$game:$game/examples/wanvideo/model_inference:/opt/tianyi/cosmos-predict2:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/flash-attn"
+                             -e DIFFSYNTH_SKIP_DOWNLOAD=true)
+                ;;
             a100-cu124-scail-preview)
                 required_label=io.github.aca-lab.tianyi.scail-preview
                 required_value=1

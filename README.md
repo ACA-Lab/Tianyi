@@ -250,6 +250,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Ligne Claire Anime Diffusion (M000261)](tianyi/models/ligne_claire_anime_diffusion/) | [infer.py](tianyi/models/ligne_claire_anime_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Bria FIBO (M000262)](tianyi/models/bria_fibo/) | [infer.py](tianyi/models/bria_fibo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [Bria FIBO Edit RMBG (M000263)](tianyi/models/fibo_edit_rmbg/) | [infer.py](tianyi/models/fibo_edit_rmbg/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.386 |
+| [Game Editing (M000265)](tianyi/models/game_editing/) | [infer.py](tianyi/models/game_editing/infer.py) | [evaluate.py · Synthetic G-buffer VBench 10D](evaluation/game_editing/evaluate.py) | 0.45433205718274855 |
 | [Medical GenSR LIDC-normal x4 (M000266)](tianyi/models/medical_gensr_lidc_x4/) | [infer.py](tianyi/models/medical_gensr_lidc_x4/infer.py) | [evaluate.py · 100-slice CT super-resolution](evaluation/covid_ct_sr/evaluate.py) | 23.485343100513024 |
 | [R3GAN CIFAR-10 (M000267)](tianyi/models/r3gan_cifar10/) | [infer.py](tianyi/models/r3gan_cifar10/infer.py) | [evaluate.py · CIFAR-10 airplane KID](evaluation/cifar10_kid/evaluate.py) | 0.00045970010653409194 |
 | [R3GAN FFHQ 256 (M000268)](tianyi/models/r3gan_ffhq256/) | [infer.py](tianyi/models/r3gan_ffhq256/infer.py) | [evaluate.py · Clean-FID KID U-statistic (63 portraits)](evaluation/clean_fid/evaluate.py) | 0.04739692844231014 |
