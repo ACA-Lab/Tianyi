@@ -1,0 +1,13 @@
+--- a/comfy_kitchen/backends/triton/__init__.py
++++ b/comfy_kitchen/backends/triton/__init__.py
+@@ -41,6 +41,10 @@
+ _TRITON_ERROR = None
+ 
+ try:
++    _triton_device_available = torch.cuda.is_available() or (
++        hasattr(torch, "xpu") and torch.xpu.is_available())
++    if not _triton_device_available:
++        raise ImportError("Triton backend requires an available CUDA or XPU device")
+     import triton  # noqa: F401
+     from comfy_kitchen.backends.eager.quantization import (
+         quantize_and_rotate_rowwise as _eager_quantize_and_rotate_rowwise,

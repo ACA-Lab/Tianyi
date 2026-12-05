@@ -1,0 +1,31 @@
+--- a/comfy/k_diffusion/sampling.py
++++ b/comfy/k_diffusion/sampling.py
+@@ -152,8 +152,8 @@
+ def sigma_to_half_log_snr(sigma, model_sampling):
+     """Convert sigma to half-logSNR log(alpha_t / sigma_t)."""
+     if isinstance(model_sampling, comfy.model_sampling.CONST):
+-        # log((1 - t) / t) = log((1 - sigma) / sigma)
+-        return sigma.logit().neg()
++        # Equivalent to -logit(sigma), expressed with MLU-supported log.
++        return (sigma / (1 - sigma)).log().neg()
+     return sigma.log().neg()
+ 
+ 
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -2062,11 +2062,11 @@
+                 return True
+             return False
+ 
+-    props = torch.cuda.get_device_properties(device)
+-
++    # MLU590 exposes BF16 through torch.mlu; never query the CUDA-only API.
+     if is_mlu():
+-        if props.major > 3:
+-            return True
++        return torch.mlu.get_device_properties(device).major > 3
++
++    props = torch.cuda.get_device_properties(device)
+ 
+     if props.major >= 8:
+         return True

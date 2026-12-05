@@ -1,0 +1,89 @@
+"""Generate and score a GenEval run on MLU590."""
+
+import argparse
+import json
+import os
+import subprocess
+from functools import partial
+from pathlib import Path
+
+from evaluate import PROMPTS, ROOT, record_refusals, summarize, write_requests
+
+MODELS = ROOT / "tianyi/platforms/MLU_590"
+SCORER = (ROOT / "scripts/run_mlu590.sh", "--score")
+
+
+def evaluate(model, directory, count):
+    config_path = ROOT / "tianyi/models" / model / "config.json"
+    config = json.loads(config_path.read_text())
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
+    directory.mkdir(parents=True, exist_ok=True)
+
+    read_prompts = f"import sys; sys.stdout.write(open({PROMPTS!r}).read())"
+    metadata = subprocess.check_output(
+        [*SCORER, "-c", read_prompts], env=env, text=True
+    ).splitlines()
+    indices = config.get("geneval_rows", range(count))
+    prompts = [json.loads(metadata[index]) for index in indices[:count]]
+    if len(prompts) != count:
+        raise ValueError(f"Expected {count} GenEval prompts, found {len(prompts)}")
+
+    fixture = config.get("geneval_references")
+    write_requests(
+        directory,
+        prompts,
+        with_references=bool(fixture),
+        overrides=config.get("geneval_request_overrides"),
+    )
+
+    run = partial(subprocess.run, env=env, check=True)
+    requests = "/outputs/requests.jsonl"
+    if fixture:
+        run(
+            [
+                *SCORER,
+                "-m",
+                "evaluation.geneval.coco_references",
+                Path("evaluation/geneval") / fixture,
+                requests,
+            ]
+        )
+    run([MODELS / model / "run.sh", "--requests", requests])
+    run(
+        [
+            *SCORER,
+            "-m",
+            "evaluation.geneval._detect",
+            "/outputs/images",
+            "/outputs/geneval_results.jsonl",
+        ]
+    )
+
+    results = directory / "geneval_results.jsonl"
+    record_refusals(directory, results, prompts)
+    metrics = summarize(results, prompts)
+    (directory / "geneval_metrics.json").write_text(
+        json.dumps(metrics, indent=2) + "\n"
+    )
+    return metrics
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--output-dir", type=Path, help="Parent directory for the run")
+    parser.add_argument("--smoke", action="store_true", help="Score the first prompt")
+    args = parser.parse_args()
+    if not (MODELS / args.model / "run.sh").is_file():
+        parser.error(f"Model {args.model!r} has no MLU590 inference entry")
+
+    base = args.output_dir or Path("outputs") / args.model
+    directory = base / ("geneval-smoke-mlu590" if args.smoke else "geneval100-mlu590")
+    metrics = evaluate(args.model, directory, 1 if args.smoke else 100)
+    print(
+        f"GenEval ({metrics['geneval_records']} images): {metrics['geneval_overall']:.5f} · {directory}"
+    )
+
+
+if __name__ == "__main__":
+    main()
