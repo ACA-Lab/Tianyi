@@ -1,0 +1,29 @@
+{
+  "checkpoint": {
+    "repo_id": "nvidia/Cosmos-Predict2-14B-Video2World",
+    "revision": "03b03a377fede782647afac998f674d9f358e319",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*.json",
+      "tokenizer/spiece.model",
+      "transformer/*",
+      "vae/*"
+    ]
+  },
+  "sampling": {
+    "width": 1280,
+    "height": 704,
+    "num_frames": 93,
+    "num_inference_steps": 35,
+    "guidance_scale": 7.0,
+    "fps": 16,
+    "max_sequence_length": 512,
+    "sigma_conditioning": 0.0001,
+    "negative_prompt": "The video captures a series of frames showing ugly scenes, static with no motion, motion blur, over-saturation, shaky footage, low resolution, grainy texture, pixelated images, poorly lit areas, underexposed and overexposed scenes, poor color balance, washed out colors, choppy sequences, jerky movements, low frame rate, artifacting, color banding, unnatural transitions, outdated special effects, fake elements, unconvincing visuals, poorly edited content, jump cuts, visual noise, and flickering. Overall, the video is of poor quality.",
+    "output_type": "pil"
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_subset14_nonformal_proxy",
+  "vbench_i2v_guardrail_refusal": "vbench-i2v-15-014"
+}
