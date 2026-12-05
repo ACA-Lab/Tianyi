@@ -1,0 +1,51 @@
+{
+  "model": {
+    "repo_id": "shuolin/HyperMotion",
+    "revision": "60525fe2b7641939595c24b77bbf62ace99eca10"
+  },
+  "tokenizer": {
+    "repo_id": "google/umt5-xxl",
+    "revision": "66cb9e7e85526fe440a945569e42c72fb6cbc0ad",
+    "allow_patterns": [
+      "special_tokens_map.json",
+      "spiece.model",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "source_revision": "4b41630d3b8714d9aba03b92e7664100ed435905",
+  "vae": {
+    "temporal_compression_ratio": 4,
+    "spatial_compression_ratio": 8
+  },
+  "text_encoder": {
+    "text_length": 512,
+    "vocab": 256384,
+    "dim": 4096,
+    "dim_attn": 4096,
+    "dim_ffn": 10240,
+    "num_heads": 64,
+    "num_layers": 24,
+    "num_buckets": 32,
+    "shared_pos": false,
+    "dropout": 0.0
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "shift": 5.0,
+    "use_dynamic_shifting": false,
+    "base_shift": 0.5,
+    "max_shift": 1.15,
+    "base_image_seq_len": 256,
+    "max_image_seq_len": 4096
+  },
+  "sampling": {
+    "height": 832,
+    "width": 480,
+    "num_frames": 33,
+    "num_inference_steps": 15,
+    "guidance_scale": 6.0,
+    "negative_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，残缺的脚，没有脚的腿，杂乱的背景，三条腿，背景人很多，倒着走，模糊，突变，变形，失真"
+  },
+  "fps": 16
+}

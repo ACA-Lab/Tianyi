@@ -2078,6 +2078,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers457:/opt/tianyi/wan22-torch25
                              -e TOKENIZERS_PARALLELISM=false -e FORCE_QWENVL_VIDEO_READER=torchvision)
                 ;;
+            a100-cu124-hypermotion)
+                required_label=io.github.aca-lab.tianyi.cogvideox039
+                required_value=1
+                runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-diffusers036-tr457)
                 required_label=io.github.aca-lab.tianyi.cogvideox039
                 required_value=1
