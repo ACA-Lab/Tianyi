@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "folder": "diffusion_models",
+      "filename": "DarkBeast-Klein9b-V2-BFS-BF16-ComfyUI.safetensors",
+      "repo_id": "kkangnom/FLUX.2-klein-9B-Blitz-ComfyUI",
+      "revision": "baede6203f20251d6a4474b18477be9884cb8056"
+    },
+    {
+      "folder": "text_encoders",
+      "filename": "split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors",
+      "repo_id": "Comfy-Org/Flux-2-Klein-9B",
+      "revision": "1138ce884c8e977cdacacbe779784fec4426bb3f"
+    },
+    {
+      "folder": "vae",
+      "filename": "split_files/vae/flux2-vae.safetensors",
+      "repo_id": "Comfy-Org/Flux-2-Klein-4B",
+      "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965"
+    }
+  ],
+  "server_args": [],
+  "custom_nodes": "/opt/tianyi/rmbg-nodes"
+}

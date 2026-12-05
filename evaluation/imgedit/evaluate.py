@@ -33,9 +33,9 @@ def main(
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     launcher = ROOT / "scripts/run_a100.sh"
     benchmark_args = ["1" if args.smoke else "50"]
-    task_file = Path("tianyi/models") / args.model / settings
-    if (ROOT / task_file).is_file():
-        benchmark_args.append(str(task_file))
+    task_file = ROOT / "tianyi/models" / args.model / settings
+    if task_file.is_file():
+        benchmark_args.append(str(task_file.relative_to(ROOT)))
     descriptions = (
         Path("evaluation") / benchmark / "source_descriptions" / f"{args.model}.json"
     )

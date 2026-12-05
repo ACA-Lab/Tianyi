@@ -24,10 +24,11 @@ def prepare_rmbg(work, config):
     config["server_args"].extend(["--base-directory", str(work)])
 
 
-if __name__ == "__main__":
+def run_head_swap(model_dir, description, *, load_workflow=None):
     run_image_workflow(
-        Path(__file__).resolve().parent,
-        __doc__,
+        model_dir,
+        description,
+        load_workflow=load_workflow,
         image_node=("76", "81"),
         prompt_node="117",
         seed_nodes=("110",),
@@ -35,3 +36,7 @@ if __name__ == "__main__":
         copy_input=True,
         prepare_adapter=prepare_rmbg,
     )
+
+
+if __name__ == "__main__":
+    run_head_swap(Path(__file__).resolve().parent, __doc__)
