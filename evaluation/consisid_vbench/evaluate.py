@@ -57,6 +57,7 @@ def main():
             fixture["prompt"],
             "--expected-frames",
             "49",
+            "--framewise-background",
             "--output",
             "/outputs/vbench_metrics.json",
         ],

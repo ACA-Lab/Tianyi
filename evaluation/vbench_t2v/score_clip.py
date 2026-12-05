@@ -11,7 +11,7 @@ from evaluation.vbench_t2v._custom_score import DIMENSIONS
 from evaluation.vbench_t2v._score import framewise_background, judges
 
 
-def score_clip(video, prompt, work, *, expected_frames):
+def score_clip(video, prompt, work, *, expected_frames, framewise=False):
     import torch
 
     decoded = decode_all_frames(video)
@@ -23,7 +23,8 @@ def score_clip(video, prompt, work, *, expected_frames):
     import vbench
     from vbench import VBench
 
-    framewise_background()
+    if framewise:
+        framewise_background()
     info = Path(vbench.__file__).with_name("VBench_full_info.json")
     evaluator = VBench(torch.device("cuda:0"), str(info), str(work))
     scores = {}
@@ -54,6 +55,7 @@ def main():
     parser.add_argument("--video", required=True, type=Path)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--expected-frames", required=True, type=int)
+    parser.add_argument("--framewise-background", action="store_true")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     output = args.output.resolve()
@@ -62,6 +64,7 @@ def main():
         args.prompt,
         output.parent / "vbench",
         expected_frames=args.expected_frames,
+        framewise=args.framewise_background,
     )
     output.write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))
