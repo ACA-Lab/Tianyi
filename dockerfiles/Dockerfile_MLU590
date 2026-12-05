@@ -162,6 +162,13 @@ RUN . /tmp/video-sources.env \
     && ln -s "$nodes/GGUF" /opt/tianyi/ltx-gguf/custom_nodes/GGUF \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-gguf \
         gguf==0.13.0
+RUN root=/opt/tianyi/comfy-gguf \
+    && mkdir -p "$root/custom_nodes" \
+    && ln -s /opt/tianyi/ltx-gguf/custom_nodes/GGUF "$root/custom_nodes/GGUF" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" Pillow==11.0.0 \
+    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 TIANYI_MLU_COMFY_GGUF=1\nexec "%s" "$@"\n' \
+        "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-comfy-gguf \
+    && chmod 755 /usr/local/bin/tianyi-mlu-comfy-gguf
 COPY --from=ltx_ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 COPY --from=ltx_ffmpeg42 /opt/ffmpeg42 /opt/tianyi/ffmpeg42
 COPY ltx097-tricks.py /tmp/

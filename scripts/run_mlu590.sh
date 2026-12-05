@@ -47,7 +47,7 @@ case "${1:-}" in
             -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --flux2|--flux2-kv|--wan-vace|--qwen-edit-causal|--vbench|--ltx|--comfy-ltx)
+    --flux2|--flux2-kv|--wan-vace|--qwen-edit-causal|--vbench|--ltx|--comfy-ltx|--comfy-gguf)
         runtime=(--entrypoint "/usr/local/bin/tianyi-mlu-${1#--}" --device "/dev/cambricon_ipcm$card")
         shift
         ;;
