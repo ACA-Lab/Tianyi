@@ -188,6 +188,13 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/livetalk-deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn
                              -e TOKENIZERS_PARALLELISM=false)
                 ;;
+            a100-cu124-vista4d)
+                required_label=io.github.aca-lab.tianyi.vista4d
+                required_value=1
+                vista=/opt/tianyi/vista4d
+                runtime_env=(--shm-size=16g
+                             -e PYTHONPATH="$vista:$vista/deps:/opt/tianyi/transformers457:/opt/tianyi/krea2-diffsynth/deps")
+                ;;
             a100-cu124-videocof)
                 required_label=io.github.aca-lab.tianyi.videocof
                 required_value=1

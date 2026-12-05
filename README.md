@@ -518,6 +518,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Open Genmoji (M000596)](tianyi/models/open_genmoji/) | [infer.py](tianyi/models/open_genmoji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.93125 |
 | [Diffusion-As-Shader (M000597)](tianyi/models/diffusion_as_shader/) | [infer.py](tianyi/models/diffusion_as_shader/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7479170588469353 |
 | [CineScale 1.3B T2V (M000598)](tianyi/models/cinescale_1_3b/) | [infer.py](tianyi/models/cinescale_1_3b/infer.py) | [evaluate.py · VBench T2V 17-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.6435900256933094 |
+| [Vista4D (M000599)](tianyi/models/vista4d/) | [infer.py](tianyi/models/vista4d/infer.py) | [evaluate.py · 15-clip frame/text CLIP proxy](evaluation/vista4d_camera/evaluate.py) | 0.2780101239681244 |
 | [Z-Image Turbo SDA (M000600)](tianyi/models/z_image_turbo_sda/) | [infer.py](tianyi/models/z_image_turbo_sda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [ActionMesh (M000601)](tianyi/models/actionmesh/) | [infer.py](tianyi/models/actionmesh/infer.py) | [evaluate.py · ActionBench1 CD-3D/CD-4D/CD-Motion](evaluation/actionmesh_actionbench/evaluate.py) | 0.056 / 0.094 / 0.194 |
 | [DINOv2 Large (M000604)](tianyi/models/dinov2_large/) | [infer.py](tianyi/models/dinov2_large/infer.py) | [evaluate.py · iNaturalist image Recall@1](evaluation/inaturalist_images/evaluate.py) | 0.7692307692307693 |

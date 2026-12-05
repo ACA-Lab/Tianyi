@@ -1,0 +1,88 @@
+--- a/diffsynth/pipelines/wan_video_vista4d.py
++++ b/diffsynth/pipelines/wan_video_vista4d.py
+@@ -11,6 +11,7 @@
+ 
+ from ..diffusion import FlowMatchScheduler
+ from ..core import ModelConfig
++from ..core.vram.layers import AutoWrappedModule
+ from ..diffusion.base_pipeline import BasePipeline, PipelineUnit
+ 
+ from ..models.latent_encoder import LatentEncoder
+@@ -128,6 +129,7 @@
+             )
+ 
+             for block in pipe.dit.blocks:
++                block = block.module if hasattr(block, "module") else block
+                 # Camera encoder (zero-initialized)
+                 block.cam_encoder = torch.nn.Linear(6, dim)
+                 torch.nn.init.zeros_(block.cam_encoder.weight)
+@@ -136,11 +138,33 @@
+                 block.projector = torch.nn.Linear(dim, dim)
+                 block.projector.weight = torch.nn.Parameter(torch.eye(dim))
+                 block.projector.bias = torch.nn.Parameter(torch.zeros(dim))
++                # These layers are created after generic VRAM wrapping. Manage
++                # them too, so pipeline offload cannot strand them on the CPU.
++                layer_vram = dict(offload_device="cpu", offload_dtype=torch_dtype,
++                                  onload_device="cpu", onload_dtype=torch_dtype,
++                                  preparing_device="cpu", preparing_dtype=torch_dtype,
++                                  computation_device=device, computation_dtype=torch_dtype,
++                                  vram_limit=vram_limit)
++                block.cam_encoder = AutoWrappedModule(block.cam_encoder, **layer_vram)
++                block.projector = AutoWrappedModule(block.projector, **layer_vram)
+ 
+             if vista4d_checkpoint is not None:
+-                missing_keys, unexpected_keys = pipe.dit.load_state_dict(
+-                    torch.load(vista4d_checkpoint, map_location="cpu", weights_only=True), strict=False,
+-                )
++                checkpoint = torch.load(vista4d_checkpoint, map_location="cpu", weights_only=True)
++                # VRAM-managed modules insert `.module` into state_dict paths.
++                # Map every original author key to its unique wrapped key.
++                target_keys = pipe.dit.state_dict().keys()
++                normalized = {}
++                for target_key in target_keys:
++                    logical_key = ".".join(part for part in target_key.split(".") if part != "module")
++                    normalized.setdefault(logical_key, []).append(target_key)
++                translated = {}
++                for key, tensor in checkpoint.items():
++                    candidates = normalized.get(key, [])
++                    if len(candidates) != 1:
++                        raise RuntimeError(f"Cannot uniquely match checkpoint key {key}: {candidates}")
++                    translated[candidates[0]] = tensor
++                print(f"Mapped {len(translated)} of {len(checkpoint)} Vista4D keys into VRAM-managed modules", flush=True)
++                missing_keys, unexpected_keys = pipe.dit.load_state_dict(translated, strict=False)
+                 assert len(unexpected_keys) == 0,\
+                     f"Encountered the following unexpected keys from Vista4D checkpoint: {unexpected_keys}."
+                 print(f"Loaded checkpoint from: {vista4d_checkpoint}")
+@@ -149,7 +173,18 @@
+         if pipe.image_encoder is not None:
+             pipe.image_encoder.model.log_scale = torch.nn.Parameter(pipe.image_encoder.model.log_scale.data.view(1))
+ 
+-        pipe = pipe.to(dtype=torch_dtype, device=device)  # TODO: Will this be a problem for training?
++        # VRAM-managed models are intentionally kept on their offload device.
++        # Moving the whole pipeline here exceeds one A100 before layerwise
++        # preparation can run; the pipeline keeps `device` for intermediates.
++        pipe = pipe.to(dtype=torch_dtype) if any(
++            getattr(module, "vram_management_enabled", False)
++            for module in (pipe.dit, pipe.text_encoder, pipe.vae) if module is not None
++        ) else pipe.to(dtype=torch_dtype, device=device)
++        if any(getattr(module, "vram_management_enabled", False)
++               for module in (pipe.text_encoder, pipe.vae) if module is not None):
++            # The loaded DiT stays on CUDA; move Vista4D's newly initialized
++            # latent and camera modules there while T5/VAE remain offloaded.
++            pipe.dit.to(device=device)
+ 
+         # Unified Sequence Parallel
+         if use_usp:
+--- a/scripts/inference/inference_eval.py
++++ b/scripts/inference/inference_eval.py
+@@ -23,6 +23,10 @@
+         ModelConfig(
+             path=glob(path.join(args.local_model_folder, id.split(":")[0], id.split(":")[1])),
+             skip_download=True,
++            offload_device="cpu", offload_dtype=torch.bfloat16,
++            onload_device="cpu", onload_dtype=torch.bfloat16,
++            preparing_device="cpu", preparing_dtype=torch.bfloat16,
++            computation_device="cuda", computation_dtype=torch.bfloat16,
+         )
+         for id in model_id_with_origin_paths
+     ]

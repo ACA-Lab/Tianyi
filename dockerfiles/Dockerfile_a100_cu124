@@ -5589,3 +5589,17 @@ RUN root=/opt/tianyi/actionmesh \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/triposg:/opt/tianyi/triposg/deps:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/skimage025" \
         /opt/3dtopia-env/bin/python -c "from actionmesh.pipeline import ActionMeshPipeline; from diso import DiffDMC; from pytorch3d import _C"
 LABEL io.github.aca-lab.tianyi.actionmesh=1
+
+ARG VISTA4D_REVISION=0aebdee6384af74868c1ce392719bbe619a405ef
+COPY vista4d-offload.patch /tmp/vista4d-offload.patch
+RUN root=/opt/tianyi/vista4d \
+    && source="Vista4D-$VISTA4D_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Eyeline-Labs/Vista4D/tar.gz/$VISTA4D_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" "$source/scripts" "$source/utils" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vista4d-offload.patch \
+    && rm /tmp/vista4d-offload.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" openexr==3.3.3 natsort==8.4.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/transformers457:/opt/tianyi/krea2-diffsynth/deps" \
+        /opt/python310/bin/python -c "from scripts.preprocess.render_eval import main; from diffsynth.pipelines.wan_video_vista4d import Vista4DPipeline; from transformers import CLIPModel, CLIPProcessor"
+LABEL io.github.aca-lab.tianyi.vista4d=1
