@@ -12,7 +12,8 @@ Use `--control-url` to download the control clip from an HTTPS URL. The original
 ## Evaluation
 
 ```bash
-scripts/run_a100.sh a100-cu117-vbench python -m evaluation.wan21_fun_control_vbench.evaluate \
+scripts/run_a100.sh a100-cu117-xdance python -m evaluation.wan21_fun_control_vbench.evaluate \
+  --ffmpeg /opt/tianyi/xdance/bin/ffmpeg \
   --video /outputs/generated.webp --output /outputs/vbench_metrics.json
 ```
 

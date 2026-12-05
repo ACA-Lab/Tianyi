@@ -19,12 +19,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, required=True, help="Generated WebP")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
     output = args.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     # VBench dispatches by suffix. Decord reads the lossless Matroska container.
     video = output.parent / "wanfun_control_lossless.mp4"
-    encode_ffv1([args.video.resolve()], video, fps=16)
+    encode_ffv1([args.video.resolve()], video, fps=16, ffmpeg=args.ffmpeg)
     workflow = json.loads(WORKFLOW.read_text())
     metrics = score_clip(
         video,
