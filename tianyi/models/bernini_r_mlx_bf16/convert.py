@@ -120,9 +120,34 @@ def vae_tensor(key, tensor, shape):
     return tensor
 
 
-def convert(source, target, state, rename, *, layout=None, split=False):
+def decode_affine_int4(packed, scales, biases, group_size):
+    rows, words = packed.shape
+    shifts = 4 * torch.arange(8, dtype=torch.int64)
+    output = torch.empty((rows, words * 8), dtype=torch.bfloat16)
+    # Limit the temporary FP32 and unpacked integer tensors to 128 rows.
+    for start in range(0, rows, 128):
+        stop = min(start + 128, rows)
+        words_chunk = packed[start:stop].to(torch.int64)
+        values = (words_chunk.unsqueeze(-1) >> shifts) & 15
+        groups = values.reshape(stop - start, -1, group_size).float()
+        scaled = groups * scales[start:stop, :, None].float()
+        decoded = scaled + biases[start:stop, :, None].float()
+        output[start:stop] = decoded.flatten(1)
+    return output
+
+
+def convert(
+    source, target, state, rename, *, layout=None, split=False, affine_group_size=None
+):
     with safe_open(source, framework="pt", device="cpu") as checkpoint:
-        mapping = {key: rename(key) for key in checkpoint.keys()}
+        keys = checkpoint.keys()
+        if affine_group_size:
+            keys = [
+                key
+                for key in keys
+                if key != "freqs" and not key.endswith((".scales", ".biases"))
+            ]
+        mapping = {key: rename(key) for key in keys}
         if (
             len(set(mapping.values())) != len(mapping)
             or set(mapping.values()) != state.keys()
@@ -144,6 +169,14 @@ def convert(source, target, state, rename, *, layout=None, split=False):
                 name = mapping[key]
                 shape = state[name].shape
                 tensor = checkpoint.get_tensor(key)
+                if affine_group_size and tensor.dtype == torch.uint32:
+                    prefix = key.removesuffix(".weight")
+                    tensor = decode_affine_int4(
+                        tensor,
+                        checkpoint.get_tensor(f"{prefix}.scales"),
+                        checkpoint.get_tensor(f"{prefix}.biases"),
+                        affine_group_size,
+                    )
                 if layout:
                     tensor = layout(key, tensor, shape)
                 if tensor.shape != shape:
@@ -159,7 +192,7 @@ def convert(source, target, state, rename, *, layout=None, split=False):
         target.write_text(json.dumps(index, indent=2) + "\n")
 
 
-def convert_bundle(source, metadata, output):
+def convert_bundle(source, metadata, output, *, expert_group_size=None):
     base = output / "wan22_base"
     with torch.device("meta"):
         expert = WanTransformer3DModel.from_config(
@@ -182,6 +215,7 @@ def convert_bundle(source, metadata, output):
             expert_key,
             layout=expert_tensor,
             split=True,
+            affine_group_size=expert_group_size,
         )
     convert(
         source / "t5_encoder.safetensors",

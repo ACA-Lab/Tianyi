@@ -1,0 +1,57 @@
+{
+  "model": {
+    "repo_id": "mlx-community/Bernini-R-int4",
+    "revision": "cde3acb70d220f8f4ae29cf844108bddcde0376d",
+    "allow_patterns": [
+      "high_noise_model.safetensors",
+      "low_noise_model.safetensors",
+      "t5_encoder.safetensors",
+      "vae.safetensors"
+    ]
+  },
+  "base": {
+    "repo_id": "ByteDance/Bernini-R-Diffusers",
+    "revision": "de8c4621d3ac75cc33efe3db8deaed2023e9ac8c",
+    "allow_patterns": [
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer_2/config.json",
+      "vae/config.json"
+    ]
+  },
+  "renderer": {
+    "model_type": "bernini_renderer",
+    "architectures": [
+      "BerniniRendererModel"
+    ],
+    "scratch": true,
+    "skip_transformer_1": false,
+    "skip_transformer_2": false,
+    "switch_dit_boundary": 0.875,
+    "max_sequence_length": 512,
+    "shift": 3.0,
+    "use_unipc": true,
+    "use_src_id_rotary_emb": true,
+    "interpolate_src_id": true,
+    "max_trained_src_id": 5
+  },
+  "sampling": {
+    "task_type": "t2v",
+    "guidance_mode": "t2v_apg",
+    "num_frames": 33,
+    "height": 384,
+    "width": 640,
+    "num_inference_steps": 20,
+    "fps": 16,
+    "flow_shift": 3.0,
+    "max_image_size": 640
+  },
+  "vbench_metric": "vbench_macro_mean_16_proxy_15prompts_33f",
+  "vbench_decoded_frames": 33,
+  "expert_group_size": 64
+}

@@ -28,14 +28,19 @@ def prepare_checkpoint(config):
         with TemporaryDirectory(dir=cache.parent) as directory:
             bundle = Path(directory) / "bundle"
             shutil.copytree(metadata, bundle / "wan22_base")
-            convert_bundle(source, metadata, bundle)
+            convert_bundle(
+                source,
+                metadata,
+                bundle,
+                expert_group_size=config.get("expert_group_size"),
+            )
             bundle.rename(cache)
     return cache
 
 
-def main():
-    requests = read_requests(__doc__)
-    config = json.loads(Path(__file__).with_name("config.json").read_text())
+def main(config_path=Path(__file__).with_name("config.json"), description=__doc__):
+    requests = read_requests(description)
+    config = json.loads(config_path.read_text())
 
     import torch
     from bernini.cli import (
