@@ -111,6 +111,8 @@ RUN . /tmp/video-sources.env \
         | tar -xz -C "$nodes/GGUF" --strip-components=1 \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/${VIDEO_HELPER_SUITE_REVISION}" \
         | tar -xz -C "$nodes/VideoHelperSuite" --strip-components=1 \
+    && mkdir -p /opt/tianyi/ltx-gguf/custom_nodes \
+    && ln -s "$nodes/GGUF" /opt/tianyi/ltx-gguf/custom_nodes/GGUF \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-gguf \
         gguf==0.13.0 opencv-python-headless==4.11.0.86 scipy==1.15.3
 COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch /tmp/

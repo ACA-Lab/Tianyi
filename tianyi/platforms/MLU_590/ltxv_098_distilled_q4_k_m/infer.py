@@ -6,12 +6,11 @@ from pathlib import Path
 from imageio_ffmpeg import get_ffmpeg_exe
 
 from tianyi.models.comfy_video import run_image_workflow
+from tianyi.platforms.MLU_590.comfy_ltx import headless_server
 
 
 def prepare_server(work, config):
-    frontend = work / "web"
-    frontend.mkdir()
-    config["server_args"].extend(("--front-end-root", frontend))
+    headless_server(work, config)
     os.environ["VHS_FORCE_FFMPEG_PATH"] = get_ffmpeg_exe()
 
 

@@ -15,6 +15,12 @@ from tianyi.models.comfy_video import (
 )
 
 
+def headless_server(work, config):
+    frontend = work / "web"
+    frontend.mkdir()
+    config["server_args"].extend(("--front-end-root", frontend))
+
+
 def run(model, description, *, image_node, format_prompt=str, server_args=()):
     requests = image_requests(description)
     config = json.loads((model / "config.json").read_text())
@@ -30,15 +36,13 @@ def run(model, description, *, image_node, format_prompt=str, server_args=()):
             download_url_to_file(
                 audio["url"], work / "input" / audio["filename"], audio["sha256"]
             )
-        frontend = work / "web"
-        frontend.mkdir()
+        config["server_args"].extend(server_args)
+        headless_server(work, config)
         budget = work / "weight_budget"
         budgets = config.get("weight_budget_mib")
         if budgets:
             os.environ["TIANYI_LTX_WEIGHT_BUDGET"] = str(budget)
-        with comfy_server(
-            work, [*config["server_args"], *server_args, "--front-end-root", frontend]
-        ) as server:
+        with comfy_server(work, config["server_args"]) as server:
             for index, request in enumerate(requests):
                 if budgets:
                     budget.write_text(str(int(budgets[min(index, 1)] * 1024**2)))
