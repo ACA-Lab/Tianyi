@@ -1,0 +1,25 @@
+{
+  "high_adapter": {
+    "repo_id": "Aisha-AI-Official/wan2.2-bbc-handjob-wideview",
+    "revision": "a7cd6a5fabe86a3d7adbea137647c49866cea7de",
+    "filename": "bbc_handjob_wideview_000000200_high_noise.safetensors"
+  },
+  "low_adapter": {
+    "repo_id": "Aisha-AI-Official/backups",
+    "revision": "61c811028bbe170f888b89031286905db2116716",
+    "filename": "DR34ML4Y_I2V_14B_LOW_V2.safetensors"
+  },
+  "flow_shift": 4.0,
+  "generator_device": "cpu",
+  "resize_condition_image": true,
+  "sampling": {
+    "width": 288,
+    "height": 448,
+    "num_frames": 17,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "negative_prompt": "nudity, explicit content, sexual activity, violence, deformed face, extra limbs",
+    "output_type": "np"
+  },
+  "fps": 8
+}
