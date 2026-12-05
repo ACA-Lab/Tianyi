@@ -1,0 +1,13 @@
+--- a/up2you/models/encoder/dinov2_wrapper.py
++++ b/up2you/models/encoder/dinov2_wrapper.py
+@@ -1 +1,3 @@
++import os
++
+ import torch
+@@ -43,3 +45,5 @@
+     def _build_dinov2(self, model_name: str):
+-        model = torch.hub.load('facebookresearch/dinov2', model_name, pretrained=True)
++        model = torch.hub.load(
++            os.environ["TIANYI_DINOV2_SOURCE"], model_name, source="local", pretrained=True
++        )
+         return model

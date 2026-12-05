@@ -5406,3 +5406,24 @@ RUN root=/opt/tianyi/nv-generate \
         monai==1.5.0 nibabel==5.3.2 fire==0.7.1 termcolor==2.5.0 gdown==5.2.0 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1 \
     && rm /tmp/nv-generate-ixi-fid.patch
 LABEL io.github.aca-lab.tianyi.nv-generate=1
+
+# UP2You reuses the geometry runtime, PyTorch3D and the Torch 2.6 scatter wheel.
+ARG UP2YOU_REVISION=626ed9fb63edc095ad63336c4e8887d83069c9ab
+ARG UP2YOU_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
+COPY up2you-dinov2.patch /tmp/up2you-dinov2.patch
+RUN root=/opt/tianyi/up2you \
+    && source="UP2You-$UP2YOU_REVISION" \
+    && dino="dinov2-$UP2YOU_DINOV2_REVISION" \
+    && mkdir -p "$root/dinov2" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zcai0612/UP2You/tar.gz/$UP2YOU_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference_low_gpu.py" "$source/up2you" "$source/core" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/dinov2/tar.gz/$UP2YOU_DINOV2_REVISION" \
+        | tar xz -C "$root/dinov2" --strip-components=1 "$dino/LICENSE" "$dino/hubconf.py" "$dino/dinov2" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/up2you-dinov2.patch \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        "https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.6.0_cu124/kaolin-0.18.0-cp310-cp310-linux_x86_64.whl" \
+        fvcore==0.1.5.post20221221 yacs==0.1.8 termcolor==2.5.0 smplx==0.1.28 kornia==0.7.4 kornia-rs==0.1.14 \
+        rich==13.9.3 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
+    && printf 'from . import utils\n' > "$root/deps/kaolin/__init__.py" \
+    && rm /tmp/up2you-dinov2.patch
+LABEL io.github.aca-lab.tianyi.up2you=1

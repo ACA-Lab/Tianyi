@@ -2176,6 +2176,16 @@ case "$profile" in
                 runtime_env=(--shm-size=24g -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
                              -e PYTHONPATH=/opt/tianyi/digit:/opt/tianyi/digit/deps:/opt/tianyi/lightning19)
                 ;;
+            a100-cu124-up2you|a100-cu124-up2you-cpu)
+                required_label=io.github.aca-lab.tianyi.up2you
+                required_value=1
+                bin=/opt/3dtopia-env/bin
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/up2you:/opt/tianyi/up2you/deps:/opt/tianyi/lgm/deps:/opt/tianyi/triplanegaussian/deps
+                             -e TIANYI_DINOV2_SOURCE=/opt/tianyi/up2you/dinov2)
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-nv-generate)
                 required_label=io.github.aca-lab.tianyi.nv-generate
                 required_value=1
