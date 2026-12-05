@@ -5515,3 +5515,16 @@ RUN root=/opt/tianyi/matrix-game \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/wan22-torch25:/opt/tianyi/skyreels-parallel" /opt/python310/bin/python -c \
         "from parallel_infer import MatrixGameVideoSampler, xfuser; from tools.visualize import save_video; assert xfuser is not None"
 LABEL io.github.aca-lab.tianyi.matrix-game=1
+
+ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
+RUN root=/opt/tianyi/imontage \
+    && source="iMontage-$IMONTAGE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kr1sJFU/iMontage/tar.gz/$IMONTAGE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fastvideo" \
+    && sed -i 's/video_latents\[0\].dtype,/video_latents[0].dtype if video_latents else target_dtype,/' \
+        "$root/fastvideo/models/hunyuan/diffusion/pipelines/pipeline_hunyuan_video.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" loguru==0.7.3 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn:/opt/tianyi/skyreels-deps" /opt/python310/bin/python -c \
+        "from fastvideo.models.hunyuan.inference import HunyuanVideoSampler"
+LABEL io.github.aca-lab.tianyi.imontage=1

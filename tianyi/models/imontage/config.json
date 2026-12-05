@@ -1,0 +1,31 @@
+{
+  "transformer": {
+    "repo_id": "Kr1sJ/iMontage",
+    "revision": "ce35ca99cea019e6efea7aa27810cef3ffaa7704",
+    "filename": "diffusion_pytorch_model.safetensors"
+  },
+  "base": {
+    "repo_id": "FastVideo/FastHunyuan",
+    "revision": "7113d8031b751b8734bdc08d60d2cbe27b16dca2",
+    "allow_patterns": [
+      "text_encoder/*",
+      "text_encoder_2/*.json",
+      "text_encoder_2/merges.txt",
+      "text_encoder_2/model.safetensors",
+      "hunyuan-video-t2v-720p/vae/*"
+    ],
+    "ignore_patterns": ["text_encoder_2/preprocessor_config.json"]
+  },
+  "geneval_rows": [
+    3, 10, 12, 13, 15, 21, 24, 26, 38, 53,
+    59, 63, 64, 68, 74, 75, 78, 90, 92, 94,
+    113, 116, 126, 127, 128, 132, 133, 134, 139, 150,
+    152, 153, 158, 171, 181, 183, 192, 200, 203, 205,
+    208, 209, 210, 216, 221, 231, 233, 246, 249, 252,
+    253, 261, 265, 266, 268, 271, 285, 298, 304, 311,
+    320, 322, 323, 336, 342, 343, 347, 348, 372, 376,
+    377, 384, 386, 393, 400, 404, 406, 412, 413, 417,
+    421, 422, 440, 447, 453, 465, 467, 480, 498, 508,
+    513, 518, 528, 529, 539, 540, 545, 549, 551, 552
+  ]
+}

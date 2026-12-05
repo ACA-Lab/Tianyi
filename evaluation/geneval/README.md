@@ -4,7 +4,7 @@
 python3 evaluation/geneval/evaluate.py --model highrise_mix
 ```
 
-This command reproduces the A100 evaluation from the repository root. It reads the first 100 prompts of the 553-prompt GenEval release in file order and runs one image per prompt on a single GPU. Seed `42 + index` gives seeds 42–141. This subset compares models on the same 80 single-object and 20 two-object requests. The Docker build fetches the official dataset and evaluator at the same revision. [GenEval · 2023](https://github.com/djghosh13/geneval/tree/af4902f24d3ca90ebbb446dd9891a59e0f82725f)
+This command reproduces the A100 evaluation from the repository root. By default it reads the first 100 prompts of the 553-prompt GenEval release in file order. A model can specify its archived row indices in its configuration. The runner generates one image per prompt on a single GPU. Seed `42 + index` gives seeds 42–141. The default subset contains 80 single-object and 20 two-object requests. The Docker build fetches the official dataset and evaluator at the same revision. [GenEval · 2023](https://github.com/djghosh13/geneval/tree/af4902f24d3ca90ebbb446dd9891a59e0f82725f)
 
 The evaluator sends the full batch to the model's inference script, then runs the official Mask2Former and OpenCLIP evaluator in its scoring image. The overall score is the unweighted mean of the accuracy in each represented category. HighRiseMixV2 scored `(77/80 + 8/20) / 2 = 0.68125` in its archived 100-image run. [Image definitions and versions](../../dockerfiles/README.md)
 

@@ -12,14 +12,17 @@ ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = "/opt/geneval/prompts/evaluation_metadata.jsonl"
 
 
-def load_prompts(count):
+def load_prompts(count, indices=None):
+    if indices is not None and len(indices) != count:
+        raise ValueError(f"Expected {count} GenEval row indices, found {len(indices)}")
+    num_rows = max(indices) + 1 if indices else count
     result = subprocess.run(
         [
             ROOT / "scripts/run_a100.sh",
             "a100-cu117-eval",
             "head",
             "-n",
-            str(count),
+            str(num_rows),
             PROMPTS,
         ],
         stdout=subprocess.PIPE,
@@ -27,9 +30,9 @@ def load_prompts(count):
         check=True,
     )
     rows = [json.loads(line) for line in result.stdout.splitlines()]
-    if len(rows) != count:
-        raise ValueError(f"Expected {count} GenEval prompts, found {len(rows)}")
-    return rows
+    if len(rows) != num_rows:
+        raise ValueError(f"Expected {num_rows} GenEval prompts, found {len(rows)}")
+    return [rows[index] for index in indices] if indices else rows
 
 
 def write_requests(directory, prompts, *, with_references=False, overrides=None):
@@ -94,10 +97,11 @@ def summarize(results, prompts):
 
 def evaluate(model, directory, *, smoke=False, full=False):
     count = 1 if smoke else (553 if full else 100)
-    prompts = load_prompts(count)
-    directory.mkdir(parents=True, exist_ok=True)
     config_path = ROOT / "tianyi/models" / model / "config.json"
     config = json.loads(config_path.read_text()) if config_path.is_file() else {}
+    indices = config.get("geneval_rows") if not full else None
+    prompts = load_prompts(count, indices[:count] if indices is not None else None)
+    directory.mkdir(parents=True, exist_ok=True)
     fixture = config.get("geneval_references")
     write_requests(
         directory,
