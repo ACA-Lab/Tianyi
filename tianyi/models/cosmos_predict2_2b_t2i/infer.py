@@ -2,41 +2,21 @@
 
 import argparse
 import json
-from functools import partial
 from pathlib import Path
-from unittest.mock import patch
 
 import torch
-from cosmos_guardrail import cosmos_guardrail
 from diffusers import Cosmos2TextToImagePipeline
 from huggingface_hub import snapshot_download
 
+from tianyi.models.cosmos_predict2_guardrail import load_guardrail
 from tianyi.models.text_to_image import generate_image
-
-
-class CosmosSafetyChecker(cosmos_guardrail.CosmosSafetyChecker):
-    def to(self, *args, **kwargs):
-        # Accelerate expects Module.to() to return the module.
-        super().to(*args, **kwargs)
-        return self
 
 
 def load_pipeline(config):
     source = snapshot_download(**config["checkpoint"])
-    guardrail = snapshot_download(**config["guardrail"])
-    qwen = snapshot_download(**config["guardrail_text"])
-
-    with (
-        patch.object(cosmos_guardrail, "snapshot_download", return_value=guardrail),
-        patch.object(
-            cosmos_guardrail, "Qwen3Guard", partial(cosmos_guardrail.Qwen3Guard, qwen)
-        ),
-    ):
-        checker = CosmosSafetyChecker()
-
     pipe = Cosmos2TextToImagePipeline.from_pretrained(
         source,
-        safety_checker=checker,
+        safety_checker=load_guardrail(),
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )

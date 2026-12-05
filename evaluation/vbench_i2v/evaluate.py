@@ -46,6 +46,8 @@ def main():
         score.extend(["--metric-name", config["vbench_i2v_metric"]])
     if config.get("vbench_i2v_exclude_camera_motion", False):
         score.append("--exclude-camera-motion")
+    if refusal := config.get("vbench_i2v_guardrail_refusal"):
+        score.extend(["--guardrail-refusal", refusal])
     subprocess.run(score, env=judge_env, check=True)
 
 
