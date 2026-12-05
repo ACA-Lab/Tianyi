@@ -25,5 +25,9 @@
   ],
   "sampling": {
     "num_frames": 121
-  }
+  },
+  "weight_budget_mib": [
+    25983.01,
+    25927.0
+  ]
 }
