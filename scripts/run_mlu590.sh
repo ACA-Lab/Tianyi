@@ -66,8 +66,11 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
         shift
         ;;
-    --imgedit)
+    --imgedit|--sd15-controlnet)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card")
+        if [ "$1" = --sd15-controlnet ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        fi
         shift
         ;;
     --imgedit-sdpa)

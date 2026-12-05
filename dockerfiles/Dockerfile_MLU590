@@ -50,6 +50,11 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/i
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imgedit:${PYTHONPATH}\nif [ "$TIANYI_IMGEDIT_SLOW" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/imgedit-slow:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-imgedit \
     && chmod 755 /usr/local/bin/tianyi-mlu-imgedit
+COPY unipc_MLU590.patch /tmp/
+RUN schedulers=/opt/tianyi/imgedit/diffusers/schedulers \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/huggingface/diffusers/v0.37.0/src/diffusers/schedulers/scheduling_unipc_multistep.py" \
+        -o "$schedulers/scheduling_unipc_multistep_mlu.py" \
+    && patch --fuzz=0 -d "$schedulers" -p1 < /tmp/unipc_MLU590.patch
 RUN mkdir /opt/tianyi/imgedit-native \
     && ln -s /opt/tianyi/imgedit/qwen_vl_utils* /opt/tianyi/imgedit-native/
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux2 \
