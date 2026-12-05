@@ -925,6 +925,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Kolors image-to-image (M001047)](tianyi/models/kolors_img2img/) | [infer.py](tianyi/models/kolors_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.552 |
 | [Kolors Inpainting (M001048)](tianyi/models/kolors_inpainting/) | [infer.py](tianyi/models/kolors_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.502 |
 | [Kolors FaceID Plus (M001049)](tianyi/models/kolors_faceid_plus/) | [infer.py](tianyi/models/kolors_faceid_plus/infer.py) | [evaluate.py · COCO ArcFace identity](evaluation/coco_face_identity/evaluate.py) | 0.7365327528192815 |
+| [Kolors IP-Adapter Plus (M001050)](tianyi/models/kolors_ip_adapter_plus/) | [infer.py](tianyi/models/kolors_ip_adapter_plus/infer.py) | [evaluate.py · Fixed-reference GenEval100](evaluation/kolors_ip_adapter_geneval/evaluate.py) | 0.0875 |
 | [Tune-A-VideKO Disney (M001052)](tianyi/models/tuneavideko_disney/) | [infer.py](tianyi/models/tuneavideko_disney/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.540191 |
 | [LAION CLIP ViT-H/14 (M001055)](tianyi/models/laion_clip_h14/) | [infer.py](tianyi/models/laion_clip_h14/infer.py) | [evaluate.py · iNaturalist expected Recall@1](evaluation/inaturalist_text/evaluate.py) | 0.39 |
 | [AsymFLUX.2 Klein 9B (M001056)](tianyi/models/asymflux2_klein_9b/) | [infer.py](tianyi/models/asymflux2_klein_9b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.96875 |

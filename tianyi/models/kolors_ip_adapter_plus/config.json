@@ -1,0 +1,34 @@
+{
+  "base": {
+    "repo_id": "Kwai-Kolors/Kolors-diffusers",
+    "revision": "7e091c75199e910a26cd1b51ed52c28de5db3711",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "tokenizer/*",
+      "text_encoder/*.json",
+      "text_encoder/*fp16*.safetensors",
+      "unet/*.json",
+      "unet/*fp16*.safetensors",
+      "vae/*.json",
+      "vae/*fp16*.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "Kwai-Kolors/Kolors-IP-Adapter-Plus",
+    "revision": "4bfeac623f33f572ea22b903d4c7944dc0788f5c",
+    "allow_patterns": [
+      "ip_adapter_plus_general.bin",
+      "image_encoder/config.json",
+      "image_encoder/pytorch_model.bin"
+    ]
+  },
+  "sampling": {
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0,
+    "negative_prompt": "",
+    "num_images_per_prompt": 1
+  }
+}

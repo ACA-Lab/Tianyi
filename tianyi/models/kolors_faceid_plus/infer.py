@@ -11,7 +11,6 @@ from diffusers import AutoencoderKL, EulerDiscreteScheduler
 from huggingface_hub import snapshot_download
 from insightface.app import FaceAnalysis
 from kolors.models.modeling_chatglm import ChatGLMModel
-from kolors.models.tokenization_chatglm import ChatGLMTokenizer
 from kolors.models.unet_2d_condition import UNet2DConditionModel
 from kolors.pipelines.pipeline_stable_diffusion_xl_chatglm_256_ipadapter_FaceID import (
     StableDiffusionXLPipeline,
@@ -21,13 +20,7 @@ from transformers import CLIPImageProcessor, CLIPVisionModelWithProjection
 
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.insightface_models import extract_pack
-
-
-class KolorsTokenizer(ChatGLMTokenizer):
-    def _pad(self, *args, padding_side=None, **kwargs):
-        if padding_side is not None:
-            self.padding_side = padding_side
-        return super()._pad(*args, **kwargs)
+from tianyi.models.kolors.tokenizer import KolorsTokenizer
 
 
 def load_pipeline(config, *, face_root):
