@@ -5953,3 +5953,17 @@ RUN root=/opt/tianyi/moviigen \
     && python -m compileall -q "$root/wan" \
     && rm /tmp/moviigen.tar.gz
 LABEL io.github.aca-lab.tianyi.moviigen=1
+
+ARG OPEN_SORA_PLAN_V13_REVISION=c41050ae06ef35dd9da531d29431dbea6e53a9d9
+COPY open-sora-plan-v13.patch /tmp/
+RUN root=/opt/tianyi/open-sora-plan-v13 \
+    && source="Open-Sora-Plan-$OPEN_SORA_PLAN_V13_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/PKU-YuanGroup/Open-Sora-Plan/tar.gz/$OPEN_SORA_PLAN_V13_REVISION" -o /tmp/open-sora-plan.tar.gz \
+    && tar -xzf /tmp/open-sora-plan.tar.gz -C "$root" --strip-components=1 "$source/LICENSE" "$source/opensora" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/open-sora-plan-v13.patch \
+    && python -m pip install --no-deps --target "$root/deps" decord==0.6.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/mova/deps:/opt/tianyi/pmrf/wandb" python -c \
+        'from opensora.utils.sample_utils import init_gpu_env, prepare_pipeline' \
+    && rm /tmp/open-sora-plan.tar.gz /tmp/open-sora-plan-v13.patch
+LABEL io.github.aca-lab.tianyi.open-sora-plan-v13=1

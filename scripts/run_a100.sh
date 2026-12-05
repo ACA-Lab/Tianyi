@@ -558,6 +558,13 @@ case "$profile" in
                 runtime_env=(--shm-size=32g -e PYTHONPATH="$opensora:$opensora_deps" -e OMP_NUM_THREADS=8
                              -e GLOO_SOCKET_IFNAME=lo -e NCCL_SOCKET_IFNAME=lo)
                 ;;
+            a100-cu124-open-sora-plan-v13)
+                required_label=io.github.aca-lab.tianyi.open-sora-plan-v13
+                required_value=1
+                opensora=/opt/tianyi/open-sora-plan-v13
+                runtime_env=(-e PYTHONPATH="$opensora:$opensora/deps:/opt/tianyi/mova/deps:/opt/tianyi/pmrf/wandb"
+                             -e WANDB_MODE=disabled -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                ;;
             a100-cu124-musev)
                 required_label=io.github.aca-lab.tianyi.musev
                 required_value=1

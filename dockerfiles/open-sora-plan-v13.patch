@@ -1,0 +1,10 @@
+--- a/opensora/sample/pipeline_inpaint.py
++++ b/opensora/sample/pipeline_inpaint.py
+@@ -3,7 +3,6 @@
+ import os
+ from typing import Callable, Dict, List, Optional, Tuple, Union
+ from dataclasses import dataclass
+-from altair import condition
+ import numpy as np
+ import torch
+ from einops import rearrange
