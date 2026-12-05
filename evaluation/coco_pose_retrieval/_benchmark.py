@@ -42,7 +42,7 @@ def retrieval(matrix):
 
 
 @torch.inference_mode()
-def score(output):
+def score(output, *, device="cuda:0"):
     requests = [
         json.loads(line)
         for line in (output / "requests.jsonl").read_text().splitlines()
@@ -52,13 +52,13 @@ def score(output):
         CLIPModel.from_pretrained(
             MODEL, revision=REVISION, torch_dtype=torch.float16, use_safetensors=True
         )
-        .to("cuda:0")
+        .to(device)
         .eval()
     )
     captions = [row["prompt"] for row in requests]
     inputs = processor(
         text=captions, padding=True, truncation=True, return_tensors="pt"
-    ).to("cuda:0")
+    ).to(device)
     text = model.get_text_features(**inputs).float()
     text /= text.norm(dim=-1, keepdim=True)
     features = []
@@ -67,7 +67,7 @@ def score(output):
         for item in requests[start : start + 5]:
             with Image.open(item["output"]) as image:
                 images.append(image.convert("RGB"))
-        inputs = processor(images=images, return_tensors="pt").to("cuda:0")
+        inputs = processor(images=images, return_tensors="pt").to(device)
         inputs["pixel_values"] = inputs["pixel_values"].half()
         vectors = model.get_image_features(**inputs).float()
         features.append(vectors / vectors.norm(dim=-1, keepdim=True))
@@ -92,10 +92,14 @@ def score(output):
     print(value)
 
 
+def prepare(output):
+    fixtures = json.loads((HERE / "samples.json").read_text())
+    write_requests(output, CocoPose(), coco_sources(output, fixtures))
+
+
 if __name__ == "__main__":
     mode, _model = sys.argv[1:]
     if mode == "prepare":
-        fixtures = json.loads((HERE / "samples.json").read_text())
-        write_requests(OUTPUT, CocoPose(), coco_sources(OUTPUT, fixtures))
+        prepare(OUTPUT)
     else:
         score(OUTPUT)

@@ -3,7 +3,7 @@
 from functools import partial
 from pathlib import Path
 
-from tianyi.platforms.MLU_590.controlnet_sd15_depth_coco25.runtime import configure
+from tianyi.platforms.MLU_590.controlnet import configure
 
 
 def main():

@@ -1,4 +1,4 @@
-"""Configure the archived SD 1.5 Depth runtime."""
+"""Configure SD 1.5 ControlNet runtimes that used only Torch attention."""
 
 import sys
 

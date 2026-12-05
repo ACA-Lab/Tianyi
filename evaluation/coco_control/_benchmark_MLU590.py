@@ -2,7 +2,7 @@
 
 import sys
 
-from tianyi.platforms.MLU_590.controlnet_sd15_depth_coco25.runtime import configure
+from tianyi.platforms.MLU_590.controlnet import configure
 
 from ._benchmark import ConditionImage, run
 from .learned_lines import load_method
