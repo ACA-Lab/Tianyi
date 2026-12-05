@@ -86,6 +86,17 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid)
         shift
         ;;
+    --cpu-image-metrics)
+        devices=()
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench
+            -e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        shift
+        ;;
+    --seedvr2-1p4b)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_MLU_SEEDVR2=1 -e TIANYI_MLU_LTX_CNNL_TF32=1)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

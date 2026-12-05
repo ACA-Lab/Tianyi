@@ -164,7 +164,7 @@ RUN mkdir -p /opt/ComfyUI-LTX \
     && ln -s /opt/tianyi/comfy-ltx-video/av /opt/tianyi/comfy-ltx-video/av.libs \
         /opt/tianyi/comfy-ltx-video/av-*.dist-info /opt/tianyi/comfy-ltx-av17/ \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-control av==18.0.0 \
-    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nif [ "${TIANYI_MLU_WAN_PUSH_IN:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-av17:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_FP8:-}" = 1 ] || [ "${TIANYI_MLU_QWEN_REBALANCE:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_GGUF:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/imgedit:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_CONTROL:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-control:/opt/tianyi/imgedit:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_INGREDIENTS:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-control:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
+    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nif [ "${TIANYI_MLU_WAN_PUSH_IN:-}" = 1 ] || [ "${TIANYI_MLU_SEEDVR2:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-av17:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_FP8:-}" = 1 ] || [ "${TIANYI_MLU_QWEN_REBALANCE:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_GGUF:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/imgedit:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_CONTROL:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-control:/opt/tianyi/imgedit:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_INGREDIENTS:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-control:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-comfy-ltx \
     && chmod 755 /usr/local/bin/tianyi-mlu-comfy-ltx
 COPY ltx-distilled-core.patch /tmp/
@@ -402,5 +402,12 @@ RUN mkdir -p /opt/tianyi/stylegan3-omniart \
     && tar -xzf /tmp/stylegan3-omniart.tgz -C /opt/tianyi/stylegan3-omniart --strip-components=1 --wildcards \
         '*/training/networks_stylegan2.py' '*/torch_utils/*' '*/dnnlib/*' '*/LICENSE.txt' \
     && rm /tmp/stylegan3-omniart.tgz
+
+ARG SEEDVR2_14_REV=a47293eab2562560ac4eaba531bd570bdaf29bca
+COPY seedvr2-1p4b_MLU590.patch /tmp/
+RUN plugin=/opt/tianyi/seedvr2-1p4b/nodes/ComfyUI-SeedVR2-1.4B \
+    && mkdir -p "$plugin" \
+    && curl -fsSL --retry 3 --max-time 120 "https://huggingface.co/lvladikov/SeedVR2-1.4B/resolve/$SEEDVR2_14_REV/comfyui/ComfyUI-SeedVR2-1.4B/__init__.py" -o "$plugin/__init__.py" \
+    && patch --fuzz=0 -d "$plugin" -p1 < /tmp/seedvr2-1p4b_MLU590.patch
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
