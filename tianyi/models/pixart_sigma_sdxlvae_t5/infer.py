@@ -14,7 +14,7 @@ from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     base = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
@@ -39,7 +39,7 @@ def load_pipeline(config):
         local_files_only=True,
     )
     pipe.scheduler = DPMSolverMultistepScheduler.from_config(config["scheduler"])
-    pipe.to("cuda:0")
+    pipe.to(device)
     pipe.vae.float()
     pipe.vae.register_to_config(force_upcast=False)
     return pipe
