@@ -818,6 +818,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [FLUX Dev Panorama LoRA 2 (M000933)](tianyi/models/flux_dev_panorama_2/) | [infer.py](tianyi/models/flux_dev_panorama_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8374999999999999 |
 | [TripoSR-iOS ONNX (M000934)](tianyi/models/triposr_ios/) | [infer.py](tianyi/models/triposr_ios/infer.py) | [evaluate.py · GSO Chamfer-L1](evaluation/gso_triposr_ios/evaluate.py) | 0.2357555976614389 |
 | [JoyVASA (M000936)](tianyi/models/joyvasa/) | [infer.py](tianyi/models/joyvasa/infer.py) | [evaluate.py · VBench I2V, fixed speech audio](evaluation/vbench_i2v/evaluate.py) | 0.7390252854581846 |
+| [JoyAI-Echo (M000937)](tianyi/models/joyai_echo_native/) | [infer.py](tianyi/models/joyai_echo_native/infer.py) | [evaluate.py · VBench 16D visual proxy](evaluation/vbench_t2v/evaluate.py) | 0.6440753518754104 |
 | [JoyAI Image Edit FSDP (M000938)](tianyi/models/joyai_image_edit_native/) | [infer.py](tianyi/models/joyai_image_edit_native/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.842 |
 | [JoyAI Image Edit (M000939)](tianyi/models/joyai_image_edit/) | [infer.py](tianyi/models/joyai_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.822 |
 | [JoyAI Image Edit Plus ComfyUI (M000940)](tianyi/models/joyai_image_edit_plus_comfyui/) | [infer.py](tianyi/models/joyai_image_edit_plus_comfyui/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.734 |

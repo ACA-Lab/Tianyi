@@ -5842,3 +5842,18 @@ RUN root=/opt/tianyi/one-to-all \
         /opt/python310/bin/python -c "import one_to_all_author, one_to_all_author_14b; from wanpose_utils.pose2d import Pose2d" \
     && rm /tmp/one-to-all.tar.gz /tmp/one-to-all-a100.patch
 LABEL io.github.aca-lab.tianyi.one-to-all=1
+
+# JoyAI-Echo includes the author LTX core, pipeline and distillation modules.
+ARG JOYAI_ECHO_REVISION=072cd07c454a2d6bf66957dbf8ddb86cc958dbd7
+RUN root=/opt/tianyi/joyai-echo \
+    && source="JoyAI-Echo-$JOYAI_ECHO_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/jd-opensource/JoyAI-Echo/tar.gz/$JOYAI_ECHO_REVISION" -o /tmp/joyai-echo.tar.gz \
+    && tar -xzf /tmp/joyai-echo.tar.gz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/THIRD_PARTY_NOTICES.md" "$source/inference.py" \
+        "$source/ltx-core/src" "$source/ltx-pipelines/src" "$source/ltx-distillation/src" \
+    && mv "$root/inference.py" "$root/joyai_echo_author.py" \
+    && PYTHONPATH="$root:/opt/tianyi/transformers457:/opt/tianyi/nava/deps" /opt/python310/bin/python -c \
+        'from joyai_echo_author import InferenceConfig, InferenceEngine' \
+    && rm /tmp/joyai-echo.tar.gz
+LABEL io.github.aca-lab.tianyi.joyai-echo=1

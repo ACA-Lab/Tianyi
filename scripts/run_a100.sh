@@ -3030,6 +3030,11 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8)
                 ;;
+            a100-cu124-joyai-echo)
+                required_label=io.github.aca-lab.tianyi.joyai-echo
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/joyai-echo:/opt/tianyi/transformers457:/opt/tianyi/nava/deps)
+                ;;
             a100-cu124-joyai-echo-gguf)
                 required_label=io.github.aca-lab.tianyi.joyai-echo-gguf
                 required_value=1
