@@ -1,0 +1,15 @@
+{
+  "edit_type": "pose_transfer",
+  "roles": [
+    "person",
+    "appearance_person"
+  ],
+  "sample_id_template": "pose-transfer-{position:03d}",
+  "appearance_offset": 25,
+  "instruction": "Transfer the appearance of the reference person to the pose of the source person.",
+  "labels": [
+    "Prompt Compliance",
+    "Visual Naturalness",
+    "Physical & Detail Integrity"
+  ]
+}

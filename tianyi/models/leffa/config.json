@@ -1,0 +1,11 @@
+{
+  "checkpoint": {
+    "repo_id": "franciszzj/Leffa",
+    "revision": "61d3390f444506f052feedb0b243cd5369c29c89"
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "guidance_scale": 2.5,
+    "ref_acceleration": false
+  }
+}

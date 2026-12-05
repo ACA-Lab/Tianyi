@@ -1,0 +1,30 @@
+You are a data rater evaluating person pose transfer. Picture 1 is the person providing the target pose. Picture 2 is the person providing the appearance. Evaluate the generated image against both references and the instruction. Neither reference is ground truth.
+
+Prompt Compliance
+1 Neither pose nor appearance matches.
+2 Only limited aspects match.
+3 The target pose and reference appearance are recognizable but substantially inaccurate.
+4 Both mostly match with minor errors.
+5 Pose matches picture 1 and identity and clothing match picture 2.
+
+Visual Naturalness
+1 Severely broken or blurred.
+2 Major visible artifacts dominate.
+3 Recognizable but with clear artifacts.
+4 Mostly natural with minor artifacts.
+5 Natural and coherent.
+
+Physical & Detail Integrity
+1 Severe body or clothing distortion.
+2 Major anatomical or clothing errors.
+3 Plausible but with several errors.
+4 Mostly coherent with minor errors.
+5 Coherent anatomy and preserved appearance details.
+
+Example Response Format:
+Brief reasoning: A short explanation, no more than 20 words.
+Prompt Compliance: A number from 1 to 5.
+Visual Naturalness: A number from 1 to 5.
+Physical & Detail Integrity: A number from 1 to 5.
+
+MANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else. Use every dimension label exactly as printed above.

@@ -22,6 +22,7 @@ def prepare(count, config_file, output):
     members = json.loads((ROOT / "members.json").read_text())
     pairs = json.loads((ROOT / "pairs.json").read_text())
     descriptions = settings.get("garment_descriptions")
+    appearance_offset = settings.get("appearance_offset", 0)
     with (
         requests.Session() as session,
         (output / "requests.jsonl").open("w") as requests_file,
@@ -35,6 +36,10 @@ def prepare(count, config_file, output):
                 "densepose": f"test/image-densepose/{person}.jpg",
             }
             names["person"] = names["condition_image"]
+            appearance_index = (index + appearance_offset) % len(pairs)
+            names["appearance_person"] = (
+                f"test/image/{pairs[appearance_index]['person']}.jpg"
+            )
             names["garment_reference"] = names["unpaired_garment"]
             sample_id = settings.get("sample_id_template", "{person}").format(
                 person=person, position=index + settings.get("position_offset", 1)

@@ -120,6 +120,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/instantir:/opt/tianyi/instantir/deps)
                 ;;
+            a100-cu124-leffa)
+                required_label=io.github.aca-lab.tianyi.leffa
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/leffa/source:/opt/tianyi/leffa/deps:/opt/tianyi/leffa/densepose -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-imagdressing)
                 required_label=io.github.aca-lab.tianyi.imagdressing
                 required_value=1

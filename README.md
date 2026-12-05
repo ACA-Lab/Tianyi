@@ -559,6 +559,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Poison (M000641)](tianyi/models/poison/) | [infer.py](tianyi/models/poison/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [FASHN VTON 1.5 (M000644)](tianyi/models/fashn_vton_15/) | [infer.py](tianyi/models/fashn_vton_15/infer.py) | [evaluate.py · VITON-HD try-on](evaluation/viton_hd_edit/evaluate.py) | 0.838 |
 | [IMAGDressing-v1 (M000651)](tianyi/models/imagdressing/) | [infer.py](tianyi/models/imagdressing/infer.py) | [evaluate.py · VITON-HD50 Judge](evaluation/viton_hd_edit/evaluate.py) | 0.582 |
+| [Leffa (M000690)](tianyi/models/leffa/) | [infer.py](tianyi/models/leffa/infer.py) | [evaluate.py · VITON-HD50 Pose Transfer Judge](evaluation/viton_hd_edit/evaluate.py) | 0.460 |
 | [FastHunyuan (M000645)](tianyi/models/fast_hunyuan/) | [infer.py](tianyi/models/fast_hunyuan/infer.py) | [evaluate.py · VBench 33-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.6729437966546195 |
 | [FastMochi NF4 (M000646)](tianyi/models/fastmochi_nf4/) | [infer.py](tianyi/models/fastmochi_nf4/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.597691 |
 | [FastWan QAD 1.3B (M000647)](tianyi/models/fastwan_qad_1_3b/) | [infer.py](tianyi/models/fastwan_qad_1_3b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.675721 |
