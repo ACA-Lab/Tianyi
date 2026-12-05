@@ -1,0 +1,52 @@
+{
+  "models": [
+    {
+      "repo_id": "realrebelai/JoyAI-Echo_GGUF",
+      "revision": "e3c0bff88ada1b6b45a1814e8493de67baa5d936",
+      "filename": "JoyAI-Echo-DiT-Q4_K_M.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "realrebelai/JoyAI-Echo_GGUF",
+      "revision": "e3c0bff88ada1b6b45a1814e8493de67baa5d936",
+      "filename": "gemma3-12b-joyecho-Q8_0.gguf",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "realrebelai/JoyAI-Echo_GGUF",
+      "revision": "e3c0bff88ada1b6b45a1814e8493de67baa5d936",
+      "filename": "joyai_echo_embeddings_processor.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "realrebelai/JoyAI-Echo_GGUF",
+      "revision": "e3c0bff88ada1b6b45a1814e8493de67baa5d936",
+      "filename": "joyai_echo_video_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "realrebelai/JoyAI-Echo_GGUF",
+      "revision": "e3c0bff88ada1b6b45a1814e8493de67baa5d936",
+      "filename": "joyai_echo_audio_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "realrebelai/JoyAI-Echo_GGUF",
+      "revision": "e3c0bff88ada1b6b45a1814e8493de67baa5d936",
+      "filename": "joyai_echo_vocoder.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "custom_nodes": [
+    "/opt/tianyi/joyai-echo-gguf/nodes"
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "3",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_decoded_frames": 25
+}

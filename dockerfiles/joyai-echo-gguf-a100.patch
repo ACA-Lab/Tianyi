@@ -1,0 +1,58 @@
+--- a/rebels_loaders.py
++++ b/rebels_loaders.py
+@@ -311,7 +311,11 @@
+ # invisible to load_state_dict AND to the meta sweep (which is why the sweep
+ # reports 0 while the forward still hits a meta tensor). We record every
+ # old->new swap and then re-bind stale references across the whole object graph.
+-_SWAP_MAP = {}
++_SWAP_MAP = {}  # id -> (old module, replacement); hold old refs to prevent id reuse
++
++def _replacement_for(obj):
++    pair = _SWAP_MAP.get(id(obj))
++    return pair[1] if pair is not None and pair[0] is obj else None
+
+ def _rebind_swapped(root, max_objs=50000):
+     import types as _types
+@@ -336,14 +340,14 @@
+             containers.append(m)
+         for cont in containers:
+             for k, v in list(cont.items()):
+-                nv = _SWAP_MAP.get(id(v))
++                nv = _replacement_for(v)
+                 if nv is not None and v is not nv:
+                     cont[k] = nv
+                     fixed += 1
+                     continue
+                 if isinstance(v, (list,)):
+                     for i, item in enumerate(v):
+-                        nvi = _SWAP_MAP.get(id(item))
++                        nvi = _replacement_for(item)
+                         if nvi is not None and item is not nvi:
+                             v[i] = nvi
+                             fixed += 1
+@@ -352,7 +356,7 @@
+                     continue
+                 if isinstance(v, dict):
+                     for dk, item in list(v.items()):
+-                        nvi = _SWAP_MAP.get(id(item))
++                        nvi = _replacement_for(item)
+                         if nvi is not None and item is not nvi:
+                             v[dk] = nvi
+                             fixed += 1
+@@ -384,7 +388,7 @@
+             bk = _find_entry(entries, name + ".bias")
+             bias = _dequant(entries[bk], compute_dtype) if bk else None
+             new_mod = GGUFLinear(entries[wk], bias, compute_dtype)
+-            _SWAP_MAP[id(mod)] = new_mod
++            _SWAP_MAP[id(mod)] = (mod, new_mod)
+             _set_sub(model, name, new_mod)
+             consumed.add(wk)
+             if bk:
+--- /dev/null
++++ b/gemma_assets/preprocessor_config.json
+@@ -0,0 +1,5 @@
++{
++  "image_seq_length": 256,
++  "processor_class": "Gemma3Processor",
++  "image_processor_type": "Gemma3ImageProcessor"
++}

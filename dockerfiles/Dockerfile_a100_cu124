@@ -5795,3 +5795,14 @@ RUN . /tmp/storymem.env \
         'from wan import WanM2V; from wan.configs import WAN_CONFIGS' \
     && rm /tmp/storymem.tar.gz
 LABEL io.github.aca-lab.tianyi.storymem=1
+
+COPY joyai-echo-gguf.env joyai-echo-gguf-a100.patch /tmp/
+RUN . /tmp/joyai-echo-gguf.env \
+    && plugin=/opt/tianyi/joyai-echo-gguf/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes \
+    && mkdir -p "$plugin" \
+    && curl -fsSL "https://codeload.github.com/RealRebelAI/ComfyUI_JoyAI_Echo_GGUF_Nodes/tar.gz/$JOYAI_ECHO_GGUF_NODES_REVISION" -o /tmp/joyai-echo-gguf.tar.gz \
+    && tar -xzf /tmp/joyai-echo-gguf.tar.gz -C "$plugin" --strip-components=1 \
+        --exclude='*/assets' --exclude='*/Screenshot_*.jpg' \
+    && patch --fuzz=0 -d "$plugin" -p1 < /tmp/joyai-echo-gguf-a100.patch \
+    && rm /tmp/joyai-echo-gguf.tar.gz
+LABEL io.github.aca-lab.tianyi.joyai-echo-gguf=1
