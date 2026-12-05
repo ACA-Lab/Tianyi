@@ -6026,3 +6026,13 @@ RUN root=/opt/tianyi/gigatime \
     && curl -fsSL "https://codeload.github.com/prov-gigatime/GigaTIME/tar.gz/$GIGATIME_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/scripts/archs.py"
 LABEL io.github.aca-lab.tianyi.gigatime=1
+
+ARG IMDB2_CONVERTER_REVISION=8c994deaf526ee9109d93850824166dee6a86286
+RUN root=/opt/tianyi/imdb2 \
+    && mkdir -p "$root" \
+    && release="https://raw.githubusercontent.com/krithikarangarajan-coe/imdb_ibia/$IMDB2_CONVERTER_REVISION" \
+    && curl -fsSL "$release/LICENSE" -o "$root/LICENSE" \
+    && curl -fsSL "$release/deidentification/dicom_to_png.py" -o "$root/dicom_to_png.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        pydicom==3.0.1 pylibjpeg==2.0.1 pylibjpeg-libjpeg==2.3.0
+LABEL io.github.aca-lab.tianyi.imdb2=1

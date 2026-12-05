@@ -117,6 +117,10 @@ def main():
                 for position, image in references():
                     image.save(reference / f"{position:03d}.png")
                 count = len(list(reference.glob("*.png")))
+            elif dataset == "imdb_v2":
+                from evaluation.clean_fid.imdb_v2 import mammography_references
+
+                count = mammography_references(reference, working)
             elif dataset == "inaturalist_cats":
                 count = cat_photos(reference)
             else:

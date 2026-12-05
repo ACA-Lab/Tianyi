@@ -989,6 +989,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.1 T2V LightX2V Step Distill (M001138)](tianyi/models/wan21_t2v_lightx2v_distill/) | [infer.py](tianyi/models/wan21_t2v_lightx2v_distill/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.711687 |
 | [Wan2.2 I2V A14B MoE Distill LightX2V (M001140)](tianyi/models/wan22_i2v_moe_distill_lightx2v/) | [infer.py](tianyi/models/wan22_i2v_moe_distill_lightx2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7533426675799622 |
 | [Wan2.2 I2V Seko V1 (M001141)](tianyi/models/wan22_i2v_seko_v1/) | [infer.py](tianyi/models/wan22_i2v_seko_v1/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7921101031160184 |
+| [Latent 32 GA-8 (M001142)](tianyi/models/latent_32_ga8/) | [infer.py](tianyi/models/latent_32_ga8/infer.py) | [evaluate.py · IMDB 2.0 Clean-FID/KID](evaluation/clean_fid/evaluate.py) | 256.784426 FID · 0.299191 KID |
 | [AnyPose (M001143)](tianyi/models/anypose/) | [infer.py](tianyi/models/anypose/infer.py) | [evaluate.py · pose transfer Judge](evaluation/pose_photo_transfer/evaluate.py) | 0.666 |
 | [Klein Pixel Art (M001145)](tianyi/models/klein_pixel_art/) | [infer.py](tianyi/models/klein_pixel_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Animagine XL (M001146)](tianyi/models/animagine_xl/) | [infer.py](tianyi/models/animagine_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |

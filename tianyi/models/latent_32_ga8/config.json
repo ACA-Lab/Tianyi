@@ -1,0 +1,22 @@
+{
+  "checkpoint": {
+    "repo_id": "Likalto4/latent_32_ga-8",
+    "revision": "564aed87c08832961cbcbaf2fb26e26ed3495753",
+    "allow_patterns": ["config.json", "diffusion_pytorch_model.bin", "scheduler_config.json"]
+  },
+  "vae": {
+    "repo_id": "CompVis/stable-diffusion-v1-4",
+    "revision": "efa30f2fa1e5c6a8ab652a9950eca66de4db953e",
+    "files": {
+      "vae/config.json": "0e5966d4d52c8077648754ffd2c14ab5e0b26a4bdfa6af1d207c27550fa6d2af",
+      "vae/diffusion_pytorch_model.bin": "1b134cded8eb78b184aefb8805b6b572f36fa77b255c483665dda931fa0130c5"
+    }
+  },
+  "evaluation": {
+    "profile": "a100-cu124-imdb2-score",
+    "reference": "imdb_v2",
+    "reference_count": 100,
+    "batch_size": 16,
+    "kid_seed": 42
+  }
+}
