@@ -1,0 +1,19 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "Heartsync/Flux-NSFW-uncensored",
+    "revision": "328160f16bc4072cf2bb7ee162d77f3b9b5f786c",
+    "weight_name": "lora.safetensors",
+    "adapter_name": "indexed",
+    "weight": 1.0
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256,
+    "negative_prompt": ""
+  }
+}

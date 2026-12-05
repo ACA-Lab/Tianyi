@@ -177,6 +177,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Benjamin Paine SD 1.5 Inpainting (M000201)](tianyi/models/benjamin_paine_sd15_inpainting/) | [infer.py](tianyi/models/benjamin_paine_sd15_inpainting/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.466 |
 | [LTX-2.3 3DREAL (M000631)](tianyi/models/ltx23_3dreal/) | [infer.py](tianyi/models/ltx23_3dreal/infer.py) | [evaluate.py · Kubric motion direction](evaluation/kubric_motion_preservation/evaluate.py) | 0.7243574184 |
 | [Forza-ia (M000663)](tianyi/models/forza_ia/) | [infer.py](tianyi/models/forza_ia/infer.py) | [evaluate.py · Child drawing HOG](evaluation/child_drawing_hog/evaluate.py) | 283.923748 FID · 1.919416 KID |
+| [Heartsync FLUX LoRA (M000806)](tianyi/models/heartsync_flux_lora/) | [infer.py](tianyi/models/heartsync_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8875 |
 | [SAIL-Recon (M000822)](tianyi/models/sail_recon/) | [infer.py](tianyi/models/sail_recon/infer.py) | [evaluate.py · CO3D50 relative pose AUC@30°](evaluation/co3d_sail_recon/evaluate.py) | 0.9590476190476189 |
 | [StoryMem (M001009)](tianyi/models/storymem/) | [infer.py](tianyi/models/storymem/infer.py) | [evaluate.py · VBench I2V memory proxy](evaluation/vbench_i2v/evaluate.py) | 0.7687255904512751 |
 | [AnySplat (M001087)](tianyi/models/anysplat/) | [infer.py](tianyi/models/anysplat/infer.py) | [evaluate.py · CO3D10 relative pose AUC@30°](evaluation/co3d_anysplat/evaluate.py) | 0.9183333333333333 |
