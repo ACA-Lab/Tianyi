@@ -5769,3 +5769,12 @@ RUN root=/opt/tianyi/sd35-large-tensorrt \
     && PYTHONPATH="$root/source:$root/deps" /opt/python310/bin/python -c \
         "from demo_txt2img_sd35 import parseArgs; from demo_diffusion.pipeline import StableDiffusion35Pipeline"
 LABEL io.github.aca-lab.tianyi.sd35-large-tensorrt=1
+
+ARG BERNINI_S2V_REVISION=94a67b44b54ed512a8b0eb44ac8ec1f088ea2336
+RUN plugin=/opt/tianyi/bernini-r-s2v/nodes/ComfyUI-WanBerniniS2V_v2 \
+    && source="https://huggingface.co/rzgar/Bernini-R-S2V/resolve/$BERNINI_S2V_REVISION/ComfyUI-WanBerniniS2V_v2" \
+    && mkdir -p "$plugin" \
+    && for file in __init__.py nodes.py model_patch.py wan_audio.py audio_mask.py; do \
+        curl -fsSL "$source/$file" -o "$plugin/$file" || exit 1; \
+    done
+LABEL io.github.aca-lab.tianyi.bernini-r-s2v=1

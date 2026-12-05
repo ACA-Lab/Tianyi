@@ -2988,6 +2988,12 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/syncnet:/opt/tianyi/syncnet-cpu:/opt/tianyi/syncnet/deps
                              -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2)
                 ;;
+            a100-cu124-bernini-r-s2v)
+                required_label=io.github.aca-lab.tianyi.bernini-r-s2v
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8)
+                ;;
             a100-cu124-ltx-gguf)
                 required_label=io.github.aca-lab.tianyi.gguf
                 required_value=1

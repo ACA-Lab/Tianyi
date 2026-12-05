@@ -1,0 +1,39 @@
+{
+  "models": [
+    {
+      "repo_id": "rzgar/Bernini-R-S2V",
+      "revision": "94a67b44b54ed512a8b0eb44ac8ec1f088ea2336",
+      "filename": "Bernini-R-S2V-FP16/wan2.2_bernini_r_high_noise_fp16_s2v.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "rzgar/Bernini-R-S2V",
+      "revision": "94a67b44b54ed512a8b0eb44ac8ec1f088ea2336",
+      "filename": "Bernini-R-S2V-FP16/wan2.2_bernini_r_low_noise_fp16_s2v.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "revision": "ee6f4a40737a995bf5818954cfce6d59443b0f04",
+      "filename": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "rzgar/Bernini-R-S2V",
+      "revision": "94a67b44b54ed512a8b0eb44ac8ec1f088ea2336",
+      "filename": "audio_encoders/wav2vec2_large_english_fp16.safetensors",
+      "folder": "audio_encoders"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2"
+  ],
+  "custom_nodes": "/opt/tianyi/bernini-r-s2v/nodes"
+}
