@@ -727,6 +727,12 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/photomaker:/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-imagedream-diffusers)
+                required_label=io.github.aca-lab.tianyi.imagedream-diffusers
+                required_value=1
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/imagedream-diffusers:/opt/tianyi/lgm/deps
+                             -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-vista)
                 required_label=io.github.aca-lab.tianyi.vista
                 required_value=1

@@ -6065,3 +6065,12 @@ RUN root=/opt/tianyi/vista \
     && ln -s /opt/tianyi/vidxtend/deps/xformers "$root/deps/xformers" \
     && ln -s /opt/tianyi/vidxtend/deps/xformers-0.0.29.post3.dist-info "$root/deps/xformers-0.0.29.post3.dist-info"
 LABEL io.github.aca-lab.tianyi.vista=1
+
+ARG IMAGEDREAM_DIFFUSERS_REVISION=3916e5568b2ee54ea8a81ce4961609158b2c464d
+RUN root=/opt/tianyi/imagedream-diffusers \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://huggingface.co/dylanebert/multi-view-diffusion/resolve/$IMAGEDREAM_DIFFUSERS_REVISION/pipeline.py" \
+        -o "$root/imagedream_diffusers.py" \
+    && ln -s /opt/tianyi/vidxtend/deps/xformers "$root/xformers" \
+    && ln -s /opt/tianyi/vidxtend/deps/xformers-0.0.29.post3.dist-info "$root/xformers-0.0.29.post3.dist-info"
+LABEL io.github.aca-lab.tianyi.imagedream-diffusers=1

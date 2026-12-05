@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "dylanebert/multi-view-diffusion",
+    "revision": "3916e5568b2ee54ea8a81ce4961609158b2c464d",
+    "allow_patterns": [
+      "model_index.json",
+      "pipeline.py",
+      "*/*.json",
+      "*/*.safetensors",
+      "unet/mv_unet.py",
+      "tokenizer/*"
+    ]
+  },
+  "sampling": {
+    "height": 256,
+    "width": 256,
+    "num_frames": 4,
+    "num_inference_steps": 20,
+    "guidance_scale": 7.0
+  }
+}
