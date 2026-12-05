@@ -35,7 +35,7 @@ def main():
         [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
     subprocess.run(
-        [CONTAINER, "--imgedit-score", "-m", "evaluation.imgedit._judge_MLU590"],
+        [CONTAINER, "--imgedit", "-m", "evaluation.imgedit._judge_MLU590"],
         env=env,
         check=True,
     )

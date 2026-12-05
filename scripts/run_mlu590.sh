@@ -12,8 +12,8 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
         shift
         ;;
-    --imgedit-score)
-        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit-score --device "/dev/cambricon_ipcm$card")
+    --imgedit)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card")
         shift
         ;;
 esac

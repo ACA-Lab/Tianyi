@@ -23,11 +23,12 @@ RUN . /tmp/ip-adapter.env \
     && curl -fsSL "$release/LICENSE" -o "$package/LICENSE"
 RUN printf '#!/bin/sh\nexec "%s" "$@"\n' "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-python \
     && chmod 755 /usr/local/bin/tianyi-mlu-python
-RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/imgedit-judge \
-        transformers==4.51.3 tokenizers==0.21.4 qwen-vl-utils==0.0.14 \
-    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imgedit-judge:${PYTHONPATH}\nexec "%s" "$@"\n' \
-        "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-imgedit-score \
-    && chmod 755 /usr/local/bin/tianyi-mlu-imgedit-score
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/imgedit \
+        diffusers==0.36.0 peft==0.21.0 transformers==4.51.3 \
+        tokenizers==0.21.4 qwen-vl-utils==0.0.14 \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imgedit:${PYTHONPATH}\nexec "%s" "$@"\n' \
+        "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-imgedit \
+    && chmod 755 /usr/local/bin/tianyi-mlu-imgedit
 ARG MLU_SCORE_PYTHON=/torch/venv3/pytorch_infer/bin/python
 COPY evaluator-sources.env geneval_MLU590.patch requirements-geneval_MLU590.txt /tmp/
 RUN . /tmp/evaluator-sources.env \
