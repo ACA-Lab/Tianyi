@@ -86,6 +86,11 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid)
         shift
         ;;
+    --terdit)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)
+        shift
+        ;;
     --score)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
         shift

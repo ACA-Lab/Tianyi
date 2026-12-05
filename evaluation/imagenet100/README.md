@@ -12,3 +12,11 @@ pinned 256-pixel validation split. CPU Clean-FID 0.1.35 scores the 100 pairs.
 
 The scores describe this small class-stratified sample. KID's 100 subsets
 each use the same 100 images.
+
+## MLU590
+
+```bash
+python3 evaluation/imagenet100/evaluate_MLU590.py --model terdit_600m
+```
+
+This uses the shared MLU590 image for TerDiT sampling and CPU Clean-FID.

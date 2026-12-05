@@ -387,4 +387,13 @@ RUN . /tmp/model-sources.env \
     && PYTHONPATH="$root" "$MLU_SCORE_PYTHON" -c 'import torch_mlu; from lm_eval.models.huggingface import HFLM'
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
+COPY terdit-ternary.patch terdit_MLU590.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/terdit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Lucky-Lance/TerDiT/tar.gz/$TERDIT_REVISION" -o /tmp/terdit.tgz \
+    && tar -xzf /tmp/terdit.tgz -C "$root" --strip-components=1 --wildcards '*/class_to_idx.json' '*/models.py' '*/diffusion' '*/LICENSE' '*/fairscale/NOTICE' '*/fairscale/fairscale' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/terdit-ternary.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/terdit_MLU590.patch \
+    && rm /tmp/terdit.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
