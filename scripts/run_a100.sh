@@ -2176,6 +2176,12 @@ case "$profile" in
                 runtime_env=(--shm-size=24g -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
                              -e PYTHONPATH=/opt/tianyi/digit:/opt/tianyi/digit/deps:/opt/tianyi/lightning19)
                 ;;
+            a100-cu124-nv-generate)
+                required_label=io.github.aca-lab.tianyi.nv-generate
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/nv-generate:/opt/tianyi/nv-generate/deps:/opt/tianyi/nv-generate/radimagenet
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+                ;;
             a100-cu124-granite-wxc|a100-cu124-granite-wxc-cpu)
                 required_label=io.github.aca-lab.tianyi.granite-wxc
                 required_value=1

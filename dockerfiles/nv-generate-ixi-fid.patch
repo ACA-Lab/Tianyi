@@ -1,0 +1,36 @@
+--- a/scripts/compute_fid_2-5d_ct.py
++++ b/scripts/compute_fid_2-5d_ct.py
+@@ -102,4 +102,5 @@
+ from __future__ import annotations
+
++import json
+ import logging
+ import os
+@@ -113,6 +114,8 @@
+ import torch.distributed as dist
+ import torch.nn.functional as F
++from huggingface_hub import hf_hub_download
+ from monai.metrics.fid import FIDMetric
+ from monai.transforms import Compose
++from radimagenet_models.models.resnet import radimagenet_resnet50
+
+ # ------------------------------------------------------------------------------
+@@ -497,5 +500,9 @@
+     # -------------------------------------------------------------------------
+     if model_name == "radimagenet_resnet50":
+-        feature_network = torch.hub.load("Warvito/radimagenet-models", model="radimagenet_resnet50", verbose=True, trust_repo=True)
++        weights = Path(hf_hub_download(
++            "MONAI/checkpoints", "RadImageNet-ResNet50_notop.pth",
++            revision="beae2f570c42c296dffe8de296209c70f0608ae9",
++        ))
++        feature_network = radimagenet_resnet50(model_dir=str(weights.parent))
+     else:
+         import torchvision
+@@ -719,4 +726,7 @@
+         fid_avg = (fid_res_xy + fid_res_yz + fid_res_zx) / 3.0
+         logger.info(f"FID Avg: {fid_avg}")
++        scores = {"FID_XY": float(fid_res_xy), "FID_YZ": float(fid_res_yz),
++                  "FID_ZX": float(fid_res_zx), "FID_mean": float(fid_avg)}
++        (Path(output_root) / "metrics.json").write_text(json.dumps(scores, indent=2) + "\n")
+
+     dist.destroy_process_group()
