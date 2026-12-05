@@ -6455,3 +6455,11 @@ RUN root=/opt/tianyi/sonic \
     && "$root/download/bin/python" -m pip install --no-deps yt-dlp==2026.10.26 \
     && rm /tmp/sonic-ffmpeg.patch
 LABEL io.github.aca-lab.tianyi.sonic=1
+
+ARG FD_LOSS_REVISION=5c03b8112fec8b9432631e4ce053c0d918cc24bc
+RUN root=/opt/tianyi/fd-loss \
+    && source="FD-Loss-$FD_LOSS_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Jiawei-Yang/FD-Loss/tar.gz/$FD_LOSS_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/models" "$source/utils"
+LABEL io.github.aca-lab.tianyi.fd-loss=1

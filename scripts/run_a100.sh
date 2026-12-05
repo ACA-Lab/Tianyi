@@ -115,6 +115,11 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-jit-b-fd-sim)
+                required_label=io.github.aca-lab.tianyi.fd-loss
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/fd-loss -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
+                ;;
             a100-cu124-instantir)
                 required_label=io.github.aca-lab.tianyi.instantir
                 required_value=1

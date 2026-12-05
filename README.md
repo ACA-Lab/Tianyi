@@ -1671,6 +1671,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Shuttle 3 Diffusion Q8_0 (M001866)](tianyi/models/shuttle_3_diffusion_q8_0/) | [infer.py](tianyi/models/shuttle_3_diffusion_q8_0/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Shuttle 3.1 Aesthetic (M001867)](tianyi/models/shuttle_31_aesthetic/) | [infer.py](tianyi/models/shuttle_31_aesthetic/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [Shuttle Jaguar (M001868)](tianyi/models/shuttle_jaguar/) | [infer.py](tianyi/models/shuttle_jaguar/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.79375 |
+| [JiT-B FD-SIM (M001869)](tianyi/models/jit_b_fd_sim/) | [infer.py](tianyi/models/jit_b_fd_sim/infer.py) | [evaluate.py · ImageNet100 Clean-FID](evaluation/imagenet100/evaluate.py) | 172.4447169245546 |
 | [Chroma Unlocked v50 Q8_0 (M001870)](tianyi/models/chroma_unlocked_v50_q8_0/) | [infer.py](tianyi/models/chroma_unlocked_v50_q8_0/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.88125 |
 | [LCM Dreamshaper v7 (M001871)](tianyi/models/lcm_dreamshaper_v7/) | [infer.py](tianyi/models/lcm_dreamshaper_v7/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875 |
 | [Neon EDM FFHQ (M001872)](tianyi/models/neon_edm_ffhq/) | [infer.py](tianyi/models/neon_edm_ffhq/infer.py) | [evaluate.py · Clean-FID KID (63 portraits)](evaluation/clean_fid/evaluate.py) | 0.2252292511160714 |

@@ -12,3 +12,17 @@ pinned 256-pixel validation split. CPU Clean-FID 0.1.35 scores the 100 pairs.
 
 The scores describe this small class-stratified sample. KID's 100 subsets
 each use the same 100 images.
+
+## JiT-B FD-SIM
+
+```bash
+python -m evaluation.imagenet100.evaluate
+```
+
+Use `--checkpoint /workspace/path/to/checkpoint.pth` to evaluate an archived
+copy of the checkpoint, or `--score-only` to score a complete existing
+`generated/` folder under the output directory.
+
+The archived A100 run produced FID 172.4447169245546 and KID
+0.0031168800702336906. The evaluation writes both metrics to
+`outputs/jit_b_fd_sim_eval/metrics.json`.
