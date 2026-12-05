@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import nibabel as nib
+import numpy as np
 import torch
 from huggingface_hub import hf_hub_download
 
@@ -46,12 +48,22 @@ def main(description, variant, denoiser, autoencoder):
         )
         environment_path = work / "environment.json"
         config_path = work / "generation.json"
+        sampling = config["diffusion_unet_inference"]
         for position in range(args.start, args.start + args.count):
-            config["diffusion_unet_inference"]["random_seed"] = 42 + position
+            sampling["random_seed"] = 42 + position
             environment["output_prefix"] = f"{position:04d}"
             config_path.write_text(json.dumps(config))
             environment_path.write_text(json.dumps(environment))
             (volume,) = diff_model_infer(
                 str(environment_path), str(config_path), network_config, 1
             )
+            image = nib.load(volume)
+            pixels = np.asarray(image.dataobj)
+            if (
+                pixels.shape != tuple(sampling["dim"])
+                or not np.allclose(image.header.get_zooms()[:3], sampling["spacing"])
+                or not np.isfinite(pixels).all()
+                or pixels.max() <= pixels.min()
+            ):
+                raise ValueError(f"Invalid NIfTI volume at position {position}")
             Path(volume).replace(args.output_dir / f"{position:04d}.nii.gz")

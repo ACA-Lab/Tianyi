@@ -13,7 +13,9 @@ COUNT = 100
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=["nv_generate_mr_brain"])
+    parser.add_argument(
+        "--model", required=True, choices=["nv_generate_mr", "nv_generate_mr_brain"]
+    )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()

@@ -1460,6 +1460,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [DeepFake ECG (M000482)](tianyi/models/deepfake_ecg/) | [infer.py](tianyi/models/deepfake_ecg/infer.py) | [evaluate.py · PTB-XL100 ECG-feature FID/KID](evaluation/ptbxl_ecg/evaluate.py) | 211.16040274464484 |
 | [WSI Generator (M000998)](tianyi/models/wsi_generator/) | [infer.py](tianyi/models/wsi_generator/infer.py) | [evaluate.py · CRC-VAL-HE-7K FID/KID](evaluation/wsi_crc_fid/evaluate.py) | 130.63025794676247 |
 | [ARPG-XXL (M000833)](tianyi/models/arpg/) | [infer.py](tianyi/models/arpg/infer.py) | [evaluate.py · ImageNetV2-10k FID/KID](evaluation/arpg_imagenetv2/evaluate.py) | 30.11819047217687 |
+| [NV-Generate-MR (M001424)](tianyi/models/nv_generate_mr/) | [infer.py](tianyi/models/nv_generate_mr/infer.py) | [evaluate.py · IXI T1 2.5D FID](evaluation/ixi_fid/evaluate.py) | 14.968380737319038 |
 | [NV-Generate-MR-Brain (M001425)](tianyi/models/nv_generate_mr_brain/) | [infer.py](tianyi/models/nv_generate_mr_brain/infer.py) | [evaluate.py · IXI T1 2.5D FID](evaluation/ixi_fid/evaluate.py) | 20.19136087162788 |
 | [Granite WxC Downscaling (M000878)](tianyi/models/granite_wxc/) | [infer.py](tianyi/models/granite_wxc/infer.py) | [evaluate.py · ECCC wind RMSE](evaluation/eccc_wind/evaluate.py) | UUWE 1.0211749438152815, VVSN 1.080745423206018 m/s |
 | [MeshAnything (M002308)](tianyi/models/meshanything/) | [infer.py](tianyi/models/meshanything/infer.py) | [evaluate.py · GSO vertex Chamfer](evaluation/meshanything_gso/evaluate.py) | 0.016385283755958234 |
