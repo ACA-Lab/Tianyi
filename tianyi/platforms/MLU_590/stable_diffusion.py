@@ -14,8 +14,8 @@ from tianyi.models.text_to_image import generate_image, run_cli
 MODELS = Path(__file__).resolve().parents[2] / "models"
 
 
-def load_pretrained(config, scheduler):
-    pipeline = load_sd_pipeline(config, device="mlu:0")
+def load_pretrained(config, scheduler, *, upcast_vae=False):
+    pipeline = load_sd_pipeline(config, device="mlu:0", upcast_vae=upcast_vae)
     if scheduler is not None:
         pipeline.scheduler = scheduler.from_config(pipeline.scheduler.config)
     return pipeline
@@ -43,9 +43,9 @@ def run(model, description, *, scheduler=None):
     )
 
 
-def run_pretrained(model, description, *, scheduler=None):
+def run_pretrained(model, description, *, scheduler=None, upcast_vae=False):
     run_cli(
-        partial(load_pretrained, scheduler=scheduler),
+        partial(load_pretrained, scheduler=scheduler, upcast_vae=upcast_vae),
         MODELS / model / "config.json",
         description,
     )
