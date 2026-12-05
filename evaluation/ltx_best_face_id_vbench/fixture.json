@@ -1,0 +1,7 @@
+{
+  "image_url": "https://huggingface.co/Alissonerdx/LTX-Best-Face-ID/resolve/dac8cc2dd6e3cec350810ff1336d04fc120e9561/examples/references/closeup_1.png",
+  "image_sha256": "cc5a72f27a2a14131cbc81cf283f27d2244b9a87a1f217399c31e999a4117485",
+  "prompt": "A woman with shoulder-length black hair and an olive sweater walks slowly between flower beds in a public garden. She raises a camera to take a photograph, then looks toward the viewer. Natural daylight, clear face, continuous identity, realistic motion.",
+  "seed": 107,
+  "frames": 121
+}

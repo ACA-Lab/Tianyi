@@ -2947,6 +2947,11 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/ComfyUI)
                 ;;
+            a100-cu124-ltx-best-face-id)
+                required_label=io.github.aca-lab.tianyi.ltx-best-face-id
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                ;;
             a100-cu124-ltx) bin="/opt/comfy/bin:$bin" ;;
             a100-cu124-flash-attn|a100-cu124-imgedit-eval) runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn) ;;
             *) required_label= ;;

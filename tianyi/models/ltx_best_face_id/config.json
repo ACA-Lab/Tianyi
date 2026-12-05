@@ -1,0 +1,37 @@
+{
+  "models": [
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Kijai/LTX2.3_comfy",
+      "revision": "6d980fde0d330f2fed6ff8dfdfddb06d88a004e5",
+      "filename": "loras/ltx-2.3-22b-distilled-1.1_lora-dynamic_fro09_avg_rank_111_bf16.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Alissonerdx/LTX-Best-Face-ID",
+      "revision": "dac8cc2dd6e3cec350810ff1336d04fc120e9561",
+      "filename": "Best_FaceID_v1.0_LoRA.safetensors",
+      "folder": "loras"
+    }
+  ],
+  "custom_nodes": "/opt/tianyi/ltx-best-face-id/nodes",
+  "server_args": [
+    "--reserve-vram",
+    "8",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ]
+}
