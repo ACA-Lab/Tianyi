@@ -59,7 +59,7 @@ RUN . /tmp/evaluator-sources.env \
     && printf '#!/bin/sh\nexec "%s" "$@"\n' "$MLU_SCORE_PYTHON" > /usr/local/bin/tianyi-mlu-score \
     && chmod 755 /usr/local/bin/tianyi-mlu-score
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wan-vace \
-        diffusers==0.38.0 \
+        diffusers==0.38.0 peft==0.21.0 \
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/wan-vace:${PYTHONPATH}\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-wan-vace \
     && chmod 755 /usr/local/bin/tianyi-mlu-wan-vace

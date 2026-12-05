@@ -14,7 +14,7 @@ from transformers import CLIPVisionModel
 from tianyi.models.video_diffusion import read_requests
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     checkpoint = snapshot_download(**config["checkpoint"])
     vae = AutoencoderKLWan.from_pretrained(
         checkpoint, subfolder="vae", torch_dtype=torch.float32
@@ -31,7 +31,7 @@ def load_pipeline(config):
     )
     if config["offload"] == "block":
         pipe.enable_group_offload(
-            onload_device=torch.device("cuda"),
+            onload_device=torch.device(device),
             offload_device=torch.device("cpu"),
             offload_type="block_level",
             num_blocks_per_group=1,
@@ -53,10 +53,10 @@ def prepare_image(source, area, grid):
 
 
 @torch.inference_mode()
-def run_cli(config_path, description):
+def run_cli(config_path, description, *, device="cuda"):
     requests = read_requests(description, image_conditioned=True)
     config = json.loads(config_path.read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device=device)
     grid = pipe.vae_scale_factor_spatial * pipe.transformer.config.patch_size[1]
     for row in requests:
         image = prepare_image(row["image"], config["max_area"], grid)
