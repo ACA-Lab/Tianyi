@@ -1,0 +1,209 @@
+[
+  {
+    "filename": "ref-000-200427771.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Chris_Meniw_2026.jpg",
+    "author": "Lualamorales (Christian Walter Meniw)",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-09-27",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Chris_Meniw_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "d2b4ff01d44029ad69bddc93578aa97251a8bca1e4ba7f0660df866015fa7692",
+    "crop_xyxy": [
+      353,
+      0,
+      882,
+      529
+    ],
+    "rgb_sha256": "d1dac4b751d1690a6d522be58132c3679f0ddc2d222e85a461ba50c48353ce17"
+  },
+  {
+    "filename": "ref-001-201950835.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Alcal%C3%A1_de_Henares_(RPS_09-10-2026)_exposici%C3%B3n_de_la_partida_de_bautismo_de_Miguel_de_Cervantes.png",
+    "author": "Raimundo Pastor",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-10-09",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/1/13/Alcal%C3%A1_de_Henares_%28RPS_09-10-2026%29_exposici%C3%B3n_de_la_partida_de_bautismo_de_Miguel_de_Cervantes.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "b9e034c94844671ac75f91232748647250a59203e2467acfe3bdde4a66ade671",
+    "crop_xyxy": [
+      102,
+      146,
+      474,
+      518
+    ],
+    "rgb_sha256": "ff9802b424c06e23dced28f54277a127c4d5e889e82308d2a2ad923730036b5a"
+  },
+  {
+    "filename": "ref-002-201438676.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Dr._Michael_White_Richmond_Folk_Festival_Richmond_10-9-2026_1998.JPG",
+    "author": "John Manard",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-10-09",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/59/Dr._Michael_White_Richmond_Folk_Festival_Richmond_10-9-2026_1998.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "a30d0718f20ef8646b9b0b317af351eb31f9a3c8511c2868ae45d31e5430b897",
+    "crop_xyxy": [
+      0,
+      0,
+      3244,
+      3244
+    ],
+    "rgb_sha256": "ddb182792719eebbd8dc02c54097312bb6c13872ef15462467293318c4e7c206"
+  },
+  {
+    "filename": "ref-003-202904661.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Erich_Froeschl_im_NPZ_Molln_1.jpg",
+    "author": "Christoph Waghubinger",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-10-31",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/70/Erich_Froeschl_im_NPZ_Molln_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "025165f68f7cab737d86dc9efe15b5a3a8e582244752e7cf8b1054d2b4e8702f",
+    "crop_xyxy": [
+      0,
+      0,
+      1521,
+      1521
+    ],
+    "rgb_sha256": "603a065909b05be6f3070ad0291a842bf63770c212e1597cf91ff26ae1b2544f"
+  },
+  {
+    "filename": "ref-004-202810177.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Javier_Bello_Nieto_(RPS_28-10-2026)_retrato_con_gafas.png",
+    "author": "Raimundo Pastor",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-10-28",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Javier_Bello_Nieto_%28RPS_28-10-2026%29_retrato_con_gafas.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "dfd7e4d69f951b1f0a06efa60aad65c32c188eacc469eeebdad194c5ff56430c",
+    "crop_xyxy": [
+      301,
+      35,
+      1019,
+      753
+    ],
+    "rgb_sha256": "6097821d082ac8c932279a2e7aa5b717eef92b613e739e7bbd223b98a419d3af"
+  },
+  {
+    "filename": "ref-005-202077915.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Josu%C3%A9_Llull_Pe%C3%B1alba_(RPS_14-10-2026)_retrato_sentado.png",
+    "author": "Raimundo Pastor",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-10-14",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/82/Josu%C3%A9_Llull_Pe%C3%B1alba_%28RPS_14-10-2026%29_retrato_sentado.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "f9a5176aa4b9460f32f6f240e02489ee54f692c86fed72bb9166e0790ef9941a",
+    "crop_xyxy": [
+      318,
+      0,
+      1005,
+      687
+    ],
+    "rgb_sha256": "d2ba18caefd5a6ed6706ebabe61b13eb990e1a535283d8043bd5701e6e26b75b"
+  },
+  {
+    "filename": "ref-006-201949564.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Sasha_Poberailo_portrait_2026.jpg",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-10-18",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Sasha_Poberailo_portrait_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "5dcb8781ceb800f4011488cfa2bc03454b2c537a7ef6d2392fc8b7d00ea156d7",
+    "crop_xyxy": [
+      0,
+      0,
+      896,
+      896
+    ],
+    "rgb_sha256": "ef9913888e7da4094bbdfe44d91e13b72af9724f90a8b1cb5096ef021e346956"
+  },
+  {
+    "filename": "ref-007-202670919.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Stefan_Waghubinger_im_NPZ_Molln_1.jpg",
+    "author": "Christoph Waghubinger (Lewenstein)",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-10-31",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/60/Stefan_Waghubinger_im_NPZ_Molln_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "74959b5a73084df8a7403d0c882e95609b528036f8858005086e85e7eeba313b",
+    "crop_xyxy": [
+      1233,
+      268,
+      2379,
+      1414
+    ],
+    "rgb_sha256": "d0a1274681dd383c34ab9b22f791221c90874b3ce2078dac720d1ac46e9b3248"
+  },
+  {
+    "filename": "ref-008-202823174.png",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%98%D1%81%D0%B0%D0%B5%D0%B2_%D0%98%D0%BB%D1%8C%D1%8F.jpg",
+    "author": "Regdown",
+    "license": "CC0",
+    "capture_date": "2026-11-04",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9d/%D0%98%D1%81%D0%B0%D0%B5%D0%B2_%D0%98%D0%BB%D1%8C%D1%8F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "23425235c79cc4dc9fc44737f8ff721091eea07cf83f16236cc88ed3d8f53b30",
+    "crop_xyxy": [
+      0,
+      0,
+      330,
+      330
+    ],
+    "rgb_sha256": "3f85d33535824cde38053c71462929a9953cfa45c6c9618a72bc89faecdc43c1"
+  },
+  {
+    "filename": "ref-009-200748635.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Mona_Hartmann.jpg",
+    "author": "Orgelputzer",
+    "license": "CC0",
+    "capture_date": "2026-09-30",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Mona_Hartmann.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "3b273ac0f33d2aeffc541a30b1bb0230e9de353eada8b402c1a401f5b397fa5d",
+    "crop_xyxy": [
+      0,
+      175,
+      2740,
+      2915
+    ],
+    "rgb_sha256": "2e4dccd050fecb56cdaa0379ffc351f41273357b206d22eccec7649739c27d00"
+  },
+  {
+    "filename": "ref-010-201692810.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Magdalena_Bielska_2026.jpg",
+    "author": "Adrian Tync",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-10-13",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/99/Magdalena_Bielska_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "source_sha256": "db12486caae7b8c43993a996b68a95eaab8f6f212dc8c0b264f29f855be0ff86",
+    "crop_xyxy": [
+      0,
+      147,
+      2886,
+      3033
+    ],
+    "rgb_sha256": "e9889402209c574ef3ee4675341e633224a5baa3464f486fb3664acf4ca1c296"
+  },
+  {
+    "filename": "ref-011-201738952.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Katarzyna_Szweda_2026.jpg",
+    "author": "Adrian Tync",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-10-13",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Katarzyna_Szweda_2026.jpg",
+    "source_sha256": "2c75020fc11bb121e04d6dd8791138f09cbb7d8759c5690bb157c2540d6347fc",
+    "crop_xyxy": [
+      0,
+      125,
+      2969,
+      3094
+    ],
+    "rgb_sha256": "d87058701049637beabadee9b1bb6a4cbed54e9ab0ab83a24faec080dde9db7d"
+  },
+  {
+    "filename": "ref-012-202755809.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Desfile_-_Dia_de_Muertos_-_Madrid_56.jpg",
+    "author": "Javier Perez Montes",
+    "license": "CC BY-SA 4.0",
+    "capture_date": "2026-11-01",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/46/Desfile_-_Dia_de_Muertos_-_Madrid_56.jpg",
+    "source_sha256": "dfadf201017ef13a0647ba859edf5cac75c98a05177e09b0f274196ffa1f3790",
+    "crop_xyxy": [
+      454,
+      1101,
+      2029,
+      2676
+    ],
+    "rgb_sha256": "736b20c15ce6eaf415d7b5247f293edfe8d3d3ce139144c2ef19bfc2071ad87a"
+  }
+]
