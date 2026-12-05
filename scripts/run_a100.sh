@@ -727,6 +727,17 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/photomaker:/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-motionstreamer|a100-cu124-motionstreamer-score)
+                required_label=io.github.aca-lab.tianyi.motionstreamer
+                required_value=1
+                motion_root=/opt/tianyi/motionstreamer
+                runtime_env=(-e PYTHONPATH="$motion_root/src/Evaluator_272:$motion_root/src:$motion_root/deps"
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+                             -e TOKENIZERS_PARALLELISM=false)
+                if [[ "$profile" == a100-cu124-motionstreamer-score ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-imdb2-score)
                 required_label=io.github.aca-lab.tianyi.imdb2
                 required_value=1

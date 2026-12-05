@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "lxxiao/MotionStreamer",
+    "revision": "24631098fe096ab55c4d95a3af410397bb05109a"
+  },
+  "text_encoder": {
+    "repo_id": "sentence-transformers/sentence-t5-xxl",
+    "revision": "97f38f2f69860f732f602829da6df76ee5c4c0f9",
+    "allow_patterns": ["*.json", "*.safetensors", "spiece.model"]
+  },
+  "normalization": {
+    "repo_id": "lxxiao/272-dim-HumanML3D",
+    "revision": "a8787eaac0b2247e26f1e58ef824cd8c0c3351fc"
+  },
+  "sampling": {
+    "threshold": 0.1
+  }
+}
