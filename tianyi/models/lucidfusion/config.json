@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "heye0507/LucidFusion",
+    "revision": "24de1209b45916a250971cb95b6c23198bbfbe12",
+    "allow_patterns": ["unet/*", "vae/*", "embeddings/embeddings.pt"]
+  },
+  "views": 4
+}

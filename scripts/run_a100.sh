@@ -2379,6 +2379,15 @@ case "$profile" in
                              -e SCAIL2_INFERENCE_NO_TRAINING_IMPORT=1
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-lucidfusion|a100-cu124-lucidfusion-cpu)
+                required_label=io.github.aca-lab.tianyi.lucidfusion
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/lucidfusion:/opt/tianyi/lucidfusion/deps:/opt/tianyi/opencv410
+                             -e OMP_NUM_THREADS=4)
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-kdtalker)
                 required_label=io.github.aca-lab.tianyi.kdtalker
                 required_value=1

@@ -5348,6 +5348,19 @@ RUN root=/opt/tianyi/scail2-sat \
     && rm /tmp/scail2-sat-inference.patch
 LABEL io.github.aca-lab.tianyi.scail2-sat=1
 
+# LucidFusion's coordinate-map stage uses the published masks and Diffusers weights.
+ARG LUCIDFUSION_REVISION=b3fc905bbd809f4beb62f230cb013a477e6d163e
+RUN root=/opt/tianyi/lucidfusion \
+    && source="LucidFusion-$LUCIDFUSION_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/EnVision-Research/LucidFusion/tar.gz/$LUCIDFUSION_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/data/mv_input_data.py" \
+            "$source/models/gs_core/stable_diffusion.py" "$source/options/demo.yaml" "$source/utils/util.py" \
+    && sed -i '/^import rembg$/d' "$root/data/mv_input_data.py" \
+    && /opt/python310/bin/python -m pip install --target "$root/deps" gdown==5.2.0 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" "$XFORMERS029P3_WHEEL"
+LABEL io.github.aca-lab.tianyi.lucidfusion=1
+
 # KDTalker uses the pinned LivePortrait and Diffusers runtimes.
 ARG KDTALKER_REVISION=f78bf4c9c48d5ee639f45249be86977f7ef5a8dd
 COPY kdtalker-inference.patch /tmp/kdtalker-inference.patch
