@@ -727,6 +727,16 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/photomaker:/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-vista)
+                required_label=io.github.aca-lab.tianyi.vista
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/vista/src:/opt/tianyi/vista/deps:/opt/tianyi/lightning19
+                             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
+                ;;
+            a100-cu124-vista-score)
+                use_gpu=false
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/skimage025)
+                ;;
             a100-cu124-motionstreamer|a100-cu124-motionstreamer-score)
                 required_label=io.github.aca-lab.tianyi.motionstreamer
                 required_value=1

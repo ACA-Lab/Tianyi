@@ -6049,3 +6049,19 @@ RUN root=/opt/tianyi/motionstreamer \
         matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.65.0 \
         kiwisolver==1.5.1 pyparsing==3.3.2 python-dateutil==2.9.0.post0
 LABEL io.github.aca-lab.tianyi.motionstreamer=1
+
+ARG VISTA_REVISION=cc9821b4253ca7987c32757613d2fc2448fa9f5d
+RUN root=/opt/tianyi/vista \
+    && mkdir -p "$root/src" "$root/deps" \
+    && source="Vista-$VISTA_REVISION" \
+    && curl -fsSL "https://codeload.github.com/OpenDriveLab/Vista/tar.gz/$VISTA_REVISION" \
+        | tar -xz -C "$root/src" --strip-components=1 \
+            "$source/LICENSE" "$source/configs/inference/vista.yaml" "$source/vwm" \
+            "$source/init_proj_path.py" "$source/sample.py" "$source/sample_utils.py" "$source/train.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        open-clip-torch==2.20.0 kornia==0.7.4 kornia-rs==0.1.14 natsort==8.4.0 \
+        matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.65.0 \
+        kiwisolver==1.5.1 pyparsing==3.3.2 python-dateutil==2.9.0.post0 \
+    && ln -s /opt/tianyi/vidxtend/deps/xformers "$root/deps/xformers" \
+    && ln -s /opt/tianyi/vidxtend/deps/xformers-0.0.29.post3.dist-info "$root/deps/xformers-0.0.29.post3.dist-info"
+LABEL io.github.aca-lab.tianyi.vista=1
