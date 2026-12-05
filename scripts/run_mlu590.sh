@@ -174,6 +174,14 @@ case "${1:-}" in
             -e TIANYI_MLU_MOEFUSSION=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --comfy-zeta-chroma)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_ZETA_CHROMA=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e OPENBLAS_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --comfy-ltx-control)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_CONTROL=1)
         shift

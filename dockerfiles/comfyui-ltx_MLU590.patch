@@ -62,7 +62,7 @@
                  raise ValueError(f"Invalid input shape: {sample.shape}")
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -38,6 +38,12 @@
+@@ -38,6 +38,13 @@
  from comfy.internal_logging import detail
 
  from typing import TYPE_CHECKING
@@ -72,17 +72,18 @@
 +ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
 +ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
 +flux_gguf = os.environ.get("TIANYI_MLU_FLUX_GGUF") == "1"
++zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
  if TYPE_CHECKING:
      from comfy.model_patcher import ModelPatcher
 
-@@ -147,6 +153,17 @@
+@@ -147,6 +154,17 @@
      import torch_mlu  # noqa: F401
      _ = torch.mlu.device_count()
      mlu_available = torch.mlu.is_available()
 +    if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1":
 +        torch.backends.mlu.matmul.allow_tf32 = False
 +        torch.backends.mlu.custom.allow_tf32 = False
-+        if ltx_fp8 or ltx_ingredients or flux_gguf:
++        if ltx_fp8 or ltx_ingredients or flux_gguf or zeta_chroma:
 +            torch.set_float32_matmul_precision("highest")
 +            torch.backends.cnnl.allow_tf32 = True
 +            if flux_gguf:
@@ -93,7 +94,7 @@
  except:
      mlu_available = False
 
-@@ -810,6 +827,15 @@
+@@ -810,6 +828,15 @@
              return self.model_memory()
 
      def model_load(self, lowvram_model_memory=0, force_patch_weights=False):
@@ -109,21 +110,21 @@
          self.model.model_patches_to(self.device)
          self.model.model_patches_to(self.model.model_dtype())
 
-@@ -1391,6 +1417,8 @@
+@@ -1391,6 +1418,8 @@
          return torch.cuda.current_stream()
      elif is_device_xpu(device):
          return torch.xpu.current_stream()
-+    elif is_device_type(device, "mlu") and not ltx_fp8:
++    elif is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma):
 +        return torch.mlu.current_stream(device)
      else:
          return None
 
-@@ -1513,11 +1541,12 @@
+@@ -1513,11 +1542,12 @@
          s = ss[stream_counter]
          stream_counters[device] = stream_counter
          return s
 -    elif is_device_xpu(device):
-+    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not ltx_fp8):
++    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma)):
 +        accelerator = torch.xpu if is_device_xpu(device) else torch.mlu
          ss = []
          for k in range(NUM_STREAMS):
@@ -134,7 +135,7 @@
              ss.append(s1)
          STREAMS[device] = ss
          s = ss[stream_counter]
-@@ -1973,12 +2002,10 @@
+@@ -1973,12 +2003,10 @@
                  return True
              return False
 
@@ -150,7 +151,7 @@
      if props.major >= 8:
          return True
 
-@@ -2041,6 +2068,8 @@
+@@ -2041,6 +2069,8 @@
  def supports_fp64(device=None):
 +    if flux_gguf and is_mlu() and (device is None or is_device_type(device, "mlu")):
 +        return False
