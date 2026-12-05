@@ -5661,3 +5661,33 @@ RUN root=/opt/tianyi/rmbg-nodes/rmbg \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/AILab_RMBG.py" \
     && printf '%s\n' 'from .AILab_RMBG import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS' > "$root/__init__.py"
 LABEL io.github.aca-lab.tianyi.rmbg=1
+
+ARG WAVEDIT_REVISION=8718f5cd8f22f6f286c2361315aee6b563b62cc2
+ARG MEDICALNET_REVISION=20f76aaab5cac8056eaf50b79ed97c09dbfbd3bd
+ARG SYNTHSTRIP_REVISION=cf4bccf24875a47245b4df9fc9372d0f1c3d784f
+ARG SURFA_REVISION=ca4e26317d3556776268ede7de20752743bf49a2
+COPY wavedit-sampling.patch /tmp/wavedit-sampling.patch
+RUN root=/opt/tianyi/wavedit \
+    && source="WaveDiT-$WAVEDIT_REVISION" \
+    && medical="MedicalNet-$MEDICALNET_REVISION" \
+    && mkdir -p "$root/medicalnet" "$root/synthstrip" \
+    && curl -fsSL "https://codeload.github.com/sisinflab/WaveDiT/tar.gz/$WAVEDIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/wavedit" "$source/scripts/generate.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wavedit-sampling.patch \
+    && rm /tmp/wavedit-sampling.patch \
+    && curl -fsSL "https://codeload.github.com/Tencent/MedicalNet/tar.gz/$MEDICALNET_REVISION" \
+        | tar xz -C "$root/medicalnet" --strip-components=1 "$medical/LICENSE" "$medical/models/resnet.py" \
+    && mv "$root/medicalnet/models/resnet.py" "$root/medicalnet/resnet.py" \
+    && stem=https://api.github.com/repos/freesurfer/freesurfer/contents \
+    && curl -fsSL -H 'Accept: application/vnd.github.raw+json' \
+        "$stem/mri_synthstrip/mri_synthstrip?ref=$SYNTHSTRIP_REVISION" -o "$root/synthstrip/mri_synthstrip.py" \
+    && curl -fsSL -H 'Accept: application/vnd.github.raw+json' \
+        "$stem/LICENSE.txt?ref=$SYNTHSTRIP_REVISION" -o "$root/synthstrip/LICENSE.txt" \
+    && /opt/python310/bin/python -m pip install --target "$root/deps" \
+        numpy==1.26.4 scipy==1.15.3 pandas==2.2.3 matplotlib==3.10.9 pillow==12.3.0 \
+        antspyx==0.6.1 nibabel==5.3.2 PyWavelets==1.8.0 wandb==0.19.9 xxhash==3.5.0 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        monai==1.5.0 "https://codeload.github.com/freesurfer/surfa/tar.gz/$SURFA_REVISION" \
+    && PYTHONPATH="$root:$root/deps:$root/medicalnet" /opt/python310/bin/python -c \
+        "import ants, nibabel, pywt, surfa; from wavedit.generation import generate_samples; from resnet import resnet50"
+LABEL io.github.aca-lab.tianyi.wavedit=1

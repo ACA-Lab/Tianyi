@@ -3026,6 +3026,14 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-wavedit|a100-cu124-wavedit-prepare|a100-cu124-wavedit-metric)
+                if [[ "$profile" == *-prepare ]]; then use_gpu=false; fi
+                required_label=io.github.aca-lab.tianyi.wavedit
+                required_value=1
+                wavedit=/opt/tianyi/wavedit
+                runtime_env=(-e PYTHONPATH="$wavedit:$wavedit/deps:$wavedit/medicalnet"
+                             -e ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=4)
+                ;;
             a100-cu124-bfs-head-swap)
                 required_label=io.github.aca-lab.tianyi.rmbg
                 required_value=1
