@@ -1,0 +1,25 @@
+{
+  "high_adapter": {
+    "repo_id": "Aisha-AI-Official/wan2.2-rough-sex-doggy-style",
+    "revision": "552128f8b3c9588429880d3a4b01bbee67bcdede",
+    "filename": "rough_sex_doggy_000000170_high_noise.safetensors"
+  },
+  "low_adapter": {
+    "repo_id": "Aisha-AI-Official/backups",
+    "revision": "61c811028bbe170f888b89031286905db2116716",
+    "filename": "DR34ML4Y_I2V_14B_LOW_V2.safetensors"
+  },
+  "flow_shift": 4.0,
+  "generator_device": "cpu",
+  "resize_condition_image": true,
+  "sampling": {
+    "width": 288,
+    "height": 448,
+    "num_frames": 17,
+    "num_inference_steps": 20,
+    "guidance_scale": 5.0,
+    "negative_prompt": "nudity, explicit content, sexual activity, violence, deformed face, extra limbs",
+    "output_type": "np"
+  },
+  "fps": 8
+}
