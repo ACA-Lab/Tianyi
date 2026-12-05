@@ -14,6 +14,13 @@ def load_protocol(name):
         from .depth import RelativeDepth
 
         return RelativeDepth(device="mlu:0", use_fast=False)
+    if name == "segmentation":
+        from tianyi.platforms.MLU_590.precision import set_precision
+
+        from .segmentation import SemanticSegmentation
+
+        set_precision()
+        return SemanticSegmentation(device="mlu:0", use_fast=False, min_output_std=5)
 
     import torch_mlu  # noqa: F401
 

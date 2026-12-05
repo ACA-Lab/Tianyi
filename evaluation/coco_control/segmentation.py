@@ -26,13 +26,17 @@ def mean_iou(reference, prediction):
 
 
 class SemanticSegmentation:
-    def __init__(self):
-        self.processor = AutoImageProcessor.from_pretrained(MODEL, revision=REVISION)
+    def __init__(self, *, device="cuda:0", use_fast=None, min_output_std=None):
+        self.device = device
+        self.min_output_std = min_output_std
+        self.processor = AutoImageProcessor.from_pretrained(
+            MODEL, revision=REVISION, use_fast=use_fast
+        )
         self.model = (
             UperNetForSemanticSegmentation.from_pretrained(
                 MODEL, revision=REVISION, use_safetensors=False
             )
-            .to("cuda:0")
+            .to(device)
             .eval()
         )
         file = Path(__file__).with_name("ade20k_palette.json")
@@ -40,7 +44,7 @@ class SemanticSegmentation:
 
     @torch.inference_mode()
     def predict(self, image):
-        inputs = self.processor(images=image, return_tensors="pt").to("cuda:0")
+        inputs = self.processor(images=image, return_tensors="pt").to(self.device)
         output = self.model(**inputs)
         labels = self.processor.post_process_semantic_segmentation(
             output, target_sizes=[(512, 512)]
@@ -53,6 +57,11 @@ class SemanticSegmentation:
         np.save(target.with_suffix(".npy"), labels)
 
     def score(self, condition_path, generated):
+        if (
+            self.min_output_std is not None
+            and np.asarray(generated).std() < self.min_output_std
+        ):
+            raise ValueError(f"Near-constant generated image for {condition_path.name}")
         return mean_iou(
             np.load(condition_path.with_suffix(".npy")), self.predict(generated)
         )
