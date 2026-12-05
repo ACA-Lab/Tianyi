@@ -12,7 +12,9 @@ from tempfile import mkdtemp
 from huggingface_hub import snapshot_download
 
 
-def score_tasks(config, checkpoint, tasks, output, gpu=None):
+def score_tasks(
+    config, checkpoint, tasks, output, gpu=None, *, device="cuda:0", harness="lm_eval"
+):
     model_args = {
         "trust_remote_code": False,
         "use_fast_tokenizer": True,
@@ -23,7 +25,7 @@ def score_tasks(config, checkpoint, tasks, output, gpu=None):
         [
             sys.executable,
             "-m",
-            "lm_eval",
+            harness,
             "run",
             "--model",
             "hf",
@@ -39,7 +41,7 @@ def score_tasks(config, checkpoint, tasks, output, gpu=None):
             "--batch_size",
             str(config.get("batch_size", 1)),
             "--device",
-            "cuda:0",
+            device,
             "--seed",
             ",".join(map(str, seeds)),
             *config["chat_options"],

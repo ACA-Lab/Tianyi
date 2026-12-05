@@ -1,0 +1,21 @@
+--- a/lm_eval/models/huggingface.py
++++ b/lm_eval/models/huggingface.py
+@@ -284,6 +284,9 @@
+                     + [f"xpu:{i}" for i in range(gpus)]
+                     + [f"hpu:{i}" for i in range(gpus)]
+                 )
++                if hasattr(torch, "mlu"):
++                    device_list.add("mlu")
++                    device_list.update(f"mlu:{i}" for i in range(torch.mlu.device_count()))
+                 if device and device in device_list:
+                     self._device = torch.device(device)
+                     eval_logger.info(f"Using device '{device}'")
+@@ -440,7 +443,7 @@
+             self.batch_size_per_gpu = int(batch_size)
+
+         if isinstance(pretrained, str):
+-            if (gpus >= 1 or str(self.device) == "mps") and not (
++            if (gpus >= 1 or self.device.type in {"mps", "mlu"}) and not (
+                 parallelize
+                 or tp_plan is not None
+                 or autogptq

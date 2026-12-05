@@ -366,6 +366,18 @@ RUN root=/opt/tianyi/controlnet-aux003 \
     && printf '__version__="0.0.3"\n' > "$root/controlnet_aux/__init__.py" \
     && sed -i 's/from \.\.open_pose\.util import HWC3, resize_image/from ..util import HWC3, resize_image/' \
         "$root/controlnet_aux/normalbae/__init__.py"
+COPY requirements-mmlu_MLU590.txt mmlu-harness_MLU590.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/mmlu \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --target "$root" \
+        -r /tmp/requirements-mmlu_MLU590.txt \
+        "https://codeload.github.com/EleutherAI/lm-evaluation-harness/tar.gz/$MMLU_HARNESS_REVISION" \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==4.57.0 tokenizers==0.22.1 accelerate==1.10.1 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/mmlu-harness_MLU590.patch \
+    && sed -i "/^dataset_path: cais\/mmlu$/a dataset_kwargs: {revision: $MMLU_DATA_REVISION}" \
+        "$root/lm_eval/tasks/mmlu/default/_default_template_yaml" \
+    && PYTHONPATH="$root" "$MLU_SCORE_PYTHON" -c 'import torch_mlu; from lm_eval.models.huggingface import HFLM'
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
