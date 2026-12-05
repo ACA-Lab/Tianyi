@@ -83,7 +83,7 @@
 +            torch.backends.cnnl.allow_tf32 = True
 +        elif LTX_GGUF:
 +            torch.set_float32_matmul_precision("highest")
-+            torch.backends.cnnl.allow_tf32 = False
++            torch.backends.cnnl.allow_tf32 = os.environ.get("TIANYI_MLU_LTX_CNNL_TF32") == "1"
  except:
      mlu_available = False
 

@@ -1,5 +1,10 @@
 ARG MLU_BASE_IMAGE=cambricon-pytorch:2.9.1
 
+FROM ubuntu:22.04 AS ltx_ffmpeg44
+COPY stage-ubuntu-ffmpeg.sh /tmp/stage-ubuntu-ffmpeg.sh
+RUN sh /tmp/stage-ubuntu-ffmpeg.sh 7:4.4.2-0ubuntu0.22.04.1 \
+        libx264-163=2:0.163.3060+git5db6aa6-2build1 /opt/ffmpeg44
+
 FROM ${MLU_BASE_IMAGE} AS comfyui
 ARG MLU_PYTHON=/torch/venv3/pytorch/bin/python
 ARG COMFYUI_REVISION=1332fabfcc507aa7c548cd5152071ed494c207e8
@@ -115,6 +120,7 @@ RUN . /tmp/video-sources.env \
     && ln -s "$nodes/GGUF" /opt/tianyi/ltx-gguf/custom_nodes/GGUF \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-gguf \
         gguf==0.13.0 opencv-python-headless==4.11.0.86 scipy==1.15.3
+COPY --from=ltx_ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch /tmp/
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/dino /opt/cotracker \
