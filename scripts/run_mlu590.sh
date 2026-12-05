@@ -37,9 +37,12 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_CONTROL=1)
         shift
         ;;
-    --lightx2v)
+    --lightx2v|--lightx2v-wan)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-lightx2v --device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache)
+        if [ "$1" = --lightx2v-wan ]; then
+            runtime+=(-e TIANYI_MLU_LIGHTX2V_WAN=1)
+        fi
         shift
         ;;
     --vbench-t2v)

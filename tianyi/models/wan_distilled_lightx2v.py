@@ -9,7 +9,7 @@ from lightx2v import LightX2VPipeline
 from tianyi.models.video_diffusion import read_requests
 
 
-def generate(config_path, *, save_video=None):
+def generate(config_path, *, save_video=None, rms_norm_type=None, rope_type=None):
     config = json.loads(config_path.read_text())
     image_conditioned = config["pipeline"]["task"] == "i2v"
     requests = read_requests(__doc__, image_conditioned=image_conditioned)
@@ -28,12 +28,17 @@ def generate(config_path, *, save_video=None):
         pipe.enable_lora(adapters)
     if "denoiser" in config:
         pipe.startup_config["dit_original_ckpt"] = str(root / config["denoiser"])
-    pipe.create_generator(**config["sampling"])
+    if rms_norm_type is not None:
+        pipe.startup_config["rms_norm_type"] = rms_norm_type
+    sampling = config["sampling"]
+    if rope_type is not None:
+        sampling["rope_type"] = rope_type
+    pipe.create_generator(**sampling)
     for request in requests:
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         inputs = {"image_path": str(request["image"])} if image_conditioned else {}
-        # The native scheduler seeds its CUDA generator only when it creates one.
+        # The native scheduler seeds the generator only when it creates one.
         pipe.runner.scheduler.generator = None
         if save_video is None:
             inputs["save_result_path"] = str(output)
