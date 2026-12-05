@@ -1353,6 +1353,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [PixArt-Sigma SDXL-VAE T5 (M001546)](tianyi/models/pixart_sigma_sdxlvae_t5/) | [infer.py](tianyi/models/pixart_sigma_sdxlvae_t5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.76875 |
 | [Pixel Party XL (M001547)](tianyi/models/pixel_party_xl/) | [infer.py](tianyi/models/pixel_party_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.1375 |
 | [PixelSmile (M001548)](tianyi/models/pixelsmile/) | [infer.py](tianyi/models/pixelsmile/infer.py) | [evaluate.py · FFE-Bench human expression 50](evaluation/ffe_expression/evaluate.py) | 0.656 |
+| [Isotropic3D (M001549)](tianyi/models/isotropic3d/) | [infer.py](tianyi/models/isotropic3d/infer.py) | [evaluate.py · GSO Turntable KID Proxy](evaluation/isotropic3d_gso/evaluate.py) | 0.36907972608293793 |
 | [Plants/sd-class-butterflies-32 (M001550)](tianyi/models/plants_butterflies_128/) | [infer.py](tianyi/models/plants_butterflies_128/infer.py) | [evaluate.py · Butterfly Clean-FID](evaluation/butterfly/evaluate.py) | 391.16533817945907 |
 | [Food Crit (M001551)](tianyi/models/food_crit/) | [infer.py](tianyi/models/food_crit/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [Vox2 (M001552)](tianyi/models/vox2/) | [infer.py](tianyi/models/vox2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |

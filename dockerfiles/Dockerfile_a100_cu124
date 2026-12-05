@@ -1451,6 +1451,20 @@ RUN /opt/python310/bin/python -m pip install 'setuptools>=64' wheel ninja \
     && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels \
         /opt/3dtopia-xl/dva/mvp/extensions/mvpraymarch /opt/3dtopia-xl/dva/mvp/extensions/utils /tmp/nvdiffrast
 
+FROM geometry_build AS isotropic3d_build
+ARG TCNN_REVISION=3daa6e5b8b8e0fa17971a1a20acfbb3754494b38
+RUN /opt/python310/bin/python -m pip install setuptools==79.0.1 \
+    && git init /tmp/tiny-cuda-nn \
+    && git -C /tmp/tiny-cuda-nn remote add origin https://github.com/NVlabs/tiny-cuda-nn.git \
+    && git -C /tmp/tiny-cuda-nn fetch --depth 1 origin "$TCNN_REVISION" \
+    && git -C /tmp/tiny-cuda-nn checkout --detach FETCH_HEAD \
+    && git -C /tmp/tiny-cuda-nn submodule update --init --recursive --depth 1 \
+    && mkdir /tmp/nerfacc \
+    && curl -fsSL https://codeload.github.com/KAIR-BAIR/nerfacc/tar.gz/refs/tags/v0.5.2 \
+        | tar xz -C /tmp/nerfacc --strip-components=1 \
+    && TCNN_CUDA_ARCHITECTURES=80 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /opt/isotropic3d-wheels /tmp/tiny-cuda-nn/bindings/torch /tmp/nerfacc
+
 FROM geometry_build AS lgm_raster_build
 ARG LGM_RASTER_REVISION=8829d14f814fccdaf840b7b0f3021a616583c0a1
 RUN root=/tmp/lgm-raster \
@@ -6475,3 +6489,22 @@ RUN root=/opt/tianyi/cubepart \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/hunyuan-video15/deps" /opt/python310/bin/python -c \
         'from cube_part.pipelines import PartShapeDenoiserPipeline; from cube_part.utils.mesh import sample_surface'
 LABEL io.github.aca-lab.tianyi.cubepart=1
+
+COPY --from=isotropic3d_build /opt/isotropic3d-wheels /tmp/isotropic3d-wheels
+ARG ISOTROPIC3D_REVISION=8b9ead33812d5a2ec37c996e1745b7784cd84d23
+ARG ENVLIGHT_REVISION=05b5851e854429d72ecaf5b206ed64ce55fae677
+RUN root=/opt/tianyi/isotropic3d \
+    && mkdir -p "$root/envlight-source" "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/pkunliu/Isotropic3D/tar.gz/$ISOTROPIC3D_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/launch.py' '*/configs' '*/isotropic' '*/threestudio' '*/load' \
+    && curl -fsSL "https://codeload.github.com/ashawkey/envlight/tar.gz/$ENVLIGHT_REVISION" \
+        | tar xz -C "$root/envlight-source" --strip-components=1 \
+    && sed -i '/    controlnet_guidance,/d' "$root/threestudio/models/guidance/__init__.py" \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" /tmp/isotropic3d-wheels/*.whl \
+        "$root/envlight-source" libigl==2.6.3 lightning==2.2.4 jaxtyping==0.3.7 wadler-lindig==0.1.8 \
+        typeguard==4.4.4 PyMCubes==0.1.6 kornia==0.7.4 kornia-rs==0.1.14 \
+    && cd "$root" \
+    && PYTHONPATH="$root:$root/isotropic:$root/deps:/opt/tianyi/mvsplat/deps:/opt/tianyi/pixelsplat/env/lib/python3.10/site-packages:/opt/tianyi/mova/deps" \
+        /opt/3dtopia-env/bin/python -c "import torch, envlight, igl, kornia, open_clip; from nerfacc import csrc; from pytorch_lightning.loggers import TensorBoardLogger" \
+    && rm -rf /tmp/isotropic3d-wheels "$root/envlight-source"
+LABEL io.github.aca-lab.tianyi.isotropic3d=1

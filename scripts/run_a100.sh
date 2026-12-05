@@ -115,6 +115,15 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-isotropic3d|a100-cu124-isotropic3d-data)
+                required_label=io.github.aca-lab.tianyi.isotropic3d
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                isotropic=/opt/tianyi/isotropic3d
+                runtime_env=(--shm-size=16g -e CUDA_VISIBLE_DEVICES=0
+                             -e PYTHONPATH="$isotropic:$isotropic/isotropic:$isotropic/deps:/opt/tianyi/mvsplat/deps:/opt/tianyi/pixelsplat/env/lib/python3.10/site-packages:/opt/tianyi/mova/deps")
+                if [[ "$profile" == *-data ]]; then use_gpu=false; fi
+                ;;
             a100-cu124-cubepart|a100-cu124-cubepart-cpu)
                 required_label=io.github.aca-lab.tianyi.cubepart
                 required_value=1
