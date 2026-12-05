@@ -1,0 +1,58 @@
+{
+  "1": {
+    "class_type": "JoyEcho_ModelLoader",
+    "inputs": {
+      "checkpoint_path": "",
+      "gemma_path": "",
+      "low_vram": true,
+      "fp8_transformer": false,
+      "fp8_scaled_mm": false,
+      "encoder_fp8": false
+    }
+  },
+  "2": {
+    "class_type": "JoyEcho_TextEncode",
+    "inputs": {
+      "model": ["1", 0],
+      "prompts": "",
+      "release_text_encoder": true
+    }
+  },
+  "3": {
+    "class_type": "JoyEcho_Generate",
+    "inputs": {
+      "model": ["2", 0],
+      "conditioning": ["2", 1],
+      "seed": 42,
+      "num_frames": 33,
+      "video_height": 384,
+      "video_width": 640,
+      "video_fps": 24,
+      "v2a_grad_scale": 2.0,
+      "memory_max_size": 5,
+      "num_fix_frames": 3,
+      "enable_audio_memory": true,
+      "audio_memory_window_size": 96,
+      "sequential_offload": true,
+      "output_prefix": "joyai-echo-surgical/shot"
+    }
+  },
+  "4": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": ["3", 0],
+      "audio": ["3", 1],
+      "fps": 24,
+      "bit_depth": 8
+    }
+  },
+  "5": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": ["4", 0],
+      "filename_prefix": "joyai-echo-surgical",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

@@ -834,6 +834,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [7th Heaven Izumi Abyssdiff (M000950)](tianyi/models/seventh_heaven_izumi_abyssdiff/) | [infer.py](tianyi/models/seventh_heaven_izumi_abyssdiff/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7562500000000001 |
 | [SD Class Pokémon 32 (M000951)](tianyi/models/sd_class_pokemon_32/) | [infer.py](tianyi/models/sd_class_pokemon_32/infer.py) | [evaluate.py · FID](evaluation/clean_fid/evaluate.py) | 253.49774735774895 |
 | [Double Exposure Diffusion (M000952)](tianyi/models/double_exposure_diffusion/) | [infer.py](tianyi/models/double_exposure_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
+| [JoyAI-Echo LTX 2.3 Surgical FP8 (M000954)](tianyi/models/joyai_echo_surgical/) | [infer.py](tianyi/models/joyai_echo_surgical/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6212148184224928 |
 | [Anything Midjourney v4.1 (M000955)](tianyi/models/anything_midjourney_v4_1/) | [infer.py](tianyi/models/anything_midjourney_v4_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [WAI Illustrious v8.0 (M000956)](tianyi/models/wai_illustrious_v80/) | [infer.py](tianyi/models/wai_illustrious_v80/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Epic Diffusion (M000957)](tianyi/models/epic_diffusion/) | [infer.py](tianyi/models/epic_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.66875 |

@@ -3050,8 +3050,8 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/joyai-echo:/opt/tianyi/transformers457:/opt/tianyi/nava/deps)
                 ;;
-            a100-cu124-joyai-echo-gguf)
-                required_label=io.github.aca-lab.tianyi.joyai-echo-gguf
+            a100-cu124-joyai-echo-gguf|a100-cu124-joyai-echo-surgical)
+                required_label=io.github.aca-lab.tianyi.${profile#a100-cu124-}
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/transformers457

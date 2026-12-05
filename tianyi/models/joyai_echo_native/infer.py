@@ -18,10 +18,11 @@ def main():
     from joyai_echo_author import InferenceConfig, InferenceEngine
 
     config = json.loads((HERE / "config.json").read_text())
+    gemma = json.loads((HERE.parent / "joyai_echo_gemma.json").read_text())
     settings = InferenceConfig(
         HERE / "inference.yaml",
         checkpoint=hf_hub_download(**config["checkpoint"]),
-        gemma_path=str(download_files(**config["gemma"])),
+        gemma_path=str(download_files(**gemma)),
     )
     engine = InferenceEngine(settings)
     with TemporaryDirectory() as directory:

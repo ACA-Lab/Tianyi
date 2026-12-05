@@ -5912,3 +5912,15 @@ RUN root=/opt/tianyi/stepvideo-ti2v \
     && rm -r "$root/.git" \
     && rm /tmp/stepvideo-ti2v-a100.patch
 LABEL io.github.aca-lab.tianyi.stepvideo-ti2v=1
+
+ARG JOYAI_ECHO_MULTISHOT_REVISION=7968f3be590fd19b4748f05e0d3cf7b31ada89da
+COPY joyai-echo-gguf.env /tmp/
+RUN . /tmp/joyai-echo-gguf.env \
+    && plugin=/opt/tianyi/joyai-echo-surgical/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes \
+    && mkdir -p "$plugin" \
+    && curl -fsSL "https://codeload.github.com/RealRebelAI/ComfyUI_JoyAI_Echo_GGUF_Nodes/tar.gz/$JOYAI_ECHO_GGUF_NODES_REVISION" -o /tmp/joyai-echo-nodes.tar.gz \
+    && curl -fsSL "https://codeload.github.com/jlucasmcrell/joyai-echo-multishot-patch/tar.gz/$JOYAI_ECHO_MULTISHOT_REVISION" -o /tmp/joyai-echo-multishot.tar.gz \
+    && tar -xzf /tmp/joyai-echo-nodes.tar.gz -C "$plugin" --strip-components=1 \
+    && tar -xzf /tmp/joyai-echo-multishot.tar.gz -C "$plugin" --strip-components=1 \
+    && rm /tmp/joyai-echo-nodes.tar.gz /tmp/joyai-echo-multishot.tar.gz
+LABEL io.github.aca-lab.tianyi.joyai-echo-surgical=1
