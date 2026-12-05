@@ -1,0 +1,105 @@
+--- a/infer.py
++++ b/infer.py
+@@ -1,4 +1,5 @@
+ import os
++from pathlib import Path
+ import sys
+ import cv2
+ import numpy as np
+@@ -45,12 +46,12 @@
+ #
+ # sequential_cpu_offload means that each layer of the model will be moved to the CPU after use,
+ # resulting in slower speeds but saving a large amount of GPU memory.
+-GPU_memory_mode     = "model_full_load"  # [model_full_load, model_cpu_offload, sequential_cpu_offload, model_full_load_and_qfloat8, model_cpu_offload_and_qfloat8]
++GPU_memory_mode     = "model_cpu_offload"  # [model_full_load, model_cpu_offload, sequential_cpu_offload, model_full_load_and_qfloat8, model_cpu_offload_and_qfloat8]
+ # Multi GPUs config
+ # Please ensure that the product of ulysses_degree and ring_degree equals the number of GPUs used.
+ # For example, if you are using 8 GPUs, you can set ulysses_degree = 2 and ring_degree = 4.
+ # If you are using 1 GPU, you can set ulysses_degree = 1 and ring_degree = 1.
+-ulysses_degree      = 1
++ulysses_degree      = 2
+ ring_degree         = 1
+ # Use FSDP to save more GPU memory in multi gpus.
+ fsdp_dit            = True
+@@ -87,7 +88,7 @@
+ # Config and model path
+ config_path         = "config/wan2.1/wan_civitai.yaml"
+ # model path
+-wan_model_name          = "/path/FlashPortrait/checkpoints/Wan2.1-I2V-14B-720P"
++wan_model_name = os.environ["FLASHPORTRAIT_WAN"]
+ 
+ # Choose the sampler in "Flow", "Flow_Unipc", "Flow_DPM++"
+ sampler_name        = "Flow"
+@@ -98,21 +99,22 @@
+ shift               = 5
+ 
+ # Load pretrained model if need
+-transformer_path    = "/path/FlashPortrait/checkpoints/FlashPortrait/transformer.pt"
+-portrait_encoder_path = "/path/FlashPortrait/checkpoints/FlashPortrait/portrait_encoder.pt"
+-det_model_path = "/path/FlashPortrait/checkpoints/FlashPortrait/face_det.onnx"
+-alignment_model_path = "/path/FlashPortrait/checkpoints/FlashPortrait/face_landmark.onnx"
+-pd_fpg_model_path = "/path/FlashPortrait/checkpoints/FlashPortrait/pd_fpg.pth"
++checkpoint = Path(os.environ["FLASHPORTRAIT_CHECKPOINT"])
++transformer_path = str(checkpoint / "transformer.pt")
++portrait_encoder_path = str(checkpoint / "portrait_encoder.pt")
++det_model_path = str(checkpoint / "face_det.onnx")
++alignment_model_path = str(checkpoint / "face_landmark.onnx")
++pd_fpg_model_path = str(checkpoint / "pd_fpg.pth")
+ vae_path            = None
+ lora_path           = None
+ 
+ # Other params
+ sample_size         = [512, 512]
+-max_size            = 720
+-sub_num_frames      = 201
+-latents_num_frames  = 51
+-context_overlap     = 30
+-context_size        = 51
++max_size            = 512
++sub_num_frames      = 49
++latents_num_frames  = 13
++context_overlap     = 10
++context_size        = 13
+ ip_scale            = 1.0
+ text_cfg_scale      = 1.0
+ emo_cfg_scale       = 4.0  # options: [2, 3, 4]
+@@ -122,16 +124,16 @@
+ # ome graphics cards, such as v100, 2080ti, do not support torch.bfloat16
+ weight_dtype            = torch.bfloat16
+ # If you want to generate from text, please set the validation_image_start = None and validation_image_end = None
+-validation_image_start  = "/path/FlashPortrait/examples/case-1/reference.png"
+-validation_driven_video_path = "/path/FlashPortrait/examples/case-1/driven_video.mp4"
++validation_image_start = os.environ["FLASHPORTRAIT_REFERENCE"]
++validation_driven_video_path = os.environ["FLASHPORTRAIT_DRIVING"]
+ 
+ # prompts
+-prompt              = "The girl is singing"
++prompt = os.environ["FLASHPORTRAIT_PROMPT"]
+ negative_prompt     = "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+ seed                = 42
+ num_inference_steps = 30
+ lora_weight         = 0.55
+-save_path           = "samples/wan-videos-i2v"
++save_path = os.environ["FLASHPORTRAIT_OUTPUT"]
+ 
+ if ulysses_degree > 1 or ring_degree > 1:
+     rank = int(os.getenv("RANK", 0))
+@@ -316,6 +318,7 @@
+     pipeline.enable_model_cpu_offload(device=device)
+ elif GPU_memory_mode == "model_cpu_offload":
+     pipeline.enable_model_cpu_offload(device=device)
++    pipeline.portrait_encoder.to(device=device, dtype=weight_dtype)
+ elif GPU_memory_mode == "model_full_load_and_qfloat8":
+     convert_model_weight_to_float8(transformer, exclude_module_name=["modulation",], device=device)
+     convert_weight_dtype_wrapper(transformer, weight_dtype)
+--- a/wan/pipeline/pipeline_wan_long.py
++++ b/wan/pipeline/pipeline_wan_long.py
+@@ -721,7 +721,7 @@
+             end_index = idx[0][-1] * 4 + 1
+             num_emo_frames = end_index - start_index
+             sub_head_emo_feat_all = head_emo_feat_all[:, start_index:end_index]
+-            sub_adapter_proj = self.portrait_encoder.get_adapter_proj(sub_head_emo_feat_all)
++            sub_adapter_proj = self.portrait_encoder.get_adapter_proj(sub_head_emo_feat_all.to(dtype=next(self.portrait_encoder.parameters()).dtype))
+             sub_pos_idx_range = split_audio_adapter_sequence(sub_adapter_proj.size(1), num_frames=num_emo_frames)
+             sub_proj_split, sub_context_lens = split_tensor_with_padding(sub_adapter_proj, sub_pos_idx_range, expand_length=0)
+             emo_proj_list.append(sub_proj_split)

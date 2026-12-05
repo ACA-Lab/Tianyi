@@ -5544,3 +5544,19 @@ RUN root=/opt/tianyi/mocha \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/wan22-torch25" /opt/python310/bin/python -c \
         "from pipeline_hunyuan_video_mocha import HunyuanVideoMoChaPipeline; from transformer_hunyuan_video_mocha import HunyuanVideoTransformer3DModelMoCha; from embed_audio import Wav2VecEmbedder"
 LABEL io.github.aca-lab.tianyi.mocha=1
+
+ARG FLASHPORTRAIT_REVISION=32f01e74d031f9e616a594369931d3712f7de6d9
+COPY flashportrait-a100.patch /tmp/flashportrait-a100.patch
+RUN root=/opt/tianyi/flashportrait \
+    && source="FlashPortrait-$FLASHPORTRAIT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Francis-Rings/FlashPortrait/tar.gz/$FLASHPORTRAIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            "$source/LICENSE" "$source/infer.py" "$source/wan/*.py" "$source/config/wan2.1/wan_civitai.yaml" \
+    && sed -i 's/\r$//' "$root/infer.py" "$root/wan/pipeline/pipeline_wan_long.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/flashportrait-a100.patch \
+    && rm /tmp/flashportrait-a100.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" onnx==1.17.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/ort1202:/opt/tianyi/void/deps:/opt/tianyi/skyreels-deps:/opt/tianyi/skyreels-parallel:/opt/tianyi/ic-custom/deps" \
+        /opt/python310/bin/python -c "from wan.pipeline.pipeline_wan_long import WanI2VLongPipeline; from wan.models.face_align import FaceAlignment; from xfuser.core.distributed import initialize_model_parallel"
+LABEL io.github.aca-lab.tianyi.flashportrait=1
