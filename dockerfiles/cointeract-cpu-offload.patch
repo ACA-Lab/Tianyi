@@ -1,0 +1,22 @@
+--- a/batch_infer.py
++++ b/batch_infer.py
+@@ -189 +189 @@
+-            ModelConfig(path=[
++            ModelConfig(offload_device="cpu", path=[
+@@ -195,3 +195,3 @@
+-            ModelConfig(path=f"{args.base_model_path}/models_t5_umt5-xxl-enc-bf16.pth"),
+-            ModelConfig(path=f"{args.audio_encoder_path}/pytorch_model.bin"),
+-            ModelConfig(path=f"{args.base_model_path}/Wan2.1_VAE.pth"),
++            ModelConfig(path=f"{args.base_model_path}/models_t5_umt5-xxl-enc-bf16.pth", offload_device="cpu"),
++            ModelConfig(path=f"{args.audio_encoder_path}/pytorch_model.bin", offload_device="cpu"),
++            ModelConfig(path=f"{args.base_model_path}/Wan2.1_VAE.pth", offload_device="cpu"),
+@@ -225,3 +225,3 @@
+-            ckpt_state = load_state_dict(args.lora_path, torch_dtype=torch.bfloat16, device="cuda")
+-            load_moe_weights(pipe.dit, ckpt_state, device="cuda", dtype=torch.bfloat16)
+-            pipe.dit = pipe.dit.to(device="cuda", dtype=torch.bfloat16)
++            ckpt_state = load_state_dict(args.lora_path, torch_dtype=torch.bfloat16, device="cpu")
++            load_moe_weights(pipe.dit, ckpt_state, device="cpu", dtype=torch.bfloat16)
++            pipe.dit = pipe.dit.to(device="cpu", dtype=torch.bfloat16)
+@@ -231 +231 @@
+-    pipe.vram_management_enabled = True
++    pipe.enable_vram_management(vram_limit=35.0)

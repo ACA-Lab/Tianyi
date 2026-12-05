@@ -5729,3 +5729,16 @@ RUN root=/opt/tianyi/leffa \
     && PYTHONPATH="$root/source:$root/deps:$root/densepose" /opt/comfy/bin/python -c \
         "from leffa.inference import LeffaInference; from leffa_utils.densepose_predictor import DensePosePredictor; from detectron2 import _C"
 LABEL io.github.aca-lab.tianyi.leffa=1
+
+ARG COINTERACT_REVISION=8858e65e93d68f59c1bbb384720e4ff250b1b978
+COPY cointeract-cpu-offload.patch /tmp/cointeract-cpu-offload.patch
+RUN root=/opt/tianyi/cointeract/source \
+    && source="CoInteract-$COINTERACT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/luoxyhappy/CoInteract/tar.gz/$COINTERACT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" "$source/batch_infer.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cointeract-cpu-offload.patch \
+    && rm /tmp/cointeract-cpu-offload.patch \
+    && PYTHONPATH="$root:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages" \
+        /opt/python310/bin/python -c "import batch_infer"
+LABEL io.github.aca-lab.tianyi.cointeract=1

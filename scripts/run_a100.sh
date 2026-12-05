@@ -120,6 +120,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/instantir:/opt/tianyi/instantir/deps)
                 ;;
+            a100-cu124-cointeract)
+                required_label=io.github.aca-lab.tianyi.cointeract
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/cointeract/source:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages)
+                ;;
             a100-cu124-leffa)
                 required_label=io.github.aca-lab.tianyi.leffa
                 required_value=1

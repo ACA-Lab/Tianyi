@@ -1,0 +1,23 @@
+{
+  "base_model": {
+    "repo_id": "Wan-AI/Wan2.2-S2V-14B",
+    "revision": "dab4e9c55bbe4c8c4d03db1c2c98c7f0ac9c454b"
+  },
+  "audio_encoder": {
+    "repo_id": "jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn",
+    "revision": "99ccb2737be22b8bb50dcfcc39ad4d567fb90cfd"
+  },
+  "checkpoint": {
+    "repo_id": "georgexin/cointeract",
+    "revision": "704dd2483387ae977828b3a04670fd641d79293d",
+    "filename": "checkpoint.safetensors"
+  },
+  "sampling": {
+    "height": 832,
+    "width": 480,
+    "num_frames": 16,
+    "num_clips": 1,
+    "num_inference_steps": 8,
+    "cfg_scale": 7.0
+  }
+}
