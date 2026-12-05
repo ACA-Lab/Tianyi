@@ -2407,6 +2407,23 @@ case "$profile" in
                 runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                              -e PYTHONPATH=/opt/tianyi/magicmotion)
                 ;;
+            a100-cu124-sonic|a100-cu124-sonic-prepare|a100-cu124-sonic-score)
+                required_label=io.github.aca-lab.tianyi.sonic
+                required_value=1
+                sonic=/opt/tianyi/sonic
+                case "$profile" in
+                    *-prepare)
+                        use_gpu=false
+                        runtime_env=(-e PYTHONPATH="$sonic/deps")
+                        ;;
+                    *-score)
+                        runtime_env=(-e PYTHONPATH="$sonic/score:/opt/tianyi/syncnet:/opt/tianyi/syncnet/deps")
+                        ;;
+                    *)
+                        runtime_env=(--shm-size=8g -e PYTHONPATH="$sonic/deps:/opt/tianyi/meigen-multitalk/deps")
+                        ;;
+                esac
+                ;;
             a100-cu124-longcat-avatar)
                 required_label=io.github.aca-lab.tianyi.longcat-avatar
                 required_value=1

@@ -6437,3 +6437,21 @@ RUN root=/opt/tianyi/longcat-avatar \
     done \
     && rm /tmp/longcat-avatar-mlx.patch
 LABEL io.github.aca-lab.tianyi.longcat-avatar=1
+
+ARG SONIC_REVISION=c1bd2d133ecc72f1a5abd990f1de101efcc3cfdb
+ARG WAV2LIP_SCORES_REVISION=3048445e074dfbf163a50be2333fa4147842b657
+COPY sonic-ffmpeg.patch /tmp/sonic-ffmpeg.patch
+RUN root=/opt/tianyi/sonic \
+    && source="Sonic-$SONIC_REVISION" \
+    && mkdir -p "$root/runtime" "$root/deps" "$root/score" \
+    && curl -fsSL "https://codeload.github.com/jixiaozhong/Sonic/tar.gz/$SONIC_REVISION" \
+        | tar xz -C "$root/runtime" --strip-components=1 "$source/LICENSE" "$source/sonic.py" "$source/config" "$source/src" \
+    && patch --fuzz=0 -p1 -d "$root/runtime" < /tmp/sonic-ffmpeg.patch \
+    && curl -fsSL "https://raw.githubusercontent.com/Rudrabha/Wav2Lip/$WAV2LIP_SCORES_REVISION/evaluation/scores_LSE/SyncNetInstance_calc_scores.py" \
+        -o "$root/score/SyncNetInstance_calc_scores.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.29.0 transformers==4.43.2 tokenizers==0.19.1 huggingface-hub==0.25.2 \
+    && /opt/tianyi/minisora/python/bin/python3.11 -m venv "$root/download" \
+    && "$root/download/bin/python" -m pip install --no-deps yt-dlp==2026.10.26 \
+    && rm /tmp/sonic-ffmpeg.patch
+LABEL io.github.aca-lab.tianyi.sonic=1
