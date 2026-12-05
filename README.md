@@ -679,6 +679,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Evt V2 (M000798)](tianyi/models/evt_v2/) | [infer.py](tianyi/models/evt_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7875000000000001 |
 | [Evt V3 (M000799)](tianyi/models/evt_v3/) | [infer.py](tianyi/models/evt_v3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.60625 |
 | [Evt V4 Preview (M000800)](tianyi/models/evt_v4_preview/) | [infer.py](tianyi/models/evt_v4_preview/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
+| [HYVReward (M000801)](tianyi/models/hyv_reward/) | [infer.py](tianyi/models/hyv_reward/infer.py) | [evaluate.py · VBench 15, HPS and MPS separately](evaluation/vbench_t2v/evaluate.py) | 0.737005 (HPS), 0.728633 (MPS) |
 | [HassanBlend 1.4 (M000802)](tianyi/models/hassanblend_1_4/) | [infer.py](tianyi/models/hassanblend_1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
 | [HassanBlend 1.5.1.2 (M000803)](tianyi/models/hassanblend_1_5_1_2/) | [infer.py](tianyi/models/hassanblend_1_5_1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.61875 |
 | [Hi3D (M000804)](tianyi/models/hi3d/) | [infer.py](tianyi/models/hi3d/infer.py) | [evaluate.py · GSO5 approximate-orbit PSNR](evaluation/hi3d_gso/evaluate.py) | 11.271393830925703 |

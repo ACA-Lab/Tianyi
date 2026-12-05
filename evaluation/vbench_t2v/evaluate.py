@@ -96,10 +96,9 @@ def main():
         evaluate_variant(args.model, folder, options, variant=variant)
         metrics = json.loads((folder / "vbench_metrics.json").read_text())
         scores[variant] = metrics["vbench_macro_mean_16"]
-    result = {
-        "variant_macro_means": scores,
-        "mean_of_variant_macros": sum(scores.values()) / len(scores),
-    }
+    result = {"variant_macro_means": scores}
+    if options.get("vbench_merge_variants", True):
+        result["mean_of_variant_macros"] = sum(scores.values()) / len(scores)
     (dest / "vbench_metrics.json").write_text(json.dumps(result, indent=2) + "\n")
 
 

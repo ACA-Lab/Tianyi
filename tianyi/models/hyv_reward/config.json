@@ -1,0 +1,42 @@
+{
+  "base": {
+    "repo_id": "tencent/HunyuanVideo",
+    "revision": "6204ad6aea1a77ff5aba337c88278bb9500eb37d",
+    "allow_patterns": [
+      "hunyuan-video-t2v-720p/transformers/mp_rank_00_model_states_fp8*.pt",
+      "hunyuan-video-t2v-720p/vae/config.json",
+      "hunyuan-video-t2v-720p/vae/pytorch_model.pt"
+    ]
+  },
+  "llama": {
+    "repo_id": "hunyuanvideo-community/HunyuanVideo",
+    "revision": "e8c2aaa66fe3742a32c11a6766aecbf07c56e773",
+    "allow_patterns": [
+      "text_encoder/*",
+      "tokenizer/*"
+    ]
+  },
+  "clip": {
+    "repo_id": "black-forest-labs/FLUX.1-dev",
+    "revision": "7a2a78fe44f3a51c8ab95f1b6de4de8148def560",
+    "files": {
+      "text_encoder/config.json": "d79d5c8c6ce85112a923d621a5412886ddbbb0636210fc0f72f450582e675542",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    }
+  },
+  "adapter": {
+    "repo_id": "hashu786/HYVReward",
+    "revision": "371082934410a76da6248b9dc8c5179ad3b10735"
+  },
+  "vbench_variants": {
+    "HPS": "HYVrewardHPS_epoch40.safetensors",
+    "MPS": "HYVrewardMPS_epoch40.safetensors"
+  },
+  "vbench_merge_variants": false,
+  "vbench_decoded_frames": 65,
+  "vbench_background_frame_batch": 1
+}
