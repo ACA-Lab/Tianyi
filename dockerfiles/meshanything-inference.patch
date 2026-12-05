@@ -1,0 +1,60 @@
+--- a/MeshAnything/models/meshanything.py
++++ b/MeshAnything/models/meshanything.py
+@@ -19,9 +19,9 @@
+         self.codebook_size = args.codebook_size
+         self.codebook_dim = args.codebook_dim
+
+-        config = AutoConfig.from_pretrained("bert-base-uncased")
++        config = AutoConfig.from_pretrained(args.bert_config, local_files_only=True)
+         config.num_hidden_layers = 6
+-        self.decoder= AutoModel.from_config(config=config).to_bettertransformer().encoder
++        self.decoder= AutoModel.from_config(config=config).encoder
+         self.n_embd = self.decoder.config.hidden_size
+
+         self.pos_embedding = nn.Embedding(18000, self.n_embd)
+@@ -114,7 +114,6 @@
+         self.transformer = AutoModelForCausalLM.from_config(
+             config=self.config, use_flash_attention_2 = True
+         )
+-        self.transformer.to_bettertransformer()
+         self.transformer.model.decoder.quantize_codebooks = nn.Parameter(torch.zeros(1, self.tokenizer.codebook_size, self.tokenizer.codebook_dim))
+
+         self.cond_head_proj = nn.Linear(self.cond_dim, self.config.word_embed_proj_dim)
+--- a/MeshAnything/miche/encode.py
++++ b/MeshAnything/miche/encode.py
+@@ -1,5 +1,6 @@
+ # -*- coding: utf-8 -*-
+ import argparse
++from pathlib import Path
+ from omegaconf import OmegaConf
+ import numpy as np
+ import torch
+@@ -40,7 +41,7 @@
+     return 0
+
+ def load_model(ckpt_path="MeshAnything/miche/shapevae-256.ckpt"):
+-    model_config = OmegaConf.load("MeshAnything/miche/shapevae-256.yaml")
++    model_config = OmegaConf.load(Path(__file__).with_name("shapevae-256.yaml"))
+     # print(model_config)
+     if hasattr(model_config, "model"):
+         model_config = model_config.model
+--- a/main.py
++++ b/main.py
+@@ -14,14 +14,14 @@
+
+ class Dataset:
+-    def __init__(self, input_type, input_list, mc=False):
++    def __init__(self, input_type, input_list, mc=False, seed=0):
+         super().__init__()
+         self.data = []
+         if input_type == 'pc_normal':
+-            for input_path in input_list:
++            for sample_index, input_path in enumerate(input_list):
+                 # load npy
+                 cur_data = np.load(input_path)
+                 # sample 4096
+                 assert cur_data.shape[0] >= 4096, "input pc_normal should have at least 4096 points"
+-                idx = np.random.choice(cur_data.shape[0], 4096, replace=False)
++                idx = np.random.RandomState(seed + sample_index).choice(cur_data.shape[0], 4096, replace=False)
+                 cur_data = cur_data[idx]
+                 self.data.append({'pc_normal': cur_data, 'uid': input_path.split('/')[-1].split('.')[0]})

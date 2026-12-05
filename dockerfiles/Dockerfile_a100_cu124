@@ -5355,3 +5355,16 @@ RUN root=/opt/tianyi/meshanythingv2 \
         transformers==4.39.3 tokenizers==0.15.2 trimesh==4.4.9 mesh2sdf==1.1.0 \
     && rm /tmp/meshanythingv2-inference.patch
 LABEL io.github.aca-lab.tianyi.meshanythingv2=1
+
+# MeshAnything uses the same Torch, Transformers and Mesh2SDF runtime as V2.
+ARG MESHANYTHING_REVISION=7a3cd736a5caa48950af40fdb11a5f0185229e85
+COPY meshanything-inference.patch /tmp/meshanything-inference.patch
+RUN root=/opt/tianyi/meshanything \
+    && source="MeshAnything-$MESHANYTHING_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/buaacyw/MeshAnything/tar.gz/$MESHANYTHING_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE.txt" "$source/MeshAnything" "$source/main.py" "$source/mesh_to_pc.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/meshanything-inference.patch \
+    && rm /tmp/meshanything-inference.patch
+LABEL io.github.aca-lab.tianyi.meshanything=1
