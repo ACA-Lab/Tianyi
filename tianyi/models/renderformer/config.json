@@ -1,0 +1,8 @@
+{
+  "checkpoint": {
+    "repo_id": "microsoft/renderformer-v1.1-swin-large",
+    "revision": "d45d4531548a809ab8e5eb474cc7d89be3f90b34",
+    "allow_patterns": ["config.json", "model.safetensors"]
+  },
+  "resolution": 256
+}

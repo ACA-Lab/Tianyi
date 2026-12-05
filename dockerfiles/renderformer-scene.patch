@@ -1,0 +1,20 @@
+diff --git a/scene_processor/scene_mesh.py b/scene_processor/scene_mesh.py
+index f095638..a1df515 100644
+--- a/scene_processor/scene_mesh.py
++++ b/scene_processor/scene_mesh.py
+@@ -6,7 +6,6 @@ import trimesh.visual
+ from typing import Dict
+ import random
+ from scene_config import SceneConfig
+-from remesh import remesh
+ 
+ 
+ def normalize_to_unit_sphere(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
+@@ -28,6 +27,7 @@ def generate_scene_mesh(scene_config: SceneConfig, output_path: str, scene_confi
+         if obj_config.transform.normalize:
+             mesh = normalize_to_unit_sphere(mesh)
+         if obj_config.remesh:
++            from remesh import remesh
+             new_v, new_f = remesh(mesh.vertices, mesh.faces, obj_config.remesh_target_face_num)
+             print(f'remesh {obj_key} from {mesh.faces.shape[0]} to {new_f.shape[0]}')
+             mesh = trimesh.Trimesh(

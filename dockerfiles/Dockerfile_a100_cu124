@@ -6004,3 +6004,17 @@ RUN root=/opt/tianyi/cobra \
     && PYTHONPATH="$root:$root/diffusers/src" /opt/python310/bin/python -c \
         "from diffusers import CobraPixArtAlphaPipeline; from cobra_native import colorize_image"
 LABEL io.github.aca-lab.tianyi.cobra=1
+
+ARG RENDERFORMER_REVISION=c51f87083d0eebb806803fe32a357b8d9aefb085
+COPY renderformer-scene.patch /tmp/
+RUN root=/opt/tianyi/renderformer \
+    && source="renderformer-$RENDERFORMER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/microsoft/renderformer/tar.gz/$RENDERFORMER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/renderformer" \
+            "$source/scene_processor" "$source/examples/templates" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/renderformer-scene.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        h5py==3.12.1 roma==1.6.1 trimesh==4.5.3 \
+    && rm /tmp/renderformer-scene.patch
+LABEL io.github.aca-lab.tianyi.renderformer=1
