@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("latent_32_ga8",))
+    parser.add_argument(
+        "--model", required=True, choices=("latent_32_ga8", "ddpm_anime_faces_64")
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 

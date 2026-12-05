@@ -11,7 +11,6 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-import lmdb
 import numpy as np
 import torch
 from huggingface_hub import hf_hub_download
@@ -56,6 +55,8 @@ def cifar_test(directory):
 
 
 def lsun_validation(directory, category, working):
+    import lmdb
+
     archive = hf_hub_download(
         "RichardErkhov/LSUN",
         f"scenes/{category}_val_lmdb.zip",

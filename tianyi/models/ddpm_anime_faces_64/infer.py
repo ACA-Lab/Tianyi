@@ -46,7 +46,7 @@ class DDPMSampler:
         return Image.fromarray((pixels * 255).round().astype("uint8"))
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
@@ -61,7 +61,7 @@ def main():
             torch_dtype=torch.float32,
             use_safetensors=True,
         )
-        .to("cuda")
+        .to(device)
         .eval()
     )
     sampler = DDPMSampler(**config["sampling"], device=model.device)

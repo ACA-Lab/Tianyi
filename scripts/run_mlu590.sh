@@ -28,15 +28,13 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
-    --stable-velocity)
+    --ddpm-anime-faces|--stable-velocity|--pool3-fid)
         runtime=(--device "/dev/cambricon_ipcm$card"
-            -e PYTHONPATH=/opt/tianyi/stable-velocity/StableVM:/workspace
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
-        shift
-        ;;
-    --pool3-fid)
-        runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/pool3-fid:/workspace
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        case "$1" in
+            --stable-velocity) runtime+=(-e PYTHONPATH=/opt/tianyi/stable-velocity/StableVM:/workspace) ;;
+            --pool3-fid) runtime+=(-e PYTHONPATH=/opt/tianyi/pool3-fid:/workspace) ;;
+        esac
         shift
         ;;
     --clip-cpu)
