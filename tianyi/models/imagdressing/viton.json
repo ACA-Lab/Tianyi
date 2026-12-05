@@ -1,0 +1,15 @@
+{
+  "edit_type": "replace",
+  "roles": [
+    "person",
+    "garment_reference"
+  ],
+  "sample_id_template": "m000651-viton-{position:03d}",
+  "position_offset": 0,
+  "instruction": "Dress the person in the upper-body garment shown in the reference image.",
+  "labels": [
+    "Prompt Compliance",
+    "Visual Naturalness",
+    "Physical & Detail Integrity"
+  ]
+}

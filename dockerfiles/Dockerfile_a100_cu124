@@ -5691,3 +5691,19 @@ RUN root=/opt/tianyi/wavedit \
     && PYTHONPATH="$root:$root/deps:$root/medicalnet" /opt/python310/bin/python -c \
         "import ants, nibabel, pywt, surfa; from wavedit.generation import generate_samples; from resnet import resnet50"
 LABEL io.github.aca-lab.tianyi.wavedit=1
+
+ARG IMAGDRESSING_REVISION=2e8a2bdc1ef46a6c07e6e30f71d70d85d10558d2
+COPY imagdressing-inpainting.patch /tmp/imagdressing-inpainting.patch
+RUN root=/opt/tianyi/imagdressing \
+    && source="IMAGDressing-$IMAGDRESSING_REVISION" \
+    && mkdir -p "$root/source" \
+    && curl -fsSL "https://codeload.github.com/muzishen/IMAGDressing/tar.gz/$IMAGDRESSING_REVISION" \
+        | tar xz -C "$root/source" --strip-components=1 "$source/LICENSE" "$source/adapter" \
+            "$source/dressing_sd" "$source/preprocess" "$source/inference_IMAGdressing_controlnetinpainting.py" \
+    && patch --fuzz=0 -p1 -d "$root/source" < /tmp/imagdressing-inpainting.patch \
+    && rm /tmp/imagdressing-inpainting.patch \
+    && /opt/comfy/bin/python -m pip install --no-deps --target "$root/deps" \
+        onnxruntime-gpu==1.23.2 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
+    && /opt/comfy/bin/python -m pip install matplotlib==3.10.9 \
+    && PYTHONPATH="$root/source:$root/deps" /opt/comfy/bin/python -c "import inference_IMAGdressing_controlnetinpainting"
+LABEL io.github.aca-lab.tianyi.imagdressing=1

@@ -37,7 +37,7 @@ def prepare(count, config_file, output):
             names["person"] = names["condition_image"]
             names["garment_reference"] = names["unpaired_garment"]
             sample_id = settings.get("sample_id_template", "{person}").format(
-                person=person, position=index + 1
+                person=person, position=index + settings.get("position_offset", 1)
             )
             paths = [
                 str(

@@ -1,0 +1,23 @@
+{
+  "checkpoint": {
+    "repo_id": "feishen29/IMAGDressing",
+    "revision": "9f961daadf6ae13fbba5893e14d81acdf8d66627"
+  },
+  "controlnet": {
+    "repo_id": "lllyasviel/control_v11p_sd15_inpaint",
+    "revision": "c96e03a807e64135568ba8aecb66b3a306ec73bd"
+  },
+  "preprocessors": {
+    "repo_id": "yisol/IDM-VTON",
+    "revision": "585a32e74aee241cbc0d0cc3ab21392ca58c916a"
+  },
+  "sampling": {
+    "prompt": "A beautiful model",
+    "negative_prompt": "bare, naked, nude, undressed, monochrome, lowres, bad anatomy, worst quality, low quality",
+    "num_inference_steps": 50,
+    "guidance_scale": 5.0,
+    "image_scale": 1.0,
+    "width": 512,
+    "height": 640
+  }
+}
