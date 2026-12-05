@@ -43,7 +43,7 @@
                  # For shape (B, C, H, W)
                  repeated_last_channel = last_channel.repeat(
                      1, sample.shape[1] - 2, 1, 1
-@@ -264,9 +267,11 @@
+@@ -264,9 +267,13 @@
                  sample = torch.cat([sample, repeated_last_channel], dim=1)
              elif num_dims == 5:
                  # For shape (B, C, F, H, W)
@@ -51,7 +51,9 @@
 -                    1, sample.shape[1] - 2, 1, 1, 1
 -                )
 +                copies = sample.shape[1] - 2
-+                if sample.device.type == "mlu" and copies > 0:
++                if sample.device.type == "mlu" and comfy.model_management.ltx_ingredients:
++                    repeated_last_channel = last_channel.expand(-1, copies, -1, -1, -1)
++                elif sample.device.type == "mlu" and copies > 0:
 +                    repeated_last_channel = torch.cat((last_channel,) * copies, dim=1).contiguous()
 +                else:
 +                    repeated_last_channel = last_channel.repeat(1, copies, 1, 1, 1)
@@ -60,7 +62,7 @@
                  raise ValueError(f"Invalid input shape: {sample.shape}")
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -38,6 +38,10 @@
+@@ -38,6 +38,11 @@
  from comfy.internal_logging import detail
 
  from typing import TYPE_CHECKING
@@ -68,17 +70,18 @@
 +from tianyi.platforms.MLU_590.ltx_guide_attention import LTX_GGUF
 +
 +ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
++ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
  if TYPE_CHECKING:
      from comfy.model_patcher import ModelPatcher
 
-@@ -147,6 +151,15 @@
+@@ -147,6 +152,15 @@
      import torch_mlu  # noqa: F401
      _ = torch.mlu.device_count()
      mlu_available = torch.mlu.is_available()
 +    if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1":
 +        torch.backends.mlu.matmul.allow_tf32 = False
 +        torch.backends.mlu.custom.allow_tf32 = False
-+        if ltx_fp8:
++        if ltx_fp8 or ltx_ingredients:
 +            torch.set_float32_matmul_precision("highest")
 +            torch.backends.cnnl.allow_tf32 = True
 +        elif LTX_GGUF or "TIANYI_MLU_LTX_CNNL_TF32" in os.environ:
@@ -87,7 +90,7 @@
  except:
      mlu_available = False
 
-@@ -810,6 +823,15 @@
+@@ -810,6 +824,15 @@
              return self.model_memory()
 
      def model_load(self, lowvram_model_memory=0, force_patch_weights=False):
@@ -103,7 +106,7 @@
          self.model.model_patches_to(self.device)
          self.model.model_patches_to(self.model.model_dtype())
 
-@@ -1391,6 +1413,8 @@
+@@ -1391,6 +1414,8 @@
          return torch.cuda.current_stream()
      elif is_device_xpu(device):
          return torch.xpu.current_stream()
@@ -112,7 +115,7 @@
      else:
          return None
 
-@@ -1513,11 +1537,12 @@
+@@ -1513,11 +1538,12 @@
          s = ss[stream_counter]
          stream_counters[device] = stream_counter
          return s
@@ -128,12 +131,12 @@
              ss.append(s1)
          STREAMS[device] = ss
          s = ss[stream_counter]
-@@ -1973,12 +1998,10 @@
+@@ -1973,12 +1999,10 @@
                  return True
              return False
 
 +    if is_mlu():
-+        return torch.mlu.get_device_properties(device).major > 3
++        return ltx_ingredients or torch.mlu.get_device_properties(device).major > 3
 +
      props = torch.cuda.get_device_properties(device)
 -

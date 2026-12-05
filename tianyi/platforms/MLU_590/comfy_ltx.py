@@ -21,7 +21,15 @@ def headless_server(work, config):
     config["server_args"].extend(("--front-end-root", frontend))
 
 
-def run(model, description, *, image_node, format_prompt=str, server_args=()):
+def run(
+    model,
+    description,
+    *,
+    image_node,
+    format_prompt=str,
+    server_args=(),
+    prepare_image=None,
+):
     requests = image_requests(description)
     config = json.loads((model / "config.json").read_text())
     graph = json.loads((model / "workflow.json").read_text())
@@ -48,7 +56,10 @@ def run(model, description, *, image_node, format_prompt=str, server_args=()):
                     budget.write_text(str(int(budgets[min(index, 1)] * 1024**2)))
                 name = f"input-{index:03d}.png"
                 with Image.open(request["image"]) as source:
-                    source.convert("RGB").save(work / "input" / name)
+                    image = source.convert("RGB")
+                    if prepare_image:
+                        image = prepare_image(image, request)
+                    image.save(work / "input" / name)
                 graph[image_node]["inputs"]["image"] = name
                 graph["5"]["inputs"]["text"] = config.get(
                     "prompt_prefix", ""

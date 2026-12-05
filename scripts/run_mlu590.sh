@@ -8,6 +8,12 @@ outputs=${TIANYI_OUTPUT_DIR:-"$root/outputs"}
 cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 runtime=()
 case "${1:-}" in
+    --clip-cpu)
+        runtime=(-e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
+            -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/clip-cpu:/workspace)
+        shift
+        ;;
     --clean-fid)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid)
         shift
@@ -71,6 +77,11 @@ case "${1:-}" in
         ;;
     --comfy-ltx-control)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_CONTROL=1)
+        shift
+        ;;
+    --comfy-ltx-ingredients)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_MLU_LTX_INGREDIENTS=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
     --lightx2v|--lightx2v-wan)

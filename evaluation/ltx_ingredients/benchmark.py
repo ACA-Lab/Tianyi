@@ -1,6 +1,7 @@
 """Prepare the public ingredient sheet or score the generated video."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from urllib.request import urlopen
@@ -13,7 +14,11 @@ CLIP_REVISION = "e9dc81c5b40afe41c7c6034bd3cecac7b9d7cb0f"
 def prepare(fixture, output):
     reference = output / "reference.jpg"
     with urlopen(fixture["reference"], timeout=60) as response:
-        reference.write_bytes(response.read())
+        data = response.read()
+    if checksum := fixture.get("reference_sha256"):
+        if hashlib.sha256(data).hexdigest() != checksum:
+            raise ValueError("Ingredients reference sheet checksum changed")
+    reference.write_bytes(data)
     if "workflow" in fixture:
         with urlopen(fixture["workflow"], timeout=60) as response:
             workflow = json.load(response)
@@ -113,6 +118,12 @@ def score(fixture, output):
     frames, differences, fps = read_frames(
         output / "generated.mp4", fixture["frames"], "cut_frame" in fixture
     )
+    if "fps" in fixture and abs(fps - fixture["fps"]) > 0.01:
+        raise ValueError(f"Expected {fixture['fps']} fps, got {fps}")
+    if "size" in fixture and any(
+        list(frame.size) != fixture["size"] for frame in frames
+    ):
+        raise ValueError(f"Expected video frame size {fixture['size']}")
     cosines = clip_cosines(frames, prompts)
     margins = attribute_margins(cosines, attributes)
     report = {

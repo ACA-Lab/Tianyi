@@ -152,7 +152,7 @@ RUN mkdir -p /opt/ComfyUI-LTX \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-video \
         av==17.1.0 transformers==4.51.3 tokenizers==0.21.4 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-control av==18.0.0 \
-    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nif [ "${TIANYI_MLU_LTX_FP8:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_GGUF:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/imgedit:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_CONTROL:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-control:/opt/tianyi/imgedit:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
+    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nif [ "${TIANYI_MLU_LTX_FP8:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_GGUF:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/imgedit:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_CONTROL:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-control:/opt/tianyi/imgedit:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_INGREDIENTS:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-control:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-comfy-ltx \
     && chmod 755 /usr/local/bin/tianyi-mlu-comfy-ltx
 COPY ltx-distilled-core.patch /tmp/
@@ -260,6 +260,11 @@ RUN root=/opt/tianyi/imdb2 \
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imdb2/deps:${PYTHONPATH}\nexport OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-clean-fid \
     && chmod 755 /usr/local/bin/tianyi-mlu-clean-fid
+RUN root=/opt/tianyi/clip-cpu \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        --index-url https://download.pytorch.org/whl/cpu torch==2.4.1+cpu torchvision==0.19.1+cpu \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==4.46.3 tokenizers==0.20.3 opencv-python-headless==4.10.0.84 Pillow==10.4.0
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
