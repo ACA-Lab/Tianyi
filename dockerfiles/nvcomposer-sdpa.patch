@@ -1,0 +1,177 @@
+--- a/core/modules/attention.py
++++ b/core/modules/attention.py
+@@ -4,15 +4,9 @@
+ from einops import rearrange, repeat
+ from functools import partial
+ 
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILBLE = True
+-except:
+-    XFORMERS_IS_AVAILBLE = False
+ from core.common import (
+     gradient_checkpoint,
++    sdpa_flat_heads,
+     exists,
+     default,
+ )
+@@ -87,7 +81,7 @@
+             )
+         else:
+             # only used for spatial attention, while NOT for temporal attention
+-            if XFORMERS_IS_AVAILBLE and temporal_length is None:
++            if temporal_length is None:
+                 self.forward = self.efficient_forward
+ 
+         self.video_length = video_length
+@@ -205,7 +199,7 @@
+             (q, k, v),
+         )
+         # actually compute the attention, what we cannot get enough of
+-        out = xformers.ops.memory_efficient_attention(q, k, v, attn_bias=None, op=None)
++        out = sdpa_flat_heads(q, k, v)
+ 
+         # for image cross-attention
+         if k_ip is not None:
+@@ -217,9 +211,7 @@
+                 .contiguous(),
+                 (k_ip, v_ip),
+             )
+-            out_ip = xformers.ops.memory_efficient_attention(
+-                q, k_ip, v_ip, attn_bias=None, op=None
+-            )
++            out_ip = sdpa_flat_heads(q, k_ip, v_ip)
+             out_ip = (
+                 out_ip.unsqueeze(0)
+                 .reshape(b, self.heads, out.shape[1], self.dim_head)
+--- a/core/modules/attention_mv.py
++++ b/core/modules/attention_mv.py
+@@ -3,18 +3,7 @@
+ from einops import rearrange
+ from torch import nn
+ 
+-from core.common import gradient_checkpoint
+-
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILBLE = True
+-except:
+-    XFORMERS_IS_AVAILBLE = False
+-
+-print(f"XFORMERS_IS_AVAILBLE: {XFORMERS_IS_AVAILBLE}")
+-
++from core.common import gradient_checkpoint, sdpa_flat_heads
+ 
+ def get_group_norm_layer(in_channels):
+     if in_channels < 32:
+@@ -100,7 +89,6 @@
+         self.to_out = nn.Sequential(
+             nn.Linear(inner_dim, query_dim), nn.Dropout(dropout)
+         )
+-        self.attention_op = None
+ 
+     def forward(self, x, context=None, enhance_multi_view_correspondence=False):
+         q = self.to_q(x)
+@@ -133,9 +121,7 @@
+         else:
+             attn_bias = None
+ 
+-        out = xformers.ops.memory_efficient_attention(
+-            q, k, v, attn_bias=attn_bias, op=self.attention_op
+-        )
++        out = sdpa_flat_heads(q, k, v, attn_bias)
+ 
+         out = (
+             out.unsqueeze(0)
+--- a/core/modules/attention_temporal.py
++++ b/core/modules/attention_temporal.py
+@@ -6,14 +6,7 @@
+ from einops import rearrange, repeat
+ from torch import nn, einsum
+ 
+-try:
+-    import xformers
+-    import xformers.ops
+-
+-    XFORMERS_IS_AVAILBLE = True
+-except:
+-    XFORMERS_IS_AVAILBLE = False
+-from core.common import gradient_checkpoint, exists, default
++from core.common import gradient_checkpoint, exists, default, sdpa_flat_heads
+ from core.basics import conv_nd, zero_module, normalization
+ 
+ 
+@@ -273,46 +266,8 @@
+         self.to_out = nn.Sequential(
+             nn.Linear(inner_dim, query_dim), nn.Dropout(dropout)
+         )
+-        if XFORMERS_IS_AVAILBLE:
+-            self.forward = self.efficient_forward
+ 
+     def forward(self, x, context=None, mask=None):
+-        h = self.heads
+-        b = x.shape[0]
+-
+-        q = self.to_q(x)
+-        context = default(context, x)
+-        k = self.to_k(context)
+-        v = self.to_v(context)
+-        if self.sa_shared_kv:
+-            if self.shared_type == "only_first":
+-                k, v = map(
+-                    lambda xx: rearrange(xx[0].unsqueeze(0), "b n c -> (b n) c")
+-                    .unsqueeze(0)
+-                    .repeat(b, 1, 1),
+-                    (k, v),
+-                )
+-            else:
+-                raise NotImplementedError
+-
+-        q, k, v = map(lambda t: rearrange(t, "b n (h d) -> (b h) n d", h=h), (q, k, v))
+-
+-        sim = einsum("b i d, b j d -> b i j", q, k) * self.scale
+-
+-        if exists(mask):
+-            mask = rearrange(mask, "b ... -> b (...)")
+-            max_neg_value = -torch.finfo(sim.dtype).max
+-            mask = repeat(mask, "b j -> (b h) () j", h=h)
+-            sim.masked_fill_(~mask, max_neg_value)
+-
+-        # attention, what we cannot get enough of
+-        attn = sim.softmax(dim=-1)
+-
+-        out = einsum("b i j, b j d -> b i d", attn, v)
+-        out = rearrange(out, "(b h) n d -> b n (h d)", h=h)
+-        return self.to_out(out)
+-
+-    def efficient_forward(self, x, context=None, mask=None):
+         q = self.to_q(x)
+         context = default(context, x)
+         k = self.to_k(context)
+@@ -328,7 +283,7 @@
+             (q, k, v),
+         )
+         # actually compute the attention, what we cannot get enough of
+-        out = xformers.ops.memory_efficient_attention(q, k, v, attn_bias=None, op=None)
++        out = sdpa_flat_heads(q, k, v)
+ 
+         if exists(mask):
+             raise NotImplementedError
+--- a/core/common.py
++++ b/core/common.py
+@@ -165,3 +165,11 @@
+         del ctx.input_params
+         del output_tensors
+         return (None, None) + input_grads
++
++
++def sdpa_flat_heads(query, key, value, bias=None):
++    # The upstream attention uses [batch * heads, length, channels].
++    mask = None if bias is None else bias.unsqueeze(1)
++    return torch.nn.functional.scaled_dot_product_attention(
++        query.unsqueeze(1), key.unsqueeze(1), value.unsqueeze(1), attn_mask=mask
++    ).squeeze(1)

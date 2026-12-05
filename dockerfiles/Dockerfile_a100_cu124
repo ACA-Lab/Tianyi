@@ -6122,6 +6122,27 @@ RUN root=/opt/tianyi/imagedream \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" open-clip-torch==2.20.0
 LABEL io.github.aca-lab.tianyi.imagedream=1
 
+ARG NVCOMPOSER_REVISION=41a43ffb1c39585014ea7b0e46749862d2d9a43a
+COPY nvcomposer-sdpa.patch /tmp/nvcomposer-sdpa.patch
+RUN root=/opt/tianyi/nvcomposer \
+    && source="NVComposer-$NVCOMPOSER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/NVComposer/tar.gz/$NVCOMPOSER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/app.py" "$source/configs/dual_stream/nvcomposer.yaml" \
+            "$source/core" "$source/main/evaluation" "$source/utils" \
+    && sed -n -e '/^import PIL.Image/,/^from core.models.samplers.ddim /p' \
+        -e '/^def compose_data_item(/,/^def parse_to_np_array(/{ /^def parse_to_np_array(/d; p; }' \
+        "$root/app.py" > "$root/nvcomposer_views.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nvcomposer-sdpa.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        pytorch-lightning==2.1.2 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
+        open-clip-torch==2.20.0 taming-transformers==0.0.1 kornia==0.7.3 kornia-rs==0.1.9 av==12.3.0 \
+    && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python -c \
+        'from core.models.diffusion import DualStreamMultiViewDiffusionModel; from nvcomposer_views import compose_data_item, tensor_to_mp4' \
+    && rm "$root/app.py" /tmp/nvcomposer-sdpa.patch
+LABEL io.github.aca-lab.tianyi.nvcomposer=1
+
 COPY --from=scenedreamer_build /opt/tianyi/scenedreamer /opt/tianyi/scenedreamer
 COPY --from=scenedreamer_build /tmp/scenedreamer-wheels /tmp/scenedreamer-wheels
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/scenedreamer/deps \

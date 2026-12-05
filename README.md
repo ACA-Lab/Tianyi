@@ -1800,6 +1800,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [IC-Custom (M002038)](tianyi/models/ic_custom/) | [infer.py](tianyi/models/ic_custom/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.502 |
 | [InstantMesh Large (M002039)](tianyi/models/instantmesh/) | [infer.py](tianyi/models/instantmesh/infer.py) | [evaluate.py · GSO10 symmetric squared Chamfer](evaluation/gso_instantmesh/evaluate.py) | 0.0057411405921107585 |
 | [MotionCrafter (M002040)](tianyi/models/motioncrafter/) | [infer.py](tianyi/models/motioncrafter/infer.py) | [evaluate.py · Sintel 8-frame RMSE](evaluation/sintel_motioncrafter/evaluate.py) | 0.2616516165 |
+| [NVComposer (M002041)](tianyi/models/nvcomposer/) | [infer.py](tianyi/models/nvcomposer/infer.py) | [evaluate.py · RealEstate10K single-scene KID](evaluation/nvcomposer_re10k/evaluate.py) | 0.11085294105194432 |
 | [PhotoMaker V1 (M002042)](tianyi/models/photomaker_v1/) | [infer.py](tianyi/models/photomaker_v1/infer.py) | [evaluate.py · COCO face identity](evaluation/coco_face_identity/evaluate.py) | 0.07022222574847768 |
 | [PhotoMaker V2 (M002043)](tianyi/models/photomaker_v2/) | [infer.py](tianyi/models/photomaker_v2/infer.py) | [evaluate.py · COCO face identity](evaluation/coco_face_identity/evaluate.py) | 0.09153604881602079 |
 | [Pixal3D (M002044)](tianyi/models/pixal3d/) | [infer.py](tianyi/models/pixal3d/infer.py) | [evaluate.py · registered GSO Chamfer-L1 (1 object)](evaluation/gso_pixal3d/evaluate.py) | 0.031838023278815936 |

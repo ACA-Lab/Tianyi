@@ -1858,6 +1858,11 @@ case "$profile" in
                 runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/lingbot-world-v2:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=8 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-nvcomposer)
+                required_label=io.github.aca-lab.tianyi.nvcomposer
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/nvcomposer:/opt/tianyi/nvcomposer/deps)
+                ;;
             a100-cu124-trellis-cpp)
                 required_label=io.github.aca-lab.tianyi.trellis-cpp
                 required_value=1

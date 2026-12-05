@@ -1,0 +1,9 @@
+{
+  "checkpoint": {
+    "repo_id": "TencentARC/NVComposer",
+    "revision": "0edd25e1e149e4a98accadf39bdbf5687e684ac9",
+    "filename": "NVComposer-V0.1.ckpt"
+  },
+  "height": 320,
+  "width": 576
+}
