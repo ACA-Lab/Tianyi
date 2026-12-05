@@ -182,6 +182,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [StoryMem (M001009)](tianyi/models/storymem/) | [infer.py](tianyi/models/storymem/infer.py) | [evaluate.py · VBench I2V memory proxy](evaluation/vbench_i2v/evaluate.py) | 0.7687255904512751 |
 | [AnySplat (M001087)](tianyi/models/anysplat/) | [infer.py](tianyi/models/anysplat/infer.py) | [evaluate.py · CO3D10 relative pose AUC@30°](evaluation/co3d_anysplat/evaluate.py) | 0.9183333333333333 |
 | [ExpressionControl (M001362)](tianyi/models/expression_control/) | [infer.py](tianyi/models/expression_control/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
+| [Wan 1.3B Motion Helper (M001384)](tianyi/models/wan_13b_motion_helper/) | [infer.py](tianyi/models/wan_13b_motion_helper/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.352879148911599 |
 | [Krea 2 Turbo Style Reference (M001486)](tianyi/models/krea2_style_reference/) | [infer.py](tianyi/models/krea2_style_reference/infer.py) | [evaluate.py · GenEval100 with style reference](evaluation/krea2_style/evaluate.py) | 0.3875 |
 | [PhysX-Omni (M001542)](tianyi/models/physx_omni/) | [infer.py](tianyi/models/physx_omni/infer.py) | [evaluate.py · GSO1 geometry Chamfer-L1](evaluation/physx_gso/evaluate.py) | 0.04856093268950129 |
 | [ChronoEdit 14B Q3_K_S (M001628)](tianyi/models/chronoedit_14b_q3_k_s/) | [infer.py](tianyi/models/chronoedit_14b_q3_k_s/infer.py) | [evaluate.py · VBench I2V 15 pairs (5 frames)](evaluation/vbench_i2v/evaluate.py) | 0.7628539061576916 |

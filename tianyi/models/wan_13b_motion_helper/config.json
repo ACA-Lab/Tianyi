@@ -1,0 +1,37 @@
+{
+  "models": [
+    {
+      "repo_id": "NSFW-API/NSFW_Wan_1.3b",
+      "revision": "4d8db25317335b4a0cfbefad9877b893f08dbc67",
+      "filename": "wan_1.3B_e10.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "NSFW-API/NSFW_Wan_1.3b_motion_helper",
+      "revision": "9a43ce2ecc58435e4158a2ddc5b6e5a91f7e3ff0",
+      "filename": "nsfw_wan_1.3b_motion_helper.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "custom_nodes": [
+    "/opt/tianyi/ltx-workflow-nodes",
+    "wan_13b_motion_helper/nodes"
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2"
+  ],
+  "vbench_decoded_frames": 81
+}
