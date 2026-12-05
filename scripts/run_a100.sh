@@ -2176,6 +2176,15 @@ case "$profile" in
                 runtime_env=(--shm-size=24g -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
                              -e PYTHONPATH=/opt/tianyi/digit:/opt/tianyi/digit/deps:/opt/tianyi/lightning19)
                 ;;
+            a100-cu124-granite-wxc|a100-cu124-granite-wxc-cpu)
+                required_label=io.github.aca-lab.tianyi.granite-wxc
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/granite-wxc:/opt/tianyi/granite-wxc/deps:/opt/tianyi/wan22-torch25
+                             -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-meshanything|a100-cu124-meshanything-cpu)
                 required_label=io.github.aca-lab.tianyi.meshanything
                 required_value=1

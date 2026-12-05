@@ -1,0 +1,15 @@
+--- a/granitewxc/datasets/eccc.py
++++ b/granitewxc/datasets/eccc.py
+@@ -268,4 +268,12 @@
+
+     #@profile
++    def read_gdps_input(self, idx):
++        source = self.__get_data__(idx, "static_regridded_gdps", "gdps")
++        inputs = self.__get_input__(source, idx, 'x')
++        return {
++            key: self.__downsample(tensor[:, :1280, :2528], self.downsample_factor)
++            for key, tensor in inputs.items()
++        }
++
+     def __getitem__(self, idx):
+         if self.test:
