@@ -13,6 +13,7 @@ CHECK_OUTPUT_CONTRAST = {
     "sd_controlnet_depth_coco25",
     "sd_controlnet_hed_coco25",
     "sd_controlnet_mlsd_coco25",
+    "sd_controlnet_normal_coco25",
     "sd_controlnet_scribble_coco25",
 }
 
@@ -25,6 +26,11 @@ def load_protocol(name):
         from .depth import RelativeDepth
 
         return RelativeDepth(device="mlu:0", use_fast=False)
+    if name == "dpt_normals":
+        configure()
+        from .dpt_normals import DptNormals
+
+        return ConditionImage(DptNormals(device="mlu:0", use_fast=False))
     if name == "segmentation":
         from tianyi.platforms.MLU_590.precision import set_precision
 
