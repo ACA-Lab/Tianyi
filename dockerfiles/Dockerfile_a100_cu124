@@ -6432,7 +6432,7 @@ RUN root=/opt/tianyi/longcat-avatar \
         audio-separator==0.30.2 onnx==1.18.0 onnx2torch==1.5.14 onnxruntime==1.18.0 pydub==0.25.1 \
         librosa==0.11.0 pyloudnorm==0.1.1 soundfile==0.13.1 soxr==0.5.0.post1 \
     && shared=/opt/tianyi/meigen-multitalk/deps \
-    && for dep in audioread decorator joblib lazy_loader llvmlite numba pooch loguru; do \
+    && for dep in audioread decorator.py joblib lazy_loader llvmlite numba pooch loguru; do \
         ln -s "$shared/$dep" "$root/deps/"; \
     done \
     && rm /tmp/longcat-avatar-mlx.patch
