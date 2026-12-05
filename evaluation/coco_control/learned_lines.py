@@ -69,7 +69,7 @@ def load_cropped_lineart():
     )
 
 
-def load_method(name):
+def load_method(name, *, device="cuda:0"):
     from controlnet_aux.hed import HEDdetector
     from controlnet_aux.lineart import LineartDetector
     from controlnet_aux.mlsd import MLSDdetector
@@ -82,4 +82,4 @@ def load_method(name):
     }
     detector, files, options = methods[name]
     directory = snapshot_download(REPOSITORY, revision=REVISION, allow_patterns=files)
-    return LineMaps(detector.from_pretrained(directory).to("cuda:0"), **options)
+    return LineMaps(detector.from_pretrained(directory).to(device), **options)

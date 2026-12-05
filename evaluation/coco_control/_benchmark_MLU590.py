@@ -1,4 +1,4 @@
-"""Prepare and score COCO relative-depth maps on MLU590."""
+"""Run the learned COCO condition detectors on MLU590."""
 
 import sys
 
@@ -6,11 +6,23 @@ from tianyi.platforms.MLU_590.controlnet_sd15_depth_coco25.runtime import config
 
 
 def main():
-    configure()
-    from ._benchmark import run
-    from .depth import RelativeDepth
+    mode, model = sys.argv[1:]
+    if model == "controlnet_sd15_depth_coco25":
+        configure()
+        from .depth import RelativeDepth
 
-    run(*sys.argv[1:], protocol=RelativeDepth(device="mlu:0", use_fast=False))
+        protocol = RelativeDepth(device="mlu:0", use_fast=False)
+    else:
+        import torch_mlu  # noqa: F401
+
+        from ._benchmark import ConditionImage
+        from .learned_lines import load_method
+
+        protocol = ConditionImage(load_method("lineart", device="mlu:0"))
+
+    from ._benchmark import run
+
+    run(mode, model, protocol=protocol)
 
 
 if __name__ == "__main__":
