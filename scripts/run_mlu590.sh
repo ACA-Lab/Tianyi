@@ -9,7 +9,7 @@ cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0")
 runtime=()
 case "${1:-}" in
-    --controlnet-tile)
+    --controlnet-tile|--controlnet-inpaint)
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
