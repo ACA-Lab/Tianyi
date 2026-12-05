@@ -1,0 +1,207 @@
+{
+  "dataset": {
+    "repo_id": "nvidia/PhysicalAI-Robotics-Open-H-Embodiment",
+    "revision": "e29dda7cabf2a2626634c7822db27695553ae523",
+    "repo_type": "dataset"
+  },
+  "procedure": "Surgical/cmr_surgical/cholecystectomy",
+  "episode_ids": [
+    4553,
+    4569,
+    4587,
+    4603,
+    4619,
+    4635,
+    4651,
+    4671,
+    4687,
+    4707,
+    4723,
+    4739,
+    4756,
+    4772,
+    4789
+  ],
+  "files": [
+    {
+      "path": "data/chunk-004/episode_004553.parquet",
+      "size_bytes": 691811,
+      "sha256": "5c88bacc5510442ff9bbc5a97807856523d412b620d697d0a85e7666db9ecdec"
+    },
+    {
+      "path": "data/chunk-004/episode_004569.parquet",
+      "size_bytes": 708543,
+      "sha256": "32992b99f0debd57aacc1af7695986447f809bcdb83ed0f24b69794c4789db56"
+    },
+    {
+      "path": "data/chunk-004/episode_004587.parquet",
+      "size_bytes": 720736,
+      "sha256": "af0cf4bda435598b28ad8db6af2d3dc5b34c4952d0a477f5a5db746f74ea8012"
+    },
+    {
+      "path": "data/chunk-004/episode_004603.parquet",
+      "size_bytes": 717706,
+      "sha256": "33cae3ede544f289c42c6f9a5291c1866cd1d9eed87a1d118ad603bd09322732"
+    },
+    {
+      "path": "data/chunk-004/episode_004619.parquet",
+      "size_bytes": 712411,
+      "sha256": "b3a09606440a71a774304cfa94206a8633e953feef754ea5c6ef008be2791438"
+    },
+    {
+      "path": "data/chunk-004/episode_004635.parquet",
+      "size_bytes": 730422,
+      "sha256": "41ba526e0ddb121269b94cbc78a33fd646a74416a6a138ee46d6e6ded4de7b69"
+    },
+    {
+      "path": "data/chunk-004/episode_004651.parquet",
+      "size_bytes": 716087,
+      "sha256": "b68e16c1ce8e078d9fe7fd34ba692ced58971c9dd9817ccf1ed18311b39511dd"
+    },
+    {
+      "path": "data/chunk-004/episode_004671.parquet",
+      "size_bytes": 708190,
+      "sha256": "167eca11109c7ba25f89df568193d3ea61ab22661b8e151918ca59e536689aa6"
+    },
+    {
+      "path": "data/chunk-004/episode_004687.parquet",
+      "size_bytes": 734578,
+      "sha256": "e013c02d11352c62921ae1fac06e6e09481be0e7db651d70af1d17d8a676eb5a"
+    },
+    {
+      "path": "data/chunk-004/episode_004707.parquet",
+      "size_bytes": 725179,
+      "sha256": "5adb28e21963d38153e0a4a98e3bb83b2102a1a0af736d4e9d03edb99cd080d0"
+    },
+    {
+      "path": "data/chunk-004/episode_004723.parquet",
+      "size_bytes": 701796,
+      "sha256": "787b6aa5871c3adf7383a1e587a285d31f3287b5e169c2e560acd8a73c99f5d5"
+    },
+    {
+      "path": "data/chunk-004/episode_004739.parquet",
+      "size_bytes": 738717,
+      "sha256": "1d1272a184c66bc5229ab6e6ffef62afea5a5dbace502ab671e8636f28e5a919"
+    },
+    {
+      "path": "data/chunk-004/episode_004756.parquet",
+      "size_bytes": 714607,
+      "sha256": "e53696730a6d5d6f9f27851e32349966d22b8df83ccc16d22fc52d375445b82e"
+    },
+    {
+      "path": "data/chunk-004/episode_004772.parquet",
+      "size_bytes": 699339,
+      "sha256": "0b0c9b0a6c509ccd8f2eaa472f59a77e906afd56b5ad723352103dbd692c4e5a"
+    },
+    {
+      "path": "data/chunk-004/episode_004789.parquet",
+      "size_bytes": 724344,
+      "sha256": "e404288ae1f412feae6327d323320ba8f7995d393bafd3d6520a46fbb29c057c"
+    },
+    {
+      "path": "meta/cmr_filter_cache_test_80d526196daa-28D.json",
+      "size_bytes": 204019148,
+      "sha256": "3066b587aa460f89f37aa3c8c27d8ec47723971d4d7cc4439bf56a6f06b0048d"
+    },
+    {
+      "path": "meta/episodes.jsonl",
+      "size_bytes": 464685,
+      "sha256": "affe64272353281ece3e5a4fe2640b7169c296622075c98b665f578a843f413a"
+    },
+    {
+      "path": "meta/info.json",
+      "size_bytes": 3902,
+      "sha256": "18015f2b871199f32ca28aff5f0221b68f598411f7462810b86ce35b90127812"
+    },
+    {
+      "path": "meta/modality-44D.json",
+      "size_bytes": 6146,
+      "sha256": "b3ee76d52157eb7f5978ba52f650e2349f366f1814be2f1ef2395bdd0bea3964"
+    },
+    {
+      "path": "meta/stats_cosmos-44D.json",
+      "size_bytes": 21077,
+      "sha256": "a9a1ddc37fc0dc9a6535ab6b54e1186915a425b497bd03792ee2b930de5b1cbe"
+    },
+    {
+      "path": "meta/tasks.jsonl",
+      "size_bytes": 354277,
+      "sha256": "88fa67341caa7619a1227c22c58f2a3cb2d3d3a294c2cdf3b955392b8dd04088"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004553.mp4",
+      "size_bytes": 153169891,
+      "sha256": "7f55ca4ce852717c655050d5194a3b5f2e63de46862636ae8f38e240e5f7afe8"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004569.mp4",
+      "size_bytes": 84872473,
+      "sha256": "de6589b5391f33c8c69a6aca81348ae8227bc6150be6dc1e327ec12bb3cd609e"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004587.mp4",
+      "size_bytes": 58013451,
+      "sha256": "e3c594bd119c100a811540ec17af7bd9ebd417ed4d0e7521bb2826b2be0349e0"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004603.mp4",
+      "size_bytes": 81561221,
+      "sha256": "e55666e03be604b82d590f2f6de6d899607aa2a3e266ad9bad16963779305aac"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004619.mp4",
+      "size_bytes": 90142686,
+      "sha256": "c8d289623d42b45852f8b0ca364de2b971c01c5efd5fef0603411744f35d691b"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004635.mp4",
+      "size_bytes": 106628862,
+      "sha256": "83f5c9cb07f04a7d904b606738fabfec525005e42a47af673a82eb467eed98ae"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004651.mp4",
+      "size_bytes": 105230735,
+      "sha256": "d348e52daf15d2a6cdd75119178089a65372288fc7d610f7d4049366f9154d2b"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004671.mp4",
+      "size_bytes": 63848456,
+      "sha256": "0593f4a063901f07622bff00f7dde554e0f4b354603533cf87955157932a8f43"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004687.mp4",
+      "size_bytes": 83918554,
+      "sha256": "d40f3553189d04c31c0589671cb259160d84d08254ee290486e526a483853fda"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004707.mp4",
+      "size_bytes": 46086668,
+      "sha256": "7941807e58cf818f48900c30b8a45699b61ea10b252d1981f9db8f30dfd3935a"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004723.mp4",
+      "size_bytes": 63492401,
+      "sha256": "c8a9ded5135c86f81cc349f438ac6b9eceaafcab85aec63d76b34d8204c44967"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004739.mp4",
+      "size_bytes": 75460593,
+      "sha256": "e0798583cf2d4fe7d851f26642ff2284a4baa829e7ded0f5ba96ae100de8a0a2"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004756.mp4",
+      "size_bytes": 72419884,
+      "sha256": "cf62e2b9d60efc53dd10f550e2acec2e680ee6586d9f5c821e734311c2b590c1"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004772.mp4",
+      "size_bytes": 67868372,
+      "sha256": "929c0f71a4dbf5c301ea38cde274199909992f290ec65a5b71c37715bcb6fbd1"
+    },
+    {
+      "path": "videos/chunk-004/observation.images.endoscope/episode_004789.mp4",
+      "size_bytes": 70705420,
+      "sha256": "c851537d68d20a735628e45a719e20e6dafa81ee84f7856cc35f18b5474c4c28"
+    }
+  ]
+}

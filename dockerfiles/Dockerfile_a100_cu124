@@ -4588,6 +4588,28 @@ RUN root=/opt/tianyi/fixer && mkdir -p "$root" \
     && PYTHONPATH="$root/deps" /opt/python310/bin/python -c 'import cosmos_predict2, hydra, natsort'
 LABEL io.github.aca-lab.tianyi.fixer=1
 
+# Open-H uses the Cosmos-H action model and the shared CUDA 12.4 kernels.
+ARG COSMOS_H_SURGICAL_REVISION=4f1d80a9c41682ee16e7e5361484b7a2deeb6d02
+COPY cosmos-h-surgical-checkpoint.patch /tmp/cosmos-h-surgical-checkpoint.patch
+RUN root=/opt/tianyi/cosmos-h-surgical \
+    && source="Cosmos-H-Surgical-Simulator-$COSMOS_H_SURGICAL_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA-Medtech/Cosmos-H-Surgical-Simulator/tar.gz/$COSMOS_H_SURGICAL_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/LICENSE.weights" \
+            "$source/cosmos_predict2" "$source/packages/cosmos-cuda/cosmos_cuda" "$source/packages/cosmos-oss/cosmos_oss" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cosmos-h-surgical-checkpoint.patch \
+    && /opt/python310/bin/python -m pip install --target "$root/deps" \
+        numpy==1.26.4 opencv-python-headless==4.11.0.86 albumentations==2.0.8 \
+        mediapy==1.2.4 av==16.0.1 decord==0.6.0 pandas==2.3.3 pyarrow==22.0.0 \
+        multi-storage-client==0.38.1 wandb==0.22.3 pydantic==2.11.10 protobuf==6.33.0 \
+        tyro==1.0.16 numpydantic==1.7.0 ipdb==0.13.13 pyinstrument==5.1.1 \
+        loguru==0.7.3 termcolor==3.2.0 webdataset==1.0.2 fastparquet==2024.11.0 \
+        modelscope==1.31.0 better-profanity==0.7.0 nltk==3.9.2 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        megatron-core==0.14.0 retinaface-py==0.0.2 \
+    && rm /tmp/cosmos-h-surgical-checkpoint.patch
+LABEL io.github.aca-lab.tianyi.cosmos-h-surgical=1
+
 # PMRF's archived result uses native non-fused NATTEN and the author's degradation.
 ARG PMRF_REVISION=b6f16a41af45646a6a726f4fd55459b382594633
 RUN --mount=type=bind,from=pmrf_natten_artifacts,source=/opt/natten-wheels,target=/tmp/natten-wheels \

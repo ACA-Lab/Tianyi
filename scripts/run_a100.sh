@@ -907,6 +907,20 @@ case "$profile" in
                              -e FORCE_QWENVL_VIDEO_READER=decord -e TOKENIZERS_PARALLELISM=false
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-cosmos-h-surgical)
+                required_label=io.github.aca-lab.tianyi.cosmos-h-surgical
+                required_value=1
+                source=/opt/tianyi/cosmos-h-surgical
+                te=/opt/tianyi/transformer-engine
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                nvidia=/opt/python310/lib/python3.10/site-packages/nvidia
+                runtime_env=(--shm-size=16g -e COSMOS_INTERNAL=1 -e WANDB_MODE=offline
+                             -e WANDB_DIR=/outputs -e NO_ALBUMENTATIONS_UPDATE=1
+                             -e CUDA_HOME="$nvidia/cuda_nvrtc"
+                             -e TOKENIZERS_PARALLELISM=false
+                             -e PYTHONPATH="$source:$source/packages/cosmos-cuda:$source/packages/cosmos-oss:$source/deps:$te:/opt/tianyi/fixer/deps:/opt/tianyi/flash-attn"
+                             -e LD_LIBRARY_PATH="$te:$nvidia/cudnn/lib:$nvidia/cuda_nvrtc/lib:$nvidia/cublas/lib:$nvidia/cuda_runtime/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64")
+                ;;
             a100-cu124-sd35-native)
                 required_label=io.github.aca-lab.tianyi.sd35-native
                 required_value=1
