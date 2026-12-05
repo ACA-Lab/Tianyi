@@ -24,7 +24,9 @@ def prepare_inception():
         path.symlink_to(cache)
 
 
-def score_folders(generated, reference, *, batch_size, kid_seed, device="cpu"):
+def score_folders(
+    generated, reference, *, batch_size, kid_seed, device="cpu", use_dataparallel=True
+):
     np.random.seed(kid_seed)
     kwargs = dict(
         fdir2=str(reference),
@@ -32,6 +34,7 @@ def score_folders(generated, reference, *, batch_size, kid_seed, device="cpu"):
         device=torch.device(device),
         batch_size=batch_size,
         num_workers=0,
+        use_dataparallel=use_dataparallel,
     )
     return float(fid.compute_fid(str(generated), **kwargs)), float(
         fid.compute_kid(str(generated), **kwargs)

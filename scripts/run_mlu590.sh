@@ -8,6 +8,10 @@ outputs=${TIANYI_OUTPUT_DIR:-"$root/outputs"}
 cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 runtime=()
 case "${1:-}" in
+    --clean-fid)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid)
+        shift
+        ;;
     --score)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
         shift

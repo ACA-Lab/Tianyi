@@ -243,6 +243,17 @@ RUN judge=/opt/tianyi/vbench/bin/python \
     && sed -i 's/interp=Image.LINEAR/interp=Image.Resampling.BILINEAR/' /tmp/detectron2/detectron2/data/transforms/transform.py \
     && MAX_JOBS=2 "$judge" -m pip install --no-cache-dir --no-build-isolation --no-deps /tmp/detectron2 \
     && rm -r /tmp/detectron2
+ARG IMDB2_CONVERTER_REVISION=8c994deaf526ee9109d93850824166dee6a86286
+RUN root=/opt/tianyi/imdb2 \
+    && mkdir -p "$root" \
+    && release="https://raw.githubusercontent.com/krithikarangarajan-coe/imdb_ibia/$IMDB2_CONVERTER_REVISION" \
+    && curl -fsSL "$release/LICENSE" -o "$root/LICENSE" \
+    && curl -fsSL "$release/deidentification/dicom_to_png.py" -o "$root/dicom_to_png.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        clean-fid==0.1.35 pydicom==3.0.1 pylibjpeg==2.0.1 pylibjpeg-libjpeg==2.3.0 \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imdb2/deps:${PYTHONPATH}\nexport OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4\nexec "%s" "$@"\n' \
+        "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-clean-fid \
+    && chmod 755 /usr/local/bin/tianyi-mlu-clean-fid
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
