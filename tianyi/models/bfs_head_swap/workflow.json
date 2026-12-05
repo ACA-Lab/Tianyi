@@ -1,0 +1,301 @@
+{
+  "110": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 432262096973493
+    }
+  },
+  "118": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux-2-klein-9b.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "133": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "118",
+        0
+      ],
+      "lora_name": "bfs_head_v1_flux-klein_9b_step3750_rank64.safetensors",
+      "strength_model": 1
+    }
+  },
+  "115": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+      "type": "flux2",
+      "device": "default"
+    }
+  },
+  "117": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "115",
+        0
+      ],
+      "text": "head_swap: start with Picture 1 as the base image, keeping its lighting, environment, and background. remove the head from Picture 1 completely and replace it with the head from Picture 2, strictly preserving the hair, eye color, nose structure of Picture 2. copy the direction of the eye, head rotation, micro expressions from Picture 1, high quality, sharp details, 4k.\n\nDescribe the expression in Picture 1 and copy it to the new image.\n"
+    }
+  },
+  "119": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "115",
+        0
+      ],
+      "text": "bad quality, noise, blurry, worst quality, low resolution, blur, distortion, unnatural blending, cartoon, illustration, painting"
+    }
+  },
+  "76": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "sample_2475_00001_.png"
+    }
+  },
+  "120": {
+    "class_type": "ResizeImageMaskNode",
+    "inputs": {
+      "input": [
+        "76",
+        0
+      ],
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 1,
+      "scale_method": "lanczos"
+    }
+  },
+  "111": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "116_78": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "120",
+        0
+      ],
+      "vae": [
+        "111",
+        0
+      ]
+    }
+  },
+  "116_77": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "117",
+        0
+      ],
+      "latent": [
+        "116_78",
+        0
+      ]
+    }
+  },
+  "116_76": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "119",
+        0
+      ],
+      "latent": [
+        "116_78",
+        0
+      ]
+    }
+  },
+  "81": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "c6e3f986ddc8248e964de5b702bf1dfa.jpg"
+    }
+  },
+  "187": {
+    "class_type": "RMBG",
+    "inputs": {
+      "image": [
+        "81",
+        0
+      ],
+      "model": "RMBG-2.0",
+      "sensitivity": 1,
+      "process_res": 1024,
+      "mask_blur": 0,
+      "mask_offset": 0,
+      "invert_output": false,
+      "refine_foreground": false,
+      "background": "Alpha",
+      "background_color": "#222222"
+    }
+  },
+  "121": {
+    "class_type": "ResizeImageMaskNode",
+    "inputs": {
+      "input": [
+        "187",
+        0
+      ],
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 1,
+      "scale_method": "lanczos"
+    }
+  },
+  "114_78": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "121",
+        0
+      ],
+      "vae": [
+        "111",
+        0
+      ]
+    }
+  },
+  "114_77": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "116_77",
+        0
+      ],
+      "latent": [
+        "114_78",
+        0
+      ]
+    }
+  },
+  "114_76": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "116_76",
+        0
+      ],
+      "latent": [
+        "114_78",
+        0
+      ]
+    }
+  },
+  "123": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": [
+        "133",
+        0
+      ],
+      "positive": [
+        "114_77",
+        0
+      ],
+      "negative": [
+        "114_76",
+        0
+      ],
+      "cfg": 1
+    }
+  },
+  "125": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "lcm"
+    }
+  },
+  "112": {
+    "class_type": "GetImageSize",
+    "inputs": {
+      "image": [
+        "120",
+        0
+      ]
+    }
+  },
+  "122": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "width": [
+        "112",
+        0
+      ],
+      "height": [
+        "112",
+        1
+      ],
+      "steps": 4
+    }
+  },
+  "113": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": [
+        "112",
+        0
+      ],
+      "height": [
+        "112",
+        1
+      ],
+      "batch_size": 1
+    }
+  },
+  "109": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "110",
+        0
+      ],
+      "guider": [
+        "123",
+        0
+      ],
+      "sampler": [
+        "125",
+        0
+      ],
+      "sigmas": [
+        "122",
+        0
+      ],
+      "latent_image": [
+        "113",
+        0
+      ]
+    }
+  },
+  "131": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "109",
+        0
+      ],
+      "vae": [
+        "111",
+        0
+      ]
+    }
+  },
+  "163": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "131",
+        0
+      ],
+      "filename_prefix": "ComfyUI"
+    }
+  }
+}

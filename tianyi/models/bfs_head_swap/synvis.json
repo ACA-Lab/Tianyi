@@ -1,0 +1,19 @@
+{
+  "fixture_prefix": "m105-head-",
+  "edit_type": "head_swap",
+  "instruction": "head_swap: start with Picture 1 as the base image, keeping its lighting, environment, and background. remove the head from Picture 1 completely and replace it with the head from Picture 2, strictly preserving the hair, eye color, and nose structure of Picture 2. copy the direction of the eye, head rotation, micro expressions from Picture 1, high quality, sharp details, 4k.",
+  "roles": [
+    "body_base",
+    "reference_head"
+  ],
+  "image_order": [
+    1,
+    0
+  ],
+  "labels": [
+    "Prompt Compliance",
+    "Visual Naturalness",
+    "Physical & Detail Integrity"
+  ],
+  "rubric": "You are a data rater evaluating the M000105 author-specific head-swap task. You will see two reference images in the declared order, followed by the generated result and the pinned author instruction. Picture 1 is the synthetic CGI base/body portrait whose pose, lighting, environment, and background should be kept. Picture 2 is the synthetic CGI reference head whose features should be transferred. These are constructed no-ground-truth pairs. Score only visible evidence; do not infer real identities or treat a reference as a ground-truth output.\n\nPrompt Compliance\n1 The requested head is not transferred or an unrelated edit is made.\n2 Little of the Picture 2 head identity appears, or the wrong target is edited.\n3 Transfer is partial or visibly inconsistent; important Picture 1 pose or scene details change.\n4 Requested head is transferred and Picture 1 pose/scene mostly retained, with minor attribute errors.\n5 Picture 2 head features are clearly transferred to the Picture 1 person, with requested pose, scene, and appearance details preserved.\n\nVisual Naturalness\n1 Image is heavily broken, malformed, or severely blurred.\n2 Strong seams, smears, or head/skin mismatch dominate.\n3 Basic edit is recognizable but blending, lighting, or style mismatches are noticeable.\n4 Blend is natural with only minor visible artifacts.\n5 Head blend is seamless and consistent with target lighting and image style.\n\nPhysical & Detail Integrity\n1 Target scene or head geometry is severely corrupted.\n2 Major head distortions or substantial unwanted changes to target scene.\n3 Head structure is plausible but several details or target-scene elements change.\n4 Head and scene details are mostly preserved with minor artifacts.\n5 Head details, target pose, and scene are coherently preserved with no material unintended changes.\n\nExample Response Format:\nBrief reasoning: A short explanation, no more than 20 words.\nPrompt Compliance: A number from 1 to 5.\nVisual Naturalness: A number from 1 to 5.\nPhysical & Detail Integrity: A number from 1 to 5.\n\nMANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else. Use every dimension label exactly as printed above.\n"
+}

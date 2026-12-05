@@ -11,18 +11,22 @@ from ._portraits import portrait_bytes, portrait_pairs
 def prepare(count, config_file, output):
     config = json.loads(config_file.read_text())
     rubric = {
-        "text": config_file.with_name("synvis_rubric.txt").read_text(),
+        "text": config.get("rubric")
+        or config_file.with_name("synvis_rubric.txt").read_text(),
         "labels": config["labels"],
     }
     inputs = output / "inputs"
     inputs.mkdir(parents=True, exist_ok=True)
     (output / "rubrics.json").write_text(json.dumps({config["edit_type"]: rubric}))
+    order = config.get("image_order", [0, 1])
     with (output / "requests.jsonl").open("w") as requests:
         for index, pair in enumerate(portrait_pairs()[:count], 1):
             sample_id = f"{config['fixture_prefix']}{index:03d}"
             images = []
             hashes = {}
-            for role, filename in zip(config["roles"], pair, strict=True):
+            for role, filename in zip(
+                config["roles"], (pair[i] for i in order), strict=True
+            ):
                 content = portrait_bytes(filename)
                 image = inputs / filename
                 image.write_bytes(content)

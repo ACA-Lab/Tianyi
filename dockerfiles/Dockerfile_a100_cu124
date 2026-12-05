@@ -5652,3 +5652,12 @@ RUN root=/opt/tianyi/hairfastgan \
     && PYTHONPATH="$root:$root/extensions:$root/deps:$root/openai-clip:/opt/tianyi/kdtalker/deps" \
         /opt/python310/bin/python -c "from hair_swap import HairFast; from utils.shape_predictor import align_face"
 LABEL io.github.aca-lab.tianyi.hairfastgan=1
+
+ARG COMFY_RMBG_REVISION=2e001e616706616f00b0afd5d150736d79721fca
+RUN root=/opt/tianyi/rmbg-nodes/rmbg \
+    && source="ComfyUI-RMBG-$COMFY_RMBG_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/1038lab/ComfyUI-RMBG/tar.gz/$COMFY_RMBG_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/AILab_RMBG.py" \
+    && printf '%s\n' 'from .AILab_RMBG import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS' > "$root/__init__.py"
+LABEL io.github.aca-lab.tianyi.rmbg=1
