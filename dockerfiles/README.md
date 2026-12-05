@@ -13,3 +13,16 @@ docker build -f dockerfiles/Dockerfile_a100_cu117 -t tianyi:a100-cu117 dockerfil
 ```
 
 [Model entry points](../README.md) · [A100 runtime inventory](../docs/a100/runtime-profiles.csv)
+
+## MLU590 images
+
+The [MLU590 Dockerfile](Dockerfile_MLU590) provides a shared Cambricon ComfyUI runtime. It uses a Cambricon NeuWare base with PyTorch 2.9.1 and `torch_mlu` 1.31.1. Set `MLU_BASE_IMAGE` to the Cambricon image available on your server. The default Python path is `/torch/venv3/pytorch/bin/python`. Set the `MLU_PYTHON` build argument if your vendor image installs the same runtime elsewhere.
+
+```bash
+docker build -f dockerfiles/Dockerfile_MLU590 \
+  --build-arg MLU_BASE_IMAGE="$MLU_BASE_IMAGE" -t tianyi:mlu590-comfyui dockerfiles/
+```
+
+The MLU590 image uses the vendor's MMCV build in `/torch/venv3/pytorch_infer` for GenEval. The [evaluation guide](../evaluation/geneval/README.md#mlu590) also shows scoring with the existing A100 image.
+
+[Flex.1-alpha-Redux inference](../tianyi/platforms/MLU_590/flex_1_alpha_redux/README.md) · [GenEval on MLU590](../evaluation/geneval/README.md#mlu590)
