@@ -320,6 +320,21 @@ RUN . /tmp/model-sources.env \
     && ln -s /opt/tianyi/imgedit/diffusers* /opt/tianyi/comfy-ltx/scipy* \
         /opt/tianyi/kiwi-edit/PIL /opt/tianyi/kiwi-edit/pillow* \
         /opt/tianyi/kiwi-edit/numpy* /opt/tianyi/kiwi-edit/accelerate* "$root/"
+COPY omnivggt-inference.patch omnivggt_MLU590.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/omnivggt && dino=/opt/tianyi/mapanything/dinov2 \
+    && omni_source="OmniVGGT-official-$OMNIVGGT_REVISION" \
+    && dino_source="dinov2-$MAPANYTHING_DINO_REVISION" \
+    && mkdir -p "$root" "$dino" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Livioni/OmniVGGT-official/tar.gz/$OMNIVGGT_REVISION" -o /tmp/omnivggt.tgz \
+    && tar -xzf /tmp/omnivggt.tgz -C "$root" --strip-components=1 "$omni_source/omnivggt" "$omni_source/LICENSE" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/dinov2/tar.gz/$MAPANYTHING_DINO_REVISION" -o /tmp/dinov2.tgz \
+    && tar -xzf /tmp/dinov2.tgz -C "$dino" --strip-components=1 "$dino_source/dinov2" "$dino_source/hubconf.py" "$dino_source/LICENSE" \
+    && rm /tmp/omnivggt.tgz /tmp/dinov2.tgz \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/omnivggt-inference.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/omnivggt_MLU590.patch \
+    && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless* \
+        /opt/tianyi/comfy-ltx/PIL /opt/tianyi/comfy-ltx/pillow* /opt/tianyi/comfy-ltx/scipy* "$root/"
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
