@@ -2,16 +2,14 @@
 
 import hashlib
 import json
-from itertools import islice
 from pathlib import Path
 from zipfile import ZipFile
 
-import numpy as np
 import torch
 from PIL import Image
-from torchvision.transforms.functional import to_tensor
 
 from evaluation.pytorch_fid_features import (
+    extract_features,
     frechet_distance,
     load_inception,
     polynomial_kid,
@@ -63,15 +61,6 @@ def reference_patches(archive):
                 yield image.convert("RGB").resize((256, 256), Image.Resampling.BICUBIC)
 
 
-@torch.inference_mode()
-def features(model, patches):
-    chunks = []
-    tensors = map(to_tensor, patches)
-    while batch := list(islice(tensors, 64)):
-        chunks.append(model(torch.stack(batch).cuda())[0].flatten(1).cpu().numpy())
-    return np.concatenate(chunks)
-
-
 def main():
     root = Path("/outputs")
     generated = sorted((root / "generated").glob("*.png"))
@@ -80,8 +69,8 @@ def main():
     archive = dataset_archive(root)
 
     model = load_inception("cuda")
-    gen = features(model, generated_patches(generated))
-    ref = features(model, reference_patches(archive))
+    gen = extract_features(model, generated_patches(generated), 64)
+    ref = extract_features(model, reference_patches(archive), 64)
     kid, kid_std = polynomial_kid(gen, ref)
     result = {
         "fid": frechet_distance(gen, ref),

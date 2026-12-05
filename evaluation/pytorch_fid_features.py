@@ -1,11 +1,13 @@
 """Load the TensorFlow-compatible Inception weights used by PyTorch FID."""
 
+from itertools import islice
 from pathlib import Path
 
 import numpy as np
 import torch
 from pytorch_fid.inception import FID_WEIGHTS_URL, InceptionV3
 from scipy import linalg
+from torchvision.transforms.functional import to_tensor
 
 INCEPTION_SHA256 = "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2"
 
@@ -29,6 +31,15 @@ def load_inception(device):
         .to(device)
         .eval()
     )
+
+
+@torch.inference_mode()
+def extract_features(model, patches, batch_size):
+    chunks = []
+    tensors = map(to_tensor, patches)
+    while batch := list(islice(tensors, batch_size)):
+        chunks.append(model(torch.stack(batch).cuda())[0].flatten(1).cpu().numpy())
+    return np.concatenate(chunks)
 
 
 def frechet_distance(generated, reference):
