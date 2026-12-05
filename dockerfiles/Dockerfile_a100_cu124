@@ -6372,3 +6372,12 @@ ARG VOYAGER_REVISION=6218ccd36df77d0254dcf24ad1fb77312f75b04a
 COPY hunyuanworld-voyager-offload.patch /tmp/voyager-offload.patch
 RUN root=/opt/tianyi/voyager     && py=/opt/tianyi/hunyuan-video-i2v/env/bin/python     && git init -q "$root"     && git -C "$root" remote add origin https://github.com/Tencent-Hunyuan/HunyuanWorld-Voyager.git     && git -C "$root" sparse-checkout set --no-cone /voyager/ /LICENSE     && git -C "$root" fetch --depth=1 --filter=blob:none origin "$VOYAGER_REVISION"     && git -C "$root" checkout --detach FETCH_HEAD     && patch --fuzz=0 -p1 -d "$root" < /tmp/voyager-offload.patch     && "$py" -m pip install --no-deps --target "$root/deps" pyexr==0.5.0 openexr==3.5.2     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" "$py" -c         'from voyager.inference import HunyuanVideoSampler; import pyexr'     && rm -r "$root/.git"     && rm /tmp/voyager-offload.patch
 LABEL io.github.aca-lab.tianyi.voyager=1
+
+ARG MAGICMOTION_REVISION=5f31f0ddc7fb554f69545e3ce390622e452d2317
+RUN root=/opt/tianyi/magicmotion \
+    && source="MagicMotion-${MAGICMOTION_REVISION}/magicmotion" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/quanhaol/MagicMotion/tar.gz/${MAGICMOTION_REVISION}" -o /tmp/magicmotion.tar.gz \
+    && tar xzf /tmp/magicmotion.tar.gz -C "$root" --strip-components=2 "$source/models" "$source/pipelines" \
+    && rm /tmp/magicmotion.tar.gz
+LABEL io.github.aca-lab.tianyi.magicmotion=1

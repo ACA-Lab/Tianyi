@@ -2401,6 +2401,12 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-magicmotion)
+                required_label=io.github.aca-lab.tianyi.magicmotion
+                required_value=1
+                runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+                             -e PYTHONPATH=/opt/tianyi/magicmotion)
+                ;;
             a100-cu124-sama)
                 required_label=io.github.aca-lab.tianyi.sama
                 required_value=1
