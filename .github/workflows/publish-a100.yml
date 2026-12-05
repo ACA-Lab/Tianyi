@@ -45,6 +45,7 @@ jobs:
           fi
           docker buildx build --builder tianyi-native --progress plain --push --provenance=false \
             -f dockerfiles/Dockerfile_a100_cu124 --target "${TARGET}_artifacts" "${cache[@]}" \
+            --cache-to "type=registry,ref=$CACHE-${TARGET}_build-cache,mode=max,ignore-error=true" \
             -t "$CACHE-build-$TARGET" dockerfiles/
 
   publish:
