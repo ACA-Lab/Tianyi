@@ -29,6 +29,15 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/i
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imgedit:${PYTHONPATH}\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-imgedit \
     && chmod 755 /usr/local/bin/tianyi-mlu-imgedit
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux2 \
+        accelerate==1.15.0 peft==0.21.0 transformers==4.56.0 tokenizers==0.22.1 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux2-kv \
+        tokenizers==0.22.2 \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/flux2:${PYTHONPATH}\nexec "%s" "$@"\n' \
+        "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-flux2 \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/flux2-kv:/opt/tianyi/flux2:${PYTHONPATH}\nexec "%s" "$@"\n' \
+        "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-flux2-kv \
+    && chmod 755 /usr/local/bin/tianyi-mlu-flux2*
 ARG MLU_SCORE_PYTHON=/torch/venv3/pytorch_infer/bin/python
 COPY evaluator-sources.env geneval_MLU590.patch requirements-geneval_MLU590.txt /tmp/
 RUN . /tmp/evaluator-sources.env \
