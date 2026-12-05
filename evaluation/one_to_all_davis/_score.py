@@ -11,9 +11,9 @@ from evaluation.one_to_all_davis._prepare import (
     HEIGHT,
     OUTPUT,
     WIDTH,
-    wanpose_checkpoint,
 )
 from evaluation.one_to_all_davis.evaluate import SAMPLES
+from tianyi.models.one_to_all import wanpose_checkpoint
 from tianyi.models.one_to_all_13b.infer import CONFIG
 
 INDICES = range(0, 41, 4)

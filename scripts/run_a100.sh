@@ -2848,6 +2848,7 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 ;;
             a100-cu124-one-to-all|a100-cu124-one-to-all-cpu)
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
                 required_label=io.github.aca-lab.tianyi.one-to-all
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/one-to-all/video-generation:/opt/tianyi/one-to-all/deps:/opt/tianyi/ort1202:/opt/tianyi/davis-pose/deps

@@ -1,0 +1,14 @@
+{
+  "checkpoint": {
+    "repo_id": "MochunniaN1/One-to-All-14b",
+    "revision": "fe3ec24879d90d885c0d472d44c0dba7ca04c269",
+    "allow_patterns": ["model-*.safetensors"]
+  },
+  "base": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-14B-Diffusers",
+    "revision": "38ec498cb3208fb688890f8cc7e94ede2cbd7f68",
+    "allow_patterns": ["text_encoder/*", "tokenizer/*", "vae/config.json", "vae/diffusion_pytorch_model.safetensors"]
+  },
+  "image_guidance": 2.0,
+  "pose_guidance": 1.5
+}

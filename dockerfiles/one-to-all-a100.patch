@@ -36,22 +36,58 @@
          return BodyDance_dataset_RefMask(
 --- a/infer_utils.py
 +++ b/infer_utils.py
-@@ -22,3 +22,3 @@
+@@ -14,3 +14,2 @@
+ import glob
+-from dwpose_utils.dwpose_detector import dwpose_detector_aligned
+ from wanpose_utils.pose2d import Pose2d
+@@ -22,3 +21,3 @@
  
 -wanpose2d = Pose2d(checkpoint=pose2d_checkpoint_path, detector_checkpoint=det_checkpoint_path)
 +wanpose2d = Pose2d(checkpoint=pose2d_checkpoint_path, detector_checkpoint=det_checkpoint_path, device="cpu")
  
---- a/dwpose_utils/wholebody.py
-+++ b/dwpose_utils/wholebody.py
-@@ -6,3 +6,2 @@
- from .onnxpose import inference_pose
--import torch
+--- a/opensora/dataset/utils.py
++++ b/opensora/dataset/utils.py
+@@ -7,3 +7,2 @@
+ import copy
+-from dwpose_utils.dwpose_detector import build_pose_dict
+ from torch.nn import functional as F
+--- a/inference_14b.py
++++ b/inference_14b.py
+@@ -35,3 +35,3 @@
+ output_base_dir = "../output/One-to-All-14b"
+-max_short = 576
++max_short = 384
  
-@@ -10,6 +9,3 @@
-     def __init__(self):
--        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
--        # device = 'cuda'
--        providers = ['CPUExecutionProvider'
--                 ] if device == 'cpu' else ['CUDAExecutionProvider']
-+        providers = ["CPUExecutionProvider"]
-         onnx_det = '../pretrained_models/DWPose/yolox_l.onnx'
+@@ -91,2 +91,3 @@
+     model.load_state_dict(checkpoint, strict=True)
++    model.to(model_dtype)
+ 
+@@ -99,3 +100,3 @@
+     )
+-    pipe.to(device, dtype=model_dtype)
++    pipe.enable_sequential_cpu_offload(gpu_id=0)
+     return pipe
+@@ -104,2 +105,4 @@
+ def build_split_plan(total_len: int):
++    if total_len <= MAIN_CHUNK:
++        return [(0, total_len)]
+     ranges = []
+@@ -131,3 +134,5 @@
+     frames_list = []
+-    for frame in vr:
++    for index, frame in enumerate(vr):
++        if index >= 49:
++            break
+         frame_np = frame.asnumpy()
+@@ -170,3 +175,3 @@
+ 
+-    for idx, (job_name, cache_dir, new_h, new_w, ref_cfg, pose_cfg,prompt) in enumerate(task_list):
++    for idx, (job_name, cache_dir, new_h, new_w, ref_cfg, pose_cfg, prompt, seed) in enumerate(task_list):
+         if idx % world_size != rank:
+@@ -243,4 +248,4 @@
+                 pose_guidance_scale=pose_cfg,
+-                num_inference_steps=30,
+-                generator=torch.Generator(device=device).manual_seed(42),
++                num_inference_steps=20,
++                generator=torch.Generator(device=device).manual_seed(seed),
+                 black_image_cfg=black_image_cfg,
