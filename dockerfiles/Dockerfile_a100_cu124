@@ -1954,6 +1954,7 @@ RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/facm && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/ali-vilab/FACM/tar.gz/$FACM_REVISION" -o /tmp/facm.tgz \
     && tar -xzf /tmp/facm.tgz -C "$root" --strip-components=1 --wildcards '*/sampler.py' '*/ldit' '*/LICENSE' \
+    && ln -s /opt/tianyi/lumina-next/fairscale "$root/fairscale" \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "from ldit.model_manager import ModelManager; from sampler import consistency_model_sampler" \
     && rm /tmp/facm.tgz
 LABEL io.github.aca-lab.tianyi.facm=1
