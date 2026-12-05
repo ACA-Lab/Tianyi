@@ -115,6 +115,19 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-stdgen|a100-cu124-stdgen-cpu)
+                required_label=io.github.aca-lab.tianyi.stdgen
+                required_value=1
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                    runtime_env=(-e PYTHONPATH=/opt/tianyi/stdgen/deps -e LIBGL_ALWAYS_SOFTWARE=1)
+                else
+                    bin="/opt/3dtopia-env/bin:$bin"
+                    stdgen=/opt/tianyi/stdgen
+                    runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+                                 -e PYTHONPATH="$stdgen:$stdgen/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/vidxtend/deps:/opt/tianyi/skyreels-a1/deps:/opt/tianyi/tooncomposer/deps")
+                fi
+                ;;
             a100-cu124-easyvolcap|a100-cu124-easyvolcap-cpu)
                 required_label=io.github.aca-lab.tianyi.easyvolcap
                 required_value=1

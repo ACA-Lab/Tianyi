@@ -6535,3 +6535,24 @@ RUN root=/opt/tianyi/easyvolcap \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/vggsfm/deps:/opt/tianyi/mova/deps:/opt/tianyi/dora-render" \
         /opt/python310/bin/python -c 'from easyvolcap.utils.console_utils import log; from easyvolcap.utils.metric_utils import psnr, ssim; from remotezip import RemoteZip'
 LABEL io.github.aca-lab.tianyi.easyvolcap=1
+
+ARG STDGEN_REVISION=f1b0c822689dc2539c774bb73090a67c66e2e766
+ARG STDGEN_SAM_REVISION=dca509fe793f601edb92606367a655c15ac00fdf
+ARG LORATORCH_REVISION=a3a6d218f06ef33067eb5330e36e771612fa0065
+COPY stdgen-inference.patch /tmp/stdgen-inference.patch
+RUN root=/opt/tianyi/stdgen \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/hyz317/StdGEN/tar.gz/$STDGEN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/infer_*.py' '*/configs' '*/canonicalize' '*/multiview' '*/slrm' '*/refine' \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/segment-anything/tar.gz/$STDGEN_SAM_REVISION" \
+        | tar xz -C "$root/deps" --strip-components=1 "segment-anything-$STDGEN_SAM_REVISION/segment_anything" \
+    && curl -fsSL "https://raw.githubusercontent.com/facebookresearch/segment-anything/$STDGEN_SAM_REVISION/LICENSE" -o "$root/segment-anything.LICENSE" \
+    && curl -fsSL "https://codeload.github.com/Baijiong-Lin/LoRA-Torch/tar.gz/$LORATORCH_REVISION" \
+        | tar xz -C "$root/deps" --strip-components=1 "LoRA-Torch-$LORATORCH_REVISION/loratorch" \
+    && curl -fsSL "https://raw.githubusercontent.com/Baijiong-Lin/LoRA-Torch/$LORATORCH_REVISION/LICENSE" -o "$root/LoRA-Torch.LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stdgen-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" trimesh==4.4.9 \
+        "https://data.pyg.org/whl/torch-2.6.0%2Bcu124/torch_scatter-2.1.2%2Bpt26cu124-cp310-cp310-linux_x86_64.whl" \
+    && apt-get update && apt-get install -y --no-install-recommends xvfb xauth \
+    && rm -rf /var/lib/apt/lists/* /tmp/stdgen-inference.patch
+LABEL io.github.aca-lab.tianyi.stdgen=1
