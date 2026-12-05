@@ -21,7 +21,7 @@ from PIL import Image, ImageFilter, ImageOps
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     torch.set_num_threads(8)
     checkpoint = hf_hub_download(**config["model"])
     tokenizer = snapshot_download(
@@ -37,9 +37,9 @@ def load_pipeline(config):
     settings = OmegaConf.load("/opt/tianyi/diffree/config/generate.yaml")
     settings.model.params.cond_stage_config.params = {
         "version": tokenizer,
-        "device": "cuda",
+        "device": device,
     }
-    model = load_model_from_config(settings, checkpoint).eval().cuda()
+    model = load_model_from_config(settings, checkpoint).eval().to(device)
     denoiser = CompVisDenoiser(model)
     return model, denoiser, CFGDenoiser(denoiser), model.get_learned_conditioning([""])
 
@@ -64,12 +64,16 @@ def composite(reference, image, mask):
     ).convert("RGB")
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, device_type="cuda", autocast_dtype=None):
     model, denoiser, guided, empty_text = pipe
     with Image.open(request["image"]) as source:
         reference = fit_reference(source.convert("RGB"), sampling["resolution"])
     width, height = reference.size
-    with torch.no_grad(), torch.autocast("cuda"), model.ema_scope():
+    with (
+        torch.no_grad(),
+        torch.autocast(device_type, dtype=autocast_dtype),
+        model.ema_scope(),
+    ):
         text = model.get_learned_conditioning([request["prompt"]]).to(model.device)
         pixels = 2 * torch.tensor(np.array(reference)).float() / 255 - 1
         source_latent = (

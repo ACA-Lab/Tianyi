@@ -283,6 +283,30 @@ RUN root=/opt/tianyi/kiwi-edit \
         accelerate==1.10.1 decord==0.6.0 einops==0.8.1 numpy==2.2.6 \
         Pillow==11.3.0 safetensors==0.7.0 tqdm==4.67.1 \
     && ln -s /opt/tianyi/imgedit/diffusers* /opt/tianyi/qwen-edit/tokenizers* "$root/"
+COPY diffree-own-clip.patch diffree_MLU590.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/diffree && diffree="Diffree-$DIFFREE_REVISION" \
+    && k_diffusion="k-diffusion-$DIFFREE_K_DIFFUSION_REVISION" \
+    && taming="taming-transformers-$DIFFREE_TAMING_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/OpenGVLab/Diffree/tar.gz/$DIFFREE_REVISION" -o /tmp/diffree.tgz \
+    && tar -xzf /tmp/diffree.tgz -C "$root" --strip-components=1 \
+        "$diffree/app.py" "$diffree/LICENSE" "$diffree/config/generate.yaml" \
+        "$diffree/stable_diffusion/ldm" "$diffree/stable_diffusion/LICENSE" \
+    && sed '/^parser = ArgumentParser()/,$d; /import gradio as gr/d; /sys.path.append/d' "$root/app.py" > "$root/diffree_sampler.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/diffree-own-clip.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/diffree_MLU590.patch \
+    && curl -fsSL --retry 3 "https://codeload.github.com/crowsonkb/k-diffusion/tar.gz/$DIFFREE_K_DIFFUSION_REVISION" -o /tmp/k-diffusion.tgz \
+    && tar -xzf /tmp/k-diffusion.tgz -C "$root" --strip-components=1 "$k_diffusion/k_diffusion" \
+    && tar -xOzf /tmp/k-diffusion.tgz "$k_diffusion/LICENSE" > "$root/k_diffusion/LICENSE" \
+    && printf '%s\n' 'from . import external' > "$root/k_diffusion/__init__.py" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/CompVis/taming-transformers/tar.gz/$DIFFREE_TAMING_REVISION" -o /tmp/taming.tgz \
+    && tar -xzf /tmp/taming.tgz -C "$root" --strip-components=1 "$taming/taming" \
+    && tar -xOzf /tmp/taming.tgz "$taming/License.txt" > "$root/taming/License.txt" \
+    && rm /tmp/diffree.tgz /tmp/k-diffusion.tgz /tmp/taming.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        omegaconf==2.1.1 torchdiffeq==0.2.5 transformers==4.56.0 \
+    && ln -s /opt/tianyi/lightx2v/antlr4* "$root/"
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

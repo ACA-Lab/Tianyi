@@ -1,5 +1,6 @@
 """Run the official ImgEdit Judge with Cambricon FlashAttention."""
 
+import argparse
 import os
 import sys
 from pathlib import Path
@@ -18,8 +19,12 @@ def move_rotary_buffers(model):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--slow-processor", action="store_true")
+    args = parser.parse_args()
     output = Path("/outputs")
     slow = os.environ.get("TIANYI_IMGEDIT_SLOW") == "1"
+    processor_options = {"use_fast": False} if slow or args.slow_processor else None
     if slow or os.environ.get("TIANYI_IMGEDIT_NATIVE") == "1":
         for backend in ("deepspeed", "transformer_engine", "xformers"):
             sys.modules[backend] = None
@@ -30,12 +35,14 @@ def main():
         set_precision()
         install()
         driver.active.get_current_device()
-        judge(output, processor_options={"use_fast": False} if slow else None)
+        judge(output, processor_options=processor_options)
         return
 
     if os.environ.get("TIANYI_IMGEDIT_FAST") != "1":
         set_precision()
-    judge(output, prepare_model=move_rotary_buffers)
+    judge(
+        output, prepare_model=move_rotary_buffers, processor_options=processor_options
+    )
 
 
 if __name__ == "__main__":

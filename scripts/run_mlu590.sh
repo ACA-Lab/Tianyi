@@ -9,6 +9,11 @@ cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0")
 runtime=()
 case "${1:-}" in
+    --diffree)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/diffree:/opt/tianyi/diffree/stable_diffusion:/workspace)
+        shift
+        ;;
     --kiwi-edit)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/kiwi-edit:/opt/tianyi/pyav12:/workspace

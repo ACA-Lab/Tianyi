@@ -22,6 +22,9 @@ def main():
     config = launcher.with_name("config.json")
     options = json.loads(config.read_text()) if config.is_file() else {}
     judge = "--imgedit-fast" if options.get("imgedit_fast_judge") else "--imgedit"
+    score = [CONTAINER, judge, "-m", "evaluation.imgedit._judge_MLU590"]
+    if options.get("imgedit_slow_processor"):
+        score.append("--slow-processor")
 
     output = (args.output_dir or Path("outputs") / args.model) / "imgedit50-mlu590"
     output.mkdir(parents=True, exist_ok=True)
@@ -38,11 +41,7 @@ def main():
     subprocess.run(
         [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
     )
-    subprocess.run(
-        [CONTAINER, judge, "-m", "evaluation.imgedit._judge_MLU590"],
-        env=env,
-        check=True,
-    )
+    subprocess.run(score, env=env, check=True)
 
 
 if __name__ == "__main__":
