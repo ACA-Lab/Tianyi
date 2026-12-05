@@ -154,6 +154,11 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --comfy-wan-push-in)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_MLU_WAN_PUSH_IN=1)
+        shift
+        ;;
     --comfy-ltx-fp8)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_FP8=1)
         shift
