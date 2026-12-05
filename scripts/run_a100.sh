@@ -115,6 +115,12 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-sat3dgen|a100-cu124-sat3dgen-cpu)
+                required_label=io.github.aca-lab.tianyi.sat3dgen
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sat3dgen:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/dora-render:/opt/tianyi/tooncomposer/deps)
+                if [[ "$profile" == *-cpu ]]; then use_gpu=false; fi
+                ;;
             a100-cu124-isotropic3d|a100-cu124-isotropic3d-data)
                 required_label=io.github.aca-lab.tianyi.isotropic3d
                 required_value=1

@@ -6508,3 +6508,15 @@ RUN root=/opt/tianyi/isotropic3d \
         /opt/3dtopia-env/bin/python -c "import torch, envlight, igl, kornia, open_clip; from nerfacc import csrc; from pytorch_lightning.loggers import TensorBoardLogger" \
     && rm -rf /tmp/isotropic3d-wheels "$root/envlight-source"
 LABEL io.github.aca-lab.tianyi.isotropic3d=1
+
+ARG SAT3DGEN_REVISION=70763aff4d9fc5508e67685c906f84d3cebb34fe
+RUN root=/opt/tianyi/sat3dgen \
+    && source="Sat3DGen-$SAT3DGEN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/qianmingduowan/Sat3DGen/tar.gz/$SAT3DGEN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/source" "$source/DSM_processing/calculate_DSM_metric2.py" \
+    && sed -i 's/from transformers.modeling_utils import no_init_weights/from transformers.initialization import no_init_weights/' "$root/source/generator.py" \
+    && PYTHONPATH="$root:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/dora-render:/opt/tianyi/tooncomposer/deps" \
+        /opt/python310/bin/python -c 'from source.generator import Sat3DGen; from DSM_processing.calculate_DSM_metric2 import single_evaluation_run; from remotezip import RemoteZip'
+LABEL io.github.aca-lab.tianyi.sat3dgen=1

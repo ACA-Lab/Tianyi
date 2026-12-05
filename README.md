@@ -1416,6 +1416,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Borderlands (M001613)](tianyi/models/borderlands/) | [infer.py](tianyi/models/borderlands/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
 | [Pony V7 Base (M001614)](tianyi/models/pony_v7_base/) | [infer.py](tianyi/models/pony_v7_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.64375 |
 | [BizGen SPO (M001616)](tianyi/models/bizgen/) | [infer.py](tianyi/models/bizgen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
+| [Sat3DGen (M001617)](tianyi/models/sat3dgen/) | [infer.py](tianyi/models/sat3dgen/infer.py) | [evaluate.py · VIGOR Seattle aligned DSM MAE (m, 1 tile)](evaluation/sat3dgen_dsm/evaluate.py) | 1.3951438665390015 |
 | [FancyVideo I2V (M001618)](tianyi/models/fancyvideo_i2v/) | [infer.py](tianyi/models/fancyvideo_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.708009635928621 |
 | [LongLive-RAG (M001620)](tianyi/models/longlive_rag/) | [infer.py](tianyi/models/longlive_rag/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6769286360877116 |
 | [MobileWan (M001621)](tianyi/models/mobilewan/) | [infer.py](tianyi/models/mobilewan/infer.py) | [evaluate.py · VBench T2V50](evaluation/vbench_t2v/evaluate.py) | 0.5343173691965251 |
