@@ -1,0 +1,9 @@
+{
+  "prompt_index": 70,
+  "subset_position": 2,
+  "seed": 44,
+  "clip": {
+    "pretrained_model_name_or_path": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
+  }
+}

@@ -11,9 +11,13 @@ ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = "https://raw.githubusercontent.com/3DTopia/GPTEval3D/0bd0630464be1779008d85310b810d677a4d598f/data/tournament-v0/prompts.json"
 
 
-def requests():
+def load_prompts():
     with urlopen(PROMPTS, timeout=60) as response:
-        prompts = json.load(response)
+        return json.load(response)
+
+
+def requests():
+    prompts = load_prompts()
     indices = Path(__file__).with_name("prompt_indices.txt").read_text().splitlines()
     return [
         {

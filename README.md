@@ -945,6 +945,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Leejet Z-Image Turbo Q3_K (M001077)](tianyi/models/leejet_z_image_turbo_q3_k/) | [infer.py](tianyi/models/leejet_z_image_turbo_q3_k/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [Leon1000/Flux.2-Klein-9B-MatchingPose (M001078)](tianyi/models/leon_klein_9b_matching_pose/) | [infer.py](tianyi/models/leon_klein_9b_matching_pose/infer.py) | [evaluate.py · Matching Pose](evaluation/matching_pose/evaluate.py) | 0.658 |
 | [FaceXLib RetinaFace ResNet50 (M001079)](tianyi/models/facexlib_retinaface/) | [infer.py](tianyi/models/facexlib_retinaface/infer.py) | [evaluate.py · WIDER FACE sampled AP@0.5](evaluation/wider_face/evaluate.py) | 0.8180109548578789 |
+| [WorldGen Panorama (M001081)](tianyi/models/worldgen_panorama/) | [infer.py](tianyi/models/worldgen_panorama/infer.py) | [evaluate.py · GPT-Eval3D prompt CLIP cosine](evaluation/worldgen_gpteval3d/evaluate.py) | 0.24744777381420135 |
 | [Live2Diff (M001082)](tianyi/models/live2diff/) | [infer.py](tianyi/models/live2diff/infer.py) | [evaluate.py · paired-frame edge F1](evaluation/live2diff_edge/evaluate.py) | 0.5844977768230883 |
 | [X-mix V2.0 (M001083)](tianyi/models/x_mix_v2/) | [infer.py](tianyi/models/x_mix_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65625 |
 | [FaceGen v1 (M001086)](tianyi/models/facegen_v1/) | [infer.py](tianyi/models/facegen_v1/infer.py) | [evaluate.py · Clean-FID](evaluation/clean_fid/evaluate.py) | 254.419698 |
