@@ -9,6 +9,8 @@ import torch_mlu  # noqa: F401
 from tianyi.models.stable_diffusion import load_pipeline as load_sd_pipeline
 from tianyi.models.text_to_image import generate_image, run_cli
 
+MODELS = Path(__file__).resolve().parents[2] / "models"
+
 
 def load_pipeline(config, scheduler):
     torch.set_num_threads(8)
@@ -27,10 +29,17 @@ def generate(pipe, prompt, **sampling):
 
 
 def run(model, description, *, scheduler=None):
-    config_path = Path(__file__).resolve().parents[2] / "models" / model / "config.json"
     run_cli(
         partial(load_pipeline, scheduler=scheduler),
-        config_path,
+        MODELS / model / "config.json",
         description,
         generate=generate,
+    )
+
+
+def run_pretrained(model, description):
+    run_cli(
+        partial(load_sd_pipeline, device="mlu:0"),
+        MODELS / model / "config.json",
+        description,
     )

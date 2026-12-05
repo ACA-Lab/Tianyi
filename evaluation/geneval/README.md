@@ -22,7 +22,7 @@ For a submission smoke test, `--smoke` runs the same generation and scoring step
 ## MLU590
 
 ```bash
-python3 evaluation/geneval/evaluate_MLU590.py --model flex_1_alpha_redux
+python3 evaluation/geneval/evaluate_MLU590.py --model dreamlike_diffusion_1_0
 ```
 
-Scores the first 100 GenEval prompts with [COCO val2014 references](coco_val2014.jsonl). Results go to `outputs/flex_1_alpha_redux/geneval100-mlu590/`.
+Build the [shared MLU590 image](../../dockerfiles/README.md#mlu590-images) before the first run. Results go to `outputs/<model>/geneval100-mlu590/`. Flex Redux also downloads its [COCO val2014 references](coco_val2014.jsonl).
