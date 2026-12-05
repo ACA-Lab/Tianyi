@@ -67,12 +67,14 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
-    --ddpm-anime-faces|--stable-velocity|--pool3-fid)
+    --ddpm-anime-faces|--stable-velocity|--pool3-fid|--energy-matching)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         case "$1" in
             --stable-velocity) runtime+=(-e PYTHONPATH=/opt/tianyi/stable-velocity/StableVM:/workspace) ;;
             --pool3-fid) runtime+=(-e PYTHONPATH=/opt/tianyi/pool3-fid:/workspace) ;;
+            --energy-matching) runtime+=(-e PYTHONPATH=/opt/tianyi/energy-matching:/opt/tianyi/pool3-fid:/workspace
+                -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=0) ;;
         esac
         shift
         ;;

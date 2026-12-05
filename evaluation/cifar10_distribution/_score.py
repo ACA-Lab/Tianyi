@@ -24,27 +24,27 @@ def generated_images(paths):
 
 
 @torch.inference_mode()
-def embed(model, images):
+def embed(model, images, device):
     vectors = []
     while batch := list(itertools.islice(images, 128)):
-        pixels = torch.stack([to_tensor(image) for image in batch]).cuda()
+        pixels = torch.stack([to_tensor(image) for image in batch]).to(device)
         vectors.append(model(pixels)[0].flatten(1).cpu().numpy())
     return np.concatenate(vectors)
 
 
-def main():
+def main(device="cuda", kid_device="cuda"):
     output = Path("/outputs")
     paths = sorted((output / "generated").glob("*.png"))
     expected = [f"{position:08d}.png" for position in range(10000)]
     if [path.name for path in paths] != expected:
         raise ValueError("Expected all 10,000 generated positions")
 
-    model = load_inception("cuda")
+    model = load_inception(device)
     test = cifar_test_batch()[b"data"].reshape(-1, 3, 32, 32).transpose(0, 2, 3, 1)
     reference_images = (Image.fromarray(image) for image in test)
-    generated = embed(model, generated_images(paths))
-    reference = embed(model, reference_images)
-    kid, kid_std = polynomial_kid(generated, reference)
+    generated = embed(model, generated_images(paths), device)
+    reference = embed(model, reference_images, device)
+    kid, kid_std = polynomial_kid(generated, reference, device=kid_device)
     result = {
         "fid": frechet_distance(generated, reference),
         "kid_mean": kid,
