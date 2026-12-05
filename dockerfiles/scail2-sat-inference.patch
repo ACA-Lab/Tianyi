@@ -49,15 +49,6 @@
      def _reduce_grads(self, grad):
 --- a/sample_video.py
 +++ b/sample_video.py
-@@ -30,7 +30,7 @@
- from torchvision import transforms
- import shutil
- import torch.nn.functional as F
--from data_video import pad_last_frame, resize_for_rectangle_crop
-+from inference_video_utils import pad_last_frame, resize_for_rectangle_crop
- 
- def load_image_to_tensor_chw_normalized(image_data):
-     # Open image using PIL
 @@ -350,9 +350,7 @@
  
              if args.image2video:    # i2v 输入是图片+prompt
