@@ -1,0 +1,34 @@
+{
+  "base": {
+    "repo_id": "Wan-AI/Wan2.2-I2V-A14B",
+    "revision": "206a9ee1b7bfaaf8f7e4d81335650533490646a3"
+  },
+  "models": [
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp16.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "repo_id": "obsxrver/wan2.2-i2v-blink-piss",
+      "revision": "61bee84142c12a430fb90e8ea94aa90b172901fb",
+      "filename": "WAN2.2-I2V_HighNoise_I2Pee-V4.safetensors",
+      "folder": "loras"
+    },
+    {
+      "repo_id": "obsxrver/wan2.2-i2v-blink-piss",
+      "revision": "61bee84142c12a430fb90e8ea94aa90b172901fb",
+      "filename": "WAN2.2-I2V_LowNoise_I2Pee-V4.safetensors",
+      "folder": "loras"
+    }
+  ],
+  "custom_nodes": "wan22_i2pee_v4/nodes",
+  "server_args": []
+}

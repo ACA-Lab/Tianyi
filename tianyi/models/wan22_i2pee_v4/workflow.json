@@ -1,0 +1,204 @@
+{
+  "100": {
+    "class_type": "Wan22NativeBranch",
+    "inputs": {
+      "branch": "high_noise_model"
+    }
+  },
+  "101": {
+    "class_type": "Wan22NativeLoRA",
+    "inputs": {
+      "model": [
+        "100",
+        0
+      ],
+      "lora_name": "WAN2.2-I2V_HighNoise_I2Pee-V4.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "102": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "101",
+        0
+      ],
+      "shift": 7.0
+    }
+  },
+  "200": {
+    "class_type": "Wan22NativeBranch",
+    "inputs": {
+      "branch": "low_noise_model"
+    }
+  },
+  "201": {
+    "class_type": "Wan22NativeLoRA",
+    "inputs": {
+      "model": [
+        "200",
+        0
+      ],
+      "lora_name": "WAN2.2-I2V_LowNoise_I2Pee-V4.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "202": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "201",
+        0
+      ],
+      "shift": 7.0
+    }
+  },
+  "300": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp16.safetensors",
+      "type": "wan",
+      "device": "default"
+    }
+  },
+  "301": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "300",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "302": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "300",
+        0
+      ],
+      "text": "nudity, sexual content, violence, deformed animal, extra limbs, blur, subtitles"
+    }
+  },
+  "303": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    }
+  },
+  "304": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference.png"
+    }
+  },
+  "305": {
+    "class_type": "WanImageToVideo",
+    "inputs": {
+      "positive": [
+        "301",
+        0
+      ],
+      "negative": [
+        "302",
+        0
+      ],
+      "vae": [
+        "303",
+        0
+      ],
+      "start_image": [
+        "304",
+        0
+      ],
+      "width": 480,
+      "height": 832,
+      "length": 81,
+      "batch_size": 1
+    }
+  },
+  "400": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "model": [
+        "102",
+        0
+      ],
+      "add_noise": "enable",
+      "noise_seed": 42,
+      "steps": 40,
+      "cfg": 5.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "positive": [
+        "305",
+        0
+      ],
+      "negative": [
+        "305",
+        1
+      ],
+      "latent_image": [
+        "305",
+        2
+      ],
+      "start_at_step": 0,
+      "end_at_step": 20,
+      "return_with_leftover_noise": "enable"
+    }
+  },
+  "401": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "model": [
+        "202",
+        0
+      ],
+      "add_noise": "disable",
+      "noise_seed": 1437,
+      "steps": 40,
+      "cfg": 5.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "positive": [
+        "305",
+        0
+      ],
+      "negative": [
+        "305",
+        1
+      ],
+      "latent_image": [
+        "400",
+        0
+      ],
+      "start_at_step": 20,
+      "end_at_step": 10000,
+      "return_with_leftover_noise": "disable"
+    }
+  },
+  "402": {
+    "class_type": "Wan22OffloadedDecode",
+    "inputs": {
+      "samples": [
+        "401",
+        0
+      ],
+      "vae": [
+        "303",
+        0
+      ]
+    }
+  },
+  "403": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "402",
+        0
+      ],
+      "filename_prefix": "wan-i2v"
+    }
+  }
+}
