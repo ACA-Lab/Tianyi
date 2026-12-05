@@ -5806,3 +5806,16 @@ RUN . /tmp/joyai-echo-gguf.env \
     && patch --fuzz=0 -d "$plugin" -p1 < /tmp/joyai-echo-gguf-a100.patch \
     && rm /tmp/joyai-echo-gguf.tar.gz
 LABEL io.github.aca-lab.tianyi.joyai-echo-gguf=1
+
+# ICEdit Insight uses the author pipeline and its bundled LTX SDK.
+ARG LTX_ICEDIT_INSIGHT_REVISION=e54392f735fa7f3e8640fb6fe70bc08c5f5dcf5d
+RUN root=/opt/tianyi/ltx-iced-insight \
+    && source="LTX2-ICEdit-Insight-$LTX_ICEDIT_INSIGHT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/joyfoxai/LTX2-ICEdit-Insight/tar.gz/$LTX_ICEDIT_INSIGHT_REVISION" -o /tmp/ltx-iced-insight.tar.gz \
+    && tar -xzf /tmp/ltx-iced-insight.tar.gz -C "$root" --strip-components=1 \
+        "$source/run_pipeline.py" "$source/ltx_vendor" "$source/release/hf/LTX2.3-ICEdit-Insight/LICENSE" \
+    && PYTHONPATH="$root:/opt/tianyi/transformers457:/opt/tianyi/nava/deps" /opt/python310/bin/python -c \
+        'from run_pipeline import build_pipeline, run_inference' \
+    && rm /tmp/ltx-iced-insight.tar.gz
+LABEL io.github.aca-lab.tianyi.ltx-iced-insight=1

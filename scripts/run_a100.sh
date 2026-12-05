@@ -2847,6 +2847,12 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-ltx-iced-insight)
+                required_label=io.github.aca-lab.tianyi.ltx-iced-insight
+                required_value=1
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/ltx-iced-insight:/opt/tianyi/transformers457:/opt/tianyi/nava/deps)
+                ;;
             a100-cu124-ltx-layerstyle)
                 required_label=io.github.aca-lab.tianyi.layerstyle-geometry
                 required_value=1

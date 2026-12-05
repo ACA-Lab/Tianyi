@@ -842,6 +842,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [A Certainty (M000963)](tianyi/models/a_certainty/) | [infer.py](tianyi/models/a_certainty/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.69375 |
 | [Jovie MJ5 FLUX LoRA (M000964)](tianyi/models/jovie_flux_mj5/) | [infer.py](tianyi/models/jovie_flux_mj5/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.81875 |
 | [LTX-2.3 Transition LoRA (M000965)](tianyi/models/ltx23_transition_lora/) | [infer.py](tianyi/models/ltx23_transition_lora/infer.py) | [evaluate.py · VBench T2V proxy](evaluation/vbench_t2v/evaluate.py) | 0.6603351841218743 |
+| [LTX-2.3 ICEdit Insight (M000966)](tianyi/models/ltx23_iced_insight/) | [infer.py](tianyi/models/ltx23_iced_insight/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.713649317977631 |
 | [Qwen Edit 2509 Photous (M000967)](tianyi/models/qwen_edit_2509_photous/) | [infer.py](tianyi/models/qwen_edit_2509_photous/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.76 |
 | [Joyfox Qwen Image Edit 2511 Upscale2K (M000969)](tianyi/models/joyfox_qwen_edit_2511_upscale_2k/) | [infer.py](tianyi/models/joyfox_qwen_edit_2511_upscale_2k/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.37 |
 | [Joyfox Qwen Meitu (M000970)](tianyi/models/joyfox_qwen_meitu/) | [infer.py](tianyi/models/joyfox_qwen_meitu/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.782 |
