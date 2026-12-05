@@ -10,12 +10,12 @@ from tianyi.models.textual_inversion import load_embedding
 BASE_CONFIG = Path(__file__).parents[1] / "valorant_diffusion" / "config.json"
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     base = json.loads(BASE_CONFIG.read_text())
     base["checkpoint"] = config["base"]
     pipe = load_base(base, device="cpu")
     load_embedding(pipe, config["embedding"], config["token"])
-    return pipe.to("cuda:0")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
