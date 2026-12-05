@@ -873,6 +873,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Boreal Qwen-Image (M001041)](tianyi/models/boreal_qwen_image/) | [infer.py](tianyi/models/boreal_qwen_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6 |
 | [DRA-Ctrl (M001042)](tianyi/models/dra_ctrl/) | [infer.py](tianyi/models/dra_ctrl/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.462 |
 | [Lumen (M001043)](tianyi/models/lumen/) | [infer.py](tianyi/models/lumen/infer.py) | [evaluate.py · Foreground SSIM](evaluation/lumen_relighting/evaluate.py) | 0.8367854871722306 |
+| [ROSE (M001044)](tianyi/models/rose/) | [infer.py](tianyi/models/rose/infer.py) | [evaluate.py · ROSE-Bench PSNR](evaluation/rose_bench/evaluate.py) | 29.483063735664484 dB |
 | [Midjourney v6 LoRA (M001045)](tianyi/models/midjourney_v6_lora/) | [infer.py](tianyi/models/midjourney_v6_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.575 |
 | [Kolors (M001046)](tianyi/models/kolors/) | [infer.py](tianyi/models/kolors/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6499999999999999 |
 | [Kolors image-to-image (M001047)](tianyi/models/kolors_img2img/) | [infer.py](tianyi/models/kolors_img2img/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.552 |

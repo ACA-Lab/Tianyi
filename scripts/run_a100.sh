@@ -2254,6 +2254,12 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/motionpro:/opt/tianyi/motionpro/deps:/opt/tianyi/motionpro/tools/co-tracker
                              -e MPLBACKEND=Agg -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
                 ;;
+            a100-cu124-rose)
+                required_label=io.github.aca-lab.tianyi.rose
+                required_value=1
+                bin="/opt/python310/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/rose:/opt/tianyi/flash-attn:/opt/tianyi/apple-sharp/deps)
+                ;;
             a100-cu124-wan-move)
                 required_label=io.github.aca-lab.tianyi.wan-move
                 required_value=1

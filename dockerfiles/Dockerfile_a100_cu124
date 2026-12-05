@@ -5488,3 +5488,13 @@ RUN nodes=/opt/tianyi/ltx-best-face-id/nodes \
     && printf 'from .ltx_identity_overlap import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS\n' > "$identity/__init__.py" \
     && PYTHONPATH="$nodes" /opt/comfy/bin/python -c "from BFSIdentityOverlap import NODE_CLASS_MAPPINGS; assert 'LTXIdentityOverlapConditioning' in NODE_CLASS_MAPPINGS"
 LABEL io.github.aca-lab.tianyi.ltx-best-face-id=1
+
+ARG ROSE_REVISION=6be41c5420bf331c6d491277d5a6feaf9b3a779a
+RUN root=/opt/tianyi/rose \
+    && source="ROSE-$ROSE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/ROSE/tar.gz/$ROSE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/rose" "$source/configs/wan2.1/wan_civitai.yaml" \
+    && PYTHONPATH="$root:/opt/tianyi/flash-attn:/opt/tianyi/apple-sharp/deps" /opt/python310/bin/python -c \
+        "import lpips; from rose.models import WanTransformer3DModel; from rose.pipeline import WanFunInpaintPipeline; from skimage.metrics import structural_similarity"
+LABEL io.github.aca-lab.tianyi.rose=1
