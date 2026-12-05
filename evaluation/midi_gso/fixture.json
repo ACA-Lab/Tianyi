@@ -1,0 +1,17 @@
+{
+  "object_key": "google_scanned_objects/0CVcQy3RjJ6",
+  "object_label": "FIRE_ENGINE",
+  "seed": 44,
+  "view_indices": [
+    0,
+    245,
+    224,
+    103,
+    179
+  ],
+  "input_sha256": "471bf2f9b952805d136a5cda1dd4b06fbad79e780dca215f884f7ee4f1adde35",
+  "pointcloud_sha256": "e9ccbd475a081802d4ea7515f743ea65c7be19bb7a6290c3cdf00359ddf3a7b0",
+  "pointcloud_seed": 20261024,
+  "pointcloud_points": 20000,
+  "foreground_threshold": 245
+}

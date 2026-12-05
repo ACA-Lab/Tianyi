@@ -6136,6 +6136,20 @@ RUN root=/opt/tianyi/imagedream \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" open-clip-torch==2.20.0
 LABEL io.github.aca-lab.tianyi.imagedream=1
 
+ARG MIDI_3D_REVISION=b6ec9f62532320ff0db671da84381cd60ac1db9b
+RUN root=/opt/tianyi/midi-3d \
+    && source="MIDI-3D-$MIDI_3D_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/VAST-AI-Research/MIDI-3D/tar.gz/$MIDI_3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/midi" \
+            "$source/scripts/__init__.py" "$source/scripts/inference_midi.py" \
+    && sed -i '/^import gradio as gr$/d' "$root/scripts/inference_midi.py" \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
+        "https://data.pyg.org/whl/torch-2.6.0%2Bcu124/torch_cluster-1.6.3%2Bpt26cu124-cp310-cp310-linux_x86_64.whl" \
+    && PYTHONPATH="$root:$root/deps" /opt/3dtopia-env/bin/python -c \
+        'from midi.pipelines.pipeline_midi import MIDIPipeline; from scripts.inference_midi import run_midi'
+LABEL io.github.aca-lab.tianyi.midi-3d=1
+
 ARG MESHGPT_BGE_REVISION=a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
 COPY requirements-meshgpt-preview.txt /opt/tianyi/requirements-meshgpt-preview.txt
 RUN root=/opt/tianyi/meshgpt-preview \
