@@ -7,6 +7,13 @@ from tianyi.platforms.MLU_590.controlnet import configure
 from ._benchmark import ConditionImage, canny, run
 from .learned_lines import load_method
 
+CHECK_OUTPUT_CONTRAST = {
+    "controlnet_sd15_seg_coco25",
+    "sd_controlnet_canny_coco25",
+    "sd_controlnet_depth_coco25",
+    "sd_controlnet_hed_coco25",
+}
+
 
 def load_protocol(name):
     if name == "canny":
@@ -37,14 +44,5 @@ if __name__ == "__main__":
         mode,
         model,
         protocol_loader=load_protocol,
-        min_output_std=(
-            5
-            if model
-            in {
-                "controlnet_sd15_seg_coco25",
-                "sd_controlnet_canny_coco25",
-                "sd_controlnet_hed_coco25",
-            }
-            else None
-        ),
+        min_output_std=5 if model in CHECK_OUTPUT_CONTRAST else None,
     )
