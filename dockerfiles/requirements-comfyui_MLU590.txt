@@ -1,0 +1,14 @@
+alembic==1.20.1
+av==19.0.2
+blake3==1.0.11
+comfy-aimdo==0.6.0
+comfy-kitchen==0.2.41
+huggingface-hub==0.36.2
+kornia==0.9.0
+kornia-rs==0.2.0
+pydantic-settings==2.16.2
+safetensors==0.8.0
+simpleeval==1.0.8
+spandrel==0.4.2
+torchsde==0.2.6
+transformers==4.57.1

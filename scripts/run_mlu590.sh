@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -eu
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+card=${MLU_CARD:-0}
+image=${TIANYI_MLU_IMAGE:-tianyi:mlu590-comfyui}
+outputs=${TIANYI_OUTPUT_DIR:-"$root/outputs"}
+cache=${HF_HOME:-"$HOME/.cache/huggingface"}
+runtime=()
+if [[ "${1:-}" == --score ]]; then
+    runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
+    shift
+fi
+
+mkdir -p "$outputs" "$cache"
+exec docker run --rm --ipc host \
+    --device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0" \
+    -v "$root:/workspace:ro" -v "$outputs:/outputs" -v "$cache:/hf-cache" \
+    -e HF_HOME=/hf-cache -e TORCH_HOME=/hf-cache/torch \
+    -e HF_TOKEN -e HF_ENDPOINT -e HF_HUB_OFFLINE -e GENEVAL_CLIP_WEIGHTS \
+    "${runtime[@]}" -w /workspace "$image" "$@"
