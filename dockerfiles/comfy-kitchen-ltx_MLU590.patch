@@ -1,0 +1,45 @@
+--- a/comfy_kitchen/backends/eager/quantization.py
++++ b/comfy_kitchen/backends/eager/quantization.py
+@@ -7,6 +7,8 @@
+ #   Licensed under the BSD 3-Clause License (see NOTICE file for details)
+
+ import torch
++
++from tianyi.platforms.MLU_590.fp8 import narrow, widen
+
+ from comfy_kitchen.backends._activations import apply_input_act as _apply_input_act
+ from comfy_kitchen.backends._activations import apply_residual as _apply_residual
+@@ -56,11 +58,15 @@
+
+     temp = x * (1.0 / scale).to(x.dtype)
+     temp = torch.clamp(temp, -lp_max, lp_max, out=temp)
++    if x.device.type == "mlu" and x.dtype in (torch.float16, torch.bfloat16) and output_type == torch.float8_e4m3fn:
++        return narrow(temp)
+     return temp.to(output_type)
+
+ def dequantize_per_tensor_fp8(
+     x: torch.Tensor, scale: torch.Tensor, output_type: torch.dtype = torch.bfloat16
+ ) -> torch.Tensor:
++    if x.device.type == "mlu" and x.dtype == torch.float8_e4m3fn:
++        return widen(x, output_type) * scale.to(dtype=output_type)
+     dq_tensor = x.to(dtype=output_type) * scale.to(dtype=output_type)
+     return dq_tensor
+
+@@ -91,6 +97,7 @@
+             "or torch.float8_e5m2"
+         )
+
++    narrow_on_mlu = x.device.type == "mlu" and x.dtype in (torch.float16, torch.bfloat16) and output_type == torch.float8_e4m3fn
+     x = x.half()
+     sign = torch.sign(x)
+     abs_x = x.abs()
+@@ -113,7 +120,9 @@
+
+     info = torch.finfo(output_type)
+     torch.clamp(sign, min=info.min, max=info.max, out=sign)
++    if narrow_on_mlu:
++        return narrow(sign)
+     return sign.to(output_type)
+
+
+ def quantize_nvfp4(

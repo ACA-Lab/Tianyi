@@ -15,13 +15,15 @@ from tianyi.models.comfy_video import (
 )
 
 
-def run(model, description, *, image_node, format_prompt=str):
+def run(model, description, *, image_node, format_prompt=str, server_args=()):
     requests = image_requests(description)
     config = json.loads((model / "config.json").read_text())
     graph = json.loads((model / "workflow.json").read_text())
     with TemporaryDirectory(prefix="ltx23-") as directory:
         work = Path(directory)
-        prepare_workspace(work, config["models"])
+        prepare_workspace(
+            work, config["models"], custom_nodes=config.get("custom_nodes")
+        )
         if audio := config.get("reference_audio"):
             from torch.hub import download_url_to_file
 
@@ -31,14 +33,15 @@ def run(model, description, *, image_node, format_prompt=str):
         frontend = work / "web"
         frontend.mkdir()
         budget = work / "weight_budget"
-        os.environ["TIANYI_LTX_WEIGHT_BUDGET"] = str(budget)
-        first_load, next_load = config["weight_budget_mib"]
+        budgets = config.get("weight_budget_mib")
+        if budgets:
+            os.environ["TIANYI_LTX_WEIGHT_BUDGET"] = str(budget)
         with comfy_server(
-            work, [*config["server_args"], "--front-end-root", frontend]
+            work, [*config["server_args"], *server_args, "--front-end-root", frontend]
         ) as server:
             for index, request in enumerate(requests):
-                budget_mib = first_load if index == 0 else next_load
-                budget.write_text(str(int(budget_mib * 1024**2)))
+                if budgets:
+                    budget.write_text(str(int(budgets[min(index, 1)] * 1024**2)))
                 name = f"input-{index:03d}.png"
                 with Image.open(request["image"]) as source:
                     source.convert("RGB").save(work / "input" / name)
@@ -47,3 +50,13 @@ def run(model, description, *, image_node, format_prompt=str):
                 graph["12"]["inputs"]["noise_seed"] = request["seed"]
                 graph["21"]["inputs"]["filename_prefix"] = f"video-{index:03d}"
                 save_output(server, work, graph, request["output"])
+
+
+def run_fp8(model, description):
+    models = Path(__file__).resolve().parents[2] / "models"
+    run(
+        models / model,
+        description,
+        image_node="24",
+        server_args=("--disable-dynamic-vram", "--use-pytorch-cross-attention"),
+    )

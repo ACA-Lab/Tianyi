@@ -1,16 +1,28 @@
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -147,6 +147,9 @@
+@@ -38,6 +38,8 @@
+ from comfy.internal_logging import detail
+
+ from typing import TYPE_CHECKING
++
++ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
+ if TYPE_CHECKING:
+     from comfy.model_patcher import ModelPatcher
+
+@@ -147,6 +149,12 @@
      import torch_mlu  # noqa: F401
      _ = torch.mlu.device_count()
      mlu_available = torch.mlu.is_available()
 +    if mlu_available:
 +        torch.backends.mlu.matmul.allow_tf32 = False
 +        torch.backends.mlu.custom.allow_tf32 = False
++        if ltx_fp8:
++            torch.set_float32_matmul_precision("highest")
++            torch.backends.cnnl.allow_tf32 = True
  except:
      mlu_available = False
 
-@@ -810,6 +813,15 @@
+@@ -810,6 +818,15 @@
              return self.model_memory()
 
      def model_load(self, lowvram_model_memory=0, force_patch_weights=False):
@@ -26,21 +38,21 @@
          self.model.model_patches_to(self.device)
          self.model.model_patches_to(self.model.model_dtype())
 
-@@ -1391,6 +1403,8 @@
+@@ -1391,6 +1408,8 @@
          return torch.cuda.current_stream()
      elif is_device_xpu(device):
          return torch.xpu.current_stream()
-+    elif is_device_type(device, "mlu"):
++    elif is_device_type(device, "mlu") and not ltx_fp8:
 +        return torch.mlu.current_stream(device)
      else:
          return None
 
-@@ -1513,11 +1527,12 @@
+@@ -1513,11 +1532,12 @@
          s = ss[stream_counter]
          stream_counters[device] = stream_counter
          return s
 -    elif is_device_xpu(device):
-+    elif is_device_xpu(device) or is_device_type(device, "mlu"):
++    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not ltx_fp8):
 +        accelerator = torch.xpu if is_device_xpu(device) else torch.mlu
          ss = []
          for k in range(NUM_STREAMS):
@@ -51,7 +63,7 @@
              ss.append(s1)
          STREAMS[device] = ss
          s = ss[stream_counter]
-@@ -1973,12 +1988,10 @@
+@@ -1973,12 +1993,10 @@
                  return True
              return False
 
@@ -67,6 +79,18 @@
      if props.major >= 8:
          return True
 
+--- a/comfy/float.py
++++ b/comfy/float.py
+@@ -73,7 +73,8 @@
+         generator = torch.Generator(device=value.device)
+         generator.manual_seed(seed)
+         if _CK_STOCHASTIC_ROUNDING_AVAILABLE:
+-            rng = torch.randint(0, 256, value.size(), dtype=torch.uint8, layout=value.layout, device=value.device, generator=generator)
++            rng_dtype = torch.int32 if value.device.type == "mlu" and dtype == torch.float8_e4m3fn else torch.uint8
++            rng = torch.randint(0, 256, value.size(), dtype=rng_dtype, layout=value.layout, device=value.device, generator=generator).to(torch.uint8)
+             return _ck_stochastic_rounding_fp8(value, rng, dtype)
+
+         output = torch.empty_like(value, dtype=dtype)
 --- a/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
 +++ b/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
 @@ -264,9 +264,11 @@
