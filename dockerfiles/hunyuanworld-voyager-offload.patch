@@ -1,0 +1,12 @@
+--- a/voyager/inference.py
++++ b/voyager/inference.py
+@@ -302 +302,2 @@
+-    vae = vae.to(device)
++    if not args.use_cpu_offload:
++        vae = vae.to(device)
+@@ -339 +340 @@
+-    ).to(device)
++    ).to(device if not args.use_cpu_offload else "cpu")
+@@ -351 +352 @@
+-        ).to(device)
++        ).to(device if not args.use_cpu_offload else "cpu")

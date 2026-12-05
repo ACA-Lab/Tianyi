@@ -3248,6 +3248,13 @@ case "$profile" in
                 bin="/opt/tianyi/cinemo/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/cinemo:/opt/tianyi/cinemo/pipelines:/opt/tianyi/cinemo/models)
                 ;;
+            a100-cu124-voyager)
+                required_label=io.github.aca-lab.tianyi.voyager
+                required_value=1
+                bin="/opt/tianyi/hunyuan-video-i2v/env/bin:$bin"
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/voyager:/opt/tianyi/voyager/deps:/opt/tianyi/flash-attn
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-hunyuan-i2v)
                 required_label=io.github.aca-lab.tianyi.hunyuan-i2v
                 required_value=1

@@ -6199,3 +6199,8 @@ LABEL io.github.aca-lab.tianyi.scenedreamer=1
 
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/pandas         pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4     && PYTHONPATH=/opt/tianyi/pandas:/opt/tianyi/parquet19 /opt/python310/bin/python -c         'import pandas, pyarrow.parquet'
 LABEL io.github.aca-lab.tianyi.reactivegwm=1
+
+ARG VOYAGER_REVISION=6218ccd36df77d0254dcf24ad1fb77312f75b04a
+COPY hunyuanworld-voyager-offload.patch /tmp/voyager-offload.patch
+RUN root=/opt/tianyi/voyager     && py=/opt/tianyi/hunyuan-video-i2v/env/bin/python     && git init -q "$root"     && git -C "$root" remote add origin https://github.com/Tencent-Hunyuan/HunyuanWorld-Voyager.git     && git -C "$root" sparse-checkout set --no-cone /voyager/ /LICENSE     && git -C "$root" fetch --depth=1 --filter=blob:none origin "$VOYAGER_REVISION"     && git -C "$root" checkout --detach FETCH_HEAD     && patch --fuzz=0 -p1 -d "$root" < /tmp/voyager-offload.patch     && "$py" -m pip install --no-deps --target "$root/deps" pyexr==0.5.0 openexr==3.5.2     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" "$py" -c         'from voyager.inference import HunyuanVideoSampler; import pyexr'     && rm -r "$root/.git"     && rm /tmp/voyager-offload.patch
+LABEL io.github.aca-lab.tianyi.voyager=1

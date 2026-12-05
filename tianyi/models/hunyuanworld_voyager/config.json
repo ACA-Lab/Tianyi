@@ -1,0 +1,65 @@
+{
+  "llava": {
+    "repo_id": "xtuner/llava-llama-3-8b-v1_1-transformers",
+    "revision": "b20fb3040caaf5d0b3751c0d86a94efdf5bb007d",
+    "allow_patterns": [
+      "*.json",
+      "*.safetensors"
+    ]
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "allow_patterns": [
+      "config.json",
+      "model.safetensors",
+      "preprocessor_config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "merges.txt",
+      "vocab.json"
+    ]
+  },
+  "arguments": [
+    "--model",
+    "HYVideo-T/2",
+    "--video-size",
+    "320",
+    "576",
+    "--video-length",
+    "49",
+    "--infer-steps",
+    "50",
+    "--cfg-scale",
+    "6",
+    "--embedded-cfg-scale",
+    "6",
+    "--flow-reverse",
+    "--flow-shift",
+    "7",
+    "--flow-solver",
+    "euler",
+    "--i2v-resolution",
+    "720p",
+    "--i2v-condition-type",
+    "latent_concat",
+    "--i2v-stability",
+    "--use-cpu-offload"
+  ],
+  "vae": {
+    "repo_id": "tencent/HunyuanVideo-I2V",
+    "revision": "3914f209367854b5e470f062c33159d5ab139e1e",
+    "allow_patterns": [
+      "hunyuan-video-i2v-720p/vae/config.json",
+      "hunyuan-video-i2v-720p/vae/pytorch_model.pt"
+    ]
+  },
+  "checkpoint": {
+    "repo_id": "tencent/HunyuanWorld-Voyager",
+    "revision": "ef280b832e98ce8aed249739ebd20da7556e2b2f",
+    "filename": "Voyager/transformers/mp_rank_00_model_states.pt"
+  },
+  "vbench_i2v_exclude_camera_motion": true,
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_9"
+}
