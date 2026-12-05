@@ -1,0 +1,32 @@
+--- a/annotator/openpose/body.py
++++ b/annotator/openpose/body.py
+@@ -6,2 +5,0 @@
+-import matplotlib.pyplot as plt
+-import matplotlib
+@@ -15,7 +13,8 @@
+-    def __init__(self, model_path):
+-        self.model = bodypose_model()
+-        if torch.cuda.is_available():
+-            self.model = self.model.cuda()
+-            print('cuda')
+-        model_dict = util.transfer(self.model, torch.load(model_path))
+-        self.model.load_state_dict(model_dict)
++    def __init__(self, model_path, device):
++        self.device = device
++        self.model = bodypose_model().to(device)
++        checkpoint = torch.load(model_path, map_location="cpu", weights_only=True)
++        model_dict = util.transfer(self.model, checkpoint)
++        if any(value.dtype != torch.float32 for value in model_dict.values()):
++            raise RuntimeError("expected original float32 checkpoint")
++        self.model.load_state_dict(model_dict, strict=True)
+@@ -43,3 +42 @@
+-            data = torch.from_numpy(im).float()
+-            if torch.cuda.is_available():
+-                data = data.cuda()
++            data = torch.from_numpy(im).float().to(self.device)
+--- a/annotator/openpose/util.py
++++ b/annotator/openpose/util.py
+@@ -3 +2,0 @@
+-import matplotlib
+@@ -74,0 +74 @@
++    import matplotlib
