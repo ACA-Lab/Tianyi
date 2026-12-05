@@ -5896,3 +5896,19 @@ RUN root=/opt/tianyi/stepvideo-t2v \
         'from stepvideo.diffusion.video_pipeline import StepVideoPipeline; from xfuser.model_executor.models.customized.step_video_t2v.tp_applicator import TensorParallelApplicator' \
     && rm /tmp/stepvideo-t2v.tar.gz /tmp/stepvideo-t2v-a100.patch /tmp/xfuser-cpu-import.patch
 LABEL io.github.aca-lab.tianyi.stepvideo-t2v=1
+
+# TI2V has its own model blocks and image encoder API, with the same TP runtime.
+ARG STEPVIDEO_TI2V_REVISION=27f252d14eece208fcf3d13b5faf3e048047046f
+COPY stepvideo-ti2v-a100.patch /tmp/
+RUN root=/opt/tianyi/stepvideo-ti2v \
+    && git init -q "$root" \
+    && git -C "$root" remote add origin https://github.com/stepfun-ai/Step-Video-TI2V.git \
+    && git -C "$root" sparse-checkout set --no-cone /LICENSE /api/ /stepvideo/ \
+    && git -C "$root" fetch --depth=1 --filter=blob:none origin "$STEPVIDEO_TI2V_REVISION" \
+    && git -C "$root" checkout --detach FETCH_HEAD \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stepvideo-ti2v-a100.patch \
+    && PYTHONPATH="$root:/opt/tianyi/stepvideo-t2v/deps:/opt/tianyi/one-to-all/deps" /opt/python310/bin/python -c \
+        'from stepvideo.diffusion.video_pipeline import StepVideoPipeline; from stepvideo.modules.blocks import SelfAttention' \
+    && rm -r "$root/.git" \
+    && rm /tmp/stepvideo-ti2v-a100.patch
+LABEL io.github.aca-lab.tianyi.stepvideo-ti2v=1

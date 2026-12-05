@@ -24,8 +24,11 @@ def main():
     output = (args.output_dir or Path("outputs") / args.model) / "vbench-i2v15"
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    judge_env = {**env, "GPU_ID": (env.get("GPU_ID") or "0").split(",")[0]}
     judge = [ROOT / "scripts/run_a100.sh", "a100-cu117-vbench", "python", "-m"]
-    subprocess.run([*judge, "evaluation.vbench_i2v._dataset"], env=env, check=True)
+    subprocess.run(
+        [*judge, "evaluation.vbench_i2v._dataset"], env=judge_env, check=True
+    )
     subprocess.run(
         [
             model / "run.sh",
@@ -43,7 +46,7 @@ def main():
         score.extend(["--metric-name", config["vbench_i2v_metric"]])
     if config.get("vbench_i2v_exclude_camera_motion", False):
         score.append("--exclude-camera-motion")
-    subprocess.run(score, env=env, check=True)
+    subprocess.run(score, env=judge_env, check=True)
 
 
 if __name__ == "__main__":
