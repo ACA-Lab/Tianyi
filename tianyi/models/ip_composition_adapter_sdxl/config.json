@@ -1,0 +1,20 @@
+{
+  "adapter": {
+    "repo_id": "ostris/ip-composition-adapter",
+    "revision": "0d2ed55c441a20c20e09da4dc086097703f26b61",
+    "filename": "ip_plus_composition_sdxl.safetensors"
+  },
+  "encoder": {
+    "repo_id": "h94/IP-Adapter",
+    "revision": "018e402774aeeddd60609b4ecdb7e298259dc729",
+    "subfolder": "models/image_encoder"
+  },
+  "adapter_scale": 1.0,
+  "sampling": {
+    "width": 1152,
+    "height": 768,
+    "num_inference_steps": 30,
+    "guidance_scale": 3.0
+  },
+  "geneval_references": "coco_val2014.jsonl"
+}
