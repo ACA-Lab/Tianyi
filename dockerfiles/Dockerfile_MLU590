@@ -42,9 +42,11 @@ RUN . /tmp/deci-v1.env \
     && curl -fsSL --max-time 60 "$release/LICENSE-MODEL.md" -o "$packages/deci_v1/LICENSE-MODEL.md"
 RUN printf '#!/bin/sh\nexec "%s" "$@"\n' "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-python \
     && chmod 755 /usr/local/bin/tianyi-mlu-python
+COPY ltxv-encoder-repeat_MLU590.patch /tmp/
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/imgedit \
         diffusers==0.36.0 peft==0.21.0 transformers==4.51.3 \
         tokenizers==0.21.4 qwen-vl-utils==0.0.14 \
+    && patch --fuzz=0 -d /opt/tianyi/imgedit -p1 < /tmp/ltxv-encoder-repeat_MLU590.patch \
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imgedit:${PYTHONPATH}\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-imgedit \
     && chmod 755 /usr/local/bin/tianyi-mlu-imgedit
