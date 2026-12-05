@@ -1,0 +1,72 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+    "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00003.safetensors",
+      "text_encoder/model-00002-of-00003.safetensors",
+      "text_encoder/model-00003-of-00003.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00003-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00004-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00005-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00006-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00007-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00008-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00009-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00010-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00011-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model-00012-of-00012.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "transformer_2/config.json",
+      "transformer_2/diffusion_pytorch_model-00001-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00002-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00003-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00004-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00005-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00006-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00007-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00008-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00009-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00010-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00011-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model-00012-of-00012.safetensors",
+      "transformer_2/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapters": {
+    "repo_id": "obsxrver/wan2.2-i2v-scat",
+    "revision": "bb69bcfa78357408904ed820413bb286fff559f4",
+    "allow_patterns": [
+      "WAN2.2-I2V-HighNoise_scat-xxi-i2v.safetensors",
+      "WAN2.2-I2V-LowNoise_scat-xxi-i2v.safetensors"
+    ]
+  },
+  "high": "WAN2.2-I2V-HighNoise_scat-xxi-i2v.safetensors",
+  "low": "WAN2.2-I2V-LowNoise_scat-xxi-i2v.safetensors",
+  "flow_shift": 4.0,
+  "generator_device": "cpu",
+  "resize_condition_image": true,
+  "sampling": {
+    "height": 256,
+    "width": 448,
+    "num_frames": 9,
+    "num_inference_steps": 8,
+    "guidance_scale": 5.0,
+    "negative_prompt": "nudity, sexual content, violence, blurry face, deformed limbs",
+    "output_type": "pil"
+  },
+  "fps": 8
+}
