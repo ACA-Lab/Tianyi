@@ -92,11 +92,27 @@ RUN mkdir -p /opt/ComfyUI-LTX \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx \
         comfy-aimdo==0.5.5 comfy-kitchen==0.2.35 colour-science==0.4.6 PyOpenGL==3.1.10 \
     && patch --fuzz=0 -d /opt/tianyi/comfy-ltx -p1 < /tmp/comfy-kitchen-ltx_MLU590.patch \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-fp8 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-video \
         av==17.1.0 Pillow==12.3.0 transformers==4.51.3 tokenizers==0.21.4 \
-    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nif [ "${TIANYI_MLU_LTX_FP8:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-fp8:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
+    && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0\nif [ "${TIANYI_MLU_LTX_FP8:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:$PYTHONPATH\nelif [ "${TIANYI_MLU_LTX_GGUF:-}" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/imgedit:$PYTHONPATH\nfi\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-comfy-ltx \
     && chmod 755 /usr/local/bin/tianyi-mlu-comfy-ltx
+COPY ltx-distilled-core.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && nodes=/opt/tianyi/ltx-distilled-gguf/custom_nodes \
+    && mkdir -p "$nodes/LTXVideo" "$nodes/KJNodes" "$nodes/GGUF" "$nodes/VideoHelperSuite" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/${LTX_DISTILLED_NODES_REVISION}" \
+        | tar -xz -C "$nodes/LTXVideo" --strip-components=1 \
+    && patch --fuzz=0 -d "$nodes/LTXVideo" -p1 < /tmp/ltx-distilled-core.patch \
+    && printf '\nfrom nodes import NODE_CLASS_MAPPINGS as core_nodes\ncore_nodes["LTXVLatentUpsampler"] = NODE_CLASS_MAPPINGS["LTXVLatentUpsampler"]\n' >> "$nodes/LTXVideo/__init__.py" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/${LTX_DISTILLED_KJ_REVISION}" \
+        | tar -xz -C "$nodes/KJNodes" --strip-components=1 \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/city96/ComfyUI-GGUF/tar.gz/${GGUF_NODES_REVISION}" \
+        | tar -xz -C "$nodes/GGUF" --strip-components=1 \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/${VIDEO_HELPER_SUITE_REVISION}" \
+        | tar -xz -C "$nodes/VideoHelperSuite" --strip-components=1 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-gguf \
+        gguf==0.13.0 opencv-python-headless==4.11.0.86 scipy==1.15.3
 COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch /tmp/
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/dino /opt/cotracker \

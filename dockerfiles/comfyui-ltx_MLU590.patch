@@ -1,15 +1,77 @@
+--- a/comfy/float.py
++++ b/comfy/float.py
+@@ -73,7 +73,8 @@
+         generator = torch.Generator(device=value.device)
+         generator.manual_seed(seed)
+         if _CK_STOCHASTIC_ROUNDING_AVAILABLE:
+-            rng = torch.randint(0, 256, value.size(), dtype=torch.uint8, layout=value.layout, device=value.device, generator=generator)
++            rng_dtype = torch.int32 if value.device.type == "mlu" and dtype == torch.float8_e4m3fn else torch.uint8
++            rng = torch.randint(0, 256, value.size(), dtype=rng_dtype, layout=value.layout, device=value.device, generator=generator).to(torch.uint8)
+             return _ck_stochastic_rounding_fp8(value, rng, dtype)
+
+         output = torch.empty_like(value, dtype=dtype)
+--- a/comfy/ldm/lightricks/model.py
++++ b/comfy/ldm/lightricks/model.py
+@@ -15,6 +15,8 @@
+ import comfy.model_management
+ import comfy.ops
+ import comfy.quant_ops
++
++from tianyi.platforms.MLU_590.ltx_guide_attention import track_guide_attention
+
+ from .symmetric_patchifier import SymmetricPatchifier, latent_to_pixel_coords
+
+@@ -393,6 +395,7 @@
+         self.tracked_mask[:, :, :, :guide_start] = log_w.view(1, 1, -1, 1)
+
+
++@track_guide_attention
+ def _attention_with_guide_mask(q, k, v, heads, guide_mask, attn_precision, transformer_options):
+     """Apply the guide mask by partitioning Q into noisy and tracked-guide
+     groups, so each group needs only its own sub-mask. Avoids materializing
+--- a/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
++++ b/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
+@@ -256,7 +256,10 @@
+             last_channel = sample[:, -1:, ...]
+             num_dims = sample.dim()
+
+-            if num_dims == 4:
++            if comfy.model_management.LTX_GGUF and sample.device.type == "mlu" and num_dims in (4, 5):
++                indices = torch.zeros(sample.shape[1] - 2, dtype=torch.long, device=sample.device)
++                sample = torch.cat([sample, last_channel.index_select(1, indices)], dim=1)
++            elif num_dims == 4:
+                 # For shape (B, C, H, W)
+                 repeated_last_channel = last_channel.repeat(
+                     1, sample.shape[1] - 2, 1, 1
+@@ -264,9 +267,11 @@
+                 sample = torch.cat([sample, repeated_last_channel], dim=1)
+             elif num_dims == 5:
+                 # For shape (B, C, F, H, W)
+-                repeated_last_channel = last_channel.repeat(
+-                    1, sample.shape[1] - 2, 1, 1, 1
+-                )
++                copies = sample.shape[1] - 2
++                if sample.device.type == "mlu" and copies > 0:
++                    repeated_last_channel = torch.cat((last_channel,) * copies, dim=1).contiguous()
++                else:
++                    repeated_last_channel = last_channel.repeat(1, copies, 1, 1, 1)
+                 sample = torch.cat([sample, repeated_last_channel], dim=1)
+             else:
+                 raise ValueError(f"Invalid input shape: {sample.shape}")
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -38,6 +38,8 @@
+@@ -38,6 +38,10 @@
  from comfy.internal_logging import detail
 
  from typing import TYPE_CHECKING
++
++from tianyi.platforms.MLU_590.ltx_guide_attention import LTX_GGUF
 +
 +ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
  if TYPE_CHECKING:
      from comfy.model_patcher import ModelPatcher
 
-@@ -147,6 +149,12 @@
+@@ -147,6 +151,15 @@
      import torch_mlu  # noqa: F401
      _ = torch.mlu.device_count()
      mlu_available = torch.mlu.is_available()
@@ -19,10 +81,13 @@
 +        if ltx_fp8:
 +            torch.set_float32_matmul_precision("highest")
 +            torch.backends.cnnl.allow_tf32 = True
++        elif LTX_GGUF:
++            torch.set_float32_matmul_precision("highest")
++            torch.backends.cnnl.allow_tf32 = False
  except:
      mlu_available = False
 
-@@ -810,6 +818,15 @@
+@@ -810,6 +823,15 @@
              return self.model_memory()
 
      def model_load(self, lowvram_model_memory=0, force_patch_weights=False):
@@ -38,7 +103,7 @@
          self.model.model_patches_to(self.device)
          self.model.model_patches_to(self.model.model_dtype())
 
-@@ -1391,6 +1408,8 @@
+@@ -1391,6 +1413,8 @@
          return torch.cuda.current_stream()
      elif is_device_xpu(device):
          return torch.xpu.current_stream()
@@ -47,7 +112,7 @@
      else:
          return None
 
-@@ -1513,11 +1532,12 @@
+@@ -1513,11 +1537,12 @@
          s = ss[stream_counter]
          stream_counters[device] = stream_counter
          return s
@@ -63,7 +128,7 @@
              ss.append(s1)
          STREAMS[device] = ss
          s = ss[stream_counter]
-@@ -1973,12 +1993,10 @@
+@@ -1973,12 +1998,10 @@
                  return True
              return False
 
@@ -79,32 +144,22 @@
      if props.major >= 8:
          return True
 
---- a/comfy/float.py
-+++ b/comfy/float.py
-@@ -73,7 +73,8 @@
-         generator = torch.Generator(device=value.device)
-         generator.manual_seed(seed)
-         if _CK_STOCHASTIC_ROUNDING_AVAILABLE:
--            rng = torch.randint(0, 256, value.size(), dtype=torch.uint8, layout=value.layout, device=value.device, generator=generator)
-+            rng_dtype = torch.int32 if value.device.type == "mlu" and dtype == torch.float8_e4m3fn else torch.uint8
-+            rng = torch.randint(0, 256, value.size(), dtype=rng_dtype, layout=value.layout, device=value.device, generator=generator).to(torch.uint8)
-             return _ck_stochastic_rounding_fp8(value, rng, dtype)
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -33,6 +33,8 @@
+ import comfy_aimdo.model_vbar
+ import comfy_aimdo.torch
 
-         output = torch.empty_like(value, dtype=dtype)
---- a/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
-+++ b/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
-@@ -264,9 +264,11 @@
-                 sample = torch.cat([sample, repeated_last_channel], dim=1)
-             elif num_dims == 5:
-                 # For shape (B, C, F, H, W)
--                repeated_last_channel = last_channel.repeat(
--                    1, sample.shape[1] - 2, 1, 1, 1
--                )
-+                copies = sample.shape[1] - 2
-+                if sample.device.type == "mlu" and copies > 0:
-+                    repeated_last_channel = torch.cat((last_channel,) * copies, dim=1).contiguous()
-+                else:
-+                    repeated_last_channel = last_channel.repeat(1, copies, 1, 1, 1)
-                 sample = torch.cat([sample, repeated_last_channel], dim=1)
-             else:
-                 raise ValueError(f"Invalid input shape: {sample.shape}")
++from tianyi.platforms.MLU_590.ltx_guide_attention import limit_guide_sdpa
++
+ def run_every_op():
+     if torch.compiler.is_compiling():
+         return
+@@ -55,6 +57,7 @@
+         v = v.repeat_interleave(n_rep, dim=head_dim)
+     return k, v
+
++@limit_guide_sdpa
+ def scaled_dot_product_attention(q, k, v, *args, **kwargs):
+     attn_mask = args[0] if len(args) > 0 else kwargs.get("attn_mask")
+     if kwargs.get("enable_gqa", False) and attn_mask is not None:
