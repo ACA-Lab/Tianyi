@@ -235,6 +235,11 @@ case "$profile" in
                              -e LIVEAVATAR_DIT_FSDP_RANKS=4 -e LIVEAVATAR_DEFER_LORA_FSDP=1 -e ENABLE_COMPILE=false
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-chronomagic-chscore)
+                required_label=io.github.aca-lab.tianyi.chronomagic-chscore
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/chronomagic/CHScore)
+                ;;
             a100-cu124-t3-video)
                 required_label=io.github.aca-lab.tianyi.t3-video
                 required_value=1

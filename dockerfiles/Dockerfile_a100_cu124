@@ -5603,3 +5603,19 @@ RUN root=/opt/tianyi/vista4d \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/transformers457:/opt/tianyi/krea2-diffsynth/deps" \
         /opt/python310/bin/python -c "from scripts.preprocess.render_eval import main; from diffsynth.pipelines.wan_video_vista4d import Vista4DPipeline; from transformers import CLIPModel, CLIPProcessor"
 LABEL io.github.aca-lab.tianyi.vista4d=1
+
+ARG CHRONOMAGIC_REVISION=e6b75ffc53c20dfea9c1704024d5167845534b63
+ARG CHSCORE_COTRACKER_LICENSE_REVISION=6d62d873faafec671d3eb2188424778f84104a66
+RUN root=/opt/tianyi/chronomagic \
+    && source="ChronoMagic-Bench-$CHRONOMAGIC_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/PKU-YuanGroup/ChronoMagic-Bench/tar.gz/$CHRONOMAGIC_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --exclude='*/__pycache__' \
+            "$source/LICENSE" "$source/CHScore/step0-get_CHScore.py" "$source/CHScore/cotracker/__init__.py" \
+            "$source/CHScore/cotracker/predictor.py" "$source/CHScore/cotracker/models" \
+    && mv "$root/CHScore/step0-get_CHScore.py" "$root/CHScore/chronomagic_author_score.py" \
+    && curl -fsSL -H 'Accept: application/vnd.github.raw+json' \
+        "https://api.github.com/repos/facebookresearch/co-tracker/contents/LICENSE.md?ref=$CHSCORE_COTRACKER_LICENSE_REVISION" \
+        -o "$root/CHScore/cotracker/LICENSE.md" \
+    && PYTHONPATH="$root/CHScore" /opt/python310/bin/python -c "from chronomagic_author_score import get_score, process_video; from cotracker.predictor import CoTrackerPredictor"
+LABEL io.github.aca-lab.tianyi.chronomagic-chscore=1

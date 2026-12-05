@@ -1,0 +1,217 @@
+{
+  "revision": "e64af55bd59324fb3f5ce934776e091fd70843eb",
+  "pairs": [
+    {
+      "source_row": 0,
+      "a": "009.mp4",
+      "b": "021.mp4",
+      "a_preferred": false
+    },
+    {
+      "source_row": 24,
+      "a": "010.mp4",
+      "b": "026.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 50,
+      "a": "000.mp4",
+      "b": "015.mp4",
+      "a_preferred": false
+    },
+    {
+      "source_row": 75,
+      "a": "008.mp4",
+      "b": "025.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 101,
+      "a": "013.mp4",
+      "b": "028.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 127,
+      "a": "002.mp4",
+      "b": "017.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 152,
+      "a": "011.mp4",
+      "b": "027.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 182,
+      "a": "001.mp4",
+      "b": "016.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 206,
+      "a": "003.mp4",
+      "b": "018.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 230,
+      "a": "005.mp4",
+      "b": "019.mp4",
+      "a_preferred": false
+    },
+    {
+      "source_row": 255,
+      "a": "007.mp4",
+      "b": "024.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 280,
+      "a": "004.mp4",
+      "b": "023.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 308,
+      "a": "014.mp4",
+      "b": "029.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 334,
+      "a": "012.mp4",
+      "b": "022.mp4",
+      "a_preferred": true
+    },
+    {
+      "source_row": 359,
+      "a": "006.mp4",
+      "b": "020.mp4",
+      "a_preferred": true
+    }
+  ],
+  "videos": {
+    "000.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a bicycle accelerating to gain speed-0.mp4",
+      "sha256": "b7c93aa019ef2929ecb5543ab54cbdab4ce650f52ba141b2c7a8a6fa4dd3f7e1"
+    },
+    "001.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a boat slowing down to stop-2.mp4",
+      "sha256": "b0eca988919b1464d6cfee65f62c9790043ac5f69cab726199715a9080214c11"
+    },
+    "002.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a bus stuck in traffic during rush hour-2.mp4",
+      "sha256": "86a9f710d62362f391d21d721a98761f75104ae28ca36a289d88ddece88b462f"
+    },
+    "003.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a cat grooming itself meticulously with its tongue-1.mp4",
+      "sha256": "c93bd1958c439864d56b7f1c803240eda30243fa323e51b40a9740da8b0e38f0"
+    },
+    "004.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a cow bending down to drink water from a river-0.mp4",
+      "sha256": "f67b38685682f7d9b364b4abbc6c4c5edfba36825600965bd763114a05a0d454"
+    },
+    "005.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a dog playing in park-0.mp4",
+      "sha256": "7dcf9691ee7627e65e81db144aa930ff8407c79d9518f8275cf377298280c665"
+    },
+    "006.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a giraffe running to join a herd of its kind-4.mp4",
+      "sha256": "27f3171045f8ec01ae77df0d0d13764e8ef4f28b10f1a90d4c45f7576ae6dc9d"
+    },
+    "007.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a horse taking a peaceful walk-0.mp4",
+      "sha256": "91adca5ac64a8c15922c821e1314303e547a9e2da85b5c05946adfcc9921f955"
+    },
+    "008.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a motorcycle cruising along a coastal highway-0.mp4",
+      "sha256": "7aa4a09569d27e4358e88f20c2e1c115aedae8ad11225fd9684644c753720cd3"
+    },
+    "009.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a person swimming in ocean-0.mp4",
+      "sha256": "914854899da67a5352a85f98f157cce3916789173b9fc0f27400216adfd3eadb"
+    },
+    "010.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a person walking in the snowstorm-4.mp4",
+      "sha256": "2179b65addeac52d88e67f1f406057902cd6194438ca2f038fd97a867a240474"
+    },
+    "011.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a truck turning a corner-2.mp4",
+      "sha256": "b3329a253bc5249a7c49ecbfce1a65a5c4d0c696cd392100a0fcf081c277cf74"
+    },
+    "012.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/a zebra bending down to drink water from a river-4.mp4",
+      "sha256": "e0f68ec845a46f223e1f12cea5b2d9f34064e9b87bda8d068a7213f661558aa0"
+    },
+    "013.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/an airplane soaring through a clear blue sky-1.mp4",
+      "sha256": "551b991e0cbef5812ec409d7e5fd14a0385c8d94438842b04cc1401bf9b98e82"
+    },
+    "014.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/lavie/subject_consistency/an elephant running to join a herd of its kind-3.mp4",
+      "sha256": "b366f9923f71178f3004c0240ea3b537552595555700f2ff4e1b7e4517503301"
+    },
+    "015.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/modelscope/subject_consistency/a bicycle accelerating to gain speed-0.mp4",
+      "sha256": "9a18279b0ee1a5e5b338f3cd5042d9ce46d14328d2d09d1d2ceaccb8cfcebfea"
+    },
+    "016.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/modelscope/subject_consistency/a boat slowing down to stop-2.mp4",
+      "sha256": "b79ea68c938c71e422984a607f0395db397d3a526f5d9ab3949a42d6ed45412e"
+    },
+    "017.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/modelscope/subject_consistency/a bus stuck in traffic during rush hour-2.mp4",
+      "sha256": "39fbb14fb153d2d2bd36de8b5d9b395bfb1d342172741ec2521ff22dd26947e5"
+    },
+    "018.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/modelscope/subject_consistency/a cat grooming itself meticulously with its tongue-1.mp4",
+      "sha256": "8decce9047713cfe8c08933b8e0208654ad33fdcb99a8775a0c82c7bb3a01267"
+    },
+    "019.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/modelscope/subject_consistency/a dog playing in park-0.mp4",
+      "sha256": "e22b8d06ddd13e7d1b147512980540bc247b283915c0c2586ffa3a40342c58ed"
+    },
+    "020.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/modelscope/subject_consistency/a giraffe running to join a herd of its kind-4.mp4",
+      "sha256": "8063b5d233bbb27ff96bc14077da876ab36e4d24062ad6e462d8a11dec289c47"
+    },
+    "021.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/modelscope/subject_consistency/a person swimming in ocean-0.mp4",
+      "sha256": "2b60f9260b6799062512c1524bcb8b5b6e04c3e97c4d5099953a48dc717ba6b3"
+    },
+    "022.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/modelscope/subject_consistency/a zebra bending down to drink water from a river-4.mp4",
+      "sha256": "7c6197fac603d250d80a44b1c308af902fac0e73fa0ddba21a59a26237e8b243"
+    },
+    "023.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/videocrafter/subject_consistency/a cow bending down to drink water from a river-0.mp4",
+      "sha256": "e19840ee751f614d8d4e8cba4e30839d67a1cfed2b937b253176b4261e228d09"
+    },
+    "024.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/videocrafter/subject_consistency/a horse taking a peaceful walk-0.mp4",
+      "sha256": "320deda379a804634ad98f5f141b55818beee9c9e4f710ad1706b196ebd15a55"
+    },
+    "025.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/videocrafter/subject_consistency/a motorcycle cruising along a coastal highway-0.mp4",
+      "sha256": "0ac397e0e8b06969d87133ba0c734742a016e37ec20e386c7f31b1becfbf9c44"
+    },
+    "026.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/videocrafter/subject_consistency/a person walking in the snowstorm-4.mp4",
+      "sha256": "50f36d04388d27f13cafb0959516bb51cf2df25bcb7edb7a14c0d1e08e473e8d"
+    },
+    "027.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/videocrafter/subject_consistency/a truck turning a corner-2.mp4",
+      "sha256": "8ae17acaa3e1cb0bdc694a8ebaf4d77272076b0fed67151bfc636d82a4dbc061"
+    },
+    "028.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/videocrafter/subject_consistency/an airplane soaring through a clear blue sky-1.mp4",
+      "sha256": "4552409e4715a43278ea389159865b8c4da10e035b516d6d8f3b6d8e99001910"
+    },
+    "029.mp4": {
+      "path": "dimensions/motion_smoothness/origin/videos/videocrafter/subject_consistency/an elephant running to join a herd of its kind-3.mp4",
+      "sha256": "67799f67f2fbf6c0c761f9f57cd9c5559404ffc578a5bd12ba5b227f5d53c797"
+    }
+  }
+}
