@@ -11,7 +11,7 @@ from tianyi.models.full_frame_inpainting import edit_full_frame
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device=None):
     repo = config["repo_id"]
     revision = config["revision"]
     path = hf_hub_download(repo, config["weight_name"], revision=revision)
@@ -25,7 +25,8 @@ def load_pipeline(config):
     pipe = FluxFillPipeline.from_pretrained(
         repo, revision=revision, transformer=transformer, torch_dtype=torch.bfloat16
     )
-    pipe.enable_model_cpu_offload()
+    offload = {"device": offload_device} if offload_device is not None else {}
+    pipe.enable_model_cpu_offload(**offload)
     return pipe
 
 
