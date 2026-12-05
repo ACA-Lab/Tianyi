@@ -1,0 +1,32 @@
+--- a/wan/configs/__init__.py
++++ b/wan/configs/__init__.py
+@@ -11,4 +11,5 @@
+ 
+ MAX_AREA_CONFIGS = {
+     '704*1280': 704 * 1280,
++    '512*896': 512 * 896,
+ }
+\ No newline at end of file
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -9,7 +9,7 @@
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from diffusers.models.modeling_utils import ModelMixin
+ from einops import rearrange
+-from .attention import flash_attention
++from .attention import attention as flash_attention
+ from .action_module import ActionModule
+ 
+ # --- Int8 Quantization Support ---
+--- a/wan/modules/vae2_2.py
++++ b/wan/modules/vae2_2.py
+@@ -1,7 +1,8 @@
+ import logging
+ import torch
+ import torch._dynamo
+-torch._dynamo.config.recompile_limit = 1024
++if hasattr(torch._dynamo.config, "recompile_limit"):
++    torch._dynamo.config.recompile_limit = 1024
+ torch._dynamo.config.suppress_errors = True
+ 
+ import torch.nn as nn

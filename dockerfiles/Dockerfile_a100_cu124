@@ -5924,3 +5924,22 @@ RUN . /tmp/joyai-echo-gguf.env \
     && tar -xzf /tmp/joyai-echo-multishot.tar.gz -C "$plugin" --strip-components=1 \
     && rm /tmp/joyai-echo-nodes.tar.gz /tmp/joyai-echo-multishot.tar.gz
 LABEL io.github.aca-lab.tianyi.joyai-echo-surgical=1
+
+ARG MATRIX_GAME_3_REVISION=f670ea99f8e3fe13a80bcd1d4238a267ee595b1d
+COPY matrix-game-3-a100.patch /tmp/
+RUN root=/opt/tianyi/matrix-game-3 \
+    && source="$root/Matrix-Game-3" \
+    && git init -q "$root" \
+    && git -C "$root" remote add origin https://github.com/SkyworkAI/Matrix-Game.git \
+    && git -C "$root" sparse-checkout set --no-cone /Matrix-Game-3/LICENSE.txt /Matrix-Game-3/generate.py \
+        /Matrix-Game-3/assets/images/mouse.png /Matrix-Game-3/pipeline/ /Matrix-Game-3/utils/ /Matrix-Game-3/wan/ \
+    && git -C "$root" fetch --depth=1 --filter=blob:none origin "$MATRIX_GAME_3_REVISION" \
+    && git -C "$root" checkout --detach FETCH_HEAD \
+    && patch --fuzz=0 -p1 -d "$source" < /tmp/matrix-game-3-a100.patch \
+    && python -m pip install --no-deps --target "$root/deps" \
+        pandas==2.2.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 trimesh==4.4.9 \
+    && PYTHONPATH="$source:$root/deps:/opt/tianyi/hunyuan-video15/deps" python -c \
+        'from pipeline.inference_pipeline import MatrixGame3Pipeline; from wan.configs import MAX_AREA_CONFIGS; assert MAX_AREA_CONFIGS["512*896"] == 512 * 896' \
+    && rm -r "$root/.git" \
+    && rm /tmp/matrix-game-3-a100.patch
+LABEL io.github.aca-lab.tianyi.matrix-game-3=1

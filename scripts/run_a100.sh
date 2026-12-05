@@ -2360,6 +2360,13 @@ case "$profile" in
                              -e OMP_NUM_THREADS=8
                              -e PYTHONPATH=/opt/tianyi/matrix-game:/opt/tianyi/matrix-game/deps:/opt/tianyi/wan22-torch25:/opt/tianyi/skyreels-parallel)
                 ;;
+            a100-cu124-matrix-game-3)
+                required_label=io.github.aca-lab.tianyi.matrix-game-3
+                required_value=1
+                runtime_env=(--shm-size=32g -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e OMP_NUM_THREADS=8
+                             -e PYTHONPATH=/opt/tianyi/matrix-game-3/Matrix-Game-3:/opt/tianyi/matrix-game-3/deps:/opt/tianyi/hunyuan-video15/deps)
+                ;;
             a100-cu124-rose)
                 required_label=io.github.aca-lab.tianyi.rose
                 required_value=1
