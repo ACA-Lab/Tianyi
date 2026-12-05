@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "hwjiang/Real3D",
+    "revision": "a992dbb90fa4ad349fb0b398d0e60d11549689f3",
+    "allow_patterns": ["config.yaml", "model_both_trained_v1.ckpt"]
+  },
+  "chunk_size": 8192,
+  "mesh_resolution": 128,
+  "foreground_ratio": 0.65
+}

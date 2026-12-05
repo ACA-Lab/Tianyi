@@ -1858,6 +1858,12 @@ case "$profile" in
                 runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/lingbot-world-v2:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=8 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-real3d)
+                required_label=io.github.aca-lab.tianyi.real3d
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/real3d)
+                ;;
             a100-cu124-meshgpt-preview)
                 required_label=io.github.aca-lab.tianyi.meshgpt-preview
                 required_value=1

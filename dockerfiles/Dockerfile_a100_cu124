@@ -3970,6 +3970,20 @@ RUN root=/opt/tianyi/triposr \
     && rm /tmp/triposr-inference.patch
 LABEL io.github.aca-lab.tianyi.triposr=1
 
+# Real3D uses the archived scikit-image mesh extraction path.
+ARG REAL3D_REVISION=3d84af864553a41aa162694c2f92072957bdbd3c
+COPY real3d-inference.patch /tmp/real3d-inference.patch
+RUN root=/opt/tianyi/real3d \
+    && source="Real3D-$REAL3D_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/hwjiang1510/Real3D/tar.gz/$REAL3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/tsr" \
+    && cp /opt/tianyi/triposr/LICENSE "$root/LICENSE.TripoSR" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/real3d-inference.patch \
+    && PYTHONPATH="$root" /opt/3dtopia-env/bin/python -c 'from tsr.system import TSR' \
+    && rm /tmp/real3d-inference.patch
+LABEL io.github.aca-lab.tianyi.real3d=1
+
 # InstantMesh shares the CUDA rasterizer and xatlas from the geometry environment.
 ARG INSTANTMESH_REVISION=08822c52fdc399b93ea00e4fa9e596344ed52ccc
 COPY instantmesh-inference.patch /tmp/instantmesh-inference.patch

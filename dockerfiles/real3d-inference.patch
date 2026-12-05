@@ -1,0 +1,55 @@
+--- a/tsr/models/isosurface.py
++++ b/tsr/models/isosurface.py
+@@ -1,8 +1,8 @@
+-from typing import Callable, Optional, Tuple
++from typing import Optional, Tuple
+ 
+ import numpy as np
+ import torch
+ import torch.nn as nn
+-from torchmcubes import marching_cubes
++from skimage.measure import marching_cubes
+ 
+ 
+@@ -19,5 +19,4 @@
+         super().__init__()
+         self.resolution = resolution
+-        self.mc_func: Callable = marching_cubes
+         self._grid_vertices: Optional[torch.FloatTensor] = None
+ 
+@@ -43,9 +42,7 @@
+     ) -> Tuple[torch.FloatTensor, torch.LongTensor]:
+         level = -level.view(self.resolution, self.resolution, self.resolution)
+-        try:
+-            v_pos, t_pos_idx = self.mc_func(level.detach(), 0.0)
+-        except AttributeError:
+-            print("torchmcubes was not compiled with CUDA support, use CPU version instead.")
+-            v_pos, t_pos_idx = self.mc_func(level.detach().cpu(), 0.0)
++        vertices, faces, _, _ = marching_cubes(level.detach().cpu().numpy(), level=0.0)
++        v_pos = torch.from_numpy(vertices.astype("float32"))
++        t_pos_idx = torch.from_numpy(faces.astype("int64"))
+         v_pos = v_pos[..., [2, 1, 0]]
+         v_pos = v_pos / (self.resolution - 1.0)
+--- a/tsr/models/tokenizers/image.py
++++ b/tsr/models/tokenizers/image.py
+@@ -24,4 +24,5 @@
+                     repo_id=self.cfg.pretrained_model_name_or_path,
+                     filename="config.json",
++                    revision="f205d5d8e640a89a2b8ef0369670dfc37cc07fc2",
+                 )
+             )
+--- a/tsr/utils.py
++++ b/tsr/utils.py
+@@ -8,5 +8,4 @@
+ import numpy as np
+ import PIL.Image
+-import rembg
+ import torch
+ import torch.nn as nn
+@@ -411,4 +410,6 @@
+     do_remove = do_remove or force
+     if do_remove:
++        import rembg
++
+         image = rembg.remove(image, session=rembg_session, **rembg_kwargs)
+     return image
