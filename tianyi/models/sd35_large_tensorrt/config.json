@@ -1,0 +1,37 @@
+{
+  "onnx": {
+    "repo_id": "stabilityai/stable-diffusion-3.5-large-tensorrt",
+    "revision": "cf609ae888e5a244ea39516d04b4afcddd9ed540",
+    "allow_patterns": [
+      "ONNX/clip_g/*",
+      "ONNX/clip_l/*",
+      "ONNX/t5/*",
+      "ONNX/transformer/bf16/*",
+      "ONNX/vae/*"
+    ]
+  },
+  "framework": {
+    "repo_id": "stabilityai/stable-diffusion-3.5-large",
+    "revision": "ceddf0a7fdf2064ea28e2213e3b84e4afa170a0f",
+    "allow_patterns": [
+      "scheduler/scheduler_config.json",
+      "tokenizer/*",
+      "tokenizer_2/*",
+      "tokenizer_3/*",
+      "text_encoder/config.json",
+      "text_encoder/model.safetensors",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.safetensors",
+      "text_encoder_3/config.json",
+      "transformer/config.json",
+      "vae/config.json"
+    ]
+  },
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 30,
+    "guidance_scale": 3.5,
+    "negative_prompt": ""
+  }
+}

@@ -812,6 +812,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/dfloat11:/opt/tianyi/dfloat11/python)
                 ;;
+            a100-cu124-sd35-large-tensorrt)
+                required_label=io.github.aca-lab.tianyi.sd35-large-tensorrt
+                required_value=1
+                bin="/opt/tianyi/sd35-large-tensorrt/deps/bin:$bin"
+                runtime_env=(--shm-size=4g
+                             -e PYTHONPATH=/opt/tianyi/sd35-large-tensorrt/source:/opt/tianyi/sd35-large-tensorrt/deps
+                             -e LD_LIBRARY_PATH=/usr/local/cuda-12.4/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
+                ;;
             a100-cu124-sdxl-tensorrt)
                 required_label=io.github.aca-lab.tianyi.sdxl-tensorrt
                 required_value=1

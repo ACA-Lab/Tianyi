@@ -5742,3 +5742,30 @@ RUN root=/opt/tianyi/cointeract/source \
     && PYTHONPATH="$root:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages" \
         /opt/python310/bin/python -c "import batch_infer"
 LABEL io.github.aca-lab.tianyi.cointeract=1
+
+ARG SD35_TRT_REVISION=6a92d4ec9ef5267d4858d876ef935b4a75d3bd5a
+ARG SD35_TRT_DIFFUSERS_REVISION=7298bdd8177c16eadb74f6166327f5984fd8c69d
+RUN root=/opt/tianyi/sd35-large-tensorrt \
+    && source="TensorRT-$SD35_TRT_REVISION" \
+    && mkdir -p "$root/source" "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/NVIDIA/TensorRT/tar.gz/$SD35_TRT_REVISION" \
+        | tar xz -C "$root/source" --strip-components=3 "$source/demo/Diffusion/demo_txt2img_sd35.py" "$source/demo/Diffusion/demo_diffusion" \
+    && curl -fsSL "https://raw.githubusercontent.com/NVIDIA/TensorRT/$SD35_TRT_REVISION/LICENSE" -o "$root/source/LICENSE" \
+    && sed -i '/^from demo_diffusion.pipeline.diffusion_pipeline import DiffusionPipeline/,$d' "$root/source/demo_diffusion/pipeline/__init__.py" \
+    && printf '%s\n' 'from demo_diffusion.pipeline.diffusion_pipeline import DiffusionPipeline' \
+        'from demo_diffusion.pipeline.stable_diffusion_35_pipeline import StableDiffusion35Pipeline' \
+        'from demo_diffusion.pipeline.type import PIPELINE_TYPE' \
+        '__all__ = ["DiffusionPipeline", "StableDiffusion35Pipeline", "PIPELINE_TYPE"]' >> "$root/source/demo_diffusion/pipeline/__init__.py" \
+    && trt=/opt/tianyi/sdxl-tensorrt/env/lib/python3.10/site-packages \
+    && ln -s "$trt/tensorrt" "$trt/tensorrt_bindings" "$trt/tensorrt_libs" "$root/deps/" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        "https://codeload.github.com/huggingface/diffusers/tar.gz/$SD35_TRT_DIFFUSERS_REVISION" \
+        cuda-bindings==12.9.4 cuda-pathfinder==1.2.2 onnx==1.18.0 onnxruntime==1.22.1 onnx-graphsurgeon==0.5.2 \
+        onnxscript==0.3.2 onnx-ir==0.1.12 polygraphy==0.49.22 nvtx==0.2.10 \
+        coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
+        nvidia-modelopt==0.31.0 nvidia-modelopt-core==0.31.0 nvidia-ml-py==12.575.51 \
+        pulp==3.2.1 torchprofile==0.0.4 ninja==1.11.1.4 colored==2.3.1 rich==14.0.0 \
+        markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
+    && PYTHONPATH="$root/source:$root/deps" /opt/python310/bin/python -c \
+        "from demo_txt2img_sd35 import parseArgs; from demo_diffusion.pipeline import StableDiffusion35Pipeline"
+LABEL io.github.aca-lab.tianyi.sd35-large-tensorrt=1
