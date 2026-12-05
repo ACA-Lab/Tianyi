@@ -1,0 +1,32 @@
+{
+  "source_revision": "57fa9f3a79eae1079c279968cdb9d82c75fa7c86",
+  "base": {
+    "repo_id": "black-forest-labs/FLUX.1-dev",
+    "revision": "3de623fc3c33e44ffbe2bad470d0f45bccf2eb21",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_encoder/*",
+      "text_encoder_2/*",
+      "tokenizer/*",
+      "tokenizer_2/*",
+      "transformer/*",
+      "vae/*"
+    ]
+  },
+  "lora": {
+    "repo_id": "tencent/HunyuanWorld-1",
+    "revision": "43c47e7c5d7e5c6ac0f8410cb1df31a4af815d88",
+    "filename": "HunyuanWorld-PanoDiT-Text/lora.safetensors"
+  },
+  "prompt": "A sunlit redwood forest with a winding river and mist, captured as a documentary panorama",
+  "seed": 42,
+  "sampling": {
+    "height": 960,
+    "width": 1920,
+    "num_inference_steps": 50,
+    "guidance_scale": 30,
+    "blend_extend": 6,
+    "true_cfg_scale": 0.0
+  }
+}
