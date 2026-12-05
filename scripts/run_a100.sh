@@ -2383,6 +2383,17 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-skyreels-a1|a100-cu124-skyreels-a1-score)
+                required_label=io.github.aca-lab.tianyi.skyreels-a1
+                required_value=1
+                sky=/opt/tianyi/skyreels-a1
+                runtime_env=(--shm-size=16g
+                             -e PYTHONPATH="$sky:$sky/deps:/opt/tianyi/facexlib:/opt/tianyi/mediapipe-face:/opt/ecomid/lib/python3.10/site-packages"
+                             -e PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python)
+                if [[ "$profile" == *-score ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-game-editing)
                 required_label=io.github.aca-lab.tianyi.game-editing
                 required_value=1

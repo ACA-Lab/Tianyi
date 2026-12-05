@@ -1524,6 +1524,14 @@ RUN root=/opt/tianyi/triplanegaussian \
     && rm -rf /tmp/pytorch3d "$root/example_images" "$root/point-e/point_e/examples" \
     && find "$root" -name '*.ipynb' -delete
 
+FROM geometry_build AS skyreels_a1_build
+ARG SKYREELS_A1_PYTORCH3D_REVISION=5043d15361d16a7093b4b60572c5f730c6c83308
+RUN mkdir -p /tmp/skyreels-a1-pytorch3d \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/pytorch3d/tar.gz/$SKYREELS_A1_PYTORCH3D_REVISION" \
+        | tar xz -C /tmp/skyreels-a1-pytorch3d --strip-components=1 \
+    && FORCE_CUDA=1 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /opt/skyreels-a1-wheels /tmp/skyreels-a1-pytorch3d
+
 FROM geometry_build AS spatialgen_build
 ARG SPATIALGEN_PYTORCH3D_REVISION=ddfc55127fed1a74514cd24db08a7c2e62e76b08
 RUN mkdir -p /tmp/spatialgen-pytorch3d \
@@ -5356,6 +5364,25 @@ RUN root=/opt/tianyi/mtvcraft \
         soundfile==0.13.1 soxr==0.5.0.post1 \
     && rm /tmp/mtvcraft-local-audio.patch
 LABEL io.github.aca-lab.tianyi.mtvcraft=1
+
+# SkyReels-A1 uses the author landmark pipeline and the CUDA PyTorch3D rasterizer.
+ARG SKYREELS_A1_REVISION=ff6892892e1406f6f8c6e8164544b4c374824a8e
+COPY --from=skyreels_a1_build /opt/skyreels-a1-wheels /tmp/skyreels-a1-wheels
+COPY skyreels-a1-inference.patch /tmp/skyreels-a1-inference.patch
+RUN root=/opt/tianyi/skyreels-a1 \
+    && source="SkyReels-A1-$SKYREELS_A1_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/SkyReels-A1/tar.gz/$SKYREELS_A1_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/inference.py" "$source/skyreels_a1" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/skyreels-a1-inference.patch \
+    && python -m pip install --no-deps --target "$root/deps" /tmp/skyreels-a1-wheels/*.whl \
+        diffusers==0.32.2 timm==0.6.13 decord==0.6.0 moviepy==1.0.3 proglog==0.1.12 decorator==4.4.2 \
+        mediapipe==0.10.21 protobuf==4.25.9 attrs==24.3.0 onnx==1.16.2 iopath==0.1.10 portalocker==3.2.0 \
+    && ln -s /opt/lhm-env/lib/python3.10/site-packages/chumpy "$root/deps/chumpy" \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/facexlib:/opt/tianyi/mediapipe-face:/opt/ecomid/lib/python3.10/site-packages" \
+        python -c "import inference; from pytorch3d import _C" \
+    && rm -r /tmp/skyreels-a1-wheels /tmp/skyreels-a1-inference.patch
+LABEL io.github.aca-lab.tianyi.skyreels-a1=1
 
 # AlayaRenderer includes a DiffSynth pipeline that accepts five G-buffer streams.
 ARG GAME_EDITING_REVISION=38351f63180a6f89bd51918859aa8a4d7580347f

@@ -1,0 +1,80 @@
+--- a/inference.py
++++ b/inference.py
+@@ -95,10 +95,12 @@
+     parser.add_argument('--image_path', type=str, default="assets/ref_images/1.png", help='Path to the source image.')
+     parser.add_argument('--driving_video_path', type=str, default="assets/driving_video/1.mp4", help='Path to the driving video.')
+     parser.add_argument('--output_path', type=str, default="outputs", help='Path to save the output video.')
++    parser.add_argument('--seed', type=int, default=42)
++    parser.add_argument('--face-weights', required=True)
+     args = parser.parse_args()
+ 
+     guidance_scale = 3.0
+-    seed = 43
++    seed = args.seed
+     num_inference_steps = 10
+     sample_size = [480, 720]
+     max_frame_num = 49
+@@ -110,9 +112,9 @@
+     siglip_name = "pretrained_models/SkyReels-A1-5B/siglip-so400m-patch14-384"
+ 
+     lmk_extractor = LMKExtractor()
+-    processor = FaceAnimationProcessor(checkpoint='pretrained_models/smirk/SMIRK_em1.pt')
++    processor = FaceAnimationProcessor(checkpoint='pretrained_models/smirk/SMIRK_em1.pt', face_root=args.face_weights)
+     vis = FaceMeshVisualizer2d(forehead_edge=False, draw_head=False, draw_iris=False,)
+-    face_helper = FaceRestoreHelper(upscale_factor=1, face_size=512, crop_ratio=(1, 1), det_model='retinaface_resnet50', save_ext='png', device="cuda",) 
++    face_helper = FaceRestoreHelper(upscale_factor=1, face_size=512, crop_ratio=(1, 1), det_model='retinaface_resnet50', save_ext='png', device="cuda", model_rootpath=args.face_weights) 
+ 
+     # siglip visual encoder
+     siglip = SiglipVisionModel.from_pretrained(siglip_name)
+@@ -228,26 +230,3 @@
+         out_samples = multi_fps_tool(out_samples, frame_inter_model, target_fps)
+     
+     export_to_video(out_samples, video_path, fps=target_fps)
+-    add_audio_to_video(video_path, args.driving_video_path, video_path.split(".")[0] + "_audio.mp4")
+-
+-    if target_fps == 12:
+-        target_h, target_w = sample_size[0], sample_size[1]
+-        final_images = []
+-        final_images2 =[]
+-        rescale_motions = rescale_motions[1:]
+-        control_frames = control_frames[1:]
+-        for q in range(len(out_samples)):
+-            frame1 = image
+-            frame2 = crop_and_resize(Image.fromarray(np.array(control_frames[q])).convert("RGB"), target_h, target_w)
+-            frame3 = Image.fromarray(np.array(out_samples[q])).convert("RGB")
+-
+-            result = Image.new('RGB', (target_w * 3, target_h))
+-            result.paste(frame1, (0, 0))
+-            result.paste(frame2, (target_w, 0))
+-            result.paste(frame3, (target_w * 2, 0))
+-            final_images.append(np.array(result))
+-        
+-        video_out_path = os.path.join(save_path, save_path_name.split(".")[0]+"_merge.mp4")
+-        write_mp4(video_out_path, final_images, fps=12)
+-            
+-        add_audio_to_video(video_out_path, args.driving_video_path, video_out_path.split(".")[0] + f"_audio.mp4")
+--- a/skyreels_a1/pre_process_lmk3d.py
++++ b/skyreels_a1/pre_process_lmk3d.py
+@@ -19,9 +19,9 @@
+ from moviepy.editor import ImageSequenceClip
+ 
+ class FaceAnimationProcessor:
+-    def __init__(self, device='cuda', checkpoint="pretrained_models/smirk/smirk_encoder.pt"):
++    def __init__(self, device='cuda', checkpoint="pretrained_models/smirk/smirk_encoder.pt", face_root="~/.insightface"):
+         self.device = device
+-        self.app = FaceAnalysis(allowed_modules=['detection'])
++        self.app = FaceAnalysis(root=face_root, allowed_modules=['detection'], providers=['CPUExecutionProvider'])
+         self.app.prepare(ctx_id=0, det_size=(640, 640))
+         self.smirk_encoder = SmirkEncoder().to(device)
+         self.flame = FLAME(n_shape=300, n_exp=50).to(device)
+--- a/skyreels_a1/src/smirk_encoder.py
++++ b/skyreels_a1/src/smirk_encoder.py
+@@ -4,7 +4,7 @@
+ import timm
+ 
+ 
+-def create_backbone(backbone_name, pretrained=True):
++def create_backbone(backbone_name, pretrained=False):
+     backbone = timm.create_model(backbone_name, 
+                         pretrained=pretrained,
+                         features_only=True)
