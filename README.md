@@ -2029,6 +2029,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Zai CogVideoX-5B I2V (M002323)](tianyi/models/zai_cogvideox_5b_i2v/) | [infer.py](tianyi/models/zai_cogvideox_5b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8685817960260603 |
 | [CogVideoX1.5-5B (M002324)](tianyi/models/zai_cogvideox_15_5b/) | [infer.py](tianyi/models/zai_cogvideox_15_5b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.566706 |
 | [CogVideoX1.5-5B I2V (M002325)](tianyi/models/zai_cogvideox_15_5b_i2v/) | [infer.py](tianyi/models/zai_cogvideox_15_5b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7799619103081867 |
+| [CogVideoX 1.5 5B SAT (M002326)](tianyi/models/cogvideox15_5b_sat/) | [infer.py](tianyi/models/cogvideox15_5b_sat/infer.py) | [evaluate.py · VBench I2V first-16-frame proxy](evaluation/cogvideox15_sat_vbench/evaluate.py) | 0.7538312708824524 |
 | [CogView4 6B (M002327)](tianyi/models/cogview4_6b/) | [infer.py](tianyi/models/cogview4_6b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9 |
 | [GLM-Image (M002328)](tianyi/models/glm_image_edit/) | [infer.py](tianyi/models/glm_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.430 |
 | [ImageReward (M002329)](tianyi/models/image_reward/) | [infer.py](tianyi/models/image_reward/infer.py) | [evaluate.py · Official pairwise preference accuracy](evaluation/image_reward/evaluate.py) | 0.6515080481325207 |

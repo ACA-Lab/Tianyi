@@ -3030,6 +3030,12 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8)
                 ;;
+            a100-cu124-cogvideo-sat)
+                required_label=io.github.aca-lab.tianyi.cogvideo-sat
+                required_value=1
+                runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/cogvideo-sat/sat:/opt/tianyi/cogvideo-sat/deps:/opt/tianyi/mtvcraft/deps
+                             -e CUDA_HOME=/usr/local/cuda-12.4 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-joyai-echo)
                 required_label=io.github.aca-lab.tianyi.joyai-echo
                 required_value=1
