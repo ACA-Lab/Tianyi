@@ -851,6 +851,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Joyfox Qwen Image Edit 2511 Upscale2K (M000969)](tianyi/models/joyfox_qwen_edit_2511_upscale_2k/) | [infer.py](tianyi/models/joyfox_qwen_edit_2511_upscale_2k/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.37 |
 | [Joyfox Qwen Meitu (M000970)](tianyi/models/joyfox_qwen_meitu/) | [infer.py](tianyi/models/joyfox_qwen_meitu/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.782 |
 | [JujoHotaru Comic 1 eye LoRA (M000972)](tianyi/models/jujohotaru_comic_eye/) | [infer.py](tianyi/models/jujohotaru_comic_eye/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6375 |
+| [Cobra line colorization (M000973)](tianyi/models/cobra/) | [infer.py](tianyi/models/cobra/infer.py) | [evaluate.py · Pepper&Carrot colorization](evaluation/cobra_colorization/evaluate.py) | 0.614 |
 | [FlashVSR v1 Tiny (M000974)](tianyi/models/flashvsr_tiny/) | [infer.py](tianyi/models/flashvsr_tiny/infer.py) | [evaluate.py · REDS PSNR and SSIM](evaluation/reds_flashvsr/evaluate.py) | 19.83840516894419 |
 | [FlashVSR v1.1 Tiny (M000975)](tianyi/models/flashvsr_v11_tiny/) | [infer.py](tianyi/models/flashvsr_v11_tiny/infer.py) | [evaluate.py · REDS PSNR and SSIM](evaluation/reds_flashvsr/evaluate.py) | 20.40897812228184 |
 | [Self Gradient Forcing (M000976)](tianyi/models/self_gradient_forcing/) | [infer.py](tianyi/models/self_gradient_forcing/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.703003 |

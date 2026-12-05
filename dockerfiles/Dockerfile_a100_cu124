@@ -5990,3 +5990,17 @@ RUN root=/opt/tianyi/instantid \
     && PYTHONPATH="$root:/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages" \
         /opt/python310/bin/python -c "from pipeline_stable_diffusion_xl_instantid import StableDiffusionXLInstantIDPipeline; from insightface.app import FaceAnalysis"
 LABEL io.github.aca-lab.tianyi.instantid=1
+
+ARG COBRA_REVISION=48d6168838e05fbb707f393441219069aa33733b
+COPY build-cobra-entry.py /tmp/
+RUN root=/opt/tianyi/cobra \
+    && git init "$root" \
+    && git -C "$root" remote add origin https://github.com/Zhuang2002/Cobra.git \
+    && git -C "$root" sparse-checkout set --no-cone /LICENSE /app.py /cobra_utils/utils.py /diffusers/LICENSE /diffusers/src/diffusers/ \
+    && git -C "$root" fetch --depth=1 --filter=blob:none origin "$COBRA_REVISION" \
+    && git -C "$root" checkout --detach FETCH_HEAD \
+    && /opt/python310/bin/python /tmp/build-cobra-entry.py "$root" \
+    && rm -rf "$root/.git" "$root/app.py" /tmp/build-cobra-entry.py \
+    && PYTHONPATH="$root:$root/diffusers/src" /opt/python310/bin/python -c \
+        "from diffusers import CobraPixArtAlphaPipeline; from cobra_native import colorize_image"
+LABEL io.github.aca-lab.tianyi.cobra=1

@@ -727,6 +727,15 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/photomaker:/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-cobra|a100-cu124-cobra-preprocess)
+                required_label=io.github.aca-lab.tianyi.cobra
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/cobra:/opt/tianyi/cobra/diffusers/src
+                             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+                if [ "$profile" = a100-cu124-cobra-preprocess ]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-instantid)
                 required_label=io.github.aca-lab.tianyi.instantid
                 required_value=1

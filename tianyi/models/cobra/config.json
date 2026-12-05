@@ -1,0 +1,22 @@
+{
+  "checkpoint": {
+    "repo_id": "JunhaoZhuang/Cobra",
+    "revision": "ee2fd07574c9ea8582a7045620b9901998b42bce",
+    "allow_patterns": ["image_encoder/*", "line_ckpt/*", "line_GSRP/*"]
+  },
+  "pixart": {
+    "repo_id": "PixArt-alpha/PixArt-XL-2-1024-MS",
+    "revision": "b89adadeccd9ead2adcb9fa2825d3fabec48d404",
+    "allow_patterns": [
+      "scheduler/scheduler_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model.safetensors",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "sampling": {
+    "num_inference_steps": 10,
+    "top_k": 6
+  }
+}

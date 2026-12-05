@@ -1,0 +1,10 @@
+{
+  "colorization": {
+    "text": "You are evaluating colorization. You see the line art, three other illustrated pages providing contextual color references, the generated image and instruction. The reference pages are not matched ground truth; assess consistency where visually supported.\n\nPrompt Compliance\n1 The drawing is not meaningfully colorized.\n2 Only a small part is colorized or the drawing changes radically.\n3 Colorization is recognizable but inconsistent.\n4 Colorization mostly follows the drawing and references.\n5 Colorization follows the drawing and uses references coherently.\n\nVisual Naturalness\n1 Heavily broken image or severe artifacts.\n2 Strong bleeding or visual defects dominate.\n3 Plausible colorization with visible inconsistencies.\n4 Mostly coherent colorization with minor defects.\n5 Convincing and coherent colorization.\n\nPhysical & Detail Integrity\n1 Drawing geometry and details severely corrupted.\n2 Major lines or objects lost.\n3 Objects recognizable but several details altered.\n4 Most line art details preserved with minor errors.\n5 Line art geometry and details preserved.\n\nExample Response Format:\nBrief reasoning: A short explanation, no more than 20 words.\nPrompt Compliance: A number from 1 to 5.\nVisual Naturalness: A number from 1 to 5.\nPhysical & Detail Integrity: A number from 1 to 5.\n\nMANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else. Use every dimension label exactly as printed above.\n",
+    "labels": [
+      "Prompt Compliance",
+      "Visual Naturalness",
+      "Physical & Detail Integrity"
+    ]
+  }
+}
