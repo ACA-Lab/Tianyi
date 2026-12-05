@@ -1586,6 +1586,14 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/wan21:/opt/tianyi/flash-attn)
                 ;;
+            a100-cu124-moviigen)
+                required_label=io.github.aca-lab.tianyi.moviigen
+                required_value=1
+                GPU_ID=${GPU_ID:-0,1}
+                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/moviigen:/opt/tianyi/hunyuan-video-fp8:/opt/tianyi/ic-custom/deps
+                             -e NCCL_IB_DISABLE=1 -e NCCL_SOCKET_IFNAME=lo -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+                ;;
             a100-cu124-wan-torchao)
                 required_label=io.github.aca-lab.tianyi.torchao015
                 required_value=1

@@ -5943,3 +5943,13 @@ RUN root=/opt/tianyi/matrix-game-3 \
     && rm -r "$root/.git" \
     && rm /tmp/matrix-game-3-a100.patch
 LABEL io.github.aca-lab.tianyi.matrix-game-3=1
+
+ARG MOVIIGEN_REVISION=e9d5998a4425444836a20c282ec96251c0d837c5
+RUN root=/opt/tianyi/moviigen \
+    && source="MoviiGen1.1-$MOVIIGEN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ZulutionAI/MoviiGen1.1/tar.gz/$MOVIIGEN_REVISION" -o /tmp/moviigen.tar.gz \
+    && tar -xzf /tmp/moviigen.tar.gz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/wan" \
+    && python -m compileall -q "$root/wan" \
+    && rm /tmp/moviigen.tar.gz
+LABEL io.github.aca-lab.tianyi.moviigen=1

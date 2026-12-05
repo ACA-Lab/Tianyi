@@ -2051,6 +2051,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [CharacterGen (M002343)](tianyi/models/character_gen/) | [infer.py](tianyi/models/character_gen/infer.py) | [evaluate.py · normalized Chamfer-L1](evaluation/character_gen/evaluate.py) | 0.0413263757740102 |
 | [i1-3B (M002344)](tianyi/models/i1_3b/) | [infer.py](tianyi/models/i1_3b/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.15 |
 | [Qwen 2511 Lighting Remap (M002345)](tianyi/models/qwen_lighting_remap/) | [infer.py](tianyi/models/qwen_lighting_remap/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.662 |
+| [MoviiGen 1.1 BF16 (M002346)](tianyi/models/moviigen_1_1/) | [infer.py](tianyi/models/moviigen_1_1/infer.py) | [evaluate.py · VBench T2V 33-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.6409703840667854 |
 | [OpenLRM Objaverse Base (M002347)](tianyi/models/openlrm_obj_base/) | [infer.py](tianyi/models/openlrm_obj_base/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.018074787341941886 |
 | [OpenLRM Objaverse Large (M002348)](tianyi/models/openlrm_obj_large/) | [infer.py](tianyi/models/openlrm_obj_large/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.020243087816139683 |
 | [OpenLRM Mix-Large (M002349)](tianyi/models/openlrm_mix_large/) | [infer.py](tianyi/models/openlrm_mix_large/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.016626534459789254 |
