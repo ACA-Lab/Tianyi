@@ -5498,3 +5498,20 @@ RUN root=/opt/tianyi/rose \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn:/opt/tianyi/apple-sharp/deps" /opt/python310/bin/python -c \
         "import lpips; from rose.models import WanTransformer3DModel; from rose.pipeline import WanFunInpaintPipeline; from skimage.metrics import structural_similarity"
 LABEL io.github.aca-lab.tianyi.rose=1
+
+ARG MATRIX_GAME_REVISION=51913b2bfa78a6d54de912b8348b1d318f4d36e2
+COPY matrix-game-a100.patch /tmp/matrix-game-a100.patch
+RUN root=/opt/tianyi/matrix-game \
+    && source="Matrix-Game-$MATRIX_GAME_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/Matrix-Game/tar.gz/$MATRIX_GAME_REVISION" \
+        | tar xz -C "$root" --strip-components=2 "$source/Matrix-Game-1/NOTICE" "$source/Matrix-Game-1/matrixgame" \
+            "$source/Matrix-Game-1/config.py" "$source/Matrix-Game-1/parallel_infer.py" "$source/Matrix-Game-1/tools/visualize.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/SkyworkAI/Matrix-Game/$MATRIX_GAME_REVISION/LICENSE" -o "$root/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/matrix-game-a100.patch \
+    && rm /tmp/matrix-game-a100.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.32.2 transformers==4.47.1 loguru==0.7.2 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/wan22-torch25:/opt/tianyi/skyreels-parallel" /opt/python310/bin/python -c \
+        "from parallel_infer import MatrixGameVideoSampler, xfuser; from tools.visualize import save_video; assert xfuser is not None"
+LABEL io.github.aca-lab.tianyi.matrix-game=1

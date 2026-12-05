@@ -1,0 +1,37 @@
+--- a/parallel_infer.py
++++ b/parallel_infer.py
+@@ -207,5 +207,6 @@
+             model = MGVideoDiffusionTransformerI2V.from_pretrained(
+                 pretrained_model_path, dtype=torch.bfloat16)
+-            model = model.to(device)
++            if not args.use_cpu_offload:
++                model = model.to(device)
+             model.requires_grad_(False)
+             model.eval()
+@@ -476,5 +477,5 @@
+             guidance_scale=guidance_scale,
+             num_videos_per_prompt=num_videos_per_prompt,
+-            generator=torch.Generator(device="cuda").manual_seed(42),
++            generator=torch.Generator(device="cuda").manual_seed(seeds[0]),
+             data_type=data_type,
+             is_progress_bar=True,
+--- a/matrixgame/model_variants/matrixgame_dit_src/layernorm.py
++++ b/matrixgame/model_variants/matrixgame_dit_src/layernorm.py
+@@ -38,5 +38,9 @@
+     HAVE_FUSED_LAYER_NORM = False
+
+-from apex.normalization.fused_layer_norm import fused_layer_norm
++try:
++    from apex.normalization.fused_layer_norm import fused_layer_norm
++except ImportError:
++    def fused_layer_norm(input, normalized_shape, eps, memory_efficient=False):
++        return torch.nn.functional.layer_norm(input, normalized_shape, None, None, eps)
+
+
+@@ -166,5 +170,5 @@
+             persist_layer_norm = False
+
+-        if not persist_layer_norm and not HAVE_FUSED_LAYER_NORM:
++        if elementwise_affine and not persist_layer_norm and not HAVE_FUSED_LAYER_NORM:
+             # TODO: Add pytorch only layer norm
+             raise ValueError(f'Apex must be installed to use FusedLayerNorm.')

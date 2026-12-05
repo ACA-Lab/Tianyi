@@ -109,3 +109,16 @@ RUN root=/opt/tianyi/vbench-custom100 \
     && curl -fsSL --retry 3 "$upstream/LICENSE" -o "$root/LICENSE" \
     && PYTHONPATH="$root" /opt/vbench/bin/python -c "from vbench import VBench, imaging_quality, motion_smoothness, overall_consistency"
 LABEL io.github.aca-lab.tianyi.vbench-custom100=1
+
+ARG MATRIX_GAME_REVISION=51913b2bfa78a6d54de912b8348b1d318f4d36e2
+RUN root=/opt/tianyi/matrix-game-idm \
+    && source="Matrix-Game-$MATRIX_GAME_REVISION/Matrix-Game-1/GameWorldScore" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/Matrix-Game/tar.gz/$MATRIX_GAME_REVISION" \
+        | tar xz -C "$root" --strip-components=3 "$source/LICENSE" "$source/GameWorld/third_party/IDM/__init__.py" \
+            "$source/GameWorld/third_party/IDM/IDM_bench.py" "$source/GameWorld/third_party/IDM/lib" \
+    && /opt/vbench/bin/python -m pip install --no-deps --target "$root/deps" \
+        gym==0.26.2 gym3==0.3.3 gym_notices==0.0.8 attrs==26.1.0 cffi==2.1.1 pycparser==3.11 \
+    && PYTHONPATH="$root:$root/deps:$root/GameWorld/third_party/IDM" /opt/vbench/bin/python -c \
+        "from GameWorld.third_party.IDM.IDM_bench import evaluate_IDM_quality"
+LABEL io.github.aca-lab.tianyi.matrix-game-idm=1

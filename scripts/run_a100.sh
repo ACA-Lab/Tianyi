@@ -84,6 +84,13 @@ case "$profile" in
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e PYTHONPATH=/opt/tianyi/wam
                      -e PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128)
         ;;
+    a100-cu117-matrix-game-idm)
+        profile=a100-cu117
+        required_label=io.github.aca-lab.tianyi.matrix-game-idm
+        required_value=1
+        runtime_env=(-e PATH="/opt/vbench/bin:$system_path"
+                     -e PYTHONPATH=/opt/tianyi/matrix-game-idm:/opt/tianyi/matrix-game-idm/deps:/opt/tianyi/matrix-game-idm/GameWorld/third_party/IDM)
+        ;;
     a100-cu117-vbench|a100-cu117-vbench-cpu|a100-cu117-vbench-custom100|a100-cu117-xdance)
         if [ "$profile" = a100-cu117-xdance ]; then
             required_label=io.github.aca-lab.tianyi.xdance-ffmpeg
@@ -2253,6 +2260,14 @@ case "$profile" in
                 bin="/opt/tianyi/ffmpeg44/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/motionpro:/opt/tianyi/motionpro/deps:/opt/tianyi/motionpro/tools/co-tracker
                              -e MPLBACKEND=Agg -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+                ;;
+            a100-cu124-matrix-game)
+                required_label=io.github.aca-lab.tianyi.matrix-game
+                required_value=1
+                bin="/opt/python310/bin:$bin"
+                runtime_env=(--shm-size=32g -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e OMP_NUM_THREADS=8
+                             -e PYTHONPATH=/opt/tianyi/matrix-game:/opt/tianyi/matrix-game/deps:/opt/tianyi/wan22-torch25:/opt/tianyi/skyreels-parallel)
                 ;;
             a100-cu124-rose)
                 required_label=io.github.aca-lab.tianyi.rose
