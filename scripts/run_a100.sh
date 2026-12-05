@@ -2147,6 +2147,11 @@ case "$profile" in
                              -e PYTHONPATH="$kdtalker/deps:/opt/tianyi/hunyuanportrait/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/ort1192-py310:/opt/tianyi/humo/env/lib/python3.10/site-packages"
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
+            a100-cu124-lvd)
+                required_label=io.github.aca-lab.tianyi.lvd
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/lvd -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-motionpro)
                 required_label=io.github.aca-lab.tianyi.motionpro
                 required_value=1

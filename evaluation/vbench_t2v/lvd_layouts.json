@@ -1,0 +1,204 @@
+{
+  "vbench-15-000": {
+    "phrases": [
+      "a person"
+    ],
+    "boxes": [
+      [
+        0.2,
+        0.22,
+        0.8,
+        0.84
+      ]
+    ]
+  },
+  "vbench-15-001": {
+    "phrases": [
+      "a stop sign"
+    ],
+    "boxes": [
+      [
+        0.2,
+        0.15,
+        0.8,
+        0.85
+      ]
+    ]
+  },
+  "vbench-15-002": {
+    "phrases": [
+      "a person"
+    ],
+    "boxes": [
+      [
+        0.2,
+        0.18,
+        0.8,
+        0.88
+      ]
+    ]
+  },
+  "vbench-15-003": {
+    "phrases": [
+      "a bird and a cat"
+    ],
+    "boxes": [
+      [
+        0.04,
+        0.1,
+        0.96,
+        0.9
+      ]
+    ]
+  },
+  "vbench-15-004": {
+    "phrases": [
+      "a red bicycle"
+    ],
+    "boxes": [
+      [
+        0.08,
+        0.18,
+        0.92,
+        0.84
+      ]
+    ]
+  },
+  "vbench-15-005": {
+    "phrases": [
+      "alley"
+    ],
+    "boxes": [
+      [
+        0.01,
+        0.01,
+        0.99,
+        0.99
+      ]
+    ]
+  },
+  "vbench-15-006": {
+    "phrases": [
+      "a beautiful coastal beach"
+    ],
+    "boxes": [
+      [
+        0.01,
+        0.01,
+        0.99,
+        0.99
+      ]
+    ]
+  },
+  "vbench-15-007": {
+    "phrases": [
+      "grapes"
+    ],
+    "boxes": [
+      [
+        0.18,
+        0.2,
+        0.82,
+        0.82
+      ]
+    ]
+  },
+  "vbench-15-008": {
+    "phrases": [
+      "a bicycle",
+      "a car"
+    ],
+    "boxes": [
+      [
+        0.04,
+        0.3,
+        0.44,
+        0.78
+      ],
+      [
+        0.56,
+        0.22,
+        0.96,
+        0.74
+      ]
+    ]
+  },
+  "vbench-15-009": {
+    "phrases": [
+      "a person is riding a bike"
+    ],
+    "boxes": [
+      [
+        0.08,
+        0.18,
+        0.92,
+        0.88
+      ]
+    ]
+  },
+  "vbench-15-010": {
+    "phrases": [
+      "a beautiful coastal beach"
+    ],
+    "boxes": [
+      [
+        0.01,
+        0.01,
+        0.99,
+        0.99
+      ]
+    ]
+  },
+  "vbench-15-011": {
+    "phrases": [
+      "a person"
+    ],
+    "boxes": [
+      [
+        0.18,
+        0.15,
+        0.82,
+        0.88
+      ]
+    ]
+  },
+  "vbench-15-012": {
+    "phrases": [
+      "a toilet"
+    ],
+    "boxes": [
+      [
+        0.2,
+        0.15,
+        0.8,
+        0.9
+      ]
+    ]
+  },
+  "vbench-15-013": {
+    "phrases": [
+      "a bicycle"
+    ],
+    "boxes": [
+      [
+        0.08,
+        0.18,
+        0.92,
+        0.84
+      ]
+    ]
+  },
+  "vbench-15-014": {
+    "phrases": [
+      "a cat and a dog"
+    ],
+    "boxes": [
+      [
+        0.04,
+        0.1,
+        0.96,
+        0.9
+      ]
+    ]
+  }
+}

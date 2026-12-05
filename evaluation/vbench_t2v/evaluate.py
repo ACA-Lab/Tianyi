@@ -16,6 +16,12 @@ def evaluate_variant(model, dest, options, *, variant=None):
         "fixtures.json" if sample_count == 15 else f"fixtures{sample_count}.json"
     )
     fixtures = json.loads(Path(__file__).with_name(fixture_file).read_text())
+    layout_file = options.get("vbench_layout_file")
+    layouts = (
+        json.loads(Path(__file__).with_name(layout_file).read_text())
+        if layout_file
+        else None
+    )
     with (dest / "requests.jsonl").open("w") as file:
         for row in fixtures:
             req = {
@@ -23,6 +29,8 @@ def evaluate_variant(model, dest, options, *, variant=None):
                 "seed": row["seed"],
                 "output": f"/outputs/videos/{row['fixture_id']}.mp4",
             }
+            if layouts is not None:
+                req["layout"] = layouts[row["fixture_id"]]
             file.write(json.dumps(req) + "\n")
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(dest)}
     subprocess.run(

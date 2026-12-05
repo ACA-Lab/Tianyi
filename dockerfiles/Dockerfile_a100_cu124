@@ -5294,3 +5294,7 @@ RUN root=/opt/tianyi/motionpro \
         colorlog==6.12.0 open-clip-torch==3.3.0 kornia==0.7.3 kornia-rs==0.2.0 \
         pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8
 LABEL io.github.aca-lab.tianyi.motionpro=1
+
+# Preserve the legacy Diffusers module import used by the LVD UNet.
+COPY lvd/sitecustomize.py /opt/tianyi/lvd/sitecustomize.py
+LABEL io.github.aca-lab.tianyi.lvd=1
