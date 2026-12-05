@@ -345,6 +345,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Stable Diffusion v1.2 (M000396)](tianyi/models/stable_diffusion_v1_2/) | [infer.py](tianyi/models/stable_diffusion_v1_2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.6125 |
 | [Stable Diffusion v1.3 (M000397)](tianyi/models/stable_diffusion_v1_3/) | [infer.py](tianyi/models/stable_diffusion_v1_3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.59375 |
 | [Stable Diffusion v1.4 (M000398)](tianyi/models/stable_diffusion_v1_4/) | [infer.py](tianyi/models/stable_diffusion_v1_4/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.625 |
+| [ZipMo sparse planner (M000399)](tianyi/models/zipmo_sparse/) | [infer.py](tianyi/models/zipmo_sparse/infer.py) | [evaluate.py · Pexels Min_MSE at 4 pokes](evaluation/zipmo_pexels/evaluate.py) | 19.950531758368015 |
 | [AnimeScreencap (M000400)](tianyi/models/anime_screencap/) | [infer.py](tianyi/models/anime_screencap/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
 | [CandyPunk (M000401)](tianyi/models/candy_punk/) | [infer.py](tianyi/models/candy_punk/infer.py) | [evaluate.py · GenEval100 (unmodified prompts)](evaluation/geneval/evaluate.py) | 0.10625 |
 | [CGI Animation (M000402)](tianyi/models/cgi_animation/) | [infer.py](tianyi/models/cgi_animation/infer.py) | [evaluate.py · GenEval100 (unmodified prompts)](evaluation/geneval/evaluate.py) | 0.10625 |

@@ -2185,6 +2185,14 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-zipmo|a100-cu124-zipmo-cpu)
+                required_label=io.github.aca-lab.tianyi.zipmo
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/zipmo:/opt/tianyi/zipmo/deps)
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                ;;
             a100-cu124-up2you|a100-cu124-up2you-cpu)
                 required_label=io.github.aca-lab.tianyi.up2you
                 required_value=1

@@ -5439,3 +5439,17 @@ RUN root=/opt/tianyi/voxtell \
         positional-encodings==6.0.3 connected-components-3d==3.26.1 \
         pydicom==3.0.2 rt-utils==2.5.0
 LABEL io.github.aca-lab.tianyi.voxtell=1
+
+# The sparse planner checkpoint already includes both DINO encoders.
+ARG ZIPMO_REVISION=d0f8b4b9db8a2ee43b7a5fa751de66e1c5d29ff2
+RUN root=/opt/tianyi/zipmo \
+    && source="long-term-motion-$ZIPMO_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/CompVis/long-term-motion/tar.gz/$ZIPMO_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/README.md" "$source/zipmo" "$source/scripts/eval.py" \
+    && sed -i '/dino: nn.Module = torch.hub.load/d; /self.model.load_state_dict(dino.state_dict())/d' "$root/zipmo/dino.py" \
+    && sed -i '/^import wandb$/d; /            wandb.log/i\            import wandb' "$root/zipmo/vae.py" \
+    && python -m pip install --no-deps --target "$root/deps" \
+        fire==0.7.1 termcolor==2.5.0 jaxtyping==0.3.7 wadler-lindig==0.1.7 \
+    && PYTHONPATH="$root:$root/deps" python -c "from zipmo.planner import ZipMoPlanner_Sparse; from scripts.eval import compute_metrics"
+LABEL io.github.aca-lab.tianyi.zipmo=1
