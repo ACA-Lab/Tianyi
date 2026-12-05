@@ -1457,6 +1457,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Romixerr Z-Image Turbo LoRA (M001749)](tianyi/models/romixerr_z_image_turbo_lora/) | [infer.py](tianyi/models/romixerr_z_image_turbo_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.86875 |
 | [Qwen Edit 2509 Chibi Style (M001752)](tianyi/models/qwen_edit_chibi_style/) | [infer.py](tianyi/models/qwen_edit_chibi_style/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.55 |
 | [Krea 2 Realism V2 (M001753)](tianyi/models/krea_2_realism_v2/) | [infer.py](tianyi/models/krea_2_realism_v2/infer.py) | [evaluate.py · GenEval](evaluation/geneval/evaluate.py) | 0.96875 |
+| [lexa862 FLUX LoRA (M001084)](tianyi/models/lexa862_flux_lora/) | [infer.py](tianyi/models/lexa862_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [seawolf2357 FLUX LoRA (M001795)](tianyi/models/seawolf2357_flux_lora/) | [infer.py](tianyi/models/seawolf2357_flux_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9375 |
 | [LLM-grounded Video Diffusion (M001196)](tianyi/models/llm_grounded_video_diffusion/) | [infer.py](tianyi/models/llm_grounded_video_diffusion/infer.py) | [evaluate.py · VBench T2V 15](evaluation/vbench_t2v/evaluate.py) | 0.3488563051945253 |
 | [MotionPro (M000819)](tianyi/models/motionpro/) | [infer.py](tianyi/models/motionpro/infer.py) | [evaluate.py · MC-Bench15 MD-Vid (px)](evaluation/mcbench_mdvid/evaluate.py) | 6.826238 |

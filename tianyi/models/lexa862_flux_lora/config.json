@@ -1,0 +1,18 @@
+{
+  "lora": {
+    "repo_id": "lexa862/NSFWmodel",
+    "revision": "9a73d0006e0b550523c38cc264c9dda167c23dd9",
+    "filename": "NSFW_master.safetensors"
+  },
+  "upcast_vae": true,
+  "cpu_offload": true,
+  "sampling": {
+    "generator_device": "cpu",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "negative_prompt": "",
+    "max_sequence_length": 256
+  }
+}
