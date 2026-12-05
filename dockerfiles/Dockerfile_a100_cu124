@@ -5320,3 +5320,13 @@ RUN root=/opt/tianyi/digit \
     && ln -s /opt/tianyi/live2diff/deps/xformers* "$root/deps/" \
     && rm -rf /tmp/digit-build /tmp/fairseq
 LABEL io.github.aca-lab.tianyi.digit=1
+
+# IMM checkpoints reference the author's network and persistence modules.
+ARG IMM_REVISION=e124a9d40ffa4ace9680a0bbbae6894e2fabc250
+RUN root=/opt/tianyi/imm \
+    && source="imm-$IMM_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/lumalabs/imm/tar.gz/$IMM_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/dnnlib" \
+            "$source/torch_utils" "$source/training" "$source/configs/im256_generate_images.yaml"
+LABEL io.github.aca-lab.tianyi.imm=1
