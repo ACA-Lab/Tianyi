@@ -46,36 +46,41 @@ def prepare(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--model",
+        choices=("multi_view_diffusion", "imagedream"),
+        default="multi_view_diffusion",
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT / "outputs/multi_view_diffusion/imagedream_sdxl",
     )
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
-    output = args.output_dir.resolve()
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "imagedream_sdxl"
+    ).resolve()
     prepare(output)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     if not args.score_only:
         subprocess.run(
             [
-                ROOT / "tianyi/models/multi_view_diffusion/run.sh",
+                ROOT / "tianyi/models" / args.model / "run.sh",
                 "--requests",
                 "/outputs/requests.json",
             ],
             env=env,
             check=True,
         )
-    subprocess.run(
-        [
-            ROOT / "scripts/run_a100.sh",
-            "a100-cu124-py310",
-            "python",
-            "-m",
-            "evaluation.imagedream_sdxl.score",
-        ],
-        env=env,
-        check=True,
-    )
+    command = [
+        ROOT / "scripts/run_a100.sh",
+        "a100-cu124-py310",
+        "python",
+        "-m",
+        "evaluation.imagedream_sdxl.score",
+    ]
+    if args.model == "imagedream":
+        command.append("--composited")
+    subprocess.run(command, env=env, check=True)
 
 
 if __name__ == "__main__":

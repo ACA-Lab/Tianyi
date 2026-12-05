@@ -1,5 +1,6 @@
 """Score the four generated views per input with CLIP image cosine similarity."""
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -18,7 +19,7 @@ def rgb(path):
 
 
 @torch.inference_mode()
-def score(root):
+def score(root, *, composited=False):
     checkpoint = snapshot_download(
         repo_id="openai/clip-vit-large-patch14",
         revision="32bd64288804d66eefd0ccbe215aa642df71cc41",
@@ -30,7 +31,12 @@ def score(root):
     results = []
     for position, case in enumerate(fixtures["cases"]):
         views = root / "views" / f"{position:02d}"
-        images = [rgb(root / "inputs" / f"{position:02d}.png")]
+        reference = (
+            views / "condition.png"
+            if composited
+            else root / "inputs" / f"{position:02d}.png"
+        )
+        images = [rgb(reference)]
         images.extend(rgb(views / f"{view:02d}.png") for view in range(4))
         batch = processor(images=images, return_tensors="pt").to("cuda")
         features = model.get_image_features(**batch)
@@ -54,4 +60,10 @@ def score(root):
 
 
 if __name__ == "__main__":
-    score(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--composited",
+        action="store_true",
+        help="Score against the saved RGB condition",
+    )
+    score(ROOT, composited=parser.parse_args().composited)

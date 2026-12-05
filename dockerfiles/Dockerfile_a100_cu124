@@ -6074,3 +6074,14 @@ RUN root=/opt/tianyi/imagedream-diffusers \
     && ln -s /opt/tianyi/vidxtend/deps/xformers "$root/xformers" \
     && ln -s /opt/tianyi/vidxtend/deps/xformers-0.0.29.post3.dist-info "$root/xformers-0.0.29.post3.dist-info"
 LABEL io.github.aca-lab.tianyi.imagedream-diffusers=1
+
+ARG IMAGEDREAM_REVISION=26c3972e586f0c8d2f6c6b297aa9d792d06abebb
+RUN root=/opt/tianyi/imagedream \
+    && mkdir -p "$root" \
+    && source="ImageDream-$IMAGEDREAM_REVISION" \
+    && curl -fsSL "https://codeload.github.com/ByteDance/ImageDream/tar.gz/$IMAGEDREAM_REVISION" \
+        | tar -xz -C "$root" --strip-components=3 \
+            "$source/extern/ImageDream/imagedream" "$source/extern/ImageDream/scripts/demo.py" \
+    && curl -fsSL "https://raw.githubusercontent.com/ByteDance/ImageDream/$IMAGEDREAM_REVISION/LICENSE" -o "$root/LICENSE" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" open-clip-torch==2.20.0
+LABEL io.github.aca-lab.tianyi.imagedream=1

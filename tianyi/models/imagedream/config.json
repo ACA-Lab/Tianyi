@@ -1,0 +1,17 @@
+{
+  "checkpoint": {
+    "repo_id": "Peng-Wang/ImageDream",
+    "revision": "4d59c6ca38f1151400126b8c7a033830d05e66ef",
+    "filename": "sd-v2.1-base-4view-ipmv.pt"
+  },
+  "image_encoder": {
+    "repo_id": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+    "filename": "open_clip_pytorch_model.bin"
+  },
+  "sampling": {
+    "size": 256,
+    "step": 20,
+    "scale": 5
+  }
+}
