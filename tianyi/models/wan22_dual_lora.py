@@ -1,4 +1,4 @@
-"""Load separate high- and low-noise LoRAs on Wan 2.2 I2V."""
+"""Load separate high- and low-noise LoRAs for Wan 2.2 inference."""
 
 from pathlib import Path
 
@@ -21,10 +21,10 @@ CHECKPOINT = {
 }
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, pipeline_cls=WanImageToVideoPipeline):
     torch.set_num_threads(4)
-    base = snapshot_download(**CHECKPOINT)
-    pipe = WanImageToVideoPipeline.from_pretrained(
+    base = snapshot_download(**config.get("checkpoint", CHECKPOINT))
+    pipe = pipeline_cls.from_pretrained(
         base, torch_dtype=torch.bfloat16, local_files_only=True
     )
     pipe.scheduler = UniPCMultistepScheduler.from_config(
