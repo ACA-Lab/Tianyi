@@ -1,0 +1,213 @@
+--- a/generate.py
++++ b/generate.py
+@@ -1,5 +1,6 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ import argparse
++import copy
+ import logging
+ import os
+ import sys
+@@ -307,7 +308,6 @@
+     if args.txt is not None:
+         tasks = get_tasks_from_txt(args.txt)
+         logging.info(f"Total number of generation tasks: {len(tasks)}.")
+-        tasks = tasks[rank::world_size]
+     else:
+         tasks = [(args.prompt, args.image, args.pose, None)]
+     
+@@ -329,7 +329,10 @@
+ 
+     for task in tasks:
+         prompt, image_path, pose_path, input_idx = task
+-        generate_video(scail_pipeline, prompt, image_path, pose_path, args, device, rank, cfg, input_idx)
++        task_args = copy.copy(args)
++        if input_idx is not None:
++            task_args.base_seed += int(input_idx)
++        generate_video(scail_pipeline, prompt, image_path, pose_path, task_args, device, rank, cfg, input_idx)
+         
+     logging.info("Finished.")
+ 
+--- a/convert.py
++++ b/convert.py
+@@ -180,7 +180,7 @@
+ def main(args):
+    pt_file_path = os.path.join(args.scail_dir, args.sat_model_path)
+    print(f"Loading from {pt_file_path}...")
+-   checkpoint = torch.load(pt_file_path)
++   checkpoint = torch.load(pt_file_path, map_location="cpu", weights_only=False)
+    state_dict = checkpoint["module"]
+    new_state_dict = get_new_state_dict(state_dict)
+    print(f"Saving to {args.save_path}...")
+--- a/wan/scail.py
++++ b/wan/scail.py
+@@ -18,6 +18,11 @@
+ from einops import rearrange
+ from safetensors.torch import load_file
+ import gc
++
++from .utils.lowmem_checkpoint import (
++    construct_with_default_dtype,
++    load_safetensors_stream,
++)
+ 
+ from .distributed.fsdp import shard_model
+ from .modules.clip import CLIPModel
+@@ -85,6 +90,7 @@
+         self.param_dtype = config.param_dtype
+ 
+         shard_fn = partial(shard_model, device_id=device_id)
++        low_memory_load = os.environ.get('SCAIL_LOW_MEMORY_CHECKPOINT_LOAD', '0') == '1'
+         self.text_encoder = T5EncoderModel(
+             text_len=config.text_len,
+             dtype=config.t5_dtype,
+@@ -92,6 +98,7 @@
+             checkpoint_path=os.path.join(checkpoint_dir, config.t5_checkpoint),
+             tokenizer_path=os.path.join(checkpoint_dir, config.t5_tokenizer),
+             shard_fn=shard_fn if t5_fsdp else None,
++            low_memory_load=low_memory_load,
+         )
+ 
+         self.vae_stride = config.vae_stride
+@@ -105,12 +112,22 @@
+             device=self.device,
+             checkpoint_path=os.path.join(checkpoint_dir,
+                                          config.clip_checkpoint),
+-            tokenizer_path=os.path.join(checkpoint_dir, config.clip_tokenizer))
++            tokenizer_path=os.path.join(checkpoint_dir, config.clip_tokenizer),
++            low_memory_load=low_memory_load)
+ 
+         logging.info(f"Creating WanSCAILModel from {scail_safetensors_path}")
+-        self.model = SCAILModel.from_config(scail_config_path)
+-        state_dict = load_file(scail_safetensors_path)
+-        self.model.load_state_dict(state_dict)
++        if low_memory_load:
++            # The source checkpoint is BF16. Construct targets in BF16, then
++            # stream exact source tensors one key at a time before FSDP wraps it.
++            self.model = construct_with_default_dtype(
++                lambda: SCAILModel.from_config(scail_config_path), torch.bfloat16)
++            load_safetensors_stream(self.model, scail_safetensors_path)
++        else:
++            self.model = SCAILModel.from_config(scail_config_path)
++            state_dict = load_file(scail_safetensors_path)
++            self.model.load_state_dict(state_dict)
++            del state_dict
++            gc.collect()
+         if self.lora_path is not None:
+             if self.lora_alpha is None:
+                 self.lora_alpha = 1.0
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -2,12 +2,14 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ import logging
+ import math
++import gc
+ 
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+ 
+ from .tokenizers import HuggingfaceTokenizer
++from ..utils.lowmem_checkpoint import load_torch_state_dict_mmap
+ 
+ __all__ = [
+     'T5Model',
+@@ -479,6 +481,7 @@
+         checkpoint_path=None,
+         tokenizer_path=None,
+         shard_fn=None,
++        low_memory_load=False,
+     ):
+         self.text_len = text_len
+         self.dtype = dtype
+@@ -493,7 +496,13 @@
+             dtype=dtype,
+             device=device).eval().requires_grad_(False)
+         logging.info(f'loading {checkpoint_path}')
+-        model.load_state_dict(torch.load(checkpoint_path, map_location='cpu'))
++        if low_memory_load:
++            load_torch_state_dict_mmap(model, checkpoint_path)
++        else:
++            checkpoint_state = torch.load(checkpoint_path, map_location='cpu')
++            model.load_state_dict(checkpoint_state)
++            del checkpoint_state
++            gc.collect()
+         self.model = model
+         if shard_fn is not None:
+             self.model = shard_fn(self.model, sync_module_states=False)
+--- a/wan/modules/clip.py
++++ b/wan/modules/clip.py
+@@ -2,6 +2,7 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ import logging
+ import math
++import gc
+ 
+ import torch
+ import torch.nn as nn
+@@ -10,6 +11,7 @@
+ 
+ from .attention import flash_attention
+ from .tokenizers import HuggingfaceTokenizer
++from ..utils.lowmem_checkpoint import load_torch_state_dict_mmap
+ from .xlm_roberta import XLMRoberta
+ 
+ __all__ = [
+@@ -490,7 +492,7 @@
+ 
+ class CLIPModel:
+ 
+-    def __init__(self, dtype, device, checkpoint_path, tokenizer_path):
++    def __init__(self, dtype, device, checkpoint_path, tokenizer_path, low_memory_load=False):
+         self.dtype = dtype
+         self.device = device
+         self.checkpoint_path = checkpoint_path
+@@ -505,8 +507,13 @@
+             device=device)
+         self.model = self.model.eval().requires_grad_(False)
+         logging.info(f'loading {checkpoint_path}')
+-        self.model.load_state_dict(
+-            torch.load(checkpoint_path, map_location='cpu'))
++        if low_memory_load:
++            load_torch_state_dict_mmap(self.model, checkpoint_path)
++        else:
++            checkpoint_state = torch.load(checkpoint_path, map_location='cpu')
++            self.model.load_state_dict(checkpoint_state)
++            del checkpoint_state
++            gc.collect()
+ 
+     def visual(self, videos):
+         # preprocess
+--- /dev/null
++++ b/wan/utils/lowmem_checkpoint.py
+@@ -0,0 +1,30 @@
++import torch
++from safetensors import safe_open
++
++
++def construct_with_default_dtype(factory, dtype):
++    previous = torch.get_default_dtype()
++    torch.set_default_dtype(dtype)
++    try:
++        return factory()
++    finally:
++        torch.set_default_dtype(previous)
++
++
++@torch.no_grad()
++def load_safetensors_stream(module, path):
++    targets = module.state_dict(keep_vars=True)
++    with safe_open(str(path), framework="pt", device="cpu") as checkpoint:
++        if set(checkpoint.keys()) != targets.keys():
++            raise ValueError(f"Checkpoint keys differ from the model: {path}")
++        for key, target in targets.items():
++            source = checkpoint.get_tensor(key)
++            if source.shape != target.shape or source.dtype != target.dtype:
++                raise ValueError(f"Checkpoint tensor differs from the model: {key}")
++            target.copy_(source)
++
++
++def load_torch_state_dict_mmap(module, path):
++    module.load_state_dict(
++        torch.load(path, map_location="cpu", mmap=True, weights_only=True)
++    )

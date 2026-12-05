@@ -2383,6 +2383,17 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-scail-preview)
+                required_label=io.github.aca-lab.tianyi.scail-preview
+                required_value=1
+                scail=/opt/tianyi/scail-preview
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                runtime_env=(--shm-size=16g
+                             -e PYTHONPATH="$scail:$scail/deps:/opt/tianyi/flash-attn"
+                             -e SCAIL_LOW_MEMORY_CHECKPOINT_LOAD=1
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false)
+                ;;
             a100-cu124-scail2-sat)
                 required_label=io.github.aca-lab.tianyi.scail2-sat
                 required_value=1

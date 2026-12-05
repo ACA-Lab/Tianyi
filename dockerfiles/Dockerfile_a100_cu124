@@ -5357,6 +5357,20 @@ RUN root=/opt/tianyi/mtvcraft \
     && rm /tmp/mtvcraft-local-audio.patch
 LABEL io.github.aca-lab.tianyi.mtvcraft=1
 
+# SCAIL-Preview converts the public SAT checkpoint for its Wan sampler.
+ARG SCAIL_PREVIEW_REVISION=518074fbe8838eeda05b7a72462eac2c089feec2
+COPY scail-preview-inference.patch /tmp/scail-preview-inference.patch
+RUN root=/opt/tianyi/scail-preview \
+    && source="SCAIL-$SCAIL_PREVIEW_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zai-org/SCAIL/tar.gz/$SCAIL_PREVIEW_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE.txt" "$source/generate.py" "$source/convert.py" "$source/configs" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/scail-preview-inference.patch \
+    && python -m pip install --no-deps --target "$root/deps" decord==0.6.0 \
+    && rm /tmp/scail-preview-inference.patch
+LABEL io.github.aca-lab.tianyi.scail-preview=1
+
 # SCAIL-2 uses the SAT sampler and SAM2 for X-Dance condition masks.
 ARG SCAIL2_SAT_REVISION=ac63f8eb369e2f4fac2ce273ead0ae7e602c3919
 ARG SCAIL2_SAM_REVISION=2b90b9f5ceec907a1c18123530e92e794ad901a4

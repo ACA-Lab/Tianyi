@@ -81,10 +81,14 @@ def main():
     work = outputs / "vbench"
     videos = work / "official_videos"
     videos.mkdir(parents=True, exist_ok=True)
-    fixtures = json.loads(args.fixtures.read_text())["fixtures"]
+    spec = json.loads(args.fixtures.read_text())
+    fixtures = spec["fixtures"]
+    sample_count = spec.get("sample_count", 15)
     annotations = json.loads((outputs / "annotations.json").read_text())
-    if len(fixtures) != 15 or len(annotations) != 15:
-        raise ValueError("VBench-I2V requires 15 condition images and annotations")
+    if len(fixtures) != sample_count or len(annotations) != sample_count:
+        raise ValueError(
+            f"VBench-I2V requires {sample_count} condition images and annotations"
+        )
     scored = []
     refusals = {}
     for fixture, annotation in zip(fixtures, annotations):
