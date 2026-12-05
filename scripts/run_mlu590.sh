@@ -9,6 +9,10 @@ cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0")
 runtime=()
 case "${1:-}" in
+    --controlnet-tile)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
+        shift
+        ;;
     --controlnet-shuffle)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/controlnet-shuffle:/workspace)
@@ -81,6 +85,12 @@ case "${1:-}" in
     --imgedit-sdpa)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_IMGEDIT_SDPA=1 -e PYTHONPATH=/opt/tianyi/magicquill:/opt/tianyi/imgedit-native:/workspace)
+        shift
+        ;;
+    --imgedit-stock)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TIANYI_IMGEDIT_STOCK=1
+            -e PYTHONPATH=/opt/tianyi/imgedit-native:/workspace
+            -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
     --imgedit-slow)
