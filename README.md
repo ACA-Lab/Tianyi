@@ -1769,6 +1769,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [TurboWan 2.1 14B 480p (M002103)](tianyi/models/turbowan21_14b_480p/) | [infer.py](tianyi/models/turbowan21_14b_480p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.682152 |
 | [TurboWan 2.1 14B 720p (M002104)](tianyi/models/turbowan21_14b_720p/) | [infer.py](tianyi/models/turbowan21_14b_720p/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.713236 |
 | [TurboWan 2.2 A14B I2V (M002105)](tianyi/models/turbowan22_a14b_i2v/) | [infer.py](tianyi/models/turbowan22_a14b_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.795785915907018 |
+| [Terra v2 (M002106)](tianyi/models/terra/) | [infer.py](tianyi/models/terra/infer.py) | [evaluate.py · Adjacent RGB similarity](evaluation/terra_continuation/evaluate.py) | 0.9596047305560599 |
 | [Supermarionation (M002107)](tianyi/models/supermarionation/) | [infer.py](tianyi/models/supermarionation/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [SD Class Butterflies 32 (M002108)](tianyi/models/sd_class_butterflies_32/) | [infer.py](tianyi/models/sd_class_butterflies_32/infer.py) | [evaluate.py · Clean-FID](evaluation/butterfly/evaluate.py) | 324.7670363146152 |
 | [GPT-Image-Edit (M002109)](tianyi/models/gpt_image_edit/) | [infer.py](tianyi/models/gpt_image_edit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.71 |

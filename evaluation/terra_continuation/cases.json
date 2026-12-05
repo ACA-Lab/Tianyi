@@ -1,0 +1,77 @@
+[
+  {
+    "case_id": "terra-action-15-00",
+    "cmd": "curving_to_left/curving_to_left_moderate",
+    "seed": 42
+  },
+  {
+    "case_id": "terra-action-15-01",
+    "cmd": "curving_to_left/curving_to_left_sharp",
+    "seed": 43
+  },
+  {
+    "case_id": "terra-action-15-02",
+    "cmd": "curving_to_left/curving_to_left_wide",
+    "seed": 44
+  },
+  {
+    "case_id": "terra-action-15-03",
+    "cmd": "curving_to_right/curving_to_right_moderate",
+    "seed": 45
+  },
+  {
+    "case_id": "terra-action-15-04",
+    "cmd": "curving_to_right/curving_to_right_sharp",
+    "seed": 46
+  },
+  {
+    "case_id": "terra-action-15-05",
+    "cmd": "curving_to_right/curving_to_right_wide",
+    "seed": 47
+  },
+  {
+    "case_id": "terra-action-15-06",
+    "cmd": "shifting_towards_left/shifting_towards_left_long",
+    "seed": 48
+  },
+  {
+    "case_id": "terra-action-15-07",
+    "cmd": "shifting_towards_left/shifting_towards_left_short",
+    "seed": 49
+  },
+  {
+    "case_id": "terra-action-15-08",
+    "cmd": "shifting_towards_right/shifting_towards_right_long",
+    "seed": 50
+  },
+  {
+    "case_id": "terra-action-15-09",
+    "cmd": "shifting_towards_right/shifting_towards_right_short",
+    "seed": 51
+  },
+  {
+    "case_id": "terra-action-15-10",
+    "cmd": "starting/starting_20kmph",
+    "seed": 52
+  },
+  {
+    "case_id": "terra-action-15-11",
+    "cmd": "starting/starting_25kmph",
+    "seed": 53
+  },
+  {
+    "case_id": "terra-action-15-12",
+    "cmd": "starting/starting_30kmph",
+    "seed": 54
+  },
+  {
+    "case_id": "terra-action-15-13",
+    "cmd": "stopping/stopping_15kmph",
+    "seed": 55
+  },
+  {
+    "case_id": "terra-action-15-14",
+    "cmd": "stopping/stopping_20kmph",
+    "seed": 56
+  }
+]
