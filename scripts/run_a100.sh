@@ -1858,6 +1858,12 @@ case "$profile" in
                 runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/lingbot-world-v2:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=8 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
+            a100-cu124-trellis-cpp)
+                required_label=io.github.aca-lab.tianyi.trellis-cpp
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                runtime_env=(-e LD_LIBRARY_PATH=/opt/tianyi/trellis-cpp:/opt/python310/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:/opt/python310/lib/python3.10/site-packages/nvidia/cublas/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib)
+                ;;
             a100-cu124-sd-cpp)
                 required_label=io.github.aca-lab.tianyi.sd-cpp
                 required_value=1

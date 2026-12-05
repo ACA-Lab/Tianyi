@@ -1762,6 +1762,26 @@ RUN . /opt/tianyi/model-sources.env \
     && cp "$src/ggml/src/ggml-cuda/sageattention/LICENSE" "$dst/notices/sageattention.txt" \
     && rm -rf /tmp/sd-build "$src"
 
+FROM geometry_build AS trellis_cpp_build
+ARG TRELLIS_CPP_REVISION=c0bed38c1578f7e36e3e50c8ff1e38fa0d47583f
+ARG TRELLIS_CPP_GGML_REVISION=f8697b33795db2ee6a2569b40853ca6aaa69f9b9
+RUN src=/tmp/trellis-cpp && dst=/opt/tianyi/trellis-cpp \
+    && mkdir -p "$src/thirdparty/ggml" "$dst" \
+    && curl -fsSL "https://codeload.github.com/pwilkin/trellis.cpp/tar.gz/$TRELLIS_CPP_REVISION" \
+        | tar xz -C "$src" --strip-components=1 \
+    && curl -fsSL "https://codeload.github.com/pwilkin/ggml/tar.gz/$TRELLIS_CPP_GGML_REVISION" \
+        | tar xz -C "$src/thirdparty/ggml" --strip-components=1 \
+    && python -m pip install cmake==3.30.5 \
+    && sed -i 's/target_link_libraries(trellis-cli PRIVATE trellis_core)/target_link_libraries(trellis-cli PRIVATE trellis_core pthread CUDA::cuda_driver)/' "$src/CMakeLists.txt" \
+    && cmake -S "$src" -B /tmp/trellis-cpp-build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-10 \
+        -DCUDAToolkit_ROOT="$CUDA_HOME" -DGGML_CUDA=ON -DGGML_NATIVE=OFF -DTRELLIS_WEBP=OFF \
+        -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,$CUDA_HOME/targets/x86_64-linux/lib" \
+    && cmake --build /tmp/trellis-cpp-build --target trellis-cli -j 2 \
+    && cp -a /tmp/trellis-cpp-build/trellis-cli /tmp/trellis-cpp-build/libggml*.so* "$src/LICENSE" "$dst/" \
+    && cp "$src/thirdparty/ggml/LICENSE" "$dst/LICENSE.ggml" \
+    && rm -rf "$src" /tmp/trellis-cpp-build
+
 FROM geometry_build AS direct3d_s2_build
 ARG DIRECT3D_S2_REVISION=a1cf235b2881cff04a91900060a9546b40e7ee5d
 ARG DIRECT3D_S2_TORCHSPARSE_REVISION=385f5ce8718fcae93540511b7f5832f4e71fd835
@@ -2060,6 +2080,9 @@ RUN root=/opt/tianyi/krea2-diffsynth \
         modelscope==1.26.0 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.1.post1 tzdata==2026.1 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/mmlu-t5gemma" /opt/sdxs/bin/python -c "from diffsynth.pipelines.krea2 import Krea2Pipeline"
 LABEL io.github.aca-lab.tianyi.krea2-diffsynth=1
+
+COPY --from=trellis_cpp_build /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
+LABEL io.github.aca-lab.tianyi.trellis-cpp=1
 
 COPY --from=sd_cpp_build /opt/tianyi/sd-cpp /opt/tianyi/sd-cpp
 LABEL io.github.aca-lab.tianyi.sd-cpp=1
