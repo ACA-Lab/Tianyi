@@ -1,0 +1,16 @@
+{
+  "checkpoint": {
+    "repo_id": "zai-org/SCAIL-2",
+    "revision": "150cc0ca4e98e50e60b9295dacde39442fdccab2",
+    "allow_patterns": [
+      "model/1/fsdp2_rank_0000_checkpoint.pt",
+      "Wan2.1_VAE.pth",
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14-onlyvisual.pth",
+      "umt5-xxl/*"
+    ]
+  },
+  "sampling": {
+    "sampling_image_size": [256, 480],
+    "sampling_fps": 6.6835443037974684
+  }
+}

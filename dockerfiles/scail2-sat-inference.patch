@@ -1,0 +1,327 @@
+--- a/arguments.py
++++ b/arguments.py
+@@ -90,8 +90,17 @@
+     parser = add_fsdp2_config_args(parser)
+ 
+     # Include DeepSpeed configuration arguments
+-    import deepspeed
+-    parser = deepspeed.add_config_arguments(parser)
++    try:
++        import deepspeed
++        parser = deepspeed.add_config_arguments(parser)
++    except ModuleNotFoundError as exc:
++        if exc.name != "deepspeed":
++            raise
++        # Inference uses SAT model parallelism and never constructs a
++        # DeepSpeed engine. Keep the config attribute expected by the caller
++        # while avoiding an unrelated training-only runtime dependency.
++        parser.add_argument('--deepspeed', action='store_true', default=False)
++        parser.add_argument('--deepspeed_config', type=str, default=None)
+ 
+     args = parser.parse_args(args_list)
+     args = process_config_to_args(args)
+--- a/dit_video_crossattn_sc_xc.py
++++ b/dit_video_crossattn_sc_xc.py
+@@ -88,10 +88,22 @@
+     def forward(self, hidden_states):
+         input_dtype = hidden_states.dtype
+         hidden_states = hidden_states.to(torch.float32)
+-        variance = hidden_states.pow(2).mean(-1, keepdim=True)
++        if (self.elementwise_affine and os.environ.get('SCAIL2_SLICE_FULL_CHECKPOINT') == '1' and
++                hidden_states.shape[-1] * mpu.get_model_parallel_world_size() == self.weight.numel()):
++            # SAT returns a hidden shard here with TP=2. Match the full-width
++            # RMSNorm: sum squared values across ranks, then use this rank's
++            # exact slice of the published full-width scale vector.
++            variance = hidden_states.pow(2).sum(-1, keepdim=True)
++            torch.distributed.all_reduce(variance, group=mpu.get_model_parallel_group())
++            variance = variance / self.weight.numel()
++            rank = mpu.get_model_parallel_rank()
++            scale = self.weight.narrow(0, rank * hidden_states.shape[-1], hidden_states.shape[-1])
++        else:
++            variance = hidden_states.pow(2).mean(-1, keepdim=True)
++            scale = self.weight if self.elementwise_affine else None
+         hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)
+         if self.elementwise_affine:
+-            hidden_states = self.weight * hidden_states
++            hidden_states = scale * hidden_states
+         return (hidden_states).to(input_dtype)
+ 
+     def _reduce_grads(self, grad):
+--- a/sample_video.py
++++ b/sample_video.py
+@@ -30,7 +30,7 @@
+ from torchvision import transforms
+ import shutil
+ import torch.nn.functional as F
+-from data_video import pad_last_frame, resize_for_rectangle_crop
++from inference_video_utils import pad_last_frame, resize_for_rectangle_crop
+ 
+ def load_image_to_tensor_chw_normalized(image_data):
+     # Open image using PIL
+@@ -350,9 +350,7 @@
+ 
+             if args.image2video:    # i2v 输入是图片+prompt
+                 if args.use_pose:
+-                    text_parts = text.split('@@')
+-                    text = text_parts[0]
+-                    input_dir = text_parts[1]
++                    text, input_dir, seed = text.rsplit('@@', 2)
+                     
+                     # Find reference image with multiple possible names
+                     ref_image_patterns = ['ref.jpg', 'ref.png', 'ref_image.jpg', 'ref_image.png']
+@@ -419,7 +417,11 @@
+                 decord.bridge.set_bridge("torch")
+                 vr_for_fps = VideoReader(uri=pose_path, height=-1, width=-1)
+                 driving_fps = vr_for_fps.get_avg_fps()
++                # Attempt03: sparse 33-frame driver MP4 metadata carries the effective
++                # cadence; use it for both model FPS conditioning and output encoding.
++                case_sampling_fps = driving_fps
+                 print(f"Driving video fps: {driving_fps}")
++                print(f"M002330_CASE_FPS case={os.path.basename(input_dir)} fps={case_sampling_fps}")
+                 
+                 smpl_render_video = load_video_for_pose_sample(pose_path)
+                 smpl_render_video = smpl_render_video.permute(0, 3, 1, 2) # T H W C -> T C H W
+@@ -482,6 +484,12 @@
+                 prev_history_pixel = None  # 上一段末5帧 pixel space；所有 SP rank 都要持有，作为下一段 VAE encode 的输入
+                 for seg_idx, smpl_render_segment, sam_segment in zip(range(len(smpl_segments)), smpl_segments, sam_segments):
+                     print("Processing segment %d / %d" % (seg_idx+1, len(smpl_segments)))
++                    if os.environ.get('SCAIL2_COMPONENT_OFFLOAD') == '1':
++                        # The author VAE must encode several 81-frame inputs.
++                        # Move the denoiser out before that stage, then restore
++                        # it after the visual and text encoders finish below.
++                        model.model.cpu()
++                        torch.cuda.empty_cache()
+                     # VAE编码
+                     if model.i2v_encode_video:          # wan的模式,不需要再重复或者替换第一帧
+                         assert args.use_pose, 'wan for not using pose has not been merged into this version'
+@@ -515,6 +523,10 @@
+ 
+                     T = smpl_render_latent.shape[1]
+                     C, H, W = image.shape[2], image.shape[3], image.shape[4]
++                    # Attempt04 shape audit: query/RoPE token counts must match.
++                    _pose_q = T * (H // 2) * (W // 2) // 4
++                    _pose_rope = T * ((H // 2) // 2) * ((W // 2) // 2)
++                    print(f"M002330_LATENT_GRID case={os.path.basename(input_dir)} pose_latent={tuple(smpl_render_latent.shape)} ref_latent={tuple(image.shape)} query_pose_tokens={_pose_q} rope_pose_tokens={_pose_rope}", flush=True)
+ 
+ 
+                     # 处理历史帧
+@@ -537,6 +549,9 @@
+                         print(f"History latent shape: {history_latent.shape}, mask shape: {history_mask.shape}")
+ 
+ 
++                    if os.environ.get('SCAIL2_COMPONENT_OFFLOAD') == '1':
++                        model.model.cpu()
++                        torch.cuda.empty_cache()
+                     if model.use_i2v_clip:
+                         model.i2v_clip.model.to('cuda')
+                         image_clip_features = model.i2v_clip.visual(ori_image.permute(0, 2, 1, 3, 4))  # btchw -> bcthw
+@@ -577,6 +592,9 @@
+                         force_uc_zero_embeddings=force_uc_zero_embeddings,
+                     )
+                     model.conditioner.embedders[0].cpu()
++                    if os.environ.get('SCAIL2_COMPONENT_OFFLOAD') == '1':
++                        torch.cuda.empty_cache()
++                        model.model.to('cuda')
+ 
+                     for k in c:
+                         if not k == "crossattn":
+@@ -624,13 +642,15 @@
+                     if args.multi_cond_cfg:
+                         raise NotImplementedError("Multi Cond CFG does't work well")
+                     else:
++                        from sat.arguments import set_random_seed
++                        set_random_seed(int(seed))
+                         samples_z = sample_func(
+                             c,
+                             uc = uc,
+                             batch_size = 1,
+                             shape = (T, C, H, W),
+                             ofs = torch.tensor([2.0]).to('cuda'),
+-                            fps = torch.tensor([args.sampling_fps]).to('cuda'),
++                            fps = torch.tensor([case_sampling_fps]).to('cuda'),
+                         )
+                     if mpu.get_sequence_parallel_rank() == 0:
+                         samples_z = samples_z.permute(0, 2, 1, 3, 4).contiguous()
+--- a/configs/sampling/wan_pose_14Bsc_xc_txt.yaml
++++ b/configs/sampling/wan_pose_14Bsc_xc_txt.yaml
+@@ -2,7 +2,7 @@
+   mode: inference
+   i2v_encode_video: True
+   latent_channels: 16
+-  load: SCAIL-2/model
++  load: /out/model-overlay/model
+   fsdp2_ckpt: True
+   batch_size: 1
+   input_type: txt
+--- a/configs/video_model/Wan2.1-i2v-14Bsc-pose-xc-latent.yaml
++++ b/configs/video_model/Wan2.1-i2v-14Bsc-pose-xc-latent.yaml
+@@ -49,7 +49,7 @@
+         max_sequence_length: 64
+         layernorm_order: pre
+         skip_init: false
+-        model_parallel_size: 1
++        model_parallel_size: 2
+         is_decoder: True
+ 
+       modules:
+@@ -85,19 +85,19 @@
+             legacy_ucg_val: ""
+             target: sgm.modules.encoders.umt5.T5EncoderModel
+             params:
+-              checkpoint_path: SCAIL-2/umt5-xxl/models_t5_umt5-xxl-enc-bf16.pth
+-              tokenizer_path: SCAIL-2/umt5-xxl
++              checkpoint_path: /model/umt5-xxl/models_t5_umt5-xxl-enc-bf16.pth
++              tokenizer_path: /model/umt5-xxl
+               max_length: 512
+ 
+   i2v_clip_config:
+     target: sgm.modules.encoders.clip.CLIPModel
+     params:
+-      checkpoint_path: SCAIL-2/models_clip_open-clip-xlm-roberta-large-vit-huge-14-onlyvisual.pth
++      checkpoint_path: /model/models_clip_open-clip-xlm-roberta-large-vit-huge-14-onlyvisual.pth
+ 
+   first_stage_config:
+     target : sgm.models.wan_vae.WanVAE
+     params:
+-      vae_pth: SCAIL-2/Wan2.1_VAE.pth
++      vae_pth: /model/Wan2.1_VAE.pth
+       dtype: torch.bfloat16
+ 
+   loss_fn_config:
+--- a/sat/__init__.py
++++ b/sat/__init__.py
+@@ -2,12 +2,8 @@
+ from .tokenization import get_tokenizer
+ from .model import AutoModel
+ 
+-try:
+-    from .training.deepspeed_training import training_main
+-except ModuleNotFoundError as e:
+-    if 'deepspeed' in str(e):
+-        from sat.helpers import print_rank0
+-        print_rank0('DeepSpeed Not Installed, you cannot import training_main from sat now.', level="WARNING")
+-    else:
+-        raise e
++def training_main(*args, **kwargs):
++    """Load training-only dependencies when training is actually requested."""
++    from .training.deepspeed_training import training_main as run_training
++    return run_training(*args, **kwargs)
+ __version__ = '0.4.11'
+--- a/sat/model/base_model.py
++++ b/sat/model/base_model.py
+@@ -395,6 +395,7 @@
+     
+ def get_model(args, model_cls, **kwargs):
+     """Build the model."""
++    import os
+     import torch
+     from sat.helpers import print_rank0,print_all
+     from sat import mpu
+@@ -434,7 +435,15 @@
+         try: # TODO: is this useful?
+             if not hasattr(args, 'device'):
+                 args.device = torch.cuda.current_device() if torch.cuda.is_available() else 'cpu'
+-            model = model.to(args.device)
++            if os.environ.get('SCAIL2_COMPONENT_OFFLOAD') == '1' and args.mode == 'inference':
++                # Keep the author T5 and visual encoder on CPU between their
++                # dedicated encoding stages. Only the denoiser and VAE need
++                # to be resident for video sampling.
++                model.model.to(args.device)
++                # WanVAE is a wrapper, not an nn.Module. Its constructor has
++                # already placed the inner VAE and normalization on CUDA.
++            else:
++                model = model.to(args.device)
+             print(f'successfully moved model to device: {args.device}')
+         except Exception as e:
+             print_all(e)    
+--- a/sat/model/transformer.py
++++ b/sat/model/transformer.py
+@@ -18,6 +18,7 @@
+ 
+ import math
+ import copy
++import os
+ import torch
+ import torch.nn.functional as F
+ 
+@@ -574,7 +575,12 @@
+     def forward(self, input_ids, position_ids, attention_mask, *,
+                 output_hidden_states=False, **kw_args):
+         # sanity check
+-        from sat.training.deepspeed_training import _fsdp2_enabled
++        if os.environ.get('SCAIL2_INFERENCE_NO_TRAINING_IMPORT') == '1':
++            # Inference does not activate training FSDP2. Importing the
++            # training entrypoint here would unnecessarily require wandb.
++            _fsdp2_enabled = False
++        else:
++            from sat.training.deepspeed_training import _fsdp2_enabled
+         assert len(input_ids.shape) >= 2
+         batch_size, query_length = input_ids.shape[:2]
+ 
+--- a/sat/training/model_io.py
++++ b/sat/training/model_io.py
+@@ -378,7 +378,7 @@
+                 torch.distributed.get_rank(), checkpoint_name))
+             
+     # load state_dict into CPU        
+-    sd = torch.load(checkpoint_name, map_location='cpu')
++    sd = torch.load(checkpoint_name, map_location='cpu', weights_only=False, mmap=True)
+ 
+     # if given `prefix`, load a speficic prefix in the checkpoint, e.g. encoder
+     new_sd = {'module':{}}
+@@ -394,6 +394,55 @@
+         module = model.module
+     else: # inference without deepspeed or FSDP2
+         module = model
++
++    # The published SCAIL-2 FSDP2 file contains full tensors from a
++    # model-parallel-size=1 run. For two A100s, materialize the exact SAT
++    # tensor-parallel slices in memory before loading; never skip a mismatch.
++    if os.environ.get('SCAIL2_SLICE_FULL_CHECKPOINT') == '1':
++        tp_rank = mpu.get_model_parallel_rank()
++        tp_size = mpu.get_model_parallel_world_size()
++        if tp_size != 2:
++            raise RuntimeError(f'SCAIL2 slicing requires TP=2, got {tp_size}')
++        target_shapes = {k: tuple(v.shape) for k, v in module.named_parameters()}
++        target_shapes.update({k: tuple(v.shape) for k, v in module.named_buffers()})
++        sliced = 0
++        for key, tensor in list(sd['module'].items()):
++            target = target_shapes.get(key)
++            if target is None or tuple(tensor.shape) == target:
++                continue
++            source = tuple(tensor.shape)
++            if len(source) != len(target):
++                raise RuntimeError(f'Cannot TP-slice {key}: {source} -> {target}')
++            differing = [i for i, (a, b) in enumerate(zip(source, target)) if a != b]
++            if len(differing) != 1 or source[differing[0]] != 2 * target[differing[0]]:
++                raise RuntimeError(f'Unexpected TP shape {key}: {source} -> {target}')
++            axis = differing[0]
++            if key.endswith('attention.query_key_value.weight') or key.endswith('attention.query_key_value.bias'):
++                if axis != 0:
++                    raise RuntimeError(f'Unexpected QKV axis: {key}')
++                groups = 3
++            elif (key.endswith('cross_attention.key_value.weight') or
++                  key.endswith('cross_attention.key_value.bias') or
++                  'clip_feature_key_value_list.' in key):
++                if axis != 0:
++                    raise RuntimeError(f'Unexpected KV axis: {key}')
++                groups = 2
++            else:
++                groups = 1
++            if source[axis] % (groups * tp_size):
++                raise RuntimeError(f'Non-divisible TP groups: {key}')
++            group_width = source[axis] // groups
++            part_width = group_width // tp_size
++            parts = [tensor.narrow(axis, g * group_width + tp_rank * part_width, part_width)
++                     for g in range(groups)]
++            replacement = torch.cat(parts, dim=axis) if groups > 1 else parts[0].contiguous()
++            if tuple(replacement.shape) != target:
++                raise RuntimeError(f'Wrong TP result {key}: {tuple(replacement.shape)} != {target}')
++            sd['module'][key] = replacement
++            sliced += 1
++        if sliced != 520:
++            raise RuntimeError(f'Expected 520 published TP tensors, sliced {sliced}')
++        print_all(f'SCAIL2_SLICED_CHECKPOINT rank={tp_rank} tensors={sliced}')
+ 
+     # only load module, other hyperparameters are just for recording.
+     missing_keys, unexpected_keys = module.load_state_dict(sd['module'], strict=False)

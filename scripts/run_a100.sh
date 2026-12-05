@@ -2369,6 +2369,16 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-scail2-sat)
+                required_label=io.github.aca-lab.tianyi.scail2-sat
+                required_value=1
+                scail=/opt/tianyi/scail2-sat
+                runtime_env=(--shm-size=32g
+                             -e PYTHONPATH="$scail:$scail/deps:/opt/tianyi/transformers457:/opt/tianyi/mtvcraft/deps:/opt/tianyi/flash-attn"
+                             -e SCAIL2_COMPONENT_OFFLOAD=1 -e SCAIL2_SLICE_FULL_CHECKPOINT=1
+                             -e SCAIL2_INFERENCE_NO_TRAINING_IMPORT=1
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-kdtalker)
                 required_label=io.github.aca-lab.tianyi.kdtalker
                 required_value=1

@@ -92,7 +92,11 @@ def main():
             annotation["prompt_en"],
             annotation["image_name"],
             annotation["dimension"],
-        ) != (fixture["prompt"], fixture["image_name"], fixture["dimensions"]):
+        ) != (
+            fixture["prompt"],
+            fixture["image_name"],
+            fixture.get("dimensions", list(DIMENSIONS)),
+        ):
             raise ValueError(
                 f"Annotation differs from frozen row {fixture['source_manifest_row']}"
             )
@@ -114,7 +118,7 @@ def main():
             raise ValueError(
                 f"{video.name} has {frames} frames, expected {args.expected_frames}"
             )
-        alias = videos / (fixture["prompt"] + "-0.mp4")
+        alias = videos / (fixture.get("video_alias", fixture["prompt"]) + "-0.mp4")
         if not alias.is_symlink():
             alias.symlink_to(video)
         annotation["video_list"] = [str(alias)]

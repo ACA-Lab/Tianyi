@@ -5326,6 +5326,28 @@ RUN root=/opt/tianyi/mtvcraft \
     && rm /tmp/mtvcraft-local-audio.patch
 LABEL io.github.aca-lab.tianyi.mtvcraft=1
 
+# SCAIL-2 uses the SAT sampler and SAM2 for X-Dance condition masks.
+ARG SCAIL2_SAT_REVISION=ac63f8eb369e2f4fac2ce273ead0ae7e602c3919
+ARG SCAIL2_SAM_REVISION=2b90b9f5ceec907a1c18123530e92e794ad901a4
+COPY scail2-sat-inference.patch /tmp/scail2-sat-inference.patch
+RUN root=/opt/tianyi/scail2-sat \
+    && source="SCAIL-2-$SCAIL2_SAT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zai-org/SCAIL-2/tar.gz/$SCAIL2_SAT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/arguments.py" "$source/data_video.py" "$source/diffusion_video.py" \
+            "$source/dit_video_crossattn_sc_xc.py" "$source/sample_video.py" "$source/sat" "$source/sgm" \
+            "$source/configs" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/scail2-sat-inference.patch \
+    && python=/opt/python310/bin/python \
+    && SAM2_BUILD_CUDA=0 "$python" -m pip install --no-deps --no-build-isolation --target "$root/deps" \
+        "SAM-2 @ https://codeload.github.com/facebookresearch/sam2/tar.gz/$SCAIL2_SAM_REVISION" \
+    && "$python" -m pip install --no-deps --target "$root/deps" \
+        hydra-core==1.3.2 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        decord==0.6.0 moviepy==2.2.1 proglog==0.1.12 python-dotenv==1.0.1 \
+    && rm /tmp/scail2-sat-inference.patch
+LABEL io.github.aca-lab.tianyi.scail2-sat=1
+
 # KDTalker uses the pinned LivePortrait and Diffusers runtimes.
 ARG KDTALKER_REVISION=f78bf4c9c48d5ee639f45249be86977f7ef5a8dd
 COPY kdtalker-inference.patch /tmp/kdtalker-inference.patch
