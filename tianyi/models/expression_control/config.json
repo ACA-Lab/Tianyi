@@ -1,0 +1,18 @@
+{
+  "repo_id": "black-forest-labs/FLUX.2-klein-9B",
+  "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216",
+  "lora": {
+    "repo_id": "NO8D/ExpressionControl",
+    "revision": "84eaa1837b0cc47315bb2e887c6fb93b29753854",
+    "weight_name": "happy.safetensors",
+    "adapter_name": "expression_happy",
+    "weight": 1.0
+  },
+  "sampling": {
+    "generator_device": "cuda",
+    "width": 768,
+    "height": 768,
+    "num_inference_steps": 4,
+    "guidance_scale": 1.0
+  }
+}
