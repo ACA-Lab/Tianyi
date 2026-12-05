@@ -24,6 +24,7 @@
   },
   "sampling": {
     "generator_device": "cpu",
+    "negative_prompt": "",
     "width": 512,
     "height": 512,
     "num_inference_steps": 50,
