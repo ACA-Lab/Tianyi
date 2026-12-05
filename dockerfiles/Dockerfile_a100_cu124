@@ -6196,3 +6196,6 @@ RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/scen
         fonttools==4.65.0 kiwisolver==1.5.1 pyparsing==3.3.2 python-dateutil==2.9.0.post0 \
     && rm -rf /tmp/scenedreamer-wheels
 LABEL io.github.aca-lab.tianyi.scenedreamer=1
+
+RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/pandas         pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4     && PYTHONPATH=/opt/tianyi/pandas:/opt/tianyi/parquet19 /opt/python310/bin/python -c         'import pandas, pyarrow.parquet'
+LABEL io.github.aca-lab.tianyi.reactivegwm=1

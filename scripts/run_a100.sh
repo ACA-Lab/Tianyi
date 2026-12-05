@@ -1446,6 +1446,11 @@ case "$profile" in
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
                 ;;
+            a100-cu124-reactivegwm)
+                required_label=io.github.aca-lab.tianyi.reactivegwm
+                required_value=1
+                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/pandas:/opt/tianyi/parquet19:/opt/tianyi/flash-attn)
+                ;;
             a100-cu124-wan22-native)
                 required_label=io.github.aca-lab.tianyi.wan22-native
                 required_value=1

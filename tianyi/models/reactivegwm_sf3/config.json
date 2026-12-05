@@ -1,0 +1,35 @@
+{
+  "source": {
+    "repo": "YeyingLab/ReactiveGWM",
+    "revision": "2d30f7a81507d9ba32edbbfadf412c77202a6280"
+  },
+  "checkpoint": {
+    "repo_id": "YeyingLab/ReactiveGWM-Models",
+    "revision": "09d5c731fc31c49300356a29d19dd1fab73457a6",
+    "filename": "SF3/ReactiveGWM_transfer.safetensors"
+  },
+  "base": {
+    "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+    "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    "allow_patterns": [
+      "Wan2.2_VAE.pth",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*"
+    ]
+  },
+  "sampling": {
+    "num_frames": 101,
+    "num_inference_steps": 30,
+    "cfg_scale": 5.0,
+    "action_cfg_scale": 1.0
+  },
+  "fps": 20,
+  "cases": [
+    "control/01",
+    "control/02",
+    "defense/01",
+    "defense/02",
+    "offense/01",
+    "offense/02"
+  ]
+}
