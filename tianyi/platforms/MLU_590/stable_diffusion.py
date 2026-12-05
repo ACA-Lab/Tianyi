@@ -12,15 +12,19 @@ from tianyi.models.text_to_image import generate_image, run_cli
 MODELS = Path(__file__).resolve().parents[2] / "models"
 
 
+def load_pretrained(config, scheduler):
+    pipeline = load_sd_pipeline(config, device="mlu:0")
+    if scheduler is not None:
+        pipeline.scheduler = scheduler.from_config(pipeline.scheduler.config)
+    return pipeline
+
+
 def load_pipeline(config, scheduler):
     torch.set_num_threads(8)
     torch.set_float32_matmul_precision("highest")
     torch.backends.mlu.matmul.allow_tf32 = False
     torch.backends.mlu.custom.allow_tf32 = True
-    pipeline = load_sd_pipeline(config, device="mlu:0")
-    if scheduler is not None:
-        pipeline.scheduler = scheduler.from_config(pipeline.scheduler.config)
-    return pipeline
+    return load_pretrained(config, scheduler)
 
 
 def generate(pipe, prompt, **sampling):
@@ -37,9 +41,9 @@ def run(model, description, *, scheduler=None):
     )
 
 
-def run_pretrained(model, description):
+def run_pretrained(model, description, *, scheduler=None):
     run_cli(
-        partial(load_sd_pipeline, device="mlu:0"),
+        partial(load_pretrained, scheduler=scheduler),
         MODELS / model / "config.json",
         description,
     )
