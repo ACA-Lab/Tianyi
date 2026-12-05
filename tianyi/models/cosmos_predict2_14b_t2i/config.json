@@ -1,0 +1,34 @@
+{
+  "checkpoint": {
+    "repo_id": "nv-community/Cosmos-Predict2-14B-Text2Image",
+    "revision": "b7e38c7d62ab6785cc5cc604e075cad8239b710d",
+    "files": {
+      "scheduler/scheduler_config.json": "7b2bc908263c1d074dad95779ca3840c1dc232b668ef6c872971a48cec26e10a",
+      "text_encoder/config.json": "e9c37563fd32cd99089f494b711d55cc84c409527c287733af8427e5463c6b04",
+      "text_encoder/model-00001-of-00002.safetensors": "d90c625c136567ef62dc13d7fde0d54393a2b08e7400b3594d38c6a9ba12f897",
+      "text_encoder/model-00002-of-00002.safetensors": "30dea2006604226b944972536b9fc1ae40e3ef39b844140641cc450af5490158",
+      "text_encoder/model.safetensors.index.json": "56d18c8e7db19b994a1d8101da8a16c3b9ca692b3039d54087f057848f72b159",
+      "tokenizer/special_tokens_map.json": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+      "tokenizer/spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "tokenizer/tokenizer.json": "71c33c3bf57bf2e19b4f8ac686ad8d182a79f7cd1a4921889437c453420223f1",
+      "tokenizer/tokenizer_config.json": "2632d1edd2266f6ca61b44dd2a5b74492fa009b9c793a294a80b724aef34ba3b",
+      "transformer/config.json": "09850ed38ee9aedf5a321dba7bed3d5e182943826a2fbad4bcf60a315b10f2de",
+      "transformer/diffusion_pytorch_model-00001-of-00006.safetensors": "ce679606459d17404c76f4829315769c50cbe40ddee9ae76c47a706ed0a149c8",
+      "transformer/diffusion_pytorch_model-00002-of-00006.safetensors": "cbbec27e73a590bb754dd9162c4126834459dea4d19aca00d3f4999d1ae9e21a",
+      "transformer/diffusion_pytorch_model-00003-of-00006.safetensors": "4f3a981d3de7bdc61e343016a2d88f7cd4ce36b7bf1854fc1e093b62c9d1f36e",
+      "transformer/diffusion_pytorch_model-00004-of-00006.safetensors": "3564e845b2b14aeea14a0287e5583c146f3e800f2daefaf60c0dde7d1d64dc88",
+      "transformer/diffusion_pytorch_model-00005-of-00006.safetensors": "71f3848d349c09aa1dd4a5ff9efcd48c1f7d2f2c6049a70e6666c3b846272e8c",
+      "transformer/diffusion_pytorch_model-00006-of-00006.safetensors": "83a29053cca3f58344809ab2d04593eff119e0e589b25347451cfaff8402892a",
+      "transformer/diffusion_pytorch_model.safetensors.index.json": "e25d25f0b04046a64bea067bef064efcb69f9997fa6497ec900416e9ee813888",
+      "vae/config.json": "2fd4d39e7fa6b374584162a6eda5a88fbc66eea54e8490d7c0ef3353d438f97b",
+      "vae/diffusion_pytorch_model.safetensors": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793"
+    }
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "generator_device": "cpu"
+  }
+}
