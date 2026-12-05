@@ -12,3 +12,11 @@ features feed FID and cubic KID. KID uses 100 subsets of 50 images.
 
 The scores describe this cross-collection sample. The OmniArt training
 image list is unavailable.
+
+## MLU590
+
+```bash
+python3 evaluation/nga_omniart/evaluate_MLU590.py --model stylegan2_omniart
+```
+
+Generation and Inception feature extraction use the shared MLU590 image.

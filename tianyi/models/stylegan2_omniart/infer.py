@@ -11,7 +11,7 @@ from PIL import Image
 
 
 @torch.inference_mode()
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -28,13 +28,15 @@ def main():
                 "OmniArt checkpoint does not match the published generator"
             )
         source.seek(0)
-        model = torch.load(source, map_location="cpu", weights_only=False).eval().cuda()
+        model = (
+            torch.load(source, map_location="cpu", weights_only=False).eval().to(device)
+        )
 
     torch.set_num_threads(4)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for index in range(args.count):
         generator = torch.Generator(device="cpu").manual_seed(args.seed + index)
-        latent = torch.randn((1, model.z_dim), generator=generator).cuda()
+        latent = torch.randn((1, model.z_dim), generator=generator).to(device)
         image = model(latent, None, noise_mode="const")[0]
         pixels = (image.clamp(-1, 1).permute(1, 2, 0) + 1) * 127.5
         Image.fromarray(pixels.to(torch.uint8).cpu().numpy()).save(

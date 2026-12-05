@@ -396,4 +396,11 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/terdit_MLU590.patch \
     && rm /tmp/terdit.tgz
 
+ARG STYLEGAN3_OMNIART_REVISION=c233a919a6faee6e36a316ddd4eddababad1adf9
+RUN mkdir -p /opt/tianyi/stylegan3-omniart \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/NVlabs/stylegan3/tar.gz/$STYLEGAN3_OMNIART_REVISION" -o /tmp/stylegan3-omniart.tgz \
+    && tar -xzf /tmp/stylegan3-omniart.tgz -C /opt/tianyi/stylegan3-omniart --strip-components=1 --wildcards \
+        '*/training/networks_stylegan2.py' '*/torch_utils/*' '*/dnnlib/*' '*/LICENSE.txt' \
+    && rm /tmp/stylegan3-omniart.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
