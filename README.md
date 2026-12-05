@@ -1182,6 +1182,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Nunchaku SDXL (M001396)](tianyi/models/nunchaku_sdxl/) | [infer.py](tianyi/models/nunchaku_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5875 |
 | [Nunchaku Z-Image Turbo (M001397)](tianyi/models/nunchaku_z_image_turbo/) | [infer.py](tianyi/models/nunchaku_z_image_turbo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |
 | [Beyond Reality Super Z-Image 3.0 BF16 (M001398)](tianyi/models/beyond_reality_z_image/) | [infer.py](tianyi/models/beyond_reality_z_image/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.925 |
+| [Anything F222 Elysium (M001399)](tianyi/models/anything_f222_elysium/) | [infer.py](tianyi/models/anything_f222_elysium/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.74375 |
 | [AnyFlow FAR Wan 1.3B (M001400)](tianyi/models/anyflow_far_wan_13b/) | [infer.py](tianyi/models/anyflow_far_wan_13b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.721789 |
 | [AnyFlow FAR Wan 14B (M001401)](tianyi/models/anyflow_far_wan_14b/) | [infer.py](tianyi/models/anyflow_far_wan_14b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.704897 |
 | [AnyFlow Wan 1.3B (M001402)](tianyi/models/anyflow_wan_13b/) | [infer.py](tianyi/models/anyflow_wan_13b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.686506 |
