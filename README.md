@@ -885,6 +885,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [UltraSharp (M001016)](tianyi/models/ultrasharp/) | [infer.py](tianyi/models/ultrasharp/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/commons_portraits/evaluate.py) | 27.224737196843787 |
 | [UltraSharpV2 (M001017)](tianyi/models/ultrasharp_v2/) | [infer.py](tianyi/models/ultrasharp_v2/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/commons_portraits/evaluate.py) | 30.261275 |
 | [LivePortrait (M001018)](tianyi/models/liveportrait/) | [infer.py](tianyi/models/liveportrait/infer.py) | [evaluate.py · Author example face-crop SSIM](evaluation/liveportrait/evaluate.py) | 0.6328098635279985 |
+| [MemFlow (M001019)](tianyi/models/memflow/) | [infer.py](tianyi/models/memflow/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6761922143100959 |
 | [ShotStream (M001020)](tianyi/models/shotstream/) | [infer.py](tianyi/models/shotstream/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.642734 |
 | [SVG-T2I (M001022)](tianyi/models/svg_t2i/) | [infer.py](tianyi/models/svg_t2i/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8375 |
 | [Kohbanye Pixel Art Style (M001023)](tianyi/models/kohbanye_pixel_art_style/) | [infer.py](tianyi/models/kohbanye_pixel_art_style/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |

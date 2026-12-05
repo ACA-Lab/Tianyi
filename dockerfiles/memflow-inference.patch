@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+--- a/inference.py
++++ b/inference.py
+@@ -15,7 +15,6 @@
+ from pipeline import (
+     CausalInferencePipeline,
+ )
+-from utils.dataset import TextDataset
+ from utils.misc import set_seed
+ 
+ from utils.memory import gpu, get_cuda_free_memory_gb, DynamicSwapInstaller, log_gpu_memory
+@@ -138,8 +137,10 @@
+ pipeline.generator.to(device=device)
+ pipeline.vae.to(device=device)
+ 
+-extended_prompt_path = config.data_path
+-dataset = TextDataset(prompt_path=config.data_path, extended_prompt_path=extended_prompt_path)
++dataset = [
++    {"idx": idx, "prompts": prompt}
++    for idx, prompt in enumerate(config.request_prompts)
++]
+ num_prompts = len(dataset)
+ print(f"Number of prompts: {num_prompts}")
+ 
+@@ -191,6 +192,7 @@
+     else:
+         prompts = [prompt] * config.num_samples
+ 
++    set_seed(config.request_seeds[idx])
+     sampled_noise = torch.randn(
+         [config.num_samples, config.num_output_frames, 16, 60, 104], device=device, dtype=torch.bfloat16
+     )

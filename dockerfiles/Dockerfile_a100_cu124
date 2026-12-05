@@ -5967,3 +5967,15 @@ RUN root=/opt/tianyi/open-sora-plan-v13 \
         'from opensora.utils.sample_utils import init_gpu_env, prepare_pipeline' \
     && rm /tmp/open-sora-plan.tar.gz /tmp/open-sora-plan-v13.patch
 LABEL io.github.aca-lab.tianyi.open-sora-plan-v13=1
+
+ARG MEMFLOW_REVISION=7ed514771f5add2af7cc60889e8310ce2b70ab1e
+COPY memflow-inference.patch /tmp/
+RUN root=/opt/tianyi/memflow \
+    && source="MemFlow-$MEMFLOW_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/KlingAIResearch/MemFlow/tar.gz/$MEMFLOW_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference.py" \
+            "$source/pipeline" "$source/utils" "$source/wan" "$source/model" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/memflow-inference.patch \
+    && rm /tmp/memflow-inference.patch
+LABEL io.github.aca-lab.tianyi.memflow=1
