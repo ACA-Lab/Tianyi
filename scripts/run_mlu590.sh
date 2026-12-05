@@ -169,6 +169,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --comfy-moefussion)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e TIANYI_MLU_MOEFUSSION=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
     --comfy-ltx-control)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_CONTROL=1)
         shift

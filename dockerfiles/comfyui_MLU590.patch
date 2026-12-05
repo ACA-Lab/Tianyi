@@ -9,14 +9,25 @@
 +        # Equivalent to -logit(sigma), expressed with MLU-supported log.
 +        return (sigma / (1 - sigma)).log().neg()
      return sigma.log().neg()
- 
- 
+
+
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -2062,11 +2062,11 @@
+@@ -150,6 +150,10 @@
+ except:
+     mlu_available = False
+
++if mlu_available and os.environ.get("TIANYI_MLU_MOEFUSSION") == "1":
++    torch.backends.mlu.matmul.allow_tf32 = False
++    torch.backends.cnnl.allow_tf32 = False
++
+ try:
+     ixuca_available = hasattr(torch, "corex")
+ except:
+@@ -2062,11 +2066,11 @@
                  return True
              return False
- 
+
 -    props = torch.cuda.get_device_properties(device)
 -
 +    # MLU590 exposes BF16 through torch.mlu; never query the CUDA-only API.
@@ -26,6 +37,19 @@
 +        return torch.mlu.get_device_properties(device).major > 3
 +
 +    props = torch.cuda.get_device_properties(device)
- 
+
      if props.major >= 8:
          return True
+--- a/comfy/text_encoders/anima.py
++++ b/comfy/text_encoders/anima.py
+@@ -54,7 +54,9 @@
+ def te(dtype_llama=None, llama_quantization_metadata=None):
+     class AnimaTEModel_(AnimaTEModel):
+         def __init__(self, device="cpu", dtype=None, model_options={}):
+-            if dtype_llama is not None:
++            if dtype_llama is not None and (
++                dtype is None or os.environ.get("TIANYI_MLU_MOEFUSSION") != "1"
++            ):
+                 dtype = dtype_llama
+             if llama_quantization_metadata is not None:
+                 model_options = model_options.copy()
