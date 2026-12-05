@@ -6463,3 +6463,15 @@ RUN root=/opt/tianyi/fd-loss \
     && curl -fsSL "https://codeload.github.com/Jiawei-Yang/FD-Loss/tar.gz/$FD_LOSS_REVISION" \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/models" "$source/utils"
 LABEL io.github.aca-lab.tianyi.fd-loss=1
+
+ARG CUBEPART_REVISION=3c6d06ddbef3160a1e1950cb13ab63dd12a61e50
+RUN root=/opt/tianyi/cubepart \
+    && source="cube-$CUBEPART_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/Roblox/cube/tar.gz/$CUBEPART_REVISION" \
+        | tar xz -C "$root" --strip-components=2 "$source/cubepart/cube_part" "$source/cubepart/configs" \
+    && curl -fsSL "https://raw.githubusercontent.com/Roblox/cube/$CUBEPART_REVISION/LICENSE" -o "$root/LICENSE" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" fpsample==0.3.3 trimesh==4.4.9 warp-lang==1.9.1 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/hunyuan-video15/deps" /opt/python310/bin/python -c \
+        'from cube_part.pipelines import PartShapeDenoiserPipeline; from cube_part.utils.mesh import sample_surface'
+LABEL io.github.aca-lab.tianyi.cubepart=1

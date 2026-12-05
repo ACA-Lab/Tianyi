@@ -115,6 +115,14 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-cubepart|a100-cu124-cubepart-cpu)
+                required_label=io.github.aca-lab.tianyi.cubepart
+                required_value=1
+                cubepart=/opt/tianyi/cubepart
+                runtime_env=(--shm-size=12g -e TORCHDYNAMO_DISABLE=1 -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+                             -e PYTHONPATH="$cubepart:$cubepart/deps:/opt/tianyi/hunyuan-video15/deps")
+                if [[ "$profile" == *-cpu ]]; then use_gpu=false; fi
+                ;;
             a100-cu124-jit-b-fd-sim)
                 required_label=io.github.aca-lab.tianyi.fd-loss
                 required_value=1
