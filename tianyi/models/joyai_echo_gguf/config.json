@@ -34,7 +34,7 @@
       "repo_id": "realrebelai/JoyAI-Echo_GGUF",
       "revision": "e3c0bff88ada1b6b45a1814e8493de67baa5d936",
       "filename": "joyai_echo_vocoder.safetensors",
-      "folder": "vae"
+      "folder": "audio_encoders"
     }
   ],
   "custom_nodes": [
