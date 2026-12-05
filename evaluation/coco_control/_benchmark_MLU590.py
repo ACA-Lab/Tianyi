@@ -4,26 +4,21 @@ import sys
 
 from tianyi.platforms.MLU_590.controlnet_sd15_depth_coco25.runtime import configure
 
+from ._benchmark import ConditionImage, run
+from .learned_lines import load_method
 
-def main():
-    mode, model = sys.argv[1:]
-    if model == "controlnet_sd15_depth_coco25":
+
+def load_protocol(name):
+    if name == "depth":
         configure()
         from .depth import RelativeDepth
 
-        protocol = RelativeDepth(device="mlu:0", use_fast=False)
-    else:
-        import torch_mlu  # noqa: F401
+        return RelativeDepth(device="mlu:0", use_fast=False)
 
-        from ._benchmark import ConditionImage
-        from .learned_lines import load_method
+    import torch_mlu  # noqa: F401
 
-        protocol = ConditionImage(load_method("lineart", device="mlu:0"))
-
-    from ._benchmark import run
-
-    run(mode, model, protocol=protocol)
+    return ConditionImage(load_method(name, device="mlu:0"))
 
 
 if __name__ == "__main__":
-    main()
+    run(*sys.argv[1:], protocol_loader=load_protocol)

@@ -95,12 +95,11 @@ def score(output, protocol, *, numpy_mean=False):
     print(result["mean"])
 
 
-def run(mode, model, *, protocol=None):
+def run(mode, model, *, protocol_loader=load_protocol):
     config = json.loads(
         (HERE.parents[1] / "tianyi/models" / model / "config.json").read_text()
     )
-    if protocol is None:
-        protocol = load_protocol(config["coco_condition"])
+    protocol = protocol_loader(config["coco_condition"])
     if mode == "prepare":
         fixtures = json.loads(
             (HERE / config.get("condition_fixtures", "samples.json")).read_text()
