@@ -24,3 +24,11 @@ The archived A100 run for `ltx_audio_reactive` decoded all 15 videos and scored 
 | Temporal flickering | 10 | 0.960247 |
 | Motion smoothness | 5 | 0.985934 |
 | Dynamic degree | 5 | 0.600000 |
+
+## MLU590
+
+```bash
+python3 evaluation/vbench_i2v/evaluate_MLU590.py --model wan21_vace_14b
+```
+
+Build the [MLU590 image](../../dockerfiles/README.md#mlu590-images) before running. The same 15 fixtures are scored on MLU and saved under `outputs/<model>/vbench-i2v15-mlu590/`.
