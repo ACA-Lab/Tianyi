@@ -1717,6 +1717,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Step1X-Edit i1258 (M001963)](tianyi/models/step1x_edit_i1258/) | [infer.py](tianyi/models/step1x_edit_i1258/infer.py) | [evaluate.py · ImgEdit Judge](evaluation/imgedit/evaluate.py) | 0.69 |
 | [Step1X-Edit v1.2 (M001964)](tianyi/models/step1x_edit_v1p2/) | [infer.py](tianyi/models/step1x_edit_v1p2/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.758 |
 | [Step1X-Edit v1.2 Preview (M001965)](tianyi/models/step1x_edit_v1p2_preview/) | [infer.py](tianyi/models/step1x_edit_v1p2_preview/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.746 |
+| [StepVideo T2V (M001966)](tianyi/models/stepvideo_t2v/) | [infer.py](tianyi/models/stepvideo_t2v/infer.py) | [evaluate.py · VBench T2V proxy](evaluation/vbench_t2v/evaluate.py) | 0.6845655945185676 |
 | [Animov 0.1.1 (M001968)](tianyi/models/animov_0_1_1/) | [infer.py](tianyi/models/animov_0_1_1/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.644666 |
 | [Animov 512x (M001969)](tianyi/models/animov_512x/) | [infer.py](tianyi/models/animov_512x/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.431368 |
 | [FLUX Animex v2 LoRA (M001970)](tianyi/models/strangerzone_flux_animex_v2/) | [infer.py](tianyi/models/strangerzone_flux_animex_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.91875 |

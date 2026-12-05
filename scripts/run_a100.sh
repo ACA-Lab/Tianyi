@@ -3030,6 +3030,14 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8)
                 ;;
+            a100-cu124-stepvideo-t2v)
+                required_label=io.github.aca-lab.tianyi.stepvideo-t2v
+                required_value=1
+                GPU_ID=${GPU_ID:-0,1,2,3}
+                runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/stepvideo-t2v:/opt/tianyi/stepvideo-t2v/deps:/opt/tianyi/one-to-all/deps
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e OMP_NUM_THREADS=8
+                             -e TOKENIZERS_PARALLELISM=false)
+                ;;
             a100-cu124-cogvideo-sat)
                 required_label=io.github.aca-lab.tianyi.cogvideo-sat
                 required_value=1

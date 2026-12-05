@@ -5875,3 +5875,24 @@ RUN root=/opt/tianyi/cogvideo-sat \
         'import sample_video; import dit_video_concat; from vae_modules.autoencoder import VideoAutoencoderInferenceWrapper' \
     && rm /tmp/cogvideo-sat.tar.gz /tmp/cogvideo-sat-a100.patch
 LABEL io.github.aca-lab.tianyi.cogvideo-sat=1
+
+# StepVideo uses the Torch 2.5 Optimus ABI with the author's native API and TP workers.
+ARG STEPVIDEO_T2V_REVISION=675e08c0dd08aaf60b4da1a2ce57e9bd0d8af31c
+COPY stepvideo-t2v-a100.patch xfuser-cpu-import.patch /tmp/
+RUN root=/opt/tianyi/stepvideo-t2v \
+    && source="Step-Video-T2V-$STEPVIDEO_T2V_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/stepfun-ai/Step-Video-T2V/tar.gz/$STEPVIDEO_T2V_REVISION" -o /tmp/stepvideo-t2v.tar.gz \
+    && tar -xzf /tmp/stepvideo-t2v.tar.gz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/api" "$source/stepvideo" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stepvideo-t2v-a100.patch \
+    && /opt/python310/bin/python -m pip install --target "$root/deps" \
+        flask==3.0.3 flask-restful==0.3.10 aiohttp==3.13.2 beautifulsoup4==4.14.3 ffmpeg-python==0.2.0 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        xfuser==0.4.2rc2 distvae==0.1.0 yunchang==0.6.0 \
+        transformers==4.48.2 tokenizers==0.21.0 diffusers==0.36.0 \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/xfuser-cpu-import.patch \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/one-to-all/deps" /opt/python310/bin/python -c \
+        'from stepvideo.diffusion.video_pipeline import StepVideoPipeline; from xfuser.model_executor.models.customized.step_video_t2v.tp_applicator import TensorParallelApplicator' \
+    && rm /tmp/stepvideo-t2v.tar.gz /tmp/stepvideo-t2v-a100.patch /tmp/xfuser-cpu-import.patch
+LABEL io.github.aca-lab.tianyi.stepvideo-t2v=1
