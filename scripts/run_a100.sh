@@ -2152,6 +2152,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lvd -e OMP_NUM_THREADS=4)
                 ;;
+            a100-cu124-stable-velocity)
+                required_label=io.github.aca-lab.tianyi.stable-velocity
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/stable-velocity/StableVM:/opt/tianyi/huggingnft
+                             -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+                ;;
             a100-cu124-imm)
                 required_label=io.github.aca-lab.tianyi.imm
                 required_value=1

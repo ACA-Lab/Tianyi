@@ -5330,3 +5330,12 @@ RUN root=/opt/tianyi/imm \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/dnnlib" \
             "$source/torch_utils" "$source/training" "$source/configs/im256_generate_images.yaml"
 LABEL io.github.aca-lab.tianyi.imm=1
+
+# Stable Velocity uses the original SiT layers and SDE sampler.
+ARG STABLE_VELOCITY_REVISION=e7d620ad60b01f5dcddebb79a8c9203c61c96600
+RUN root=/opt/tianyi/stable-velocity \
+    && source="StableVelocity-$STABLE_VELOCITY_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/linYDTHU/StableVelocity/tar.gz/$STABLE_VELOCITY_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/StableVM/models/sit.py" "$source/StableVM/samplers.py"
+LABEL io.github.aca-lab.tianyi.stable-velocity=1
