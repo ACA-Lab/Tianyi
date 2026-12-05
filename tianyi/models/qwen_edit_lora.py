@@ -69,14 +69,20 @@ def load_light_restoration(config):
 
 
 def load_single(
-    config, *, base=EDIT_2509, pipeline_class=QwenImageEditPlusPipeline, cpu_threads=4
+    config,
+    *,
+    base=EDIT_2509,
+    pipeline_class=QwenImageEditPlusPipeline,
+    cpu_threads=4,
+    offload_device=None,
 ):
     pipe = _load_base(pipeline_class, base, cpu_threads)
     name = config.get("adapter_name")
     _load_adapter(pipe, config["lora"], name)
     if "adapter_weight" in config:
         pipe.set_adapters([name], adapter_weights=[config["adapter_weight"]])
-    pipe.enable_sequential_cpu_offload()
+    kwargs = {} if offload_device is None else {"device": offload_device}
+    pipe.enable_sequential_cpu_offload(**kwargs)
     return pipe
 
 
