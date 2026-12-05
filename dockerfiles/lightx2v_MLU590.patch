@@ -1,6 +1,7 @@
 --- a/lightx2v/common/ops/rope/torch_rope.py
 +++ b/lightx2v/common/ops/rope/torch_rope.py
-@@ -11,6 +11,10 @@
+@@ -10,8 +10,12 @@
+ except ImportError:
      magi_register_custom_op = None
 
  from .template import RopeTemplate, broadcast_freqs
@@ -11,7 +12,9 @@
 
 
  @ROPE_REGISTER("torch_complex_rope")
-@@ -44,7 +48,11 @@
+ class TorchComplexRope(RopeTemplate):
+@@ -43,9 +47,13 @@
+             elif cos.shape[-1] != rotary_dim // 2:
                  raise ValueError(f"RoPE frequency width must be {rotary_dim // 2} or {rotary_dim}, got {cos.shape[-1]}.")
          else:
              raise TypeError(f"Unsupported RoPE frequency type: {type(freqs)!r}")
@@ -24,9 +27,11 @@
 
      def apply(self, q: torch.Tensor, k: torch.Tensor, freqs, **kwargs):
          rotary_dim = kwargs.get("rotary_dim", q.shape[-1])
+         freqs = self.prepare_freqs(freqs, rotary_dim=rotary_dim)
 --- a/lightx2v/common/ops/norm/triton_ops.py
 +++ b/lightx2v/common/ops/norm/triton_ops.py
-@@ -848,20 +848,28 @@
+@@ -847,24 +847,32 @@
+     BLOCK_N = min(MAX_FUSED_SIZE, triton.next_power_of_2(N))
      if N > BLOCK_N:
          raise RuntimeError("This layer norm doesn't support feature dim >= 64KB.")
      num_warps = min(max(BLOCK_N // 256, 1), 8)
@@ -71,3 +76,6 @@
 +            num_warps=num_warps,
 +        )
      return out
+
+
+ if magi_register_custom_op is not None:
