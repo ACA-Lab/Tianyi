@@ -12,7 +12,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = download_files(**config["checkpoint"])
     clip = download_files(**config["clip"])
     base = snapshot_download(
@@ -37,14 +37,14 @@ def load_pipeline(config):
         safety_checker=None,
         feature_extractor=None,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
 
 
 @torch.inference_mode()
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as original:
         image = original.convert("RGB").resize((512, 512))
-    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+    generator = torch.Generator(generator_device).manual_seed(request["seed"])
     result = pipe(
         prompt=request["prompt"], image=image, generator=generator, **sampling
     ).images[0]
