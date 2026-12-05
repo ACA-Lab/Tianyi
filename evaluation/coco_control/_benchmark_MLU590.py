@@ -20,7 +20,7 @@ def load_protocol(name):
         from .segmentation import SemanticSegmentation
 
         set_precision()
-        return SemanticSegmentation(device="mlu:0", use_fast=False, min_output_std=5)
+        return SemanticSegmentation(device="mlu:0", use_fast=False)
 
     import torch_mlu  # noqa: F401
 
@@ -28,4 +28,10 @@ def load_protocol(name):
 
 
 if __name__ == "__main__":
-    run(*sys.argv[1:], protocol_loader=load_protocol)
+    mode, model = sys.argv[1:]
+    run(
+        mode,
+        model,
+        protocol_loader=load_protocol,
+        min_output_std=5 if model == "controlnet_sd15_seg_coco25" else None,
+    )

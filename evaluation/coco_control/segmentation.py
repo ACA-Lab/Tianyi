@@ -26,9 +26,8 @@ def mean_iou(reference, prediction):
 
 
 class SemanticSegmentation:
-    def __init__(self, *, device="cuda:0", use_fast=None, min_output_std=None):
+    def __init__(self, *, device="cuda:0", use_fast=None):
         self.device = device
-        self.min_output_std = min_output_std
         self.processor = AutoImageProcessor.from_pretrained(
             MODEL, revision=REVISION, use_fast=use_fast
         )
@@ -57,11 +56,6 @@ class SemanticSegmentation:
         np.save(target.with_suffix(".npy"), labels)
 
     def score(self, condition_path, generated):
-        if (
-            self.min_output_std is not None
-            and np.asarray(generated).std() < self.min_output_std
-        ):
-            raise ValueError(f"Near-constant generated image for {condition_path.name}")
         return mean_iou(
             np.load(condition_path.with_suffix(".npy")), self.predict(generated)
         )

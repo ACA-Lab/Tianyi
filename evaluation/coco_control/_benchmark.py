@@ -76,12 +76,17 @@ def write_requests(output, protocol, sources):
             requests.write(json.dumps(request) + "\n")
 
 
-def score(output, protocol, *, numpy_mean=False):
+def score(output, protocol, *, numpy_mean=False, min_output_std=None):
     results = []
     for line in (output / "requests.jsonl").read_text().splitlines():
         request = json.loads(line)
         with Image.open(request["output"]) as generated:
-            values = protocol.score(Path(request["image"]), generated.convert("RGB"))
+            image = generated.convert("RGB")
+            if min_output_std is not None and np.asarray(image).std() < min_output_std:
+                raise ValueError(
+                    f"Near-constant generated image at {request['output']}"
+                )
+            values = protocol.score(Path(request["image"]), image)
         results.append(
             {"image_id": request["image_id"], "seed": request["seed"], **values}
         )
@@ -95,7 +100,7 @@ def score(output, protocol, *, numpy_mean=False):
     print(result["mean"])
 
 
-def run(mode, model, *, protocol_loader=load_protocol):
+def run(mode, model, *, protocol_loader=load_protocol, min_output_std=None):
     config = json.loads(
         (HERE.parents[1] / "tianyi/models" / model / "config.json").read_text()
     )
@@ -109,7 +114,12 @@ def run(mode, model, *, protocol_loader=load_protocol):
             fixtures = [by_index[index] for index in config["condition_indices"]]
         write_requests(OUTPUT, protocol, coco_sources(OUTPUT, fixtures))
     else:
-        score(OUTPUT, protocol, numpy_mean=config.get("numpy_mean", False))
+        score(
+            OUTPUT,
+            protocol,
+            numpy_mean=config.get("numpy_mean", False),
+            min_output_std=min_output_std,
+        )
 
 
 if __name__ == "__main__":
