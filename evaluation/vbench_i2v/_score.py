@@ -58,7 +58,7 @@ def summarize(
     return {**scores, "dimension_sample_counts": counts}
 
 
-def main():
+def main(device="cuda"):
     import torch
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -117,7 +117,7 @@ def main():
             def build_full_info_json(self, *args, **kwargs):
                 return self.full_info_dir
 
-        evaluator = FrozenVBenchI2V("cuda", str(selected), str(work))
+        evaluator = FrozenVBenchI2V(device, str(selected), str(work))
         evaluator.evaluate(
             str(videos),
             name="vbench_i2v",

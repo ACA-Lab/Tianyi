@@ -1,0 +1,38 @@
+"""Generate and score the 15 VBench I2V fixtures on MLU590."""
+
+import argparse
+import os
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RUN_MLU = ROOT / "scripts/run_mlu590.sh"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+
+    model = ROOT / "tianyi/platforms/MLU_590" / args.model
+    runner = model / "run.sh"
+    if not runner.is_file():
+        parser.error(f"Model {args.model!r} has no MLU590 inference entry")
+
+    output = (args.output_dir or Path("outputs") / args.model) / "vbench-i2v15-mlu590"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    judge = [RUN_MLU, "--vbench", "-m"]
+    subprocess.run([*judge, "evaluation.vbench_i2v._dataset"], env=env, check=True)
+    subprocess.run(
+        [runner, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+    )
+    subprocess.run(
+        [*judge, "evaluation.vbench_i2v._score_MLU590", "--expected-frames", "81"],
+        env=env,
+        check=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

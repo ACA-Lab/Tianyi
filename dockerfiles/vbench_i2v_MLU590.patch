@@ -1,0 +1,35 @@
+--- a/vbench/third_party/amt/utils/flow_utils.py
++++ b/vbench/third_party/amt/utils/flow_utils.py
+@@ -4,0 +5,2 @@
++
++from tianyi.platforms.MLU_590.vbench_i2v import sample_grid
+@@ -15 +17 @@
+-    output = F.grid_sample(input=img, grid=grid_, mode='bilinear', padding_mode='border', align_corners=True)
++    output = sample_grid(img, grid_, padding_mode='border', align_corners=True)
+--- a/vbench/motion_smoothness.py
++++ b/vbench/motion_smoothness.py
+@@ -7,0 +8,2 @@
++
++from tianyi.platforms.MLU_590.vbench_i2v import load_amt_checkpoint
+@@ -87 +89 @@
+-        ckpt = torch.load(ckpt_path, map_location="cpu")
++        ckpt = load_amt_checkpoint(ckpt_path)
+@@ -94 +96 @@
+-        if self.device == 'cuda':
++        if self.device == 'mlu:0':
+@@ -98 +100,2 @@
+-            self.vram_avail = torch.cuda.get_device_properties(self.device).total_memory
++            # Preserve the archived A100 resizing policy.
++            self.vram_avail = 40 * 1024**3
+--- a/vbench2_beta_i2v/i2v_background.py
++++ b/vbench2_beta_i2v/i2v_background.py
+@@ -70 +70 @@
+-    dream_model, preprocess = dreamsim(pretrained=True)
++    dream_model, preprocess = dreamsim(pretrained=True, device=device)
+--- a/cotracker/cotracker/models/core/model_utils.py
++++ b/cotracker/cotracker/models/core/model_utils.py
+@@ -253 +253,3 @@
+-    return F.grid_sample(
++    from tianyi.platforms.MLU_590.vbench_i2v import sample_grid
++
++    return sample_grid(

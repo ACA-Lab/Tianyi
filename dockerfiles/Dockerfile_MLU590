@@ -58,6 +58,33 @@ RUN . /tmp/evaluator-sources.env \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps clip-benchmark==1.6.2 \
     && printf '#!/bin/sh\nexec "%s" "$@"\n' "$MLU_SCORE_PYTHON" > /usr/local/bin/tianyi-mlu-score \
     && chmod 755 /usr/local/bin/tianyi-mlu-score
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wan-vace \
+        diffusers==0.38.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/wan-vace:${PYTHONPATH}\nexec "%s" "$@"\n' \
+        "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-wan-vace \
+    && chmod 755 /usr/local/bin/tianyi-mlu-wan-vace
+COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch /tmp/
+RUN . /tmp/evaluator-sources.env \
+    && mkdir /opt/dino /opt/cotracker \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/facebookresearch/dino/tar.gz/${DINO_REVISION}" \
+        | tar -xz -C /opt/dino --strip-components=1 --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/facebookresearch/co-tracker/tar.gz/${COTRACKER_REVISION}" \
+        | tar -xz -C /opt/cotracker --strip-components=1 --wildcards '*/hubconf.py' '*/cotracker' '*/LICENSE.md' \
+    && "$MLU_PYTHON" -m venv --without-pip --system-site-packages /opt/tianyi/vbench \
+    && judge=/opt/tianyi/vbench/bin/python \
+    && "$MLU_PYTHON" -c 'from importlib.metadata import version; print("torch==" + version("torch")); print("torchvision==" + version("torchvision"))' > /tmp/vbench-torch.txt \
+    && "$judge" -m pip install --no-cache-dir -c /tmp/vbench-torch.txt -r /tmp/requirements-vbench-i2v_MLU590.txt \
+    && "$judge" -m pip install --no-cache-dir --no-deps \
+        dreamsim==0.2.1 open-clip-torch==3.3.0 peft==0.5.0 transformers==4.33.2 vbench==0.1.5 \
+    && packages=$("$judge" -c 'import sysconfig; print(sysconfig.get_path("purelib"))') \
+    && ln -s /opt/cotracker "$packages/cotracker" \
+    && patch -d "$packages" -p1 < /tmp/vbench_i2v_MLU590.patch \
+    && rm "$packages/cotracker" \
+    && mkdir -p "$packages/vbench2_beta_i2v/third_party" \
+    && ln -s /opt/cotracker/cotracker "$packages/vbench2_beta_i2v/third_party/cotracker" \
+    && sed -i 's/tokenizers>=0.11.1,!=0.11.3,<0.14/tokenizers==0.22.2/' "$packages/transformers/dependency_versions_table.py" \
+    && printf '#!/bin/sh\nexec "%s" "$@"\n' "$judge" > /usr/local/bin/tianyi-mlu-vbench \
+    && chmod 755 /usr/local/bin/tianyi-mlu-vbench
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
