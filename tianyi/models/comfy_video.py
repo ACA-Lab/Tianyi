@@ -131,7 +131,7 @@ def run_graph(server, graph):
     return result["outputs"]
 
 
-def encode_ffv1(files, output):
+def encode_ffv1(files, output, *, fps=8):
     with Image.open(files[0]) as clip:
         frames = b"".join(
             frame.convert("RGB").tobytes() for frame in ImageSequence.Iterator(clip)
@@ -148,7 +148,7 @@ def encode_ffv1(files, output):
             "-s",
             f"{clip.width}x{clip.height}",
             "-r",
-            "8",
+            str(fps),
             "-i",
             "-",
             "-an",
