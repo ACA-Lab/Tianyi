@@ -2105,7 +2105,8 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root" /opt/python310/bin/python -c "import h5py; from emu35.modeling_emu3p5visionvq import Emu3p5VisionVQModel"
 LABEL io.github.aca-lab.tianyi.emu35=1
 
-RUN python -m pip install --no-deps --target /opt/tianyi/emu35-image tiktoken==0.9.0
+RUN ln -s /opt/python310/bin/python /usr/local/bin/python \
+    && python -m pip install --no-deps --target /opt/tianyi/emu35-image tiktoken==0.9.0
 LABEL io.github.aca-lab.tianyi.emu35-image=1
 
 # Single-view depth uses the author API without loading optional 3D exporters.
