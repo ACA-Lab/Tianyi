@@ -63,6 +63,10 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metric-name")
+    parser.add_argument(
+        "--fixtures", type=Path, default=Path(__file__).with_name("fixtures.json")
+    )
+    parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--exclude-camera-motion", action="store_true")
     args = parser.parse_args()
     dimensions = DIMENSIONS
@@ -74,9 +78,7 @@ def main():
     work = outputs / "vbench"
     videos = work / "official_videos"
     videos.mkdir(parents=True, exist_ok=True)
-    fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())[
-        "fixtures"
-    ]
+    fixtures = json.loads(args.fixtures.read_text())["fixtures"]
     annotations = json.loads((outputs / "annotations.json").read_text())
     if len(fixtures) != 15 or len(annotations) != 15:
         raise ValueError("VBench-I2V requires 15 condition images and annotations")
@@ -90,7 +92,11 @@ def main():
                 f"Annotation differs from frozen row {fixture['source_manifest_row']}"
             )
         video = outputs / "videos" / (fixture["fixture_id"] + ".mp4")
-        decode_all_frames(video)
+        frames = decode_all_frames(video)
+        if args.expected_frames is not None and frames != args.expected_frames:
+            raise ValueError(
+                f"{video.name} has {frames} frames, expected {args.expected_frames}"
+            )
         alias = videos / (fixture["prompt"] + "-0.mp4")
         if not alias.is_symlink():
             alias.symlink_to(video)

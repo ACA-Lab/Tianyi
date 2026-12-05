@@ -1868,6 +1868,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [VDO Animov 512x (M002162)](tianyi/models/vdo_animov_512x/) | [infer.py](tianyi/models/vdo_animov_512x/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.675764 |
 | [VDO Hotshot-XL (M002163)](tianyi/models/vdo_hotshot_xl/) | [infer.py](tianyi/models/vdo_hotshot_xl/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.546161 |
 | [VDO Stable Video Diffusion XT 1.1 (M002164)](tianyi/models/vdo_svd_xt_1_1/) | [infer.py](tianyi/models/vdo_svd_xt_1_1/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.8221326321652971 |
+| [Wan2.1 HuMo 17B Q4_K_S (M002165)](tianyi/models/wan21_humo_17b_q4_k_s/) | [infer.py](tianyi/models/wan21_humo_17b_q4_k_s/infer.py) | [evaluate.py · COCO Person15 VBench I2V 9D](evaluation/humo_coco_person_vbench/evaluate.py) | 0.8315885318139329 |
 | [VBVR-LTX 2.3 DiffSynth (M002166)](tianyi/models/vbvr_ltx23/) | [infer.py](tianyi/models/vbvr_ltx23/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.827683 |
 | [VBVR-Wan2.2 (M002167)](tianyi/models/vbvr_wan22/) | [infer.py](tianyi/models/vbvr_wan22/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.889229522912 |
 | [FLUX Realism LoRA (M002168)](tianyi/models/videoaditor_flux_realism/) | [infer.py](tianyi/models/videoaditor_flux_realism/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.1625 |

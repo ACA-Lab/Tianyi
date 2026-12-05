@@ -1,0 +1,319 @@
+{
+  "fixtures": [
+    {
+      "fixture_id": "humo-coco-person-000",
+      "image_id": 5385,
+      "source_sha256": "7f52c78f71b1ec6f038aedbd1d7c33edf802838efad768d6810e6ca6dfd84071",
+      "image_name": "humo_person_00.jpg",
+      "caption_id": 470067,
+      "prompt": "On a baseball diamond, a player holds a bat while in front of a catcher in gray and an umpire in black.",
+      "seed": 42,
+      "source_manifest_row": 1,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-001",
+      "image_id": 58350,
+      "source_sha256": "60cc4d293f157edef6ea4d229cabdfe76785c0c1a54b063cbf0a633a1deda52d",
+      "image_name": "humo_person_01.jpg",
+      "caption_id": 132460,
+      "prompt": "a young woman with a slice of pizza in her mouth",
+      "seed": 43,
+      "source_manifest_row": 10,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-002",
+      "image_id": 106912,
+      "source_sha256": "e1e3ad8adec64dbb33bb51ff9ed85f3ca7ec4a1d4914aae69166a82bd631c487",
+      "image_name": "humo_person_02.jpg",
+      "caption_id": 549860,
+      "prompt": "A young boy riding a skateboard across a parking lot.",
+      "seed": 44,
+      "source_manifest_row": 18,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-003",
+      "image_id": 148128,
+      "source_sha256": "1e5e845ffad0f77de5c8950743547c481fe7931185fc989942aeea81a8738c7f",
+      "image_name": "humo_person_03.jpg",
+      "caption_id": 707739,
+      "prompt": "A man standing next to a white frisbee flying over a field.",
+      "seed": 45,
+      "source_manifest_row": 25,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-004",
+      "image_id": 178236,
+      "source_sha256": "52ee60288d7ee57aa7455dcb2f81f76de79d68ededed4273aeb1b31ba9e9c723",
+      "image_name": "humo_person_04.jpg",
+      "caption_id": 770901,
+      "prompt": "a man running up to hit the tennis ball",
+      "seed": 46,
+      "source_manifest_row": 30,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-005",
+      "image_id": 217468,
+      "source_sha256": "26036ffb7c3f0fc2f84cfb6734f8ac6539b9ee54dc595ab124a8a4100fc8e0a0",
+      "image_name": "humo_person_05.jpg",
+      "caption_id": 200299,
+      "prompt": "A man riding on the back of a small boat.",
+      "seed": 47,
+      "source_manifest_row": 37,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-006",
+      "image_id": 247917,
+      "source_sha256": "3d19e31ae4de033abffb9586dffd9663e646f040d1ac5293bc4c7c467150c1c1",
+      "image_name": "humo_person_06.jpg",
+      "caption_id": 771741,
+      "prompt": "Two adult men stands with a group of little league baseball players for a group photo",
+      "seed": 48,
+      "source_manifest_row": 42,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-007",
+      "image_id": 271785,
+      "source_sha256": "790fd13f322132fa565669e310ae4eb233b5d1184812e082dbabcd22ef15a058",
+      "image_name": "humo_person_07.jpg",
+      "caption_id": 670847,
+      "prompt": "The elephants and the young children are playing in the river.",
+      "seed": 49,
+      "source_manifest_row": 46,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-008",
+      "image_id": 348162,
+      "source_sha256": "c9cc62c94c0e3eeb8d7a1159d70b3e7593cb2c6e127c7b84888fb29cea35a1ea",
+      "image_name": "humo_person_08.jpg",
+      "caption_id": 181204,
+      "prompt": "A man slicing a cake with a long knife.",
+      "seed": 50,
+      "source_manifest_row": 59,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-009",
+      "image_id": 382625,
+      "source_sha256": "e6013c5b38783de0e066c549de48ded24b6f59d62a2bcaaaf5afa1bd26983402",
+      "image_name": "humo_person_09.jpg",
+      "caption_id": 214755,
+      "prompt": "A group of people standing behind a blue table topped with sheet cakes.",
+      "seed": 51,
+      "source_manifest_row": 65,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-010",
+      "image_id": 440352,
+      "source_sha256": "a636ec85e1cb9cdd81157beb599d43cf9462c7f74b51ddf4d10ded838504ec3f",
+      "image_name": "humo_person_10.jpg",
+      "caption_id": 682347,
+      "prompt": "There is a man guiding a horse along the beach.",
+      "seed": 52,
+      "source_manifest_row": 75,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-011",
+      "image_id": 480726,
+      "source_sha256": "3c708e3cb282726676001d27e094c8011f19ae35d8b4931cf4fefc47b230a4df",
+      "image_name": "humo_person_11.jpg",
+      "caption_id": 437041,
+      "prompt": "A group of people on a court with a tennis racket.",
+      "seed": 53,
+      "source_manifest_row": 82,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-012",
+      "image_id": 521863,
+      "source_sha256": "c11e1e3500a029b89c32d5a16fc142933f10fd7ec45e573da0a19c247e4c570c",
+      "image_name": "humo_person_12.jpg",
+      "caption_id": 441012,
+      "prompt": "A skateboarder is seen near a crowd through the glass door.",
+      "seed": 54,
+      "source_manifest_row": 89,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-013",
+      "image_id": 546658,
+      "source_sha256": "c306cd0e32f484f8ef9a2366277811430a5b4c043fdc348b1ecfe436e7d685d1",
+      "image_name": "humo_person_13.jpg",
+      "caption_id": 403142,
+      "prompt": "A man in camouflage snow suit next to snowboard on ice.",
+      "seed": 55,
+      "source_manifest_row": 93,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    },
+    {
+      "fixture_id": "humo-coco-person-014",
+      "image_id": 575395,
+      "source_sha256": "6fdc952432c7828c94bcaecc9fbb6839f34d7a6d5414ec06a941db55af19c4b3",
+      "image_name": "humo_person_14.jpg",
+      "caption_id": 534275,
+      "prompt": "Man with tennis racket preparing to hit ball",
+      "seed": 56,
+      "source_manifest_row": 98,
+      "dimensions": [
+        "i2v_subject",
+        "i2v_background",
+        "subject_consistency",
+        "background_consistency",
+        "aesthetic_quality",
+        "imaging_quality",
+        "temporal_flickering",
+        "motion_smoothness",
+        "dynamic_degree"
+      ]
+    }
+  ]
+}
