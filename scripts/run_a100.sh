@@ -228,6 +228,13 @@ case "$profile" in
                              -e LIVEAVATAR_DIT_FSDP_RANKS=4 -e LIVEAVATAR_DEFER_LORA_FSDP=1 -e ENABLE_COMPILE=false
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
+            a100-cu124-t3-video)
+                required_label=io.github.aca-lab.tianyi.t3-video
+                required_value=1
+                runtime_env=(--shm-size=16g
+                             -e PYTHONPATH=/opt/tianyi/t3-video:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/skyreels-deps
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+                ;;
             a100-cu124-flashportrait)
                 required_label=io.github.aca-lab.tianyi.flashportrait
                 required_value=1

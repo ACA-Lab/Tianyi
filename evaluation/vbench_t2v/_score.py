@@ -96,6 +96,7 @@ def main():
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--framewise-background", action="store_true")
+    parser.add_argument("--dynamic-degree-dir", type=Path)
     args = parser.parse_args()
     output = Path("/outputs")
     work = output / "vbench"
@@ -125,9 +126,19 @@ def main():
         folder = work / dim
         folder.mkdir(exist_ok=True)
         rows = []
+        source_dir = output / "videos"
+        if dim == "dynamic_degree" and args.dynamic_degree_dir is not None:
+            source_dir = args.dynamic_degree_dir.resolve()
         for fixture, row in pairs:
             alias = folder / (row["prompt_en"] + "-0.mp4")
-            link(output / "videos" / (fixture["fixture_id"] + ".mp4"), alias)
+            video = source_dir / (fixture["fixture_id"] + ".mp4")
+            if source_dir != output / "videos" and args.expected_frames is not None:
+                frames = decode_all_frames(video)
+                if frames != args.expected_frames:
+                    raise ValueError(
+                        f"Expected {args.expected_frames} frames in {video.name}, got {frames}"
+                    )
+            link(video, alias)
             rows.append({**row, "video_list": [str(alias)]})
         info = work / (dim + "_official_info.json")
         info.write_text(json.dumps(rows, indent=2) + "\n")

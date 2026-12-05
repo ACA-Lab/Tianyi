@@ -5560,3 +5560,13 @@ RUN root=/opt/tianyi/flashportrait \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/ort1202:/opt/tianyi/void/deps:/opt/tianyi/skyreels-deps:/opt/tianyi/skyreels-parallel:/opt/tianyi/ic-custom/deps" \
         /opt/python310/bin/python -c "from wan.pipeline.pipeline_wan_long import WanI2VLongPipeline; from wan.models.face_align import FaceAlignment; from xfuser.core.distributed import initialize_model_parallel"
 LABEL io.github.aca-lab.tianyi.flashportrait=1
+
+ARG T3_VIDEO_REVISION=6bfaf713ae2179ab83af4f855fd0b70b53cf87cb
+RUN root=/opt/tianyi/t3-video \
+    && source="T3-Video-$T3_VIDEO_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/zhangzjn/T3-Video/tar.gz/$T3_VIDEO_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+    && PYTHONPATH="$root:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/skyreels-deps" \
+        /opt/python310/bin/python -c "from diffsynth import load_state_dict, save_video; from diffsynth.pipelines.wan_video_new import WanVideoPipeline, ModelConfig"
+LABEL io.github.aca-lab.tianyi.t3-video=1

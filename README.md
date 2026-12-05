@@ -129,6 +129,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Apple SD 1.4 · CUDA (M000152)](tianyi/models/apple_sd14_cuda/) | [infer.py](tianyi/models/apple_sd14_cuda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.65 |
 | [Apple SDXL Base · CUDA (M000153)](tianyi/models/apple_sdxl_base_cuda/) | [infer.py](tianyi/models/apple_sdxl_base_cuda/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Apple SHARP (M000155)](tianyi/models/apple_sharp/) | [infer.py](tianyi/models/apple_sharp/infer.py) | [evaluate.py · ETH3D relief DISTS](evaluation/eth3d_sharp/evaluate.py) | 0.19815189018845558 |
+| [T3-Video (M000156)](tianyi/models/t3_video/) | [infer.py](tianyi/models/t3_video/infer.py) | [evaluate.py · 15-video VBench proxy](evaluation/t3_video_vbench/evaluate.py) | 0.623814 |
 | [UltraWan 1K (M000157)](tianyi/models/ultrawan_1k/) | [infer.py](tianyi/models/ultrawan_1k/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.693477 |
 | [Arm Neural Super Sampling (M000158)](tianyi/models/arm_nss/) | [infer.py](tianyi/models/arm_nss/infer.py) | [evaluate.py · official NSS test PSNR](evaluation/arm_nss/evaluate.py) | 26.35283279 dB |
 | [Pattern Diffusion (M000159)](tianyi/models/pattern_diffusion/) | [infer.py](tianyi/models/pattern_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.056250 |
