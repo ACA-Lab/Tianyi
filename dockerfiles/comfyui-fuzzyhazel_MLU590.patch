@@ -1,0 +1,22 @@
+diff --git a/comfy/model_management.py b/comfy/model_management.py
+index e0f6267..129aed7 100644
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -47,0 +48 @@ zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
++fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
+@@ -160 +161 @@ try:
+-        if ltx_fp8 or ltx_ingredients or flux_gguf or zeta_chroma:
++        if ltx_fp8 or ltx_ingredients or flux_gguf or zeta_chroma or fuzzyhazel:
+@@ -163 +164 @@ try:
+-            if flux_gguf:
++            if flux_gguf or fuzzyhazel:
+@@ -966,0 +968,3 @@ def load_models_gpu(models, memory_required=0, force_patch_weights=False, minimu
++    if fuzzyhazel and is_mlu():
++        force_full_load = True
++
+@@ -1421 +1425 @@ def current_stream(device):
+-    elif is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma):
++    elif is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel):
+@@ -1545 +1549 @@ def get_offload_stream(device):
+-    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma)):
++    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel)):
