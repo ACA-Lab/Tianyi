@@ -18,7 +18,7 @@ from transformers import CLIPModel, CLIPProcessor
 OUTPUT = Path("/outputs")
 
 
-def prepare(config):
+def prepare(config, *, prompt_key="edit_instruction"):
     archive = Path(get_dir()) / "loveu-tgve-2023.zip"
     if not archive.is_file():
         archive.parent.mkdir(parents=True, exist_ok=True)
@@ -37,9 +37,9 @@ def prepare(config):
             requests.append(
                 {
                     "video": str(video),
-                    "prompt": sample["edit_instruction"],
+                    "prompt": sample[prompt_key],
                     "seed": sample["seed"],
-                    "frame_limit": 17,
+                    "frame_limit": sample.get("frame_limit", 17),
                     "output": str(OUTPUT / "videos" / video.name),
                 }
             )

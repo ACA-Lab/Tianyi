@@ -1938,6 +1938,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers035:/opt/tianyi/transformers457)
                 ;;
+            a100-cu124-kiwi-edit)
+                required_label=io.github.aca-lab.tianyi.wan22-a14b
+                required_value=1
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers457:/opt/tianyi/wan22-torch25
+                             -e TOKENIZERS_PARALLELISM=false -e FORCE_QWENVL_VIDEO_READER=torchvision)
+                ;;
             a100-cu124-diffusers036-tr457)
                 required_label=io.github.aca-lab.tianyi.cogvideox039
                 required_value=1

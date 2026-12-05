@@ -1513,6 +1513,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MeshAnything V2 (M002309)](tianyi/models/meshanything_v2/) | [infer.py](tianyi/models/meshanything_v2/infer.py) | [evaluate.py · GSO surface distance](evaluation/meshanything_v2_gso/evaluate.py) | 0.4136442021734338 |
 | [GI FastGAN (M000483)](tianyi/models/gi_fastgan/) | [infer.py](tianyi/models/gi_fastgan/infer.py) | [evaluate.py · CVC-ClinicDB subset FID/KID](evaluation/clean_fid/evaluate.py) | 237.4235626950856 |
 | [Stable Velocity (M001158)](tianyi/models/stable_velocity/) | [infer.py](tianyi/models/stable_velocity/infer.py) | [evaluate.py · ImageNetV2-10k FID/KID](evaluation/stable_velocity_imagenetv2/evaluate.py) | 11.596789047570784 |
+| [Kiwi-Edit 5B (M001159)](tianyi/models/kiwi_edit_5b/) | [infer.py](tianyi/models/kiwi_edit_5b/infer.py) | [evaluate.py · LOVEU PickScore v1](evaluation/kiwi_loveu/evaluate.py) | 19.243878913111804 |
 | [Luma IMM (M001212)](tianyi/models/luma_imm/) | [infer.py](tianyi/models/luma_imm/infer.py) | [evaluate.py · ImageNetV2-100 KID/FID](evaluation/imm_imagenetv2/evaluate.py) | 0.003622068 |
 | [DiGIT (M000441)](tianyi/models/digit/) | [infer.py](tianyi/models/digit/infer.py) | [evaluate.py · ImageNetV2-1000 FID/KID](evaluation/digit_imagenetv2/evaluate.py) | 65.20946226471587 |
 | [FHDR FLUX (M001030)](tianyi/models/fhdr_flux/) | [infer.py](tianyi/models/fhdr_flux/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85625 |

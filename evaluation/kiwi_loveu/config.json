@@ -1,0 +1,31 @@
+{
+  "frame_limits": {
+    "LOVEU15-000": 29,
+    "LOVEU15-001": 29,
+    "LOVEU15-002": 29,
+    "LOVEU15-003": 29,
+    "LOVEU15-004": 29,
+    "LOVEU15-005": 81,
+    "LOVEU15-006": 81,
+    "LOVEU15-007": 81,
+    "LOVEU15-008": 81,
+    "LOVEU15-009": 81,
+    "LOVEU15-010": 29,
+    "LOVEU15-011": 29,
+    "LOVEU15-012": 29,
+    "LOVEU15-013": 29,
+    "LOVEU15-014": 29
+  },
+  "pickscore": {
+    "repo_id": "pickapic-anonymous/PickScore_v1",
+    "revision": "a583687a3dd72513cea88671e5ddfb866e514fac"
+  },
+  "clip": {
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
+  },
+  "pickscore_processor": {
+    "repo_id": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c"
+  }
+}
