@@ -1524,6 +1524,15 @@ RUN root=/opt/tianyi/triplanegaussian \
     && rm -rf /tmp/pytorch3d "$root/example_images" "$root/point-e/point_e/examples" \
     && find "$root" -name '*.ipynb' -delete
 
+FROM geometry_build AS spatialgen_build
+ARG SPATIALGEN_PYTORCH3D_REVISION=ddfc55127fed1a74514cd24db08a7c2e62e76b08
+RUN mkdir -p /tmp/spatialgen-pytorch3d \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/pytorch3d/tar.gz/$SPATIALGEN_PYTORCH3D_REVISION" \
+        | tar xz -C /tmp/spatialgen-pytorch3d --strip-components=1 \
+    && FORCE_CUDA=1 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /opt/spatialgen-wheels /tmp/spatialgen-pytorch3d \
+    && rm -r /tmp/spatialgen-pytorch3d
+
 FROM geometry_build AS human3r_build
 COPY human3r-inference.patch /tmp/human3r-inference.patch
 RUN . /opt/tianyi/model-sources.env \
@@ -5360,6 +5369,25 @@ RUN root=/opt/tianyi/lucidfusion \
     && /opt/python310/bin/python -m pip install --target "$root/deps" gdown==5.2.0 \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" "$XFORMERS029P3_WHEEL"
 LABEL io.github.aca-lab.tianyi.lucidfusion=1
+
+# SpatialGen's point-cloud path uses the pinned PyTorch3D CUDA rasterizer.
+ARG SPATIALGEN_REVISION=b941f7883139197d3177ce6d3fc33555bd98da49
+COPY spatialgen-inference.patch /tmp/spatialgen-inference.patch
+COPY --from=spatialgen_build /opt/spatialgen-wheels /tmp/spatialgen-wheels
+RUN root=/opt/tianyi/spatialgen \
+    && source="SpatialGen-$SPATIALGEN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/manycore-research/SpatialGen/tar.gz/$SPATIALGEN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
+            "$source/configs/test_spatialgen_sd21.yaml" "$source/diffusers_spatialgen" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/spatialgen-inference.patch \
+    && python=/opt/python310/bin/python \
+    && "$python" -m pip install --target "$root/deps" \
+        numpy==1.26.4 open3d==0.19.0 matplotlib==3.10.9 trimesh==4.4.9 shapely==2.1.2 \
+        iopath==0.1.10 jaxtyping==0.2.23 typeguard==2.13.3 icecream==2.2.0 \
+    && "$python" -m pip install --no-deps --target "$root/deps" /tmp/spatialgen-wheels/*.whl \
+    && rm -r /tmp/spatialgen-inference.patch /tmp/spatialgen-wheels
+LABEL io.github.aca-lab.tianyi.spatialgen=1
 
 # KDTalker uses the pinned LivePortrait and Diffusers runtimes.
 ARG KDTALKER_REVISION=f78bf4c9c48d5ee639f45249be86977f7ef5a8dd

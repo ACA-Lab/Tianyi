@@ -1,0 +1,660 @@
+--- a/diffusers_spatialgen/__init__.py
++++ b/diffusers_spatialgen/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ from .models import (
+     UNetMV2DConditionModel,
+--- a/diffusers_spatialgen/models/__init__.py
++++ b/diffusers_spatialgen/models/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ from .unets import UNetMV2DConditionModel
+ from .unets import UNetMVMM2DConditionModel
+--- a/diffusers_spatialgen/models/mv_attention.py
++++ b/diffusers_spatialgen/models/mv_attention.py
+@@ -1,2 +1,5 @@
++from typing import *
++from typing import Dict, Optional
++from typing import Optional
+ from einops import rearrange, repeat
+ 
+--- a/diffusers_spatialgen/models/mv_attention_processor.py
++++ b/diffusers_spatialgen/models/mv_attention_processor.py
+@@ -1,2 +1,7 @@
++from typing import *
++from typing import Optional
++import torch
++import torch.nn.functional as F
++from diffusers.models.attention_processor import Attention
+ from einops import rearrange
+ 
+--- a/diffusers_spatialgen/models/mvmm_attention.py
++++ b/diffusers_spatialgen/models/mvmm_attention.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ from einops import rearrange, repeat
+ 
+--- a/diffusers_spatialgen/models/mvmm_attention_processor.py
++++ b/diffusers_spatialgen/models/mvmm_attention_processor.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ from typing import Callable, Optional
+ 
+--- a/diffusers_spatialgen/models/transformers/__init__.py
++++ b/diffusers_spatialgen/models/transformers/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ from .transformer_mv2d import TransformerMV2DModel
+ from .transformer_mvmm2d import TransformerMVMM2DModel--- a/diffusers_spatialgen/models/transformers/transformer_mv2d.py
++++ b/diffusers_spatialgen/models/transformers/transformer_mv2d.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ from diffusers.models.transformers.transformer_2d import *
+ 
+--- a/diffusers_spatialgen/models/transformers/transformer_mvmm2d.py
++++ b/diffusers_spatialgen/models/transformers/transformer_mvmm2d.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ from diffusers.models.transformers.transformer_2d import *
+ 
+--- a/diffusers_spatialgen/models/unets/__init__.py
++++ b/diffusers_spatialgen/models/unets/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ from .unet_mv2d_condition import UNetMV2DConditionModel
+ from .unet_mvmm2d_condition import UNetMVMM2DConditionModel--- a/diffusers_spatialgen/models/unets/unet_mv2d_blocks.py
++++ b/diffusers_spatialgen/models/unets/unet_mv2d_blocks.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ from diffusers.models.unets.unet_2d_blocks import *
+ 
+--- a/diffusers_spatialgen/models/unets/unet_mv2d_condition.py
++++ b/diffusers_spatialgen/models/unets/unet_mv2d_condition.py
+@@ -1,5 +1,8 @@
++from typing import *
++from typing import Optional
+ import copy
+ 
+ from diffusers import __version__
++from diffusers.models.attention_processor import AttentionProcessor
+ from diffusers.models.modeling_utils import (
+     _add_variant, _get_checkpoint_shard_files, _get_model_file,  # diffusers.utils
+@@ -1536,6 +1539,7 @@
+                     if device_map is None and not is_sharded:
+                         param_device = "cpu"
+-                        state_dict = load_state_dict(model_file, variant=variant)
+-                        model._convert_deprecated_attention_blocks(state_dict)
++                        state_dict = load_state_dict(model_file)
++                        if hasattr(model, "_convert_deprecated_attention_blocks"):
++                            model._convert_deprecated_attention_blocks(state_dict)
+                         # move the params from meta device to cpu
+                         missing_keys = set(model.state_dict().keys()) - set(state_dict.keys())
+@@ -1630,15 +1634,18 @@
+ 
+                 if not from_scratch:
+-                    state_dict = load_state_dict(model_file, variant=variant)
+-                    model._convert_deprecated_attention_blocks(state_dict)
++                    state_dict = load_state_dict(model_file)
++                    if hasattr(model, "_convert_deprecated_attention_blocks"):
++                        model._convert_deprecated_attention_blocks(state_dict)
+                     state_dict_original = copy.deepcopy(state_dict)
+ 
+-                    model, missing_keys, unexpected_keys, mismatched_keys, error_msgs = cls._load_pretrained_model(
++                    load_result = cls._load_pretrained_model(
+                         model,
+                         state_dict,
+                         model_file,
+                         pretrained_model_name_or_path,
++                        loaded_keys=list(state_dict.keys()),
+                         ignore_mismatched_sizes=ignore_mismatched_sizes,
+                     )
++                    model, missing_keys, unexpected_keys, mismatched_keys, error_msgs = load_result[:5]
+ 
+                     loading_info = {
+--- a/diffusers_spatialgen/models/unets/unet_mvmm2d_blocks.py
++++ b/diffusers_spatialgen/models/unets/unet_mvmm2d_blocks.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ from diffusers.models.unets.unet_2d_blocks import *
+ 
+--- a/diffusers_spatialgen/models/unets/unet_mvmm2d_condition.py
++++ b/diffusers_spatialgen/models/unets/unet_mvmm2d_condition.py
+@@ -1,5 +1,9 @@
++USE_PEFT_BACKEND = False
++from typing import *
++from typing import Optional
+ import copy
+ 
+ from diffusers import __version__
++from diffusers.models.attention_processor import AttentionProcessor
+ from diffusers.models.modeling_utils import (
+     _add_variant, _get_checkpoint_shard_files, _get_model_file,  # diffusers.utils
+@@ -1594,6 +1598,7 @@
+                     if device_map is None and not is_sharded:
+                         param_device = "cpu"
+-                        state_dict = load_state_dict(model_file, variant=variant)
+-                        model._convert_deprecated_attention_blocks(state_dict)
++                        state_dict = load_state_dict(model_file)
++                        if hasattr(model, "_convert_deprecated_attention_blocks"):
++                            model._convert_deprecated_attention_blocks(state_dict)
+                         # move the params from meta device to cpu
+                         missing_keys = set(model.state_dict().keys()) - set(state_dict.keys())
+@@ -1688,15 +1693,18 @@
+ 
+                 if not from_scratch:
+-                    state_dict = load_state_dict(model_file, variant=variant)
+-                    model._convert_deprecated_attention_blocks(state_dict)
++                    state_dict = load_state_dict(model_file)
++                    if hasattr(model, "_convert_deprecated_attention_blocks"):
++                        model._convert_deprecated_attention_blocks(state_dict)
+                     state_dict_original = copy.deepcopy(state_dict)
+ 
+-                    model, missing_keys, unexpected_keys, mismatched_keys, error_msgs = cls._load_pretrained_model(
++                    load_result = cls._load_pretrained_model(
+                         model,
+                         state_dict,
+                         model_file,
+                         pretrained_model_name_or_path,
++                        loaded_keys=list(state_dict.keys()),
+                         ignore_mismatched_sizes=ignore_mismatched_sizes,
+                     )
++                    model, missing_keys, unexpected_keys, mismatched_keys, error_msgs = load_result[:5]
+ 
+                     loading_info = {
+--- a/diffusers_spatialgen/pipelines/__init__.py
++++ b/diffusers_spatialgen/pipelines/__init__.py
+@@ -1 +1,2 @@
++from typing import *
+ from .pipeline_sd import SpatialGenDiffusionPipeline
+--- a/diffusers_spatialgen/pipelines/pipeline_sd.py
++++ b/diffusers_spatialgen/pipelines/pipeline_sd.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ # A diffuser version implementation of CAT3D (https://arxiv.org/pdf/2405.10314)
+ # by Chuan Fang
+--- a/diffusers_spatialgen/schedulers/__init__.py
++++ b/diffusers_spatialgen/schedulers/__init__.py
+@@ -1 +1,2 @@
++from typing import *
+ from .scheduling_dpmsolver_multistep_flow import FlowDPMSolverMultistepScheduler
+--- a/diffusers_spatialgen/schedulers/scheduling_dpmsolver_multistep_flow.py
++++ b/diffusers_spatialgen/schedulers/scheduling_dpmsolver_multistep_flow.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ # Copied from https://github.com/huggingface/diffusers/pull/9982
+ 
+--- a/diffusers_spatialgen/training_utils.py
++++ b/diffusers_spatialgen/training_utils.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ from diffusers.training_utils import *
+ 
+--- a/src/__init__.py
++++ b/src/__init__.py
+@@ -0,0 +1 @@
++from typing import *
+--- a/src/data/example_loader.py
++++ b/src/data/example_loader.py
+@@ -1,2 +1,3 @@
++from typing import *
+ # Copyright (c) 2023-2024, Chuan Fang
+ #
+--- a/src/data/mix_loader.py
++++ b/src/data/mix_loader.py
+@@ -1,2 +1,3 @@
++from typing import *
+ # Copyright (c) 2023-2024, Chuan Fang
+ #
+--- a/src/data/view_sampler.py
++++ b/src/data/view_sampler.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import math
+ 
+--- a/src/inference_sd.py
++++ b/src/inference_sd.py
+@@ -1,2 +1,3 @@
++from typing import Optional
+ import warnings
+ 
+@@ -1635,4 +1636,5 @@
+ 
+     parser = argparse.ArgumentParser(description="Infer a diffusion model for 3D Scene generation")
++    parser.add_argument("--core-only", action="store_true", help="Save the point cloud and views")
+     parser.add_argument("--config_file", type=str, required=True, help="Path to the config file")
+     parser.add_argument("--tag", type=str, default=None, help="Tag that refers to the current experiment")
+@@ -1854,9 +1856,9 @@
+         val_dataset,
+         batch_size=1,
+-        num_workers=1,
++        num_workers=0,
+         drop_last=False,
+         pin_memory=True,
+         worker_init_fn=worker_init_fn,
+-        persistent_workers=True,
++        persistent_workers=False,
+     )
+ 
+@@ -1884,4 +1886,8 @@
+         styled_prompt_idx=args.styled_prompt_idx,
+     )
++
++    if args.core_only:
++        logger.info("Core generation complete; optional Gaussian reconstruction skipped")
++        return
+ 
+     ##################
+--- a/src/models/cat3d_adapter.py
++++ b/src/models/cat3d_adapter.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import os
+ import os.path as osp
+--- a/src/models/networks/__init__.py
++++ b/src/models/networks/__init__.py
+@@ -1 +1,2 @@
++from typing import *
+ from src.models.networks.attention import *
+--- a/src/models/networks/attention.py
++++ b/src/models/networks/attention.py
+@@ -1,2 +1,3 @@
++from typing import Optional
+ from typing import *
+ from torch import Tensor
+--- a/src/models/pose_adapter.py
++++ b/src/models/pose_adapter.py
+@@ -1,2 +1,3 @@
++from typing import *
+ # Copyright (c) 2023-2024, Chuan Fang
+ #
+@@ -26,5 +27,5 @@
+ from diffusers.configuration_utils import ConfigMixin, register_to_config, FrozenDict
+ from diffusers.utils import deprecate
+-from diffusers.models.attention_processor import Attention, XFormersAttnProcessor
++from diffusers.models.attention_processor import Attention, AttnProcessor2_0
+ from src.utils.typing import *
+ 
+@@ -98,5 +99,5 @@
+                         cross_attention_dim=None,
+                         upcast_attention=False,
+-                        processor=XFormersAttnProcessor(),
++                        processor=AttnProcessor2_0(),
+                     ),
+                 FeedForward(dim, mlp_dim)
+--- a/src/options.py
++++ b/src/options.py
+@@ -1,2 +1,3 @@
++from typing import Optional
+ from typing import *
+ 
+--- a/src/recons/__init__.py
++++ b/src/recons/__init__.py
+@@ -0,0 +1 @@
++from typing import *
+--- a/src/utils/__init__.py
++++ b/src/utils/__init__.py
+@@ -1,7 +1,4 @@
+-from src.utils.geo_util import *
+-from src.utils.metrics import *
+-from src.utils.op_util import *
+-from src.utils.util import *
+-from src.utils.vis_util import *
+-from src.utils.typing import *
+-from src.utils.traj_ops import *
++from typing import *
++# Keep package import side-effect free. Importing `src.utils.typing` for the
++# official inference pipeline must not import evaluation-only metrics such as
++# ImageReward, Open3D, or LPIPS.
+--- a/src/utils/cam_ops.py
++++ b/src/utils/cam_ops.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ import torch
+ import torch.nn.functional as F
+--- a/src/utils/colmap_utils.py
++++ b/src/utils/colmap_utils.py
+@@ -1,2 +1,3 @@
++from typing import *
+ # Copyright (c) 2023, ETH Zurich and UNC Chapel Hill.
+ # All rights reserved.
+--- a/src/utils/colormaps.py
++++ b/src/utils/colormaps.py
+@@ -1,2 +1,3 @@
++from typing import *
+ # default color for unknown objects
+ DEFAULT_UNKNOWN_SEM2COLOR = {"label": "other", "color": [100, 85, 144]}
+--- a/src/utils/depth_aligner.py
++++ b/src/utils/depth_aligner.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import cv2
+ import numpy as np
+--- a/src/utils/equilib/__init__.py
++++ b/src/utils/equilib/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/cube2equi/__init__.py
++++ b/src/utils/equilib/cube2equi/__init__.py
+@@ -0,0 +1 @@
++from typing import *
+--- a/src/utils/equilib/cube2equi/base.py
++++ b/src/utils/equilib/cube2equi/base.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/cube2equi/numpy.py
++++ b/src/utils/equilib/cube2equi/numpy.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/cube2equi/torch.py
++++ b/src/utils/equilib/cube2equi/torch.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/equi2pers/__init__.py
++++ b/src/utils/equilib/equi2pers/__init__.py
+@@ -0,0 +1 @@
++from typing import *
+--- a/src/utils/equilib/equi2pers/base.py
++++ b/src/utils/equilib/equi2pers/base.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/equi2pers/numpy.py
++++ b/src/utils/equilib/equi2pers/numpy.py
+@@ -1,2 +1,4 @@
++from typing import *
++from typing import Optional
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/equi2pers/torch.py
++++ b/src/utils/equilib/equi2pers/torch.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/__init__.py
++++ b/src/utils/equilib/grid_sample/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/cpp/__init__.py
++++ b/src/utils/equilib/grid_sample/cpp/__init__.py
+@@ -1 +1,2 @@
++from typing import *
+ #!/usr/bin/env python3
+--- a/src/utils/equilib/grid_sample/cpp/setup.py
++++ b/src/utils/equilib/grid_sample/cpp/setup.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/numpy/__init__.py
++++ b/src/utils/equilib/grid_sample/numpy/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python
+ 
+--- a/src/utils/equilib/grid_sample/numpy/bicubic.py
++++ b/src/utils/equilib/grid_sample/numpy/bicubic.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/numpy/bilinear.py
++++ b/src/utils/equilib/grid_sample/numpy/bilinear.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/numpy/grid_sample.py
++++ b/src/utils/equilib/grid_sample/numpy/grid_sample.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/numpy/nearest.py
++++ b/src/utils/equilib/grid_sample/numpy/nearest.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/torch/__init__.py
++++ b/src/utils/equilib/grid_sample/torch/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/torch/bicubic.py
++++ b/src/utils/equilib/grid_sample/torch/bicubic.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/torch/bilinear.py
++++ b/src/utils/equilib/grid_sample/torch/bilinear.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/torch/grid_sample.py
++++ b/src/utils/equilib/grid_sample/torch/grid_sample.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/torch/native.py
++++ b/src/utils/equilib/grid_sample/torch/native.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/grid_sample/torch/nearest.py
++++ b/src/utils/equilib/grid_sample/torch/nearest.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/numpy_utils/__init__.py
++++ b/src/utils/equilib/numpy_utils/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/numpy_utils/grid.py
++++ b/src/utils/equilib/numpy_utils/grid.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/numpy_utils/intrinsic.py
++++ b/src/utils/equilib/numpy_utils/intrinsic.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/numpy_utils/rotation.py
++++ b/src/utils/equilib/numpy_utils/rotation.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/torch_utils/__init__.py
++++ b/src/utils/equilib/torch_utils/__init__.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/torch_utils/func.py
++++ b/src/utils/equilib/torch_utils/func.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/torch_utils/grid.py
++++ b/src/utils/equilib/torch_utils/grid.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/torch_utils/intrinsic.py
++++ b/src/utils/equilib/torch_utils/intrinsic.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/equilib/torch_utils/rotation.py
++++ b/src/utils/equilib/torch_utils/rotation.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #!/usr/bin/env python3
+ 
+--- a/src/utils/filters.py
++++ b/src/utils/filters.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import torch
+ import torch.nn as nn
+--- a/src/utils/flux_utils.py
++++ b/src/utils/flux_utils.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import sys
+ sys.path.append('.')
+--- a/src/utils/geo_util.py
++++ b/src/utils/geo_util.py
+@@ -1,2 +1,3 @@
++from typing import Optional
+ from typing import *
+ from torch import Tensor
+--- a/src/utils/image_utils.py
++++ b/src/utils/image_utils.py
+@@ -1,2 +1,3 @@
++from typing import *
+ #
+ # Copyright (C) 2024, Chuan FANG
+--- a/src/utils/layout_utils.py
++++ b/src/utils/layout_utils.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import numpy as np
+ import shapely
+--- a/src/utils/metric_utils.py
++++ b/src/utils/metric_utils.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import os
+ import json
+--- a/src/utils/metrics.py
++++ b/src/utils/metrics.py
+@@ -1,2 +1,3 @@
++from typing import Optional
+ from typing import *
+ from PIL.Image import Image as PILImage
+--- a/src/utils/misc.py
++++ b/src/utils/misc.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import os
+ import re
+--- a/src/utils/pano_ops.py
++++ b/src/utils/pano_ops.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import os
+ import cv2
+--- a/src/utils/pcl_ops.py
++++ b/src/utils/pcl_ops.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import os
+ import os.path as osp
+--- a/src/utils/rotation_ops.py
++++ b/src/utils/rotation_ops.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import math
+ import torch
+--- a/src/utils/torch3d_utils.py
++++ b/src/utils/torch3d_utils.py
+@@ -1,2 +1,3 @@
++from typing import *
+ import torch
+ import torch.nn as nn
+--- a/src/utils/traj_ops.py
++++ b/src/utils/traj_ops.py
+@@ -1,2 +1,3 @@
++from typing import *
+ 
+ import numpy as np
+--- a/src/utils/typing.py
++++ b/src/utils/typing.py
+@@ -1,2 +1,3 @@
++from typing import *
+ """
+ This module contains type annotations for the project, using
+--- a/src/utils/util.py
++++ b/src/utils/util.py
+@@ -1,2 +1,3 @@
++from typing import Optional
+ from typing import *
+ from argparse import Namespace
+--- a/src/utils/vis_util.py
++++ b/src/utils/vis_util.py
+@@ -3,5 +3,4 @@
+ from numpy import ndarray
+ from torch import Tensor
+-from wandb import Image as WandbImage
+ 
+ from PIL import Image
+@@ -9,6 +8,9 @@
+ import torch
+ from einops import rearrange
+-import wandb
+ import matplotlib.pyplot as plt
++
++
++if TYPE_CHECKING:
++    from wandb import Image as WandbImage
+ 
+ 
+@@ -17,5 +19,5 @@
+ 
+ 
+-def wandb_mvimage_log(outputs: Dict[str, Tensor], max_num: int = 4, max_view: int = 8) -> List[WandbImage]:
++def wandb_mvimage_log(outputs: Dict[str, Tensor], max_num: int = 4, max_view: int = 8) -> List["WandbImage"]:
+     """Organize multi-view images in Dict `outputs` for wandb logging.
+ 
+@@ -23,4 +25,6 @@
+     which should be in the shape of (B, V, 3, H, W).
+     """
++    from wandb import Image as WandbImage
++
+     formatted_images = []
+     for k in outputs.keys():
+@@ -31,5 +35,5 @@
+             mvimages = rearrange(outputs[k][:num, :view], "b v c h w -> c (b h) (v w)")
+             formatted_images.append(
+-                wandb.Image(
++                WandbImage(
+                     tensor_to_image(mvimages.detach()),
+                     caption=k

@@ -1,0 +1,33 @@
+{
+  "checkpoint": {
+    "repo_id": "manycore-research/SpatialGen-1.0",
+    "revision": "6c8c2d1c72ad6bf3c5a3440697c9767f4dceaec0",
+    "allow_patterns": [
+      "model_index.json",
+      "depth_vae/*",
+      "ray_encoder/*",
+      "scheduler/*",
+      "scm_vae/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "unet/*",
+      "vae/*"
+    ]
+  },
+  "guidance_scale": 3.5,
+  "sampling": {
+    "input_res": 512,
+    "num_input_views": 1,
+    "num_views": 16,
+    "num_inference_steps": 8,
+    "prediction_type": "v_prediction",
+    "use_layout_prior": true,
+    "use_scene_coord_map": true,
+    "use_metric_depth": false,
+    "input_concat_binary_mask": true,
+    "input_concat_warpped_image": true,
+    "spatiallm_data_dir": "./none",
+    "structured3d_data_dir": "./none",
+    "trajectory_sampler_type": "spiral"
+  }
+}

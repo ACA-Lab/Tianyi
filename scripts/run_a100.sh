@@ -2388,6 +2388,13 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
+            a100-cu124-spatialgen)
+                required_label=io.github.aca-lab.tianyi.spatialgen
+                required_value=1
+                runtime_env=(--shm-size=12g
+                             -e PYTHONPATH=/opt/tianyi/spatialgen:/opt/tianyi/spatialgen/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/diffusers039
+                             -e OMP_NUM_THREADS=4)
+                ;;
             a100-cu124-kdtalker)
                 required_label=io.github.aca-lab.tianyi.kdtalker
                 required_value=1

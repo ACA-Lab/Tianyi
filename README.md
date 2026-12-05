@@ -1083,6 +1083,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Mann-E Dreams (M001235)](tianyi/models/mann_e_dreams/) | [infer.py](tianyi/models/mann_e_dreams/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7625 |
 | [Manojb Stable Diffusion 2.1 Base (M001236)](tianyi/models/manojb_sd21_base/) | [infer.py](tianyi/models/manojb_sd21_base/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [FLUX.1 Layout ControlNet (M001237)](tianyi/models/flux_1_layout_controlnet/) | [infer.py](tianyi/models/flux_1_layout_controlnet/infer.py) | [evaluate.py · SpatialGen single-image PSNR](evaluation/spatialgen_layout/evaluate.py) | 10.85311857587945 dB |
+| [SpatialGen-1.0 (M001238)](tianyi/models/spatialgen_1_0/) | [infer.py](tianyi/models/spatialgen_1_0/infer.py) | [evaluate.py · 15-view PSNR](evaluation/spatialgen_nvs/evaluate.py) | 14.215257489921255 dB |
 | [InstructIR (M001239)](tianyi/models/instructir/) | [infer.py](tianyi/models/instructir/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.434 |
 | [MeshGPT-preview (M001240)](tianyi/models/meshgpt_preview/) | [infer.py](tianyi/models/meshgpt_preview/infer.py) | [evaluate.py · GSO2 Chamfer-L1](evaluation/meshgpt_gso/evaluate.py) | 0.15322751242617286 |
 | [InfiniteZoom Mochi (M001241)](tianyi/models/infinite_zoom_mochi/) | [infer.py](tianyi/models/infinite_zoom_mochi/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.721542 |
