@@ -120,6 +120,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/instantir:/opt/tianyi/instantir/deps)
                 ;;
+            a100-cu124-openvid-stdit)
+                required_label=io.github.aca-lab.tianyi.kairos
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/kairos/deps:/opt/tianyi/pixart-caption:/opt/tianyi/xformers-029p2)
+                set -- bash /workspace/tianyi/models/openvid_stdit/author_source.sh "$@"
+                ;;
             a100-cu124-storymem)
                 required_label=io.github.aca-lab.tianyi.storymem
                 required_value=1
