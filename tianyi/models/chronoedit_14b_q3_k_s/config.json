@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "repo_id": "QuantStack/ChronoEdit-14B-GGUF",
+      "revision": "9a286c72e292ac9efa9e88c84cd1c95c11b3ec73",
+      "filename": "ChronoEdit-14B-Q3_K_S.gguf",
+      "folder": "diffusion_models"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/clip_vision/clip_vision_h.safetensors",
+      "folder": "clip_vision"
+    },
+    {
+      "repo_id": "Comfy-Org/Wan-2.1",
+      "revision": "123acf1cc74bccbb9bfff8ac1ee72edc08c2341d",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "folder": "vae"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "2"
+  ],
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_five_frame_proxy"
+}
