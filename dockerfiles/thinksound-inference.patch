@@ -1,0 +1,57 @@
+--- a/data_utils/v2a_utils/feature_utils_224.py
++++ b/data_utils/v2a_utils/feature_utils_224.py
+@@ -63,11 +63,11 @@
+         super().__init__()
+
+         if enable_conditions:
+-            self.clip_model = AutoModel.from_pretrained("facebook/metaclip-h14-fullcc2.5b")
++            self.clip_model = AutoModel.from_pretrained("facebook/metaclip-h14-fullcc2.5b", revision="ff60fc0029c2f7f7010c9a5b4869163e79903c08")
+             self.clip_model = patch_clip(self.clip_model)
+-            self.t5_tokenizer = AutoTokenizer.from_pretrained("google/t5-v1_1-xl")
+-            self.t5_model = T5EncoderModel.from_pretrained("google/t5-v1_1-xl")
+-            self.clip_processor = AutoProcessor.from_pretrained("facebook/metaclip-h14-fullcc2.5b")
++            self.t5_tokenizer = AutoTokenizer.from_pretrained("google/t5-v1_1-xl", revision="e827710dfd12562d3ef5ea28853b2d0b31859bc6")
++            self.t5_model = T5EncoderModel.from_pretrained("google/t5-v1_1-xl", revision="e827710dfd12562d3ef5ea28853b2d0b31859bc6")
++            self.clip_processor = AutoProcessor.from_pretrained("facebook/metaclip-h14-fullcc2.5b", revision="ff60fc0029c2f7f7010c9a5b4869163e79903c08")
+             # self.clip_preprocess = Normalize(mean=[0.48145466, 0.4578275, 0.40821073],
+             #                                  std=[0.26862954, 0.26130258, 0.27577711])
+             self.synchformer = Synchformer()
+--- a/data_utils/v2a_utils/vggsound_224_no_audio.py
++++ b/data_utils/v2a_utils/vggsound_224_no_audio.py
+@@ -141,7 +141,7 @@
+             v2.ToImage(),
+             v2.ToDtype(torch.float32, scale=True),
+         ])
+-        self.clip_processor = AutoProcessor.from_pretrained("facebook/metaclip-h14-fullcc2.5b")
++        self.clip_processor = AutoProcessor.from_pretrained("facebook/metaclip-h14-fullcc2.5b", revision="ff60fc0029c2f7f7010c9a5b4869163e79903c08")
+         self.sync_transform = v2.Compose([
+             v2.Resize(_SYNC_SIZE, interpolation=v2.InterpolationMode.BICUBIC),
+             v2.CenterCrop(_SYNC_SIZE),
+--- a/ThinkSound/inference/sampling.py
++++ b/ThinkSound/inference/sampling.py
+@@ -1,8 +1,6 @@
+ import torch
+ import math
+ from tqdm import trange, tqdm
+-
+-import k_diffusion as K
+
+ # Define the noise schedule and sampling loop
+ def get_alphas_sigmas(t):
+@@ -94,6 +92,8 @@
+     return bmask
+
+ def make_cond_model_fn(model, cond_fn):
++    import k_diffusion as K
++
+     def cond_model_fn(x, sigma, **kwargs):
+         with torch.enable_grad():
+             x = x.detach().requires_grad_()
+@@ -122,6 +122,8 @@
+         cond_fn=None,
+         **extra_args
+     ):
++
++    import k_diffusion as K
+
+     denoiser = K.external.VDenoiser(model_fn)

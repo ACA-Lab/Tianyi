@@ -128,6 +128,12 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-thinksound)
+                required_label=io.github.aca-lab.tianyi.thinksound
+                required_value=1
+                thinksound=/opt/tianyi/thinksound
+                runtime_env=(--shm-size=8g -e PYTHONPATH="/workspace:$thinksound:$thinksound/deps:/opt/tianyi/pandas:/opt/tianyi/mova/deps:/opt/tianyi/meigen-multitalk/deps")
+                ;;
             a100-cu124-sculpt4d|a100-cu124-sculpt4d-cpu)
                 if [[ "$profile" == *-cpu ]]; then
                     use_gpu=false

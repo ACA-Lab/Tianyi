@@ -6783,3 +6783,20 @@ RUN root=/opt/tianyi/sculpt4d \
         torchdiffeq==0.2.5 POT==0.9.5 trimesh==4.4.9 pymeshlab==2022.2.post3 \
     && rm -rf /tmp/sculpt4d-wheels
 LABEL io.github.aca-lab.tianyi.sculpt4d=1
+
+ARG THINKSOUND_REVISION=4e2cfd57efaaf40c90460d8111b6a3c1e7dfb2f0
+COPY thinksound-inference.patch /tmp/thinksound-inference.patch
+RUN root=/opt/tianyi/thinksound \
+    && source="ThinkSound-$THINKSOUND_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/QwenAudio/ThinkSound/tar.gz/$THINKSOUND_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/README.md" "$source/third_party" \
+            "$source/ThinkSound" "$source/data_utils" "$source/extract_latents.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/thinksound-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu124 \
+        --target "$root/deps" torchaudio==2.6.0+cu124 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        alias-free-torch==0.0.6 descript-audio-codec==1.0.0 open-clip-torch==2.32.0 vector-quantize-pytorch==1.9.14 \
+        rich==14.0.0 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
+    && rm /tmp/thinksound-inference.patch
+LABEL io.github.aca-lab.tianyi.thinksound=1
