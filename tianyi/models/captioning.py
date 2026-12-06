@@ -31,20 +31,22 @@ def write_caption(output, text):
     target.write_text(text.strip() + "\n")
 
 
-def run_cli(load, config_file, description):
+def run_cli(load, config_file, description, *, seed_device=None):
     import numpy as np
     import torch
     from PIL import Image
 
     requests = read_requests(description)
     caption = load(json.loads(config_file.read_text()))
+    if seed_device is None:
+        seed_device = torch.cuda.manual_seed_all
     with torch.inference_mode():
         for request in requests:
             seed = request["seed"]
             random.seed(seed)
             np.random.seed(seed)
             torch.manual_seed(seed)
-            torch.cuda.manual_seed_all(seed)
+            seed_device(seed)
             path = Path(request["image"]).resolve()
             with Image.open(path) as image:
                 text = caption(image.convert("RGB"), path, request["prompt"])

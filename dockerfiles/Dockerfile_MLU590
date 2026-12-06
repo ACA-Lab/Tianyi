@@ -107,6 +107,12 @@ RUN . /tmp/model-sources.env \
     && chmod 755 /usr/local/bin/tianyi-mlu-qwen-edit-causal
 COPY video-sources.env wan21-native_MLU590.patch /tmp/
 RUN . /tmp/video-sources.env \
+    && package=/opt/tianyi/coco-caption/pycocoevalcap \
+    && mkdir -p "$package/bleu" "$package/cider" \
+    && for file in license.txt bleu/bleu.py bleu/bleu_scorer.py cider/cider.py cider/cider_scorer.py; do \
+        curl -fsSL "https://raw.githubusercontent.com/salaniz/pycocoevalcap/$COCO_CAPTION_REVISION/$file" -o "$package/$file" || exit 1; \
+    done
+RUN . /tmp/video-sources.env \
     && mkdir /opt/tianyi/wan21 \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/${WAN21_REVISION}" \
         | tar -xz -C /opt/tianyi/wan21 --strip-components=1 --wildcards '*/wan' '*/generate.py' '*/LICENSE' \

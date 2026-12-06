@@ -302,6 +302,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/stylegan3-omniart:/workspace)
         shift
         ;;
+    --coco-caption)
+        devices=()
+        runtime=(-e PYTHONPATH=/opt/tianyi/coco-caption:/workspace)
+        shift
+        ;;
     --geneval-cpu)
         devices=()
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score

@@ -14,7 +14,10 @@ def load_captioner(model_type, config):
         **config["model_kwargs"],
     ).eval()
     processor = AutoProcessor.from_pretrained(repo, revision=revision, use_fast=False)
+    return make_captioner(model, processor, device="cuda")
 
+
+def make_captioner(model, processor, *, device, **decode_options):
     def caption(image, path, prompt):
         messages = [
             {
@@ -30,10 +33,12 @@ def load_captioner(model_type, config):
         )
         inputs = processor(
             text=[text], images=[image], padding=True, return_tensors="pt"
-        ).to("cuda")
+        ).to(device)
         ids = model.generate(**inputs, max_new_tokens=512, do_sample=False)
         return processor.batch_decode(
-            ids[:, inputs.input_ids.shape[1] :], skip_special_tokens=True
+            ids[:, inputs.input_ids.shape[1] :],
+            skip_special_tokens=True,
+            **decode_options,
         )[0]
 
     return caption
