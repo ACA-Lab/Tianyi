@@ -7,11 +7,15 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+MODELS = (
+    "nileshsy_butterflies_64",
+    "ffxxxx_butterflies_32",
+)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("nileshsy_butterflies_64",), required=True)
+    parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
