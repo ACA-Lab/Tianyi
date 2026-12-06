@@ -18,6 +18,7 @@ RUNTIMES = {
     "motif_video_2b": "--vbench-t2v-native-amt",
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
+    "turbowan21_14b_480p": "--vbench-t2v",
     "wan21_lightx2v_t2v_14b": "--vbench-t2v",
 }
 CLIP_ON_MLU = {

@@ -392,6 +392,13 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
+    --turbowan)
+        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/turbodiffusion/src/turbodiffusion:/opt/tianyi/turbodiffusion/deps:/workspace)
+        shift
+        ;;
     --wan-native-t2v)
         IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1}"
         if [ "${#cards[@]}" -ne 2 ]; then

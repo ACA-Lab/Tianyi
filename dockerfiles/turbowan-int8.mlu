@@ -1,0 +1,78 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <stdint.h>
+
+constexpr int TileRows = 64;
+constexpr int TileCols = 64;
+constexpr int TileInner = 256;
+constexpr int TileOutputs = TileRows * TileCols;
+
+__mlu_func__ void stage_right(int8_t *wram, const int8_t *right, int inner_stride) {
+    for (int lane = 0; lane < 4; ++lane) {
+        __memcpy(wram + lane * TileInner, right + lane * inner_stride,
+                 TileInner, GDRAM2WRAM, __wram_size__ / 16, 15,
+                 4 * TileInner, TileCols / 64 - 1,
+                 4 * inner_stride, 15, 64 * inner_stride, TileCols / 64 - 1);
+    }
+}
+
+__mlu_func__ void add_partial(int32_t *dst, int32_t *scratch, const int16_t *partial, int scale) {
+    __bang_int162int32(scratch, partial, TileOutputs, 0, 0);
+    if (scale != 1) __bang_mul_scalar(scratch, scratch, scale, TileOutputs);
+    __bang_add(dst, dst, scratch, TileOutputs);
+}
+
+__mlu_global__ void exact_matmul(int32_t *output, const int8_t *left_hi,
+                                 const int8_t *left_lo, const int8_t *right_hi,
+                                 const int8_t *right_lo, int m, int n, int k) {
+    __nram__ int8_t lhi[TileRows * TileInner];
+    __nram__ int8_t llo[TileRows * TileInner];
+    __wram__ int8_t buffer[TileInner * TileCols];
+    __nram__ int16_t partial[TileOutputs];
+    __nram__ int32_t accumulator[TileOutputs];
+    __nram__ int32_t scratch[TileOutputs];
+
+    const int column_tiles = n / TileCols;
+    const int tile_count = m / TileRows * column_tiles;
+    for (int tile = taskId; tile < tile_count; tile += taskDim) {
+        const int row = tile / column_tiles * TileRows;
+        const int col = tile % column_tiles * TileCols;
+        for (int i = 0; i < TileOutputs; ++i) accumulator[i] = 0;
+        for (int offset = 0; offset < k; offset += TileInner) {
+            __memcpy(lhi, left_hi + row * k + offset, TileInner,
+                     GDRAM2NRAM, TileInner, k, TileRows - 1);
+            __memcpy(llo, left_lo + row * k + offset, TileInner,
+                     GDRAM2NRAM, TileInner, k, TileRows - 1);
+            // Signed base-16 digits have absolute value at most eight.
+            // Each 256-element partial is bounded by 16384 and fits int16.
+            stage_right(buffer, right_hi + col * k + offset, k);
+            __bang_matmul(partial, lhi, buffer, TileRows, TileInner, TileCols, 0);
+            add_partial(accumulator, scratch, partial, 256);
+            __bang_matmul(partial, llo, buffer, TileRows, TileInner, TileCols, 0);
+            add_partial(accumulator, scratch, partial, 16);
+            stage_right(buffer, right_lo + col * k + offset, k);
+            __bang_matmul(partial, lhi, buffer, TileRows, TileInner, TileCols, 0);
+            add_partial(accumulator, scratch, partial, 16);
+            __bang_matmul(partial, llo, buffer, TileRows, TileInner, TileCols, 0);
+            add_partial(accumulator, scratch, partial, 1);
+        }
+        __memcpy(output + row * n + col, accumulator, TileCols * sizeof(int32_t),
+                 NRAM2GDRAM, n * sizeof(int32_t), TileCols * sizeof(int32_t), TileRows - 1);
+    }
+}
+
+extern "C" int tianyi_int8_matmul(int32_t *dst, const int8_t *ahi, const int8_t *alo,
+                                      const int8_t *bhi, const int8_t *blo,
+                                      int m, int n, int k, cnrtQueue_t queue) {
+    if (m <= 0 || n <= 0 || k <= 0 || m % TileRows || n % TileCols || k % TileInner || k > 65536) return -1;
+    const int tiles = m / TileRows * (n / TileCols);
+    if (tiles < 4) {
+        const cnrtDim3_t dim{1,1,1};
+        exact_matmul<<<dim,cnrtFuncTypeBlock,queue>>>(dst,ahi,alo,bhi,blo,m,n,k);
+    } else {
+        const unsigned int groups = tiles < 32 ? (tiles + 3) / 4 : 8;
+        const cnrtDim3_t dim{4,groups,1};
+        exact_matmul<<<dim,cnrtFuncTypeUnion1,queue>>>(dst,ahi,alo,bhi,blo,m,n,k);
+    }
+    return int(cnrtGetLastError());
+}
