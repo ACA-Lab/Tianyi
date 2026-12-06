@@ -22,13 +22,14 @@ Build the C500 image and set `MUXI_RENDER_DEVICE` as shown in the [White-box Car
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model whitebox_cartoonizer
 ```
 
-For AnimeBackgroundGAN-Miyazaki, run the same benchmark with its fixed-style generator.
+Run the same benchmark for either fixed-style AnimeBackgroundGAN model.
 
 ```sh
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model anime_background_gan_miyazaki
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model anime_background_gan_shinkai
 ```
 
-Both models use the same 50 samples and Judge protocol. Requests, generated images, raw scores, and metrics are saved in `outputs/<model>/imgedit50_muxic500/`.
+These models use the same 50 samples and Judge protocol. Requests, generated images, raw scores, and metrics are saved in `outputs/<model>/imgedit50_muxic500/`.
 
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 

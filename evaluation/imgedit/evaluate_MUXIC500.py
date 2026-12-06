@@ -9,7 +9,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main(
-    models=("whitebox_cartoonizer", "anime_background_gan_miyazaki"),
+    models=(
+        "whitebox_cartoonizer",
+        "anime_background_gan_miyazaki",
+        "anime_background_gan_shinkai",
+    ),
     benchmark="imgedit",
 ):
     parser = argparse.ArgumentParser(description=__doc__)
