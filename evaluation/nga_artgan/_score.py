@@ -53,20 +53,20 @@ def generated_images():
 
 
 @torch.inference_mode()
-def embed(model, images):
+def embed(model, images, device):
     features = []
     while batch := list(itertools.islice(images, 64)):
-        tensors = torch.stack([to_tensor(image) for image in batch]).cuda()
+        tensors = torch.stack([to_tensor(image) for image in batch]).to(device)
         features.append(model(tensors)[0].flatten(1).cpu().numpy())
     return np.concatenate(features)
 
 
-def main():
+def main(device="cuda", kid_device="cuda"):
     torch.set_num_threads(4)
-    model = load_inception("cuda")
-    generated = embed(model, generated_images())
-    reference = embed(model, reference_images())
-    mean, std = polynomial_kid(generated, reference)
+    model = load_inception(device)
+    generated = embed(model, generated_images(), device)
+    reference = embed(model, reference_images(), device)
+    mean, std = polynomial_kid(generated, reference, device=kid_device)
     metrics = {
         "kid_mean": mean,
         "kid_std": std,

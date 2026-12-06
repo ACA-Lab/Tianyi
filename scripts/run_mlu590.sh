@@ -9,6 +9,11 @@ cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0")
 runtime=()
 case "${1:-}" in
+    --artgan)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
+        shift
+        ;;
     --r3gan)
         runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/r3gan:/workspace
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
