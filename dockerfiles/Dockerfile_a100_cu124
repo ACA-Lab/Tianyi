@@ -2074,13 +2074,92 @@ COPY --from=sd_cpp_build /opt/tianyi/sd-cpp /opt/tianyi/sd-cpp
 FROM scratch AS trellis_cpp_artifacts
 COPY --from=trellis_cpp_build /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
 
-FROM geometry_source
+FROM scratch AS dfloat11_artifacts
 COPY --from=dfloat11_build /opt/tianyi/dfloat11 /opt/tianyi/dfloat11
+
+FROM scratch AS sageattention_artifacts
+COPY --from=sageattention_build /opt/sage-wheels /opt/sage-wheels
+
+FROM scratch AS flashvsr_artifacts
+COPY --from=flashvsr_build /opt/flashvsr-wheels /opt/flashvsr-wheels
+
+FROM scratch AS geometry_artifacts
+COPY --from=geometry_build /opt/wheels /opt/wheels
+
+FROM scratch AS lhm_artifacts
+COPY --from=lhm_build /opt/lhm-wheels /opt/lhm-wheels
+COPY --from=lhm_build /opt/lhm-licenses /opt/lhm-licenses
+
+FROM scratch AS human3r_artifacts
+COPY --from=human3r_build /opt/tianyi/human3r /opt/tianyi/human3r
+COPY --from=human3r_build /opt/human3r-wheels /opt/human3r-wheels
+
+FROM scratch AS sf3d_artifacts
+COPY --from=sf3d_build /opt/tianyi/stable-fast-3d /opt/tianyi/stable-fast-3d
+COPY --from=sf3d_build /opt/sf3d-wheels /opt/sf3d-wheels
+
+FROM scratch AS pixelsplat_raster_artifacts
+COPY --from=pixelsplat_raster_build /opt/pixelsplat-wheels /opt/pixelsplat-wheels
+COPY --from=pixelsplat_raster_build /opt/pixelsplat-licenses /opt/pixelsplat-licenses
+
+FROM scratch AS cubvh_artifacts
+COPY --from=cubvh_build /opt/cubvh-wheels /opt/cubvh-wheels
+
+FROM scratch AS direct3d_s2_artifacts
+COPY --from=direct3d_s2_build /opt/tianyi/direct3d-s2 /opt/tianyi/direct3d-s2
+COPY --from=direct3d_s2_build /tmp/direct3d-s2-wheels /tmp/direct3d-s2-wheels
+
+FROM scratch AS spar3d_artifacts
+COPY --from=spar3d_build /opt/tianyi/stable-point-aware-3d /opt/tianyi/stable-point-aware-3d
+COPY --from=spar3d_build /opt/spar3d-wheels /opt/spar3d-wheels
+
+FROM scratch AS sharp_artifacts
+COPY --from=sharp_build /tmp/sharp-wheels /tmp/sharp-wheels
+
+FROM scratch AS lgm_raster_artifacts
+COPY --from=lgm_raster_build /tmp/lgm-wheels /tmp/lgm-wheels
+
+FROM scratch AS skyreels_a1_artifacts
+COPY --from=skyreels_a1_build /opt/skyreels-a1-wheels /opt/skyreels-a1-wheels
+
+FROM scratch AS spatialgen_artifacts
+COPY --from=spatialgen_build /opt/spatialgen-wheels /opt/spatialgen-wheels
+
+FROM scratch AS diso_artifacts
+COPY --from=diso_build /tmp/diso-wheels /tmp/diso-wheels
+
+FROM scratch AS hairfastgan_artifacts
+COPY --from=hairfastgan_build /opt/tianyi/hairfastgan /opt/tianyi/hairfastgan
+
+FROM scratch AS scenedreamer_artifacts
+COPY --from=scenedreamer_build /opt/tianyi/scenedreamer /opt/tianyi/scenedreamer
+COPY --from=scenedreamer_build /tmp/scenedreamer-wheels /tmp/scenedreamer-wheels
+
+FROM scratch AS asset_harvester_artifacts
+COPY --from=asset_harvester_build /tmp/asset-harvester-wheels /tmp/asset-harvester-wheels
+
+FROM scratch AS one2345_torchsparse_artifacts
+COPY --from=one2345_torchsparse_build /tmp/one2345-wheels /tmp/one2345-wheels
+
+FROM scratch AS gamecraft_megasam_artifacts
+COPY --from=gamecraft_megasam_build /opt/megasam-base /opt/megasam-base
+
+FROM scratch AS sculpt4d_blocksparse_artifacts
+COPY --from=sculpt4d_blocksparse_build /tmp/sculpt4d-wheels /tmp/sculpt4d-wheels
+
+FROM scratch AS shaper_torchsparse_artifacts
+COPY --from=shaper_torchsparse_build /tmp/shaper-wheels /tmp/shaper-wheels
+
+FROM scratch AS geoquery_artifacts
+COPY --from=geoquery_build /tmp/geoquery-wheels /tmp/geoquery-wheels
+
+FROM geometry_source
+COPY --from=dfloat11_artifacts /opt/tianyi/dfloat11 /opt/tianyi/dfloat11
 LABEL io.github.aca-lab.tianyi.dfloat11=1
 COPY --from=candle_video_artifacts /opt/candle-video /opt/tianyi/candle-video
 LABEL io.github.aca-lab.tianyi.candle-video=1
-COPY --from=sageattention_build /opt/sage-wheels /tmp/sage-wheels
-RUN root=/opt/tianyi/sulphur-i2v && nodes="$root/custom_nodes" \
+RUN --mount=type=bind,from=sageattention_artifacts,source=/opt/sage-wheels,target=/tmp/sage-wheels \
+    root=/opt/tianyi/sulphur-i2v && nodes="$root/custom_nodes" \
     && mkdir -p "$nodes/logic" "$nodes/art" "$nodes/sage_kj/nodes" \
     && /opt/comfy/bin/python -m pip install --no-deps --target "$root/python" /tmp/sage-wheels/*.whl \
     && cp /tmp/sage-wheels/LICENSE "$root/python/sageattention/LICENSE" \
@@ -2097,44 +2176,41 @@ RUN root=/opt/tianyi/sulphur-i2v && nodes="$root/custom_nodes" \
     && cp "$kj/nodes/model_optimization_nodes.py" "$nodes/sage_kj/nodes/" && cp "$kj/LICENSE" "$nodes/sage_kj/" \
     && printf '%s\n' 'from .nodes.model_optimization_nodes import PathchSageAttentionKJ' 'NODE_CLASS_MAPPINGS = {"PathchSageAttentionKJ": PathchSageAttentionKJ}' > "$nodes/sage_kj/__init__.py" \
     && PYTHONPATH="$root/python" /opt/comfy/bin/python -c "import torch; from sageattention import sageattn" \
-    && cd / && rm -rf /tmp/sage-wheels /tmp/logicutils /tmp/artventure /tmp/logic.zip /tmp/art.zip
+    && cd / && rm -rf /tmp/logicutils /tmp/artventure /tmp/logic.zip /tmp/art.zip
 LABEL io.github.aca-lab.tianyi.sulphur-i2v=1
-COPY --from=flashvsr_build /opt/flashvsr-wheels /tmp/flashvsr-wheels
-RUN . /opt/tianyi/model-sources.env \
+RUN --mount=type=bind,from=flashvsr_artifacts,source=/opt/flashvsr-wheels,target=/tmp/flashvsr-wheels \
+    . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/flashvsr \
     && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/OpenImagingLab/FlashVSR/tar.gz/$FLASHVSR_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth/*' '*/examples/WanVSR/utils/*' '*/examples/WanVSR/prompt_tensor/*' '*/examples/WanVSR/infer_flashvsr_tiny.py' \
     && /opt/python310/bin/python -m venv --without-pip --system-site-packages "$root/env" \
     && "$root/env/bin/python" -m pip install modelscope==1.26.0 boto3==1.43.98 pandas==2.3.3 scikit-learn==1.7.2 cloudpickle==3.1.2 /tmp/flashvsr-wheels/*.whl \
-    && PYTHONPATH="$root:$root/examples/WanVSR" "$root/env/bin/python" -c "import torch, block_sparse_attn_cuda; from infer_flashvsr_tiny import FlashVSRTinyPipeline; from utils.utils import Buffer_LQ4x_Proj, Causal_LQ4x_Proj" \
-    && rm -rf /tmp/flashvsr-wheels
+    && PYTHONPATH="$root:$root/examples/WanVSR" "$root/env/bin/python" -c "import torch, block_sparse_attn_cuda; from infer_flashvsr_tiny import FlashVSRTinyPipeline; from utils.utils import Buffer_LQ4x_Proj, Causal_LQ4x_Proj"
 LABEL io.github.aca-lab.tianyi.flashvsr=1
 
 COPY --from=ffmpeg44_artifacts /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 LABEL io.github.aca-lab.tianyi.gguf-ffmpeg44=1 io.github.aca-lab.tianyi.davis-jpeg=1 io.github.aca-lab.tianyi.davis-restoration=2 io.github.aca-lab.tianyi.ffmpeg44-aac=1 io.github.aca-lab.tianyi.ffmpeg44-zscale=1
 LABEL io.github.aca-lab.tianyi.ffmpeg44-minterpolate=1
-COPY --from=geometry_build /opt/wheels /tmp/geometry-wheels
 COPY requirements-3dtopia.txt /opt/tianyi/requirements-3dtopia.txt
-RUN apt-get update && apt-get install -y --no-install-recommends libglu1-mesa \
+RUN --mount=type=bind,from=geometry_artifacts,source=/opt/wheels,target=/tmp/geometry-wheels \
+    apt-get update && apt-get install -y --no-install-recommends libglu1-mesa \
     && rm -rf /var/lib/apt/lists/* \
     && /opt/python310/bin/python -m venv --without-pip --system-site-packages /opt/3dtopia-env \
     && /opt/3dtopia-env/bin/python -m pip install -r /opt/tianyi/requirements-3dtopia.txt /tmp/geometry-wheels/*.whl \
-    && rm -rf /tmp/geometry-wheels \
     && /opt/3dtopia-env/bin/python -c "import torch, mvpraymarchlib, utilslib, nvdiffrast.torch; from xformers.ops import memory_efficient_attention"
 LABEL io.github.aca-lab.tianyi.3dtopia-xl=1
 
-COPY --from=lhm_build /opt/lhm-wheels /tmp/lhm-wheels
-COPY --from=lhm_build /opt/lhm-licenses /usr/share/doc/lhm-native
+COPY --from=lhm_artifacts /opt/lhm-licenses /usr/share/doc/lhm-native
 # The archived runtime pairs plyfile 1.1.5 with NumPy 1.26.4 and GFPGAN with stable TensorBoard.
 COPY requirements-lhm.txt /opt/tianyi/requirements-lhm.txt
-RUN /opt/python310/bin/python -m venv --without-pip --system-site-packages /opt/lhm-env \
+RUN --mount=type=bind,from=lhm_artifacts,source=/opt/lhm-wheels,target=/tmp/lhm-wheels \
+    /opt/python310/bin/python -m venv --without-pip --system-site-packages /opt/lhm-env \
     && printf '%s\n' /opt/3dtopia-env/lib/python3.10/site-packages > /opt/lhm-env/lib/python3.10/site-packages/geometry.pth \
     && /opt/lhm-env/bin/python -m pip install -r /opt/tianyi/requirements-lhm.txt \
         torch==2.6.0 torchvision==0.21.0 numpy==1.26.4 pillow==12.3.0 \
     && /opt/lhm-env/bin/python -m pip install --no-deps --no-build-isolation \
-        chumpy==0.70 basicsr==1.4.2 gfpgan==1.3.8 plyfile==1.1.5 /tmp/lhm-wheels/*.whl \
-    && rm -rf /tmp/lhm-wheels
+        chumpy==0.70 basicsr==1.4.2 gfpgan==1.3.8 plyfile==1.1.5 /tmp/lhm-wheels/*.whl
 COPY lhm/fix_legacy_imports.py /tmp/fix_legacy_imports.py
 RUN /opt/lhm-env/bin/python /tmp/fix_legacy_imports.py && rm /tmp/fix_legacy_imports.py
 LABEL io.github.aca-lab.tianyi.lhm=1
@@ -2427,12 +2503,11 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="$root:$root/deps" /opt/python310/bin/python -c "from mapanything.models import MapAnything; from mapanything.utils.image import load_images"
 LABEL io.github.aca-lab.tianyi.mapanything=1
 
-COPY --from=human3r_build /opt/tianyi/human3r /opt/tianyi/human3r
-COPY --from=human3r_build /opt/human3r-wheels /tmp/human3r-wheels
-RUN root=/opt/tianyi/human3r \
+COPY --from=human3r_artifacts /opt/tianyi/human3r /opt/tianyi/human3r
+RUN --mount=type=bind,from=human3r_artifacts,source=/opt/human3r-wheels,target=/tmp/human3r-wheels \
+    root=/opt/tianyi/human3r \
     && ln -s /opt/tianyi/mapanything/dinov2 "$root/dinov2" \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" /tmp/human3r-wheels/*.whl roma==1.6.1 smplx==0.1.28 \
-    && rm -rf /tmp/human3r-wheels \
     && PYTHONPATH="$root:$root/src:$root/deps" /opt/python310/bin/python -c "import torch, curope; from demo import prepare_input; from src.dust3r.model import ARCroco3DStereo"
 LABEL io.github.aca-lab.tianyi.human3r=1
 
@@ -2502,37 +2577,36 @@ RUN . /opt/tianyi/model-sources.env \
 LABEL io.github.aca-lab.tianyi.hy3d-bench=1
 
 COPY --from=trellis2_artifacts /opt/trellis2-src /opt/tianyi/trellis2
-COPY --from=trellis2_artifacts /opt/trellis2-wheels /tmp/trellis2-wheels
 COPY --from=trellis2_artifacts /opt/trellis2-licenses /usr/share/doc/trellis2
 COPY --from=trellis2_artifacts /root/.flex_gemm/autotune_cache.json /root/.flex_gemm/autotune_cache.json
 COPY trellis2-inference.patch /tmp/trellis2-inference.patch
-RUN root=/opt/tianyi/trellis2 \
+RUN --mount=type=bind,from=trellis2_artifacts,source=/opt/trellis2-wheels,target=/tmp/trellis2-wheels \
+    root=/opt/tianyi/trellis2 \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis2-inference.patch \
     && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" /tmp/trellis2-wheels/*.whl \
         transformers==5.8.1 huggingface-hub==1.5.0 tokenizers==0.22.2 regex==2025.11.3 typer==0.20.0 \
         zstandard==0.25.0 plyfile==1.1.5 \
-    && /opt/3dtopia-env/bin/python -m pip install --target "$root/download" gdown==5.2.0 \
-    && rm -rf /tmp/trellis2-wheels
+    && /opt/3dtopia-env/bin/python -m pip install --target "$root/download" gdown==5.2.0
 LABEL io.github.aca-lab.tianyi.trellis2=1
 
-COPY --from=sf3d_build /opt/tianyi/stable-fast-3d /opt/tianyi/stable-fast-3d
-COPY --from=sf3d_build /opt/sf3d-wheels /tmp/sf3d-wheels
+COPY --from=sf3d_artifacts /opt/tianyi/stable-fast-3d /opt/tianyi/stable-fast-3d
 COPY stable-fast-3d/inference.patch /tmp/sf3d-inference.patch
 COPY stable-fast-3d/Notice /opt/tianyi/stable-fast-3d/Notice
-RUN root=/opt/tianyi/stable-fast-3d \
+RUN --mount=type=bind,from=sf3d_artifacts,source=/opt/sf3d-wheels,target=/tmp/sf3d-wheels \
+    root=/opt/tianyi/stable-fast-3d \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/sf3d-inference.patch \
     && /usr/bin/python3.8 -m venv --system-site-packages --without-pip "$root/env" \
     && "$root/env/bin/python" -m pip install /tmp/sf3d-wheels/*.whl open-clip-torch==2.24.0 timm==0.9.16 \
         ftfy==6.2.3 jaxtyping==0.2.19 typeguard==2.13.3 gdown==5.2.0 \
     && PYTHONPATH="$root" "$root/env/bin/python" -c 'from sf3d.system import SF3D; from texture_baker import TextureBaker; from uv_unwrapper import Unwrapper' \
-    && rm -rf /tmp/sf3d-wheels /tmp/sf3d-inference.patch
+    && rm -rf /tmp/sf3d-inference.patch
 LABEL io.github.aca-lab.tianyi.sf3d=1
 
-COPY --from=pixelsplat_raster_build /opt/pixelsplat-wheels /tmp/pixelsplat-wheels
-COPY --from=pixelsplat_raster_build /opt/pixelsplat-licenses /usr/share/doc/pixelsplat-rasterizer
+COPY --from=pixelsplat_raster_artifacts /opt/pixelsplat-licenses /usr/share/doc/pixelsplat-rasterizer
 COPY pixelsplat-inference.patch /tmp/pixelsplat-inference.patch
 COPY evaluator-sources.env /tmp/pixelsplat-dino.env
-RUN . /opt/tianyi/model-sources.env && . /tmp/pixelsplat-dino.env \
+RUN --mount=type=bind,from=pixelsplat_raster_artifacts,source=/opt/pixelsplat-wheels,target=/tmp/pixelsplat-wheels \
+    . /opt/tianyi/model-sources.env && . /tmp/pixelsplat-dino.env \
     && root=/opt/tianyi/pixelsplat && mkdir -p "$root/dino" \
     && curl -fsSL "https://codeload.github.com/dcharatan/pixelsplat/tar.gz/$PIXELSPLAT_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' '*/LICENSE' \
@@ -2543,7 +2617,6 @@ RUN . /opt/tianyi/model-sources.env && . /tmp/pixelsplat-dino.env \
     && "$root/env/bin/python" -m pip install /tmp/pixelsplat-wheels/*.whl gdown==5.2.0 lightning==2.5.0.post0 pytorch-lightning==2.5.0.post0 \
         torchmetrics==1.4.3 hydra-core==1.3.2 jaxtyping==0.2.31 beartype==0.18.5 colorama==0.4.6 colorspacious==1.1.2 \
         moviepy==1.0.3 matplotlib==3.10.9 dacite==1.8.1 lpips==0.1.4 e3nn==0.5.1 plyfile==1.1.3 svg.py==1.4.3 wandb==0.20.1 tabulate==0.10.0 \
-    && rm -rf /tmp/pixelsplat-wheels \
     && cd "$root" && PYTHONPATH="$root:/opt/tianyi/skimage025" "$root/env/bin/python" -c "import torch, diff_gaussian_rasterization; from src.main import train"
 LABEL io.github.aca-lab.tianyi.pixelsplat=1
 
@@ -2566,16 +2639,15 @@ RUN . /opt/tianyi/model-sources.env \
     && PYTHONPATH="/opt/tianyi/partcrafter:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from src.pipelines.pipeline_partcrafter import PartCrafterPipeline"
 LABEL io.github.aca-lab.tianyi.partcrafter=1
 
-COPY --from=cubvh_build /opt/cubvh-wheels /tmp/cubvh-wheels
 COPY ultrashape-inference.patch /tmp/ultrashape-inference.patch
-RUN . /opt/tianyi/model-sources.env \
+RUN --mount=type=bind,from=cubvh_artifacts,source=/opt/cubvh-wheels,target=/tmp/cubvh-wheels \
+    . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/ultrashape && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/PKU-YuanGroup/UltraShape-1.0/tar.gz/$ULTRASHAPE_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/configs/infer_dit_refine.yaml' '*/scripts/infer_dit_refine.py' '*/ultrashape' '*/LICENSE' '*/Notice.txt' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/ultrashape-inference.patch \
     && mv "$root/scripts/infer_dit_refine.py" "$root"/ \
     && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" /tmp/cubvh-wheels/*.whl \
-    && rm -rf /tmp/cubvh-wheels \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/hy3d-bench/deps:/opt/tianyi/flash-attn:/opt/tianyi/skimage025" \
         /opt/3dtopia-env/bin/python -c "from infer_dit_refine import run_inference; from cubvh import sparse_marching_cubes"
 LABEL io.github.aca-lab.tianyi.ultrashape=1
@@ -2903,9 +2975,9 @@ LABEL io.github.aca-lab.tianyi.hunyuan3d-omni=1
 
 # Direct3D-S2 uses the original TorchSparse and UDF CUDA extensions on SM80.
 ARG DIRECT3D_S2_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
-COPY --from=direct3d_s2_build /opt/tianyi/direct3d-s2 /opt/tianyi/direct3d-s2
-COPY --from=direct3d_s2_build /tmp/direct3d-s2-wheels /tmp/direct3d-s2-wheels
-RUN root=/opt/tianyi/direct3d-s2 \
+COPY --from=direct3d_s2_artifacts /opt/tianyi/direct3d-s2 /opt/tianyi/direct3d-s2
+RUN --mount=type=bind,from=direct3d_s2_artifacts,source=/tmp/direct3d-s2-wheels,target=/tmp/direct3d-s2-wheels \
+    root=/opt/tianyi/direct3d-s2 \
     && mkdir -p "$root/dinov2" \
     && curl -fsSL "https://codeload.github.com/facebookresearch/dinov2/tar.gz/$DIRECT3D_S2_DINOV2_REVISION" \
         | tar xz -C "$root/dinov2" --strip-components=1 --wildcards '*/dinov2/*' '*/hubconf.py' '*/LICENSE' \
@@ -4146,11 +4218,11 @@ LABEL io.github.aca-lab.tianyi.wala=1
 
 
 # The SPAR3D wheels target the shared Python 3.10 and Torch 2.6 runtime.
-COPY --from=spar3d_build /opt/tianyi/stable-point-aware-3d /opt/tianyi/stable-point-aware-3d
-COPY --from=spar3d_build /opt/spar3d-wheels /tmp/spar3d-wheels
+COPY --from=spar3d_artifacts /opt/tianyi/stable-point-aware-3d /opt/tianyi/stable-point-aware-3d
 COPY stable-point-aware-3d/inference.patch /tmp/spar3d-inference.patch
 COPY stable-point-aware-3d/Notice /opt/tianyi/stable-point-aware-3d/Notice
-RUN . /opt/tianyi/model-sources.env \
+RUN --mount=type=bind,from=spar3d_artifacts,source=/opt/spar3d-wheels,target=/tmp/spar3d-wheels \
+    . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/stable-point-aware-3d \
     && alpha="AlphaCLIP-$SPAR3D_ALPHACLIP_REVISION" \
     && mkdir -p "$root/alphaclip" \
@@ -4159,7 +4231,7 @@ RUN . /opt/tianyi/model-sources.env \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/spar3d-inference.patch \
     && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
         /tmp/spar3d-wheels/*.whl loralib==0.1.2 \
-    && rm -rf /tmp/spar3d-wheels /tmp/spar3d-inference.patch
+    && rm -rf /tmp/spar3d-inference.patch
 LABEL io.github.aca-lab.tianyi.spar3d=1
 
 # TripoSR uses the existing PyMCubes build for the archived surface extraction route.
@@ -4219,12 +4291,11 @@ RUN root=/opt/tianyi/hunyuan3d1 \
 LABEL io.github.aca-lab.tianyi.hunyuan3d1=1
 
 COPY --from=triplanegaussian_artifacts /opt/tianyi/triplanegaussian /opt/tianyi/triplanegaussian
-COPY --from=triplanegaussian_artifacts /tmp/tgs-wheels /tmp/tgs-wheels
-RUN root=/opt/tianyi/triplanegaussian \
+RUN --mount=type=bind,from=triplanegaussian_artifacts,source=/tmp/tgs-wheels,target=/tmp/tgs-wheels \
+    root=/opt/tianyi/triplanegaussian \
     && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
         /tmp/tgs-wheels/*.whl iopath==0.1.10 portalocker==3.2.0 plyfile==1.1 \
-        "https://data.pyg.org/whl/torch-2.6.0%2Bcu124/torch_scatter-2.1.2%2Bpt26cu124-cp310-cp310-linux_x86_64.whl" \
-    && rm -rf /tmp/tgs-wheels
+        "https://data.pyg.org/whl/torch-2.6.0%2Bcu124/torch_scatter-2.1.2%2Bpt26cu124-cp310-cp310-linux_x86_64.whl"
 LABEL io.github.aca-lab.tianyi.triplanegaussian=1
 
 ARG BRICKGPT_REVISION=da01aab83f646a700e2270b66b4c00180523448b
@@ -4240,7 +4311,7 @@ LABEL io.github.aca-lab.tianyi.brickgpt=1
 
 ARG SHARP_REVISION=aed6527499ef91cba3b54c18d49a870f25947190
 ARG DISTS_REVISION=1267d8cb626c98706db3697422701c56a85ebf2e
-COPY --from=sharp_build /tmp/sharp-wheels /tmp/sharp-wheels
+COPY --from=sharp_artifacts /tmp/sharp-wheels /tmp/sharp-wheels
 RUN root=/opt/tianyi/apple-sharp \
     && source="ml-sharp-$SHARP_REVISION" \
     && mkdir -p "$root/DISTS_pytorch" \
@@ -4307,8 +4378,8 @@ RUN root=/opt/tianyi/pixal3d \
 LABEL io.github.aca-lab.tianyi.pixal3d=1
 
 ARG LGM_REVISION=fe8d12cff8c827df7bb77a3c8e8b37408cb6fe4c
-COPY --from=lgm_raster_build /tmp/lgm-wheels /tmp/lgm-wheels
-RUN root=/opt/tianyi/lgm \
+RUN --mount=type=bind,from=lgm_raster_artifacts,source=/tmp/lgm-wheels,target=/tmp/lgm-wheels \
+    root=/opt/tianyi/lgm \
     && source="LGM-$LGM_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/3DTopia/LGM/tar.gz/$LGM_REVISION" \
@@ -4316,8 +4387,7 @@ RUN root=/opt/tianyi/lgm \
     && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
         /tmp/lgm-wheels/*.whl kiui==0.2.3 roma==1.6.1 tyro==1.0.16 docstring-parser==0.17.0 \
         typeguard==4.4.4 plyfile==1.1.5 \
-    && cp /tmp/lgm-wheels/*LICENSE* "$root/" \
-    && rm -rf /tmp/lgm-wheels
+    && cp /tmp/lgm-wheels/*LICENSE* "$root/"
 LABEL io.github.aca-lab.tianyi.lgm=1
 
 ARG PHYSX_ANYTHING_REVISION=e221826e6176d940905126d1894f9c1c933b70a8
@@ -4374,9 +4444,9 @@ RUN root=/opt/tianyi/character-gen \
 LABEL io.github.aca-lab.tianyi.charactergen=1
 
 ARG MVSPLAT_REVISION=01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01
-COPY --from=mvsplat_raster_artifacts /opt/mvsplat-wheels /tmp/mvsplat-wheels
 COPY mvsplat-inference.patch /tmp/mvsplat-inference.patch
-RUN root=/opt/tianyi/mvsplat \
+RUN --mount=type=bind,from=mvsplat_raster_artifacts,source=/opt/mvsplat-wheels,target=/tmp/mvsplat-wheels \
+    root=/opt/tianyi/mvsplat \
     && mkdir -p "$root" \
     && apt-get update && apt-get install -y --no-install-recommends libarchive-tools \
     && rm -rf /var/lib/apt/lists/* \
@@ -4388,7 +4458,7 @@ RUN root=/opt/tianyi/mvsplat \
         pytorch-lightning==2.2.4 lightning-utilities==0.11.8 sk-video==1.1.10 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/pixelsplat/env/lib/python3.10/site-packages:/opt/tianyi/skimage025" \
         "$py" -c 'import torch; from diff_gaussian_rasterization import _C; from src.main import train; assert torch.version.cuda == "12.6"' \
-    && rm -rf /tmp/mvsplat-wheels /tmp/mvsplat-inference.patch
+    && rm -rf /tmp/mvsplat-inference.patch
 LABEL io.github.aca-lab.tianyi.mvsplat=1
 
 ARG HI3D_REVISION=aeb275b084c17c8f8ab30a4bc17e9ebc703fa83e
@@ -5586,9 +5656,9 @@ LABEL io.github.aca-lab.tianyi.musicinfuser=1
 
 # SkyReels-A1 uses the author landmark pipeline and the CUDA PyTorch3D rasterizer.
 ARG SKYREELS_A1_REVISION=ff6892892e1406f6f8c6e8164544b4c374824a8e
-COPY --from=skyreels_a1_build /opt/skyreels-a1-wheels /tmp/skyreels-a1-wheels
 COPY skyreels-a1-inference.patch /tmp/skyreels-a1-inference.patch
-RUN root=/opt/tianyi/skyreels-a1 \
+RUN --mount=type=bind,from=skyreels_a1_artifacts,source=/opt/skyreels-a1-wheels,target=/tmp/skyreels-a1-wheels \
+    root=/opt/tianyi/skyreels-a1 \
     && source="SkyReels-A1-$SKYREELS_A1_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/SkyReels-A1/tar.gz/$SKYREELS_A1_REVISION" \
@@ -5600,7 +5670,7 @@ RUN root=/opt/tianyi/skyreels-a1 \
     && ln -s /opt/lhm-env/lib/python3.10/site-packages/chumpy "$root/deps/chumpy" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/facexlib:/opt/tianyi/mediapipe-face:/opt/ecomid/lib/python3.10/site-packages" \
         python -c "import inference; from pytorch3d import _C" \
-    && rm -r /tmp/skyreels-a1-wheels /tmp/skyreels-a1-inference.patch
+    && rm -r /tmp/skyreels-a1-inference.patch
 LABEL io.github.aca-lab.tianyi.skyreels-a1=1
 
 # AlayaRenderer includes a DiffSynth pipeline that accepts five G-buffer streams.
@@ -5665,8 +5735,8 @@ LABEL io.github.aca-lab.tianyi.lucidfusion=1
 # SpatialGen's point-cloud path uses the pinned PyTorch3D CUDA rasterizer.
 ARG SPATIALGEN_REVISION=b941f7883139197d3177ce6d3fc33555bd98da49
 COPY spatialgen-inference.patch /tmp/spatialgen-inference.patch
-COPY --from=spatialgen_build /opt/spatialgen-wheels /tmp/spatialgen-wheels
-RUN root=/opt/tianyi/spatialgen \
+RUN --mount=type=bind,from=spatialgen_artifacts,source=/opt/spatialgen-wheels,target=/tmp/spatialgen-wheels \
+    root=/opt/tianyi/spatialgen \
     && source="SpatialGen-$SPATIALGEN_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/manycore-research/SpatialGen/tar.gz/$SPATIALGEN_REVISION" \
@@ -5678,7 +5748,7 @@ RUN root=/opt/tianyi/spatialgen \
         numpy==1.26.4 open3d==0.19.0 matplotlib==3.10.9 trimesh==4.4.9 shapely==2.1.2 \
         iopath==0.1.10 jaxtyping==0.2.23 typeguard==2.13.3 icecream==2.2.0 \
     && "$python" -m pip install --no-deps --target "$root/deps" /tmp/spatialgen-wheels/*.whl \
-    && rm -r /tmp/spatialgen-inference.patch /tmp/spatialgen-wheels
+    && rm -r /tmp/spatialgen-inference.patch
 LABEL io.github.aca-lab.tianyi.spatialgen=1
 
 # KDTalker uses the pinned LivePortrait and Diffusers runtimes.
@@ -5998,8 +6068,8 @@ RUN root=/opt/tianyi/t3-video \
 LABEL io.github.aca-lab.tianyi.t3-video=1
 
 ARG ACTIONMESH_REVISION=d5c01f5045df55819e337369c9617f603c667e00
-COPY --from=diso_build /tmp/diso-wheels /tmp/diso-wheels
-RUN root=/opt/tianyi/actionmesh \
+RUN --mount=type=bind,from=diso_artifacts,source=/tmp/diso-wheels,target=/tmp/diso-wheels \
+    root=/opt/tianyi/actionmesh \
     && source="actionmesh-$ACTIONMESH_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/facebookresearch/actionmesh/tar.gz/$ACTIONMESH_REVISION" \
@@ -6007,7 +6077,6 @@ RUN root=/opt/tianyi/actionmesh \
     && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" \
         /tmp/diso-wheels/*.whl fast-simplification==0.1.12 hydra-core==1.3.2 antlr4-python3-runtime==4.9.3 \
         jaxtyping==0.3.7 wadler-lindig==0.1.8 natsort==8.4.0 \
-    && rm -rf /tmp/diso-wheels \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/triposg:/opt/tianyi/triposg/deps:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/skimage025" \
         /opt/3dtopia-env/bin/python -c "from actionmesh.pipeline import ActionMeshPipeline; from diso import DiffDMC; from pytorch3d import _C"
 LABEL io.github.aca-lab.tianyi.actionmesh=1
@@ -6043,7 +6112,7 @@ RUN root=/opt/tianyi/chronomagic \
 LABEL io.github.aca-lab.tianyi.chronomagic-chscore=1
 
 ARG HAIRFAST_CLIP_REVISION=a1d071733d7111c9c014f024669f959182114e33
-COPY --from=hairfastgan_build /opt/tianyi/hairfastgan /opt/tianyi/hairfastgan
+COPY --from=hairfastgan_artifacts /opt/tianyi/hairfastgan /opt/tianyi/hairfastgan
 COPY hairfastgan-native.patch /tmp/hairfastgan-native.patch
 RUN root=/opt/tianyi/hairfastgan \
     && clip="CLIP-$HAIRFAST_CLIP_REVISION" \
@@ -6544,12 +6613,11 @@ RUN root=/opt/tianyi/nvcomposer \
     && rm "$root/app.py" /tmp/nvcomposer-sdpa.patch
 LABEL io.github.aca-lab.tianyi.nvcomposer=1
 
-COPY --from=scenedreamer_build /opt/tianyi/scenedreamer /opt/tianyi/scenedreamer
-COPY --from=scenedreamer_build /tmp/scenedreamer-wheels /tmp/scenedreamer-wheels
-RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/scenedreamer/deps \
+COPY --from=scenedreamer_artifacts /opt/tianyi/scenedreamer /opt/tianyi/scenedreamer
+RUN --mount=type=bind,from=scenedreamer_artifacts,source=/tmp/scenedreamer-wheels,target=/tmp/scenedreamer-wheels \
+    /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/scenedreamer/deps \
         /tmp/scenedreamer-wheels/*.whl matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 \
-        fonttools==4.65.0 kiwisolver==1.5.1 pyparsing==3.3.2 python-dateutil==2.9.0.post0 \
-    && rm -rf /tmp/scenedreamer-wheels
+        fonttools==4.65.0 kiwisolver==1.5.1 pyparsing==3.3.2 python-dateutil==2.9.0.post0
 LABEL io.github.aca-lab.tianyi.scenedreamer=1
 
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/pandas         pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4     && PYTHONPATH=/opt/tianyi/pandas:/opt/tianyi/parquet19 /opt/python310/bin/python -c         'import pandas, pyarrow.parquet'
@@ -6663,10 +6731,10 @@ RUN root=/opt/tianyi/cubepart \
         'from cube_part.pipelines import PartShapeDenoiserPipeline; from cube_part.utils.mesh import sample_surface'
 LABEL io.github.aca-lab.tianyi.cubepart=1
 
-COPY --from=isotropic3d_artifacts /opt/isotropic3d-wheels /tmp/isotropic3d-wheels
 ARG ISOTROPIC3D_REVISION=8b9ead33812d5a2ec37c996e1745b7784cd84d23
 ARG ENVLIGHT_REVISION=05b5851e854429d72ecaf5b206ed64ce55fae677
-RUN root=/opt/tianyi/isotropic3d \
+RUN --mount=type=bind,from=isotropic3d_artifacts,source=/opt/isotropic3d-wheels,target=/tmp/isotropic3d-wheels \
+    root=/opt/tianyi/isotropic3d \
     && mkdir -p "$root/envlight-source" "$root/deps" \
     && curl -fsSL "https://codeload.github.com/pkunliu/Isotropic3D/tar.gz/$ISOTROPIC3D_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/launch.py' '*/configs' '*/isotropic' '*/threestudio' '*/load' \
@@ -6679,7 +6747,7 @@ RUN root=/opt/tianyi/isotropic3d \
     && cd "$root" \
     && PYTHONPATH="$root:$root/isotropic:$root/deps:/opt/tianyi/mvsplat/deps:/opt/tianyi/pixelsplat/env/lib/python3.10/site-packages:/opt/tianyi/mova/deps" \
         /opt/3dtopia-env/bin/python -c "import torch, envlight, igl, kornia, open_clip; from nerfacc import csrc; from pytorch_lightning.loggers import TensorBoardLogger" \
-    && rm -rf /tmp/isotropic3d-wheels "$root/envlight-source"
+    && rm -rf "$root/envlight-source"
 LABEL io.github.aca-lab.tianyi.isotropic3d=1
 
 ARG SAT3DGEN_REVISION=70763aff4d9fc5508e67685c906f84d3cebb34fe
@@ -6748,9 +6816,9 @@ RUN root=/opt/tianyi/animegamer \
 LABEL io.github.aca-lab.tianyi.animegamer=1
 
 ARG ASSET_HARVESTER_REVISION=fc581868172b284ca50a1fa70825e73769791713
-COPY --from=asset_harvester_build /tmp/asset-harvester-wheels /tmp/asset-harvester-wheels
 COPY asset-harvester-inference.patch /tmp/asset-harvester-inference.patch
-RUN root=/opt/tianyi/asset-harvester \
+RUN --mount=type=bind,from=asset_harvester_artifacts,source=/tmp/asset-harvester-wheels,target=/tmp/asset-harvester-wheels \
+    root=/opt/tianyi/asset-harvester \
     && source="asset-harvester-$ASSET_HARVESTER_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA/asset-harvester/tar.gz/$ASSET_HARVESTER_REVISION" \
@@ -6764,7 +6832,7 @@ RUN root=/opt/tianyi/asset-harvester \
         lightning-utilities==0.15.3 jaxtyping==0.3.7 wadler-lindig==0.1.7 \
         rich==15.0.0 markdown-it-py==4.3.0 mdurl==0.1.2 pygments==2.21.0 \
         roma==1.6.1 open-clip-torch==3.3.0 \
-    && rm -rf /tmp/asset-harvester-wheels /tmp/asset-harvester-inference.patch
+    && rm -rf /tmp/asset-harvester-inference.patch
 LABEL io.github.aca-lab.tianyi.asset-harvester=1
 
 ARG MAKE_IT_ANIMATABLE_REVISION=edbe5b8ddda1cc4b45e54b8ccf383a264591de29
@@ -6797,10 +6865,10 @@ RUN root=/opt/tianyi/cubecomposer \
 LABEL io.github.aca-lab.tianyi.cubecomposer=1
 
 ARG ONE2345_REVISION=9d5e3a07ce3a830bf4178cada6670996bf94d037
-COPY --from=one2345_torchsparse_build /tmp/one2345-wheels /tmp/one2345-wheels
 COPY one2345-inference.patch /tmp/one2345-inference.patch
 COPY one2345-inplace-abn.py /opt/tianyi/one2345/deps/inplace_abn.py
-RUN root=/opt/tianyi/one2345 \
+RUN --mount=type=bind,from=one2345_torchsparse_artifacts,source=/tmp/one2345-wheels,target=/tmp/one2345-wheels \
+    root=/opt/tianyi/one2345 \
     && source="One-2-3-45-$ONE2345_REVISION" \
     && curl -fsSL --retry 3 "https://codeload.github.com/One-2-3-45/One-2-3-45/tar.gz/$ONE2345_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/run.py" "$source/configs" \
@@ -6813,7 +6881,7 @@ RUN root=/opt/tianyi/one2345 \
         rich==15.0.0 markdown-it-py==4.3.0 mdurl==0.1.2 pygments==2.21.0 transforms3d==0.4.2 \
         kornia==0.7.4 kornia-rs==0.1.14 yacs==0.1.8 \
         tensorboard==2.21.0 tensorboard-data-server==0.7.2 grpcio==1.84.0 werkzeug==3.1.8 absl-py==2.5.0 markdown==3.10.3 \
-    && rm -rf /tmp/one2345-wheels /tmp/one2345-inference.patch
+    && rm -rf /tmp/one2345-inference.patch
 LABEL io.github.aca-lab.tianyi.one2345=1
 
 ARG GAMECRAFT_REVISION=9a35ecf495a1b97b4929524fff442481069ecdc2
@@ -6832,7 +6900,7 @@ ARG WBENCH_NAVIGATION_REVISION=22d92e689761ba8fbf41d43c60dac6fac4e6e25c
 ARG MEGASAM_REVISION=a27b4e633c5cc0828a62ed943ef9f6505705fd3f
 ARG MEGASAM_NYSTROM_REVISION=f7e46d514577d549a8c7216e3f3dd983e83cdf1f
 COPY gamecraft-wbench.patch gamecraft-megasam.patch /tmp/
-COPY --from=gamecraft_megasam_build /opt/megasam-base /opt/megasam-base
+COPY --from=gamecraft_megasam_artifacts /opt/megasam-base /opt/megasam-base
 RUN root=/opt/tianyi/wbench \
     && megasam="$root/third_party/mega-sam" \
     && mkdir -p "$root" \
@@ -6883,16 +6951,15 @@ RUN root=/opt/tianyi/magihuman-fp8 \
 LABEL io.github.aca-lab.tianyi.magihuman-fp8=1
 
 ARG SCULPT4D_REVISION=af98626378c9d4a9a59bd683c474e00bf8e8f61e
-COPY --from=sculpt4d_blocksparse_build /tmp/sculpt4d-wheels /tmp/sculpt4d-wheels
-RUN root=/opt/tianyi/sculpt4d \
+RUN --mount=type=bind,from=sculpt4d_blocksparse_artifacts,source=/tmp/sculpt4d-wheels,target=/tmp/sculpt4d-wheels \
+    root=/opt/tianyi/sculpt4d \
     && source="Sculpt4D-$SCULPT4D_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/Sculpt4D/tar.gz/$SCULPT4D_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/inference_4d.py" "$source/configs" "$source/hy3dshape" \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
         /tmp/sculpt4d-wheels/*.whl pytorch-lightning==2.5.3 torchmetrics==1.6.1 lightning-utilities==0.12.0 \
-        torchdiffeq==0.2.5 POT==0.9.5 trimesh==4.4.9 pymeshlab==2022.2.post3 \
-    && rm -rf /tmp/sculpt4d-wheels
+        torchdiffeq==0.2.5 POT==0.9.5 trimesh==4.4.9 pymeshlab==2022.2.post3
 LABEL io.github.aca-lab.tianyi.sculpt4d=1
 
 ARG THINKSOUND_REVISION=4e2cfd57efaaf40c90460d8111b6a3c1e7dfb2f0
@@ -6937,9 +7004,9 @@ RUN root=/opt/tianyi/merlin \
 LABEL io.github.aca-lab.tianyi.merlin=1
 
 ARG SHAPER_REVISION=d4402f55dc698104c69aaa7b5dc5e2c8e03bacd6
-COPY --from=shaper_torchsparse_build /tmp/shaper-wheels /tmp/shaper-wheels
 COPY shaper-inference.patch /tmp/shaper-inference.patch
-RUN root=/opt/tianyi/shaper \
+RUN --mount=type=bind,from=shaper_torchsparse_artifacts,source=/tmp/shaper-wheels,target=/tmp/shaper-wheels \
+    root=/opt/tianyi/shaper \
     && source="ShapeR-$SHAPER_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/ShapeR/tar.gz/$SHAPER_REVISION" \
@@ -6949,7 +7016,7 @@ RUN root=/opt/tianyi/shaper \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
         /tmp/shaper-wheels/*.whl trimesh==4.4.9 fast-simplification==0.2.0 sophuspy==1.2.0 \
         scikit-learn==1.7.2 joblib==1.6.0 threadpoolctl==3.7.0 torchdiffeq==0.2.5 omegaconf==2.3.1 \
-    && rm -rf /tmp/shaper-wheels /tmp/shaper-inference.patch
+    && rm -rf /tmp/shaper-inference.patch
 LABEL io.github.aca-lab.tianyi.shaper=1
 
 ARG CRAFTSMAN_REVISION=f87d6a54ef7e818581b1c97a2aa962dc731306a0
@@ -7046,9 +7113,9 @@ LABEL io.github.aca-lab.tianyi.bonsai-mlx=1
 ARG GEOQUERY_REVISION=8439c4ffdf87783c9dbc29329c72df77ab13e01d
 ARG GEOQUERY_PYCOLMAP_REVISION=cc7ea4b7301720ac29287dbe450952511b32125e
 COPY geoquery-a100.patch requirements-geoquery.txt /tmp/
-COPY --from=geoquery_build /tmp/geoquery-wheels /tmp/geoquery-wheels
-COPY --from=sharp_build /tmp/sharp-wheels /tmp/geoquery-gsplat-wheels
-RUN root=/opt/tianyi/geoquery \
+RUN --mount=type=bind,from=geoquery_artifacts,source=/tmp/geoquery-wheels,target=/tmp/geoquery-wheels \
+    --mount=type=bind,from=sharp_artifacts,source=/tmp/sharp-wheels,target=/tmp/geoquery-gsplat-wheels \
+    root=/opt/tianyi/geoquery \
     && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/Xiaoc7/GeoQuery/tar.gz/$GEOQUERY_REVISION" \
         | tar -xz -C "$root" --strip-components=1 \
@@ -7061,7 +7128,7 @@ RUN root=/opt/tianyi/geoquery \
         numpy==1.26.4 pillow==12.3.0 \
     && python -m venv /opt/geoquery-geometry \
     && /opt/geoquery-geometry/bin/python -m pip install numpy==2.2.6 pillow==12.3.0 \
-    && rm -rf /tmp/geoquery-wheels /tmp/geoquery-gsplat-wheels /tmp/geoquery-a100.patch /tmp/requirements-geoquery.txt
+    && rm -rf /tmp/geoquery-a100.patch /tmp/requirements-geoquery.txt
 LABEL io.github.aca-lab.tianyi.geoquery=1
 
 ARG DITTO_REVISION=4b1c86eee134d1f1e8c3db35a4eef750cec13f16

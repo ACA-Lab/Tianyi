@@ -17,17 +17,30 @@ concurrency:
   group: publish-a100-${{ inputs.cuda }}
 
 jobs:
+  plan:
+    if: inputs.cuda == 'cu124'
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.artifacts.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: List native artifact targets
+        id: artifacts
+        run: |
+          targets=$(awk '/^FROM scratch AS [a-z0-9_]+_artifacts$/ {
+            sub(/_artifacts$/, "", $4)
+            print $4
+          }' dockerfiles/Dockerfile_a100_cu124 | jq -Rsc 'split("\n")[:-1]')
+          printf 'targets=%s\n' "$targets" >> "$GITHUB_OUTPUT"
+
   build-cuda-extensions:
+    needs: plan
     if: inputs.cuda == 'cu124'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        target:
-          [
-            candle_video, turbowan13, trellis2, triplanegaussian, transformer_engine, pmrf_natten,
-            isotropic3d, mvsplat_raster, ffmpeg44, xpose, bonsai_mlx, llama, llama_vision, sd_cpp, trellis_cpp,
-          ]
+        target: ${{ fromJSON(needs.plan.outputs.targets) }}
     env:
       CACHE: ghcr.io/aca-lab/tianyi:a100-cu124
       TARGET: ${{ matrix.target }}
@@ -44,11 +57,9 @@ jobs:
             --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
           cache=(--cache-from "type=registry,ref=$CACHE-buildcache")
           cache+=(--cache-from "type=registry,ref=$CACHE-${TARGET}_build-cache")
-          case "$TARGET" in
-            llama|llama_vision|sd_cpp|trellis_cpp)
-              cache+=(--cache-from "type=registry,ref=$CACHE-isotropic3d_build-cache")
-              ;;
-          esac
+          if [ "$TARGET" != isotropic3d ]; then
+            cache+=(--cache-from "type=registry,ref=$CACHE-isotropic3d_build-cache")
+          fi
           if [ "$TARGET" = turbowan13 ]; then
             cache+=(--cache-from "type=registry,ref=$CACHE-turbodiffusion_flash_build-cache")
           fi
@@ -58,7 +69,7 @@ jobs:
             -t "$CACHE-build-$TARGET" dockerfiles/
 
   publish:
-    needs: build-cuda-extensions
+    needs: [plan, build-cuda-extensions]
     if: ${{ !cancelled() && (inputs.cuda == 'cu117' || needs.build-cuda-extensions.result == 'success') }}
     runs-on: ubuntu-latest
     env:
@@ -80,10 +91,11 @@ jobs:
             --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
       - name: Build and publish the CUDA 12.4 image
         if: inputs.cuda == 'cu124'
+        env:
+          NATIVE_TARGETS: ${{ join(fromJSON(needs.plan.outputs.targets), ' ') }}
         run: |
           contexts=()
-          for target in candle_video turbowan13 trellis2 triplanegaussian transformer_engine pmrf_natten \
-                        isotropic3d mvsplat_raster ffmpeg44 xpose bonsai_mlx llama llama_vision sd_cpp trellis_cpp; do
+          for target in $NATIVE_TARGETS; do
             contexts+=(--build-context "${target}_artifacts=docker-image://$IMAGE-build-$target")
           done
           docker buildx build --builder tianyi-a100 --push --progress plain "${contexts[@]}" \
