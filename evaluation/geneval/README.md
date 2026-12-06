@@ -42,6 +42,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_dev_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_schnell_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_lite_8b_alpha_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model quantstack_qwen_image_q6_k
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_fast_q4_k_m
 ```
 
 Generation uses C500. Scoring uses the same Mask2Former and OpenCLIP checkpoints on the host CPU, with MMCV's PyTorch implementation of deformable attention. The scorer downloads the two weights on first use, and `--score-only` reuses existing generated images. Outputs are written to `outputs/<model>/geneval100_muxic500/`.
