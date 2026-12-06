@@ -1,0 +1,36 @@
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -60,6 +60,9 @@
+     return k, v
+
+ wan_push_in = os.environ.get("TIANYI_MLU_WAN_PUSH_IN") == "1"
++wan_camera = os.environ.get("TIANYI_MLU_WAN_CAMERA") == "1"
++if wan_camera:
++    from tianyi.platforms.MLU_590.wan_sdpa import query_chunked_sdpa
+
+
+ @limit_guide_sdpa
+@@ -94,6 +97,8 @@
+             return torch.nn.functional.scaled_dot_product_attention(
+                 q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
+             )
++    if wan_camera:
++        return query_chunked_sdpa(q, k, v, *args, **kwargs)
+     return torch.nn.functional.scaled_dot_product_attention(q, k, v, *args, **kwargs)
+
+
+--- a/comfy/sd.py
++++ b/comfy/sd.py
+@@ -1592,6 +1592,12 @@
+     return clip.patcher
+
+ def load_clip(ckpt_paths, embedding_directory=None, clip_type=CLIPType.STABLE_DIFFUSION, model_options={}, disable_dynamic=False):
++    if os.environ.get("TIANYI_MLU_WAN_CAMERA") == "1" and clip_type == CLIPType.WAN:
++        model_options = {
++            **model_options,
++            "load_device": comfy.model_management.get_torch_device(),
++            "offload_device": torch.device("cpu"),
++        }
+     clip_data = []
+     for p in ckpt_paths:
+         sd, metadata = comfy.utils.load_torch_file(p, safe_load=True, return_metadata=True)

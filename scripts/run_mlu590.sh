@@ -415,6 +415,11 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --comfy-wan-camera)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_MLU_WAN_CAMERA=1 -e TIANYI_MLU_LTX_CNNL_TF32=1)
+        shift
+        ;;
     --comfy-wan-push-in)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
             -e TIANYI_MLU_WAN_PUSH_IN=1)
