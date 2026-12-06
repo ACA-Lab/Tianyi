@@ -23,6 +23,7 @@ def main(
         "qwen_edit_relight",
         "qwen_edit_2509_photous",
         "qwen_edit_next_scene",
+        "qwen_edit_general_remover",
     ),
     benchmark="imgedit",
 ):
