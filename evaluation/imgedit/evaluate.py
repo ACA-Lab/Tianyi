@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def main(
     benchmark="imgedit",
     settings="imgedit_instructions.json",
-    dataset_profile="a100-cu124-py310",
+    dataset_profile="a100-cu124-py310-cpu",
 ):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
