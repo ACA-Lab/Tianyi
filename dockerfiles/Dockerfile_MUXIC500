@@ -18,6 +18,9 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transfo
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lcm-sdxl safetensors==0.8.0
 COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-fp8/sitecustomize.py
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/imgedit-judge \
+    'triton @ https://repos.metax-tech.com/r/maca-pypi/packages/triton/3.0.0+metax3.5.3.9/triton-3.0.0+metax3.5.3.9-cp310-cp310-linux_x86_64.whl#sha256=3053bf4a3f9b1263bb06c06cebfc5d9e91797dd3af88653bea0c21d04e5d16d0'
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qwen-edit \
     peft==0.21.0 transformers==4.56.0
 
@@ -59,4 +62,5 @@ RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13
     && python3 /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py "$node/imagefunc.py" \
     && rm /tmp/comfyui-0.37.tar.gz /tmp/layerstyle.env /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-0.37 \
-    av==17.0.0 comfy-kitchen==0.2.35 comfy-aimdo==0.5.5 simpleeval==1.0.3 blake3==1.0.8
+    av==17.0.0 comfy-kitchen==0.2.35 comfy-aimdo==0.5.5 simpleeval==1.0.3 blake3==1.0.8 \
+    kornia==0.7.2 kornia-rs==0.1.9

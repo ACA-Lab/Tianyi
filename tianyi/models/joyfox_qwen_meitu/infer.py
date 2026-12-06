@@ -5,7 +5,7 @@ from pathlib import Path
 from tianyi.models.comfy_video import run_image_workflow
 
 
-def main(*, server_args=()):
+def main(*, server_args=None):
     run_image_workflow(
         Path(__file__).resolve().parent,
         __doc__,

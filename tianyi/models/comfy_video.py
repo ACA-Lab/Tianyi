@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 import time
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.error import HTTPError, URLError
@@ -311,7 +311,8 @@ def run_image_workflow(
     save_node="21",
     output_key="images",
     encode=None,
-    server_args=(),
+    server_args=None,
+    restart_server=False,
 ):
     nodes = (image_node,) if isinstance(image_node, str) else image_node
     requests = image_requests(
@@ -342,11 +343,16 @@ def run_image_workflow(
             (work / "input" / audio["filename"]).write_bytes(data)
         if prepare_adapter:
             prepare_adapter(work, config)
-        args = [*config["server_args"], *server_args]
-        with comfy_server(
-            work, args, legacy=config.get("legacy_server", False)
-        ) as server:
+        args = config["server_args"] if server_args is None else server_args
+        with ExitStack() as process:
             for i, request in enumerate(requests):
+                if i == 0 or restart_server:
+                    process.close()
+                    server = process.enter_context(
+                        comfy_server(
+                            work, args, legacy=config.get("legacy_server", False)
+                        )
+                    )
                 if configure_input:
                     configure_input(graph, request)
                 paths = request["image"] if len(nodes) > 1 else [request["image"]]

@@ -30,8 +30,14 @@ def main(
         "qwen_image_edit_2511_fp8",
     ),
     benchmark="imgedit",
+    settings=None,
+    judge_env=None,
+    judge_device_map="cuda:0",
 ):
-    parser = argparse.ArgumentParser(description=__doc__)
+    output_name = benchmark if benchmark.endswith("50") else f"{benchmark}50"
+    parser = argparse.ArgumentParser(
+        description=f"Evaluate the fixed {output_name} benchmark on MetaX C500."
+    )
     parser.add_argument("--model", choices=models, required=True)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--judge-dir", help="Container path to the pinned Judge")
@@ -41,15 +47,18 @@ def main(
     args = parser.parse_args()
 
     output = (
-        args.output_dir or ROOT / "outputs" / args.model / f"{benchmark}50_muxic500"
+        args.output_dir or ROOT / "outputs" / args.model / f"{output_name}_muxic500"
     )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     runner = ROOT / "scripts/run_muxic500.sh"
     launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
 
     if args.phase in {"all", "prepare"}:
+        prepare = [runner, "--cpu", "-m", f"evaluation.{benchmark}._benchmark", "50"]
+        if settings:
+            prepare.append(f"tianyi/models/{args.model}/{settings}")
         subprocess.run(
-            [runner, "--cpu", "-m", f"evaluation.{benchmark}._benchmark", "50"],
+            prepare,
             env=env,
             check=True,
         )
@@ -58,10 +67,16 @@ def main(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
-        judge = [runner, "-m", "evaluation.imgedit._judge", "--device-map", "cuda:0"]
+        judge = [
+            runner,
+            "-m",
+            "evaluation.imgedit._judge",
+            "--device-map",
+            judge_device_map,
+        ]
         if args.judge_dir:
             judge.extend(["--model-dir", args.judge_dir])
-        subprocess.run(judge, env=env, check=True)
+        subprocess.run(judge, env={**env, **(judge_env or {})}, check=True)
 
 
 if __name__ == "__main__":
