@@ -164,6 +164,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/krea2-diffsynth:/opt/tianyi/diffusers040:/workspace)
         shift
         ;;
+    --sam-segmentation)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e OPENBLAS_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/sam-segmentation:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

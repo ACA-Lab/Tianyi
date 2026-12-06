@@ -20,13 +20,13 @@ RADIUS = 3
 SIZE = 512
 
 
-def load_sam():
+def load_sam(device="cuda:0"):
     directory = Path(torch.hub.get_dir()) / "checkpoints"
     directory.mkdir(parents=True, exist_ok=True)
     checkpoint = directory / SAM_URL.rsplit("/", 1)[-1]
     if not checkpoint.is_file():
         torch.hub.download_url_to_file(SAM_URL, str(checkpoint), hash_prefix=SAM_SHA256)
-    sam = sam_model_registry["vit_h"](checkpoint=str(checkpoint)).to("cuda:0").eval()
+    sam = sam_model_registry["vit_h"](checkpoint=str(checkpoint)).to(device).eval()
     return SamAutomaticMaskGenerator(sam)
 
 
@@ -136,12 +136,12 @@ def score(output, generator):
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("prepare", "score"))
     args = parser.parse_args()
     run = prepare if args.phase == "prepare" else score
-    run(Path("/outputs"), load_sam())
+    run(Path("/outputs"), load_sam(device))
 
 
 if __name__ == "__main__":

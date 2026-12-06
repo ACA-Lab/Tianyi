@@ -545,4 +545,11 @@ RUN root=/opt/tianyi/krea2-diffsynth && mkdir -p "$root" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         modelscope==1.26.0 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.1.post1 tzdata==2026.1
 
+COPY sam-segmentation_MLU590.patch /tmp/
+RUN root=/opt/tianyi/sam-segmentation \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" segment-anything==1.0 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/sam-segmentation_MLU590.patch \
+    && ln -s /opt/tianyi/imgedit/diffusers /opt/tianyi/comfy-ltx/cv2 \
+        /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
