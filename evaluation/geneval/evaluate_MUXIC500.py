@@ -34,6 +34,7 @@ def main():
             "hidream_i1_fast_q4_k_m",
             "live_arca_mix",
             "pony_diffusion_v2",
+            "pony_diffusion_v4",
             "proteus_v0_4",
             "qwen_image",
             "qwen_image_2512",
