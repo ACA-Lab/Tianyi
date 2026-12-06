@@ -17,7 +17,7 @@ from tianyi.models.image_features import run_cli
 def encode(paths):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     directory = snapshot_download(**config["weights"])
-    processor = AutoImageProcessor.from_pretrained(directory)
+    processor = AutoImageProcessor.from_pretrained(directory, use_fast=False)
     model = (
         AutoModel.from_pretrained(directory, torch_dtype=torch.float16).eval().cuda()
     )
