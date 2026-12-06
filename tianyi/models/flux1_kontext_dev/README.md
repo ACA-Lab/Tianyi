@@ -8,4 +8,4 @@ bash tianyi/models/flux1_kontext_dev/run.sh --image /outputs/input.jpg \
 python3 evaluation/imgedit/evaluate.py --model flux1_kontext_dev
 ```
 
-The 50-image run `M000225-edit-27` scored **3.49/5 (0.698)**. The CSV retains **3.41/5 (0.682)** from the earlier 47-image subset `M000225-edit47-03`, which excluded cases 433, 1020 and 1026. [ImgEdit evaluation](../../../evaluation/imgedit/README.md)
+The primary score is **3.41/5 (0.682)** from the archived 47-image subset `M000225-edit47-03`, which excluded cases 433, 1020 and 1026. The command above runs the full 50-image protocol. Its archived run `M000225-edit-27` scored **3.49/5 (0.698)**. [ImgEdit evaluation](../../../evaluation/imgedit/README.md)
