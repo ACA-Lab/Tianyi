@@ -17,6 +17,7 @@ def main():
         choices=(
             "animagine_xl_3_0",
             "animagine_xl_3_1",
+            "anylora",
             "anything_preservation",
             "boreal_qwen_image",
             "canopus_flux_ultrarealism_2",
