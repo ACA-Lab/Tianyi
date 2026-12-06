@@ -109,6 +109,12 @@ Run [Qwen Image Edit on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit/R
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit
 ```
 
+Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
+
+```bash
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model calcuis_qwen_image_edit_gguf
+```
+
 Run [Qwen Image Edit 2509 on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2509/README.md) on the same source images and instructions.
 
 ```sh
