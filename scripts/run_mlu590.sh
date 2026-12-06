@@ -404,6 +404,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit-native:/workspace)
         shift
         ;;
+    --qwen-edit-plus)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/flux2-kv:/opt/tianyi/flux2:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
+        shift
+        ;;
     --qwen-edit-sequential)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-flux2 --device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
