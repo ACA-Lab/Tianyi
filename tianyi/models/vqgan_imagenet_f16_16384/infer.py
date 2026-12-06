@@ -8,9 +8,11 @@ import jax.numpy as jnp
 import numpy as np
 from huggingface_hub import snapshot_download
 from modeling_flax_vqgan import VQModel
-from PIL import Image, ImageOps
+from PIL import Image
 
 from tianyi.models.sr_cli import main
+
+from .preprocess import fit
 
 
 def load_model():
@@ -18,12 +20,6 @@ def load_model():
     path = snapshot_download(**config["model"])
     with jax.default_device(jax.devices("gpu")[0]):
         return VQModel.from_pretrained(path)
-
-
-def fit(image):
-    return ImageOps.fit(
-        image.convert("RGB"), (256, 256), method=Image.Resampling.LANCZOS
-    )
 
 
 def reconstruct(model, image):
