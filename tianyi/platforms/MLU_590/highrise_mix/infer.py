@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import torch
 from diffusers import DDIMScheduler
 
 from tianyi.models.stable_diffusion import load_single_file
@@ -10,6 +11,7 @@ from tianyi.platforms.MLU_590.stable_diffusion import generate
 
 
 def load_pipeline(config):
+    torch.backends.mlu.matmul.allow_tf32 = False
     scheduler = {
         "beta_start": 0.00085,
         "beta_end": 0.012,
