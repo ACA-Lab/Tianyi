@@ -20,6 +20,7 @@ def main():
             "city96_flux_schnell_q4_k_s",
             "city96_flux_lite_8b_alpha_q4_k_s",
             "city96_qwen_image_q4_k_m",
+            "calcuis_hidream_i1_full_q4_k_m",
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
             "qwen_image",
