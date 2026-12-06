@@ -2,11 +2,14 @@
 
 import csv
 import hashlib
+import time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import partial
+from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import urlopen
 
@@ -22,10 +25,23 @@ MANIFEST = Path(__file__).with_name("series.csv")
 SOURCE = "https://idc-open-data.s3.amazonaws.com"
 
 
+def fetch(url):
+    for attempt in range(4):
+        try:
+            with urlopen(url, timeout=60) as response:
+                return response.read()
+        except HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise
+        except (URLError, TimeoutError, IncompleteRead):
+            if attempt == 3:
+                raise
+        time.sleep(2**attempt)
+
+
 def list_instances(row):
     query = urlencode({"list-type": "2", "prefix": row["prefix"] + "/"})
-    with urlopen(f"{SOURCE}/?{query}", timeout=60) as response:
-        index = ET.parse(response)
+    index = ET.fromstring(fetch(f"{SOURCE}/?{query}"))
     keys = [key.text for key in index.findall(".//{*}Contents/{*}Key")]
     if len(keys) != int(row["instances"]):
         raise ValueError(f"Unexpected DICOM instance count for {row['series_uid']}")
@@ -34,8 +50,7 @@ def list_instances(row):
 
 def download_instance(directory, key):
     path = directory / Path(key).name
-    with urlopen(f"{SOURCE}/{quote(key)}", timeout=60) as response:
-        path.write_bytes(response.read())
+    path.write_bytes(fetch(f"{SOURCE}/{quote(key)}"))
 
 
 def lung_crop(xyz, spacing):
@@ -94,16 +109,23 @@ def preprocess(directory, series_uid, instance_count):
 def prepare_series(output, entry):
     position, row = entry
     target = output / f"{position:03d}.npy"
+    if (
+        target.is_file()
+        and hashlib.sha256(target.read_bytes()).hexdigest() == row["volume_sha256"]
+    ):
+        return
     with TemporaryDirectory(prefix="lidc-", dir=output.parent) as temp:
         folder = Path(temp)
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(partial(download_instance, folder), list_instances(row)))
         volume = preprocess(folder, row["series_uid"], int(row["instances"]))
-    if volume.shape != VOLUME_SHAPE or not np.isfinite(volume).all():
-        raise ValueError(f"Invalid reference volume for {row['series_uid']}")
-    np.save(target, volume, allow_pickle=False)
-    if hashlib.sha256(target.read_bytes()).hexdigest() != row["volume_sha256"]:
-        raise ValueError(f"Preprocessed volume differs for {row['series_uid']}")
+        if volume.shape != VOLUME_SHAPE or not np.isfinite(volume).all():
+            raise ValueError(f"Invalid reference volume for {row['series_uid']}")
+        staged = folder / target.name
+        np.save(staged, volume, allow_pickle=False)
+        if hashlib.sha256(staged.read_bytes()).hexdigest() != row["volume_sha256"]:
+            raise ValueError(f"Preprocessed volume differs for {row['series_uid']}")
+        staged.replace(target)
     print(target, flush=True)
 
 
