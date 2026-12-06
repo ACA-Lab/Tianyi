@@ -54,8 +54,11 @@ def main():
         "-m",
         "evaluation.vbench_i2v._score",
     ]
-    if args.expected_frames is not None:
-        score.extend(["--expected-frames", str(args.expected_frames)])
+    expected_frames = args.expected_frames
+    if expected_frames is None:
+        expected_frames = config.get("vbench_i2v_expected_frames")
+    if expected_frames is not None:
+        score.extend(["--expected-frames", str(expected_frames)])
     if "vbench_i2v_metric" in config:
         score.extend(["--metric-name", config["vbench_i2v_metric"]])
     if config.get("vbench_i2v_exclude_camera_motion", False):

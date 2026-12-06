@@ -1,0 +1,54 @@
+"""Evaluate MetaX C500 video generation on the frozen VBench I2V prompts."""
+
+import argparse
+import json
+import os
+import subprocess
+from pathlib import Path
+
+from evaluation.vbench_i2v.evaluate import ROOT
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True, choices=("vace_wan21_1_3b_preview",))
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--score-only", action="store_true")
+    args = parser.parse_args()
+
+    output = args.output_dir or ROOT / "outputs" / args.model / "vbench-i2v15-muxic500"
+    config = json.loads(
+        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
+    )
+    frames = str(config["vbench_i2v_expected_frames"])
+    runner = ROOT / "scripts/run_muxic500.sh"
+    env = {
+        **os.environ,
+        "TIANYI_OUTPUT_DIR": str(output.resolve()),
+        "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
+    }
+    if not args.score_only:
+        subprocess.run(
+            [runner, "--cpu", "-m", "evaluation.vbench_i2v._dataset"],
+            env=env,
+            check=True,
+        )
+        launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
+        subprocess.run(
+            [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+        )
+    subprocess.run(
+        [
+            runner,
+            "-m",
+            "evaluation.vbench_i2v._score_MUXIC500",
+            "--expected-frames",
+            frames,
+        ],
+        env=env,
+        check=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

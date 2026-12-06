@@ -22,5 +22,6 @@
     "n_prompt": "",
     "offload_model": true
   },
-  "fps": 16
+  "fps": 16,
+  "vbench_i2v_expected_frames": 81
 }

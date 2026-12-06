@@ -1,4 +1,4 @@
-# VBench image-to-video evaluation on A100
+# VBench image-to-video evaluation
 
 From the repository root, generate and evaluate the frozen 15 image-conditioned videos with one A100.
 
@@ -26,3 +26,11 @@ The archived A100 run for `ltx_audio_reactive` decoded all 15 videos and scored 
 | Temporal flickering | 10 | 0.960247 |
 | Motion smoothness | 5 | 0.985934 |
 | Dynamic degree | 5 | 0.600000 |
+
+## MetaX C500
+
+Build the shared C500 image and select a render node. This command downloads the same 15 conditions and pinned judge weights, generates the videos, and writes the ten-dimension summary to `outputs/vace_wan21_1_3b_preview/vbench-i2v15-muxic500/vbench_metrics.json`. [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vace_wan21_1_3b_preview
+```
