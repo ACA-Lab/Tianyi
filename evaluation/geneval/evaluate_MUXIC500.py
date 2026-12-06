@@ -30,6 +30,7 @@ def main():
             "cyberpunk_anime_diffusion",
             "cyberrealistic_xl",
             "cyberrealistic_v6",
+            "dgspitzer_art_diffusion",
             "dungeons_and_diffusion",
             "emi",
             "calcuis_hidream_i1_full_q4_k_m",
