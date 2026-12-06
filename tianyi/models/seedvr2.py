@@ -53,7 +53,7 @@ def restore(model, frames, seed):
     runner, text = model
     set_seed(seed, same_across_ranks=True)
     rgb = np.stack([np.asarray(frame.convert("RGB")) for frame in frames])
-    pixels = torch.from_numpy(rgb).permute(0, 3, 1, 2).to(get_device()) / 255
+    pixels = (torch.from_numpy(rgb).permute(0, 3, 1, 2) / 255).to(get_device())
     size = 4 * math.sqrt(frames[0].width * frames[0].height)
     pixels = NaResize(resolution=size, mode="area", downsample_only=False)(
         pixels

@@ -245,6 +245,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/seedvr2-comfy:/opt/tianyi/seedvr2-comfy/deps:/workspace)
         shift
         ;;
+    --seedvr2-native)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/seedvr2/deps:/opt/tianyi/seedvr2:/opt/tianyi/mast3r/deps:/workspace)
+        shift
+        ;;
     --seedvr2-1p4b)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
             -e TIANYI_MLU_SEEDVR2=1 -e TIANYI_MLU_LTX_CNNL_TF32=1)

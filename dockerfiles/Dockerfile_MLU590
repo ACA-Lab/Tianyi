@@ -981,4 +981,20 @@ RUN . /tmp/video-sources.env && . /tmp/comfy-edit-plugins.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         comfy-aimdo==0.5.5 comfy-kitchen==0.2.35
 
+COPY seedvr2-a100.patch seedvr2-native_MLU590.patch seedvr2_attention.py /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/seedvr2 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/ByteDance-Seed/SeedVR/tar.gz/$SEEDVR2_REVISION" \
+        | tar -xzf - -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/common' '*/configs_3b' '*/data' '*/models' '*/projects' '*/pos_emb.pt' '*/neg_emb.pt' \
+    && patch -p1 -d "$root" < /tmp/seedvr2-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/seedvr2-native_MLU590.patch \
+    && mv /tmp/seedvr2_attention.py "$root/" \
+    && sed -i "s|__inherit__: models/|__inherit__: $root/models/|" "$root/configs_3b/main.yaml" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 rotary-embedding-torch==0.5.3 \
+        beartype==0.18.5 mediapy==1.2.7 \
+    && rm /tmp/seedvr2-a100.patch /tmp/seedvr2-native_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
