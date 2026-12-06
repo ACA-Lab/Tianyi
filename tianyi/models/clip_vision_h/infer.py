@@ -24,7 +24,7 @@ def pixels(path):
 
 
 @torch.inference_mode()
-def encode(paths):
+def encode(paths, *, device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     vision = CLIPVisionConfig(
         hidden_size=1280,
@@ -38,10 +38,12 @@ def encode(paths):
     model = CLIPVisionModelWithProjection(vision).half()
     state = load_file(hf_hub_download(**config["weights"]))
     # Transformers regenerates this positional index as a non-persistent buffer.
-    del state["vision_model.embeddings.position_ids"]
+    positions = state.pop("vision_model.embeddings.position_ids")
+    if not torch.equal(positions, torch.arange(257).reshape(1, -1)):
+        raise ValueError("Unexpected CLIP position IDs")
     model.load_state_dict(state)
-    model.eval().cuda()
-    inputs = torch.stack([pixels(path) for path in paths]).half().cuda()
+    model.eval().to(device)
+    inputs = torch.stack([pixels(path) for path in paths]).half().to(device)
     return (
         normalize(model(pixel_values=inputs).image_embeds.float(), dim=-1).cpu().numpy()
     )

@@ -6,7 +6,11 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RUNTIMES = {"dinov2_large": "--dino-features", "vgg19_block5": "--vgg19"}
+RUNTIMES = {
+    "clip_vision_h": "--inat-retrieval",
+    "dinov2_large": "--dino-features",
+    "vgg19_block5": "--vgg19",
+}
 
 
 def main():
