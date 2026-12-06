@@ -15,6 +15,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "animagine_xl_3_1",
             "boreal_qwen_image",
             "city96_flux_dev_q4_k_s",
             "city96_flux_schnell_q4_k_s",
