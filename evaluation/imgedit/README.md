@@ -217,6 +217,12 @@ Run [HXHY Realistic Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/hxhy_
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model hxhy_realistic_kontext_lora
 ```
 
+Run [Isometric Game Assets Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/isometric_game_assets_kontext_lora/README.md) with the original benchmark instructions.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model isometric_game_assets_kontext_lora
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash
