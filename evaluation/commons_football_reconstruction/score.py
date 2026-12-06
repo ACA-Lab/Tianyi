@@ -16,9 +16,14 @@ SOURCES = Path(__file__).with_name("sources.jsonl")
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
+    parser.add_argument(
+        "--model-package",
+        choices=("tianyi.models", "tianyi.platforms.MLU_590"),
+        default="tianyi.models",
+    )
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{args.model_package}.{args.model}.infer")
     model = infer.load_model()
     scores = []
     with (args.output_dir / "portraits.jsonl").open("w") as rows:

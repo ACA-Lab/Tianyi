@@ -30,6 +30,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/fastgan:/workspace)
         shift
         ;;
+    --flux2-small-decoder)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/div2k-dat:/opt/tianyi/diffusers039-text:/workspace
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+        shift
+        ;;
     --dino-features)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-flux2
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
