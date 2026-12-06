@@ -36,10 +36,16 @@ def score_sequence(references, predictions, evidence):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
+    parser.add_argument(
+        "--variant",
+        choices=("standard", "sharp"),
+        nargs="+",
+        default=("standard", "sharp"),
+    )
     args = parser.parse_args()
     references = frame_paths("reference")
     summary = {}
-    for variant in ("standard", "sharp"):
+    for variant in args.variant:
         folder = args.output_dir / variant
         predictions = [folder / path.name for path in references]
         summary[variant] = score_sequence(

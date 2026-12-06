@@ -1171,11 +1171,11 @@ RUN . /tmp/model-sources.env \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/ByteDance-Seed/SeedVR/tar.gz/$SEEDVR2_REVISION" \
         | tar -xzf - -C "$root" --strip-components=1 --wildcards \
-            '*/LICENSE' '*/common' '*/configs_3b' '*/data' '*/models' '*/projects' '*/pos_emb.pt' '*/neg_emb.pt' \
+            '*/LICENSE' '*/common' '*/configs_3b' '*/configs_7b' '*/data' '*/models' '*/projects' '*/pos_emb.pt' '*/neg_emb.pt' \
     && patch -p1 -d "$root" < /tmp/seedvr2-a100.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/seedvr2-native_MLU590.patch \
     && mv /tmp/seedvr2_attention.py "$root/" \
-    && sed -i "s|__inherit__: models/|__inherit__: $root/models/|" "$root/configs_3b/main.yaml" \
+    && sed -i "s|__inherit__: models/|__inherit__: $root/models/|" "$root/configs_3b/main.yaml" "$root/configs_7b/main.yaml" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 rotary-embedding-torch==0.5.3 \
         beartype==0.18.5 mediapy==1.2.7 \
