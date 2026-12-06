@@ -1322,4 +1322,7 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/flashvsr_MLU590.patch \
     && rm /tmp/flashvsr_MLU590.patch
 
+RUN mkdir -p /opt/tianyi/qwen-image-headshotx \
+    && ln -s /opt/tianyi/hunyuan-video15/deps/transformers /opt/tianyi/qwen-image-headshotx/
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
