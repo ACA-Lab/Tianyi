@@ -931,4 +931,7 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/r3gan-reference-ops.patch \
     && rm /tmp/r3gan.tgz /tmp/r3gan-reference-ops.patch
 
+RUN mkdir /opt/tianyi/opencv410 \
+    && ln -s /opt/tianyi/clip-cpu/cv2 /opt/tianyi/clip-cpu/opencv_python_headless.libs /opt/tianyi/opencv410/
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

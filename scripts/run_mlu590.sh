@@ -107,6 +107,12 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid)
         shift
         ;;
+    --clean-fid-portraits)
+        devices=()
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid
+            -e PYTHONPATH=/opt/tianyi/opencv410:/workspace)
+        shift
+        ;;
     --div2k-dat)
         runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/div2k-dat:/workspace)
         shift
