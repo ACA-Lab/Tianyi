@@ -129,6 +129,8 @@ RUN . /tmp/video-sources.env \
     && tar -xzf /tmp/hunyuan-video.tgz --strip-components=1 -C "$root" --wildcards '*/hyvideo' '*/LICENSE.txt' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuan-video_MLU590.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuan-video-argv.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/sdpa-deps" loguru==0.7.2 \
+    && ln -s /opt/tianyi/flux2/accelerate /opt/tianyi/flux2/accelerate-*.dist-info "$root/sdpa-deps/" \
     && rm /tmp/hunyuan-video.tgz
 RUN . /tmp/video-sources.env \
     && package=/opt/tianyi/coco-caption/pycocoevalcap \

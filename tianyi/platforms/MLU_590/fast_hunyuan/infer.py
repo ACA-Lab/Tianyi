@@ -1,9 +1,7 @@
 """Sample FastHunyuan clips with Tencent's native HunyuanVideo code on MLU590."""
 
 import json
-import os
 import sys
-from hashlib import file_digest
 from pathlib import Path
 
 import torch
@@ -11,6 +9,7 @@ from huggingface_hub import snapshot_download
 
 from tianyi.models.hunyuan_native import generate_clips
 from tianyi.models.video_diffusion import read_requests
+from tianyi.platforms.MLU_590.hunyuan_video import enable_checkpoint_loading
 from tianyi.platforms.MLU_590.precision import set_precision
 
 CONFIG = Path(__file__).resolve().parents[3] / "models/fast_hunyuan/config.json"
@@ -24,12 +23,9 @@ def main():
     requests = read_requests(__doc__)
     config = json.loads(CONFIG.read_text())
     root = Path(snapshot_download(**config["checkpoint"]))
-    for name, expected in CHECKPOINT_HASHES.items():
-        with (root / name).open("rb") as checkpoint:
-            digest = file_digest(checkpoint, "sha256").hexdigest()
-        if digest != expected:
-            raise ValueError(f"Unexpected FastHunyuan checkpoint contents: {name}")
-    os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
+    enable_checkpoint_loading(
+        {root / name: expected for name, expected in CHECKPOINT_HASHES.items()}
+    )
     set_precision()
     generate_clips(
         root, config["sampling"], requests, config["fps"], device=torch.device("mlu:0")

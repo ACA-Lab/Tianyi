@@ -72,12 +72,14 @@ def generate_clips(root, sampling, requests, fps, *, configure=None, device=None
             save_videos_grid(video.unsqueeze(0), str(output), fps=fps)
 
 
-def generate_lora_clips(config_path, description, fuse):
+def generate_lora_clips(config_path, description, fuse, *, device=None, prepare=None):
     requests = read_requests(description)
     config = json.loads(config_path.read_text())
     base = Path(snapshot_download(**config["base"]))
     encoders = Path(snapshot_download(**config["encoders"]))
     adapter = hf_hub_download(**config["adapter"])
+    if prepare:
+        prepare(base, Path(adapter))
     with TemporaryDirectory(prefix="hunyuan-lora-") as folder:
         root = Path(folder)
         (root / "hunyuan-video-t2v-720p").symlink_to(base / "hunyuan-video-t2v-720p")
@@ -89,6 +91,7 @@ def generate_lora_clips(config_path, description, fuse):
             requests,
             config["fps"],
             configure=partial(fuse, adapter=adapter),
+            device=device,
         )
 
 
