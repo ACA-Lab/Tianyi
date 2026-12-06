@@ -20,10 +20,14 @@ def philox_words(seed, offset, count):
     return x, y
 
 
-def fp16_normal(seed, offset, shape):
+def float32_normal(seed, offset, shape):
     x, y = philox_words(seed, offset, int(np.prod(shape)))
     scale = np.float32(2**-32)
     turn = np.float32(2 * np.pi * 2**-32)
     radius = np.sqrt(-2 * np.log(x.astype(np.float32) * scale + scale / 2))
     angle = y.astype(np.float32) * turn + turn / 2
-    return (radius * np.sin(angle)).astype(np.float16).reshape(shape)
+    return (radius * np.sin(angle)).reshape(shape)
+
+
+def fp16_normal(seed, offset, shape):
+    return float32_normal(seed, offset, shape).astype(np.float16)
