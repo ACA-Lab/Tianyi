@@ -1,0 +1,18 @@
+--- a/src/flux/transformer.py
++++ b/src/flux/transformer.py
+@@ -1,4 +1,5 @@
+ import torch
++from diffusers.utils import USE_PEFT_BACKEND, scale_lora_layers, unscale_lora_layers
+ from diffusers.pipelines import FluxPipeline
+ from typing import List, Union, Optional, Dict, Any, Callable
+ from .block import block_forward, single_block_forward
+@@ -7,9 +8,6 @@
+ from diffusers.models.transformers.transformer_flux import (
+     FluxTransformer2DModel,
+     Transformer2DModelOutput,
+-    USE_PEFT_BACKEND,
+-    scale_lora_layers,
+-    unscale_lora_layers,
+     logger,
+ )
+ import numpy as np

@@ -1260,4 +1260,11 @@ RUN root=/opt/tianyi/lgm && mkdir -p "$root" \
     && XFORMERS_DISABLED=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH="$root" "$MLU_PYTHON" \
         -c 'from core.models import LGM'
 
+COPY dockerfiles/asasr_MLU590.patch /tmp/asasr_MLU590.patch
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/asasr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/wafer-bob/ASASR/tar.gz/$ASASR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/*' '*/tools/__init__.py' '*/tools/color_fix.py' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/asasr_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

@@ -13,7 +13,7 @@ from src.flux.generate import generate, seed_everything
 from tools.color_fix import adain_color_fix
 
 
-def load_model():
+def build_pipeline():
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     pipe = FluxPipeline.from_pretrained(
         config["base_repo"],
@@ -31,11 +31,16 @@ def load_model():
             str(path.parent), weight_name=path.name, adapter_name=name
         )
     pipe.set_adapters(["sr", "dpo"], adapter_weights=[1.0, 1.0])
+    return pipe
+
+
+def load_model():
+    pipe = build_pipeline()
     pipe.enable_model_cpu_offload()
     return pipe
 
 
-def upscale(pipe, image, *, seed):
+def upscale(pipe, image, *, seed, set_seed=seed_everything):
     image = image.convert("RGB")
     side = min(image.size)
     left, top = (image.width - side) // 2, (image.height - side) // 2
@@ -43,7 +48,7 @@ def upscale(pipe, image, *, seed):
         (512, 512), Image.Resampling.BICUBIC
     )
     condition = Condition("sr", image)
-    seed_everything(seed)
+    set_seed(seed)
     output = generate(
         pipe,
         prompt="",
@@ -55,14 +60,14 @@ def upscale(pipe, image, *, seed):
     return adain_color_fix(output, image)
 
 
-def main():
+def main(load=load_model, restore=upscale):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     with Image.open(args.image) as image:
-        output = upscale(load_model(), image, seed=args.seed)
+        output = restore(load(), image, seed=args.seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     output.save(args.output)
 
