@@ -79,3 +79,37 @@
 
 
  if magi_register_custom_op is not None:
+--- a/lightx2v/models/schedulers/wan/scheduler.py
++++ b/lightx2v/models/schedulers/wan/scheduler.py
+@@ -7,6 +7,13 @@
+ from lightx2v.models.schedulers.scheduler import BaseScheduler
+ from lightx2v.utils.utils import masks_like
+ from lightx2v_platform.base.global_var import AI_DEVICE
++
++
++def _solve_coefficients(matrix, rhs):
++    if matrix.device.type == "mlu":
++        # The small UniPC coefficient solve is unsupported on MLU.
++        return torch.linalg.solve(matrix.cpu(), rhs.cpu())
++    return torch.linalg.solve(matrix, rhs)
+ 
+ 
+ class WanScheduler(BaseScheduler):
+@@ -266,7 +273,7 @@
+             if order == 2:
+                 rhos_p = torch.tensor([0.5], dtype=x.dtype, device=device)
+             else:
+-                rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
++                rhos_p = _solve_coefficients(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
+         else:
+             D1s = None
+ 
+@@ -368,7 +375,7 @@
+         if order == 1:
+             rhos_c = torch.tensor([0.5], dtype=x.dtype, device=device)
+         else:
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = _solve_coefficients(R, b).to(device).to(x.dtype)
+ 
+         x_t_ = sigma_t / sigma_s0 * x - alpha_t * h_phi_1 * m0
+         if D1s is not None:

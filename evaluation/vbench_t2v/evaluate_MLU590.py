@@ -15,6 +15,7 @@ RUNTIMES = {
     "motif_video_2b": "--vbench-t2v-native-amt",
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
+    "wan21_lightx2v_t2v_14b": "--vbench-t2v",
 }
 
 
@@ -31,20 +32,33 @@ def main():
     output = (args.output_dir or Path("outputs") / args.model) / "vbench-t2v15-mlu590"
     output.mkdir(parents=True, exist_ok=True)
     fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
-    with (output / "requests.jsonl").open("w") as file:
-        for row in fixtures:
-            request = {
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    model = ROOT / "tianyi/platforms/MLU_590" / args.model
+    requests = [
+        json.dumps(
+            {
                 "prompt": row["prompt"],
                 "seed": row["seed"],
                 "output": f"/outputs/videos/{row['fixture_id']}.mp4",
             }
-            file.write(json.dumps(request) + "\n")
-
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    model = ROOT / "tianyi/platforms/MLU_590" / args.model
-    subprocess.run(
-        [model / "run.sh", "--requests", "/outputs/requests.jsonl"], env=env, check=True
-    )
+        )
+        for row in fixtures
+    ]
+    batches = {"requests.jsonl": requests}
+    if args.model == "wan21_lightx2v_t2v_14b":
+        # The first archived clip used its own sampler. The remaining clips
+        # shared a second sampler and its generator state.
+        batches = {
+            "first_request.jsonl": requests[:1],
+            "requests.jsonl": requests[1:],
+        }
+    for filename, batch in batches.items():
+        (output / filename).write_text("\n".join(batch) + "\n")
+        subprocess.run(
+            [model / "run.sh", "--requests", f"/outputs/{filename}"],
+            env=env,
+            check=True,
+        )
     config = json.loads(
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
@@ -63,7 +77,7 @@ def main():
     ]
     if RUNTIMES[args.model] != "--vbench-cpu":
         score.append("--framewise-background")
-    if args.model in {"bernini_r_1_3b", "longcat_video"}:
+    if args.model in {"bernini_r_1_3b", "longcat_video", "wan21_lightx2v_t2v_14b"}:
         score.append("--clip-on-mlu")
     subprocess.run(score, env=env, check=True)
 

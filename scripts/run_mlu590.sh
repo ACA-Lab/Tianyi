@@ -563,13 +563,15 @@ case "${1:-}" in
             -e TIANYI_MLU_LTX_INGREDIENTS=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
-    --lightx2v|--lightx2v-wan|--lightx2v-wan-i2v)
+    --lightx2v|--lightx2v-wan|--lightx2v-wan-i2v|--lightx2v-wan-t2v)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-lightx2v --device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache)
         if [ "$1" = --lightx2v-wan ]; then
             runtime+=(-e TIANYI_MLU_LIGHTX2V_WAN=1)
         elif [ "$1" = --lightx2v-wan-i2v ]; then
             runtime+=(-e TIANYI_MLU_LIGHTX2V_WAN_I2V=1)
+        elif [ "$1" = --lightx2v-wan-t2v ]; then
+            runtime+=(-e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e MKL_NUM_THREADS=8)
         fi
         shift
         ;;
