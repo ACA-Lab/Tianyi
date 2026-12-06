@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILES = {
     "aura_sr_v2": "--aura-sr",
     "deepfloyd_if_ii_l_v1": "--deepfloyd-if",
+    "deepfloyd_if_ii_m_v1": "--deepfloyd-if",
 }
 
 
