@@ -19,13 +19,13 @@ from evaluation.tar_images import fetch_images
 ARCHIVE = "https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/d626240be2538720e83103a0e1178d24aca8b12c/imagenetv2-matched-frequency.tar.gz"
 
 
-def score_shard(gpu, groups, model_name, output):
-    device = torch.device("cuda", gpu)
+def score_shard(shard, groups, model_name, output, devices):
+    device = torch.device("cuda", shard % devices)
     torch.cuda.set_device(device)
     infer = import_module(f"tianyi.models.{model_name}.infer")
     model = infer.load_model(device)
-    with (output / f"shard-{gpu}.jsonl").open("w") as results:
-        for i, path in groups[gpu]:
+    with (output / f"shard-{shard}.jsonl").open("w") as results:
+        for i, path in groups[shard]:
             rng = random.Random(42 + i)
             bits = [rng.getrandbits(1) for _ in range(32)]
             with Image.open(path) as source:
@@ -84,6 +84,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--devices", type=int, choices=(1, 4), default=4)
     args = parser.parse_args()
     rows = [
         json.loads(line)
@@ -91,7 +92,12 @@ def main():
     ]
     images = list(enumerate(fetch_images(ARCHIVE, rows, args.output_dir / "inputs")))
     groups = [images[i : i + 25] for i in range(0, len(images), 25)]
-    spawn(score_shard, args=(groups, args.model, args.output_dir), nprocs=len(groups))
+    scoring = (groups, args.model, args.output_dir, args.devices)
+    if args.devices == 1:
+        for shard in range(len(groups)):
+            score_shard(shard, *scoring)
+    else:
+        spawn(score_shard, args=scoring, nprocs=len(groups))
     records = [
         json.loads(line)
         for gpu in range(len(groups))

@@ -297,6 +297,17 @@ RUN . /tmp/evaluator-sources.env \
     && tar -xf /tmp/dino.tar.gz -C /opt/dino --strip-components=1 --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
     && rm -rf /tmp/detectron /tmp/dino.tar.gz /tmp/evaluator-sources.env /tmp/requirements-vbench.txt /tmp/vbench-venv.txt
 
+COPY evaluator-sources.env /tmp/wam-sources.env
+RUN . /tmp/wam-sources.env \
+    && root=/opt/tianyi/wam && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/watermark-anything/tar.gz/$WATERMARK_ANYTHING_REVISION" -o /tmp/wam.tgz \
+    && tar -xzf /tmp/wam.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/watermark_anything' '*/configs' '*/checkpoints/params.json' '*/notebooks/inference_utils.py' '*/LICENSE' '*/LICENSE-COCO' \
+    && sed -i "s|\"configs/|\"$root/configs/|g" "$root/checkpoints/params.json" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        omegaconf==2.1.1 antlr4-python3-runtime==4.8 timm==0.9.16 clean-fid==0.1.35 pillow==11.3.0 \
+    && rm /tmp/wam.tgz /tmp/wam-sources.env
+
 COPY lumina-next.env lumina-next-vae.patch /tmp/
 RUN . /tmp/lumina-next.env \
     && root=/opt/tianyi/lumina-next && mkdir -p "$root" \
