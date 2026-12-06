@@ -1439,6 +1439,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [BizGen SPO (M001616)](tianyi/models/bizgen/) | [infer.py](tianyi/models/bizgen/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.84375 |
 | [Sat3DGen (M001617)](tianyi/models/sat3dgen/) | [infer.py](tianyi/models/sat3dgen/infer.py) | [evaluate.py · VIGOR Seattle aligned DSM MAE (m, 1 tile)](evaluation/sat3dgen_dsm/evaluate.py) | 1.3951438665390015 |
 | [FancyVideo I2V (M001618)](tianyi/models/fancyvideo_i2v/) | [infer.py](tianyi/models/fancyvideo_i2v/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.708009635928621 |
+| [Ditto (M001619)](tianyi/models/ditto/) | [infer.py](tianyi/models/ditto/infer.py) | [evaluate.py · Temporal flicker, three-clip diagnostic](evaluation/ivebench_ditto/evaluate.py) | 0.9844445039487741 |
 | [LongLive-RAG (M001620)](tianyi/models/longlive_rag/) | [infer.py](tianyi/models/longlive_rag/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.6769286360877116 |
 | [MobileWan (M001621)](tianyi/models/mobilewan/) | [infer.py](tianyi/models/mobilewan/infer.py) | [evaluate.py · VBench T2V50](evaluation/vbench_t2v/evaluate.py) | 0.5343173691965251 |
 | [Qualcomm Real-ESRGAN General x4v3 (M001622)](tianyi/models/qai_realesrgan_general_x4v3/) | [infer.py](tianyi/models/qai_realesrgan_general_x4v3/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/commons_portraits/evaluate.py) | 26.380808834160167 |

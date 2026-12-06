@@ -2681,6 +2681,12 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/wan22-torch25)
                 ;;
+            a100-cu124-ditto)
+                required_label=io.github.aca-lab.tianyi.ditto
+                required_value=1
+                runtime_env=(--shm-size=8g -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+                             -e PYTHONPATH=/opt/tianyi/ditto:/opt/tianyi/sama/deps:/opt/tianyi/pandas:/opt/tianyi/diffusers039:/opt/tianyi/transformers457)
+                ;;
             a100-cu124-game-editing)
                 required_label=io.github.aca-lab.tianyi.game-editing
                 required_value=1

@@ -7012,3 +7012,12 @@ RUN root=/opt/tianyi/geoquery \
     && /opt/geoquery-geometry/bin/python -m pip install numpy==2.2.6 pillow==12.3.0 \
     && rm -rf /tmp/geoquery-wheels /tmp/geoquery-gsplat-wheels /tmp/geoquery-a100.patch /tmp/requirements-geoquery.txt
 LABEL io.github.aca-lab.tianyi.geoquery=1
+
+ARG DITTO_REVISION=4b1c86eee134d1f1e8c3db35a4eef750cec13f16
+RUN root=/opt/tianyi/ditto \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/EzioBy/Ditto/tar.gz/$DITTO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE' \
+    && PYTHONPATH="$root:/opt/tianyi/sama/deps:/opt/tianyi/pandas:/opt/tianyi/diffusers039:/opt/tianyi/transformers457" \
+        python -c "from diffsynth import VideoData, save_video; from diffsynth.pipelines.wan_video_new import WanVideoPipeline"
+LABEL io.github.aca-lab.tianyi.ditto=1
