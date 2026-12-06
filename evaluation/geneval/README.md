@@ -91,6 +91,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model semix_v1_b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cozy_book_800
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fofr_flux_80s_cyberpunk
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model half_illustration
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model dalle_3_xl_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_korea_palace
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model photorealistic_fuen_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion
