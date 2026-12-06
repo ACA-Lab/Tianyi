@@ -246,3 +246,6 @@ RUN root=/opt/tianyi/rmbg-nodes/rmbg \
         "ComfyUI-RMBG-$revision/LICENSE" "ComfyUI-RMBG-$revision/AILab_RMBG.py" \
     && printf '%s\n' 'from .AILab_RMBG import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS' > "$root/__init__.py" \
     && rm /tmp/rmbg.tgz
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers-0.40 \
+    diffusers==0.40.0 huggingface-hub==1.23.0 safetensors==0.8.0

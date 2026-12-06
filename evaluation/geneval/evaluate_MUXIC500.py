@@ -35,6 +35,7 @@ def main():
             "quantstack_flux_1_krea_q4_k_m",
             "quantstack_qwen_image_q6_k",
             "raena_qwen_image",
+            "z_image",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
