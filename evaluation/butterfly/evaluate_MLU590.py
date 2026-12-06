@@ -11,6 +11,7 @@ MODELS = (
     "nileshsy_butterflies_64",
     "ffxxxx_butterflies_32",
     "herooooooooo_butterflies_32",
+    "hongyu_butterflies_32",
 )
 
 
