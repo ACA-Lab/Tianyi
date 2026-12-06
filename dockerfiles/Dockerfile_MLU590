@@ -1234,4 +1234,11 @@ RUN . /tmp/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/renderformer/deps" "$MLU_PYTHON" \
         -c 'import h5py; from emu35.modeling_emu3p5visionvq import Emu3p5VisionVQModel'
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/aura-sr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/fal-ai/aura-sr/tar.gz/$AURASR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/aura_sr.py' '*/LICENSE.md' '*/README.md' \
+    && printf '%s  %s\n' '589036c72b1ff56e65676fd7ab7f018eaf907e681e181d2e57dab7ef255ffa50' "$root/aura_sr.py" | sha256sum -c - \
+    && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from aura_sr import AuraSR'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
