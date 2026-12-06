@@ -38,6 +38,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model raena_qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boreal_qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_headshotx
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_qwen_image_q4_k_m
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_schnell_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_lite_8b_alpha_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model quantstack_qwen_image_q6_k
 ```
