@@ -842,12 +842,14 @@ RUN root=/opt/tianyi/steadydancer-gguf \
         gguf==0.17.1 pyloudnorm==0.1.1
 
 ARG TORCHVISION015_REVISION=fa99a5360fbcd1683311d57a76fcc0e7323a4c1e
-RUN root=/opt/tianyi/torchvision015/torchvision015 && mkdir -p "$root/transforms" \
-    && url="https://raw.githubusercontent.com/pytorch/vision/$TORCHVISION015_REVISION/torchvision" \
-    && curl -fsSL --retry 3 --max-time 60 "${url%/torchvision}/LICENSE" -o "$root/LICENSE" \
-    && for file in utils.py transforms/functional.py transforms/_functional_pil.py transforms/_functional_tensor.py; do \
-        curl -fsSL --retry 3 --max-time 60 "$url/$file" -o "$root/$file" || exit 1; \
-    done
+RUN root=/opt/tianyi/torchvision015/torchvision015 && mkdir -p "$root" \
+    && source="vision-$TORCHVISION015_REVISION" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/pytorch/vision/tar.gz/$TORCHVISION015_REVISION" -o /tmp/torchvision015.tgz \
+    && tar -xzf /tmp/torchvision015.tgz -C "$root" --strip-components=2 \
+        "$source/torchvision/utils.py" "$source/torchvision/transforms/functional.py" \
+        "$source/torchvision/transforms/_functional_pil.py" "$source/torchvision/transforms/_functional_tensor.py" \
+    && tar -xOzf /tmp/torchvision015.tgz "$source/LICENSE" > "$root/LICENSE" \
+    && rm /tmp/torchvision015.tgz
 
 ARG MULTITALK_REVISION=c1ad84009b99ed36c97ab18e4517ca5f98692438
 ARG SYNCNET_REVISION=907c0b579c2e2d83f0eae1b2ac9e720cde4e5623
