@@ -1,0 +1,21 @@
+# HXHY Realistic Kontext LoRA on MetaX C500
+
+HXHY uses an image reference for photorealistic edits. The runner selects the left third of the reference before cropping it. Both platforms use a 512 × 512 center crop, the BF16 FLUX.1 Kontext base, 20 denoising steps and guidance 3.5. The first run downloads the pinned [LoRA](https://huggingface.co/xiaolxl/HXHY-Asian-style-realism-Realistic-KontextLoRA/tree/1d56c3a1ab87ee09de8a9860c85c58f5eb3559e4) and [FLUX.1 Kontext base](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev/tree/5c690de7673c75afa6fa81d0f5f198216f088d33).
+
+## Inference
+
+Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
+
+```sh
+TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/hxhy_realistic_kontext_lora/run.sh \
+  --image /assets/input.jpg --prompt "Render the subject as a realistic portrait" \
+  --seed 42 --output /outputs/edited.png
+```
+
+## Evaluation
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model hxhy_realistic_kontext_lora
+```
+
+The accepted C500 run scored **0.588** on the same 50 samples as A100, which scored **0.574**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)

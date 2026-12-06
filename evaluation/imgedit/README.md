@@ -211,6 +211,12 @@ Run [Extract Clothes V2 Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/e
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model extract_clothes_v2_kontext_lora
 ```
 
+Run [HXHY Realistic Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/hxhy_realistic_kontext_lora/README.md) with the original benchmark instructions.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model hxhy_realistic_kontext_lora
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash
