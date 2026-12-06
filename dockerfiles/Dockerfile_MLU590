@@ -392,7 +392,8 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/mmlu-harness_MLU590.patch \
     && sed -i "/^dataset_path: cais\/mmlu$/a dataset_kwargs: {revision: $MMLU_DATA_REVISION}" \
         "$root/lm_eval/tasks/mmlu/default/_default_template_yaml" \
-    && PYTHONPATH="$root" "$MLU_SCORE_PYTHON" -c 'import torch_mlu; from lm_eval.models.huggingface import HFLM'
+    && PYTHONPATH="$root" "$MLU_SCORE_PYTHON" -c 'import torch_mlu; from lm_eval.models.huggingface import HFLM' \
+    && ln -s "$root/pyarrow" /opt/tianyi/imdb2/deps/pyarrow
 ENV PYTHONPATH=/opt/ComfyUI:/workspace
 WORKDIR /workspace
 COPY terdit-ternary.patch terdit_MLU590.patch /tmp/
@@ -455,5 +456,16 @@ RUN root=/opt/tianyi/michelangelo && mkdir -p "$root/deps" \
         webdataset==0.2.86 braceexpand==0.1.7 trimesh==4.4.9 \
         scikit-image==0.25.2 lazy-loader==0.4 networkx==3.4.2 tifffile==2025.5.10 \
     && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/michelangelo-diffusers_MLU590.patch
+
+ARG PIXNERD_REVISION=6da060bd4b11a4a0ac2443a31b79701090e23c23
+COPY pixnerd_MLU590.patch /tmp/
+RUN root=/opt/tianyi/pixnerd && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/MCG-NJU/PixNerd/tar.gz/$PIXNERD_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/main.py' '*/src/*' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/pixnerd_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        lightning==2.5.0.post0 pytorch-lightning==2.5.0.post0 torchmetrics==1.5.2 \
+        jsonargparse==4.32.1 docstring-parser==0.18.0 typeshed-client==2.13.0 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 timm==1.0.19
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

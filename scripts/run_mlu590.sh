@@ -125,6 +125,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/michelangelo/deps:/opt/tianyi/michelangelo:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --pixnerd)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/pixnerd/deps:/opt/tianyi/pixnerd:/workspace
+            -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)
