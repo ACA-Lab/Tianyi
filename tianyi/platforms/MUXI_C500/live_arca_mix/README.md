@@ -13,7 +13,7 @@ bash tianyi/platforms/MUXI_C500/live_arca_mix/run.sh \
 
 ## Evaluation
 
-With the embedded text encoder, the 100-prompt GenEval run scored **0.5875** on C500 and **0.600** on A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+The C500 inference command scored **0.6125** on the 100-prompt GenEval subset. The aligned archive runner scored **0.5875** on C500, and the A100 reference scored **0.600** with the same scorer. [GenEval evaluation](../../../../evaluation/geneval/README.md)
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model live_arca_mix
