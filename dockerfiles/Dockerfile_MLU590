@@ -200,8 +200,9 @@ COPY turbodiffusion_MLU590.patch turbowan-int8.mlu /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/turbodiffusion \
     && mkdir -p "$root/src" \
-    && curl -fsSL --max-time 120 "https://codeload.github.com/thu-ml/TurboDiffusion/tar.gz/$TURBODIFFUSION_REVISION" \
-        | tar -xz --strip-components=1 -C "$root/src" --wildcards '*/turbodiffusion' '*/LICENSE' \
+    && curl -fsSL --retry 3 --max-time 1200 "https://codeload.github.com/thu-ml/TurboDiffusion/tar.gz/$TURBODIFFUSION_REVISION" -o /tmp/turbodiffusion.tar.gz \
+    && tar -xzf /tmp/turbodiffusion.tar.gz --strip-components=1 -C "$root/src" --wildcards '*/turbodiffusion' '*/LICENSE' \
+    && rm /tmp/turbodiffusion.tar.gz \
     && patch --fuzz=0 -p1 -d "$root/src" < /tmp/turbodiffusion_MLU590.patch \
     && /usr/local/neuware/bin/cncc --bang-mlu-arch=mtp_592 -std=c++17 -shared -fPIC \
         /tmp/turbowan-int8.mlu -L/usr/local/neuware/lib64 -lcnrt -o "$root/exact_int8.so" \
