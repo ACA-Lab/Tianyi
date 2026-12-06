@@ -14,7 +14,7 @@ from evaluation.commons_portraits.data import references
 FIXTURES = Path(__file__).with_name("fixtures.json")
 
 
-def prepare(output, fixtures=FIXTURES):
+def prepare(output, fixtures=FIXTURES, *, ffmpeg="ffmpeg"):
     fixture = json.loads(fixtures.read_text())
     cache = Path(get_dir()) / "datasets" / "librispeech-test-clean.tar.gz"
     if not cache.is_file():
@@ -43,7 +43,7 @@ def prepare(output, fixtures=FIXTURES):
             audio = inputs / f"speech-{position:02d}.wav"
             subprocess.run(
                 [
-                    "ffmpeg",
+                    ffmpeg,
                     "-v",
                     "error",
                     "-y",
@@ -82,5 +82,6 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixtures", type=Path, default=FIXTURES)
+    parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
-    prepare(Path("/outputs"), args.fixtures)
+    prepare(Path("/outputs"), args.fixtures, ffmpeg=args.ffmpeg)

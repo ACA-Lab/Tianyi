@@ -496,6 +496,18 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_GGUF=1)
         shift
         ;;
+    --comfy-wan-s2v)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1
+            -e TIANYI_MLU_WAN_S2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/gguf017:/opt/tianyi/wan-s2v-deps:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
+    --wan-s2v-score)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/longcat-avatar/syncnet:/opt/tianyi/wan-s2v-deps:/opt/tianyi/multitalk/deps:/workspace)
+        shift
+        ;;
     --comfy-wan-gguf|--comfy-wan-gguf-chunked|--comfy-wan-gguf-i2v|--comfy-wan-gguf-vace|--comfy-wan-fun-inp|--comfy-wan-gguf-fused|--comfy-wan-gguf-control)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1

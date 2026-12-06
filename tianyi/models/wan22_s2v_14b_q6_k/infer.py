@@ -28,14 +28,17 @@ def read_requests():
     return [vars(args)]
 
 
-def main():
+def main(*, custom_nodes=None, server_args=(), prepare=None):
     requests = read_requests()
     config = json.loads((MODEL / "config.json").read_text())
     graph = json.loads((MODEL / "workflow.json").read_text())
     prompt = graph["5"]["inputs"]["text"]
     with TemporaryDirectory(prefix="wan-s2v-") as directory:
         work = Path(directory)
-        prepare_workspace(work, config["models"])
+        prepare_workspace(work, config["models"], custom_nodes=custom_nodes)
+        config["server_args"].extend(server_args)
+        if prepare is not None:
+            prepare(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for index, request in enumerate(requests):
                 for field, node in (("image", "7"), ("audio", "8")):

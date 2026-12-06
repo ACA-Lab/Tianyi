@@ -1,5 +1,20 @@
 ARG MLU_BASE_IMAGE=cambricon-pytorch:2.9.1
 
+FROM debian:13-slim AS s2v_ffmpeg71
+COPY stage-ubuntu-ffmpeg.sh /tmp/stage-ubuntu-ffmpeg.sh
+RUN apt-get update -qq && apt-get install -y --no-install-recommends ca-certificates \
+    && rm /etc/apt/sources.list.d/debian.sources \
+    && printf '%s\n' \
+        'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20261127T000000Z/ trixie main' \
+        'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian-security/20261127T000000Z/ trixie-security main' \
+        > /etc/apt/sources.list \
+    && sh /tmp/stage-ubuntu-ffmpeg.sh 7:7.1.5-0+deb13u1 \
+        libx264-164=2:0.164.3108+git31e19f9-2+b1 /opt/ffmpeg71 \
+    && printf '%s\n' \
+        'e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a  /opt/ffmpeg71/ffmpeg' \
+        'cefc5f81c0b18429cdbf8fa5a89e1e9c759235e10f93f9b329ff1b2fdff26f46  /opt/ffmpeg71/ffprobe' \
+        | sha256sum -c -
+
 FROM ubuntu:22.04 AS ltx_ffmpeg44
 COPY stage-ubuntu-ffmpeg.sh /tmp/stage-ubuntu-ffmpeg.sh
 RUN sh /tmp/stage-ubuntu-ffmpeg.sh 7:4.4.2-0ubuntu0.22.04.1 \
@@ -247,7 +262,9 @@ RUN . /tmp/video-sources.env \
     && patch --fuzz=0 -d "$root/nodes/ComfyUI-BerniniR" -p1 < /tmp/bernini-nodes_MLU590.patch \
     && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF "$root/nodes/ComfyUI-GGUF" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        av==14.2.0 comfy-kitchen==0.2.7 gguf==0.17.1
+        av==14.2.0 comfy-kitchen==0.2.7 gguf==0.17.1 \
+    && mkdir -p /opt/tianyi/gguf017 \
+    && ln -s "$root/deps/gguf" "$root/deps/gguf-0.17.1.dist-info" /opt/tianyi/gguf017/
 RUN root=/opt/tianyi/comfy-gguf \
     && mkdir -p "$root/custom_nodes" \
     && ln -s /opt/tianyi/ltx-gguf/custom_nodes/GGUF "$root/custom_nodes/GGUF" \
@@ -264,6 +281,7 @@ RUN root=/opt/tianyi/quantstack \
     && ln -s /opt/tianyi/bernini-r/deps/gguf /opt/tianyi/bernini-r/deps/gguf-*.dist-info "$root/deps/"
 COPY --from=ltx_ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 COPY --from=ltx_ffmpeg42 /opt/ffmpeg42 /opt/tianyi/ffmpeg42
+COPY --from=s2v_ffmpeg71 /opt/ffmpeg71 /opt/tianyi/ffmpeg71
 COPY ltx097-tricks.py /tmp/
 RUN . /tmp/video-sources.env \
     && nodes=/opt/tianyi/ltx097-dev/custom_nodes \
@@ -626,6 +644,10 @@ RUN root=/opt/tianyi/multitalk && mkdir -p "$root/bin" /opt/tianyi/hdtf-syncnet 
         scenedetect==0.6.7.1 python-speech-features==0.6 click==8.1.8 tqdm==4.70.1 \
     && ffmpeg=$(PYTHONPATH="$root/deps" "$MLU_SCORE_PYTHON" -c 'from imageio_ffmpeg import get_ffmpeg_exe; print(get_ffmpeg_exe())') \
     && ln -s "$ffmpeg" "$root/bin/ffmpeg"
+
+RUN "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps \
+        --target /opt/tianyi/wan-s2v-deps \
+        numpy==1.26.4 scipy==1.14.1 opencv-python-headless==4.11.0.86
 
 ARG MEISSONIC_MLU_REVISION=41338cee7c7539042fce53766036ed8a73ff70dd
 COPY meissonic_MLU590.patch /tmp/

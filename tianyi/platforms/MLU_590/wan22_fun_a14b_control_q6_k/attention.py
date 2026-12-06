@@ -20,16 +20,3 @@ def rotate(x, freqs):
         rotated.addcmul_(frequency[..., 1], source[..., 1])
         output[:, start:stop].copy_(rotated.reshape_as(x[:, start:stop]).to(x.dtype))
     return output
-
-
-def attention(q, k, v, *args, **kwargs):
-    # Preserve the value layout used by the native MLU SDPA selector.
-    q, k = q.contiguous(), k.contiguous()
-    math_enabled = torch.backends.mlu.math_sdp_enabled()
-    torch.backends.mlu.enable_math_sdp(False)
-    try:
-        return torch.nn.functional.scaled_dot_product_attention(
-            q, k, v, *args, **kwargs
-        )
-    finally:
-        torch.backends.mlu.enable_math_sdp(math_enabled)

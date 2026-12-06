@@ -1,20 +1,26 @@
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -44,6 +44,10 @@
+@@ -44,6 +44,11 @@
  ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
  ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
  flux_gguf = os.environ.get("TIANYI_MLU_FLUX_GGUF") == "1"
 +wan_gguf = os.environ.get("TIANYI_MLU_WAN_GGUF") == "1"
 +wan_gguf_i2v = os.environ.get("TIANYI_MLU_WAN_GGUF_I2V") == "1"
++wan_s2v = os.environ.get("TIANYI_MLU_WAN_S2V") == "1"
 +wan_control = os.environ.get("TIANYI_MLU_WAN_GGUF_CONTROL") == "1"
 +wan_fun_inp = os.environ.get("TIANYI_MLU_WAN_FUN_INP") == "1"
  zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
  fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
  neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
-@@ -158,6 +162,13 @@
+@@ -158,6 +163,18 @@
      import torch_mlu  # noqa: F401
      _ = torch.mlu.device_count()
      mlu_available = torch.mlu.is_available()
++    if mlu_available and wan_s2v:
++        torch.set_float32_matmul_precision("high")
++        torch.backends.mlu.matmul.allow_tf32 = True
++        torch.backends.mlu.custom.allow_tf32 = False
++        torch.backends.cnnl.allow_tf32 = True
 +    if mlu_available and (wan_gguf_i2v or wan_fun_inp or wan_control):
 +        from tianyi.platforms.MLU_590.precision import set_precision
 +        from tianyi.platforms.MLU_590.self_forcing import enable_reflection_pad
@@ -25,16 +31,18 @@
      if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1":
          torch.backends.mlu.matmul.allow_tf32 = False
          torch.backends.mlu.custom.allow_tf32 = False
-@@ -2018,7 +2029,7 @@
+@@ -2018,7 +2035,9 @@
              return False
  
      if is_mlu():
 -        return ltx_ingredients or torch.mlu.get_device_properties(device).major > 3
++        if wan_s2v:
++            return torch.mlu.is_bf16_supported(including_emulation=False)
 +        return wan_gguf or ltx_ingredients or torch.mlu.get_device_properties(device).major > 3
  
      props = torch.cuda.get_device_properties(device)
      if props.major >= 8:
-@@ -2086,7 +2097,7 @@
+@@ -2086,7 +2105,7 @@
      if device is not None and device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
          return False
  
@@ -111,7 +119,7 @@
  
  
  @limit_guide_sdpa
-@@ -90,6 +92,47 @@
+@@ -90,6 +92,61 @@
      ):
          with torch.backends.mlu.sdp_kernel(
              enable_flash=True, enable_math=False, enable_mem_efficient=False, enable_cudnn=False
@@ -150,9 +158,23 @@
 +        and q.stride() == k.stride() == (79872000, 1996800, 1, 15600)
 +        and v.stride() == (79872000, 128, 5120, 1)
 +    ):
-+        from tianyi.platforms.MLU_590.wan22_fun_a14b_control_q6_k.attention import attention
++        from tianyi.platforms.MLU_590.wan_gguf_attention import native_qk_attention
 +
-+        return attention(q, k, v, *args, **kwargs)
++        return native_qk_attention(q, k, v, *args, **kwargs)
++    if (
++        comfy.model_management.wan_s2v
++        and q.device.type == "mlu"
++        and q.dtype == k.dtype == v.dtype == torch.float16
++        and attn_mask is None
++        and q.ndim == 4
++        and q.shape == k.shape == v.shape
++        and q.shape[0] in (1, 2)
++        and q.shape[1:] == (40, 32760, 128)
++        and v.stride(-1) == 1
++    ):
++        from tianyi.platforms.MLU_590.wan_gguf_attention import native_qk_attention
++
++        return native_qk_attention(q, k, v, *args, **kwargs)
 +    if wan_gguf_contiguous and q.device.type == "mlu" and q.ndim == 4:
 +        with torch.backends.mlu.sdp_kernel(
 +            enable_flash=True, enable_math=True, enable_mem_efficient=True, enable_cudnn=False

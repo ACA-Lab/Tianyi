@@ -23,11 +23,11 @@ WEIGHTS = {
 }
 
 
-def mux(video, audio, duration, target):
+def mux(video, audio, duration, target, *, ffmpeg=MUX_FFMPEG, ffprobe="ffprobe"):
     probe = json.loads(
         subprocess.check_output(
             [
-                "ffprobe",
+                ffprobe,
                 "-v",
                 "error",
                 "-show_streams",
@@ -50,7 +50,7 @@ def mux(video, audio, duration, target):
     )
     subprocess.run(
         [
-            MUX_FFMPEG,
+            ffmpeg,
             "-nostdin",
             "-v",
             "error",
@@ -95,12 +95,12 @@ def mux(video, audio, duration, target):
 
 
 @torch.inference_mode()
-def score_video(scorer, video, work):
+def score_video(scorer, video, work, *, syncnet=SYNCNET):
     name = video.stem
     subprocess.run(
         [
             sys.executable,
-            SYNCNET / "run_pipeline.py",
+            syncnet / "run_pipeline.py",
             "--videofile",
             video,
             "--reference",
@@ -140,7 +140,16 @@ def score_video(scorer, video, work):
     }
 
 
-def main(output, *, fixtures=FIXTURES, muxed_audio=False):
+def main(
+    output,
+    *,
+    fixtures=FIXTURES,
+    muxed_audio=False,
+    syncnet=SYNCNET,
+    device=None,
+    mux_video=mux,
+    require_all_tracks=False,
+):
     fixture = json.loads(fixtures.read_text())
     requests = [
         json.loads(line)
@@ -149,7 +158,7 @@ def main(output, *, fixtures=FIXTURES, muxed_audio=False):
     if len(requests) != len(fixture["clips"]):
         raise ValueError("The number of requests differs from the frozen clips")
     detector = hf_hub_download(**WEIGHTS, filename="sfd_face.pth")
-    scorer = SyncNetInstance()
+    scorer = SyncNetInstance(device=device)
     scorer.loadParameters(hf_hub_download(**WEIGHTS, filename="syncnet_v2.model"))
     copies = output / "scoring_videos"
     if not muxed_audio:
@@ -165,12 +174,15 @@ def main(output, *, fixtures=FIXTURES, muxed_audio=False):
             sample = {"position": position, "seed": request["seed"]}
             if not muxed_audio:
                 scoring_copy = copies / f"{position:02d}.mp4"
-                frames, overlap = mux(
+                frames, overlap = mux_video(
                     video, request["audio"], clip["duration_seconds"], scoring_copy
                 )
                 sample.update(scoring_frames=frames, overlap_seconds=overlap)
                 video = scoring_copy
-            samples.append({**sample, **score_video(scorer, video, work)})
+            scored = score_video(scorer, video, work, syncnet=syncnet)
+            if require_all_tracks and len(scored["tracks"]) != 1:
+                raise ValueError(f"Expected one face track for {video.name}")
+            samples.append({**sample, **scored})
     valid = [sample for sample in samples if sample["distance"] is not None]
     metrics = {
         "valid_samples": len(valid),
