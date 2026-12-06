@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-import tensorflow as tf
 from huggingface_hub import snapshot_download
 from PIL import Image
 
@@ -30,6 +29,8 @@ def main():
     args = parser.parse_args()
     if args.count < 1:
         parser.error("--count must be positive")
+
+    import tensorflow as tf
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     source = snapshot_download(

@@ -1,4 +1,4 @@
-"""Evaluate HuggingNFT outputs against the frozen CC0 Nouns collection."""
+"""Evaluate generated avatars against the frozen CC0 Nouns collection."""
 
 import argparse
 import json
@@ -15,6 +15,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "crypto_gan",
             "huggingnft_alpacadabraz",
             "huggingnft_azuki",
             "huggingnft_boredapeyachtclub",
