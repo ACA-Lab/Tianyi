@@ -27,7 +27,6 @@ def main():
             "huggingnft_etherbears",
             "huggingnft_hapeprime",
             "huggingnft_mini_mutants",
-            "huggingnft_nftrex",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
