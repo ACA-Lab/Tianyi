@@ -34,7 +34,7 @@ PREPROCESS = Compose(
 )
 
 
-def load_model():
+def load_model(*, device="cuda"):
     source = Path(
         snapshot_download(
             REPO,
@@ -57,7 +57,7 @@ def load_model():
             "vision_model.embeddings.position_ids",
         ):
             model.get_buffer(key).copy_(checkpoint.get_tensor(key))
-    return model.cuda(), CLIPTokenizer.from_pretrained(source)
+    return model.to(device), CLIPTokenizer.from_pretrained(source)
 
 
 def read_frames(video):
@@ -99,14 +99,14 @@ def similarities(model, tokenizer, videos, captions):
     return (text @ torch.stack(embeddings).T).cpu().numpy()
 
 
-def main():
+def main(load=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, nargs="+", required=True)
     parser.add_argument("--caption", nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    model, tokenizer = load_model()
+    model, tokenizer = load()
     result = similarities(model, tokenizer, args.video, args.caption)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.save(args.output, result)
