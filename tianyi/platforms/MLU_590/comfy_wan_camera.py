@@ -1,16 +1,19 @@
 """Run Wan camera-motion LoRAs with their published ComfyUI graph."""
 
 import os
+from functools import partial
 from pathlib import Path
 
 from tianyi.models.comfy_video import run_image_to_video
+from tianyi.models.png_video import encode_frames
+from tianyi.models.remade_wan_i2v import run_adapter
 from tianyi.platforms.MLU_590.comfy_ltx import headless_server
 
 MODELS = Path(__file__).resolve().parents[2] / "models"
 
 
-def prepare_server(work, config):
-    if os.environ.get("TIANYI_MLU_WAN_CAMERA_LOW_VRAM") == "1":
+def prepare_server(work, config, *, low_vram=False):
+    if low_vram or os.environ.get("TIANYI_MLU_WAN_CAMERA_LOW_VRAM") == "1":
         config["server_args"] = [
             "--disable-dynamic-vram",
             "--lowvram",
@@ -34,4 +37,13 @@ def run(model, description, *, format_prompt=str):
         copy_input=True,
         prepare_adapter=prepare_server,
         format_prompt=format_prompt,
+    )
+
+
+def run_frame_export(model, description, *, preset=None):
+    run_adapter(
+        MODELS / model,
+        description,
+        prepare_adapter=partial(prepare_server, low_vram=True),
+        encode=partial(encode_frames, preset=preset),
     )

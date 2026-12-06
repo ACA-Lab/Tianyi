@@ -20,7 +20,7 @@ def load_workflow(config):
     return family, graph
 
 
-def run_adapter(model_dir, description):
+def run_adapter(model_dir, description, *, prepare_adapter=None, encode=encode_frames):
     run_image_workflow(
         model_dir,
         description,
@@ -31,5 +31,6 @@ def run_adapter(model_dir, description):
         seed_nodes=("12",),
         seed_field="seed",
         save_node="14",
-        encode=encode_frames,
+        prepare_adapter=prepare_adapter,
+        encode=encode,
     )
