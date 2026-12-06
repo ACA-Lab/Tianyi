@@ -23,9 +23,13 @@ def score_shard(gpu, groups, model_name, output):
     device = torch.device("cuda", gpu)
     torch.cuda.set_device(device)
     infer = import_module(f"tianyi.models.{model_name}.infer")
+    score_images(groups[gpu], infer, device, output, output / f"shard-{gpu}.jsonl")
+
+
+def score_images(images, infer, device, output, records):
     model = infer.load_model(device)
-    with (output / f"shard-{gpu}.jsonl").open("w") as results:
-        for i, path in groups[gpu]:
+    with records.open("w") as results:
+        for i, path in images:
             rng = random.Random(42 + i)
             bits = [rng.getrandbits(1) for _ in range(32)]
             with Image.open(path) as source:
@@ -80,16 +84,20 @@ def summarize(rows):
     return metrics
 
 
+def prepare_images(output):
+    rows = [
+        json.loads(line)
+        for line in Path(__file__).with_name("images.jsonl").read_text().splitlines()
+    ]
+    return list(enumerate(fetch_images(ARCHIVE, rows, output / "inputs")))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
-    rows = [
-        json.loads(line)
-        for line in Path(__file__).with_name("images.jsonl").read_text().splitlines()
-    ]
-    images = list(enumerate(fetch_images(ARCHIVE, rows, args.output_dir / "inputs")))
+    images = prepare_images(args.output_dir)
     groups = [images[i : i + 25] for i in range(0, len(images), 25)]
     spawn(score_shard, args=(groups, args.model, args.output_dir), nprocs=len(groups))
     records = [

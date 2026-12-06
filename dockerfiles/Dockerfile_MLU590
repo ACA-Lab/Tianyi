@@ -1391,4 +1391,18 @@ RUN --mount=type=bind,source=install-raena-comfy.sh,target=/tmp/install-raena-co
         numpy==1.26.4 matplotlib==3.10.8 pillow==12.2.0 PyWavelets==1.8.0 \
         comfyui-frontend-package==1.53.6 comfyui-workflow-templates==0.11.69
 
+RUN --mount=type=bind,source=watermark-anything_MLU590.patch,target=/tmp/watermark-anything_MLU590.patch \
+    . /tmp/evaluator-sources.env \
+    && root=/opt/tianyi/wam && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/facebookresearch/watermark-anything/tar.gz/$WATERMARK_ANYTHING_REVISION" -o /tmp/wam.tgz \
+    && tar -xzf /tmp/wam.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/watermark_anything' '*/configs' '*/checkpoints/params.json' '*/notebooks/inference_utils.py' '*/LICENSE' '*/LICENSE-COCO' \
+    && sed -i "s|\"configs/|\"$root/configs/|g" "$root/checkpoints/params.json" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/watermark-anything_MLU590.patch \
+    && rm /tmp/wam.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" \
+        omegaconf==2.3.1 matplotlib==3.10.8 scikit-learn==1.7.2 numpy==1.26.4 pillow==11.0.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/imdb2/deps" "$MLU_PYTHON" -c \
+        'from notebooks.inference_utils import load_model_from_checkpoint'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

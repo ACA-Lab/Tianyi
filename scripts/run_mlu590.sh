@@ -189,6 +189,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/arm-nss:/workspace)
         shift
         ;;
+    --watermark-anything)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/wam:/opt/tianyi/wam/deps:/opt/tianyi/imdb2/deps:/workspace)
+        shift
+        ;;
     --liveportrait)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0
