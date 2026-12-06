@@ -6,6 +6,17 @@ wcwidth==0.2.13
 terminaltables==3.1.10
 addict==2.4.0
 yapf==0.43.0
+platformdirs==4.4.0
+tomli==2.2.1
+matplotlib==3.8.4
+contourpy==1.2.1
+cycler==0.12.1
+fonttools==4.53.1
+kiwisolver==1.4.5
+pyparsing==3.1.4
+scikit-learn==1.5.2
+joblib==1.5.1
+threadpoolctl==3.6.0
 pycocotools==2.0.11
 numpy==1.26.4
 pandas==2.3.3
