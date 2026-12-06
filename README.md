@@ -387,6 +387,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [BPModel (M000418)](tianyi/models/bp_model/) | [infer.py](tianyi/models/bp_model/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.525 |
 | [ControlNet MediaPipe Face (M000419)](tianyi/models/controlnet_mediapipe_face/) | [infer.py](tianyi/models/controlnet_mediapipe_face/infer.py) | [evaluate.py · COCO face-mesh F1](evaluation/coco_face_mesh/evaluate.py) | 0.5120114205 |
 | [Arcane Jinx LTX 2.3 (M000420)](tianyi/models/arcane_jinx_ltx/) | [infer.py](tianyi/models/arcane_jinx_ltx/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.626386 |
+| [LTX-2.3 ReStyle IC-LoRA (M000421)](tianyi/models/ltx23_restyle/) | [infer.py](tianyi/models/ltx23_restyle/infer.py) | [evaluate.py · YouTube-VOS and WikiArt100](evaluation/ltx23_restyle/evaluate.py) | VBench subject 0.95286, background 0.94892, motion 0.97807 |
 | [LTXV Arcane Style (M000422)](tianyi/models/ltxv_arcane_style/) | [infer.py](tianyi/models/ltxv_arcane_style/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.545716 |
 | [LTXV Wallace and Gromit (M000423)](tianyi/models/ltxv_wallace_gromit/) | [infer.py](tianyi/models/ltxv_wallace_gromit/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.596165 |
 | [Wan2.1 Wallace and Gromit (M000424)](tianyi/models/wan21_wallace_gromit/) | [infer.py](tianyi/models/wan21_wallace_gromit/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.662169 |

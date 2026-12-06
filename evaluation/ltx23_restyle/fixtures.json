@@ -1,0 +1,703 @@
+[
+  {
+    "sequence": "f9eedb8691",
+    "video_sha256": "ed47c53ffd102c985eb82a800fd5c34029f24a5d511ca9ae67df227069a79014",
+    "wikiart_row": 59,
+    "reference_sha256": "6cd3004030957557211ba85063a416dc4dc1119846900e51eb1af4101c37a04e",
+    "style": "Symbolism",
+    "encoder_threads": 10
+  },
+  {
+    "sequence": "c2bbd6d121",
+    "video_sha256": "c5d67b2ae49800b9e5a9728394398764cbd10d3dccc5f8bf38d01d1b424b25df",
+    "wikiart_row": 525,
+    "reference_sha256": "238602f4f50b3d9d3a2bf0996906fcf377f3c162fe7903f8036e1ba5b8244e7a",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "9f31f31abe",
+    "video_sha256": "abbd43c2ae948e44cc960cd9ff29fee259be51d50131450edf94779aa478f27f",
+    "wikiart_row": 345,
+    "reference_sha256": "3df87a7f047f415063aa5309e323af741f76519ec0fd6f726abbfd3ee15335b0",
+    "style": "Post Impressionism"
+  },
+  {
+    "sequence": "f11eb3247c",
+    "video_sha256": "8fc04846235bf19ac4b4b67f2029cf40d60f7a22ddfe20c6af9468315cbdd4e5",
+    "wikiart_row": 746,
+    "reference_sha256": "aa1f2be12846eff52171b04debae4e380d87e4f8c2047507bc35d0352eff771c",
+    "style": "Symbolism"
+  },
+  {
+    "sequence": "b5514f75d8",
+    "video_sha256": "626175ed03269848cf476bf0c678a83f4f5c4e29066a258c85a2493b57f05123",
+    "wikiart_row": 217,
+    "reference_sha256": "b23503721a0510210570d1e5531a0a0d59f6034141b3cb7827623ccbcae78739",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "63883da4f5",
+    "video_sha256": "978dde90fe1061b184fe7d6011e408bf1b892238a570e94b7b2d30892436faf6",
+    "wikiart_row": 659,
+    "reference_sha256": "7505c156d9096634334dce232f610e3e6ddaaab997f55873a9844c31c228d60d",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "d9b02f8fb3",
+    "video_sha256": "c0d3383d719766f60bd799c3b503a46822918423eac58fd31d70ee74a6d08f6d",
+    "wikiart_row": 948,
+    "reference_sha256": "31901bbdb4ae6b5fd47c7b6666932a483187b09ddd8342bc04f8f9fc8ff6f5bc",
+    "style": "Symbolism"
+  },
+  {
+    "sequence": "332dabe378",
+    "video_sha256": "1c902887610baead4905888d4ed72e64a631b0a324d148237f825b4fc438ec0c",
+    "wikiart_row": 264,
+    "reference_sha256": "9f8e5398fb2b164b2f7a35a9bc8bf47905a5226e8171cb499aee2b2f5f46d043",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "3f99366076",
+    "video_sha256": "d86880e1e4e90cb755961b5911a575ff1a4123e993c8b60359c4f41043ceb73f",
+    "wikiart_row": 425,
+    "reference_sha256": "6bbafd5bdebd10b20539f81f619e67f830f3f4f0f922902327668fe15cccf04a",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "0723d7d4fe",
+    "video_sha256": "c8ef5dfdb858091fe98bc5eaa6b89c5ea10fe45da082d18087c7b71c0c5e9d19",
+    "wikiart_row": 21,
+    "reference_sha256": "07cde908b722aac410963bc49b5431357636d3226734791a0832d150841c2a9b",
+    "style": "Realism"
+  },
+  {
+    "sequence": "63ce702987",
+    "video_sha256": "965f02c09143b4a500bfabc3bb81ee07873b4443e0e6e59d16e3b49697f2cb4b",
+    "wikiart_row": 351,
+    "reference_sha256": "f446cf43b4497fe4048fd30081cbb641a7551b6716d48984b2e6a330fa4c90cb",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "abae1ce57d",
+    "video_sha256": "e858a0561772b84ced3cb4184364a20ac7c3496a4b61dc2f73ecf57b2eda54ab",
+    "wikiart_row": 353,
+    "reference_sha256": "695415d2c54ea55000cd965adb9307be45845f3cf8faf461190d254ae70c1391",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "bae722c3bb",
+    "video_sha256": "9f43e8f4706ab0046c00936bdd22d0c1661e94b23decdb8ff87e7e64ee31f2ae",
+    "wikiart_row": 107,
+    "reference_sha256": "0b66b92b95635034774e7c24057307873ea1b0306210e412b95b00c104c3e86f",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "c5913cb931",
+    "video_sha256": "ecd84ea1b8b6b09e412fdb5909a2bb54b987ee3518c29c971d09b6151cd8c420",
+    "wikiart_row": 693,
+    "reference_sha256": "931287f67a8dd5c72e9638c34d79940421c85bc55ab5674be4c2fa1e0eefbd6c",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "a46012c642",
+    "video_sha256": "dd80e8b7851036f3e40d447850b6eecf891bfb71784ff7aa715fc7749533d150",
+    "wikiart_row": 245,
+    "reference_sha256": "76a9b5884ed3b4c022757ac9c369045ddaa2a292461986d2f11555741533c3bb",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "5795082481",
+    "video_sha256": "7c73903ae37d033723f13f45c0b0dfb782ffb6593c922e14976690c7b974dd5d",
+    "wikiart_row": 511,
+    "reference_sha256": "8e6f7217efa0c9a35fbea5d8410d47a79b976192cbb23076f43443552503ec89",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "dce363032d",
+    "video_sha256": "f49363727687e7a6cea5b5969922783e027b9e3f026d3cea5a037843e74c5c18",
+    "wikiart_row": 709,
+    "reference_sha256": "a65df25e3085ccf2de55cf8a6b91d13fc6a1a60a9f6f0f76a10919daa322fe6f",
+    "style": "Symbolism"
+  },
+  {
+    "sequence": "0557542e8d",
+    "video_sha256": "c8b7b24be4daf74c0047247f6b1d4fa12a7112cbbeb658cb44eca3eee1e1898a",
+    "wikiart_row": 206,
+    "reference_sha256": "471f15c72819d4423959e3671fc44ca2c3e0f3e6193ffe127ef6cef4f18b48ff",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "8d803e87f7",
+    "video_sha256": "4e4c4cedc36d217e53462271833d09ff3478eec9e82e68cdceefead3f1ac1f81",
+    "wikiart_row": 417,
+    "reference_sha256": "7aade706a72fef5d053118c2dadc37f7b376cd6f5052f7cb4e2bddcc84ca1dd5",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "24e2b52a4d",
+    "video_sha256": "277556e2e0343b901ec733f4c37815aeeedec7eafc52832808ff3336f19172cc",
+    "wikiart_row": 657,
+    "reference_sha256": "e55920d6625e4c591a0d28e8e5339ec6c853849d1952ab4ad9e2ae666acc9d6c",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "6eaf926e75",
+    "video_sha256": "0addf1b1c77e62510706e992f9c29954c814518052129304b0057d9f8bbb23a3",
+    "wikiart_row": 602,
+    "reference_sha256": "1756634c623f5823126c761f2557502b053d13e9e2f6aacaf4863576233b97ba",
+    "style": "Realism"
+  },
+  {
+    "sequence": "9f21474aca",
+    "video_sha256": "0f2bd8a8cd24fdb04a765ad41f8dfea2159519a0340886ef5f18d1af91c5403c",
+    "wikiart_row": 324,
+    "reference_sha256": "de2732ad09b27444383b69e802f73530a4d3b43f701d5d0af26dddc6aab00ab5",
+    "style": "Realism"
+  },
+  {
+    "sequence": "b3b92781d9",
+    "video_sha256": "c0403827456e5763511411cac23f06c5daeffb054f12e2d2503a5a227fec4e3c",
+    "wikiart_row": 257,
+    "reference_sha256": "14b140397bb6dc71c65ca2b5ff4d6fea1d0936b6d74b950bd0576767fbad0405",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "98fad773a3",
+    "video_sha256": "1703cfb71d6b3290fe2304832df418702fb2c71b0e3bacdd4e8722b15500a0f1",
+    "wikiart_row": 50,
+    "reference_sha256": "62f3b0f20ac04acc6764ff377d6ee9bf1cdfd52a6513a334363afcda6e27a713",
+    "style": "Post Impressionism"
+  },
+  {
+    "sequence": "d59c093632",
+    "video_sha256": "6fc40208fb3dea48ca42fba9681bd0ce4c0ef61403845b3bee0e00f6ab92d7ea",
+    "wikiart_row": 454,
+    "reference_sha256": "8206cd93d252b20379d4896cdc313a27a55222309ccec80001c0e8f0d26845b0",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "f9087a5a0c",
+    "video_sha256": "0427f3c175440147e8cde17da631787d4610310ab1e8a1302fe005e3b624b956",
+    "wikiart_row": 193,
+    "reference_sha256": "95282aa2b34e3054f3c6ac2906b6bf5ee656d7531f4e63be04c79771e3f63a2b",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "4035d3275c",
+    "video_sha256": "5ebee8a9ac482298d086d7c13aa2ab1d263a3b8b0ad367823c6a42d086f05caa",
+    "wikiart_row": 685,
+    "reference_sha256": "ad17ed14f732ea8abb50ecf215f257f8b6493d79379571f2b99779172fd2ee1b",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "bf4cc89b18",
+    "video_sha256": "8a34f14b0eb49b95aafb93a3c092e29712b6291a471b6d2970a24f65d33c16dd",
+    "wikiart_row": 997,
+    "reference_sha256": "7feb1092a106c470d82e1134a707940a777ba50825b848db206c63f34b9f096f",
+    "style": "Realism"
+  },
+  {
+    "sequence": "0a598e18a8",
+    "video_sha256": "b300fdf628cc3d057ca841cc1c07843b87c5041c32dead347958c47b82012db2",
+    "wikiart_row": 531,
+    "reference_sha256": "c6377698ddaf425828f24e8be350e1b05a791cacd15ec657dfba49588958ae28",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "cc4e552d33",
+    "video_sha256": "e7d50947f7bf3cc9f0e0a1b35140478b65fbe409af6bfdaa3f641f2900a4e556",
+    "wikiart_row": 404,
+    "reference_sha256": "bcdf6ac2dbeade587d2b30a19518cbaec45403d58adb139411eeab058e6f0602",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "48d2909d9e",
+    "video_sha256": "9b5dd1b88808543cbd07042074a9ec76b4d517b81d7c08c09c62ea31cef15e91",
+    "wikiart_row": 968,
+    "reference_sha256": "2984c1049f11ea6a1ec5749df16f4848962e4cab1bfa6544fb4ef71f6d844507",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "64c6f2ed76",
+    "video_sha256": "2772a73e3a04fdb4f391871eb267f18cf82ab4cc73e708e3cd8e728b362e7a4f",
+    "wikiart_row": 339,
+    "reference_sha256": "6f94b4496b3d846027045573332dc49d83092890d3e4183aae1ba1becb487d3d",
+    "style": "Realism"
+  },
+  {
+    "sequence": "945314d8ef",
+    "video_sha256": "c2c75286fb3b2661c3cd0f0e7922d9365cf654e39b66e6ff74a8f7a27102092a",
+    "wikiart_row": 542,
+    "reference_sha256": "fae7f58af139234310d8c724bcdadbd90f86207ed6788bcf9787ae489dd9e74a",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "77a5976b9f",
+    "video_sha256": "4669837fc9ae06f54e563e77498594fda7874cc7be47bb7b503c0d758bb6514b",
+    "wikiart_row": 235,
+    "reference_sha256": "d601fcc0c212fe1e5c1425a84986d727d33a592148414d8e1db3f5b6be940bbf",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "c74fc37224",
+    "video_sha256": "ac47add5282df670d5717e3b75dd91e5d0a04a56a48117efcf3d9e8dc1992f6c",
+    "wikiart_row": 143,
+    "reference_sha256": "160f0c9d0c62b34051ee89d057483336c90a3655554211a274a03cc86c0de040",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "8d5ca82f5c",
+    "video_sha256": "07d9c0d435a7f4ae50084585bbb767f710fefab570d8ccdd954a5c266be7535f",
+    "wikiart_row": 562,
+    "reference_sha256": "f15dc0b8afbbd8d812e0b11ca606cdc8d0d6a4205d222711395b815cede8426a",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "193aa74f36",
+    "video_sha256": "440f5e64a8df683c29a215309861ac54cf04e557dc37963e8e632d2cd60f14a3",
+    "wikiart_row": 683,
+    "reference_sha256": "92aa19dfe56f495448be1ec76b3c66c92017cdf02eb4e1722b6933708a830eac",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "03faedf2a3",
+    "video_sha256": "bd30cd6c60a13701412d67b4049bfaa58b468315acc6bc9754ec258cfb604419",
+    "wikiart_row": 202,
+    "reference_sha256": "9cc036ffa0f8e8dcc7eaa5ce6aef01354b4415da753ba1d633504a75f050ec20",
+    "style": "Realism"
+  },
+  {
+    "sequence": "4307020e0f",
+    "video_sha256": "681663b3fb90fd5ae93e3a83efaa93f7d58112c821a65f492652da687d2db79b",
+    "wikiart_row": 769,
+    "reference_sha256": "32e3317496e76ded5402bd18453ee38d5d4fb515f695701bc66fcb05ba4858c7",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "44e5d1a969",
+    "video_sha256": "8e178566c62faf9ddcb7c4471a82c6e049a8e9314dcfc50fa4ba7c48dbb35b9f",
+    "wikiart_row": 270,
+    "reference_sha256": "972ee0815e18eb8335ee0ffa145e160d374bc12b3c904a986c0bbc74b6a38bed",
+    "style": "Realism"
+  },
+  {
+    "sequence": "31eed64ce8",
+    "video_sha256": "60998912f8d6135951d842ab4872ca8c7c79a554817ba52a33533aa6282d6546",
+    "wikiart_row": 212,
+    "reference_sha256": "55d6f591b17fa82c70908a27e6046938e52c42c4e9b5eb55377a82bf31a433b6",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "b36b97da28",
+    "video_sha256": "6e61c89ffdc7ca188db3857919f7e1d4bc0a742269888a6439518d9960680f96",
+    "wikiart_row": 712,
+    "reference_sha256": "0a55f3ce0903ec311df097901d120a63a7d055830f013ce80e9d2b71dffc69ca",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "5d2020eff8",
+    "video_sha256": "d7cf210d60e264352d666eb9c59d31325920e80ba599b750b10aa79cd9ff8170",
+    "wikiart_row": 714,
+    "reference_sha256": "82fdf84220d3af59f112a894e7addf0604171b882292d2c4ea06ee667f1ba6c7",
+    "style": "Post Impressionism"
+  },
+  {
+    "sequence": "4bef684040",
+    "video_sha256": "9a4002530c357bf049441309ea70e2896cf0da2e1e1537422c3e322c8368e5de",
+    "wikiart_row": 927,
+    "reference_sha256": "b1bad7b71f7c75f03103ea626ee09214ee5793026eb4eeca3b0c9c7325ddcbd9",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "cc012159f8",
+    "video_sha256": "f384f8ee1fd4182e74423a666ade37df79872461e0ff72ceea9c7f3169978114",
+    "wikiart_row": 618,
+    "reference_sha256": "e460cd17d1c19f50b284226400c8d91d0f1595c42c7e3a61e64d37581342feda",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "a9cee00b66",
+    "video_sha256": "a7f51ba29a8295bdea2890a200ca23f693171fa2f3da7ccbec64074483410581",
+    "wikiart_row": 167,
+    "reference_sha256": "9a852d9d0eb20a15991b721d40f6bf20a4fa320ca637bd012bbe918fa7b773f4",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "30ba96f77d",
+    "video_sha256": "08bf167a4033dfd6a0f63354e6be9212a7937dc5bae9dbddff21455458f943e6",
+    "wikiart_row": 57,
+    "reference_sha256": "49acc5ea12666deec5d19cc875065df30dd694349a0c7b543122da17f679d02c",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "9c4419eb12",
+    "video_sha256": "acb0f8b716cf29021c8791555e3bee218a8d63ab899434da96bdeccfcdee1177",
+    "wikiart_row": 240,
+    "reference_sha256": "8e1717ab05713d9cea8c66f35615b173f44d16a51d0d00f26c5999a6198a9f1f",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "7fb4f14054",
+    "video_sha256": "d3b2be1fe2f6574349650a325d04c10393bb4bdb3a11f4172880887131a94acd",
+    "wikiart_row": 247,
+    "reference_sha256": "3750342cdb5d009dbbaff934d2ca62c3e0c74a11e3d8f9bf59e6a4a1a7826370",
+    "style": "Post Impressionism"
+  },
+  {
+    "sequence": "336e39f18d",
+    "video_sha256": "ec8e9a39415c35cb70d0a674adf800bd4067d3c505e9258828c80aba07edafd1",
+    "wikiart_row": 900,
+    "reference_sha256": "ec6be6ecee77898c617234930d8f19718a8619528fef500ca0f7f6412e2f6032",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "4cad0fed85",
+    "video_sha256": "f2aa73ce63fa74435a52aa3382b216b907ae390c6db03194d9b97bf62043fd28",
+    "wikiart_row": 8,
+    "reference_sha256": "62adb9984dd0ae84cd507798929102a7751ceb2cc031e69b6bd6fac56b67822c",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "ddad47a408",
+    "video_sha256": "599737648d4ff051e54760e95c81f9df821cea3da11d22ba988c36227de1a097",
+    "wikiart_row": 103,
+    "reference_sha256": "e8cf8f3d2ed56ab0f0733f92aff0ceeaa2f459da30b900288a87a8d48838aade",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "d07e930093",
+    "video_sha256": "c115344101a807918ccf14a38ca27c8e66881823e684d4b2b7b059bf971f173e",
+    "wikiart_row": 779,
+    "reference_sha256": "bd4be743930fcd7e7f7090b13e2c67d4c8685c843f401f3379f17cdc267dfbd1",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "2caa2b45c7",
+    "video_sha256": "7f65977caabe2ab8de78a13317367297b1974ba8303ca7c867ef710cb9b653da",
+    "wikiart_row": 662,
+    "reference_sha256": "7945b26c9406efa718955ea504e15f040119eb897cff7f5f659bb3bb5a9c8eed",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "83e191560a",
+    "video_sha256": "688b3aa0d7536fd06a53f0ad31fec95863961b598e3cb6cb734bb1b22d026a5d",
+    "wikiart_row": 574,
+    "reference_sha256": "48b140d2e04ddf9a047d8a64b45f9c3a9a7ff47cb66f09abe7bd16a4c3575ee8",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "f2a45acf1c",
+    "video_sha256": "7f4e2939df267215d10b6413bd32a7d0a547532fce0faa4c821e4b35a86d220a",
+    "wikiart_row": 42,
+    "reference_sha256": "2413f248ce65bdbe43fb4d151ec0fe8584ac1b40e8f979a3b0d8298d329cac0f",
+    "style": "Symbolism"
+  },
+  {
+    "sequence": "cd896a9bee",
+    "video_sha256": "8e487ab0e5b18042ad0ebb5eea8418f684f647dfd478db202f5db55115e3e6a8",
+    "wikiart_row": 49,
+    "reference_sha256": "13647b26e34f7b44fab42303aeb374ae660d7b957aaec56114eadf04dab9581f",
+    "style": "Post Impressionism"
+  },
+  {
+    "sequence": "519ba2838a",
+    "video_sha256": "83df76c9eec650e53fdc48c93d69ff5b6d30fdac3323c4069490d01cbac2bebb",
+    "wikiart_row": 460,
+    "reference_sha256": "9912e1d6b0d3d2973190127354ad99b9fb0ba64ca7dc603fd5578726a097036a",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "1b85035216",
+    "video_sha256": "9daf156b809e99bb2d925519a205531087bee43ac735f09c782b89c1a994d05e",
+    "wikiart_row": 878,
+    "reference_sha256": "8b7aec3b2449ad98101f60e441e441bef02635e2f4ecc412a156829f1c885386",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "dbc24f8850",
+    "video_sha256": "da867514b61fabf524b449065e42cdf883647709dfa56c7ff27c6a50b27e366e",
+    "wikiart_row": 836,
+    "reference_sha256": "ab500640106b30761a0e010170d5a8384b156dd9a2fa382735445d8caa26bf36",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "83d4036135",
+    "video_sha256": "3c2bfaa3ae0098508ae14e0c5bf535dee87b5922525a58e8d5a5d040d0db636a",
+    "wikiart_row": 468,
+    "reference_sha256": "a06f19b96934ff07ba12ab5b9ece749b78751890e28b331da6a61409c3f83f44",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "7775043b5e",
+    "video_sha256": "ec78bf5a3f8fc1ed75d9dbba1333c26d764b270331a0d21bda64dd08ad4f8dc1",
+    "wikiart_row": 953,
+    "reference_sha256": "4f9774542fe6a91839e994a266e92fe14bed354bb749e068f6d98350c64c4b76",
+    "style": "Realism"
+  },
+  {
+    "sequence": "be0daed38a",
+    "video_sha256": "7cdd6ceb0f3b1bf231c515a10d9aeb0c0c555ed5ecec392a8de2ef70b33800e5",
+    "wikiart_row": 330,
+    "reference_sha256": "28c7fceb07686b758481c0b9f941c23967f7c81fb2f32a9aa969c788302dce71",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "8aa47fac99",
+    "video_sha256": "d78e8cf2e409a302e8634a210112604eb40fc14f142d613f1d4e91b82e815f34",
+    "wikiart_row": 20,
+    "reference_sha256": "fd4e9d3f070f8a419c2ce2f272ce73fa33dad38af54d7b660930b7eb4efe609c",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "60362df585",
+    "video_sha256": "4d50ee75aa3386e115445d84c08f400989ec2f4e681dad407155ee40e7faac4c",
+    "wikiart_row": 298,
+    "reference_sha256": "2287bf0e0ffbb18e39443f7acd50eaa32d46d8915a950f41ee65ec7e9a83317b",
+    "style": "Post Impressionism"
+  },
+  {
+    "sequence": "efdc251e17",
+    "video_sha256": "215f6ab615bfe08a01a321dc681c508f47ace5da2b2636d689e0b2f7269f4e56",
+    "wikiart_row": 65,
+    "reference_sha256": "9535cff9e22a6f11b1a36174fefc75fe1c7ae16ab936b21983eb80934729bab0",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "35d5e5149d",
+    "video_sha256": "df4c42d67379bb93c37bc991ba97757378d81ebe6f722193f91052f6a5953421",
+    "wikiart_row": 979,
+    "reference_sha256": "cacd71a777ad475b0863df0fb003d7921591237df5d60b04867560f4ac6a2353",
+    "style": "Symbolism"
+  },
+  {
+    "sequence": "d7a38bf258",
+    "video_sha256": "f9a0a219ed89128591c533e467e9f95b7fec8b6187197a5fdf6ee98d043c2f33",
+    "wikiart_row": 908,
+    "reference_sha256": "dd639202470922694089a41b460e82e4c54a346472d99e307664c8546763419f",
+    "style": "Symbolism"
+  },
+  {
+    "sequence": "5fcb0b5006",
+    "video_sha256": "605d2a8f3ceb3245417af272c4a4a23081a17cb5acf2268603aa6e16ba03ccd1",
+    "wikiart_row": 299,
+    "reference_sha256": "63e54ea0b9b8b9fccf32901d438622943e0c8f0a22aefa2f04ebe0b789b37e7c",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "b8f2da917b",
+    "video_sha256": "acfd02c22e8add68d2bdfaf581e83de4ac02720278081acd436b1227e5625016",
+    "wikiart_row": 842,
+    "reference_sha256": "20e55b745c638c3ea0df05c64ea7df6c08e0be68ea3df404905d24f3ad727e8c",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "4b31a18d91",
+    "video_sha256": "c6a0b4d427751c29605282fc4cda382fb20ea40019da9b8f62c2e40052b153a4",
+    "wikiart_row": 633,
+    "reference_sha256": "fcf5f468e65fe7d9f222a0461cc41c07cb35e63a82f755c0e07ab4c611bbc169",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "eb263ef128",
+    "video_sha256": "5b748e1722ac0985c6ab4e7fa5a57a854d411c645c79e1d1e5dfb7971226cb01",
+    "wikiart_row": 40,
+    "reference_sha256": "afd4e33259645f0b040d4781219595d62e5a97200bb0bebdcdf4130c70a11b03",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "4aed021c38",
+    "video_sha256": "0f59699e21dc6c5ba6f7b0c5aa13ebdf3fef2c65f45a285691326daa0037dea3",
+    "wikiart_row": 104,
+    "reference_sha256": "ba5f5f90de4f49dc472a3d1621dbb8a7a64fdc9eac8bcff9d01d7fb091b426e6",
+    "style": "Post Impressionism"
+  },
+  {
+    "sequence": "a6569911cb",
+    "video_sha256": "38ab13b1c1d1f618d1ff3bd42ed061fdb5be693606879438d4911ff39227ba80",
+    "wikiart_row": 534,
+    "reference_sha256": "46b4596c0a4c956fc71276627dd17c41683da14ad56ab5f0f757ec997605bc62",
+    "style": "Realism"
+  },
+  {
+    "sequence": "8b1c5375a3",
+    "video_sha256": "8eec5b05aee64dcf9b36ec9e6ee9227c7e36976590296899d33636e136f78f19",
+    "wikiart_row": 1,
+    "reference_sha256": "0fac1bd3a939ee2b27b5d72f9e10c4990d42a0e29ff6225d6f27755af286f481",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "ce90dac146",
+    "video_sha256": "6cd212bb7f299874abae12b5968c5b15ecb64ca44d49e837c5b20a337bab2cb6",
+    "wikiart_row": 482,
+    "reference_sha256": "0a698a6024073e1d18fdae7cfe1e153ba53489cdd3b071e911dcb9748b776fbf",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "12b8e47f00",
+    "video_sha256": "8cc26fe46a3552d71b3f9911d51f845ef2f78c242f9be7fc3d5173b94fc36da3",
+    "wikiart_row": 843,
+    "reference_sha256": "47ad02d18d451f0dc764aa7822452c39385257097d42fdcf4bd4b2df7d12336f",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "34564d26d8",
+    "video_sha256": "e4ff38da319832c13d9d9abca74c2a9cec3e2163546e1f4bda884db511544354",
+    "wikiart_row": 623,
+    "reference_sha256": "fed31c577813b00e5543ffb52e1734723f3a1f1421cfa2b1ea3d794bb8d7de6c",
+    "style": "Symbolism"
+  },
+  {
+    "sequence": "411774e9ff",
+    "video_sha256": "66a02331dad675ac1b59cef89b85248893066a76f4aee38f066ab8d89f1591b1",
+    "wikiart_row": 600,
+    "reference_sha256": "a4781ab9a97993739eb8f26a238d2eecaaf07f85a42cb824a389bcd89e8d2ad8",
+    "style": "Post Impressionism"
+  },
+  {
+    "sequence": "5664d75193",
+    "video_sha256": "d0b61cb95e230b0c6e40c79d7462d46a5ceab888ca95ba16156019ff5fb39082",
+    "wikiart_row": 848,
+    "reference_sha256": "6077badeede32ec45c2078e09f7d1936782d6c7008bf024a398a3f60ae19eb06",
+    "style": "Symbolism"
+  },
+  {
+    "sequence": "69c0f7494e",
+    "video_sha256": "6d20b8576a269fb3676195770bd5e7d63c58fd47077e5299dc660a5a384579bb",
+    "wikiart_row": 422,
+    "reference_sha256": "b52961d02ac7a1862388f6d816e63659444e0684d9201a36d8f5e3384cee3af6",
+    "style": "Post Impressionism"
+  },
+  {
+    "sequence": "6ca84fa2b7",
+    "video_sha256": "5bc6d28166c882f893036e26ea519e1015265d11fbc1eab348626011548c9a39",
+    "wikiart_row": 45,
+    "reference_sha256": "8d2edf42b1042c80021735dde2eaa6974c739400d636390c458586b6d19943f6",
+    "style": "Expressionism"
+  },
+  {
+    "sequence": "a2948d4116",
+    "video_sha256": "90adf7c018021de1f5b16f595aea3c5c08c249de9777b0d47e2ff46fd76a2915",
+    "wikiart_row": 636,
+    "reference_sha256": "9f93e8de92214375d292b2f194730ef32e978a75ff2bb5bef8f09d58f34df82e",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "282651c6f7",
+    "video_sha256": "e6193442e0fa477e2e3c33adef0b43662b3582fc0de3e48243e1723dc05a2504",
+    "wikiart_row": 253,
+    "reference_sha256": "dc7397548b9f5c986cf9863552d0fb4885ab30ea9187f28ed5cef6a5efa120f7",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "cbea8f6bea",
+    "video_sha256": "d24ac43e0ec78b336d3ddb5657642c8a3f7338a88e082671c31834093ca43eef",
+    "wikiart_row": 754,
+    "reference_sha256": "7296e2674d90f26b64df358697bd16f3d860c555ccc9a14e8f3f471e1b9b035d",
+    "style": "Cubism"
+  },
+  {
+    "sequence": "c97e4b8040",
+    "video_sha256": "7557f965f86d92db77938d286664bcc2a997798c09f4cb5e811a00486bb5c877",
+    "wikiart_row": 687,
+    "reference_sha256": "59892b473e8af817b3c46069d38deafbc41ec6cbb94abe7e131a7b51d30f4396",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "975be70866",
+    "video_sha256": "40f1d446a5e9ca00b07da84893dbf6ae34b9adad369db77fdb5a94abb0504538",
+    "wikiart_row": 670,
+    "reference_sha256": "629b0c5460f59ce7496ba2a12c6a90ef5b789266e1f35b3f422a4bf1c3848bff",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "83a5056a16",
+    "video_sha256": "75d6bf4863cef6ddefb46e68ac04e1e9fcb732627ff7674036f28f727ff65350",
+    "wikiart_row": 841,
+    "reference_sha256": "d64ed2f1cb034581cef84f04fa43e9bf5eef4c179996e0591e11415075e2121b",
+    "style": "Impressionism"
+  },
+  {
+    "sequence": "3e35d85e4b",
+    "video_sha256": "2939dfb539f53aa6dd4aa5636dfa2f8facca4fa2966ea19ac88f839f3ee16c6f",
+    "wikiart_row": 147,
+    "reference_sha256": "736c03e4e8695955988bdc69e98ff27238fe91c34e3575d9b017c57c4a68451f",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "ac4653b61d",
+    "video_sha256": "1d481f218fdf4f135db70b3b5ac0284602a3b24e791385ba767077f103bab752",
+    "wikiart_row": 934,
+    "reference_sha256": "b9bca66d90f35e17928a37403d3eab1396298480d9dccb5065ad41ccf3325cac",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "9f16d17e42",
+    "video_sha256": "e079bf923bd37c933b4dc6731b74e6888d0b231a6b679499e7865b9078c40ee3",
+    "wikiart_row": 711,
+    "reference_sha256": "183e4a8f795ec510686597fff190c443d6ad18121578cc64e084308928c527d6",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "ba8823f2d2",
+    "video_sha256": "3c6938cf0f6acfcd5fb35b9f740fc76dde34cdd2f02c579cb93703662dd5fdef",
+    "wikiart_row": 323,
+    "reference_sha256": "2cbe5c67ae9a6df8661957448d2a589106643eb778a8c73afcc1358c4c0307c5",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "d76ee8fa19",
+    "video_sha256": "73396ebab5416aa5dd48d28433345f62b33852ea6758ff3683f72b3290d06cfb",
+    "wikiart_row": 700,
+    "reference_sha256": "b205d15060df8adaf21698feaa9fb6b24c25779b33d897f5a407dde1f02165c1",
+    "style": "Symbolism"
+  },
+  {
+    "sequence": "43115c42b2",
+    "video_sha256": "6b40105f4067aff7450c4f2860efdabd3d97e495bb8f1795ccf3ca77f90e105e",
+    "wikiart_row": 937,
+    "reference_sha256": "469e64d693801da4f7120ca2db95f9c20d15b4241b043c2e4e7d92b13fc3b640",
+    "style": "Realism"
+  },
+  {
+    "sequence": "4df42f72c9",
+    "video_sha256": "20fa903512d82474aeb007335109334738edb37a5b8c816a3ad146b8cbc6a7ba",
+    "wikiart_row": 158,
+    "reference_sha256": "7bcff038418e1565cd73cfc471d82aa15709a499f9a4ecc9796b1686f3095cfe",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "fef7e84268",
+    "video_sha256": "b458f5ec7851256d9c3cafd1a9252c706bb7c1c97779a11e323188bffb4ea155",
+    "wikiart_row": 10,
+    "reference_sha256": "6f9823fa52c27e8b04a9a7232dfb2fdfaf10f49b06f5745b36539789f90e1aa3",
+    "style": "Romanticism"
+  },
+  {
+    "sequence": "572a1c270c",
+    "video_sha256": "3445ad8f70eb433c8ba8c724a4d06fca185ff6b08292abc7d53240bfc78c64c0",
+    "wikiart_row": 5,
+    "reference_sha256": "beab35987227565966f4f4c7dc513cfa75e4e891d240b50e6b8d19ac9d192bfc",
+    "style": "Art Nouveau"
+  },
+  {
+    "sequence": "deceeea259",
+    "video_sha256": "bbce207ae802d9e4f542f745ed84f3844978300e776e9dba190cd9e335d739f8",
+    "wikiart_row": 645,
+    "reference_sha256": "37ec18b0320d64886a068920fa89be66b03e728ee8501b290e207da110e8a3c3",
+    "style": "Baroque"
+  },
+  {
+    "sequence": "c076f746dd",
+    "video_sha256": "c447d0a46d31ab94c349e6af3a5be83c6699097425a2634baeb9830e6b07acc5",
+    "wikiart_row": 775,
+    "reference_sha256": "f724d70baf2ba5f211ce7f52b5dbbd17dee7a3e42c828d189dc87933c0e78a1c",
+    "style": "Northern Renaissance"
+  },
+  {
+    "sequence": "4b1a561480",
+    "video_sha256": "ceb24005a0cbab09af7e5091b8b7544c820af222e1a1f2691d37505c24a1f420",
+    "wikiart_row": 756,
+    "reference_sha256": "c2072819b6667012f2e6fd13215c6fec503b1f76c486c28d2bc785d6f1405d17",
+    "style": "Post Impressionism"
+  }
+]

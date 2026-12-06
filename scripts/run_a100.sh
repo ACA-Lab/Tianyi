@@ -3275,6 +3275,13 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/depthcrafter:/opt/tianyi/depthcrafter/deps)
                 ;;
+            a100-cu124-restyle-prep)
+                required_label=io.github.aca-lab.tianyi.ffmpeg44-minterpolate
+                required_value=1
+                use_gpu=false
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/parquet19:/opt/tianyi/gdown)
+                ;;
             a100-cu124-ltx23-deblur)
                 required_label=io.github.aca-lab.tianyi.ffmpeg44-zscale
                 required_value=1

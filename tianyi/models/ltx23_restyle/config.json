@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "repo_id": "Cseti/LTX2.3-22B_ReStyle_IC-LoRA",
+      "revision": "9c1c4326e9eb9e6bfca274ee535604085000618a",
+      "filename": "852654_LTX2.3-22B_ReStyle_IC-LoRA_8000_v0.1.safetensors",
+      "folder": "loras",
+      "sha256": "22861dd2d740f9a0bc430ea262f5d37114ed2727be529c6d80bb66f3bd5a2e74"
+    },
+    {
+      "repo_id": "Lightricks/LTX-2.3",
+      "revision": "7caa482d5cd10a2eae6b34cb48f093ebc45a263e",
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "folder": "checkpoints",
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    {
+      "repo_id": "Comfy-Org/ltx-2",
+      "revision": "ccde4ba417d7900669fd56dd292a883cee11ff37",
+      "filename": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    }
+  ],
+  "server_args": [
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1",
+    "--reserve-vram",
+    "12",
+    "--cpu-vae"
+  ],
+  "custom_nodes": "ltx23_deblur/comfy_nodes"
+}
