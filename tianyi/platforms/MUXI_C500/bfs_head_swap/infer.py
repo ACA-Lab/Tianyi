@@ -6,12 +6,11 @@ from pathlib import Path
 from tianyi.models.bfs_head_swap.infer import run_head_swap
 
 MODEL = Path(__file__).parents[3] / "models/bfs_head_swap"
+SERVER_ARGS = ("--disable-all-custom-nodes", "--whitelist-custom-nodes", "rmbg")
 
 
 def load_workflow(config):
-    config["server_args"].extend(
-        ["--disable-all-custom-nodes", "--whitelist-custom-nodes", "rmbg"]
-    )
+    config["server_args"].extend(SERVER_ARGS)
     return config, json.loads((MODEL / "workflow.json").read_text())
 
 

@@ -13,3 +13,9 @@ The evaluator uses the same 50 pairs, prompt and seeds. [C500 inference](../../t
 ```sh
 python3 -m evaluation.bfs_head_swap.evaluate_MUXIC500 --model bfs_head_swap
 ```
+
+Use the same pairs with the merged DarkBeast BF16 checkpoint and the original five-step Euler workflow. [Blitz inference](../../tianyi/platforms/MUXI_C500/blitz_head_swap/README.md)
+
+```sh
+python3 -m evaluation.bfs_head_swap.evaluate_MUXIC500 --model blitz_head_swap
+```
