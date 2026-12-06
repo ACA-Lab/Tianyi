@@ -417,6 +417,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/seedvr2-comfy:/opt/tianyi/seedvr2-comfy/deps:/workspace)
         shift
         ;;
+    --seedvr2-comfy-video)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e HOME=/hf-cache
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            -e PYTHONPATH=/opt/tianyi/seedvr2-comfy/video-deps:/opt/tianyi/seedvr2-comfy:/opt/tianyi/seedvr2-comfy/deps:/opt/tianyi/imdb2/deps:/workspace)
+        shift
+        ;;
     --seedvr2-native)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1

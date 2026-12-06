@@ -42,7 +42,7 @@ def make_input_video(frames, video):
     )
 
 
-def main():
+def main(upscale=upscale_video):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/seedvr2_comfy_reds")
@@ -52,7 +52,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     video = output / "input_seq027.mkv"
     make_input_video(frame_paths("input"), video)
-    generated = upscale_video(video, output, resolution=720, seed=42)
+    generated = upscale(video, output, resolution=720, seed=42)
     references = frame_paths("reference")
     predictions = sorted(generated.glob("*.png"))
     summary = score_sequence(references, predictions, output / "frames.jsonl")

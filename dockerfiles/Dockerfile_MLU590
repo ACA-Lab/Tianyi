@@ -1307,4 +1307,7 @@ RUN . /tmp/model-sources.env \
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/facexlib \
         facexlib==0.3.0 filterpy==1.4.5 numba==0.61.2 llvmlite==0.44.0
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
+        --target /opt/tianyi/seedvr2-comfy/video-deps rotary-embedding-torch==0.8.8
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
