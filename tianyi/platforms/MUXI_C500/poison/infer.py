@@ -1,33 +1,18 @@
 """Run Poison on MetaX C500."""
 
-from functools import partial
 from pathlib import Path
 
 import torch
-from torch.nn import GroupNorm
-from torch.nn.functional import group_norm
 
 from tianyi.models.poison import infer
 from tianyi.models.text_to_image import run_cli
-
-
-def normalize(layer, value):
-    return group_norm(
-        value.float(),
-        layer.num_groups,
-        layer.weight.float(),
-        layer.bias.float(),
-        layer.eps,
-    ).to(value.dtype)
+from tianyi.platforms.MUXI_C500.autoencoder import use_float32_decoder_group_norm
 
 
 def load_pipeline(config):
     pipe = infer.load_pipeline(config)
     torch.backends.cuda.matmul.allow_tf32 = False
-    # Match the C500 acceptance run's decoder normalization.
-    for layer in pipe.vae.decoder.modules():
-        if isinstance(layer, GroupNorm):
-            layer.forward = partial(normalize, layer)
+    use_float32_decoder_group_norm(pipe.vae)
     return pipe
 
 
