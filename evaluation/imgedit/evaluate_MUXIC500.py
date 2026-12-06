@@ -17,6 +17,7 @@ def main(
         "sd2_inpainting",
         "sd_turbo_img2img",
         "flux1_fill_dev",
+        "flux2_dev",
         "dreamer_sdxl_controlnet_inpaint",
         "lcm_lora_sdxl",
         "qwen_image_edit_2509_fusion",
@@ -93,6 +94,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "flux2_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_insubject": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_image_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_2511_ultra_realistic_portrait": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

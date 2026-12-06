@@ -109,6 +109,12 @@ Run [Qwen Image Edit on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit/R
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit
 ```
 
+Run [FLUX.2 [dev] on C500](../../tianyi/platforms/MUXI_C500/flux2_dev/README.md) with access to the gated checkpoint.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_dev
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash
