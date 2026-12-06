@@ -29,8 +29,8 @@ def canny_f1(condition, output):
 
 
 @torch.inference_mode()
-def measure(cases, directory, *, score_edges):
-    clip = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to("cuda")
+def measure(cases, directory, *, score_edges, device="cuda"):
+    clip = CLIPModel.from_pretrained(CLIP, revision=REVISION).eval().to(device)
     processor = CLIPProcessor.from_pretrained(CLIP, revision=REVISION)
     rows = []
     for start in range(0, len(cases), 8):
@@ -46,7 +46,7 @@ def measure(cases, directory, *, score_edges):
             padding=True,
             truncation=True,
         )
-        result = clip(**data.to("cuda"))
+        result = clip(**data.to(device))
         text = torch.nn.functional.normalize(result.text_embeds.float(), dim=-1)
         image = torch.nn.functional.normalize(result.image_embeds.float(), dim=-1)
         for row, rgb, cosine in zip(
@@ -117,13 +117,14 @@ def prepare_cases(directory, config, kind):
     return cases
 
 
-def main():
+def main(model_package="tianyi.models", device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
-    config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
+    infer = import_module(f"{model_package}.{args.model}.infer")
+    model = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
+    config = json.loads((model / "config.json").read_text())
     kind = config.get("condition", "canny")
     cases = prepare_cases(args.output_dir, config, kind)
     pipe = infer.load_dpm_pipeline(config)
@@ -136,7 +137,7 @@ def main():
         }
         infer.generate_from_map(pipe, request, config["sampling"])
     del pipe
-    result = measure(cases, args.output_dir, score_edges=kind == "canny")
+    result = measure(cases, args.output_dir, score_edges=kind == "canny", device=device)
     (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
 
