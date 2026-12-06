@@ -46,3 +46,21 @@ def narrow(value):
         unsigned_mask=0xFFFF,
     )
     return packed.view(torch.float8_e4m3fn)
+
+
+def expand_scaled_weights(state):
+    """Expand the archived Wan frame-export weights in FP16 before model loading."""
+    marker = state.get("scaled_fp8")
+    if marker is None:
+        return
+    scales = sorted(key for key in state if key.endswith(".scale_weight"))
+    if marker.numel() not in (0, 2) or not scales:
+        raise ValueError("Invalid ComfyUI scaled FP8 checkpoint")
+    for key in scales:
+        name = key.removesuffix(".scale_weight") + ".weight"
+        weight = state.pop(name)
+        scale = state.pop(key)
+        if weight.dtype != torch.float8_e4m3fn or scale.numel() != 1:
+            raise ValueError(f"Invalid scaled E4M3 weight: {name}")
+        state[name] = weight.to(torch.float16) * scale.to(torch.float16)
+    del state["scaled_fp8"]

@@ -36,3 +36,16 @@
      clip_data = []
      for p in ckpt_paths:
          sd, metadata = comfy.utils.load_torch_file(p, safe_load=True, return_metadata=True)
+--- a/comfy/utils.py
++++ b/comfy/utils.py
+@@ -202,6 +202,10 @@
+             else:
+                 sd = pl_sd
+     comfy.storage.annotate_state_dict(sd, ckpt)
++    if os.environ.get("TIANYI_MLU_WAN_DEQUANTIZE_FP8") == "1":
++        from tianyi.platforms.MLU_590.fp8 import expand_scaled_weights
++
++        expand_scaled_weights(sd)
+     return (sd, metadata) if return_metadata else sd
+
+ def save_torch_file(sd, ckpt, metadata=None):

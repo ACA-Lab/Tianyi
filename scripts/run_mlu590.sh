@@ -415,9 +415,12 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --comfy-wan-frame-export)
+    --comfy-wan-frame-export|--comfy-wan-frame-export-fp16)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
             -e TIANYI_MLU_LTX_CNNL_TF32=1)
+        if [ "$1" = --comfy-wan-frame-export-fp16 ]; then
+            runtime+=(-e TIANYI_MLU_WAN_DEQUANTIZE_FP8=1)
+        fi
         shift
         ;;
     --comfy-wan-camera|--comfy-wan-camera-low-vram)
