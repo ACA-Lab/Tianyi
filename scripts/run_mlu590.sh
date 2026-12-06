@@ -159,6 +159,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/longcat-video/deps:/opt/tianyi/longcat-video:/workspace)
         shift
         ;;
+    --krea2-diffsynth)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/krea2-diffsynth:/opt/tianyi/diffusers040:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

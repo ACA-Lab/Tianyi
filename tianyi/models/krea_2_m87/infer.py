@@ -10,7 +10,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     encoder = download_files(**config["encoder"])
     shards = [
         str(encoder / name)
@@ -19,7 +19,7 @@ def load_pipeline(config):
     ]
     pipeline = Krea2Pipeline.from_pretrained(
         torch_dtype=torch.bfloat16,
-        device="cuda",
+        device=device,
         model_configs=[
             ModelConfig(path=hf_hub_download(**config["base"])),
             ModelConfig(path=shards),

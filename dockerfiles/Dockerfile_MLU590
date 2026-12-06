@@ -536,4 +536,13 @@ RUN root=/opt/tianyi/longcat-video && mkdir -p "$root" \
         huggingface-hub==0.36.0 loguru==0.7.3 peft==0.17.1 \
         transformers==4.49.0 tokenizers==0.21.4
 
+ARG KREA2_DIFFSYNTH_REVISION=d3936694ca81bc7f8bfc6038e4a3eb087447cfac
+COPY krea2-diffsynth_MLU590.patch /tmp/
+RUN root=/opt/tianyi/krea2-diffsynth && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/modelscope/DiffSynth-Studio/tar.gz/$KREA2_DIFFSYNTH_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/diffsynth' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/krea2-diffsynth_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        modelscope==1.26.0 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.1.post1 tzdata==2026.1
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

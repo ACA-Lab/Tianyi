@@ -1,0 +1,24 @@
+--- a/diffsynth/models/krea2_dit.py
++++ b/diffsynth/models/krea2_dit.py
+@@ -1,2 +1,3 @@
+ import math
++from contextlib import nullcontext
+ from dataclasses import dataclass
+@@ -13,2 +14,6 @@
+ def rope(pos: Tensor, dim: int, theta: float = 1e4, ntk: float = 1.0) -> Tensor:
++    # Keep the FP64 frequency table calculation on CPU for MLU.
++    device = pos.device
++    if device.type == "mlu":
++        pos = pos.cpu()
+     scale = torch.arange(0, dim, 2, dtype=torch.float64, device=pos.device) / dim
+@@ -20,3 +25,3 @@
+     out = rearrange(out, "b n d (i j) -> b n d i j", i=2, j=2)
+-    return out.float()
++    return out.float().to(device)
+
+@@ -40,3 +45,4 @@
+ ) -> Tensor:
+-    with sdpa_kernel(SDPBackend.CUDNN_ATTENTION):
++    backend = nullcontext() if q.device.type == "mlu" else sdpa_kernel(SDPBackend.CUDNN_ATTENTION)
++    with backend:
+         x = F.scaled_dot_product_attention(
