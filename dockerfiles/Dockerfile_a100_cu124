@@ -1959,7 +1959,7 @@ ENV CUDA_HOME=/usr/local/cuda-12.4 \
     CXX=g++-10 \
     CUDAHOSTCXX=g++-10
 COPY requirements-bonsai-mlx.txt /tmp/requirements-bonsai-mlx.txt
-RUN apt-get update && apt-get install -y --no-install-recommends libopenblas-pthread-dev \
+RUN apt-get update && apt-get install -y --no-install-recommends libopenblas-pthread-dev liblapacke-dev \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /opt/bonsai-mlx /tmp/mlx /opt/tianyi/bonsai-native/mflux /opt/tianyi/bonsai-native/studio \
     && curl -fsSL --retry 3 "$BONSAI_PYTHON_URL" \
