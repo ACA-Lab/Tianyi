@@ -1,0 +1,62 @@
+--- a/sample_image2video.py
++++ b/sample_image2video.py
+@@ -1,6 +1,8 @@
+ import os
+ import time
+ from pathlib import Path
++
++import torch_mlu  # Registers the MLU backend before the author imports.
+ from loguru import logger
+ from datetime import datetime
+ 
+--- a/hyvideo/inference.py
++++ b/hyvideo/inference.py
+@@ -599,7 +599,7 @@
+             args=args,
+         )
+         if self.use_cpu_offload:
+-            pipeline.enable_sequential_cpu_offload()
++            pipeline.enable_sequential_cpu_offload(device="mlu:0")
+         else:
+             pipeline = pipeline.to(device)
+ 
+@@ -854,7 +854,7 @@
+             semantic_image_pixel_values = [ref_image_transform(semantic_image) for semantic_image in semantic_images]
+             semantic_image_pixel_values = torch.cat(semantic_image_pixel_values).unsqueeze(0).unsqueeze(2).to(self.device)
+ 
+-            with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=True):
++            with torch.autocast(device_type=self.pipeline._execution_device.type, dtype=torch.float16, enabled=True):
+                 img_latents = self.pipeline.vae.encode(semantic_image_pixel_values).latent_dist.mode()
+                 img_latents.mul_(self.pipeline.vae.config.scaling_factor)
+ 
+--- a/hyvideo/diffusion/pipelines/pipeline_hunyuan_video.py
++++ b/hyvideo/diffusion/pipelines/pipeline_hunyuan_video.py
+@@ -1043,7 +1043,7 @@
+ 
+                 # predict the noise residual
+                 with torch.autocast(
+-                    device_type="cuda", dtype=target_dtype, enabled=autocast_enabled
++                    device_type=device.type, dtype=target_dtype, enabled=autocast_enabled
+                 ):
+                     noise_pred = self.transformer(  # For an input image (129, 192, 336) (1, 256, 256)
+                         latent_model_input,  # [2, 16, 33, 24, 42]
+@@ -1134,7 +1134,7 @@
+                 latents = latents / self.vae.config.scaling_factor
+ 
+             with torch.autocast(
+-                device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled
++                device_type=device.type, dtype=vae_dtype, enabled=vae_autocast_enabled
+             ):
+                 if enable_tiling:
+                     self.vae.enable_tiling()
+--- a/hyvideo/modules/attenion.py
++++ b/hyvideo/modules/attenion.py
+@@ -45,7 +45,7 @@
+     text_len = text_mask.sum(dim=1)
+     max_len = text_mask.shape[1] + img_len
+ 
+-    cu_seqlens = torch.zeros([2 * batch_size + 1], dtype=torch.int32, device="cuda")
++    cu_seqlens = torch.zeros([2 * batch_size + 1], dtype=torch.int32, device=text_mask.device)
+ 
+     for i in range(batch_size):
+         s = text_len[i] + img_len

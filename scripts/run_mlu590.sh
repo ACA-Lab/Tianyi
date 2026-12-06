@@ -650,6 +650,13 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --hunyuan-video-i2v)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python --device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/hunyuan-video-i2v/deps:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache)
+        shift
+        ;;
     --vbench-t2v-native-amt)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)

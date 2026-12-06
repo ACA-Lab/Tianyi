@@ -25,7 +25,9 @@ def main():
     if not config.is_file():
         config = ROOT / "tianyi/models" / args.model / "config.json"
     settings = json.loads(config.read_text()) if config.is_file() else {}
-    frames = settings.get("sampling", {}).get("num_frames", 81)
+    frames = settings.get(
+        "vbench_decoded_frames", settings.get("sampling", {}).get("num_frames", 81)
+    )
 
     output = (args.output_dir or Path("outputs") / args.model) / "vbench-i2v15-mlu590"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}

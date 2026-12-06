@@ -132,6 +132,18 @@ RUN . /tmp/video-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/sdpa-deps" loguru==0.7.2 \
     && ln -s /opt/tianyi/flux2/accelerate /opt/tianyi/flux2/accelerate-*.dist-info "$root/sdpa-deps/" \
     && rm /tmp/hunyuan-video.tgz
+COPY hunyuan-i2v-training-import.patch hunyuan-i2v_MLU590.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/hunyuan-video-i2v \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 240 "https://codeload.github.com/Tencent-Hunyuan/HunyuanVideo-I2V/tar.gz/$HUNYUAN_VIDEO_I2V_REVISION" -o /tmp/hunyuan-i2v.tgz \
+    && tar -xzf /tmp/hunyuan-i2v.tgz --strip-components=1 -C "$root" --wildcards --no-wildcards-match-slash \
+        '*/hyvideo' '*/sample_image2video.py' '*/LICENSE.txt' '*/Notice' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuan-i2v-training-import.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuan-i2v_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.31.0 transformers==4.40.1 tokenizers==0.19.1 peft==0.13.2 loguru==0.7.2 \
+    && rm /tmp/hunyuan-i2v.tgz
 RUN . /tmp/video-sources.env \
     && package=/opt/tianyi/coco-caption/pycocoevalcap \
     && mkdir -p "$package/bleu" "$package/cider" \
