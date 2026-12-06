@@ -6867,3 +6867,13 @@ RUN root=/opt/tianyi/craftsman \
         pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 jaxtyping==0.2.28 typeguard==2.13.3 \
     && rm /tmp/craftsman-inference.patch
 LABEL io.github.aca-lab.tianyi.craftsman=1
+
+ARG ZENCTRL_REVISION=542415e3d13f1ce7880a036c6681e9bbb1ba187d
+RUN root=/opt/tianyi/zenctrl \
+    && source="ZenCtrl-$ZENCTRL_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/FotographerAI/ZenCtrl/tar.gz/$ZENCTRL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/flux" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        gdown==5.2.0 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1
+LABEL io.github.aca-lab.tianyi.zenctrl=1

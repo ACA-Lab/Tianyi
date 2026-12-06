@@ -78,12 +78,12 @@ def preprocess(path):
 
 
 @torch.inference_mode()
-def embed(model, paths):
+def embed(model, paths, device="cpu"):
     rows = []
     for start in range(0, len(paths), 32):
         pixels = torch.stack([preprocess(path) for path in paths[start : start + 32]])
-        features = model(pixel_values=pixels).last_hidden_state[:, 0].float()
-        rows.append(F.normalize(features, p=2, dim=1))
+        features = model(pixel_values=pixels.to(device)).last_hidden_state[:, 0].float()
+        rows.append(F.normalize(features, p=2, dim=1).cpu())
     return torch.cat(rows)
 
 
@@ -110,7 +110,7 @@ def summarize(rows):
     }
 
 
-def score(work_dir, fixtures):
+def score(work_dir, fixtures, gallery_device="cpu"):
     from huggingface_hub import snapshot_download
     from transformers import Dinov2Model
 
@@ -133,7 +133,9 @@ def score(work_dir, fixtures):
     queries = embed(
         model, [work_dir / f"generated_{pos:03d}.png" for pos in range(len(object_ids))]
     )
-    gallery = F.normalize(embed(model, gallery_paths), p=2, dim=1)
+    gallery = F.normalize(
+        embed(model.to(gallery_device), gallery_paths, gallery_device), p=2, dim=1
+    )
     gallery = gallery.reshape(len(object_ids), len(views), -1)
     rows = []
     for target, query in zip(object_ids, queries, strict=True):
