@@ -1017,6 +1017,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Wan2.2 I2V Seko V1 (M001141)](tianyi/models/wan22_i2v_seko_v1/) | [infer.py](tianyi/models/wan22_i2v_seko_v1/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7921101031160184 |
 | [Latent 32 GA-8 (M001142)](tianyi/models/latent_32_ga8/) | [infer.py](tianyi/models/latent_32_ga8/infer.py) | [evaluate.py · IMDB 2.0 Clean-FID/KID](evaluation/clean_fid/evaluate.py) | 256.784426 FID · 0.299191 KID |
 | [AnyPose (M001143)](tianyi/models/anypose/) | [infer.py](tianyi/models/anypose/infer.py) | [evaluate.py · pose transfer Judge](evaluation/pose_photo_transfer/evaluate.py) | 0.666 |
+| [AnyLight (M001144)](tianyi/models/anylight/) | [infer.py](tianyi/models/anylight/infer.py) | [evaluate.py · HY3D-Bench relighting Judge](evaluation/anylight/evaluate.py) | 0.728 |
 | [Klein Pixel Art (M001145)](tianyi/models/klein_pixel_art/) | [infer.py](tianyi/models/klein_pixel_art/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.875 |
 | [Animagine XL (M001146)](tianyi/models/animagine_xl/) | [infer.py](tianyi/models/animagine_xl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.5625 |
 | [Anime Detailer XL LoRA (M001148)](tianyi/models/anime_detailer_xl_lora/) | [infer.py](tianyi/models/anime_detailer_xl_lora/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.8 |

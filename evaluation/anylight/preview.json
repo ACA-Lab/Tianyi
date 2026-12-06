@@ -1,0 +1,14 @@
+{
+  "adapters": {
+    "material_preview": {
+      "repo_id": "lilylilith/QIE-2511-To_Material_Preview_Render",
+      "revision": "5022085e8cac4255902d36ca86f5f5b1c996ba15",
+      "filename": "qwen-edit-2511-to-material-preview.safetensors"
+    },
+    "lightning": {
+      "repo_id": "lightx2v/Qwen-Image-Edit-2511-Lightning",
+      "revision": "d74eba145674fd7e31b949324e148e21e7118abd",
+      "filename": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors"
+    }
+  }
+}

@@ -3005,6 +3005,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/openai-clip)
                 ;;
+            a100-cu124-anylight-prep)
+                required_label=io.github.aca-lab.tianyi.anylight-prep
+                required_value=1
+                bin="/opt/blender-5.2.5:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56
+                             -e LD_LIBRARY_PATH=/opt/tianyi/blender-vulkan/usr/lib/x86_64-linux-gnu)
+                ;;
             a100-cu124-diffusers039-tr456)
                 required_label=io.github.aca-lab.tianyi.diffusers039
                 required_value=1

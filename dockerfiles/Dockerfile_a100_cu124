@@ -6910,3 +6910,13 @@ RUN root=/opt/tianyi/tryoffanyone \
     && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone-local-checkpoints.patch \
     && rm /tmp/tryoffanyone-local-checkpoints.patch
 LABEL io.github.aca-lab.tianyi.tryoffanyone=1
+
+ARG ANYLIGHT_BLENDER_VERSION=5.2.5
+RUN mkdir -p "/opt/blender-$ANYLIGHT_BLENDER_VERSION" \
+    && curl -fsSL --retry 3 "https://download.blender.org/release/Blender5.2/blender-$ANYLIGHT_BLENDER_VERSION-linux-x64.tar.xz" \
+        | tar -xJ -C "/opt/blender-$ANYLIGHT_BLENDER_VERSION" --strip-components=1 \
+    && curl -fsSL --retry 3 'https://snapshot.debian.org/file/403b2a81fbc04f505369f9c6cdc553c9e6327041/libvulkan1_1.3.224.0-1~bpo11%2B1_amd64.deb' \
+        -o /tmp/blender-vulkan.deb \
+    && dpkg-deb -x /tmp/blender-vulkan.deb /opt/tianyi/blender-vulkan \
+    && rm /tmp/blender-vulkan.deb
+LABEL io.github.aca-lab.tianyi.anylight-prep=1
