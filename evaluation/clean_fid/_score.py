@@ -66,6 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
+    parser.add_argument("--cpu", action="store_true")
     args = parser.parse_args()
     protocol = json.loads(args.config.read_text())["evaluation"]
     generated = args.output_dir / "generated"
@@ -140,7 +141,7 @@ def main():
                 reference,
                 batch_size=batch,
                 kid_seed=protocol["kid_seed"],
-                device=protocol.get("device", "cpu"),
+                device="cpu" if args.cpu else protocol.get("device", "cpu"),
             )
     result = {"fid": score, "kid": kid, "generated": 100, "reference": count}
     (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")

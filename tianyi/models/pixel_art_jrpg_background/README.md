@@ -1,6 +1,6 @@
 # Pixel-Art JRPG Background Generator
 
-Generate 128 × 128 pixel-art backgrounds on one A100 with the author’s unconditional DDPM and 256 denoising steps. [Model](https://huggingface.co/ayhant/Pixel-Art-JRPG-Background-Generator)
+Generate 128 × 128 pixel-art backgrounds on one A100 with the author's unconditional diffusion model and 256 DDIM steps. [Model](https://huggingface.co/ayhant/Pixel-Art-JRPG-Background-Generator)
 
 ```sh
 GPU_ID=0 bash tianyi/models/pixel_art_jrpg_background/run.sh --seed 42 --output-dir /outputs/pixel_art_jrpg_background

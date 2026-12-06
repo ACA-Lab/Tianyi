@@ -10,6 +10,7 @@ SHARED_CPU_MODELS = (
     "ddpo_aesthetic_celebahq",
     "shoe_generator",
     "modern_architecture_32",
+    "pixel_art_jrpg_background",
 )
 
 
@@ -42,10 +43,12 @@ def main():
     profile = "--clean-fid"
     scorer = "evaluation.clean_fid._score_MLU590"
     config = model / "config.json"
+    score_options = []
     if args.model in SHARED_CPU_MODELS:
         profile = "--clean-fid-cpu"
         scorer = "evaluation.clean_fid._score"
         config = Path("tianyi/models") / args.model / "config.json"
+        score_options = ["--cpu"]
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
@@ -53,6 +56,7 @@ def main():
             "-m",
             scorer,
             config,
+            *score_options,
         ],
         env=env,
         check=True,
