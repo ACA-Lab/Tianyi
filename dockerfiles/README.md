@@ -5,7 +5,7 @@
 | [a100-cu124](Dockerfile_a100_cu124) | CUDA 12.4 · Python 3.8 / PyTorch 2.4.1 and Python 3.10 / PyTorch 2.6.0 | Image, video and 3D inference, [GSO geometry](../evaluation/gso_geometry/), [HSRD appearance](../evaluation/hsrd_appearance/), [ImgEdit Judge](../evaluation/imgedit/), [MNIST feature KID](../evaluation/mnist_kid/) |
 | [a100-cu117](Dockerfile_a100_cu117) | CUDA 11.7 · Python 3.10 / PyTorch 2.0.1 | [GenEval](../evaluation/geneval/), [VBench image-to-video](../evaluation/vbench_i2v/), [VBench text-to-video](../evaluation/vbench_t2v/) |
 
-The launcher uses local images tagged `tianyi:a100-cu124` and `tianyi:a100-cu117`. To use the published CUDA 11.7 image, [sign in to GHCR](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) with package read access and run
+The launcher uses local images tagged `tianyi:a100-cu124` and `tianyi:a100-cu117`. To pull the published CUDA 11.7 image, [sign in to GHCR](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) using a classic personal access token with `read:packages` and an account with access to the package.
 
 ```bash
 docker pull ghcr.io/aca-lab/tianyi:a100-cu117
