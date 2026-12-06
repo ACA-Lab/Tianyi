@@ -58,6 +58,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model falai_flux2_dev_turbo_q8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_cinestill
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_ghibsky_illustration
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_lumiere_alpha
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_srpo_rank128_rq
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v3_0_turbo
