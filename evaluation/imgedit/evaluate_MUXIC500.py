@@ -29,6 +29,7 @@ def main(
         "qwen_image_edit_2511",
         "qwen_image_edit_2511_fp8",
         "qwen_edit_flat_log_color",
+        "qwen_edit_book_flatten",
     ),
     benchmark="imgedit",
     settings=None,

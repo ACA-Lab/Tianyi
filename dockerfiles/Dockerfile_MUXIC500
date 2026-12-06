@@ -35,6 +35,8 @@ RUN python3 -m pip install --no-cache-dir --no-deps \
     && printf '%s  %s\n' 9ce666ed3e0029a35e8743e558f23fc8143d888f418d9fe924e05df43d46856f \
        "/opt/tianyi/diffusers-0.39/$pipeline" | sha256sum -c -
 COPY qwen_edit_sitecustomize.py /opt/tianyi/diffusers-0.39/sitecustomize.py
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers-0.39-stock \
+    diffusers==0.39.0 peft==0.21.0
 
 ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/1fee8827cb8160c85d96c375413ac590311525dc /tmp/comfyui.tar.gz
 RUN printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b870832 /tmp/comfyui.tar.gz | sha256sum -c - \
