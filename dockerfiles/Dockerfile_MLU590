@@ -753,6 +753,18 @@ RUN root=/opt/tianyi/sam-segmentation \
     && ln -s /opt/tianyi/imgedit/diffusers /opt/tianyi/comfy-ltx/cv2 \
         /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/"
 
+ARG KAIROS_REVISION=1bd040c44c6d6b0b651f7060edadc4ecb963167a
+COPY kairos/native_MLU590.patch kairos/awq_MLU590.patch /tmp/kairos/
+RUN root=/opt/tianyi/kairos && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/DAXIAORobotics/kairos/tar.gz/$KAIROS_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/kairos' '*/examples/example_t2v_480P.json' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/kairos/native_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        autoawq==0.2.9 ftfy==6.3.1 mmengine==0.10.7 transformers==4.51.3 \
+        rich==15.0.0 termcolor==3.3.0 yapf==0.43.0 markdown-it-py==4.2.0 mdurl==0.1.2 \
+        pygments==2.21.0 wcwidth==0.8.3 \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/kairos/awq_MLU590.patch
+
 ARG TRELLIS_TEXT_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
 ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
 COPY trellis-text_MLU590.patch /tmp/

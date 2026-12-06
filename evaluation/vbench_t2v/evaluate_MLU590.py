@@ -19,6 +19,7 @@ RUNTIMES = {
     "hunyuan_video15_480p_t2v": "--vbench-t2v-native-warp",
     "hunyuan_video15_lightx2v_distill": "--vbench-t2v",
     "hunyuanvideo_tuxemons": "--vbench-t2v-native-amt",
+    "kairos_robot_distilled_480p": "--vbench-t2v-native-warp",
     "longcat_video": "--vbench-t2v-clip",
     "ltxv_wallace_gromit": "--vbench-t2v",
     "mochi_1_transformer_42": "--vbench-cpu",
@@ -104,7 +105,10 @@ def main():
         "--metric-name",
         config.get("vbench_metric", "vbench_macro_mean_16"),
     ]
-    if RUNTIMES[args.model] != "--vbench-cpu":
+    if (
+        RUNTIMES[args.model] != "--vbench-cpu"
+        and args.model != "kairos_robot_distilled_480p"
+    ):
         score.append("--framewise-background")
     if args.model in CLIP_ON_MLU:
         score.append("--clip-on-mlu")

@@ -255,6 +255,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/longcat-video/deps:/opt/tianyi/longcat-video:/workspace)
         shift
         ;;
+    --kairos)
+        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e PYTHONPATH=/opt/tianyi/kairos/deps:/opt/tianyi/kairos:/opt/tianyi/imgedit:/opt/tianyi/flux2:/opt/tianyi/krea2-diffsynth/deps:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g -e TRITON_CACHE_DIR=/triton-cache)
+        shift
+        ;;
     --krea2-diffsynth)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/krea2-diffsynth:/opt/tianyi/diffusers040:/workspace)
