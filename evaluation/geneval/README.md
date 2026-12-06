@@ -75,6 +75,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ligne_claire_anime_diffu
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model live_arca_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_next_sft
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_korea_palace
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model photorealistic_fuen_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vintedois_diffusion_v0_1
