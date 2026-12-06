@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+root=$(cd "$(dirname "$0")/../../../.." && pwd)
+export TIANYI_MUXI_PYTHONPATH=/opt/tianyi/qwen-edit-sdpa
+exec "$root/scripts/run_muxic500.sh" -m tianyi.models.kontext_make_person_real.infer "$@"

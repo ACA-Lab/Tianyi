@@ -1,0 +1,21 @@
+# Kontext Make Person Real on MetaX C500
+
+Kontext Make Person Real applies a LoRA to FLUX.1 Kontext to turn illustrated people into photorealistic portraits. It uses the same BF16 pipeline as A100, with a 512 × 512 center crop, 20 denoising steps and guidance 3.5. The first run downloads the pinned [LoRA](https://huggingface.co/fofr/kontext-make-person-real/tree/8ed2dc7dbde132f8d4393fd1586aa5f2e90998f1) and [FLUX.1 Kontext base](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev/tree/5c690de7673c75afa6fa81d0f5f198216f088d33).
+
+## Inference
+
+Build the shared image and set `MUXI_RENDER_DEVICE` to your card's render node. [C500 setup](../whitebox_cartoonizer/README.md)
+
+```sh
+TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/kontext_make_person_real/run.sh \
+  --image /assets/input.jpg --prompt "keep the clothing and pose" \
+  --seed 42 --output /outputs/edited.png
+```
+
+## Evaluation
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model kontext_make_person_real
+```
+
+The accepted C500 run scored **0.712** on the same 50 samples as A100, which scored **0.698**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)

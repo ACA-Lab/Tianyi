@@ -187,6 +187,12 @@ Run [InScene Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/inscene_kont
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model inscene_kontext_lora
 ```
 
+Run [Kontext Make Person Real on C500](../../tianyi/platforms/MUXI_C500/kontext_make_person_real/README.md) with the same portrait prompt prefix and input crop as A100.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model kontext_make_person_real
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash
