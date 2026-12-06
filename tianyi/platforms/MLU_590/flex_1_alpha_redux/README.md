@@ -12,4 +12,8 @@ MLU_CARD=0 bash tianyi/platforms/MLU_590/flex_1_alpha_redux/run.sh \
   --seed 42 --output /outputs/flex-redux.png
 ```
 
-The inference entry also accepts `--requests` with one JSON object per line. Each request contains `image`, `prompt`, `seed` and `output`. See [GenEval on MLU590](../../../../evaluation/geneval/README.md#mlu590) for the evaluation command.
+The inference entry also accepts `--requests` with one JSON object per line. Each request contains `image`, `prompt`, `seed` and `output`. Run the GenEval image-conditioned subset with:
+
+~~~sh
+python3 evaluation/geneval/evaluate_MLU590.py --model flex_1_alpha_redux
+~~~
