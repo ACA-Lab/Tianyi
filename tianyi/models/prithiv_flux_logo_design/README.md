@@ -1,13 +1,15 @@
-# FLUX Logo Design LoRA
+# FLUX Logo Design
 
-Apply the Logo Design LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/prithivMLmods/Logo-Design-Flux-LoRA/tree/307814a5744708c566eb4f66cee10f7a7a5ed7dc) · [Sampling settings](config.json)
+Logo Design is a LoRA for logos and typographic marks. It uses BF16 FLUX.1-dev at the author's 1024 × 1024 size, with 50 steps and guidance 3.5. Accept the FLUX.1-dev terms and set `HF_TOKEN` for the first download. [LoRA](https://huggingface.co/prithivMLmods/Logo-Design-Flux-LoRA/tree/307814a5744708c566eb4f66cee10f7a7a5ed7dc) · [Configuration](config.json)
 
 ```sh
-bash tianyi/models/prithiv_flux_logo_design/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/prithiv_flux_logo_design/bench.png
+bash tianyi/models/prithiv_flux_logo_design/run.sh \
+    --prompt 'Logo Design, a blue and silver mountain badge for North Peak' \
+    --seed 42 --output /outputs/logo.png
 ```
-
-GenEval accepted 79/80 single-object images and 16/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.89375**. [Evaluation protocol](../../../evaluation/geneval/README.md)
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model prithiv_flux_logo_design
 ```
+
+The benchmark uses the first 100 GenEval prompts with CPU seeds 42–141. [GenEval protocol](../../../evaluation/geneval/README.md)
