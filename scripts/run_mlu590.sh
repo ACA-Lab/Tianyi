@@ -120,6 +120,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffbir-v1/deps:/opt/tianyi/diffbir-v1:/workspace)
         shift
         ;;
+    --michelangelo)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/michelangelo/deps:/opt/tianyi/michelangelo:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

@@ -443,4 +443,16 @@ RUN root=/opt/tianyi/motionstreamer && mkdir -p "$root/deps" \
         scikit-learn==1.6.1 joblib==1.4.2 threadpoolctl==3.5.0 pytorch-lightning==2.5.5 \
     && rm /tmp/motionstreamer.tgz
 
+ARG MICHELANGELO_REVISION=6d83b0bacef92715dd5179d45647ed9a3d39bc95
+COPY michelangelo-diffusers_MLU590.patch /tmp/
+RUN root=/opt/tianyi/michelangelo && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/NeuralCarver/Michelangelo/tar.gz/$MICHELANGELO_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/michelangelo/*' '*/LICENSE' \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.18.2 pytorch-lightning==1.9.5 torchmetrics==1.8.2 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 einops==0.8.1 \
+        webdataset==0.2.86 braceexpand==0.1.7 trimesh==4.4.9 \
+        scikit-image==0.25.2 lazy-loader==0.4 networkx==3.4.2 tifffile==2025.5.10 \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/michelangelo-diffusers_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

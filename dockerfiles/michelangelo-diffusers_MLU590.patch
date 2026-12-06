@@ -1,0 +1,51 @@
+--- a/diffusers/utils/constants.py
++++ b/diffusers/utils/constants.py
+@@ -13,7 +13,7 @@
+ # limitations under the License.
+ import os
+
+-from huggingface_hub.constants import HUGGINGFACE_HUB_CACHE, hf_cache_home
++from huggingface_hub.constants import HF_HOME, HUGGINGFACE_HUB_CACHE
+
+
+ default_cache_path = HUGGINGFACE_HUB_CACHE
+@@ -28,6 +28,6 @@
+ HUGGINGFACE_CO_RESOLVE_ENDPOINT = "https://huggingface.co"
+ DIFFUSERS_CACHE = default_cache_path
+ DIFFUSERS_DYNAMIC_MODULE_NAME = "diffusers_modules"
+-HF_MODULES_CACHE = os.getenv("HF_MODULES_CACHE", os.path.join(hf_cache_home, "modules"))
++HF_MODULES_CACHE = os.getenv("HF_MODULES_CACHE", os.path.join(HF_HOME, "modules"))
+ DEPRECATED_REVISION_ARGS = ["fp16", "non-ema"]
+ TEXT_ENCODER_ATTN_MODULE = ".self_attn"
+--- a/diffusers/utils/dynamic_modules_utils.py
++++ b/diffusers/utils/dynamic_modules_utils.py
+@@ -25,7 +25,7 @@
+ from typing import Dict, Optional, Union
+ from urllib import request
+
+-from huggingface_hub import HfFolder, cached_download, hf_hub_download, model_info
++from huggingface_hub import HfFolder, hf_hub_download, model_info
+ from packaging import version
+
+ from .. import __version__
+@@ -278,6 +278,9 @@
+                 f"`custom_revision`: {revision} does not exist. Please make sure to choose one of"
+                 f" {', '.join(available_versions + ['main'])}."
+             )
++
++        # Imported only when a remote community pipeline is requested.
++        from huggingface_hub import cached_download
+
+         # community pipeline on GitHub
+         github_url = COMMUNITY_PIPELINES_URL.format(revision=revision, pipeline=pretrained_model_name_or_path)
+--- a/diffusers/utils/import_utils.py
++++ b/diffusers/utils/import_utils.py
+@@ -215,7 +215,7 @@
+ except importlib_metadata.PackageNotFoundError:
+     _accelerate_available = False
+
+-_xformers_available = importlib.util.find_spec("xformers") is not None
++_xformers_available = False
+ try:
+     _xformers_version = importlib_metadata.version("xformers")
+     if _torch_available:
