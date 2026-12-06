@@ -8,9 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+def main(model="whitebox_cartoonizer", benchmark="imgedit"):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["whitebox_cartoonizer"], required=True)
+    parser.add_argument("--model", choices=[model], required=True)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--judge-dir", help="Container path to the pinned Judge")
     parser.add_argument(
@@ -18,14 +18,16 @@ def main():
     )
     args = parser.parse_args()
 
-    output = args.output_dir or ROOT / "outputs" / args.model / "imgedit50_muxic500"
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / f"{benchmark}50_muxic500"
+    )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     runner = ROOT / "scripts/run_muxic500.sh"
     launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
 
     if args.phase in {"all", "prepare"}:
         subprocess.run(
-            [runner, "--cpu", "-m", "evaluation.imgedit._benchmark", "50"],
+            [runner, "--cpu", "-m", f"evaluation.{benchmark}._benchmark", "50"],
             env=env,
             check=True,
         )

@@ -23,3 +23,9 @@ python3 evaluation/imgedit/evaluate_MUXIC500.py --model whitebox_cartoonizer
 ```
 
 The C500 entry uses the same 50 samples and Judge protocol. Requests, generated images, raw scores, and metrics are saved in `outputs/whitebox_cartoonizer/imgedit50_muxic500/`.
+
+For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
+
+```sh
+python3 -m evaluation.lama_imgedit.evaluate_MUXIC500 --model lama_onnx
+```
