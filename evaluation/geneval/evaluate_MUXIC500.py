@@ -44,6 +44,7 @@ def main():
             "flux_dev2pro",
             "flux_ghibsky_illustration",
             "flux_lumiere_alpha",
+            "flux_plushy_world",
             "flux_srpo_rank128_rq",
             "fofr_flux_80s_cyberpunk",
             "half_illustration",
