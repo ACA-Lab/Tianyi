@@ -119,6 +119,22 @@ RUN . /tmp/video-sources.env \
     && patch -d /opt/tianyi/wan21 -p1 < /tmp/wan21-native_MLU590.patch \
     && patch --fuzz=0 -d /opt/tianyi/wan21 -p1 < /tmp/wan21-remade_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir dashscope==1.24.9 easydict==1.13
+COPY wan21-wrapper-scaled-fp8.patch wan21-wrapper_MLU590.patch wan21-wrapper-LICENSE /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/wan21-wrapper \
+    && wrapper="$root/custom_nodes/ComfyUI-WanVideoWrapper" \
+    && vhs="$root/custom_nodes/ComfyUI-VideoHelperSuite" \
+    && mkdir -p "$root/ComfyUI" "$wrapper" "$vhs" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$WAN21_COMFY_VERSION" \
+        | tar -xz --strip-components=1 -C "$root/ComfyUI" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$WAN21_WRAPPER_REVISION" \
+        | tar -xz --strip-components=1 -C "$wrapper" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/$WAN21_VHS_REVISION" \
+        | tar -xz --strip-components=1 -C "$vhs" \
+    && patch --fuzz=0 -p1 -d "$wrapper" < /tmp/wan21-wrapper-scaled-fp8.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wan21-wrapper_MLU590.patch \
+    && cp /tmp/wan21-wrapper-LICENSE "$wrapper/LICENSE" \
+    && rm /tmp/wan21-wrapper-scaled-fp8.patch /tmp/wan21-wrapper_MLU590.patch /tmp/wan21-wrapper-LICENSE
 COPY lightx2v_MLU590.patch /tmp/
 RUN . /tmp/video-sources.env \
     && package=/opt/tianyi/lightx2v \
