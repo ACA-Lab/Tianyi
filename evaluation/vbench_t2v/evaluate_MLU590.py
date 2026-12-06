@@ -15,6 +15,7 @@ RUNTIMES = {
     "calcuis_ltxv_096_dev_f16": "--vbench-t2v",
     "hunyuan_video15_lightx2v_distill": "--vbench-t2v",
     "longcat_video": "--vbench-t2v-clip",
+    "ltxv_wallace_gromit": "--vbench-t2v",
     "mochi_1_transformer_42": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
     "remade_doom_fps": "--vbench-t2v",
