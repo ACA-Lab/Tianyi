@@ -1,0 +1,8 @@
+--- a/src/fashn_vton/pipeline.py
++++ b/src/fashn_vton/pipeline.py
+@@ -120 +120 @@
+-        state_dict = load_checkpoint(model_path, device=str(self.device))
++        state_dict = load_checkpoint(model_path, device="cpu")
+@@ -131 +131 @@
+-        dwpose_device = f"cuda:{self.device.index or 0}" if self.device.type == "cuda" else "cpu"
++        dwpose_device = "cpu"
