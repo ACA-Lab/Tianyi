@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-SPANDREL_MODELS = ("clearreality_v1", "ultrasharp")
+SPANDREL_MODELS = ("clearreality_v1", "ultrasharp", "ultrasharp_v2")
 
 
 def main():
