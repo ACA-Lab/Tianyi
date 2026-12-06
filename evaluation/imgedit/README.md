@@ -337,6 +337,12 @@ Run [Waifu-Inpaint-XL on C500](../../tianyi/platforms/MUXI_C500/waifu_inpaint_xl
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model waifu_inpaint_xl
 ```
 
+Run [FLUX.2 Klein Base 9B NVFP4 on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_base_9b_nvfp4_edit/README.md) with the author's small VAE decoder and one-megapixel workflow.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_base_9b_nvfp4_edit
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh
