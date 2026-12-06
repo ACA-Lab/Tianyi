@@ -2,46 +2,16 @@
 
 import argparse
 import json
-import subprocess
-import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from urllib.request import urlretrieve
 
 import torch
 from huggingface_hub import hf_hub_download, snapshot_download
+from hy3dworld.models.pano_generator import Text2PanoramaPipelines
 
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def prepare_source(work, revision):
-    archive = work / "hunyuanworld.tar.gz"
-    urlretrieve(
-        f"https://codeload.github.com/Tencent-Hunyuan/HunyuanWorld-1.0/tar.gz/{revision}",
-        archive,
-    )
-    source = f"HunyuanWorld-1.0-{revision}/hy3dworld/models"
-    # These two modules contain the text panorama pipeline and its FLUX parent.
-    subprocess.run(
-        [
-            "tar",
-            "-xzf",
-            archive,
-            "-C",
-            work,
-            "--strip-components=1",
-            f"{source}/pano_generator.py",
-            f"{source}/pipelines.py",
-        ],
-        check=True,
-    )
-
-
-def generate(config, prompt, seed, work):
-    prepare_source(work, config["source_revision"])
-    sys.path.insert(0, str(work))
-    from hy3dworld.models.pano_generator import Text2PanoramaPipelines
-
+def generate(config, prompt, seed):
     base = snapshot_download(**config["base"])
     lora = Path(hf_hub_download(**config["lora"]))
     pipeline = Text2PanoramaPipelines.from_pretrained(
@@ -70,8 +40,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("/outputs/panorama.png"))
     args = parser.parse_args()
 
-    with TemporaryDirectory(prefix="hunyuanworld-") as directory:
-        image = generate(config, args.prompt, args.seed, Path(directory))
+    image = generate(config, args.prompt, args.seed)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output)
 
