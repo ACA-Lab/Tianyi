@@ -343,6 +343,12 @@ Run [FLUX.2 Klein Base 9B NVFP4 on C500](../../tianyi/platforms/MUXI_C500/flux2_
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_base_9b_nvfp4_edit
 ```
 
+Run [FLUX.2 Klein RefControl Canny on C500](../../tianyi/platforms/MUXI_C500/klein_refcontrol_canny/README.md) with its edge map and reference image in the original order.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model klein_refcontrol_canny
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh

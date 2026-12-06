@@ -42,6 +42,7 @@ def main(
         "flux2_klein_base_9b_nvfp4_edit",
         "klein_virtual_tryoff",
         "klein_spritesheet_lora",
+        "klein_refcontrol_canny",
         "flux2_klein_9b_mannequin",
         "unsloth_kontext_gguf",
         "fluffy_kontext_lora",
@@ -105,7 +106,7 @@ def main(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
-        cpu_judge = args.model == "firered_image_edit_1"
+        cpu_judge = args.model in ("firered_image_edit_1", "klein_refcontrol_canny")
         judge = [
             runner,
             *(["--cpu"] if cpu_judge else []),
@@ -157,6 +158,7 @@ if __name__ == "__main__":
             "flux2_klein_base_9b_nvfp4_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "klein_virtual_tryoff": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "klein_spritesheet_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "klein_refcontrol_canny": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/transformers-4.51",
             "flux2_klein_9b_mannequin": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "unsloth_kontext_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "instantx_qwen_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
