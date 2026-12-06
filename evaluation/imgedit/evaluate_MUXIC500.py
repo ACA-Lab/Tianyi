@@ -32,6 +32,7 @@ def main(
         "qwen_edit_flat_log_color",
         "qwen_edit_book_flatten",
         "qwen_edit_insubject",
+        "qwen_edit_2511_ultra_realistic_portrait",
     ),
     benchmark="imgedit",
     settings=None,
@@ -91,5 +92,6 @@ if __name__ == "__main__":
         judge_pythonpaths={
             "qwen_edit_insubject": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_image_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "qwen_edit_2511_ultra_realistic_portrait": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
         }
     )
