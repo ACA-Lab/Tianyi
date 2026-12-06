@@ -1,0 +1,19 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "RED-AIGC/TDD",
+    "revision": "2d29d2bde688ee1fad4800d1c06d0d226056907b",
+    "filename": "FLUX.1-dev_tdd_adv_lora_weights.safetensors",
+    "sha256": "ced792169035c9440154c9a386bc57899c13146fd8addaefad10eb0337c9a09e"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 8,
+    "guidance_scale": 2.0,
+    "max_sequence_length": 256,
+    "num_images_per_prompt": 1
+  },
+  "lora_scale": 0.125
+}
