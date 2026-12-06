@@ -85,6 +85,7 @@ def main():
             "tron_legacy_diffusion",
             "vintedois_diffusion_v0_1",
             "vishu_the_cat",
+            "waifu_diffusion",
             "z_image",
             "z_image_fun_distill_4step",
             "z_image_turbo",
