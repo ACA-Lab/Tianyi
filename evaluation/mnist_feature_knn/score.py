@@ -37,6 +37,7 @@ def nearest_neighbors(support, query):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--model-package", default="tianyi.models")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     torch.set_num_threads(8)
@@ -44,7 +45,7 @@ def main():
     test = MNIST(args.output_dir / "data", train=False, download=True)
     train_labels, test_labels = train.targets.numpy(), test.targets.numpy()
     support, query = select_indices(train_labels), select_indices(test_labels)
-    encoder = import_module(f"tianyi.models.{args.model}.infer").load_encoder()
+    encoder = import_module(f"{args.model_package}.{args.model}.infer").load_encoder()
     support_features = embeddings(train, support, encoder)
     query_features = embeddings(test, query, encoder)
     nearest, similarities = nearest_neighbors(support_features, query_features)
