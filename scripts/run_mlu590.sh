@@ -125,7 +125,12 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
-    --ddpm|--ddpm-native|--ddpm-anime-faces|--ddpm-iris|--stable-velocity|--pool3-fid|--energy-matching)
+    --ddpm-native)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        shift
+        ;;
+    --ddpm|--ddpm-anime-faces|--ddpm-iris|--stable-velocity|--pool3-fid|--energy-matching)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         case "$1" in
