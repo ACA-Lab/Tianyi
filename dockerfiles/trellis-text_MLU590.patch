@@ -1,0 +1,386 @@
+--- a/trellis/models/structured_latent_vae/__init__.py
++++ b/trellis/models/structured_latent_vae/__init__.py
+@@ -2,3 +2,11 @@
+ from .decoder_gs import SLatGaussianDecoder, ElasticSLatGaussianDecoder
+-from .decoder_rf import SLatRadianceFieldDecoder, ElasticSLatRadianceFieldDecoder
+-from .decoder_mesh import SLatMeshDecoder, ElasticSLatMeshDecoder
++
++
++def __getattr__(name):
++    if name in ('SLatRadianceFieldDecoder', 'ElasticSLatRadianceFieldDecoder'):
++        from . import decoder_rf
++        return getattr(decoder_rf, name)
++    if name in ('SLatMeshDecoder', 'ElasticSLatMeshDecoder'):
++        from . import decoder_mesh
++        return getattr(decoder_mesh, name)
++    raise AttributeError(name)
+--- a/trellis/models/structured_latent_vae/decoder_mesh.py
++++ b/trellis/models/structured_latent_vae/decoder_mesh.py
+@@ -105,3 +105,3 @@
+         self.rep_config = representation_config
+-        self.mesh_extractor = SparseFeatures2Mesh(res=self.resolution*4, use_color=self.rep_config.get('use_color', False))
++        self.mesh_extractor = SparseFeatures2Mesh(device='mlu:0', res=self.resolution*4, use_color=self.rep_config.get('use_color', False))
+         self.out_channels = self.mesh_extractor.feats_channels
+--- a/trellis/modules/sparse/__init__.py
++++ b/trellis/modules/sparse/__init__.py
+@@ -19,3 +19,3 @@
+
+-    if env_sparse_backend is not None and env_sparse_backend in ['spconv', 'torchsparse']:
++    if env_sparse_backend is not None and env_sparse_backend in ['spconv', 'torchsparse', 'mlu']:
+         BACKEND = env_sparse_backend
+@@ -23,3 +23,3 @@
+         DEBUG = env_sparse_debug == '1'
+-    if env_sparse_attn is not None and env_sparse_attn in ['xformers', 'flash_attn']:
++    if env_sparse_attn is not None and env_sparse_attn in ['xformers', 'flash_attn', 'sdpa']:
+         ATTN = env_sparse_attn
+@@ -32,3 +32,3 @@
+
+-def set_backend(backend: Literal['spconv', 'torchsparse']):
++def set_backend(backend: Literal['spconv', 'torchsparse', 'mlu']):
+     global BACKEND
+@@ -40,3 +40,3 @@
+
+-def set_attn(attn: Literal['xformers', 'flash_attn']):
++def set_attn(attn: Literal['xformers', 'flash_attn', 'sdpa']):
+     global ATTN
+--- a/trellis/modules/sparse/attention/full_attn.py
++++ b/trellis/modules/sparse/attention/full_attn.py
+@@ -9,2 +9,4 @@
+     import flash_attn
++elif ATTN == 'sdpa':
++    from .mlu_sdpa import separate_sdpa
+ else:
+@@ -208,2 +210,8 @@
+             out = flash_attn.flash_attn_varlen_func(q, k, v, cu_seqlens_q, cu_seqlens_kv, max(q_seqlen), max(kv_seqlen))
++    elif ATTN == 'sdpa':
++        if num_all_args == 1:
++            q, k, v = qkv.unbind(dim=1)
++        elif num_all_args == 2:
++            k, v = kv.unbind(dim=1)
++        out = separate_sdpa(q, k, v, q_seqlen, kv_seqlen)
+     else:
+--- /dev/null
++++ b/trellis/modules/sparse/attention/mlu_sdpa.py
+@@ -0,0 +1,25 @@
++"""Variable-length sparse attention over MLU tensors without CUDA extensions."""
++import torch
++from torch.nn.functional import scaled_dot_product_attention
++
++
++def separate_sdpa(q, k, v, q_lens, kv_lens):
++    assert q.device.type == k.device.type == v.device.type == 'mlu'
++    assert len(q_lens) == len(kv_lens)
++    outputs = []
++    q_start = kv_start = 0
++    for q_len, kv_len in zip(q_lens, kv_lens):
++        qs = q[q_start:q_start + q_len].transpose(0, 1).unsqueeze(0)
++        ks = k[kv_start:kv_start + kv_len].transpose(0, 1).unsqueeze(0)
++        vs = v[kv_start:kv_start + kv_len].transpose(0, 1).unsqueeze(0)
++        result = scaled_dot_product_attention(qs, ks, vs)
++        outputs.append(result.squeeze(0).transpose(0, 1))
++        q_start += q_len
++        kv_start += kv_len
++    assert q_start == len(q) and kv_start == len(k)
++    return torch.cat(outputs, dim=0)
++
++
++def packed_sdpa(qkv, seq_lens):
++    q, k, v = qkv.unbind(dim=1)
++    return separate_sdpa(q, k, v, seq_lens, seq_lens)
+--- a/trellis/modules/sparse/attention/serialized_attn.py
++++ b/trellis/modules/sparse/attention/serialized_attn.py
+@@ -11,2 +11,4 @@
+     import flash_attn
++elif ATTN == 'sdpa':
++    from .mlu_sdpa import packed_sdpa
+ else:
+@@ -170,2 +172,4 @@
+             out = flash_attn.flash_attn_qkvpacked_func(qkv_feats)   # [B, N, H, C]
++        elif ATTN == 'sdpa':
++            out = packed_sdpa(qkv_feats.reshape(B * N, 3, H, C), [N] * B).reshape(B, N, H, C)
+         else:
+@@ -185,2 +189,4 @@
+             out = flash_attn.flash_attn_varlen_qkvpacked_func(qkv_feats, cu_seqlens, max(seq_lens)) # [M, H, C]
++        elif ATTN == 'sdpa':
++            out = packed_sdpa(qkv_feats, seq_lens)
+
+--- a/trellis/modules/sparse/attention/windowed_attn.py
++++ b/trellis/modules/sparse/attention/windowed_attn.py
+@@ -10,2 +10,4 @@
+     import flash_attn
++elif ATTN == 'sdpa':
++    from .mlu_sdpa import packed_sdpa
+ else:
+@@ -112,2 +114,4 @@
+             out = flash_attn.flash_attn_qkvpacked_func(qkv_feats)   # [B, N, H, C]
++        elif ATTN == 'sdpa':
++            out = packed_sdpa(qkv_feats.reshape(B * N, 3, H, C), [N] * B).reshape(B, N, H, C)
+         else:
+@@ -127,2 +131,4 @@
+             out = flash_attn.flash_attn_varlen_qkvpacked_func(qkv_feats, cu_seqlens, max(seq_lens)) # [M, H, C]
++        elif ATTN == 'sdpa':
++            out = packed_sdpa(qkv_feats, seq_lens)
+
+--- a/trellis/modules/sparse/basic.py
++++ b/trellis/modules/sparse/basic.py
+@@ -5,0 +6,18 @@
++
++
++class MluSparseTensorData:
++    """Feature/coordinate carrier; neural computation stays on the feature device."""
++    def __init__(self, features, indices, spatial_shape, batch_size):
++        self.features = features
++        self.indices = indices
++        self.spatial_shape = spatial_shape
++        self.batch_size = batch_size
++
++    def replace_feature(self, features):
++        return MluSparseTensorData(features, self.indices, self.spatial_shape, self.batch_size)
++
++    def dense(self):
++        output = self.features.new_zeros((self.batch_size, self.features.shape[1], *self.spatial_shape))
++        c = self.indices.long()
++        output[c[:, 0], :, c[:, 1], c[:, 2], c[:, 3]] = self.features
++        return output
+@@ -46,0 +65,2 @@
++            elif BACKEND == 'mlu':
++                SparseTensorData = MluSparseTensorData
+@@ -78,0 +99,3 @@
++            elif BACKEND == 'mlu':
++                spatial_shape = [int(value.item()) + 1 for value in coords[:, 1:].max(dim=0).values]
++                self.data = SparseTensorData(feats, coords, spatial_shape, shape[0])
+@@ -144 +167 @@
+-        elif BACKEND == 'spconv':
++        elif BACKEND in ('spconv', 'mlu'):
+@@ -151 +174 @@
+-        elif BACKEND == 'spconv':
++        elif BACKEND in ('spconv', 'mlu'):
+@@ -158 +181 @@
+-        elif BACKEND == 'spconv':
++        elif BACKEND in ('spconv', 'mlu'):
+@@ -165 +188 @@
+-        elif BACKEND == 'spconv':
++        elif BACKEND in ('spconv', 'mlu'):
+@@ -233 +256 @@
+-        elif BACKEND == 'spconv':
++        elif BACKEND in ('spconv', 'mlu'):
+@@ -272,0 +296,4 @@
++        elif BACKEND == 'mlu':
++            new_data = SparseTensorData(
++                feats, self.coords if coords is None else coords,
++                self.data.spatial_shape, self.data.batch_size)
+--- a/trellis/modules/sparse/conv/__init__.py
++++ b/trellis/modules/sparse/conv/__init__.py
+@@ -21 +21,3 @@
+     from .conv_spconv import *
++elif BACKEND == 'mlu':
++    from .conv_mlu import *
+--- /dev/null
++++ b/trellis/modules/sparse/conv/conv_mlu.py
+@@ -0,0 +1,74 @@
++"""MLU submanifold 3D convolution with spconv checkpoint parameter layout."""
++import itertools
++import math
++
++import torch
++import torch.nn as nn
++
++from .. import SparseTensor
++
++
++class _SubMConvKernel(nn.Module):
++    def __init__(self, in_channels, out_channels, kernel_size, bias):
++        super().__init__()
++        self.in_channels = in_channels
++        self.out_channels = out_channels
++        self.kernel_size = kernel_size
++        # spconv stores [C_out, K_z, K_y, K_x, C_in]. Keep identical keys/shapes.
++        self.weight = nn.Parameter(torch.empty(
++            out_channels, kernel_size, kernel_size, kernel_size, in_channels))
++        self.bias = nn.Parameter(torch.zeros(out_channels)) if bias else None
++        nn.init.kaiming_uniform_(self.weight, a=math.sqrt(5))
++
++
++class SparseConv3d(nn.Module):
++    def __init__(self, in_channels, out_channels, kernel_size, stride=1,
++                 dilation=1, padding=None, bias=True, indice_key=None):
++        super().__init__()
++        if stride != 1 or dilation != 1 or padding is not None:
++            raise NotImplementedError('MLU backend currently supports only submanifold stride-1 convolution')
++        if not isinstance(kernel_size, int) or kernel_size not in (1, 3):
++            raise NotImplementedError(f'unsupported sparse kernel {kernel_size}')
++        self.conv = _SubMConvKernel(in_channels, out_channels, kernel_size, bias)
++
++    def forward(self, x: SparseTensor) -> SparseTensor:
++        feats, coords = x.feats, x.coords.long()
++        assert feats.device.type == coords.device.type == 'mlu'
++        kernel = self.conv.kernel_size
++        if kernel == 1:
++            result = feats @ self.conv.weight[:, 0, 0, 0, :].T
++        else:
++            spatial_shape = [int(coords[:, axis].max().item()) + 1 for axis in (1, 2, 3)]
++            index_map = torch.full(
++                (x.shape[0], *spatial_shape), -1, device=feats.device, dtype=torch.long)
++            index_map[coords[:, 0], coords[:, 1], coords[:, 2], coords[:, 3]] = torch.arange(
++                len(coords), device=feats.device)
++            outputs = []
++            for start in range(0, len(coords), 1024):
++                batch = coords[start:start + 1024]
++                patches = []
++                for dz, dy, dx in itertools.product((-1, 0, 1), repeat=3):
++                    z, y, xx = batch[:, 1] + dz, batch[:, 2] + dy, batch[:, 3] + dx
++                    valid = ((z >= 0) & (z < spatial_shape[0]) &
++                             (y >= 0) & (y < spatial_shape[1]) &
++                             (xx >= 0) & (xx < spatial_shape[2]))
++                    source = index_map[batch[:, 0],
++                                       z.clamp(0, spatial_shape[0] - 1),
++                                       y.clamp(0, spatial_shape[1] - 1),
++                                       xx.clamp(0, spatial_shape[2] - 1)]
++                    valid &= source >= 0
++                    values = feats[source.clamp_min(0)]
++                    patches.append(values * valid[:, None].to(values.dtype))
++                matrix = torch.stack(patches, dim=1).flatten(1)
++                weights = self.conv.weight.permute(1, 2, 3, 4, 0).reshape(-1, self.conv.out_channels)
++                outputs.append(matrix @ weights)
++            result = torch.cat(outputs, dim=0)
++        if self.conv.bias is not None:
++            result = result + self.conv.bias
++        return x.replace(result)
++
++
++class SparseInverseConv3d(nn.Module):
++    def __init__(self, *args, **kwargs):
++        super().__init__()
++        raise NotImplementedError('inverse sparse convolution is not used by the Gaussian path')
+--- a/trellis/modules/sparse/spatial.py
++++ b/trellis/modules/sparse/spatial.py
+@@ -35,9 +35,13 @@
+
+-        new_feats = torch.scatter_reduce(
+-            torch.zeros(code.shape[0], input.feats.shape[1], device=input.feats.device, dtype=input.feats.dtype),
+-            dim=0,
+-            index=idx.unsqueeze(1).expand(-1, input.feats.shape[1]),
+-            src=input.feats,
+-            reduce='mean'
+-        )
++        # torch_mlu has scatter_add but not scatter_reduce(mean). Preserve
++        # PyTorch's include_self=True: the original zero row adds one count.
++        new_feats = torch.zeros((code.shape[0], input.feats.shape[1]),
++                                device=input.device, dtype=input.dtype)
++        new_feats.scatter_add_(0, idx[:, None].expand_as(input.feats), input.feats)
++        counts = torch.zeros((code.shape[0], 1), device=input.device,
++                             dtype=input.dtype)
++        counts.scatter_add_(0, idx[:, None],
++                            torch.ones((len(idx), 1), device=input.device,
++                                       dtype=input.dtype))
++        new_feats = new_feats / (counts + 1)
+         new_coords = torch.stack(
+--- a/trellis/pipelines/__init__.py
++++ b/trellis/pipelines/__init__.py
+@@ -1,4 +1,12 @@
+ from . import samplers
+-from .trellis_image_to_3d import TrellisImageTo3DPipeline
+-from .trellis_text_to_3d import TrellisTextTo3DPipeline
++
++
++def __getattr__(name):
++    if name == 'TrellisImageTo3DPipeline':
++        from .trellis_image_to_3d import TrellisImageTo3DPipeline
++        return TrellisImageTo3DPipeline
++    if name == 'TrellisTextTo3DPipeline':
++        from .trellis_text_to_3d import TrellisTextTo3DPipeline
++        return TrellisTextTo3DPipeline
++    raise AttributeError(name)
+
+@@ -24,2 +32,2 @@
+         config = json.load(f)
+-    return globals()[config['name']].from_pretrained(path)
++    return getattr(__import__(__name__, fromlist=[config['name']]), config['name']).from_pretrained(path)
+--- a/trellis/pipelines/trellis_text_to_3d.py
++++ b/trellis/pipelines/trellis_text_to_3d.py
+@@ -1 +1,2 @@
++from __future__ import annotations
+ from typing import *
+@@ -5,3 +6,2 @@
+ from transformers import CLIPTextModel, AutoTokenizer
+-import open3d as o3d
+ from .base import Pipeline
+@@ -70,6 +70,6 @@
+         # load model
+-        model = CLIPTextModel.from_pretrained(name)
+-        tokenizer = AutoTokenizer.from_pretrained(name)
++        model = CLIPTextModel.from_pretrained(name, local_files_only=True)
++        tokenizer = AutoTokenizer.from_pretrained(name, local_files_only=True)
+         model.eval()
+-        model = model.cuda()
++        model = model.to('mlu:0')
+         self.text_cond_model = {
+@@ -87,3 +87,3 @@
+         encoding = self.text_cond_model['tokenizer'](text, max_length=77, padding='max_length', truncation=True, return_tensors='pt')
+-        tokens = encoding['input_ids'].cuda()
++        tokens = encoding['input_ids'].to('mlu:0')
+         embeddings = self.text_cond_model['model'](input_ids=tokens).last_hidden_state
+@@ -237,2 +237,3 @@
+         """
++        import open3d as o3d
+         vertices = np.asarray(mesh.vertices)
+--- a/trellis/representations/__init__.py
++++ b/trellis/representations/__init__.py
+@@ -1,4 +1,14 @@
+-from .radiance_field import Strivec
+-from .octree import DfsOctree as Octree
+ from .gaussian import Gaussian
+-from .mesh import MeshExtractResult
++
++
++def __getattr__(name):
++    if name == 'Strivec':
++        from .radiance_field import Strivec
++        return Strivec
++    if name == 'Octree':
++        from .octree import DfsOctree
++        return DfsOctree
++    if name == 'MeshExtractResult':
++        from .mesh import MeshExtractResult
++        return MeshExtractResult
++    raise AttributeError(name)
+--- a/trellis/representations/gaussian/gaussian_model.py
++++ b/trellis/representations/gaussian/gaussian_model.py
+@@ -4,3 +4,2 @@
+ from .general_utils import inverse_sigmoid, strip_symmetric, build_scaling_rotation
+-import utils3d
+
+@@ -135,2 +134,4 @@
+             xyz = np.matmul(xyz, transform.T)
++            import utils3d
++
+             rotation = utils3d.numpy.quaternion_to_matrix(rotation)
+@@ -185,2 +186,4 @@
+             xyz = np.matmul(xyz, transform)
++            import utils3d
++
+             rotation = utils3d.numpy.quaternion_to_matrix(rotation)
+--- a/trellis/representations/mesh/flexicubes/flexicubes.py
++++ b/trellis/representations/mesh/flexicubes/flexicubes.py
+@@ -16,3 +16,9 @@
+ from .tables import *
+-from kaolin.utils.testing import check_tensor
++def check_tensor(tensor, shape, throw=False):
++    matches = tensor.ndim == len(shape) and all(
++        expected is None or expected == size for expected, size in zip(shape, tensor.shape)
++    )
++    if throw and not matches:
++        raise ValueError(f"Expected tensor shape {shape}, got {tuple(tensor.shape)}")
++    return matches
+
+--- a/trellis/representations/mesh/utils_cube.py
++++ b/trellis/representations/mesh/utils_cube.py
+@@ -35,0 +36,8 @@
++    if value.device.type == 'mlu' and reduce == 'mean':
++        # Match scatter_reduce with include_self=False and keep empty rows zero.
++        indices = cubes.unsqueeze(-1).expand(-1, -1, M).flatten(0, 1)
++        reduced.scatter_add_(0, indices, value.flatten(0, 1))
++        counts = torch.zeros((num_verts, 1), device=cubes.device, dtype=reduced.dtype)
++        counts.scatter_add_(0, cubes.flatten()[:, None],
++                            torch.ones((cubes.numel(), 1), device=cubes.device, dtype=reduced.dtype))
++        return reduced / counts.clamp_min(1)

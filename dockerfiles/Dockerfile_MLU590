@@ -552,4 +552,19 @@ RUN root=/opt/tianyi/sam-segmentation \
     && ln -s /opt/tianyi/imgedit/diffusers /opt/tianyi/comfy-ltx/cv2 \
         /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/"
 
+ARG TRELLIS_TEXT_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
+ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
+COPY trellis-text_MLU590.patch /tmp/
+RUN root=/opt/tianyi/trellis-text \
+    && mesh="$root/trellis/representations/mesh/flexicubes" \
+    && mkdir -p "$mesh" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/microsoft/TRELLIS/tar.gz/$TRELLIS_TEXT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/trellis' '*/LICENSE' \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/MaxtirError/FlexiCubes/tar.gz/$TRELLIS_FLEXICUBES_REVISION" \
+        | tar -xz -C "$mesh" --strip-components=1 --wildcards '*/flexicubes.py' '*/tables.py' '*/LICENSE.txt' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/trellis-text_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        easydict==1.13 numpy==2.2.6 plyfile==1.1.5 safetensors==0.7.0 scipy==1.15.3 \
+        tokenizers==0.22.1 transformers==4.57.0 trimesh==4.4.1
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

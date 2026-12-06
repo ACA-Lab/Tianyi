@@ -171,6 +171,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/sam-segmentation:/workspace)
         shift
         ;;
+    --trellis-text)
+        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e ATTN_BACKEND=sdpa -e SPARSE_BACKEND=mlu -e XFORMERS_DISABLED=1
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/trellis-text/deps:/opt/tianyi/trellis-text:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)
