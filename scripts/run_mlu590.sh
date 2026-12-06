@@ -172,11 +172,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/clip-cpu:/workspace)
         shift
         ;;
-    --clean-fid-cpu|--clean-fid-wikiart)
+    --clean-fid-cpu|--clean-fid-parquet|--clean-fid-wikiart)
         devices=()
         threads=${TIANYI_CLEAN_FID_THREADS-8}
         packages=/opt/tianyi/imdb2/deps
-        if [ "$1" = --clean-fid-wikiart ]; then
+        if [ "$1" != --clean-fid-cpu ]; then
             packages=/opt/tianyi/parquet19:/opt/tianyi/imgedit-slow:$packages
         fi
         runtime=(-e "PYTHONPATH=$packages:/workspace"
