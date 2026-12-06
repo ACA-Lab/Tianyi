@@ -119,10 +119,10 @@
  wan_push_in = os.environ.get("TIANYI_MLU_WAN_PUSH_IN") == "1"
 +wan_gguf_fused = os.environ.get("TIANYI_MLU_WAN_GGUF_FUSED") == "1"
 +wan_gguf_contiguous = os.environ.get("TIANYI_MLU_WAN_GGUF_CONTIGUOUS") == "1"
- 
- 
- @limit_guide_sdpa
-@@ -90,6 +92,61 @@
+ wan_camera = os.environ.get("TIANYI_MLU_WAN_CAMERA") == "1" or os.environ.get("TIANYI_MLU_WAN_SDPA_ADAPTIVE") == "1"
+ if wan_camera:
+     from tianyi.platforms.MLU_590.wan_sdpa import query_chunked_sdpa
+@@ -93,6 +95,61 @@
      ):
          with torch.backends.mlu.sdp_kernel(
              enable_flash=True, enable_math=False, enable_mem_efficient=False, enable_cudnn=False
