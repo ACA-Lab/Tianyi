@@ -34,7 +34,7 @@ def main():
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
-        judge = [runner, "-m", "evaluation.imgedit._judge"]
+        judge = [runner, "-m", "evaluation.imgedit._judge", "--device-map", "cuda:0"]
         if args.judge_dir:
             judge.extend(["--model-dir", args.judge_dir])
         subprocess.run(judge, env=env, check=True)
