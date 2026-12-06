@@ -9,7 +9,7 @@ from PIL import Image
 from evaluation.div2k_sr.score import archive
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
@@ -18,7 +18,7 @@ def main():
     output = args.output_dir / "reconstructions"
     reference.mkdir(exist_ok=True)
     output.mkdir(exist_ok=True)
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     model = infer.load_model()
     with archive("DIV2K_valid_HR.zip") as source:
         for i in range(801, 901):

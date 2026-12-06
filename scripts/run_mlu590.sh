@@ -102,6 +102,16 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid)
         shift
         ;;
+    --div2k-dat)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/div2k-dat:/workspace)
+        shift
+        ;;
+    --div2k-dat-score)
+        devices=()
+        runtime=(-e PYTHONPATH=/opt/tianyi/div2k-dat:/opt/tianyi/imdb2/deps:/workspace
+            -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        shift
+        ;;
     --div2k-vae)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid --device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)

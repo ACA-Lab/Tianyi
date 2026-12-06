@@ -519,6 +519,14 @@ RUN . /tmp/model-sources.env \
     done \
     && rm /tmp/invsr_MLU590.patch /tmp/invsr-dataset-import.patch
 
+RUN root=/opt/tianyi/div2k-dat \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        spandrel==0.4.2 Pillow==11.0.0 \
+    && for package in skimage lazy_loader tifffile networkx; do \
+        ln -s "/opt/tianyi/michelangelo/deps/$package" "$root/" || exit 1; \
+    done \
+    && ln -s /opt/tianyi/comfy-ltx/scipy /opt/tianyi/comfy-ltx/scipy.libs "$root/"
+
 ARG PIXNERD_REVISION=6da060bd4b11a4a0ac2443a31b79701090e23c23
 COPY pixnerd_MLU590.patch /tmp/
 RUN root=/opt/tianyi/pixnerd && mkdir -p "$root/deps" \
