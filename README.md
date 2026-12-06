@@ -1251,6 +1251,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Cosmos Predict2 2B Text2Image (M001413)](tianyi/models/cosmos_predict2_2b_t2i/) | [infer.py](tianyi/models/cosmos_predict2_2b_t2i/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.9875 |
 | [Cosmos Predict2 2B Video2World (M001414)](tianyi/models/cosmos_predict2_2b_i2v/) | [infer.py](tianyi/models/cosmos_predict2_2b_i2v/infer.py) | [evaluate.py · VBench I2V (14 of 15)](evaluation/vbench_i2v/evaluate.py) | 0.8418106875114322 |
 | [Cosmos-Reason1-7B (M001415)](tianyi/models/cosmos_reason1_7b/) | [infer.py](tianyi/models/cosmos_reason1_7b/infer.py) | [evaluate.py · RoboVQA exact-match accuracy](evaluation/robovqa/evaluate.py) | 0.8636363636 |
+| [Cosmos3 Super Text2Image (M001417)](tianyi/models/cosmos3_super_t2i/) | [infer.py](tianyi/models/cosmos3_super_t2i/infer.py) | [evaluate.py · GenEval100](evaluation/cosmos3_geneval/evaluate.py) | 0.99375 |
 | [Déjà View Looping Transformer (M001418)](tianyi/models/dvlt/) | [infer.py](tianyi/models/dvlt/infer.py) | [evaluate.py · ETH3D scene-aligned AbsRel](evaluation/eth3d_scene_depth/evaluate.py) | 0.05013636276125908 |
 | [NVIDIA Fixer (M001419)](tianyi/models/fixer/) | [infer.py](tianyi/models/fixer/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.458 |
 | [NVIDIA Harmonizer (M001420)](tianyi/models/nvidia_harmonizer/) | [infer.py](tianyi/models/nvidia_harmonizer/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.464 |

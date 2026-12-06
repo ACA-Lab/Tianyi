@@ -1075,6 +1075,12 @@ case "$profile" in
                 required_value=1
                 use_gpu=false
                 ;;
+            a100-cu124-cosmos3)
+                required_label=io.github.aca-lab.tianyi.cosmos-predict2
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/cosmos-predict2:/opt/tianyi/diffusers039
+                             -e TORCH_COMPILE_DISABLE=1 -e OMP_NUM_THREADS=8)
+                ;;
             a100-cu124-cosmos-predict2)
                 required_label=io.github.aca-lab.tianyi.cosmos-predict2
                 required_value=1
