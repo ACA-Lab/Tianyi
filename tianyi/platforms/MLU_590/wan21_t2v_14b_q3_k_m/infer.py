@@ -6,7 +6,7 @@ if __name__ == "__main__":
     run(
         "wan21_t2v_14b_q3_k_m",
         __doc__,
-        server_args=("--async-offload", "2"),
+        server_args=("--reserve-vram", "2", "--async-offload", "2"),
         seed_nodes=("8",),
         seed_field="seed",
         save_node="11",

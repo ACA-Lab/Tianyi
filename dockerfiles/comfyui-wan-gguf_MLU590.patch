@@ -101,3 +101,35 @@
  
  
  class NoiseScheduleVP:
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -58,10 +58,11 @@
+         k = k.repeat_interleave(n_rep, dim=head_dim)
+         v = v.repeat_interleave(n_rep, dim=head_dim)
+     return k, v
+ 
+ wan_push_in = os.environ.get("TIANYI_MLU_WAN_PUSH_IN") == "1"
++wan_gguf_contiguous = os.environ.get("TIANYI_MLU_WAN_GGUF_CONTIGUOUS") == "1"
+ 
+ 
+ @limit_guide_sdpa
+ def scaled_dot_product_attention(q, k, v, *args, **kwargs):
+     attn_mask = args[0] if len(args) > 0 else kwargs.get("attn_mask")
+@@ -88,10 +89,17 @@
+         and q.shape[-1] <= 256
+         and q.dtype in (torch.float16, torch.bfloat16)
+     ):
+         with torch.backends.mlu.sdp_kernel(
+             enable_flash=True, enable_math=False, enable_mem_efficient=False, enable_cudnn=False
++        ):
++            return torch.nn.functional.scaled_dot_product_attention(
++                q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
++            )
++    if wan_gguf_contiguous and q.device.type == "mlu" and q.ndim == 4:
++        with torch.backends.mlu.sdp_kernel(
++            enable_flash=True, enable_math=True, enable_mem_efficient=True, enable_cudnn=False
+         ):
+             return torch.nn.functional.scaled_dot_product_attention(
+                 q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
+             )
+     return torch.nn.functional.scaled_dot_product_attention(q, k, v, *args, **kwargs)

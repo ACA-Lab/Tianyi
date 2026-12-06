@@ -12,11 +12,12 @@ MODELS = Path(__file__).resolve().parents[2] / "models"
 
 def load_workflow(folder, server_args, config):
     config["custom_nodes"] = "/opt/tianyi/comfy-gguf/custom_nodes"
-    config["server_args"].extend(server_args)
+    if server_args is not None:
+        config["server_args"] = list(server_args)
     return config, json.loads((folder / "workflow.json").read_text())
 
 
-def run(model, description, prompt_node="4", *, server_args=(), **options):
+def run(model, description, prompt_node="4", *, server_args=None, **options):
     folder = MODELS / model
 
     run_text_workflow(
@@ -29,7 +30,7 @@ def run(model, description, prompt_node="4", *, server_args=(), **options):
     )
 
 
-def run_i2v(model, description, *, server_args=(), **options):
+def run_i2v(model, description, *, server_args=None, **options):
     folder = MODELS / model
     run_image_workflow(
         folder,

@@ -6,7 +6,7 @@ if __name__ == "__main__":
     run_i2v(
         "wan22_i2v_a14b_q6_k",
         __doc__,
-        server_args=("--async-offload", "2"),
+        server_args=("--reserve-vram", "2", "--async-offload", "2"),
         image_node="7",
         prompt_node="5",
         seed_nodes=("10",),
