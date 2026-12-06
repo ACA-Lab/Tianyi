@@ -131,6 +131,12 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
         shift
         ;;
+    --steadydancer-gguf)
+        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/steadydancer-gguf/deps:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

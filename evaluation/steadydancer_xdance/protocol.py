@@ -53,7 +53,7 @@ def prepare():
     REQUESTS.write_text("".join(json.dumps(row) + "\n" for row in requests))
 
 
-def score():
+def score(device="cuda"):
     import torch
     from PIL import Image
     from vbench2_beta_i2v import VBenchI2V
@@ -90,7 +90,7 @@ def score():
             return str(info)
 
     with prepare_judges(work):
-        XDanceVBench("cuda", str(info), str(work)).evaluate(
+        XDanceVBench(device, str(info), str(work)).evaluate(
             str(OUTPUT / "videos"),
             name=METRIC,
             dimension_list=list(SCORE_DIMENSIONS),

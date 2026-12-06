@@ -20,7 +20,7 @@
 @@ -98 +100,2 @@
 -            self.vram_avail = torch.cuda.get_device_properties(self.device).total_memory
 +            # Preserve the archived A100 resizing policy.
-+            self.vram_avail = 40 * 1024**3
++            self.vram_avail = int(float(os.getenv("TIANYI_VBENCH_AMT_MEMORY_MIB", "40960")) * 1024**2)
 --- a/vbench2_beta_i2v/i2v_background.py
 +++ b/vbench2_beta_i2v/i2v_background.py
 @@ -70 +70 @@

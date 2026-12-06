@@ -11,13 +11,16 @@ from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_outp
 MODEL = Path(__file__).parent
 
 
-def generate(requests):
+def generate(requests, prepare_server=None, *, custom_nodes=None):
     config = json.loads((MODEL / "config.json").read_text())
     graph = json.loads((MODEL / "workflow.json").read_text())
     with TemporaryDirectory() as temporary:
         work = Path(temporary)
-        prepare_workspace(work, config["models"])
-        with comfy_server(work, ["--reserve-vram", "2"]) as server:
+        prepare_workspace(work, config["models"], custom_nodes=custom_nodes)
+        args = ["--reserve-vram", "2"]
+        if prepare_server:
+            prepare_server(work, args)
+        with comfy_server(work, args) as server:
             for position, request in enumerate(requests):
                 image = f"reference_{position:02d}.png"
                 pose = f"pose_{position:02d}.mp4"
@@ -44,11 +47,12 @@ def generate(requests):
                 )
 
 
-def main():
+def main(prepare_server=None, *, custom_nodes=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--requests", type=Path, required=True)
     args = parser.parse_args()
-    generate(json.loads(line) for line in args.requests.read_text().splitlines())
+    requests = (json.loads(line) for line in args.requests.read_text().splitlines())
+    generate(requests, prepare_server, custom_nodes=custom_nodes)
 
 
 if __name__ == "__main__":

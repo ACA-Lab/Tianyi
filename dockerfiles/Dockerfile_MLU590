@@ -468,4 +468,22 @@ RUN root=/opt/tianyi/pixnerd && mkdir -p "$root/deps" \
         jsonargparse==4.32.1 docstring-parser==0.18.0 typeshed-client==2.13.0 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 timm==1.0.19
 
+ARG STEADYDANCER_WRAPPER_REVISION=088128b224242e110d3906c6750e9a3a348a659b
+RUN root=/opt/tianyi/steadydancer-gguf \
+    && nodes="$root/custom_nodes" && mkdir -p "$nodes/ComfyUI-WanVideoWrapper" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/$STEADYDANCER_WRAPPER_REVISION" \
+        | tar xz -C "$nodes/ComfyUI-WanVideoWrapper" --strip-components=1 \
+    && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF "$nodes/GGUF" \
+    && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/VideoHelperSuite "$nodes/VideoHelperSuite" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        gguf==0.17.1 pyloudnorm==0.1.1
+
+ARG TORCHVISION015_REVISION=fa99a5360fbcd1683311d57a76fcc0e7323a4c1e
+RUN root=/opt/tianyi/torchvision015/torchvision015 && mkdir -p "$root/transforms" \
+    && url="https://raw.githubusercontent.com/pytorch/vision/$TORCHVISION015_REVISION/torchvision" \
+    && curl -fsSL --retry 3 --max-time 60 "${url%/torchvision}/LICENSE" -o "$root/LICENSE" \
+    && for file in utils.py transforms/functional.py transforms/_functional_pil.py transforms/_functional_tensor.py; do \
+        curl -fsSL --retry 3 --max-time 60 "$url/$file" -o "$root/$file" || exit 1; \
+    done
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
