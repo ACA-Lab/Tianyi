@@ -27,6 +27,7 @@ def main(
         "joyfox_qwen_meitu",
         "qwen_image_edit_2509",
         "qwen_image_edit_2511",
+        "qwen_image_edit_2511_fp8",
     ),
     benchmark="imgedit",
 ):

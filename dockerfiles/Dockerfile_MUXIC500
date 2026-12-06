@@ -12,9 +12,11 @@ RUN python3 -m pip install --no-cache-dir --no-deps \
     && python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/diffusers-0.36 diffusers==0.36.0
 
-RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lcm-sdxl \
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.51 \
     accelerate==1.15.0 huggingface-hub==0.36.2 peft==0.21.0 \
-    safetensors==0.8.0 tokenizers==0.21.4 transformers==4.51.3
+    tokenizers==0.21.4 transformers==4.51.3 \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lcm-sdxl safetensors==0.8.0
+COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-fp8/sitecustomize.py
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qwen-edit \
     peft==0.21.0 transformers==4.56.0
