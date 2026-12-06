@@ -42,6 +42,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_dev_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_schnell_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model city96_flux_lite_8b_alpha_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model quantstack_qwen_image_q6_k
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model quantstack_flux_1_krea_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model calcuis_hidream_i1_full_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model calcuis_lumina2_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model falai_flux2_dev_turbo_q8_0
