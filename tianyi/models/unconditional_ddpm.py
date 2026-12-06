@@ -43,6 +43,7 @@ def run_cli(
     device="cuda",
     pipeline_class=DDPMPipeline,
     scheduler_class=DDPMScheduler,
+    validate_image=None,
     **load_options,
 ):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -93,4 +94,7 @@ def run_cli(
             num_inference_steps=config["num_inference_steps"],
         ).images
         for i, image in zip(positions, images):
-            image.convert(mode).save(args.output_dir / f"{i:04d}.png")
+            image = image.convert(mode)
+            if validate_image is not None:
+                validate_image(image)
+            image.save(args.output_dir / f"{i:04d}.png")

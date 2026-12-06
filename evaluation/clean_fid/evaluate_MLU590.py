@@ -22,6 +22,7 @@ SHARED_CPU_MODELS = (
     "huggan_stylegan_cat",
     "shoe_generator",
     "modern_architecture_32",
+    "ncsnpp_church",
     "pixel_art_jrpg_background",
 )
 
