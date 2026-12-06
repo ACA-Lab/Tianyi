@@ -47,10 +47,6 @@ BENCHMARKS = {
         "--controlnet-normalbae",
         "evaluation.coco_control._benchmark",
     ),
-    "controlnet_sd15_mlsd_coco25": (
-        "--controlnet-mlsd",
-        "evaluation.coco_control._benchmark_MLU590",
-    ),
     "controlnet_sd15_lineart_coco25": (
         "--controlnet-lineart",
         "evaluation.coco_control._benchmark_MLU590",

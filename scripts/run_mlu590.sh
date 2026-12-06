@@ -13,7 +13,7 @@ case "${1:-}" in
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
-    --controlnet-shuffle|--controlnet-canny|--controlnet-lineart|--controlnet-mlsd|--controlnet-scribble|--controlnet-softedge)
+    --controlnet-shuffle|--controlnet-canny|--controlnet-lineart|--controlnet-scribble|--controlnet-softedge)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/controlnet-shuffle:/workspace)
         shift
