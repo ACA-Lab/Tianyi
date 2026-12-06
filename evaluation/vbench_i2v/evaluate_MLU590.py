@@ -34,6 +34,8 @@ def main():
         runtime = "--vbench-cpu"
     elif settings.get("vbench_i2v_legacy_resize"):
         runtime = "--vbench-i2v-legacy-resize"
+    elif settings.get("vbench_i2v_disable_custom_tf32"):
+        runtime = "--vbench-i2v-disable-custom-tf32"
     judge = [RUN_MLU, runtime, "-m"]
     subprocess.run([*judge, "evaluation.vbench_i2v._dataset"], env=env, check=True)
     subprocess.run(

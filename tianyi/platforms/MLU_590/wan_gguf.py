@@ -30,12 +30,14 @@ def run(model, description, prompt_node="4", *, server_args=None, **options):
     )
 
 
-def run_i2v(model, description, *, server_args=None, **options):
+def run_i2v(
+    model, description, *, server_args=None, prepare_adapter=headless_server, **options
+):
     folder = MODELS / model
     run_image_workflow(
         folder,
         description,
         load_workflow=partial(load_workflow, folder, server_args),
-        prepare_adapter=headless_server,
+        prepare_adapter=prepare_adapter,
         **options,
     )

@@ -627,10 +627,13 @@ case "${1:-}" in
             -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE="$tf32" -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --vbench-i2v-legacy-resize)
+    --vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
-            -e TIANYI_VBENCH_LEGACY_RESIZE=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TIANYI_VBENCH_DISABLE_CUSTOM_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        if [ "$1" = --vbench-i2v-legacy-resize ]; then
+            runtime+=(-e TIANYI_VBENCH_LEGACY_RESIZE=1)
+        fi
         shift
         ;;
     --vbench-cpu|--vbench-i2v-cpu)

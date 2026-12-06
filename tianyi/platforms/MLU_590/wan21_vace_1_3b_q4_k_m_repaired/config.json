@@ -1,0 +1,7 @@
+{
+  "sampling": {
+    "num_frames": 53
+  },
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_repaired_m001770_53f",
+  "vbench_i2v_disable_custom_tf32": true
+}
