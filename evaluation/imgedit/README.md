@@ -61,6 +61,12 @@ For [Dreamer SDXL ControlNet Inpaint on C500](../../tianyi/platforms/MUXI_C500/d
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model dreamer_sdxl_controlnet_inpaint
 ```
 
+Run [LCM-LoRA for SDXL on C500](../../tianyi/platforms/MUXI_C500/lcm_lora_sdxl/README.md) on the same images and instructions.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model lcm_lora_sdxl
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh

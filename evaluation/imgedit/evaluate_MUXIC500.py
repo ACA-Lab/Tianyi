@@ -18,6 +18,7 @@ def main(
         "sd_turbo_img2img",
         "flux1_fill_dev",
         "dreamer_sdxl_controlnet_inpaint",
+        "lcm_lora_sdxl",
     ),
     benchmark="imgedit",
 ):

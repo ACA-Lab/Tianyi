@@ -11,3 +11,7 @@ RUN python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/diffusers-0.37 diffusers==0.37.0 \
     && python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/diffusers-0.36 diffusers==0.36.0
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lcm-sdxl \
+    accelerate==1.15.0 huggingface-hub==0.36.2 peft==0.21.0 \
+    safetensors==0.8.0 tokenizers==0.21.4 transformers==4.51.3
