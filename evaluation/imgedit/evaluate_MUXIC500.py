@@ -8,9 +8,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main(model="whitebox_cartoonizer", benchmark="imgedit"):
+def main(
+    models=("whitebox_cartoonizer", "anime_background_gan_miyazaki"),
+    benchmark="imgedit",
+):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=[model], required=True)
+    parser.add_argument("--model", choices=models, required=True)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--judge-dir", help="Container path to the pinned Judge")
     parser.add_argument(
