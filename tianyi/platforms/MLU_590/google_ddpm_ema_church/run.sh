@@ -5,4 +5,4 @@ root=$(cd "$(dirname "$0")/../../../.." && pwd)
 if [ "$#" -eq 0 ]; then
     set -- --output-dir /outputs/google_ddpm_ema_church
 fi
-exec "$root/scripts/run_mlu590.sh" --ddpm -m tianyi.platforms.MLU_590.google_ddpm_ema_church.infer "$@"
+exec "$root/scripts/run_mlu590.sh" --ddpm-native -m tianyi.platforms.MLU_590.google_ddpm_ema_church.infer "$@"

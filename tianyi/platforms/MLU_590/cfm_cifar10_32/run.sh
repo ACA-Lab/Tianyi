@@ -5,4 +5,4 @@ root=$(cd "$(dirname "$0")/../../../.." && pwd)
 if [ "$#" -eq 0 ]; then
     set -- --output-dir /outputs/cfm_cifar10_32
 fi
-exec "$root/scripts/run_mlu590.sh" --ddpm -m tianyi.platforms.MLU_590.cfm_cifar10_32.infer "$@"
+exec "$root/scripts/run_mlu590.sh" --ddpm-native -m tianyi.platforms.MLU_590.cfm_cifar10_32.infer "$@"
