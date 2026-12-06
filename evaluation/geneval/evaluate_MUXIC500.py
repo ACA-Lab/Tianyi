@@ -42,6 +42,7 @@ def main():
             "flux_ghibsky_illustration",
             "flux_lumiere_alpha",
             "flux_srpo_rank128_rq",
+            "fofr_flux_80s_cyberpunk",
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
             "inkpunk_diffusion",

@@ -88,6 +88,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model vishu_the_cat
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model rpg_v4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model semix_v1_b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cozy_book_800
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model fofr_flux_80s_cyberpunk
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_korea_palace
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model photorealistic_fuen_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion
