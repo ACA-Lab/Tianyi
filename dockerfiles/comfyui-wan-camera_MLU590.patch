@@ -4,7 +4,7 @@
      return k, v
 
  wan_push_in = os.environ.get("TIANYI_MLU_WAN_PUSH_IN") == "1"
-+wan_camera = os.environ.get("TIANYI_MLU_WAN_CAMERA") == "1"
++wan_camera = os.environ.get("TIANYI_MLU_WAN_CAMERA") == "1" or os.environ.get("TIANYI_MLU_WAN_SDPA_ADAPTIVE") == "1"
 +if wan_camera:
 +    from tianyi.platforms.MLU_590.wan_sdpa import query_chunked_sdpa
 

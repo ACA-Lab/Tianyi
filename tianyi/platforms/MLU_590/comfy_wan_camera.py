@@ -12,8 +12,10 @@ from tianyi.platforms.MLU_590.comfy_ltx import headless_server
 MODELS = Path(__file__).resolve().parents[2] / "models"
 
 
-def prepare_server(work, config, *, low_vram=False):
-    if low_vram or os.environ.get("TIANYI_MLU_WAN_CAMERA_LOW_VRAM") == "1":
+def prepare_server(work, config, *, low_vram=False, server_args=None):
+    if server_args is not None:
+        config["server_args"] = list(server_args)
+    elif low_vram or os.environ.get("TIANYI_MLU_WAN_CAMERA_LOW_VRAM") == "1":
         config["server_args"] = [
             "--disable-dynamic-vram",
             "--lowvram",
@@ -25,7 +27,7 @@ def prepare_server(work, config, *, low_vram=False):
     headless_server(work, config)
 
 
-def run(model, description, *, format_prompt=str):
+def run(model, description, *, format_prompt=str, server_args=None):
     run_image_to_video(
         MODELS / model,
         description,
@@ -35,7 +37,7 @@ def run(model, description, *, format_prompt=str):
         seed_field="seed",
         save_node="15",
         copy_input=True,
-        prepare_adapter=prepare_server,
+        prepare_adapter=partial(prepare_server, server_args=server_args),
         format_prompt=format_prompt,
     )
 

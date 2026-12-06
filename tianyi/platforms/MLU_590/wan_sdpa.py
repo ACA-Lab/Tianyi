@@ -5,7 +5,10 @@ import os
 import torch
 from torch.nn.functional import scaled_dot_product_attention
 
-LOW_VRAM = os.environ.get("TIANYI_MLU_WAN_CAMERA_LOW_VRAM") == "1"
+ADAPTIVE_WORKSPACE = (
+    os.environ.get("TIANYI_MLU_WAN_CAMERA_LOW_VRAM") == "1"
+    or os.environ.get("TIANYI_MLU_WAN_SDPA_ADAPTIVE") == "1"
+)
 
 
 def query_chunked_sdpa(
@@ -43,7 +46,7 @@ def query_chunked_sdpa(
         return scaled_dot_product_attention(q, k, v, attn_mask=attn_mask, **options)
 
     budget = 6 << 30
-    if LOW_VRAM:
+    if ADAPTIVE_WORKSPACE:
         free, _ = torch.mlu.mem_get_info(q.device)
         budget = max(1 << 29, min(4 << 30, free // 5))
     chunk = max(64, min(tokens, budget // bytes_per_query)) // 64 * 64
@@ -59,14 +62,14 @@ def query_chunked_sdpa(
                 if mask is not None and mask.ndim >= 2 and mask.shape[-2] != 1:
                     mask = mask[..., start:stop, :]
                 query = q[..., start:stop, :]
-                if not LOW_VRAM:
+                if not ADAPTIVE_WORKSPACE:
                     query = query.contiguous()
                 output[..., start:stop, :] = scaled_dot_product_attention(
                     query, k, v, attn_mask=mask, **options
                 )
             return output
         except torch.OutOfMemoryError:
-            if not LOW_VRAM or chunk <= 64:
+            if not ADAPTIVE_WORKSPACE or chunk <= 64:
                 raise
         torch.mlu.empty_cache()
         chunk = max(64, chunk // 2)
