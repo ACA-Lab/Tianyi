@@ -339,3 +339,6 @@ RUN . /tmp/evaluator-sources.env \
     && mkdir -p "$third_party" \
     && ln -s /opt/cotracker/cotracker "$third_party/cotracker" \
     && rm /tmp/evaluator-sources.env /tmp/cotracker.tar.gz
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
+    lmdb==1.6.2 pyarrow==19.0.1 pillow==12.3.0

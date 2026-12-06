@@ -6,6 +6,12 @@ Generate the model's recorded number of images using consecutive seeds starting 
 python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo
 ```
 
+For Shoe Generator on C500, set `MUXI_RENDER_DEVICE` to the allocated render node and run the same footwear benchmark in the shared C500 image. [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
+
+```bash
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model shoe_generator
+```
+
 | Reference | Frozen evaluation inputs | Reported metrics |
 | --- | --- | --- |
 | CIFAR-10 | The first 100 records per class from the official Python test batch. The decoder keeps the original 32 × 32 RGB pixels. [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) | FID and polynomial KID versus 1,000 real images |
