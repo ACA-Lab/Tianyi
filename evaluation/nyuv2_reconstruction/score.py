@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from importlib import import_module
 from pathlib import Path
 
 import numpy as np
@@ -9,11 +10,7 @@ import torch
 from scipy.ndimage import correlate1d
 
 from evaluation.nyuv2 import labeled_frames, rgb_frame
-from tianyi.models.emu35_vision_tokenizer.infer import (
-    load_model,
-    prepare_image,
-    reconstruct,
-)
+from tianyi.models.emu35_vision_tokenizer.infer import prepare_image
 
 
 def rgb_metrics(reference, result):
@@ -45,10 +42,16 @@ def rgb_metrics(reference, result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["emu35_vision_tokenizer"], required=True)
+    parser.add_argument(
+        "--model-package",
+        choices=("tianyi.models", "tianyi.platforms.MLU_590"),
+        default="tianyi.models",
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     torch.set_num_threads(4)
-    model = load_model()
+    infer = import_module(f"{args.model_package}.{args.model}.infer")
+    model = infer.load_model()
     indices = json.loads(Path(__file__).with_name("indices.json").read_text())
     scores = []
     with (
@@ -57,7 +60,7 @@ def main():
     ):
         for index in indices:
             reference = prepare_image(rgb_frame(source, index))
-            result, tokens = reconstruct(model, reference)
+            result, tokens = infer.reconstruct(model, reference)
             result.save(args.output_dir / f"{index:04d}.png")
             np.save(args.output_dir / f"{index:04d}_tokens.npy", tokens)
             row = rgb_metrics(reference, result)

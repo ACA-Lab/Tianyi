@@ -1220,4 +1220,18 @@ RUN root=/opt/tianyi/image-gen-aux && mkdir -p "$root" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
         --target /opt/tianyi/parquet19 pyarrow==19.0.1
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/emu35 && mkdir -p "$root/emu35" \
+    && url="$HF_ENDPOINT/BAAI/Emu3.5-VisionTokenizer/resolve/$EMU35_VQ_REVISION" \
+    && for file in configuration_emu3p5visionvq.py modeling_emu3p5visionvq.py; do \
+        curl -fsSL --retry 3 "$url/$file" -o "$root/emu35/$file" || exit 1; \
+    done \
+    && (cd "$root/emu35" && printf '%s\n' \
+        'e70ed20e2bac63448cc5b665d27a5783ba07e20d0569e0aa3c466a3edb6e55e0  configuration_emu3p5visionvq.py' \
+        'defa797e94651c95169d2506cb638708a0a43dce23232551df3503100f0a46c5  modeling_emu3p5visionvq.py' \
+        | sha256sum -c -) \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/emu35/LICENSE" \
+    && PYTHONPATH="$root:/opt/tianyi/renderformer/deps" "$MLU_PYTHON" \
+        -c 'import h5py; from emu35.modeling_emu3p5visionvq import Emu3p5VisionVQModel'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
