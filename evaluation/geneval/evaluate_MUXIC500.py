@@ -45,6 +45,7 @@ def main():
             "live_arca_mix",
             "lumina_next_sft",
             "majicmix_realistic_v6",
+            "nitrofusion_realism",
             "openfree_flux_korea_palace",
             "photorealistic_fuen_v1",
             "pony_diffusion",
