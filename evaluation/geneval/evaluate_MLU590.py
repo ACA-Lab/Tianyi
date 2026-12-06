@@ -10,18 +10,26 @@ from pathlib import Path
 from evaluate import PROMPTS, ROOT, record_refusals, summarize, write_requests
 
 MODELS = ROOT / "tianyi/platforms/MLU_590"
-SCORER = (ROOT / "scripts/run_mlu590.sh", "--score")
+CONTAINER = ROOT / "scripts/run_mlu590.sh"
+SCORER = (CONTAINER, "--score")
 
 
 def evaluate(model, directory, count):
     config_path = ROOT / "tianyi/models" / model / "config.json"
     config = json.loads(config_path.read_text())
+    platform = MODELS / model / "config.json"
+    options = json.loads(platform.read_text()) if platform.is_file() else {}
+    scorer = (
+        (CONTAINER, "--geneval-cpu")
+        if options.get("geneval_device") == "cpu"
+        else SCORER
+    )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     directory.mkdir(parents=True, exist_ok=True)
 
     read_prompts = f"import sys; sys.stdout.write(open({PROMPTS!r}).read())"
     metadata = subprocess.check_output(
-        [*SCORER, "-c", read_prompts], env=env, text=True
+        [*scorer, "-c", read_prompts], env=env, text=True
     ).splitlines()
     indices = config.get("geneval_rows", range(count))
     prompts = [json.loads(metadata[index]) for index in indices[:count]]
@@ -41,7 +49,7 @@ def evaluate(model, directory, count):
     if fixture:
         run(
             [
-                *SCORER,
+                *scorer,
                 "-m",
                 "evaluation.geneval.coco_references",
                 Path("evaluation/geneval") / fixture,
@@ -51,7 +59,7 @@ def evaluate(model, directory, count):
     run([MODELS / model / "run.sh", "--requests", requests])
     run(
         [
-            *SCORER,
+            *scorer,
             "-m",
             "evaluation.geneval._detect",
             "/outputs/images",

@@ -1,0 +1,26 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -48,0 +49 @@
++neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
+@@ -1425 +1426 @@
+-    elif is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel):
++    elif is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina):
+@@ -1549 +1550 @@
+-    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel)):
++    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina)):
+@@ -2077 +2078 @@
+-    if flux_gguf and is_mlu() and (device is None or is_device_type(device, "mlu")):
++    if (flux_gguf or neta_lumina) and is_mlu() and (device is None or is_device_type(device, "mlu")):
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -516,0 +517,10 @@
++    target = torch.device(device) if device is not None else position_ids.device
++    if target.type == "mlu" and os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1":
++        # Keep the Gemma rotary tables in FP32 while avoiding MLU scalar power.
++        tables = precompute_freqs_cis(
++            head_dim, position_ids.cpu(), theta, rope_scale, rope_dims, "cpu", interleaved_mrope
++        )
++        if isinstance(tables, tuple):
++            return tuple(table.to(target) for table in tables)
++        return [tuple(table.to(target) for table in axis) for axis in tables]
++

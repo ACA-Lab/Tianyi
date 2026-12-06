@@ -266,6 +266,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/stylegan3-omniart:/workspace)
         shift
         ;;
+    --geneval-cpu)
+        devices=()
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
+            -e TORCH_DEVICE_BACKEND_AUTOLOAD=0 -e TIANYI_GENEVAL_DEVICE=cpu
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+        shift
+        ;;
     --score)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
         shift
@@ -384,6 +391,11 @@ case "${1:-}" in
     --comfy-moefussion)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_MLU_MOEFUSSION=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
+    --comfy-neta-lumina)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_MLU_NETA_LUMINA=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
     --comfy-zeta-chroma)
