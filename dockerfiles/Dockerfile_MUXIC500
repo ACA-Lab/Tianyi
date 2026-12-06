@@ -294,3 +294,13 @@ RUN . /tmp/evaluator-sources.env \
     && curl -fsSL "https://codeload.github.com/facebookresearch/dino/tar.gz/$DINO_REVISION" -o /tmp/dino.tar.gz \
     && tar -xf /tmp/dino.tar.gz -C /opt/dino --strip-components=1 --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
     && rm -rf /tmp/detectron /tmp/dino.tar.gz /tmp/evaluator-sources.env /tmp/requirements-vbench.txt /tmp/vbench-venv.txt
+
+COPY lumina-next.env lumina-next-vae.patch /tmp/
+RUN . /tmp/lumina-next.env \
+    && root=/opt/tianyi/lumina-next && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Alpha-VLLM/Lumina-T2X/tar.gz/$LUMINA_NEXT_REVISION" -o /tmp/lumina-next.tar.gz \
+    && tar -xzf /tmp/lumina-next.tar.gz --strip-components=1 -C "$root" \
+        "Lumina-T2X-$LUMINA_NEXT_REVISION/lumina_next_t2i" "Lumina-T2X-$LUMINA_NEXT_REVISION/LICENSE" \
+    && patch -d "$root" -p1 < /tmp/lumina-next-vae.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" click==8.5.0 fairscale==0.4.13 torchdiffeq==0.2.5 \
+    && rm /tmp/lumina-next.tar.gz /tmp/lumina-next.env /tmp/lumina-next-vae.patch

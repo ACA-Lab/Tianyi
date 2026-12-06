@@ -39,6 +39,7 @@ def main():
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
             "live_arca_mix",
+            "lumina_next_sft",
             "pony_diffusion_v2",
             "pony_diffusion_v4",
             "proteus_v0_4",
