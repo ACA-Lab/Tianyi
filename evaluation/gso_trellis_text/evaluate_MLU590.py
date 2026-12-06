@@ -12,7 +12,9 @@ FIXTURES = Path(__file__).with_name("fixtures.json")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("trellis_text_base",))
+    parser.add_argument(
+        "--model", required=True, choices=("trellis_text_base", "trellis_text_large")
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "gso-mlu590"
