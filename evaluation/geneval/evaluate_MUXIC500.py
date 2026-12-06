@@ -25,6 +25,7 @@ def main():
             "clandestine_xl_1_0",
             "common_canvas_xl_c",
             "cyberrealistic_xl",
+            "dungeons_and_diffusion",
             "calcuis_hidream_i1_full_q4_k_m",
             "calcuis_lumina2_q4_k_m",
             "falai_flux2_dev_turbo_q8_0",
