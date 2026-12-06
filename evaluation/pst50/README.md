@@ -10,6 +10,7 @@ Build the shared image and set `MUXI_RENDER_DEVICE` using the [C500 setup](../..
 
 ```sh
 python3 -m evaluation.pst50.evaluate_MUXIC500 --model qwen_light_migration
+python3 -m evaluation.pst50.evaluate_MUXIC500 --model qwen_2511_style_transfer
 ```
 
-Requests, edited images and Judge scores are written to `outputs/qwen_light_migration/pst50_muxic500/`.
+Requests, edited images and Judge scores are written to `outputs/<model>/pst50_muxic500/`.

@@ -17,15 +17,18 @@ PST50 = {
 }
 
 
-def style_rubric(original, schema, roles):
-    rubric = judge_prompt(original, schema)
-    role_order = "; ".join(
+def describe_roles(roles):
+    return "; ".join(
         f"{index}. {name}: {description}"
         for index, (name, description) in enumerate(roles.items(), 1)
     )
+
+
+def style_rubric(original, schema, roles):
+    rubric = judge_prompt(original, schema)
     rubric["text"] = rubric["text"].replace(
         "an input image, a reference style, and the styled result.",
-        f"named reference inputs in this order: {role_order}. The final image is the generated styled result.",
+        f"named reference inputs in this order: {describe_roles(roles)}. The final image is the generated styled result.",
     )
     return rubric
 
@@ -43,6 +46,9 @@ def prepare(count, settings, output):
     inputs.mkdir(parents=True, exist_ok=True)
     edit_type = settings.get("edit_type", "style")
     rubric = settings.get("rubric") or default_rubric(settings["roles"])
+    rubric["text"] = rubric["text"].replace(
+        "<role_order_description>", describe_roles(settings["roles"])
+    )
     (output / "rubrics.json").write_text(json.dumps({edit_type: rubric}))
 
     with (output / "requests.jsonl").open("w") as requests:

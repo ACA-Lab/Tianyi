@@ -32,7 +32,7 @@ def main(
     ),
     benchmark="imgedit",
     settings=None,
-    judge_env=None,
+    judge_pythonpaths=None,
     judge_device_map="cuda:0",
 ):
     output_name = benchmark if benchmark.endswith("50") else f"{benchmark}50"
@@ -77,7 +77,10 @@ def main(
         ]
         if args.judge_dir:
             judge.extend(["--model-dir", args.judge_dir])
-        subprocess.run(judge, env={**env, **(judge_env or {})}, check=True)
+        pythonpath = (judge_pythonpaths or {}).get(args.model)
+        if pythonpath:
+            env["TIANYI_MUXI_PYTHONPATH"] = pythonpath
+        subprocess.run(judge, env=env, check=True)
 
 
 if __name__ == "__main__":
