@@ -113,3 +113,8 @@ RUN printf '%s  %s\n' b5b490bdec6d404d8db397f7bb7639d5d4d78f68677e90f9e3bc495d89
         onnxruntime==1.20.1 fashn-human-parser==0.1.1 opencv-python-headless==4.9.0.80 \
         matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 fonttools==4.53.1 \
         kiwisolver==1.4.5 pyparsing==3.1.4
+
+RUN source=https://raw.githubusercontent.com/nftblackmagic/catvton-flux/59dd165375c94313838c928cae0a9c22a6a25e90 \
+    && mkdir -p /opt/tianyi/catvton \
+    && curl -fsSL "$source/tryon_inference.py" -o /opt/tianyi/catvton/tryon_inference.py \
+    && curl -fsSL "$source/LICENSE" -o /opt/tianyi/catvton/LICENSE

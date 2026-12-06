@@ -13,3 +13,9 @@ Run FASHN VTON 1.5 on the same person and unpaired garment references as A100. [
 ```sh
 python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model fashn_vton_15
 ```
+
+Run CATVTON-FLUX beta on the same person, agnostic mask and unpaired garment as A100. [C500 inference setup](../../tianyi/platforms/MUXI_C500/catvton_flux_beta/README.md)
+
+```sh
+python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model catvton_flux_beta
+```
