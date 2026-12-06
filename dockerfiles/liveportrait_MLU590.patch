@@ -1,0 +1,17 @@
+--- a/src/live_portrait_wrapper.py
++++ b/src/live_portrait_wrapper.py
+@@ -33,2 +33,4 @@
+             self.device = 'cpu'
++        elif hasattr(torch, 'mlu') and torch.mlu.is_available():
++            self.device = 'mlu:' + str(self.device_id)
+         else:
+@@ -73,3 +75,3 @@
+         else:
+-            ctx = torch.autocast(device_type=self.device[:4], dtype=torch.float16,
++            ctx = torch.autocast(device_type=self.device.split(':', 1)[0], dtype=torch.float16,
+                                  enabled=self.inference_cfg.flag_use_half_precision)
+--- a/src/live_portrait_pipeline.py
++++ b/src/live_portrait_pipeline.py
+@@ -39 +39 @@
+-        self.cropper: Cropper = Cropper(crop_cfg=crop_cfg)
++        self.cropper: Cropper = Cropper(crop_cfg=crop_cfg, flag_force_cpu=True)

@@ -1356,4 +1356,29 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --target /opt/tianyi/maxim-expor
         tensorflow-cpu==2.17.1 tf2onnx==1.16.1 onnx==1.17.0 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/maxim onnx==1.17.0
 
+ARG LIVEPORTRAIT_REVISION=9b294b3d0536135442ea73cb01e6cb3ca7029dd3
+COPY liveportrait_MLU590.patch /tmp/
+RUN root=/opt/tianyi/liveportrait && mkdir -p "$root" \
+    && source="LivePortrait-$LIVEPORTRAIT_REVISION" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/KlingAIResearch/LivePortrait/tar.gz/$LIVEPORTRAIT_REVISION" -o /tmp/liveportrait.tgz \
+    && tar -xzf /tmp/liveportrait.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/liveportrait_MLU590.patch \
+    && rm /tmp/liveportrait.tgz /tmp/liveportrait_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        onnx==1.17.0 onnxruntime==1.20.1 protobuf==5.29.3 \
+        coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==25.2.10 \
+        imageio==2.37.0 imageio-ffmpeg==0.6.0 opencv-python-headless==4.11.0.86 \
+        albumentations==1.4.24 albucore==0.0.23 simsimd==6.2.1 stringzilla==3.11.3 \
+        easydict==1.13 pykalman==0.9.7 scikit-image==0.25.2 tifffile==2025.2.18 \
+        tyro==0.8.5 docstring-parser==0.16 shtab==1.7.1 \
+        rich==13.7.1 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.18.0 \
+    && build=$(mktemp -d) \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$build" \
+        Cython==3.0.11 setuptools==75.8.0 wheel==0.45.1 \
+    && PYTHONPATH="$build" "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
+        --no-build-isolation --target "$root/deps" insightface==0.7.3 \
+    && rm -r "$build" \
+    && PYTHONPATH="$root:$root/deps" "$MLU_PYTHON" -c \
+        'from src.live_portrait_pipeline import LivePortraitPipeline; from insightface.app import FaceAnalysis'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
