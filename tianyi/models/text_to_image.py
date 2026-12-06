@@ -28,6 +28,7 @@ def run_cli(
     *,
     generate=generate_image,
     allow_negative_prompt=False,
+    sampling_overrides=None,
 ):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -65,6 +66,8 @@ def run_cli(
 
     config = json.loads(config_path.read_text())
     sampling = config["sampling"]
+    if sampling_overrides:
+        sampling.update(sampling_overrides)
     if args.negative_prompt is not None:
         sampling["negative_prompt"] = args.negative_prompt
     pipe = load_pipeline(config)
