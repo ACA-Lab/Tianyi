@@ -1829,13 +1829,16 @@ FROM geometry_build AS lhm_build
 COPY lhm-sources.env build-lhm-wheels.sh /opt/tianyi/
 RUN sh /opt/tianyi/build-lhm-wheels.sh
 
-FROM geometry_build AS llama_build
+FROM geometry_build AS ggml_toolchain
+RUN python -m pip install cmake==3.30.5 \
+    && echo "$CUDA_HOME/targets/x86_64-linux/lib" > /etc/ld.so.conf.d/cuda-toolkit.conf \
+    && ldconfig
+
+FROM ggml_toolchain AS llama_build
 # llama.cpp's multiple-choice backend for the original A100 Q4_K_M evaluation.
 COPY llama-choice-log.patch /tmp/llama-choice-log.patch
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/llama-b4132 \
-    && echo "$CUDA_HOME/targets/x86_64-linux/lib" > /etc/ld.so.conf.d/cuda-toolkit.conf && ldconfig \
-    && python -m pip install cmake==3.30.5 \
     && mkdir -p /tmp/llama-src "$root" \
     && curl -fsSL "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/$LLAMA_B4132_REVISION" -o /tmp/llama.tgz \
     && tar -xzf /tmp/llama.tgz --strip-components=1 -C /tmp/llama-src \
@@ -1848,10 +1851,9 @@ RUN . /opt/tianyi/model-sources.env \
     && cp /tmp/llama-src/LICENSE "$root/" \
     && rm -rf /tmp/llama-src /tmp/llama-build /tmp/llama.tgz /tmp/llama-choice-log.patch
 
-FROM geometry_build AS llama_vision_build
+FROM ggml_toolchain AS llama_vision_build
 ARG LLAMA_VISION_REVISION=836d57176dc699a726c55418e4f96b8ca628e1bf
 RUN root=/opt/tianyi/llama-vision && mkdir -p /tmp/llama-src "$root" \
-    && python -m pip install cmake==3.30.5 \
     && curl -fsSL "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/$LLAMA_VISION_REVISION" \
         | tar xz -C /tmp/llama-src --strip-components=1 \
     && cmake -S /tmp/llama-src -B /tmp/llama-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-10 \
@@ -1863,7 +1865,7 @@ RUN root=/opt/tianyi/llama-vision && mkdir -p /tmp/llama-src "$root" \
         /tmp/llama-build/bin/lib*.so* /tmp/llama-src/LICENSE "$root/" \
     && rm -rf /tmp/llama-src /tmp/llama-build
 
-FROM llama_build AS sd_cpp_build
+FROM ggml_toolchain AS sd_cpp_build
 # Build the image API used by the Ideogram 4 A100 run.
 RUN . /opt/tianyi/model-sources.env \
     && src=/tmp/sd-cpp && dst=/opt/tianyi/sd-cpp \
@@ -1881,7 +1883,7 @@ RUN . /opt/tianyi/model-sources.env \
     && cp "$src/ggml/src/ggml-cuda/sageattention/LICENSE" "$dst/notices/sageattention.txt" \
     && rm -rf /tmp/sd-build "$src"
 
-FROM geometry_build AS trellis_cpp_build
+FROM ggml_toolchain AS trellis_cpp_build
 ARG TRELLIS_CPP_REVISION=c0bed38c1578f7e36e3e50c8ff1e38fa0d47583f
 ARG TRELLIS_CPP_GGML_REVISION=f8697b33795db2ee6a2569b40853ca6aaa69f9b9
 RUN src=/tmp/trellis-cpp && dst=/opt/tianyi/trellis-cpp \
@@ -1890,7 +1892,6 @@ RUN src=/tmp/trellis-cpp && dst=/opt/tianyi/trellis-cpp \
         | tar xz -C "$src" --strip-components=1 \
     && curl -fsSL "https://codeload.github.com/pwilkin/ggml/tar.gz/$TRELLIS_CPP_GGML_REVISION" \
         | tar xz -C "$src/thirdparty/ggml" --strip-components=1 \
-    && python -m pip install cmake==3.30.5 \
     && sed -i 's/target_link_libraries(trellis-cli PRIVATE trellis_core)/target_link_libraries(trellis-cli PRIVATE trellis_core pthread CUDA::cuda_driver)/' "$src/CMakeLists.txt" \
     && cmake -S "$src" -B /tmp/trellis-cpp-build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=80 -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-10 \
@@ -2050,6 +2051,18 @@ COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/ffmpeg44
 FROM scratch AS bonsai_mlx_artifacts
 COPY --from=bonsai_mlx_build /opt/bonsai-mlx /opt/bonsai-mlx
 COPY --from=bonsai_mlx_build /opt/tianyi/bonsai-native /opt/tianyi/bonsai-native
+
+FROM scratch AS llama_artifacts
+COPY --from=llama_build /opt/tianyi/llama-b4132 /opt/tianyi/llama-b4132
+
+FROM scratch AS llama_vision_artifacts
+COPY --from=llama_vision_build /opt/tianyi/llama-vision /opt/tianyi/llama-vision
+
+FROM scratch AS sd_cpp_artifacts
+COPY --from=sd_cpp_build /opt/tianyi/sd-cpp /opt/tianyi/sd-cpp
+
+FROM scratch AS trellis_cpp_artifacts
+COPY --from=trellis_cpp_build /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
 
 FROM geometry_source
 COPY --from=dfloat11_build /opt/tianyi/dfloat11 /opt/tianyi/dfloat11
@@ -2243,13 +2256,13 @@ RUN root=/opt/tianyi/krea2-diffsynth \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/mmlu-t5gemma" /opt/sdxs/bin/python -c "from diffsynth.pipelines.krea2 import Krea2Pipeline"
 LABEL io.github.aca-lab.tianyi.krea2-diffsynth=1
 
-COPY --from=trellis_cpp_build /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
+COPY --from=trellis_cpp_artifacts /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
 LABEL io.github.aca-lab.tianyi.trellis-cpp=1
 
-COPY --from=sd_cpp_build /opt/tianyi/sd-cpp /opt/tianyi/sd-cpp
+COPY --from=sd_cpp_artifacts /opt/tianyi/sd-cpp /opt/tianyi/sd-cpp
 LABEL io.github.aca-lab.tianyi.sd-cpp=1
 
-COPY --from=llama_build /opt/tianyi/llama-b4132 /opt/tianyi/llama-b4132
+COPY --from=llama_artifacts /opt/tianyi/llama-b4132 /opt/tianyi/llama-b4132
 LABEL io.github.aca-lab.tianyi.llama-b4132=1
 
 RUN /opt/python310/bin/python -m pip install --no-deps --no-build-isolation --target /opt/tianyi/autoawq autoawq==0.2.9 \
@@ -3913,7 +3926,7 @@ RUN root=/opt/tianyi/dreamomni2 \
     && rm /tmp/dreamomni2.tgz
 LABEL io.github.aca-lab.tianyi.dreamomni2=1
 
-COPY --from=llama_vision_build /opt/tianyi/llama-vision /opt/tianyi/llama-vision
+COPY --from=llama_vision_artifacts /opt/tianyi/llama-vision /opt/tianyi/llama-vision
 LABEL io.github.aca-lab.tianyi.dreamomni2-gguf=1 \
       io.github.aca-lab.tianyi.llama-mtmd=1
 

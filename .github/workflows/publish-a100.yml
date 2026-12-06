@@ -23,7 +23,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [candle_video, turbowan13, trellis2, triplanegaussian, transformer_engine, pmrf_natten, isotropic3d, mvsplat_raster, ffmpeg44, xpose, bonsai_mlx]
+        target:
+          [
+            candle_video, turbowan13, trellis2, triplanegaussian, transformer_engine, pmrf_natten,
+            isotropic3d, mvsplat_raster, ffmpeg44, xpose, bonsai_mlx, llama, llama_vision, sd_cpp, trellis_cpp,
+          ]
     env:
       CACHE: ghcr.io/aca-lab/tianyi:a100-cu124
       TARGET: ${{ matrix.target }}
@@ -40,6 +44,11 @@ jobs:
             --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
           cache=(--cache-from "type=registry,ref=$CACHE-buildcache")
           cache+=(--cache-from "type=registry,ref=$CACHE-${TARGET}_build-cache")
+          case "$TARGET" in
+            llama|llama_vision|sd_cpp|trellis_cpp)
+              cache+=(--cache-from "type=registry,ref=$CACHE-isotropic3d_build-cache")
+              ;;
+          esac
           if [ "$TARGET" = turbowan13 ]; then
             cache+=(--cache-from "type=registry,ref=$CACHE-turbodiffusion_flash_build-cache")
           fi
@@ -73,7 +82,8 @@ jobs:
         if: inputs.cuda == 'cu124'
         run: |
           contexts=()
-          for target in candle_video turbowan13 trellis2 triplanegaussian transformer_engine pmrf_natten isotropic3d mvsplat_raster ffmpeg44 xpose bonsai_mlx; do
+          for target in candle_video turbowan13 trellis2 triplanegaussian transformer_engine pmrf_natten \
+                        isotropic3d mvsplat_raster ffmpeg44 xpose bonsai_mlx llama llama_vision sd_cpp trellis_cpp; do
             contexts+=(--build-context "${target}_artifacts=docker-image://$IMAGE-build-$target")
           done
           docker buildx build --builder tianyi-a100 --push --progress plain "${contexts[@]}" \
