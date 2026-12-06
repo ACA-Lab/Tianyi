@@ -24,6 +24,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/genforce:/workspace)
         shift
         ;;
+    --ambientmix)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_MLU_WAN_SDPA_ADAPTIVE=1 -e PYTHONPATH=/opt/tianyi/div2k-dat:/workspace)
+        shift
+        ;;
     --aura-sr)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
