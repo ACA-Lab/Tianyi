@@ -16,6 +16,7 @@ def main(
         "radames_instruct_pix2pix",
         "sd2_inpainting",
         "sd_turbo_img2img",
+        "flux1_fill_dev",
     ),
     benchmark="imgedit",
 ):

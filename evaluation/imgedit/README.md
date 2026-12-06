@@ -49,6 +49,12 @@ Run [SD-Turbo on C500](../../tianyi/platforms/MUXI_C500/sd_turbo_img2img/README.
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model sd_turbo_img2img
 ```
 
+Run [FLUX.1 Fill Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_fill_dev/README.md) with a full-frame mask on the same subset.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_fill_dev
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh
