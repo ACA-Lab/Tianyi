@@ -36,6 +36,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model common_canvas_xl_c
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_xl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dungeons_and_diffusion
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model emi
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512_lightning_4step
