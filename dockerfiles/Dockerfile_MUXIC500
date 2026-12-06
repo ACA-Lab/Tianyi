@@ -56,10 +56,14 @@ RUN printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b
     --target /opt/tianyi/comfyui torchsde==0.2.6
 
 ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/93810483a4739a1588236919a3128d3070244146 /tmp/comfyui-0.37.tar.gz
+ADD https://codeload.github.com/city96/ComfyUI-GGUF/tar.gz/6ea2651e7df66d7585f6ffee804b20e92fb38b8a /tmp/comfyui-gguf.tar.gz
 COPY layerstyle.env layerstyle_geometry.py /tmp/
 RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13e651af /tmp/comfyui-0.37.tar.gz | sha256sum -c - \
+    && printf '%s  %s\n' 688126d5c2b8c4ff061f56b23c3c6791ac01dc366e98d41ef1aaef374c36f283 /tmp/comfyui-gguf.tar.gz | sha256sum -c - \
     && mkdir -p /opt/ComfyUI-0.37 /opt/tianyi/layerstyle-nodes/geometry \
     && tar -xzf /tmp/comfyui-0.37.tar.gz --strip-components=1 -C /opt/ComfyUI-0.37 \
+    && mkdir -p /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF \
+    && tar -xzf /tmp/comfyui-gguf.tar.gz --strip-components=1 -C /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF \
     && . /tmp/layerstyle.env \
     && node=/opt/tianyi/layerstyle-nodes/geometry \
     && url="https://raw.githubusercontent.com/chflame163/ComfyUI_LayerStyle/$LAYERSTYLE_REVISION" \
@@ -67,10 +71,10 @@ RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13
     && curl -fsSL "$url/py/imagefunc.py" -o /tmp/layerstyle-functions.py \
     && curl -fsSL "$url/LICENSE" -o "$node/LICENSE" \
     && python3 /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py "$node/imagefunc.py" \
-    && rm /tmp/comfyui-0.37.tar.gz /tmp/layerstyle.env /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py \
+    && rm /tmp/comfyui-0.37.tar.gz /tmp/comfyui-gguf.tar.gz /tmp/layerstyle.env /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-0.37 \
     av==17.0.0 comfy-kitchen==0.2.35 comfy-aimdo==0.5.5 simpleeval==1.0.3 blake3==1.0.8 \
-    kornia==0.7.2 kornia-rs==0.1.9
+    gguf==0.13.0 kornia==0.7.2 kornia-rs==0.1.9
 
 ADD https://codeload.github.com/djghosh13/geneval/tar.gz/af4902f24d3ca90ebbb446dd9891a59e0f82725f /tmp/geneval.tar.gz
 ADD https://files.pythonhosted.org/packages/88/ef/862b968b07ae49c21e4d71984e5e9da887d24ab117e40980405b8e228d1d/mmcv-1.7.2.tar.gz /tmp/mmcv.tar.gz
