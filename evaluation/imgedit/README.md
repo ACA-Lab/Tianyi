@@ -163,6 +163,12 @@ Run [FLUX.2 Klein Base 9B on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_base_9b_edit
 ```
 
+Run [Unsloth FLUX.1 Kontext GGUF on C500](../../tianyi/platforms/MUXI_C500/unsloth_kontext_gguf/README.md) with the Q4_K_M checkpoint and original reference images.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model unsloth_kontext_gguf
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash
