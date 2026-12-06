@@ -1,36 +1,36 @@
 """Export the public White-box SavedModel for C500 inference."""
 
-import argparse
-import json
 import subprocess
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import onnx
+from filelock import FileLock
+from huggingface_hub import snapshot_download
+from huggingface_hub.constants import HF_HOME
 from onnx import helper
 
 
 def export(saved_model, output):
-    with TemporaryDirectory(dir=output.parent) as directory:
-        graph_path = Path(directory) / "whitebox.onnx"
-        subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "tf2onnx.convert",
-                "--saved-model",
-                str(saved_model),
-                "--signature_def",
-                "serving_default",
-                "--opset",
-                "15",
-                "--output",
-                str(graph_path),
-            ],
-            check=True,
-        )
-        model = onnx.load(graph_path)
+    graph_path = output.with_name("whitebox.onnx")
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "tf2onnx.convert",
+            "--saved-model",
+            str(saved_model),
+            "--signature_def",
+            "serving_default",
+            "--opset",
+            "15",
+            "--output",
+            str(graph_path),
+        ],
+        check=True,
+    )
+    model = onnx.load(graph_path)
 
     resize_nodes = [node for node in model.graph.node if node.op_type == "Resize"]
     for node, name in zip(resize_nodes, ("Resize__120", "Resize__165"), strict=True):
@@ -56,19 +56,14 @@ def export(saved_model, output):
     onnx.save(model, output)
 
 
-def main():
-    from huggingface_hub import snapshot_download
-
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
-
-    tianyi = Path(__file__).resolve().parents[3]
-    config = tianyi / "models/whitebox_cartoonizer/config.json"
-    snapshot = json.loads(config.read_text())["snapshot"]
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    export(snapshot_download(**snapshot), args.output)
-
-
-if __name__ == "__main__":
-    main()
+def prepare_checkpoint(snapshot):
+    directory = Path(HF_HOME) / "tianyi" / "whitebox_cartoonizer" / snapshot["revision"]
+    directory.mkdir(parents=True, exist_ok=True)
+    checkpoint = directory / "whitebox_explicit_even_pad.onnx"
+    with FileLock(f"{checkpoint}.lock"):
+        if not checkpoint.is_file():
+            with TemporaryDirectory(dir=directory) as work:
+                output = Path(work) / checkpoint.name
+                export(snapshot_download(**snapshot), output)
+                output.replace(checkpoint)
+    return checkpoint

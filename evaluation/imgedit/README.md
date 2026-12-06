@@ -16,7 +16,7 @@ For a model-specific protocol on these 50 images, the model directory can includ
 
 ## MUXI C500
 
-Build the C500 image and set `TIANYI_ASSET_DIR` and `MUXI_RENDER_DEVICE` as shown in the [White-box Cartoonizer setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md).
+Build the C500 image and set `MUXI_RENDER_DEVICE` as shown in the [White-box Cartoonizer setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md).
 
 ```sh
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model whitebox_cartoonizer

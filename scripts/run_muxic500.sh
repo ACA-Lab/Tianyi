@@ -27,5 +27,5 @@ fi
 mkdir -p "$outputs" "$cache"
 exec docker run --rm --shm-size 8g "${runtime[@]}" \
     --volume "$root:/workspace:ro" --workdir /workspace \
-    --volume "$outputs:/outputs" --volume "$cache:/hf" --env HF_HOME=/hf \
+    --volume "$outputs:/outputs" --volume "$cache:/hf" --env HF_HOME=/hf --env HF_ENDPOINT \
     --env OMP_NUM_THREADS=4 --entrypoint /usr/bin/python3 "$image" -B "$@"

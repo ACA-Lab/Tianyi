@@ -8,7 +8,10 @@ import torch
 from onnx2torch import convert
 
 from tianyi.models.image_to_image import run_cli
-from tianyi.models.whitebox_cartoonizer.infer import edit
+from tianyi.models.whitebox_cartoonizer import infer as reference
+from tianyi.platforms.MUXI_C500.whitebox_cartoonizer.prepare_model import (
+    prepare_checkpoint,
+)
 
 # MACA PyTorch exposes the container's mounted C500 through torch.cuda.
 DEVICE = torch.device("cuda", 0)
@@ -25,7 +28,7 @@ class AsymmetricDouble(torch.nn.Module):
 
 
 def load_pipeline(config):
-    model = convert(onnx.load(config["checkpoint"]))
+    model = convert(onnx.load(prepare_checkpoint(config["snapshot"])))
     model.set_submodule("Resize__120", AsymmetricDouble(), strict=True)
     model.set_submodule("Resize__165", AsymmetricDouble(), strict=True)
     model.eval().to(DEVICE)
@@ -43,8 +46,8 @@ def load_pipeline(config):
 if __name__ == "__main__":
     run_cli(
         load_pipeline,
-        edit,
-        Path(__file__).with_name("config.json"),
+        reference.edit,
+        Path(reference.__file__).with_name("config.json"),
         __doc__,
         prompt_required=False,
     )
