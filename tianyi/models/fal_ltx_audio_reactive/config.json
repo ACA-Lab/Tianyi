@@ -38,5 +38,9 @@
     "1",
     "--cpu-vae"
   ],
-  "reference_audio": "reference_beat.wav"
+  "reference_audio": {
+    "filename": "reference_beat.wav",
+    "url": "https://raw.githubusercontent.com/ACA-Lab/Tianyi/10398f2136d0336599b10d45735e4614e0ea3e58806fefe65f7c9c633f26f2e2/tianyi/models/fal_ltx_audio_reactive/reference_beat.wav",
+    "sha256": "d6bddfda7d5bac1d7734cb1ce71ca562899d016210bfccd4ea862797ddbd801b"
+  }
 }

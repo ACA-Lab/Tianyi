@@ -1,6 +1,7 @@
 """Run video workflows through the ComfyUI server in the A100 image."""
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -330,9 +331,14 @@ def run_image_workflow(
             resolve=resolve,
             custom_nodes=config.get("custom_nodes"),
         )
-        if "reference_audio" in config:
-            audio = config["reference_audio"]
-            (work / "input" / audio).symlink_to(model_dir / audio)
+        if audio := config.get("reference_audio"):
+            with urlopen(audio["url"], timeout=30) as response:
+                data = response.read()
+            if hashlib.sha256(data).hexdigest() != audio["sha256"]:
+                raise ValueError(
+                    f"Unexpected reference audio contents for {audio['filename']}"
+                )
+            (work / "input" / audio["filename"]).write_bytes(data)
         if prepare_adapter:
             prepare_adapter(work, config)
         with comfy_server(

@@ -12,7 +12,7 @@ tianyi/models/ltx_audio_reactive/run.sh \
 
 For a batch, pass `--requests /outputs/requests.jsonl`. Each JSON line supplies `image`, `prompt`, `seed` and `output` as container paths or values. The adapter embeds the scene description into the four-phase audio-reactive prompt used for the A100 run.
 
-The included file `reference_beat.wav` is the original project-generated instrumental fixture. It contains 241,000 mono samples of signed 16-bit PCM at 24 kHz, with bass hits every 0.5 seconds and hi-hat hits every 0.25 seconds. Its SHA-256 is `79ec348fd47c1b482783925281893c50f59d5740cafb7eedd8a90d325ee2b971`.
+The launcher fetches the original project-generated `reference_beat.wav` and verifies its checksum. It contains 241,000 mono samples of signed 16-bit PCM at 24 kHz, with bass hits every 0.5 seconds and hi-hat hits every 0.25 seconds. [Audio fixture](https://github.com/ACA-Lab/Tianyi/blob/a246d341effc586356506c8983c10e6401e2e3fd45e954c5d8a8aa6a5b2d7894/tianyi/models/ltx_audio_reactive/reference_beat.wav)
 
 The author publishes the Audio Reactive LoRA under Apache-2.0. LTX weights and the LTXVideo plugin carry their respective LTX terms. The supplied Dockerfile obtains the ComfyUI server and the LTXVideo extension from their upstream sources and retains their license files. [LTX model license](https://huggingface.co/Lightricks/LTX-2.3/tree/c1521179de480464f366a98a9d9b2acc4cc097b9) · [ComfyUI GPL-3.0](https://github.com/Comfy-Org/ComfyUI/blob/93810483a4739a1588236919a3128d3070244146/LICENSE) · [LTXVideo license](https://github.com/Lightricks/ComfyUI-LTXVideo/blob/61ee82b23b18b6d7665c665bef47dbc270215f7d/LICENSE)
 
