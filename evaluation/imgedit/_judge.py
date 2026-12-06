@@ -1,5 +1,6 @@
 """Score source and edited images with the ImgEdit Judge and the fixed three-dimension protocol."""
 
+import argparse
 import json
 import re
 from pathlib import Path
@@ -31,9 +32,9 @@ def score_response(response, rubric):
     }
 
 
-def summarize(rows):
+def summarize(rows, *, primary_excluded=()):
     raw = round(sum(row["sample_mean"] for row in rows) / len(rows), 2)
-    return {
+    metrics = {
         "sample_count": len(rows),
         "mean_1_to_5": raw,
         "normalized": round(raw / 5, 3),
@@ -41,9 +42,21 @@ def summarize(rows):
             row["author_order_constraint_violation"] for row in rows
         ),
     }
+    if primary_excluded:
+        excluded = set(primary_excluded)
+        if not excluded < {row["sample_id"] for row in rows}:
+            raise ValueError(
+                "Primary exclusions must name a proper subset of scored images"
+            )
+        subset = [row for row in rows if row["sample_id"] not in excluded]
+        metrics["primary_subset"] = {
+            **summarize(subset),
+            "excluded_sample_ids": list(primary_excluded),
+        }
+    return metrics
 
 
-def judge(output):
+def judge(output, *, primary_excluded=()):
     import torch
     from huggingface_hub import snapshot_download
     from qwen_vl_utils import process_vision_info
@@ -146,10 +159,12 @@ def judge(output):
             out.write(json.dumps(row) + "\n")
             out.flush()
             rows.append(row)
-    metrics = summarize(rows)
+    metrics = summarize(rows, primary_excluded=primary_excluded)
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))
 
 
 if __name__ == "__main__":
-    judge(Path("/outputs"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--primary-exclude", nargs="+", default=())
+    judge(Path("/outputs"), primary_excluded=parser.parse_args().primary_exclude)

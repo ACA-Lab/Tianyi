@@ -1,6 +1,7 @@
 """Run Tianyi's fixed 50-image subset of the ImgEdit single-turn benchmark."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -32,8 +33,9 @@ def main(
     directory.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     launcher = ROOT / "scripts/run_a100.sh"
+    model = ROOT / "tianyi/models" / args.model
     benchmark_args = ["1" if args.smoke else "50"]
-    task_file = ROOT / "tianyi/models" / args.model / settings
+    task_file = model / settings
     if task_file.is_file():
         benchmark_args.append(str(task_file.relative_to(ROOT)))
     descriptions = (
@@ -55,13 +57,19 @@ def main(
     )
     subprocess.run(
         [
-            ROOT / "tianyi/models" / args.model / "run.sh",
+            model / "run.sh",
             "--requests",
             "/outputs/requests.jsonl",
         ],
         env=env,
         check=True,
     )
+    judge_args = []
+    config = model / "config.json"
+    if benchmark == "imgedit" and not args.smoke and config.is_file():
+        excluded = json.loads(config.read_text()).get("imgedit_primary_excluded_ids")
+        if excluded:
+            judge_args = ["--primary-exclude", *excluded]
     subprocess.run(
         [
             launcher,
@@ -69,6 +77,7 @@ def main(
             "python",
             "-m",
             "evaluation.imgedit._judge",
+            *judge_args,
         ],
         env=env,
         check=True,
