@@ -145,6 +145,12 @@ Run [FLUX.2 Klein 9B NVFP4 on C500](../../tianyi/platforms/MUXI_C500/flux2_klein
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_9b_nvfp4_edit
 ```
 
+Run [FLUX.2 Klein Base 4B on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_base_4b_edit/README.md) with the 50-step BF16 pipeline.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_base_4b_edit
+```
+
 Run [FLUX.2 Klein Base 4B NVFP4 on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_base_4b_nvfp4_edit/README.md) with the 20-step image-editing workflow.
 
 ```sh
