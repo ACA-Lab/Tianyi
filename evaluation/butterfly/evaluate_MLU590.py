@@ -13,6 +13,7 @@ MODELS = (
     "herooooooooo_butterflies_32",
     "hongyu_butterflies_32",
     "plants_butterflies_128",
+    "sd_class_butterflies_32",
 )
 
 

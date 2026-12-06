@@ -79,6 +79,8 @@ def run_cli(
     batch_size = config["batch_size"]
     generator_device = config.get("generator_device", device)
     mode = config.get("output_mode", "RGB")
+    if config.get("seed_global_rng", False):
+        torch.manual_seed(args.seed)
     for start in range(0, args.count, batch_size):
         positions = range(start, min(start + batch_size, args.count))
         generators = [
