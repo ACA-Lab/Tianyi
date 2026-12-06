@@ -78,6 +78,7 @@ jobs:
           done
           docker buildx build --builder tianyi-a100 --push --progress plain "${contexts[@]}" \
             --cache-from "type=registry,ref=$IMAGE-buildcache" \
+            --cache-from "type=registry,ref=$IMAGE-isotropic3d_build-cache" \
             -f dockerfiles/Dockerfile_a100_cu124 \
             --label org.opencontainers.image.source=https://github.com/ACA-Lab/Tianyi \
             --label org.opencontainers.image.revision="${GITHUB_SHA}" \

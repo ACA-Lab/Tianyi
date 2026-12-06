@@ -1447,7 +1447,8 @@ ENV PATH=/opt/python310/bin:/usr/local/cuda-12.4/bin:$PATH \
     TORCH_CUDA_ARCH_LIST=8.0 \
     MAX_JOBS=2
 RUN /opt/python310/bin/python -m pip install 'setuptools>=64' wheel ninja \
-    && curl -fsSL https://codeload.github.com/NVlabs/nvdiffrast/tar.gz/refs/tags/v0.4.0 -o /tmp/nvdiffrast.tgz \
+    && curl -fsSL --connect-timeout 20 --retry 3 \
+        https://codeload.github.com/NVlabs/nvdiffrast/tar.gz/refs/tags/v0.4.0 -o /tmp/nvdiffrast.tgz \
     && mkdir /tmp/nvdiffrast && tar -xzf /tmp/nvdiffrast.tgz --strip-components=1 -C /tmp/nvdiffrast \
     && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/wheels \
         /opt/3dtopia-xl/dva/mvp/extensions/mvpraymarch /opt/3dtopia-xl/dva/mvp/extensions/utils /tmp/nvdiffrast
