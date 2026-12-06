@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", required=True, choices=("llama_3_2_1b_instruct", "llm_jp_3_1_8b")
+        "--model",
+        required=True,
+        choices=("gemma_2b", "llama_3_2_1b_instruct", "llm_jp_3_1_8b"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
