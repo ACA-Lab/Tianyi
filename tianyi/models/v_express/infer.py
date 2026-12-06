@@ -9,6 +9,7 @@ from urllib.request import urlretrieve
 from zipfile import ZipFile
 
 from huggingface_hub import snapshot_download
+from huggingface_hub.constants import HF_HOME
 
 SOURCE = Path("/opt/tianyi/v-express")
 BUFFALO = (
@@ -123,7 +124,7 @@ def main():
                 output=args.output,
             )
         ]
-    assets = checkpoints(Path("/root/.cache/huggingface/v-express"))
+    assets = checkpoints(Path(HF_HOME) / "v-express")
     for request in requests:
         generate(assets, **request)
 

@@ -5,6 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from huggingface_hub.constants import HF_HOME
+
 FIXTURES = Path(__file__).with_name("fixtures.json")
 SHAPE = (512, 512)
 
@@ -152,7 +154,7 @@ def prepare(output):
     raw.mkdir(exist_ok=True)
     for row in cases:
         download(row, raw / f"{row['id']}.mp4")
-    face_root = face_models(Path("/root/.cache/huggingface/v-express"))
+    face_root = face_models(Path(HF_HOME) / "v-express")
     detector = FaceAnalysis(
         name="buffalo_l",
         root=str(face_root),

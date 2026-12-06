@@ -8,6 +8,8 @@ from pathlib import Path
 from shutil import move
 from tempfile import TemporaryDirectory
 
+from huggingface_hub.constants import HF_HOME
+
 from tianyi.models.longcat_avatar_mlx.weights import weights
 
 SOURCE = Path("/opt/tianyi/longcat-avatar")
@@ -103,7 +105,7 @@ def main():
                 seed=args.seed,
             )
         ]
-    model = weights(Path("/root/.cache/huggingface/longcat-avatar-cuda"))
+    model = weights(Path(HF_HOME) / "longcat-avatar-cuda")
     # Keep temporary videos on the same filesystem as their destination.
     parent = Path(requests[0]["output"]).resolve().parent
     parent.mkdir(parents=True, exist_ok=True)
