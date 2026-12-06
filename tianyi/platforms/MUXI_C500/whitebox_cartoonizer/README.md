@@ -10,7 +10,15 @@ On a MetaX host with `mx-model-adapter:3.5.3`, build the image from the reposito
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
-Put `whitebox_explicit_even_pad.onnx` from the M001779 archive and `input.jpg` in your asset directory.
+In a Python 3.10 environment, export the published Hugging Face weights to ONNX.
+
+```sh
+pip install tensorflow-cpu==2.17.1 tf2onnx==1.16.1 onnx==1.17.0 huggingface-hub==0.35.1
+python -m tianyi.platforms.MUXI_C500.whitebox_cartoonizer.prepare_model \
+  /path/to/assets/whitebox_explicit_even_pad.onnx
+```
+
+Put `input.jpg` in the same directory.
 
 ```sh
 export TIANYI_ASSET_DIR=/path/to/assets
