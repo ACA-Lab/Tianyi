@@ -1,6 +1,6 @@
-# Kenshi 01 ClipFix
+# Kenshi 01
 
-The A100 run used `KENSHI 01/KENSHI01_ClipFix.safetensors` at 512 × 512, with 50 PNDM steps, guidance 7.5 and CPU-seeded noise. The text encoder and U-Net ran in FP16 and the bundled VAE decoded in FP32. [Checkpoint](https://huggingface.co/SweetLuna/Kenshi/tree/df91362aaa3307adb89e4dec81e1f05cad5646eb)
+Converting `KENSHI01_Pruned.safetensors` reproduces the archived A100 GenEval weights for the text encoder, UNet and VAE. The single-image ComfyUI example used `ClipFix`. The GenEval launcher uses 512 × 512 images, 50 PNDM steps, guidance 7.5 and CPU-seeded noise. The text encoder and UNet run in FP16 and the bundled VAE decodes in FP32. [Checkpoint](https://huggingface.co/SweetLuna/Kenshi/blob/df91362aaa3307adb89e4dec81e1f05cad5646eb/KENSHI%2001/KENSHI01_Pruned.safetensors)
 
 ```bash
 bash tianyi/models/kenshi_01_clipfix/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
