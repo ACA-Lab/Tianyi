@@ -32,6 +32,7 @@ Build the shared image using the [C500 setup](../../tianyi/platforms/MUXI_C500/w
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_1
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model canopus_flux_ultrarealism_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model common_canvas_xl_c
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cool_japan_diffusion_2_1_0

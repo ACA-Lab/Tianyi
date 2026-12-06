@@ -18,6 +18,7 @@ def main():
             "animagine_xl_3_0",
             "animagine_xl_3_1",
             "boreal_qwen_image",
+            "canopus_flux_ultrarealism_2",
             "city96_flux_dev_q4_k_s",
             "city96_flux_schnell_q4_k_s",
             "city96_flux_lite_8b_alpha_q4_k_s",
