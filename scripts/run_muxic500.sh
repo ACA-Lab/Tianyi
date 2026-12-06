@@ -12,6 +12,9 @@ fi
 if [ -n "${TIANYI_MUXI_PYTHONPATH:-}" ]; then
     runtime+=(--env "PYTHONPATH=$TIANYI_MUXI_PYTHONPATH")
 fi
+if [ -n "${TIANYI_COMFY_ROOT:-}" ]; then
+    runtime+=(--env TIANYI_COMFY_ROOT --env TMPDIR=/outputs)
+fi
 
 if [ "${1:-}" = --cpu ]; then
     shift
