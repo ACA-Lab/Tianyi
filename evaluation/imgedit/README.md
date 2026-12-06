@@ -175,6 +175,12 @@ Run [Unsloth FLUX.1 Kontext GGUF on C500](../../tianyi/platforms/MUXI_C500/unslo
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model unsloth_kontext_gguf
 ```
 
+Run [SDXL Base 1.0 image-to-image on C500](../../tianyi/platforms/MUXI_C500/sdxl_base_1_img2img/README.md) with the original FP16 pipeline and 1024 × 1024 inputs.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model sdxl_base_1_img2img
+```
+
 Run [Fluffy Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/fluffy_kontext_lora/README.md) with the original one-megapixel workflow.
 
 ```sh

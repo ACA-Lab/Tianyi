@@ -17,6 +17,7 @@ def main(
         "radames_instruct_pix2pix",
         "sd2_inpainting",
         "sd_turbo_img2img",
+        "sdxl_base_1_img2img",
         "flux1_fill_dev",
         "flux1_kontext_dev",
         "flux1_kontext_dev_fp8",
@@ -126,6 +127,7 @@ if __name__ == "__main__":
         judge_pythonpaths={
             "flux1_kontext_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux1_kontext_dev_fp8": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "sdxl_base_1_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "inscene_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "kontext_make_person_real": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "glass_prism_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
