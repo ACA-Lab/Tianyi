@@ -26,3 +26,49 @@
          return False
      if (device is not None and is_device_mps(device)) or mps_mode():
          return False
+--- a/comfy/ldm/modules/attention.py
++++ b/comfy/ldm/modules/attention.py
+@@ -2,6 +2,7 @@
+ import sys
+ import inspect
+ import json
++import os
+ 
+ import torch
+ import torch.nn.functional as F
+@@ -575,6 +576,18 @@
+     #TODO: other GPUs ?
+     SDP_BATCH_LIMIT = 2**31
+ 
++WAN_GGUF_CHUNKED = os.environ.get("TIANYI_MLU_WAN_GGUF_CHUNKED") == "1"
++
++
++def _chunked_sdpa(q, k, v, sdpa_extra, chunk_size=1024):
++    chunks = []
++    for start in range(0, q.shape[-2], chunk_size):
++        chunks.append(comfy.ops.scaled_dot_product_attention(
++            q[:, :, start:start + chunk_size], k, v,
++            attn_mask=None, dropout_p=0.0, is_causal=False, **sdpa_extra,
++        ))
++    return torch.cat(chunks, dim=-2)
++
+ @wrap_attn
+ def attention_pytorch(q, k, v, heads, mask=None, attn_precision=None, skip_reshape=False, skip_output_reshape=False, **kwargs):
+     if skip_reshape:
+@@ -596,7 +609,15 @@
+     sdpa_keys = ("scale", "enable_gqa")
+     sdpa_extra = {k: v for k, v in kwargs.items() if k in sdpa_keys}
+ 
+-    if SDP_BATCH_LIMIT >= b:
++    if (WAN_GGUF_CHUNKED and q.device.type == "mlu" and mask is None
++            and q.shape[-2] > 1024 and k.shape[-2] == q.shape[-2]):
++        # Limit the temporary attention matrix while keeping all keys and values.
++        out = _chunked_sdpa(q, k, v, sdpa_extra)
++        if not skip_output_reshape:
++            out = (
++                out.transpose(1, 2).reshape(b, -1, heads * dim_head)
++            )
++    elif SDP_BATCH_LIMIT >= b:
+         out = comfy.ops.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=0.0, is_causal=False, **sdpa_extra)
+         if not skip_output_reshape:
+             out = (

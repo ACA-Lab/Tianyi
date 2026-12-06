@@ -20,6 +20,7 @@ RUNTIMES = {
     "remade_pixar": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
+    "wan21_t2v_14b_q3_k_m": "--vbench-t2v",
     "wan21_lightx2v_t2v_14b": "--vbench-t2v",
 }
 CLIP_ON_MLU = {
@@ -30,6 +31,7 @@ CLIP_ON_MLU = {
     "longcat_video",
     "wan21_lightx2v_t2v_14b",
     "wan21_t2v_1_3b_q4_0",
+    "wan21_t2v_14b_q3_k_m",
 }
 
 
