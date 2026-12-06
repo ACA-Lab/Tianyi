@@ -152,6 +152,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/gguf017:/opt/tianyi/parquet19:/opt/tianyi/diffusers039-text:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --flashvsr)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TRITON_CACHE_DIR=/hf-cache/triton
+            -e PYTHONPATH=/opt/tianyi/flashvsr:/opt/tianyi/flashvsr/examples/WanVSR:/opt/tianyi/wan21-vae:/opt/tianyi/comfy-ltx:/opt/tianyi/imdb2/deps:/workspace)
+        shift
+        ;;
     --facexlib)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

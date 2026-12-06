@@ -1313,4 +1313,13 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
 RUN root=/opt/tianyi/deepfloyd-if && mkdir -p "$root" \
     && ln -s /opt/tianyi/hunyuan-video15/deps/peft* /opt/tianyi/hunyuan-video15/deps/transformers* "$root/"
 
+COPY flashvsr_MLU590.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/flashvsr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/OpenImagingLab/FlashVSR/tar.gz/$FLASHVSR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth/*' \
+          '*/examples/WanVSR/utils/*' '*/examples/WanVSR/prompt_tensor/*' '*/examples/WanVSR/infer_flashvsr_tiny.py' \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/flashvsr_MLU590.patch \
+    && rm /tmp/flashvsr_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

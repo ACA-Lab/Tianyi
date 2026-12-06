@@ -1,0 +1,136 @@
+--- a/diffsynth/models/downloader.py
++++ b/diffsynth/models/downloader.py
+@@ -1,5 +1,4 @@
+ from huggingface_hub import hf_hub_download
+-from modelscope import snapshot_download
+ import os, shutil
+ from typing_extensions import Literal, TypeAlias
+ from typing import List
+@@ -13,6 +12,7 @@
+         print(f"    {file_name} has been already in {local_dir}.")
+     else:
+         print(f"    Start downloading {os.path.join(local_dir, file_name)}")
++        from modelscope import snapshot_download
+         snapshot_download(model_id, allow_file_pattern=origin_file_path, local_dir=local_dir)
+         downloaded_file_path = os.path.join(local_dir, origin_file_path)
+         target_file_path = os.path.join(local_dir, os.path.split(origin_file_path)[-1])
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -27,7 +27,7 @@
+ except ModuleNotFoundError:
+     SAGE_ATTN_AVAILABLE = False
+
+-from block_sparse_attn import block_sparse_attn_func
++from tianyi.platforms.MLU_590.flashvsr_attention import block_sparse_attn_func
+ from PIL import Image
+ import numpy as np
+
+@@ -240,11 +240,18 @@
+     return (x * (1 + scale) + shift)
+
+
+-def sinusoidal_embedding_1d(dim, position):
++def _sinusoidal_embedding_1d_cpu(dim, position):
+     sinusoid = torch.outer(position.type(torch.float64), torch.pow(
+         10000, -torch.arange(dim//2, dtype=torch.float64, device=position.device).div(dim//2)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+     return x.to(position.dtype)
++
++
++def sinusoidal_embedding_1d(dim, position):
++    if position.dtype != torch.bfloat16:
++        raise ValueError("Tiny timestep requires the original BF16 input")
++    embedding = _sinusoidal_embedding_1d_cpu(dim, position.to(device="cpu"))
++    return embedding.to(device=position.device)
+
+
+ def precompute_freqs_cis_3d(dim: int, end: int = 1024, theta: float = 10000.0):
+@@ -262,12 +269,19 @@
+     return freqs_cis
+
+
+-def rope_apply(x, freqs, num_heads):
++def _rope_apply_cpu(x, freqs, num_heads):
+     x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+     x_out = torch.view_as_complex(x.to(torch.float64).reshape(
+         x.shape[0], x.shape[1], x.shape[2], -1, 2))
+     x_out = torch.view_as_real(x_out * freqs).flatten(2)
+     return x_out.to(x.dtype)
++
++
++def rope_apply(x, freqs, num_heads):
++    if x.dtype != torch.bfloat16 or freqs.dtype != torch.complex128 or freqs.device.type != "cpu":
++        raise ValueError("Tiny RoPE requires BF16 activations and CPU complex128 frequencies")
++    rotated = _rope_apply_cpu(x.to(device="cpu"), freqs, num_heads)
++    return rotated.to(device=x.device)
+
+
+ # ----------------------------
+--- a/diffsynth/pipelines/base.py
++++ b/diffsynth/pipelines/base.py
+@@ -118,7 +118,7 @@
+                 else:
+                     model.to(self.device)
+         # fresh the cuda cache
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+
+     def generate_noise(self, shape, seed=None, device="cpu", dtype=torch.float16):
+--- a/diffsynth/pipelines/flashvsr_tiny.py
++++ b/diffsynth/pipelines/flashvsr_tiny.py
+@@ -426,8 +426,8 @@
+                         chunk_size=16,
+                         method='adain'
+                     )
+-            except:
+-                pass
++            except Exception as exc:
++                raise RuntimeError("Official color_fix did not complete") from exc
+
+         return frames[0]
+
+@@ -523,13 +523,13 @@
+             dit.freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
+             dit.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+             dit.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
+     else:
+         freqs = torch.cat([
+             dit.freqs[0][4 + cur_process_idx*2:4 + cur_process_idx*2 + f].view(f, 1, 1, -1).expand(f, h, w, -1),
+             dit.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+             dit.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
+
+     # TeaCache（默认不启用）
+     tea_cache_update = tea_cache.check(dit, x, t_mod) if tea_cache is not None else False
+--- a/diffsynth/prompters/wan_prompter.py
++++ b/diffsynth/prompters/wan_prompter.py
+@@ -2,13 +2,13 @@
+ from ..models.wan_video_text_encoder import WanTextEncoder
+ from transformers import AutoTokenizer
+ import os, torch
+-import ftfy
+ import html
+ import string
+ import regex as re
+
+
+ def basic_clean(text):
++    import ftfy
+     text = ftfy.fix_text(text)
+     text = html.unescape(html.unescape(text))
+     return text.strip()
+--- a/examples/WanVSR/utils/TCDecoder.py
++++ b/examples/WanVSR/utils/TCDecoder.py
+@@ -301,7 +301,7 @@
+ # ----------------------------
+
+ def build_tcdecoder(new_channels = [512, 256, 128, 128],
+-                                  device="cuda",
++                                  device="mlu:0",
+                                   dtype=torch.bfloat16,
+                                   new_latent_channels=None):
+     """
