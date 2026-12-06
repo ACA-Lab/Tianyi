@@ -10,6 +10,7 @@ SHARED_CPU_MODELS = (
     "ddpo_aesthetic_celebahq",
     "cfm_cifar10_32",
     "ddpm_colage",
+    "diffusion_aurora_256",
     "sd_class_pokemon_64",
     "sd_class_pokemon_32",
     "google_ddpm_celebahq",
