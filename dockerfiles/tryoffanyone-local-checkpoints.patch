@@ -1,0 +1,35 @@
+--- a/src/model/pipeline.py
++++ b/src/model/pipeline.py
+@@ -1,7 +1,7 @@
+ from accelerate import load_checkpoint_in_model
+ from diffusers import AutoencoderKL, DDIMScheduler, UNet2DConditionModel
+ from diffusers.utils.torch_utils import randn_tensor
+-from config import dtype, device, concat_d, base_ckpt
++from config import dtype, device, concat_d
+ from src.model.attention import Skip
+ from src.preprocessing import convert_to_pil, prepare_image, prepare_mask_image
+ import torch
+@@ -34,18 +34,18 @@
+
+
+ class TryOffAnyone:
+-    def __init__(self):
++    def __init__(self, base_ckpt, vae_path, checkpoint):
+         self.noise_scheduler = DDIMScheduler.from_pretrained(base_ckpt, subfolder='scheduler')
+-        vae = AutoencoderKL.from_pretrained('stabilityai/sd-vae-ft-mse').to(device, dtype=dtype)
++        vae = AutoencoderKL.from_pretrained(vae_path).to(device, dtype=dtype)
+         unet = UNet2DConditionModel.from_pretrained(
+             base_ckpt, subfolder='unet'
+         ).to(device, dtype=dtype)
+
+         unet.set_attn_processor(skip_cross_attentions(unet))
+-        load_checkpoint_in_model(fine_tuned_modules(unet), 'ckpt')
++        load_checkpoint_in_model(fine_tuned_modules(unet), checkpoint)
+
+-        self.unet = torch.compile(unet, backend='aot_eager' if device == 'mps' else 'inductor')
+-        self.vae = torch.compile(vae, mode='reduce-overhead')
++        self.unet = unet
++        self.vae = vae
+
+         torch.set_float32_matmul_precision('high')
+         torch.backends.cuda.matmul.allow_tf32 = True

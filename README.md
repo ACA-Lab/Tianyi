@@ -819,6 +819,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Marvel What If Diffusion (M000913)](tianyi/models/marvel_what_if_diffusion/) | [infer.py](tianyi/models/marvel_what_if_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.54375 |
 | [SynthwavePunk v2 (M000914)](tianyi/models/synthwave_punk_v2/) | [infer.py](tianyi/models/synthwave_punk_v2/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.675 |
 | [Valorant Diffusion (M000915)](tianyi/models/valorant_diffusion/) | [infer.py](tianyi/models/valorant_diffusion/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.706250 |
+| [TryOffAnyone (M000916)](tianyi/models/tryoffanyone/) | [infer.py](tianyi/models/tryoffanyone/infer.py) | [evaluate.py · VITON-HD ImgEdit Judge](evaluation/tryoffanyone/evaluate.py) | 0.748 |
 | [Grapefruit v3.1 (M000917)](tianyi/models/grapefruit_v3_1/) | [infer.py](tianyi/models/grapefruit_v3_1/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.725 |
 | [HiAR (M000918)](tianyi/models/hiar/) | [infer.py](tianyi/models/hiar/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.682091 |
 | [MAR-Base (M000919)](tianyi/models/mar_base/) | [infer.py](tianyi/models/mar_base/infer.py) | [evaluate.py · ImageNet 100-class FID](evaluation/imagenet_class_fid/evaluate.py) | 171.217350 |

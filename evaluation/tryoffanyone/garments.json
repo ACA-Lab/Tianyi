@@ -1,0 +1,252 @@
+{
+  "test/cloth/00094_00.jpg": {
+    "offset": 92733390,
+    "length": 146964,
+    "sha256": "c22a8398be58474ddfc39d4b8fc9521fa780df55ca58f657b2ec365ef6a78418"
+  },
+  "test/cloth/00654_00.jpg": {
+    "offset": 100213729,
+    "length": 82089,
+    "sha256": "b0889cdaa9f13c1650d0b7125d5afd44e56b01f1835ad8d6ae9cf42040714995"
+  },
+  "test/cloth/01026_00.jpg": {
+    "offset": 106581756,
+    "length": 102143,
+    "sha256": "c9acba50cec0b9fa5ae12e08e3d181ee6de02d4a07d223175e8d09ebbe71a034"
+  },
+  "test/cloth/01215_00.jpg": {
+    "offset": 109828335,
+    "length": 144833,
+    "sha256": "2a71bc70178f278709627362140d6630d75ecc50b92b2f62ef6ee06de621d038"
+  },
+  "test/cloth/01265_00.jpg": {
+    "offset": 110876564,
+    "length": 58454,
+    "sha256": "f68ddd6faa37d8449e6b52d1aeadcc92ada6ba81c75daadb5100244615cd87fe"
+  },
+  "test/cloth/01517_00.jpg": {
+    "offset": 114803828,
+    "length": 42483,
+    "sha256": "a9620c853b066c163b1de24af779dbe2d1187a8fbcb39a75190209c634764790"
+  },
+  "test/cloth/01936_00.jpg": {
+    "offset": 120913753,
+    "length": 86053,
+    "sha256": "2a375ad0f73af04d4c575899f4c04dd8985d5aebfae05273e270b2d1bf28f1e0"
+  },
+  "test/cloth/01985_00.jpg": {
+    "offset": 121807400,
+    "length": 193516,
+    "sha256": "e0ba8b240a8517e9620b8a33864fd5f61810c4e4b214df0894cffaa9105974b7"
+  },
+  "test/cloth/02023_00.jpg": {
+    "offset": 123196006,
+    "length": 126932,
+    "sha256": "1cf01c72d0f892060b2fdc7ad396721f599cd6b811c43675a90b907330c66b96"
+  },
+  "test/cloth/02532_00.jpg": {
+    "offset": 130195228,
+    "length": 198601,
+    "sha256": "4270b65e34ca71fc5a2d1656be27453da1129603d752aba9ee2162b28d573ab3"
+  },
+  "test/cloth/02944_00.jpg": {
+    "offset": 136059704,
+    "length": 65333,
+    "sha256": "e9105dcd57b165b3c06f9bdd030152e4dcc0e8b891e54ce89638e56df439a5aa"
+  },
+  "test/cloth/03073_00.jpg": {
+    "offset": 138699997,
+    "length": 65696,
+    "sha256": "06fd9aa68c4996d871fae461c41f89ddc975b212536287d447e6cb8218f936ae"
+  },
+  "test/cloth/03191_00.jpg": {
+    "offset": 140631244,
+    "length": 42327,
+    "sha256": "d80622bc21167c51aa0d969dc012c66a903abba4eba96b9f5c5da61e075dbd7c"
+  },
+  "test/cloth/03284_00.jpg": {
+    "offset": 142042839,
+    "length": 111294,
+    "sha256": "967c6bef8a7ec220b79db4ca267765559325c4e6fa35f2a881faa7e4cef7c6cd"
+  },
+  "test/cloth/03921_00.jpg": {
+    "offset": 149720874,
+    "length": 112312,
+    "sha256": "8d0974aae45cf6132064ef68c33b3746e0ce4114fb157afbf58eb4787f5aec9d"
+  },
+  "test/cloth/05006_00.jpg": {
+    "offset": 164219124,
+    "length": 166029,
+    "sha256": "81d2852a17e58c5edac0718c373226804a65421980c8f9f94747df1824e9a928"
+  },
+  "test/cloth/05378_00.jpg": {
+    "offset": 169312046,
+    "length": 80827,
+    "sha256": "862175348c269ed37c67ddb5d328119383f0b72b06a2bce9a875ad6745f3e758"
+  },
+  "test/cloth/05392_00.jpg": {
+    "offset": 169858905,
+    "length": 26153,
+    "sha256": "a405ef70391d9d54191abd4eb5a7d87ee6efaa58365dd67d9f17e88e001ec91c"
+  },
+  "test/cloth/05692_00.jpg": {
+    "offset": 173175863,
+    "length": 182000,
+    "sha256": "50c587d1b725b987d43903ac4500b22275e4aae29e1113cfbf4d6d84a552cbbc"
+  },
+  "test/cloth/06068_00.jpg": {
+    "offset": 177732731,
+    "length": 57186,
+    "sha256": "bb276a749568083903e515105f1c020699b846df13663e25450e47916cde102f"
+  },
+  "test/cloth/06110_00.jpg": {
+    "offset": 178467872,
+    "length": 136096,
+    "sha256": "00ef25b457db7b2c1275eb0bbd9e8d52c2ff4c81ee39f3d8e9c9958a01eacc67"
+  },
+  "test/cloth/06173_00.jpg": {
+    "offset": 179356107,
+    "length": 41369,
+    "sha256": "047ea93529149bcca2879dded2170b37676ad8ec4e1301465efc8adb4379ae67"
+  },
+  "test/cloth/06392_00.jpg": {
+    "offset": 182835097,
+    "length": 178790,
+    "sha256": "f7fbc25c5f0bac442bfda829bc0f7e7c8f177aa27de48217f8149a893606f8ec"
+  },
+  "test/cloth/07005_00.jpg": {
+    "offset": 191906791,
+    "length": 107680,
+    "sha256": "35c191addcf9000bb2eb83623fa42cdbd14a56b2f352f000bd80df0fef790d0f"
+  },
+  "test/cloth/07089_00.jpg": {
+    "offset": 193146710,
+    "length": 216851,
+    "sha256": "0d11fa61b7c2a6763be7532f512046b93c3808ee862603d9d58dcb3194d1e1bd"
+  },
+  "test/cloth/07194_00.jpg": {
+    "offset": 195156845,
+    "length": 169147,
+    "sha256": "0217800481b8dc9cb4b9708457f1e7698f50cd44e7be206b42b9332ce978e079"
+  },
+  "test/cloth/07342_00.jpg": {
+    "offset": 197671430,
+    "length": 59402,
+    "sha256": "ca1403895cc2823fe0e0314c528a20ba8488d4aeda7a06627877499015cd8987"
+  },
+  "test/cloth/08088_00.jpg": {
+    "offset": 208358731,
+    "length": 303051,
+    "sha256": "5c5b9806336a2ad2743611b6f767da9af141905c3815c43f4307ee13abeff2a0"
+  },
+  "test/cloth/08239_00.jpg": {
+    "offset": 210501954,
+    "length": 66239,
+    "sha256": "de0e22380e3ee74917c4058d2214037d5b865d61f4406f90458475f3922b0aed"
+  },
+  "test/cloth/08432_00.jpg": {
+    "offset": 214842257,
+    "length": 150350,
+    "sha256": "879bcce1327466edb7ab8394a76015acd76c61ffa31bc67f9db1db02ebdfd2f5"
+  },
+  "test/cloth/08650_00.jpg": {
+    "offset": 216867396,
+    "length": 92402,
+    "sha256": "f4e5d6ded2977a0cdad53d8bd3f44ed7fc372ac5c728aa42ca2147e971944360"
+  },
+  "test/cloth/08839_00.jpg": {
+    "offset": 219021881,
+    "length": 87679,
+    "sha256": "07579f8f8c78c3a40a4d3896666d9bc6b8430f1e1203223ed291486ad5655f8b"
+  },
+  "test/cloth/09235_00.jpg": {
+    "offset": 225060061,
+    "length": 51706,
+    "sha256": "f7080c7196400ace27446df08f1d89764e02627d76ccea9ea9785265a4162457"
+  },
+  "test/cloth/09523_00.jpg": {
+    "offset": 229457859,
+    "length": 296277,
+    "sha256": "ac08a9bc67952008d9fbd83e718dc236b06c4c0349f9c8d5853dd0a11750b364"
+  },
+  "test/cloth/09569_00.jpg": {
+    "offset": 230165003,
+    "length": 214751,
+    "sha256": "d8c6142b46cd1da3396a628dd3d376572a01cf585d3aad8f8781cbc22aaf7114"
+  },
+  "test/cloth/09691_00.jpg": {
+    "offset": 232563557,
+    "length": 144594,
+    "sha256": "a537a5b44c09d8f8ebcc2cc1a1f6d1ab917867580768213e277ef91bc80a5141"
+  },
+  "test/cloth/09744_00.jpg": {
+    "offset": 232948140,
+    "length": 96899,
+    "sha256": "6da88c8065c1fa18cceb934209b2ad31c65b4e2ad25a3f92eb31fe78d1945bf2"
+  },
+  "test/cloth/10310_00.jpg": {
+    "offset": 241033917,
+    "length": 326953,
+    "sha256": "4f35b611beae1384036a5d615da8b9bd6d195de2b0cd233da6fcfe00aee6642e"
+  },
+  "test/cloth/11085_00.jpg": {
+    "offset": 255313789,
+    "length": 87127,
+    "sha256": "4b2eca6c39342d7d1598cf0e6fc2009d09328ea63689d5df36c3ffd1de304b2d"
+  },
+  "test/cloth/11778_00.jpg": {
+    "offset": 265452763,
+    "length": 286901,
+    "sha256": "19798f7826d0d21e06493d07895400035f12bc799d3b6d0654445246a4888fe2"
+  },
+  "test/cloth/12273_00.jpg": {
+    "offset": 271743705,
+    "length": 51585,
+    "sha256": "063d07533691f2cb6cba0dd0e500fa0b3259dffb0114deb60ed22fe0176e64bc"
+  },
+  "test/cloth/12345_00.jpg": {
+    "offset": 272344686,
+    "length": 35960,
+    "sha256": "405b689d84e95617a510e22c5adf9d0c08b219c29cb3f7f6bf018f74966bd9bf"
+  },
+  "test/cloth/12419_00.jpg": {
+    "offset": 273612841,
+    "length": 72820,
+    "sha256": "4284e8deda703779f721e5e569341b862d63d4dcbcb19ce41d3dca1d621ba45d"
+  },
+  "test/cloth/12544_00.jpg": {
+    "offset": 275029036,
+    "length": 282914,
+    "sha256": "5e4664324f601730514bfd20e061ba37278f64a03d97b7272261608e21cb3654"
+  },
+  "test/cloth/12562_00.jpg": {
+    "offset": 275312003,
+    "length": 77525,
+    "sha256": "e36da4bccc59c94871dd9420933d35d0155f1b8ded2aa38bb18d33361377d1a7"
+  },
+  "test/cloth/13556_00.jpg": {
+    "offset": 287306985,
+    "length": 87024,
+    "sha256": "4307b1a9750de6e1f1ffe1307f28fe99e229d324e4226238694486805e92b6b9"
+  },
+  "test/cloth/13565_00.jpg": {
+    "offset": 287560729,
+    "length": 41964,
+    "sha256": "b8c616042c52069504b9142b92be7562ca59b81ec144f8ccf494c3ec2dce05c8"
+  },
+  "test/cloth/13739_00.jpg": {
+    "offset": 289947010,
+    "length": 57452,
+    "sha256": "4a0635695ea6233bfbe06c507b9b8d9835cde2f31d6b3aad37d362b58801d15f"
+  },
+  "test/cloth/14471_00.jpg": {
+    "offset": 299290811,
+    "length": 92840,
+    "sha256": "dc1eba4323aec83c658b38e4b78eda88ca66fff3d1221cc0d990098721a2c230"
+  },
+  "test/cloth/14651_00.jpg": {
+    "offset": 301541289,
+    "length": 68171,
+    "sha256": "c0c3180d032b717a9e00accaf8e6935eb4bbf81baeaea31a7434fb3a5347bebc"
+  }
+}

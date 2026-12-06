@@ -138,6 +138,11 @@ case "$profile" in
         required_value=3.10.21
         bin=/opt/python310/bin
         case "$profile" in
+            a100-cu124-tryoffanyone)
+                required_label=io.github.aca-lab.tianyi.tryoffanyone
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/tryoffanyone:/opt/tianyi/diffusers039)
+                ;;
             a100-cu124-py310) ;;
             a100-cu124-conflux-prep)
                 use_gpu=false

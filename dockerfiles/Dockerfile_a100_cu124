@@ -6900,3 +6900,13 @@ RUN root=/opt/tianyi/conflux \
     done \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/prep" SimpleITK==2.5.3 pydicom==3.0.2
 LABEL io.github.aca-lab.tianyi.conflux=1
+
+ARG TRYOFFANYONE_REVISION=e3c78b529f659106d37b66237bc5acd9832206a9
+COPY tryoffanyone-local-checkpoints.patch /tmp/tryoffanyone-local-checkpoints.patch
+RUN root=/opt/tianyi/tryoffanyone \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ixarchakos/try-off-anyone/tar.gz/$TRYOFFANYONE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/config.py' '*/src/model' '*/src/preprocessing.py' \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone-local-checkpoints.patch \
+    && rm /tmp/tryoffanyone-local-checkpoints.patch
+LABEL io.github.aca-lab.tianyi.tryoffanyone=1
