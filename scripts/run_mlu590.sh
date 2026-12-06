@@ -79,6 +79,11 @@ case "${1:-}" in
         esac
         shift
         ;;
+    --clip-retrieval)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e OMP_NUM_THREADS=4 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
     --clip-cpu)
         runtime=(-e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
             -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
