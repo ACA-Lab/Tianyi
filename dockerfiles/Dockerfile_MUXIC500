@@ -10,7 +10,9 @@ RUN python3 -m pip install --no-cache-dir --target /opt/tianyi/whitebox \
 RUN python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/diffusers-0.37 diffusers==0.37.0 \
     && python3 -m pip install --no-cache-dir --no-deps \
-    --target /opt/tianyi/diffusers-0.36 diffusers==0.36.0
+    --target /opt/tianyi/diffusers-0.36 diffusers==0.36.0 \
+    && python3 -m pip install --no-cache-dir --no-deps \
+    --target /opt/tianyi/quanto optimum-quanto==0.2.7
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.51 \
     accelerate==1.15.0 huggingface-hub==0.36.2 peft==0.21.0 \
