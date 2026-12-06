@@ -349,6 +349,12 @@ Run [FLUX.2 Klein RefControl Canny on C500](../../tianyi/platforms/MUXI_C500/kle
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model klein_refcontrol_canny
 ```
 
+Run [JoyAI Image Edit Plus on C500](../../tianyi/platforms/MUXI_C500/joyai_image_edit_plus_comfyui/README.md) with the author's single-reference ComfyUI workflow.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model joyai_image_edit_plus_comfyui
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh
