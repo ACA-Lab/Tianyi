@@ -31,7 +31,7 @@ def fetch_reference(row):
     return prepare_photo(data)
 
 
-def main():
+def main(device="cuda:0"):
     output = Path("/outputs")
     image_paths = sorted((output / "generated").glob("*.png"))
     rows = json.loads(Path(__file__).with_name("references.json").read_text())
@@ -51,10 +51,10 @@ def main():
     model.aux_logits = False
     model.AuxLogits = None
     model.fc = torch.nn.Identity()
-    model.eval().to("cuda:0")
+    model.eval().to(device)
     transform = weights.transforms()
-    real = features(references, model, transform)
-    fake = features(generated, model, transform)
+    real = features(references, model, transform, device)
+    fake = features(generated, model, transform, device)
     result = {
         "reference_count": len(real),
         "generated_count": len(fake),

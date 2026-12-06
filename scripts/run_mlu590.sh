@@ -144,9 +144,9 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         shift
         ;;
-    --shapes3d)
+    --shapes3d|--inception-distribution)
         runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/comfy-gguf:/workspace
-            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
         shift
         ;;
     --mast3r|--mast3r-data)
