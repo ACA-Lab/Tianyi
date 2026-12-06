@@ -337,6 +337,21 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --hairfastgan|--hairfastgan-data)
+        runtime=(-e PYTHONPATH=/opt/tianyi/hairfastgan:/opt/tianyi/hairfastgan/models/FeatureStyleEncoder:/opt/tianyi/hairfastgan/openai-clip:/opt/tianyi/hairfastgan/deps:/opt/tianyi/div2k-dat:/opt/tianyi/rapidata-photos:/workspace)
+        if [ "$1" = --hairfastgan-data ]; then
+            devices=()
+            runtime+=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card")
+        fi
+        shift
+        ;;
+    --hairfastgan-score)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/div2k-dat:/opt/tianyi/imgedit-native:/workspace)
+        shift
+        ;;
     --rapidata-photos)
         runtime=(-e PYTHONPATH=/opt/tianyi/rapidata-photos:/opt/tianyi/imgedit-slow:/workspace)
         shift

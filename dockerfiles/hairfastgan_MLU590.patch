@@ -1,0 +1,975 @@
+--- a/models/CtrlHair/external_code/face_parsing/modules/functions.py
++++ b/models/CtrlHair/external_code/face_parsing/modules/functions.py
+@@ -1,234 +1,28 @@
+-from os import path
+-import torch 
+-import torch.distributed as dist
+-import torch.autograd as autograd
+-import torch.cuda.comm as comm
+-from torch.autograd.function import once_differentiable
+-from torch.utils.cpp_extension import load
++"""MLU inference equivalent for the source inplace_abn CUDA kernel."""
++import torch
++import torch.nn.functional as F
+ 
+-_src_path = path.join(path.dirname(path.abspath(__file__)), "src")
+-_backend = load(name="inplace_abn",
+-                extra_cflags=["-O3"],
+-                sources=[path.join(_src_path, f) for f in [
+-                    "inplace_abn.cpp",
+-                    "inplace_abn_cpu.cpp",
+-                    "inplace_abn_cuda.cu",
+-                    "inplace_abn_cuda_half.cu"
+-                ]],
+-                extra_cuda_cflags=["--expt-extended-lambda"])
+-
+-# Activation names
+ ACT_RELU = "relu"
+ ACT_LEAKY_RELU = "leaky_relu"
+ ACT_ELU = "elu"
+ ACT_NONE = "none"
+ 
+-
+-def _check(fn, *args, **kwargs):
+-    success = fn(*args, **kwargs)
+-    if not success:
+-        raise RuntimeError("CUDA Error encountered in {}".format(fn))
+-
+-
+-def _broadcast_shape(x):
+-    out_size = []
+-    for i, s in enumerate(x.size()):
+-        if i != 1:
+-            out_size.append(1)
+-        else:
+-            out_size.append(s)
+-    return out_size
+-
+-
+-def _reduce(x):
+-    if len(x.size()) == 2:
+-        return x.sum(dim=0)
++def inplace_abn(x, weight, bias, running_mean, running_var,
++                training=True, momentum=0.1, eps=1e-5,
++                activation=ACT_LEAKY_RELU, slope=0.01, *args):
++    if training:
++        raise RuntimeError("The author CUDA training kernel is outside this inference port")
++    shape = (1, -1) + (1,) * (x.ndim - 2)
++    scale = (running_var + eps).rsqrt()
++    if weight is not None and bias is not None:
++        scale = scale * (weight.abs() + eps)
++        y = (x - running_mean.view(shape)) * scale.view(shape) + bias.view(shape)
+     else:
+-        n, c = x.size()[0:2]
+-        return x.contiguous().view((n, c, -1)).sum(2).sum(0)
+-
+-
+-def _count_samples(x):
+-    count = 1
+-    for i, s in enumerate(x.size()):
+-        if i != 1:
+-            count *= s
+-    return count
+-
+-
+-def _act_forward(ctx, x):
+-    if ctx.activation == ACT_LEAKY_RELU:
+-        _backend.leaky_relu_forward(x, ctx.slope)
+-    elif ctx.activation == ACT_ELU:
+-        _backend.elu_forward(x)
+-    elif ctx.activation == ACT_NONE:
+-        pass
+-
+-
+-def _act_backward(ctx, x, dx):
+-    if ctx.activation == ACT_LEAKY_RELU:
+-        _backend.leaky_relu_backward(x, dx, ctx.slope)
+-    elif ctx.activation == ACT_ELU:
+-        _backend.elu_backward(x, dx)
+-    elif ctx.activation == ACT_NONE:
+-        pass
+-
+-
+-class InPlaceABN(autograd.Function):
+-    @staticmethod
+-    def forward(ctx, x, weight, bias, running_mean, running_var,
+-                training=True, momentum=0.1, eps=1e-05, activation=ACT_LEAKY_RELU, slope=0.01):
+-        # Save context
+-        ctx.training = training
+-        ctx.momentum = momentum
+-        ctx.eps = eps
+-        ctx.activation = activation
+-        ctx.slope = slope
+-        ctx.affine = weight is not None and bias is not None
+-
+-        # Prepare inputs
+-        count = _count_samples(x)
+-        x = x.contiguous()
+-        weight = weight.contiguous() if ctx.affine else x.new_empty(0)
+-        bias = bias.contiguous() if ctx.affine else x.new_empty(0)
+-
+-        if ctx.training:
+-            mean, var = _backend.mean_var(x)
+-
+-            # Update running stats
+-            running_mean.mul_((1 - ctx.momentum)).add_(ctx.momentum * mean)
+-            running_var.mul_((1 - ctx.momentum)).add_(ctx.momentum * var * count / (count - 1))
+-
+-            # Mark in-place modified tensors
+-            ctx.mark_dirty(x, running_mean, running_var)
+-        else:
+-            mean, var = running_mean.contiguous(), running_var.contiguous()
+-            ctx.mark_dirty(x)
+-
+-        # BN forward + activation
+-        _backend.forward(x, mean, var, weight, bias, ctx.affine, ctx.eps)
+-        _act_forward(ctx, x)
+-
+-        # Output
+-        ctx.var = var
+-        ctx.save_for_backward(x, var, weight, bias)
+-        return x
+-
+-    @staticmethod
+-    @once_differentiable
+-    def backward(ctx, dz):
+-        z, var, weight, bias = ctx.saved_tensors
+-        dz = dz.contiguous()
+-
+-        # Undo activation
+-        _act_backward(ctx, z, dz)
+-
+-        if ctx.training:
+-            edz, eydz = _backend.edz_eydz(z, dz, weight, bias, ctx.affine, ctx.eps)
+-        else:
+-            # TODO: implement simplified CUDA backward for inference mode
+-            edz = dz.new_zeros(dz.size(1))
+-            eydz = dz.new_zeros(dz.size(1))
+-
+-        dx = _backend.backward(z, dz, var, weight, bias, edz, eydz, ctx.affine, ctx.eps)
+-        dweight = eydz * weight.sign() if ctx.affine else None
+-        dbias = edz if ctx.affine else None
+-
+-        return dx, dweight, dbias, None, None, None, None, None, None, None
+-
+-class InPlaceABNSync(autograd.Function):
+-    @classmethod
+-    def forward(cls, ctx, x, weight, bias, running_mean, running_var,
+-                training=True, momentum=0.1, eps=1e-05, activation=ACT_LEAKY_RELU, slope=0.01, equal_batches=True):
+-        # Save context
+-        ctx.training = training
+-        ctx.momentum = momentum
+-        ctx.eps = eps
+-        ctx.activation = activation
+-        ctx.slope = slope
+-        ctx.affine = weight is not None and bias is not None
+-
+-        # Prepare inputs
+-        ctx.world_size = dist.get_world_size() if dist.is_initialized() else 1
+-
+-        #count = _count_samples(x)
+-        batch_size = x.new_tensor([x.shape[0]],dtype=torch.long)
+-
+-        x = x.contiguous()
+-        weight = weight.contiguous() if ctx.affine else x.new_empty(0)
+-        bias = bias.contiguous() if ctx.affine else x.new_empty(0)
+-
+-        if ctx.training:
+-            mean, var = _backend.mean_var(x)
+-            if ctx.world_size>1:
+-                # get global batch size
+-                if equal_batches:
+-                    batch_size *= ctx.world_size
+-                else:
+-                    dist.all_reduce(batch_size, dist.ReduceOp.SUM)
+-
+-                ctx.factor = x.shape[0]/float(batch_size.item())
+-
+-                mean_all = mean.clone() * ctx.factor
+-                dist.all_reduce(mean_all, dist.ReduceOp.SUM)
+-
+-                var_all = (var + (mean - mean_all) ** 2) * ctx.factor
+-                dist.all_reduce(var_all, dist.ReduceOp.SUM)
+-
+-                mean = mean_all
+-                var = var_all
+-
+-            # Update running stats
+-            running_mean.mul_((1 - ctx.momentum)).add_(ctx.momentum * mean)
+-            count = batch_size.item() * x.view(x.shape[0],x.shape[1],-1).shape[-1]
+-            running_var.mul_((1 - ctx.momentum)).add_(ctx.momentum * var * (float(count) / (count - 1)))
+-
+-            # Mark in-place modified tensors
+-            ctx.mark_dirty(x, running_mean, running_var)
+-        else:
+-            mean, var = running_mean.contiguous(), running_var.contiguous()
+-            ctx.mark_dirty(x)
+-
+-        # BN forward + activation
+-        _backend.forward(x, mean, var, weight, bias, ctx.affine, ctx.eps)
+-        _act_forward(ctx, x)
+-
+-        # Output
+-        ctx.var = var
+-        ctx.save_for_backward(x, var, weight, bias)
+-        return x
+-
+-    @staticmethod
+-    @once_differentiable
+-    def backward(ctx, dz):
+-        z, var, weight, bias = ctx.saved_tensors
+-        dz = dz.contiguous()
+-
+-        # Undo activation
+-        _act_backward(ctx, z, dz)
+-
+-        if ctx.training:
+-            edz, eydz = _backend.edz_eydz(z, dz, weight, bias, ctx.affine, ctx.eps)
+-            edz_local = edz.clone()
+-            eydz_local = eydz.clone()
+-
+-            if ctx.world_size>1:
+-                edz *= ctx.factor
+-                dist.all_reduce(edz, dist.ReduceOp.SUM)
+-
+-                eydz *= ctx.factor
+-                dist.all_reduce(eydz, dist.ReduceOp.SUM)
+-        else:
+-            edz_local = edz = dz.new_zeros(dz.size(1))
+-            eydz_local = eydz = dz.new_zeros(dz.size(1))
+-
+-        dx = _backend.backward(z, dz, var, weight, bias, edz, eydz, ctx.affine, ctx.eps)
+-        dweight = eydz_local * weight.sign() if ctx.affine else None
+-        dbias = edz_local if ctx.affine else None
+-
+-        return dx, dweight, dbias, None, None, None, None, None, None, None
+-
+-inplace_abn = InPlaceABN.apply
+-inplace_abn_sync = InPlaceABNSync.apply
++        y = (x - running_mean.view(shape)) * scale.view(shape)
++    if activation == ACT_LEAKY_RELU:
++        return F.leaky_relu(y, negative_slope=slope)
++    if activation == ACT_ELU:
++        return F.elu(y)
++    return y
+ 
+-__all__ = ["inplace_abn", "inplace_abn_sync", "ACT_RELU", "ACT_LEAKY_RELU", "ACT_ELU", "ACT_NONE"]
++inplace_abn_sync = inplace_abn
+--- a/models/CtrlHair/external_code/face_parsing/my_parsing_util.py
++++ b/models/CtrlHair/external_code/face_parsing/my_parsing_util.py
+@@ -36,11 +36,11 @@
+             image = pil_img.resize((512, 512), Image.BILINEAR)
+             img = FaceParsing.to_tensor(image)
+             img = torch.unsqueeze(img, 0)
+-            # img = img.cuda()
++            # img = img.to('mlu')
+             if FaceParsing.bise_net is None:
+                 n_classes = 19
+                 FaceParsing.bise_net = BiSeNet(n_classes=n_classes)
+-                # FaceParsing.bise_net.cuda()
++                # FaceParsing.bise_net.to('mlu')
+                 save_pth = 'models/CtrlHair/external_model_params/face_parsing_79999_iter.pth'
+                 FaceParsing.bise_net.load_state_dict(torch.load(save_pth))
+                 FaceParsing.bise_net.eval()
+@@ -78,7 +78,7 @@
+                 save_pth = 'pretrained_models/BiSeNet/face_parsing_79999_iter.pth'
+                 FaceParsing.bise_net.load_state_dict(torch.load(save_pth))
+                 FaceParsing.bise_net.eval()
+-                FaceParsing.bise_net = FaceParsing.bise_net.cuda()
++                FaceParsing.bise_net = FaceParsing.bise_net.to('mlu')
+ 
+             if img is None:
+                 return
+--- a/models/CtrlHair/my_torchlib/utils.py
++++ b/models/CtrlHair/my_torchlib/utils.py
+@@ -15,9 +15,9 @@
+ def cuda(xs):
+     if torch.cuda.is_available():
+         if not isinstance(xs, (list, tuple)):
+-            return xs.cuda()
++            return xs.to('mlu')
+         else:
+-            return [x.cuda() for x in xs]
++            return [x.to('mlu') for x in xs]
+     else:
+         return xs
+ 
+--- a/models/Encoders.py
++++ b/models/Encoders.py
+@@ -75,7 +75,7 @@
+     def __init__(self, clip_model="ViT-B/32"):
+         super().__init__()
+         self.pixelnorm = PixelNorm()
+-        self.clip_model, _ = clip.load(clip_model, device="cuda")
++        self.clip_model, _ = clip.load(clip_model, device="mlu")
+         self.transform = T.Compose(
+             [T.Normalize((0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711))])
+         self.face_pool = torch.nn.AdaptiveAvgPool2d((224, 224))
+@@ -109,7 +109,7 @@
+         self.encoder_face = FeatureEncoderMult(fs_layers=[9], opts=argparse.Namespace(
+             **{'arcface_model_path': "pretrained_models/ArcFace/backbone_ir50.pth"}))
+ 
+-        self.latent_avg = torch.load('pretrained_models/PostProcess/latent_avg.pt', map_location=torch.device('cuda'))
++        self.latent_avg = torch.load('pretrained_models/PostProcess/latent_avg.pt', map_location=torch.device('mlu'))
+         self.to_feature = FeatureiResnet([[1024, 2], [768, 2], [512, 2]])
+ 
+         self.to_latent_1 = nn.ModuleList([ModulationModule(18, i == 4) for i in range(5)])
+@@ -140,7 +140,7 @@
+ class ClipModel(nn.Module):
+     def __init__(self):
+         super().__init__()
+-        self.clip_model, _ = clip.load("ViT-B/32", device="cuda")
++        self.clip_model, _ = clip.load("ViT-B/32", device="mlu")
+         self.transform = T.Compose(
+             [T.Normalize((0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711))]
+         )
+@@ -150,8 +150,8 @@
+             param.requires_grad = False
+ 
+     def forward(self, image_tensor):
+-        if not image_tensor.is_cuda:
+-            image_tensor = image_tensor.to("cuda")
++        if image_tensor.device.type != "mlu":
++            image_tensor = image_tensor.to("mlu")
+         if image_tensor.dtype == torch.uint8:
+             image_tensor = image_tensor / 255
+ 
+--- a/models/FeatureStyleEncoder/FSencoder.py
++++ b/models/FeatureStyleEncoder/FSencoder.py
+@@ -27,6 +27,7 @@
+ opts = Namespace(config='001', pretrained_model_path='pretrained_models/FeatureStyleEncoder/143_enc.pth', stylegan_model_path=f'pretrained_models/FeatureStyleEncoder/psp_ffhq_encode.pt', arcface_model_path=f'pretrained_models/FeatureStyleEncoder/backbone.pth', parsing_model_path=f'pretrained_models/FeatureStyleEncoder/79999_iter.pth', log_path='./logs/', resume=False, checkpoint='', checkpoint_noiser='', multigpu=False, input_path='./test/', save_path='./')
+ 
+ config = yaml.load(open(f'{current_dir}/configs/' + opts.config + '.yaml', 'r'), Loader=yaml.FullLoader)
++config['device'] = 'mlu:0'
+ 
+ def get_trainer(device):
+     # Initialize trainer
+--- a/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/op/fused_act.py
++++ b/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/op/fused_act.py
+@@ -6,13 +6,7 @@
+ from torch.utils.cpp_extension import load
+ 
+ module_path = os.path.dirname(__file__)
+-fused = load(
+-    'fused',
+-    sources=[
+-        os.path.join(module_path, 'fused_bias_act.cpp'),
+-        os.path.join(module_path, 'fused_bias_act_kernel.cu'),
+-    ],
+-)
++fused = None  # MLU uses the equivalent PyTorch tensor path below.
+ 
+ 
+ class FusedLeakyReLUFunctionBackward(Function):
+--- a/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/op/upfirdn2d.py
++++ b/models/FeatureStyleEncoder/pixel2style2pixel/models/stylegan2/op/upfirdn2d.py
+@@ -6,13 +6,7 @@
+ 
+ 
+ module_path = os.path.dirname(__file__)
+-upfirdn2d_op = load(
+-    'upfirdn2d',
+-    sources=[
+-        os.path.join(module_path, 'upfirdn2d.cpp'),
+-        os.path.join(module_path, 'upfirdn2d_kernel.cu'),
+-    ],
+-)
++upfirdn2d_op = None  # MLU uses torch pad/conv2d below.
+ 
+ 
+ class UpFirDn2dBackward(Function):
+@@ -173,7 +167,13 @@
+         [-1, 1, in_h * up_y + pad_y0 + pad_y1, in_w * up_x + pad_x0 + pad_x1]
+     )
+     w = torch.flip(kernel, [0, 1]).view(1, 1, kernel_h, kernel_w)
+-    out = F.conv2d(out, w)
++    # The original CUDA FIR kernel uses scalar arithmetic, outside cuDNN.
++    allow_tf32 = torch.backends.cnnl.allow_tf32
++    torch.backends.cnnl.allow_tf32 = False
++    try:
++        out = F.conv2d(out, w)
++    finally:
++        torch.backends.cnnl.allow_tf32 = allow_tf32
+     out = out.reshape(
+         -1,
+         minor,
+--- a/models/FeatureStyleEncoder/trainer.py
++++ b/models/FeatureStyleEncoder/trainer.py
+@@ -10,8 +10,7 @@
+ from torch.autograd import grad
+ from torchvision import transforms, utils
+ 
+-import face_alignment
+-import lpips
++# Face alignment and LPIPS are training-only imports.
+ 
+ current_dir = os.path.abspath(os.path.dirname(__file__))
+ sys.path.insert(0, current_dir)
+--- a/models/encoder4editing/models/stylegan2/op/fused_act.py
++++ b/models/encoder4editing/models/stylegan2/op/fused_act.py
+@@ -6,13 +6,7 @@
+ from torch.utils.cpp_extension import load
+ 
+ module_path = os.path.dirname(__file__)
+-fused = load(
+-    'fused',
+-    sources=[
+-        os.path.join(module_path, 'fused_bias_act.cpp'),
+-        os.path.join(module_path, 'fused_bias_act_kernel.cu'),
+-    ],
+-)
++fused = None  # MLU uses the equivalent PyTorch tensor path below.
+ 
+ 
+ class FusedLeakyReLUFunctionBackward(Function):
+--- a/models/encoder4editing/models/stylegan2/op/upfirdn2d.py
++++ b/models/encoder4editing/models/stylegan2/op/upfirdn2d.py
+@@ -5,13 +5,7 @@
+ from torch.utils.cpp_extension import load
+ 
+ module_path = os.path.dirname(__file__)
+-upfirdn2d_op = load(
+-    'upfirdn2d',
+-    sources=[
+-        os.path.join(module_path, 'upfirdn2d.cpp'),
+-        os.path.join(module_path, 'upfirdn2d_kernel.cu'),
+-    ],
+-)
++upfirdn2d_op = None  # MLU uses torch pad/conv2d below.
+ 
+ 
+ class UpFirDn2dBackward(Function):
+@@ -172,7 +166,13 @@
+         [-1, 1, in_h * up_y + pad_y0 + pad_y1, in_w * up_x + pad_x0 + pad_x1]
+     )
+     w = torch.flip(kernel, [0, 1]).view(1, 1, kernel_h, kernel_w)
+-    out = F.conv2d(out, w)
++    # The original CUDA FIR kernel uses scalar arithmetic, outside cuDNN.
++    allow_tf32 = torch.backends.cnnl.allow_tf32
++    torch.backends.cnnl.allow_tf32 = False
++    try:
++        out = F.conv2d(out, w)
++    finally:
++        torch.backends.cnnl.allow_tf32 = allow_tf32
+     out = out.reshape(
+         -1,
+         minor,
+--- a/models/face_parsing/model.py
++++ b/models/face_parsing/model.py
+@@ -12,8 +12,8 @@
+ 
+ import numpy as np
+ 
+-seg_mean = torch.from_numpy(np.array([[0.485, 0.456, 0.406]])).float().cuda().reshape(1,3,1,1)
+-seg_std = torch.from_numpy(np.array([[0.229, 0.224, 0.225]])).float().cuda().reshape(1,3,1,1)
++seg_mean = torch.from_numpy(np.array([[0.485, 0.456, 0.406]])).float().to('mlu').reshape(1,3,1,1)
++seg_std = torch.from_numpy(np.array([[0.229, 0.224, 0.225]])).float().to('mlu').reshape(1,3,1,1)
+ seg_criterion = nn.CrossEntropyLoss()
+ 
+ 
+@@ -280,9 +280,9 @@
+ 
+ if __name__ == "__main__":
+     net = BiSeNet(16)
+-    net.cuda()
++    net.to('mlu')
+     net.eval()
+-    in_ten = torch.randn(16, 3, 640, 480).cuda()
++    in_ten = torch.randn(16, 3, 640, 480).to('mlu')
+     out, out16, out32 = net(in_ten)
+     print(out.shape)
+ 
+--- a/models/face_parsing/modules/functions.py
++++ b/models/face_parsing/modules/functions.py
+@@ -1,234 +1,28 @@
+-from os import path
+-import torch 
+-import torch.distributed as dist
+-import torch.autograd as autograd
+-import torch.cuda.comm as comm
+-from torch.autograd.function import once_differentiable
+-from torch.utils.cpp_extension import load
++"""MLU inference equivalent for the source inplace_abn CUDA kernel."""
++import torch
++import torch.nn.functional as F
+ 
+-_src_path = path.join(path.dirname(path.abspath(__file__)), "src")
+-_backend = load(name="inplace_abn",
+-                extra_cflags=["-O3"],
+-                sources=[path.join(_src_path, f) for f in [
+-                    "inplace_abn.cpp",
+-                    "inplace_abn_cpu.cpp",
+-                    "inplace_abn_cuda.cu",
+-                    "inplace_abn_cuda_half.cu"
+-                ]],
+-                extra_cuda_cflags=["--expt-extended-lambda"])
+-
+-# Activation names
+ ACT_RELU = "relu"
+ ACT_LEAKY_RELU = "leaky_relu"
+ ACT_ELU = "elu"
+ ACT_NONE = "none"
+ 
+-
+-def _check(fn, *args, **kwargs):
+-    success = fn(*args, **kwargs)
+-    if not success:
+-        raise RuntimeError("CUDA Error encountered in {}".format(fn))
+-
+-
+-def _broadcast_shape(x):
+-    out_size = []
+-    for i, s in enumerate(x.size()):
+-        if i != 1:
+-            out_size.append(1)
+-        else:
+-            out_size.append(s)
+-    return out_size
+-
+-
+-def _reduce(x):
+-    if len(x.size()) == 2:
+-        return x.sum(dim=0)
++def inplace_abn(x, weight, bias, running_mean, running_var,
++                training=True, momentum=0.1, eps=1e-5,
++                activation=ACT_LEAKY_RELU, slope=0.01, *args):
++    if training:
++        raise RuntimeError("The author CUDA training kernel is outside this inference port")
++    shape = (1, -1) + (1,) * (x.ndim - 2)
++    scale = (running_var + eps).rsqrt()
++    if weight is not None and bias is not None:
++        scale = scale * (weight.abs() + eps)
++        y = (x - running_mean.view(shape)) * scale.view(shape) + bias.view(shape)
+     else:
+-        n, c = x.size()[0:2]
+-        return x.contiguous().view((n, c, -1)).sum(2).sum(0)
+-
+-
+-def _count_samples(x):
+-    count = 1
+-    for i, s in enumerate(x.size()):
+-        if i != 1:
+-            count *= s
+-    return count
+-
+-
+-def _act_forward(ctx, x):
+-    if ctx.activation == ACT_LEAKY_RELU:
+-        _backend.leaky_relu_forward(x, ctx.slope)
+-    elif ctx.activation == ACT_ELU:
+-        _backend.elu_forward(x)
+-    elif ctx.activation == ACT_NONE:
+-        pass
+-
+-
+-def _act_backward(ctx, x, dx):
+-    if ctx.activation == ACT_LEAKY_RELU:
+-        _backend.leaky_relu_backward(x, dx, ctx.slope)
+-    elif ctx.activation == ACT_ELU:
+-        _backend.elu_backward(x, dx)
+-    elif ctx.activation == ACT_NONE:
+-        pass
+-
+-
+-class InPlaceABN(autograd.Function):
+-    @staticmethod
+-    def forward(ctx, x, weight, bias, running_mean, running_var,
+-                training=True, momentum=0.1, eps=1e-05, activation=ACT_LEAKY_RELU, slope=0.01):
+-        # Save context
+-        ctx.training = training
+-        ctx.momentum = momentum
+-        ctx.eps = eps
+-        ctx.activation = activation
+-        ctx.slope = slope
+-        ctx.affine = weight is not None and bias is not None
+-
+-        # Prepare inputs
+-        count = _count_samples(x)
+-        x = x.contiguous()
+-        weight = weight.contiguous() if ctx.affine else x.new_empty(0)
+-        bias = bias.contiguous() if ctx.affine else x.new_empty(0)
+-
+-        if ctx.training:
+-            mean, var = _backend.mean_var(x)
+-
+-            # Update running stats
+-            running_mean.mul_((1 - ctx.momentum)).add_(ctx.momentum * mean)
+-            running_var.mul_((1 - ctx.momentum)).add_(ctx.momentum * var * count / (count - 1))
+-
+-            # Mark in-place modified tensors
+-            ctx.mark_dirty(x, running_mean, running_var)
+-        else:
+-            mean, var = running_mean.contiguous(), running_var.contiguous()
+-            ctx.mark_dirty(x)
+-
+-        # BN forward + activation
+-        _backend.forward(x, mean, var, weight, bias, ctx.affine, ctx.eps)
+-        _act_forward(ctx, x)
+-
+-        # Output
+-        ctx.var = var
+-        ctx.save_for_backward(x, var, weight, bias)
+-        return x
+-
+-    @staticmethod
+-    @once_differentiable
+-    def backward(ctx, dz):
+-        z, var, weight, bias = ctx.saved_tensors
+-        dz = dz.contiguous()
+-
+-        # Undo activation
+-        _act_backward(ctx, z, dz)
+-
+-        if ctx.training:
+-            edz, eydz = _backend.edz_eydz(z, dz, weight, bias, ctx.affine, ctx.eps)
+-        else:
+-            # TODO: implement simplified CUDA backward for inference mode
+-            edz = dz.new_zeros(dz.size(1))
+-            eydz = dz.new_zeros(dz.size(1))
+-
+-        dx = _backend.backward(z, dz, var, weight, bias, edz, eydz, ctx.affine, ctx.eps)
+-        dweight = eydz * weight.sign() if ctx.affine else None
+-        dbias = edz if ctx.affine else None
+-
+-        return dx, dweight, dbias, None, None, None, None, None, None, None
+-
+-class InPlaceABNSync(autograd.Function):
+-    @classmethod
+-    def forward(cls, ctx, x, weight, bias, running_mean, running_var,
+-                training=True, momentum=0.1, eps=1e-05, activation=ACT_LEAKY_RELU, slope=0.01, equal_batches=True):
+-        # Save context
+-        ctx.training = training
+-        ctx.momentum = momentum
+-        ctx.eps = eps
+-        ctx.activation = activation
+-        ctx.slope = slope
+-        ctx.affine = weight is not None and bias is not None
+-
+-        # Prepare inputs
+-        ctx.world_size = dist.get_world_size() if dist.is_initialized() else 1
+-
+-        #count = _count_samples(x)
+-        batch_size = x.new_tensor([x.shape[0]],dtype=torch.long)
+-
+-        x = x.contiguous()
+-        weight = weight.contiguous() if ctx.affine else x.new_empty(0)
+-        bias = bias.contiguous() if ctx.affine else x.new_empty(0)
+-
+-        if ctx.training:
+-            mean, var = _backend.mean_var(x)
+-            if ctx.world_size>1:
+-                # get global batch size
+-                if equal_batches:
+-                    batch_size *= ctx.world_size
+-                else:
+-                    dist.all_reduce(batch_size, dist.ReduceOp.SUM)
+-
+-                ctx.factor = x.shape[0]/float(batch_size.item())
+-
+-                mean_all = mean.clone() * ctx.factor
+-                dist.all_reduce(mean_all, dist.ReduceOp.SUM)
+-
+-                var_all = (var + (mean - mean_all) ** 2) * ctx.factor
+-                dist.all_reduce(var_all, dist.ReduceOp.SUM)
+-
+-                mean = mean_all
+-                var = var_all
+-
+-            # Update running stats
+-            running_mean.mul_((1 - ctx.momentum)).add_(ctx.momentum * mean)
+-            count = batch_size.item() * x.view(x.shape[0],x.shape[1],-1).shape[-1]
+-            running_var.mul_((1 - ctx.momentum)).add_(ctx.momentum * var * (float(count) / (count - 1)))
+-
+-            # Mark in-place modified tensors
+-            ctx.mark_dirty(x, running_mean, running_var)
+-        else:
+-            mean, var = running_mean.contiguous(), running_var.contiguous()
+-            ctx.mark_dirty(x)
+-
+-        # BN forward + activation
+-        _backend.forward(x, mean, var, weight, bias, ctx.affine, ctx.eps)
+-        _act_forward(ctx, x)
+-
+-        # Output
+-        ctx.var = var
+-        ctx.save_for_backward(x, var, weight, bias)
+-        return x
+-
+-    @staticmethod
+-    @once_differentiable
+-    def backward(ctx, dz):
+-        z, var, weight, bias = ctx.saved_tensors
+-        dz = dz.contiguous()
+-
+-        # Undo activation
+-        _act_backward(ctx, z, dz)
+-
+-        if ctx.training:
+-            edz, eydz = _backend.edz_eydz(z, dz, weight, bias, ctx.affine, ctx.eps)
+-            edz_local = edz.clone()
+-            eydz_local = eydz.clone()
+-
+-            if ctx.world_size>1:
+-                edz *= ctx.factor
+-                dist.all_reduce(edz, dist.ReduceOp.SUM)
+-
+-                eydz *= ctx.factor
+-                dist.all_reduce(eydz, dist.ReduceOp.SUM)
+-        else:
+-            edz_local = edz = dz.new_zeros(dz.size(1))
+-            eydz_local = eydz = dz.new_zeros(dz.size(1))
+-
+-        dx = _backend.backward(z, dz, var, weight, bias, edz, eydz, ctx.affine, ctx.eps)
+-        dweight = eydz_local * weight.sign() if ctx.affine else None
+-        dbias = edz_local if ctx.affine else None
+-
+-        return dx, dweight, dbias, None, None, None, None, None, None, None
+-
+-inplace_abn = InPlaceABN.apply
+-inplace_abn_sync = InPlaceABNSync.apply
++        y = (x - running_mean.view(shape)) * scale.view(shape)
++    if activation == ACT_LEAKY_RELU:
++        return F.leaky_relu(y, negative_slope=slope)
++    if activation == ACT_ELU:
++        return F.elu(y)
++    return y
+ 
+-__all__ = ["inplace_abn", "inplace_abn_sync", "ACT_RELU", "ACT_LEAKY_RELU", "ACT_ELU", "ACT_NONE"]
++inplace_abn_sync = inplace_abn
+--- a/models/sean_codes/models/networks/__init__.py
++++ b/models/sean_codes/models/networks/__init__.py
+@@ -40,8 +40,8 @@
+     net = cls(opt)
+     net.print_network()
+     if len(opt.gpu_ids) > 0:
+-        assert(torch.cuda.is_available())
+-        net.cuda()
++        assert(torch.mlu.is_available())
++        net.to('mlu')
+     net.init_weights(opt.init_type, opt.init_variance)
+     return net
+ 
+--- a/models/sean_codes/models/networks/normalization.py
++++ b/models/sean_codes/models/networks/normalization.py
+@@ -108,7 +108,7 @@
+     def forward(self, x, segmap, style_codes=None, obj_dic=None):
+ 
+         # Part 1. generate parameter-free normalized activations
+-        added_noise = (torch.randn(x.shape[0], x.shape[3], x.shape[2], 1, device='cuda') * self.noise_var).transpose(1, 3)
++        added_noise = (torch.randn(x.shape[0], x.shape[3], x.shape[2], 1, device='mlu') * self.noise_var).transpose(1, 3)
+         normalized = self.param_free_norm(x + added_noise)
+ 
+         # Part 2. produce scaling and bias conditioned on semantic map
+--- a/models/sean_codes/models/pix2pix_model.py
++++ b/models/sean_codes/models/pix2pix_model.py
+@@ -22,10 +22,8 @@
+     def __init__(self, opt):
+         super().__init__()
+         self.opt = opt
+-        self.FloatTensor = torch.cuda.FloatTensor if self.use_gpu() \
+-            else torch.FloatTensor
+-        self.ByteTensor = torch.cuda.ByteTensor if self.use_gpu() \
+-            else torch.ByteTensor
++        self.FloatTensor = lambda *shape: torch.empty(*shape, dtype=torch.float32, device='mlu')
++        self.ByteTensor = lambda *shape: torch.empty(*shape, dtype=torch.uint8, device='mlu')
+ 
+         self.netG, self.netD, self.netE = self.initialize_networks(opt)
+ 
+@@ -127,11 +125,11 @@
+         if self.use_gpu():
+             for param in ['label', 'instance', 'image']:
+                 if param in data and data[param] is not None:
+-                    data[param] = data[param].cuda(non_blocking=True)
++                    data[param] = data[param].to('mlu', non_blocking=True)
+             if 'obj_dic' in data:
+                 for idx in range(19):
+                     if data['obj_dic'][str(idx)]['ACE'].device.type == 'cpu':
+-                        data['obj_dic'][str(idx)]['ACE'] = data['obj_dic'][str(idx)]['ACE'].cuda(non_blocking=True)
++                        data['obj_dic'][str(idx)]['ACE'] = data['obj_dic'][str(idx)]['ACE'].to('mlu', non_blocking=True)
+         # create one-hot label map
+         label_map = data['label']
+         bs, _, h, w = label_map.size()
+@@ -286,7 +284,7 @@
+ 
+         for style_code_path in average_category_list:
+             input_style_dic[str(i)][style_code_path] = torch.from_numpy(
+-                np.load(os.path.join(average_style_code_folder, str(i), style_code_path + '.npy'))).cuda()
++                np.load(os.path.join(average_style_code_folder, str(i), style_code_path + '.npy'))).to('mlu')
+     return input_style_dic
+ 
+ 
+--- a/models/stylegan2/op/fused_act.py
++++ b/models/stylegan2/op/fused_act.py
+@@ -7,13 +7,7 @@
+ from torch.utils.cpp_extension import load
+ 
+ module_path = os.path.dirname(__file__)
+-fused = load(
+-    "fused",
+-    sources=[
+-        os.path.join(module_path, "fused_bias_act.cpp"),
+-        os.path.join(module_path, "fused_bias_act_kernel.cu"),
+-    ],
+-)
++fused = None  # MLU uses the equivalent PyTorch tensor path below.
+ 
+ 
+ class FusedLeakyReLUFunctionBackward(Function):
+@@ -83,7 +77,7 @@
+ 
+ 
+ def fused_leaky_relu(input, bias, negative_slope=0.2, scale=2 ** 0.5):
+-    if input.device.type == "cpu":
++    if input.device.type != "cuda":
+         rest_dim = [1] * (input.ndim - bias.ndim - 1)
+         return (
+             F.leaky_relu(
+--- a/models/stylegan2/op/upfirdn2d.py
++++ b/models/stylegan2/op/upfirdn2d.py
+@@ -7,13 +7,7 @@
+ 
+ 
+ module_path = os.path.dirname(__file__)
+-upfirdn2d_op = load(
+-    "upfirdn2d",
+-    sources=[
+-        os.path.join(module_path, "upfirdn2d.cpp"),
+-        os.path.join(module_path, "upfirdn2d_kernel.cu"),
+-    ],
+-)
++upfirdn2d_op = None  # MLU uses torch pad/conv2d below.
+ 
+ 
+ class UpFirDn2dBackward(Function):
+@@ -143,7 +137,7 @@
+ 
+ 
+ def upfirdn2d(input, kernel, up=1, down=1, pad=(0, 0)):
+-    if input.device.type == "cpu":
++    if input.device.type != "cuda":
+         out = upfirdn2d_native(
+             input, kernel, up, up, down, down, pad[0], pad[1], pad[0], pad[1]
+         )
+@@ -184,7 +178,13 @@
+         [-1, 1, in_h * up_y + pad_y0 + pad_y1, in_w * up_x + pad_x0 + pad_x1]
+     )
+     w = torch.flip(kernel, [0, 1]).view(1, 1, kernel_h, kernel_w)
+-    out = F.conv2d(out, w)
++    # The original CUDA FIR kernel uses scalar arithmetic, outside cuDNN.
++    allow_tf32 = torch.backends.cnnl.allow_tf32
++    torch.backends.cnnl.allow_tf32 = False
++    try:
++        out = F.conv2d(out, w)
++    finally:
++        torch.backends.cnnl.allow_tf32 = allow_tf32
+     out = out.reshape(
+         -1,
+         minor,
+--- a/utils/bicubic.py
++++ b/utils/bicubic.py
+@@ -42,8 +42,8 @@
+ 
+         pad_along_height = max(filter_height - stride, 0)
+         pad_along_width = max(filter_width - stride, 0)
+-        filters1 = self.k1.type('torch{}.FloatTensor'.format(self.cuda))
+-        filters2 = self.k2.type('torch{}.FloatTensor'.format(self.cuda))
++        filters1 = self.k1.to(device=x.device, dtype=x.dtype)
++        filters2 = self.k2.to(device=x.device, dtype=x.dtype)
+ 
+         # compute actual padding values for each side
+         pad_top = pad_along_height // 2
+@@ -70,6 +70,6 @@
+         if nhwc:
+             x = torch.transpose(torch.transpose(x, 1, 3), 1, 2)
+         if byte_output:
+-            return x.type('torch.ByteTensor'.format(self.cuda))
++            return x.to(torch.uint8)
+         else:
+             return x
+--- a/utils/drive.py
++++ b/utils/drive.py
+@@ -4,7 +4,6 @@
+ import requests
+ import html
+ import hashlib
+-import gdown
+ import glob
+ import os
+ import io
+@@ -21,6 +20,7 @@
+ 
+ 
+ def download_weight(weight_path):
++    import gdown
+     gdown.download(weight_dic[os.path.basename(weight_path)],
+                    output=weight_path, fuzzy=True)
+ 
+--- a/utils/image_utils.py
++++ b/utils/image_utils.py
+@@ -25,7 +25,7 @@
+ 
+ 
+ class DilateErosion:
+-    def __init__(self, dilate_erosion=5, device='cuda'):
++    def __init__(self, dilate_erosion=5, device='mlu'):
+         self.dilate_erosion = dilate_erosion
+         self.weight = torch.Tensor([
+             [False, True, False],
+@@ -35,7 +35,7 @@
+ 
+     def hair_from_mask(self, mask):
+         mask = torch.where(mask == 13, torch.ones_like(mask), torch.zeros_like(mask))
+-        mask = F.interpolate(mask, size=(256, 256), mode='nearest')
++        mask = F.interpolate(mask.float(), size=(256, 256), mode='nearest')
+         dilate, erosion = self.mask(mask)
+         return dilate, erosion
+ 
+@@ -64,8 +64,8 @@
+     elif not isinstance(face_image, torch.Tensor):
+         face_image = transform(face_image)
+ 
+-    final_mask = get_segmentation(final_image.cuda().unsqueeze(0), resize=False)
+-    face_mask = get_segmentation(face_image.cuda().unsqueeze(0), resize=False)
++    final_mask = get_segmentation(final_image.to('mlu').unsqueeze(0), resize=False)
++    face_mask = get_segmentation(face_image.to('mlu').unsqueeze(0), resize=False)
+ 
+     hair_target = torch.where(final_mask == 13, torch.ones_like(final_mask),
+                               torch.zeros_like(final_mask))
+--- a/utils/seed.py
++++ b/utils/seed.py
+@@ -7,10 +7,10 @@
+ 
+ def set_seed(seed):
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
+-    torch.backends.cudnn.benchmark = False
+-    torch.backends.cudnn.deterministic = True
++    torch.mlu.manual_seed(seed)
++    torch.mlu.manual_seed_all(seed)
++    # CNNL benchmark is unavailable. Its effective setting is false.
++    torch.backends.cnnl.deterministic = True
+     np.random.seed(seed)
+     random.seed(seed)
+ 
+--- a/utils/shape_predictor.py
++++ b/utils/shape_predictor.py
+@@ -2,7 +2,10 @@
+ from pathlib import Path
+ 
+ import PIL
+-import dlib
++try:
++    import dlib
++except ImportError:
++    dlib = None  # align=False uses prealigned official samples
+ import numpy as np
+ import scipy
+ import scipy.ndimage
+--- a/utils/time.py
++++ b/utils/time.py
+@@ -9,3 +9,3 @@
+ def get_time():
+-    torch.cuda.current_stream().synchronize()
++    torch.mlu.synchronize()
+     return time.time()

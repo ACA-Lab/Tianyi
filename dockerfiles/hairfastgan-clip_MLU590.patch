@@ -1,0 +1,21 @@
+--- a/clip/clip.py
++++ b/clip/clip.py
+@@ -3,7 +3,7 @@
+ import urllib
+ import warnings
+ from typing import Any, Union, List
+-from pkg_resources import packaging
++import packaging.version
+ 
+ import torch
+ from PIL import Image
+@@ -117,7 +117,8 @@
+         A torchvision transform that converts a PIL image into a tensor that the returned model can take as its input
+     """
+     if name in _MODELS:
+-        model_path = _download(_MODELS[name], download_root or os.path.expanduser("~/.cache/clip"))
++        cache = os.environ.get("TORCH_HOME", os.path.expanduser("~/.cache/torch"))
++        model_path = _download(_MODELS[name], download_root or os.path.join(cache, "clip"))
+     elif os.path.isfile(name):
+         model_path = name
+     else:
