@@ -6740,3 +6740,17 @@ RUN root=/opt/tianyi/longvie2 \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" modelscope==1.26.0 \
     && rm /tmp/longvie2-a100.patch
 LABEL io.github.aca-lab.tianyi.longvie2=1
+
+ARG MAGIHUMAN_REVISION=209209b7086eba2020c5439265221495a8357322
+COPY magihuman-fp8-a100.patch /tmp/magihuman-fp8-a100.patch
+RUN root=/opt/tianyi/magihuman-fp8 \
+    && source="daVinci-MagiHuman-$MAGIHUMAN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/GAIR-NLP/daVinci-MagiHuman/tar.gz/$MAGIHUMAN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/inference" "$source/README.md" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/magihuman-fp8-a100.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        transformers==4.56.2 tokenizers==0.22.1 pydantic-settings==2.10.1 typing-inspection==0.4.1 \
+        openai-whisper==20250625 unfoldNd==0.2.3 numba==0.61.2 llvmlite==0.44.0 more-itertools==10.7.0 \
+    && rm /tmp/magihuman-fp8-a100.patch
+LABEL io.github.aca-lab.tianyi.magihuman-fp8=1

@@ -115,6 +115,13 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-magihuman-fp8)
+                required_label=io.github.aca-lab.tianyi.magihuman-fp8
+                required_value=1
+                magi=/opt/tianyi/magihuman-fp8
+                runtime_env=(--shm-size=16g -e CPU_OFFLOAD=1 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e PYTHONPATH="/workspace:$magi:$magi/deps:/opt/tianyi/psi-05-deps:/opt/tianyi/livetalk-deps:/opt/tianyi/flash-attn")
+                ;;
             a100-cu124-longvie2)
                 required_label=io.github.aca-lab.tianyi.longvie2
                 required_value=1
