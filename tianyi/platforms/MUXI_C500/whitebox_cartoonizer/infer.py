@@ -8,7 +8,7 @@ import torch
 from onnx2torch import convert
 
 from tianyi.models.image_to_image import run_cli
-from tianyi.models.whitebox_cartoonizer.infer import prepare_image, save_image
+from tianyi.models.whitebox_cartoonizer.infer import edit
 
 # MACA PyTorch exposes the container's mounted C500 through torch.cuda.
 DEVICE = torch.device("cuda", 0)
@@ -28,16 +28,16 @@ def load_pipeline(config):
     model = convert(onnx.load(config["checkpoint"]))
     model.set_submodule("Resize__120", AsymmetricDouble(), strict=True)
     model.set_submodule("Resize__165", AsymmetricDouble(), strict=True)
-    return model.eval().to(DEVICE)
+    model.eval().to(DEVICE)
 
-
-def edit(model, request, sampling):
-    inputs = prepare_image(request["image"])
-    with torch.inference_mode():
+    @torch.inference_mode()
+    def predict(inputs):
         result = model(torch.from_numpy(inputs).to(DEVICE)).cpu().numpy()
-    if result.shape != inputs.shape or not np.isfinite(result).all():
-        raise ValueError(f"Invalid cartoonizer output for {request['image']}")
-    save_image(result, request["output"])
+        if result.shape != inputs.shape or not np.isfinite(result).all():
+            raise ValueError("Invalid cartoonizer output")
+        return result
+
+    return predict
 
 
 if __name__ == "__main__":

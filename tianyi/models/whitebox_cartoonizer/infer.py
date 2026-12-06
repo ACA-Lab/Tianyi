@@ -36,18 +36,20 @@ def load_pipeline(config):
 
     path = snapshot_download(**config["snapshot"])
     with tf.device("/GPU:0"):
-        return tf.saved_model.load(path)
+        model = tf.saved_model.load(path)
+
+    def predict(inputs):
+        with tf.device("/GPU:0"):
+            return model.signatures["serving_default"](tf.constant(inputs))[
+                "final_output:0"
+            ].numpy()
+
+    return predict
 
 
-def edit(model, request, sampling):
-    import tensorflow as tf
-
+def edit(predict, request, sampling):
     inputs = prepare_image(request["image"])
-    with tf.device("/GPU:0"):
-        result = model.signatures["serving_default"](tf.constant(inputs))[
-            "final_output:0"
-        ]
-    save_image(result.numpy(), request["output"])
+    save_image(predict(inputs), request["output"])
 
 
 if __name__ == "__main__":

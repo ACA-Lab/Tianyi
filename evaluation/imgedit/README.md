@@ -1,5 +1,7 @@
 # ImgEdit Judge on the fixed 50-image subset
 
+## A100
+
 ```bash
 python3 evaluation/imgedit/evaluate.py --model qwen_image_edit_2511_fp8
 ```
@@ -11,3 +13,13 @@ The Judge is the authors' Qwen2.5-VL checkpoint from the dataset's `ImgEdit_Judg
 Each response must contain all three named integer ratings from 1 to 5. Their mean is rounded to two decimals for each example. The dataset score averages those rounded means, rounds to two decimals and divides by five. An ordering violation is recorded whenever rating two or three exceeds rating one under a rubric that requests this constraint. The raw ratings are retained. If the three required scores cannot be parsed, the response is recorded and the run stops without publishing a final score.
 
 For a model-specific protocol on these 50 images, the model directory can include `imgedit_instructions.json`. Its entries bind each source ID to the archived instruction and rubric category used by both inference and scoring. The model README identifies the protocol and its score.
+
+## MUXI C500
+
+Build the C500 image and set `TIANYI_ASSET_DIR` and `MUXI_RENDER_DEVICE` as shown in the [White-box Cartoonizer setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md).
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model whitebox_cartoonizer
+```
+
+The C500 entry uses the same 50 samples and Judge protocol. Requests, generated images, raw scores, and metrics are saved in `outputs/whitebox_cartoonizer/imgedit50_muxic500/`.
