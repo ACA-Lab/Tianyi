@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIMES = {
+    "animatediff_lora_pan_left": "--vbench-t2v",
     "bernini_r_1_3b": "--vbench-t2v",
     "hunyuan_video15_lightx2v_distill": "--vbench-t2v",
     "longcat_video": "--vbench-t2v-clip",
@@ -16,6 +17,12 @@ RUNTIMES = {
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
     "wan21_lightx2v_t2v_14b": "--vbench-t2v",
+}
+CLIP_ON_MLU = {
+    "animatediff_lora_pan_left",
+    "bernini_r_1_3b",
+    "longcat_video",
+    "wan21_lightx2v_t2v_14b",
 }
 
 
@@ -77,7 +84,7 @@ def main():
     ]
     if RUNTIMES[args.model] != "--vbench-cpu":
         score.append("--framewise-background")
-    if args.model in {"bernini_r_1_3b", "longcat_video", "wan21_lightx2v_t2v_14b"}:
+    if args.model in CLIP_ON_MLU:
         score.append("--clip-on-mlu")
     subprocess.run(score, env=env, check=True)
 
