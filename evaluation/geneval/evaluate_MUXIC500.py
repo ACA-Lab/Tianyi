@@ -59,6 +59,7 @@ def main():
             "sdxs_1b",
             "stable_diffusion_v1_4",
             "z_image",
+            "z_image_fun_distill_4step",
             "z_image_turbo",
         ),
     )
