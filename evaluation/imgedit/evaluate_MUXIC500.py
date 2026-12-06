@@ -33,6 +33,7 @@ def main(
         "qwen_edit_book_flatten",
         "qwen_edit_insubject",
         "qwen_edit_2511_ultra_realistic_portrait",
+        "quantstack_qwen_image_edit_2509_gguf",
     ),
     benchmark="imgedit",
     settings=None,
@@ -93,5 +94,6 @@ if __name__ == "__main__":
             "qwen_edit_insubject": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_image_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_2511_ultra_realistic_portrait": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "quantstack_qwen_image_edit_2509_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
         }
     )

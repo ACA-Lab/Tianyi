@@ -115,6 +115,12 @@ Run [Qwen Image Edit 2509 on C500](../../tianyi/platforms/MUXI_C500/qwen_image_e
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit_2509
 ```
 
+Run [QuantStack Qwen-Image-Edit-2509 GGUF on C500](../../tianyi/platforms/MUXI_C500/quantstack_qwen_image_edit_2509_gguf/README.md) with the Q6_K checkpoint.
+
+```bash
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model quantstack_qwen_image_edit_2509_gguf
+```
+
 Run [Qwen Image Edit 2511 on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2511/README.md) on the same source images and instructions.
 
 ```sh
