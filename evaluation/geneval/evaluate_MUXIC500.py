@@ -86,6 +86,7 @@ def main():
             "realvis_xl_v4_0",
             "realvis_xl_v5_0_lightning",
             "rpg_v4",
+            "sdxl_anime_v52",
             "sdxs_1b",
             "semix_v1_b",
             "shou_xin",
