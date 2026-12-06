@@ -43,6 +43,7 @@ def run_cli(
     device="cuda",
     pipeline_class=DDPMPipeline,
     scheduler_class=DDPMScheduler,
+    load_pipeline=None,
     validate_image=None,
     **load_options,
 ):
@@ -58,7 +59,9 @@ def run_cli(
     revision = config["revision"]
     use_safetensors = config.get("use_safetensors", True)
     dtype = getattr(torch, config.get("torch_dtype", "float32"))
-    if config["component_layout"] == "subfolders":
+    if load_pipeline is not None:
+        pipe = load_pipeline(repo, revision, dtype=dtype, device=device)
+    elif config["component_layout"] == "subfolders":
         pipe = pipeline_class.from_pretrained(
             repo,
             revision=revision,

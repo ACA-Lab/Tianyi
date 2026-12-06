@@ -23,6 +23,7 @@ SHARED_CPU_MODELS = (
     "shoe_generator",
     "modern_architecture_32",
     "ncsnpp_church",
+    "scoresdeve_ema_celeba_hq_mask64",
     "pixel_art_jrpg_background",
 )
 
