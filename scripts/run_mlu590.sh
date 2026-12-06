@@ -178,6 +178,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/trellis-text/deps:/opt/tianyi/trellis-text:/workspace)
         shift
         ;;
+    --renderformer)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/renderformer/deps:/opt/tianyi/renderformer:/opt/tianyi/renderformer/scene_processor:/workspace)
+        shift
+        ;;
+    --renderformer-cycles)
+        devices=()
+        runtime=(--entrypoint /opt/tianyi/blender/blender)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

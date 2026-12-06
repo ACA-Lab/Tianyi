@@ -567,4 +567,24 @@ RUN root=/opt/tianyi/trellis-text \
         easydict==1.13 numpy==2.2.6 plyfile==1.1.5 safetensors==0.7.0 scipy==1.15.3 \
         tokenizers==0.22.1 transformers==4.57.0 trimesh==4.4.1
 
+ARG RENDERFORMER_REVISION=c51f87083d0eebb806803fe32a357b8d9aefb085
+COPY renderformer_MLU590.patch /tmp/
+RUN root=/opt/tianyi/renderformer && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/microsoft/renderformer/tar.gz/$RENDERFORMER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/renderformer' '*/scene_processor' '*/examples/templates' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/renderformer_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        h5py==3.14.0 roma==1.5.1 scipy==1.15.3 scikit-image==0.25.2 \
+        imageio==2.37.0 tifffile==2025.6.11 lazy-loader==0.4 networkx==3.5 trimesh==4.4.1
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        libgl1 libglib2.0-0 libice6 libsm6 libxfixes3 libxi6 libxkbcommon0 libxrender1 libxxf86vm1 \
+    && rm -r /var/lib/apt/lists/* \
+    && mkdir -p /opt/tianyi/blender \
+    && curl -fsSL --retry 3 --max-time 240 \
+        https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz -o /tmp/blender.tar.xz \
+    && echo '5583a5588736da8858c522ef17fff5d73be59c47a6fe91ad29c6f3263e22086a  /tmp/blender.tar.xz' | sha256sum -c - \
+    && tar -xJf /tmp/blender.tar.xz -C /opt/tianyi/blender --strip-components=1 \
+    && rm /tmp/blender.tar.xz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
