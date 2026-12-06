@@ -298,6 +298,7 @@ RUN root=/opt/tianyi/imdb2 \
     && curl -fsSL "$release/deidentification/dicom_to_png.py" -o "$root/dicom_to_png.py" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         clean-fid==0.1.35 pydicom==3.0.1 pylibjpeg==2.0.1 pylibjpeg-libjpeg==2.3.0 \
+        scikit-image==0.25.2 lazy-loader==0.4 networkx==3.4.2 tifffile==2025.5.10 \
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/imdb2/deps:${PYTHONPATH}\nexport OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-clean-fid \
     && chmod 755 /usr/local/bin/tianyi-mlu-clean-fid
