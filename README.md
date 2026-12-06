@@ -185,6 +185,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [StoryMem (M001009)](tianyi/models/storymem/) | [infer.py](tianyi/models/storymem/infer.py) | [evaluate.py · VBench I2V memory proxy](evaluation/vbench_i2v/evaluate.py) | 0.7687255904512751 |
 | [AnySplat (M001087)](tianyi/models/anysplat/) | [infer.py](tianyi/models/anysplat/infer.py) | [evaluate.py · CO3D10 relative pose AUC@30°](evaluation/co3d_anysplat/evaluate.py) | 0.9183333333333333 |
 | [Wan 2.2 General I2V LoRA (M001197)](tianyi/models/wan22_general_i2v_lora/) | [infer.py](tianyi/models/wan22_general_i2v_lora/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7917232870605432 |
+| [Lora-Daddy LTX 2.3 Transition (M001198)](tianyi/models/ltx23_lora_daddy_transition/) | [infer.py](tianyi/models/ltx23_lora_daddy_transition/infer.py) | [evaluate.py · VBench I2V](evaluation/vbench_i2v/evaluate.py) | 0.7349828414053231 |
 | [OpenVid STDiT (M001361)](tianyi/models/openvid_stdit/) | [infer.py](tianyi/models/openvid_stdit/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.7176713217372279 |
 | [ExpressionControl (M001362)](tianyi/models/expression_control/) | [infer.py](tianyi/models/expression_control/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 1.0 |
 | [Wan 1.3B Motion Helper (M001384)](tianyi/models/wan_13b_motion_helper/) | [infer.py](tianyi/models/wan_13b_motion_helper/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.352879148911599 |
