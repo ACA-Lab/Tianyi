@@ -892,4 +892,9 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/k
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers039-text \
         sentencepiece==0.2.0 tokenizers==0.22.2
 
+ARG SEGMOE_REVISION=5fce95320f932aeb0991c9c0c31a3be72dbf7ce8
+RUN mkdir -p /opt/tianyi/segmoe \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/segmind/segmoe/tar.gz/$SEGMOE_REVISION" \
+        | tar -xz --strip-components=1 -C /opt/tianyi/segmoe --wildcards '*/segmoe' '*/LICENSE'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
