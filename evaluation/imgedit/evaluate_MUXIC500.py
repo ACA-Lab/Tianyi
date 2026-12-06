@@ -37,6 +37,7 @@ def main(
         "flux2_klein_base_4b_nvfp4_edit",
         "flux2_klein_base_9b_edit",
         "unsloth_kontext_gguf",
+        "fluffy_kontext_lora",
         "dreamer_sdxl_controlnet_inpaint",
         "lcm_lora_sdxl",
         "qwen_image_edit_2509_fusion",
@@ -111,6 +112,8 @@ def main(
             )
             if excluded:
                 judge.extend(["--primary-exclude", *excluded])
+        if args.model == "fluffy_kontext_lora":
+            judge.append("--packed-vision")
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
             env["TIANYI_MUXI_PYTHONPATH"] = pythonpath

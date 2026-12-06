@@ -44,7 +44,14 @@ def summarize(rows):
     }
 
 
-def judge(output, *, primary_excluded=(), model_dir=None, device_map="auto"):
+def judge(
+    output,
+    *,
+    primary_excluded=(),
+    model_dir=None,
+    device_map="auto",
+    packed_vision=False,
+):
     import torch
     from huggingface_hub import snapshot_download
     from qwen_vl_utils import process_vision_info
@@ -80,10 +87,14 @@ def judge(output, *, primary_excluded=(), model_dir=None, device_map="auto"):
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         model_dir,
         torch_dtype=torch.bfloat16,
-        attn_implementation="flash_attention_2",
+        attn_implementation="sdpa" if packed_vision else "flash_attention_2",
         device_map=device_map,
         local_files_only=True,
     ).eval()
+    if packed_vision:
+        from ._packed_vision import use_packed_attention
+
+        use_packed_attention(model.visual.blocks[0].attn)
     rubrics = json.loads((output / "rubrics.json").read_text())
     rows = []
     with (output / "raw_scores.jsonl").open("w") as out:
@@ -167,6 +178,7 @@ def judge(output, *, primary_excluded=(), model_dir=None, device_map="auto"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--primary-exclude", nargs="+", default=())
+    parser.add_argument("--packed-vision", action="store_true")
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--device-map", default="auto")
     args = parser.parse_args()
@@ -175,4 +187,5 @@ if __name__ == "__main__":
         primary_excluded=args.primary_exclude,
         model_dir=args.model_dir,
         device_map=args.device_map,
+        packed_vision=args.packed_vision,
     )

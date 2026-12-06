@@ -169,6 +169,12 @@ Run [Unsloth FLUX.1 Kontext GGUF on C500](../../tianyi/platforms/MUXI_C500/unslo
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model unsloth_kontext_gguf
 ```
 
+Run [Fluffy Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/fluffy_kontext_lora/README.md) with the original one-megapixel workflow.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model fluffy_kontext_lora
+```
+
 Run [FLUX.1 Kontext Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_kontext_dev/README.md) with its formal 47-image scoring subset. The Judge skips cases 433, 1020 and 1026, and every retained case keeps its original seed.
 
 ```sh
