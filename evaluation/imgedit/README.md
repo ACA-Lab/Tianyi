@@ -103,6 +103,12 @@ Run [Qwen Image Edit MeiTu on C500](../../tianyi/platforms/MUXI_C500/joyfox_qwen
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model joyfox_qwen_meitu
 ```
 
+Run [Qwen Image Edit on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit/README.md) on the same source images and instructions.
+
+```bash
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit
+```
+
 Run [Qwen Image Edit 2509 on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2509/README.md) on the same source images and instructions.
 
 ```sh

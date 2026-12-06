@@ -25,6 +25,7 @@ def main(
         "qwen_edit_next_scene",
         "qwen_edit_general_remover",
         "joyfox_qwen_meitu",
+        "qwen_image_edit",
         "qwen_image_edit_2509",
         "qwen_image_edit_2511",
         "qwen_image_edit_2511_fp8",
@@ -88,6 +89,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
-            "qwen_edit_insubject": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51"
+            "qwen_edit_insubject": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "qwen_image_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
         }
     )

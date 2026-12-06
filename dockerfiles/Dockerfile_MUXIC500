@@ -16,7 +16,7 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transfo
     accelerate==1.15.0 huggingface-hub==0.36.2 peft==0.21.0 \
     tokenizers==0.21.4 transformers==4.51.3 \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lcm-sdxl safetensors==0.8.0
-COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-fp8/sitecustomize.py
+COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-sdpa/sitecustomize.py
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/imgedit-judge \
     'triton @ https://repos.metax-tech.com/r/maca-pypi/packages/triton/3.0.0+metax3.5.3.9/triton-3.0.0+metax3.5.3.9-cp310-cp310-linux_x86_64.whl#sha256=3053bf4a3f9b1263bb06c06cebfc5d9e91797dd3af88653bea0c21d04e5d16d0'

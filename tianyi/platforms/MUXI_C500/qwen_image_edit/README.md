@@ -1,0 +1,21 @@
+# Qwen Image Edit on MetaX C500
+
+Qwen Image Edit modifies an input image from a text instruction. C500 uses the A100 model configuration with the same BF16 weights, full RGB input, 50 sampling steps and true CFG 4. The pipeline derives output dimensions from the input. The first run downloads the pinned [Qwen checkpoint](https://huggingface.co/Qwen/Qwen-Image-Edit/tree/ac7f9318f633fc4b5778c59367c8128225f1e3de).
+
+## Inference
+
+Build the shared image using the [C500 setup](../whitebox_cartoonizer/README.md), set `MUXI_RENDER_DEVICE` and put the source image in `outputs/`.
+
+```sh
+bash tianyi/platforms/MUXI_C500/qwen_image_edit/run.sh \
+  --image /outputs/input.jpg --prompt "Change the lighting to sunset." \
+  --seed 42 --output /outputs/edited.png
+```
+
+## Evaluation
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit
+```
+
+[ImgEdit50](../../../../evaluation/imgedit/README.md) uses the same source images, instructions, seeds and Judge settings as the A100 evaluation. The accepted C500 images scored **0.762** with the original Judge on A100.

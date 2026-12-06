@@ -1,4 +1,4 @@
-"""Use PyTorch attention in the C500 Diffusers 0.39 environment."""
+"""Use PyTorch attention for Qwen Image Edit on C500."""
 
 import importlib.util
 
