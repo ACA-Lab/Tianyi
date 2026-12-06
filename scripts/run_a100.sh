@@ -3159,6 +3159,17 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ideogram4/src:/opt/tianyi/mmlu-t5gemma)
                 ;;
+            a100-cu124-bonsai-mlx)
+                required_label=io.github.aca-lab.tianyi.bonsai-mlx
+                required_value=1
+                bin=/opt/bonsai-mlx/bin
+                nvidia=/opt/bonsai-mlx/lib/python3.11/site-packages/nvidia
+                bonsai=/opt/tianyi/bonsai-native
+                runtime_env=(-e CUDA_HOME="$bonsai/cuda"
+                             -e MLX_CUDA_USE_CUDNN_SDPA=0
+                             -e PYTHONPATH="$bonsai/mflux/src:$bonsai/studio"
+                             -e LD_LIBRARY_PATH="$nvidia/cudnn/lib:$nvidia/nccl/lib:$bonsai/cuda/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64")
+                ;;
             a100-cu124-bonsai)
                 required_label=io.github.aca-lab.tianyi.bonsai
                 required_value=1

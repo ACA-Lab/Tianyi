@@ -1939,6 +1939,41 @@ RUN mkdir -p /tmp/natten \
     && FORCE_CUDA=1 NATTEN_CUDA_ARCH=8.0 NATTEN_N_WORKERS=2 NATTEN_IS_BUILDING_DIST=1 \
         python -m pip wheel --no-deps --no-build-isolation --wheel-dir /opt/natten-wheels /tmp/natten
 
+FROM inference AS bonsai_mlx_build
+COPY --from=toolkit /usr/local/cuda-12.4 /usr/local/cuda-12.4
+ARG BONSAI_PYTHON_URL=https://github.com/astral-sh/python-build-standalone/releases/download/20260825/cpython-3.11.16%2B20260825-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+ARG BONSAI_MLX_REVISION=b9effaf65ecce0e99a2fb23c8962d34eff95b625
+ARG BONSAI_MFLUX_REVISION=bcd13e83b7fcfd76186c98ef322dd9cf28e996c1
+ARG BONSAI_STUDIO_REVISION=31b02171634c16b5da0eec6aea075e7489d5fb39
+ENV CUDA_HOME=/usr/local/cuda-12.4 \
+    PATH=/opt/bonsai-mlx/bin:/usr/local/cuda-12.4/bin:$PATH \
+    CC=gcc-10 \
+    CXX=g++-10 \
+    CUDAHOSTCXX=g++-10
+COPY requirements-bonsai-mlx.txt /tmp/requirements-bonsai-mlx.txt
+RUN apt-get update && apt-get install -y --no-install-recommends libopenblas-pthread-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /opt/bonsai-mlx /tmp/mlx /opt/tianyi/bonsai-native/mflux /opt/tianyi/bonsai-native/studio \
+    && curl -fsSL --retry 3 "$BONSAI_PYTHON_URL" \
+        | tar -xz -C /opt/bonsai-mlx --strip-components=1 \
+    && python3.11 -m pip install cmake==3.31.6 setuptools==80.9.0 wheel==0.45.1 \
+        typing-extensions==4.15.0 \
+    && python3.11 -m pip install --no-deps nvidia-cudnn-cu12==9.10.2.21 nvidia-nccl-cu12==2.21.5 \
+    && python3.11 -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+        torch==2.7.1+cpu -r /tmp/requirements-bonsai-mlx.txt \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PrismML-Eng/mlx/tar.gz/$BONSAI_MLX_REVISION" \
+        | tar -xz -C /tmp/mlx --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PrismML-Eng/mflux-prism/tar.gz/$BONSAI_MFLUX_REVISION" \
+        | tar -xz -C /opt/tianyi/bonsai-native/mflux --strip-components=1 --wildcards '*/src' '*/LICENSE' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PrismML-Eng/image-studio/tar.gz/$BONSAI_STUDIO_REVISION" \
+        | tar -xz -C /opt/tianyi/bonsai-native/studio --strip-components=1 --wildcards '*/backend' '*/LICENSE' '*/ATTRIBUTIONS.md' \
+    && nvidia=/opt/bonsai-mlx/lib/python3.11/site-packages/nvidia \
+    && PYPI_RELEASE=1 CMAKE_BUILD_PARALLEL_LEVEL=4 \
+        CMAKE_ARGS="-DMLX_BUILD_CUDA=ON -DMLX_CUDA_ARCHITECTURES=80-real -DMLX_BUILD_PYTHON_STUBS=OFF -DCUDNN_INCLUDE_PATH=$nvidia/cudnn/include -DCUDNN_LIBRARY_PATH=$nvidia/cudnn/lib -DNCCL_INCLUDE_DIRS=$nvidia/nccl/include -DNCCL_LIBRARIES=$nvidia/nccl/lib/libnccl.so.2" \
+        python3.11 -m pip wheel --no-build-isolation --no-deps --wheel-dir /tmp/mlx-wheels /tmp/mlx \
+    && python3.11 -m pip install --no-deps /tmp/mlx-wheels/mlx-*.whl \
+    && rm -rf /tmp/mlx /tmp/mlx-wheels /tmp/requirements-bonsai-mlx.txt
+
 FROM inference AS joyvasa_source
 ARG JOYVASA_REVISION=916a90f8de490e8648fee460c1200bd5d9a795af
 COPY joyvasa-checkpoints.patch /tmp/joyvasa-checkpoints.patch
@@ -6938,3 +6973,13 @@ RUN root=/opt/tianyi/flashdreams \
         /opt/omnidreams/bin/python -c "import torch; from omnidreams.config import OMNIDREAMS_PIPELINE_CONFIG; from ludus_renderer._ops import CubePool; assert torch.__version__ == '2.11.0+cu128'" \
     && rm /tmp/omnidreams-text-encoder.patch /tmp/requirements-omnidreams.txt
 LABEL io.github.aca-lab.tianyi.omnidreams=1
+
+COPY --from=bonsai_mlx_build /opt/bonsai-mlx /opt/bonsai-mlx
+COPY --from=bonsai_mlx_build /opt/tianyi/bonsai-native /opt/tianyi/bonsai-native
+COPY --from=toolkit /usr/local/cuda-12.4/targets/x86_64-linux/include /opt/tianyi/bonsai-native/cuda/include
+COPY --from=toolkit /usr/local/cuda-12.4/targets/x86_64-linux/lib/libcublas*.so.12* \
+    /usr/local/cuda-12.4/targets/x86_64-linux/lib/libcudart.so.12* \
+    /usr/local/cuda-12.4/targets/x86_64-linux/lib/libnvrtc*.so.* /opt/tianyi/bonsai-native/cuda/lib/
+RUN apt-get update && apt-get install -y --no-install-recommends libopenblas0-pthread \
+    && rm -rf /var/lib/apt/lists/*
+LABEL io.github.aca-lab.tianyi.bonsai-mlx=1
