@@ -1,5 +1,6 @@
 """Run FLUX.1-dev LoRAs with the MLU590 precision settings."""
 
+from functools import partial
 from pathlib import Path
 
 from tianyi.models.flux_lora_fp16 import load_pipeline
@@ -16,3 +17,18 @@ def load_model(config):
 
 def run(model, description):
     run_cli(load_model, MODELS / model / "config.json", description)
+
+
+def run_unfused(model, description):
+    run_cli(
+        partial(load_pipeline, device="mlu:0"),
+        MODELS / model / "config.json",
+        description,
+        sampling_overrides={
+            "generator_device": "cpu",
+            "width": 1024,
+            "height": 1024,
+            "num_inference_steps": 28,
+            "max_sequence_length": 512,
+        },
+    )
