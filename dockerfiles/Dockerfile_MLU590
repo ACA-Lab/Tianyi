@@ -282,6 +282,12 @@ RUN root=/opt/tianyi/quantstack \
 COPY --from=ltx_ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 COPY --from=ltx_ffmpeg42 /opt/ffmpeg42 /opt/tianyi/ffmpeg42
 COPY --from=s2v_ffmpeg71 /opt/ffmpeg71 /opt/tianyi/ffmpeg71
+ARG CALCUIS_LTX096_REVISION=bd072f41fbd8b3f127ce2eb837429a1cab72d334
+RUN nodes=/opt/tianyi/ltx096-calcuis/custom_nodes \
+    && mkdir -p "$nodes/calcuis" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/calcuis/gguf/tar.gz/$CALCUIS_LTX096_REVISION" \
+        | tar -xz -C "$nodes/calcuis" --strip-components=1 \
+    && ln -s /opt/tianyi/ltx-gguf/custom_nodes/GGUF "$nodes/GGUF"
 COPY ltx097-tricks.py /tmp/
 RUN . /tmp/video-sources.env \
     && nodes=/opt/tianyi/ltx097-dev/custom_nodes \

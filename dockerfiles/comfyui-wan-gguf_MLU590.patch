@@ -1,6 +1,6 @@
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -44,6 +44,11 @@
+@@ -44,6 +44,12 @@
  ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
  ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
  flux_gguf = os.environ.get("TIANYI_MLU_FLUX_GGUF") == "1"
@@ -9,10 +9,11 @@
 +wan_s2v = os.environ.get("TIANYI_MLU_WAN_S2V") == "1"
 +wan_control = os.environ.get("TIANYI_MLU_WAN_GGUF_CONTROL") == "1"
 +wan_fun_inp = os.environ.get("TIANYI_MLU_WAN_FUN_INP") == "1"
++ltx_calcuis = os.environ.get("TIANYI_MLU_CALCUIS_LTX096") == "1"
  zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
  fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
  neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
-@@ -158,6 +163,18 @@
+@@ -158,6 +164,18 @@
      import torch_mlu  # noqa: F401
      _ = torch.mlu.device_count()
      mlu_available = torch.mlu.is_available()
@@ -31,7 +32,7 @@
      if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1":
          torch.backends.mlu.matmul.allow_tf32 = False
          torch.backends.mlu.custom.allow_tf32 = False
-@@ -2018,7 +2035,9 @@
+@@ -2018,7 +2036,9 @@
              return False
  
      if is_mlu():
@@ -42,11 +43,13 @@
  
      props = torch.cuda.get_device_properties(device)
      if props.major >= 8:
-@@ -2086,7 +2105,7 @@
+@@ -2086,7 +2106,9 @@
      if device is not None and device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
          return False
  
 -    if (flux_gguf or neta_lumina) and is_mlu() and (device is None or is_device_type(device, "mlu")):
++    if ltx_calcuis and is_mlu():
++        return False
 +    if (flux_gguf or neta_lumina or wan_gguf) and is_mlu() and (device is None or is_device_type(device, "mlu")):
          return False
      if (device is not None and is_device_mps(device)) or mps_mode():
