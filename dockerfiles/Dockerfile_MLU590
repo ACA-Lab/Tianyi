@@ -567,6 +567,15 @@ RUN root=/opt/tianyi/trellis-text \
         easydict==1.13 numpy==2.2.6 plyfile==1.1.5 safetensors==0.7.0 scipy==1.15.3 \
         tokenizers==0.22.1 transformers==4.57.0 trimesh==4.4.1
 
+ARG TRELLIS2_REVISION=75fbf0183001ed9876c8dbb35de6b68552ee08bd
+COPY trellis2_MLU590.patch /tmp/
+RUN root=/opt/tianyi/trellis2 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/microsoft/TRELLIS.2/tar.gz/$TRELLIS2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/trellis2' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/trellis2_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" \
+        easydict==1.13 gdown==5.2.0 scipy==1.15.3 trimesh==4.4.9 numpy==1.26.4
+
 ARG RENDERFORMER_REVISION=c51f87083d0eebb806803fe32a357b8d9aefb085
 COPY renderformer_MLU590.patch /tmp/
 RUN root=/opt/tianyi/renderformer && mkdir -p "$root" \

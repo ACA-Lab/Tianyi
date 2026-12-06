@@ -13,7 +13,7 @@ from PIL import Image
 from tianyi.models.modelscope_files import download_files
 
 
-def load_model():
+def load_model(device=None):
     from trellis2.pipelines import Trellis2ImageTo3DPipeline
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
@@ -33,7 +33,10 @@ def load_model():
     with TemporaryDirectory() as directory:
         (Path(directory) / "pipeline.json").write_text(json.dumps(pipeline))
         model = Trellis2ImageTo3DPipeline.from_pretrained(directory)
-    model.cuda()
+    if device is None:
+        model.cuda()
+    else:
+        model.to(device)
     return model
 
 
