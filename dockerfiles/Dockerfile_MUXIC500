@@ -42,6 +42,11 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffuse
     && python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/accelerate-1.15 accelerate==1.15.0
 
+RUN python3 -m pip install --no-cache-dir --target /opt/tianyi/transformers-5.8 \
+    transformers==5.8.1 huggingface-hub==1.32.0 tokenizers==0.22.2 \
+    regex==2025.11.3 hf-xet==1.5.2 numpy==1.26.4 httpx==0.28.1 httpcore==1.0.9 \
+    anyio==4.15.1 h11==0.16.0
+
 ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/1fee8827cb8160c85d96c375413ac590311525dc /tmp/comfyui.tar.gz
 RUN printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b870832 /tmp/comfyui.tar.gz | sha256sum -c - \
     && mkdir -p /opt/ComfyUI \

@@ -223,6 +223,12 @@ Run [Kontext Make Person Real on C500](../../tianyi/platforms/MUXI_C500/kontext_
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model kontext_make_person_real
 ```
 
+Run [Overlay Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/overlay_kontext_lora/README.md) with the same `place it` prefix as A100.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model overlay_kontext_lora
+```
+
 Run [Glass Prism Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/glass_prism_kontext_lora/README.md) with the full reference images and original CPU seeds.
 
 ```sh

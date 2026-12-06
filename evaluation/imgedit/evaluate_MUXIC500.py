@@ -24,6 +24,7 @@ def main(
         "inscene_kontext_lora",
         "kontext_make_person_real",
         "glass_prism_kontext_lora",
+        "overlay_kontext_lora",
         "isometric_game_assets_kontext_lora",
         "hxhy_realistic_kontext_lora",
         "extract_clothes_v2_kontext_lora",
