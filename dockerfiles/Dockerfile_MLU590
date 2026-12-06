@@ -191,6 +191,19 @@ RUN . /tmp/video-sources.env \
     && ln -s "$nodes/GGUF" /opt/tianyi/ltx-gguf/custom_nodes/GGUF \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-gguf \
         gguf==0.13.0
+COPY comfyui-bernini_MLU590.patch bernini-nodes_MLU590.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/bernini-r \
+    && mkdir -p "$root/comfy" "$root/nodes/ComfyUI-BerniniR" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/${BERNINI_COMFY_REVISION}" \
+        | tar -xz -C "$root/comfy" --strip-components=1 \
+    && patch --fuzz=0 -d "$root/comfy" -p1 < /tmp/comfyui-bernini_MLU590.patch \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/neuregex/ComfyUI-BerniniR/tar.gz/${BERNINI_NODES_REVISION}" \
+        | tar -xz -C "$root/nodes/ComfyUI-BerniniR" --strip-components=1 \
+    && patch --fuzz=0 -d "$root/nodes/ComfyUI-BerniniR" -p1 < /tmp/bernini-nodes_MLU590.patch \
+    && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF "$root/nodes/ComfyUI-GGUF" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        av==14.2.0 comfy-kitchen==0.2.7 gguf==0.17.1
 RUN root=/opt/tianyi/comfy-gguf \
     && mkdir -p "$root/custom_nodes" \
     && ln -s /opt/tianyi/ltx-gguf/custom_nodes/GGUF "$root/custom_nodes/GGUF" \

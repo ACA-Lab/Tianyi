@@ -1,0 +1,48 @@
+--- a/comfy/ldm/flux/math.py
++++ b/comfy/ldm/flux/math.py
+@@ -21,8 +21,12 @@
+     else:
+         device = pos.device
+
+-    scale = torch.linspace(0, (dim - 2) / dim, steps=dim//2, dtype=torch.float64, device=device)
+-    omega = 1.0 / (theta**scale)
++    # real RoPE coefficients stay on MLU; use FP32 on MLU.
++    rope_dtype = torch.float32 if device.type == "mlu" else torch.float64
++    scale = torch.linspace(0, (dim - 2) / dim, steps=dim//2, dtype=rope_dtype, device=device)
++    # avoid scalar pow creating a Double fill temporary.
++    base = torch.tensor(theta, dtype=scale.dtype, device=device) if device.type == "mlu" else theta
++    omega = 1.0 / (base**scale)
+     out = torch.einsum("...n,d->...nd", pos.to(dtype=torch.float32, device=device), omega)
+     out = torch.stack([torch.cos(out), -torch.sin(out), torch.sin(out), torch.cos(out)], dim=-1)
+     out = rearrange(out, "b n d (i j) -> b n d i j", i=2, j=2)
+--- a/comfy/ldm/wan/model.py
++++ b/comfy/ldm/wan/model.py
+@@ -21,8 +21,10 @@
+     position = position.type(torch.float32)
+
+     # calculation
++    # explicit same-device FP32 scalar avoids Double temporary.
++    base = torch.tensor(10000, dtype=position.dtype, device=position.device) if position.device.type == "mlu" else 10000
+     sinusoid = torch.outer(
+-        position, torch.pow(10000, -torch.arange(half).to(position).div(half)))
++        position, torch.pow(base, -torch.arange(half).to(position).div(half)))
+     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
+     return x
+
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1473,11 +1473,10 @@
+                 return True
+             return False
+
++    if is_mlu():
++        return torch.mlu.get_device_properties(device).major > 3
++
+     props = torch.cuda.get_device_properties(device)
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+
+     if props.major >= 8:
+         return True

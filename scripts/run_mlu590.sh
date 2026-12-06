@@ -408,6 +408,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --bernini-r)
+        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            -e PYTHONPATH=/opt/tianyi/bernini-r/comfy:/opt/tianyi/bernini-r/deps:/workspace)
+        shift
+        ;;
     --comfy-ltx-control)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_CONTROL=1)
         shift

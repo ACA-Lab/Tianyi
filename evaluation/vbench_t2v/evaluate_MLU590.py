@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIMES = {
+    "bernini_r_1_3b": "--vbench-t2v",
     "hunyuan_video15_lightx2v_distill": "--vbench-t2v",
     "longcat_video": "--vbench-t2v-clip",
     "motif_video_2b": "--vbench-t2v-native-amt",
@@ -44,18 +45,21 @@ def main():
     config = json.loads(
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
+    frames = config.get("vbench_decoded_frames")
+    if frames is None:
+        frames = config["sampling"]["num_frames"]
     score = [
         ROOT / "scripts/run_mlu590.sh",
         RUNTIMES[args.model],
         "-m",
         "evaluation.vbench_t2v._score_MLU590",
         "--expected-frames",
-        str(config.get("vbench_decoded_frames", config["sampling"]["num_frames"])),
+        str(frames),
         "--metric-name",
         config.get("vbench_metric", "vbench_macro_mean_16"),
         "--framewise-background",
     ]
-    if args.model == "longcat_video":
+    if args.model in {"bernini_r_1_3b", "longcat_video"}:
         score.append("--clip-on-mlu")
     subprocess.run(score, env=env, check=True)
 
