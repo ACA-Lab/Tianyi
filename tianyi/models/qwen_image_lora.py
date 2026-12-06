@@ -7,8 +7,7 @@ from diffusers import QwenImagePipeline
 from huggingface_hub import hf_hub_download, snapshot_download
 
 
-def load_pipeline(config):
-    torch.set_num_threads(4)
+def build_pipeline(config):
     base = snapshot_download(**config["base"])
     pipe = QwenImagePipeline.from_pretrained(
         base, torch_dtype=torch.bfloat16, local_files_only=True
@@ -19,5 +18,11 @@ def load_pipeline(config):
             str(adapter.parent), weight_name=adapter.name, adapter_name=name
         )
     pipe.set_adapters(list(config["adapters"]), adapter_weights=config["weights"])
+    return pipe
+
+
+def load_pipeline(config):
+    torch.set_num_threads(4)
+    pipe = build_pipeline(config)
     pipe.enable_sequential_cpu_offload()
     return pipe
