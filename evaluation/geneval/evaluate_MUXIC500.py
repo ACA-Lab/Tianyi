@@ -19,6 +19,7 @@ def main():
             "qwen_image_2512",
             "qwen_image_2512_lightning_4step",
             "qwen_image_realism",
+            "raena_qwen_image",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
