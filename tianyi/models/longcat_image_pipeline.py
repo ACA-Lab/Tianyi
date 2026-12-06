@@ -23,8 +23,10 @@ def load_pipeline(
     return pipe
 
 
-def load_edit_pipeline(config):
-    return load_pipeline(config, LongCatImageEditPipeline)
+def load_edit_pipeline(config, *, offload_device=None):
+    return load_pipeline(
+        config, LongCatImageEditPipeline, offload_device=offload_device
+    )
 
 
 def edit(pipe, request, sampling):

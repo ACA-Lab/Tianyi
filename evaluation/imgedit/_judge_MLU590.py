@@ -26,6 +26,8 @@ def main():
     slow = os.environ.get("TIANYI_IMGEDIT_SLOW") == "1"
     processor_options = {"use_fast": False} if slow or args.slow_processor else None
     if os.environ.get("TIANYI_IMGEDIT_STOCK") == "1":
+        if os.environ.get("TIANYI_IMGEDIT_PRECISION") == "1":
+            set_precision()
         judge(output, processor_options=processor_options)
         return
 
