@@ -24,6 +24,7 @@ def main():
             "city96_qwen_image_q4_k_m",
             "clandestine_xl_1_0",
             "common_canvas_xl_c",
+            "cool_japan_diffusion_2_1_0",
             "cyberrealistic_xl",
             "dungeons_and_diffusion",
             "emi",
