@@ -46,6 +46,7 @@ def main():
             "realvis_xl_v3_0_turbo",
             "realvis_xl_v4_0",
             "realvis_xl_v5_0_lightning",
+            "stable_diffusion_v1_4",
             "z_image",
             "z_image_turbo",
         ),
