@@ -25,9 +25,17 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     judge_env = {**env, "GPU_ID": (env.get("GPU_ID") or "0").split(",")[0]}
-    judge = [ROOT / "scripts/run_a100.sh", "a100-cu117-vbench", "python", "-m"]
+    launcher = ROOT / "scripts/run_a100.sh"
     subprocess.run(
-        [*judge, "evaluation.vbench_i2v._dataset"], env=judge_env, check=True
+        [
+            launcher,
+            "a100-cu117-vbench-cpu",
+            "python",
+            "-m",
+            "evaluation.vbench_i2v._dataset",
+        ],
+        env=env,
+        check=True,
     )
     subprocess.run(
         [
@@ -39,7 +47,13 @@ def main():
         env=env,
         check=True,
     )
-    score = [*judge, "evaluation.vbench_i2v._score"]
+    score = [
+        launcher,
+        "a100-cu117-vbench",
+        "python",
+        "-m",
+        "evaluation.vbench_i2v._score",
+    ]
     if args.expected_frames is not None:
         score.extend(["--expected-frames", str(args.expected_frames)])
     if "vbench_i2v_metric" in config:
