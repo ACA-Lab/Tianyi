@@ -373,6 +373,12 @@ Run [Texture2Albedo v2 on C500](../../tianyi/platforms/MUXI_C500/texture2albedo_
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model texture2albedo_v2
 ```
 
+Run [FIBO Edit RMBG on C500](../../tianyi/platforms/MUXI_C500/fibo_edit_rmbg/README.md) to score its RGBA foregrounds against the original ImgEdit instructions.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model fibo_edit_rmbg
+```
+
 Run [UMO for OmniGen2 on C500](../../tianyi/platforms/MUXI_C500/umo_omnigen2/README.md) with the same source photos, instructions, and seeds as A100.
 
 ```sh

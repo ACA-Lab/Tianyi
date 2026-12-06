@@ -12,6 +12,8 @@ RUN python3 -m pip install --no-cache-dir --no-deps \
     && python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/diffusers-0.36 diffusers==0.36.0 \
     && python3 -m pip install --no-cache-dir --no-deps \
+    --target /opt/tianyi/diffusers-0.38 diffusers==0.38.0 peft==0.21.0 \
+    && python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/quanto optimum-quanto==0.2.7
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.51 \
