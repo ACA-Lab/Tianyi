@@ -13,6 +13,19 @@ use_gpu=true
 required_label=
 required_value=
 system_path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+load_static_profile() {
+    local -a settings
+    while IFS='|' read -r -a settings; do
+        [[ "${settings[0]}" == "$profile" ]] || continue
+        required_label=${settings[1]}
+        required_value=${settings[2]}
+        use_gpu=${settings[3]}
+        runtime_env=("${settings[@]:4}")
+        return 0
+    done < "$root/scripts/a100_profiles.conf"
+    return 1
+}
+
 case "$profile" in
     a100-cu124) runtime_env=(-e PATH="/usr/local/cuda-12.4/bin:$system_path") ;;
     a100-cu124-conflux|a100-cu124-conflux-score)
@@ -139,12 +152,7 @@ case "$profile" in
         required_label=io.github.aca-lab.tianyi.python310
         required_value=3.10.21
         bin=/opt/python310/bin
-        case "$profile" in
-            a100-cu124-tryoffanyone)
-                required_label=io.github.aca-lab.tianyi.tryoffanyone
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/tryoffanyone:/opt/tianyi/diffusers039)
-                ;;
+        load_static_profile || case "$profile" in
             a100-cu124-py310) ;;
             a100-cu124-conflux-prep)
                 use_gpu=false
@@ -309,16 +317,6 @@ case "$profile" in
                              -e PYTHONPATH="$cubepart:$cubepart/deps:/opt/tianyi/hunyuan-video15/deps")
                 if [[ "$profile" == *-cpu ]]; then use_gpu=false; fi
                 ;;
-            a100-cu124-jit-b-fd-sim)
-                required_label=io.github.aca-lab.tianyi.fd-loss
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/fd-loss -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
-                ;;
-            a100-cu124-instantir)
-                required_label=io.github.aca-lab.tianyi.instantir
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/instantir:/opt/tianyi/instantir/deps)
-                ;;
             a100-cu124-openvid-stdit)
                 required_label=io.github.aca-lab.tianyi.kairos
                 required_value=1
@@ -332,11 +330,6 @@ case "$profile" in
                              -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
-            a100-cu124-cointeract)
-                required_label=io.github.aca-lab.tianyi.cointeract
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/cointeract/source:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages)
-                ;;
             a100-cu124-leffa)
                 required_label=io.github.aca-lab.tianyi.leffa
                 required_value=1
@@ -349,23 +342,7 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/imagdressing/deps)
                 ;;
-            a100-cu124-idm-vton)
-                required_label=io.github.aca-lab.tianyi.idm-vton
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/idm-vton:/opt/tianyi/instantir/deps)
-                ;;
             a100-cu124-py310-cpu) use_gpu=false ;;
-            a100-cu124-skeleton-transfer)
-                use_gpu=false
-                required_label=io.github.aca-lab.tianyi.skeleton-transfer
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/anyline/src:/opt/tianyi/davis-pose/deps -e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-fivebench)
-                required_label=io.github.aca-lab.tianyi.fivebench
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/fivebench)
-                ;;
             a100-cu124-py310-ffmpeg44|a100-cu124-py310-ffmpeg44-cpu)
                 required_label=io.github.aca-lab.tianyi.gguf-ffmpeg44
                 required_value=1
@@ -386,11 +363,6 @@ case "$profile" in
                 required_value=1
                 bin="/opt/tianyi/humo/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/humo:/opt/tianyi/humo/humo:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-mova)
-                required_label=io.github.aca-lab.tianyi.mova
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/mova:/opt/tianyi/mova/deps:/opt/tianyi/transformers457:/opt/tianyi/kairos/deps:/opt/tianyi/nava/deps:/opt/tianyi/humo/env/lib/python3.10/site-packages)
                 ;;
             a100-cu124-stable-animator)
                 required_label=io.github.aca-lab.tianyi.stable-animator
@@ -464,11 +436,6 @@ case "$profile" in
                              -e LIVEAVATAR_DIT_FSDP_RANKS=4 -e LIVEAVATAR_DEFER_LORA_FSDP=1 -e ENABLE_COMPILE=false
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
-            a100-cu124-chronomagic-chscore)
-                required_label=io.github.aca-lab.tianyi.chronomagic-chscore
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/chronomagic/CHScore)
-                ;;
             a100-cu124-t3-video)
                 required_label=io.github.aca-lab.tianyi.t3-video
                 required_value=1
@@ -482,11 +449,6 @@ case "$profile" in
                 portrait=/opt/tianyi/flashportrait
                 runtime_env=(--shm-size=16g
                              -e PYTHONPATH="$portrait:$portrait/deps:/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/ort1202:/opt/tianyi/void/deps:/opt/tianyi/skyreels-deps:/opt/tianyi/skyreels-parallel:/opt/tianyi/ic-custom/deps")
-                ;;
-            a100-cu124-mocha)
-                required_label=io.github.aca-lab.tianyi.mocha
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/mocha:/opt/tianyi/mocha/deps:/opt/tianyi/wan22-torch25)
                 ;;
             a100-cu124-mochabench-syncnet|a100-cu124-mochabench-syncnet-cpu)
                 if [[ "$profile" == a100-cu124-mochabench-syncnet-cpu ]]; then use_gpu=false; fi
@@ -508,16 +470,6 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH="$skyreels:$skyreels/deps:/opt/tianyi/livetalk-deps:/opt/tianyi/humo/env/lib/python3.10/site-packages:/opt/tianyi/flash-attn"
                              -e TOKENIZERS_PARALLELISM=false -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
-            a100-cu124-phantom)
-                required_label=io.github.aca-lab.tianyi.phantom
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/phantom:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-seine)
-                required_label=io.github.aca-lab.tianyi.seine
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/seine:/opt/tianyi/seine/deps)
-                ;;
             a100-cu124-alayaworld)
                 required_label=io.github.aca-lab.tianyi.alayaworld
                 required_value=1
@@ -537,21 +489,6 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/magictime:/opt/tianyi/magictime/deps:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/xformers-029p2
                              -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1)
                 ;;
-            a100-cu124-gpt-image-edit)
-                required_label=io.github.aca-lab.tianyi.wan22-a14b
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan22-torch25)
-                ;;
-            a100-cu124-longcat-video)
-                required_label=io.github.aca-lab.tianyi.longcat-video
-                required_value=1
-                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/longcat-video:/opt/tianyi/longcat-video/deps:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-transpixar)
-                required_label=io.github.aca-lab.tianyi.transpixar
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/transpixar/CogVideoX)
-                ;;
             a100-cu124-raven)
                 required_label=io.github.aca-lab.tianyi.raven
                 required_value=1
@@ -568,42 +505,17 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hummingbird/deps:/opt/tianyi/kolors-inpaint)
                 set -- bash /workspace/scripts/t2v_turbo_source.sh vc2 "$@"
                 ;;
-            a100-cu124-videocrafter2)
-                required_label=io.github.aca-lab.tianyi.videocrafter2
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/videocrafter2:/opt/tianyi/videocrafter2/scripts/evaluation:/opt/tianyi/videocrafter2/deps:/opt/tianyi/lightning19:/opt/tianyi/yume-deps:/opt/tianyi/kolors-inpaint)
-                ;;
             a100-cu124-hummingbird)
                 required_label=io.github.aca-lab.tianyi.hummingbird
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hummingbird/t2v/acceleration/t2v-turbo:/opt/tianyi/hummingbird/deps:/opt/tianyi/kolors-inpaint
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
-            a100-cu124-kairos)
-                required_label=io.github.aca-lab.tianyi.kairos
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/kairos:/opt/tianyi/kairos/deps:/opt/tianyi/transformers457:/opt/tianyi/autoawq:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/lm-eval:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-kairos-dmd)
-                required_label=io.github.aca-lab.tianyi.kairos-dmd
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/kairos-dmd:/opt/tianyi/kairos/deps:/opt/tianyi/autoawq:/opt/python310/lib/python3.10/site-packages:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/lm-eval:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-abot-world)
-                required_label=io.github.aca-lab.tianyi.abot-world
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/abot-world:/opt/tianyi/flash-attn)
-                ;;
             a100-cu124-ipadapter-instruct)
                 required_label=io.github.aca-lab.tianyi.ipadapter-instruct
                 required_value=1
                 bin="/opt/tianyi/ipadapter-instruct/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ipadapter-instruct)
-                ;;
-            a100-cu124-xverse)
-                required_label=io.github.aca-lab.tianyi.xverse
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/xverse:/opt/tianyi/xverse/deps)
                 ;;
             a100-cu124-omniweaving-i2v)
                 required_label=io.github.aca-lab.tianyi.omniweaving-i2v
@@ -612,21 +524,6 @@ case "$profile" in
                 runtime_env=(--shm-size=16g
                     -e PYTHONPATH="$omniweaving:$omniweaving/i2v-deps:$omniweaving/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn"
                     -e MASTER_ADDR=127.0.0.1 -e MASTER_PORT=29629 -e RANK=0 -e WORLD_SIZE=1 -e LOCAL_RANK=0)
-                ;;
-            a100-cu124-omniweaving)
-                required_label=io.github.aca-lab.tianyi.omniweaving
-                required_value=1
-                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/omniweaving:/opt/tianyi/omniweaving/deps:/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-contentv)
-                required_label=io.github.aca-lab.tianyi.contentv
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/contentv)
-                ;;
-            a100-cu124-dcm)
-                required_label=io.github.aca-lab.tianyi.dcm
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/dcm:/opt/tianyi/dcm/deps:/opt/tianyi/flash-attn)
                 ;;
             a100-cu124-longlive2)
                 required_label=io.github.aca-lab.tianyi.longlive2
@@ -665,21 +562,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pmrf:/opt/tianyi/pmrf/deps:/opt/tianyi/pmrf/wandb
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
-            a100-cu124-diffusionlight)
-                required_label=io.github.aca-lab.tianyi.diffusionlight
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusionlight:/opt/tianyi/diffusionlight/deps)
-                ;;
             a100-cu124-ic-custom)
                 required_label=io.github.aca-lab.tianyi.ic-custom
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ic-custom/src:/opt/tianyi/ic-custom/deps
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
-                ;;
-            a100-cu124-varedit)
-                required_label=io.github.aca-lab.tianyi.varedit
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/varedit:/opt/tianyi/varedit/deps:/opt/tianyi/flash-attn)
                 ;;
             a100-cu124-mobilewan)
                 required_label=io.github.aca-lab.tianyi.mobilewan
@@ -750,11 +637,6 @@ case "$profile" in
                              -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
                              -e TOKENIZERS_PARALLELISM=false)
                 ;;
-            a100-cu124-flexiact)
-                required_label=io.github.aca-lab.tianyi.flexiact
-                required_value=1
-                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/flexiact:/opt/tianyi/yume-deps)
-                ;;
             a100-cu124-opensora-v2)
                 required_label=io.github.aca-lab.tianyi.opensora-v2
                 required_value=1
@@ -796,21 +678,6 @@ case "$profile" in
                     runtime_env+=(-e PYTHONPATH=/opt/tianyi/dreamomni2)
                 fi
                 ;;
-            a100-cu124-dreamomni2)
-                required_label=io.github.aca-lab.tianyi.dreamomni2
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/dreamomni2:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-linum-v2)
-                required_label=io.github.aca-lab.tianyi.linum-v2
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/linum-v2)
-                ;;
-            a100-cu124-cinescale)
-                required_label=io.github.aca-lab.tianyi.cinescale
-                required_value=1
-                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/cinescale:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/flash-attn)
-                ;;
             a100-cu124-harmonizer|a100-cu124-fixer)
                 required_label=io.github.aca-lab.tianyi.harmonizer
                 required_value=1
@@ -832,16 +699,6 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/kandinsky-5:/opt/tianyi/transformers457:/opt/tianyi/sana-video-deps
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
-            a100-cu124-hunyuan-video15)
-                required_label=io.github.aca-lab.tianyi.hunyuan-video15
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/hunyuan-video15:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/diffusers039:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-hunyuan-video15-t2v)
-                required_label=io.github.aca-lab.tianyi.hunyuan-video15-t2v
-                required_value=1
-                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/hunyuan-video15:/opt/tianyi/hunyuan-video15/t2v-deps:/opt/tianyi/transformers457:/opt/tianyi/diffusers035:/opt/tianyi/hunyuanimage21:/opt/tianyi/hunyuan-video15/deps)
-                ;;
             a100-cu124-yume-i2v-540p)
                 required_label=io.github.aca-lab.tianyi.yume-i2v-540p
                 required_value=1
@@ -860,51 +717,11 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/rolling-forcing:/opt/tianyi/flash-attn
                              -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
                 ;;
-            a100-cu124-puffin)
-                required_label=io.github.aca-lab.tianyi.puffin
-                required_value=1
-                runtime_env=(--shm-size=12g -e PYTHONPATH=/opt/tianyi/puffin:/opt/tianyi/kairos/deps -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-show-1)
-                required_label=io.github.aca-lab.tianyi.show-1
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/show-1:/opt/tianyi/diffusers019)
-                ;;
-            a100-cu124-zero123plus)
-                required_label=io.github.aca-lab.tianyi.diffusers019
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers019)
-                ;;
             a100-cu124-causal-forcing)
                 required_label=io.github.aca-lab.tianyi.causal-forcing
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/causal-forcing:/opt/tianyi/wan22-torch25:/opt/tianyi/longlive2/deps
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
-                ;;
-            a100-cu124-causvid)
-                required_label=io.github.aca-lab.tianyi.causvid
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/causvid:/opt/tianyi/wan22-torch25)
-                ;;
-            a100-cu124-self-forcing)
-                required_label=io.github.aca-lab.tianyi.self-forcing
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/longlive2/deps)
-                ;;
-            a100-cu124-hiar)
-                required_label=io.github.aca-lab.tianyi.hiar
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-self-gradient-forcing)
-                required_label=io.github.aca-lab.tianyi.self-gradient-forcing
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers457:/opt/tianyi/flash-attn:/opt/tianyi/longlive2/deps)
-                ;;
-            a100-cu124-nava)
-                required_label=io.github.aca-lab.tianyi.nava
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/nava:/opt/tianyi/nava/deps:/opt/tianyi/flash-attn)
                 ;;
             a100-cu124-void|a100-cu124-void-score)
                 required_label=io.github.aca-lab.tianyi.void
@@ -914,11 +731,6 @@ case "$profile" in
                 if [ "$profile" = a100-cu124-void-score ]; then
                     use_gpu=false
                 fi
-                ;;
-            a100-cu124-photomaker-v1)
-                required_label=io.github.aca-lab.tianyi.photomaker
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/photomaker:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages)
                 ;;
             a100-cu124-photomaker)
                 required_label=io.github.aca-lab.tianyi.photomaker
@@ -951,10 +763,6 @@ case "$profile" in
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/vista/src:/opt/tianyi/vista/deps:/opt/tianyi/lightning19
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
                 ;;
-            a100-cu124-vista-score)
-                use_gpu=false
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/skimage025)
-                ;;
             a100-cu124-motionstreamer|a100-cu124-motionstreamer-score)
                 required_label=io.github.aca-lab.tianyi.motionstreamer
                 required_value=1
@@ -965,17 +773,6 @@ case "$profile" in
                 if [[ "$profile" == a100-cu124-motionstreamer-score ]]; then
                     use_gpu=false
                 fi
-                ;;
-            a100-cu124-imdb2-score)
-                required_label=io.github.aca-lab.tianyi.imdb2
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/imdb2/deps)
-                use_gpu=false
-                ;;
-            a100-cu124-gigatime)
-                required_label=io.github.aca-lab.tianyi.gigatime
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/gigatime/scripts)
                 ;;
             a100-cu124-renderformer|a100-cu124-renderformer-cpu)
                 required_label=io.github.aca-lab.tianyi.renderformer
@@ -995,11 +792,6 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
-            a100-cu124-instantid)
-                required_label=io.github.aca-lab.tianyi.instantid
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/instantid:/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages)
-                ;;
             a100-cu124-liveportrait|a100-cu124-liveportrait-score)
                 required_label=io.github.aca-lab.tianyi.liveportrait
                 required_value=1
@@ -1007,16 +799,6 @@ case "$profile" in
                 if [ "$profile" = a100-cu124-liveportrait-score ]; then
                     use_gpu=false
                 fi
-                ;;
-            a100-cu124-sv3d)
-                required_label=io.github.aca-lab.tianyi.sv3d
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d:/opt/tianyi/sv3d/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/kolors-inpaint)
-                ;;
-            a100-cu124-sdxl-watermark)
-                required_label=io.github.aca-lab.tianyi.sv3d
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d/deps)
                 ;;
             a100-cu124-mediapipe-face|a100-cu124-mediapipe-face-eval)
                 required_label=io.github.aca-lab.tianyi.mediapipe-face
@@ -1026,26 +808,11 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
-            a100-cu124-shape-vqvae)
-                required_label=io.github.aca-lab.tianyi.shape-vqvae
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/shape-vqvae:/opt/tianyi/dora-render)
-                ;;
-            a100-cu124-facexlib)
-                required_label=io.github.aca-lab.tianyi.facexlib
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/facexlib)
-                ;;
             a100-cu124-hunyuanimage21)
                 required_label=io.github.aca-lab.tianyi.hunyuanimage21
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hunyuanimage21:/opt/tianyi/deepfloyd-if:/opt/tianyi/transformers-4.56:/opt/tianyi/flash-attn
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
-                ;;
-            a100-cu124-vbvr-ltx23)
-                required_label=io.github.aca-lab.tianyi.vbvr-ltx23
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/vbvr-ltx23:/opt/tianyi/transformers457:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/nava/deps:/opt/tianyi/flash-attn)
                 ;;
             a100-cu124-pusa-wan22)
                 required_label=io.github.aca-lab.tianyi.pusa-wan22
@@ -1059,62 +826,17 @@ case "$profile" in
                 bin="/opt/blender-3.1.2:$bin"
                 runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/gdown)
                 ;;
-            a100-cu124-zenctrl)
-                required_label=io.github.aca-lab.tianyi.zenctrl
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/zenctrl:/opt/tianyi/gdown:/opt/tianyi/zenctrl/deps)
-                ;;
-            a100-cu124-ominicontrol)
-                required_label=io.github.aca-lab.tianyi.ominicontrol
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/ominicontrol:/opt/tianyi/ominicontrol/diffusers/src)
-                ;;
-            a100-cu124-ominicontrol-eval)
-                required_label=io.github.aca-lab.tianyi.ominicontrol
-                required_value=1
-                use_gpu=false
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/yahoo-background:/opt/tianyi/pixart-caption)
-                ;;
-            a100-cu124-sv3d-eval)
-                use_gpu=false
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/yahoo-background:/opt/tianyi/pixart-caption)
-                ;;
             a100-cu124-lumen)
                 required_label=io.github.aca-lab.tianyi.lumen
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lumen:/opt/tianyi/tooncomposer/deps:/opt/tianyi/swiftvr:/opt/tianyi/flash-attn
                              -e TOKENIZERS_PARALLELISM=false)
                 ;;
-            a100-cu124-tooncomposer|a100-cu124-diffsynth117)
-                required_label=io.github.aca-lab.tianyi.tooncomposer
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/tooncomposer:/opt/tianyi/tooncomposer/deps:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-numpy226)
-                required_label=io.github.aca-lab.tianyi.numpy226
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/numpy226)
-                ;;
-            a100-cu124-qr-art)
-                required_label=io.github.aca-lab.tianyi.qr-art
-                required_value=1
-                use_gpu=false
-                ;;
             a100-cu124-cosmos3)
                 required_label=io.github.aca-lab.tianyi.cosmos-predict2
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/cosmos-predict2:/opt/tianyi/diffusers039
                              -e TORCH_COMPILE_DISABLE=1 -e OMP_NUM_THREADS=8)
-                ;;
-            a100-cu124-cosmos-predict2)
-                required_label=io.github.aca-lab.tianyi.cosmos-predict2
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/cosmos-predict2:/opt/tianyi/diffusers039)
-                ;;
-            a100-cu124-cosmos-predict2-torch25)
-                required_label=io.github.aca-lab.tianyi.cosmos-predict2
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers457:/opt/tianyi/wan22-torch25:/opt/tianyi/cosmos-predict2)
                 ;;
             a100-cu124-cosmos-reason1)
                 required_label=io.github.aca-lab.tianyi.cosmos-reason1
@@ -1136,16 +858,6 @@ case "$profile" in
                              -e TOKENIZERS_PARALLELISM=false
                              -e PYTHONPATH="$source:$source/packages/cosmos-cuda:$source/packages/cosmos-oss:$source/deps:$te:/opt/tianyi/fixer/deps:/opt/tianyi/flash-attn"
                              -e LD_LIBRARY_PATH="$te:$nvidia/cudnn/lib:$nvidia/cuda_nvrtc/lib:$nvidia/cublas/lib:$nvidia/cuda_runtime/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64")
-                ;;
-            a100-cu124-sd35-native)
-                required_label=io.github.aca-lab.tianyi.sd35-native
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sd35-native)
-                ;;
-            a100-cu124-dfloat11)
-                required_label=io.github.aca-lab.tianyi.dfloat11
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/dfloat11:/opt/tianyi/dfloat11/python)
                 ;;
             a100-cu124-sd35-large-tensorrt)
                 required_label=io.github.aca-lab.tianyi.sd35-large-tensorrt
@@ -1176,45 +888,15 @@ case "$profile" in
                 runtime_env=(--shm-size=32g -e PYTHONPATH="/opt/tianyi/sdxl-turbo-tensorrt:$svd:/opt/python310/lib/python3.10/site-packages:$svd/deps"
                              -e LD_LIBRARY_PATH="$libs")
                 ;;
-            a100-cu124-svi-wan22)
-                required_label=io.github.aca-lab.tianyi.svi-wan22
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/svi-wan22:/opt/tianyi/krea2-diffsynth/deps)
-                ;;
             a100-cu124-psi-05)
                 required_label=io.github.aca-lab.tianyi.psi-05
                 required_value=1
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/skyreels-parallel:/opt/tianyi/psi-05-deps
                              -e TORCH_COMPILE_DISABLE=1 -e OMP_NUM_THREADS=8)
                 ;;
-            a100-cu124-diffusion-as-shader)
-                required_label=io.github.aca-lab.tianyi.diffusion-as-shader
-                required_value=1
-                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/diffusion-as-shader -e TOKENIZERS_PARALLELISM=false)
-                ;;
-            a100-cu124-dreamx-world)
-                required_label=io.github.aca-lab.tianyi.dreamx-world
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/dreamx-world:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-dreamx-world-cam)
-                required_label=io.github.aca-lab.tianyi.dreamx-world-cam
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/dreamx-world:/opt/tianyi/flash-attn:/opt/python310/lib/python3.10/site-packages:/opt/tianyi/skyreels-parallel)
-                ;;
-            a100-cu124-image-gen-aux)
-                required_label=io.github.aca-lab.tianyi.image-gen-aux
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/image-gen-aux/src)
-                ;;
             a100-cu124-dreamcube)
                 runtime_env=(-e OPENCV_IO_ENABLE_OPENEXR=1)
                 set -- bash /workspace/tianyi/models/dreamcube/author_source.sh "$@"
-                ;;
-            a100-cu124-ctm)
-                required_label=io.github.aca-lab.tianyi.ctm
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/ctm/code:/opt/tianyi/ctm/deps:/opt/tianyi/flash-attn)
                 ;;
             a100-cu124-candle-video)
                 required_label=io.github.aca-lab.tianyi.candle-video
@@ -1223,21 +905,11 @@ case "$profile" in
                 runtime_env=(-e LD_LIBRARY_PATH="$nvidia/cudnn/lib:$nvidia/cuda_runtime/lib:$nvidia/cublas/lib:$nvidia/curand/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib")
                 ;;
 
-            a100-cu124-live2diff)
-                required_label=io.github.aca-lab.tianyi.live2diff
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/live2diff:/opt/tianyi/live2diff/deps)
-                ;;
             a100-cu124-minisora)
                 required_label=io.github.aca-lab.tianyi.minisora
                 required_value=1
                 bin=/opt/tianyi/minisora/python/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/minisora/src)
-                ;;
-            a100-cu124-nitro-e)
-                required_label=io.github.aca-lab.tianyi.nitro-e
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/nitro-e:/opt/tianyi/nitro-e/deps:/opt/tianyi/allegro-caption)
                 ;;
             a100-cu124-i1)
                 required_label=io.github.aca-lab.tianyi.i1
@@ -1245,82 +917,17 @@ case "$profile" in
                 bin=/opt/tianyi/i1/venv/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/i1)
                 ;;
-            a100-cu124-svg-t2i)
-                required_label=io.github.aca-lab.tianyi.svg-t2i
-                required_value=1
-                runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/svg-t2i:/opt/tianyi/svg-t2i/deps:/opt/tianyi/diffusers039:/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
-                ;;
             a100-cu124-lumina-mgpt)
                 required_label=io.github.aca-lab.tianyi.lumina-mgpt
                 required_value=1
                 GPU_ID=${GPU_ID:-0,1}
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lumina-mgpt/lumina_mgpt:/opt/tianyi/lumina-mgpt/lumina_mgpt/generate_examples:/opt/tianyi/lumina-mgpt:/opt/tianyi/lumina-mgpt/deps)
                 ;;
-            a100-cu124-rudalle)
-                required_label=io.github.aca-lab.tianyi.rudalle
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/rudalle:/opt/tianyi/rudalle/deps)
-                ;;
             a100-cu124-nextstep)
                 required_label=io.github.aca-lab.tianyi.nextstep
                 required_value=2
                 bin=/opt/tianyi/nextstep/python/bin
                 runtime_env=(-e OMP_NUM_THREADS=8)
-                ;;
-            a100-cu124-krea-modular)
-                required_label=io.github.aca-lab.tianyi.krea-modular
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/krea_modular)
-                ;;
-            a100-cu124-deepfloyd-if)
-                required_label=io.github.aca-lab.tianyi.deepfloyd-if
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/deepfloyd-if:/opt/tianyi/unipic)
-                ;;
-            a100-cu124-dat)
-                required_label=io.github.aca-lab.tianyi.dat
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/dat:/opt/tianyi/skimage025)
-                ;;
-            a100-cu124-rit)
-                required_label=io.github.aca-lab.tianyi.rit
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/rit)
-                ;;
-            a100-cu124-spectral-forcing)
-                required_label=io.github.aca-lab.tianyi.spectral-forcing
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/spectral-forcing)
-                ;;
-            a100-cu124-facm)
-                required_label=io.github.aca-lab.tianyi.facm
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/facm)
-                ;;
-            a100-cu124-terdit)
-                required_label=io.github.aca-lab.tianyi.terdit
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-aim)
-                required_label=io.github.aca-lab.tianyi.aim
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/aim:/opt/tianyi/aim/deps -e OMP_NUM_THREADS=4 -e TRITON_LIBCUDA_PATH=/usr/lib/x86_64-linux-gnu)
-                ;;
-            a100-cu124-r3gan)
-                required_label=io.github.aca-lab.tianyi.r3gan
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/r3gan)
-                ;;
-            a100-cu124-vec2face)
-                required_label=io.github.aca-lab.tianyi.vec2face
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/vec2face -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-aurasr)
-                required_label=io.github.aca-lab.tianyi.aurasr
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/aura-sr)
                 ;;
             a100-cu124-sana-image)
                 required_label=io.github.aca-lab.tianyi.sana-image
@@ -1352,37 +959,17 @@ case "$profile" in
                 bin="/opt/tianyi/pixeldit/c2i-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/pixnerd:/opt/tianyi/pixnerd/deps)
                 ;;
-            a100-cu124-lightningdit)
-                required_label=io.github.aca-lab.tianyi.lightningdit
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/lightningdit:/opt/tianyi/huggingnft)
-                ;;
             a100-cu124-pid)
                 required_label=io.github.aca-lab.tianyi.pid
                 required_value=1
                 bin="/opt/tianyi/pid/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pid:/opt/tianyi/skimage025 -e WANDB_MODE=disabled)
                 ;;
-            a100-cu124-pixeldit)
-                required_label=io.github.aca-lab.tianyi.pixeldit
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/pixeldit:/opt/tianyi/pixeldit/t2i:/opt/tianyi/native-gemma-deps)
-                ;;
-            a100-cu124-emu35)
-                required_label=io.github.aca-lab.tianyi.emu35
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/emu35)
-                ;;
             a100-cu124-emu35-image)
                 required_label=io.github.aca-lab.tianyi.emu35-image
                 required_value=1
                 GPU_ID=${GPU_ID:-0,1,2}
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/emu35-image:/opt/tianyi/skyreels-parallel:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-da3)
-                required_label=io.github.aca-lab.tianyi.da3
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/da3:/opt/tianyi/da3/src)
                 ;;
             a100-cu124-geoquery)
                 required_label=io.github.aca-lab.tianyi.geoquery
@@ -1400,67 +987,17 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/dsine -e OMP_NUM_THREADS=4)
                 set -- bash /workspace/tianyi/models/dsine/author_source.sh "$@"
                 ;;
-            a100-cu124-vgg-ttt)
-                required_label=io.github.aca-lab.tianyi.vgg-ttt
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/vgg-ttt -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-monst3r)
-                required_label=io.github.aca-lab.tianyi.monst3r
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/monst3r)
-                ;;
-            a100-cu124-dvlt)
-                required_label=io.github.aca-lab.tianyi.dvlt
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/dvlt:/opt/tianyi/dvlt/src -e OMP_NUM_THREADS=4)
-                ;;
             a100-cu124-hunyuanworld-mirror)
                 required_label=io.github.aca-lab.tianyi.hunyuanworld-mirror
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/hunyuanworld-mirror -e OMP_NUM_THREADS=4)
                 set -- bash /workspace/tianyi/models/hunyuanworld_mirror/author_source.sh "$@"
                 ;;
-            a100-cu124-stream3r)
-                required_label=io.github.aca-lab.tianyi.stream3r
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/stream3r)
-                ;;
-            a100-cu124-mast3r)
-                required_label=io.github.aca-lab.tianyi.mast3r
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/mast3r -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-mv-dust3r)
-                required_label=io.github.aca-lab.tianyi.mv-dust3r
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/mv-dust3r -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-streamvggt)
-                required_label=io.github.aca-lab.tianyi.streamvggt
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/streamvggt/src)
-                ;;
-            a100-cu124-ldm3d-sr)
-                required_label=io.github.aca-lab.tianyi.ldm3d-sr
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/ldm3d-sr -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-slam3r)
-                required_label=io.github.aca-lab.tianyi.slam3r
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/slam3r -e OMP_NUM_THREADS=4)
-                ;;
             a100-cu124-openlrm)
                 required_label=io.github.aca-lab.tianyi.openlrm
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/openlrm -e XFORMERS_DISABLED=1)
-                ;;
-            a100-cu124-align3r)
-                required_label=io.github.aca-lab.tianyi.align3r
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/align3r:/opt/tianyi/align3r/third_party/ml-depth-pro/src:/opt/tianyi/align3r/deps -e OMP_NUM_THREADS=4)
                 ;;
             a100-cu124-hunyuan3d2)
                 required_label=io.github.aca-lab.tianyi.hunyuan3d2
@@ -1545,11 +1082,6 @@ case "$profile" in
                 bin="/opt/tianyi/pixelsplat/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pixelsplat:/opt/tianyi/skimage025 -e WANDB_MODE=disabled -e OMP_NUM_THREADS=4)
                 ;;
-            a100-cu124-human3r)
-                required_label=io.github.aca-lab.tianyi.human3r
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/human3r:/opt/tianyi/human3r/src:/opt/tianyi/human3r/deps -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 -e PYTHONHASHSEED=42)
-                ;;
             a100-cu124-pi3|a100-cu124-pi3-eval)
                 required_label=io.github.aca-lab.tianyi.pi3
                 required_value=1
@@ -1569,91 +1101,6 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e OMP_NUM_THREADS=4
                              -e PYTHONPATH=/opt/tianyi/fast3r:/opt/tianyi/fast3r/deps:/opt/tianyi/parquet19)
-                ;;
-            a100-cu124-reloc3r)
-                required_label=io.github.aca-lab.tianyi.reloc3r
-                required_value=1
-                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/reloc3r:/opt/tianyi/parquet19 -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-vggsfm)
-                required_label=io.github.aca-lab.tianyi.vggsfm
-                required_value=1
-                runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/vggsfm:/opt/tianyi/vggsfm/deps:/opt/tianyi/kolors-inpaint:/opt/tianyi/parquet19)
-                ;;
-            a100-cu124-vggt)
-                required_label=io.github.aca-lab.tianyi.vggt
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/vggt:/opt/tianyi/parquet19 -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-object-vggt)
-                required_label=io.github.aca-lab.tianyi.object-vggt
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/object-vggt -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-dora-render)
-                required_label=io.github.aca-lab.tianyi.dora-render
-                required_value=1
-                use_gpu=false
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/dora-render -e PYOPENGL_PLATFORM=egl -e LIBGL_ALWAYS_SOFTWARE=1)
-                ;;
-            a100-cu124-omnivggt)
-                required_label=io.github.aca-lab.tianyi.omnivggt
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/omnivggt -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-mapanything)
-                required_label=io.github.aca-lab.tianyi.mapanything
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-bitdance)
-                required_label=io.github.aca-lab.tianyi.bitdance
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/bitdance:/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-hidream-o1)
-                required_label=io.github.aca-lab.tianyi.hidream-o1
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/hidream-o1:/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-hidream-o1-fp8)
-                required_label=io.github.aca-lab.tianyi.hidream-o1
-                required_value=1
-                runtime_env=(-e FA_VERSION=auto -e PYTHONPATH=/opt/tianyi/hidream-o1-fp8:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-fastwan-qad)
-                required_label=io.github.aca-lab.tianyi.fastwan-qad
-                required_value=1
-                runtime_env=(--shm-size=16g -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False -e PYTHONPATH=/opt/tianyi/fastwan-qad:/opt/tianyi/fastwan-full:/opt/tianyi/fastwan-deps)
-                ;;
-            a100-cu124-fastwan-vsa)
-                required_label=io.github.aca-lab.tianyi.fastwan-vsa
-                required_value=1
-                runtime_env=(--shm-size=16g --cap-add=SYS_PTRACE -e TORCHINDUCTOR_CACHE_DIR=/tmp/fastwan-inductor -e PYTHONPATH=/opt/tianyi/fastwan-vsa:/opt/tianyi/fastwan-deps:/opt/tianyi/fastwan-vsa/fastvideo-kernel/python)
-                ;;
-            a100-cu124-fastwan-full)
-                required_label=io.github.aca-lab.tianyi.fastwan-full
-                required_value=1
-                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/fastwan-full:/opt/tianyi/fastwan-deps)
-                ;;
-            a100-cu124-sd35-small)
-                required_label=io.github.aca-lab.tianyi.sd35-small
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sd35-small)
-                ;;
-            a100-cu124-flash-sd3)
-                required_label=io.github.aca-lab.tianyi.flash-sd3
-                required_value=1
-                ;;
-            a100-cu124-video-as-prompt)
-                required_label=io.github.aca-lab.tianyi.video-as-prompt
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/video-as-prompt/diffusers/src)
-                ;;
-            a100-cu124-step1x-i1258)
-                required_label=io.github.aca-lab.tianyi.step1x-i1258
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/step1x-i1258:/opt/tianyi/wan22-torch25:/opt/tianyi/skyreels-parallel)
                 ;;
             a100-cu124-wan22-a14b)
                 required_label=io.github.aca-lab.tianyi.wan22-a14b
@@ -1686,26 +1133,6 @@ case "$profile" in
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
                 ;;
-            a100-cu124-reactivegwm)
-                required_label=io.github.aca-lab.tianyi.reactivegwm
-                required_value=1
-                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/pandas:/opt/tianyi/parquet19:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-wan22-native)
-                required_label=io.github.aca-lab.tianyi.wan22-native
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan22:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-catvton)
-                required_label=io.github.aca-lab.tianyi.catvton
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/catvton)
-                ;;
-            a100-cu124-modelscope142)
-                required_label=io.github.aca-lab.tianyi.modelscope142
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/modelscope142 -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1)
-                ;;
             a100-cu124-tensorflow217)
                 required_label=io.github.aca-lab.tianyi.tensorflow217
                 required_value=1
@@ -1737,26 +1164,6 @@ case "$profile" in
                 bin="/opt/tianyi/flashvsr/env/bin:$bin"
                 runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/flashvsr:/opt/tianyi/flashvsr/examples/WanVSR -e OMP_NUM_THREADS=4)
                 ;;
-            a100-cu124-asasr)
-                required_label=io.github.aca-lab.tianyi.asasr
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/asasr:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=4)
-                ;;
-            a100-cu124-invsr)
-                required_label=io.github.aca-lab.tianyi.invsr
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/invsr/src:/opt/tianyi/invsr:/opt/tianyi/invsr/deps:/opt/tianyi/skimage025 -e OMP_NUM_THREADS=8)
-                ;;
-            a100-cu124-seedvr2-comfy-stills)
-                required_label=io.github.aca-lab.tianyi.seedvr2-comfy-stills
-                required_value=1
-                runtime_env=(--shm-size=24g -e PYTHONPATH=/opt/tianyi/diffusers038:/opt/tianyi/seedvr2-comfy/stills:/opt/tianyi/seedvr2-comfy/deps -e OMP_NUM_THREADS=8 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
-                ;;
-            a100-cu124-seedvr2-comfy)
-                required_label=io.github.aca-lab.tianyi.seedvr2-comfy
-                required_value=1
-                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/seedvr2-comfy/deps)
-                ;;
             a100-cu124-seedvr2-7b)
                 required_label=io.github.aca-lab.tianyi.seedvr2-7b
                 required_value=1
@@ -1775,16 +1182,6 @@ case "$profile" in
                 bin="/opt/tianyi/fancyvideo-i2v/env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/fancyvideo-i2v:/opt/tianyi/skimage025)
                 ;;
-            a100-cu124-fancyvideo)
-                required_label=io.github.aca-lab.tianyi.fancyvideo
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/fancyvideo:/opt/tianyi/skimage025:/opt/tianyi/xformers-029p2:/opt/tianyi/skyreels-deps)
-                ;;
-            a100-cu124-animatelcm)
-                required_label=io.github.aca-lab.tianyi.animatelcm
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/animatelcm:/opt/tianyi/tuneavideo/diffusers011)
-                ;;
             a100-cu124-followyourpose|a100-cu124-followyourpose-eval)
                 required_label=io.github.aca-lab.tianyi.followyourpose
                 required_value=1
@@ -1793,35 +1190,10 @@ case "$profile" in
                     use_gpu=false
                 fi
                 ;;
-            a100-cu124-tuneavideo-011)
-                required_label=io.github.aca-lab.tianyi.tuneavideo011
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/tuneavideo/source:/opt/tianyi/tuneavideo/diffusers011)
-                ;;
-            a100-cu124-hotshot)
-                required_label=io.github.aca-lab.tianyi.hotshot
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/hotshot)
-                ;;
-            a100-cu124-allegro-native)
-                required_label=io.github.aca-lab.tianyi.allegro-native
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/allegro:/opt/tianyi/allegro-caption)
-                ;;
-            a100-cu124-allegro-caption)
-                required_label=io.github.aca-lab.tianyi.allegro-caption
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/allegro-caption)
-                ;;
             a100-cu124-step1x-final|a100-cu124-step1x-preview)
                 required_label=io.github.aca-lab.tianyi.step1x
                 required_value=1
                 runtime_env=(-e PYTHONPATH="/opt/tianyi/${profile#a100-cu124-}/src:/opt/tianyi/transformers457")
-                ;;
-            a100-cu124-unipic)
-                required_label=io.github.aca-lab.tianyi.unipic
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/unipic)
                 ;;
             a100-cu124-onereward)
                 required_label=io.github.aca-lab.tianyi.onereward
@@ -1829,63 +1201,11 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/onereward:/opt/tianyi/diffusers040)
                 ;;
-            a100-cu124-stabledelight)
-                required_label=io.github.aca-lab.tianyi.stabledelight
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/stabledelight)
-                ;;
-            a100-cu124-segmoe)
-                required_label=io.github.aca-lab.tianyi.segmoe
-                required_value=1
-                ;;
-            a100-cu124-meissonic)
-                required_label=io.github.aca-lab.tianyi.meissonic
-                required_value=2
-                ;;
-            a100-cu124-drawatoon)
-                required_label=io.github.aca-lab.tianyi.drawatoon
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039)
-                ;;
-            a100-cu124-f-lite)
-                required_label=io.github.aca-lab.tianyi.f-lite
-                required_value=1
-                ;;
-            a100-cu124-instantx-csgo)
-                required_label=io.github.aca-lab.tianyi.instantx-csgo
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/instantx-csgo:/opt/tianyi/live2diff/deps)
-                ;;
-            a100-cu124-instantx-flux-ip-adapter)
-                required_label=io.github.aca-lab.tianyi.instantx-flux-ip-adapter
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/instantx-flux-ip-adapter)
-                ;;
-            a100-cu124-deci-v1)
-                required_label=io.github.aca-lab.tianyi.deci-v1
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/deci-v1)
-                ;;
             a100-cu124-stablesr-turbo)
                 required_label=io.github.aca-lab.tianyi.stablesr-turbo
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/stablesr-turbo:/opt/tianyi/stablesr-turbo/deps:/opt/tianyi/lightning19:/opt/tianyi/videocrafter2/deps:/opt/tianyi/kolors-inpaint
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
-                ;;
-            a100-cu124-diffbir-v1)
-                required_label=io.github.aca-lab.tianyi.diffbir-v1
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffbir-v1:/opt/tianyi/diffbir-v1/python:/opt/tianyi/lightning19:/opt/tianyi/skimage025:/opt/tianyi/modelscope142)
-                ;;
-            a100-cu124-lightning19)
-                required_label=io.github.aca-lab.tianyi.lightning19
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/lightning19)
-                ;;
-            a100-cu124-diffusers-gguf)
-                required_label=io.github.aca-lab.tianyi.diffusers-gguf
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/gguf)
                 ;;
             a100-cu124-lightx-causal|a100-cu124-lightx-distill)
                 required_label=io.github.aca-lab.tianyi.lightx-legacy
@@ -1898,26 +1218,6 @@ case "$profile" in
                 runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
                              -e PYTHONPATH=/opt/tianyi/lightx2v:/opt/tianyi/gguf:/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
                 ;;
-            a100-cu124-lightx2v)
-                required_label=io.github.aca-lab.tianyi.lightx2v
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/lightx2v:/opt/tianyi/gguf:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-vace-preview)
-                required_label=io.github.aca-lab.tianyi.vace-preview
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/vace-preview/vace:/opt/tianyi/wan21:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-wan21-cli)
-                required_label=io.github.aca-lab.tianyi.wan21-cli
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan21:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-wan21)
-                required_label=io.github.aca-lab.tianyi.wan21
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan21:/opt/tianyi/flash-attn)
-                ;;
             a100-cu124-moviigen)
                 required_label=io.github.aca-lab.tianyi.moviigen
                 required_value=1
@@ -1925,56 +1225,6 @@ case "$profile" in
                 runtime_env=(--shm-size=8g -e PYTHONPATH=/opt/tianyi/moviigen:/opt/tianyi/hunyuan-video-fp8:/opt/tianyi/ic-custom/deps
                              -e NCCL_IB_DISABLE=1 -e NCCL_SOCKET_IFNAME=lo -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
                              -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
-                ;;
-            a100-cu124-wan-torchao)
-                required_label=io.github.aca-lab.tianyi.torchao015
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/torchao015:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-lumina-next)
-                required_label=io.github.aca-lab.tianyi.lumina-next
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/lumina-next:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-controlnet-aux003)
-                required_label=io.github.aca-lab.tianyi.controlnet-aux003
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-aux003)
-                ;;
-            a100-cu124-controlnet-aux010)
-                required_label=io.github.aca-lab.tianyi.controlnet-aux010
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-aux010)
-                ;;
-            a100-cu124-annotators)
-                required_label=io.github.aca-lab.tianyi.annotators-openpose
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/annotators-openpose:/opt/tianyi/coco-keypoints)
-                ;;
-            a100-cu124-controlnet-aux007)
-                required_label=io.github.aca-lab.tianyi.controlnet-aux007
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-aux007)
-                ;;
-            a100-cu124-wan21-fun-lora)
-                required_label=io.github.aca-lab.tianyi.wan22-fun
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/videox-fun)
-                ;;
-            a100-cu124-wan22-vace)
-                required_label=io.github.aca-lab.tianyi.wan22-vace
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/videox-fun)
-                ;;
-            a100-cu124-wan22-fun)
-                required_label=io.github.aca-lab.tianyi.wan22-fun
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/videox-fun:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-wan21-fun-camera)
-                required_label=io.github.aca-lab.tianyi.wan21-fun-camera
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/videox-fun)
                 ;;
             a100-cu124-wan21-fun|a100-cu124-wan21-fun-flash)
                 required_label=io.github.aca-lab.tianyi.wan21-fun
@@ -1994,22 +1244,12 @@ case "$profile" in
                 fi
                 runtime_env=(-e PYTHONPATH="$packages")
                 ;;
-            a100-cu124-ursa)
-                required_label=io.github.aca-lab.tianyi.ursa
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/ursa)
-                ;;
             a100-cu124-hunyuan-video-fp8)
                 required_label=io.github.aca-lab.tianyi.hunyuan-video-fp8
                 required_value=1
                 runtime_env=(--shm-size=16g
                              -e PYTHONPATH=/opt/tianyi/hunyuan-video-fp8:/opt/tianyi/hunyuan-video:/opt/tianyi/flash-attn
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
-                ;;
-            a100-cu124-hunyuan-video)
-                required_label=io.github.aca-lab.tianyi.hunyuan-video
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/hunyuan-video:/opt/tianyi/flash-attn)
                 ;;
             a100-cu124-skyreels-v1-t2v)
                 required_label=io.github.aca-lab.tianyi.skyreels-v1-t2v
@@ -2039,45 +1279,11 @@ case "$profile" in
                 esac
                 runtime_env+=(-e TIANYI_SKYREELS_ROOT="$skyreels_root" -e PYTHONPATH="$packages")
                 ;;
-            a100-cu124-boogu-fp8)
-                required_label=io.github.aca-lab.tianyi.boogu-fp8
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/boogu-fp8:/opt/tianyi/boogu:/opt/tianyi/transformers457:/opt/tianyi/flash-attn -e device=cpu -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
-                ;;
-            a100-cu124-opencv410)
-                required_label=io.github.aca-lab.tianyi.opencv410
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/opencv410)
-                ;;
-            a100-cu124-boogu)
-                required_label=io.github.aca-lab.tianyi.boogu
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/boogu:/opt/tianyi/transformers457:/opt/tianyi/flash-attn -e device=cuda:0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
-                ;;
             a100-cu124-ip-adapter-faceid)
                 required_label=io.github.aca-lab.tianyi.ip-adapter-faceid
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
-                ;;
-            a100-cu124-ip-adapter)
-                required_label=io.github.aca-lab.tianyi.ip-adapter
-                required_value=1
-                ;;
-            a100-cu124-flux2-nf4)
-                required_label=io.github.aca-lab.tianyi.bnb0455
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/bnb0455:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-qwen-nf4)
-                required_label=io.github.aca-lab.tianyi.bnb0455
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/bnb0455:/opt/tianyi/diffusers039:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-lingbot-world-nf4)
-                required_label=io.github.aca-lab.tianyi.bnb0455
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/bnb0455:/opt/tianyi/flash-attn)
                 ;;
             a100-cu124-lingbot-world|a100-cu124-lingbot-world-fast)
                 required_label=io.github.aca-lab.tianyi.${profile#a100-cu124-}
@@ -2115,42 +1321,17 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/real3d)
                 ;;
-            a100-cu124-meshgpt-preview)
-                required_label=io.github.aca-lab.tianyi.meshgpt-preview
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/meshgpt-preview)
-                ;;
-            a100-cu124-nvcomposer)
-                required_label=io.github.aca-lab.tianyi.nvcomposer
-                required_value=1
-                runtime_env=(--shm-size=16g -e PYTHONPATH=/opt/tianyi/nvcomposer:/opt/tianyi/nvcomposer/deps)
-                ;;
             a100-cu124-trellis-cpp)
                 required_label=io.github.aca-lab.tianyi.trellis-cpp
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(-e LD_LIBRARY_PATH=/opt/tianyi/trellis-cpp:/opt/python310/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:/opt/python310/lib/python3.10/site-packages/nvidia/cublas/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib)
                 ;;
-            a100-cu124-sd-cpp)
-                required_label=io.github.aca-lab.tianyi.sd-cpp
-                required_value=1
-                runtime_env=(-e LD_LIBRARY_PATH=/opt/python310/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:/opt/python310/lib/python3.10/site-packages/nvidia/cublas/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib)
-                ;;
             a100-cu124-llama-b4132)
                 required_label=io.github.aca-lab.tianyi.llama-b4132
                 required_value=1
                 runtime_env=(-e LD_LIBRARY_PATH=/opt/tianyi/llama-b4132:/opt/python310/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:/opt/python310/lib/python3.10/site-packages/nvidia/cublas/lib:/usr/local/nvidia/lib64:/usr/local/nvidia/lib
                              -e PYTHONPATH=/opt/tianyi/parquet19)
-                ;;
-            a100-cu124-commavq)
-                required_label=io.github.aca-lab.tianyi.commavq
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/commavq)
-                ;;
-            a100-cu124-image-reward)
-                required_label=io.github.aca-lab.tianyi.image-reward
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/imagereward)
                 ;;
             a100-cu124-autoawq|a100-cu124-autoawq-vqa)
                 if [[ "$profile" = a100-cu124-autoawq-vqa ]]; then
@@ -2159,11 +1340,6 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.autoawq
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/autoawq:/opt/tianyi/nunchaku-tr4562:/opt/tianyi/lm-eval)
-                ;;
-            a100-cu124-mmlu-tr451)
-                required_label=io.github.aca-lab.tianyi.mmlu
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/lm-eval)
                 ;;
             a100-cu124-mmlu-tr581)
                 required_label=io.github.aca-lab.tianyi.mmlu-t5gemma
@@ -2179,21 +1355,11 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/lm-eval:/opt/tianyi/wan22-torch25)
                 ;;
-            a100-cu124-parquet19-tr457)
-                required_label=io.github.aca-lab.tianyi.parquet19
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers457:/opt/tianyi/parquet19)
-                ;;
             a100-cu124-terra)
                 required_label=io.github.aca-lab.tianyi.terra-4m
                 required_value=1
                 bin="/opt/tianyi/vqgan-jax/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/terra-orbax -e XLA_PYTHON_CLIENT_PREALLOCATE=false)
-                ;;
-            a100-cu124-usgs)
-                required_label=io.github.aca-lab.tianyi.terra-4m
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/usgs-terrain -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
                 ;;
             a100-cu124-vidxtend)
                 required_label=io.github.aca-lab.tianyi.vidxtend
@@ -2229,16 +1395,6 @@ case "$profile" in
                 bin="/opt/tianyi/vqgan-jax/bin:$bin"
                 runtime_env=(-e XLA_PYTHON_CLIENT_PREALLOCATE=false)
                 ;;
-            a100-cu124-sdxl029)
-                required_label=io.github.aca-lab.tianyi.sdxl029
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sdxl029)
-                ;;
-            a100-cu124-motioncrafter)
-                required_label=io.github.aca-lab.tianyi.motioncrafter
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/motioncrafter:/opt/tianyi/skyreels-deps)
-                ;;
             a100-cu124-triposf)
                 required_label=io.github.aca-lab.tianyi.triposf
                 required_value=1
@@ -2264,11 +1420,6 @@ case "$profile" in
                 bin="/opt/3dtopia-env/bin:$bin"
                 runtime_env=(--shm-size=12g -e PYTHONPATH=/opt/tianyi/michelangelo:/opt/tianyi/michelangelo/deps:/opt/tianyi/lightning19:/opt/tianyi/skimage025)
                 ;;
-            a100-cu124-zoedepth)
-                required_label=io.github.aca-lab.tianyi.zoedepth
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/zoedepth/zoe -e TIANYI_MIDAS_SOURCE=/opt/tianyi/zoedepth/midas)
-                ;;
             a100-cu124-parquet19|a100-cu124-parquet19-cpu)
                 required_label=io.github.aca-lab.tianyi.parquet19
                 required_value=1
@@ -2284,26 +1435,6 @@ case "$profile" in
                 runtime_env=(--shm-size=16g
                              -e PYTHONPATH="$music:$music/mochi/src:$music/deps:/opt/tianyi/mochi-native:/opt/tianyi/transformers-4.56:/opt/tianyi/skyreels-deps:/opt/tianyi/flash-attn")
                 ;;
-            a100-cu124-mochi-native)
-                required_label=io.github.aca-lab.tianyi.mochi-native
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/mochi-native/src:/opt/tianyi/mochi-native:/opt/tianyi/transformers-4.56:/opt/tianyi/skyreels-deps)
-                ;;
-            a100-cu124-mochi-nf4)
-                required_label=io.github.aca-lab.tianyi.bnb0455
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/bnb0455:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-vibe)
-                required_label=io.github.aca-lab.tianyi.vibe
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/vibe:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-qwen-quanto)
-                required_label=io.github.aca-lab.tianyi.skyreels
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers038:/opt/tianyi/transformers457:/opt/tianyi/skyreels-parallel)
-                ;;
             a100-cu124-twinflow-qwen|a100-cu124-twinflow-z)
                 required_label=io.github.aca-lab.tianyi.twinflow
                 required_value=1
@@ -2313,27 +1444,12 @@ case "$profile" in
                 fi
                 runtime_env=(-e PYTHONPATH="$twinflow_path")
                 ;;
-            a100-cu124-diffusers035-tr457)
-                required_label=io.github.aca-lab.tianyi.diffusers035
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers035:/opt/tianyi/transformers457)
-                ;;
             a100-cu124-kiwi-edit)
                 required_label=io.github.aca-lab.tianyi.wan22-a14b
                 required_value=1
                 bin="/opt/tianyi/ffmpeg44/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers457:/opt/tianyi/wan22-torch25
                              -e TOKENIZERS_PARALLELISM=false -e FORCE_QWENVL_VIDEO_READER=torchvision)
-                ;;
-            a100-cu124-hypermotion)
-                required_label=io.github.aca-lab.tianyi.cogvideox039
-                required_value=1
-                runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/transformers457:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-diffusers036-tr457)
-                required_label=io.github.aca-lab.tianyi.cogvideox039
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers457)
                 ;;
             a100-cu124-prunavaed)
                 required_label=io.github.aca-lab.tianyi.prunavaed
@@ -2347,52 +1463,17 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers038)
                 ;;
-            a100-cu124-diffusers038-tr457)
-                required_label=io.github.aca-lab.tianyi.diffusers038
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-diffusers038)
-                required_label=io.github.aca-lab.tianyi.diffusers038
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers038)
-                ;;
             a100-cu124-ort1192)
                 required_label=io.github.aca-lab.tianyi.ort1192
                 required_value=1
                 bin=/opt/tianyi/ort1192/bin
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ort1192 -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
-            a100-cu124-arm-nss)
-                required_label=io.github.aca-lab.tianyi.arm-nss
-                required_value=1
-                runtime_env=(--shm-size=2g -e PYTHONPATH=/opt/tianyi/arm-nss)
-                ;;
             a100-cu124-windowseat)
                 required_label=io.github.aca-lab.tianyi.windowseat
                 required_value=1
                 GPU_ID=${GPU_ID:-0,1}
                 runtime_env=(--shm-size=2g -e PYTHONPATH=/opt/tianyi/windowseat:/opt/tianyi/diffusers039:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-stream-diffvsr)
-                required_label=io.github.aca-lab.tianyi.stream-diffvsr
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/stream-diffvsr)
-                ;;
-            a100-cu124-swiftvr)
-                required_label=io.github.aca-lab.tianyi.swiftvr
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/swiftvr)
-                ;;
-            a100-cu124-sd-image-conditioned)
-                required_label=io.github.aca-lab.tianyi.sd-image-conditioned
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sd-image-conditioned:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
-                ;;
-            a100-cu124-diffree)
-                required_label=io.github.aca-lab.tianyi.diffree
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffree:/opt/tianyi/diffree/stable_diffusion:/opt/tianyi/lightning19:/opt/tianyi/kolors-inpaint)
                 ;;
             a100-cu124-actionmesh)
                 required_label=io.github.aca-lab.tianyi.actionmesh
@@ -2451,51 +1532,11 @@ case "$profile" in
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/transformers500:/opt/tianyi/diffusers037)
                 ;;
-            a100-cu124-klein-style-transfer)
-                required_label=io.github.aca-lab.tianyi.mapanything
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56)
-                ;;
-            a100-cu124-diffusers037-tr456)
-                required_label=io.github.aca-lab.tianyi.diffusers037
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers037:/opt/tianyi/transformers-4.56)
-                ;;
-            a100-cu124-diffusers037)
-                required_label=io.github.aca-lab.tianyi.diffusers037
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers037)
-                ;;
-            a100-cu124-refcontrol-depth)
-                required_label=io.github.aca-lab.tianyi.refcontrol-depth
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-aux/src:/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56)
-                ;;
-            a100-cu124-cogvideox-canny)
-                required_label=io.github.aca-lab.tianyi.cogvideox-canny
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/cogvideox-canny)
-                ;;
-            a100-cu124-cogvideox039|a100-cu124-diffusers039-tr457)
-                required_label=io.github.aca-lab.tianyi.cogvideox039
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers457)
-                ;;
             a100-cu124-svd040)
                 required_label=io.github.aca-lab.tianyi.cogvideox040
                 required_value=1
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers040)
-                ;;
-            a100-cu124-cogvideox040)
-                required_label=io.github.aca-lab.tianyi.cogvideox040
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers040:/opt/tianyi/transformers457)
-                ;;
-            a100-cu124-pidinet)
-                required_label=io.github.aca-lab.tianyi.pidinet
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/pidinet)
                 ;;
             a100-cu124-hi3d)
                 required_label=io.github.aca-lab.tianyi.hi3d
@@ -2523,36 +1564,11 @@ case "$profile" in
                 sharp=/opt/tianyi/apple-sharp
                 runtime_env=(-e PYTHONPATH="$sharp:$sharp/src:$sharp/deps")
                 ;;
-            a100-cu124-brickgpt)
-                required_label=io.github.aca-lab.tianyi.brickgpt
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/brickgpt/src:/opt/tianyi/parquet19)
-                ;;
-            a100-cu124-lamp)
-                required_label=io.github.aca-lab.tianyi.nunchaku-qwen
-                required_value=1
-                runtime_env=(-e OMP_NUM_THREADS=8 -e PYTHONPATH=/opt/tianyi/nunchaku-tr4562)
-                ;;
-            a100-cu124-nunchaku-qwen036)
-                required_label=io.github.aca-lab.tianyi.nunchaku-qwen
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku:/opt/tianyi/nunchaku-tr4562)
-                ;;
             a100-cu124-nunchaku-qwen037)
                 required_label=io.github.aca-lab.tianyi.nunchaku-qwen
                 required_value=1
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku:/opt/tianyi/diffusers037)
-                ;;
-            a100-cu124-nunchaku-z)
-                required_label=io.github.aca-lab.tianyi.nunchaku-z
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku-z:/opt/tianyi/nunchaku)
-                ;;
-            a100-cu124-nunchaku031)
-                required_label=io.github.aca-lab.tianyi.nunchaku031
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku031)
                 ;;
             a100-cu124-nunchaku|a100-cu124-nunchaku039)
                 required_label=io.github.aca-lab.tianyi.nunchaku
@@ -2563,21 +1579,6 @@ case "$profile" in
                 else
                     runtime_env=(-e PYTHONPATH=/opt/tianyi/nunchaku)
                 fi
-                ;;
-            a100-cu124-controlnet-tile)
-                required_label=io.github.aca-lab.tianyi.controlnet-tile
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/controlnet-tile:/opt/tianyi/xformers-029p2)
-                ;;
-            a100-cu124-xformers029p2)
-                required_label=io.github.aca-lab.tianyi.xformers029p2
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/xformers-029p2)
-                ;;
-            a100-cu124-storymaker)
-                required_label=io.github.aca-lab.tianyi.storymaker
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/storymaker:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages)
                 ;;
             a100-cu124-hunyuanportrait|a100-cu124-hunyuanportrait-cpu)
                 required_label=io.github.aca-lab.tianyi.hunyuanportrait
@@ -2678,11 +1679,6 @@ case "$profile" in
                 runtime_env=(--shm-size=16g -e TORCH_COMPILE_DISABLE=1 -e OMP_NUM_THREADS=8
                              -e PYTHONPATH="$sama:$sama/deps:/opt/tianyi/transformers-4.56:/opt/tianyi/wan22-torch25")
                 ;;
-            a100-cu124-sama-score)
-                required_label=io.github.aca-lab.tianyi.wan22-a14b
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan22-torch25)
-                ;;
             a100-cu124-ditto)
                 required_label=io.github.aca-lab.tianyi.ditto
                 required_value=1
@@ -2742,11 +1738,6 @@ case "$profile" in
                              -e PYTHONPATH="$kdtalker/deps:/opt/tianyi/hunyuanportrait/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/ort1192-py310:/opt/tianyi/humo/env/lib/python3.10/site-packages"
                              -e LD_LIBRARY_PATH=/opt/tianyi/ort1202/cuda-libs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64)
                 ;;
-            a100-cu124-lvd)
-                required_label=io.github.aca-lab.tianyi.lvd
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/lvd -e OMP_NUM_THREADS=4)
-                ;;
             a100-cu124-pytorch-fid)
                 required_label=io.github.aca-lab.tianyi.huggingnft
                 required_value=1
@@ -2787,11 +1778,6 @@ case "$profile" in
                 if [[ "$profile" == *-cpu ]]; then
                     use_gpu=false
                 fi
-                ;;
-            a100-cu124-sail-recon)
-                required_label=io.github.aca-lab.tianyi.sail-recon
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sail-recon)
                 ;;
             a100-cu124-zipmo|a100-cu124-zipmo-cpu)
                 required_label=io.github.aca-lab.tianyi.zipmo
@@ -2876,40 +1862,10 @@ case "$profile" in
                 bin="/opt/python310/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/rose:/opt/tianyi/flash-attn:/opt/tianyi/apple-sharp/deps)
                 ;;
-            a100-cu124-wan-move)
-                required_label=io.github.aca-lab.tianyi.wan-move
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/wan-move:/opt/tianyi/flash-attn:/opt/tianyi/skyreels-deps)
-                ;;
-            a100-cu124-kolors-ip-adapter)
-                required_label=io.github.aca-lab.tianyi.kolors-inpaint
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/kolors-inpaint:/opt/tianyi/diffusers039)
-                ;;
-            a100-cu124-kolors-faceid)
-                required_label=io.github.aca-lab.tianyi.kolors-inpaint
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/kolors-inpaint:/opt/tianyi/diffusers039:/opt/tianyi/ort1202:/opt/ecomid/lib/python3.10/site-packages)
-                ;;
-            a100-cu124-kolors-inpaint)
-                required_label=io.github.aca-lab.tianyi.kolors-inpaint
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/kolors-inpaint)
-                ;;
             a100-cu124-flextools)
                 required_label=io.github.aca-lab.tianyi.flextools
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
-                ;;
-            a100-cu124-diffusers0371-flash)
-                required_label=io.github.aca-lab.tianyi.pano-erp
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/pano-erp:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-diffusers0371|a100-cu124-pano-erp)
-                required_label=io.github.aca-lab.tianyi.pano-erp
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/pano-erp)
                 ;;
             a100-cu124-pyramid-flow)
                 required_label=io.github.aca-lab.tianyi.pyramid-flow
@@ -3018,11 +1974,6 @@ case "$profile" in
                     -e TRELLIS_DINO_SOURCE=/opt/tianyi/mapanything/dinov2 -e XFORMERS_DISABLED=1
                     -e PYTHONPATH=/opt/tianyi/trellis-text:/opt/tianyi/trellis-text/deps:/opt/tianyi/trellis2/deps:/opt/tianyi/flash-attn)
                 ;;
-            a100-cu124-openai-clip)
-                required_label=io.github.aca-lab.tianyi.openai-clip
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/openai-clip)
-                ;;
             a100-cu124-omnidreams)
                 required_label=io.github.aca-lab.tianyi.omnidreams
                 required_value=1
@@ -3039,26 +1990,6 @@ case "$profile" in
                 bin="/opt/blender-5.2.5:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56
                              -e LD_LIBRARY_PATH=/opt/tianyi/blender-vulkan/usr/lib/x86_64-linux-gnu)
-                ;;
-            a100-cu124-diffusers039-tr456)
-                required_label=io.github.aca-lab.tianyi.diffusers039
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56)
-                ;;
-            a100-cu124-icedit-moe)
-                required_label=io.github.aca-lab.tianyi.icedit-moe
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/icedit/icedit)
-                ;;
-            a100-cu124-umo)
-                required_label=io.github.aca-lab.tianyi.umo
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/umo:/opt/tianyi/flash-attn)
-                ;;
-            a100-cu124-qwen-edit-causal)
-                required_label=io.github.aca-lab.tianyi.qwen-edit-causal
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/qwen-edit-causal:/opt/tianyi/diffusers038:/opt/tianyi/transformers457)
                 ;;
             a100-cu124-deepgen-edit)
                 required_label=io.github.aca-lab.tianyi.deepgen-edit
@@ -3078,76 +2009,6 @@ case "$profile" in
                 runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/joyai-image:/opt/tianyi/joyai-image/src:/opt/tianyi/transformers457:/opt/tianyi/flash-attn
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 ;;
-            a100-cu124-instructir)
-                required_label=io.github.aca-lab.tianyi.instructir
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/instructir)
-                ;;
-            a100-cu124-alimama-flux)
-                required_label=io.github.aca-lab.tianyi.alimama-flux
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/flux-inpaint0302)
-                ;;
-            a100-cu124-sd35-ipa)
-                required_label=io.github.aca-lab.tianyi.sd35-ipa
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sd35-ipa)
-                ;;
-            a100-cu124-hdm-xut)
-                required_label=io.github.aca-lab.tianyi.hdm-xut
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/hdm-xut/src)
-                ;;
-            a100-cu124-omniconsistency)
-                required_label=io.github.aca-lab.tianyi.omniconsistency
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/omniconsistency:/opt/tianyi/omniconsistency/deps)
-                ;;
-            a100-cu124-omnigen|a100-cu124-libreflux)
-                required_label=io.github.aca-lab.tianyi.omnigen
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/omnigen:/opt/tianyi/phymotion-env)
-                ;;
-            a100-cu124-yahoo-background)
-                required_label=io.github.aca-lab.tianyi.yahoo-background
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/yahoo-background:/opt/tianyi/kolors-inpaint:/opt/tianyi/pixart-caption)
-                ;;
-            a100-cu124-motiondirector)
-                required_label=io.github.aca-lab.tianyi.motiondirector
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/motiondirector:/opt/tianyi/diffusers039)
-                ;;
-            a100-cu124-genfocus)
-                required_label=io.github.aca-lab.tianyi.genfocus
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/genfocus)
-                ;;
-            a100-cu124-lumipic)
-                required_label=io.github.aca-lab.tianyi.lumipic
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/lumipic:/opt/tianyi/diffusers039 -e OPENCV_IO_ENABLE_OPENEXR=1)
-                ;;
-            a100-cu124-sdnq)
-                required_label=io.github.aca-lab.tianyi.sdnq
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sdnq)
-                ;;
-            a100-cu124-diffusers039-skimage)
-                required_label=io.github.aca-lab.tianyi.portrait-sr
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/skimage025)
-                ;;
-            a100-cu124-diffusers039)
-                required_label=io.github.aca-lab.tianyi.diffusers039
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/diffusers039)
-                ;;
-            a100-cu124-pixart-caption)
-                required_label=io.github.aca-lab.tianyi.pixart-caption
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/pixart-caption)
-                ;;
             a100-cu124-nucleus)
                 required_label=io.github.aca-lab.tianyi.nucleus
                 required_value=1
@@ -3159,11 +2020,6 @@ case "$profile" in
                 required_value=1
                 bin="/opt/sdxs/bin:$bin"
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/ultraflux:/opt/tianyi/kontext041)
-                ;;
-            a100-cu124-kontext041)
-                required_label=io.github.aca-lab.tianyi.kontext041
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/kontext041)
                 ;;
             a100-cu124-ideogram4)
                 required_label=io.github.aca-lab.tianyi.ideogram4
@@ -3279,47 +2135,12 @@ case "$profile" in
                 bin="/opt/comfy/bin:$bin"
                 runtime_env=(-e TIANYI_COMFY_ROOT=/opt/tianyi/comfy0185 -e PYTHONPATH=/opt/tianyi/comfy0185/deps)
                 ;;
-            a100-cu124-xflux-realism)
-                required_label=io.github.aca-lab.tianyi.xflux-realism
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/xflux-realism)
-                ;;
-            a100-cu124-xflux)
-                required_label=io.github.aca-lab.tianyi.xflux
-                required_value=2
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/xflux -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false)
-                ;;
-            a100-cu124-fastgan)
-                required_label=io.github.aca-lab.tianyi.fastgan
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/fastgan)
-                ;;
-            a100-cu124-projected-gan)
-                required_label=io.github.aca-lab.tianyi.projected-gan
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/projected-gan)
-                ;;
-            a100-cu124-energy-matching)
-                required_label=io.github.aca-lab.tianyi.energy-matching
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/energy-matching)
-                ;;
             a100-cu124-hairfastgan|a100-cu124-hairfastgan-cpu)
                 if [[ "$profile" == *-cpu ]]; then use_gpu=false; fi
                 required_label=io.github.aca-lab.tianyi.hairfastgan
                 required_value=1
                 hairfast=/opt/tianyi/hairfastgan
                 runtime_env=(-e PYTHONPATH="$hairfast:$hairfast/extensions:$hairfast/deps:$hairfast/openai-clip:/opt/tianyi/kdtalker/deps:/opt/tianyi/huggingnft")
-                ;;
-            a100-cu124-huggingnft)
-                required_label=io.github.aca-lab.tianyi.huggingnft
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/huggingnft:/opt/tianyi/kolors-inpaint)
-                ;;
-            a100-cu124-coco-caption)
-                required_label=io.github.aca-lab.tianyi.coco-caption
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/coco-caption)
                 ;;
             a100-cu124-ecomid)
                 required_label=io.github.aca-lab.tianyi.ecomid
@@ -3517,11 +2338,6 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/finegrain-placement:/opt/tianyi/diffusers039:/opt/tianyi/transformers-4.56
                              -e OMP_NUM_THREADS=8)
                 ;;
-            a100-cu124-magicquill)
-                required_label=io.github.aca-lab.tianyi.magicquill
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/magicquill)
-                ;;
             a100-cu124-shotstream)
                 required_label=io.github.aca-lab.tianyi.shotstream
                 required_value=1
@@ -3573,11 +2389,6 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH="$latentsync_root/$runtime:$latentsync_root:$latentsync_root/$runtime/deps"
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
-            a100-cu124-syncnet)
-                required_label=io.github.aca-lab.tianyi.syncnet
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/syncnet:/opt/tianyi/syncnet/deps)
-                ;;
             a100-cu124-syncnet-cpu)
                 use_gpu=false
                 required_label=io.github.aca-lab.tianyi.flashhead
@@ -3605,11 +2416,6 @@ case "$profile" in
                 required_value=1
                 runtime_env=(--shm-size=32g -e PYTHONPATH=/opt/tianyi/cogvideo-sat/sat:/opt/tianyi/cogvideo-sat/deps:/opt/tianyi/mtvcraft/deps
                              -e CUDA_HOME=/usr/local/cuda-12.4 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
-                ;;
-            a100-cu124-joyai-echo)
-                required_label=io.github.aca-lab.tianyi.joyai-echo
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/joyai-echo:/opt/tianyi/transformers457:/opt/tianyi/nava/deps)
                 ;;
             a100-cu124-joyai-echo-gguf|a100-cu124-joyai-echo-surgical)
                 required_label=io.github.aca-lab.tianyi.${profile#a100-cu124-}
