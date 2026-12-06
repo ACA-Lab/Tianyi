@@ -109,6 +109,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/fbanime-gan:/opt/tianyi/div2k-dat:/workspace)
         shift
         ;;
+    --keras-espcn)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e HOME=/hf-cache)
+        shift
+        ;;
     --controlnet-tile|--controlnet-inpaint)
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift

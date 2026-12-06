@@ -6,13 +6,14 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
-import tensorflow as tf
 from huggingface_hub import snapshot_download
 from PIL import Image
 
 
 @contextmanager
 def load_model():
+    import tensorflow as tf
+
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     path = snapshot_download(**config["snapshot"])
     tf.compat.v1.disable_eager_execution()
@@ -37,12 +38,12 @@ def to_image(pixels):
     return Image.fromarray(np.rint(pixels * 255).astype(np.uint8))
 
 
-def main():
+def main(load=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    with load_model() as predict, Image.open(args.image) as image:
+    with load() as predict, Image.open(args.image) as image:
         result = to_image(upscale(predict, image))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     result.save(args.output)
