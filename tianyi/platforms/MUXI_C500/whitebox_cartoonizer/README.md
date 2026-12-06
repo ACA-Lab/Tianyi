@@ -1,6 +1,6 @@
 # White-box Cartoonizer on MetaX C500
 
-White-box Cartoonizer converts a source image into a cartoon. The C500 port runs the archived FP32 ONNX graph through PyTorch. It replaces two ONNX resize nodes with asymmetric interpolation and keeps the explicit padding from the passing graph. [Original checkpoint](https://huggingface.co/sayakpaul/whitebox-cartoonizer/tree/c880046530255a7e07c2f430ef5948e869bb0dcf)
+White-box Cartoonizer converts a source image into a cartoon. The A100 and C500 entries share image preprocessing and PNG output. A100 loads the TensorFlow SavedModel. C500 loads the adapted FP32 ONNX graph with explicit padding, converts it to MACA PyTorch and replaces two resize nodes with asymmetric interpolation. [Shared image code](../../../models/whitebox_cartoonizer/image.py) · [Original checkpoint](https://huggingface.co/sayakpaul/whitebox-cartoonizer/tree/c880046530255a7e07c2f430ef5948e869bb0dcf)
 
 ## Inference
 
@@ -10,7 +10,7 @@ Build the shared image on a MetaX host with `mx-model-adapter:3.5.3` available. 
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
-Place `whitebox_explicit_even_pad.onnx` in your asset directory. It is the file `conversion_env/whitebox_explicit_even_pad.onnx` in the `M001779-root-full-20261201` reproduction archive. The model checks its SHA-256 when loading. Set `MUXI_RENDER_DEVICE` to the render node of the allocated card.
+Place `whitebox_explicit_even_pad.onnx` in your asset directory. It is the file `conversion_env/whitebox_explicit_even_pad.onnx` in the `M001779-root-full-20261201` reproduction archive. The model checks its SHA-256 when loading. Set `MUXI_RENDER_DEVICE` to the render node of the allocated card. The launcher mounts that card into the container, where MACA PyTorch sees it as `cuda:0`, the first visible device.
 
 ```sh
 export TIANYI_ASSET_DIR=/path/to/assets

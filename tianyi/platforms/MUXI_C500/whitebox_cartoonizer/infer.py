@@ -3,15 +3,17 @@
 import hashlib
 from pathlib import Path
 
-import cv2
 import numpy as np
 import onnx
 import torch
 from onnx2torch import convert
 from onnx2torch.node_converters.resize import OnnxResize
-from PIL import Image
 
 from tianyi.models.image_to_image import run_cli
+from tianyi.models.whitebox_cartoonizer.image import prepare_image, save_image
+
+# MACA PyTorch exposes the container's mounted C500 through torch.cuda.
+DEVICE = torch.device("cuda", 0)
 
 
 class AsymmetricDouble(torch.nn.Module):
@@ -46,35 +48,16 @@ def load_pipeline(config):
     for name in resize_layers:
         parent, _, child = name.rpartition(".")
         setattr(model.get_submodule(parent), child, AsymmetricDouble())
-    return model.eval().to("cuda:0")
-
-
-def prepare_image(path):
-    with Image.open(path) as source:
-        bgr = np.asarray(source.convert("RGB"))[:, :, ::-1]
-    height, width = bgr.shape[:2]
-    if min(height, width) > 720:
-        if height > width:
-            height, width = int(720 * height / width), 720
-        else:
-            height, width = 720, int(720 * width / height)
-    resized = cv2.resize(bgr, (width, height), interpolation=cv2.INTER_AREA)
-    cropped = resized[: height // 8 * 8, : width // 8 * 8]
-    if not cropped.size:
-        raise ValueError("The image must be at least 8 pixels in each dimension")
-    return cropped.astype(np.float32)[None] / 127.5 - 1.0
+    return model.eval().to(DEVICE)
 
 
 def edit(model, request, sampling):
     inputs = prepare_image(request["image"])
     with torch.inference_mode():
-        result = model(torch.from_numpy(inputs).to("cuda:0")).cpu().numpy()
+        result = model(torch.from_numpy(inputs).to(DEVICE)).cpu().numpy()
     if result.shape != inputs.shape or not np.isfinite(result).all():
         raise ValueError(f"Invalid cartoonizer output for {request['image']}")
-    pixels = np.clip((result[0] + 1.0) * 127.5, 0, 255).astype(np.uint8)
-    output = Path(request["output"])
-    output.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(cv2.cvtColor(pixels, cv2.COLOR_BGR2RGB)).save(output)
+    save_image(result, request["output"])
 
 
 if __name__ == "__main__":
