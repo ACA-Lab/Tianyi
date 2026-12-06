@@ -1270,4 +1270,14 @@ RUN . /tmp/model-sources.env \
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
         --target /opt/tianyi/vgg19 simplejpeg==1.8.2
 
+ARG ANIMESHARP_COMFY_REVISION=7782171a272bca4bfb8586a5bb801c5c04b5ee6a
+ARG ANIMESHARP_SPANDREL_REVISION=8bbc37c1e115683033e927d9e7d4d1c7c447fa29
+RUN root=/opt/tianyi/animesharp-v4 && mkdir -p "$root/comfy" "$root/spandrel" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$ANIMESHARP_COMFY_REVISION" \
+        | tar -xz -C "$root/comfy" --strip-components=1 \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/chaiNNer-org/spandrel/tar.gz/$ANIMESHARP_SPANDREL_REVISION" -o /tmp/animesharp-spandrel.tar.gz \
+    && tar -xzf /tmp/animesharp-spandrel.tar.gz -C "$root/spandrel" --strip-components=3 --wildcards '*/libs/spandrel/spandrel' \
+    && tar -xOzf /tmp/animesharp-spandrel.tar.gz "spandrel-$ANIMESHARP_SPANDREL_REVISION/LICENSE" > "$root/spandrel/LICENSE" \
+    && rm /tmp/animesharp-spandrel.tar.gz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

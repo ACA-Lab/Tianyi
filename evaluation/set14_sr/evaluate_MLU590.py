@@ -6,6 +6,10 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+RUNTIMES = {
+    "animesharp_v4_x2": "--animesharp-v4",
+    "animesharp_x4": "--portrait-spandrel",
+}
 
 
 def main():
@@ -13,7 +17,7 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("animesharp_x4",),
+        choices=RUNTIMES,
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -22,7 +26,7 @@ def main():
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--portrait-spandrel",
+            RUNTIMES[args.model],
             "-c",
             "from evaluation.set14_sr.score import main; "
             "main(model_package='tianyi.platforms.MLU_590')",
