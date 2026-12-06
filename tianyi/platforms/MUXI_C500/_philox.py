@@ -1,0 +1,20 @@
+"""Map CUDA tensor indices to Philox subsequences."""
+
+import numpy as np
+
+
+def philox_words(seed, offset, count):
+    mask = (1 << 32) - 1
+    block = offset // 4
+    x = np.full(count, block & mask, dtype=np.uint64)
+    y = np.full(count, block >> 32, dtype=np.uint64)
+    z = np.arange(count, dtype=np.uint64)
+    w = np.zeros(count, dtype=np.uint64)
+    key0, key1 = seed & mask, seed >> 32
+    for _ in range(10):
+        left, right = x * 0xD2511F53, z * 0xCD9E8D57
+        x, y = (right >> 32) ^ y ^ key0, right & mask
+        z, w = (left >> 32) ^ w ^ key1, left & mask
+        key0 = (key0 + 0x9E3779B9) & mask
+        key1 = (key1 + 0xBB67AE85) & mask
+    return x, y
