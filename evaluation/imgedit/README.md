@@ -325,6 +325,12 @@ Run [Qwen Image Edit InSubject on C500](../../tianyi/platforms/MUXI_C500/qwen_ed
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_edit_insubject
 ```
 
+Run [ThisPerson on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_thisperson/README.md) on the same 50 RGB images and instructions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_thisperson
+```
+
 Run [FireRed Image Edit 1.0 on C500](../../tianyi/platforms/MUXI_C500/firered_image_edit_1/README.md) with the original RGB inputs and 20 denoising steps. Its evaluation runs the BF16 Judge with CPU SDPA.
 
 ```sh

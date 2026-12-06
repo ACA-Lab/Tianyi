@@ -13,6 +13,7 @@
     "width": 512,
     "num_inference_steps": 12,
     "guidance_scale": null,
-    "num_images_per_prompt": 1
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512
   }
 }

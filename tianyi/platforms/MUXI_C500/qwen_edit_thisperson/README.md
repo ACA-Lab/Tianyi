@@ -1,0 +1,21 @@
+# ThisPerson on MetaX C500
+
+ThisPerson is a Qwen Image Edit 2509 LoRA for retaining a person's identity while editing a photo. The C500 launcher shares the A100 BF16 pipeline with sequential CPU offload and uses the adapter at weight 0.8. Both platforms resize the RGB input to 512 × 512 and use 12 FlowMatch Euler steps, true guidance 4.0, and a seeded CPU generator. [Published adapter](https://huggingface.co/AmirKerr/ThisPerson/tree/dcc50b7687ff3a2b967ad50348e4779f9f0dfc8a)
+
+## Inference
+
+Build the shared C500 image, set `MUXI_RENDER_DEVICE` to the allocated render node, and put the source image in your input directory. The launcher downloads the base model and adapter from Hugging Face. [C500 setup](../whitebox_cartoonizer/README.md)
+
+```sh
+TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/qwen_edit_thisperson/run.sh \
+  --image /assets/portrait.jpg --prompt 'Change the background to a garden' \
+  --seed 42 --output /outputs/edited.png
+```
+
+## Evaluation
+
+ImgEdit uses 50 source images and editing instructions on both platforms. In the acceptance runs, the same judge scored the C500 images **3.64/5** and the A100 images **3.50/5**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_thisperson
+```
