@@ -1310,4 +1310,7 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/f
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
         --target /opt/tianyi/seedvr2-comfy/video-deps rotary-embedding-torch==0.8.8
 
+RUN root=/opt/tianyi/deepfloyd-if && mkdir -p "$root" \
+    && ln -s /opt/tianyi/hunyuan-video15/deps/peft* /opt/tianyi/hunyuan-video15/deps/transformers* "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

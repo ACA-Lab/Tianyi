@@ -54,6 +54,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/ldm3d-sr:/opt/tianyi/div2k-dat:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --deepfloyd-if)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e HOME=/hf-cache
+            -e PYTHONPATH=/opt/tianyi/deepfloyd-if:/opt/tianyi/div2k-dat:/opt/tianyi/diffusers039-text:/workspace)
+        shift
+        ;;
     --flux-lora-bf16)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
