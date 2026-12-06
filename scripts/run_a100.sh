@@ -1382,6 +1382,16 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/da3:/opt/tianyi/da3/src)
                 ;;
+            a100-cu124-geoquery)
+                required_label=io.github.aca-lab.tianyi.geoquery
+                required_value=1
+                root_dir=/opt/tianyi/geoquery
+                cuda_dir=/opt/tianyi/cuda-12.4-runtime
+                runtime_env=(-e PYTHONPATH="$root_dir/python:$root_dir/runtime:$root_dir:$root_dir/src:/opt/tianyi/da3:/opt/tianyi/da3/src"
+                             -e CUDA_HOME="$cuda_dir" -e CUDA_PATH="$cuda_dir"
+                             -e LD_LIBRARY_PATH="$cuda_dir/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64"
+                             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+                ;;
             a100-cu124-dsine)
                 required_label=io.github.aca-lab.tianyi.dsine
                 required_value=1
@@ -3165,10 +3175,11 @@ case "$profile" in
                 bin=/opt/bonsai-mlx/bin
                 nvidia=/opt/bonsai-mlx/lib/python3.11/site-packages/nvidia
                 bonsai=/opt/tianyi/bonsai-native
-                runtime_env=(-e CUDA_HOME="$bonsai/cuda"
+                cuda_dir=/opt/tianyi/cuda-12.4-runtime
+                runtime_env=(-e CUDA_HOME="$cuda_dir"
                              -e MLX_CUDA_USE_CUDNN_SDPA=0
                              -e PYTHONPATH="$bonsai/mflux/src:$bonsai/studio"
-                             -e LD_LIBRARY_PATH="$nvidia/cudnn/lib:$nvidia/nccl/lib:$bonsai/cuda/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64")
+                             -e LD_LIBRARY_PATH="$nvidia/cudnn/lib:$nvidia/nccl/lib:$cuda_dir/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64")
                 ;;
             a100-cu124-bonsai)
                 required_label=io.github.aca-lab.tianyi.bonsai

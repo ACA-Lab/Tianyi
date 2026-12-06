@@ -1,0 +1,17 @@
+diffusers==0.25.1
+huggingface-hub==0.25.1
+peft==0.9.0
+transformers==4.38.0
+tokenizers==0.15.2
+cupy-cuda12x==13.3.0
+fastrlock==0.8.3
+addict==2.4.0
+nerfview==0.0.2
+docstring-parser==0.16
+shtab==1.7.2
+tyro==0.8.12
+torchmetrics==1.4.3
+lightning-utilities==0.14.0
+lpips==0.1.4
+tensorly==0.8.1
+plyfile==1.1.3

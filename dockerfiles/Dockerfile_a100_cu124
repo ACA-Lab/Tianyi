@@ -1499,6 +1499,14 @@ RUN git clone --depth 1 --branch v1.5.3 --recurse-submodules --shallow-submodule
         --wheel-dir /tmp/sharp-wheels /tmp/gsplat \
     && rm -rf /tmp/gsplat
 
+FROM geometry_build AS geoquery_build
+ARG FUSED_SSIM_REVISION=1272e21a282342e89537159e4bad508b19b34157
+RUN mkdir /tmp/fused-ssim \
+    && curl -fsSL "https://codeload.github.com/rahul-goel/fused-ssim/tar.gz/$FUSED_SSIM_REVISION" \
+        | tar -xz -C /tmp/fused-ssim --strip-components=1 \
+    && python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /tmp/geoquery-wheels /tmp/fused-ssim
+
 FROM geometry_build AS one2345_torchsparse_build
 ARG ONE2345_TORCHSPARSE_VERSION=v1.4.0
 RUN apt-get update && apt-get install -y --no-install-recommends libsparsehash-dev \
@@ -6976,10 +6984,31 @@ LABEL io.github.aca-lab.tianyi.omnidreams=1
 
 COPY --from=bonsai_mlx_build /opt/bonsai-mlx /opt/bonsai-mlx
 COPY --from=bonsai_mlx_build /opt/tianyi/bonsai-native /opt/tianyi/bonsai-native
-COPY --from=toolkit /usr/local/cuda-12.4/targets/x86_64-linux/include /opt/tianyi/bonsai-native/cuda/include
+COPY --from=toolkit /usr/local/cuda-12.4/targets/x86_64-linux/include /opt/tianyi/cuda-12.4-runtime/include
 COPY --from=toolkit /usr/local/cuda-12.4/targets/x86_64-linux/lib/libcublas*.so.12* \
     /usr/local/cuda-12.4/targets/x86_64-linux/lib/libcudart.so.12* \
-    /usr/local/cuda-12.4/targets/x86_64-linux/lib/libnvrtc*.so.* /opt/tianyi/bonsai-native/cuda/lib/
+    /usr/local/cuda-12.4/targets/x86_64-linux/lib/libnvrtc*.so.* /opt/tianyi/cuda-12.4-runtime/lib/
 RUN apt-get update && apt-get install -y --no-install-recommends libopenblas0-pthread \
     && rm -rf /var/lib/apt/lists/*
 LABEL io.github.aca-lab.tianyi.bonsai-mlx=1
+
+ARG GEOQUERY_REVISION=8439c4ffdf87783c9dbc29329c72df77ab13e01d
+ARG GEOQUERY_PYCOLMAP_REVISION=cc7ea4b7301720ac29287dbe450952511b32125e
+COPY geoquery-a100.patch requirements-geoquery.txt /tmp/
+COPY --from=geoquery_build /tmp/geoquery-wheels /tmp/geoquery-wheels
+COPY --from=sharp_build /tmp/sharp-wheels /tmp/geoquery-gsplat-wheels
+RUN root=/opt/tianyi/geoquery \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Xiaoc7/GeoQuery/tar.gz/$GEOQUERY_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && patch -d "$root" -p1 < /tmp/geoquery-a100.patch \
+    && python -m pip install --no-deps --target "$root/python" \
+        -r /tmp/requirements-geoquery.txt /tmp/geoquery-wheels/*.whl /tmp/geoquery-gsplat-wheels/*.whl \
+        "https://codeload.github.com/rmbrualla/pycolmap/tar.gz/$GEOQUERY_PYCOLMAP_REVISION" \
+    && python -m pip install --target "$root/runtime" scikit-learn==1.6.1 matplotlib==3.10.9 \
+        msgspec==0.19.0 websockets==13.1.0 viser==0.2.23 tensorboard==2.21.0 remotezip==0.12.3 \
+        numpy==1.26.4 pillow==12.3.0 \
+    && python -m venv /opt/geoquery-geometry \
+    && /opt/geoquery-geometry/bin/python -m pip install numpy==2.2.6 pillow==12.3.0 \
+    && rm -rf /tmp/geoquery-wheels /tmp/geoquery-gsplat-wheels /tmp/geoquery-a100.patch /tmp/requirements-geoquery.txt
+LABEL io.github.aca-lab.tianyi.geoquery=1
