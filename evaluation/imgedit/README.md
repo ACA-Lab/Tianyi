@@ -355,6 +355,12 @@ Run [JoyAI Image Edit Plus on C500](../../tianyi/platforms/MUXI_C500/joyai_image
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model joyai_image_edit_plus_comfyui
 ```
 
+Run [Diffree on C500](../../tianyi/platforms/MUXI_C500/diffree/README.md) with the original input dimensions derived by its resize policy and the final mask-blended image.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model diffree
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh

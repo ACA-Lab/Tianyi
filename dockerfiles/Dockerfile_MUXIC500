@@ -118,3 +118,29 @@ RUN source=https://raw.githubusercontent.com/nftblackmagic/catvton-flux/59dd1653
     && mkdir -p /opt/tianyi/catvton \
     && curl -fsSL "$source/tryon_inference.py" -o /opt/tianyi/catvton/tryon_inference.py \
     && curl -fsSL "$source/LICENSE" -o /opt/tianyi/catvton/LICENSE
+
+COPY diffree-c500.patch model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/diffree \
+    && mkdir -p "$root/k_diffusion" \
+    && curl -fsSL "https://codeload.github.com/OpenGVLab/Diffree/tar.gz/$DIFFREE_REVISION" -o /tmp/diffree.tgz \
+    && tar -xzf /tmp/diffree.tgz -C "$root" --strip-components=1 \
+        "Diffree-$DIFFREE_REVISION/app.py" "Diffree-$DIFFREE_REVISION/LICENSE" \
+        "Diffree-$DIFFREE_REVISION/config/generate.yaml" "Diffree-$DIFFREE_REVISION/stable_diffusion/ldm" \
+        "Diffree-$DIFFREE_REVISION/stable_diffusion/LICENSE" \
+    && sed '/^parser = ArgumentParser()/,$d; /import gradio as gr/d; /sys.path.append/d' "$root/app.py" > "$root/diffree_sampler.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffree-c500.patch \
+    && source="https://raw.githubusercontent.com/crowsonkb/k-diffusion/$DIFFREE_K_DIFFUSION_REVISION" \
+    && curl -fsSL "$source/LICENSE" -o "$root/k_diffusion/LICENSE" \
+    && curl -fsSL "$source/k_diffusion/external.py" -o "$root/k_diffusion/external.py" \
+    && curl -fsSL "$source/k_diffusion/sampling.py" -o /tmp/diffree-sampling.py \
+    && curl -fsSL "$source/k_diffusion/utils.py" -o /tmp/diffree-utils.py \
+    && printf '%s\n' 'from . import external' > "$root/k_diffusion/__init__.py" \
+    && printf 'import torch\n\n' > "$root/k_diffusion/sampling.py" \
+    && sed -n '/^def append_zero(/,/^$/p' /tmp/diffree-sampling.py >> "$root/k_diffusion/sampling.py" \
+    && sed -n '/^def append_dims(/,/^$/p' /tmp/diffree-utils.py > "$root/k_diffusion/utils.py" \
+    && rm /tmp/diffree.tgz /tmp/diffree-c500.patch /tmp/diffree-sampling.py /tmp/diffree-utils.py /tmp/model-sources.env \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pytorch-lightning==2.6.6 torchmetrics==1.3.2 lightning-utilities==0.15.3 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 imageio==2.37.4 \
+        kornia==0.7.2 kornia-rs==0.1.9 opencv-python-headless==4.9.0.80

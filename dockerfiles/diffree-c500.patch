@@ -1,0 +1,52 @@
+--- a/stable_diffusion/ldm/models/autoencoder.py
++++ b/stable_diffusion/ldm/models/autoencoder.py
+@@ -5,2 +4,0 @@
+-
+-from taming.modules.vqvae.quantize import VectorQuantizer2 as VectorQuantizer
+@@ -38,0 +37,2 @@
++        from taming.modules.vqvae.quantize import VectorQuantizer2 as VectorQuantizer
++
+--- a/stable_diffusion/ldm/models/diffusion/ddpm.py
++++ b/stable_diffusion/ldm/models/diffusion/ddpm.py
+@@ -19 +19 @@
+-from pytorch_lightning.utilities.distributed import rank_zero_only
++from pytorch_lightning.utilities.rank_zero import rank_zero_only
+--- a/stable_diffusion/ldm/models/diffusion/ddpm_diffree.py
++++ b/stable_diffusion/ldm/models/diffusion/ddpm_diffree.py
+@@ -20 +20 @@
+-from pytorch_lightning.utilities.distributed import rank_zero_only
++from pytorch_lightning.utilities.rank_zero import rank_zero_only
+--- a/stable_diffusion/ldm/models/diffusion/ddpm_edit.py
++++ b/stable_diffusion/ldm/models/diffusion/ddpm_edit.py
+@@ -19 +19 @@
+-from pytorch_lightning.utilities.distributed import rank_zero_only
++from pytorch_lightning.utilities.rank_zero import rank_zero_only
+--- a/stable_diffusion/ldm/modules/encoders/modules.py
++++ b/stable_diffusion/ldm/modules/encoders/modules.py
+@@ -4 +3,0 @@
+-import clip
+@@ -6 +5 @@
+-from transformers import CLIPTokenizer, CLIPTextModel, CLIPVisionModel, CLIPModel
++from transformers import CLIPTextConfig, CLIPTokenizer, CLIPTextModel, CLIPVisionModel, CLIPModel
+@@ -141,2 +140,7 @@
+-        self.tokenizer = CLIPTokenizer.from_pretrained(version)
+-        self.transformer = CLIPTextModel.from_pretrained(version)
++        self.tokenizer = CLIPTokenizer.from_pretrained(version, local_files_only=True)
++        config = CLIPTextConfig.from_pretrained(version, local_files_only=True)
++        config._attn_implementation = "eager"
++        self.transformer = CLIPTextModel(config)
++        # The Diffree checkpoint includes the text encoder's position IDs.
++        embeddings = self.transformer.text_model.embeddings
++        embeddings.register_buffer("position_ids", embeddings.position_ids, persistent=True)
+@@ -172,0 +177,2 @@
++        import clip
++
+@@ -257,0 +264,2 @@
++        import clip
++
+@@ -269,0 +278,2 @@
++        import clip
++
+@@ -295,0 +306,2 @@
++        import clip
++
