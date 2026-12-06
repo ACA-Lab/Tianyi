@@ -146,7 +146,7 @@ ARG COMFYUI_LTX_REVISION=93810483a4739a1588236919a3128d3070244146
 ARG COMFYUI_LTX_NODES_REVISION=61ee82b23b18b6d7665c665bef47dbc270215f7d
 COPY comfyui-ltx_MLU590.patch comfy-kitchen-ltx_MLU590.patch comfyui-wan-push-in_MLU590.patch \
     comfyui-qwen-rebalance_MLU590.patch comfyui-fuzzyhazel_MLU590.patch \
-    comfyui-neta-lumina_MLU590.patch comfyui-flux2-edit_MLU590.patch ltx09-vae-repeat_MLU590.patch /tmp/
+    comfyui-neta-lumina_MLU590.patch comfyui-flux2-edit_MLU590.patch +    comfyui-self-forcing_MLU590.patch ltx09-vae-repeat_MLU590.patch /tmp/
 RUN mkdir -p /opt/ComfyUI-LTX \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/${COMFYUI_LTX_REVISION}" \
         | tar -xz -C /opt/ComfyUI-LTX --strip-components=1 \
@@ -156,6 +156,7 @@ RUN mkdir -p /opt/ComfyUI-LTX \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-fuzzyhazel_MLU590.patch \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-neta-lumina_MLU590.patch \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-flux2-edit_MLU590.patch \
+    && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-self-forcing_MLU590.patch \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/ltx09-vae-repeat_MLU590.patch \
     && mkdir /opt/ComfyUI-LTX/custom_nodes/LTXVideo \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/${COMFYUI_LTX_NODES_REVISION}" \

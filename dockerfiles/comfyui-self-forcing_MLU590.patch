@@ -1,0 +1,91 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -48,6 +48,7 @@
+ fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
+ neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
+ flux2_edit = os.environ.get("TIANYI_MLU_FLUX2_EDIT") == "1"
++self_forcing = os.environ.get("TIANYI_MLU_SELF_FORCING") == "1"
+ if TYPE_CHECKING:
+     from comfy.model_patcher import ModelPatcher
+
+@@ -618,6 +619,13 @@
+ logging.info(f"Set vram state to: {vram_state.name}")
+
+ DISABLE_SMART_MEMORY = args.disable_smart_memory
++if self_forcing and mlu_available:
++    from tianyi.platforms.MLU_590.self_forcing import enable_reflection_pad
++
++    enable_reflection_pad()
++    # Budget for weights, VAE decode, fused attention and reserved memory.
++    if torch.mlu.mem_get_info()[0] >= 50_737_817_295:
++        DISABLE_SMART_MEMORY = False
+
+ if DISABLE_SMART_MEMORY:
+     logging.info("Disabling smart memory management")
+@@ -2073,6 +2081,8 @@
+     return True
+
+ def supports_fp64(device=None):
++    if self_forcing and is_mlu() and (device is None or not is_device_type(device, "cpu")):
++        return False
+     if device is not None and device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
+         return False
+
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -68,6 +68,19 @@
+     if kwargs.get("enable_gqa", False) and attn_mask is not None:
+         k, v = repeat_kv_for_gqa(k, v, q.shape[-3], -3)
+         kwargs["enable_gqa"] = False
++    if (
++        comfy.model_management.self_forcing
++        and q.device.type == "mlu"
++        and attn_mask is None
++        and q.ndim == k.ndim == v.ndim == 4
++        and q.shape[-2:] == k.shape[-2:] == v.shape[-2:] == (21840, 128)
++    ):
++        with torch.backends.mlu.sdp_kernel(
++            enable_flash=True, enable_math=False, enable_mem_efficient=True, enable_cudnn=False
++        ):
++            return torch.nn.functional.scaled_dot_product_attention(
++                q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
++            )
+     if (
+         wan_push_in
+         and q.device.type == "mlu"
+--- a/comfy/extra_samplers/uni_pc.py
++++ b/comfy/extra_samplers/uni_pc.py
+@@ -5,6 +5,15 @@
+ import logging
+
+ from tqdm.auto import trange
++
++from comfy import model_management
++from tianyi.platforms.MLU_590.self_forcing import solve_coefficients
++
++
++def solve(matrix, rhs):
++    if model_management.self_forcing:
++        return solve_coefficients(matrix, rhs)
++    return torch.linalg.solve(matrix, rhs)
+
+
+ class NoiseScheduleVP:
+@@ -640,7 +649,7 @@
+                 if order == 2:
+                     rhos_p = torch.tensor([0.5], device=b.device)
+                 else:
+-                    rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1])
++                    rhos_p = solve(R[:-1, :-1], b[:-1])
+         else:
+             D1s = None
+
+@@ -650,7 +659,7 @@
+             if order == 1:
+                 rhos_c = torch.tensor([0.5], device=b.device)
+             else:
+-                rhos_c = torch.linalg.solve(R, b)
++                rhos_c = solve(R, b)
+
+         model_t = None
+         if self.predict_x0:

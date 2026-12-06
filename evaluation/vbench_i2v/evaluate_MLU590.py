@@ -29,7 +29,8 @@ def main():
 
     output = (args.output_dir or Path("outputs") / args.model) / "vbench-i2v15-mlu590"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    judge = [RUN_MLU, "--vbench", "-m"]
+    runtime = "--vbench-i2v-cpu" if settings.get("vbench_i2v_cpu") else "--vbench"
+    judge = [RUN_MLU, runtime, "-m"]
     subprocess.run([*judge, "evaluation.vbench_i2v._dataset"], env=env, check=True)
     subprocess.run(
         [runner, "--requests", "/outputs/requests.jsonl"], env=env, check=True
