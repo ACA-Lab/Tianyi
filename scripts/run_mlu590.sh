@@ -111,6 +111,12 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid)
         shift
         ;;
+    --mayc)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid --device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/comfy-gguf:/workspace -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=0 -e MKL_NUM_THREADS=4)
+        shift
+        ;;
     --clean-fid-portraits)
         devices=()
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid
