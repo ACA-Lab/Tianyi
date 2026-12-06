@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+SHARED_CPU_MODELS = ("ddpo_aesthetic_celebahq", "shoe_generator")
 
 
 def main():
@@ -13,7 +14,7 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("latent_32_ga8", "ddpm_anime_faces_64", "ddpo_aesthetic_celebahq"),
+        choices=("latent_32_ga8", "ddpm_anime_faces_64", *SHARED_CPU_MODELS),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -37,7 +38,7 @@ def main():
     profile = "--clean-fid"
     scorer = "evaluation.clean_fid._score_MLU590"
     config = model / "config.json"
-    if args.model == "ddpo_aesthetic_celebahq":
+    if args.model in SHARED_CPU_MODELS:
         profile = "--clean-fid-cpu"
         scorer = "evaluation.clean_fid._score"
         config = Path("tianyi/models") / args.model / "config.json"
