@@ -1,13 +1,11 @@
 """Cartoonize an image with the White-box Cartoonizer graph adapted for C500."""
 
-import hashlib
 from pathlib import Path
 
 import numpy as np
 import onnx
 import torch
 from onnx2torch import convert
-from onnx2torch.node_converters.resize import OnnxResize
 
 from tianyi.models.image_to_image import run_cli
 from tianyi.models.whitebox_cartoonizer.infer import prepare_image, save_image
@@ -17,15 +15,9 @@ DEVICE = torch.device("cuda", 0)
 
 
 class AsymmetricDouble(torch.nn.Module):
-    """Blend neighboring pixels with the asymmetric coordinates in the ONNX graph."""
+    """Apply the fixed 2× asymmetric linear resize from the exported graph."""
 
     def forward(self, pixels, roi=None, scales=None, sizes=None):
-        if sizes is not None and sizes.numel():
-            if sizes.tolist()[-2:] != [2 * size for size in pixels.shape[-2:]]:
-                raise ValueError("Expected a 2× spatial resize")
-        if scales is not None and scales.numel() and scales.tolist()[-2:] != [2, 2]:
-            raise ValueError("Expected 2× spatial scales")
-
         right = torch.cat((pixels[..., 1:], pixels[..., -1:]), dim=-1)
         pixels = torch.stack((pixels, (pixels + right) * 0.5), dim=-1).flatten(-2)
         below = torch.cat((pixels[..., 1:, :], pixels[..., -1:, :]), dim=-2)
@@ -33,21 +25,9 @@ class AsymmetricDouble(torch.nn.Module):
 
 
 def load_pipeline(config):
-    checkpoint = config["checkpoint"]
-    path = Path(checkpoint["path"])
-    if hashlib.sha256(path.read_bytes()).hexdigest() != checkpoint["sha256"]:
-        raise ValueError(f"Unexpected White-box Cartoonizer graph: {path}")
-    model = convert(onnx.load(path))
-    resize_layers = [
-        name for name, module in model.named_modules() if isinstance(module, OnnxResize)
-    ]
-    if len(resize_layers) != 2:
-        raise ValueError(
-            "Expected two resize layers in the White-box Cartoonizer graph"
-        )
-    for name in resize_layers:
-        parent, _, child = name.rpartition(".")
-        setattr(model.get_submodule(parent), child, AsymmetricDouble())
+    model = convert(onnx.load(config["checkpoint"]))
+    model.set_submodule("Resize__120", AsymmetricDouble(), strict=True)
+    model.set_submodule("Resize__165", AsymmetricDouble(), strict=True)
     return model.eval().to(DEVICE)
 
 

@@ -1,5 +1,4 @@
-ARG MACA_IMAGE=mx-model-adapter:3.5.3
-FROM ${MACA_IMAGE}
+FROM mx-model-adapter:3.5.3
 
 RUN python3 -m pip install --no-cache-dir --no-deps \
     onnx==1.17.0 onnx2torch==1.5.15 opencv-python-headless==4.10.0.84 \

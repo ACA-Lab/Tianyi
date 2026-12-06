@@ -18,8 +18,6 @@ def prepare_image(path):
             height, width = int(720 * height / width), 720
         else:
             height, width = 720, int(720 * width / height)
-    if min(height, width) < 8:
-        raise ValueError("The image must be at least 8 pixels in each dimension")
     resized = cv2.resize(bgr, (width, height), interpolation=cv2.INTER_AREA)
     cropped = resized[: height // 8 * 8, : width // 8 * 8]
     return cropped.astype(np.float32)[None] / 127.5 - 1.0

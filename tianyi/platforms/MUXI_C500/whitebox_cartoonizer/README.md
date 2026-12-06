@@ -10,7 +10,7 @@ Build the shared image on a MetaX host with `mx-model-adapter:3.5.3` available. 
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
-Place `whitebox_explicit_even_pad.onnx` in your asset directory. It is the file `conversion_env/whitebox_explicit_even_pad.onnx` in the `M001779-root-full-20261201` reproduction archive. The model checks its SHA-256 when loading. Set `MUXI_RENDER_DEVICE` to the render node of the allocated card. The launcher mounts that card into the container, where MACA PyTorch sees it as `cuda:0`, the first visible device.
+Extract `conversion_env/whitebox_explicit_even_pad.onnx` from the `M001779-root-full-20261201` reproduction archive into your asset directory. Its SHA-256 is `f4394ece9ec2af627f9f19bf45f77f0408154d62e315a6c4787e6fb6f4534609`. Set `MUXI_RENDER_DEVICE` to the allocated card's render node. MACA PyTorch sees the mounted card as `cuda:0`.
 
 ```sh
 export TIANYI_ASSET_DIR=/path/to/assets
@@ -27,4 +27,4 @@ The example reads `input.jpg` from the asset directory and writes `outputs/white
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model whitebox_cartoonizer
 ```
 
-The runner uses the repository's fixed 50-image subset of ImgEdit single-turn, with the authors' Judge and the same three-dimension scoring protocol. The passing C500 run scored **0.394**, compared with **0.398** for A100 on the same subset. The benchmark fetches the pinned dataset and Judge into the Hugging Face cache. Use `--phase prepare`, `--phase generate`, or `--phase score` to run the stages separately. For local copies, pass `--benchmark-archive /assets/Benchmark.tar` and `--judge-dir /assets/ImgEdit_Judge`. [ImgEdit protocol and sample order](../../../../evaluation/imgedit/README.md)
+The runner uses the repository's fixed 50-image subset of ImgEdit single-turn and the authors' three-dimension Judge. The passing C500 run scored **0.394**, compared with **0.398** for A100. Use `--phase prepare`, `--phase generate`, or `--phase score` to run a single stage. To score with a local copy of the pinned Judge, pass `--judge-dir /assets/ImgEdit_Judge`. [ImgEdit protocol and sample order](../../../../evaluation/imgedit/README.md)

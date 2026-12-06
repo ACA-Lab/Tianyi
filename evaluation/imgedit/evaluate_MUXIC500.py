@@ -12,7 +12,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["whitebox_cartoonizer"], required=True)
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--benchmark-archive", help="Container path to Benchmark.tar")
     parser.add_argument("--judge-dir", help="Container path to the pinned Judge")
     parser.add_argument(
         "--phase", choices=["all", "prepare", "generate", "score"], default="all"
@@ -25,10 +24,11 @@ def main():
     launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
 
     if args.phase in {"all", "prepare"}:
-        benchmark = [runner, "--cpu", "-m", "evaluation.imgedit._benchmark", "50"]
-        if args.benchmark_archive:
-            benchmark.extend(["--archive", args.benchmark_archive])
-        subprocess.run(benchmark, env=env, check=True)
+        subprocess.run(
+            [runner, "--cpu", "-m", "evaluation.imgedit._benchmark", "50"],
+            env=env,
+            check=True,
+        )
     if args.phase in {"all", "generate"}:
         subprocess.run(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True

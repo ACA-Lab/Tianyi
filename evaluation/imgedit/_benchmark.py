@@ -83,9 +83,8 @@ if __name__ == "__main__":
     parser.add_argument("count", type=int)
     parser.add_argument("instructions", type=Path, nargs="?")
     parser.add_argument("--source-descriptions", type=Path)
-    parser.add_argument("--archive", type=Path)
     args = parser.parse_args()
-    archive = args.archive or hf_hub_download(**DATASET, filename="Benchmark.tar")
+    archive = hf_hub_download(**DATASET, filename="Benchmark.tar")
     ids = json.loads((ROOT / "samples.json").read_text())
     instructions = (
         json.loads(args.instructions.read_text()) if args.instructions else None
