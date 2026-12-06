@@ -12,7 +12,7 @@ from torch.nn.functional import normalize
 from transformers import AutoModel, AutoProcessor
 
 
-def load():
+def load(*, device="cuda:0"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     base = snapshot_download(**config["base"])
     model = AutoModel.from_pretrained(
@@ -22,7 +22,7 @@ def load():
     model.vision_model.load_state_dict(
         {name.removeprefix("vision_model."): value for name, value in vision.items()}
     )
-    return AutoProcessor.from_pretrained(base), model.eval().cuda()
+    return AutoProcessor.from_pretrained(base), model.eval().to(device)
 
 
 @torch.inference_mode()
@@ -34,7 +34,7 @@ def encode_images(processor, model, paths):
             with Image.open(path) as image:
                 images.append(image.convert("RGB"))
         pixels = processor(images=images, return_tensors="pt").pixel_values.to(
-            "cuda", dtype=torch.bfloat16
+            model.device, dtype=torch.bfloat16
         )
         embeddings.append(
             normalize(
@@ -54,19 +54,19 @@ def encode_text(processor, model, captions):
             truncation=True,
             max_length=64,
             return_tensors="pt",
-        ).to("cuda")
+        ).to(model.device)
         embeddings.append(
             normalize(model.get_text_features(**inputs).float(), dim=-1).cpu()
         )
     return torch.cat(embeddings)
 
 
-if __name__ == "__main__":
+def main(load_model=load):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--text", nargs="+", required=True)
     args = parser.parse_args()
-    processor, model = load()
+    processor, model = load_model()
     image = encode_images(processor, model, [args.image])
     texts = encode_text(processor, model, args.text)
     print(
@@ -79,3 +79,7 @@ if __name__ == "__main__":
             ]
         )
     )
+
+
+if __name__ == "__main__":
+    main()

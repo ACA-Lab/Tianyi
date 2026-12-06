@@ -28,7 +28,7 @@ def recalls(similarity, owners):
     return scores
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -53,7 +53,7 @@ def main():
     paths = [p for _, p in coco_sources(args.output_dir, fixture, split="val2017")]
     captions = [text for r in rows for text in r["captions"]]
     owners = torch.tensor([i for i, r in enumerate(rows) for _ in r["captions"]])
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     torch.manual_seed(42)
     processor, model = infer.load()
     images = infer.encode_images(processor, model, paths)
