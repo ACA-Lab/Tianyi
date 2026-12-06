@@ -1214,6 +1214,16 @@ RUN python -m venv --without-pip --system-site-packages /opt/comfy \
     && /opt/comfy/bin/python -m pip check \
     && /opt/comfy/bin/python -c "import torch, torchaudio, comfy_aimdo, comfy_kitchen, OpenImageIO; assert torch.__version__ == '2.6.0+cu124' and torchaudio.__version__ == '2.6.0+cu124'"
 
+RUN . /opt/tianyi/model-sources.env \
+    && nodes=/opt/tianyi/blaze/custom_nodes/essentials \
+    && source="ComfyUI_essentials-$BLAZE_ESSENTIALS_REVISION" \
+    && mkdir -p "$nodes" \
+    && curl -fsSL "https://codeload.github.com/cubiq/ComfyUI_essentials/tar.gz/$BLAZE_ESSENTIALS_REVISION" \
+        | tar -xz -C "$nodes" --strip-components=1 "$source/LICENSE" "$source/sampling.py" "$source/utils.py" \
+    && printf '%s\n' 'from .sampling import SAMPLING_CLASS_MAPPINGS' \
+        'NODE_CLASS_MAPPINGS = {"InjectLatentNoise+": SAMPLING_CLASS_MAPPINGS["InjectLatentNoise+"]}' > "$nodes/__init__.py"
+LABEL io.github.aca-lab.tianyi.flux-krea-blaze=1
+
 # Bernini-R supplies its own APG guider for the ComfyUI sampler.
 RUN . /opt/tianyi/video-sources.env \
     && plugin=/opt/tianyi/bernini-r/nodes/ComfyUI-BerniniR && mkdir -p "$plugin" \
