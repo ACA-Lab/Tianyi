@@ -28,6 +28,7 @@ def main(
         "qwen_image_edit_2509",
         "qwen_image_edit_2511",
         "qwen_image_edit_2511_fp8",
+        "qwen_edit_flat_log_color",
     ),
     benchmark="imgedit",
     settings=None,
