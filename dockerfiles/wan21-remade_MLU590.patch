@@ -1,0 +1,184 @@
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -1,14 +1,19 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ import math
++import os
+
+ import torch
+-import torch.mlu.amp as amp
+ import torch.nn as nn
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from diffusers.models.modeling_utils import ModelMixin
+
+ from .attention import flash_attention
+
++if os.environ.get("TIANYI_MLU_WAN_T2V") == "1":
++    from tianyi.platforms.MLU_590 import wan_fp32_autocast as amp
++else:
++    import torch.mlu.amp as amp
++
+ __all__ = ['WanModel']
+
+ T5_CONTEXT_TOKEN_NUMBER = 512
+@@ -16,6 +21,8 @@
+
+
+ def sinusoidal_embedding_1d(dim, position):
++    if position.device.type == "mlu" and os.environ.get("TIANYI_MLU_WAN_T2V") == "1":
++        return sinusoidal_embedding_1d(dim, position.cpu()).float().to(position.device)
+     # preprocess
+     assert dim % 2 == 0
+     half = dim // 2
+@@ -41,6 +48,8 @@
+
+ @amp.autocast(enabled=False)
+ def rope_apply(x, grid_sizes, freqs):
++    if x.device.type == "mlu" and os.environ.get("TIANYI_MLU_WAN_T2V") == "1":
++        return rope_apply(x.cpu(), grid_sizes.cpu(), freqs).to(x.device)
+     n, c = x.size(2), x.size(3) // 2
+
+     # split freqs
+@@ -524,7 +533,7 @@
+             assert clip_fea is not None and y is not None
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
++        if self.freqs.device != device and os.environ.get("TIANYI_MLU_WAN_T2V") != "1":
+             self.freqs = self.freqs.to(device)
+
+         if y is not None:
+--- a/wan/modules/vae.py
++++ b/wan/modules/vae.py
+@@ -1,11 +1,16 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ import logging
++import os
+
+ import torch
+-import torch.mlu.amp as amp
+ import torch.nn as nn
+ import torch.nn.functional as F
+ from einops import rearrange
++
++if os.environ.get("TIANYI_MLU_WAN_T2V") == "1":
++    from tianyi.platforms.MLU_590 import wan_fp32_autocast as amp
++else:
++    import torch.mlu.amp as amp
+
+ __all__ = [
+     'WanVAE',
+--- a/wan/text2video.py
++++ b/wan/text2video.py
+@@ -10,7 +10,6 @@
+ from functools import partial
+
+ import torch
+-import torch.mlu.amp as amp
+ import torch.distributed as dist
+ from tqdm import tqdm
+
+@@ -26,6 +25,12 @@
+ from .utils.fm_solvers_unipc import FlowUniPCMultistepScheduler
+
+
++if os.environ.get("TIANYI_MLU_WAN_T2V") == "1":
++    from tianyi.platforms.MLU_590 import wan_fp32_autocast as amp
++else:
++    import torch.mlu.amp as amp
++
++
+ class WanT2V:
+
+     def __init__(
+@@ -38,6 +43,7 @@
+         dit_fsdp=False,
+         use_usp=False,
+         t5_cpu=False,
++        model_transform=None,
+     ):
+         r"""
+         Initializes the Wan text-to-video generation model components.
+@@ -86,6 +92,8 @@
+         logging.info(f"Creating WanModel from {checkpoint_dir}")
+         self.model = WanModel.from_pretrained(checkpoint_dir)
+         self.model.eval().requires_grad_(False)
++        if model_transform is not None:
++            model_transform(self.model)
+
+         if use_usp:
+             from xfuser.core.distributed import get_sequence_parallel_world_size
+--- a/wan/distributed/fsdp.py
++++ b/wan/distributed/fsdp.py
+@@ -1,5 +1,6 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ import gc
++import os
+ from functools import partial
+
+ import torch
+@@ -19,6 +20,8 @@
+     sharding_strategy=ShardingStrategy.FULL_SHARD,
+     sync_module_states=True,
+ ):
++    if isinstance(device_id, int) and os.environ.get("TIANYI_MLU_WAN_T2V") == "1":
++        device_id = torch.device("mlu", device_id)
+     model = FSDP(
+         module=model,
+         process_group=process_group,
+--- a/wan/utils/fm_solvers_unipc.py
++++ b/wan/utils/fm_solvers_unipc.py
+@@ -3,6 +3,7 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+
+ import math
++import os
+ from typing import List, Optional, Tuple, Union
+
+ import numpy as np
+@@ -17,6 +18,12 @@
+
+ if is_scipy_available():
+     import scipy.stats
++
++
++def solve_coefficients(matrix, rhs, device, dtype):
++    if os.environ.get("TIANYI_MLU_WAN_T2V") == "1":
++        matrix, rhs = matrix.cpu(), rhs.cpu()
++    return torch.linalg.solve(matrix, rhs).to(device).to(dtype)
+
+
+ class FlowUniPCMultistepScheduler(SchedulerMixin, ConfigMixin):
+@@ -209,8 +216,11 @@
+                                 ]).astype(np.float32)  # pyright: ignore
+
+         self.sigmas = torch.from_numpy(sigmas)
+-        self.timesteps = torch.from_numpy(timesteps).to(
+-            device=device, dtype=torch.int64)
++        if os.environ.get("TIANYI_MLU_WAN_T2V") == "1":
++            self.timesteps = torch.from_numpy(timesteps).to(torch.int64).to(device)
++        else:
++            self.timesteps = torch.from_numpy(timesteps).to(
++                device=device, dtype=torch.int64)
+
+         self.num_inference_steps = len(timesteps)
+
+@@ -460,8 +470,7 @@
+             if order == 2:
+                 rhos_p = torch.tensor([0.5], dtype=x.dtype, device=device)
+             else:
+-                rhos_p = torch.linalg.solve(R[:-1, :-1],
+-                                            b[:-1]).to(device).to(x.dtype)
++                rhos_p = solve_coefficients(R[:-1, :-1], b[:-1], device, x.dtype)
+         else:
+             D1s = None
+
+@@ -606,7 +615,7 @@
+         if order == 1:
+             rhos_c = torch.tensor([0.5], dtype=x.dtype, device=device)
+         else:
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            rhos_c = solve_coefficients(R, b, device, x.dtype)
+
+         if self.predict_x0:
+             x_t_ = sigma_t / sigma_s0 * x - alpha_t * h_phi_1 * m0

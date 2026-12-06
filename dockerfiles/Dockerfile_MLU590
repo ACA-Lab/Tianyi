@@ -105,7 +105,7 @@ RUN . /tmp/model-sources.env \
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/qwen-edit-causal:$PYTHONPATH\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1\nexec /usr/local/bin/tianyi-mlu-wan-vace "$@"\n' \
         > /usr/local/bin/tianyi-mlu-qwen-edit-causal \
     && chmod 755 /usr/local/bin/tianyi-mlu-qwen-edit-causal
-COPY video-sources.env wan21-native_MLU590.patch /tmp/
+COPY video-sources.env wan21-native_MLU590.patch wan21-remade_MLU590.patch /tmp/
 RUN . /tmp/video-sources.env \
     && package=/opt/tianyi/coco-caption/pycocoevalcap \
     && mkdir -p "$package/bleu" "$package/cider" \
@@ -117,6 +117,7 @@ RUN . /tmp/video-sources.env \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/${WAN21_REVISION}" \
         | tar -xz -C /opt/tianyi/wan21 --strip-components=1 --wildcards '*/wan' '*/generate.py' '*/LICENSE' \
     && patch -d /opt/tianyi/wan21 -p1 < /tmp/wan21-native_MLU590.patch \
+    && patch --fuzz=0 -d /opt/tianyi/wan21 -p1 < /tmp/wan21-remade_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir dashscope==1.24.9 easydict==1.13
 COPY lightx2v_MLU590.patch /tmp/
 RUN . /tmp/video-sources.env \

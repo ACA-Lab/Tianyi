@@ -392,6 +392,33 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
+    --wan-native-t2v)
+        IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1}"
+        if [ "${#cards[@]}" -ne 2 ]; then
+            echo "MLU_CARDS must contain two card indices" >&2
+            exit 2
+        fi
+        devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
+        uuids=()
+        for ordinal in "${cards[@]}"; do
+            if [[ ! "$ordinal" =~ ^[0-9]+$ ]]; then
+                echo "Invalid MLU card index $ordinal" >&2
+                exit 2
+            fi
+            uuid=$(cnmon info -c "$ordinal" | awk '/^[[:space:]]+UUID[[:space:]]*:/ {print $3}')
+            if [[ ! "$uuid" =~ ^[[:xdigit:]-]{36}$ || " ${uuids[*]} " == *" $uuid "* ]]; then
+                echo "Could not identify distinct MLU card $ordinal" >&2
+                exit 2
+            fi
+            uuids+=("$uuid")
+            devices+=(--device "/dev/cambricon_dev$ordinal" --device "/dev/cambricon_ipcm$ordinal")
+        done
+        visible=$(IFS=,; printf '%s' "${uuids[*]}")
+        runtime=(-e "CN_VISIBLE_DEVICES=$visible" -e "MLU_VISIBLE_DEVICES=$visible"
+            -e PYTHONPATH=/opt/tianyi/wan21:/workspace -e TIANYI_MLU_WAN_T2V=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
     --qwen-edit-dual)
         second=${MLU_CARD2:-1}
         if [ "$card" = "$second" ]; then

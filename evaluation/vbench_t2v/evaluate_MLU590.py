@@ -13,6 +13,7 @@ RUNTIMES = {
     "longcat_video": "--vbench-t2v-clip",
     "mochi_1_transformer_42": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
+    "remade_doom_fps": "--vbench-t2v",
 }
 
 
