@@ -102,7 +102,9 @@ def main(
 
     if args.phase in {"all", "prepare"}:
         prepare = [runner, "--cpu", "-m", f"evaluation.{benchmark}._benchmark", "50"]
-        if settings:
+        if isinstance(settings, Path):
+            prepare.append(str(settings.relative_to(ROOT)))
+        elif settings:
             prepare.append(f"tianyi/models/{args.model}/{settings}")
         subprocess.run(
             prepare,

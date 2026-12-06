@@ -237,3 +237,12 @@ RUN root=/opt/tianyi/pixelsmile \
     && sed -i 's/pipeline\.device/pipeline._execution_device/g' "$root/linear_conditioning.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.57.1 huggingface-hub==0.36.0 tokenizers==0.22.1 safetensors==0.8.0
+
+RUN root=/opt/tianyi/rmbg-nodes/rmbg \
+    && revision=2e001e616706616f00b0afd5d150736d79721fca \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/1038lab/ComfyUI-RMBG/tar.gz/$revision" -o /tmp/rmbg.tgz \
+    && tar -xzf /tmp/rmbg.tgz --strip-components=1 -C "$root" \
+        "ComfyUI-RMBG-$revision/LICENSE" "ComfyUI-RMBG-$revision/AILab_RMBG.py" \
+    && printf '%s\n' 'from .AILab_RMBG import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS' > "$root/__init__.py" \
+    && rm /tmp/rmbg.tgz
