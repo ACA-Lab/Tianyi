@@ -6728,3 +6728,15 @@ RUN root=/opt/tianyi/wbench \
         contourpy==1.3.2 cycler==0.12.1 fonttools==4.59.0 kiwisolver==1.4.8 pyparsing==3.2.3 \
     && rm /tmp/gamecraft-wbench.patch /tmp/gamecraft-megasam.patch
 LABEL io.github.aca-lab.tianyi.wbench-navigation=1
+
+ARG LONGVIE2_REVISION=8740d2ee07245556750735193e0149dcd4d989f0
+COPY longvie2-a100.patch /tmp/longvie2-a100.patch
+RUN root=/opt/tianyi/longvie2 \
+    && source="LongVie-$LONGVIE2_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Vchitect/LongVie/tar.gz/$LONGVIE2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/diffsynth" "$source/utils/models/vda" "$source/README.md" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/longvie2-a100.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" modelscope==1.26.0 \
+    && rm /tmp/longvie2-a100.patch
+LABEL io.github.aca-lab.tianyi.longvie2=1

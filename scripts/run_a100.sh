@@ -115,6 +115,14 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-longvie2)
+                required_label=io.github.aca-lab.tianyi.longvie2
+                required_value=1
+                longvie=/opt/tianyi/longvie2
+                bin="/opt/tianyi/ffmpeg44/bin:$bin"
+                runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+                             -e PYTHONPATH="/workspace:$longvie:$longvie/utils:/opt/tianyi/yume-deps:/opt/tianyi/parquet19:/opt/tianyi/pandas:$longvie/deps:/opt/tianyi/flash-attn")
+                ;;
             a100-cu124-gamecraft)
                 required_label=io.github.aca-lab.tianyi.gamecraft
                 required_value=1
