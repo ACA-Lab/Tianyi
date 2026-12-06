@@ -10,7 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("swin2sr_classical_x2",))
+    parser.add_argument(
+        "--model",
+        required=True,
+        choices=("swin2sr_classical_x2", "swin2sr_realworld_x4"),
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
