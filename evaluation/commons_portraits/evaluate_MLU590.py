@@ -8,10 +8,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+SPANDREL_MODELS = ("clearreality_v1", "ultrasharp")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", choices=("diffbir_v1_general", "ultrasharp"), required=True
+        "--model", choices=("diffbir_v1_general", *SPANDREL_MODELS), required=True
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -22,7 +25,7 @@ def main():
         "TIANYI_OUTPUT_DIR": str((base / "commons-portraits-mlu590").resolve()),
     }
     launcher = ROOT / "scripts/run_mlu590.sh"
-    if args.model == "ultrasharp":
+    if args.model in SPANDREL_MODELS:
         subprocess.run(
             [
                 launcher,
