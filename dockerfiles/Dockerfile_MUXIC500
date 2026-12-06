@@ -6,3 +6,6 @@ RUN python3 -m pip install --no-cache-dir --no-deps \
 
 RUN python3 -m pip install --no-cache-dir --target /opt/tianyi/whitebox \
     'tensorflow @ https://repos.metax-tech.com/r/maca-pypi/packages/tensorflow/2.13.1+maca3.7.0.6/tensorflow-2.13.1+maca3.7.0.6-cp310-cp310-linux_x86_64.whl#sha256=05e64582fb000b9e2ebbf30a32d60a9c60e8a54c1f5f874803f6212051852cff'
+
+RUN python3 -m pip install --no-cache-dir --no-deps \
+    --target /opt/tianyi/diffusers-0.37 diffusers==0.37.0

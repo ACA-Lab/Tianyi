@@ -15,6 +15,7 @@ def main(
         "anime_background_gan_shinkai",
         "radames_instruct_pix2pix",
         "sd2_inpainting",
+        "sd_turbo_img2img",
     ),
     benchmark="imgedit",
 ):

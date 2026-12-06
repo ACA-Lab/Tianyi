@@ -43,6 +43,12 @@ For [Stable Diffusion 2 inpainting on C500](../../tianyi/platforms/MUXI_C500/sd2
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model sd2_inpainting
 ```
 
+Run [SD-Turbo on C500](../../tianyi/platforms/MUXI_C500/sd_turbo_img2img/README.md) on the same source images and instructions.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model sd_turbo_img2img
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh
