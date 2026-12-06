@@ -128,6 +128,13 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-shaper|a100-cu124-shaper-cpu)
+                if [[ "$profile" == *-cpu ]]; then use_gpu=false; fi
+                required_label=io.github.aca-lab.tianyi.shaper
+                required_value=1
+                runtime_env=(-e PYTHONPATH="/workspace:/opt/tianyi/shaper/deps:/opt/tianyi/midi-3d/deps"
+                             -e CC=gcc-10 -e CXX=g++-10)
+                ;;
             a100-cu124-merlin)
                 required_label=io.github.aca-lab.tianyi.merlin
                 required_value=1

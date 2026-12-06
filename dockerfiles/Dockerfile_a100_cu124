@@ -1512,6 +1512,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends libsparsehash-d
     && FORCE_CUDA=1 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
         --wheel-dir /tmp/one2345-wheels /tmp/one2345-torchsparse
 
+FROM geometry_build AS shaper_torchsparse_build
+ARG SHAPER_TORCHSPARSE_REVISION=20ccc92a3adceef1d88f63227b8e1d01b9c7ebcc
+RUN apt-get update && apt-get install -y --no-install-recommends libsparsehash-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /tmp/shaper-torchsparse \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nihalsid/torchsparse/tar.gz/$SHAPER_TORCHSPARSE_REVISION" \
+        | tar -xz -C /tmp/shaper-torchsparse --strip-components=1 \
+    && find /tmp/shaper-torchsparse/torchsparse/backend -name '*.cu' -exec \
+        sed -i 's|THC/THCAtomics.cuh|ATen/cuda/Atomic.cuh|g; s/\.type()/\.scalar_type()/g' {} + \
+    && sed -i 's/\batomicAdd(/gpuAtomicAdd(/g' /tmp/shaper-torchsparse/torchsparse/backend/voxelize/voxelize_cuda.cu \
+        /tmp/shaper-torchsparse/torchsparse/backend/devoxelize/devoxelize_cuda.cu \
+    && FORCE_CUDA=1 SPHASH_INCLUDE=/usr/include CUDA_INCLUDE="$CUDA_HOME/include" CUDA_LIB="$CUDA_HOME/lib64" \
+        /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /tmp/shaper-wheels /tmp/shaper-torchsparse
+
 FROM geometry_build AS sculpt4d_blocksparse_build
 ARG SCULPT4D_BLOCKSPARSE_REVISION=49d6c39e4dc0303442cda3bb758b3925d4399c49
 ARG SCULPT4D_CUTLASS_REVISION=a75b4ac483166189a45290783cb0a18af5ff0ea5
@@ -6824,3 +6839,19 @@ RUN root=/opt/tianyi/merlin \
         nltk==3.9.1 joblib==1.5.3 \
     && rm /tmp/merlin-contrastive.patch
 LABEL io.github.aca-lab.tianyi.merlin=1
+
+ARG SHAPER_REVISION=d4402f55dc698104c69aaa7b5dc5e2c8e03bacd6
+COPY --from=shaper_torchsparse_build /tmp/shaper-wheels /tmp/shaper-wheels
+COPY shaper-inference.patch /tmp/shaper-inference.patch
+RUN root=/opt/tianyi/shaper \
+    && source="ShapeR-$SHAPER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/ShapeR/tar.gz/$SHAPER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/NOTICE" "$source/infer_shape.py" \
+            "$source/dataset" "$source/model" "$source/preprocessing" "$source/postprocessing" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/shaper-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        /tmp/shaper-wheels/*.whl trimesh==4.4.9 fast-simplification==0.2.0 sophuspy==1.2.0 \
+        scikit-learn==1.7.2 joblib==1.6.0 threadpoolctl==3.7.0 torchdiffeq==0.2.5 omegaconf==2.3.1 \
+    && rm -rf /tmp/shaper-wheels /tmp/shaper-inference.patch
+LABEL io.github.aca-lab.tianyi.shaper=1

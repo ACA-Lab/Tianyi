@@ -550,6 +550,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [MapAnything Apache (M000609)](tianyi/models/map_anything_apache/) | [infer.py](tianyi/models/map_anything_apache/infer.py) | [evaluate.py · ETH3D scene-aligned AbsRel](evaluation/eth3d_scene_depth/evaluate.py) | 0.06035435143858194 |
 | [MapAnything v1 (M000610)](tianyi/models/map_anything_v1/) | [infer.py](tianyi/models/map_anything_v1/infer.py) | [evaluate.py · ETH3D scene-aligned AbsRel](evaluation/eth3d_scene_depth/evaluate.py) | 0.06077136043459177 |
 | [MetaCLIP H/14 (M000611)](tianyi/models/metaclip_h14/) | [infer.py](tianyi/models/metaclip_h14/infer.py) | [evaluate.py · iNaturalist expected Recall@1](evaluation/inaturalist_text/evaluate.py) | 0.555 |
+| [ShapeR (M000613)](tianyi/models/shaper/) | [infer.py](tianyi/models/shaper/infer.py) | [evaluate.py · ShapeR-Evaluation1 Chamfer-L1](evaluation/shaper_geometry/evaluate.py) | 0.00958936595154328 |
 | [Meta VFusion3D (M000614)](tianyi/models/vfusion3d/) | [infer.py](tianyi/models/vfusion3d/infer.py) | [evaluate.py · GSO5 Chamfer-L1](evaluation/gso_vfusion/evaluate.py) | 0.03296748785913492 |
 | [VGGSfM (M000615)](tianyi/models/vggsfm/) | [infer.py](tianyi/models/vggsfm/infer.py) | [evaluate.py · CO3D49/50 Pose AUC@30](evaluation/co3d_vggsfm/evaluate.py) | 0.9228862973760934 |
 | [VGGT-1B (M000616)](tianyi/models/vggt_1b/) | [infer.py](tianyi/models/vggt_1b/infer.py) | [evaluate.py · Relative pose AUC@30°](evaluation/co3d_pose/evaluate.py) | 0.9722380952380952 |
