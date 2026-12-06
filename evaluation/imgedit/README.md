@@ -175,6 +175,12 @@ Run [FLUX.1 Kontext Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_kontext_
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_kontext_dev
 ```
 
+Run [6chan FLUX.1 Kontext FP8 on C500](../../tianyi/platforms/MUXI_C500/flux1_kontext_dev_fp8/README.md) with the original 50-image scoring cohort.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_kontext_dev_fp8
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash
