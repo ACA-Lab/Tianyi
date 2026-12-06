@@ -16,6 +16,7 @@ RUNTIMES = {
     "calcuis_ltxv_096_dev_f16": "--vbench-t2v",
     "fast_hunyuan": "--vbench-t2v",
     "fast_hunyuan_q4_0": "--vbench-t2v",
+    "hunyuan_video15_480p_t2v": "--vbench-t2v-native-warp",
     "hunyuan_video15_lightx2v_distill": "--vbench-t2v",
     "longcat_video": "--vbench-t2v-clip",
     "ltxv_wallace_gromit": "--vbench-t2v",

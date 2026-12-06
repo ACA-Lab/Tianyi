@@ -657,18 +657,29 @@ case "${1:-}" in
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache)
         shift
         ;;
+    --hunyuan-video15)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python --device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e PYTHONPATH=/opt/tianyi/hunyuan-video15/deps:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            --tmpfs /compiler-cache:rw,exec,nosuid,nodev,mode=0700,size=4g
+            -e TRITON_CACHE_DIR=/compiler-cache/triton -e TORCHINDUCTOR_CACHE_DIR=/compiler-cache/inductor)
+        shift
+        ;;
     --vbench-t2v-native-amt)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --vbench-t2v|--vbench-t2v-clip)
+    --vbench-t2v|--vbench-t2v-clip|--vbench-t2v-native-warp)
         tf32=0
         if [ "$1" = --vbench-t2v-clip ]; then
             tf32=1
         fi
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE="$tf32" -e OMP_NUM_THREADS=8)
+        if [ "$1" = --vbench-t2v-native-warp ]; then
+            runtime+=(-e TIANYI_VBENCH_AMT_ALIGN_CORNERS=1 -e MKL_NUM_THREADS=8)
+        fi
         shift
         ;;
     --vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32)

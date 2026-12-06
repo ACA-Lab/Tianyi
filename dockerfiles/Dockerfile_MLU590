@@ -144,6 +144,19 @@ RUN . /tmp/video-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.31.0 transformers==4.40.1 tokenizers==0.19.1 peft==0.13.2 loguru==0.7.2 \
     && rm /tmp/hunyuan-i2v.tgz
+COPY hunyuan-video15_MLU590.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/hunyuan-video15 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 240 "https://codeload.github.com/Tencent-Hunyuan/HunyuanVideo-1.5/tar.gz/$HUNYUAN_VIDEO15_REVISION" -o /tmp/hunyuan-video15.tgz \
+    && tar -xzf /tmp/hunyuan-video15.tgz --strip-components=1 -C "$root" --wildcards --no-wildcards-match-slash \
+        '*/hyvideo' '*/generate.py' '*/LICENSE' '*/NOTICE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuan-video15_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.35.0 transformers==4.57.1 tokenizers==0.22.1 peft==0.17.0 \
+        loguru==0.7.3 openai==2.8.0 jiter==0.12.0 distro==1.9.0 sniffio==1.3.1 \
+        qwen-vl-utils==0.0.8 tiktoken==0.14.0 \
+    && rm /tmp/hunyuan-video15.tgz
 RUN . /tmp/video-sources.env \
     && package=/opt/tianyi/coco-caption/pycocoevalcap \
     && mkdir -p "$package/bleu" "$package/cider" \

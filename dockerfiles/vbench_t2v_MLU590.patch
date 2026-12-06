@@ -14,13 +14,24 @@
 +
  import numpy as np
  import torch
-@@ -9,4 +11,6 @@
-
+@@ -8,12 +10,17 @@
+ 
+ 
  def warp(img, flow):
-+    if img.device.type == "mlu" and os.environ.get("TIANYI_VBENCH_T2V") == "1":
++    native_warp = img.device.type == "mlu" and os.environ.get("TIANYI_VBENCH_AMT_ALIGN_CORNERS") == "1"
++    if img.device.type == "mlu" and not native_warp and os.environ.get("TIANYI_VBENCH_T2V") == "1":
 +        return warp(img.cpu(), flow.cpu()).to(img.device)
      B, _, H, W = flow.shape
      xx = torch.linspace(-1.0, 1.0, W).view(1, 1, 1, W).expand(B, -1, H, -1)
+     yy = torch.linspace(-1.0, 1.0, H).view(1, 1, H, 1).expand(B, -1, -1, W)
+     grid = torch.cat([xx, yy], 1).to(img)
+     flow_ = torch.cat([flow[:, 0:1, :, :] / ((W - 1.0) / 2.0), flow[:, 1:2, :, :] / ((H - 1.0) / 2.0)], 1)
+     grid_ = (grid + flow_).permute(0, 2, 3, 1)
++    if native_warp:
++        return F.grid_sample(img, grid_.clamp(-1, 1), align_corners=True)
+     output = sample_grid(img, grid_, padding_mode='border', align_corners=True)
+     return output
+ 
 --- a/vbench/third_party/grit_src/image_dense_captions.py
 +++ b/vbench/third_party/grit_src/image_dense_captions.py
 @@ -87,6 +87,5 @@

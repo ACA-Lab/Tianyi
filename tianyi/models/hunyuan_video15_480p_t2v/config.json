@@ -122,5 +122,6 @@
     "--group_offloading",
     "true"
   ],
-  "vbench_decoded_frames": 49
+  "vbench_decoded_frames": 49,
+  "vbench_metric": "vbench_16d_macro_mean_b1_15prompt_49frame_proxy"
 }
