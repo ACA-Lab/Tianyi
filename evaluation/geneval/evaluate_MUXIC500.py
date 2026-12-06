@@ -42,6 +42,7 @@ def main():
             "flux_srpo_rank128_rq",
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
+            "inkpunk_diffusion",
             "itercomp",
             "jwst_deep_space_diffusion",
             "knollingcase",
