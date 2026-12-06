@@ -33,6 +33,7 @@ def main():
             "calcuis_lumina2_q4_k_m",
             "falai_flux2_dev_turbo_q8_0",
             "flux_cinestill",
+            "flux_lumiere_alpha",
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
             "live_arca_mix",
