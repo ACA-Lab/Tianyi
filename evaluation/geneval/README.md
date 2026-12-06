@@ -36,6 +36,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512_lightnin
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model raena_qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boreal_qwen_image
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_headshotx
 ```
 
 Generation uses C500. Scoring uses the same Mask2Former and OpenCLIP checkpoints on the host CPU, with MMCV's PyTorch implementation of deformable attention. The scorer downloads the two weights on first use, and `--score-only` reuses existing generated images. Outputs are written to `outputs/<model>/geneval100_muxic500/`.
