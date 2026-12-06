@@ -1,6 +1,7 @@
 """Generate images on MLU590 and compare them with their Clean-FID reference set."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -22,6 +23,7 @@ SHARED_CPU_MODELS = (
     "huggan_stylegan_cat",
     "shoe_generator",
     "modern_architecture_32",
+    "ncsnpp_bedroom",
     "ncsnpp_church",
     "scoresdeve_ema_celeba_hq_mask64",
     "pixel_art_jrpg_background",
@@ -63,7 +65,11 @@ def main():
         scorer = "evaluation.clean_fid._score"
         config = Path("tianyi/models") / args.model / "config.json"
         score_options = ["--cpu"]
-        env.setdefault("TIANYI_CLEAN_FID_THREADS", "4")
+        protocol = json.loads((ROOT / config).read_text())["evaluation"]
+        threads = str(protocol.get("threads", 4))
+        env.setdefault("TIANYI_CLEAN_FID_THREADS", threads)
+        if "threads" in protocol:
+            env.setdefault("NUMEXPR_NUM_THREADS", threads)
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",

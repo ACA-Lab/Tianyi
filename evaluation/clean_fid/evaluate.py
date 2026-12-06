@@ -38,14 +38,19 @@ def main():
         check=True,
     )
     python = "/opt/vbench/bin/python" if profile == "a100-cu117-eval" else "python3"
+    threads = scheme.get("threads", 4)
+    score_env = [f"OMP_NUM_THREADS={threads}", f"OPENBLAS_NUM_THREADS={threads}"]
+    if "threads" in scheme:
+        score_env.extend(
+            (f"MKL_NUM_THREADS={threads}", f"NUMEXPR_NUM_THREADS={threads}")
+        )
     subprocess.run(
         [
             ROOT / "scripts/run_a100.sh",
             profile,
             "env",
             *([] if scheme.get("device") == "cuda" else ["CUDA_VISIBLE_DEVICES="]),
-            "OMP_NUM_THREADS=4",
-            "OPENBLAS_NUM_THREADS=4",
+            *score_env,
             python,
             "-m",
             f"evaluation.{protocol}._score",

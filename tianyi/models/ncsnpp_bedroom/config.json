@@ -12,6 +12,7 @@
     "reference_count": 300,
     "batch_size": 8,
     "kid_seed": 42,
+    "threads": 8,
     "category": "bedroom"
   }
 }
