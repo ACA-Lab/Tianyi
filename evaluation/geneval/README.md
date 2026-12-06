@@ -79,6 +79,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model live_arca_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_next_sft
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model majicmix_realistic_v6
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nitrofusion_realism
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model itercomp
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model jwst_deep_space_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tron_legacy_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vishu_the_cat
