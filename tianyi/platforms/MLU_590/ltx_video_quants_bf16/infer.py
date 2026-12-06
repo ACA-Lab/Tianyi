@@ -11,6 +11,7 @@ from tianyi.platforms.MLU_590.comfy_ltx import headless_server
 
 def prepare_server(work, config):
     os.environ["TIANYI_MLU_LTX_CNNL_TF32"] = "1"
+    os.environ["TIANYI_MLU_LTX09"] = "1"
     config["server_args"].extend(
         (
             "--disable-dynamic-vram",
