@@ -39,6 +39,7 @@ case "${1:-}" in
         ;;
     --wav2vec2)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/mast3r/deps:/workspace
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TMPDIR=/outputs)
         shift
         ;;
