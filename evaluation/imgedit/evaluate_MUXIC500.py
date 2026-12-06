@@ -13,6 +13,7 @@ def main(
         "whitebox_cartoonizer",
         "anime_background_gan_miyazaki",
         "anime_background_gan_shinkai",
+        "radames_instruct_pix2pix",
     ),
     benchmark="imgedit",
 ):

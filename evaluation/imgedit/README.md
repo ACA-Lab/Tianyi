@@ -31,6 +31,12 @@ python3 evaluation/imgedit/evaluate_MUXIC500.py --model anime_background_gan_shi
 
 These models use the same 50 samples and Judge protocol. Requests, generated images, raw scores, and metrics are saved in `outputs/<model>/imgedit50_muxic500/`.
 
+For instruction-guided editing with [Radames InstructPix2Pix on C500](../../tianyi/platforms/MUXI_C500/radames_instruct_pix2pix/README.md), use:
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model radames_instruct_pix2pix
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh
