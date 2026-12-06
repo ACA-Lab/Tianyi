@@ -120,6 +120,8 @@ case "$profile" in
                      -e PYTHONPATH=/opt/tianyi/matrix-game-idm:/opt/tianyi/matrix-game-idm/deps:/opt/tianyi/matrix-game-idm/GameWorld/third_party/IDM)
         ;;
     a100-cu117-vbench|a100-cu117-vbench-cpu|a100-cu117-vbench-custom100|a100-cu117-xdance)
+        required_label=io.github.aca-lab.tianyi.vbench-custom100
+        required_value=2
         if [ "$profile" = a100-cu117-xdance ]; then
             required_label=io.github.aca-lab.tianyi.xdance-ffmpeg
             required_value=4.4.2
@@ -132,8 +134,6 @@ case "$profile" in
         runtime_env=(-e PATH="/opt/vbench/bin:$system_path" -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
         if [ "$eval_profile" = a100-cu117-vbench-custom100 ]; then
-            required_label=io.github.aca-lab.tianyi.vbench-custom100
-            required_value=2
             runtime_env+=(-e PYTHONPATH=/opt/tianyi/vbench-custom100)
         fi
         ;;
