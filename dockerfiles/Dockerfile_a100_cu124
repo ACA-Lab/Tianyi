@@ -1498,6 +1498,15 @@ RUN git clone --depth 1 --branch v1.5.3 --recurse-submodules --shallow-submodule
         --wheel-dir /tmp/sharp-wheels /tmp/gsplat \
     && rm -rf /tmp/gsplat
 
+FROM geometry_build AS asset_harvester_build
+ARG ASSET_HARVESTER_GSPLAT_REVISION=b60e917c95afc449c5be33a634f1f457e116ff5e
+RUN git init /tmp/asset-harvester-gsplat \
+    && git -C /tmp/asset-harvester-gsplat fetch --depth 1 https://github.com/nerfstudio-project/gsplat.git "$ASSET_HARVESTER_GSPLAT_REVISION" \
+    && git -C /tmp/asset-harvester-gsplat checkout --detach FETCH_HEAD \
+    && git -C /tmp/asset-harvester-gsplat submodule update --init --depth 1 \
+    && /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /tmp/asset-harvester-wheels /tmp/asset-harvester-gsplat
+
 FROM geometry_build AS hairfastgan_build
 ARG HAIRFASTGAN_REVISION=49e98019c9243d1991c19d45764fc3340a498de2
 RUN root=/opt/tianyi/hairfastgan \
@@ -6573,3 +6582,23 @@ RUN root=/opt/tianyi/animegamer \
         open-clip-torch==2.22.0 kornia==0.7.3 kornia-rs==0.1.2 imageio==2.34.2 imageio-ffmpeg==0.5.1 \
     && rm /tmp/animegamer-inference.patch
 LABEL io.github.aca-lab.tianyi.animegamer=1
+
+ARG ASSET_HARVESTER_REVISION=fc581868172b284ca50a1fa70825e73769791713
+COPY --from=asset_harvester_build /tmp/asset-harvester-wheels /tmp/asset-harvester-wheels
+COPY asset-harvester-inference.patch /tmp/asset-harvester-inference.patch
+RUN root=/opt/tianyi/asset-harvester \
+    && source="asset-harvester-$ASSET_HARVESTER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA/asset-harvester/tar.gz/$ASSET_HARVESTER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/THIRD_PARTY_LICENSE.txt" \
+            "$source/asset_harvester" "$source/run_inference.py" "$source/benchmark/utils.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/asset-harvester-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" /tmp/asset-harvester-wheels/*.whl \
+        diffusers==0.36.0 transformers==4.48.3 tokenizers==0.21.0 omegaconf==2.4.0 \
+        webdataset==1.0.2 braceexpand==0.1.7 kiui==0.3.5 lpips==0.1.4 torchmetrics==1.9.0 \
+        tyro==1.0.17 docstring-parser==0.18.0 typeguard==4.6.1 typing-extensions==4.16.0 \
+        lightning-utilities==0.15.3 jaxtyping==0.3.7 wadler-lindig==0.1.7 \
+        rich==15.0.0 markdown-it-py==4.3.0 mdurl==0.1.2 pygments==2.21.0 \
+        roma==1.6.1 open-clip-torch==3.3.0 \
+    && rm -rf /tmp/asset-harvester-wheels /tmp/asset-harvester-inference.patch
+LABEL io.github.aca-lab.tianyi.asset-harvester=1

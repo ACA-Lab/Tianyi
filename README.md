@@ -1235,6 +1235,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [AnyFlow FAR Wan 14B (M001401)](tianyi/models/anyflow_far_wan_14b/) | [infer.py](tianyi/models/anyflow_far_wan_14b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.704897 |
 | [AnyFlow Wan 1.3B (M001402)](tianyi/models/anyflow_wan_13b/) | [infer.py](tianyi/models/anyflow_wan_13b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.686506 |
 | [AnyFlow Wan 14B (M001403)](tianyi/models/anyflow_wan_14b/) | [infer.py](tianyi/models/anyflow_wan_14b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.707842 |
+| [Asset Harvester (M001404)](tianyi/models/asset_harvester/) | [infer.py](tianyi/models/asset_harvester/infer.py) | [evaluate.py · AV example PSNR (dB)](evaluation/asset_harvester_av/evaluate.py) | 23.577480396323242 |
 | [NVIDIA ChronoEdit 14B (M001405)](tianyi/models/chronoedit_14b/) | [infer.py](tianyi/models/chronoedit_14b/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.676 |
 | [NVIDIA ChronoEdit 14B Upscaler (M001407)](tianyi/models/chronoedit_14b_upscaler/) | [infer.py](tianyi/models/chronoedit_14b_upscaler/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.654 |
 | [Cosmos-H Surgical Simulator (M001410)](tianyi/models/cosmos_h_surgical_simulator/) | [infer.py](tianyi/models/cosmos_h_surgical_simulator/infer.py) | [evaluate.py · Open-H future-frame SSIM](evaluation/openh_future_fidelity/evaluate.py) | 0.7585604333333333 |

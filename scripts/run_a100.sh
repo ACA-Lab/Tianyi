@@ -115,6 +115,13 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-asset-harvester)
+                required_label=io.github.aca-lab.tianyi.asset-harvester
+                required_value=1
+                asset_harvester=/opt/tianyi/asset-harvester
+                runtime_env=(--shm-size=12g -e OMP_NUM_THREADS=8
+                             -e PYTHONPATH="/workspace:$asset_harvester:$asset_harvester/deps:/opt/tianyi/xformers-029p2")
+                ;;
             a100-cu124-animegamer)
                 required_label=io.github.aca-lab.tianyi.animegamer
                 required_value=1

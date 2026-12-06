@@ -1,0 +1,56 @@
+--- a/asset_harvester/multiview_diffusion/utils/model_builder.py
++++ b/asset_harvester/multiview_diffusion/utils/model_builder.py
+@@ -23,4 +23,7 @@
+ """
+
++# Tianyi: use the frozen C-RADIO and VAE snapshots.
++import os
++
+ import numpy as np
+ import torch
+@@ -39,12 +42,12 @@
+     from asset_harvester.patches.cradio_compat import patch_cradio_cache, patch_cradio_modules
+
+-    hf_repo = "nvidia/C-RADIO"
++    hf_repo = os.environ["ASSET_HARVESTER_C_RADIO"]
+     patch_cradio_cache()
+     image_processor = CLIPImageProcessor.from_pretrained(hf_repo)
+     try:
+-        model = AutoModel.from_pretrained(hf_repo, trust_remote_code=True).to(device)
++        model = AutoModel.from_pretrained(hf_repo, trust_remote_code=True, low_cpu_mem_usage=False).to(device)
+     except KeyError:
+         patch_cradio_modules()
+-        model = AutoModel.from_pretrained(hf_repo, trust_remote_code=True).to(device)
++        model = AutoModel.from_pretrained(hf_repo, trust_remote_code=True, low_cpu_mem_usage=False).to(device)
+     model.eval()
+     return model, image_processor
+@@ -156,5 +159,5 @@
+     print("\n Loading VAE...")
+     print("   Loading standard VAE...")
+-    vae = AutoencoderDC.from_pretrained("mit-han-lab/dc-ae-f32c32-sana-1.0-diffusers").to(device).to(dtype).eval()
++    vae = AutoencoderDC.from_pretrained(os.environ["ASSET_HARVESTER_VAE"]).to(device).to(dtype).eval()
+     print("   VAE loaded")
+
+--- a/run_inference.py
++++ b/run_inference.py
+@@ -19,4 +19,5 @@
+ import json
+ import os
++import random
+ import sys
+ from functools import partial
+@@ -621,4 +622,6 @@
+     )
+
++    # Tianyi: expose the seed used by the A100 evaluation.
++    parser.add_argument("--seed", type=int, default=42)
+     args = parser.parse_args()
+
+@@ -626,3 +629,7 @@
+         parser.error("--diffusion_checkpoint is required")
+
++    random.seed(args.seed)
++    np.random.seed(args.seed)
++    torch.manual_seed(args.seed)
++    torch.cuda.manual_seed_all(args.seed)
+     main(args)
