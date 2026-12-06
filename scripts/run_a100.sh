@@ -1245,7 +1245,9 @@ image="tianyi:$profile"
 # Older local images can be reused by the profiles they already support.
 installed=$(docker image inspect -f "{{ with .Config.Labels }}{{ index . \"$required_label\" }}{{ end }}" "$image" 2>/dev/null || echo missing)
 if [[ "$installed" == missing || ( -n "$required_label" && "$installed" != "$required_value" ) ]]; then
-    docker build -f "$root/dockerfiles/Dockerfile_${profile//-/_}" -t "$image" "$root/dockerfiles" >&2
+    published="ghcr.io/aca-lab/$image"
+    docker pull "$published" >&2
+    docker tag "$published" "$image"
 fi
 if $build_only; then
     exit 0

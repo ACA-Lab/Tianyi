@@ -6,7 +6,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 
 ## Inference
 
-Run from the repository root on an NVIDIA Docker host. The launcher builds the image on first use if needed and caches the model weights across runs.
+Run from the repository root on an NVIDIA Docker host after [signing in to GHCR](dockerfiles/). The launcher pulls the image on first use and caches the model weights across runs.
 
 ```bash
 bash tianyi/models/highrise_mix/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/highrise_mix/bench.png
