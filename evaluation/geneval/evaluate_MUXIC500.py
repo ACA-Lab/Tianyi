@@ -41,6 +41,7 @@ def main():
             "calcuis_lumina2_q4_k_m",
             "falai_flux2_dev_turbo_q8_0",
             "flux_cinestill",
+            "flux_dev2pro",
             "flux_ghibsky_illustration",
             "flux_lumiere_alpha",
             "flux_srpo_rank128_rq",
