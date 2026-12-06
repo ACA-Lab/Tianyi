@@ -27,6 +27,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/workspace -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --wav2vec2)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TMPDIR=/outputs)
+        shift
+        ;;
     --controlnet-shuffle|--controlnet-canny|--controlnet-lineart|--controlnet-scribble|--controlnet-softedge)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/controlnet-shuffle:/workspace)
