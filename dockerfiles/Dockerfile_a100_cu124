@@ -1978,7 +1978,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libopenblas-pth
     && curl -fsSL --retry 3 "https://codeload.github.com/PrismML-Eng/image-studio/tar.gz/$BONSAI_STUDIO_REVISION" \
         | tar -xz -C /opt/tianyi/bonsai-native/studio --strip-components=1 --wildcards '*/backend' '*/LICENSE' '*/ATTRIBUTIONS.md' \
     && nvidia=/opt/bonsai-mlx/lib/python3.11/site-packages/nvidia \
-    && PYPI_RELEASE=1 CMAKE_BUILD_PARALLEL_LEVEL=4 \
+    && PYPI_RELEASE=1 CMAKE_BUILD_PARALLEL_LEVEL=2 \
         CMAKE_ARGS="-DMLX_BUILD_CUDA=ON -DMLX_CUDA_ARCHITECTURES=80-real -DMLX_BUILD_PYTHON_STUBS=OFF -DCUDNN_INCLUDE_PATH=$nvidia/cudnn/include -DCUDNN_LIBRARY_PATH=$nvidia/cudnn/lib -DNCCL_INCLUDE_DIRS=$nvidia/nccl/include -DNCCL_LIBRARIES=$nvidia/nccl/lib/libnccl.so.2" \
         python3.11 -m pip wheel --no-build-isolation --no-deps --wheel-dir /tmp/mlx-wheels /tmp/mlx \
     && python3.11 -m pip install --no-deps /tmp/mlx-wheels/mlx-*.whl \
@@ -2046,6 +2046,10 @@ COPY --from=mvsplat_raster_build /opt/mvsplat-wheels /opt/mvsplat-wheels
 
 FROM scratch AS ffmpeg44_artifacts
 COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/ffmpeg44
+
+FROM scratch AS bonsai_mlx_artifacts
+COPY --from=bonsai_mlx_build /opt/bonsai-mlx /opt/bonsai-mlx
+COPY --from=bonsai_mlx_build /opt/tianyi/bonsai-native /opt/tianyi/bonsai-native
 
 FROM geometry_source
 COPY --from=dfloat11_build /opt/tianyi/dfloat11 /opt/tianyi/dfloat11
@@ -6989,8 +6993,8 @@ RUN root=/opt/tianyi/flashdreams \
     && rm /tmp/omnidreams-text-encoder.patch /tmp/requirements-omnidreams.txt
 LABEL io.github.aca-lab.tianyi.omnidreams=1
 
-COPY --from=bonsai_mlx_build /opt/bonsai-mlx /opt/bonsai-mlx
-COPY --from=bonsai_mlx_build /opt/tianyi/bonsai-native /opt/tianyi/bonsai-native
+COPY --from=bonsai_mlx_artifacts /opt/bonsai-mlx /opt/bonsai-mlx
+COPY --from=bonsai_mlx_artifacts /opt/tianyi/bonsai-native /opt/tianyi/bonsai-native
 COPY --from=toolkit /usr/local/cuda-12.4/targets/x86_64-linux/include /opt/tianyi/cuda-12.4-runtime/include
 COPY --from=toolkit /usr/local/cuda-12.4/targets/x86_64-linux/lib/libcublas*.so.12* \
     /usr/local/cuda-12.4/targets/x86_64-linux/lib/libcudart.so.12* \
