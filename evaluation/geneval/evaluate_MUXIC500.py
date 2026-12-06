@@ -27,6 +27,7 @@ def main():
             "common_canvas_xl_c",
             "cool_japan_diffusion_2_1_0",
             "cool_japan_diffusion_for_learning_2_0",
+            "cyberpunk_anime_diffusion",
             "cyberrealistic_xl",
             "cyberrealistic_v6",
             "dungeons_and_diffusion",
