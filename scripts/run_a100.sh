@@ -3730,6 +3730,10 @@ gpu_args=()
 if $use_gpu; then
     gpu_args=(--gpus "\"device=${GPU_ID:-0}\"")
 fi
+network_args=()
+if [[ -n "${TIANYI_DOCKER_NETWORK:-}" ]]; then
+    network_args=(--network "$TIANYI_DOCKER_NETWORK")
+fi
 # Pass through host proxy settings for public checkpoint and dataset downloads.
 for name in HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy; do
     if [[ -v "$name" ]]; then
@@ -3737,7 +3741,7 @@ for name in HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all
     fi
 done
 
-exec docker run --rm "${gpu_args[@]}" \
+exec docker run --rm "${gpu_args[@]}" "${network_args[@]}" \
     "${runtime_env[@]}" -e HF_TOKEN -e HF_ENDPOINT -e HF_HUB_OFFLINE \
     -v "$root:/workspace" -w /workspace \
     -v "$output_dir:/outputs" -v "$output_dir:/workspace/outputs" \

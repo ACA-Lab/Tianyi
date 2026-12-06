@@ -19,4 +19,6 @@ docker build -f dockerfiles/Dockerfile_a100_cu124 -t tianyi:a100-cu124 dockerfil
 docker build -f dockerfiles/Dockerfile_a100_cu117 -t tianyi:a100-cu117 dockerfiles/
 ```
 
+On Linux, set `TIANYI_DOCKER_NETWORK=host` for a run that needs to reach a proxy bound to the host's loopback address.
+
 [Model entry points](../README.md) · [A100 runtime inventory](../docs/a100/runtime-profiles.csv)
