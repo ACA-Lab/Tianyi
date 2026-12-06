@@ -163,6 +163,12 @@ Run [FLUX.2 Klein Base 9B on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_base_9b_edit
 ```
 
+Run [FLUX.2 Klein Virtual Tryoff on C500](../../tianyi/platforms/MUXI_C500/klein_virtual_tryoff/README.md) with the same 768 × 1024 sampling settings as A100.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model klein_virtual_tryoff
+```
+
 Run [Unsloth FLUX.1 Kontext GGUF on C500](../../tianyi/platforms/MUXI_C500/unsloth_kontext_gguf/README.md) with the Q4_K_M checkpoint and original reference images.
 
 ```sh
