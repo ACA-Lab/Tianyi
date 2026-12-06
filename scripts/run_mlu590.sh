@@ -294,10 +294,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/svdq-flux-fill:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
-    --imgedit-slow)
+    --imgedit-slow|--imgedit-fa2)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
-            -e TIANYI_IMGEDIT_SLOW=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        if [ "$1" = --imgedit-slow ]; then
+            runtime+=(-e TIANYI_IMGEDIT_SLOW=1)
+        else
+            runtime+=(-e TIANYI_IMGEDIT_NATIVE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        fi
         shift
         ;;
     --imgedit-native)
@@ -305,6 +310,11 @@ case "${1:-}" in
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
             -e TIANYI_IMGEDIT_NATIVE=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/imgedit-native:/workspace)
+        shift
+        ;;
+    --qwen-edit-sequential)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-flux2 --device "/dev/cambricon_ipcm$card"
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
     --qwen-edit-offload)
