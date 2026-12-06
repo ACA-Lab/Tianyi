@@ -3005,6 +3005,16 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/openai-clip)
                 ;;
+            a100-cu124-omnidreams)
+                required_label=io.github.aca-lab.tianyi.omnidreams
+                required_value=1
+                bin=/opt/omnidreams/bin:/usr/local/cuda-12.8/bin
+                flashdreams=/opt/tianyi/flashdreams
+                runtime_env=(--shm-size=8g -e CUDA_HOME=/usr/local/cuda-12.8
+                             -e LIBRARY_PATH=/usr/local/cuda-12.8/targets/x86_64-linux/lib/stubs
+                             -e MAX_JOBS=4
+                             -e PYTHONPATH="$flashdreams/flashdreams:$flashdreams/integrations_v2:$flashdreams/integrations_v2/omnidreams/impl/ludus-renderer")
+                ;;
             a100-cu124-anylight-prep)
                 required_label=io.github.aca-lab.tianyi.anylight-prep
                 required_value=1

@@ -10,6 +10,7 @@ RUN npm install --prefix /opt/hy-render --omit=dev playwright@1.56.1 three@0.160
     && mkdir -p /opt/hy-render/bin && cp /usr/local/bin/node /opt/hy-render/bin/node
 
 FROM nvidia/cuda:12.4.1-devel-ubuntu20.04 AS toolkit
+FROM nvidia/cuda:12.8.1-devel-ubuntu20.04 AS omnidreams_toolkit
 FROM ubuntu:20.04 AS inference
 
 ARG DEBIAN_FRONTEND=noninteractive
@@ -6920,3 +6921,20 @@ RUN mkdir -p "/opt/blender-$ANYLIGHT_BLENDER_VERSION" \
     && dpkg-deb -x /tmp/blender-vulkan.deb /opt/tianyi/blender-vulkan \
     && rm /tmp/blender-vulkan.deb
 LABEL io.github.aca-lab.tianyi.anylight-prep=1
+
+ARG FLASHDREAMS_REVISION=67f91af7e7744d0b208574581e0648a4c1a0d3dd
+COPY --from=omnidreams_toolkit /usr/local/cuda-12.8 /usr/local/cuda-12.8
+COPY omnidreams-text-encoder.patch /tmp/omnidreams-text-encoder.patch
+COPY requirements-omnidreams.txt /tmp/requirements-omnidreams.txt
+RUN root=/opt/tianyi/flashdreams \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA/flashdreams/tar.gz/$FLASHDREAMS_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/omnidreams-text-encoder.patch \
+    && /opt/python310/bin/python -m venv /opt/omnidreams \
+    && /opt/omnidreams/bin/python -m pip install --extra-index-url https://download.pytorch.org/whl/cu128 \
+        -r /tmp/requirements-omnidreams.txt \
+    && PYTHONPATH="$root/flashdreams:$root/integrations_v2:$root/integrations_v2/omnidreams/impl/ludus-renderer" \
+        /opt/omnidreams/bin/python -c "import torch; from omnidreams.config import OMNIDREAMS_PIPELINE_CONFIG; from ludus_renderer._ops import CubePool; assert torch.__version__ == '2.11.0+cu128'" \
+    && rm /tmp/omnidreams-text-encoder.patch /tmp/requirements-omnidreams.txt
+LABEL io.github.aca-lab.tianyi.omnidreams=1

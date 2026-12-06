@@ -1,0 +1,26 @@
+--- a/flashdreams/flashdreams/infra/encoder/text/cosmos_reason1.py
++++ b/flashdreams/flashdreams/infra/encoder/text/cosmos_reason1.py
+@@ -27,7 +27,7 @@
+ import tyro
+ from loguru import logger
+ from torch import Tensor
+-from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
++from transformers import AutoTokenizer, Qwen2_5_VLForConditionalGeneration
+
+ from flashdreams.core.io.hf import maybe_download_hf_repo_on_rank0
+ from flashdreams.infra.encoder import Encoder, EncoderConfig
+@@ -123,12 +123,12 @@
+             revision=config.revision,
+         )
+
+-        self.processor = AutoProcessor.from_pretrained(
++        # This text-only encoder needs the tokenizer without the video processor.
++        self.tokenizer = AutoTokenizer.from_pretrained(
+             config.model_name,
+             revision=config.revision,
+             local_files_only=True,
+         )
+-        self.tokenizer = self.processor.tokenizer
+
+         logger.info(
+             f"Loading Cosmos-Reason1 model from {config.model_name}"
