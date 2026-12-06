@@ -10,15 +10,20 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_components(config, *, use_safetensors=None):
     pipeline = StableDiffusion3Pipeline.from_pretrained(
         download_files(**config["base"]),
         torch_dtype=torch.float16,
+        use_safetensors=use_safetensors,
         local_files_only=True,
     )
     adapter = Path(hf_hub_download(**config["adapter"]))
     pipeline.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
-    return pipeline.to("cuda:0")
+    return pipeline
+
+
+def load_pipeline(config):
+    return load_components(config).to("cuda:0")
 
 
 if __name__ == "__main__":
