@@ -1212,4 +1212,7 @@ RUN --mount=type=bind,source=fastgan.env,target=/tmp/fastgan.env \
               "$package/models.py" \
     && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from huggan_fastgan.models import Generator'
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
+        --target /opt/tianyi/parquet19 pyarrow==19.0.1
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

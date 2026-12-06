@@ -22,6 +22,7 @@ SHARED_CPU_MODELS = (
     "google_ddpm_ema_church",
     "huggan_stylegan_cat",
     "fastgan_anime_face",
+    "fastgan_painting",
     "gi_fastgan",
     "shoe_generator",
     "modern_architecture_32",
@@ -68,6 +69,8 @@ def main():
         config = Path("tianyi/models") / args.model / "config.json"
         score_options = ["--cpu"]
         protocol = json.loads((ROOT / config).read_text())["evaluation"]
+        if protocol["reference"] == "wikiart_paintings":
+            profile = "--clean-fid-wikiart"
         threads = str(protocol.get("threads", 4))
         env.setdefault("TIANYI_CLEAN_FID_THREADS", threads)
         if "threads" in protocol:

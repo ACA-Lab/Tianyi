@@ -22,7 +22,12 @@ def write_reference(content, path, digest):
         raise ValueError(f"WikiArt reference changed: {path.name}")
     buffer.seek(0)
     with Image.open(buffer) as image:
-        image.convert("RGB").resize((256, 256), Image.Resampling.LANCZOS).save(path)
+        rgb = image.convert("RGB")
+        size = 256
+        # The archived Pillow resize ran its vertical pass first for tall images.
+        if rgb.height - size > max(0, 2 * (rgb.width - size)):
+            rgb = rgb.resize((rgb.width, size), Image.Resampling.LANCZOS)
+        rgb.resize((size, size), Image.Resampling.LANCZOS).save(path)
 
 
 def wikiart_paintings(directory):
