@@ -1011,4 +1011,8 @@ RUN . /tmp/model-sources.env \
     && PYTHONPATH="$root:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit" "$MLU_PYTHON" \
         -c 'import sys; sys.modules["deepspeed"] = None; from tianyi_imagereward.ImageReward import ImageReward'
 
+RUN packages=$(/opt/tianyi/vbench/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))') \
+    && ln -s "$packages/lmdb" /opt/tianyi/imdb2/deps/lmdb \
+    && PYTHONPATH=/opt/tianyi/imdb2/deps "$MLU_PYTHON" -c 'import lmdb'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
