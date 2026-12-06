@@ -164,6 +164,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/fbanime-gan:/opt/tianyi/div2k-dat:/workspace)
         shift
         ;;
+    --nafnet)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e ENABLE_FALLBACK_TO_CPU=0
+            -e PYTHONPATH=/opt/tianyi/fbanime-gan:/opt/tianyi/div2k-dat:/opt/tianyi/imdb2/deps:/workspace)
+        shift
+        ;;
     --wan-umt5)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

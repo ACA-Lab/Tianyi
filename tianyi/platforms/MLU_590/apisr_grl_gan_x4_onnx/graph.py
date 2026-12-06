@@ -1,4 +1,4 @@
-"""Node-by-node executor for the APISR ONNX export."""
+"""Run a single-input ONNX image graph with PyTorch operators."""
 
 from collections import Counter
 from pathlib import Path
@@ -45,6 +45,8 @@ class OnnxGraph:
         model = onnx.load(str(path), load_external_data=True)
         self.graph = model.graph
         self.device = device
+        (image,) = self.graph.input
+        self.input_name = image.name
         self.output_names = [item.name for item in self.graph.output]
         self.initializers = {}
         for item in self.graph.initializer:
@@ -309,10 +311,33 @@ class OnnxGraph:
             return F.interpolate(
                 data, scale_factor=tuple(factors[-2:]), mode=mode, align_corners=False
             )
+        if op == "GlobalAveragePool":
+            return F.adaptive_avg_pool2d(v(0), output_size=(1, 1))
+        if op == "DepthToSpace":
+            data = v(0)
+            batch, channels, height, width = data.shape
+            block = int(attr(node, "blocksize"))
+            out_channels = channels // (block * block)
+            mode = text(attr(node, "mode", "DCR"))
+            if mode == "DCR":
+                rearranged = data.reshape(
+                    batch, block, block, out_channels, height, width
+                )
+                rearranged = rearranged.permute(0, 3, 4, 1, 5, 2)
+            elif mode == "CRD":
+                rearranged = data.reshape(
+                    batch, out_channels, block, block, height, width
+                )
+                rearranged = rearranged.permute(0, 1, 4, 2, 5, 3)
+            else:
+                raise ValueError(f"Unknown DepthToSpace mode {mode}")
+            return rearranged.reshape(
+                batch, out_channels, height * block, width * block
+            )
         raise RuntimeError(f"unsupported ONNX operator {op}")
 
     def __call__(self, image: torch.Tensor):
-        activations = {"pixel_values": image}
+        activations = {self.input_name: image}
         uses = self.uses.copy()
         for node in self.graph.node:
             try:
