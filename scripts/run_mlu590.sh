@@ -130,6 +130,13 @@ case "${1:-}" in
             -e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
         shift
         ;;
+    --cosmos-predict2)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/cosmos-predict2:/workspace
+            -e TOKENIZERS_PARALLELISM=false -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
     --seedvr2-comfy)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES=0
