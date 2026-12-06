@@ -22,4 +22,9 @@ if __name__ == "__main__":
         torch.set_float32_matmul_precision("highest")
         torch.backends.mlu.matmul.allow_tf32 = False
         torch.backends.cnnl.allow_tf32 = True
+        if os.environ.get("TIANYI_VBENCH_LEGACY_RESIZE") == "1":
+            from tianyi.platforms.MLU_590.torchvision_resize import use_archived_resize
+
+            torch.backends.mlu.custom.allow_tf32 = False
+            use_archived_resize()
         main("mlu:0")

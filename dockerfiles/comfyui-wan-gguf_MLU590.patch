@@ -1,24 +1,26 @@
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -44,6 +44,8 @@
+@@ -44,6 +44,9 @@
  ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
  ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
  flux_gguf = os.environ.get("TIANYI_MLU_FLUX_GGUF") == "1"
 +wan_gguf = os.environ.get("TIANYI_MLU_WAN_GGUF") == "1"
 +wan_gguf_i2v = os.environ.get("TIANYI_MLU_WAN_GGUF_I2V") == "1"
++wan_fun_inp = os.environ.get("TIANYI_MLU_WAN_FUN_INP") == "1"
  zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
  fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
  neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
-@@ -158,6 +158,12 @@
+@@ -158,6 +158,13 @@
      import torch_mlu  # noqa: F401
      _ = torch.mlu.device_count()
      mlu_available = torch.mlu.is_available()
-+    if mlu_available and wan_gguf_i2v:
++    if mlu_available and (wan_gguf_i2v or wan_fun_inp):
 +        from tianyi.platforms.MLU_590.precision import set_precision
 +        from tianyi.platforms.MLU_590.self_forcing import enable_reflection_pad
 +
 +        set_precision()
-+        enable_reflection_pad()
++        if wan_gguf_i2v:
++            enable_reflection_pad()
      if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1":
          torch.backends.mlu.matmul.allow_tf32 = False
          torch.backends.mlu.custom.allow_tf32 = False
@@ -115,7 +117,7 @@
  @limit_guide_sdpa
  def scaled_dot_product_attention(q, k, v, *args, **kwargs):
      attn_mask = args[0] if len(args) > 0 else kwargs.get("attn_mask")
-@@ -88,10 +89,17 @@
+@@ -88,10 +89,25 @@
          and q.shape[-1] <= 256
          and q.dtype in (torch.float16, torch.bfloat16)
      ):
@@ -125,6 +127,14 @@
 +            return torch.nn.functional.scaled_dot_product_attention(
 +                q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
 +            )
++    if (
++        comfy.model_management.wan_fun_inp
++        and q.device.type == "mlu"
++        and q.dtype == torch.float16
++        and attn_mask is None
++        and q.shape == k.shape == v.shape == (2, 40, 20280, 128)
++    ):
++        q, k, v = q.contiguous(), k.contiguous(), v.contiguous()
 +    if wan_gguf_contiguous and q.device.type == "mlu" and q.ndim == 4:
 +        with torch.backends.mlu.sdp_kernel(
 +            enable_flash=True, enable_math=True, enable_mem_efficient=True, enable_cudnn=False
