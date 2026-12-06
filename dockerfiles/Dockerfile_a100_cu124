@@ -2734,7 +2734,9 @@ LABEL io.github.aca-lab.tianyi.spandrel041=1
 
 COPY build-sm80-flash.sh /opt/tianyi/build-sm80-flash.sh
 ARG MINISORA_PYTHON=https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.11.18%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
-RUN . /opt/tianyi/video-sources.env \
+RUN apt-get update && apt-get install -y --no-install-recommends clang \
+    && rm -rf /var/lib/apt/lists/* \
+    && . /opt/tianyi/video-sources.env \
     && root=/opt/tianyi/minisora && mkdir -p "$root" \
     && curl -fsSL "$MINISORA_PYTHON" -o /tmp/minisora-python.tgz \
     && tar -xzf /tmp/minisora-python.tgz -C "$root" \
