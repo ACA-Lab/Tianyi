@@ -39,7 +39,7 @@ def save_clip(path, video):
     )
 
 
-def main(load_model, reconstruct, size):
+def main(load_model, reconstruct, size, *, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -48,6 +48,6 @@ def main(load_model, reconstruct, size):
     model = load_model()
     ref = read_clip(args.input, size)
     torch.manual_seed(args.seed)
-    torch.cuda.manual_seed_all(args.seed)
+    getattr(torch, device).manual_seed_all(args.seed)
     restored = reconstruct(model, ref)
     save_clip(args.output, restored)

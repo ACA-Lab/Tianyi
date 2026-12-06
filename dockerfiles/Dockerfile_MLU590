@@ -1280,4 +1280,7 @@ RUN root=/opt/tianyi/animesharp-v4 && mkdir -p "$root/comfy" "$root/spandrel" \
     && tar -xOzf /tmp/animesharp-spandrel.tar.gz "spandrel-$ANIMESHARP_SPANDREL_REVISION/LICENSE" > "$root/spandrel/LICENSE" \
     && rm /tmp/animesharp-spandrel.tar.gz
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
+        --target /opt/tianyi/wan21-vae imageio==2.37.4
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
