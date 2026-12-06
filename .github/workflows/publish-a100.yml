@@ -12,6 +12,14 @@ on:
         description: CUDA 12.4 assembly digest to package without rebuilding
         type: string
         default: ''
+      reuse_native_artifacts:
+        description: Assemble CUDA 12.4 from native artifacts already published to GHCR
+        type: boolean
+        default: false
+      assembly_runner:
+        description: Runner label for CUDA 12.4 assembly and publication
+        type: string
+        default: ubuntu-latest
 
 permissions:
   contents: read
@@ -39,7 +47,7 @@ jobs:
 
   build-cuda-extensions:
     needs: plan
-    if: inputs.cuda == 'cu124' && inputs.assembly_digest == ''
+    if: inputs.cuda == 'cu124' && inputs.assembly_digest == '' && !inputs.reuse_native_artifacts
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -74,8 +82,8 @@ jobs:
 
   publish:
     needs: [plan, build-cuda-extensions]
-    if: ${{ !cancelled() && (inputs.cuda == 'cu117' || (inputs.assembly_digest == '' && needs.build-cuda-extensions.result == 'success')) }}
-    runs-on: ubuntu-latest
+    if: ${{ !cancelled() && (inputs.cuda == 'cu117' || (inputs.assembly_digest == '' && needs.plan.result == 'success' && (inputs.reuse_native_artifacts || needs.build-cuda-extensions.result == 'success'))) }}
+    runs-on: ${{ inputs.cuda == 'cu124' && inputs.assembly_runner || 'ubuntu-latest' }}
     env:
       IMAGE: ghcr.io/aca-lab/tianyi:a100-${{ inputs.cuda }}
     outputs:
@@ -83,11 +91,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Free disk space for the CUDA 12.4 build
-        if: inputs.cuda == 'cu124'
+        if: inputs.cuda == 'cu124' && runner.environment == 'github-hosted'
         run: |
           sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /usr/local/swift
           df -h /
       - name: Set up the builder
+        id: builder
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -128,17 +137,23 @@ jobs:
           docker run --rm --network none "$IMAGE" python3 -c \
             'import torch, torchvision; assert torch.version.cuda == "11.7"; assert torchvision.extension._has_ops()'
           docker push "$IMAGE"
+      - name: Remove the assembly builder
+        if: ${{ always() && runner.environment == 'self-hosted' && steps.builder.outcome == 'success' }}
+        run: docker buildx rm tianyi-a100
 
   publish-cu124:
     needs: publish
     if: ${{ !cancelled() && inputs.cuda == 'cu124' && (needs.publish.result == 'success' || inputs.assembly_digest != '') }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.assembly_runner || 'ubuntu-latest' }}
     env:
       IMAGE: ghcr.io/aca-lab/tianyi:a100-cu124
       ASSEMBLY: ${{ needs.publish.outputs.assembly }}
       ASSEMBLY_DIGEST: ${{ inputs.assembly_digest }}
     steps:
       - uses: actions/checkout@v7
+      - name: Free disk space for the CUDA 12.4 image
+        if: runner.environment == 'github-hosted'
+        run: sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /usr/local/swift
       - name: Install registry tools
         run: |
           bin="$RUNNER_TEMP/bin"
@@ -152,7 +167,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /usr/local/swift
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           digest="${ASSEMBLY_DIGEST:-$(crane digest "$ASSEMBLY")}"
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
