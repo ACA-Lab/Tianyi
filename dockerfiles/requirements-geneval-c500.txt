@@ -1,0 +1,15 @@
+mmdet==2.28.2
+open-clip-torch @ https://codeload.github.com/mlfoundations/open_clip/tar.gz/4a4e060bb2a5afbb9c59b882f09edb78f65a3b38
+clip-benchmark @ https://codeload.github.com/LAION-AI/CLIP_benchmark/tar.gz/ee14a9a8a9bcde09d51f4a4b1dff5a75182a3596
+ftfy==6.3.1
+wcwidth==0.2.13
+terminaltables==3.1.10
+addict==2.4.0
+yapf==0.43.0
+pycocotools==2.0.11
+numpy==1.26.4
+pandas==2.3.3
+python-dateutil==2.9.0.post0
+pytz==2025.2
+tzdata==2025.2
+timm==1.0.17

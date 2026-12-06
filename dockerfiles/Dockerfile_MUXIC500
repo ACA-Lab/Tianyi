@@ -67,3 +67,16 @@ RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-0.37 \
     av==17.0.0 comfy-kitchen==0.2.35 comfy-aimdo==0.5.5 simpleeval==1.0.3 blake3==1.0.8 \
     kornia==0.7.2 kornia-rs==0.1.9
+
+ADD https://codeload.github.com/djghosh13/geneval/tar.gz/af4902f24d3ca90ebbb446dd9891a59e0f82725f /tmp/geneval.tar.gz
+ADD https://files.pythonhosted.org/packages/88/ef/862b968b07ae49c21e4d71984e5e9da887d24ab117e40980405b8e228d1d/mmcv-1.7.2.tar.gz /tmp/mmcv.tar.gz
+COPY geneval-cpu.patch requirements-geneval-c500.txt /tmp/
+RUN printf '%s  %s\n' fc2a3268f8d02b405e06c68f4e522d4a8d1d28782017f2e0e7abd17dccaaa824 /tmp/geneval.tar.gz | sha256sum -c - \
+    && printf '%s  %s\n' 2116a1609f9d3f59824074774366fd8b9410437bc95a24d535669b35d55352be /tmp/mmcv.tar.gz | sha256sum -c - \
+    && mkdir -p /opt/geneval /opt/tianyi/geneval \
+    && tar -xzf /tmp/geneval.tar.gz --strip-components=1 -C /opt/geneval \
+    && tar -xzf /tmp/mmcv.tar.gz --strip-components=1 -C /opt/tianyi/geneval mmcv-1.7.2/mmcv \
+    && patch -d /opt/geneval -p1 < /tmp/geneval-cpu.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/geneval -r /tmp/requirements-geneval-c500.txt \
+    && rm /tmp/geneval.tar.gz /tmp/mmcv.tar.gz /tmp/geneval-cpu.patch /tmp/requirements-geneval-c500.txt
+COPY geneval_cpu_sitecustomize.py /opt/tianyi/geneval/sitecustomize.py

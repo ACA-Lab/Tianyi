@@ -24,3 +24,13 @@ The default output directory is `outputs/<model>/geneval100/`.
 | `geneval_metrics.json` | Evaluated image count, category accuracies and macro average |
 
 For a submission smoke test, `--smoke` runs the same generation and scoring steps for the first prompt. It writes to `geneval-smoke/` separately.
+
+## MUXI C500
+
+Build the shared image using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md), then run:
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image
+```
+
+Generation uses C500. Scoring uses the same Mask2Former and OpenCLIP checkpoints on the host CPU, with MMCV's PyTorch implementation of deformable attention. The scorer downloads the two weights on first use, and `--score-only` reuses existing generated images. Outputs are written to `outputs/qwen_image/geneval100_muxic500/`.

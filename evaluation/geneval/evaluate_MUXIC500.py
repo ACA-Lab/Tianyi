@@ -1,0 +1,62 @@
+"""Evaluate the frozen GenEval100 prompts with MetaX C500 inference."""
+
+import argparse
+import json
+import os
+import subprocess
+from pathlib import Path
+
+from evaluation.geneval.evaluate import PROMPTS, ROOT, summarize, write_requests
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True, choices=("qwen_image",))
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--score-only", action="store_true")
+    args = parser.parse_args()
+    runner = ROOT / "scripts/run_muxic500.sh"
+    output = args.output_dir or ROOT / "outputs" / args.model / "geneval100_muxic500"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    prompts = subprocess.run(
+        [
+            runner,
+            "--cpu",
+            "-c",
+            f"from pathlib import Path; print(Path('{PROMPTS}').read_text(), end='')",
+        ],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    metadata = [json.loads(line) for line in prompts.stdout.splitlines()[:100]]
+    if len(metadata) != 100:
+        raise ValueError(f"Expected 100 frozen GenEval prompts, found {len(metadata)}")
+    if not args.score_only:
+        launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
+        write_requests(output, metadata)
+        subprocess.run(
+            [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+        )
+    env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
+    results = "geneval_results.jsonl"
+    subprocess.run(
+        [
+            runner,
+            "--cpu",
+            "-m",
+            "evaluation.geneval._detect_MUXIC500",
+            "/outputs/images",
+            f"/outputs/{results}",
+        ],
+        env=env,
+        check=True,
+    )
+    metrics = summarize(output / results, metadata)
+    (output / "geneval_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    print(json.dumps(metrics))
+
+
+if __name__ == "__main__":
+    main()

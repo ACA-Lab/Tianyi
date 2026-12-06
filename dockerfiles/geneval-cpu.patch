@@ -1,0 +1,39 @@
+--- a/evaluation/evaluate_images.py
++++ b/evaluation/evaluate_images.py
+@@ -32,4 +32,5 @@
+     parser.add_argument("--model-config", type=str, default=None)
+     parser.add_argument("--model-path", type=str, default="./")
++    parser.add_argument("--clip-pretrained", type=str, default="openai")
+     # Other arguments
+     parser.add_argument("--options", nargs="*", type=str, default=[])
+@@ -43,6 +44,5 @@
+     return args
+
+-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+-assert DEVICE == "cuda"
++DEVICE = "cpu"
+
+ def timed(fn):
+@@ -65,5 +65,7 @@
+
+     clip_arch = args.options.get('clip_model', "ViT-L-14")
+-    clip_model, _, transform = open_clip.create_model_and_transforms(clip_arch, pretrained="openai", device=DEVICE)
++    clip_model, _, transform = open_clip.create_model_and_transforms(
++        clip_arch, pretrained=args.clip_pretrained, device=DEVICE, force_quick_gelu=True
++    )
+     tokenizer = open_clip.get_tokenizer(clip_arch)
+
+@@ -171,5 +173,5 @@
+     matched_groups = []
+     # Check for expected objects
+-    for req in metadata.get('include', []):
++    for req in (metadata.get('include') or []):
+         classname = req['class']
+         matched = True
+@@ -213,5 +215,5 @@
+             matched_groups.append(None)
+     # Check for non-expected objects
+-    for req in metadata.get('exclude', []):
++    for req in (metadata.get('exclude') or []):
+         classname = req['class']
+         if len(objects.get(classname, [])) >= req['count']:

@@ -22,13 +22,15 @@ else
     runtime+=(
         --device /dev/mxcd
         --device "${MUXI_RENDER_DEVICE:?Set MUXI_RENDER_DEVICE to the allocated render node}"
-        --volume /opt/maca-3.5.3:/opt/maca:ro
-        --volume /opt/mxdriver:/opt/mxdriver:ro
-        --volume /opt/muxi-runtime/cu-bridge-3.5.3.18:/bridge:ro
-        --env MACA_PATH=/opt/maca
-        --env LD_LIBRARY_PATH=/bridge:/opt/mxdriver/lib:/opt/maca/lib:/opt/maca/mxgpu_llvm/lib:/opt/maca/ompi/lib
     )
 fi
+runtime+=(
+    --volume /opt/maca-3.5.3:/opt/maca:ro
+    --volume /opt/mxdriver:/opt/mxdriver:ro
+    --volume /opt/muxi-runtime/cu-bridge-3.5.3.18:/bridge:ro
+    --env MACA_PATH=/opt/maca
+    --env LD_LIBRARY_PATH=/bridge:/opt/mxdriver/lib:/opt/maca/lib:/opt/maca/mxgpu_llvm/lib:/opt/maca/ompi/lib
+)
 
 mkdir -p "$outputs" "$cache"
 exec docker run --rm --shm-size 8g "${runtime[@]}" \
