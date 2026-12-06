@@ -15,7 +15,7 @@ from safetensors import safe_open
 from tianyi.models.video_diffusion import read_requests
 
 
-def generate_clips(root, sampling, requests, fps, *, configure=None):
+def generate_clips(root, sampling, requests, fps, *, configure=None, device=None):
     # HunyuanVideo resolves its VAE and text-encoder paths when imported.
     os.environ["MODEL_BASE"] = str(root)
     from hyvideo.config import parse_args
@@ -50,16 +50,17 @@ def generate_clips(root, sampling, requests, fps, *, configure=None):
             "--use-cpu-offload",
         ]
     )
-    sampler = HunyuanVideoSampler.from_pretrained(root, args=args)
+    sampler = HunyuanVideoSampler.from_pretrained(root, args=args, device=device)
     if configure:
         configure(sampler.model)
+    accelerator = torch.cuda if device is None else torch.get_device_module(device)
     with torch.inference_mode():
         for row in requests:
             seed = row["seed"]
             random.seed(seed)
             np.random.seed(seed)
             torch.manual_seed(seed)
-            torch.cuda.manual_seed_all(seed)
+            accelerator.manual_seed_all(seed)
             video = sampler.predict(
                 prompt=row["prompt"],
                 seed=seed,

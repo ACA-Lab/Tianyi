@@ -13,6 +13,7 @@ RUNTIMES = {
     "animatediff_lora_zoom_out": "--vbench-t2v",
     "bernini_r_1_3b": "--vbench-t2v",
     "calcuis_ltxv_096_dev_f16": "--vbench-t2v",
+    "fast_hunyuan": "--vbench-t2v",
     "fast_hunyuan_q4_0": "--vbench-t2v",
     "hunyuan_video15_lightx2v_distill": "--vbench-t2v",
     "longcat_video": "--vbench-t2v-clip",

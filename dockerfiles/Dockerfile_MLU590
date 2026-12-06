@@ -121,6 +121,15 @@ RUN . /tmp/model-sources.env \
         > /usr/local/bin/tianyi-mlu-qwen-edit-causal \
     && chmod 755 /usr/local/bin/tianyi-mlu-qwen-edit-causal
 COPY video-sources.env wan21-native_MLU590.patch wan21-remade_MLU590.patch /tmp/
+COPY hunyuan-video-argv.patch hunyuan-video_MLU590.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/hunyuan-video \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 240 "https://codeload.github.com/Tencent-Hunyuan/HunyuanVideo/tar.gz/$HUNYUAN_VIDEO_REVISION" -o /tmp/hunyuan-video.tgz \
+    && tar -xzf /tmp/hunyuan-video.tgz --strip-components=1 -C "$root" --wildcards '*/hyvideo' '*/LICENSE.txt' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuan-video_MLU590.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuan-video-argv.patch \
+    && rm /tmp/hunyuan-video.tgz
 RUN . /tmp/video-sources.env \
     && package=/opt/tianyi/coco-caption/pycocoevalcap \
     && mkdir -p "$package/bleu" "$package/cider" \
