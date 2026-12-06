@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 import torch
-from diffusers import DiffusionPipeline
-from huggingface_hub import hf_hub_download
+from diffusers import DiffusionPipeline, FluxPipeline
+from huggingface_hub import hf_hub_download, snapshot_download
 
 from tianyi.models.modelscope_files import download_files
 
@@ -50,3 +50,22 @@ def load_named_adapter(config):
     else:
         pipe.to("cuda:0")
     return pipe
+
+
+def load_offloaded_flux(config, *, device="cuda"):
+    base = json.loads(Path(__file__).with_name("lora_bases.json").read_text())[
+        "flux_1_dev"
+    ]
+    source = base["checkpoint"]
+    weights = snapshot_download(
+        source["repo_id"],
+        revision=source["revision"],
+        allow_patterns=list(source["files"]),
+    )
+    pipeline = FluxPipeline.from_pretrained(
+        weights, torch_dtype=torch.bfloat16, local_files_only=True
+    )
+    adapter = Path(hf_hub_download(**config["lora"]))
+    pipeline.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
+    pipeline.enable_model_cpu_offload(gpu_id=0, device=device)
+    return pipeline
