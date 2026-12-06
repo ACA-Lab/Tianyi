@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from importlib import import_module
 from pathlib import Path
 from statistics import mean
 
@@ -12,18 +13,18 @@ from PIL import Image
 
 from evaluation.coco_control.depth import spearman
 from evaluation.flux_depth_coco.data import prepare
-from tianyi.models.flux_control import generate, load_pipeline
+from tianyi.models.flux_control import generate
 
 MODEL = "LiheYoung/depth-anything-large-hf"
 REVISION = "27ccb0920352c0c37b3a96441873c8d37bd52fb6"
 
 
-def load_depth():
+def load_depth(device="cuda"):
     checkpoint = snapshot_download(
         MODEL, revision=REVISION, allow_patterns=["config.json", "model.safetensors"]
     )
     processor = DepthPreprocessor.from_pretrained(checkpoint, local_files_only=True)
-    processor.model.to("cuda")
+    processor.model.to(device)
     return processor
 
 
@@ -35,6 +36,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["flux_1_depth_dev"])
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument(
+        "--model-package",
+        choices=("tianyi.models", "tianyi.platforms.MLU_590"),
+        default="tianyi.models",
+    )
     args = parser.parse_args()
     output = args.output_dir
     config_path = (
@@ -42,8 +48,9 @@ def main():
         / "tianyi/models/flux_1_depth_dev/config.json"
     )
     config = json.loads(config_path.read_text())
-    processor = load_depth()
-    pipeline = load_pipeline(config)
+    infer = import_module(f"{args.model_package}.{args.model}.infer")
+    pipeline = infer.load_pipeline(config)
+    processor = load_depth(device=pipeline._execution_device)
     rows = []
     for fixture, source in prepare(output):
         stem = f"coco_val_{fixture['image_id']:012d}"

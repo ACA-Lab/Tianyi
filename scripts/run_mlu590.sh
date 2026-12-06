@@ -34,7 +34,7 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH=/opt/tianyi/flux2:/opt/tianyi/comfy-ltx:/opt/tianyi/wan-s2v-deps:/workspace
+            -e PYTHONPATH=/opt/tianyi/flux2:/opt/tianyi/comfy-ltx:/opt/tianyi/wan-s2v-deps:/opt/tianyi/image-gen-aux/src:/workspace
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g -e TRITON_CACHE_DIR=/triton-cache)
         shift
         ;;

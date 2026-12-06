@@ -1212,7 +1212,12 @@ RUN --mount=type=bind,source=fastgan.env,target=/tmp/fastgan.env \
               "$package/models.py" \
     && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from huggan_fastgan.models import Generator'
 
-RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
+RUN root=/opt/tianyi/image-gen-aux && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 https://codeload.github.com/asomoza/image_gen_aux/tar.gz/e08ae3db5edfb5237ec84f560bba3ac4e7ad8613 \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/image_gen_aux' \
+    && PYTHONPATH="/opt/tianyi/imgedit:$root/src:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" \
+        -c 'import sys; sys.modules["deepspeed"] = None; from image_gen_aux import DepthPreprocessor' \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
         --target /opt/tianyi/parquet19 pyarrow==19.0.1
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
