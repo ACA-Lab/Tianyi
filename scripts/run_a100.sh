@@ -11,6 +11,17 @@ required_value=
 system_path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 case "$profile" in
     a100-cu124) runtime_env=(-e PATH="/usr/local/cuda-12.4/bin:$system_path") ;;
+    a100-cu124-conflux|a100-cu124-conflux-score)
+        if [[ "$profile" == *-score ]]; then
+            use_gpu=false
+        fi
+        profile=a100-cu124
+        required_label=io.github.aca-lab.tianyi.conflux
+        required_value=1
+        runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/conflux -e OMP_NUM_THREADS=8
+                     -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
+        case "$1" in python|python3) shift; set -- /usr/bin/python3 "$@" ;; esac
+        ;;
     a100-cu124-anyline)
         profile=a100-cu124
         use_gpu=false
@@ -128,6 +139,13 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-conflux-prep)
+                use_gpu=false
+                required_label=io.github.aca-lab.tianyi.conflux
+                required_value=1
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/conflux/prep:/opt/tianyi/numpy226
+                             -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1)
+                ;;
             a100-cu124-craftsman)
                 required_label=io.github.aca-lab.tianyi.craftsman
                 required_value=1

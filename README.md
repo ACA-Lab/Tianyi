@@ -583,6 +583,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [IMAGDressing-v1 (M000651)](tianyi/models/imagdressing/) | [infer.py](tianyi/models/imagdressing/infer.py) | [evaluate.py · VITON-HD50 Judge](evaluation/viton_hd_edit/evaluate.py) | 0.582 |
 | [Leffa (M000690)](tianyi/models/leffa/) | [infer.py](tianyi/models/leffa/infer.py) | [evaluate.py · VITON-HD50 Pose Transfer Judge](evaluation/viton_hd_edit/evaluate.py) | 0.460 |
 | [CoInteract (M000713)](tianyi/models/cointeract/) | [infer.py](tianyi/models/cointeract/infer.py) | [evaluate.py · VBench9 demo proxy (1 clip)](evaluation/cointeract_vbench/evaluate.py) | 0.6172868355843963 |
+| [ConFlux (M000714)](tianyi/models/conflux/) | [infer.py](tianyi/models/conflux/infer.py) | [evaluate.py · LIDC-IDRI100 tri-planar FID](evaluation/conflux_lidc/evaluate.py) | 109.524285 |
 | [FastHunyuan (M000645)](tianyi/models/fast_hunyuan/) | [infer.py](tianyi/models/fast_hunyuan/infer.py) | [evaluate.py · VBench 33-frame proxy](evaluation/vbench_t2v/evaluate.py) | 0.6729437966546195 |
 | [FastMochi NF4 (M000646)](tianyi/models/fastmochi_nf4/) | [infer.py](tianyi/models/fastmochi_nf4/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.597691 |
 | [FastWan QAD 1.3B (M000647)](tianyi/models/fastwan_qad_1_3b/) | [infer.py](tianyi/models/fastwan_qad_1_3b/infer.py) | [evaluate.py · VBench T2V](evaluation/vbench_t2v/evaluate.py) | 0.675721 |

@@ -6890,3 +6890,13 @@ RUN root=/opt/tianyi/dreammat \
     && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/dreammat-blender.patch \
     && rm /tmp/dreammat-blender.patch
 LABEL io.github.aca-lab.tianyi.dreammat=1
+
+ARG CONFLUX_SPACE_REVISION=f5efb35ab2a212c3806c45642a0d7c5cafb23e6e
+RUN root=/opt/tianyi/conflux \
+    && source="https://huggingface.co/spaces/mxvp/conflux-chest-ct-demo/resolve/$CONFLUX_SPACE_REVISION" \
+    && mkdir -p "$root/cflx" \
+    && for file in README.md pipeline.py cflx/__init__.py cflx/vae.py cflx/dit.py cflx/flow.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/prep" SimpleITK==2.5.3 pydicom==3.0.2
+LABEL io.github.aca-lab.tianyi.conflux=1
