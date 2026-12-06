@@ -127,6 +127,12 @@ Run [Qwen Image Edit 2511 on C500](../../tianyi/platforms/MUXI_C500/qwen_image_e
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit_2511
 ```
 
+Run [unsloth Qwen-Image-Edit-2511 GGUF on C500](../../tianyi/platforms/MUXI_C500/unsloth_qwen_image_edit_2511_gguf/README.md) with the Q4_K_M checkpoint.
+
+```bash
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model unsloth_qwen_image_edit_2511_gguf
+```
+
 Run [Ultra-Realistic Portrait on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_ultra_realistic_portrait/README.md) with the Qwen Image Edit 2511 base and the portrait adapter.
 
 ```bash
