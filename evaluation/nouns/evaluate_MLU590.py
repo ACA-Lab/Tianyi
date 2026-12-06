@@ -28,6 +28,7 @@ def main():
             "huggingnft_hapeprime",
             "huggingnft_mini_mutants",
             "huggingnft_theshiboshis",
+            "huggingnft_trippytoadznft",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
