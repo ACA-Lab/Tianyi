@@ -8,4 +8,4 @@ bash tianyi/models/highrise_mix/run.sh --prompt 'a photo of a bench' --seed 42 -
 
 Run from the repository root. The launcher builds the A100 inference image on first use. The checkpoint, CLIP text encoder, tokenizer and Stable Diffusion configuration are downloaded from Hugging Face and cached across runs.
 
-The archived GenEval run scored **0.68125** on 100 images. To reproduce the complete evaluation, run `python3 evaluation/geneval/evaluate.py --model highrise_mix`. [Evaluation script](../../../evaluation/geneval/evaluate.py)
+The November 7 direct run scored **0.68125** on 100 newly generated images. Its scheduler was identified as DDIM by reloading the archived pipeline. The earlier run `M000001-t2i-16` recorded PNDM and scored **0.70** on its own 100 images. To reproduce the direct evaluation, run `python3 evaluation/geneval/evaluate.py --model highrise_mix`. [Evaluation script](../../../evaluation/geneval/evaluate.py)
