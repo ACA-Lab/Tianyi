@@ -1352,4 +1352,8 @@ RUN root=/opt/tianyi/mmlu-tr451 && mkdir -p "$root" \
     && PYTHONPATH="$root:/opt/tianyi/parquet19:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
         'from lm_eval.models.huggingface import HFLM; from transformers import Qwen3ForCausalLM'
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --target /opt/tianyi/maxim-export \
+        tensorflow-cpu==2.17.1 tf2onnx==1.16.1 onnx==1.17.0 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/maxim onnx==1.17.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

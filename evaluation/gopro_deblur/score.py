@@ -21,12 +21,12 @@ def center_crop(path):
         return image.convert("RGB").crop((left, top, left + 256, top + 256))
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     model = infer.load_model()
     scores = []
     cache = args.output_dir / "GoPro"
