@@ -19,6 +19,17 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lcm-sdx
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qwen-edit \
     peft==0.21.0 transformers==4.56.0
 
+# The accepted Qwen Edit 2509 runtime updates one pipeline in Diffusers 0.39.
+RUN python3 -m pip install --no-cache-dir --no-deps \
+    --target /opt/tianyi/diffusers-0.39 diffusers==0.39.0 \
+    && python3 -m pip install --no-cache-dir --target /opt/tianyi/diffusers-0.39 httpx==0.28.1 \
+    && pipeline=diffusers/pipelines/qwenimage/pipeline_qwenimage_edit_plus.py \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/1d5d056ecff3a8c1d887a7dd1aa66ca4a0323458/src/$pipeline" \
+       -o "/opt/tianyi/diffusers-0.39/$pipeline" \
+    && printf '%s  %s\n' 9ce666ed3e0029a35e8743e558f23fc8143d888f418d9fe924e05df43d46856f \
+       "/opt/tianyi/diffusers-0.39/$pipeline" | sha256sum -c -
+COPY qwen_edit_sitecustomize.py /opt/tianyi/diffusers-0.39/sitecustomize.py
+
 ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/1fee8827cb8160c85d96c375413ac590311525dc /tmp/comfyui.tar.gz
 RUN printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b870832 /tmp/comfyui.tar.gz | sha256sum -c - \
     && mkdir -p /opt/ComfyUI \
