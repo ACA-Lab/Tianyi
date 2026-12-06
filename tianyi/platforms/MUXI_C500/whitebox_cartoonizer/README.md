@@ -1,6 +1,6 @@
 # White-box Cartoonizer on MetaX C500
 
-Cartoonize an image on MetaX C500 using the adapted ONNX model.
+White-box Cartoonizer turns a photo into a cartoon. On C500 it uses the same published TensorFlow SavedModel as on A100. [Model weights](https://huggingface.co/sayakpaul/whitebox-cartoonizer/tree/c880046530255a7e07c2f430ef5948e869bb0dcf)
 
 ## Inference
 
@@ -10,7 +10,7 @@ On a MetaX host with `mx-model-adapter:3.5.3`, build the image from the reposito
 docker build -f dockerfiles/Dockerfile_MUXIC500 -t tianyi:muxic500 dockerfiles
 ```
 
-The first run downloads the published weights and caches the adapted ONNX model.
+The first run downloads the SavedModel from Hugging Face.
 
 ```sh
 export MUXI_RENDER_DEVICE=/dev/dri/renderD128  # Use your card's render node.
@@ -27,3 +27,4 @@ python3 evaluation/imgedit/evaluate_MUXIC500.py --model whitebox_cartoonizer
 ```
 
 See the [ImgEdit evaluation guide](../../../../evaluation/imgedit/README.md) for the sample set and scoring.
+The C500 SavedModel run scored **0.398** on the 50-image subset.

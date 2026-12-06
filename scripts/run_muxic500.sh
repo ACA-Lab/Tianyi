@@ -9,6 +9,9 @@ runtime=()
 if [ -n "${TIANYI_ASSET_DIR:-}" ]; then
     runtime+=(--volume "$TIANYI_ASSET_DIR:/assets:ro")
 fi
+if [ -n "${TIANYI_MUXI_PYTHONPATH:-}" ]; then
+    runtime+=(--env "PYTHONPATH=$TIANYI_MUXI_PYTHONPATH")
+fi
 
 if [ "${1:-}" = --cpu ]; then
     shift
