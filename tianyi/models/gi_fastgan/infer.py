@@ -13,7 +13,7 @@ REPO = "deepsynthbody/deepfake_gi_fastGAN"
 REVISION = "5dcd21b18d67339076b41355e682ed6b5a592b45"
 
 
-def load_model():
+def load_model(device="cuda"):
     config = json.loads(
         Path(hf_hub_download(REPO, "config.json", revision=REVISION)).read_text()
     )
@@ -29,13 +29,13 @@ def load_model():
     model.load_state_dict(
         {key.removeprefix("model."): value for key, value in state.items()}
     )
-    return model.cuda().eval(), config["noise_dim"]
+    return model.to(device).eval(), config["noise_dim"]
 
 
 @torch.inference_mode()
-def generate(model, noise_dim, seed):
+def generate(model, noise_dim, seed, device="cuda"):
     torch.manual_seed(seed)
-    noise = torch.randn(1, noise_dim, device="cuda")
+    noise = torch.randn(1, noise_dim, device=device)
     image, _ = model(noise)
     pixels = ((image[0].clamp(-1, 1) + 1) * 127.5).byte().cpu()
     return Image.fromarray(pixels[:3].permute(1, 2, 0).numpy()), Image.fromarray(
@@ -43,19 +43,19 @@ def generate(model, noise_dim, seed):
     )
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
-    model, noise_dim = load_model()
+    model, noise_dim = load_model(device)
     masks = args.output_dir.with_name(f"{args.output_dir.name}_masks")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     masks.mkdir(parents=True, exist_ok=True)
     for index in range(args.count):
-        image, mask = generate(model, noise_dim, args.seed + index)
+        image, mask = generate(model, noise_dim, args.seed + index, device)
         name = f"{index:04d}.png"
         image.save(args.output_dir / name)
         mask.save(masks / name)

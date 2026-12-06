@@ -22,6 +22,7 @@ SHARED_CPU_MODELS = (
     "google_ddpm_ema_church",
     "huggan_stylegan_cat",
     "fastgan_anime_face",
+    "gi_fastgan",
     "shoe_generator",
     "modern_architecture_32",
     "ncsnpp_bedroom",
