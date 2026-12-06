@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "repo_id": "SweetLuna/Aurora",
+    "revision": "32ec89306a63bb652166a4e59c98f9f051835e5e",
+    "filename": "Aurora ONE/AuroraONE_F16.safetensors"
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "generator_device": "cpu"
+  }
+}

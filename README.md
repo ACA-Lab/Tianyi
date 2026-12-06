@@ -1804,6 +1804,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Spectro-2B (M001988)](tianyi/models/spectro_2b/) | [infer.py](tianyi/models/spectro_2b/infer.py) | [evaluate.py · VBench T2V proxy](evaluation/vbench_t2v/evaluate.py) | 0.42422261235296566 |
 | [SvenN SDXL Emoji (M001989)](tianyi/models/svenn_sdxl_emoji/) | [infer.py](tianyi/models/svenn_sdxl_emoji/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.512500 |
 | [Real-ESRGAN General x4v3 (PyTorch) (M001990)](tianyi/models/realesrgan_general_x4v3_pytorch/) | [infer.py](tianyi/models/realesrgan_general_x4v3_pytorch/infer.py) | [evaluate.py · RGB PSNR (dB)](evaluation/div2k_center_sr/evaluate.py) | 23.891387 |
+| [Aurora ONE (M001991)](tianyi/models/aurora_one/) | [infer.py](tianyi/models/aurora_one/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.7375 |
 | [Kenshi 01 ClipFix (M001992)](tianyi/models/kenshi_01_clipfix/) | [infer.py](tianyi/models/kenshi_01_clipfix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.75 |
 | [Pokémon Trainer Sprite Pixel Art (M001993)](tianyi/models/pokemon_trainer_sprite_pixelart/) | [infer.py](tianyi/models/pokemon_trainer_sprite_pixelart/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.018750 |
 | [Pokémon Trainer Sprites Pixel Art FLUX (M001994)](tianyi/models/flux_pokemon_trainer_sprites/) | [infer.py](tianyi/models/flux_pokemon_trainer_sprites/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.01875 |
