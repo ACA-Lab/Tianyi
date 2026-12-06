@@ -29,6 +29,7 @@ SHARED_CPU_MODELS = (
     "ncsnpp_bedroom",
     "ncsnpp_church",
     "r3gan_imagenet32",
+    "r3gan_imagenet64",
     "scoresdeve_ema_celeba_hq_mask64",
     "pixel_art_jrpg_background",
 )
