@@ -1345,4 +1345,11 @@ RUN root=/opt/tianyi/vavae && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/tokenizer/*'
 
+RUN root=/opt/tianyi/mmlu-tr451 && mkdir -p "$root" \
+    && ln -s /opt/tianyi/imgedit/transformers* /opt/tianyi/imgedit/tokenizers* \
+        /opt/tianyi/kiwi-edit/numpy* /opt/tianyi/kiwi-edit/safetensors* \
+        /opt/tianyi/mmlu-tr581/sentencepiece* "$root/" \
+    && PYTHONPATH="$root:/opt/tianyi/parquet19:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
+        'from lm_eval.models.huggingface import HFLM; from transformers import Qwen3ForCausalLM'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

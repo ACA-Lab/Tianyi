@@ -17,13 +17,17 @@ def main():
             "gemma_2b",
             "llama_3_2_1b_instruct",
             "llm_jp_3_1_8b",
+            "qwen3_8b",
             "t5gemma_2b_ul2_it",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "mmlu-mlu590"
-    runtime = "--mmlu-tr581" if args.model == "t5gemma_2b_ul2_it" else "--mmlu"
+    runtime = {
+        "qwen3_8b": "--mmlu-tr451",
+        "t5gemma_2b_ul2_it": "--mmlu-tr581",
+    }.get(args.model, "--mmlu")
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
