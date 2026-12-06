@@ -13,6 +13,7 @@ SHARED_CPU_MODELS = (
     "sd_class_pokemon_64",
     "sd_class_pokemon_32",
     "google_ddpm_celebahq",
+    "google_ddpm_cat",
     "google_ddpm_church",
     "google_ddpm_ema_celebahq",
     "google_ddpm_ema_church",
@@ -57,6 +58,7 @@ def main():
         scorer = "evaluation.clean_fid._score"
         config = Path("tianyi/models") / args.model / "config.json"
         score_options = ["--cpu"]
+        env.setdefault("TIANYI_CLEAN_FID_THREADS", "4")
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
