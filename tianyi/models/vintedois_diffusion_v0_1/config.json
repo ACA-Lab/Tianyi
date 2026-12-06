@@ -14,8 +14,7 @@
     "vae/config.json",
     "text_encoder/pytorch_model.bin",
     "unet/diffusion_pytorch_model.bin",
-    "vae/diffusion_pytorch_model.bin",
-    "feature_extractor/preprocessor_config.json"
+    "vae/diffusion_pytorch_model.bin"
   ],
   "sampling": {
     "height": 512,
@@ -29,6 +28,7 @@
   },
   "load_options": {
     "use_safetensors": false,
-    "safety_checker": null
+    "safety_checker": null,
+    "feature_extractor": null
   }
 }
