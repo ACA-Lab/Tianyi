@@ -50,10 +50,10 @@ def pixel_metrics(reference, reconstruction):
 
 
 @torch.inference_mode()
-def main():
+def main(*, device="cuda"):
     output = Path("/outputs")
     manifest = json.loads(Path(__file__).with_name("references.json").read_text())
-    model = load_inception("cuda")
+    model = load_inception(device)
     rows, real, reconstructed = [], [], []
     for reference in manifest["references"]:
         source = output / "references" / reference["file"]
@@ -73,7 +73,7 @@ def main():
                     .permute(2, 0, 1)
                     .float()
                     .unsqueeze(0)
-                    .cuda()
+                    .to(device)
                     / 255
                 )
                 features.append(model(tensor)[0].flatten().cpu().numpy())

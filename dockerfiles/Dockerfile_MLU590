@@ -1340,4 +1340,9 @@ RUN root=/opt/tianyi/arm-nss && mkdir -p "$root" \
         rich==13.9.3 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
     && rm /tmp/arm-nss.tgz /tmp/arm-nss_MLU590.patch
 
+ARG LIGHTNINGDIT_REVISION=f315f25b6aaad600b4d8e50a8167ce06f2e957f3
+RUN root=/opt/tianyi/vavae && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/tokenizer/*'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

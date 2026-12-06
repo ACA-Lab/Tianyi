@@ -13,4 +13,4 @@ measure feature distances between the paired sets.
 
 The recorded FID is 14.015226605075668. FID is sample-size sensitive and
 the paired samples do not satisfy the independence assumption of the KID
-U-statistic. The run uses one A100 for reconstruction and scoring.
+U-statistic. The run uses one A100 for reconstruction and CPU for scoring.
