@@ -14,6 +14,7 @@ RUNTIMES = {
     "mochi_1_transformer_42": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
     "remade_doom_fps": "--vbench-t2v",
+    "remade_pixar": "--vbench-cpu",
 }
 
 
