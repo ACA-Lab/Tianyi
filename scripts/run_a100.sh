@@ -115,6 +115,14 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-make-it-animatable)
+                required_label=io.github.aca-lab.tianyi.make-it-animatable
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                mia=/opt/tianyi/make-it-animatable
+                runtime_env=(-e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+                             -e PYTHONPATH="/workspace:$mia:$mia/puppeteer:/opt/tianyi/midi-3d/deps")
+                ;;
             a100-cu124-asset-harvester)
                 required_label=io.github.aca-lab.tianyi.asset-harvester
                 required_value=1

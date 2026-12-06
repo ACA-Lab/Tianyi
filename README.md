@@ -817,6 +817,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Jade Choghari VFusion3D (M000920)](tianyi/models/jade_vfusion3d/) | [infer.py](tianyi/models/jade_vfusion3d/infer.py) | [evaluate.py · GSO5 Chamfer-L1](evaluation/gso_vfusion/evaluate.py) | 0.03296748785913492 |
 | [VidToMe (M000921)](tianyi/models/vidtome/) | [infer.py](tianyi/models/vidtome/infer.py) | [evaluate.py · DAVIS edit-caption CLIP cosine](evaluation/davis_vidtome/evaluate.py) | 0.2837505559126536 |
 | [Stream-DiffVSR (M000922)](tianyi/models/stream_diffvsr/) | [infer.py](tianyi/models/stream_diffvsr/infer.py) | [evaluate.py · SPMCS x4 Y PSNR / SSIM](evaluation/spmcs_stream_diffvsr/evaluate.py) | 22.38065274 dB / 0.58212402 |
+| [Make-It-Animatable (M000923)](tianyi/models/make_it_animatable/) | [infer.py](tianyi/models/make_it_animatable/infer.py) | [evaluate.py · Articulation XL2 B2B Chamfer](evaluation/articulation_xl2/evaluate.py) | 0.09201756889364363 |
 | [Flash-SD3 (M000924)](tianyi/models/flash_sd3/) | [infer.py](tianyi/models/flash_sd3/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.85 |
 | [FlashSDXL (M000925)](tianyi/models/flash_sdxl/) | [infer.py](tianyi/models/flash_sdxl/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.00625 |
 | [Jasper FLUX ControlNet Depth (M000926)](tianyi/models/jasper_flux_controlnet_depth/) | [infer.py](tianyi/models/jasper_flux_controlnet_depth/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.806250 |

@@ -1,0 +1,61 @@
+{
+  "download": {
+    "repo_id": "RobertRussell/Articulation-XL2-human-pose-augmented",
+    "revision": "943909af3e4ae61606c2b448a17c81d2fe9a87bd",
+    "filename": "test_human.npz",
+    "repo_type": "dataset"
+  },
+  "sha256": "77a71ada091745bd4a3ff26070429804690eb95dcf72cdffb48f54ebdf3036c6",
+  "samples": [
+    {
+      "index": 898,
+      "uuid": "e31600b1-6d08-5983-a87c-b4714ee90e42",
+      "source": "github"
+    },
+    {
+      "index": 375,
+      "uuid": "90944bf8-7a58-5694-a33e-ca3090fe1702",
+      "source": "github"
+    },
+    {
+      "index": 137,
+      "uuid": "511c2ff9-ca34-5929-819c-2db73cb7bfaf",
+      "source": "github"
+    },
+    {
+      "index": 931,
+      "uuid": "7535ac8c-f61b-5e4e-b2ee-08c43b5cab90",
+      "source": "github"
+    },
+    {
+      "index": 277,
+      "uuid": "d16b84f0a1e04c208a50830b97270b1f",
+      "source": "sketchfab"
+    },
+    {
+      "index": 750,
+      "uuid": "4037d747-8959-5856-b743-b6da80a5e42c",
+      "source": "github"
+    },
+    {
+      "index": 235,
+      "uuid": "53383e9b798b4268adb667955f7b5775",
+      "source": "sketchfab"
+    },
+    {
+      "index": 334,
+      "uuid": "0e869cba1c39416e9f82b0763f1f9159",
+      "source": "sketchfab"
+    },
+    {
+      "index": 212,
+      "uuid": "1aafc1eae615437aaf29360762f7a8a7",
+      "source": "sketchfab"
+    },
+    {
+      "index": 216,
+      "uuid": "214fa1cb9448494a9cbf4791624cb73f",
+      "source": "sketchfab"
+    }
+  ]
+}
