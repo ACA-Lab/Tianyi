@@ -19,7 +19,7 @@ def load_prompts(count, indices=None):
     result = subprocess.run(
         [
             ROOT / "scripts/run_a100.sh",
-            "a100-cu117-eval",
+            "a100-cu117-eval-cpu",
             "head",
             "-n",
             str(num_rows),
