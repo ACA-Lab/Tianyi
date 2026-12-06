@@ -15,6 +15,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "boreal_qwen_image",
             "qwen_image",
             "qwen_image_2512",
             "qwen_image_2512_lightning_4step",
