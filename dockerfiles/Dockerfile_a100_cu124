@@ -1498,6 +1498,20 @@ RUN git clone --depth 1 --branch v1.5.3 --recurse-submodules --shallow-submodule
         --wheel-dir /tmp/sharp-wheels /tmp/gsplat \
     && rm -rf /tmp/gsplat
 
+FROM geometry_build AS one2345_torchsparse_build
+ARG ONE2345_TORCHSPARSE_VERSION=v1.4.0
+RUN apt-get update && apt-get install -y --no-install-recommends libsparsehash-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /tmp/one2345-torchsparse \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mit-han-lab/torchsparse/tar.gz/refs/tags/$ONE2345_TORCHSPARSE_VERSION" \
+        | tar -xz -C /tmp/one2345-torchsparse --strip-components=1 \
+    && find /tmp/one2345-torchsparse/torchsparse/backend -name '*.cu' -exec \
+        sed -i 's|THC/THCAtomics.cuh|ATen/cuda/Atomic.cuh|g; s/\.type()/\.scalar_type()/g' {} + \
+    && sed -i 's/\batomicAdd(/gpuAtomicAdd(/g' /tmp/one2345-torchsparse/torchsparse/backend/voxelize/voxelize_cuda.cu \
+        /tmp/one2345-torchsparse/torchsparse/backend/devoxelize/devoxelize_cuda.cu \
+    && FORCE_CUDA=1 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+        --wheel-dir /tmp/one2345-wheels /tmp/one2345-torchsparse
+
 FROM geometry_build AS asset_harvester_build
 ARG ASSET_HARVESTER_GSPLAT_REVISION=b60e917c95afc449c5be33a634f1f457e116ff5e
 RUN git init /tmp/asset-harvester-gsplat \
@@ -6631,3 +6645,23 @@ RUN root=/opt/tianyi/cubecomposer \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" av==14.4.0 \
     && rm /tmp/cubecomposer-inference.patch
 LABEL io.github.aca-lab.tianyi.cubecomposer=1
+
+ARG ONE2345_REVISION=9d5e3a07ce3a830bf4178cada6670996bf94d037
+COPY --from=one2345_torchsparse_build /tmp/one2345-wheels /tmp/one2345-wheels
+COPY one2345-inference.patch /tmp/one2345-inference.patch
+COPY one2345-inplace-abn.py /opt/tianyi/one2345/deps/inplace_abn.py
+RUN root=/opt/tianyi/one2345 \
+    && source="One-2-3-45-$ONE2345_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/One-2-3-45/One-2-3-45/tar.gz/$ONE2345_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/run.py" "$source/configs" \
+            "$source/ldm" "$source/elevation_estimate" "$source/reconstruction" "$source/utils" \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/one2345-inference.patch \
+    && ln -s /opt/tianyi/stdgen/deps/segment_anything "$root/deps/segment_anything" \
+    && /opt/3dtopia-env/bin/python -m pip install --no-deps --target "$root/deps" /tmp/one2345-wheels/*.whl \
+        pyhocon==0.3.63 dl_ext==1.3.4 loguru==0.8.0 multipledispatch==1.0.0 \
+        tensorboardX==2.6.5 icecream==2.2.0 colorama==0.4.6 executing==2.3.0 asttokens==3.0.2 \
+        rich==15.0.0 markdown-it-py==4.3.0 mdurl==0.1.2 pygments==2.21.0 transforms3d==0.4.2 \
+        kornia==0.7.4 kornia-rs==0.1.14 yacs==0.1.8 \
+        tensorboard==2.21.0 tensorboard-data-server==0.7.2 grpcio==1.84.0 werkzeug==3.1.8 absl-py==2.5.0 markdown==3.10.3 \
+    && rm -rf /tmp/one2345-wheels /tmp/one2345-inference.patch
+LABEL io.github.aca-lab.tianyi.one2345=1

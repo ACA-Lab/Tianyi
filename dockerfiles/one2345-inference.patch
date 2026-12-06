@@ -1,0 +1,104 @@
+--- a/utils/zero123_utils.py
++++ b/utils/zero123_utils.py
+@@ -3,5 +3,4 @@
+ import torch
+ from contextlib import nullcontext
+-from diffusers.pipelines.stable_diffusion import StableDiffusionSafetyChecker
+ from einops import rearrange
+ from ldm.util import instantiate_from_config
+@@ -10,5 +9,4 @@
+ from PIL import Image
+ from rich import print
+-from transformers import CLIPImageProcessor
+ from torch import autocast
+ from torchvision import transforms
+@@ -17,5 +15,7 @@
+ def load_model_from_config(config, ckpt, device, verbose=False):
+     print(f'Loading model from {ckpt}')
+-    pl_sd = torch.load(ckpt, map_location='cpu')
++    # The upstream checkpoint contains Lightning objects; PyTorch 2.6 changed
++    # the default to weights_only=True. This is the exact published checkpoint.
++    pl_sd = torch.load(ckpt, map_location='cpu', weights_only=False)
+     if 'global_step' in pl_sd:
+         print(f'Global Step: {pl_sd["global_step"]}')
+@@ -23,4 +23,6 @@
+     model = instantiate_from_config(config.model)
+     m, u = model.load_state_dict(sd, strict=False)
++    if set(m).intersection(name for name, param in model.named_parameters() if param.requires_grad):
++        raise ValueError('Zero123-XL checkpoint is missing trainable parameters')
+     if len(m) > 0 and verbose:
+         print('missing keys:')
+@@ -43,15 +45,10 @@
+     print('Instantiating LatentDiffusion...')
+     if half_precision:
+-        models['turncam'] = torch.compile(load_model_from_config(config, ckpt, device=device)).half()
++        models['turncam'] = load_model_from_config(config, ckpt, device=device).half()
+     else:
+-        models['turncam'] = torch.compile(load_model_from_config(config, ckpt, device=device))
+-    print('Instantiating StableDiffusionSafetyChecker...')
+-    models['nsfw'] = StableDiffusionSafetyChecker.from_pretrained(
+-        'CompVis/stable-diffusion-safety-checker').to(device)
+-    models['clip_fe'] = CLIPImageProcessor.from_pretrained(
+-        "openai/clip-vit-large-patch14")
+-    # We multiply all by some factor > 1 to make them less likely to be triggered.
+-    models['nsfw'].concept_embeds_weights *= 1.2
+-    models['nsfw'].special_care_embeds_weights *= 1.2
++        models['turncam'] = load_model_from_config(config, ckpt, device=device)
++    # The CLI run.py never calls the web-demo safety checker. Its original
++    # initialization fetches unrelated checkpoints from the network, which is
++    # unavailable in the offline A100 validation container.
+
+     return models
+--- a/run.py
++++ b/run.py
+@@ -30,9 +30,5 @@
+     zero123_infer(model, exp_dir, indices=[0], device=device, ddim_steps=stage2_steps, scale=scale)
+     # estimate the camera pose (elevation) of the input image.
+-    try:
+-        polar_angle = int(estimate_elev(exp_dir))
+-    except:
+-        print("Failed to estimate polar angle")
+-        polar_angle = 90
++    polar_angle = int(estimate_elev(exp_dir))
+     print("Estimated polar angle:", polar_angle)
+     gen_poses(exp_dir, polar_angle)
+--- a/utils/sam_utils.py
++++ b/utils/sam_utils.py
+@@ -7,5 +7,5 @@
+ from segment_anything import sam_model_registry, SamPredictor
+
+-def sam_init(device_id=0):
++def sam_init(device_id=0, checkpoint=None):
+     sam_checkpoint = os.path.join(os.path.dirname(__file__), "../sam_vit_h_4b8939.pth")
+     model_type = "vit_h"
+@@ -13,5 +13,5 @@
+     device = "cuda:{}".format(device_id) if torch.cuda.is_available() else "cpu"
+
+-    sam = sam_model_registry[model_type](checkpoint=sam_checkpoint).to(device=device)
++    sam = sam_model_registry[model_type](checkpoint=checkpoint or sam_checkpoint).to(device=device)
+     predictor = SamPredictor(sam)
+     return predictor
+--- a/elevation_estimate/utils/elev_est_api.py
++++ b/elevation_estimate/utils/elev_est_api.py
+@@ -28,11 +28,5 @@
+             matcher = LoFTR(config=_default_cfg)
+             current_dir = os.path.dirname(os.path.abspath(__file__))
+-            ckpt_path = os.path.join(current_dir, "weights/indoor_ds_new.ckpt")
+-            if not osp.exists(ckpt_path):
+-                loguru.logger.info("Downloading feature matcher...")
+-                os.makedirs("weights", exist_ok=True)
+-                import gdown
+-                gdown.cached_download(url="https://drive.google.com/uc?id=19s3QvcCWQ6g-N1PrYlDCg-2mOJZ3kkgS",
+-                                      path=ckpt_path)
++            ckpt_path = os.environ.get("ONE2345_ELEVATION_CHECKPOINT", os.path.join(current_dir, "weights/indoor_ds_new.ckpt"))
+             matcher.load_state_dict(torch.load(ckpt_path)['state_dict'])
+             matcher = matcher.eval().cuda()
+--- a/reconstruction/exp_runner_generic_blender_val.py
++++ b/reconstruction/exp_runner_generic_blender_val.py
+@@ -452,5 +452,5 @@
+
+         checkpoint = torch.load(os.path.join(self.base_exp_dir, 'checkpoints', checkpoint_name),
+-                                map_location=self.device)
++                                map_location=self.device, weights_only=False)
+
+         load_state_dict(self.rendering_network_outside, checkpoint, 'rendering_network_outside')

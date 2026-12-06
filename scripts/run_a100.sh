@@ -115,6 +115,15 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-one2345)
+                required_label=io.github.aca-lab.tianyi.one2345
+                required_value=1
+                bin="/opt/3dtopia-env/bin:$bin"
+                one2345=/opt/tianyi/one2345
+                runtime_env=(--shm-size=16g -e OMP_NUM_THREADS=4
+                             -e U2NET_HOME=/root/.cache/torch/one2345
+                             -e PYTHONPATH="/workspace:$one2345:$one2345/deps:/opt/tianyi/zero123:/opt/tianyi/u2net:/opt/tianyi/lightning19")
+                ;;
             a100-cu124-cubecomposer)
                 required_label=io.github.aca-lab.tianyi.cubecomposer
                 required_value=1
