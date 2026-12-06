@@ -30,8 +30,9 @@ ARG MLU_PYTHON=/torch/venv3/pytorch/bin/python
 ARG COMFYUI_REVISION=1332fabfcc507aa7c548cd5152071ed494c207e8
 COPY comfyui_MLU590.patch comfy-kitchen_MLU590.patch /tmp/
 RUN mkdir /opt/ComfyUI \
-    && curl -fsSL --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/${COMFYUI_REVISION}" \
-        | tar -xz --strip-components=1 -C /opt/ComfyUI \
+    && curl -fsSL --retry 3 --max-time 600 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/${COMFYUI_REVISION}" -o /tmp/comfyui.tar.gz \
+    && tar -xzf /tmp/comfyui.tar.gz --strip-components=1 -C /opt/ComfyUI \
+    && rm /tmp/comfyui.tar.gz \
     && patch -d /opt/ComfyUI -p1 < /tmp/comfyui_MLU590.patch
 COPY requirements-comfyui_MLU590.txt /tmp/requirements-comfyui.txt
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir -r /tmp/requirements-comfyui.txt \
