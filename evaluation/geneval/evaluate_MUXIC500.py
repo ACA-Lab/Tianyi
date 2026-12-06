@@ -64,6 +64,7 @@ def main():
             "realvis_xl_v4_0",
             "realvis_xl_v5_0_lightning",
             "sdxs_1b",
+            "shou_xin",
             "stable_diffusion_v1_4",
             "vintedois_diffusion_v0_1",
             "z_image",
