@@ -19,6 +19,7 @@ RUNTIMES = {
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
+    "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
     "wan21_lightx2v_t2v_14b": "--vbench-t2v",
 }
 CLIP_ON_MLU = {
@@ -28,6 +29,7 @@ CLIP_ON_MLU = {
     "bernini_r_1_3b",
     "longcat_video",
     "wan21_lightx2v_t2v_14b",
+    "wan21_t2v_1_3b_q4_0",
 }
 
 
@@ -71,9 +73,10 @@ def main():
             env=env,
             check=True,
         )
-    config = json.loads(
-        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
-    )
+    config_path = model / "config.json"
+    if not config_path.is_file():
+        config_path = ROOT / "tianyi/models" / args.model / "config.json"
+    config = json.loads(config_path.read_text())
     frames = config.get("vbench_decoded_frames")
     if frames is None:
         frames = config["sampling"]["num_frames"]

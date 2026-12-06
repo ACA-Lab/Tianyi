@@ -1,0 +1,28 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -44,6 +44,7 @@
+ ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
+ ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
+ flux_gguf = os.environ.get("TIANYI_MLU_FLUX_GGUF") == "1"
++wan_gguf = os.environ.get("TIANYI_MLU_WAN_GGUF") == "1"
+ zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
+ fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
+ neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
+@@ -2018,7 +2019,7 @@
+             return False
+ 
+     if is_mlu():
+-        return ltx_ingredients or torch.mlu.get_device_properties(device).major > 3
++        return wan_gguf or ltx_ingredients or torch.mlu.get_device_properties(device).major > 3
+ 
+     props = torch.cuda.get_device_properties(device)
+     if props.major >= 8:
+@@ -2086,7 +2087,7 @@
+     if device is not None and device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
+         return False
+ 
+-    if (flux_gguf or neta_lumina) and is_mlu() and (device is None or is_device_type(device, "mlu")):
++    if (flux_gguf or neta_lumina or wan_gguf) and is_mlu() and (device is None or is_device_type(device, "mlu")):
+         return False
+     if (device is not None and is_device_mps(device)) or mps_mode():
+         return False
