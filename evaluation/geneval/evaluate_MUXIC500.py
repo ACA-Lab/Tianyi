@@ -73,6 +73,7 @@ def main():
             "realvis_xl_v5_0_lightning",
             "rpg_v4",
             "sdxs_1b",
+            "semix_v1_b",
             "shou_xin",
             "stable_diffusion_v1_4",
             "tron_legacy_diffusion",
