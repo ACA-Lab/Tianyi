@@ -1,5 +1,6 @@
 """Run Wan camera-motion LoRAs with their published ComfyUI graph."""
 
+import os
 from pathlib import Path
 
 from tianyi.models.comfy_video import run_image_to_video
@@ -9,6 +10,14 @@ MODELS = Path(__file__).resolve().parents[2] / "models"
 
 
 def prepare_server(work, config):
+    if os.environ.get("TIANYI_MLU_WAN_CAMERA_LOW_VRAM") == "1":
+        config["server_args"] = [
+            "--disable-dynamic-vram",
+            "--lowvram",
+            "--disable-async-offload",
+            "--reserve-vram",
+            "12",
+        ]
     config["server_args"].append("--disable-all-custom-nodes")
     headless_server(work, config)
 

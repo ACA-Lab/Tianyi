@@ -21,7 +21,7 @@
 
 --- a/comfy/sd.py
 +++ b/comfy/sd.py
-@@ -1592,6 +1592,12 @@
+@@ -1592,6 +1592,14 @@
      return clip.patcher
 
  def load_clip(ckpt_paths, embedding_directory=None, clip_type=CLIPType.STABLE_DIFFUSION, model_options={}, disable_dynamic=False):
@@ -31,6 +31,8 @@
 +            "load_device": comfy.model_management.get_torch_device(),
 +            "offload_device": torch.device("cpu"),
 +        }
++        if os.environ.get("TIANYI_MLU_WAN_CAMERA_LOW_VRAM") == "1":
++            model_options["initial_device"] = torch.device("cpu")
      clip_data = []
      for p in ckpt_paths:
          sd, metadata = comfy.utils.load_torch_file(p, safe_load=True, return_metadata=True)

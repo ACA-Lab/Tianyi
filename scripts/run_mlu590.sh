@@ -415,9 +415,12 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --comfy-wan-camera)
+    --comfy-wan-camera|--comfy-wan-camera-low-vram)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
             -e TIANYI_MLU_WAN_CAMERA=1 -e TIANYI_MLU_LTX_CNNL_TF32=1)
+        if [ "$1" = --comfy-wan-camera-low-vram ]; then
+            runtime+=(-e TIANYI_MLU_WAN_CAMERA_LOW_VRAM=1)
+        fi
         shift
         ;;
     --comfy-wan-push-in)

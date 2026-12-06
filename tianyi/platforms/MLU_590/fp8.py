@@ -1,8 +1,11 @@
 """Convert E4M3 weights on MLU through byte-indexed lookup tables."""
 
+import os
 from functools import lru_cache
 
 import torch
+
+WAN_CAMERA_LOW_VRAM = os.environ.get("TIANYI_MLU_WAN_CAMERA_LOW_VRAM") == "1"
 
 
 @lru_cache(maxsize=None)
@@ -31,6 +34,8 @@ def lookup(values, table, *, unsigned_mask=None):
 
 
 def widen(value, dtype):
+    if WAN_CAMERA_LOW_VRAM:
+        return value.to(dtype=dtype)
     return lookup(value.view(torch.uint8), widening_table(value.device, dtype))
 
 
