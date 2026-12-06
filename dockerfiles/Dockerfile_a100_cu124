@@ -7021,3 +7021,11 @@ RUN root=/opt/tianyi/ditto \
     && PYTHONPATH="$root:/opt/tianyi/sama/deps:/opt/tianyi/pandas:/opt/tianyi/diffusers039:/opt/tianyi/transformers457" \
         python -c "from diffsynth import VideoData, save_video; from diffsynth.pipelines.wan_video_new import WanVideoPipeline"
 LABEL io.github.aca-lab.tianyi.ditto=1
+
+ARG RCLONE_VERSION=1.75.2
+RUN archive=rclone-v${RCLONE_VERSION}-linux-amd64 \
+    && curl -fsSL "https://downloads.rclone.org/v${RCLONE_VERSION}/$archive.zip" -o /tmp/rclone.zip \
+    && python -m zipfile -e /tmp/rclone.zip /tmp/rclone \
+    && install -m 0755 "/tmp/rclone/$archive/rclone" /usr/local/bin/rclone \
+    && rm -rf /tmp/rclone.zip /tmp/rclone
+LABEL io.github.aca-lab.tianyi.wan22-int8-w8a8=1

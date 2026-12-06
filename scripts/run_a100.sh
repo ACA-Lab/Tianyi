@@ -3469,6 +3469,16 @@ case "$profile" in
                 required_value=1
                 bin="/opt/comfy/bin:$bin"
                 ;;
+            a100-cu124-wan22-int8-w8a8)
+                required_label=io.github.aca-lab.tianyi.wan22-int8-w8a8
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                if [[ -n "${TIANYI_WAN_INT8_SOURCE:-}" ]]; then
+                    rclone_config=${RCLONE_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/rclone/rclone.conf}
+                    runtime_env=(-e TIANYI_WAN_INT8_SOURCE -e RCLONE_CONFIG=/run/tianyi/rclone.conf
+                                 --mount "type=bind,src=$rclone_config,dst=/run/tianyi/rclone.conf,readonly")
+                fi
+                ;;
             a100-cu124-sulphur-i2v)
                 required_label=io.github.aca-lab.tianyi.sulphur-i2v
                 required_value=1
