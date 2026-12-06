@@ -12,7 +12,7 @@ from huggingface_hub import hf_hub_download
 ENCODER_FILE = "umt5-xxl-encoder-q4-k-m.gguf"
 
 
-def load_encoder():
+def load_encoder(plugin="/opt/ComfyUI/custom_nodes/ComfyUI-GGUF"):
     import folder_paths
     import nodes
 
@@ -25,7 +25,7 @@ def load_encoder():
     )
     folder_paths.add_model_folder_path("clip", str(checkpoint.parent))
     folder_paths.add_model_folder_path("clip_gguf", str(checkpoint.parent))
-    asyncio.run(nodes.load_custom_node("/opt/ComfyUI/custom_nodes/ComfyUI-GGUF"))
+    asyncio.run(nodes.load_custom_node(plugin))
     loader = nodes.NODE_CLASS_MAPPINGS["CLIPLoaderGGUF"]()
     clip = loader.load_clip(checkpoint.name, type="wan")[0]
     text_encode = nodes.CLIPTextEncode().encode
@@ -39,7 +39,12 @@ def load_encoder():
     return encode
 
 
-def main():
+def embed(texts, encode):
+    embeddings = {text: encode(text) for text in dict.fromkeys(texts)}
+    return torch.stack([embeddings[text] for text in texts]).numpy()
+
+
+def main(load=load_encoder):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--text", nargs="+")
@@ -48,10 +53,8 @@ def main():
     args = parser.parse_args()
     texts = json.loads(args.requests.read_text()) if args.requests else args.text
 
-    encode = load_encoder()
-    embeddings = {text: encode(text) for text in dict.fromkeys(texts)}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    np.save(args.output, torch.stack([embeddings[text] for text in texts]).numpy())
+    np.save(args.output, embed(texts, load()))
 
 
 if __name__ == "__main__":
