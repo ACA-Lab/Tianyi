@@ -1,4 +1,4 @@
-"""Evaluate an SDXL autoencoder on the 100 DIV2K validation crops."""
+"""Evaluate an autoencoder on the 100 DIV2K validation crops."""
 
 import argparse
 import os
@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=["sdxl_vae_fp16_fix"])
+    runtimes = {"sdxl_vae_fp16_fix": "--div2k-vae", "sd_vae_ft_mse": "--sd-vae-ft-mse"}
+    parser.add_argument("--model", required=True, choices=runtimes)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
@@ -18,7 +19,7 @@ def main():
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--div2k-vae",
+            runtimes[args.model],
             "-c",
             (
                 "from evaluation.div2k_vae.score import main;"

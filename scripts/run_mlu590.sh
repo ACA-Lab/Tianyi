@@ -128,6 +128,12 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
         shift
         ;;
+    --sd-vae-ft-mse)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid --device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/comfy-gguf:/workspace -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        shift
+        ;;
     --mast3r|--mast3r-data)
         runtime=(-e PYTHONPATH=/opt/tianyi/mast3r:/opt/tianyi/mast3r/deps:/workspace)
         if [ "$1" = --mast3r ]; then
