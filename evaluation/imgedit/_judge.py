@@ -81,13 +81,23 @@ def judge(
             )
             / "ImgEdit_Judge"
         )
+    cpu_judge = device_map == "cpu"
+    processor_options = {"use_fast": False} if cpu_judge else {}
+    if cpu_judge:
+        torch.set_num_threads(24)
     processor = AutoProcessor.from_pretrained(
-        model_dir, min_pixels=MIN_PIXELS, max_pixels=MAX_PIXELS, local_files_only=True
+        model_dir,
+        min_pixels=MIN_PIXELS,
+        max_pixels=MAX_PIXELS,
+        local_files_only=True,
+        **processor_options,
     )
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         model_dir,
         torch_dtype=torch.bfloat16,
-        attn_implementation="sdpa" if packed_vision else "flash_attention_2",
+        attn_implementation="sdpa"
+        if cpu_judge or packed_vision
+        else "flash_attention_2",
         device_map=device_map,
         local_files_only=True,
     ).eval()

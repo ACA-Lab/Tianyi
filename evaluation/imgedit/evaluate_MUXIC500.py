@@ -56,6 +56,7 @@ def main(
         "qwen_image_edit_2509",
         "qwen_image_edit_2511",
         "qwen_image_edit_2511_fp8",
+        "firered_image_edit_1",
         "qwen_edit_flat_log_color",
         "qwen_edit_book_flatten",
         "qwen_edit_insubject",
@@ -102,12 +103,14 @@ def main(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
+        cpu_judge = args.model == "firered_image_edit_1"
         judge = [
             runner,
+            *(["--cpu"] if cpu_judge else []),
             "-m",
             "evaluation.imgedit._judge",
             "--device-map",
-            judge_device_map,
+            "cpu" if cpu_judge else judge_device_map,
         ]
         if args.judge_dir:
             judge.extend(["--model-dir", args.judge_dir])
@@ -155,6 +158,7 @@ if __name__ == "__main__":
             "instantx_qwen_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_insubject": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_image_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "firered_image_edit_1": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/transformers-4.51",
             "qwen_edit_2511_ultra_realistic_portrait": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "quantstack_qwen_image_edit_2509_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "unsloth_qwen_image_edit_2511_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

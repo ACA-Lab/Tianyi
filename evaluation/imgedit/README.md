@@ -325,6 +325,12 @@ Run [Qwen Image Edit InSubject on C500](../../tianyi/platforms/MUXI_C500/qwen_ed
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_edit_insubject
 ```
 
+Run [FireRed Image Edit 1.0 on C500](../../tianyi/platforms/MUXI_C500/firered_image_edit_1/README.md) with the original RGB inputs and 20 denoising steps. Its evaluation runs the BF16 Judge with CPU SDPA.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model firered_image_edit_1
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh
