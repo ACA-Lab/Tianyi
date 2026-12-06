@@ -16,6 +16,7 @@ def main():
         required=True,
         choices=(
             "boreal_qwen_image",
+            "city96_flux_lite_8b_alpha_q4_k_s",
             "city96_qwen_image_q4_k_m",
             "qwen_image",
             "qwen_image_2512",
