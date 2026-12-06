@@ -88,7 +88,7 @@ def framewise_background():
     module.background_consistency = chunked
 
 
-def main():
+def main(*, configure=None):
     import torch
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -116,6 +116,8 @@ def main():
     import vbench
     from vbench import VBench
 
+    if configure is not None:
+        configure()
     if args.framewise_background:
         framewise_background()
     full_info = json.loads(

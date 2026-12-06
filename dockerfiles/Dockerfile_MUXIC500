@@ -1,3 +1,15 @@
+FROM mx-model-adapter:3.5.3 AS detectron_build
+
+# VBench's Detectron2 extension uses CPU operators and the PyTorch 2.8 C++ ABI.
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/build-torch \
+    --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu \
+    && curl -fsSL https://codeload.github.com/facebookresearch/detectron2/tar.gz/refs/tags/v0.6 -o /tmp/detectron2.tgz \
+    && mkdir /tmp/detectron2 \
+    && tar -xzf /tmp/detectron2.tgz -C /tmp/detectron2 --strip-components=1 \
+    && sed -i 's/interp=Image.LINEAR/interp=Image.Resampling.BILINEAR/' /tmp/detectron2/detectron2/data/transforms/transform.py \
+    && PYTHONPATH=/opt/build-torch FORCE_CUDA=0 CC=/usr/bin/gcc CXX=/usr/bin/g++ MAX_JOBS=2 \
+        python3 -m pip wheel --no-build-isolation --no-deps --wheel-dir /opt/wheels /tmp/detectron2
+
 FROM mx-model-adapter:3.5.3
 
 RUN python3 -m pip install --no-cache-dir --no-deps \
@@ -257,3 +269,28 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffuse
     diffusers==0.35.2 \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.53 \
     transformers==4.53.3 tokenizers==0.21.4
+
+COPY modelscope142-lazy-dataset.patch /tmp/modelscope142-lazy-dataset.patch
+RUN target=/opt/tianyi/modelscope142 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$target" \
+        modelscope==1.4.2 open-clip-torch==2.20.0 timm==0.9.16 ftfy==6.3.1 wcwidth==0.2.13 \
+        addict==2.4.0 gast==0.7.0 yapf==0.43.0 jsonplus==0.8.0 simplejson==4.1.2 \
+        sortedcontainers==2.4.0 python-dateutil==2.9.0.post0 setuptools==79.0.1 platformdirs==4.11.11 tomli==2.4.1 \
+        pytorch-lightning==1.9.5 torchmetrics==0.11.4 lightning-utilities==0.10.1 \
+    && patch -p1 -d "$target" < /tmp/modelscope142-lazy-dataset.patch \
+    && rm /tmp/modelscope142-lazy-dataset.patch
+
+COPY requirements-vbench.txt evaluator-sources.env /tmp/
+COPY --from=detectron_build /opt/wheels /tmp/detectron
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+RUN sed -E '/^(torch|torchvision)==/d' /tmp/requirements-vbench.txt >/tmp/vbench-venv.txt \
+    && python3 -m venv --without-pip --system-site-packages /opt/tianyi/vbench-runtime \
+    && /opt/tianyi/vbench-runtime/bin/python3 -m pip install --no-cache-dir -r /tmp/vbench-venv.txt \
+    && /opt/tianyi/vbench-runtime/bin/python3 -m pip install --no-cache-dir --no-deps /tmp/detectron/*.whl \
+    && /opt/tianyi/vbench-runtime/bin/python3 -m pip show torch | grep -Fx 'Version: 2.8.0+metax3.5.3.9'
+RUN . /tmp/evaluator-sources.env \
+    && mkdir /opt/dino \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/dino/tar.gz/$DINO_REVISION" -o /tmp/dino.tar.gz \
+    && tar -xf /tmp/dino.tar.gz -C /opt/dino --strip-components=1 --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
+    && rm -rf /tmp/detectron /tmp/dino.tar.gz /tmp/evaluator-sources.env /tmp/requirements-vbench.txt /tmp/vbench-venv.txt

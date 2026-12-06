@@ -11,3 +11,13 @@ The launcher generates one video for each of the 15 frozen prompts, with seeds 4
 The judges run in the shared `a100-cu117-vbench` image and retrieve the frozen public judge weights on first use. The text-to-video dimensions also use GRIT with Detectron2 v0.6, UMT, Tag2Text, ViCLIP and BERT. The color metric follows the recorded zero-detection rule: if the official implementation finds no target object in any selected clip, the dimension score is zero by default. EchoShot keeps that score undefined and averages the defined dimensions. [VBench checkpoints](https://huggingface.co/dc-ai/vbench_pretrained_models/tree/d6ddad44430e861088ae49409dac073d04dc7e12) · [BERT checkpoint](https://huggingface.co/google-bert/bert-base-uncased/tree/86b5e0934494bd15c9632b12f734a8a67f723594)
 
 MobileWan uses the archived [50-prompt subset](fixtures50.json), with seeds 42 through 91. Its outputs are written under `outputs/mobilewan/vbench-t2v50/`.
+
+## MetaX C500
+
+With the shared C500 image and an allocated render node, run the native ModelScope model on the same 15 prompts. Inference and VBench scoring use the allocated card in sequence.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model modelscope_damo_t2v_native
+```
+
+The metrics and videos are written under `outputs/modelscope_damo_t2v_native/vbench-t2v15-muxic500/`. Pass `--score-only` to evaluate videos already present in the output directory.

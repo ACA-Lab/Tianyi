@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def evaluate_variant(model, dest, options, *, variant=None):
+def write_requests(dest, options):
     dest.mkdir(parents=True, exist_ok=True)
     sample_count = options.get("vbench_sample_count", 15)
     fixture_file = (
@@ -32,6 +32,11 @@ def evaluate_variant(model, dest, options, *, variant=None):
             if layouts is not None:
                 req["layout"] = layouts[row["fixture_id"]]
             file.write(json.dumps(req) + "\n")
+
+
+def evaluate_variant(model, dest, options, *, variant=None):
+    write_requests(dest, options)
+    sample_count = options.get("vbench_sample_count", 15)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(dest)}
     subprocess.run(
         [
@@ -55,7 +60,12 @@ def evaluate_variant(model, dest, options, *, variant=None):
         f"evaluation.vbench_t2v.{score_module}",
     ]
     if sample_count != 15:
-        cmd.extend(["--fixtures", f"/workspace/evaluation/vbench_t2v/{fixture_file}"])
+        cmd.extend(
+            [
+                "--fixtures",
+                f"/workspace/evaluation/vbench_t2v/fixtures{sample_count}.json",
+            ]
+        )
     if dimensions := options.get("vbench_assigned_dimensions"):
         cmd.extend(["--assigned-dimensions", *dimensions])
     if metric := options.get("vbench_metric"):
