@@ -26,12 +26,12 @@ def center_pair(source, reference):
     return Image.fromarray(pixels), target
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     torch.set_num_threads(4)
     model = infer.load_model()
     manifest = Path(__file__).parents[1] / "set14_sr/images.jsonl"
