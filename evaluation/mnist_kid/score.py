@@ -59,20 +59,24 @@ def score(generated, reference):
     )
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(
         description="Compute unbiased cubic MMD on 128-dimensional digit features."
     )
     parser.add_argument("--images", type=Path, required=True)
     parser.add_argument("--count", type=int, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--classifier", type=Path, required=device != "cuda")
     args = parser.parse_args()
     if args.count < 2:
         parser.error("Unbiased MMD needs at least two generated images")
     torch.use_deterministic_algorithms(True)
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = False
-    generated, reference, correct = extract(args.images, args.count, SEED)
+    if device == "cuda":
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
+    generated, reference, correct = extract(
+        args.images, args.count, SEED, device=device, classifier=args.classifier
+    )
     metrics, estimates, subsets, bootstrap = score(generated, reference)
     metrics.update(
         generated_count=len(generated),
