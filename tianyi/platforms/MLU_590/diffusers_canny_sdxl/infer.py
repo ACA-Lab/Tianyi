@@ -3,22 +3,12 @@
 from pathlib import Path
 
 from tianyi.models.image_to_image import run_cli
-from tianyi.platforms.MLU_590.controlnet import configure
+from tianyi.platforms.MLU_590.sdxl_controlnet import (
+    generate_from_map,
+    load_dpm_pipeline,
+)
 
 CONFIG = Path(__file__).resolve().parents[3] / "models/diffusers_canny_sdxl/config.json"
-
-
-def load_dpm_pipeline(config):
-    configure()
-    from tianyi.models.sdxl_controlnet import load_dpm_pipeline as load
-
-    return load(config, device="mlu:0")
-
-
-def generate_from_map(pipe, request, sampling):
-    from tianyi.models.sdxl_controlnet import generate_from_map as generate
-
-    generate(pipe, request, sampling, generator_device="mlu:0")
 
 
 if __name__ == "__main__":
