@@ -15,3 +15,16 @@ RUN python3 -m pip install --no-cache-dir --no-deps \
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lcm-sdxl \
     accelerate==1.15.0 huggingface-hub==0.36.2 peft==0.21.0 \
     safetensors==0.8.0 tokenizers==0.21.4 transformers==4.51.3
+
+ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/1fee8827cb8160c85d96c375413ac590311525dc /tmp/comfyui.tar.gz
+RUN printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b870832 /tmp/comfyui.tar.gz | sha256sum -c - \
+    && mkdir -p /opt/ComfyUI \
+    && tar -xzf /tmp/comfyui.tar.gz --strip-components=1 -C /opt/ComfyUI \
+    && rm /tmp/comfyui.tar.gz \
+    && python3 -m pip install --no-cache-dir --target /opt/tianyi/comfyui \
+    comfyui-frontend-package==1.53.6 comfyui-workflow-templates==0.1.81 \
+    comfyui-embedded-docs==0.2.6 aiohttp==3.12.15 yarl==1.20.1 \
+    alembic==1.16.5 SQLAlchemy==2.0.43 av==14.2.0 \
+    pydantic==2.11.7 pydantic-settings==2.10.1 trampoline==0.1.2 \
+    && python3 -m pip install --no-cache-dir --no-deps \
+    --target /opt/tianyi/comfyui torchsde==0.2.6

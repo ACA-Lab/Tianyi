@@ -311,6 +311,7 @@ def run_image_workflow(
     save_node="21",
     output_key="images",
     encode=None,
+    server_args=(),
 ):
     nodes = (image_node,) if isinstance(image_node, str) else image_node
     requests = image_requests(
@@ -341,8 +342,9 @@ def run_image_workflow(
             (work / "input" / audio["filename"]).write_bytes(data)
         if prepare_adapter:
             prepare_adapter(work, config)
+        args = [*config["server_args"], *server_args]
         with comfy_server(
-            work, config["server_args"], legacy=config.get("legacy_server", False)
+            work, args, legacy=config.get("legacy_server", False)
         ) as server:
             for i, request in enumerate(requests):
                 if configure_input:

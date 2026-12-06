@@ -19,6 +19,7 @@ def main(
         "flux1_fill_dev",
         "dreamer_sdxl_controlnet_inpaint",
         "lcm_lora_sdxl",
+        "qwen_image_edit_2509_fusion",
     ),
     benchmark="imgedit",
 ):
