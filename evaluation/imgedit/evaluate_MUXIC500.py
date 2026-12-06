@@ -21,6 +21,7 @@ def main(
         "lcm_lora_sdxl",
         "qwen_image_edit_2509_fusion",
         "qwen_edit_relight",
+        "qwen_edit_2509_photous",
     ),
     benchmark="imgedit",
 ):
