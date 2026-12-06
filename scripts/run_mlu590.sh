@@ -159,6 +159,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/flashvsr:/opt/tianyi/flashvsr/examples/WanVSR:/opt/tianyi/wan21-vae:/opt/tianyi/comfy-ltx:/opt/tianyi/imdb2/deps:/workspace)
         shift
         ;;
+    --arm-nss)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e NSS_TARGET_DEVICE=mlu:0
+            -e PYTHONPATH=/opt/tianyi/arm-nss:/workspace)
+        shift
+        ;;
     --facexlib)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

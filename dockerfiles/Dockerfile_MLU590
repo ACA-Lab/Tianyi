@@ -1325,4 +1325,19 @@ RUN . /tmp/model-sources.env \
 RUN mkdir -p /opt/tianyi/qwen-image-headshotx \
     && ln -s /opt/tianyi/hunyuan-video15/deps/transformers /opt/tianyi/qwen-image-headshotx/
 
+ARG ARM_NSS_REVISION=cd738f23af990c53260e2b3aeb104bc091541e96
+COPY arm-nss_MLU590.patch /tmp/
+RUN root=/opt/tianyi/arm-nss && mkdir -p "$root" \
+    && source="neural-graphics-model-gym-$ARM_NSS_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/arm/neural-graphics-model-gym/tar.gz/$ARM_NSS_REVISION" -o /tmp/arm-nss.tgz \
+    && tar -xzf /tmp/arm-nss.tgz -C "$root" --strip-components=2 "$source/src/ng_model_gym" \
+    && tar -xOzf /tmp/arm-nss.tgz "$source/LICENSE.md" > "$root/LICENSE.md" \
+    && tar -xzf /tmp/arm-nss.tgz -C "$root" --strip-components=1 "$source/LICENSES" \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/arm-nss_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        torchmetrics==1.8.2 lpips==0.1.4 torcheval==0.0.7 torchao==0.12.0 \
+        lightning-utilities==0.11.9 slangtorch==1.3.22 \
+        rich==13.9.3 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
+    && rm /tmp/arm-nss.tgz /tmp/arm-nss_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
