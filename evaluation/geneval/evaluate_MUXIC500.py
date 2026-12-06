@@ -23,6 +23,7 @@ def main():
             "calcuis_hidream_i1_full_q4_k_m",
             "calcuis_lumina2_q4_k_m",
             "falai_flux2_dev_turbo_q8_0",
+            "flux_cinestill",
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
             "qwen_image",
