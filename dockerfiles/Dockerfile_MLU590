@@ -968,4 +968,15 @@ RUN root=/opt/tianyi/mmlu-tr581 \
     && PYTHONPATH="$root:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
         'import regex; from lm_eval.models.huggingface import HFLM; from transformers import T5GemmaForConditionalGeneration'
 
+COPY video-sources.env comfy-edit-plugins.env /tmp/
+RUN . /tmp/video-sources.env && . /tmp/comfy-edit-plugins.env \
+    && root=/opt/tianyi/pig-encoder \
+    && mkdir -p "$root/comfy" "$root/nodes/calcuis-gguf" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_REVISION" \
+        | tar -xz -C "$root/comfy" --strip-components=1 \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/calcuis/gguf/tar.gz/$CALCUIS_GGUF_REVISION" \
+        | tar -xz -C "$root/nodes/calcuis-gguf" --strip-components=1 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        comfy-aimdo==0.5.5 comfy-kitchen==0.2.35
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

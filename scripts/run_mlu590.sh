@@ -29,6 +29,13 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e PYTHONPATH=/opt/tianyi/mast3r/deps:/workspace)
         shift
         ;;
+    --pig-encoder)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES= -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TRITON_CACHE_DIR=/tmp/pig-triton-cache
+            -e PYTHONPATH=/opt/tianyi/pig-encoder/deps:/opt/tianyi/pig-encoder/comfy:/opt/tianyi/pig-encoder/nodes:/opt/tianyi/mast3r/deps:/workspace)
+        shift
+        ;;
     --anigan-stylegan-score)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/pool3-fid:/workspace

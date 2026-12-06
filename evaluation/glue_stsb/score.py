@@ -26,7 +26,7 @@ def score(rows):
     }
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(
         description="Score all GLUE STS-B validation pairs"
     )
@@ -36,7 +36,7 @@ def main():
     parquet = hf_hub_download(
         DATASET, VALIDATION, revision=REVISION, repo_type="dataset"
     )
-    encode = import_module(f"tianyi.models.{args.model}.infer").load_encoder()
+    encode = import_module(f"{model_package}.{args.model}.infer").load_encoder()
     rows = []
     for sample in pq.read_table(parquet).to_pylist():
         seed = 42 + sample["idx"]
