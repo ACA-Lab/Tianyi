@@ -6,7 +6,11 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RUNTIMES = {"clip_vit_l14": "--clip-retrieval", "siglip_so400m_384": "--siglip"}
+RUNTIMES = {
+    "clip_vit_l14": "--clip-retrieval",
+    "metaclip_h14": "--inat-retrieval",
+    "siglip_so400m_384": "--inat-retrieval",
+}
 
 
 def main():
