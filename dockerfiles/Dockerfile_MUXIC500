@@ -159,3 +159,12 @@ RUN root=/opt/tianyi/qwen2vl-flux \
         transformers==4.45.0 tokenizers==0.20.3 diffusers==0.30.1 \
         accelerate==0.33.0 protobuf==4.23.4 sentencepiece==0.2.0 \
     && rm /tmp/qwen2vl-flux.tgz /tmp/qwen2vl-flux-a100.patch
+
+RUN root=/opt/tianyi/finegrain-placement \
+    && revision=2b2af644d4420728541baf7ceef125e10708c800 \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/finegrain-ai/finegrain-toolbox/tar.gz/$revision" -o /tmp/finegrain.tgz \
+    && tar -xzf /tmp/finegrain.tgz -C "$root" --strip-components=1 "finegrain-toolbox-$revision/src" \
+    && rm /tmp/finegrain.tgz \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pillow==12.3.0 protobuf==5.29.5 tokenizers==0.22.1 sentencepiece==0.2.2 safetensors==0.8.0
