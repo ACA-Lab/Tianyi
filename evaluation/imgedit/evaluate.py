@@ -3,6 +3,7 @@
 import argparse
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,8 +27,12 @@ def main(
         help="Run the first source image and its Judge assessment",
     )
     args = p.parse_args()
+    from evaluation.imgedit._benchmark import EXCLUSIONS
+
+    excluded = EXCLUSIONS.get(args.model, ()) if benchmark == "imgedit" else ()
+    count = 50 - len(excluded)
     directory = (args.output_dir or Path("outputs") / args.model) / (
-        f"{benchmark}-smoke" if args.smoke else f"{benchmark}50"
+        f"{benchmark}-smoke" if args.smoke else f"{benchmark}{count}"
     )
     directory.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
@@ -41,6 +46,8 @@ def main(
     )
     if (ROOT / descriptions).is_file():
         benchmark_args.extend(["--source-descriptions", str(descriptions)])
+    if excluded:
+        benchmark_args.extend(["--exclude", *map(str, excluded)])
     subprocess.run(
         [
             launcher,
@@ -76,4 +83,5 @@ def main(
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
     main()

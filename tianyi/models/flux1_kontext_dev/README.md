@@ -1,6 +1,6 @@
 # FLUX.1 Kontext Dev
 
-The A100 run used the BF16 checkpoint, model CPU offload, 28 denoising steps and guidance scale 2.5. It resized the RGB input to 512 × 512 and let the pipeline choose the output dimensions. The launcher downloads the pinned model from ModelScope. [Model and license](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/tree/5c690de7673c75afa6fa81d0f5f198216f088d33) · [Weights](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev/tree/5c690de7673c75afa6fa81d0f5f198216f088d33)
+The A100 run used the BF16 checkpoint, model CPU offload, 28 denoising steps and guidance scale 2.5. The pipeline receives the original RGB image and chooses its working resolution. The launcher downloads the pinned model from ModelScope. [Model and license](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/tree/5c690de7673c75afa6fa81d0f5f198216f088d33) · [Weights](https://modelscope.cn/models/black-forest-labs/FLUX.1-Kontext-dev/tree/5c690de7673c75afa6fa81d0f5f198216f088d33)
 
 ```bash
 bash tianyi/models/flux1_kontext_dev/run.sh --image /outputs/input.jpg \
@@ -8,4 +8,4 @@ bash tianyi/models/flux1_kontext_dev/run.sh --image /outputs/input.jpg \
 python3 evaluation/imgedit/evaluate.py --model flux1_kontext_dev
 ```
 
-The 50-image run `M000225-edit-27` scored **3.49/5 (0.698)**. The CSV retains **3.41/5 (0.682)** from the earlier 47-image subset `M000225-edit47-03`, which excluded cases 433, 1020 and 1026. [ImgEdit evaluation](../../../evaluation/imgedit/README.md)
+The evaluator uses the 47 cases from `M000225-edit47-03`, which scored **3.41/5 (0.682)**. It preserves the original seeds and omits cases 433, 1020 and 1026. [ImgEdit evaluation](../../../evaluation/imgedit/README.md)

@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,7 +32,13 @@ def main():
     if options.get("imgedit_slow_processor"):
         score.append("--slow-processor")
 
-    output = (args.output_dir or Path("outputs") / args.model) / "imgedit50-mlu590"
+    from evaluation.imgedit._benchmark import EXCLUSIONS
+
+    excluded = EXCLUSIONS.get(args.model, ())
+    count = 50 - len(excluded)
+    output = (
+        args.output_dir or Path("outputs") / args.model
+    ) / f"imgedit{count}-mlu590"
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     prepare = [CONTAINER, "-m", "evaluation.imgedit._benchmark", "50"]
@@ -42,6 +49,8 @@ def main():
     if (ROOT / sources).is_file():
         prepare.extend(["--source-descriptions", sources])
 
+    if excluded:
+        prepare.extend(["--exclude", *map(str, excluded)])
     subprocess.run(prepare, env=env, check=True)
     subprocess.run(
         [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
@@ -50,4 +59,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
     main()

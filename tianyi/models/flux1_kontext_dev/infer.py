@@ -11,6 +11,8 @@ from tianyi.models.kontext_dev.model import load_base
 
 def load_pipeline(config):
     torch.set_num_threads(4)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = True
     pipe = load_base()
     pipe.enable_model_cpu_offload()
     return pipe
@@ -19,7 +21,7 @@ def load_pipeline(config):
 @torch.inference_mode()
 def edit(pipe, request, sampling):
     with Image.open(request["image"]) as source:
-        image = source.convert("RGB").resize((512, 512))
+        image = source.convert("RGB")
     generator = torch.Generator("cpu").manual_seed(request["seed"])
     result = pipe(
         prompt=request["prompt"], image=image, generator=generator, **sampling
