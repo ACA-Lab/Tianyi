@@ -11,6 +11,7 @@ SHARED_CPU_MODELS = (
     "google_ddpm_celebahq",
     "google_ddpm_church",
     "google_ddpm_ema_celebahq",
+    "google_ddpm_ema_church",
     "shoe_generator",
     "modern_architecture_32",
     "pixel_art_jrpg_background",
