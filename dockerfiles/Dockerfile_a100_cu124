@@ -6855,3 +6855,15 @@ RUN root=/opt/tianyi/shaper \
         scikit-learn==1.7.2 joblib==1.6.0 threadpoolctl==3.7.0 torchdiffeq==0.2.5 omegaconf==2.3.1 \
     && rm -rf /tmp/shaper-wheels /tmp/shaper-inference.patch
 LABEL io.github.aca-lab.tianyi.shaper=1
+
+ARG CRAFTSMAN_REVISION=f87d6a54ef7e818581b1c97a2aa962dc731306a0
+COPY craftsman-inference.patch /tmp/craftsman-inference.patch
+RUN root=/opt/tianyi/craftsman \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HKUST-SAIL/CraftsMan3D/tar.gz/$CRAFTSMAN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/craftsman' '*/README.md' \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/craftsman-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 jaxtyping==0.2.28 typeguard==2.13.3 \
+    && rm /tmp/craftsman-inference.patch
+LABEL io.github.aca-lab.tianyi.craftsman=1

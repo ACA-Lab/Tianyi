@@ -1,0 +1,54 @@
+--- a/craftsman/pipeline.py
++++ b/craftsman/pipeline.py
+@@ -3,7 +3,6 @@
+ from typing import Callable, List, Optional, Union, Dict, Any
+ import PIL.Image
+ import trimesh
+-import rembg
+ import torch
+ import numpy as np
+ from huggingface_hub import hf_hub_download
+@@ -121,7 +120,7 @@
+                 do_remove = False
+             do_remove = do_remove or force
+             if do_remove:
+-                image = rembg.remove(image)
++                image = image.convert("RGBA")
+
+             # calculate the min bbox of the image
+             alpha = image.split()[-1]
+--- a/craftsman/models/conditional_encoders/clip_dinov2_encoder.py
++++ b/craftsman/models/conditional_encoders/clip_dinov2_encoder.py
+@@ -61,13 +61,13 @@
+                 self.clip_model: CLIPModel = CLIPModel.from_pretrained(self.cfg.pretrained_clip_name_or_path)
+             else:
+                 self.clip_model: CLIPModel = CLIPModel(config=ConditionalCLIPModel.config_class.from_pretrained(
+-                    "openai/clip-vit-large-patch14",
++                    "openai/clip-vit-large-patch14", revision="32bd64288804d66eefd0ccbe215aa642df71cc41",
+                 ))
+             if self.cfg.pretrained_dino_name_or_path is not None:
+                 self.dino_model: Dinov2Model = Dinov2Model.from_pretrained(self.cfg.pretrained_dino_name_or_path)
+             else:
+                 self.dino_model: Dinov2Model = Dinov2Model(config=ConditionalDinov2Model.config_class.from_pretrained(
+-                    "facebook/dinov2-base",
++                    "facebook/dinov2-base", revision="f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+                 ))
+         else:
+             if self.cfg.pretrained_clip_name_or_path == '':
+@@ -100,6 +100,7 @@
+         self.image_preprocess_clip = CLIPImageProcessor()
+         self.image_preprocess_dino = AutoImageProcessor.from_pretrained(
+             self.cfg.pretrained_dino_name_or_path if self.cfg.pretrained_dino_name_or_path is not None else "facebook/dinov2-base",
++            revision="f9e44c814b77203eaa57a6bdbbd535f21ede1415" if self.cfg.pretrained_dino_name_or_path is None else None,
+         )
+         self.transform_clip= transforms.Compose(
+             [
+--- a/craftsman/models/autoencoders/michelangelo_autoencoder.py
++++ b/craftsman/models/autoencoders/michelangelo_autoencoder.py
+@@ -1,5 +1,6 @@
+ from dataclasses import dataclass
+ import math
++import time
+
+ import torch
+ import numpy as np
