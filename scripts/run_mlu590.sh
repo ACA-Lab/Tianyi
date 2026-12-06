@@ -144,6 +144,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/multitalk/deps:/opt/tianyi/multitalk:/opt/tianyi/hdtf-syncnet:/workspace)
         shift
         ;;
+    --meissonic)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/meissonic:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

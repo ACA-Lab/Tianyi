@@ -507,4 +507,14 @@ RUN root=/opt/tianyi/multitalk && mkdir -p "$root/bin" /opt/tianyi/hdtf-syncnet 
     && ffmpeg=$(PYTHONPATH="$root/deps" "$MLU_SCORE_PYTHON" -c 'from imageio_ffmpeg import get_ffmpeg_exe; print(get_ffmpeg_exe())') \
     && ln -s "$ffmpeg" "$root/bin/ffmpeg"
 
+ARG MEISSONIC_MLU_REVISION=41338cee7c7539042fce53766036ed8a73ff70dd
+COPY meissonic_MLU590.patch /tmp/
+RUN root=/opt/tianyi/meissonic && mkdir -p "$root/src" \
+    && release="https://raw.githubusercontent.com/viiika/Meissonic/$MEISSONIC_MLU_REVISION" \
+    && for file in pipeline.py scheduler.py transformer.py; do \
+        curl -fsSL --retry 3 --max-time 60 "$release/src/$file" -o "$root/src/$file" || exit 1; \
+    done \
+    && curl -fsSL --retry 3 --max-time 60 "$release/LICENSE" -o "$root/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/meissonic_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
