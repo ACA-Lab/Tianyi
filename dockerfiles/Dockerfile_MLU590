@@ -525,4 +525,15 @@ RUN root=/opt/tianyi/diffusers040 \
         filelock==3.25.2 fsspec==2025.3.0 \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/longcat-image_MLU590.patch
 
+ARG LONGCAT_VIDEO_REVISION=6b3f4b8582a8bc3f20f795735f5383716c4ba794
+COPY longcat-video_MLU590.patch /tmp/
+RUN root=/opt/tianyi/longcat-video && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/meituan-longcat/LongCat-Video/tar.gz/$LONGCAT_VIDEO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/longcat_video' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/longcat-video_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        av==12.0.0 diffusers==0.35.1 einops==0.8.0 ftfy==6.2.0 \
+        huggingface-hub==0.36.0 loguru==0.7.3 peft==0.17.1 \
+        transformers==4.49.0 tokenizers==0.21.4
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

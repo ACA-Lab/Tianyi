@@ -10,6 +10,7 @@ from evaluation.vbench_i2v._judge_assets import REPO, REVISION, VBENCH_FILES, li
 from evaluation.vbench_i2v._score import decode_all_frames
 
 GRIT = {"object_class", "multiple_objects", "color", "spatial_relationship"}
+CLIP = {"appearance_style", "aesthetic_quality", "background_consistency"}
 VIDEO_TEXT_FILES = (
     "ViCLIP/ViClip-InternVid-10M-FLT.pth",
     "ViCLIP/bpe_simple_vocab_16e6.txt.gz",
@@ -96,6 +97,7 @@ def main(device="cuda"):
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--framewise-background", action="store_true")
+    parser.add_argument("--clip-on-mlu", action="store_true")
     parser.add_argument("--dynamic-degree-dir", type=Path)
     args = parser.parse_args()
     output = Path("/outputs")
@@ -143,9 +145,10 @@ def main(device="cuda"):
         info = work / (dim + "_official_info.json")
         info.write_text(json.dumps(rows, indent=2) + "\n")
         dest = work / ("out_" + dim)
-        judge = VBench(
-            torch.device(device) if dim in GRIT else device, str(info), str(dest)
-        )
+        judge_device = "cpu" if args.clip_on_mlu and dim not in CLIP else device
+        if dim in GRIT:
+            judge_device = torch.device(judge_device)
+        judge = VBench(judge_device, str(info), str(dest))
         try:
             judge.evaluate(
                 str(folder),

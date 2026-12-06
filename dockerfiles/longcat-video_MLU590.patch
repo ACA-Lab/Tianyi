@@ -1,0 +1,88 @@
+--- a/longcat_video/modules/attention.py
++++ b/longcat_video/modules/attention.py
+@@ -3,2 +3,3 @@
+ import torch
++from torch.nn.functional import scaled_dot_product_attention
+ import torch.nn as nn
+@@ -9,3 +10,2 @@
+ from .blocks import RMSNorm_FP32
+-from ..block_sparse_attention.bsa_interface import flash_attn_bsa_3d
+ from ..context_parallel.ulysses_wrapper import ulysses_wrapper
+@@ -57,3 +57,7 @@
+
+-        if self.enable_bsa and shape[0] > 1: # bsa will not be used in image training / sampling
++        if q.device.type == "mlu":
++            if self.enable_bsa:
++                raise NotImplementedError("MLU supports dense LongCat-Video attention")
++            x = scaled_dot_product_attention(q, k, v, scale=self.scale)
++        elif self.enable_bsa and shape[0] > 1: # bsa will not be used in image training / sampling
+             assert self.bsa_params is not None
+@@ -66,2 +70,3 @@
+             latent_shape_k = (Tk, H, W)
++            from ..block_sparse_attention.bsa_interface import flash_attn_bsa_3d
+             x = flash_attn_bsa_3d(q, k, v, latent_shape_q, latent_shape_k, **self.bsa_params)
+@@ -220,3 +225,18 @@
+
+-        if self.enable_flashattn3:
++        if q.device.type == "mlu":
++            # K and V pack all captions into one sequence. Slice each caption separately.
++            outputs = []
++            start = 0
++            assert sum(kv_seqlen) == k.shape[1] and q.shape[1] == B * N
++            for batch, length in enumerate(kv_seqlen):
++                query = q[:, batch * N : (batch + 1) * N].transpose(1, 2)
++                key = k[:, start : start + length].transpose(1, 2)
++                value = v[:, start : start + length].transpose(1, 2)
++                attention = scaled_dot_product_attention(
++                    query, key, value, scale=self.head_dim ** -0.5
++                )
++                outputs.append(attention.transpose(1, 2))
++                start += length
++            x = torch.cat(outputs, dim=1)
++        elif self.enable_flashattn3:
+             from flash_attn_interface import flash_attn_varlen_func
+--- a/longcat_video/modules/blocks.py
++++ b/longcat_video/modules/blocks.py
+@@ -158,3 +158,3 @@
+
+-        with amp.autocast('cuda', dtype=torch.float32):
++        with amp.autocast('mlu', enabled=False):
+             shift, scale = self.adaLN_modulation(t).unsqueeze(2).chunk(2, dim=-1) # [B, T, 1, C]
+--- a/longcat_video/modules/longcat_video_dit.py
++++ b/longcat_video/modules/longcat_video_dit.py
+@@ -81,3 +81,3 @@
+         # compute modulation params in fp32
+-        with amp.autocast(device_type='cuda', dtype=torch.float32):
++        with amp.autocast(device_type='mlu', enabled=False):
+             shift_msa, scale_msa, gate_msa, \
+@@ -100,3 +100,3 @@
+
+-        with amp.autocast(device_type='cuda', dtype=torch.float32):
++        with amp.autocast(device_type='mlu', enabled=False):
+             x = x + (gate_msa * x_s.view(B, -1, N//T, C)).view(B, -1, C) # [B, N, C]
+@@ -113,3 +113,3 @@
+         x_s = self.ffn(x_m)
+-        with amp.autocast(device_type='cuda', dtype=torch.float32):
++        with amp.autocast(device_type='mlu', enabled=False):
+             x = x + (gate_mlp * x_s.view(B, -1, N//T, C)).view(B, -1, C) # [B, N, C]
+@@ -311,3 +311,3 @@
+
+-        with amp.autocast(device_type='cuda', dtype=torch.float32):
++        with amp.autocast(device_type='mlu', enabled=False):
+             t = self.t_embedder(timestep.float().flatten(), dtype=torch.float32).reshape(B, N_t, -1)  # [B, T, C_t]
+--- a/longcat_video/pipeline_longcat_video.py
++++ b/longcat_video/pipeline_longcat_video.py
+@@ -26,4 +26,4 @@
+ def torch_gc():
+-    torch.cuda.empty_cache()
+-    torch.cuda.ipc_collect()
++    torch.mlu.empty_cache()
++    torch.mlu.synchronize()
+
+@@ -81 +81 @@
+-        self.device = "cuda"
++        self.device = "mlu"
+@@ -349,3 +349,3 @@
+         gc.collect()
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()

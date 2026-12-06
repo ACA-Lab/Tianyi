@@ -154,6 +154,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers040:/workspace)
         shift
         ;;
+    --longcat-video)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/longcat-video/deps:/opt/tianyi/longcat-video:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)
@@ -290,9 +295,13 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --vbench-t2v)
+    --vbench-t2v|--vbench-t2v-clip)
+        tf32=0
+        if [ "$1" = --vbench-t2v-clip ]; then
+            tf32=1
+        fi
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
-            -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
+            -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE="$tf32" -e OMP_NUM_THREADS=8)
         shift
         ;;
     --flux2|--flux2-kv|--wan-vace|--qwen-edit-causal|--vbench|--ltx|--comfy-ltx|--comfy-gguf)

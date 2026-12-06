@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", required=True, choices=("hunyuan_video15_lightx2v_distill",)
+        "--model",
+        required=True,
+        choices=("hunyuan_video15_lightx2v_distill", "longcat_video"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -37,21 +39,21 @@ def main():
     config = json.loads(
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
-    subprocess.run(
-        [
-            ROOT / "scripts/run_mlu590.sh",
-            "--vbench-t2v",
-            "-m",
-            "evaluation.vbench_t2v._score_MLU590",
-            "--expected-frames",
-            str(config["vbench_decoded_frames"]),
-            "--metric-name",
-            config["vbench_metric"],
-            "--framewise-background",
-        ],
-        env=env,
-        check=True,
-    )
+    clip_only = args.model == "longcat_video"
+    score = [
+        ROOT / "scripts/run_mlu590.sh",
+        "--vbench-t2v-clip" if clip_only else "--vbench-t2v",
+        "-m",
+        "evaluation.vbench_t2v._score_MLU590",
+        "--expected-frames",
+        str(config["vbench_decoded_frames"]),
+        "--metric-name",
+        config.get("vbench_metric", "vbench_macro_mean_16"),
+        "--framewise-background",
+    ]
+    if clip_only:
+        score.append("--clip-on-mlu")
+    subprocess.run(score, env=env, check=True)
 
 
 if __name__ == "__main__":
