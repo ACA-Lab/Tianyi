@@ -35,6 +35,7 @@ def main():
             "cyberpunk_anime_diffusion",
             "cyberrealistic_xl",
             "cyberrealistic_v6",
+            "dahi_puri",
             "dalle_3_xl_lora",
             "dgspitzer_art_diffusion",
             "dungeons_and_diffusion",
