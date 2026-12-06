@@ -259,6 +259,12 @@ Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calc
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model calcuis_qwen_image_edit_gguf
 ```
 
+Run [InstantX Qwen Image ControlNet Inpainting on C500](../../tianyi/platforms/MUXI_C500/instantx_qwen_controlnet_inpaint/README.md) with the same full-frame mask as A100.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model instantx_qwen_controlnet_inpaint
+```
+
 Run [Qwen Image Edit 2509 on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2509/README.md) on the same source images and instructions.
 
 ```sh
