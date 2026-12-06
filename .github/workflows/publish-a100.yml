@@ -102,13 +102,23 @@ jobs:
         run: |
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           printf '[worker.oci]\n  max-parallelism = 1\n' > "$RUNNER_TEMP/tianyi-buildkit.toml"
+          driver_options=()
+          if [[ "$RUNNER_ENVIRONMENT" == self-hosted ]]; then
+            driver_options+=(--driver-opt network=host)
+            for proxy in HTTP_PROXY HTTPS_PROXY NO_PROXY; do
+              if [[ -v "$proxy" ]]; then
+                driver_options+=(--driver-opt "\"env.$proxy=${!proxy}\"")
+              fi
+            done
+          fi
           docker buildx create --name tianyi-a100 --driver docker-container \
-            --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml"
+            --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml" "${driver_options[@]}"
       - name: Assemble the CUDA 12.4 image
         id: assembly
         if: inputs.cuda == 'cu124'
         env:
           NATIVE_TARGETS: ${{ join(fromJSON(needs.plan.outputs.targets), ' ') }}
+          BUILD_NETWORK: ${{ runner.environment == 'self-hosted' && 'host' || 'default' }}
         run: |
           contexts=()
           for target in $NATIVE_TARGETS; do
@@ -116,6 +126,7 @@ jobs:
           done
           assembly="$IMAGE-assembly-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           docker buildx build --builder tianyi-a100 --platform linux/amd64 \
+            --network "$BUILD_NETWORK" --build-arg HTTP_PROXY --build-arg HTTPS_PROXY --build-arg NO_PROXY \
             --push --provenance=false --progress plain "${contexts[@]}" \
             --cache-from "type=registry,ref=$IMAGE-buildcache" \
             --cache-from "type=registry,ref=$IMAGE-isotropic3d_build-cache" \
