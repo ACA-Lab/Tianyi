@@ -1,6 +1,6 @@
 # SDXL Anime V5.2 on MetaX C500
 
-SDXL Anime V5.2 is a text-to-image checkpoint for anime illustrations. C500 and A100 share the FP16 loader and the checkpoint's SDXL text encoders and tokenizers. Both use 1024 × 1024 output, 25 Euler Ancestral steps, guidance 7.0, and the same negative prompt. C500 uses MACA's A100-compatible CUDA generator. [Published checkpoint](https://huggingface.co/bdsqlsz/stable-diffusion-xl-anime-V5/tree/094e4ca7b4a3ad6ba7a408a0fd347c53e5e49094)
+SDXL Anime V5.2 is a text-to-image checkpoint for anime illustrations. C500 and A100 share the FP16 loader and the SDXL Base 1.0 text encoders and tokenizers. Both use 1024 × 1024 output, 25 Euler Ancestral steps, guidance 7.0, and the same negative prompt. C500 uses MACA's A100-compatible CUDA generator. [Published checkpoint](https://huggingface.co/bdsqlsz/stable-diffusion-xl-anime-V5/tree/094e4ca7b4a3ad6ba7a408a0fd347c53e5e49094)
 
 ## Inference
 
