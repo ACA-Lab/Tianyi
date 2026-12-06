@@ -109,6 +109,12 @@ Run [Qwen Image Edit 2509 on C500](../../tianyi/platforms/MUXI_C500/qwen_image_e
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit_2509
 ```
 
+Run [Qwen Image Edit 2511 on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2511/README.md) on the same source images and instructions.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit_2511
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh

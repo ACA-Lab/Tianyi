@@ -26,6 +26,7 @@ def main(
         "qwen_edit_general_remover",
         "joyfox_qwen_meitu",
         "qwen_image_edit_2509",
+        "qwen_image_edit_2511",
     ),
     benchmark="imgedit",
 ):
