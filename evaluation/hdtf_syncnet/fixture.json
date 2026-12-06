@@ -1,0 +1,13 @@
+{
+  "repo_id": "global-optima-research/HDTF",
+  "revision": "6f9ed465f761b8378c690be4f86f090634281584",
+  "clip": "RD_Radio10_000_1944_2024.mp4",
+  "zip_range": {
+    "offset": 3125263878,
+    "length": 169974,
+    "sha256": "71067c15e226a2770cbc5a16dca974087b07f978ee0880c21b5ad3cba775b082",
+    "stored": false
+  },
+  "reference_sha256": "d9db7522578aa6a2448084d8e36ad5a36a43bd2b3a6133da71056dde34600a3d",
+  "audio_sha256": "bc1b6f6fcba7c507eec4fb48e558276ed6cb3f9ec157e1350e7c8e55e0e0d5e3"
+}

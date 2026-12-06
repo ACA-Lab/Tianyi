@@ -137,6 +137,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/steadydancer-gguf/deps:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --multitalk)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card"
+            --device /dev/cambricon_gdr -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            -e PYTHONPATH=/opt/tianyi/multitalk/deps:/opt/tianyi/multitalk:/opt/tianyi/hdtf-syncnet:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

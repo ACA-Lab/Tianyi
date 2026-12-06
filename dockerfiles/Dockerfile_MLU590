@@ -486,4 +486,25 @@ RUN root=/opt/tianyi/torchvision015/torchvision015 && mkdir -p "$root/transforms
         curl -fsSL --retry 3 --max-time 60 "$url/$file" -o "$root/$file" || exit 1; \
     done
 
+ARG MULTITALK_REVISION=c1ad84009b99ed36c97ab18e4517ca5f98692438
+ARG SYNCNET_REVISION=907c0b579c2e2d83f0eae1b2ac9e720cde4e5623
+COPY multitalk_MLU590.patch hdtf-syncnet_MLU590.patch /tmp/
+RUN root=/opt/tianyi/multitalk && mkdir -p "$root/bin" /opt/tianyi/hdtf-syncnet \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/MeiGen-AI/MultiTalk/tar.gz/$MULTITALK_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/generate_multitalk.py' '*/src' '*/wan' \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/multitalk_MLU590.patch \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/joonson/syncnet_python/tar.gz/$SYNCNET_REVISION" \
+        | tar xz -C /opt/tianyi/hdtf-syncnet --strip-components=1 --wildcards \
+            '*/LICENSE.md' '*/SyncNetInstance.py' '*/SyncNetModel.py' '*/run_pipeline.py' '*/detectors' \
+    && patch --fuzz=0 -d /opt/tianyi/hdtf-syncnet -p1 < /tmp/hdtf-syncnet_MLU590.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.57.0 diffusers==0.36.0 tokenizers==0.22.1 numpy==1.26.4 \
+        easydict==1.13 librosa==0.11.0 soundfile==0.13.1 pyloudnorm==0.1.1 \
+        numba==0.64.0 llvmlite==0.46.0 soxr==1.0.0 scipy==1.15.3 \
+        imageio==2.37.0 imageio-ffmpeg==0.6.0 scikit-image==0.25.2 tifffile==2025.5.10 \
+        lazy-loader==0.4 future==1.0.0 av==17.1.0 opencv-python-headless==4.12.0.88 \
+        scenedetect==0.6.7.1 python-speech-features==0.6 click==8.1.8 tqdm==4.70.1 \
+    && ffmpeg=$(PYTHONPATH="$root/deps" "$MLU_SCORE_PYTHON" -c 'from imageio_ffmpeg import get_ffmpeg_exe; print(get_ffmpeg_exe())') \
+    && ln -s "$ffmpeg" "$root/bin/ffmpeg"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
