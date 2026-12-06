@@ -133,6 +133,12 @@ Run [FLUX.2 Klein 4B FP8 on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_4
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_4b_fp8_edit
 ```
 
+Run [FLUX.2 Klein 9B on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_9b_edit/README.md) with access to the gated checkpoint.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_9b_edit
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash
