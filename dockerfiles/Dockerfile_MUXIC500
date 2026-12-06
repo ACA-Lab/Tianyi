@@ -168,3 +168,11 @@ RUN root=/opt/tianyi/finegrain-placement \
     && rm /tmp/finegrain.tgz \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         pillow==12.3.0 protobuf==5.29.5 tokenizers==0.22.1 sentencepiece==0.2.2 safetensors==0.8.0
+
+RUN root=/opt/tianyi/umo \
+    && revision=0dc40c80d7b357c329fb73422dc7856ed625352c \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/VectorSpaceLab/OmniGen2/tar.gz/$revision" -o /tmp/omnigen2.tgz \
+    && tar -xzf /tmp/omnigen2.tgz -C "$root" --strip-components=1 \
+        "OmniGen2-$revision/omnigen2" "OmniGen2-$revision/LICENSE" \
+    && rm /tmp/omnigen2.tgz
