@@ -1,0 +1,56 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -47,6 +47,7 @@
+ zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
+ fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
+ neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
++flux2_edit = os.environ.get("TIANYI_MLU_FLUX2_EDIT") == "1"
+ if TYPE_CHECKING:
+     from comfy.model_patcher import ModelPatcher
+
+@@ -1423,7 +1424,7 @@
+         return torch.cuda.current_stream()
+     elif is_device_xpu(device):
+         return torch.xpu.current_stream()
+-    elif is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina):
++    elif is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina or flux2_edit):
+         return torch.mlu.current_stream(device)
+     else:
+         return None
+@@ -1547,7 +1548,7 @@
+         s = ss[stream_counter]
+         stream_counters[device] = stream_counter
+         return s
+-    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina)):
++    elif is_device_xpu(device) or (is_device_type(device, "mlu") and not (ltx_fp8 or zeta_chroma or fuzzyhazel or neta_lumina or flux2_edit)):
+         accelerator = torch.xpu if is_device_xpu(device) else torch.mlu
+         ss = []
+         for k in range(NUM_STREAMS):
+--- a/comfy/ldm/flux/math.py
++++ b/comfy/ldm/flux/math.py
+@@ -27,7 +27,10 @@
+     mlu = wan_push_in and pos.device.type == "mlu"
+     if mlu:
+         device = pos.device
+-    elif not comfy.model_management.supports_fp64(pos.device):
++    elif (
++        comfy.model_management.flux2_edit and pos.device.type == "mlu"
++        and dim == 32 and theta == 2000
++    ) or not comfy.model_management.supports_fp64(pos.device):
+         device = torch.device("cpu")
+     else:
+         device = pos.device
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -534,6 +534,11 @@
+         base = t
+         if exponent.device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
+             base = torch.full_like(exponent, t)
++        if (
++            comfy.model_management.flux2_edit and exponent.device.type == "mlu"
++            and head_dim == 128 and t == 1_000_000.0 and rope_scale is None and rope_dims is None
++        ):
++            base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
+         inv_freq = 1.0 / (base ** exponent)
+
+         if rope_scale is not None:
