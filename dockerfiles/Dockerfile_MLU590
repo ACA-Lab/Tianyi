@@ -1295,4 +1295,13 @@ RUN . /tmp/model-sources.env \
     && printf '%s  %s\n' 'dfac5ca02891f3d7061f54b1410db65d1dfb91e558bee93ca571ee1ed066dbf3' "$root/patch_diffusers.py" | sha256sum -c - \
     && curl -fsSL --retry 3 https://raw.githubusercontent.com/Lightricks/LTX-2/c1b4675863c07c59c92e502446cccdaedbe5889c/LICENSE -o "$root/LICENSE"
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/ldm3d-sr && mkdir -p "$root" \
+    && source="https://raw.githubusercontent.com/huggingface/diffusers/$LDM3D_SR_PIPELINE_REVISION" \
+    && pipeline="$root/pipeline_stable_diffusion_upscale_ldm3d.py" \
+    && curl -fsSL --retry 3 "$source/examples/community/pipeline_stable_diffusion_upscale_ldm3d.py" -o "$pipeline" \
+    && printf '%s  %s\n' '5a093b10323d4b2604c6b33219f625dfa91eb7d3c1c4d246d30786916aee8a27' "$pipeline" | sha256sum -c - \
+    && sed -i 's/from diffusers.pipelines.stable_diffusion_ldm3d.pipeline_stable_diffusion_ldm3d import/from tianyi.platforms.MLU_590.ldm3d_sr.outputs import/' "$pipeline" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

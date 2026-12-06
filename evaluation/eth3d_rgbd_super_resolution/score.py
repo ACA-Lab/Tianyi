@@ -11,7 +11,6 @@ from PIL import Image
 from scipy.ndimage import distance_transform_edt
 
 from evaluation.eth3d_scene_depth.data import scenes
-from tianyi.models.ldm3d_sr.infer import load_model, upscale
 
 
 def conditions(path, reference):
@@ -57,13 +56,15 @@ def measure(rgb, depth, rgb_target, depth_target, valid):
     }
 
 
-def main():
+def main(load=None):
+    from tianyi.models.ldm3d_sr.infer import load_model, upscale
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["ldm3d_sr"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     torch.set_num_threads(4)
-    model = load_model()
+    model = (load or load_model)()
     rows = []
     for scene, views in scenes(args.output_dir / "inputs"):
         location = "indoor" if scene in ("office", "electro", "kicker") else "outdoor"
