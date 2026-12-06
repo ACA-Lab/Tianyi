@@ -55,6 +55,12 @@ Run [FLUX.1 Fill Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_fill_dev/RE
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_fill_dev
 ```
 
+For [Dreamer SDXL ControlNet Inpaint on C500](../../tianyi/platforms/MUXI_C500/dreamer_sdxl_controlnet_inpaint/README.md), the original RGB source is the ControlNet input.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model dreamer_sdxl_controlnet_inpaint
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh

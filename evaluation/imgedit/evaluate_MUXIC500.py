@@ -17,6 +17,7 @@ def main(
         "sd2_inpainting",
         "sd_turbo_img2img",
         "flux1_fill_dev",
+        "dreamer_sdxl_controlnet_inpaint",
     ),
     benchmark="imgedit",
 ):
