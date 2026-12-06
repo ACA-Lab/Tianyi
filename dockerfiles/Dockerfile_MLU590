@@ -145,14 +145,16 @@ RUN . /tmp/video-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$package" \
         antlr4-python3-runtime==4.9.3 gguf==0.19.0 huggingface-hub==0.36.0 \
         omegaconf==2.3.1 prometheus-client==0.21.1 tokenizers==0.22.1 \
-    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/lightx2v:/workspace\nexport PLATFORM=cambricon_mlu DTYPE=BF16 SENSITIVE_LAYER_DTYPE=None TOKENIZERS_PARALLELISM=false\nif [ "$TIANYI_MLU_LIGHTX2V_WAN" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/lightx2v-wan:/opt/tianyi/comfy-ltx-gguf:$PYTHONPATH\n    export TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4\nelse\n    export TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 OMP_NUM_THREADS=8\nfi\nexec "%s" "$@"\n' \
+    && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/lightx2v:/workspace\nexport PLATFORM=cambricon_mlu DTYPE=BF16 SENSITIVE_LAYER_DTYPE=None TOKENIZERS_PARALLELISM=false\nif [ "$TIANYI_MLU_LIGHTX2V_WAN" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/lightx2v-wan:/opt/tianyi/comfy-ltx-gguf:$PYTHONPATH\n    export TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4\nelif [ "$TIANYI_MLU_LIGHTX2V_WAN_I2V" = 1 ]; then\n    export PYTHONPATH=/opt/tianyi/lightx2v-wan-i2v:/opt/tianyi/wan-vace:$PYTHONPATH\n    export TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 OMP_NUM_THREADS=8\nelse\n    export TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 OMP_NUM_THREADS=8\nfi\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-lightx2v \
     && chmod 755 /usr/local/bin/tianyi-mlu-lightx2v
 RUN root=/opt/tianyi/lightx2v-wan \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" accelerate==1.15.0 sentencepiece==0.2.2 \
     && for package in /opt/tianyi/imgedit/transformers* /opt/tianyi/imgedit/tokenizers* /opt/tianyi/imgedit/peft*; do \
         ln -s "$package" "$root/" || exit 1; \
-    done
+    done \
+    && mkdir /opt/tianyi/lightx2v-wan-i2v \
+    && ln -s "$root"/accelerate "$root"/accelerate-*.dist-info /opt/tianyi/lightx2v-wan-i2v/
 RUN mkdir /opt/tianyi/svdq-flux-fill \
     && ln -s /opt/tianyi/flux2/accelerate /opt/tianyi/flux2/accelerate-*.dist-info /opt/tianyi/svdq-flux-fill/
 

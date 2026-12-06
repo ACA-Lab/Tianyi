@@ -1,0 +1,24 @@
+{
+  "checkpoint": {
+    "repo_id": "Wan-AI/Wan2.1-I2V-14B-480P",
+    "revision": "6b73f84e66371cdfe870c72acd6826e1d61cf279",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model*",
+      "models_*.pth",
+      "Wan2.1_VAE.pth",
+      "google/umt5-xxl/*",
+      "xlm-roberta-large/*"
+    ]
+  },
+  "sampling": {
+    "attn_mode": "torch_sdpa",
+    "infer_steps": 50,
+    "num_frames": 81,
+    "size": [480, 832],
+    "guidance_scale": 5.0,
+    "sample_shift": 5.0
+  },
+  "fps": 16,
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10"
+}
