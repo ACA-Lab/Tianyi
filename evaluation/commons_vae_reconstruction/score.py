@@ -12,12 +12,12 @@ from evaluation.commons_portraits.data import references
 from evaluation.imagenet_vq_reconstruction.score import reconstruction_metrics
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     model = infer.load_model()
     source_dir, output_dir = (
         args.output_dir / role for role in ("reference", "reconstructed")

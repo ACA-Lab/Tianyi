@@ -251,10 +251,13 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
         shift
         ;;
-    --sd-vae-ft-mse)
+    --sd-vae-ft-mse|--sd-vae-ft-ema)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid --device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/comfy-gguf:/workspace -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        if [ "$1" = --sd-vae-ft-ema ]; then
+            runtime+=(-e HOME=/hf-cache)
+        fi
         shift
         ;;
     --shapes3d|--inception-distribution)
