@@ -19,6 +19,17 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --genforce)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/genforce:/workspace)
+        shift
+        ;;
+    --anigan-stylegan-score)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/pool3-fid:/workspace
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+        shift
+        ;;
     --huggingnft)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/huggingnft:/opt/tianyi/pool3-fid:/workspace)

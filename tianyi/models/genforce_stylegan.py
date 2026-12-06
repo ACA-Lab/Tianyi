@@ -11,7 +11,7 @@ from PIL import Image
 
 
 @torch.inference_mode()
-def main(config_path):
+def main(config_path, device="cuda", seed_device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1)
@@ -27,11 +27,13 @@ def main(config_path):
     model.load_state_dict(
         torch.load(path, map_location="cpu", weights_only=True), strict=True
     )
-    model = model.cuda().eval()
+    model = model.to(device).eval()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for i in range(args.count):
         torch.manual_seed(args.seed + i)
-        latent = torch.randn(1, 512, device="cuda")
+        if seed_device is not None:
+            seed_device(args.seed + i)
+        latent = torch.randn(1, 512, device=device)
         image = model(
             latent,
             trunc_psi=config["trunc_psi"],

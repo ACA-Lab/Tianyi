@@ -953,4 +953,10 @@ RUN . /tmp/video-sources.env \
         'from huggingnft.lightweight_gan.lightweight_gan import Generator; from pytorch_fid.inception import InceptionV3; import pyarrow.parquet' \
     && rm /tmp/huggingnft.tgz /tmp/huggingnft-dataset-import.patch
 
+RUN . /tmp/model-sources.env \
+    && mkdir -p /opt/tianyi/genforce \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/genforce/genforce/tar.gz/$GENFORCE_COMMIT" -o /tmp/genforce.tgz \
+    && tar -xzf /tmp/genforce.tgz -C /opt/tianyi/genforce --strip-components=1 --wildcards '*/models' '*/LICENSE' \
+    && rm /tmp/genforce.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
