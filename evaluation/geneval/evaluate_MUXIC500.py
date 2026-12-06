@@ -60,6 +60,7 @@ def main():
             "knollingcase",
             "ligne_claire_anime_diffusion",
             "live_arca_mix",
+            "logo_redmond",
             "lumina_next_sft",
             "majicmix_realistic_v6",
             "nitrofusion_realism",
