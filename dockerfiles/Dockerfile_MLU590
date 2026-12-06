@@ -1250,8 +1250,8 @@ RUN . /tmp/model-sources.env \
     && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from aura_sr import AuraSR'
 
 ARG LGM_REVISION=fe8d12cff8c827df7bb77a3c8e8b37408cb6fe4c
-COPY dockerfiles/lgm_MLU590.patch /tmp/lgm_MLU590.patch
-COPY dockerfiles/lgm_gaussian_ply.py /tmp/lgm_gaussian_ply.py
+COPY lgm_MLU590.patch /tmp/lgm_MLU590.patch
+COPY lgm_gaussian_ply.py /tmp/lgm_gaussian_ply.py
 RUN root=/opt/tianyi/lgm && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/3DTopia/LGM/tar.gz/$LGM_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/core' '*/LICENSE' \
@@ -1260,7 +1260,7 @@ RUN root=/opt/tianyi/lgm && mkdir -p "$root" \
     && XFORMERS_DISABLED=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH="$root" "$MLU_PYTHON" \
         -c 'from core.models import LGM'
 
-COPY dockerfiles/asasr_MLU590.patch /tmp/asasr_MLU590.patch
+COPY asasr_MLU590.patch /tmp/asasr_MLU590.patch
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/asasr && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/wafer-bob/ASASR/tar.gz/$ASASR_REVISION" \
@@ -1283,7 +1283,7 @@ RUN root=/opt/tianyi/animesharp-v4 && mkdir -p "$root/comfy" "$root/spandrel" \
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
         --target /opt/tianyi/wan21-vae imageio==2.37.4
 
-COPY dockerfiles/prunavaed_MLU590.patch /tmp/prunavaed_MLU590.patch
+COPY prunavaed_MLU590.patch /tmp/prunavaed_MLU590.patch
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/prunavaed && mkdir -p "$root" \
     && cp -a /opt/tianyi/wan-vace/diffusers "$root/diffusers" \
