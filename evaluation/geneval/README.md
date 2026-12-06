@@ -70,6 +70,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model knollingcase
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ligne_claire_anime_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model live_arca_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_next_sft
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_korea_palace

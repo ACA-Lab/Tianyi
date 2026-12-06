@@ -40,6 +40,7 @@ def main():
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
             "knollingcase",
+            "ligne_claire_anime_diffusion",
             "live_arca_mix",
             "lumina_next_sft",
             "openfree_flux_korea_palace",
