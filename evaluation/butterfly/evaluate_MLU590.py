@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODELS = (
     "nileshsy_butterflies_64",
     "ffxxxx_butterflies_32",
+    "herooooooooo_butterflies_32",
 )
 
 
