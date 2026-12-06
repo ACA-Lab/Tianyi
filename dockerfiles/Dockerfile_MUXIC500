@@ -249,3 +249,6 @@ RUN root=/opt/tianyi/rmbg-nodes/rmbg \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers-0.40 \
     diffusers==0.40.0 huggingface-hub==1.23.0 safetensors==0.8.0
+
+RUN python3 -m pip install --no-cache-dir --target /opt/tianyi/httpx-0.28 \
+    httpx==0.28.1 anyio==4.12.1
