@@ -14,6 +14,10 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --fbanime-gan)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/fbanime-gan:/workspace)
+        shift
+        ;;
     --controlnet-tile|--controlnet-inpaint)
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift

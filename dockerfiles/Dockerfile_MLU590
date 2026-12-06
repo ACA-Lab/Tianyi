@@ -934,4 +934,8 @@ RUN . /tmp/model-sources.env \
 RUN mkdir /opt/tianyi/opencv410 \
     && ln -s /opt/tianyi/clip-cpu/cv2 /opt/tianyi/clip-cpu/opencv_python_headless.libs /opt/tianyi/opencv410/
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fbanime-gan \
+    onnx==1.18.0 onnx2torch==1.5.15 protobuf==5.29.5 pillow==11.3.0 \
+    torchmetrics==1.5.2 torch-fidelity==0.3.0 lightning-utilities==0.15.2
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

@@ -35,27 +35,30 @@ def reference_images():
                     yield image_tensor(image, Image.Resampling.BILINEAR)
 
 
+def inputs(generated):
+    expected = [f"sample_{index:03d}_seed_{42 + index}.png" for index in range(100)]
+    paths = sorted(generated.glob("*.png"))
+    if [path.name for path in paths] != expected:
+        raise ValueError("Expected the 100 generated samples for seeds 42–141")
+
+    reference = torch.stack(list(reference_images()))
+    samples = []
+    for path in paths:
+        with Image.open(path) as image:
+            samples.append(image_tensor(image, Image.Resampling.BILINEAR))
+    return reference, torch.stack(samples)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generated", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    expected = [f"sample_{index:03d}_seed_{42 + index}.png" for index in range(100)]
-    paths = sorted(args.generated.glob("*.png"))
-    if [path.name for path in paths] != expected:
-        raise ValueError("Expected the 100 generated samples for seeds 42–141")
-
     torch.manual_seed(42)
     torch.cuda.manual_seed_all(42)
     torch.set_num_threads(4)
     cache_inception()
-    reference = torch.stack(list(reference_images()))
-    generated = []
-    for path in paths:
-        with Image.open(path) as image:
-            generated.append(image_tensor(image, Image.Resampling.BILINEAR))
-    generated = torch.stack(generated)
-
+    reference, generated = inputs(args.generated)
     result = {
         "dataset_revision": REVISION,
         "generated_count": len(generated),
