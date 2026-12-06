@@ -60,6 +60,7 @@ def main():
             "nitrofusion_realism",
             "openfree_flux_korea_palace",
             "photorealistic_fuen_v1",
+            "poison",
             "pony_diffusion",
             "pony_diffusion_v2",
             "pony_diffusion_v4",
