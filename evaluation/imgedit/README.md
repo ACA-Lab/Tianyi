@@ -367,6 +367,12 @@ Run [Qwen2VL-Flux on C500](../../tianyi/platforms/MUXI_C500/qwen2vl_flux/README.
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen2vl_flux
 ```
 
+Run [Texture2Albedo v2 on C500](../../tianyi/platforms/MUXI_C500/texture2albedo_v2/README.md) with the frozen ImgEdit instructions and the author's output resize.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model texture2albedo_v2
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh
