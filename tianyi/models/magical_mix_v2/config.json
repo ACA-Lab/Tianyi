@@ -4,34 +4,38 @@
     "revision": "8154b4bf3b9798bed2d71c50645222a6b0a526f0",
     "filename": "MagicalMix_v2.safetensors"
   },
-  "original_config": {
-    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
-    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
-    "filename": "v1-inference.yaml"
+  "vae": {
+    "repo_id": "Drditone/VAE",
+    "revision": "47de8cf8e1b8fa12a599330cbf9dea71dae6ac84",
+    "filename": "pastel-waifu-diffusion.vae.pt",
+    "sha256": "df3c506e51b7ee1d7b5a6a2bb7142d47d488743c96aa778afb0f53a2cdc2d38d"
   },
-  "clip": {
-    "repo_id": "unsloth/FLUX.1-schnell",
-    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
+  "easy_negative": {
+    "repo_id": "gsdf/EasyNegative",
+    "repo_type": "dataset",
+    "revision": "60067b257337df8d7879142d870944fe4c6ab20d",
+    "filename": "EasyNegative.safetensors"
+  },
+  "bad_prompt": {
+    "repo_id": "Nerfgun3/bad_prompt",
+    "repo_type": "dataset",
+    "revision": "26a7b45850bfdafeda574d1bc79b2f16700748e1",
+    "filename": "bad_prompt_version2.pt",
+    "sha256": "6f35e7dd816ae04bb3f774a9a17ebfbc50c0e3a53f69a9a40bed05936d3a3812"
   },
   "scheduler": {
-    "num_train_timesteps": 1000,
-    "beta_start": 0.00085,
-    "beta_end": 0.012,
     "beta_schedule": "scaled_linear",
-    "trained_betas": null,
-    "use_karras_sigmas": false,
-    "use_exponential_sigmas": false,
-    "use_beta_sigmas": false,
-    "prediction_type": "epsilon",
-    "timestep_spacing": "linspace",
-    "steps_offset": 1
+    "timestep_spacing": "linspace"
   },
   "sampling": {
-    "num_inference_steps": 20,
-    "guidance_scale": 7.0,
-    "height": 512,
+    "height": 768,
     "width": 512,
-    "num_images_per_prompt": 1,
-    "generator_device": "cuda:0"
+    "num_inference_steps": 40,
+    "guidance_scale": 8,
+    "clip_skip": 1,
+    "negative_prompt": "EasyNegative, bad_prompt_version2",
+    "hires_scale": 2,
+    "hires_steps": 30,
+    "hires_strength": 0.5
   }
 }
