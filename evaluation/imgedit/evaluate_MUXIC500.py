@@ -30,6 +30,7 @@ def main(
         "qwen_image_edit_2511_fp8",
         "qwen_edit_flat_log_color",
         "qwen_edit_book_flatten",
+        "qwen_edit_insubject",
     ),
     benchmark="imgedit",
     settings=None,
@@ -85,4 +86,8 @@ def main(
 
 
 if __name__ == "__main__":
-    main()
+    main(
+        judge_pythonpaths={
+            "qwen_edit_insubject": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51"
+        }
+    )
