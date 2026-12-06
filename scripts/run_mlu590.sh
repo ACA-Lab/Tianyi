@@ -88,6 +88,11 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid)
         shift
         ;;
+    --div2k-vae)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid --device "/dev/cambricon_ipcm$card"
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
+        shift
+        ;;
     --motionstreamer|--motionstreamer-cpu)
         runtime=(-e PYTHONPATH=/opt/tianyi/motionstreamer/deps:/opt/tianyi/motionstreamer:/opt/tianyi/motionstreamer/Evaluator_272:/workspace
             -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)

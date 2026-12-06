@@ -15,18 +15,20 @@ from evaluation.clean_fid.paired import score_paired_files
 from evaluation.div2k_sr.score import archive
 
 
-def main():
+def main(model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     model = infer.load_model()
     references = args.output_dir / "reference"
     generated = args.output_dir / "reconstructions"
     references.mkdir(exist_ok=True)
     generated.mkdir(exist_ok=True)
-    config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
+    config_path = Path(__file__).resolve().parents[2]
+    config_path = config_path / "tianyi/models" / args.model / "config.json"
+    config = json.loads(config_path.read_text())
     scores = []
     with (
         archive("DIV2K_valid_HR.zip") as source,

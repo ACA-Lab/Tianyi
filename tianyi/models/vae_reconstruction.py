@@ -10,21 +10,21 @@ from diffusers import AutoencoderKL
 from PIL import Image
 
 
-def load(config):
+def load(config, device="cuda"):
     source = json.loads(config.read_text())["model"]
     return (
         AutoencoderKL.from_pretrained(
             **source, torch_dtype=torch.float32, use_safetensors=True
         )
-        .to("cuda")
+        .to(device)
         .eval()
     )
 
 
 @torch.inference_mode()
-def reconstruct(model, image):
+def reconstruct(model, image, device="cuda"):
     rgb = np.asarray(image.convert("RGB"), dtype=np.float32) / 255
-    tensor = torch.from_numpy(rgb).permute(2, 0, 1).unsqueeze(0).cuda() * 2 - 1
+    tensor = torch.from_numpy(rgb).permute(2, 0, 1).unsqueeze(0).to(device) * 2 - 1
     latent = model.encode(tensor).latent_dist.mode()
     decoded = model.decode(latent).sample
     pixels = decoded.clamp(-1, 1).add(1).mul(127.5).round().clamp(0, 255).byte()[0]
