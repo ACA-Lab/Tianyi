@@ -128,6 +128,12 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-merlin)
+                required_label=io.github.aca-lab.tianyi.merlin
+                required_value=1
+                runtime_env=(-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+                             -e PYTHONPATH="/workspace:/opt/tianyi/merlin:/opt/tianyi/merlin/deps:/opt/tianyi/nv-generate/deps")
+                ;;
             a100-cu124-en3d-animation)
                 use_gpu=false
                 required_label=io.github.aca-lab.tianyi.en3d-animation

@@ -6811,3 +6811,16 @@ RUN root=/opt/tianyi/en3d \
     && curl -fsSL --retry 3 "https://download.blender.org/release/Blender3.1/blender-$EN3D_BLENDER_VERSION-linux-x64.tar.xz" \
         | tar -xJ -C "/opt/blender-$EN3D_BLENDER_VERSION" --strip-components=1
 LABEL io.github.aca-lab.tianyi.en3d-animation=1
+
+ARG MERLIN_REVISION=e1552df771367aa2589ec7dcfd3151dc91f8ce74
+COPY merlin-contrastive.patch /tmp/merlin-contrastive.patch
+RUN root=/opt/tianyi/merlin \
+    && source="Merlin-$MERLIN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/StanfordMIMI/Merlin/tar.gz/$MERLIN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/merlin" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/merlin-contrastive.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        nltk==3.9.1 joblib==1.5.3 \
+    && rm /tmp/merlin-contrastive.patch
+LABEL io.github.aca-lab.tianyi.merlin=1
