@@ -142,6 +142,13 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True)
         shift
         ;;
+    --raena)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TIANYI_COMFY_ROOT=/opt/tianyi/raena-comfy
+            -e PYTHONPATH=/opt/tianyi/raena-comfy/deps:/opt/tianyi/gguf017:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --fbanime-gan)
         runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/fbanime-gan:/workspace)
         shift

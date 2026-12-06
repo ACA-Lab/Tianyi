@@ -5806,3 +5806,14 @@ RUN . /tmp/joyai-echo-gguf.env \
     && patch --fuzz=0 -d "$plugin" -p1 < /tmp/joyai-echo-gguf-a100.patch \
     && rm /tmp/joyai-echo-gguf.tar.gz
 LABEL io.github.aca-lab.tianyi.joyai-echo-gguf=1
+
+
+COPY install-raena-comfy.sh /tmp/
+RUN root=/opt/tianyi/raena-comfy \
+    && /tmp/install-raena-comfy.sh "$root" && rm /tmp/install-raena-comfy.sh \
+    && sed -i '/SDPA_BACKEND_PRIORITY.insert(0, SDPBackend.CUDNN_ATTENTION)/d' "$root/comfy/ops.py" \
+    && /opt/comfy/bin/python -m pip install --no-deps --target "$root/deps" \
+        gguf==0.17.1 matplotlib==3.10.8 PyWavelets==1.8.0 \
+        comfyui-frontend-package==1.53.6 comfyui-workflow-templates==0.11.69 \
+    && printf 'import torch\n\ntorch.backends.cuda.enable_cudnn_sdp(False)\n' > "$root/deps/sitecustomize.py"
+LABEL io.github.aca-lab.tianyi.raena-comfy=1

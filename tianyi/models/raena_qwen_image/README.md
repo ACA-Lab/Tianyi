@@ -1,12 +1,11 @@
 # Raena Qwen-Image
 
-Apply the named adapter at scale 1 over Qwen-Image. The archived run generated 512 × 512 images at 20 steps and true CFG 4 with a CPU generator. It used sequential CPU offload on one A100. [Model](https://huggingface.co/Raelina/Raena-Qwen-Image/tree/77225b21fcf208d88ab47254361c754947d7c637) · [Configuration](config.json)
+Raena is a Qwen-Image LoRA for anime-style generation. The A100 entry uses the author's GGUF workflow with the Q4_K_M model and text encoder, plus the eight-step Lightning LoRA. It renders 1024 × 1408 with Euler, the `bong_tangent` scheduler and CFG 1. [Author's example](https://cdn-uploads.huggingface.co/production/uploads/64b24543eec33e27dc9a6eca/mFduWl-5lO2fBbrzfgNNd.png) · [Raena model](https://huggingface.co/Raelina/Raena-Qwen-Image)
 
 ```sh
-bash tianyi/models/raena_qwen_image/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/raena_qwen_image/bench.png
+bash tianyi/models/raena_qwen_image/run.sh \
+    --prompt 'Anime illustration of a girl in a blue kimono at night' --seed 42 --output /outputs/raena.png
 ```
-
-GenEval accepted 79/80 single-object images and 19/20 two-object images across 100 prompts. Mean category accuracy was **0.96875**. [GenEval protocol](../../../evaluation/geneval/README.md)
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model raena_qwen_image

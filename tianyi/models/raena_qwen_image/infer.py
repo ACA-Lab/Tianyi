@@ -1,9 +1,16 @@
-"""Generate an image with Raena Qwen-Image."""
+"""Generate images with the author's Raena Qwen-Image workflow."""
 
 from pathlib import Path
 
-from tianyi.models.qwen_image_lora import load_pipeline
-from tianyi.models.text_to_image import run_cli
+from tianyi.models.comfy_video import run_text_workflow
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+    run_text_workflow(
+        Path(__file__).parent,
+        "7",
+        __doc__,
+        seed_nodes=("6",),
+        seed_field="seed",
+        save_node="12",
+        output_prefix="raena",
+    )

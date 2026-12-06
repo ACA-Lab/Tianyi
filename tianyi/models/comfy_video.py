@@ -241,7 +241,9 @@ def run_text_workflow(
         )
         if prepare_adapter:
             prepare_adapter(work, config)
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(
+            work, config["server_args"], legacy=config.get("legacy_comfy", False)
+        ) as server:
             for index, request in enumerate(requests):
                 graph[prompt_node]["inputs"][prompt_key] = config.get(
                     "prompt_prefix", ""

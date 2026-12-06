@@ -1352,20 +1352,19 @@ RUN root=/opt/tianyi/mmlu-tr451 && mkdir -p "$root" \
         /opt/tianyi/kiwi-edit/numpy* /opt/tianyi/kiwi-edit/safetensors* \
         /opt/tianyi/mmlu-tr581/sentencepiece* "$root/" \
     && PYTHONPATH="$root:/opt/tianyi/parquet19:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
-        'from lm_eval.models.huggingface import HFLM; from transformers import Qwen3ForCausalLM'
-
-RUN "$MLU_PYTHON" -m pip install --no-cache-dir --target /opt/tianyi/maxim-export \
+        'from lm_eval.models.huggingface import HFLM; from transformers import Qwen3ForCausalLM' \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --target /opt/tianyi/maxim-export \
         tensorflow-cpu==2.17.1 tf2onnx==1.16.1 onnx==1.17.0 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/maxim onnx==1.17.0
 
 ARG LIVEPORTRAIT_REVISION=9b294b3d0536135442ea73cb01e6cb3ca7029dd3
-COPY liveportrait_MLU590.patch /tmp/
-RUN root=/opt/tianyi/liveportrait && mkdir -p "$root" \
+RUN --mount=type=bind,source=liveportrait_MLU590.patch,target=/tmp/liveportrait_MLU590.patch \
+    root=/opt/tianyi/liveportrait && mkdir -p "$root" \
     && source="LivePortrait-$LIVEPORTRAIT_REVISION" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/KlingAIResearch/LivePortrait/tar.gz/$LIVEPORTRAIT_REVISION" -o /tmp/liveportrait.tgz \
     && tar -xzf /tmp/liveportrait.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/liveportrait_MLU590.patch \
-    && rm /tmp/liveportrait.tgz /tmp/liveportrait_MLU590.patch \
+    && rm /tmp/liveportrait.tgz \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         onnx==1.17.0 onnxruntime==1.20.1 protobuf==5.29.3 \
         coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==25.2.10 \
@@ -1382,5 +1381,14 @@ RUN root=/opt/tianyi/liveportrait && mkdir -p "$root" \
     && rm -r "$build" \
     && PYTHONPATH="$root:$root/deps" "$MLU_PYTHON" -c \
         'from src.live_portrait_pipeline import LivePortraitPipeline; from insightface.app import FaceAnalysis'
+
+RUN --mount=type=bind,source=install-raena-comfy.sh,target=/tmp/install-raena-comfy.sh \
+    --mount=type=bind,source=raena-comfy_MLU590.patch,target=/tmp/raena-comfy_MLU590.patch \
+    root=/opt/tianyi/raena-comfy \
+    && /tmp/install-raena-comfy.sh "$root" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/raena-comfy_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" \
+        numpy==1.26.4 matplotlib==3.10.8 pillow==12.2.0 PyWavelets==1.8.0 \
+        comfyui-frontend-package==1.53.6 comfyui-workflow-templates==0.11.69
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
