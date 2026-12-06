@@ -1,0 +1,19 @@
+--- a/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
++++ b/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
+@@ -264,9 +264,13 @@
+                 sample = torch.cat([sample, repeated_last_channel], dim=1)
+             elif num_dims == 5:
+                 # For shape (B, C, F, H, W)
+-                repeated_last_channel = last_channel.repeat(
+-                    1, sample.shape[1] - 2, 1, 1, 1
+-                )
++                copies = sample.shape[1] - 2
++                if last_channel.device.type == "mlu" and copies > 0:
++                    repeated_last_channel = torch.cat((last_channel,) * copies, dim=1).clone(
++                        memory_format=torch.contiguous_format
++                    )
++                else:
++                    repeated_last_channel = last_channel.repeat(1, copies, 1, 1, 1)
+                 sample = torch.cat([sample, repeated_last_channel], dim=1)
+             else:
+                 raise ValueError(f"Invalid input shape: {sample.shape}")
