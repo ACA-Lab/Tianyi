@@ -461,6 +461,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/trellis-text/deps:/opt/tianyi/trellis-text:/workspace)
         shift
         ;;
+    --lgm)
+        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/lgm:/opt/tianyi/trellis2/deps:/workspace)
+        shift
+        ;;
     --trellis2)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

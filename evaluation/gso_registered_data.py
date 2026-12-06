@@ -13,8 +13,9 @@ from evaluation.gso_geometry._dataset import GSO_SHA256, GSO_URL
 FIXTURES = Path(__file__).with_name("gso_triposr") / "fixtures.json"
 
 
-def rendering_archive():
-    cache = Path.home() / ".cache/torch/gso"
+def rendering_archive(cache=None):
+    if cache is None:
+        cache = Path.home() / ".cache/torch/gso"
     cache.mkdir(parents=True, exist_ok=True)
     return gdown.cached_download(
         GSO_URL,

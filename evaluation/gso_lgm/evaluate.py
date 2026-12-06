@@ -36,10 +36,10 @@ def prepare_views(archive, row, directory):
     return files[:5], files[5:10], files[-1]
 
 
-def projection(options):
+def projection(options, device=DEVICE):
     near, far = options.znear, options.zfar
     tangent = math.tan(math.radians(options.fovy) / 2)
-    matrix = torch.zeros(4, 4, device=DEVICE)
+    matrix = torch.zeros(4, 4, device=device)
     matrix[0, 0] = matrix[1, 1] = 1 / tangent
     matrix[2, 2] = (far + near) / (far - near)
     matrix[3, 2] = -(far * near) / (far - near)

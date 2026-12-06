@@ -19,19 +19,19 @@ CONFIG = Path(__file__).with_name("config.json")
 DEVICE = torch.device("cuda:0")
 
 
-def load_model():
+def load_model(device=DEVICE):
     config = json.loads(CONFIG.read_text())
     checkpoint = hf_hub_download(**config["checkpoint"])
     torch.set_num_threads(4)
     options = replace(config_defaults["big"], lambda_lpips=0)
     model = LGM(options)
     model.load_state_dict(load_file(checkpoint, device="cpu"), strict=True)
-    return model.half().to(DEVICE).eval(), options
+    return model.half().to(device).eval(), options
 
 
-def camera_pose(path, radius):
+def camera_pose(path, radius, device=DEVICE):
     pose = torch.tensor(
-        np.loadtxt(path).reshape(4, 4), device=DEVICE, dtype=torch.float32
+        np.loadtxt(path).reshape(4, 4), device=device, dtype=torch.float32
     )
     pose[1] *= -1
     pose[[1, 2]] = pose[[2, 1]].clone()
@@ -40,7 +40,7 @@ def camera_pose(path, radius):
     return pose
 
 
-def generate(model_bundle, images, poses, output):
+def generate(model_bundle, images, poses, output, device=DEVICE):
     model, options = model_bundle
     rgb = []
     for path in images:
@@ -48,9 +48,9 @@ def generate(model_bundle, images, poses, output):
             resized = image.convert("RGB").resize(
                 (options.input_size, options.input_size), Image.Resampling.LANCZOS
             )
-        rgb.append(TF.to_tensor(resized).to(DEVICE))
-    cameras = [camera_pose(path, options.cam_radius) for path in poses]
-    transform = torch.eye(4, device=DEVICE)
+        rgb.append(TF.to_tensor(resized).to(device))
+    cameras = [camera_pose(path, options.cam_radius, device) for path in poses]
+    transform = torch.eye(4, device=device)
     transform[2, 3] = options.cam_radius
     transform = transform @ torch.inverse(cameras[0])
     rays = []
@@ -63,20 +63,20 @@ def generate(model_bundle, images, poses, output):
         )
     rgb = TF.normalize(torch.stack(rgb), [0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
     inputs = torch.cat([rgb, torch.stack(rays).permute(0, 3, 1, 2)], dim=1)[None]
-    with torch.inference_mode(), torch.autocast("cuda", dtype=torch.float16):
+    with torch.inference_mode(), torch.autocast(device.type, dtype=torch.float16):
         gaussians = model.forward_gaussians(inputs)
     output.parent.mkdir(parents=True, exist_ok=True)
     model.gs.save_ply(gaussians, str(output))
     return gaussians, transform
 
 
-def main():
+def main(device=DEVICE):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, nargs=4, required=True)
     parser.add_argument("--poses", type=Path, nargs=4, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    generate(load_model(), args.images, args.poses, args.output)
+    generate(load_model(device), args.images, args.poses, args.output, device)
 
 
 if __name__ == "__main__":

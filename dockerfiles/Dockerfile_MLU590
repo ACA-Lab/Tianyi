@@ -1249,4 +1249,15 @@ RUN . /tmp/model-sources.env \
     && printf '%s  %s\n' '589036c72b1ff56e65676fd7ab7f018eaf907e681e181d2e57dab7ef255ffa50' "$root/aura_sr.py" | sha256sum -c - \
     && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from aura_sr import AuraSR'
 
+ARG LGM_REVISION=fe8d12cff8c827df7bb77a3c8e8b37408cb6fe4c
+COPY dockerfiles/lgm_MLU590.patch /tmp/lgm_MLU590.patch
+COPY dockerfiles/lgm_gaussian_ply.py /tmp/lgm_gaussian_ply.py
+RUN root=/opt/tianyi/lgm && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/3DTopia/LGM/tar.gz/$LGM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/core' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/lgm_MLU590.patch \
+    && cp /tmp/lgm_gaussian_ply.py "$root/core/gs.py" \
+    && XFORMERS_DISABLED=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH="$root" "$MLU_PYTHON" \
+        -c 'from core.models import LGM'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
