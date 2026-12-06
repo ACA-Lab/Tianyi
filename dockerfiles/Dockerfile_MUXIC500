@@ -16,6 +16,9 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lcm-sdx
     accelerate==1.15.0 huggingface-hub==0.36.2 peft==0.21.0 \
     safetensors==0.8.0 tokenizers==0.21.4 transformers==4.51.3
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qwen-edit \
+    peft==0.21.0 transformers==4.56.0
+
 ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/1fee8827cb8160c85d96c375413ac590311525dc /tmp/comfyui.tar.gz
 RUN printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b870832 /tmp/comfyui.tar.gz | sha256sum -c - \
     && mkdir -p /opt/ComfyUI \

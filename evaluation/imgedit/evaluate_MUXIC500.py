@@ -20,6 +20,7 @@ def main(
         "dreamer_sdxl_controlnet_inpaint",
         "lcm_lora_sdxl",
         "qwen_image_edit_2509_fusion",
+        "qwen_edit_relight",
     ),
     benchmark="imgedit",
 ):
