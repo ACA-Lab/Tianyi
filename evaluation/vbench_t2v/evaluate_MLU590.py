@@ -11,6 +11,7 @@ RUNTIMES = {
     "bernini_r_1_3b": "--vbench-t2v",
     "hunyuan_video15_lightx2v_distill": "--vbench-t2v",
     "longcat_video": "--vbench-t2v-clip",
+    "mochi_1_transformer_42": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
 }
 
@@ -57,8 +58,9 @@ def main():
         str(frames),
         "--metric-name",
         config.get("vbench_metric", "vbench_macro_mean_16"),
-        "--framewise-background",
     ]
+    if RUNTIMES[args.model] != "--vbench-cpu":
+        score.append("--framewise-background")
     if args.model in {"bernini_r_1_3b", "longcat_video"}:
         score.append("--clip-on-mlu")
     subprocess.run(score, env=env, check=True)

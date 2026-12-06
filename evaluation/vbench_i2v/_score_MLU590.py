@@ -12,7 +12,7 @@ from ._score import main
 if __name__ == "__main__":
     pkg_resources.packaging = packaging
     sys.modules["transformer_engine"] = None
-    if os.environ.get("TIANYI_VBENCH_I2V_CPU") == "1":
+    if os.environ.get("TIANYI_VBENCH_CPU") == "1":
         main("cpu")
     else:
         import torch

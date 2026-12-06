@@ -482,9 +482,9 @@ case "${1:-}" in
             -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE="$tf32" -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --vbench-i2v-cpu)
+    --vbench-cpu|--vbench-i2v-cpu)
         devices=()
-        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench -e TIANYI_VBENCH_I2V_CPU=1)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench -e TIANYI_VBENCH_CPU=1)
         shift
         ;;
     --flux2|--flux2-kv|--wan-vace|--qwen-edit-causal|--vbench|--ltx|--comfy-ltx|--comfy-gguf)
