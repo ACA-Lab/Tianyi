@@ -1,0 +1,94 @@
+--- a/sampler_invsr.py
++++ b/sampler_invsr.py
+@@ -47,7 +47,8 @@
+         random.seed(seed)
+         np.random.seed(seed)
+         torch.manual_seed(seed)
+-        torch.cuda.manual_seed_all(seed)
++        if hasattr(torch, "mlu"):
++            torch.mlu.manual_seed_all(seed)
+
+     def write_log(self, log_str):
+         print(log_str, flush=True)
+@@ -79,7 +80,7 @@
+             sd_pipe = StableDiffusionInvEnhancePipeline.from_pipe(base_pipe)
+         else:
+             raise ValueError(f"Unsupported base model: {self.configs.base_model}!")
+-        sd_pipe.to(f"cuda")
++        sd_pipe.to("mlu")
+         if self.configs.sliced_vae:
+             sd_pipe.vae.enable_slicing()
+         if self.configs.tiled_vae:
+@@ -94,11 +95,11 @@
+         model_configs = self.configs.model_start
+         params = model_configs.get('params', dict)
+         model_start = util_common.get_obj_from_str(model_configs.target)(**params)
+-        model_start.cuda()
++        model_start.to("mlu")
+         ckpt_path = model_configs.get('ckpt_path')
+         assert ckpt_path is not None
+         self.write_log(f"Loading started model from {ckpt_path}...")
+-        state = torch.load(ckpt_path, map_location=f"cuda")
++        state = torch.load(ckpt_path, map_location="mlu")
+         if 'state_dict' in state:
+             state = state['state_dict']
+         util_net.reload_model(model_start, state)
+@@ -254,7 +255,7 @@
+                 dataset, batch_size=bs, shuffle=False, drop_last=False,
+             )
+             for data in dataloader:
+-                res = self.sample_func(data['lq'].cuda())
++                res = self.sample_func(data['lq'].to("mlu"))
+
+                 for jj in range(res.shape[0]):
+                     im_name = Path(data['path'][jj]).stem
+@@ -262,7 +263,7 @@
+                     util_image.imwrite(res[jj], save_path, dtype_in='float32')
+         else:
+             im_cond = util_image.imread(in_path, chn='rgb', dtype='float32')  # h x w x c
+-            im_cond = util_image.img2tensor(im_cond).cuda()                   # 1 x c x h x w
++            im_cond = util_image.img2tensor(im_cond).to("mlu")                 # 1 x c x h x w
+
+             image = self.sample_func(im_cond).squeeze(0)
+
+--- a/src/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_inversion_sr.py
++++ b/src/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion_inversion_sr.py
+@@ -1049,7 +1049,7 @@
+
+         # 6. Prepare latent variables
+         if getattr(self, 'start_noise_predictor', None) is not None:
+-            with torch.amp.autocast('cuda'):
++            with torch.amp.autocast('mlu', dtype=torch.float16):
+                 noise = self.start_noise_predictor(
+                     image, latent_timestep, sample_posterior=True, center_input_sample=True,
+                 )
+@@ -1109,7 +1109,7 @@
+                 # compute the previous noisy sample x_t -> x_t-1
+                 if getattr(self, 'intermediate_noise_predictor', None) is not None and i + 1 < len(timesteps):
+                     t_next = timesteps[i+1]
+-                    with torch.amp.autocast('cuda'):
++                    with torch.amp.autocast('mlu', dtype=torch.float16):
+                         noise = self.intermediate_noise_predictor(image, t_next, center_input_sample=True)
+                     extra_step_kwargs['noise'] = noise
+                 latents = self.scheduler.step(noise_pred, t, latents, **extra_step_kwargs, return_dict=False)[0]
+--- a/utils/util_net.py
++++ b/utils/util_net.py
+@@ -70,8 +70,8 @@
+     Measuring the average runing time (seconds) for pytorch.
+     out = net(*inputs)
+     '''
+-    start = torch.cuda.Event(enable_timing=True)
+-    end = torch.cuda.Event(enable_timing=True)
++    start = torch.mlu.Event(enable_timing=True)
++    end = torch.mlu.Event(enable_timing=True)
+
+     start.record()
+     with torch.set_grad_enabled(False):
+@@ -79,7 +79,7 @@
+             out = net(*inputs)
+     end.record()
+
+-    torch.cuda.synchronize()
++    torch.mlu.synchronize()
+
+     return start.elapsed_time(end) / 1000

@@ -502,6 +502,23 @@ RUN root=/opt/tianyi/michelangelo && mkdir -p "$root/deps" \
         scikit-image==0.25.2 lazy-loader==0.4 networkx==3.4.2 tifffile==2025.5.10 \
     && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/michelangelo-diffusers_MLU590.patch
 
+COPY invsr_MLU590.patch invsr-dataset-import.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/invsr && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/zsyOAOA/InvSR/tar.gz/$INVSR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+          '*/LICENSE' '*/src/diffusers/*' '*/utils/*' '*/configs/sample-sd-turbo.yaml' '*/sampler_invsr.py' \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/invsr_MLU590.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/invsr-dataset-import.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        loguru==0.7.2 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless.libs \
+        /opt/tianyi/comfy-ltx/scipy /opt/tianyi/comfy-ltx/scipy.libs "$root/deps/" \
+    && for package in skimage lazy_loader tifffile networkx; do \
+        ln -s "/opt/tianyi/michelangelo/deps/$package" "$root/deps/" || exit 1; \
+    done \
+    && rm /tmp/invsr_MLU590.patch /tmp/invsr-dataset-import.patch
+
 ARG PIXNERD_REVISION=6da060bd4b11a4a0ac2443a31b79701090e23c23
 COPY pixnerd_MLU590.patch /tmp/
 RUN root=/opt/tianyi/pixnerd && mkdir -p "$root/deps" \

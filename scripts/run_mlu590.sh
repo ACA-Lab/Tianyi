@@ -135,6 +135,12 @@ case "${1:-}" in
             -e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
         shift
         ;;
+    --invsr)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/invsr/src:/opt/tianyi/invsr:/opt/tianyi/invsr/deps:/workspace
+            -e OMP_NUM_THREADS=8 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
     --cosmos-predict2)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/cosmos-predict2:/workspace
