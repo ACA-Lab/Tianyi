@@ -7,12 +7,11 @@ from tempfile import NamedTemporaryFile
 from zipfile import ZipFile
 
 import numpy as np
-import onnxruntime as ort
 import torch
 from PIL import Image
 
 
-def load(config_file):
+def download_graph(config_file):
     config = json.loads(config_file.read_text())
     root = Path(torch.hub.get_dir()) / "checkpoints" / "qaihub" / config["release"]
     root.mkdir(parents=True, exist_ok=True)
@@ -28,9 +27,15 @@ def load(config_file):
                 with NamedTemporaryFile(dir=root, delete=False) as file:
                     file.write(source.read(f"{archive.stem}/{path.name}"))
                 os.replace(file.name, path)
+    return model
+
+
+def load(config_file):
+    import onnxruntime as ort
 
     session = ort.InferenceSession(
-        str(model), providers=["CUDAExecutionProvider", "CPUExecutionProvider"]
+        str(download_graph(config_file)),
+        providers=["CUDAExecutionProvider", "CPUExecutionProvider"],
     )
     if session.get_providers()[0] != "CUDAExecutionProvider":
         raise RuntimeError(

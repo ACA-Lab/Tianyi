@@ -104,6 +104,11 @@ case "${1:-}" in
         runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/fbanime-gan:/workspace)
         shift
         ;;
+    --qai-realesrgan)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e HOME=/hf-cache
+            -e PYTHONPATH=/opt/tianyi/fbanime-gan:/opt/tianyi/div2k-dat:/workspace)
+        shift
+        ;;
     --controlnet-tile|--controlnet-inpaint)
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift

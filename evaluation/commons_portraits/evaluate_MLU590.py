@@ -8,13 +8,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-SPANDREL_MODELS = ("clearreality_v1", "ultrasharp", "ultrasharp_v2")
+PROFILES = {
+    "clearreality_v1": "--portrait-spandrel",
+    "ultrasharp": "--portrait-spandrel",
+    "ultrasharp_v2": "--portrait-spandrel",
+    "qai_realesrgan_general_x4v3": "--qai-realesrgan",
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", choices=("diffbir_v1_general", *SPANDREL_MODELS), required=True
+        "--model", choices=("diffbir_v1_general", *PROFILES), required=True
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -25,11 +30,11 @@ def main():
         "TIANYI_OUTPUT_DIR": str((base / "commons-portraits-mlu590").resolve()),
     }
     launcher = ROOT / "scripts/run_mlu590.sh"
-    if args.model in SPANDREL_MODELS:
+    if args.model in PROFILES:
         subprocess.run(
             [
                 launcher,
-                "--portrait-spandrel",
+                PROFILES[args.model],
                 "-c",
                 "from evaluation.commons_portraits.score import main; "
                 "main(model_package='tianyi.platforms.MLU_590')",
