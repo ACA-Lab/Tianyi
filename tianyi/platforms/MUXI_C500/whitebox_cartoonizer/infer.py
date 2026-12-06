@@ -10,7 +10,7 @@ from onnx2torch import convert
 from onnx2torch.node_converters.resize import OnnxResize
 
 from tianyi.models.image_to_image import run_cli
-from tianyi.models.whitebox_cartoonizer.image import prepare_image, save_image
+from tianyi.models.whitebox_cartoonizer.infer import prepare_image, save_image
 
 # MACA PyTorch exposes the container's mounted C500 through torch.cuda.
 DEVICE = torch.device("cuda", 0)

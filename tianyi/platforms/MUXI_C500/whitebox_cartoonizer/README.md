@@ -1,6 +1,6 @@
 # White-box Cartoonizer on MetaX C500
 
-White-box Cartoonizer converts a source image into a cartoon. The A100 and C500 entries share image preprocessing and PNG output. A100 loads the TensorFlow SavedModel. C500 loads the adapted FP32 ONNX graph with explicit padding, converts it to MACA PyTorch and replaces two resize nodes with asymmetric interpolation. [Shared image code](../../../models/whitebox_cartoonizer/image.py) · [Original checkpoint](https://huggingface.co/sayakpaul/whitebox-cartoonizer/tree/c880046530255a7e07c2f430ef5948e869bb0dcf)
+White-box Cartoonizer converts a source image into a cartoon. C500 imports image preprocessing and PNG output from the A100 inference module. It loads the adapted FP32 ONNX graph with explicit padding, converts it to MACA PyTorch and replaces two resize nodes with asymmetric interpolation. [A100 inference](../../../models/whitebox_cartoonizer/infer.py) · [Original checkpoint](https://huggingface.co/sayakpaul/whitebox-cartoonizer/tree/c880046530255a7e07c2f430ef5948e869bb0dcf)
 
 ## Inference
 
