@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", required=True, choices=("latent_32_ga8", "ddpm_anime_faces_64")
+        "--model",
+        required=True,
+        choices=("latent_32_ga8", "ddpm_anime_faces_64", "ddpo_aesthetic_celebahq"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -32,13 +34,20 @@ def main():
         env=env,
         check=True,
     )
+    profile = "--clean-fid"
+    scorer = "evaluation.clean_fid._score_MLU590"
+    config = model / "config.json"
+    if args.model == "ddpo_aesthetic_celebahq":
+        profile = "--clean-fid-cpu"
+        scorer = "evaluation.clean_fid._score"
+        config = Path("tianyi/models") / args.model / "config.json"
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--clean-fid",
+            profile,
             "-m",
-            "evaluation.clean_fid._score_MLU590",
-            model / "config.json",
+            scorer,
+            config,
         ],
         env=env,
         check=True,
