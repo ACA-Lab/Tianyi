@@ -506,6 +506,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Qwen-Image-Edit-2511 Style Transfer (M000556)](tianyi/models/qwen_2511_style_transfer/) | [infer.py](tianyi/models/qwen_2511_style_transfer/infer.py) | [evaluate.py · PST50](evaluation/pst50/evaluate.py) | 0.574 |
 | [DSINE (M000557)](tianyi/models/dsine/) | [infer.py](tianyi/models/dsine/infer.py) | [evaluate.py · Mean angular error (degrees)](evaluation/dsine_normals/evaluate.py) | 16.077906386372423 |
 | [EasyVolcap ENeRFi (M000558)](tianyi/models/easyvolcap/) | [infer.py](tianyi/models/easyvolcap/infer.py) | [evaluate.py · DTU scan 103 held-out PSNR](evaluation/easyvolcap_dtu/evaluate.py) | 14.167670249938965 |
+| [En3D human animation (M000559)](tianyi/models/en3d_animation/) | [infer.py](tianyi/models/en3d_animation/infer.py) | [evaluate.py · SwingDancing GLB structure](evaluation/en3d_animation/evaluate.py) | 1 |
 | [ImageDream Diffusers port (M000560)](tianyi/models/multi_view_diffusion/) | [infer.py](tianyi/models/multi_view_diffusion/infer.py) | [evaluate.py · SDXL example CLIP cosine](evaluation/imagedream_sdxl/evaluate.py) | 0.8430953845381737 |
 | [MVSplat (M000561)](tianyi/models/mvsplat/) | [infer.py](tianyi/models/mvsplat/infer.py) | [evaluate.py · DTU PSNR (dB)](evaluation/mvsplat_dtu/evaluate.py) | 11.002129497528076 |
 | [pixelSplat (M000562)](tianyi/models/pixelsplat/) | [infer.py](tianyi/models/pixelsplat/infer.py) | [evaluate.py · PSNR](evaluation/re10k_subset/evaluate.py) | 12.694924011157124 |

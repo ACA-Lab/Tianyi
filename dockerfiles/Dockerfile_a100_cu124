@@ -6800,3 +6800,14 @@ RUN root=/opt/tianyi/thinksound \
         rich==14.0.0 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
     && rm /tmp/thinksound-inference.patch
 LABEL io.github.aca-lab.tianyi.thinksound=1
+
+ARG EN3D_REVISION=87702c537a0d7c0483335ddc21e32eba88da999a
+ARG EN3D_BLENDER_VERSION=3.1.2
+RUN root=/opt/tianyi/en3d \
+    && source="En3D-$EN3D_REVISION" \
+    && mkdir -p "$root" "/opt/blender-$EN3D_BLENDER_VERSION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/menyifang/En3D/tar.gz/$EN3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/lib/animation" \
+    && curl -fsSL --retry 3 "https://download.blender.org/release/Blender3.1/blender-$EN3D_BLENDER_VERSION-linux-x64.tar.xz" \
+        | tar -xJ -C "/opt/blender-$EN3D_BLENDER_VERSION" --strip-components=1
+LABEL io.github.aca-lab.tianyi.en3d-animation=1

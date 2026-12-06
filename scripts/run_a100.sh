@@ -128,6 +128,13 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-en3d-animation)
+                use_gpu=false
+                required_label=io.github.aca-lab.tianyi.en3d-animation
+                required_value=1
+                bin="/opt/3dtopia-env/bin:/opt/blender-3.1.2:$bin"
+                runtime_env=(-e PYTHONPATH="/workspace:/opt/tianyi/en3d/lib/animation")
+                ;;
             a100-cu124-thinksound)
                 required_label=io.github.aca-lab.tianyi.thinksound
                 required_value=1
