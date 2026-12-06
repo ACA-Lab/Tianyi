@@ -650,6 +650,12 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --hunyuan-video-diffusers)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python --device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/imgedit:/opt/tianyi/flux2:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
     --hunyuan-video-i2v)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python --device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/hunyuan-video-i2v/deps:/workspace
