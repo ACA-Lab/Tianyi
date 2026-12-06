@@ -1304,4 +1304,7 @@ RUN . /tmp/model-sources.env \
     && sed -i 's/from diffusers.pipelines.stable_diffusion_ldm3d.pipeline_stable_diffusion_ldm3d import/from tianyi.platforms.MLU_590.ldm3d_sr.outputs import/' "$pipeline" \
     && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE"
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/facexlib \
+        facexlib==0.3.0 filterpy==1.4.5 numba==0.61.2 llvmlite==0.44.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

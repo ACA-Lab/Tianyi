@@ -146,6 +146,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/gguf017:/opt/tianyi/parquet19:/opt/tianyi/diffusers039-text:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --facexlib)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/facexlib:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --clip4clip)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
