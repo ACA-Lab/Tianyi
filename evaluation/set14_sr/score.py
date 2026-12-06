@@ -63,12 +63,12 @@ def luma_ssim(a, b):
     )
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    infer = import_module(f"{model_package}.{args.model}.infer")
     torch.set_num_threads(4)
     model = infer.load_model()
     scale = model.scale
