@@ -22,6 +22,7 @@ def main():
             "qwen_image_2512_lightning_4step",
             "qwen_image_headshotx",
             "qwen_image_realism",
+            "quantstack_qwen_image_q6_k",
             "raena_qwen_image",
         ),
     )
