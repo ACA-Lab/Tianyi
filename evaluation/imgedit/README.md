@@ -169,6 +169,12 @@ Run [Unsloth FLUX.1 Kontext GGUF on C500](../../tianyi/platforms/MUXI_C500/unslo
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model unsloth_kontext_gguf
 ```
 
+Run [FLUX.1 Kontext Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_kontext_dev/README.md) with its formal 47-image scoring subset. The Judge skips cases 433, 1020 and 1026, and every retained case keeps its original seed.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_kontext_dev
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash

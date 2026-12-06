@@ -1,6 +1,7 @@
 """Evaluate a MUXI C500 model on the fixed 50-image ImgEdit subset."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -17,6 +18,7 @@ def main(
         "sd2_inpainting",
         "sd_turbo_img2img",
         "flux1_fill_dev",
+        "flux1_kontext_dev",
         "flux2_dev",
         "flux2_dev_nvfp4_edit",
         "flux2_klein_4b_edit",
@@ -94,6 +96,13 @@ def main(
         ]
         if args.judge_dir:
             judge.extend(["--model-dir", args.judge_dir])
+        config = ROOT / "tianyi/models" / args.model / "config.json"
+        if benchmark == "imgedit" and config.is_file():
+            excluded = json.loads(config.read_text()).get(
+                "imgedit_primary_excluded_ids"
+            )
+            if excluded:
+                judge.extend(["--primary-exclude", *excluded])
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
             env["TIANYI_MUXI_PYTHONPATH"] = pythonpath
@@ -103,6 +112,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "flux1_kontext_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_dev_nvfp4_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_klein_4b_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

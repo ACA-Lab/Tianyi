@@ -32,9 +32,9 @@ def score_response(response, rubric):
     }
 
 
-def summarize(rows, *, primary_excluded=()):
+def summarize(rows):
     raw = round(sum(row["sample_mean"] for row in rows) / len(rows), 2)
-    metrics = {
+    return {
         "sample_count": len(rows),
         "mean_1_to_5": raw,
         "normalized": round(raw / 5, 3),
@@ -42,18 +42,6 @@ def summarize(rows, *, primary_excluded=()):
             row["author_order_constraint_violation"] for row in rows
         ),
     }
-    if primary_excluded:
-        excluded = set(primary_excluded)
-        if not excluded < {row["sample_id"] for row in rows}:
-            raise ValueError(
-                "Primary exclusions must name a proper subset of scored images"
-            )
-        subset = [row for row in rows if row["sample_id"] not in excluded]
-        metrics["primary_subset"] = {
-            **summarize(subset),
-            "excluded_sample_ids": list(primary_excluded),
-        }
-    return metrics
 
 
 def judge(output, *, primary_excluded=(), model_dir=None, device_map="auto"):
@@ -61,6 +49,16 @@ def judge(output, *, primary_excluded=(), model_dir=None, device_map="auto"):
     from huggingface_hub import snapshot_download
     from qwen_vl_utils import process_vision_info
     from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+
+    requests = [
+        json.loads(line)
+        for line in (output / "requests.jsonl").read_text().splitlines()
+    ]
+    if primary_excluded:
+        excluded = set(primary_excluded)
+        if not excluded < {request["sample_id"] for request in requests}:
+            raise ValueError("Primary exclusions must name a proper subset of requests")
+        requests = [row for row in requests if row["sample_id"] not in excluded]
 
     if model_dir is None:
         model_dir = (
@@ -87,10 +85,6 @@ def judge(output, *, primary_excluded=(), model_dir=None, device_map="auto"):
         local_files_only=True,
     ).eval()
     rubrics = json.loads((output / "rubrics.json").read_text())
-    requests = [
-        json.loads(line)
-        for line in (output / "requests.jsonl").read_text().splitlines()
-    ]
     rows = []
     with (output / "raw_scores.jsonl").open("w") as out:
         for request in requests:
@@ -160,7 +154,12 @@ def judge(output, *, primary_excluded=(), model_dir=None, device_map="auto"):
             out.write(json.dumps(row) + "\n")
             out.flush()
             rows.append(row)
-    metrics = summarize(rows, primary_excluded=primary_excluded)
+    metrics = summarize(rows)
+    if primary_excluded:
+        metrics["primary_subset"] = {
+            **metrics,
+            "excluded_sample_ids": list(primary_excluded),
+        }
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))
 
