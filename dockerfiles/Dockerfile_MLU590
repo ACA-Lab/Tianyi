@@ -633,7 +633,9 @@ RUN root=/opt/tianyi/mast3r \
         | tar -xz -C "$root/dust3r/croco" --strip-components=1 --wildcards '*/models' '*/LICENSE' '*/NOTICE' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/mast3r_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        numpy==1.26.4 scipy==1.14.1 pillow==11.0.0 opencv-python==4.11.0.86 pyarrow==19.0.1
+        numpy==1.26.4 scipy==1.14.1 pillow==11.0.0 opencv-python==4.11.0.86 pyarrow==19.0.1 \
+    && mkdir -p /opt/tianyi/rapidata-photos \
+    && ln -s "$root/deps/pyarrow" /opt/tianyi/rapidata-photos/
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \

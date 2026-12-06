@@ -291,6 +291,17 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --rapidata-photos)
+        runtime=(-e PYTHONPATH=/opt/tianyi/rapidata-photos:/opt/tianyi/imgedit-slow:/workspace)
+        shift
+        ;;
+    --imgedit-stock-451)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_IMGEDIT_STOCK=1 -e TIANYI_IMGEDIT_PRECISION=1 -e TIANYI_IMGEDIT_451=1
+            -e TOKENIZERS_PARALLELISM=false -e TRITON_CACHE_DIR=/triton-cache
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g)
+        shift
+        ;;
     --imgedit-sdpa)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_IMGEDIT_SDPA=1 -e PYTHONPATH=/opt/tianyi/magicquill:/opt/tianyi/imgedit-native:/workspace)
