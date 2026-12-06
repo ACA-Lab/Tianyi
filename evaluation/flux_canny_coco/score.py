@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+from importlib import import_module
 from pathlib import Path
 
 import cv2
@@ -12,7 +13,7 @@ from PIL import Image
 
 from evaluation.coco_control.edge_f1 import tolerant_f1
 from evaluation.coco_images import annotation_archive, coco_sources
-from tianyi.models.flux_control import generate, load_pipeline
+from tianyi.models.flux_control import generate
 
 
 def captions():
@@ -51,7 +52,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["flux_1_canny_dev"])
     parser.add_argument("--output-dir", required=True, type=Path)
-    output = parser.parse_args().output_dir
+    parser.add_argument(
+        "--model-package",
+        choices=("tianyi.models", "tianyi.platforms.MLU_590"),
+        default="tianyi.models",
+    )
+    args = parser.parse_args()
+    output = args.output_dir
     config = json.loads(
         Path(__file__)
         .resolve()
@@ -59,7 +66,8 @@ def main():
         .joinpath("tianyi/models/flux_1_canny_dev/config.json")
         .read_text()
     )
-    pipe = load_pipeline(config)
+    infer = import_module(f"{args.model_package}.{args.model}.infer")
+    pipe = infer.load_pipeline(config)
     conditions = output / "conditions"
     conditions.mkdir(parents=True, exist_ok=True)
     rows = []
