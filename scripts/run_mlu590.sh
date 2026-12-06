@@ -267,7 +267,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/segmoe:/workspace)
         shift
         ;;
-    --sd35|--qwen-image|--z-image-fp8|--z-image-sda)
+    --sd35|--qwen-image|--z-image-fp8|--z-image-sda|--flux-lora)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e PYTHONPATH=/opt/tianyi/diffusers039-text:/workspace)
         shift
