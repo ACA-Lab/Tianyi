@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIMES = {
     "clip_vit_l14": "--clip-retrieval",
+    "laion_clip_h14": "--inat-retrieval",
     "metaclip_h14": "--inat-retrieval",
     "siglip_so400m_384": "--inat-retrieval",
 }

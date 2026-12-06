@@ -9,7 +9,7 @@ from transformers import CLIPConfig, CLIPModel, CLIPProcessor
 from tianyi.models.image_text_similarity import checkpoint, logits, run_cli
 
 
-def similarity(paths, texts):
+def similarity(paths, texts, *, device="cuda"):
     torch.manual_seed(42)
     torch.set_num_threads(8)
     directory = Path(checkpoint(Path(__file__).with_name("config.json")))
@@ -25,12 +25,13 @@ def similarity(paths, texts):
     del state
     processor = CLIPProcessor.from_pretrained(directory)
     return logits(
-        model.eval().cuda(),
+        model.eval().to(device),
         processor,
         paths,
         texts,
         16,
         {"padding": True, "truncation": True},
+        device=device,
     )
 
 
