@@ -127,3 +127,21 @@ RUN root=/opt/tianyi/matrix-game-idm \
     && PYTHONPATH="$root:$root/deps:$root/GameWorld/third_party/IDM" /opt/vbench/bin/python -c \
         "from GameWorld.third_party.IDM.IDM_bench import evaluate_IDM_quality"
 LABEL io.github.aca-lab.tianyi.matrix-game-idm=1
+
+ARG MOFA_HYBRID_REVISION=3ad3b546da4ce0a2cc8aa72f2f8028fbf788c8cd
+COPY --from=toolkit /usr/local/cuda-11.7/targets/x86_64-linux/include /usr/local/cuda-11.7/include
+COPY --from=toolkit /usr/local/cuda-11.7/targets/x86_64-linux/lib/libnvrtc* /usr/local/cuda-11.7/targets/x86_64-linux/lib/libcudart.so* /usr/local/cuda-11.7/lib64/
+RUN root=/opt/tianyi/mofa-hybrid \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/MyNiuuu/MOFA-Video/tar.gz/$MOFA_HYBRID_REVISION" \
+        | tar -xz -C "$root" --strip-components=2 --wildcards '*/MOFA-Video-Hybrid/*' \
+    && sed '/^with gr.Blocks()/,$d; /^import gradio as gr$/d; /^output_dir = /d; /^ensure_dirname(output_dir)$/d' "$root/run_gradio_video_driven.py" > "$root/mofa_headless.py" \
+    && sed -i 's/np.array(\[w0, h0, s, t\[0\], t\[1\], orig_left, orig_up, orig_crop_size\])/np.array([float(np.asarray(value).item()) for value in (w0, h0, s, t[0], t[1], orig_left, orig_up, orig_crop_size)], dtype=np.float32)/' \
+        "$root/sadtalker_video2pose/src/face3d/util/preprocess.py" \
+    && /opt/vbench/bin/python -m pip install --no-deps --target "$root/deps" \
+        diffusers==0.24.0 huggingface-hub==0.25.2 transformers==4.41.1 tokenizers==0.19.1 accelerate==0.30.1 \
+        cupy-cuda117==10.6.0 fastrlock==0.8.3 av==12.1.0 colorlog==6.8.2 pydub==0.25.1 \
+        einops==0.8.0 facexlib==0.3.0 filterpy==1.4.5 kornia==0.7.2 kornia-rs==0.2.0 \
+        imageio==2.34.1 scipy==1.11.4 scikit-image==0.24.0 trimesh==4.4.1 \
+    && find "$root/deps/facexlib" -name '*.py' -exec sed -i -E 's/np\.float([^[:alnum:]_]|$)/float\1/g' {} +
+LABEL io.github.aca-lab.tianyi.mofa-hybrid=1

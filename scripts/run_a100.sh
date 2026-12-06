@@ -56,6 +56,19 @@ case "$profile" in
         case "$1" in python|python3) shift; set -- /usr/bin/python3 "$@" ;; esac
         set -- bash /workspace/tianyi/models/loger/author_source.sh "$@"
         ;;
+    a100-cu117-mofa-hybrid|a100-cu117-mofa-hybrid-prep)
+        if [[ "$profile" == *-prep ]]; then
+            use_gpu=false
+        fi
+        profile=a100-cu117
+        required_label=io.github.aca-lab.tianyi.mofa-hybrid
+        required_value=1
+        mofa=/opt/tianyi/mofa-hybrid
+        runtime_env=(-e PATH="/opt/tianyi/xdance/bin:/opt/vbench/bin:$system_path"
+                     -e PYTHONPATH="/workspace:$mofa:$mofa/sadtalker_video2pose:$mofa/deps"
+                     -e CUDA_HOME=/usr/local/cuda-11.7 -e CUDA_PATH=/usr/local/cuda-11.7
+                     -e LD_LIBRARY_PATH="/usr/local/cuda-11.7/lib64:/usr/local/lib/python3.10/site-packages/nvidia/cuda_nvrtc/lib")
+        ;;
     a100-cu117-openpose)
         profile=a100-cu117
         required_label=io.github.aca-lab.tianyi.annotators-openpose
