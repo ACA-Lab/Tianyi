@@ -203,3 +203,15 @@ RUN root=/opt/tianyi/hairfastgan \
         cycler==0.12.1 fonttools==4.65.0 pyparsing==3.3.2 python-dateutil==2.9.0.post0 \
         kiwisolver==1.5.1 pandas==2.3.3 tzdata==2026.4 pytz==2026.3.post1 \
         scikit-learn==1.7.2 joblib==1.6.0 threadpoolctl==3.7.0 tomli==2.2.1
+
+RUN root=/opt/tianyi/stabledelight \
+    && revision=b94737cf03ac03763e9bf95f415a82b3ba3f452d \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Stable-X/StableDelight/tar.gz/$revision" -o /tmp/stabledelight.tgz \
+    && tar -xzf /tmp/stabledelight.tgz --strip-components=1 -C "$root" \
+        "StableDelight-$revision/README.md" "StableDelight-$revision/hubconf.py" \
+        "StableDelight-$revision/stabledelight" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && rm /tmp/stabledelight.tgz \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.48.2 tokenizers==0.21.4
