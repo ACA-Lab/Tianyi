@@ -19,6 +19,8 @@ def main():
     config = json.loads(
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
+    if args.model == "llama_3_2_1b_instruct":
+        config["model_args"] = {"chat_template_args": {"date_string": "17 Nov 2026"}}
     score_tasks(
         config,
         snapshot_download(**config["checkpoint"]),

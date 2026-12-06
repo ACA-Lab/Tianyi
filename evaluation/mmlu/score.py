@@ -16,6 +16,9 @@ def score_tasks(
     config, checkpoint, tasks, output, gpu=None, *, device="cuda:0", harness="lm_eval"
 ):
     model_args = {
+        "pretrained": str(checkpoint),
+        "dtype": "bfloat16",
+        "max_length": config["max_length"],
         "trust_remote_code": False,
         "use_fast_tokenizer": True,
         **config.get("model_args", {}),
@@ -30,10 +33,7 @@ def score_tasks(
             "--model",
             "hf",
             "--model_args",
-            f"pretrained={checkpoint}",
-            "dtype=bfloat16",
-            f"max_length={config['max_length']}",
-            *(f"{key}={value}" for key, value in model_args.items()),
+            json.dumps(model_args),
             "--tasks",
             tasks,
             "--num_fewshot",
