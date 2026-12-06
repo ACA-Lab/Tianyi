@@ -215,3 +215,11 @@ RUN root=/opt/tianyi/stabledelight \
     && rm /tmp/stabledelight.tgz \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.48.2 tokenizers==0.21.4
+
+RUN root=/opt/tianyi/flux-dev-edit \
+    && revision=d1b988b08f51110670a0a187f998470d913fb85a \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/obvious-research/diffusers/tar.gz/$revision" -o /tmp/flux-dev-edit.tgz \
+    && tar -xzf /tmp/flux-dev-edit.tgz --strip-components=2 -C "$root" \
+        "diffusers-$revision/src/diffusers" \
+    && rm /tmp/flux-dev-edit.tgz

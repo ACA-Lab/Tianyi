@@ -391,6 +391,12 @@ Run [YOSO StableDelight on C500](../../tianyi/platforms/MUXI_C500/yoso_delight/R
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model yoso_delight
 ```
 
+Run [FLUX.1-dev Edit v0 on C500](../../tianyi/platforms/MUXI_C500/flux_dev_edit_v0/README.md) with the source image dimensions and the original conditioning prompt.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux_dev_edit_v0
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh
