@@ -105,7 +105,7 @@ case "$profile" in
                      -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
         if [ "$eval_profile" = a100-cu117-vbench-custom100 ]; then
             required_label=io.github.aca-lab.tianyi.vbench-custom100
-            required_value=1
+            required_value=2
             runtime_env+=(-e PYTHONPATH=/opt/tianyi/vbench-custom100)
         fi
         ;;
@@ -115,6 +115,14 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-cubecomposer)
+                required_label=io.github.aca-lab.tianyi.cubecomposer
+                required_value=1
+                cubecomposer=/opt/tianyi/cubecomposer
+                runtime_env=(-e PYTHONPATH="/workspace:$cubecomposer:$cubecomposer/deps:/opt/tianyi/modelscope142:/opt/tianyi/pandas"
+                             -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+                ;;
             a100-cu124-make-it-animatable)
                 required_label=io.github.aca-lab.tianyi.make-it-animatable
                 required_value=1

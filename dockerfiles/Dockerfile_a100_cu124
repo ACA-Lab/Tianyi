@@ -6617,3 +6617,17 @@ RUN root=/opt/tianyi/make-it-animatable \
     && curl -fsSL --retry 3 "https://raw.githubusercontent.com/Seed3D/Puppeteer/$PUPPETEER_REVISION/LICENSE" -o "$root/puppeteer/LICENSE" \
     && rm /tmp/make-it-animatable-inference.patch
 LABEL io.github.aca-lab.tianyi.make-it-animatable=1
+
+ARG CUBECOMPOSER_REVISION=6ab25a8c14919bb2836e58474d2df823895f4a0c
+COPY cubecomposer-inference.patch /tmp/cubecomposer-inference.patch
+RUN root=/opt/tianyi/cubecomposer \
+    && source="CubeComposer-$CUBECOMPOSER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/CubeComposer/tar.gz/$CUBECOMPOSER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/run.py" \
+            "$source/dataset" "$source/diffsynth" "$source/equilib" "$source/models" \
+            "$source/assets/trajectory_rotation_fov90_2wp_20samples.json" \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/cubecomposer-inference.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" av==14.4.0 \
+    && rm /tmp/cubecomposer-inference.patch
+LABEL io.github.aca-lab.tianyi.cubecomposer=1

@@ -1,0 +1,130 @@
+diff --git a/dataset/odv360.py b/dataset/odv360.py
+index e4593e9..7787f02 100755
+--- a/dataset/odv360.py
++++ b/dataset/odv360.py
+@@ -19,9 +19,20 @@ class ODV360Dataset(Base360VideoDataset):
+         self.root_dir = root_dir
+         self.division = division
+         self.division_path = os.path.join(self.root_dir, self.division)
+-        self.video_folders = [os.path.join(self.division_path, d) for d in os.listdir(self.division_path) if os.path.isdir(os.path.join(self.division_path, d))]
+-        # remove the "caption" folder from the video_folders
+-        self.video_folders = [d for d in self.video_folders if not d.endswith('caption')]
++        video_folders = [os.path.join(self.division_path, d) for d in os.listdir(self.division_path)
++                         if os.path.isdir(os.path.join(self.division_path, d)) and d != 'caption']
++        # The official trajectory file records a stable video order. Use it so
++        # trajectory i, sample index i, and seed 42+i always address the same clip.
++        order_path = os.environ.get('CUBECOMPOSER_SAMPLE_ORDER_JSON')
++        if order_path:
++            with open(order_path, 'r', encoding='utf-8') as f:
++                sample_order = json.load(f)['video_ids']
++            by_name = {os.path.basename(path): path for path in video_folders}
++            if len(sample_order) != len(video_folders) or set(sample_order) != set(by_name):
++                raise ValueError(f"sample-order IDs do not match dataset videos: {sample_order} vs {sorted(by_name)}")
++            self.video_folders = [by_name[name] for name in sample_order]
++        else:
++            self.video_folders = sorted(video_folders)
+         if sample_idx_range:
+             self.video_folders = self.video_folders[sample_idx_range[0]:sample_idx_range[1]]
+
+@@ -54,7 +65,9 @@ class ODV360Dataset(Base360VideoDataset):
+
+         frames = []
+         max_start = max(0, total_frames - (self.num_frames - 1) * stride)
+-        start_idx = random.randint(0, max_start) if max_start > 0 else 0
++        # Contract dataset seed: 42 + zero-based position in the frozen sample order.
++        # A direct modulo mapping makes temporal window selection reproducible.
++        start_idx = (42 + int(idx)) % (max_start + 1) if max_start > 0 else 0
+
+         for i in range(self.num_frames):
+             frame_idx = start_idx + i * stride
+diff --git a/diffsynth/extensions/ImageQualityMetric/__init__.py b/diffsynth/extensions/ImageQualityMetric/__init__.py
+index fcfb7c0..cf386f9 100755
+--- a/diffsynth/extensions/ImageQualityMetric/__init__.py
++++ b/diffsynth/extensions/ImageQualityMetric/__init__.py
+@@ -1,4 +1,4 @@
+-from modelscope import snapshot_download
++from modelscope.hub.snapshot_download import snapshot_download
+ from typing_extensions import Literal, TypeAlias
+ import os
+ from diffsynth.extensions.ImageQualityMetric.aesthetic import AestheticScore
+diff --git a/diffsynth/models/downloader.py b/diffsynth/models/downloader.py
+index 6c726f6..1318509 100755
+--- a/diffsynth/models/downloader.py
++++ b/diffsynth/models/downloader.py
+@@ -1,5 +1,5 @@
+ from huggingface_hub import hf_hub_download
+-from modelscope import snapshot_download
++from modelscope.hub.snapshot_download import snapshot_download
+ import os, shutil
+ from typing_extensions import Literal, TypeAlias
+ from typing import List
+diff --git a/diffsynth/pipelines/flux_image_new.py b/diffsynth/pipelines/flux_image_new.py
+index 63a9dff..adeb093 100755
+--- a/diffsynth/pipelines/flux_image_new.py
++++ b/diffsynth/pipelines/flux_image_new.py
+@@ -4,7 +4,7 @@ from PIL import Image
+ from einops import repeat, reduce
+ from typing import Optional, Union
+ from dataclasses import dataclass
+-from modelscope import snapshot_download
++from modelscope.hub.snapshot_download import snapshot_download
+ from einops import rearrange
+ import numpy as np
+ from PIL import Image
+diff --git a/diffsynth/pipelines/wan_video_new.py b/diffsynth/pipelines/wan_video_new.py
+index e47c990..7a7167c 100755
+--- a/diffsynth/pipelines/wan_video_new.py
++++ b/diffsynth/pipelines/wan_video_new.py
+@@ -4,7 +4,7 @@ from PIL import Image
+ from einops import repeat, reduce
+ from typing import Optional, Union
+ from dataclasses import dataclass
+-from modelscope import snapshot_download
++from modelscope.hub.snapshot_download import snapshot_download
+ from einops import rearrange
+ import numpy as np
+ from PIL import Image
+diff --git a/diffsynth/utils/__init__.py b/diffsynth/utils/__init__.py
+index 3807826..95f5c03 100755
+--- a/diffsynth/utils/__init__.py
++++ b/diffsynth/utils/__init__.py
+@@ -4,7 +4,7 @@ from PIL import Image
+ from einops import repeat, reduce
+ from typing import Optional, Union
+ from dataclasses import dataclass
+-from modelscope import snapshot_download
++from modelscope.hub.snapshot_download import snapshot_download
+ import numpy as np
+ from PIL import Image
+ from typing import Optional
+diff --git a/run.py b/run.py
+index 882d5c1..a93193e 100755
+--- a/run.py
++++ b/run.py
+@@ -13,6 +13,7 @@ import random
+ from huggingface_hub import snapshot_download
+
+ from models.panorama_pipeline import PanoramaWanPipeline, get_model_configs
++from diffsynth.utils import ModelConfig
+ from dataset.odv360 import ODV360Dataset
+ from dataset.base_dataset import CudaPreprocessor
+
+@@ -174,6 +175,9 @@ def create_pipeline_from_args(args, checkpoint_path=None):
+         'torch_dtype': torch.bfloat16,
+         'device': "cuda",
+         'model_configs': model_configs,
++        # Use the exact local Wan2.2 files; avoid upstream aliasing T5/VAE to a Wan2.1 repo.
++        'redirect_common_files': False,
++        'tokenizer_config': ModelConfig(model_id='Wan-AI/Wan2.2-TI2V-5B', origin_file_pattern='google/umt5-xxl/', local_model_path=getattr(args, 'base_model_path', None)),
+         'padding_width': getattr(args, 'padding_width', 16),
+         'window_length': args.window_length,
+         'cube_map_size': args.cube_map_size,
+@@ -543,7 +547,7 @@ def main():
+     # Create pipeline and load checkpoint
+     print("\nCreating pipeline and loading checkpoint...")
+     pipe = create_pipeline_from_args(training_args, checkpoint_path=resolved_checkpoint_path)
+-    pipe.to(args.device)
++    pipe.enable_vram_management(num_persistent_param_in_dit=None)
+     print("Pipeline created and checkpoint loaded successfully")
+
+     print(f"\nRunning test inference...")

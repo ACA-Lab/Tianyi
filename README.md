@@ -1829,6 +1829,7 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [Tencent SRPO (M002032)](tianyi/models/tencent_srpo/) | [infer.py](tianyi/models/tencent_srpo/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.89375 |
 | [AnimeGamer (M002033)](tianyi/models/animegamer/) | [infer.py](tianyi/models/animegamer/infer.py) | [evaluate.py · VBench T2V-15](evaluation/vbench_t2v/evaluate.py) | 0.456929 |
 | [BrushEdit (M002034)](tianyi/models/brushedit/) | [infer.py](tianyi/models/brushedit/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.462 |
+| [CubeComposer 3K (M002035)](tianyi/models/cubecomposer/) | [infer.py](tianyi/models/cubecomposer/infer.py) | [evaluate.py · ODVista360 test/HR](evaluation/odvista360/evaluate.py) | CLIP 0.9247183 · LPIPS 0.2711815 · FID 92.70167 · VBench AQ 0.4339354 · IQ 0.5608529 · OC 0.1788148 |
 | [TencentARC Flux-Mini (M002036)](tianyi/models/tencent_flux_mini/) | [infer.py](tianyi/models/tencent_flux_mini/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.43125 |
 | [FreeSplatter-S (M002037)](tianyi/models/freesplatter_scene/) | [infer.py](tianyi/models/freesplatter_scene/infer.py) | [evaluate.py · CO3D10 Pose AUC@20](evaluation/co3d_freesplatter/evaluate.py) | 0.6429871097224216 |
 | [IC-Custom (M002038)](tianyi/models/ic_custom/) | [infer.py](tianyi/models/ic_custom/infer.py) | [evaluate.py · ImgEdit50](evaluation/imgedit/evaluate.py) | 0.502 |

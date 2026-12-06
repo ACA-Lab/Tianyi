@@ -99,16 +99,21 @@ LABEL io.github.aca-lab.tianyi.handpose-eval=1
 
 # VBench's source revision for the seven-dimension, 100-clip benchmark.
 ARG VBENCH_CUSTOM_REVISION=fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490
+ARG VBENCH_PYTORCH_FID_REVISION=b9c18118d082cbd263c1b8963fc4221dc1cbb659
 RUN root=/opt/tianyi/vbench-custom100 \
     && mkdir -p "$root" \
     && cp -a /opt/vbench/lib/python3.10/site-packages/vbench "$root/vbench" \
     && upstream="https://raw.githubusercontent.com/Vchitect/VBench/${VBENCH_CUSTOM_REVISION}" \
-    && for file in __init__.py aesthetic_quality.py motion_smoothness.py utils.py cli/evaluate.py; do \
+    && for file in __init__.py aesthetic_quality.py imaging_quality.py overall_consistency.py motion_smoothness.py utils.py cli/evaluate.py; do \
         curl -fsSL --retry 3 "$upstream/vbench/$file" -o "$root/vbench/$file" || exit 1; \
     done \
     && curl -fsSL --retry 3 "$upstream/LICENSE" -o "$root/LICENSE" \
-    && PYTHONPATH="$root" /opt/vbench/bin/python -c "from vbench import VBench, imaging_quality, motion_smoothness, overall_consistency"
-LABEL io.github.aca-lab.tianyi.vbench-custom100=1
+    && curl -fsSL "https://codeload.github.com/mseitzer/pytorch-fid/tar.gz/$VBENCH_PYTORCH_FID_REVISION" \
+        | tar -xz -C "$root" --strip-components=2 "pytorch-fid-$VBENCH_PYTORCH_FID_REVISION/src/pytorch_fid" \
+    && curl -fsSL "https://raw.githubusercontent.com/mseitzer/pytorch-fid/$VBENCH_PYTORCH_FID_REVISION/LICENSE" -o "$root/pytorch-fid.LICENSE" \
+    && /opt/vbench/bin/python -m pip install --no-deps --target "$root" lpips==0.1.4 \
+    && PYTHONPATH="$root" /opt/vbench/bin/python -c "import lpips; from pytorch_fid.inception import InceptionV3; from vbench import VBench, imaging_quality, motion_smoothness, overall_consistency"
+LABEL io.github.aca-lab.tianyi.vbench-custom100=2
 
 ARG MATRIX_GAME_REVISION=51913b2bfa78a6d54de912b8348b1d318f4d36e2
 RUN root=/opt/tianyi/matrix-game-idm \
