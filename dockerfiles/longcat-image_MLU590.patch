@@ -1,0 +1,16 @@
+--- a/diffusers/models/transformers/transformer_longcat_image.py
++++ b/diffusers/models/transformers/transformer_longcat_image.py
+@@ -359,2 +359,6 @@
+     def forward(self, ids: torch.Tensor) -> torch.Tensor:
++        # Build the FP64 rotary tables on CPU before applying them on MLU.
++        device = ids.device
++        if device.type == "mlu":
++            ids = ids.cpu()
+         n_axes = ids.shape[-1]
+@@ -375,4 +379,4 @@
+             sin_out.append(sin)
+-        freqs_cos = torch.cat(cos_out, dim=-1).to(ids.device)
+-        freqs_sin = torch.cat(sin_out, dim=-1).to(ids.device)
++        freqs_cos = torch.cat(cos_out, dim=-1).to(device)
++        freqs_sin = torch.cat(sin_out, dim=-1).to(device)
+         return freqs_cos, freqs_sin
