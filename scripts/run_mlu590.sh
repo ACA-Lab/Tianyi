@@ -67,10 +67,11 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
-    --ddpm-anime-faces|--ddpm-iris|--stable-velocity|--pool3-fid|--energy-matching)
+    --ddpm|--ddpm-anime-faces|--ddpm-iris|--stable-velocity|--pool3-fid|--energy-matching)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         case "$1" in
+            --ddpm) runtime+=(-e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4) ;;
             --stable-velocity) runtime+=(-e PYTHONPATH=/opt/tianyi/stable-velocity/StableVM:/workspace) ;;
             --pool3-fid) runtime+=(-e PYTHONPATH=/opt/tianyi/pool3-fid:/workspace) ;;
             --energy-matching) runtime+=(-e PYTHONPATH=/opt/tianyi/energy-matching:/opt/tianyi/pool3-fid:/workspace
@@ -86,9 +87,10 @@ case "${1:-}" in
         ;;
     --clean-fid-cpu)
         devices=()
+        threads=${TIANYI_CLEAN_FID_THREADS:-8}
         runtime=(-e PYTHONPATH=/opt/tianyi/imdb2/deps:/workspace
             -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
-            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+            -e OMP_NUM_THREADS="$threads" -e MKL_NUM_THREADS="$threads" -e OPENBLAS_NUM_THREADS="$threads")
         shift
         ;;
     --clean-fid)
