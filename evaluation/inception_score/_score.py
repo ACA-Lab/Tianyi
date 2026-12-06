@@ -27,14 +27,14 @@ def read_image(path, preprocess):
 
 
 @torch.inference_mode()
-def score(paths):
+def score(paths, device="cuda:0"):
     weights = Inception_V3_Weights.IMAGENET1K_V1
-    model = inception_v3(weights=weights).to("cuda:0").eval()
+    model = inception_v3(weights=weights).to(device).eval()
     preprocess = weights.transforms()
     probabilities = []
     for start in range(0, len(paths), 16):
         images = [read_image(path, preprocess) for path in paths[start : start + 16]]
-        logits = model(torch.stack(images).to("cuda:0"))
+        logits = model(torch.stack(images).to(device))
         probabilities.append(logits.softmax(dim=1).cpu().numpy())
     scores = split_scores(np.concatenate(probabilities))
     return {
@@ -45,13 +45,17 @@ def score(paths):
     }
 
 
-if __name__ == "__main__":
+def main(device="cuda:0"):
     output = Path("/outputs")
     images = [
         output / "generated" / str(shard) / f"{index:04d}.png"
         for shard in range(2)
         for index in range(50)
     ]
-    metrics = json.dumps(score(images), indent=2)
+    metrics = json.dumps(score(images, device), indent=2)
     (output / "metrics.json").write_text(metrics + "\n")
     print(metrics)
+
+
+if __name__ == "__main__":
+    main()
