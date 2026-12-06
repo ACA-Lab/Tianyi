@@ -1028,10 +1028,16 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/pusa/PusaV1:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/flash-attn
                              -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
                 ;;
+            a100-cu124-dreammat)
+                required_label=io.github.aca-lab.tianyi.dreammat
+                required_value=1
+                bin="/opt/blender-3.1.2:$bin"
+                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/gdown)
+                ;;
             a100-cu124-zenctrl)
                 required_label=io.github.aca-lab.tianyi.zenctrl
                 required_value=1
-                runtime_env=(-e PYTHONPATH="/workspace:/opt/tianyi/zenctrl:/opt/tianyi/zenctrl/deps")
+                runtime_env=(-e PYTHONPATH=/workspace:/opt/tianyi/zenctrl:/opt/tianyi/gdown:/opt/tianyi/zenctrl/deps)
                 ;;
             a100-cu124-ominicontrol)
                 required_label=io.github.aca-lab.tianyi.ominicontrol

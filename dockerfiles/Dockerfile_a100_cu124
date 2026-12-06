@@ -6874,6 +6874,18 @@ RUN root=/opt/tianyi/zenctrl \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/FotographerAI/ZenCtrl/tar.gz/$ZENCTRL_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/flux" \
-    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+    && /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/gdown \
         gdown==5.2.0 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1
 LABEL io.github.aca-lab.tianyi.zenctrl=1
+
+ARG DREAMMAT_REVISION=49408816be285ff424eaca760ff5bf762a328d3b
+COPY dreammat-blender.patch /tmp/dreammat-blender.patch
+RUN root=/opt/tianyi/dreammat \
+    && source="DreamMat-$DREAMMAT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zzzyuqing/DreamMat/tar.gz/$DREAMMAT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/README.md" \
+            "$source/controlnet_train/blender_script_geometry.py" "$source/controlnet_train/blender_script_light.py" \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/dreammat-blender.patch \
+    && rm /tmp/dreammat-blender.patch
+LABEL io.github.aca-lab.tianyi.dreammat=1

@@ -78,10 +78,12 @@ def preprocess(path):
 
 
 @torch.inference_mode()
-def embed(model, paths, device="cpu"):
+def embed(model, paths, device="cpu", batch_size=32):
     rows = []
-    for start in range(0, len(paths), 32):
-        pixels = torch.stack([preprocess(path) for path in paths[start : start + 32]])
+    for start in range(0, len(paths), batch_size):
+        pixels = torch.stack(
+            [preprocess(path) for path in paths[start : start + batch_size]]
+        )
         features = model(pixel_values=pixels.to(device)).last_hidden_state[:, 0].float()
         rows.append(F.normalize(features, p=2, dim=1).cpu())
     return torch.cat(rows)
@@ -110,19 +112,23 @@ def summarize(rows):
     }
 
 
-def score(work_dir, fixtures, gallery_device="cpu"):
+def load_dino():
     from huggingface_hub import snapshot_download
     from transformers import Dinov2Model
 
-    torch.set_num_threads(8)
     weights = snapshot_download(
         "facebook/dinov2-large",
         revision=DINO_REVISION,
         allow_patterns=["config.json", "model.safetensors", "preprocessor_config.json"],
     )
-    model = Dinov2Model.from_pretrained(
+    return Dinov2Model.from_pretrained(
         weights, use_safetensors=True, local_files_only=True
     ).eval()
+
+
+def score(work_dir, fixtures, gallery_device="cpu"):
+    torch.set_num_threads(8)
+    model = load_dino()
     object_ids = [obj["id"] for obj in fixtures["objects"]]
     views = fixtures["gallery_views"]
     gallery_paths = [
