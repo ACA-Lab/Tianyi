@@ -6,7 +6,11 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SHARED_CPU_MODELS = ("ddpo_aesthetic_celebahq", "shoe_generator")
+SHARED_CPU_MODELS = (
+    "ddpo_aesthetic_celebahq",
+    "shoe_generator",
+    "modern_architecture_32",
+)
 
 
 def main():
