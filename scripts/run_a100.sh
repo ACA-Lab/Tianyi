@@ -3,6 +3,10 @@ set -eu
 
 profile=$1
 shift
+build_only=false
+if [[ "${1:-}" == --build-only ]]; then
+    build_only=true
+fi
 root=$(cd "$(dirname "$0")/.." && pwd)
 runtime_env=()
 use_gpu=true
@@ -2404,9 +2408,9 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.triplanegaussian
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
-                root=/opt/tianyi/triplanegaussian
+                triplanegaussian=/opt/tianyi/triplanegaussian
                 runtime_env=(--shm-size=8g -e OMP_NUM_THREADS=4 -e U2NET_HOME=/root/.cache/torch/u2net
-                    -e PYTHONPATH="$root:$root/deps:$root/point-e:/opt/tianyi/u2net")
+                    -e PYTHONPATH="$triplanegaussian:$triplanegaussian/deps:$triplanegaussian/point-e:/opt/tianyi/u2net")
                 ;;
             a100-cu124-hunyuan3d1)
                 required_label=io.github.aca-lab.tianyi.hunyuan3d1
@@ -2518,8 +2522,8 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.apple-sharp
                 required_value=1
                 bin="/opt/3dtopia-env/bin:$bin"
-                root=/opt/tianyi/apple-sharp
-                runtime_env=(-e PYTHONPATH="$root:$root/src:$root/deps")
+                sharp=/opt/tianyi/apple-sharp
+                runtime_env=(-e PYTHONPATH="$sharp:$sharp/src:$sharp/deps")
                 ;;
             a100-cu124-brickgpt)
                 required_label=io.github.aca-lab.tianyi.brickgpt
@@ -3715,7 +3719,7 @@ installed=$(docker image inspect -f "{{ with .Config.Labels }}{{ index . \"$requ
 if [[ "$installed" == missing || ( -n "$required_label" && "$installed" != "$required_value" ) ]]; then
     docker build -f "$root/dockerfiles/Dockerfile_${profile//-/_}" -t "$image" "$root/dockerfiles" >&2
 fi
-if [[ "${1:-}" == --build-only ]]; then
+if $build_only; then
     exit 0
 fi
 
