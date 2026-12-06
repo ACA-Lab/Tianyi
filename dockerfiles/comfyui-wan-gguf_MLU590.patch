@@ -105,19 +105,20 @@
  class NoiseScheduleVP:
 --- a/comfy/ops.py
 +++ b/comfy/ops.py
-@@ -58,10 +58,11 @@
+@@ -58,10 +58,12 @@
          k = k.repeat_interleave(n_rep, dim=head_dim)
          v = v.repeat_interleave(n_rep, dim=head_dim)
      return k, v
  
  wan_push_in = os.environ.get("TIANYI_MLU_WAN_PUSH_IN") == "1"
++wan_gguf_fused = os.environ.get("TIANYI_MLU_WAN_GGUF_FUSED") == "1"
 +wan_gguf_contiguous = os.environ.get("TIANYI_MLU_WAN_GGUF_CONTIGUOUS") == "1"
  
  
  @limit_guide_sdpa
  def scaled_dot_product_attention(q, k, v, *args, **kwargs):
      attn_mask = args[0] if len(args) > 0 else kwargs.get("attn_mask")
-@@ -88,10 +89,25 @@
+@@ -88,10 +89,39 @@
          and q.shape[-1] <= 256
          and q.dtype in (torch.float16, torch.bfloat16)
      ):
@@ -135,6 +136,20 @@
 +        and q.shape == k.shape == v.shape == (2, 40, 20280, 128)
 +    ):
 +        q, k, v = q.contiguous(), k.contiguous(), v.contiguous()
++    if (
++        wan_gguf_fused
++        and q.device.type == "mlu"
++        and q.dtype == torch.float16
++        and attn_mask is None
++        and q.ndim == k.ndim == v.ndim == 4
++        and q.shape[-3:] == k.shape[-3:] == v.shape[-3:] == (40, 20280, 128)
++    ):
++        with torch.backends.mlu.sdp_kernel(
++            enable_flash=True, enable_math=False, enable_mem_efficient=True, enable_cudnn=False
++        ):
++            return torch.nn.functional.scaled_dot_product_attention(
++                q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
++            )
 +    if wan_gguf_contiguous and q.device.type == "mlu" and q.ndim == 4:
 +        with torch.backends.mlu.sdp_kernel(
 +            enable_flash=True, enable_math=True, enable_mem_efficient=True, enable_cudnn=False
