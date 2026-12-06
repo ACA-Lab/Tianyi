@@ -1,0 +1,21 @@
+# Waifu-Inpaint-XL on MetaX C500
+
+Waifu-Inpaint-XL edits an image using an SDXL inpainting pipeline. The runner pairs the original RGB image with a white mask of the same size, allowing edits anywhere in the frame. It uses FP16, 768 × 768 output, 28 Euler steps, guidance 5.0 and strength 0.9999. The C500 launcher enables the MACA random number mode used to match the seeded A100 runs. [Model weights](https://huggingface.co/ShinoharaHare/Waifu-Inpaint-XL/tree/a33e08f2ce957d0bd9974edddbe70fcd9b8f1680)
+
+## Inference
+
+Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. Accept the model terms on Hugging Face and provide `HF_TOKEN` with read access. [C500 setup](../whitebox_cartoonizer/README.md)
+
+```sh
+TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/waifu_inpaint_xl/run.sh \
+  --image /assets/input.jpg --prompt "Add cherry blossoms around the window" \
+  --seed 42 --output /outputs/edited.png
+```
+
+## Evaluation
+
+The same ImgEdit Judge scored the 50 C500 edits **0.392** and the A100 edits **0.402**. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model waifu_inpaint_xl
+```

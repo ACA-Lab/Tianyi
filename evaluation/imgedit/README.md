@@ -331,6 +331,12 @@ Run [FireRed Image Edit 1.0 on C500](../../tianyi/platforms/MUXI_C500/firered_im
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model firered_image_edit_1
 ```
 
+Run [Waifu-Inpaint-XL on C500](../../tianyi/platforms/MUXI_C500/waifu_inpaint_xl/README.md) with the same full-frame white mask and CUDA seeds as the A100 workflow.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model waifu_inpaint_xl
+```
+
 For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/lama_onnx/README.md), use the frozen crops and masks for the same 50 samples.
 
 ```sh
