@@ -1,0 +1,37 @@
+{
+  "models": [
+    {
+      "filename": "transformer.safetensors",
+      "folder": "diffusion_models"
+    },
+    {
+      "filename": "gemma3_text.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "filename": "text_embedding_projection.safetensors",
+      "folder": "text_encoders"
+    },
+    {
+      "filename": "video_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "filename": "audio_vae.safetensors",
+      "folder": "vae"
+    },
+    {
+      "filename": "spatial_upsampler_x2.safetensors",
+      "folder": "latent_upscale_models"
+    }
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "4",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_decoded_frames": 49
+}

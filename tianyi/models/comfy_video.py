@@ -214,6 +214,7 @@ def run_text_workflow(
     prompt_key="text",
     format_prompt=str,
     encode=None,
+    resolve=download_weight,
 ):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -237,7 +238,7 @@ def run_text_workflow(
     with TemporaryDirectory(prefix="ltx-") as tmp:
         work = Path(tmp)
         prepare_workspace(
-            work, config["models"], custom_nodes=config.get("custom_nodes")
+            work, config["models"], resolve, custom_nodes=config.get("custom_nodes")
         )
         if prepare_adapter:
             prepare_adapter(work, config)
