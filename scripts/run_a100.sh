@@ -115,6 +115,20 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-gamecraft)
+                required_label=io.github.aca-lab.tianyi.gamecraft
+                required_value=1
+                gamecraft=/opt/tianyi/gamecraft
+                runtime_env=(--shm-size=16g -e DISABLE_SP=1 -e CPU_OFFLOAD=1 -e NUM_GPU=1
+                             -e PYTHONPATH="/workspace:$gamecraft:$gamecraft/deps:/opt/tianyi/flash-attn:/opt/tianyi/pandas")
+                ;;
+            a100-cu124-wbench-navigation)
+                required_label=io.github.aca-lab.tianyi.wbench-navigation
+                required_value=1
+                wbench=/opt/tianyi/wbench
+                runtime_env=(--shm-size=8g -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+                             -e PYTHONPATH="/workspace:$wbench:$wbench/deps:/opt/megasam-base:/opt/megasam-base/droid_slam:/opt/megasam-base/thirdparty/lietorch:/opt/tianyi/xformers-029p2")
+                ;;
             a100-cu124-one2345)
                 required_label=io.github.aca-lab.tianyi.one2345
                 required_value=1

@@ -1,0 +1,111 @@
+{
+  "repo_id": "meituan-longcat/WBench",
+  "revision": "16b560d77afaa51ed127eaf4fe81d9340289dd6a",
+  "cases": [
+    {
+      "case_id": "5",
+      "action": "left",
+      "image_path": "images/case_5.jpg",
+      "image_sha256": "97b68f9fe0621cdde9e7b8b895753b923dc95cfbdd7dbd33f1b15367fec0d402",
+      "case_json": "cases/case_5.json"
+    },
+    {
+      "case_id": "12",
+      "action": "W",
+      "image_path": "images/case_12.jpg",
+      "image_sha256": "1a42481e23842cb1991334e75d961b08d756eee36ef3235eb1128aa92ea5e7e7",
+      "case_json": "cases/case_12.json"
+    },
+    {
+      "case_id": "36",
+      "action": "down",
+      "image_path": "images/case_36.jpg",
+      "image_sha256": "a43559c31661b73dda3d700330d87d44dbaaf8e05948c82e7c7d56bf5944ad65",
+      "case_json": "cases/case_36.json"
+    },
+    {
+      "case_id": "37",
+      "action": "W",
+      "image_path": "images/case_37.jpg",
+      "image_sha256": "06e8ccdf4c0508f6b16034e94aef0e642a0006541e2029465892074200771355",
+      "case_json": "cases/case_37.json"
+    },
+    {
+      "case_id": "51",
+      "action": "A",
+      "image_path": "images/case_51.jpg",
+      "image_sha256": "bc6904e5f895df4b1842b454a424f9388cf587ef8b81bf657e027ccd8316f308",
+      "case_json": "cases/case_51.json"
+    },
+    {
+      "case_id": "56",
+      "action": "W",
+      "image_path": "images/case_56.jpg",
+      "image_sha256": "950ea518abae38e2587c93dad157a92cf1c8c0d5c0718a1386f828545d53b15c",
+      "case_json": "cases/case_56.json"
+    },
+    {
+      "case_id": "67",
+      "action": "D",
+      "image_path": "images/case_67.jpg",
+      "image_sha256": "c651be9882e2470cfd8ce93d93c22f163331daed95949c10d97a69d93d27b695",
+      "case_json": "cases/case_67.json"
+    },
+    {
+      "case_id": "69",
+      "action": "right",
+      "image_path": "images/case_69.jpg",
+      "image_sha256": "cc9267e61ef4f668ba9eecd801f7b57909fbd008c6f84ce0ef89c2584c936279",
+      "case_json": "cases/case_69.json"
+    },
+    {
+      "case_id": "71",
+      "action": "right",
+      "image_path": "images/case_71.jpg",
+      "image_sha256": "a9c2768f6c34159cebcd6f568af9a44a01e8042a5a3130feccaf95ea87ac6cb6",
+      "case_json": "cases/case_71.json"
+    },
+    {
+      "case_id": "72",
+      "action": "A",
+      "image_path": "images/case_72.jpg",
+      "image_sha256": "e291560918d80ca29fe5a8b20a6b9485d1fa0f6880f21cc83604ffeb0108a842",
+      "case_json": "cases/case_72.json"
+    },
+    {
+      "case_id": "90",
+      "action": "left",
+      "image_path": "images/case_90.jpg",
+      "image_sha256": "bc1b6c7307a8266e763fdf7a3dc5922b2fa0f1bb6b7494b0a74b04f3830b4658",
+      "case_json": "cases/case_90.json"
+    },
+    {
+      "case_id": "100",
+      "action": "S",
+      "image_path": "images/case_100.jpg",
+      "image_sha256": "31e3004e46ec1de69e65d9a66434fe751016b7ffe3cbe21059c139fc99ceaca2",
+      "case_json": "cases/case_100.json"
+    },
+    {
+      "case_id": "102",
+      "action": "up",
+      "image_path": "images/case_102.jpg",
+      "image_sha256": "862e114572854a3524634494d9b39fd79822d0b0f3b00563864e10c8ae2cb839",
+      "case_json": "cases/case_102.json"
+    },
+    {
+      "case_id": "165",
+      "action": "D",
+      "image_path": "images/case_165.jpg",
+      "image_sha256": "947c864bbd06109c7241d76fc98b6fcd3ef745202c438845af80f504f85034ba",
+      "case_json": "cases/case_165.json"
+    },
+    {
+      "case_id": "178",
+      "action": "S",
+      "image_path": "images/case_178.jpg",
+      "image_sha256": "7d5a4a939cd7fbb7b23118cbbd65cfda96ce1533d33c0483f6770a0bda1d95d0",
+      "case_json": "cases/case_178.json"
+    }
+  ]
+}

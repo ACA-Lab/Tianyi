@@ -1512,6 +1512,29 @@ RUN apt-get update && apt-get install -y --no-install-recommends libsparsehash-d
     && FORCE_CUDA=1 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
         --wheel-dir /tmp/one2345-wheels /tmp/one2345-torchsparse
 
+FROM geometry_build AS gamecraft_megasam_build
+ARG MEGASAM_BASE_REVISION=ee9ac6af512c09ed48264c6933eeeb66d31a0dc9
+ARG MEGASAM_LIETORCH_REVISION=0fa9ce8ffca86d985eca9e189a99690d6f3d4df6
+ARG MEGASAM_EIGEN_REVISION=3d4ba855e014987cad86d62a8dff533492255695
+RUN root=/tmp/megasam-base \
+    && mkdir -p "$root" /opt/megasam-base \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mega-sam/base/tar.gz/$MEGASAM_BASE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && mkdir -p "$root/thirdparty/eigen" "$root/thirdparty/lietorch" \
+    && curl -fsSL --retry 3 "https://gitlab.com/libeigen/eigen/-/archive/$MEGASAM_EIGEN_REVISION/eigen-$MEGASAM_EIGEN_REVISION.tar.gz" \
+        | tar -xz -C "$root/thirdparty/eigen" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/princeton-vl/lietorch/tar.gz/$MEGASAM_LIETORCH_REVISION" \
+        | tar -xz -C "$root/thirdparty/lietorch" --strip-components=1 \
+    && cd "$root" \
+    && sed -i '/arch=compute_\(70\|75\|86\)/d' setup.py \
+    && sed -i 's/\.type()/\.scalar_type()/g' src/altcorr_kernel.cu src/correlation_kernels.cu \
+        thirdparty/lietorch/lietorch/src/lietorch_cpu.cpp thirdparty/lietorch/lietorch/src/lietorch_gpu.cu \
+    && python setup.py build_ext --inplace \
+    && cp -r droid_slam LICENSE ./*.so /opt/megasam-base/ \
+    && mkdir -p /opt/megasam-base/thirdparty/lietorch \
+    && cp -r thirdparty/lietorch/lietorch thirdparty/lietorch/LICENSE thirdparty/lietorch/*.so \
+        /opt/megasam-base/thirdparty/lietorch/
+
 FROM geometry_build AS asset_harvester_build
 ARG ASSET_HARVESTER_GSPLAT_REVISION=b60e917c95afc449c5be33a634f1f457e116ff5e
 RUN git init /tmp/asset-harvester-gsplat \
@@ -6665,3 +6688,43 @@ RUN root=/opt/tianyi/one2345 \
         tensorboard==2.21.0 tensorboard-data-server==0.7.2 grpcio==1.84.0 werkzeug==3.1.8 absl-py==2.5.0 markdown==3.10.3 \
     && rm -rf /tmp/one2345-wheels /tmp/one2345-inference.patch
 LABEL io.github.aca-lab.tianyi.one2345=1
+
+ARG GAMECRAFT_REVISION=9a35ecf495a1b97b4929524fff442481069ecdc2
+COPY gamecraft-requests.patch /tmp/gamecraft-requests.patch
+RUN root=/opt/tianyi/gamecraft \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan-GameCraft-1.0/tar.gz/$GAMECRAFT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/gamecraft-requests.patch \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        av==15.0.0 decord==0.6.0 diffusers==0.34.0 loguru==0.7.3 transformers==4.54.1 tokenizers==0.21.4 \
+    && rm /tmp/gamecraft-requests.patch
+LABEL io.github.aca-lab.tianyi.gamecraft=1
+
+ARG WBENCH_NAVIGATION_REVISION=22d92e689761ba8fbf41d43c60dac6fac4e6e25c
+ARG MEGASAM_REVISION=a27b4e633c5cc0828a62ed943ef9f6505705fd3f
+ARG MEGASAM_NYSTROM_REVISION=f7e46d514577d549a8c7216e3f3dd983e83cdf1f
+COPY gamecraft-wbench.patch gamecraft-megasam.patch /tmp/
+COPY --from=gamecraft_megasam_build /opt/megasam-base /opt/megasam-base
+RUN root=/opt/tianyi/wbench \
+    && megasam="$root/third_party/mega-sam" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/meituan-longcat/WBench/tar.gz/$WBENCH_NAVIGATION_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && mkdir -p "$megasam" "$root/compat" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mega-sam/mega-sam/tar.gz/$MEGASAM_REVISION" \
+        | tar -xz -C "$megasam" --strip-components=1 \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/gamecraft-wbench.patch \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$megasam" < /tmp/gamecraft-megasam.patch \
+    && rmdir "$megasam/base" \
+    && ln -s /opt/megasam-base "$megasam/base" \
+    && mkdir -p "$megasam/torchhub" \
+    && ln -s /opt/tianyi/direct3d-s2/dinov2 "$megasam/torchhub/facebookresearch_dinov2_main" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/facebookresearch/xformers/$MEGASAM_NYSTROM_REVISION/xformers/components/attention/nystrom.py" \
+        -o "$root/compat/xformers024_nystrom.py" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        "https://data.pyg.org/whl/torch-2.6.0%2Bcu124/torch_scatter-2.1.2%2Bpt26cu124-cp310-cp310-linux_x86_64.whl" \
+        kornia==0.7.4 kornia-rs==0.1.14 matplotlib==3.9.2 \
+        contourpy==1.3.2 cycler==0.12.1 fonttools==4.59.0 kiwisolver==1.4.8 pyparsing==3.2.3 \
+    && rm /tmp/gamecraft-wbench.patch /tmp/gamecraft-megasam.patch
+LABEL io.github.aca-lab.tianyi.wbench-navigation=1
