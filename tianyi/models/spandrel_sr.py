@@ -16,15 +16,15 @@ def checkpoint(config):
     return Path(hf_hub_download(**json.loads(config.read_text())["checkpoint"]))
 
 
-def load(config, *, raw_network=False):
+def load(config, *, raw_network=False, device="cuda"):
     descriptor = ModelLoader().load_from_file(checkpoint(config))
     net = descriptor.model if raw_network else descriptor
-    return net.eval().to("cuda")
+    return net.eval().to(device)
 
 
 @torch.inference_mode()
-def upscale(net, image):
+def upscale(net, image, *, device="cuda"):
     pixels = np.asarray(image.convert("RGB"), dtype=np.float32) / 255
-    tensor = torch.from_numpy(pixels).permute(2, 0, 1).unsqueeze(0).to("cuda")
+    tensor = torch.from_numpy(pixels).permute(2, 0, 1).unsqueeze(0).to(device)
     output = net(tensor)[0].clamp(0, 1).permute(1, 2, 0).float().cpu().numpy()
     return Image.fromarray((output * 255).round().astype(np.uint8))

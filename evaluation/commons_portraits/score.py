@@ -30,13 +30,14 @@ def rgb_metrics(target, output):
     return psnr, float(ssim)
 
 
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    infer = import_module(f"tianyi.models.{args.model}.infer")
-    config = json.loads(Path(infer.__file__).with_name("config.json").read_text())
+    infer = import_module(f"{model_package}.{args.model}.infer")
+    model_dir = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
+    config = json.loads((model_dir / "config.json").read_text())
     torch.set_num_threads(4)
     torch.manual_seed(42)
     model = infer.load_model()

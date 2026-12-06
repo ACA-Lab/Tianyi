@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("diffbir_v1_general",), required=True)
+    parser.add_argument(
+        "--model", choices=("diffbir_v1_general", "ultrasharp"), required=True
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
@@ -19,8 +21,27 @@ def main():
         **os.environ,
         "TIANYI_OUTPUT_DIR": str((base / "commons-portraits-mlu590").resolve()),
     }
+    launcher = ROOT / "scripts/run_mlu590.sh"
+    if args.model == "ultrasharp":
+        subprocess.run(
+            [
+                launcher,
+                "--portrait-spandrel",
+                "-c",
+                "from evaluation.commons_portraits.score import main; "
+                "main(model_package='tianyi.platforms.MLU_590')",
+                "--model",
+                args.model,
+                "--output-dir",
+                "/outputs",
+            ],
+            env=env,
+            check=True,
+        )
+        return
+
     cpu = [
-        ROOT / "scripts/run_mlu590.sh",
+        launcher,
         "--cpu-image-metrics",
         "-m",
         "evaluation.commons_portraits._paired",
