@@ -14,6 +14,7 @@ def main(
         "anime_background_gan_miyazaki",
         "anime_background_gan_shinkai",
         "radames_instruct_pix2pix",
+        "sd2_inpainting",
     ),
     benchmark="imgedit",
 ):
