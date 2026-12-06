@@ -71,6 +71,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/parquet19:/workspace)
         shift
         ;;
+    --siglip)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/diffusers039-text:/opt/tianyi/hunyuan-video15/deps:/workspace)
+        shift
+        ;;
     --byt5)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e PYTHONPATH=/opt/tianyi/mast3r/deps:/workspace)

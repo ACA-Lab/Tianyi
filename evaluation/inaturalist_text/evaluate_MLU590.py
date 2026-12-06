@@ -1,4 +1,4 @@
-"""Evaluate CLIP retrieval on 100 iNaturalist flower photos on MLU590."""
+"""Evaluate iNaturalist image-text retrieval with MLU590."""
 
 import argparse
 import os
@@ -6,11 +6,12 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+RUNTIMES = {"clip_vit_l14": "--clip-retrieval", "siglip_so400m_384": "--siglip"}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=["clip_vit_l14"])
+    parser.add_argument("--model", choices=RUNTIMES, required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = (
@@ -19,12 +20,10 @@ def main():
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--clip-retrieval",
+            RUNTIMES[args.model],
             "-c",
-            (
-                "from evaluation.inaturalist_text.score import main; "
-                "main(model_package='tianyi.platforms.MLU_590')"
-            ),
+            "from evaluation.inaturalist_text.score import main; "
+            "main(model_package='tianyi.platforms.MLU_590')",
             "--model",
             args.model,
             "--output-dir",
