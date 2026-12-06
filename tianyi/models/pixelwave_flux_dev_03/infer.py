@@ -1,9 +1,16 @@
-"""Generate an image with the PixelWave FLUX.1-dev 03."""
+"""Generate images with PixelWave FLUX.1-dev 03."""
 
 from pathlib import Path
 
-from tianyi.models.flux_checkpoint import load_pipeline
-from tianyi.models.text_to_image import run_cli
+from tianyi.models.comfy_video import run_text_workflow
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+    run_text_workflow(
+        Path(__file__).resolve().parent,
+        "4",
+        __doc__,
+        seed_nodes=("9",),
+        seed_field="seed",
+        save_node="11",
+        output_prefix="image",
+    )
