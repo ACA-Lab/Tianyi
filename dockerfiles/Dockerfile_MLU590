@@ -214,6 +214,13 @@ RUN root=/opt/tianyi/comfy-gguf \
     && printf '#!/bin/sh\nexport TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX\nexport PYTHONPATH=/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace\nexport TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 TIANYI_MLU_COMFY_GGUF=1\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-comfy-gguf \
     && chmod 755 /usr/local/bin/tianyi-mlu-comfy-gguf
+COPY comfyui-quantstack_MLU590.patch /tmp/
+RUN root=/opt/tianyi/quantstack \
+    && mkdir -p "$root/comfy" "$root/deps" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/${COMFYUI_LTX_REVISION}" \
+        | tar -xz -C "$root/comfy" --strip-components=1 \
+    && patch --fuzz=0 -d "$root/comfy" -p1 < /tmp/comfyui-quantstack_MLU590.patch \
+    && ln -s /opt/tianyi/bernini-r/deps/gguf /opt/tianyi/bernini-r/deps/gguf-*.dist-info "$root/deps/"
 COPY --from=ltx_ffmpeg44 /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 COPY --from=ltx_ffmpeg42 /opt/ffmpeg42 /opt/tianyi/ffmpeg42
 COPY ltx097-tricks.py /tmp/
