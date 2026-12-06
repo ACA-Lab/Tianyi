@@ -1,0 +1,85 @@
+{
+  "archive": {
+    "url": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "sha256": "39fde525e59672dc6d1551919b1478f724438a95aa55f874b576be21967e6c23"
+  },
+  "portrait_position": 3,
+  "window_samples": 59520,
+  "clips": [
+    {
+      "source_member": "LibriSpeech/test-clean/1580/141083/1580-141083-0013.flac",
+      "sha256": "b9921af09e046e3099a9c26e0ebecedab056e02f7e3accf0e63476fa364e521e",
+      "prompt": "A person speaks naturally to the camera, saying: ABOVE ALL THINGS I DESIRE TO SETTLE THE MATTER QUIETLY AND DISCREETLY."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/1221/135766/1221-135766-0002.flac",
+      "sha256": "1f02bae046f9567010f0163e8f204612fd1035a751383586a7aef6cb0fcc6e60",
+      "prompt": "A person speaks naturally to the camera, saying: YET THESE THOUGHTS AFFECTED HESTER PRYNNE LESS WITH HOPE THAN APPREHENSION."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/7176/92135/7176-92135-0008.flac",
+      "sha256": "5ea1302cf0e32cc1e4e0ea523e38f1d8b7d37d2696db81930bad919dd2b87953",
+      "prompt": "A person speaks naturally to the camera, saying: LEND ME YOUR EAR FOR TEN MINUTES AND YOU SHALL LEARN JUST WHAT STAGECRAFT IS."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/2961/961/2961-961-0006.flac",
+      "sha256": "4dc86bba4f74f8562153f964a721e827463c76850bb6eee23d7c8aab3150717c",
+      "prompt": "A person speaks naturally to the camera, saying: AND WHAT WAS THE SUBJECT OF THE POEM SAID THE PERSON WHO MADE THE REMARK."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/1188/133604/1188-133604-0038.flac",
+      "sha256": "739334667c5b8188750f552b98f0ff7223e46b2798f7869fd2b2bf446c720f21",
+      "prompt": "A person speaks naturally to the camera, saying: BUT NOW HERE IS A SUBJECT OF WHICH YOU WILL WONDER AT FIRST WHY TURNER DREW IT AT ALL."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/2830/3980/2830-3980-0013.flac",
+      "sha256": "f305ca8bad9ce0be9589051e7850607b95881d7a7dca81f9cae91000cb5101bf",
+      "prompt": "A person speaks naturally to the camera, saying: HE MENTIONS THE APOSTLES FIRST BECAUSE THEY WERE APPOINTED DIRECTLY BY GOD."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/3570/5694/3570-5694-0022.flac",
+      "sha256": "46e4ae9bb26ae7fffe7be5090968b0e646c6b53e604e16e8e8ca301f52d8d6c5",
+      "prompt": "A person speaks naturally to the camera, saying: THE LIVERY BECOMES OBNOXIOUS TO NEARLY ALL WHO ARE REQUIRED TO WEAR IT."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/4077/13751/4077-13751-0017.flac",
+      "sha256": "15b6561b17bedd0e172aceeb3c8aed1318053848fe2f98c3bfe414545a99befd",
+      "prompt": "A person speaks naturally to the camera, saying: OH WHAT A RECORD TO READ WHAT A PICTURE TO GAZE UPON HOW AWFUL THE FACT."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/6930/76324/6930-76324-0013.flac",
+      "sha256": "5b6e2652b4345e956fe348ede324fc52e82591fcd5c869f32a60cdf5d4794ce1",
+      "prompt": "A person speaks naturally to the camera, saying: IT CAN'T HURT ANYTHING I'M SURE FOR WE WON'T DISTURB THINGS AT ALL."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/8455/210777/8455-210777-0049.flac",
+      "sha256": "2c4c3f4fa85e1e234b108aeada818530820e7a515dc7d91f2a2c075af7105fed",
+      "prompt": "A person speaks naturally to the camera, saying: LIEUTENANT CROSSTREES IS A VERY GALLANT OFFICER."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/5639/40744/5639-40744-0010.flac",
+      "sha256": "3a989f96d32fd414f653e14967ea67b34cbc921ddc94573df45848338205bc85",
+      "prompt": "A person speaks naturally to the camera, saying: IT IS THE ONLY AMENDS I ASK OF YOU FOR THE WRONG YOU HAVE DONE ME."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/2094/142345/2094-142345-0021.flac",
+      "sha256": "95f5b00de775804cdcaf84013a64497ef3a1e151533787b82157b1e43cec1ecc",
+      "prompt": "A person speaks naturally to the camera, saying: THAT'S THE WAY WITH YOU THAT'S THE ROAD YOU'D ALL LIKE TO GO HEADLONGS TO RUIN."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/121/121726/121-121726-0011.flac",
+      "sha256": "3c51e25e938b8844e81d1ebcd53967b8ef9e15277b11ffc88a9f1181ed043c8e",
+      "prompt": "A person speaks naturally to the camera, saying: HUSBAND THE NEXT THING TO A WIFE."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/6829/68769/6829-68769-0008.flac",
+      "sha256": "f542494a8d4c891e11911151b2e4291b60dbd3f7da0abc9d6bf30252e9979d30",
+      "prompt": "A person speaks naturally to the camera, saying: FAIRVIEW WAS TWELVE MILES AWAY BUT BY TEN O'CLOCK THEY DREW UP AT THE COUNTY JAIL."
+    },
+    {
+      "source_member": "LibriSpeech/test-clean/1284/1180/1284-1180-0031.flac",
+      "sha256": "e007d74559bc61ab5255e8a364706e62bea0adafb9b43492e44edcb0ab95a9ee",
+      "prompt": "A person speaks naturally to the camera, saying: AT THE EMERALD CITY WHERE OUR PRINCESS OZMA LIVES GREEN IS THE POPULAR COLOR."
+    }
+  ]
+}

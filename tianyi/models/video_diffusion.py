@@ -51,7 +51,9 @@ def write_rounded_video(frames, output, fps, *, format=None):
     write_video(pixels, output, fps, format=format)
 
 
-def parse_video_requests(parser, *, image_conditioned=False, image_only=False):
+def parse_video_requests(
+    parser, *, image_conditioned=False, image_only=False, audio_conditioned=False
+):
     inputs = parser.add_mutually_exclusive_group(required=True)
     if image_only:
         inputs.add_argument("--image", type=Path)
@@ -60,6 +62,8 @@ def parse_video_requests(parser, *, image_conditioned=False, image_only=False):
     inputs.add_argument("--requests", type=Path)
     if image_conditioned and not image_only:
         parser.add_argument("--image", type=Path)
+    if audio_conditioned:
+        parser.add_argument("--audio", type=Path)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -68,16 +72,23 @@ def parse_video_requests(parser, *, image_conditioned=False, image_only=False):
     elif args.output:
         if image_conditioned and not args.image:
             parser.error("--prompt requires --image for image-to-video generation")
+        if audio_conditioned and not args.audio:
+            parser.error("--prompt requires --audio for audio-conditioned generation")
         requests = [vars(args)]
     else:
         parser.error("a single request requires --output")
     return args, requests
 
 
-def read_requests(description, *, image_conditioned=False, image_only=False):
+def read_requests(
+    description, *, image_conditioned=False, image_only=False, audio_conditioned=False
+):
     parser = argparse.ArgumentParser(description=description)
     _, requests = parse_video_requests(
-        parser, image_conditioned=image_conditioned, image_only=image_only
+        parser,
+        image_conditioned=image_conditioned,
+        image_only=image_only,
+        audio_conditioned=audio_conditioned,
     )
     return requests
 

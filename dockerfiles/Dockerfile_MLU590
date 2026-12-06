@@ -539,6 +539,21 @@ RUN root=/opt/tianyi/longcat-video && mkdir -p "$root" \
         huggingface-hub==0.36.0 loguru==0.7.3 peft==0.17.1 \
         transformers==4.49.0 tokenizers==0.21.4
 
+COPY longcat-avatar_MLU590.patch longcat-avatar-syncnet_MLU590.patch /tmp/
+RUN root=/opt/tianyi/longcat-avatar && mkdir -p "$root/syncnet" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/meituan-longcat/LongCat-Video/tar.gz/$LONGCAT_VIDEO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/longcat_video' '*/LICENSE' \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/longcat-avatar_MLU590.patch \
+    && cp -a /opt/tianyi/hdtf-syncnet/. "$root/syncnet/" \
+    && patch --fuzz=0 -d "$root/syncnet" -p1 < /tmp/longcat-avatar-syncnet_MLU590.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.10.1 pillow==11.3.0 peft==0.17.1 audio-separator==0.30.2 \
+        onnx==1.18.0 onnxruntime==1.18.0 onnx2torch==1.5.14 pydub==0.25.1 \
+        coloredlogs==15.0.1 flatbuffers==24.3.25 humanfriendly==10.0 protobuf==5.29.5 \
+    && cp -a /opt/tianyi/multitalk/deps/diffusers /opt/tianyi/multitalk/deps/diffusers-*.dist-info "$root/deps/" \
+    && sed -i 's/^_xformers_available, _xformers_version = .*/_xformers_available, _xformers_version = False, "N\/A"/' \
+        "$root/deps/diffusers/utils/import_utils.py"
+
 ARG KREA2_DIFFSYNTH_REVISION=d3936694ca81bc7f8bfc6038e4a3eb087447cfac
 COPY krea2-diffsynth_MLU590.patch /tmp/
 RUN root=/opt/tianyi/krea2-diffsynth && mkdir -p "$root" \

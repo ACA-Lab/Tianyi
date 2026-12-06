@@ -1,0 +1,341 @@
+--- a/longcat_video/audio_process/__init__.py
++++ b/longcat_video/audio_process/__init__.py
+@@ -2,0 +3 @@
++from .mlx_source_whisper import MlxSourceWhisperEncoder
+@@ -10 +11,4 @@
+-        model = WhisperModel.from_pretrained(checkpoint_path).eval()
++        # The exact target MLX snapshot stores only Whisper's encoder; the
++        # decoder is unused by avatar inference. Load those source tensors
++        # strictly instead of substituting the separate CUDA replacement.
++        model = MlxSourceWhisperEncoder(checkpoint_path).eval()
+--- /dev/null
++++ b/longcat_video/audio_process/mlx_source_whisper.py
+@@ -0,0 +1,39 @@
++"""Load the exact Whisper encoder-only tensors from the target MLX artifact."""
++from pathlib import Path
++
++import torch
++from safetensors.torch import load_file
++from transformers import WhisperConfig
++from transformers.models.whisper.modeling_whisper import WhisperEncoder
++
++
++class MlxSourceWhisperEncoder(torch.nn.Module):
++    """Wrapper compatible with LongCat's use of ``audio_encoder.encoder``.
++
++    The merged MLX artifact contains only the encoder because avatar inference
++    never uses Whisper's decoder. The conversion script restores Conv1d layouts
++    and retains every source tensor/dtype; load strictly and keep BF16 weights.
++    """
++    def __init__(self, checkpoint_path: str):
++        super().__init__()
++        root = Path(checkpoint_path)
++        config = WhisperConfig.from_pretrained(str(root), local_files_only=True)
++        self.encoder = WhisperEncoder(config).to(dtype=torch.bfloat16)
++        weight_path = root / "diffusion_pytorch_model.safetensors"
++        state = load_file(str(weight_path), device="cpu")
++        target = self.encoder.state_dict()
++        if set(state) != set(target):
++            missing = sorted(set(target) - set(state))[:20]
++            unexpected = sorted(set(state) - set(target))[:20]
++            raise RuntimeError(f"Whisper encoder key mismatch missing={missing} unexpected={unexpected}")
++        for key, tensor in state.items():
++            if tuple(tensor.shape) != tuple(target[key].shape):
++                raise RuntimeError(f"Whisper encoder shape mismatch for {key}: {tuple(tensor.shape)} != {tuple(target[key].shape)}")
++            if tensor.dtype != target[key].dtype:
++                raise RuntimeError(f"Whisper encoder dtype mismatch for {key}: {tensor.dtype} != {target[key].dtype}")
++        self.encoder.load_state_dict(state, strict=True)
++        self.encoder.eval()
++
++    @property
++    def dtype(self):
++        return next(self.encoder.parameters()).dtype
+--- a/longcat_video/audio_process/torch_utils.py
++++ b/longcat_video/audio_process/torch_utils.py
+@@ -5,0 +6 @@
++from imageio_ffmpeg import get_ffmpeg_exe
+@@ -22,2 +23,2 @@
+-    torch.cuda.empty_cache()
+-    torch.cuda.ipc_collect()
++    torch.mlu.empty_cache()
++    torch.mlu.ipc_collect()
+@@ -215 +216 @@
+-            "ffmpeg",
++            get_ffmpeg_exe(),
+--- a/longcat_video/context_parallel/context_parallel_util.py
++++ b/longcat_video/context_parallel/context_parallel_util.py
+@@ -15 +15 @@
+-                          world_size: int = 1,):
++                          world_size: int = 1, *, mesh_device_type: str = "mlu"):
+@@ -26 +26 @@
+-    mesh_2d = init_device_mesh("cuda", (dp_size, cp_size), mesh_dim_names=("dp", "cp"))
++    mesh_2d = init_device_mesh(mesh_device_type, (dp_size, cp_size), mesh_dim_names=("dp", "cp"))
+@@ -53 +53 @@
+-        cp_stream = torch.cuda.Stream()
++        cp_stream = torch.mlu.Stream()
+@@ -85,4 +85 @@
+-    global dp_group
+-    global cp_group
+-    cp_ranks = get_cp_rank_list()
+-    torch.distributed.broadcast(tensor, cp_ranks[cp_index], group=cp_group)
++    torch.distributed.broadcast(tensor, get_cp_rank_list()[cp_index], group=get_cp_group())
+--- a/longcat_video/modules/attention.py
++++ b/longcat_video/modules/attention.py
+@@ -81 +81 @@
+-            from flash_attn import flash_attn_func
++            from longcat_video.mlu_attention import dense as flash_attn_func
+@@ -233 +233 @@
+-            from flash_attn import flash_attn_varlen_func
++            from longcat_video.mlu_attention import varlen as flash_attn_varlen_func
+--- a/longcat_video/modules/avatar/attention.py
++++ b/longcat_video/modules/avatar/attention.py
+@@ -92 +92 @@
+-            from flash_attn import flash_attn_func
++            from longcat_video.mlu_attention import dense as flash_attn_func
+@@ -410 +410 @@
+-            from flash_attn import flash_attn_func
++            from longcat_video.mlu_attention import dense as flash_attn_func
+--- a/longcat_video/modules/avatar/longcat_video_dit_avatar.py
++++ b/longcat_video/modules/avatar/longcat_video_dit_avatar.py
+@@ -130 +130 @@
+-        with amp.autocast(device_type='cuda', dtype=torch.float32):
++        with amp.autocast(device_type='mlu', dtype=torch.float32):
+@@ -151 +151 @@
+-        with amp.autocast(device_type='cuda', dtype=torch.float32):
++        with amp.autocast(device_type='mlu', dtype=torch.float32):
+@@ -166 +166 @@
+-            with amp.autocast(device_type='cuda', dtype=torch.float32):
++            with amp.autocast(device_type='mlu', dtype=torch.float32):
+@@ -173 +173 @@
+-            with amp.autocast(device_type='cuda', dtype=torch.float32):
++            with amp.autocast(device_type='mlu', dtype=torch.float32):
+@@ -184 +184 @@
+-        with amp.autocast(device_type='cuda', dtype=torch.float32):
++        with amp.autocast(device_type='mlu', dtype=torch.float32):
+@@ -415 +415 @@
+-        with amp.autocast(device_type='cuda', dtype=torch.float32):
++        with amp.autocast(device_type='mlu', dtype=torch.float32):
+--- a/longcat_video/modules/blocks.py
++++ b/longcat_video/modules/blocks.py
+@@ -159 +159 @@
+-        with amp.autocast('cuda', dtype=torch.float32):
++        with amp.autocast('mlu', dtype=torch.float32):
+--- a/longcat_video/pipeline_longcat_video_avatar.py
++++ b/longcat_video/pipeline_longcat_video_avatar.py
+@@ -35,2 +35,2 @@
+-    torch.cuda.empty_cache()
+-    torch.cuda.ipc_collect()
++    torch.mlu.empty_cache()
++    torch.mlu.ipc_collect()
+@@ -130 +130 @@
+-        self.device = "cuda"
++        self.device = "mlu"
+@@ -174 +174,17 @@
+-        prompt_embeds = self.text_encoder(text_input_ids.to(device), mask.to(device)).last_hidden_state
++        text_encoder_parameter = next(self.text_encoder.parameters())
++        original_encoder_device = text_encoder_parameter.device
++        if isinstance(device, int):
++            target_encoder_device = torch.device("mlu", device)
++        else:
++            target_encoder_device = torch.device(device) if device is not None else original_encoder_device
++        moved_encoder = original_encoder_device != target_encoder_device
++        if moved_encoder:
++            self.text_encoder.to(target_encoder_device, non_blocking=True)
++        try:
++            encoder_device = next(self.text_encoder.parameters()).device
++            prompt_embeds = self.text_encoder(text_input_ids.to(encoder_device), mask.to(encoder_device)).last_hidden_state
++        finally:
++            if moved_encoder:
++                self.text_encoder.to(original_encoder_device, non_blocking=True)
++                if target_encoder_device.type == "mlu":
++                    torch.mlu.empty_cache()
+@@ -324,17 +340,40 @@
+-                is_image = image is not None
+-                cond_latents = []
+-                for i in range(batch_size):
+-                    gen = generator[i] if isinstance(generator, list) else generator
+-                    if is_image:
+-                        encoded_input = condition_data[i].unsqueeze(0).unsqueeze(2)
+-                    else:
+-                        encoded_input = condition_data[i][:, -(num_cond_frames-num_cond_frames_added):].unsqueeze(0)
+-                    if num_cond_frames_added > 0:
+-                        pad_front = encoded_input[:, :, 0:1].repeat(1, 1, num_cond_frames_added, 1, 1)
+-                        encoded_input = torch.cat([pad_front, encoded_input], dim=2)
+-                    assert encoded_input.shape[2] == num_cond_frames
+-                    latent = retrieve_latents(self.vae.encode(encoded_input), gen, sample_mode="argmax")
+-                    cond_latents.append(latent)
+-
+-                cond_latents = torch.cat(cond_latents, dim=0).to(dtype)
+-                cond_latents = self.normalize_latents(cond_latents)
++                cp_root_only = context_parallel_util.get_cp_size() > 1 and context_parallel_util.get_cp_rank() != 0
++                if cp_root_only:
++                    # The caller broadcasts rank 0's condition noise+latent immediately after prepare_latents.
++                    cond_latents = torch.zeros_like(latents[:, :, :num_cond_latents])
++                else:
++                    is_image = image is not None
++                    cond_latents = []
++                    original_vae_device = next(self.vae.parameters()).device
++                    target_vae_device = torch.device("mlu", int(device)) if isinstance(device, int) else torch.device(device)
++                    moved_vae = original_vae_device != target_vae_device
++                    if moved_vae:
++                        self.vae.to(target_vae_device, non_blocking=True)
++                    try:
++                        for i in range(batch_size):
++                            gen = generator[i] if isinstance(generator, list) else generator
++                            if is_image:
++                                encoded_input = condition_data[i].unsqueeze(0).unsqueeze(2)
++                            else:
++                                encoded_input = condition_data[i][:, -(num_cond_frames-num_cond_frames_added):].unsqueeze(0)
++                            if num_cond_frames_added > 0:
++                                pad_front = encoded_input[:, :, 0:1].repeat(1, 1, num_cond_frames_added, 1, 1)
++                                encoded_input = torch.cat([pad_front, encoded_input], dim=2)
++                            assert encoded_input.shape[2] == num_cond_frames
++                            vae_parameter = next(self.vae.parameters())
++                            encoded_input = encoded_input.to(device=vae_parameter.device, dtype=vae_parameter.dtype)
++                            if encoded_input.device != vae_parameter.device or encoded_input.dtype != vae_parameter.dtype:
++                                raise RuntimeError(f"LongCat VAE encode device mismatch: input={encoded_input.device}/{encoded_input.dtype} parameter={vae_parameter.device}/{vae_parameter.dtype}")
++                            latent = retrieve_latents(self.vae.encode(encoded_input), gen, sample_mode="argmax")
++                            if latent.device != vae_parameter.device or latent.dtype != vae_parameter.dtype or not torch.isfinite(latent).all():
++                                raise RuntimeError(f"LongCat invalid VAE encoded latent: shape={tuple(latent.shape)} device={latent.device} dtype={latent.dtype}")
++                            cond_latents.append(latent)
++                    finally:
++                        if moved_vae:
++                            self.vae.to(original_vae_device, non_blocking=True)
++                            if target_vae_device.type == "mlu":
++                                torch.mlu.empty_cache()
++                    cond_latents = torch.cat(cond_latents, dim=0).to(device=device, dtype=dtype)
++                    cond_latents = self.normalize_latents(cond_latents)
++                    if cond_latents.device != latents.device or cond_latents.dtype != latents.dtype or not torch.isfinite(cond_latents).all():
++                        raise RuntimeError(f"LongCat invalid normalized condition latent: shape={tuple(cond_latents.shape)} device={cond_latents.device} dtype={cond_latents.dtype}")
+@@ -427 +466 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -858,3 +897,19 @@
+-        latents = latents.to(self.vae.dtype)
+-        latents = self.denormalize_latents(latents)
+-        output_video = self.vae.decode(latents, return_dict=False)[0]
++        # DiT blocks are returned to CPU by Accelerate's offload hooks.
++        torch.mlu.empty_cache()
++        original_vae_device = next(self.vae.parameters()).device
++        target_vae_device = torch.device("mlu", int(device)) if isinstance(device, int) else torch.device(device)
++        moved_vae = original_vae_device != target_vae_device
++        if moved_vae:
++            self.vae.to(target_vae_device, non_blocking=True)
++        try:
++            vae_parameter = next(self.vae.parameters())
++            latents = latents.to(device=vae_parameter.device, dtype=vae_parameter.dtype)
++            latents = self.denormalize_latents(latents)
++            output_video = self.vae.decode(latents, return_dict=False)[0]
++        finally:
++            if moved_vae:
++                self.vae.to(original_vae_device, non_blocking=True)
++                if target_vae_device.type == "mlu":
++                    torch.mlu.empty_cache()
++        if not torch.isfinite(output_video).all():
++            raise RuntimeError("LongCat VAE decode returned non-finite video values")
+@@ -1053 +1108,4 @@
+-            torch.distributed.barrier(group=context_parallel_util.get_cp_group())
++            _m1_group = context_parallel_util.get_cp_group()
++            # Explicitly wait for preceding MLU work before the next collective.
++            torch.mlu.synchronize(latents.device)
++            torch.distributed.barrier(group=_m1_group)
+@@ -1140,3 +1198,17 @@
+-        latents = latents.to(self.vae.dtype)
+-        latents = self.denormalize_latents(latents)
+-        output_video = self.vae.decode(latents, return_dict=False)[0]
++        original_vae_device = next(self.vae.parameters()).device
++        target_vae_device = torch.device("mlu", int(device)) if isinstance(device, int) else torch.device(device)
++        moved_vae = original_vae_device != target_vae_device
++        if moved_vae:
++            self.vae.to(target_vae_device, non_blocking=True)
++        try:
++            vae_parameter = next(self.vae.parameters())
++            latents = latents.to(device=vae_parameter.device, dtype=vae_parameter.dtype)
++            latents = self.denormalize_latents(latents)
++            output_video = self.vae.decode(latents, return_dict=False)[0]
++        finally:
++            if moved_vae:
++                self.vae.to(original_vae_device, non_blocking=True)
++                if target_vae_device.type == "mlu":
++                    torch.mlu.empty_cache()
++        if not torch.isfinite(output_video).all():
++            raise RuntimeError("LongCat VAE decode returned non-finite video values")
+@@ -1507,3 +1579,17 @@
+-        latents = latents.to(self.vae.dtype)
+-        latents = self.denormalize_latents(latents)
+-        output_video = self.vae.decode(latents, return_dict=False)[0]
++        original_vae_device = next(self.vae.parameters()).device
++        target_vae_device = torch.device("mlu", int(device)) if isinstance(device, int) else torch.device(device)
++        moved_vae = original_vae_device != target_vae_device
++        if moved_vae:
++            self.vae.to(target_vae_device, non_blocking=True)
++        try:
++            vae_parameter = next(self.vae.parameters())
++            latents = latents.to(device=vae_parameter.device, dtype=vae_parameter.dtype)
++            latents = self.denormalize_latents(latents)
++            output_video = self.vae.decode(latents, return_dict=False)[0]
++        finally:
++            if moved_vae:
++                self.vae.to(original_vae_device, non_blocking=True)
++                if target_vae_device.type == "mlu":
++                    torch.mlu.empty_cache()
++        if not torch.isfinite(output_video).all():
++            raise RuntimeError("LongCat VAE decode returned non-finite video values")
+--- /dev/null
++++ b/longcat_video/mlu_attention.py
+@@ -0,0 +1,55 @@
++"""FlashAttention 2 call signatures used on the fixed LongCat Avatar path."""
++
++from contextlib import nullcontext
++
++import torch
++from torch.nn import functional as F
++from torch.nn.attention import SDPBackend, sdpa_kernel
++
++
++def dense(q, k, v, *, dropout_p=0.0, softmax_scale=None):
++    # FlashAttention accepts BSHD. SDPA accepts BHSD.
++    if q.device != k.device or q.device != v.device or q.dtype != k.dtype or q.dtype != v.dtype:
++        raise ValueError("Attention requires same-device and same-dtype Q, K and V")
++    if dropout_p != 0.0:
++        raise ValueError("LongCat attention expects inference dropout=0")
++    query, key, value = (tensor.transpose(1, 2) for tensor in (q, k, v))
++    if q.device.type == "mlu":
++        backend = torch.backends.mlu
++        parameters = backend.SDPAParams(query, key, value, None, 0.0, False, False)
++        # R2 registers an overrideable PrivateUse1 fused operation.
++        kernel = sdpa_kernel([SDPBackend.FLASH_ATTENTION, SDPBackend.OVERRIDEABLE])
++    elif q.device.type == "cpu":
++        kernel = nullcontext()
++    else:
++        raise ValueError(f"Unsupported LongCat attention device {q.device}")
++    with kernel:
++        if q.device.type == "mlu" and not backend.can_use_flash_attention(parameters, debug=True):
++            raise RuntimeError(f"Native MLU flash rejected Q/K shape {tuple(q.shape)}/{tuple(k.shape)}")
++        result = F.scaled_dot_product_attention(
++            query, key, value, dropout_p=0.0, is_causal=False, scale=softmax_scale,
++        )
++    return result.transpose(1, 2).contiguous()
++
++
++def bounds(cumulative, tokens, maximum):
++    if cumulative.dtype != torch.int32 or cumulative.ndim != 1:
++        raise ValueError("FlashAttention cumulative lengths require one-dimensional int32")
++    offsets = cumulative.tolist()
++    if len(offsets) < 2 or offsets[0] != 0 or offsets[-1] != tokens:
++        raise ValueError("Invalid cumulative offsets")
++    spans = list(zip(offsets, offsets[1:]))
++    if any(not 0 < end - start <= maximum for start, end in spans):
++        raise ValueError("Invalid FlashAttention sequence length")
++    return spans
++
++
++def varlen(*, q, k, v, cu_seqlens_q, cu_seqlens_k, max_seqlen_q, max_seqlen_k):
++    query = bounds(cu_seqlens_q, len(q), max_seqlen_q)
++    key = bounds(cu_seqlens_k, len(k), max_seqlen_k)
++    if len(query) != len(key) or len(v) != len(k):
++        raise ValueError("Packed attention query/KV segments do not correspond")
++    return torch.cat([
++        dense(q[a:b][None], k[c:d][None], v[c:d][None]).squeeze(0)
++        for (a, b), (c, d) in zip(query, key, strict=True)
++    ], dim=0)

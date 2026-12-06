@@ -154,6 +154,42 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers040:/workspace)
         shift
         ;;
+    --longcat-avatar|--longcat-avatar-score|--longcat-avatar-data)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
+            -e PYTHONPATH=/opt/tianyi/longcat-avatar/deps:/opt/tianyi/longcat-avatar/syncnet:/opt/tianyi/longcat-avatar:/opt/tianyi/multitalk/deps:/workspace
+            -e MKL_NUM_THREADS=1 -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=1)
+        if [ "$1" = --longcat-avatar ]; then
+            IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1,2,3}"
+            if [ "${#cards[@]}" -ne 4 ]; then
+                echo "MLU_CARDS must contain four card indices" >&2
+                exit 2
+            fi
+            devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
+            uuids=()
+            for ordinal in "${cards[@]}"; do
+                if [[ ! "$ordinal" =~ ^[0-9]+$ ]]; then
+                    echo "Invalid MLU card index $ordinal" >&2
+                    exit 2
+                fi
+                uuid=$(cnmon info -c "$ordinal" | awk '/^[[:space:]]+UUID[[:space:]]*:/ {print $3}')
+                if [[ ! "$uuid" =~ ^[[:xdigit:]-]{36}$ || " ${uuids[*]} " == *" $uuid "* ]]; then
+                    echo "Could not identify distinct MLU card $ordinal" >&2
+                    exit 2
+                fi
+                uuids+=("$uuid")
+                devices+=(--device "/dev/cambricon_dev$ordinal" --device "/dev/cambricon_ipcm$ordinal")
+            done
+            visible=$(IFS=,; printf '%s' "${uuids[*]}")
+            runtime+=(-e "CN_VISIBLE_DEVICES=$visible" -e "MLU_VISIBLE_DEVICES=$visible"
+                -e OMP_NUM_THREADS=1 -e NUMBA_CACHE_DIR=/tmp/numba)
+        elif [ "$1" = --longcat-avatar-score ]; then
+            runtime+=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr)
+        else
+            devices=()
+            runtime+=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        fi
+        shift
+        ;;
     --longcat-video)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/longcat-video/deps:/opt/tianyi/longcat-video:/workspace)

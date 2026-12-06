@@ -1,0 +1,7 @@
+--- a/run_pipeline.py
++++ b/run_pipeline.py
+@@ -5,0 +6 @@
++import torch_mlu  # noqa: F401
+@@ -188 +189 @@
+-  device = 'cuda' if torch.cuda.is_available() else 'cpu'
++  device = torch.device("mlu:0")
