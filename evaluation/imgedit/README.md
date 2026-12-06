@@ -205,6 +205,12 @@ Run [Zoom Out Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/zoom_out_ko
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model zoom_out_kontext_lora
 ```
 
+Run [Extract Clothes V2 Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/extract_clothes_v2_kontext_lora/README.md) with the original benchmark instructions.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model extract_clothes_v2_kontext_lora
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash
