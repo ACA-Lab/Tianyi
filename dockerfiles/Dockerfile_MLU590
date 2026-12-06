@@ -922,4 +922,13 @@ RUN root=/opt/tianyi/min-dalle && mkdir -p "$root/flax-source" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" \
         flax==0.10.7 jax==0.6.2 jaxlib==0.6.2 numpy==1.26.4 scipy==1.14.1 msgpack==1.1.1 emoji==2.16.0
 
+COPY r3gan-reference-ops.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/r3gan && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 300 "https://codeload.github.com/brownvc/R3GAN/tar.gz/$R3GAN_REVISION" -o /tmp/r3gan.tgz \
+    && tar -xzf /tmp/r3gan.tgz --strip-components=1 -C "$root" --wildcards \
+        '*/legacy.py' '*/dnnlib' '*/torch_utils' '*/training' '*/R3GAN' '*/LICENSE.txt' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/r3gan-reference-ops.patch \
+    && rm /tmp/r3gan.tgz /tmp/r3gan-reference-ops.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

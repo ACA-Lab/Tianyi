@@ -36,6 +36,11 @@ def main():
 
             reference.mkdir()
             count = few_shot_anime_faces(reference, protocol["reference_size"])
+        elif dataset == "cifar10_class0":
+            from ._reference import cifar_class_test
+
+            reference.mkdir()
+            count = cifar_class_test(reference, protocol)
         else:
             raise ValueError(f"Unknown Clean-FID reference set {dataset!r}")
         if count != reference_count:

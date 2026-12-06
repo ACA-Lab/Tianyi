@@ -9,6 +9,11 @@ cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0")
 runtime=()
 case "${1:-}" in
+    --r3gan)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/r3gan:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
     --controlnet-tile|--controlnet-inpaint)
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift

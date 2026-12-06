@@ -41,6 +41,19 @@ def cifar_test_batch():
         )
 
 
+def cifar_class_test(directory, protocol):
+    class_index = protocol.get("class_index")
+    batch = cifar_test_batch()
+    count = 0
+    for index, (flat, label) in enumerate(zip(batch[b"data"], batch[b"labels"])):
+        if class_index is not None and label != class_index:
+            continue
+        rgb = np.asarray(flat, dtype=np.uint8).reshape(3, 32, 32).transpose(1, 2, 0)
+        Image.fromarray(rgb).save(directory / f"{index:05d}.png")
+        count += 1
+    return count
+
+
 def cifar_test(directory):
     batch = cifar_test_batch()
     counts = [0] * 10

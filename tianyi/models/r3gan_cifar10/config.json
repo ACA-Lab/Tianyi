@@ -4,6 +4,7 @@
     "revision": "38c153492d5a236fa797e018f1be7deca17bb246",
     "filename": "network-snapshot-final.pkl"
   },
+  "checkpoint_sha256": "0e20f03cdbf079dadcdc60770c6d96d8d2e4d05054c383939bc00622af945b03",
   "class_index": 0,
   "evaluation": {
     "benchmark": "cifar10_kid",

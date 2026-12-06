@@ -1,0 +1,10 @@
+{
+  "evaluation": {
+    "reference": "cifar10_class0",
+    "class_index": 0,
+    "reference_count": 1000,
+    "generated_count": 100,
+    "batch_size": 32,
+    "kid_seed": 42
+  }
+}
