@@ -579,6 +579,11 @@ case "${1:-}" in
         esac
         shift
         ;;
+    --comfy-anima)
+        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e PYTHONPATH=/opt/tianyi/anima/comfy:/opt/tianyi/anima/deps:/workspace)
+        shift
+        ;;
     --comfy-calcuis-hidream)
         hidream=/opt/tianyi/calcuis-hidream
         runtime=(--device "/dev/cambricon_ipcm$card" -e "TIANYI_COMFY_ROOT=$hidream/comfy"
