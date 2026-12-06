@@ -47,15 +47,20 @@ RUN . /tmp/ip-adapter.env \
         curl -fsSL "$release/ip_adapter/$file" -o "$package/$file" || exit 1; \
     done \
     && curl -fsSL "$release/LICENSE" -o "$package/LICENSE"
+ARG HF_ENDPOINT=https://huggingface.co
 COPY deci-v1.env /tmp/deci-v1.env
 RUN . /tmp/deci-v1.env \
-    && release="https://huggingface.co/Deci/DeciDiffusion-v1-0/resolve/$DECI_V1_REVISION" \
+    && release="$HF_ENDPOINT/Deci/DeciDiffusion-v1-0/resolve/$DECI_V1_REVISION" \
     && packages=$("$MLU_PYTHON" -c 'import sysconfig; print(sysconfig.get_path("purelib"))') \
     && mkdir -p "$packages/deci_v1" \
     && curl -fsSL --max-time 60 "$release/pipeline.py" -o "$packages/deci_v1/__init__.py" \
+    && curl -fsSL --max-time 60 "$release/LICENSE-MODEL.md" -o "$packages/deci_v1/LICENSE-MODEL.md" \
+    && (cd "$packages/deci_v1" && printf '%s\n' \
+        '827c6d289d444c3f04cac9b7800c914ce69de61ac0a4c82dd32d7b807a305037  __init__.py' \
+        'ffde500a887526e23794655329cadfc41d084cee93a2c70e357896d644b2d0db  LICENSE-MODEL.md' \
+        | sha256sum -c -) \
     && sed -i '1i# Modified by Tianyi to use the current Diffusers import path.' "$packages/deci_v1/__init__.py" \
-    && sed -i 's/from diffusers.models.transformer_2d import/from diffusers.models.transformers.transformer_2d import/' "$packages/deci_v1/__init__.py" \
-    && curl -fsSL --max-time 60 "$release/LICENSE-MODEL.md" -o "$packages/deci_v1/LICENSE-MODEL.md"
+    && sed -i 's/from diffusers.models.transformer_2d import/from diffusers.models.transformers.transformer_2d import/' "$packages/deci_v1/__init__.py"
 RUN printf '#!/bin/sh\nexec "%s" "$@"\n' "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-python \
     && chmod 755 /usr/local/bin/tianyi-mlu-python
 COPY ltxv-encoder-repeat_MLU590.patch /tmp/
@@ -549,7 +554,8 @@ ARG SEEDVR2_14_REV=a47293eab2562560ac4eaba531bd570bdaf29bca
 COPY seedvr2-1p4b_MLU590.patch /tmp/
 RUN plugin=/opt/tianyi/seedvr2-1p4b/nodes/ComfyUI-SeedVR2-1.4B \
     && mkdir -p "$plugin" \
-    && curl -fsSL --retry 3 --max-time 120 "https://huggingface.co/lvladikov/SeedVR2-1.4B/resolve/$SEEDVR2_14_REV/comfyui/ComfyUI-SeedVR2-1.4B/__init__.py" -o "$plugin/__init__.py" \
+    && curl -fsSL --retry 3 --max-time 120 "$HF_ENDPOINT/lvladikov/SeedVR2-1.4B/resolve/$SEEDVR2_14_REV/comfyui/ComfyUI-SeedVR2-1.4B/__init__.py" -o "$plugin/__init__.py" \
+    && (cd "$plugin" && echo 'f510bb8ad3fc812e8fb8bff87d404cfedb14c41c234bfe7d5d6374db1c19cd3c  __init__.py' | sha256sum -c -) \
     && patch --fuzz=0 -d "$plugin" -p1 < /tmp/seedvr2-1p4b_MLU590.patch
 
 COPY cosmos-predict2_MLU590.patch /tmp/
