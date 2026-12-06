@@ -25,6 +25,7 @@ def main():
             "clandestine_xl_1_0",
             "common_canvas_xl_c",
             "cool_japan_diffusion_2_1_0",
+            "cool_japan_diffusion_for_learning_2_0",
             "cyberrealistic_xl",
             "dungeons_and_diffusion",
             "emi",
