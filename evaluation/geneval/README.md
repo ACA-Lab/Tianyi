@@ -59,6 +59,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v3_0_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v4_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v5_0_lightning
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_4
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo

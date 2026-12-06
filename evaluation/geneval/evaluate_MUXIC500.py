@@ -32,6 +32,7 @@ def main():
             "flux_cinestill",
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
+            "pony_diffusion_v2",
             "proteus_v0_4",
             "qwen_image",
             "qwen_image_2512",
