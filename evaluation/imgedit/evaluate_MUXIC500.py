@@ -19,6 +19,7 @@ def main(
         "flux1_fill_dev",
         "flux2_dev",
         "flux2_dev_nvfp4_edit",
+        "flux2_klein_4b_edit",
         "dreamer_sdxl_controlnet_inpaint",
         "lcm_lora_sdxl",
         "qwen_image_edit_2509_fusion",
@@ -97,6 +98,7 @@ if __name__ == "__main__":
         judge_pythonpaths={
             "flux2_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_dev_nvfp4_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "flux2_klein_4b_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_insubject": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_image_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_2511_ultra_realistic_portrait": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
