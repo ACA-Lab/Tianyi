@@ -13,21 +13,24 @@ from evaluation.vbench_i2v._judge_assets import REPO, REVISION
 METRIC = "vbench_i2v_subject_dino_15_video_control_proxy"
 
 
-def score(output):
+def score(output, *, device="cuda", check_video=None):
     torch.set_num_threads(8)
     weight = hf_hub_download(
         REPO, "dino_model/dino_vitbase16_pretrain.pth", revision=REVISION
     )
     model = torch.hub.load("/opt/dino", "dino_vitb16", source="local", pretrained=False)
     model.load_state_dict(torch.load(weight, map_location="cpu"), strict=True)
-    model.to("cuda").eval().requires_grad_(False)
+    model.to(device).eval().requires_grad_(False)
     requests = [
         json.loads(line)
         for line in (output / "requests.jsonl").read_text().splitlines()
     ]
     scores = []
     for i, request in enumerate(requests):
-        value, _ = i2v_subject(model, [(request["image"], request["output"])], "cuda")
+        video = request["output"]
+        if check_video is not None:
+            check_video(video)
+        value, _ = i2v_subject(model, [(request["image"], video)], device)
         value = float(value)
         if not math.isfinite(value):
             raise ValueError(f"Non-finite subject score for X-Dance clip {i}")

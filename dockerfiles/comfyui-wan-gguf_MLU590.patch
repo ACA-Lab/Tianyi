@@ -1,20 +1,21 @@
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -44,6 +44,9 @@
+@@ -44,6 +44,10 @@
  ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
  ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
  flux_gguf = os.environ.get("TIANYI_MLU_FLUX_GGUF") == "1"
 +wan_gguf = os.environ.get("TIANYI_MLU_WAN_GGUF") == "1"
 +wan_gguf_i2v = os.environ.get("TIANYI_MLU_WAN_GGUF_I2V") == "1"
++wan_control = os.environ.get("TIANYI_MLU_WAN_GGUF_CONTROL") == "1"
 +wan_fun_inp = os.environ.get("TIANYI_MLU_WAN_FUN_INP") == "1"
  zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
  fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
  neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
-@@ -158,6 +158,13 @@
+@@ -158,6 +162,13 @@
      import torch_mlu  # noqa: F401
      _ = torch.mlu.device_count()
      mlu_available = torch.mlu.is_available()
-+    if mlu_available and (wan_gguf_i2v or wan_fun_inp):
++    if mlu_available and (wan_gguf_i2v or wan_fun_inp or wan_control):
 +        from tianyi.platforms.MLU_590.precision import set_precision
 +        from tianyi.platforms.MLU_590.self_forcing import enable_reflection_pad
 +
@@ -24,7 +25,7 @@
      if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1":
          torch.backends.mlu.matmul.allow_tf32 = False
          torch.backends.mlu.custom.allow_tf32 = False
-@@ -2018,7 +2019,7 @@
+@@ -2018,7 +2029,7 @@
              return False
  
      if is_mlu():
@@ -33,7 +34,7 @@
  
      props = torch.cuda.get_device_properties(device)
      if props.major >= 8:
-@@ -2086,7 +2087,7 @@
+@@ -2086,7 +2097,7 @@
      if device is not None and device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
          return False
  
@@ -90,9 +91,7 @@
              out = (
 --- a/comfy/extra_samplers/uni_pc.py
 +++ b/comfy/extra_samplers/uni_pc.py
-@@ -9,11 +9,11 @@
- from comfy import model_management
- from tianyi.platforms.MLU_590.self_forcing import solve_coefficients
+@@ -11,7 +11,7 @@
  
  
  def solve(matrix, rhs):
@@ -101,13 +100,9 @@
          return solve_coefficients(matrix, rhs)
      return torch.linalg.solve(matrix, rhs)
  
- 
- class NoiseScheduleVP:
 --- a/comfy/ops.py
 +++ b/comfy/ops.py
-@@ -58,10 +58,12 @@
-         k = k.repeat_interleave(n_rep, dim=head_dim)
-         v = v.repeat_interleave(n_rep, dim=head_dim)
+@@ -60,6 +60,8 @@
      return k, v
  
  wan_push_in = os.environ.get("TIANYI_MLU_WAN_PUSH_IN") == "1"
@@ -116,11 +111,7 @@
  
  
  @limit_guide_sdpa
- def scaled_dot_product_attention(q, k, v, *args, **kwargs):
-     attn_mask = args[0] if len(args) > 0 else kwargs.get("attn_mask")
-@@ -88,10 +89,39 @@
-         and q.shape[-1] <= 256
-         and q.dtype in (torch.float16, torch.bfloat16)
+@@ -90,6 +92,47 @@
      ):
          with torch.backends.mlu.sdp_kernel(
              enable_flash=True, enable_math=False, enable_mem_efficient=False, enable_cudnn=False
@@ -150,11 +141,49 @@
 +            return torch.nn.functional.scaled_dot_product_attention(
 +                q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
 +            )
++    if (
++        comfy.model_management.wan_control
++        and q.device.type == "mlu"
++        and q.dtype == torch.float16
++        and attn_mask is None
++        and q.shape == k.shape == v.shape == (2, 40, 15600, 128)
++        and q.stride() == k.stride() == (79872000, 1996800, 1, 15600)
++        and v.stride() == (79872000, 128, 5120, 1)
++    ):
++        from tianyi.platforms.MLU_590.wan22_fun_a14b_control_q6_k.attention import attention
++
++        return attention(q, k, v, *args, **kwargs)
 +    if wan_gguf_contiguous and q.device.type == "mlu" and q.ndim == 4:
 +        with torch.backends.mlu.sdp_kernel(
 +            enable_flash=True, enable_math=True, enable_mem_efficient=True, enable_cudnn=False
          ):
              return torch.nn.functional.scaled_dot_product_attention(
                  q.contiguous(), k.contiguous(), v.contiguous(), *args, **kwargs
-             )
-     return torch.nn.functional.scaled_dot_product_attention(q, k, v, *args, **kwargs)
+--- a/comfy/ldm/wan/model.py
++++ b/comfy/ldm/wan/model.py
+@@ -67,13 +67,23 @@
+ 
+         b, s, n, d = *x.shape[:2], self.num_heads, self.head_dim
+ 
++        rotate = apply_rope1
++        if (
++            comfy.model_management.wan_control
++            and x.device.type == "mlu"
++            and (b, s, n, d) == (2, 15600, 40, 128)
++            and freqs.shape == (1, 15600, 1, 64, 2, 2)
++            and freqs.dtype == torch.float32
++        ):
++            from tianyi.platforms.MLU_590.wan22_fun_a14b_control_q6_k.attention import rotate
++
+         def qkv_fn_q(x):
+             q = self.norm_q(self.q(x)).view(b, s, n, d)
+-            return apply_rope1(q, freqs)
++            return rotate(q, freqs)
+ 
+         def qkv_fn_k(x):
+             k = self.norm_k(self.k(x)).view(b, s, n, d)
+-            return apply_rope1(k, freqs)
++            return rotate(k, freqs)
+ 
+         #These two are VRAM hogs, so we want to do all of q computation and
+         #have pytorch garbage collect the intermediates on the sub function

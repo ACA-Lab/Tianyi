@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import sys
 import time
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.error import HTTPError, URLError
@@ -302,6 +302,7 @@ def run_image_workflow(
     prepare_adapter=None,
     configure_input=None,
     copy_input=False,
+    restart_server=False,
     prompt_key="text",
     seed_field="noise_seed",
     seed_nodes=("12",),
@@ -330,10 +331,17 @@ def run_image_workflow(
             (work / "input" / audio).symlink_to(model_dir / audio)
         if prepare_adapter:
             prepare_adapter(work, config)
-        with comfy_server(
-            work, config["server_args"], legacy=config.get("legacy_server", False)
-        ) as server:
+        with ExitStack() as servers:
+            server = None
             for i, request in enumerate(requests):
+                if server is None:
+                    server = servers.enter_context(
+                        comfy_server(
+                            work,
+                            config["server_args"],
+                            legacy=config.get("legacy_server", False),
+                        )
+                    )
                 if configure_input:
                     configure_input(graph, request)
                 paths = request["image"] if len(nodes) > 1 else [request["image"]]
@@ -386,6 +394,9 @@ def run_image_workflow(
                     output_key,
                     encode,
                 )
+                if restart_server:
+                    servers.close()
+                    server = None
 
 
 run_image_to_video = run_image_workflow
