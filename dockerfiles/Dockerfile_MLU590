@@ -997,4 +997,18 @@ RUN . /tmp/model-sources.env \
         beartype==0.18.5 mediapy==1.2.7 \
     && rm /tmp/seedvr2-a100.patch /tmp/seedvr2-native_MLU590.patch
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/imagereward && pkg="$root/tianyi_imagereward" \
+    && release="https://raw.githubusercontent.com/zai-org/ImageReward/$IMAGE_REWARD_REVISION" \
+    && mkdir -p "$pkg/models/BLIP" \
+    && for file in ImageReward.py models/BLIP/blip.py models/BLIP/blip_pretrain.py models/BLIP/med.py models/BLIP/vit.py; do \
+        curl -fsSL --retry 3 "$release/ImageReward/$file" -o "$pkg/$file" || exit 1; \
+    done \
+    && curl -fsSL --retry 3 "$release/LICENSE" -o "$pkg/LICENSE" \
+    && sed -i "s|'bert-base-uncased'|'google-bert/bert-base-uncased', revision='$IMAGE_REWARD_BERT_REVISION'|" "$pkg/models/BLIP/blip.py" \
+    && ln -s /opt/tianyi/terdit/fairscale/fairscale "$root/fairscale" \
+    && ln -s /opt/tianyi/pixnerd/deps/timm "$root/timm" \
+    && PYTHONPATH="$root:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit" "$MLU_PYTHON" \
+        -c 'import sys; sys.modules["deepspeed"] = None; from tianyi_imagereward.ImageReward import ImageReward'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

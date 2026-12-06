@@ -142,6 +142,11 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=4 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --image-reward)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/imagereward:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --clip-cpu)
         runtime=(-e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
             -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
