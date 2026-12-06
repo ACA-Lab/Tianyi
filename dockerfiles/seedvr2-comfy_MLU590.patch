@@ -1,0 +1,429 @@
+diff --git a/inference_cli.py b/inference_cli.py
+index 2d4fff1..452a12a 100644
+--- a/inference_cli.py
++++ b/inference_cli.py
+@@ -132,6 +132,7 @@ from src.core.generation_phases import (
+ )
+ from src.utils.debug import Debug
+ from src.optimization.memory_manager import clear_memory, get_gpu_backend, is_cuda_available
++from src.optimization.mlu_device import is_accelerated_tensor, is_mlu_available, mlu_device_count
+ debug = Debug(enabled=False)  # Will be enabled via --debug CLI flag
+
+
+@@ -1004,7 +1005,7 @@ def _process_frames_core(
+     result_tensor = ctx['final_video']
+
+     # Convert to CPU and compatible dtype
+-    if result_tensor.is_cuda or result_tensor.is_mps:
++    if is_accelerated_tensor(result_tensor):
+         result_tensor = result_tensor.cpu()
+     if result_tensor.dtype in (torch.bfloat16, torch.float8_e4m3fn, torch.float8_e5m2):
+         result_tensor = result_tensor.to(torch.float32)
+@@ -1562,7 +1563,8 @@ def main() -> None:
+             # Show actual CUDA device visibility
+             debug.log(f"CUDA_VISIBLE_DEVICES: {os.environ.get('CUDA_VISIBLE_DEVICES', 'Not set (all)')}", category="device")
+             if is_cuda_available():
+-                debug.log(f"torch.cuda.device_count(): {torch.cuda.device_count()}", category="device")
++                count = mlu_device_count() if is_mlu_available() else torch.cuda.device_count()
++                debug.log(f"torch device count(): {count}", category="device")
+                 debug.log(f"Using device index 0 inside script (mapped to selected GPU)", category="device")
+
+     try:
+@@ -1615,7 +1617,10 @@ def main() -> None:
+             # Single-GPU: runner_cache persists across files; multi-GPU: workers cache internally
+             runner_cache = {} if (args.cache_dit or args.cache_vae) and len(device_list) == 1 else None
+
++            base_seed = args.seed
+             for idx, file_path in enumerate(media_files, 1):
++                # Give each input in the directory its own seed.
++                args.seed = base_seed + (idx - 1)
+                 # Visual separation between files (except before first file)
+                 if idx > 1:
+                     debug.log("", category="none", force=True)
+diff --git a/src/core/generation_phases.py b/src/core/generation_phases.py
+index 3b7e6ea..8be014b 100644
+--- a/src/core/generation_phases.py
++++ b/src/core/generation_phases.py
+@@ -43,6 +43,7 @@ from .model_loader import materialize_model
+ from .alpha_upscaling import process_alpha_for_batch
+ from .infer import VideoDiffusionInfer
+ from ..common.seed import set_seed
++from ..optimization.mlu_device import is_accelerated_tensor
+ from ..optimization.memory_manager import (
+     cleanup_dit,
+     cleanup_vae,
+@@ -492,7 +493,7 @@ def encode_all_batches(
+             del transformed_video, rgb_video
+
+             # Convert from VAE dtype to compute dtype and offload to avoid VRAM accumulation
+-            if ctx['tensor_offload_device'] is not None and (cond_latents[0].is_cuda or cond_latents[0].is_mps):
++            if ctx['tensor_offload_device'] is not None and is_accelerated_tensor(cond_latents[0]):
+                 ctx['all_latents'][encode_idx] = manage_tensor(
+                     tensor=cond_latents[0],
+                     target_device=ctx['tensor_offload_device'],
+@@ -731,7 +732,7 @@ def upscale_all_batches(
+             debug.end_timer(f"dit_inference_{upscale_idx+1}", f"DiT inference {upscale_idx+1}")
+
+             # Offload upscaled latents to avoid VRAM accumulation
+-            if ctx['tensor_offload_device'] is not None and (upscaled_latents[0].is_cuda or upscaled_latents[0].is_mps):
++            if ctx['tensor_offload_device'] is not None and is_accelerated_tensor(upscaled_latents[0]):
+                 ctx['all_upscaled_latents'][upscale_idx] = manage_tensor(
+                     tensor=upscaled_latents[0],
+                     target_device=ctx['tensor_offload_device'],
+diff --git a/src/core/model_loader.py b/src/core/model_loader.py
+index 3ce1078..d7b2121 100644
+--- a/src/core/model_loader.py
++++ b/src/core/model_loader.py
+@@ -62,6 +62,7 @@ except ImportError:
+
+ from .infer import VideoDiffusionInfer
+ from ..common.config import create_object
++from ..optimization.mlu_device import is_mlu_available
+ from ..optimization.compatibility import (
+     GGUF_AVAILABLE,
+     GGMLQuantizationType,
+@@ -123,11 +124,21 @@ def load_quantized_state_dict(checkpoint_path: str, device: torch.device = torch
+             # MPS allocator fallback: some PyTorch/macOS versions have issues with
+             # direct MPS loading (allocation failures, watermark errors, etc.)
+             error_msg = str(e).lower()
++            is_mlu_load_error = device.type == "mlu" and is_mlu_available()
+             is_mps_alloc_error = device.type == "mps" and any(
+                 keyword in error_msg for keyword in ["watermark", "allocat", "memory"]
+             )
+
+-            if is_mps_alloc_error:
++            if is_mlu_load_error:
++                if debug:
++                    debug.log(f"MLU direct safetensors load failed; using exact CPU bytes then MLU placement: {e}",
++                              level="WARNING", category="precision", force=True)
++                state = load_safetensors_file(checkpoint_path, device="cpu")
++                state = {
++                    key: value.to(device=device, non_blocking=False) if torch.is_tensor(value) else value
++                    for key, value in state.items()
++                }
++            elif is_mps_alloc_error:
+                 # Transparent fallback - only log if debug enabled
+                 if debug:
+                     debug.log("Using CPU intermediate loading for MPS compatibility",
+diff --git a/src/interfaces/video_upscaler.py b/src/interfaces/video_upscaler.py
+index 159ca2d..f5eb4b5 100644
+--- a/src/interfaces/video_upscaler.py
++++ b/src/interfaces/video_upscaler.py
+@@ -23,6 +23,7 @@ from ..core.generation_utils import (
+     load_text_embeddings,
+     script_directory
+ )
++from ..optimization.mlu_device import is_accelerated_tensor
+ from ..optimization.memory_manager import (
+     cleanup_text_embeddings,
+     complete_cleanup,
+@@ -518,7 +519,7 @@ class SeedVR2VideoUpscaler(io.ComfyNode):
+
+             # Ensure CPU tensor in float32 for maximum ComfyUI compatibility
+             if torch.is_tensor(sample):
+-                if sample.is_cuda or sample.is_mps:
++                if is_accelerated_tensor(sample):
+                     sample = sample.cpu()
+                 if sample.dtype != torch.float32:
+                     src_dtype = sample.dtype
+diff --git a/src/optimization/compatibility.py b/src/optimization/compatibility.py
+index c462022..a009953 100644
+--- a/src/optimization/compatibility.py
++++ b/src/optimization/compatibility.py
+@@ -10,6 +10,8 @@ import sys
+ import types
+ import importlib.machinery
+
++from .mlu_device import is_mlu_available
++
+
+ def ensure_triton_compat():
+     """Create minimal triton.ops stubs only if missing, to allow bitsandbytes import."""
+@@ -682,6 +684,15 @@ if not os.environ.get("SEEDVR2_OPTIMIZATIONS_LOGGED"):
+
+ # Bfloat16 CUBLAS support
+ def _probe_bfloat16_support() -> bool:
++    if is_mlu_available():
++        try:
++            a = torch.randn(8, 8, dtype=torch.bfloat16, device="mlu:0")
++            _ = torch.matmul(a, a)
++            torch.mlu.synchronize()
++            del a
++            return True
++        except RuntimeError:
++            return False
+     if not torch.cuda.is_available():
+         return True
+     try:
+@@ -710,11 +721,13 @@ def call_rope_with_stability(method, *args, **kwargs):
+
+     # Only use CUDA autocast context on CUDA devices
+     # MPS has no CUDA autocast to disable
++    if is_mlu_available():
++        with torch.autocast("mlu", enabled=False):
++            return method(*args, **kwargs)
+     if torch.cuda.is_available():
+         with torch.cuda.amp.autocast(enabled=False):
+             return method(*args, **kwargs)
+-    else:
+-        return method(*args, **kwargs)
++    return method(*args, **kwargs)
+
+
+ class CompatibleDiT(torch.nn.Module):
+diff --git a/src/optimization/memory_manager.py b/src/optimization/memory_manager.py
+index 780c690..f0edaa8 100644
+--- a/src/optimization/memory_manager.py
++++ b/src/optimization/memory_manager.py
+@@ -13,6 +13,8 @@ import psutil
+ import platform
+ from typing import Tuple, Dict, Any, Optional, List, Union
+
++from .mlu_device import is_accelerated_tensor
++
+
+ def _device_str(device: Union[torch.device, str]) -> str:
+     """Normalized uppercase device string for comparison and logging. MPS variants → 'MPS'."""
+@@ -561,14 +563,14 @@ def release_model_memory(model: Optional[torch.nn.Module], debug: Optional['Debu
+         released_buffers = 0
+
+         for param in model.parameters():
+-            if param.is_cuda or param.is_mps:
++            if is_accelerated_tensor(param):
+                 if param.numel() > 0:
+                     param.data.set_()
+                     released_params += 1
+                 param.grad = None
+
+         for buffer in model.buffers():
+-            if buffer.is_cuda or buffer.is_mps:
++            if is_accelerated_tensor(buffer):
+                 if buffer.numel() > 0:
+                     buffer.data.set_()
+                     released_buffers += 1
+@@ -916,7 +918,7 @@ def _standard_model_movement(model: torch.nn.Module, current_device: torch.devic
+         cleared_count = 0
+         for module in model.modules():
+             if hasattr(module, 'memory') and module.memory is not None:
+-                if torch.is_tensor(module.memory) and (module.memory.is_cuda or module.memory.is_mps):
++                if is_accelerated_tensor(module.memory):
+                     module.memory = None
+                     cleared_count += 1
+         if cleared_count > 0 and debug:
+diff --git a/src/optimization/mlu_device.py b/src/optimization/mlu_device.py
+new file mode 100644
+index 0000000..437925d
+--- /dev/null
++++ b/src/optimization/mlu_device.py
+@@ -0,0 +1,172 @@
++"""Cambricon device support for the standalone SeedVR2 upscaler."""
++
++from __future__ import annotations
++
++import gc
++import sys
++import time
++from typing import Any, Dict, Optional, Tuple, Union
++
++import psutil
++import torch
++
++
++def is_mlu_available() -> bool:
++    return hasattr(torch, "mlu") and torch.mlu.is_available()
++
++
++def mlu_device_count() -> int:
++    return torch.mlu.device_count() if is_mlu_available() else 0
++
++
++def is_accelerated_tensor(tensor: Any) -> bool:
++    return torch.is_tensor(tensor) and tensor.device.type in {"cuda", "mlu", "mps", "xpu"}
++
++
++def _mlu_device(device: Optional[Union[torch.device, str]] = None) -> torch.device:
++    if device is None:
++        return torch.device("mlu", torch.mlu.current_device())
++    result = device if isinstance(device, torch.device) else torch.device(str(device))
++    if result.type == "cuda":
++        return torch.device("mlu", result.index or 0)
++    if result.type != "mlu":
++        return torch.device("mlu", 0)
++    return result
++
++
++def backend_name() -> str:
++    if is_mlu_available():
++        return "mlu"
++    if torch.cuda.is_available():
++        return "cuda"
++    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
++        return "mps"
++    return "cpu"
++
++
++def install_memory_backend() -> None:
++    from src.optimization import memory_manager as mm
++
++    def is_cuda_available() -> bool:
++        return is_mlu_available() or torch.cuda.is_available()
++
++    def get_gpu_backend() -> str:
++        return backend_name()
++
++    def get_device_list(include_none: bool = False, include_cpu: bool = False) -> list[str]:
++        devices = [f"mlu:{index}" for index in range(mlu_device_count())]
++        if not devices and torch.cuda.is_available():
++            devices = [f"cuda:{index}" for index in range(torch.cuda.device_count())]
++        result = ["none"] if include_none else []
++        if include_cpu and (devices or not mm.is_mps_available()):
++            result.append("cpu")
++        return result + devices
++
++    def get_basic_vram_info(device: Optional[torch.device] = None) -> Dict[str, Any]:
++        try:
++            if is_mlu_available():
++                free_memory, total_memory = torch.mlu.mem_get_info(_mlu_device(device))
++            elif torch.cuda.is_available():
++                target = torch.device("cuda:0") if device is None else torch.device(str(device))
++                free_memory, total_memory = torch.cuda.mem_get_info(target)
++            elif mm.is_mps_available():
++                memory = psutil.virtual_memory()
++                free_memory, total_memory = memory.total - memory.used, memory.total
++            else:
++                return {"error": "No GPU backend available (MLU/CUDA/MPS)"}
++            return {"free_gb": free_memory / (1024**3), "total_gb": total_memory / (1024**3)}
++        except Exception as exc:
++            return {"error": f"Failed to get memory info: {exc}"}
++
++    def get_vram_usage(device: Optional[torch.device] = None, debug=None) -> Tuple[float, float, float, float]:
++        try:
++            if is_mlu_available():
++                target = _mlu_device(device)
++                return (
++                    torch.mlu.memory_allocated(target) / (1024**3),
++                    torch.mlu.memory_reserved(target) / (1024**3),
++                    torch.mlu.max_memory_allocated(target) / (1024**3),
++                    torch.mlu.max_memory_reserved(target) / (1024**3),
++                )
++            if torch.cuda.is_available():
++                target = torch.device("cuda:0") if device is None else torch.device(str(device))
++                return (
++                    torch.cuda.memory_allocated(target) / (1024**3),
++                    torch.cuda.memory_reserved(target) / (1024**3),
++                    torch.cuda.max_memory_allocated(target) / (1024**3),
++                    torch.cuda.max_memory_reserved(target) / (1024**3),
++                )
++            if mm.is_mps_available():
++                allocated = torch.mps.current_allocated_memory() / (1024**3)
++                reserved = torch.mps.driver_allocated_memory() / (1024**3)
++                return allocated, reserved, allocated, reserved
++        except Exception as exc:
++            if debug:
++                debug.log(f"Failed to get VRAM usage: {exc}", level="WARNING", category="memory", force=True)
++        return 0.0, 0.0, 0.0, 0.0
++
++    def clear_memory(debug=None, deep: bool = False, force: bool = True,
++                     timer_name: Optional[str] = None) -> None:
++        main_timer = f"memory_clear_{timer_name}" if timer_name else "memory_clear"
++        if debug:
++            debug.start_timer(main_timer)
++        if not force:
++            info = get_basic_vram_info()
++            should_clear = "error" not in info and info["total_gb"] > 0 and info["free_gb"] / info["total_gb"] < 0.05
++            if not should_clear and not mm.is_mps_available():
++                memory = psutil.virtual_memory()
++                should_clear = memory.available < memory.total * 0.05
++            if not should_clear:
++                if debug:
++                    debug.end_timer(main_timer)
++                return
++        if is_mlu_available():
++            torch.mlu.empty_cache()
++        elif torch.cuda.is_available():
++            torch.cuda.empty_cache()
++            torch.cuda.ipc_collect()
++        elif mm.is_mps_available():
++            torch.mps.empty_cache()
++        if deep:
++            gc.collect(2)
++            if sys.platform == "linux":
++                try:
++                    import ctypes
++                    ctypes.CDLL("libc.so.6").malloc_trim(0)
++                except Exception as exc:
++                    if debug:
++                        debug.log(f"Failed to release process memory: {exc}", level="WARNING", category="memory", force=True)
++        if debug:
++            debug.end_timer(main_timer, "Memory cleanup complete")
++
++    def retry_on_oom(func, *args, debug=None, operation_name="operation", **kwargs):
++        try:
++            return func(*args, **kwargs)
++        except RuntimeError as exc:
++            if not any(fragment in str(exc).lower() for fragment in ("out of memory", "allocation on device")):
++                raise
++            if debug:
++                debug.log(f"OOM during {operation_name}: {exc}", level="WARNING", category="memory", force=True)
++            clear_memory(debug=debug, deep=True, force=True, timer_name=operation_name)
++            time.sleep(0.5)
++            return func(*args, **kwargs)
++
++    def reset_vram_peak(device: Optional[torch.device] = None, debug=None) -> None:
++        try:
++            if is_mlu_available():
++                torch.mlu.reset_peak_memory_stats(_mlu_device(device))
++            elif torch.cuda.is_available():
++                target = torch.device("cuda:0") if device is None else torch.device(str(device))
++                torch.cuda.reset_peak_memory_stats(target)
++        except Exception as exc:
++            if debug and debug.enabled:
++                debug.log(f"Failed to reset peak memory stats: {exc}", level="WARNING", category="memory", force=True)
++
++    mm.is_cuda_available = is_cuda_available
++    mm.get_gpu_backend = get_gpu_backend
++    mm.get_device_list = get_device_list
++    mm.get_basic_vram_info = get_basic_vram_info
++    mm.get_vram_usage = get_vram_usage
++    mm.clear_memory = clear_memory
++    mm.retry_on_oom = retry_on_oom
++    mm.reset_vram_peak = reset_vram_peak
+diff --git a/src/utils/debug.py b/src/utils/debug.py
+index f5059de..f9c0807 100644
+--- a/src/utils/debug.py
++++ b/src/utils/debug.py
+@@ -11,6 +11,7 @@ import gc
+ from typing import Optional, List, Dict, Any, Union
+ from datetime import datetime
+ import platform
++from ..optimization.mlu_device import is_mlu_available, is_accelerated_tensor
+ from ..optimization.memory_manager import (
+     get_vram_usage,
+     get_basic_vram_info,
+@@ -199,7 +200,16 @@ class Debug:
+         cuda_ver = getattr(torch.version, 'cuda', None) or "N/A"
+
+         # GPU
+-        if is_cuda_available():
++        if is_mlu_available():
++            try:
++                props = torch.mlu.get_device_properties(0)
++                total_memory = getattr(props, "total_memory", 0)
++                gpu_str = f"{getattr(props, 'name', 'MLU')} ({round(total_memory / (1024**3))}GB)"
++                cudnn_ver = "N/A"
++            except Exception:
++                gpu_str = "MLU"
++                cudnn_ver = "N/A"
++        elif is_cuda_available():
+             try:
+                 props = torch.cuda.get_device_properties(0)
+                 gpu_str = f"{props.name} ({round(props.total_memory / (1024**3))}GB)"
+@@ -537,7 +547,7 @@ class Debug:
+             try:
+                 if torch.is_tensor(obj):
+                     stats['total_count'] += 1
+-                    is_gpu = obj.is_cuda or (hasattr(obj, 'is_mps') and obj.is_mps)
++                    is_gpu = is_accelerated_tensor(obj)
+
+                     if is_gpu:
+                         stats['gpu_count'] += 1

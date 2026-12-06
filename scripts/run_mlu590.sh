@@ -130,6 +130,12 @@ case "${1:-}" in
             -e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
         shift
         ;;
+    --seedvr2-comfy)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES=0
+            -e PYTHONPATH=/opt/tianyi/seedvr2-comfy:/opt/tianyi/seedvr2-comfy/deps:/workspace)
+        shift
+        ;;
     --seedvr2-1p4b)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
             -e TIANYI_MLU_SEEDVR2=1 -e TIANYI_MLU_LTX_CNNL_TF32=1)

@@ -440,6 +440,21 @@ RUN plugin=/opt/tianyi/seedvr2-1p4b/nodes/ComfyUI-SeedVR2-1.4B \
     && curl -fsSL --retry 3 --max-time 120 "https://huggingface.co/lvladikov/SeedVR2-1.4B/resolve/$SEEDVR2_14_REV/comfyui/ComfyUI-SeedVR2-1.4B/__init__.py" -o "$plugin/__init__.py" \
     && patch --fuzz=0 -d "$plugin" -p1 < /tmp/seedvr2-1p4b_MLU590.patch
 
+ARG SEEDVR2_COMFY_REVISION=4490bd1f482e026674543386bb2a4d176da245b9
+COPY seedvr2-comfy_MLU590.patch /tmp/
+RUN root=/opt/tianyi/seedvr2-comfy && mkdir -p "$root/bin" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/tar.gz/$SEEDVR2_COMFY_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+          '*/LICENSE' '*/inference_cli.py' '*/configs_7b/*' '*/src/*' '*/pos_emb.pt' '*/neg_emb.pt' \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/seedvr2-comfy_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        antlr4-python3-runtime==4.9.3 beartype==0.18.5 omegaconf==2.3.0 \
+        Pillow==10.4.0 psutil==7.2.2 rotary-embedding-torch==0.5.3 \
+    && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/deps/" \
+    && ffmpeg=$("$MLU_PYTHON" -c 'from imageio_ffmpeg import get_ffmpeg_exe; print(get_ffmpeg_exe())') \
+    && ln -s "$ffmpeg" "$root/bin/ffmpeg" \
+    && rm /tmp/seedvr2-comfy_MLU590.patch
+
 COPY diffbir-validation-lpips.patch diffbir-v1_MLU590.patch /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/diffbir-v1 && mkdir -p "$root/deps" \
