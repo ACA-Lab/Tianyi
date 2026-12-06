@@ -14,7 +14,11 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("huggingnft_alpacadabraz", "huggingnft_azuki"),
+        choices=(
+            "huggingnft_alpacadabraz",
+            "huggingnft_azuki",
+            "huggingnft_boredapeyachtclub",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
