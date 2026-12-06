@@ -28,6 +28,7 @@ def main():
             "cool_japan_diffusion_2_1_0",
             "cool_japan_diffusion_for_learning_2_0",
             "cyberrealistic_xl",
+            "cyberrealistic_v6",
             "dungeons_and_diffusion",
             "emi",
             "calcuis_hidream_i1_full_q4_k_m",
