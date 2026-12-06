@@ -19,6 +19,7 @@ def main():
             "animagine_xl_3_1",
             "anylora",
             "anything_preservation",
+            "anything_v4_5",
             "boreal_qwen_image",
             "canopus_flux_ultrarealism_2",
             "city96_flux_dev_q4_k_s",
