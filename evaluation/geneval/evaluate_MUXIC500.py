@@ -12,7 +12,9 @@ from evaluation.geneval.evaluate import PROMPTS, ROOT, summarize, write_requests
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", required=True, choices=("qwen_image", "qwen_image_2512")
+        "--model",
+        required=True,
+        choices=("qwen_image", "qwen_image_2512", "qwen_image_2512_lightning_4step"),
     )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
