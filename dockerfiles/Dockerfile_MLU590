@@ -863,4 +863,18 @@ RUN apt-get update \
     && tar -xJf /tmp/blender.tar.xz -C /opt/tianyi/blender --strip-components=1 \
     && rm /tmp/blender.tar.xz
 
+ARG HIDREAM_COMFY_REVISION=2eb609766a749e3104485979615e062e401bab97
+COPY comfy-edit-plugins.env comfyui-hidream_MLU590.patch calcuis-hidream_MLU590.patch /tmp/
+RUN . /tmp/comfy-edit-plugins.env \
+    && root=/opt/tianyi/calcuis-hidream \
+    && mkdir -p "$root/comfy" "$root/nodes/calcuis_gguf" "$root/frontend" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$HIDREAM_COMFY_REVISION" \
+        | tar -xz --strip-components=1 -C "$root/comfy" \
+    && patch --fuzz=0 -d "$root/comfy" -p1 < /tmp/comfyui-hidream_MLU590.patch \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/calcuis/gguf/tar.gz/$CALCUIS_GGUF_REVISION" \
+        | tar -xz --strip-components=1 -C "$root/nodes/calcuis_gguf" \
+    && patch --fuzz=0 -d "$root/nodes/calcuis_gguf" -p1 < /tmp/calcuis-hidream_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        comfy-aimdo==0.4.13 comfy-kitchen==0.2.26 tokenizers==0.22.2
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

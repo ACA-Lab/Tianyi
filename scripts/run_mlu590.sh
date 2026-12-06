@@ -579,6 +579,12 @@ case "${1:-}" in
         esac
         shift
         ;;
+    --comfy-calcuis-hidream)
+        hidream=/opt/tianyi/calcuis-hidream
+        runtime=(--device "/dev/cambricon_ipcm$card" -e "TIANYI_COMFY_ROOT=$hidream/comfy"
+            -e "PYTHONPATH=$hidream/comfy:$hidream/deps:/opt/tianyi/gguf017:/opt/tianyi/comfy-gguf:/workspace")
+        shift
+        ;;
     --comfy-flux-gguf)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_FLUX_GGUF=1
