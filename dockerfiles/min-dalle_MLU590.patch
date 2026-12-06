@@ -1,0 +1,57 @@
+--- a/min_dalle/min_dalle.py
++++ b/min_dalle/min_dalle.py
+@@ -94,7 +94,6 @@
+ 
+ 
+     def init_tokenizer(self):
+-        _ = requests.get(MIN_DALLE_REPO + 'config.json') # trigger HF download
+         is_downloaded = os.path.exists(self.vocab_path)
+         is_downloaded &= os.path.exists(self.merges_path)
+         if not is_downloaded: self.download_tokenizer()
+@@ -161,7 +160,7 @@
+         is_verbose: bool = False
+     ) -> FloatTensor:
+         if not self.is_reusable: del self.decoder
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         if not self.is_reusable: self.init_detokenizer()
+         if is_verbose: print("detokenizing image")
+         images = self.detokenizer.forward(is_seamless, image_tokens)
+@@ -198,14 +197,14 @@
+ 
+         if not self.is_reusable: self.init_encoder()
+         if is_verbose: print("encoding text tokens")
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with torch.autocast("mlu", dtype=self.dtype):
+             encoder_state = self.encoder.forward(text_tokens)
+         if not self.is_reusable: del self.encoder
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+ 
+         if not self.is_reusable: self.init_decoder()
+ 
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with torch.autocast("mlu", dtype=self.dtype):
+             expanded_indices = [0] * image_count + [1] * image_count
+             text_tokens = text_tokens[expanded_indices]
+             encoder_state = encoder_state[expanded_indices]
+@@ -235,8 +234,8 @@
+             device=self.device
+         )
+         for i in range(IMAGE_TOKEN_COUNT):
+-            torch.cuda.empty_cache()                
+-            with torch.cuda.amp.autocast(dtype=self.dtype):
++            torch.mlu.empty_cache()                
++            with torch.autocast("mlu", dtype=self.dtype):
+                 image_tokens[:, i + 1], attention_state = self.decoder.sample_tokens(
+                     settings=settings,
+                     attention_mask=attention_mask,
+@@ -248,7 +247,7 @@
+                     token_index=token_indices[[i]]
+                 )
+ 
+-            with torch.cuda.amp.autocast(dtype=torch.float32):
++            with torch.autocast("mlu", enabled=False):
+                 if ((i + 1) % 32 == 0 and progressive_outputs) or i + 1 == 256:
+                     yield self.image_grid_from_tokens(
+                         image_tokens=image_tokens[:, 1:],

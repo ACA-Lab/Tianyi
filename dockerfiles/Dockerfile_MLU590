@@ -897,4 +897,17 @@ RUN mkdir -p /opt/tianyi/segmoe \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/segmind/segmoe/tar.gz/$SEGMOE_REVISION" \
         | tar -xz --strip-components=1 -C /opt/tianyi/segmoe --wildcards '*/segmoe' '*/LICENSE'
 
+ARG MIN_DALLE_REVISION=73621fb280b42f1b3aa05786447ddfbf09dada33
+ARG MIN_DALLE_FLAX_REVISION=296723747d872cecb2828a8e2ce7cd720101533a
+COPY min-dalle_MLU590.patch /tmp/
+RUN root=/opt/tianyi/min-dalle && mkdir -p "$root/flax-source" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/kuprel/min-dalle/tar.gz/$MIN_DALLE_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/min_dalle' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/min-dalle_MLU590.patch \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/kuprel/min-dalle-flax/tar.gz/$MIN_DALLE_FLAX_REVISION" \
+        | tar -xz --strip-components=1 -C "$root/flax-source" --wildcards '*/min_dalle_flax/load_params.py' '*/LICENSE' \
+    && ln -s flax-source/min_dalle_flax "$root/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" \
+        flax==0.10.7 jax==0.6.2 jaxlib==0.6.2 numpy==1.26.4 scipy==1.14.1 msgpack==1.1.1 emoji==2.16.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

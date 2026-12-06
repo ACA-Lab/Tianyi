@@ -262,6 +262,11 @@ case "${1:-}" in
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g -e TRITON_CACHE_DIR=/triton-cache)
         shift
         ;;
+    --dalle-mini)
+        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr -e JAX_PLATFORMS=cpu
+            -e PYTHONPATH=/opt/tianyi/min-dalle:/opt/tianyi/min-dalle/deps:/workspace)
+        shift
+        ;;
     --segmoe)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e PYTHONPATH=/opt/tianyi/segmoe:/workspace)

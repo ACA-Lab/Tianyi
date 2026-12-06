@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "dalle-mini/dalle-mini",
+    "revision": "b379105618f722c8b215efb98c6b0b58e2cf9ea2",
+    "sha256": "df70127fbf804aaec7b9eeb54bc123283405ea74e5047bede4986638a384951a"
+  },
+  "vqgan": {
+    "repo_id": "dalle-mini/vqgan_imagenet_f16_16384",
+    "revision": "9f990ec03ea054204706013e2176bbb498ebc387",
+    "sha256": "5ef1a8f63877e450b2616169dcd1ab8f7b8a5eb95160549a1805e9e4511caa93"
+  },
+  "geneval_device": "cpu",
+  "sampling": {
+    "condition_scale": 10.0,
+    "temperature": 1.0,
+    "top_k": 16384
+  }
+}
