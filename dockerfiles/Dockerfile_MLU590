@@ -1267,4 +1267,7 @@ RUN . /tmp/model-sources.env \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/*' '*/tools/__init__.py' '*/tools/color_fix.py' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/asasr_MLU590.patch
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
+        --target /opt/tianyi/vgg19 simplejpeg==1.8.2
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

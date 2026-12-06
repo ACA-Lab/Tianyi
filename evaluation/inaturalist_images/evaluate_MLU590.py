@@ -1,4 +1,4 @@
-"""Evaluate DINOv2 Large photo retrieval on MLU590."""
+"""Evaluate photo retrieval on MLU590."""
 
 import argparse
 import os
@@ -6,18 +6,19 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+RUNTIMES = {"dinov2_large": "--dino-features", "vgg19_block5": "--vgg19"}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("dinov2_large",))
+    parser.add_argument("--model", required=True, choices=RUNTIMES)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or Path("outputs") / args.model / "inat_retrieval_mlu590"
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--dino-features",
+            RUNTIMES[args.model],
             "-m",
             "evaluation.inaturalist_images.score",
             "--model",
