@@ -149,6 +149,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/meissonic:/workspace)
         shift
         ;;
+    --motif-video)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/diffusers040:/workspace
+            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/ffmpeg42/bin/ffmpeg)
+        shift
+        ;;
     --longcat-image-offload)
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=4
             -e PYTHONPATH=/opt/tianyi/diffusers040:/workspace)
@@ -375,6 +381,11 @@ case "${1:-}" in
         if [ "$1" = --lightx2v-wan ]; then
             runtime+=(-e TIANYI_MLU_LIGHTX2V_WAN=1)
         fi
+        shift
+        ;;
+    --vbench-t2v-native-amt)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
     --vbench-t2v|--vbench-t2v-clip)

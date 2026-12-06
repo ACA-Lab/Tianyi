@@ -520,13 +520,14 @@ RUN root=/opt/tianyi/meissonic && mkdir -p "$root/src" \
     && curl -fsSL --retry 3 --max-time 60 "$release/LICENSE" -o "$root/LICENSE" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/meissonic_MLU590.patch
 
-COPY longcat-image_MLU590.patch /tmp/
+COPY longcat-image_MLU590.patch motif-video_MLU590.patch /tmp/
 RUN root=/opt/tianyi/diffusers040 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root" \
         diffusers==0.40.0 transformers==5.8.1 huggingface-hub==1.32.0 \
         tokenizers==0.22.1 safetensors==0.8.0 numpy==1.26.4 \
         filelock==3.25.2 fsspec==2025.3.0 \
-    && patch --fuzz=0 -d "$root" -p1 < /tmp/longcat-image_MLU590.patch
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/longcat-image_MLU590.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/motif-video_MLU590.patch
 
 ARG LONGCAT_VIDEO_REVISION=6b3f4b8582a8bc3f20f795735f5383716c4ba794
 COPY longcat-video_MLU590.patch /tmp/
