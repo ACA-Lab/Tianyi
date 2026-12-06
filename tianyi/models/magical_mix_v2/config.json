@@ -10,19 +10,6 @@
     "filename": "pastel-waifu-diffusion.vae.pt",
     "sha256": "df3c506e51b7ee1d7b5a6a2bb7142d47d488743c96aa778afb0f53a2cdc2d38d"
   },
-  "easy_negative": {
-    "repo_id": "gsdf/EasyNegative",
-    "repo_type": "dataset",
-    "revision": "60067b257337df8d7879142d870944fe4c6ab20d",
-    "filename": "EasyNegative.safetensors"
-  },
-  "bad_prompt": {
-    "repo_id": "Nerfgun3/bad_prompt",
-    "repo_type": "dataset",
-    "revision": "26a7b45850bfdafeda574d1bc79b2f16700748e1",
-    "filename": "bad_prompt_version2.pt",
-    "sha256": "6f35e7dd816ae04bb3f774a9a17ebfbc50c0e3a53f69a9a40bed05936d3a3812"
-  },
   "scheduler": {
     "beta_schedule": "scaled_linear",
     "timestep_spacing": "linspace"
@@ -37,5 +24,20 @@
     "hires_scale": 2,
     "hires_steps": 30,
     "hires_strength": 0.5
+  },
+  "embeddings": {
+    "EasyNegative": {
+      "repo_id": "gsdf/EasyNegative",
+      "repo_type": "dataset",
+      "revision": "60067b257337df8d7879142d870944fe4c6ab20d",
+      "filename": "EasyNegative.safetensors"
+    },
+    "bad_prompt_version2": {
+      "repo_id": "Nerfgun3/bad_prompt",
+      "repo_type": "dataset",
+      "revision": "26a7b45850bfdafeda574d1bc79b2f16700748e1",
+      "filename": "bad_prompt_version2.pt",
+      "sha256": "6f35e7dd816ae04bb3f774a9a17ebfbc50c0e3a53f69a9a40bed05936d3a3812"
+    }
   }
 }

@@ -4,33 +4,39 @@
     "revision": "f6ced700cf89d8f1e61906b6c10089a0985ac9c4",
     "filename": "animeScreenshotlikeMix_fp16.safetensors"
   },
-  "original_config": {
-    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
-    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
-    "filename": "v1-inference.yaml"
+  "vae": {
+    "repo_id": "WarriorMama777/OrangeMixs",
+    "revision": "ec9df50045e9687fd7ea8116db84c4ad5c4a4358",
+    "filename": "VAEs/orangemix.vae.pt",
+    "sha256": "f921fb3f29891d2a77a6571e56b8b5052420d2884129517a333c60b1b4816cdf"
   },
-  "clip": {
-    "repo_id": "unsloth/FLUX.1-schnell",
-    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
+  "embeddings": {
+    "EasyNegative": {
+      "repo_id": "gsdf/EasyNegative",
+      "repo_type": "dataset",
+      "revision": "60067b257337df8d7879142d870944fe4c6ab20d",
+      "filename": "EasyNegative.safetensors"
+    },
+    "badhandv4": {
+      "repo_id": "tensor-diffusion/sd-embeddings",
+      "revision": "8f5499f3ebef341c2aaacddd10443d673d914ad6",
+      "filename": "badhandv4.pt",
+      "sha256": "5e40d722fc3d0c2decb62debfaf8058db30ccdae9ab00ff64b183907b435708e"
+    }
   },
   "scheduler": {
-    "num_train_timesteps": 1000,
-    "beta_start": 0.00085,
-    "beta_end": 0.012,
     "beta_schedule": "scaled_linear",
-    "trained_betas": null,
-    "skip_prk_steps": true,
-    "set_alpha_to_one": false,
-    "prediction_type": "epsilon",
-    "timestep_spacing": "leading",
-    "steps_offset": 1
+    "timestep_spacing": "linspace",
+    "algorithm_type": "dpmsolver++",
+    "solver_order": 2,
+    "use_karras_sigmas": true
   },
   "sampling": {
+    "height": 768,
+    "width": 576,
     "num_inference_steps": 20,
-    "guidance_scale": 7.5,
-    "height": 512,
-    "width": 512,
-    "num_images_per_prompt": 1,
-    "generator_device": "cuda:0"
+    "guidance_scale": 7,
+    "clip_skip": 1,
+    "negative_prompt": "EasyNegative, badhandv4"
   }
 }
