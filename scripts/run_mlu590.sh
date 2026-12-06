@@ -424,6 +424,12 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/mmlu:/workspace)
         shift
         ;;
+    --mmlu-tr581)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            --device /dev/cambricon_gdr -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/mmlu-tr581:/opt/tianyi/mmlu:/workspace)
+        shift
+        ;;
     --imgedit|--sd15-controlnet)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card")
         if [ "$1" = --sd15-controlnet ]; then

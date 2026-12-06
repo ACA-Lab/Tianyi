@@ -959,4 +959,13 @@ RUN . /tmp/model-sources.env \
     && tar -xzf /tmp/genforce.tgz -C /opt/tianyi/genforce --strip-components=1 --wildcards '*/models' '*/LICENSE' \
     && rm /tmp/genforce.tgz
 
+RUN root=/opt/tianyi/mmlu-tr581 \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        regex==2025.11.3 sentencepiece==0.2.0 \
+    && ltx=/opt/tianyi/ltx && kiwi=/opt/tianyi/kiwi-edit && mast3r=/opt/tianyi/mast3r/deps \
+    && ln -s "$ltx"/transformers* "$ltx"/tokenizers* "$ltx"/huggingface_hub* \
+        "$kiwi"/numpy* "$kiwi"/safetensors* "$mast3r"/pyarrow* "$root/" \
+    && PYTHONPATH="$root:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
+        'import regex; from lm_eval.models.huggingface import HFLM; from transformers import T5GemmaForConditionalGeneration'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
