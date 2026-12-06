@@ -1,0 +1,7 @@
+--- a/cotracker/models/core/model_utils.py
++++ b/cotracker/models/core/model_utils.py
+@@ -253 +253,3 @@
+-    return F.grid_sample(
++    from tianyi.platforms.MLU_590.vbench_i2v import sample_grid
++
++    return sample_grid(

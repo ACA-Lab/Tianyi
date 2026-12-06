@@ -26,10 +26,3 @@
 @@ -70 +70 @@
 -    dream_model, preprocess = dreamsim(pretrained=True)
 +    dream_model, preprocess = dreamsim(pretrained=True, device=device)
---- a/cotracker/cotracker/models/core/model_utils.py
-+++ b/cotracker/cotracker/models/core/model_utils.py
-@@ -253 +253,3 @@
--    return F.grid_sample(
-+    from tianyi.platforms.MLU_590.vbench_i2v import sample_grid
-+
-+    return sample_grid(

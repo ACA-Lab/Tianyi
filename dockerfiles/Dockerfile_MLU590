@@ -369,7 +369,7 @@ RUN nodes=/opt/tianyi/ltx097-depth/custom_nodes \
         ln -s "/opt/ComfyUI-LTX/custom_nodes/LTXVideo/$module.py" "$nodes/LTXVideo/$module.py" || exit 1; \
     done \
     && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/VideoHelperSuite "$nodes/VideoHelperSuite"
-COPY requirements-vbench-i2v_MLU590.txt vbench_i2v_MLU590.patch vbench_t2v_MLU590.patch /tmp/
+COPY requirements-vbench-i2v_MLU590.txt /tmp/
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/dino /opt/cotracker \
     && curl -fsSL --max-time 120 "https://codeload.github.com/facebookresearch/dino/tar.gz/${DINO_REVISION}" \
@@ -383,11 +383,13 @@ RUN . /tmp/evaluator-sources.env \
     && "$MLU_PYTHON" -c 'from importlib.metadata import version; print("torch==" + version("torch")); print("torchvision==" + version("torchvision"))' > /tmp/vbench-torch.txt \
     && "$judge" -m pip install --no-cache-dir -c /tmp/vbench-torch.txt -r /tmp/requirements-vbench-i2v_MLU590.txt \
     && "$judge" -m pip install --no-cache-dir --no-deps \
-        dreamsim==0.2.1 open-clip-torch==3.3.0 peft==0.5.0 transformers==4.33.2 vbench==0.1.5 \
-    && ln -s /opt/cotracker "$packages/cotracker" \
+        dreamsim==0.2.1 open-clip-torch==3.3.0 peft==0.5.0 transformers==4.33.2 vbench==0.1.5
+COPY cotracker_MLU590.patch vbench_i2v_MLU590.patch vbench_t2v_MLU590.patch /tmp/
+RUN judge=/opt/tianyi/vbench/bin/python \
+    && packages=$("$judge" -c 'import sysconfig; print(sysconfig.get_path("purelib"))') \
+    && patch --fuzz=0 -d /opt/cotracker -p1 < /tmp/cotracker_MLU590.patch \
     && patch -d "$packages" -p1 < /tmp/vbench_i2v_MLU590.patch \
     && patch --fuzz=0 -d "$packages" -p1 < /tmp/vbench_t2v_MLU590.patch \
-    && rm "$packages/cotracker" \
     && mkdir -p "$packages/vbench2_beta_i2v/third_party" \
     && ln -s /opt/cotracker/cotracker "$packages/vbench2_beta_i2v/third_party/cotracker" \
     && sed -i 's/tokenizers>=0.11.1,!=0.11.3,<0.14/tokenizers==0.22.2/' "$packages/transformers/dependency_versions_table.py" \
