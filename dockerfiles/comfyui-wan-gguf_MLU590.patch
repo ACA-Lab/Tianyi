@@ -1,13 +1,27 @@
 --- a/comfy/model_management.py
 +++ b/comfy/model_management.py
-@@ -44,6 +44,7 @@
+@@ -44,6 +44,8 @@
  ltx_fp8 = os.environ.get("TIANYI_MLU_LTX_FP8") == "1"
  ltx_ingredients = os.environ.get("TIANYI_MLU_LTX_INGREDIENTS") == "1"
  flux_gguf = os.environ.get("TIANYI_MLU_FLUX_GGUF") == "1"
 +wan_gguf = os.environ.get("TIANYI_MLU_WAN_GGUF") == "1"
++wan_gguf_i2v = os.environ.get("TIANYI_MLU_WAN_GGUF_I2V") == "1"
  zeta_chroma = os.environ.get("TIANYI_MLU_ZETA_CHROMA") == "1"
  fuzzyhazel = os.environ.get("TIANYI_MLU_FUZZYHAZEL") == "1"
  neta_lumina = os.environ.get("TIANYI_MLU_NETA_LUMINA") == "1"
+@@ -158,6 +158,12 @@
+     import torch_mlu  # noqa: F401
+     _ = torch.mlu.device_count()
+     mlu_available = torch.mlu.is_available()
++    if mlu_available and wan_gguf_i2v:
++        from tianyi.platforms.MLU_590.precision import set_precision
++        from tianyi.platforms.MLU_590.self_forcing import enable_reflection_pad
++
++        set_precision()
++        enable_reflection_pad()
+     if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1":
+         torch.backends.mlu.matmul.allow_tf32 = False
+         torch.backends.mlu.custom.allow_tf32 = False
 @@ -2018,7 +2019,7 @@
              return False
  
@@ -72,3 +86,18 @@
          out = comfy.ops.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=0.0, is_causal=False, **sdpa_extra)
          if not skip_output_reshape:
              out = (
+--- a/comfy/extra_samplers/uni_pc.py
++++ b/comfy/extra_samplers/uni_pc.py
+@@ -9,11 +9,11 @@
+ from comfy import model_management
+ from tianyi.platforms.MLU_590.self_forcing import solve_coefficients
+ 
+ 
+ def solve(matrix, rhs):
+-    if model_management.self_forcing:
++    if model_management.self_forcing or model_management.wan_gguf_i2v:
+         return solve_coefficients(matrix, rhs)
+     return torch.linalg.solve(matrix, rhs)
+ 
+ 
+ class NoiseScheduleVP:

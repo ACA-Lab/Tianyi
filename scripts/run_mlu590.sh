@@ -496,14 +496,20 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_GGUF=1)
         shift
         ;;
-    --comfy-wan-gguf|--comfy-wan-gguf-chunked)
+    --comfy-wan-gguf|--comfy-wan-gguf-chunked|--comfy-wan-gguf-i2v)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_WAN_GGUF=1
             -e TIANYI_MLU_COMFY_GGUF=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
-        if [ "$1" = --comfy-wan-gguf-chunked ]; then
-            runtime+=(-e TIANYI_MLU_WAN_GGUF_CHUNKED=1)
-        fi
+        case "$1" in
+            --comfy-wan-gguf-chunked)
+                runtime+=(-e TIANYI_MLU_WAN_GGUF_CHUNKED=1)
+                ;;
+            --comfy-wan-gguf-i2v)
+                runtime+=(-e TIANYI_MLU_WAN_GGUF_CHUNKED=1 -e TIANYI_MLU_WAN_GGUF_I2V=1
+                    -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+                ;;
+        esac
         shift
         ;;
     --comfy-flux-gguf)
