@@ -1,0 +1,7 @@
+{
+  "checkpoint": {
+    "path": "/assets/whitebox_explicit_even_pad.onnx",
+    "sha256": "f4394ece9ec2af627f9f19bf45f77f0408154d62e315a6c4787e6fb6f4534609"
+  },
+  "sampling": {}
+}

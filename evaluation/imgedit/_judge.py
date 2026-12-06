@@ -56,30 +56,31 @@ def summarize(rows, *, primary_excluded=()):
     return metrics
 
 
-def judge(output, *, primary_excluded=()):
+def judge(output, *, primary_excluded=(), model_dir=None):
     import torch
     from huggingface_hub import snapshot_download
     from qwen_vl_utils import process_vision_info
     from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
 
-    base = (
-        Path(
-            snapshot_download(
-                **DATASET,
-                allow_patterns=[
-                    "ImgEdit_Judge/*.safetensors",
-                    "ImgEdit_Judge/*.json",
-                    "ImgEdit_Judge/*.txt",
-                ],
+    if model_dir is None:
+        model_dir = (
+            Path(
+                snapshot_download(
+                    **DATASET,
+                    allow_patterns=[
+                        "ImgEdit_Judge/*.safetensors",
+                        "ImgEdit_Judge/*.json",
+                        "ImgEdit_Judge/*.txt",
+                    ],
+                )
             )
+            / "ImgEdit_Judge"
         )
-        / "ImgEdit_Judge"
-    )
     processor = AutoProcessor.from_pretrained(
-        base, min_pixels=MIN_PIXELS, max_pixels=MAX_PIXELS, local_files_only=True
+        model_dir, min_pixels=MIN_PIXELS, max_pixels=MAX_PIXELS, local_files_only=True
     )
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-        base,
+        model_dir,
         torch_dtype=torch.bfloat16,
         attn_implementation="flash_attention_2",
         device_map="auto",
@@ -167,4 +168,10 @@ def judge(output, *, primary_excluded=()):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--primary-exclude", nargs="+", default=())
-    judge(Path("/outputs"), primary_excluded=parser.parse_args().primary_exclude)
+    parser.add_argument("--model-dir", type=Path)
+    args = parser.parse_args()
+    judge(
+        Path("/outputs"),
+        primary_excluded=args.primary_exclude,
+        model_dir=args.model_dir,
+    )

@@ -4,6 +4,8 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 
 [Docker images](dockerfiles/) · [Inference](#inference) · [Evaluation](#evaluation) · [Model index](#models)
 
+[White-box Cartoonizer on MetaX C500](tianyi/platforms/MUXI_C500/whitebox_cartoonizer/)
+
 ## Inference
 
 Run from the repository root on an NVIDIA Docker host. The launcher builds the image on first use if needed and caches the model weights across runs.
