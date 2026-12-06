@@ -27,6 +27,7 @@ def main():
             "huggingnft_etherbears",
             "huggingnft_hapeprime",
             "huggingnft_mini_mutants",
+            "huggingnft_nftrex",
             "huggingnft_theshiboshis",
             "huggingnft_trippytoadznft",
         ),
