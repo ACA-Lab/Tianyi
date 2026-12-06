@@ -37,6 +37,7 @@ def main():
             "quantstack_qwen_image_q6_k",
             "raena_qwen_image",
             "realvis_xl_v2_0",
+            "realvis_xl_v3_0_turbo",
             "realvis_xl_v4_0",
             "z_image",
             "z_image_turbo",
