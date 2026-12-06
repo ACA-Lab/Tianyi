@@ -262,9 +262,9 @@ case "${1:-}" in
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g -e TRITON_CACHE_DIR=/triton-cache)
         shift
         ;;
-    --sd35)
+    --sd35|--qwen-image)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
-            -e PYTHONPATH=/opt/tianyi/sd35:/workspace)
+            -e PYTHONPATH=/opt/tianyi/diffusers039-text:/workspace)
         shift
         ;;
     --krea2-raw)
