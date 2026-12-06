@@ -19,6 +19,7 @@ def main():
             "huggingnft_alpacadabraz",
             "huggingnft_azuki",
             "huggingnft_boredapeyachtclub",
+            "huggingnft_cryptoadz",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
