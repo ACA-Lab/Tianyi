@@ -86,6 +86,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model nitrofusion_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model inkpunk_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anylora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_preservation
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hasbulla
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model iso_cities
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model itercomp
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model jwst_deep_space_diffusion
