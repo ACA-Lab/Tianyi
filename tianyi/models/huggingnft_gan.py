@@ -22,7 +22,7 @@ GENERATOR_KEYS = (
 )
 
 
-def load_generator(repo_id, revision):
+def load_generator(repo_id, revision, device="cuda:0"):
     config_file = hf_hub_download(repo_id, "config.json", revision=revision)
     config = json.loads(Path(config_file).read_text())
     generator = Generator(**{key: config[key] for key in GENERATOR_KEYS}).eval()
@@ -33,11 +33,12 @@ def load_generator(repo_id, revision):
         {name[2:]: value for name, value in state.items() if name.startswith("G.")},
         strict=True,
     )
-    return generator.cuda(), config["latent_dim"]
+    return generator.to(device), config["latent_dim"]
 
 
 @torch.inference_mode()
 def generate(model, dimension, output, count, seed, batch_size):
+    device = next(model.parameters()).device
     output.mkdir(exist_ok=True, parents=True)
     with (output / "samples.jsonl").open("w") as manifest:
         for start in range(0, count, batch_size):
@@ -45,8 +46,8 @@ def generate(model, dimension, output, count, seed, batch_size):
             latents = [
                 torch.randn(
                     dimension,
-                    device="cuda:0",
-                    generator=torch.Generator(device="cuda:0").manual_seed(seed + i),
+                    device=device,
+                    generator=torch.Generator(device=device).manual_seed(seed + i),
                 )
                 for i in positions
             ]
@@ -71,7 +72,7 @@ def generate(model, dimension, output, count, seed, batch_size):
                 manifest.write(json.dumps(row) + "\n")
 
 
-def run_cli(config_file):
+def run_cli(config_file, device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--count", type=int, default=1)
@@ -80,7 +81,7 @@ def run_cli(config_file):
     if args.count < 1:
         parser.error("--count must be positive")
     config = json.loads(config_file.read_text())
-    model, dimension = load_generator(config["repo_id"], config["revision"])
+    model, dimension = load_generator(config["repo_id"], config["revision"], device)
     generate(
         model, dimension, args.output_dir, args.count, args.seed, config["batch_size"]
     )

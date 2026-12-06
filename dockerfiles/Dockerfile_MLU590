@@ -938,4 +938,19 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/f
     onnx==1.18.0 onnx2torch==1.5.15 protobuf==5.29.5 pillow==11.3.0 \
     torchmetrics==1.5.2 torch-fidelity==0.3.0 lightning-utilities==0.15.2
 
+COPY huggingnft-dataset-import.patch video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/huggingnft \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/AlekseyKorshuk/huggingnft/tar.gz/$HUGGINGNFT_REV" -o /tmp/huggingnft.tgz \
+    && tar -xzf /tmp/huggingnft.tgz -C "$root" --strip-components=1 --wildcards '*/huggingnft' '*/LICENSE' \
+    && patch -d "$root" -p1 < /tmp/huggingnft-dataset-import.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        kornia==0.7.4 kornia-rs==0.1.14 pyarrow==22.0.0 \
+    && deps=/opt/tianyi/mast3r/deps \
+    && ln -s "$deps"/numpy* "$deps"/scipy* "$deps/PIL" "$deps"/pillow* "$root/" \
+    && PYTHONPATH="$root:/opt/tianyi/pool3-fid" "$MLU_PYTHON" -c \
+        'from huggingnft.lightweight_gan.lightweight_gan import Generator; from pytorch_fid.inception import InceptionV3; import pyarrow.parquet' \
+    && rm /tmp/huggingnft.tgz /tmp/huggingnft-dataset-import.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

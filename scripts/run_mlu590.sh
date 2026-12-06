@@ -14,6 +14,11 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
         shift
         ;;
+    --huggingnft)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/huggingnft:/opt/tianyi/pool3-fid:/workspace)
+        shift
+        ;;
     --r3gan)
         runtime=(--device "/dev/cambricon_ipcm$card" -e PYTHONPATH=/opt/tianyi/r3gan:/workspace
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)

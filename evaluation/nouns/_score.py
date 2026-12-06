@@ -1,4 +1,4 @@
-"""Compute the two original Inception pool3 distribution metrics on an A100."""
+"""Compute the two original Inception pool3 distribution metrics."""
 
 import fcntl
 import itertools
@@ -39,18 +39,18 @@ def generated_images(output, size):
 
 
 @torch.inference_mode()
-def embed(model, images, size):
+def embed(model, images, size, device="cuda"):
     features = []
     while batch := list(itertools.islice(images, 64)):
         if size == 32:
             # The 32px protocol moved already-normalized float tensors to the GPU.
-            tensors = torch.stack([to_tensor(image) for image in batch]).to("cuda")
+            tensors = torch.stack([to_tensor(image) for image in batch]).to(device)
         else:
             pixels = [
                 torch.from_numpy(np.asarray(image).copy()).permute(2, 0, 1).contiguous()
                 for image in batch
             ]
-            tensors = torch.stack(pixels).to("cuda").float().div_(255)
+            tensors = torch.stack(pixels).to(device).float().div_(255)
         features.append(model(tensors)[0].squeeze(-1).squeeze(-1).cpu().numpy())
     return np.concatenate(features)
 
@@ -74,14 +74,18 @@ def reference_features(model, size):
         return values
 
 
-def main(size):
+def main(size, device="cuda"):
     if size == 256:
         torch.set_num_threads(4)
         torch.set_num_interop_threads(4)
-    model = load_inception("cuda")
-    generated = embed(model, generated_images(OUTPUT / "generated", size), size)
-    reference = reference_features(model, size)
-    mean, std = polynomial_kid(generated, reference)
+    model = load_inception(device)
+    generated = embed(model, generated_images(OUTPUT / "generated", size), size, device)
+    if device == "cuda":
+        reference = reference_features(model, size)
+        mean, std = polynomial_kid(generated, reference)
+    else:
+        reference = embed(model, reference_images(size), size, device)
+        mean, std = polynomial_kid(generated, reference, device="cpu")
     result = {
         "fid": frechet_distance(generated, reference),
         "kid_mean": mean,
