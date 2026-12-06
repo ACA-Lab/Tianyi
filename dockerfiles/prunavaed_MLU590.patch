@@ -1,0 +1,5 @@
+--- a/diffusers/models/autoencoders/autoencoder_kl_ltx2.py
++++ b/diffusers/models/autoencoders/autoencoder_kl_ltx2.py
+@@ -836 +836 @@
+-        last_channel = last_channel.repeat(1, hidden_states.size(1) - 2, 1, 1, 1)
++        last_channel = last_channel.contiguous().repeat(1, hidden_states.size(1) - 2, 1, 1, 1)

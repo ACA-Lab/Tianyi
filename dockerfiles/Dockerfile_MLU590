@@ -1283,4 +1283,16 @@ RUN root=/opt/tianyi/animesharp-v4 && mkdir -p "$root/comfy" "$root/spandrel" \
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
         --target /opt/tianyi/wan21-vae imageio==2.37.4
 
+COPY dockerfiles/prunavaed_MLU590.patch /tmp/prunavaed_MLU590.patch
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/prunavaed && mkdir -p "$root" \
+    && cp -a /opt/tianyi/wan-vace/diffusers "$root/diffusers" \
+    && cp -a /opt/tianyi/wan-vace/diffusers-0.38.0.dist-info "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/prunavaed_MLU590.patch \
+    && printf '%s  %s\n' '2d9ab05c36a4b07778287091e80b8e46d54bda5c7cd320ee95a2e011d73f54fe' "$root/diffusers/models/autoencoders/autoencoder_kl_ltx2.py" | sha256sum -c - \
+    && url="$HF_ENDPOINT/PrunaAI/PrunaVAED/resolve/$PRUNAVAED_REVISION/patch_diffusers.py" \
+    && curl -fsSL --retry 3 "$url" -o "$root/patch_diffusers.py" \
+    && printf '%s  %s\n' 'dfac5ca02891f3d7061f54b1410db65d1dfb91e558bee93ca571ee1ed066dbf3' "$root/patch_diffusers.py" | sha256sum -c - \
+    && curl -fsSL --retry 3 https://raw.githubusercontent.com/Lightricks/LTX-2/c1b4675863c07c59c92e502446cccdaedbe5889c/LICENSE -o "$root/LICENSE"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

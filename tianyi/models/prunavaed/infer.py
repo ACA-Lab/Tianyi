@@ -9,7 +9,7 @@ from tianyi.models.video_vae import main
 SIZE = (448, 256)
 
 
-def load_model():
+def load_model(*, device="cuda"):
     patch_pruna_ltx2_decoder()
     model, info = AutoencoderKLLTX2Video.from_pretrained(
         "PrunaAI/PrunaVAED",
@@ -24,7 +24,7 @@ def load_model():
             f"PrunaVAED checkpoint does not match the pruned decoder: {mismatches}"
         )
     model.disable_tiling()
-    return model.to("cuda").eval()
+    return model.to(device).eval()
 
 
 @torch.inference_mode()
@@ -32,7 +32,7 @@ def reconstruct(model, frames):
     pixels = (
         torch.from_numpy(frames)
         .permute(3, 0, 1, 2)[None]
-        .to("cuda", dtype=torch.bfloat16)
+        .to(next(model.parameters()).device, dtype=torch.bfloat16)
         / 127.5
         - 1
     )
