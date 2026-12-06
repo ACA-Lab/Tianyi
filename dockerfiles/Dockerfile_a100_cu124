@@ -1512,6 +1512,22 @@ RUN apt-get update && apt-get install -y --no-install-recommends libsparsehash-d
     && FORCE_CUDA=1 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
         --wheel-dir /tmp/one2345-wheels /tmp/one2345-torchsparse
 
+FROM geometry_build AS sculpt4d_blocksparse_build
+ARG SCULPT4D_BLOCKSPARSE_REVISION=49d6c39e4dc0303442cda3bb758b3925d4399c49
+ARG SCULPT4D_CUTLASS_REVISION=a75b4ac483166189a45290783cb0a18af5ff0ea5
+COPY sculpt4d-blocksparse-a100.patch /tmp/sculpt4d-blocksparse-a100.patch
+RUN root=/tmp/sculpt4d-blocksparse \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mit-han-lab/Block-Sparse-Attention/tar.gz/$SCULPT4D_BLOCKSPARSE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && mkdir -p "$root/csrc/cutlass" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA/cutlass/tar.gz/$SCULPT4D_CUTLASS_REVISION" \
+        | tar -xz -C "$root/csrc/cutlass" --strip-components=1 \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/sculpt4d-blocksparse-a100.patch \
+    && sed -i '/^subprocess.run(\["git", "submodule"/d' "$root/setup.py" \
+    && BLOCK_SPARSE_ATTN_FORCE_BUILD=TRUE BLOCK_SPARSE_ATTN_CUDA_ARCHS=80 NVCC_THREADS=2 \
+        python -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/sculpt4d-wheels "$root"
+
 FROM geometry_build AS gamecraft_megasam_build
 ARG MEGASAM_BASE_REVISION=ee9ac6af512c09ed48264c6933eeeb66d31a0dc9
 ARG MEGASAM_LIETORCH_REVISION=0fa9ce8ffca86d985eca9e189a99690d6f3d4df6
@@ -6754,3 +6770,16 @@ RUN root=/opt/tianyi/magihuman-fp8 \
         openai-whisper==20250625 unfoldNd==0.2.3 numba==0.61.2 llvmlite==0.44.0 more-itertools==10.7.0 \
     && rm /tmp/magihuman-fp8-a100.patch
 LABEL io.github.aca-lab.tianyi.magihuman-fp8=1
+
+ARG SCULPT4D_REVISION=af98626378c9d4a9a59bd683c474e00bf8e8f61e
+COPY --from=sculpt4d_blocksparse_build /tmp/sculpt4d-wheels /tmp/sculpt4d-wheels
+RUN root=/opt/tianyi/sculpt4d \
+    && source="Sculpt4D-$SCULPT4D_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/Sculpt4D/tar.gz/$SCULPT4D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/inference_4d.py" "$source/configs" "$source/hy3dshape" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        /tmp/sculpt4d-wheels/*.whl pytorch-lightning==2.5.3 torchmetrics==1.6.1 lightning-utilities==0.12.0 \
+        torchdiffeq==0.2.5 POT==0.9.5 trimesh==4.4.9 pymeshlab==2022.2.post3 \
+    && rm -rf /tmp/sculpt4d-wheels
+LABEL io.github.aca-lab.tianyi.sculpt4d=1

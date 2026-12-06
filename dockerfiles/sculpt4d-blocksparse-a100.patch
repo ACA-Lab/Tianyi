@@ -1,0 +1,72 @@
+--- a/setup.py
++++ b/setup.py
+@@ -212,32 +212,7 @@
+             name="block_sparse_attn_cuda",
+             sources=[
+                 "csrc/block_sparse_attn/flash_api.cpp",
+-                # add by JXGuo
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim32_fp16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim32_fp16_causal_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim32_bf16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim32_bf16_causal_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim64_fp16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim64_fp16_causal_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim64_bf16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim64_bf16_causal_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim128_fp16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim128_fp16_causal_sm80.cu",
+                 "csrc/block_sparse_attn/src/flash_fwd_block_hdim128_bf16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_fwd_block_hdim128_bf16_causal_sm80.cu",
+-
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim32_fp16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim32_fp16_causal_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim32_bf16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim32_bf16_causal_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim64_fp16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim64_fp16_causal_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim64_bf16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim64_bf16_causal_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim128_fp16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim128_fp16_causal_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim128_bf16_sm80.cu",
+-                "csrc/block_sparse_attn/src/flash_bwd_block_hdim128_bf16_causal_sm80.cu",
+             ],
+             extra_compile_args={
+                 "cxx": compiler_c17_flag,
+--- a/csrc/block_sparse_attn/flash_api.cpp
++++ b/csrc/block_sparse_attn/flash_api.cpp
+@@ -204,13 +204,9 @@
+ }
+
+ void run_mha_fwd_block(Flash_fwd_params &params, cudaStream_t stream, bool force_split_kernel=false) {
+-    FP16_SWITCH(!params.is_bf16, [&] {
+-        HEADDIM_SWITCH(params.d, [&] {
+-            BOOL_SWITCH(params.is_causal, Is_causal, [&] {
+-                run_mha_fwd_block_<elem_type, kHeadDim, Is_causal>(params, stream);
+-            });
+-        });
+-    });
++    TORCH_CHECK(params.is_bf16 && params.d == 128 && !params.is_causal,
++                "Sculpt4D inference requires BF16, head_dim=128, noncausal");
++    run_mha_fwd_block_<cutlass::bfloat16_t, 128, false>(params, stream);
+ }
+
+ // add by JXGuo
+@@ -426,15 +422,9 @@
+     return {out, softmax_lse, p, rng_state};
+ }
+
+-void run_mha_bwd_block(Flash_bwd_params &params, cudaStream_t stream) {
+-    FP16_SWITCH(!params.is_bf16, [&] {
+-        HEADDIM_SWITCH(params.d, [&] {
+-            BOOL_SWITCH(params.is_causal, Is_causal, [&] {
+-                run_mha_bwd_block_<elem_type, kHeadDim, Is_causal>(params, stream);
+-            });
+-        });
+-    });
++void run_mha_bwd_block(Flash_bwd_params &, cudaStream_t) {
++    TORCH_CHECK(false, "Backward is intentionally disabled in this inference-only build");
+ }
+
+
+ std::vector<at::Tensor>

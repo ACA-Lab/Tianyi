@@ -128,6 +128,17 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-sculpt4d|a100-cu124-sculpt4d-cpu)
+                if [[ "$profile" == *-cpu ]]; then
+                    use_gpu=false
+                fi
+                required_label=io.github.aca-lab.tianyi.sculpt4d
+                required_value=1
+                sculpt4d=/opt/tianyi/sculpt4d
+                runtime_env=(-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+                             -e TOKENIZERS_PARALLELISM=false
+                             -e PYTHONPATH="/workspace:$sculpt4d:$sculpt4d/deps")
+                ;;
             a100-cu124-magihuman-fp8)
                 required_label=io.github.aca-lab.tianyi.magihuman-fp8
                 required_value=1
