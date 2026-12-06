@@ -2,6 +2,32 @@
 
 Tianyi provides A100 inference code and reproducible evaluations for generative models. Model-specific code lives under `tianyi/models/`. Benchmarks live under `evaluation/`.
 
+[Docker images](dockerfiles/) · [Inference](#inference) · [Evaluation](#evaluation) · [Model index](#models)
+
+## Inference
+
+Run from the repository root on an NVIDIA Docker host. The launcher builds the image on first use if needed and caches the model weights across runs.
+
+```bash
+bash tianyi/models/highrise_mix/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/highrise_mix/bench.png
+```
+
+The image is saved to `outputs/highrise_mix/bench.png`. [Python inference entry point](tianyi/models/highrise_mix/infer.py)
+
+## Evaluation
+
+Run the complete 100-prompt GenEval benchmark and compute the score.
+
+```bash
+python3 evaluation/geneval/evaluate.py --model highrise_mix
+```
+
+Results are saved to `outputs/highrise_mix/geneval100/`. [GenEval protocol](evaluation/geneval/README.md)
+
+## Models
+
+[A100 runtime inventory](docs/a100/models.csv)
+
 | Model | Inference | Evaluation | Archived score |
 | --- | --- | --- | ---: |
 | [HighRiseMixV2 (M000001)](tianyi/models/highrise_mix/) | [infer.py](tianyi/models/highrise_mix/infer.py) | [evaluate.py · GenEval100](evaluation/geneval/evaluate.py) | 0.68125 |
@@ -2141,25 +2167,3 @@ Tianyi provides A100 inference code and reproducible evaluations for generative 
 | [OpenLRM Mix-Large (M002349)](tianyi/models/openlrm_mix_large/) | [infer.py](tianyi/models/openlrm_mix_large/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.016626534459789254 |
 | [OpenLRM Objaverse Small (M002350)](tianyi/models/openlrm_obj_small/) | [infer.py](tianyi/models/openlrm_obj_small/infer.py) | [evaluate.py · GSO tableware Chamfer](evaluation/gso_tableware/evaluate.py) | 0.02894632620729256 |
 | [DreamMat (M002352)](tianyi/models/dreammat/) | [infer.py](tianyi/models/dreammat/infer.py) | [evaluate.py · GSO30 DINOv2 identity Top-1](evaluation/gso_dreammat/evaluate.py) | 0.5 |
-
-## Inference
-
-From the repository root inside the A100 inference image:
-
-```bash
-python3 -m tianyi.models.highrise_mix.infer --prompt 'a photo of a bench' --seed 42 --output outputs/highrise_mix/bench.png
-```
-
-On an NVIDIA Docker host, [run.sh](tianyi/models/highrise_mix/run.sh) builds the image on first use and runs the same Python entry point.
-
-## Evaluation
-
-Run the complete 100-prompt benchmark and compute the GenEval score:
-
-```bash
-python3 evaluation/geneval/evaluate.py --model highrise_mix
-```
-
-The evaluator prepares the frozen prompts and seeds, calls the model's inference entry point, then scores the images with the official GenEval detector. Results are written to `outputs/highrise_mix/geneval100/`. [Evaluation protocol](evaluation/geneval/README.md)
-
-[Docker images](dockerfiles/) · [A100 model inventory](docs/a100/models.csv)
