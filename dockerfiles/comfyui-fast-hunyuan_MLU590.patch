@@ -1,0 +1,61 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -2108,7 +2108,7 @@
+ 
+     if ltx_calcuis and is_mlu():
+         return False
+-    if (flux_gguf or neta_lumina or wan_gguf) and is_mlu() and (device is None or is_device_type(device, "mlu")):
++    if (flux_gguf or neta_lumina or wan_gguf or os.environ.get("TIANYI_MLU_FAST_HUNYUAN") == "1") and is_mlu() and (device is None or is_device_type(device, "mlu")):
+         return False
+     if (device is not None and is_device_mps(device)) or mps_mode():
+         return False
+--- a/comfy/ldm/hunyuan_video/model.py
++++ b/comfy/ldm/hunyuan_video/model.py
+@@ -1,4 +1,6 @@
+ #Based on Flux code because of weird hunyuan video code license.
++
++import os
+ 
+ import torch
+ import comfy.patcher_extension
+@@ -271,6 +273,12 @@
+         else:
+             self.time_r_in = None
+ 
++        if os.environ.get("TIANYI_MLU_FAST_HUNYUAN") == "1":
++            from tianyi.platforms.MLU_590.fast_hunyuan_q4_0.attention import joint_attention
++
++            for block in (*self.double_blocks, *self.single_blocks):
++                block.comfy_attention.function = joint_attention
++
+         if final_layer:
+             self.final_layer = LastLayer(self.hidden_size, self.patch_size[-1], self.out_channels, dtype=dtype, device=device, operations=operations)
+ 
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -527,9 +527,15 @@
+     if not isinstance(theta, list):
+         theta = [theta]
+ 
++    table_device = device
++    if (os.environ.get("TIANYI_MLU_FAST_HUNYUAN") == "1" and device is not None
++            and torch.device(device).type == "mlu" and head_dim == 128
++            and theta == [500000.0] and rope_scale is None and rope_dims is None):
++        table_device = "cpu"
++
+     out = []
+     for index, t in enumerate(theta):
+-        theta_numerator = torch.arange(0, head_dim, 2, device=device).float()
++        theta_numerator = torch.arange(0, head_dim, 2, device=table_device).float()
+         exponent = theta_numerator / head_dim
+         base = t
+         if exponent.device.type == "mlu" and os.environ.get("TIANYI_MLU_QWEN_REBALANCE") == "1":
+@@ -540,6 +546,8 @@
+         ):
+             base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
+         inv_freq = 1.0 / (base ** exponent)
++        if table_device != device:
++            inv_freq = inv_freq.to(device)
+ 
+         if rope_scale is not None:
+             if isinstance(rope_scale, list):
