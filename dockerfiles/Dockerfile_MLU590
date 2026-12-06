@@ -1204,8 +1204,16 @@ RUN --mount=type=bind,source=fastgan.env,target=/tmp/fastgan.env \
     && root=/opt/tianyi/fastgan \
     && package="$root/huggan_fastgan" \
     && mkdir -p "$package" \
-    && source="$HF_ENDPOINT/huggan/fastgan-few-shot-anime-face/resolve/$FASTGAN_SOURCE_REVISION" \
-    && for file in models.py layers.py utils.py; do curl -fsSL --retry 3 "$source/$file" -o "$package/$file" || exit 1; done \
+    && source="$HF_ENDPOINT/huggan/fastgan-few-shot-anime-face/resolve" \
+    && for file in models.py layers.py utils.py; do \
+        curl -fsSL --retry 3 "$source/$FASTGAN_SOURCE_REVISION/$file" -o "$package/$file" \
+            || curl -fsSL --retry 3 "$source/main/$file" -o "$package/$file" || exit 1; \
+    done \
+    && (cd "$package" && printf '%s\n' \
+        '2ca9edd2fe6bc95837eb1550e62a5cb2933a194a93fa0f941897355254646507  models.py' \
+        '0623f3028581e7f3d9a5a70e7de62a652be00e052fd34230370a609d37195bb7  layers.py' \
+        'a85d4f896a2028415d86255b78a9fb6d9b8bad15dcff8225f58fab0f89156668  utils.py' \
+        | sha256sum -c -) \
     && sed -i -e 's/^from utils import /from .utils import /' \
               -e 's/^from layers import /from .layers import /' \
               -e 's/^from huggan.pytorch.huggan_mixin import HugGANModelHubMixin$/from huggingface_hub import PyTorchModelHubMixin as HugGANModelHubMixin/' \
