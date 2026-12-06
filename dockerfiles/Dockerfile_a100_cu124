@@ -1463,7 +1463,8 @@ RUN /opt/python310/bin/python -m pip install setuptools==79.0.1 \
     && mkdir /tmp/nerfacc \
     && curl -fsSL https://codeload.github.com/KAIR-BAIR/nerfacc/tar.gz/refs/tags/v0.5.2 \
         | tar xz -C /tmp/nerfacc --strip-components=1 \
-    && TCNN_CUDA_ARCHITECTURES=80 /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
+    && TCNN_CUDA_ARCHITECTURES=80 LIBRARY_PATH="$CUDA_HOME/targets/x86_64-linux/lib/stubs" \
+        /opt/python310/bin/python -m pip wheel --no-deps --no-build-isolation \
         --wheel-dir /opt/isotropic3d-wheels /tmp/tiny-cuda-nn/bindings/torch /tmp/nerfacc
 
 FROM geometry_build AS lgm_raster_build
@@ -2035,6 +2036,9 @@ COPY --from=transformer_engine_build /opt/te-wheels /opt/te-wheels
 
 FROM scratch AS pmrf_natten_artifacts
 COPY --from=pmrf_natten_build /opt/natten-wheels /opt/natten-wheels
+
+FROM scratch AS isotropic3d_artifacts
+COPY --from=isotropic3d_build /opt/isotropic3d-wheels /opt/isotropic3d-wheels
 
 FROM scratch AS mvsplat_raster_artifacts
 COPY --from=mvsplat_raster_build /opt/mvsplat-wheels /opt/mvsplat-wheels
@@ -6614,7 +6618,7 @@ RUN root=/opt/tianyi/cubepart \
         'from cube_part.pipelines import PartShapeDenoiserPipeline; from cube_part.utils.mesh import sample_surface'
 LABEL io.github.aca-lab.tianyi.cubepart=1
 
-COPY --from=isotropic3d_build /opt/isotropic3d-wheels /tmp/isotropic3d-wheels
+COPY --from=isotropic3d_artifacts /opt/isotropic3d-wheels /tmp/isotropic3d-wheels
 ARG ISOTROPIC3D_REVISION=8b9ead33812d5a2ec37c996e1745b7784cd84d23
 ARG ENVLIGHT_REVISION=05b5851e854429d72ecaf5b206ed64ce55fae677
 RUN root=/opt/tianyi/isotropic3d \
