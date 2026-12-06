@@ -1199,4 +1199,17 @@ RUN packages=$(/opt/tianyi/vbench/bin/python -c 'import sysconfig; print(sysconf
     && ln -s "$packages/lmdb" /opt/tianyi/imdb2/deps/lmdb \
     && PYTHONPATH=/opt/tianyi/imdb2/deps "$MLU_PYTHON" -c 'import lmdb'
 
+RUN --mount=type=bind,source=fastgan.env,target=/tmp/fastgan.env \
+    . /tmp/fastgan.env \
+    && root=/opt/tianyi/fastgan \
+    && package="$root/huggan_fastgan" \
+    && mkdir -p "$package" \
+    && source="$HF_ENDPOINT/huggan/fastgan-few-shot-anime-face/resolve/$FASTGAN_SOURCE_REVISION" \
+    && for file in models.py layers.py utils.py; do curl -fsSL --retry 3 "$source/$file" -o "$package/$file" || exit 1; done \
+    && sed -i -e 's/^from utils import /from .utils import /' \
+              -e 's/^from layers import /from .layers import /' \
+              -e 's/^from huggan.pytorch.huggan_mixin import HugGANModelHubMixin$/from huggingface_hub import PyTorchModelHubMixin as HugGANModelHubMixin/' \
+              "$package/models.py" \
+    && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from huggan_fastgan.models import Generator'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
