@@ -16,6 +16,7 @@ def load_flat_pipeline(
     *,
     use_safetensors=True,
     dtype=torch.float32,
+    device="cuda",
     pipeline_class=DDPMPipeline,
     scheduler_class=DDPMScheduler,
 ):
@@ -33,12 +34,13 @@ def load_flat_pipeline(
         folder, torch_dtype=dtype, use_safetensors=use_safetensors
     )
     scheduler = scheduler_class.from_pretrained(folder)
-    return pipeline_class(unet=unet, scheduler=scheduler).to("cuda")
+    return pipeline_class(unet=unet, scheduler=scheduler).to(device)
 
 
 def run_cli(
     config_path,
     *,
+    device="cuda",
     pipeline_class=DDPMPipeline,
     scheduler_class=DDPMScheduler,
     **load_options,
@@ -62,24 +64,26 @@ def run_cli(
             use_safetensors=use_safetensors,
             torch_dtype=dtype,
             **load_options,
-        ).to("cuda")
+        ).to(device)
     else:
         pipe = load_flat_pipeline(
             repo,
             revision,
             use_safetensors=use_safetensors,
             dtype=dtype,
+            device=device,
             pipeline_class=pipeline_class,
             scheduler_class=scheduler_class,
         )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     batch_size = config["batch_size"]
-    device = config.get("generator_device", "cuda")
+    generator_device = config.get("generator_device", device)
     mode = config.get("output_mode", "RGB")
     for start in range(0, args.count, batch_size):
         positions = range(start, min(start + batch_size, args.count))
         generators = [
-            torch.Generator(device).manual_seed(args.seed + i) for i in positions
+            torch.Generator(generator_device).manual_seed(args.seed + i)
+            for i in positions
         ]
         images = pipe(
             batch_size=len(positions),

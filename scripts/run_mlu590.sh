@@ -67,7 +67,7 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
-    --ddpm-anime-faces|--stable-velocity|--pool3-fid|--energy-matching)
+    --ddpm-anime-faces|--ddpm-iris|--stable-velocity|--pool3-fid|--energy-matching)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         case "$1" in
@@ -82,6 +82,13 @@ case "${1:-}" in
         runtime=(-e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
             -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
             -e PYTHONPATH=/opt/tianyi/clip-cpu:/workspace)
+        shift
+        ;;
+    --clean-fid-cpu)
+        devices=()
+        runtime=(-e PYTHONPATH=/opt/tianyi/imdb2/deps:/workspace
+            -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
     --clean-fid)
