@@ -678,6 +678,22 @@ case "${1:-}" in
             -e TRITON_CACHE_DIR=/compiler-cache/triton -e TORCHINDUCTOR_CACHE_DIR=/compiler-cache/inductor)
         shift
         ;;
+    --lumina-video)
+        if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
+            [[ ${BASH_REMATCH[1]} -ge ${BASH_REMATCH[2]} ]]; then
+            echo "MLU_CARDS must contain two card indices in ascending order" >&2
+            exit 2
+        fi
+        devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
+        for ordinal in "${BASH_REMATCH[@]:1}"; do
+            devices+=(--device "/dev/cambricon_dev$ordinal" --device "/dev/cambricon_ipcm$ordinal")
+        done
+        runtime=(-e MLU_VISIBLE_DEVICES=0,1 -e CUDA_VISIBLE_DEVICES=
+            -e PYTHONPATH=/opt/tianyi/lumina-video:/opt/tianyi/lumina-video/deps:/opt/tianyi/imgedit:/opt/tianyi/flux2:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+        shift
+        ;;
     --vbench-t2v-native-amt)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)

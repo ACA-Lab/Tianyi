@@ -753,6 +753,14 @@ RUN root=/opt/tianyi/sam-segmentation \
     && ln -s /opt/tianyi/imgedit/diffusers /opt/tianyi/comfy-ltx/cv2 \
         /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/"
 
+ARG LUMINA_VIDEO_REVISION=1910f80b11366c0bfb754b0c781068aae875c28e
+COPY lumina-video/inference_MLU590.patch /tmp/lumina-video_MLU590.patch
+RUN root=/opt/tianyi/lumina-video && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Alpha-VLLM/Lumina-Video/tar.gz/$LUMINA_VIDEO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lumina-video_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" torchdiffeq==0.2.5
+
 ARG KAIROS_REVISION=1bd040c44c6d6b0b651f7060edadc4ecb963167a
 COPY kairos/native_MLU590.patch kairos/awq_MLU590.patch /tmp/kairos/
 RUN root=/opt/tianyi/kairos && mkdir -p "$root" \

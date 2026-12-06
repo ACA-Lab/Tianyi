@@ -1,0 +1,128 @@
+--- a/generate.py
++++ b/generate.py
+@@ -3,6 +3,7 @@
+ import json
+ import logging
+ import os
++from types import SimpleNamespace
+ 
+ from diffusers.models import AutoencoderKLCogVideoX
+ import imageio
+@@ -42,8 +43,8 @@
+         prompt_masks = text_inputs.attention_mask
+ 
+         prompt_embeds = text_encoder(
+-            input_ids=text_input_ids.cuda(),
+-            attention_mask=prompt_masks.cuda(),
++            input_ids=text_input_ids.to("mlu:0"),
++            attention_mask=prompt_masks.to("mlu:0"),
+             output_hidden_states=True,
+         ).hidden_states[-2]
+ 
+@@ -51,9 +52,10 @@
+ 
+ 
+ class VideoSampler:
+-    def __init__(self, args):
++    def __init__(self, args, *, gemma_revision, vae_revision):
+         # ************ prepare everything **********
+-        train_args = torch.load(os.path.join(args.ckpt, "model_args.pth"))
++        with torch.serialization.safe_globals([SimpleNamespace]):
++            train_args = torch.load(os.path.join(args.ckpt, "model_args.pth"), weights_only=True)
+         logger.info("Loaded model arguments:", json.dumps(train_args.__dict__, indent=2))
+ 
+         logger.info(f"Creating lm: Gemma-2-2B")
+@@ -61,14 +63,14 @@
+         dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[args.precision]
+ 
+         text_encoder = AutoModel.from_pretrained(
+-            "google/gemma-2-2b", torch_dtype=dtype, device_map="cuda", token=args.hf_token
++            "google/gemma-2-2b", revision=gemma_revision, torch_dtype=dtype, device_map="mlu:0", token=args.hf_token
+         ).eval()
+         cap_feat_dim = text_encoder.config.hidden_size
+ 
+-        tokenizer = AutoTokenizer.from_pretrained("google/gemma-2-2b", token=args.hf_token)
++        tokenizer = AutoTokenizer.from_pretrained("google/gemma-2-2b", revision=gemma_revision, token=args.hf_token)
+         tokenizer.padding_side = "right"
+ 
+-        vae = AutoencoderKLCogVideoX.from_pretrained("THUDM/CogVideoX-2b", subfolder="vae", torch_dtype=dtype).cuda()
++        vae = AutoencoderKLCogVideoX.from_pretrained("THUDM/CogVideoX-2b", revision=vae_revision, subfolder="vae", torch_dtype=dtype).to("mlu:1")
+ 
+         logger.info(f"Creating DiT: {train_args.model}")
+         # latent_size = train_args.image_size // 8
+@@ -82,7 +84,7 @@
+             t_scale=getattr(train_args, "t_scale", 1.0),
+             motion_scale=getattr(train_args, "motion_scale", 1.0),
+         )
+-        model.eval().to("cuda", dtype=dtype)
++        model.eval().to("mlu:0", dtype=dtype)
+ 
+         ckpt_path = os.path.join(
+             args.ckpt,
+@@ -142,7 +144,7 @@
+         if seed is not None:
+             torch.random.manual_seed(int(seed))
+ 
+-        z = torch.randn([1, 16, latent_f, latent_h, latent_w], device="cuda", dtype=self.dtype)
++        z = torch.randn([1, 16, latent_f, latent_h, latent_w], device="mlu:0", dtype=self.dtype)
+ 
+         real_pos_prompt = SYSTEM_PROMPT + prompt
+         real_neg_prompt = SYSTEM_PROMPT + neg_prompt
+@@ -167,8 +169,8 @@
+ 
+         factor = 1.15258426
+         sample = sample[:1]
+-        sample = self.vae.decode((sample / factor).to(self.dtype)).sample.float()[0]
+-        self.vae._clear_fake_context_parallel_cache()
++        vae_device = next(self.vae.parameters()).device
++        sample = self.vae.decode((sample / factor).to(device=vae_device, dtype=self.dtype)).sample.float()[0].cpu()
+ 
+         sample = (sample + 1.0) / 2.0
+         sample.clamp_(0.0, 1.0)
+--- a/models/model.py
++++ b/models/model.py
+@@ -65,7 +65,7 @@
+         :param max_period: controls the minimum frequency of the embeddings.
+         :return: an (N, D) Tensor of positional embeddings.
+         """
+-        with torch.amp.autocast("cuda", enabled=False):
++        with torch.amp.autocast("mlu", enabled=False):
+             # https://github.com/openai/glide-text2im/blob/main/glide_text2im/nn.py
+             half = dim // 2
+             freqs = torch.exp(-math.log(max_period) * torch.arange(start=0, end=half, dtype=torch.float32) / half).to(
+@@ -190,11 +190,12 @@
+             Tuple[torch.Tensor, torch.Tensor]: Tuple of modified query tensor
+                 and key tensor with rotary embeddings.
+         """
+-        with torch.amp.autocast("cuda", enabled=False):
+-            x = torch.view_as_complex(x_in.float().reshape(*x_in.shape[:-1], -1, 2))
+-            freqs_cis = freqs_cis.unsqueeze(1)
+-            x_out = torch.view_as_real(x * freqs_cis).flatten(2)
+-            return x_out.type_as(x_in)
++        with torch.amp.autocast("mlu", enabled=False):
++            x = x_in.float().reshape(*x_in.shape[:-1], -1, 2)
++            phase = freqs_cis.unsqueeze(1)
++            real = x[..., 0] * phase[..., 0] - x[..., 1] * phase[..., 1]
++            imag = x[..., 0] * phase[..., 1] + x[..., 1] * phase[..., 0]
++            return torch.stack((real, imag), dim=-1).flatten(2).type_as(x_in)
+ 
+     def forward(
+         self,
+@@ -611,6 +612,8 @@
+     def patchify_and_embed(
+         self, x: List[torch.Tensor] | torch.Tensor, patch_size, f_patch_size
+     ) -> Tuple[torch.Tensor, List[int], torch.Tensor, List[Tuple]]:
++        if self.freqs_cis.is_complex():
++            self.freqs_cis = torch.view_as_real(self.freqs_cis)
+         self.freqs_cis = self.freqs_cis.to(x[0].device)
+ 
+         pH = pW = patch_size
+@@ -785,7 +788,7 @@
+ 
+         model_out = self.forward(effective_x, t, cap_feats, cap_mask, motion_score, patch_size, f_patch_size)
+ 
+-        with torch.amp.autocast("cuda", enabled=False):
++        with torch.amp.autocast("mlu", enabled=False):
+             model_out = model_out.float()
+             model_out = torch.split(model_out, pos_batch_size, dim=0)
+             ori_pos_out, l_neg_out = model_out[0], model_out[1:]
