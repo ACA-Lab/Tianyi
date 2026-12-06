@@ -13,7 +13,7 @@ def prepare_server(work, config):
     headless_server(work, config)
 
 
-def run(model, description):
+def run(model, description, *, format_prompt=str):
     run_image_to_video(
         MODELS / model,
         description,
@@ -24,4 +24,5 @@ def run(model, description):
         save_node="15",
         copy_input=True,
         prepare_adapter=prepare_server,
+        format_prompt=format_prompt,
     )
