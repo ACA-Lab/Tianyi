@@ -62,7 +62,7 @@ def solve_pose(first, second, *, focal, sizes):
     }
 
 
-def predict_pair(model, images):
+def predict_pair(model, images, device="cuda"):
     import mast3r.utils.path_to_dust3r  # noqa: F401
     import numpy as np
     import torch
@@ -73,13 +73,13 @@ def predict_pair(model, images):
 
     first, second = load_images(images, size=512, verbose=False)
     with torch.inference_mode():
-        forward = inference([(first, second)], model, "cuda", verbose=False)
-        reverse = inference([(second, first)], model, "cuda", verbose=False)
+        forward = inference([(first, second)], model, device, verbose=False)
+        reverse = inference([(second, first)], model, device, verbose=False)
         points0, points1 = fast_reciprocal_NNs(
             forward["pred1"]["desc"][0],
             forward["pred2"]["desc"][0],
             subsample_or_initxy1=8,
-            device="cuda",
+            device=device,
             dist="dot",
             block_size=2**13,
         )
@@ -107,7 +107,7 @@ def predict_pair(model, images):
     return solve_pose(points0[valid], points1[valid], focal=focals, sizes=sizes)
 
 
-def generate(requests, output):
+def generate(requests, output, device="cuda"):
     import numpy as np
     import torch
     from huggingface_hub import snapshot_download
@@ -120,15 +120,15 @@ def generate(requests, output):
     checkpoint = snapshot_download(
         **MODEL, allow_patterns=["config.json", "model.safetensors"]
     )
-    model = AsymmetricMASt3R.from_pretrained(checkpoint).to("cuda").eval()
+    model = AsymmetricMASt3R.from_pretrained(checkpoint).to(device).eval()
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w") as results:
         for request in requests:
-            pose = predict_pair(model, request["images"])
+            pose = predict_pair(model, request["images"], device)
             results.write(json.dumps({"id": request["id"], "pose": pose}) + "\n")
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--images", nargs=2)
@@ -140,7 +140,7 @@ def main():
         if args.requests
         else [{"id": "pair", "images": args.images}]
     )
-    generate(requests, args.output)
+    generate(requests, args.output, device)
 
 
 if __name__ == "__main__":
