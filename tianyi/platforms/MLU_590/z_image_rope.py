@@ -1,5 +1,7 @@
 """Use the original Z-Image rotary frequencies with real tensors on MLU."""
 
+from functools import partialmethod
+
 import torch
 from diffusers.models.transformers import transformer_z_image as zimg
 
@@ -13,19 +15,31 @@ def precompute_freqs_cis(dim, end, theta=256.0):
     ]
 
 
-def rope_call(self, ids):
+def precompute_angles(dim, end, theta):
+    with torch.device("cpu"):
+        return [
+            torch.outer(
+                torch.arange(length, dtype=torch.float64),
+                1.0
+                / (theta ** (torch.arange(0, width, 2, dtype=torch.float64) / width)),
+            ).float()
+            for width, length in zip(dim, end)
+        ]
+
+
+def rope_call(self, ids, *, angles_on_device=False):
     assert ids.ndim == 2 and ids.shape[-1] == len(self.axes_dims)
     device = ids.device
     if self.freqs_cis is None:
-        self.freqs_cis = precompute_freqs_cis(
-            self.axes_dims, self.axes_lens, theta=self.theta
-        )
+        precompute = precompute_angles if angles_on_device else precompute_freqs_cis
+        self.freqs_cis = precompute(self.axes_dims, self.axes_lens, theta=self.theta)
         self.freqs_cis = [item.to(device) for item in self.freqs_cis]
     elif self.freqs_cis[0].device != device:
         self.freqs_cis = [item.to(device) for item in self.freqs_cis]
-    return torch.cat(
-        [freqs[ids[:, i]] for i, freqs in enumerate(self.freqs_cis)], dim=-2
-    )
+    freqs = [freq[ids[:, i]] for i, freq in enumerate(self.freqs_cis)]
+    if angles_on_device:
+        freqs = [torch.stack((angle.cos(), angle.sin()), dim=-1) for angle in freqs]
+    return torch.cat(freqs, dim=-2)
 
 
 def apply_rotary_emb(x_in, freqs_cis):
@@ -78,7 +92,9 @@ def attention_call(
     return output
 
 
-def install():
+def install(*, angles_on_device=False):
     zimg.RopeEmbedder.precompute_freqs_cis = staticmethod(precompute_freqs_cis)
-    zimg.RopeEmbedder.__call__ = rope_call
+    zimg.RopeEmbedder.__call__ = partialmethod(
+        rope_call, angles_on_device=angles_on_device
+    )
     zimg.ZSingleStreamAttnProcessor.__call__ = attention_call
