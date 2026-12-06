@@ -181,6 +181,12 @@ Run [6chan FLUX.1 Kontext FP8 on C500](../../tianyi/platforms/MUXI_C500/flux1_ko
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_kontext_dev_fp8
 ```
 
+Run [InScene Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/inscene_kontext_lora/README.md) with the original scene-editing prompt prefix.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model inscene_kontext_lora
+```
+
 Run [calcuis Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/calcuis_qwen_image_edit_gguf/README.md) with the author's GGUF loaders.
 
 ```bash

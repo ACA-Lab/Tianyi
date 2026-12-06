@@ -20,6 +20,7 @@ def main(
         "flux1_fill_dev",
         "flux1_kontext_dev",
         "flux1_kontext_dev_fp8",
+        "inscene_kontext_lora",
         "flux2_dev",
         "flux2_dev_nvfp4_edit",
         "flux2_klein_4b_edit",
@@ -115,6 +116,7 @@ if __name__ == "__main__":
         judge_pythonpaths={
             "flux1_kontext_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux1_kontext_dev_fp8": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "inscene_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_dev_nvfp4_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_klein_4b_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
