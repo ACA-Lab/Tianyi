@@ -169,6 +169,12 @@ Run [FLUX.2 Klein Virtual Tryoff on C500](../../tianyi/platforms/MUXI_C500/klein
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model klein_virtual_tryoff
 ```
 
+Run [FLUX.2 Klein Spritesheet LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_spritesheet_lora/README.md) with BF16 reference encoding on the CPU.
+
+```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model klein_spritesheet_lora
+```
+
 Run [FLUX.2 Klein 9B Mannequin on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_9b_mannequin/README.md) with the original one-megapixel ComfyUI graph.
 
 ```sh
