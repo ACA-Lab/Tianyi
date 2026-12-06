@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SHARED_CPU_MODELS = (
     "ddpo_aesthetic_celebahq",
     "cfm_cifar10_32",
+    "ddpm_colage",
     "google_ddpm_celebahq",
     "google_ddpm_church",
     "google_ddpm_ema_celebahq",
