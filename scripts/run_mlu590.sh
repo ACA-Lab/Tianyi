@@ -160,11 +160,13 @@ case "${1:-}" in
         ;;
     --clean-fid-cpu)
         devices=()
-        threads=${TIANYI_CLEAN_FID_THREADS:-8}
+        threads=${TIANYI_CLEAN_FID_THREADS-8}
         runtime=(-e PYTHONPATH=/opt/tianyi/imdb2/deps:/workspace
             -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
-            -e OMP_NUM_THREADS="$threads" -e MKL_NUM_THREADS="$threads" -e OPENBLAS_NUM_THREADS="$threads"
             -e NUMEXPR_NUM_THREADS)
+        if [ -n "$threads" ]; then
+            runtime+=(-e OMP_NUM_THREADS="$threads" -e MKL_NUM_THREADS="$threads" -e OPENBLAS_NUM_THREADS="$threads")
+        fi
         shift
         ;;
     --clean-fid)

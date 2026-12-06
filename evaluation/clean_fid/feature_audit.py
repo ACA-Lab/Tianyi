@@ -1,4 +1,4 @@
-"""Audit Clean-FID Inception features, FID and the 100 KID resamples on one GPU."""
+"""Save Clean-FID features, FID and the 100 KID resamples."""
 
 import argparse
 import json
@@ -17,7 +17,6 @@ def kid_subsets(generated, reference, stream):
     rng = np.random.RandomState(42)
     count = min(len(generated), len(reference), 1000)
     dims = generated.shape[1]
-    total = 0.0
     for subset in range(100):
         ref_rows = rng.choice(len(reference), count, replace=False)
         gen_rows = rng.choice(len(generated), count, replace=False)
@@ -27,7 +26,6 @@ def kid_subsets(generated, reference, stream):
         difference = (within.sum() - np.diag(within).sum()) / (
             count - 1
         ) - 2 * cross.sum() / count
-        total += difference
         stream.write(
             json.dumps(
                 {
@@ -39,13 +37,13 @@ def kid_subsets(generated, reference, stream):
             )
             + "\n"
         )
-    return float(total / 100 / count)
 
 
 def score_references(write_reference):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("--output-dir", type=Path, default=Path("/outputs"))
+    parser.add_argument("--cpu", action="store_true")
     args = parser.parse_args()
     protocol = json.loads(args.config.read_text())["evaluation"]
     generated = args.output_dir / "generated"
@@ -54,9 +52,9 @@ def score_references(write_reference):
     }:
         raise ValueError("Expected all 100 seed-ordered model outputs")
     prepare_inception()
-    device = torch.device("cuda:0")
+    device = torch.device("cpu" if args.cpu else "cuda:0")
     extractor = build_feature_extractor(
-        mode="clean", device=device, use_dataparallel=True
+        mode="clean", device=device, use_dataparallel=not args.cpu
     )
     options = dict(
         model=extractor,
@@ -79,7 +77,9 @@ def score_references(write_reference):
         np.cov(ref, rowvar=False),
     )
     with (args.output_dir / "kid_subsets.jsonl").open("w") as stream:
-        kid = kid_subsets(gen, ref, stream)
+        kid_subsets(gen, ref, stream)
+    np.random.seed(42)
+    kid = fid.kernel_distance(gen, ref)
     metrics = {
         "generated": len(gen),
         "reference": len(ref),
