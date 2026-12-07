@@ -16,6 +16,10 @@ on:
         description: Published CUDA 12.4 base digest to resume runtime assembly
         type: string
         default: ''
+      assembly_checkpoint_digest:
+        description: Packed CUDA 12.4 base digest to assemble without repacking
+        type: string
+        default: ''
       reuse_native_artifacts:
         description: Assemble CUDA 12.4 from native artifacts already published to GHCR
         type: boolean
@@ -149,43 +153,56 @@ jobs:
         if: inputs.cuda == 'cu124'
         env:
           ASSEMBLY_BASE_DIGEST: ${{ inputs.assembly_base_digest }}
+          ASSEMBLY_CHECKPOINT_DIGEST: ${{ inputs.assembly_checkpoint_digest }}
           GODEBUG: http2client=0
           NATIVE_TARGETS: ${{ join(fromJSON(needs.plan.outputs.targets), ' ') }}
         run: |
-          export NO_PROXY="${NO_PROXY:+$NO_PROXY,}ghcr.io,pkg-containers.githubusercontent.com"
+          export NO_PROXY="${NO_PROXY:+$NO_PROXY,}ghcr.io,pkg-containers.githubusercontent.com,codeload.github.com"
+          export no_proxy="$NO_PROXY"
           contexts=()
           for target in $NATIVE_TARGETS; do
             contexts+=(--build-context "${target}_artifacts=docker-image://$IMAGE-build-$target")
           done
           build_args=(
             --builder tianyi-a100 --platform linux/amd64
-            --build-arg HTTP_PROXY --build-arg HTTPS_PROXY --build-arg NO_PROXY
+            --build-arg HTTP_PROXY --build-arg HTTPS_PROXY --build-arg NO_PROXY --build-arg no_proxy
             --push --provenance=false --progress plain "${contexts[@]}"
             --cache-from "type=registry,ref=$IMAGE-buildcache"
             --cache-from "type=registry,ref=$IMAGE-isotropic3d_build-cache"
             -f dockerfiles/Dockerfile_a100_cu124
           )
           repository="${IMAGE%:*}"
-          if [[ -n "$ASSEMBLY_BASE_DIGEST" ]]; then
-            [[ "$ASSEMBLY_BASE_DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
-            base="$repository@$ASSEMBLY_BASE_DIGEST"
+          if [[ -n "$ASSEMBLY_CHECKPOINT_DIGEST" ]]; then
+            [[ "$ASSEMBLY_CHECKPOINT_DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+            checkpoint_digest="$ASSEMBLY_CHECKPOINT_DIGEST"
           else
-            base="$IMAGE-assembly-base-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-            docker buildx build "${build_args[@]}" --target assembly_base -t "$base" dockerfiles/
+            if [[ -n "$ASSEMBLY_BASE_DIGEST" ]]; then
+              [[ "$ASSEMBLY_BASE_DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+              base="$repository@$ASSEMBLY_BASE_DIGEST"
+            else
+              base="$IMAGE-assembly-base-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+              docker buildx build "${build_args[@]}" --target assembly_base -t "$base" dockerfiles/
+            fi
+            base_digest=$(crane digest --platform linux/amd64 "$base")
+            pack_version=$(sha256sum dockerfiles/pack_image.py | cut -c1-12)
+            checkpoint="$IMAGE-base-${base_digest#sha256:}-$pack_version"
+            if ! crane digest "$checkpoint" >/dev/null 2>&1; then
+              python3 dockerfiles/pack_image.py "$repository@$base_digest" "$checkpoint"
+            fi
+            crane config "$repository@$base_digest" | jq -S .config > "$RUNNER_TEMP/base-config.json"
+            crane config "$checkpoint" | jq -S .config > "$RUNNER_TEMP/checkpoint-config.json"
+            diff "$RUNNER_TEMP/base-config.json" "$RUNNER_TEMP/checkpoint-config.json"
+            checkpoint_digest=$(crane digest "$checkpoint")
           fi
-          base_digest=$(crane digest --platform linux/amd64 "$base")
-          pack_version=$(sha256sum dockerfiles/pack_image.py | cut -c1-12)
-          checkpoint="$IMAGE-base-${base_digest#sha256:}-$pack_version"
-          if ! crane digest "$checkpoint" >/dev/null 2>&1; then
-            python3 dockerfiles/pack_image.py "$repository@$base_digest" "$checkpoint"
+          context="docker-image://$repository@$checkpoint_digest"
+          layout="${TMPDIR:-/tmp}/tianyi-packed-cache"
+          if [[ -f "$layout/blobs/sha256/${checkpoint_digest#sha256:}" ]]; then
+            context="oci-layout://$layout@$checkpoint_digest"
           fi
-          crane config "$repository@$base_digest" | jq -S .config > "$RUNNER_TEMP/base-config.json"
-          crane config "$checkpoint" | jq -S .config > "$RUNNER_TEMP/checkpoint-config.json"
-          diff "$RUNNER_TEMP/base-config.json" "$RUNNER_TEMP/checkpoint-config.json"
 
           assembly="$IMAGE-assembly-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           docker buildx build "${build_args[@]}" \
-            --build-context "assembly_base=docker-image://$repository@$(crane digest "$checkpoint")" \
+            --build-context "assembly_base=$context" \
             --label org.opencontainers.image.source=https://github.com/ACA-Lab/Tianyi \
             --label org.opencontainers.image.revision="${GITHUB_SHA}" \
             -t "$assembly" dockerfiles/
