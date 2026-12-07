@@ -5,8 +5,8 @@ from pathlib import Path
 from tianyi.models.spandrel_sr import load, main, upscale
 
 
-def load_model():
-    return load(Path(__file__).with_name("config.json"), raw_network=True)
+def load_model(*, raw_network=True):
+    return load(Path(__file__).with_name("config.json"), raw_network=raw_network)
 
 
 if __name__ == "__main__":
