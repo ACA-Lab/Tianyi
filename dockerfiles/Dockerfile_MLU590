@@ -1578,6 +1578,7 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
         transformers==4.50.0 sentencepiece==0.2.0 regex==2024.11.6 \
     && PYTHONPATH="$root:/opt/tianyi/mmlu-tr451:/opt/tianyi/parquet19:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
         'from lm_eval.models.huggingface import HFLM; from transformers import Gemma3ForCausalLM' \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qr-art qrcode==8.2 \
     && root=/opt/tianyi/dexined && mkdir -p "$root/tianyi_dexined" \
     && cp /dexined-source/model.py /dexined-source/LICENSE "$root/tianyi_dexined/" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" diffusers==0.30.3 \

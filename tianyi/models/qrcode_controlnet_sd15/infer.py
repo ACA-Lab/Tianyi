@@ -12,7 +12,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device=None):
     base = download_files(**config["base"])
     base_config = snapshot_download(**config["base_config"])
     controlnet = ControlNetModel.from_pretrained(
@@ -27,7 +27,8 @@ def load_pipeline(config):
         local_files_only=True,
     )
     pipe.scheduler = DDIMScheduler.from_config(pipe.scheduler.config)
-    pipe.enable_model_cpu_offload()
+    offload = {"device": offload_device} if offload_device is not None else {}
+    pipe.enable_model_cpu_offload(**offload)
     return pipe
 
 
