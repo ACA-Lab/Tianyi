@@ -14,6 +14,12 @@ FROM scratch AS dsine_source
 ADD --checksum=sha256:dbe5e176e49cd89493c9362397e7663854c213a06525190b7d7514909e847a5b \
     https://codeload.github.com/baegwangbin/DSINE/tar.gz/ef0c2afa32b4dd19cb8ca4567c652802cd92591c /dsine.tgz
 
+FROM scratch AS monst3r_source
+ADD --checksum=sha256:071955822532cf1f0d4760ed894e1de227225faaecb890f54897d2fd5eba0c97 \
+    https://codeload.github.com/junyi42/monst3r/tar.gz/574cc77ad278bad582f470e5382624e01f8769a7 /monst3r.tgz
+ADD --checksum=sha256:a9054d8c55e8cfafeb2c02301ef8459674d42a71b0abf5922ecda5e1c134d8c9 \
+    https://codeload.github.com/junyi42/croco/tar.gz/d681d737652622ca99cd51b9ae2895d49698b7f9 /monst3r-croco.tgz
+
 FROM scratch AS mvsplat_source
 ADD --checksum=sha256:3e0b9d0d681ce7eec4803522751e1e96b6c0d3dcde21c4877db8e7c26d359bd3 \
     https://codeload.github.com/donydchen/mvsplat/tar.gz/01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01 /mvsplat.tgz
@@ -1472,6 +1478,9 @@ RUN --mount=type=bind,source=watermark-anything_MLU590.patch,target=/tmp/waterma
         'from notebooks.inference_utils import load_model_from_checkpoint'
 
 RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-lightning,target=/sdk \
+    --mount=type=bind,from=monst3r_source,source=/,target=/monst3r-source \
+    --mount=type=bind,source=monst3r-inference-imports.patch,target=/tmp/monst3r-inference-imports.patch \
+    --mount=type=bind,source=monst3r_MLU590.patch,target=/tmp/monst3r_MLU590.patch \
     --mount=type=bind,from=shape_vqvae_source,source=/,target=/shape-vqvae \
     --mount=type=bind,from=sd_image_conditioned_source,source=/sd-image-conditioned.tgz,target=/tmp/sd-image-conditioned.tgz \
     --mount=type=bind,source=sd-image-conditioned_MLU590.patch,target=/tmp/sd-image-conditioned_MLU590.patch \
@@ -1584,6 +1593,13 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && cp -r /tmp/pidinet/controlnet_aux/pidi /tmp/pidinet/controlnet_aux/util.py "$root/tianyi_pidinet/" \
     && cp /tmp/pidinet/controlnet_aux-0.0.9.dist-info/LICENSE.txt "$root/" \
     && rm -rf /tmp/pidinet \
+    && root=/opt/tianyi/monst3r && mkdir -p "$root/croco" \
+    && tar -xzf /monst3r-source/monst3r.tgz -C "$root" --strip-components=1 --wildcards '*/dust3r' '*/LICENSE' \
+    && tar -xzf /monst3r-source/monst3r-croco.tgz -C "$root/croco" --strip-components=1 --wildcards '*/models' '*/LICENSE' '*/NOTICE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/monst3r-inference-imports.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/monst3r_MLU590.patch \
+    && PYTHONPATH="$root:/opt/tianyi/mast3r/deps:/opt/tianyi/renderformer/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
+        'from dust3r.inference import inference; from dust3r.model import AsymmetricCroCo3DStereo' \
     && root=/opt/tianyi/dexined && mkdir -p "$root/tianyi_dexined" \
     && cp /dexined-source/model.py /dexined-source/LICENSE "$root/tianyi_dexined/" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" diffusers==0.30.3 \

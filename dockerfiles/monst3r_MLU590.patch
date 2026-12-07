@@ -1,0 +1,14 @@
+--- a/dust3r/model.py
++++ b/dust3r/model.py
+@@ -208 +208 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(dec1[0].device.type, enabled=False):
+--- a/dust3r/inference.py
++++ b/dust3r/inference.py
+@@ -71 +71,2 @@
+-    with torch.cuda.amp.autocast(enabled=bool(use_amp)):
++    device_type = torch.device(device).type
++    with torch.autocast(device_type, enabled=bool(use_amp)):
+@@ -75 +76 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type, enabled=False):

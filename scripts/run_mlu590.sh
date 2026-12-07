@@ -507,6 +507,12 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
         shift
         ;;
+    --monst3r)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e MLU_VISIBLE_DEVICES=0
+            -e PYTHONPATH=/opt/tianyi/monst3r:/opt/tianyi/mast3r/deps:/opt/tianyi/renderformer/deps:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --mast3r|--mast3r-data)
         runtime=(-e PYTHONPATH=/opt/tianyi/mast3r:/opt/tianyi/mast3r/deps:/workspace)
         if [ "$1" = --mast3r ]; then
