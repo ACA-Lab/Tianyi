@@ -14,7 +14,12 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("cfm_cifar10_32", "latent_32_ga8", "shoe_generator"),
+        choices=(
+            "cfm_cifar10_32",
+            "ddpm_cifar10_demo",
+            "latent_32_ga8",
+            "shoe_generator",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
