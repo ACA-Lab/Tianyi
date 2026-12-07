@@ -46,18 +46,19 @@ def score_map(point_map, depth_path):
     }
 
 
-def main():
+def main(predict=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     inference = import_module(f"tianyi.models.{args.model}.infer")
     config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
+    predict = predict or inference.infer_scene
     frame_ids = (0, 10)
     sequences = {}
     for sequence in config["sequences"]:
         pairs = frames(frame_ids, args.output_dir / "inputs", sequence)
-        arrays = inference.infer_scene([rgb for rgb, _ in pairs])
+        arrays = predict([rgb for rgb, _ in pairs])
         np.savez_compressed(args.output_dir / f"{sequence}.npz", **arrays)
         rows = [
             {"frame": frame, **score_map(arrays[f"points{i}"], pairs[i][1])}

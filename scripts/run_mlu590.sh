@@ -545,6 +545,13 @@ case "${1:-}" in
         shift
         set -- --mlu590 /torch/venv3/pytorch/bin/python "$@"
         ;;
+    --slam3r)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/slam3r:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --mv-dust3r)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1

@@ -26,6 +26,10 @@ FROM scratch AS triposr_source
 ADD --checksum=sha256:bcb414550dcfcb9f5ea6a7b9c12f2bbff889f5b4a564a493178393360d9034ec \
     https://codeload.github.com/VAST-AI-Research/TripoSR/tar.gz/107cefdc244c39106fa830359024f6a2f1c78871 /triposr.tgz
 
+FROM scratch AS slam3r_source
+ADD --checksum=sha256:3ddd75f2e8db59a44f577a799e2efb7a00b3fb4be97206a2560c67dac67cb315 \
+    https://codeload.github.com/PKU-VCL-3DV/SLAM3R/tar.gz/f531d841ab743217a4464344119a350eb0556d17 /slam3r.tgz
+
 FROM scratch AS mv_dust3r_source
 ADD --checksum=sha256:6d66c2811ade59a35a8dcc1fec244a081ca535e28f1cf982bc906b14ceea08a7 \
     https://codeload.github.com/facebookresearch/mvdust3r/tar.gz/18872ead676beac7af4a919fd7e02f5d1673c2b5 /mv-dust3r.tgz
@@ -1742,6 +1746,8 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     --mount=type=bind,source=vgg-ttt_MLU590.patch,target=/tmp/vgg-ttt_MLU590.patch \
     --mount=type=bind,from=triposr_source,source=/triposr.tgz,target=/tmp/triposr.tgz \
     --mount=type=bind,source=triposr-inference.patch,target=/tmp/triposr-inference.patch \
+    --mount=type=bind,from=slam3r_source,source=/slam3r.tgz,target=/tmp/slam3r.tgz \
+    --mount=type=bind,source=slam3r_MLU590.patch,target=/tmp/slam3r_MLU590.patch \
     --mount=type=bind,from=mv_dust3r_source,source=/mv-dust3r.tgz,target=/tmp/mv-dust3r.tgz \
     --mount=type=bind,source=mv-dust3r-inference.patch,target=/tmp/mv-dust3r-inference.patch \
     root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
@@ -1802,6 +1808,9 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     && root=/opt/tianyi/mv-dust3r && mkdir -p "$root" \
     && tar -xzf /tmp/mv-dust3r.tgz -C "$root" --strip-components=1 --wildcards \
         '*/dust3r' '*/croco' '*/LICENSE' \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/mv-dust3r-inference.patch
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mv-dust3r-inference.patch \
+    && root=/opt/tianyi/slam3r && mkdir -p "$root" \
+    && tar -xzf /tmp/slam3r.tgz -C "$root" --strip-components=1 --wildcards '*/slam3r' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/slam3r_MLU590.patch
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

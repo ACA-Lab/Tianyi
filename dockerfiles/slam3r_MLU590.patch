@@ -1,0 +1,22 @@
+--- a/slam3r/blocks/multiview_blocks.py
++++ b/slam3r/blocks/multiview_blocks.py
+@@ -5,6 +5,2 @@
+-try:
+-    import xformers.ops as xops
+-    XFORMERS_AVALIABLE = True
+-except ImportError:
+-    print("xformers not avaliable, use self-implemented attention instead")
+-    XFORMERS_AVALIABLE = False
++# The native attention path is selected for MLU tensors.
++XFORMERS_AVALIABLE = False
+--- a/slam3r/models.py
++++ b/slam3r/models.py
+@@ -25 +25 @@
+-from .utils.device import MyNvtxRange
++from contextlib import nullcontext as MyNvtxRange
+@@ -489 +489 @@
+-            with torch.cuda.amp.autocast(enabled=False):
++            with torch.amp.autocast(dec_feats_ref[0].device.type, enabled=False):
+@@ -598 +598 @@
+-            with torch.cuda.amp.autocast(enabled=False):
++            with torch.amp.autocast(dec_feats_ref[0].device.type, enabled=False):
