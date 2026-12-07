@@ -8,6 +8,7 @@ On MetaX C500, set `MUXI_RENDER_DEVICE` and use the same DIV2K benchmark with th
 
 ```sh
 python3 -m evaluation.div2k_dat.evaluate_MUXIC500 --model nomos8k_dat_x4
+python3 -m evaluation.div2k_dat.evaluate_MUXIC500 --model realwebphoto_dat2_x4
 ```
 
 All 100 official DIV2K validation photographs contribute one 256 × 256 center crop. Pillow bicubic downsampling makes the 64 × 64 input. The original tests used this synthetic degradation to compare each reconstruction with a known target. DIV2K is available for academic research. [Dataset](https://data.vision.ee.ethz.ch/cvl/DIV2K/)

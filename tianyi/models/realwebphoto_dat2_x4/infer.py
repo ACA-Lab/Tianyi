@@ -4,20 +4,29 @@ import json
 from pathlib import Path
 
 import numpy as np
-import onnxruntime as ort
 from huggingface_hub import hf_hub_download
 from PIL import Image
 
 from tianyi.models.sr_cli import main
 
 
+def download_model(filename=None):
+    checkpoint = json.loads(Path(__file__).with_name("config.json").read_text())[
+        "checkpoint"
+    ]
+    if filename is not None:
+        checkpoint["filename"] = filename
+    return hf_hub_download(**checkpoint)
+
+
 def load_model():
-    config = json.loads(Path(__file__).with_name("config.json").read_text())
+    import onnxruntime as ort
+
     options = ort.SessionOptions()
     options.enable_mem_pattern = False
     options.enable_mem_reuse = False
     session = ort.InferenceSession(
-        hf_hub_download(**config["checkpoint"]),
+        download_model(),
         sess_options=options,
         providers=["CUDAExecutionProvider", "CPUExecutionProvider"],
     )
