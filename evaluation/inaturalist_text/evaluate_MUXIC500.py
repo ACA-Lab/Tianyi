@@ -10,7 +10,9 @@ from evaluation.text_benchmark import ROOT
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["metaclip_h14"], required=True)
+    parser.add_argument(
+        "--model", choices=["metaclip_h14", "siglip_so400m_384"], required=True
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "inaturalist_text"
