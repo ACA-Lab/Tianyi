@@ -70,3 +70,9 @@ Score SDE VE EMA CelebA-HQ Mask 64 uses the image field of the first 500 test ro
 ```sh
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model scoresdeve_ema_celeba_hq_mask64
 ```
+
+Modern Architecture 32 compares 100 FP32 generations with the frozen 166-photo architecture subset. Both platforms score on the CPU with batches of 8 and KID seed 0.
+
+```sh
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model modern_architecture_32
+```

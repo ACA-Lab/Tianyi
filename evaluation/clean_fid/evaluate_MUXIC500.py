@@ -30,6 +30,7 @@ def main():
             "google_ddpm_ema_celebahq",
             "google_ddpm_ema_church",
             "latent_32_ga8",
+            "modern_architecture_32",
             "ncsnpp_bedroom",
             "ncsnpp_church",
             "scoresdeve_ema_celeba_hq_mask64",
