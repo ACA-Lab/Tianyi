@@ -168,6 +168,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model plat_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model timeless_diffusion
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hitokomoru_diffusion_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_fun_distill_4step
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo
