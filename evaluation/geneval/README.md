@@ -47,6 +47,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model dahi_puri
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dgspitzer_art_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_diffusion_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_photoreal_1_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_photoreal_2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_xl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dungeons_and_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model emi
