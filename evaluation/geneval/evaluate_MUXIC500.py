@@ -22,6 +22,7 @@ def main():
             "animagine_xl_3_0",
             "animagine_xl_3_1",
             "anylora",
+            "aniflatmix_v2",
             "anything_preservation",
             "anything_v3",
             "anything_v3_1",
