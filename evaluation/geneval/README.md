@@ -203,6 +203,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aniflatmix_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aom3_hll4_final
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model superhero_diffusion
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model supermarionation
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tencent_flux_mini
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tiny_sd
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_sd

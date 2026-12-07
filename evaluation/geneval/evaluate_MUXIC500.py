@@ -196,6 +196,7 @@ def main():
             "stable_diffusion_v1_4",
             "super_cereal_sdxl",
             "superhero_diffusion",
+            "supermarionation",
             "tencent_flux_mini",
             "timeless_diffusion",
             "toonimies_2_5d",
