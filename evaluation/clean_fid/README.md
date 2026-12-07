@@ -52,3 +52,9 @@ NCSN++ Church uses the 300 LSUN church outdoor validation JPEGs. Both platforms 
 ```sh
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ncsnpp_church
 ```
+
+NCSN++ Bedroom scores 100 generated images against the 300 LSUN bedroom validation JPEGs. The CPU scorer uses batches of 8 and KID seed 42.
+
+```sh
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ncsnpp_bedroom
+```
