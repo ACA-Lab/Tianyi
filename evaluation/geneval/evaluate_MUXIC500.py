@@ -102,6 +102,7 @@ def main():
             "realvis_xl_v5_0_lightning",
             "redshift_diffusion_768",
             "rpg_v4",
+            "sana_sprint_0_6b_teacher",
             "sdxl_anime_v52",
             "sdxs_1b",
             "semix_v1_b",
