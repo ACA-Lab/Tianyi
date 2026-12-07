@@ -187,6 +187,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model cornflower_v7
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_model
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_5_1_2
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xl_lightning
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xl_v9
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_x_v10
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model something_v2
