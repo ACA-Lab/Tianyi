@@ -1,5 +1,6 @@
 """Score the frozen AniGAN testA subset with PyTorch FID and cubic KID."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -15,24 +16,32 @@ from evaluation.pytorch_fid_features import load_inception
 
 
 @torch.inference_mode()
-def features(paths, model):
+def features(paths, model, device):
     vectors = []
     for path in paths:
         with Image.open(path) as image:
-            pixels = to_tensor(image.convert("RGB")).unsqueeze(0).cuda()
+            pixels = to_tensor(image.convert("RGB")).unsqueeze(0).to(device)
         vectors.append(model(pixels)[0].flatten().cpu().numpy())
     return np.stack(vectors)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path, nargs="?")
+    args = parser.parse_args()
+    device = (
+        json.loads(args.config.read_text())["evaluation"]["device"]
+        if args.config
+        else "cuda"
+    )
     output = Path("/outputs")
     generated_paths = sorted((output / "generated").glob("*.png"))
     if len(generated_paths) != 100:
         raise ValueError(f"Expected 100 anime faces, found {len(generated_paths)}")
     reference_paths = fetch_references(output / "references")
-    evaluator = load_inception("cuda")
-    generated = features(generated_paths, evaluator)
-    reference = features(reference_paths, evaluator)
+    evaluator = load_inception(device)
+    generated = features(generated_paths, evaluator, device)
+    reference = features(reference_paths, evaluator, device)
     fid = calculate_frechet_distance(
         generated.mean(0),
         np.cov(generated, rowvar=False),

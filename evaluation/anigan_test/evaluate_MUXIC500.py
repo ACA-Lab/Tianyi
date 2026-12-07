@@ -1,4 +1,4 @@
-"""Generate and score 1,000 C500 anime faces against the AniGAN testA split."""
+"""Generate and score C500 anime faces against the frozen AniGAN testA subsets."""
 
 import argparse
 import os
@@ -7,19 +7,50 @@ from pathlib import Path
 
 from evaluation.anigan_test.evaluate import ROOT, SHARD_SIZE, SHARDS
 
-MODEL = "fewshot_anime_face_ddpm"
+DDPM = "fewshot_anime_face_ddpm"
+STYLEGAN = "huggan_stylegan_animeface512"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=(DDPM, STYLEGAN), default=DDPM)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
 
-    output = args.output_dir or ROOT / "outputs" / MODEL / "anigan_test_muxic500"
+    output = args.output_dir or ROOT / "outputs" / args.model / "anigan_test_muxic500"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
+    if args.model == STYLEGAN:
+        if not args.score_only:
+            subprocess.run(
+                [
+                    launcher,
+                    "--seed",
+                    "42",
+                    "--count",
+                    "100",
+                    "--output-dir",
+                    "/outputs/generated",
+                ],
+                env=env,
+                check=True,
+            )
+        env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/clean-fid:/opt/tianyi/wam"
+        subprocess.run(
+            [
+                ROOT / "scripts/run_muxic500.sh",
+                "--cpu",
+                "-m",
+                "evaluation.anigan_test._score",
+                Path("tianyi/models") / STYLEGAN / "config.json",
+            ],
+            env=env,
+            check=True,
+        )
+        return
+
     if not args.score_only:
-        launcher = ROOT / "tianyi/platforms/MUXI_C500" / MODEL / "run.sh"
         for index in range(SHARDS):
             subprocess.run(
                 [

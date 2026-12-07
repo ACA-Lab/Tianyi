@@ -8,6 +8,6 @@
   "evaluation": {
     "benchmark": "anigan_test",
     "profile": "a100-cu124-huggingnft",
-    "device": "cuda"
+    "device": "cpu"
   }
 }
