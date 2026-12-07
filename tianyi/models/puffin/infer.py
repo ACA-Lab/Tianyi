@@ -49,7 +49,7 @@ class PuffinUnderstanding(Qwen2p5RadioStableDiffusion3HFDynamic):
         )
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda"):
     radio = Path(hf_hub_download(**config["radio"])).parent
     model = PuffinUnderstanding(radio, snapshot_download(**config["qwen"]))
     checkpoint = torch.load(
@@ -67,7 +67,7 @@ def load_pipeline(config):
         },
         strict=True,
     )
-    model.to(device="cuda", dtype=torch.bfloat16)
+    model.to(device=device, dtype=torch.bfloat16)
     # The author's train override also accesses generation modules.
     torch.nn.Module.train(model, False)
     return model
@@ -90,7 +90,7 @@ def estimate(model, path, prompt, max_new_tokens):
     )[0]
 
 
-def main():
+def main(device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -106,7 +106,7 @@ def main():
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
     images = json.loads(args.requests.read_text()) if args.requests else [args.image]
-    model = load_pipeline(config)
+    model = load_pipeline(config, device)
     rows = [
         {
             "id": Path(image).name,

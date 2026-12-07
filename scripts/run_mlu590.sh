@@ -569,6 +569,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers019:/opt/tianyi/zero123:/workspace)
         shift
         ;;
+    --puffin)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/puffin:/opt/tianyi/puffin/deps:/opt/tianyi/mmlu-tr451:/opt/tianyi/kairos/deps:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --meshanything-v2)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

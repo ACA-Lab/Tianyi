@@ -34,6 +34,10 @@ ADD --checksum=sha256:1742b9ae5c1d3aa0c47298b2f779d0f3fe6585fba015184cc6393cbd56
 ADD --checksum=sha256:857ab81e6fd7939180c7e41c4b4e5d89dac88a1b83530cb301c682aba76c4bdb \
     https://raw.githubusercontent.com/commaai/commavq/623a27f85689de4db3822cc81654cdf4db1b3da0/LICENSE /LICENSE
 
+FROM scratch AS puffin_source
+ADD --checksum=sha256:fb20118d5b434e397ca06c285efeff2a768d9e6e89ab7efb78e9ff1ef4b437b2 \
+    https://codeload.github.com/KangLiao929/Puffin/tar.gz/c6d9ae5e63bc79d5d01554235b7c1d3772c327c8 /puffin.tgz
+
 FROM scratch AS meshanything_v2_source
 ADD --checksum=sha256:2ace17f4cc490eca9f3208711db403b5f0c975a9f7ba69e7de36ad28c9eb2cb1 \
     https://codeload.github.com/buaacyw/MeshAnythingV2/tar.gz/461d3b6ed750ab3443281b2e4a0e30e8ee98097e /meshanything-v2.tgz
@@ -1763,6 +1767,14 @@ RUN --mount=type=bind,source=diffusers019-hub.patch,target=/tmp/diffusers019-hub
     root=/opt/tianyi/diffusers019 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.19.3 \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/diffusers019-hub.patch
+
+RUN --mount=type=bind,from=puffin_source,source=/puffin.tgz,target=/tmp/puffin.tgz \
+    --mount=type=bind,source=puffin-understanding.patch,target=/tmp/puffin-understanding.patch \
+    root=/opt/tianyi/puffin && mkdir -p "$root" \
+    && tar -xzf /tmp/puffin.tgz --strip-components=2 -C "$root" --wildcards '*/Puffin/src' \
+    && tar -xzf /tmp/puffin.tgz --strip-components=1 -C "$root" --wildcards '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/puffin-understanding.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==1.0.12
 
 RUN --mount=type=bind,from=meshanything_v2_source,source=/meshanything-v2.tgz,target=/tmp/meshanything-v2.tgz \
     --mount=type=bind,source=meshanythingv2-inference.patch,target=/tmp/meshanythingv2-inference.patch \
