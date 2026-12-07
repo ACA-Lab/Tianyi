@@ -996,3 +996,10 @@ RUN . /tmp/video-sources.env \
     && patch -d "$root/eager" -p1 < /tmp/ursa-eager-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" imageio==2.37.0 \
     && rm /tmp/video-sources.env /tmp/ursa-muxic500.patch /tmp/ursa-eager-muxic500.patch
+
+ARG SWIFTVR_REVISION=dbec2f993ab5b0abf9a2ae2eae67117d5cadb8a7
+RUN root=/opt/tianyi/swiftvr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/H-oliday/SwiftVR/tar.gz/$SWIFTVR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "SwiftVR-$SWIFTVR_REVISION/LICENSE" "SwiftVR-$SWIFTVR_REVISION/swiftvr" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        einops==0.8.2 lazy-loader==0.5
