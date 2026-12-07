@@ -313,10 +313,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/qr-art:/opt/tianyi/controlnet-depth:/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
-    --controlnet-pidinet)
+    --controlnet-pidinet|--flux-union-canny)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/pidinet:/opt/tianyi/controlnet-depth:/opt/tianyi/comfy-ltx:/workspace)
+        if [ "$1" = --flux-union-canny ]; then
+            runtime+=(-e OMP_NUM_THREADS=4)
+        fi
         shift
         ;;
     --sdxl-controlnet)
