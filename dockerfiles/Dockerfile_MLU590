@@ -1992,4 +1992,16 @@ RUN --mount=type=bind,source=imagedream_xformers,target=/tmp/imagedream-xformers
     && cp /tmp/imagedream-optional/*.py "$root/" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" kiui==0.2.3
 
+ARG TRIPOSG_REVISION=fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c
+RUN --mount=type=bind,source=triposg_MLU590.patch,target=/tmp/triposg_MLU590.patch \
+    root=/opt/tianyi/triposg && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/VAST-AI-Research/TripoSG/tar.gz/$TRIPOSG_REVISION" -o /tmp/triposg.tgz \
+    && echo '3d06f11eb795bcabea7863e670e9cea02f96bfc6ec3e6db20e015e5710653682  /tmp/triposg.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/triposg.tgz -C "$root" --strip-components=1 --wildcards '*/triposg' '*/scripts/image_process.py' '*/LICENSE' '*/NOTICE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/triposg_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        Pillow==11.0.0 jaxtyping==0.2.31 typeguard==2.13.3 \
+        scipy==1.14.1 scikit-image==0.26.0 trimesh==4.5.3 \
+    && rm /tmp/triposg.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

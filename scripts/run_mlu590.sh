@@ -589,6 +589,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/meshanything-v2:/opt/tianyi/meshanything-v2/deps:/opt/tianyi/mapanything/deps:/workspace)
         shift
         ;;
+    --triposg)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/triposg:/opt/tianyi/triposg/scripts:/opt/tianyi/triposg/deps:/opt/tianyi/pid/deps:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --openlrm)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
