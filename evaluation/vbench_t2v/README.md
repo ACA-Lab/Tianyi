@@ -70,3 +70,9 @@ Wan2.2 VACE Fun A14B generates 81 frames per prompt and resets TeaCache for each
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_vace_fun_a14b
 ```
+
+Wan2.1 Fun V1.1 1.3B InP generates 81 frames for each of the same 15 prompts. Its VBench scorer uses the allocated C500 card as in the accepted run. [Wan2.1 Fun inference](../../tianyi/platforms/MUXI_C500/wan21_fun_v11_1_3b_inp/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_v11_1_3b_inp
+```
