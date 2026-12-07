@@ -32,6 +32,7 @@ def main():
             "cool_japan_diffusion_2_1_0",
             "cool_japan_diffusion_for_learning_2_0",
             "cozy_book_800",
+            "counterfeit_v2_5",
             "cyberpunk_anime_diffusion",
             "cyberrealistic_xl",
             "cyberrealistic_v6",
