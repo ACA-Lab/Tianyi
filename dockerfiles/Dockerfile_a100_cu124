@@ -3226,6 +3226,9 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/svg-t2i.tgz
 LABEL io.github.aca-lab.tianyi.svg-t2i=1
 
+# Older Lightning overlays use pkg_resources from the shared Python 3.10 runtime.
+RUN /opt/python310/bin/python -m pip install setuptools==79.0.1
+
 # Lumina-mGPT's Jacobi decoder uses the Transformers 4.46 generation API.
 COPY lumina-mgpt-inputs.patch /tmp/lumina-mgpt-inputs.patch
 RUN . /opt/tianyi/model-sources.env \
