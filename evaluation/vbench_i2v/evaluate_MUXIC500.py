@@ -19,6 +19,7 @@ def main():
             "stable_video_diffusion_xt",
             "vace_wan21_1_3b_preview",
             "vdo_svd_xt_1_1",
+            "wan21_lightx2v_i2v_14b",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -30,6 +31,7 @@ def main():
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
     frames = str(config["vbench_i2v_expected_frames"])
+    cpu_score = args.model == "wan21_lightx2v_i2v_14b"
     runner = ROOT / "scripts/run_muxic500.sh"
     env = {
         **os.environ,
@@ -49,10 +51,12 @@ def main():
     subprocess.run(
         [
             runner,
+            *(["--cpu"] if cpu_score else []),
             "-m",
             "evaluation.vbench_i2v._score_MUXIC500",
             "--expected-frames",
             frames,
+            *(["--device", "cpu"] if cpu_score else []),
         ],
         env=env,
         check=True,

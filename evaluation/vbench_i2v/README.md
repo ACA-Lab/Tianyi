@@ -37,3 +37,9 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_video_diffusio
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_video_diffusion_xt
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vdo_svd_xt_1_1
 ```
+
+Wan2.1 I2V 14B with LightX2V generates 81 frames for each of the 15 image and prompt pairs. Its ten VBench judges run on CPU, as in the C500 acceptance run.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_lightx2v_i2v_14b
+```

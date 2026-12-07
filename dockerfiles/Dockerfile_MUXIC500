@@ -352,6 +352,18 @@ RUN . /tmp/video-sources.env \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 decord==0.6.0 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13 \
     && rm /tmp/video-sources.env /tmp/vace-preview.tar.gz /tmp/wan21.tar.gz
 
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/lightx2v && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX2V_REVISION" -o /tmp/lightx2v.tar.gz \
+    && tar -xzf /tmp/lightx2v.tar.gz --strip-components=1 -C "$root" \
+        "LightX2V-$LIGHTX2V_REVISION/lightx2v" "LightX2V-$LIGHTX2V_REVISION/lightx2v_platform" \
+        "LightX2V-$LIGHTX2V_REVISION/LICENSE" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        gguf==0.13.0 pyzmq==27.1.0 loguru==0.7.3 prometheus-client==0.21.1 \
+        imageio==2.37.0 imageio-ffmpeg==0.5.1 ftfy==6.3.1 wcwidth==0.2.13 \
+    && rm /tmp/lightx2v.tar.gz /tmp/video-sources.env
+
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/cotracker \
     && curl -fsSL "https://codeload.github.com/facebookresearch/co-tracker/tar.gz/$COTRACKER_REVISION" -o /tmp/cotracker.tar.gz \

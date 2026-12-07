@@ -5,6 +5,7 @@ import json
 import math
 import os
 from collections import Counter
+from functools import partial
 from pathlib import Path
 
 from ._judge_assets import prepare_judges
@@ -67,6 +68,7 @@ def main():
         "--fixtures", type=Path, default=Path(__file__).with_name("fixtures.json")
     )
     parser.add_argument("--expected-frames", type=int)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--exclude-camera-motion", action="store_true")
     parser.add_argument(
         "--guardrail-refusal", help="Fixture refused in the recorded proxy"
@@ -139,13 +141,19 @@ def main():
         crop_dir.symlink_to(outputs / "inputs", target_is_directory=True)
     torch.set_num_threads(8)
     with prepare_judges(work):
+        if args.device == "cpu":
+            import dreamsim
+
+            # The official I2V judges leave DreamSim's CUDA default implicit.
+            dreamsim.dreamsim = partial(dreamsim.dreamsim, device="cpu")
+
         from vbench2_beta_i2v import VBenchI2V
 
         class FrozenVBenchI2V(VBenchI2V):
             def build_full_info_json(self, *args, **kwargs):
                 return self.full_info_dir
 
-        evaluator = FrozenVBenchI2V("cuda", str(selected), str(work))
+        evaluator = FrozenVBenchI2V(args.device, str(selected), str(work))
         evaluator.evaluate(
             str(videos),
             name="vbench_i2v",
