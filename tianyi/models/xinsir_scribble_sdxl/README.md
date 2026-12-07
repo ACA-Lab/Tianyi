@@ -6,7 +6,7 @@ Generate a 1024 × 1024 image from a prompt and reference image on one A100. Pla
 bash tianyi/models/xinsir_scribble_sdxl/run.sh --image /outputs/reference.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/xinsir_scribble_sdxl/bench.png
 ```
 
-The reference is resized to a 512-pixel square, converted to grayscale and Gaussian-smoothed. Directional edge suppression, hysteresis and dilation produce black strokes on white. The FP16 pipeline used 20 Euler steps, guidance 6.5, conditioning scale 0.8 and a CPU random generator. [ControlNet](https://huggingface.co/xinsir/controlnet-scribble-sdxl-1.0/tree/0bed4973b80c2329f76e0abf4196c51dfbf9108c) · [SDXL base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/47cd5302d866fa60cf8fb81f0e34d42e38f6100c) · [Sampling parameters](config.json)
+The reference is resized to a 512-pixel square, converted to grayscale and Gaussian-smoothed. Directional edge suppression, hysteresis and dilation produce black strokes on white. The FP16 pipeline used 20 Euler steps, guidance 6.5, conditioning scale 0.8 and a CPU random generator. [ControlNet](https://huggingface.co/xinsir/controlnet-scribble-sdxl-1.0/tree/0bed4973b80c2329f76e0abf4196c51dfbf9108c) · [SDXL base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0/files?Revision=3bc892782d6062ef9e880390ee8b2d5d69273f38) · [Sampling parameters](config.json)
 
 Run the full conditioned GenEval evaluation.
 
