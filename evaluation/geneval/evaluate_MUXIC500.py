@@ -126,6 +126,7 @@ def main():
             "quantstack_flux_1_krea_q4_k_m",
             "quantstack_qwen_image_q6_k",
             "raena_qwen_image",
+            "realistic_vision_v3_0_vae",
             "realvis_xl_v1_0",
             "realvis_xl_v2_0",
             "realvis_xl_v3_0_turbo",
