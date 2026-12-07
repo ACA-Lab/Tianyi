@@ -1944,4 +1944,17 @@ RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-
     && tar -xzf /tmp/reloc3r-croco.tgz -C "$root/croco" --strip-components=1 --wildcards '*/models' '*/LICENSE' '*/NOTICE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/reloc3r_MLU590.patch
 
+ARG MOTIONCRAFTER_REVISION=9cb4e9679f5f34e249945544052464ef46324bc2
+RUN --mount=type=bind,source=motioncrafter-vae.patch,target=/tmp/motioncrafter-vae.patch \
+    --mount=type=bind,source=motioncrafter_MLU590.patch,target=/tmp/motioncrafter_MLU590.patch \
+    root=/opt/tianyi/motioncrafter && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/TencentARC/MotionCrafter/tar.gz/$MOTIONCRAFTER_REVISION" -o /tmp/motioncrafter.tgz \
+    && echo '48e45ee718f87ca1e8cae10ecd4c264e518d97f9b3ebbbc8f51d2177197bf1a8  /tmp/motioncrafter.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/motioncrafter.tgz -C "$root" --strip-components=1 --wildcards '*/motioncrafter' '*/LICENSE.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/motioncrafter-vae.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/motioncrafter_MLU590.patch \
+    && ln -s /opt/tianyi/hunyuan3d2/deps/numpy /opt/tianyi/hunyuan3d2/deps/numpy.libs \
+        /opt/tianyi/hunyuan3d2/deps/numpy-1.26.4.dist-info "$root/" \
+    && rm /tmp/motioncrafter.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

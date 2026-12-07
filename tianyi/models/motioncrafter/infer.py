@@ -17,7 +17,7 @@ from motioncrafter import (
 )
 
 
-def load_model():
+def load_model(device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(**config["checkpoint"])
     vae_base = snapshot_download(**config["vae_base"])
@@ -27,7 +27,7 @@ def load_model():
             checkpoint, subfolder="unet_determ", torch_dtype=torch.float16
         )
         .requires_grad_(False)
-        .to("cuda", dtype=torch.float16)
+        .to(device, dtype=torch.float16)
     )
     vae = (
         UnifyAutoencoderKL.from_pretrained(
@@ -37,20 +37,20 @@ def load_model():
             torch_dtype=torch.float32,
         )
         .requires_grad_(False)
-        .to("cuda", dtype=torch.float32)
+        .to(device, dtype=torch.float32)
     )
     pipe = MotionCrafterDetermPipeline.from_pretrained(
         svd, unet=unet, variant="fp16", torch_dtype=torch.float16
-    ).to("cuda")
+    ).to(device)
     pipe.enable_attention_slicing()
     return pipe, vae
 
 
-def cover_frames(video, frame_count, height, width):
+def cover_frames(video, frame_count, height, width, device="cuda"):
     reader = VideoReader(str(video), ctx=cpu(0))
     pixels = reader.get_batch(list(range(min(frame_count, len(reader))))).asnumpy()
     frames = (
-        torch.from_numpy(pixels.astype(np.float32) / 255).cuda().permute(0, 3, 1, 2)
+        torch.from_numpy(pixels.astype(np.float32) / 255).to(device).permute(0, 3, 1, 2)
     )
     original_height, original_width = frames.shape[-2:]
     scale = max(height / original_height, width / original_width)
@@ -61,9 +61,11 @@ def cover_frames(video, frame_count, height, width):
 
 
 @torch.inference_mode()
-def reconstruct(model, video, output, *, frame_count=8, height=320, width=576):
+def reconstruct(
+    model, video, output, *, frame_count=8, height=320, width=576, device="cuda"
+):
     pipe, vae = model
-    frames = cover_frames(video, frame_count, height, width)
+    frames = cover_frames(video, frame_count, height, width, device)
     results = pipe(
         frames,
         vae,
@@ -87,7 +89,7 @@ def reconstruct(model, video, output, *, frame_count=8, height=320, width=576):
     np.savez(output, **payload)
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
@@ -98,12 +100,13 @@ def main():
     args = parser.parse_args()
     set_seed(args.seed)
     reconstruct(
-        load_model(),
+        load_model(device),
         args.video,
         args.output,
         frame_count=args.frames,
         height=args.height,
         width=args.width,
+        device=device,
     )
 
 

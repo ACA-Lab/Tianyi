@@ -5,11 +5,8 @@ import json
 from pathlib import Path
 
 import numpy as np
-from diffusers.training_utils import set_seed
 from huggingface_hub import snapshot_download
 from PIL import Image
-
-from tianyi.models.motioncrafter.infer import load_model, reconstruct
 
 DATASET = {
     "repo_id": "Alexhe101/sintel_eval",
@@ -53,7 +50,11 @@ def score(prediction, disparity):
     return rows
 
 
-def main():
+def main(device="cuda"):
+    from diffusers.training_utils import set_seed
+
+    from tianyi.models.motioncrafter.infer import load_model, reconstruct
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["motioncrafter"])
     parser.add_argument("--output-dir", required=True, type=Path)
@@ -61,7 +62,12 @@ def main():
     dataset = Path(snapshot_download(**DATASET))
     output = args.output_dir / "alley_1_point_map.npz"
     set_seed(42)
-    reconstruct(load_model(), dataset / DATASET["allow_patterns"][0], output)
+    reconstruct(
+        load_model(device),
+        dataset / DATASET["allow_patterns"][0],
+        output,
+        device=device,
+    )
     with np.load(dataset / DATASET["allow_patterns"][1]) as data:
         disparity = data["disparity"][:8, 0]
     with np.load(output) as data:
