@@ -36,6 +36,7 @@ def main():
             "modern_architecture_32",
             "ncsnpp_bedroom",
             "ncsnpp_church",
+            "r3gan_imagenet32",
             "scoresdeve_ema_celeba_hq_mask64",
             "sd_aurora_128",
             "sd_class_pokemon_32",
