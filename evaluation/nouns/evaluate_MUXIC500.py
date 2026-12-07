@@ -10,7 +10,11 @@ from evaluation.text_benchmark import ROOT
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("huggingnft_nftrex",), required=True)
+    parser.add_argument(
+        "--model",
+        choices=("huggingnft_nftrex", "huggingnft_trippytoadznft"),
+        required=True,
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "nouns"
