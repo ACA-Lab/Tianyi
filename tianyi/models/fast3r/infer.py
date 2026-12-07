@@ -13,21 +13,21 @@ from fast3r.models.fast3r import Fast3R
 from huggingface_hub import snapshot_download
 
 
-def load_model():
+def load_model(device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     snapshot = snapshot_download(**config["checkpoint"])
-    return Fast3R.from_pretrained(snapshot).cuda().eval(), config
+    return Fast3R.from_pretrained(snapshot).to(device).eval(), config
 
 
 @torch.inference_mode()
-def predict_poses(model, config, paths):
+def predict_poses(model, config, paths, *, device="cuda"):
     images = load_images(
         [str(path) for path in paths], size=config["image_size"], verbose=False
     )
     result = inference(
         images,
         model,
-        torch.device("cuda"),
+        torch.device(device),
         dtype=torch.float32,
         verbose=False,
         profiling=False,
@@ -44,16 +44,18 @@ def predict_poses(model, config, paths):
     }
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", nargs="+", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if len(args.images) < 2:
         parser.error("--images requires at least two views")
-    model, config = load_model()
+    model, config = load_model(device)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(args.output, **predict_poses(model, config, args.images))
+    np.savez_compressed(
+        args.output, **predict_poses(model, config, args.images, device=device)
+    )
 
 
 if __name__ == "__main__":

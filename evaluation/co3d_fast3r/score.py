@@ -13,7 +13,7 @@ from evaluation.co3d_pose.data import opencv_extrinsic, scenes
 from tianyi.models.fast3r.infer import load_model, predict_poses
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["fast3r"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -21,10 +21,10 @@ def main():
     cameras = output / "cameras"
     cameras.mkdir(parents=True, exist_ok=True)
 
-    model, config = load_model()
+    model, config = load_model(device)
     results = []
     for name, paths, annotations in scenes(output):
-        poses = predict_poses(model, config, paths)
+        poses = predict_poses(model, config, paths, device=device)
         extrinsics = np.broadcast_to(np.eye(4), (len(annotations), 4, 4)).copy()
         extrinsics[:, :3] = np.stack([opencv_extrinsic(ann) for ann in annotations])
         target = np.linalg.inv(extrinsics).astype(np.float32)

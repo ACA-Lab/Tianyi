@@ -14,6 +14,10 @@ FROM scratch AS dsine_source
 ADD --checksum=sha256:dbe5e176e49cd89493c9362397e7663854c213a06525190b7d7514909e847a5b \
     https://codeload.github.com/baegwangbin/DSINE/tar.gz/ef0c2afa32b4dd19cb8ca4567c652802cd92591c /dsine.tgz
 
+FROM scratch AS fast3r_source
+ADD --checksum=sha256:04ba95b5263119e8efe6477fd026c41442bd55e4f4b2d32a7b40e12b7cbab499 \
+    https://codeload.github.com/facebookresearch/fast3r/tar.gz/33104d4b5b8df43795ecded236194958bbdac572 /fast3r.tgz
+
 FROM scratch AS monst3r_source
 ADD --checksum=sha256:071955822532cf1f0d4760ed894e1de227225faaecb890f54897d2fd5eba0c97 \
     https://codeload.github.com/junyi42/monst3r/tar.gz/574cc77ad278bad582f470e5382624e01f8769a7 /monst3r.tgz
@@ -1478,6 +1482,10 @@ RUN --mount=type=bind,source=watermark-anything_MLU590.patch,target=/tmp/waterma
         'from notebooks.inference_utils import load_model_from_checkpoint'
 
 RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-lightning,target=/sdk \
+    --mount=type=bind,from=fast3r_source,source=/,target=/fast3r-source \
+    --mount=type=bind,source=fast3r-inference.patch,target=/tmp/fast3r-inference.patch \
+    --mount=type=bind,source=fast3r_MLU590.patch,target=/tmp/fast3r_MLU590.patch \
+    --mount=type=bind,source=fast3r-camera.py,target=/tmp/fast3r-camera.py \
     --mount=type=bind,from=monst3r_source,source=/,target=/monst3r-source \
     --mount=type=bind,source=monst3r-inference-imports.patch,target=/tmp/monst3r-inference-imports.patch \
     --mount=type=bind,source=monst3r_MLU590.patch,target=/tmp/monst3r_MLU590.patch \
@@ -1593,6 +1601,14 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && cp -r /tmp/pidinet/controlnet_aux/pidi /tmp/pidinet/controlnet_aux/util.py "$root/tianyi_pidinet/" \
     && cp /tmp/pidinet/controlnet_aux-0.0.9.dist-info/LICENSE.txt "$root/" \
     && rm -rf /tmp/pidinet \
+    && root=/opt/tianyi/fast3r && mkdir -p "$root" \
+    && tar -xzf /fast3r-source/fast3r.tgz -C "$root" --strip-components=1 --wildcards '*/fast3r' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/fast3r-inference.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/fast3r_MLU590.patch \
+    && "$MLU_PYTHON" /tmp/fast3r-camera.py "$root" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" roma==1.6.1 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/da3:/opt/tianyi/renderformer/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
+        'from fast3r.camera_pose_api import estimate_camera_poses; from fast3r.models.fast3r import Fast3R' \
     && root=/opt/tianyi/monst3r && mkdir -p "$root/croco" \
     && tar -xzf /monst3r-source/monst3r.tgz -C "$root" --strip-components=1 --wildcards '*/dust3r' '*/LICENSE' \
     && tar -xzf /monst3r-source/monst3r-croco.tgz -C "$root/croco" --strip-components=1 --wildcards '*/models' '*/LICENSE' '*/NOTICE' \
