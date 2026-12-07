@@ -5,7 +5,7 @@ import torch
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, attach=None):
     import peft.tuners.lora.model as lora_model
 
     from tianyi.models.kontext_dev.model import apply_lora, load_base
@@ -26,5 +26,5 @@ def load_pipeline(config):
 
     position_embedding.forward = position_on_cpu
     pipe.enable_model_cpu_offload(device="mlu:0")
-    apply_lora(pipe, config["lora"])
+    (attach or apply_lora)(pipe, config["lora"])
     return pipe, config.get("prompt_prefix", "")

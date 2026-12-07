@@ -1137,11 +1137,16 @@ case "${1:-}" in
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g)
         shift
         ;;
-    --imgedit-stock-451)
+    --imgedit-stock-451|--imgedit-rotary-451)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
-            -e TIANYI_IMGEDIT_STOCK=1 -e TIANYI_IMGEDIT_PRECISION=1 -e TIANYI_IMGEDIT_451=1
+            -e TIANYI_IMGEDIT_PRECISION=1 -e TIANYI_IMGEDIT_451=1
             -e TOKENIZERS_PARALLELISM=false -e TRITON_CACHE_DIR=/triton-cache
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g)
+        if [ "$1" = --imgedit-stock-451 ]; then
+            runtime+=(-e TIANYI_IMGEDIT_STOCK=1)
+        else
+            runtime+=(-e PYTHONPATH=/opt/tianyi/flux2:/workspace)
+        fi
         shift
         ;;
     --imgedit-sdpa)
