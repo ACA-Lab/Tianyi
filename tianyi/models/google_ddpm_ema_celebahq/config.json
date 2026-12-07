@@ -8,6 +8,7 @@
   "evaluation": {
     "profile": "a100-cu124-py310",
     "reference": "ffhq_trainval70k",
+    "device": "cuda",
     "reference_count": 70000,
     "batch_size": 16,
     "kid_seed": 0

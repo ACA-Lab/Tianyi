@@ -26,6 +26,7 @@ def main():
             "google_ddpm_cifar10",
             "google_ddpm_ema_bedroom",
             "google_ddpm_ema_cat",
+            "google_ddpm_ema_celebahq",
             "latent_32_ga8",
             "shoe_generator",
         ),
