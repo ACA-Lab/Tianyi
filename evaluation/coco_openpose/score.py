@@ -1,5 +1,6 @@
 """Score generated people with Detectron2 and the prepared COCO keypoints."""
 
+import argparse
 import json
 from pathlib import Path
 from statistics import mean
@@ -82,6 +83,9 @@ def main():
     from detectron2.config import get_cfg
     from detectron2.engine import DefaultPredictor
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cuda:0", "cpu"), default="cuda:0")
+    args = parser.parse_args()
     cache = Path(torch.hub.get_dir()) / "checkpoints" / "keypoint_rcnn_R_50_FPN_3x.pkl"
     if not cache.is_file():
         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -92,7 +96,7 @@ def main():
     cfg.merge_from_file(model_zoo.get_config_file(CHECKPOINT))
     cfg.MODEL.WEIGHTS = str(cache)
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.5
-    cfg.MODEL.DEVICE = "cuda:0"
+    cfg.MODEL.DEVICE = args.device
     predict = DefaultPredictor(cfg)
 
     output = Path("/outputs")
