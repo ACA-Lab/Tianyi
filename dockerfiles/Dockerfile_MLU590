@@ -26,6 +26,10 @@ FROM scratch AS vgg_ttt_source
 ADD --checksum=sha256:c6c5da61af09362c46280ee23f61762357330463b10e806d2ce983c92de0a88c \
     https://codeload.github.com/nv-dvl/vgg-ttt/tar.gz/5b2d02d0598da9544e1dfa3b13a24ba09257a07f /vgg-ttt.tgz
 
+FROM scratch AS openlrm_source
+ADD --checksum=sha256:18806d8465f0f9b1d8284d49a68acd769fdee6c18a77b3ac14532422035cff6c \
+    https://codeload.github.com/3DTopia/OpenLRM/tar.gz/3108b6902d27912e1dcdce76970eab51436f5b21 /openlrm.tgz
+
 FROM scratch AS triposf_source
 ADD --checksum=sha256:67ebdf0628401876afce68d9cb971b0913b46d219f2bd4cd5f3a376c014ebd71 \
     https://codeload.github.com/VAST-AI-Research/TripoSF/tar.gz/b97b749aa5726fb64ceec359a4ef8e61e79279c7 /triposf.tgz
@@ -1765,6 +1769,8 @@ RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-
     --mount=type=bind,source=apple-sharp_MLU590.patch,target=/tmp/apple-sharp_MLU590.patch \
     --mount=type=bind,from=vgg_ttt_source,source=/vgg-ttt.tgz,target=/tmp/vgg-ttt.tgz \
     --mount=type=bind,source=vgg-ttt_MLU590.patch,target=/tmp/vgg-ttt_MLU590.patch \
+    --mount=type=bind,from=openlrm_source,source=/openlrm.tgz,target=/tmp/openlrm.tgz \
+    --mount=type=bind,source=openlrm-inference.patch,target=/tmp/openlrm-inference.patch \
     --mount=type=bind,from=triposf_source,source=/triposf.tgz,target=/tmp/triposf.tgz \
     --mount=type=bind,source=triposf-seed.patch,target=/tmp/triposf-seed.patch \
     --mount=type=bind,source=triposf_MLU590.patch,target=/tmp/triposf_MLU590.patch \
@@ -1833,6 +1839,9 @@ RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-
     && tar -xzf /tmp/vgg-ttt.tgz -C "$root" --strip-components=1 --wildcards \
         '*/vggttt' '*/LICENSE' '*/THIRD_PARTY_LICENSES.md' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/vgg-ttt_MLU590.patch \
+    && root=/opt/tianyi/openlrm && mkdir -p "$root" \
+    && tar -xzf /tmp/openlrm.tgz -C "$root" --strip-components=1 --wildcards '*/openlrm' '*/configs' '*/LICENSE*' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/openlrm-inference.patch \
     && root=/opt/tianyi/triposf && mkdir -p "$root" \
     && tar -xzf /tmp/triposf.tgz -C "$root" --strip-components=1 --wildcards \
         '*/triposf' '*/configs/TripoSFVAE_1024.yaml' '*/inference.py' '*/misc.py' '*/LICENSE' '*/NOTICE' \

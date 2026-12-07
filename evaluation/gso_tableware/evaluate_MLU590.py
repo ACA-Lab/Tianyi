@@ -1,0 +1,36 @@
+"""Reconstruct and score the GSO tableware mesh with MLU590."""
+
+import argparse
+import os
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True, choices=("openlrm_obj_small",))
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    default = ROOT / "outputs" / args.model / "gso_tableware-mlu590"
+    output = (args.output_dir or default).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            ROOT / "scripts/run_mlu590.sh",
+            "--openlrm",
+            "-c",
+            'from evaluation.gso_tableware.score import main; main("platforms.MLU_590")',
+            "--model",
+            args.model,
+            "--output-dir",
+            "/outputs",
+        ],
+        env={**os.environ, "TIANYI_OUTPUT_DIR": str(output)},
+        check=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
