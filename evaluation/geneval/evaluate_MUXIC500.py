@@ -90,6 +90,7 @@ def main():
             "logo_redmond_v2",
             "lumina_next_sft",
             "majicmix_realistic_v6",
+            "min_illust_background_diffusion",
             "nitrofusion_realism",
             "openfree_flux_korea_palace",
             "openjourney",
