@@ -14,6 +14,9 @@ from huggingface_hub import snapshot_download
 
 def score_tasks(config, checkpoint, tasks, output, gpu=None):
     model_args = {
+        "pretrained": checkpoint,
+        "dtype": "bfloat16",
+        "max_length": config["max_length"],
         "trust_remote_code": False,
         "use_fast_tokenizer": True,
         **config.get("model_args", {}),
@@ -28,10 +31,7 @@ def score_tasks(config, checkpoint, tasks, output, gpu=None):
             "--model",
             "hf",
             "--model_args",
-            f"pretrained={checkpoint}",
-            "dtype=bfloat16",
-            f"max_length={config['max_length']}",
-            *(f"{key}={value}" for key, value in model_args.items()),
+            json.dumps(model_args),
             "--tasks",
             tasks,
             "--num_fewshot",
@@ -78,9 +78,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--attn-implementation", choices=("eager",))
     args = parser.parse_args()
     model_dir = Path("tianyi/models") / args.model
     config = json.loads((model_dir / "config.json").read_text())
+    if args.attn_implementation:
+        config.setdefault("model_args", {})["attn_implementation"] = (
+            args.attn_implementation
+        )
     checkpoint = snapshot_download(**config["checkpoint"])
     if "subject_shards" not in config:
         score_tasks(config, checkpoint, "mmlu", args.output_dir)

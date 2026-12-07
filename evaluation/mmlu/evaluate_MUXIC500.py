@@ -11,22 +11,27 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", required=True, choices=("gemma_2_2b_it", "gemma_2b", "llm_jp_3_1_8b")
+        "--model",
+        required=True,
+        choices=("gemma_2_2b_it", "gemma_2b", "llama_3_2_1b_instruct", "llm_jp_3_1_8b"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
     output = args.output_dir or ROOT / "outputs" / args.model / "mmlu-muxic500"
+    command = [
+        ROOT / "scripts/run_muxic500.sh",
+        "-m",
+        "evaluation.mmlu.score",
+        "--model",
+        args.model,
+        "--output-dir",
+        "/outputs",
+    ]
+    if args.model == "llama_3_2_1b_instruct":
+        command.extend(("--attn-implementation", "eager"))
     subprocess.run(
-        [
-            ROOT / "scripts/run_muxic500.sh",
-            "-m",
-            "evaluation.mmlu.score",
-            "--model",
-            args.model,
-            "--output-dir",
-            "/outputs",
-        ],
+        command,
         env={
             **os.environ,
             "TIANYI_OUTPUT_DIR": str(output.resolve()),
