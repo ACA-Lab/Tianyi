@@ -18,6 +18,7 @@ def main():
             "stable_video_diffusion_img2vid",
             "stable_video_diffusion_xt",
             "vace_wan21_1_3b_preview",
+            "vdo_svd_xt_1_1",
         ),
     )
     parser.add_argument("--output-dir", type=Path)

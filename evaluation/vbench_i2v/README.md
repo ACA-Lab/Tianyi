@@ -29,10 +29,11 @@ The archived A100 run for `ltx_audio_reactive` decoded all 15 videos and scored 
 
 ## MetaX C500
 
-Build the shared C500 image and select a render node. This command downloads the same 15 conditions and pinned judge weights, generates the videos, and writes the ten-dimension summary to `outputs/vace_wan21_1_3b_preview/vbench-i2v15-muxic500/vbench_metrics.json`. [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
+Build the shared C500 image and select a render node. The evaluator downloads the same 15 conditions and pinned judge weights, generates the videos, and writes the ten-dimension summary to `outputs/<model>/vbench-i2v15-muxic500/vbench_metrics.json`. [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
 
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vace_wan21_1_3b_preview
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_video_diffusion_img2vid
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_video_diffusion_xt
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vdo_svd_xt_1_1
 ```
