@@ -91,6 +91,7 @@ def main():
             "flux_rolls_royce_lora",
             "flux_srpo_rank128_rq",
             "fofr_flux_80s_cyberpunk",
+            "food_crit",
             "future_diffusion",
             "gf_style",
             "guohua_diffusion",
