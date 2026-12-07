@@ -83,10 +83,11 @@ Wan2.1 Fun V1.1 14B Control generates 49 portrait frames per prompt at 8 fps. Th
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_v11_14b_control
 ```
 
-URSA-0.6B-FSQ320 generates 49 frames per prompt at 512 × 320 and 12 fps. The
-CPU evaluator scores the same 15 prompts across all 16 VBench dimensions.
-[URSA inference](../../tianyi/platforms/MUXI_C500/ursa_06b_fsq320/README.md)
+URSA-0.6B-FSQ320 and URSA-1.7B-FSQ320 generate 49 frames per prompt at 512 × 320
+and 12 fps. The CPU evaluator scores the same 15 prompts across all 16 VBench
+dimensions. [URSA-0.6B inference](../../tianyi/platforms/MUXI_C500/ursa_06b_fsq320/README.md) · [URSA-1.7B inference](../../tianyi/platforms/MUXI_C500/ursa_17b_fsq320/README.md)
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ursa_06b_fsq320
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ursa_17b_fsq320
 ```

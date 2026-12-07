@@ -1,0 +1,40 @@
+--- a/diffnext/models/embeddings.py
++++ b/diffnext/models/embeddings.py
+@@ -18,0 +19 @@
++from importlib.util import find_spec
+@@ -36 +37 @@
+-        @torch.compile(fullgraph=True, disable=sys.platform != "linux")
++        @torch.compile(fullgraph=True, disable=sys.platform != "linux" or find_spec("triton") is None)
+@@ -40 +41 @@
+-        @torch.compile(fullgraph=True, disable=sys.platform != "linux")
++        @torch.compile(fullgraph=True, disable=sys.platform != "linux" or find_spec("triton") is None)
+@@ -88 +89 @@
+-        @torch.compile(fullgraph=True, disable=sys.platform != "linux")
++        @torch.compile(fullgraph=True, disable=sys.platform != "linux" or find_spec("triton") is None)
+--- a/diffnext/models/flash_attention.py
++++ b/diffnext/models/flash_attention.py
+@@ -62,0 +63,7 @@
++def swiglu_eager(x, y):
++    # Match the Jiterator kernel's float arithmetic and output cast.
++    values = x.to(dtype=torch.float32, copy=True)
++    denominator = values.neg().exp_().add_(1.0)
++    return values.mul_(y).div_(denominator).to(x.dtype)
++
++
+@@ -67,0 +75,2 @@
++        if "metax" in torch.__version__ and x.is_cuda:
++            return swiglu_eager(x, y)
+--- a/diffnext/models/text_encoders/qwen3.py
++++ b/diffnext/models/text_encoders/qwen3.py
+@@ -131,0 +132,11 @@
++        # On C500 the generic SDPA route materializes the dense attention
++        # matrix. For equal-length unmasked queries, the fused kernel uses
++        # the same GQA group widths and causal rule without that allocation.
++        if ("metax" in torch.__version__ and q.is_cuda and self.attn_mask is None
++                and q.shape[-2] == k.shape[-2]):
++            from flash_attn import flash_attn_func
++            fused = flash_attn_func(
++                q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2),
++                dropout_p=0.0, causal=is_causal,
++            )
++            return self.o_proj(fused.flatten(2))
