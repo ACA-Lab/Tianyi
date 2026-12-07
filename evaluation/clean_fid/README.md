@@ -64,3 +64,9 @@ SD Aurora 128 center-crops the 110 Wikimedia Commons aurora photos to 128 × 128
 ```sh
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model sd_aurora_128
 ```
+
+Score SDE VE EMA CelebA-HQ Mask 64 uses the image field of the first 500 test rows. Both platforms compare 100 outputs with these 64 × 64 references on the CPU using batches of 8 and KID seed 0.
+
+```sh
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model scoresdeve_ema_celeba_hq_mask64
+```
