@@ -114,6 +114,7 @@ def main():
             "logo_finetune",
             "logo_redmond",
             "logo_redmond_v2",
+            "longcat_image_dev",
             "lumina_next_sft",
             "majicmix_realistic_v6",
             "min_illust_background_diffusion",
