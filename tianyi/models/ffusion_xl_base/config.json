@@ -37,7 +37,7 @@
     "width": 768,
     "height": 768,
     "num_inference_steps": 20,
-    "guidance_scale": 7,
+    "guidance_scale": 7.0,
     "negative_prompt": "lowres, bad anatomy, text, watermark, blurry"
   }
 }

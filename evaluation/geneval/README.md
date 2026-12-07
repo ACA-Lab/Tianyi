@@ -62,6 +62,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model quantstack_flux_1_krea_q
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model calcuis_hidream_i1_full_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model calcuis_lumina2_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model falai_flux2_dev_turbo_q8_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ffusion_xl_base
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_cinestill
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev2pro
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_plushy_world
