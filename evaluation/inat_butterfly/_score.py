@@ -1,5 +1,6 @@
 """Score generated butterflies against 100 pinned iNaturalist observations."""
 
+import argparse
 import hashlib
 import io
 import json
@@ -32,6 +33,14 @@ def fetch_reference(row):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path, nargs="?")
+    args = parser.parse_args()
+    device = (
+        json.loads(args.config.read_text())["evaluation"]["device"]
+        if args.config
+        else "cuda"
+    )
     output = Path("/outputs")
     image_paths = sorted((output / "generated").glob("*.png"))
     rows = json.loads(Path(__file__).with_name("references.json").read_text())
@@ -51,10 +60,10 @@ def main():
     model.aux_logits = False
     model.AuxLogits = None
     model.fc = torch.nn.Identity()
-    model.eval().to("cuda:0")
+    model.eval().to(device)
     transform = weights.transforms()
-    real = features(references, model, transform)
-    fake = features(generated, model, transform)
+    real = features(references, model, transform, device=device)
+    fake = features(generated, model, transform, device=device)
     result = {
         "reference_count": len(real),
         "generated_count": len(fake),
