@@ -185,6 +185,7 @@ def main():
             "z_image",
             "z_image_fun_distill_4step",
             "z_image_turbo",
+            "zipatrious_xl_v1_0b",
         ),
     )
     parser.add_argument("--output-dir", type=Path)

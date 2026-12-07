@@ -198,6 +198,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sammod
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_fun_distill_4step
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model zipatrious_xl_v1_0b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_full_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_fast_q4_k_m
 ```
