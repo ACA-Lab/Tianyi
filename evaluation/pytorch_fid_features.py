@@ -34,11 +34,11 @@ def load_inception(device):
 
 
 @torch.inference_mode()
-def extract_features(model, patches, batch_size):
+def extract_features(model, patches, batch_size, device="cuda"):
     chunks = []
     tensors = map(to_tensor, patches)
     while batch := list(islice(tensors, batch_size)):
-        chunks.append(model(torch.stack(batch).cuda())[0].flatten(1).cpu().numpy())
+        chunks.append(model(torch.stack(batch).to(device))[0].flatten(1).cpu().numpy())
     return np.concatenate(chunks)
 
 

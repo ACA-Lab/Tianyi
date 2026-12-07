@@ -10,11 +10,13 @@ MODEL_ID = "kaveh/wsi_generator"
 REVISION = "6415238fa84cccb59e77104d955bc9d4d817d26d"
 
 
-def load_model():
-    torch.backends.cuda.matmul.allow_tf32 = True
+def load_model(device="cuda"):
+    torch.set_num_threads(4)
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
     model = DDPMPipeline.from_pretrained(
         MODEL_ID, revision=REVISION, use_safetensors=False
-    ).to("cuda")
+    ).to(device)
     model.set_progress_bar_config(disable=True)
     return model
 
@@ -32,7 +34,7 @@ def generate(model, start, count, output):
             image.convert("RGB").save(output / f"{position:06d}.png")
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=1)
@@ -42,7 +44,7 @@ def main():
         parser.error("--start must be nonnegative and --count must be positive")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    generate(load_model(), args.start, args.count, args.output_dir)
+    generate(load_model(device), args.start, args.count, args.output_dir)
 
 
 if __name__ == "__main__":

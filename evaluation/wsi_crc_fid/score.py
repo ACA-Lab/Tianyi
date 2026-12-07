@@ -61,17 +61,17 @@ def reference_patches(archive):
                 yield image.convert("RGB").resize((256, 256), Image.Resampling.BICUBIC)
 
 
-def main():
+def main(device="cuda", kid_device="cuda"):
     root = Path("/outputs")
     generated = sorted((root / "generated").glob("*.png"))
     if [path.name for path in generated] != [f"{i:06d}.png" for i in range(COUNT)]:
         raise ValueError(f"Expected {COUNT} numbered WSI patches")
     archive = dataset_archive(root)
 
-    model = load_inception("cuda")
-    gen = extract_features(model, generated_patches(generated), 64)
-    ref = extract_features(model, reference_patches(archive), 64)
-    kid, kid_std = polynomial_kid(gen, ref)
+    model = load_inception(device)
+    gen = extract_features(model, generated_patches(generated), 64, device)
+    ref = extract_features(model, reference_patches(archive), 64, device)
+    kid, kid_std = polynomial_kid(gen, ref, device=kid_device)
     result = {
         "fid": frechet_distance(gen, ref),
         "kid_mean": kid,
