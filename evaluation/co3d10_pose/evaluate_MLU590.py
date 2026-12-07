@@ -1,4 +1,4 @@
-"""Evaluate Pi3 on CO3D-10 with MLU590."""
+"""Evaluate Pi3 or Pi3X on CO3D-10 with MLU590."""
 
 import argparse
 import os
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("pi3",), required=True)
+    parser.add_argument("--model", choices=("pi3", "pi3x"), required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     default = ROOT / "outputs" / args.model / "co3d10_pose"

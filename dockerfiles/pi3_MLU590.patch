@@ -5,17 +5,30 @@
 +        if q.device.type == "mlu":
 +            x = scaled_dot_product_attention(q, k, v)
 +        elif q.dtype == torch.bfloat16:
+@@ -436 +438,5 @@
+-        if q.dtype == torch.bfloat16:
++        if q.device.type == "mlu":
++            x = scaled_dot_product_attention(
++                q, k, v, attn_mask=attn_bias, dropout_p=dropout_p
++            )
++        elif q.dtype == torch.bfloat16:
 --- a/pi3/models/layers/pos_embed.py
 +++ b/pi3/models/layers/pos_embed.py
-@@ -122,2 +122,5 @@
+@@ -117,0 +118 @@
++            self.cpu_tables = True
+@@ -122,2 +123,9 @@
 -                inv_freq = 1.0 / (self.base ** (torch.arange(0, D, 2).float().to(device) / D))
 -                t = torch.arange(seq_len, device=device, dtype=inv_freq.dtype)
-+                table_device = "cpu" if device.type == "mlu" else device
-+                base = torch.as_tensor(self.base, dtype=torch.float32, device=table_device)
-+                axis = torch.arange(0, D, 2, dtype=torch.float32, device=table_device)
-+                inv_freq = 1.0 / (base ** (axis / D))
++                cpu_tables = self.cpu_tables and device.type == "mlu"
++                table_device = "cpu" if cpu_tables else device
++                if cpu_tables:
++                    base = torch.as_tensor(self.base, dtype=torch.float32, device=table_device)
++                    axis = torch.arange(0, D, 2, dtype=torch.float32, device=table_device)
++                    inv_freq = 1.0 / (base ** (axis / D))
++                else:
++                    inv_freq = 1.0 / (self.base ** (torch.arange(0, D, 2).float().to(device) / D))
 +                t = torch.arange(seq_len, device=table_device, dtype=inv_freq.dtype)
-@@ -126,2 +129,2 @@
+@@ -126,2 +134,2 @@
 -                cos = freqs.cos() # (Seq, Dim)
 -                sin = freqs.sin()
 +                cos = freqs.cos().to(device=device, dtype=dtype)
@@ -25,3 +38,13 @@
 @@ -192 +192 @@
 -        with torch.amp.autocast(device_type='cuda', enabled=False):
 +        with torch.amp.autocast(device_type=imgs.device.type, enabled=False):
+--- a/pi3/models/pi3x.py
++++ b/pi3/models/pi3x.py
+@@ -40,0 +41 @@
++        self.rope.cpu_tables = False
+@@ -294 +295 @@
+-            with torch.amp.autocast(device_type='cuda', enabled=False):
++            with torch.amp.autocast(device_type=imgs.device.type, enabled=False):
+@@ -413 +414 @@
+-        with torch.amp.autocast(device_type='cuda', enabled=False):
++        with torch.amp.autocast(device_type=ret_point.device.type, enabled=False):
