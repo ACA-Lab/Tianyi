@@ -834,3 +834,23 @@ RUN root=/opt/tianyi/facexlib-retinaface && mkdir -p "$root" \
     && touch "$root/facexlib/__init__.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         opencv-python-headless==4.9.0.80
+
+ARG MVSPLAT_REVISION=01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01
+COPY mvsplat-inference.patch /tmp/mvsplat-inference.patch
+RUN root=/opt/tianyi/mvsplat && mkdir -p "$root" \
+    && apt-get update && apt-get install -y --no-install-recommends libarchive-tools \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -fsSL "https://codeload.github.com/donydchen/mvsplat/tar.gz/$MVSPLAT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' '*/LICENSE' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/mvsplat-inference.patch \
+    && rm /tmp/mvsplat-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        antlr4-python3-runtime==4.9.3 beartype==0.18.5 colorama==0.4.6 \
+        colorspacious==1.1.2 dacite==1.8.1 decorator==4.4.2 e3nn==0.5.1 \
+        hydra-core==1.3.2 imageio==2.34.1 imageio-ffmpeg==0.6.0 jaxtyping==0.2.28 \
+        lightning-utilities==0.11.8 lpips==0.1.4 moviepy==1.0.3 omegaconf==2.3.1 \
+        opt-einsum==3.4.0 opt-einsum-fx==0.1.4 plyfile==1.0.3 proglog==0.1.12 \
+        pytorch-lightning==2.2.4 sk-video==1.1.10 svg.py==1.4.3 tabulate==0.9.0 \
+        timm==0.9.16 torchmetrics==1.4.3 wandb==0.17.0 \
+        GitPython==3.1.42 gitdb==4.0.11 smmap==5.0.1 docker-pycreds==0.4.0 \
+        sentry-sdk==2.13.0 setproctitle==1.3.4 click==8.0.3 platformdirs==4.3.8 psutil==6.1.1
