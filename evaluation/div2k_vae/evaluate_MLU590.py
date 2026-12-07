@@ -10,7 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    runtimes = {"sdxl_vae_fp16_fix": "--div2k-vae", "sd_vae_ft_mse": "--sd-vae-ft-mse"}
+    runtimes = {
+        "sdxl_vae": "--div2k-vae",
+        "sdxl_vae_fp16_fix": "--div2k-vae",
+        "sd_vae_ft_mse": "--sd-vae-ft-mse",
+    }
     parser.add_argument("--model", required=True, choices=runtimes)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -23,7 +27,7 @@ def main():
             "-c",
             (
                 "from evaluation.div2k_vae.score import main;"
-                " main(model_package='tianyi.platforms.MLU_590')"
+                " main(model_package='tianyi.platforms.MLU_590', use_dataparallel=False)"
             ),
             "--model",
             args.model,
