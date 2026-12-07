@@ -8,8 +8,10 @@ import posixpath
 import subprocess
 import tarfile
 import tempfile
+import time
 from collections import defaultdict
 from contextlib import contextmanager
+from pathlib import Path
 
 LAYER_BYTES = 2 * 1024**3
 MANIFEST_TYPE = "application/vnd.oci.image.manifest.v1+json"
@@ -46,8 +48,34 @@ def upload_blob(reference, blob, digest, media_type):
 
 @contextmanager
 def export_rootfs(image):
-    with tempfile.TemporaryFile() as rootfs:
-        subprocess.run(["crane", "export", image, "-"], stdout=rootfs, check=True)
+    layout = Path(tempfile.gettempdir()) / "tianyi-oci-cache"
+    image_tag = hashlib.sha256(image.encode()).hexdigest()
+    cached = f"ocidir://{layout}:{image_tag}"
+    copy = ["regctl", "image", "copy", image, cached]
+    for attempt in range(3):
+        try:
+            subprocess.run(copy, check=True)
+        except subprocess.CalledProcessError:
+            if attempt == 2:
+                raise
+            time.sleep(2**attempt)
+        else:
+            break
+
+    with (
+        tempfile.TemporaryFile() as rootfs,
+        subprocess.Popen(
+            ["regctl", "image", "export", cached], stdout=subprocess.PIPE
+        ) as export,
+    ):
+        subprocess.run(
+            ["crane", "export", "-", "-"],
+            stdin=export.stdout,
+            stdout=rootfs,
+            check=True,
+        )
+        if export.wait():
+            raise subprocess.CalledProcessError(export.returncode, export.args)
         rootfs.seek(0)
         yield rootfs
 
