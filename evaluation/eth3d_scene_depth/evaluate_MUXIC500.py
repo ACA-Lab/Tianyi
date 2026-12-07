@@ -28,6 +28,8 @@ def main():
 
     output = args.output_dir or ROOT / "outputs" / args.model / "eth3d_scene_depth"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    if args.model == "map_anything_v1":
+        env["DISABLE_PYTORCH_USE_FLASHATTN"] = "1"
     pythonpath = "/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps"
     if args.model == "omnivggt":
         pythonpath = "/opt/tianyi/omnivggt"
