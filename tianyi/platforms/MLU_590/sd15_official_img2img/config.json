@@ -1,0 +1,14 @@
+{
+  "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "loader_options": {
+    "use_safetensors": true
+  },
+  "sampling": {
+    "num_inference_steps": 50,
+    "strength": 0.75,
+    "guidance_scale": 7.5
+  },
+  "imgedit_judge": "--imgedit-rotary-451",
+  "imgedit_slow_processor": true
+}
