@@ -1167,12 +1167,14 @@ case "${1:-}" in
             -e TIANYI_IMGEDIT_SDPA=1 -e PYTHONPATH=/opt/tianyi/magicquill:/opt/tianyi/imgedit-native:/workspace)
         shift
         ;;
-    --imgedit-stock|--imgedit-flash)
+    --imgedit-stock|--imgedit-stock-precision|--imgedit-flash)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TIANYI_IMGEDIT_STOCK=1
             -e PYTHONPATH=/opt/tianyi/imgedit-native:/workspace
             -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         if [ "$1" = --imgedit-flash ]; then
             runtime+=(-e TIANYI_IMGEDIT_PRECISION=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1)
+        elif [ "$1" = --imgedit-stock-precision ]; then
+            runtime+=(-e TIANYI_IMGEDIT_PRECISION=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         fi
         shift
         ;;
