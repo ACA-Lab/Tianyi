@@ -28,5 +28,9 @@ def load_pipeline(config):
     )
 
 
-if __name__ == "__main__":
+def main():
     run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
+
+
+if __name__ == "__main__":
+    main()
