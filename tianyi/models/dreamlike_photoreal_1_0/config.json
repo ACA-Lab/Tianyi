@@ -27,7 +27,6 @@
     "height": 512,
     "num_inference_steps": 20,
     "guidance_scale": 7.5,
-    "negative_prompt": null,
     "num_images_per_prompt": 1,
     "eta": 0.0,
     "guidance_rescale": 0.0
