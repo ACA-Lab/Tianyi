@@ -1,13 +1,18 @@
 """Evaluate MetaX C500 video generation on the frozen VBench T2V prompts."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
 
 from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
-FRAMES = {"modelscope_damo_t2v_native": 16, "zeroscope_v2_576w": 24}
+FRAMES = {
+    "modelscope_damo_t2v_native": 16,
+    "wan21_t2v_1_3b": 81,
+    "zeroscope_v2_576w": 24,
+}
 
 
 def main():
@@ -19,9 +24,15 @@ def main():
 
     output = args.output_dir or ROOT / "outputs" / args.model / "vbench-t2v15-muxic500"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    wan = args.model == "wan21_t2v_1_3b"
     if not args.score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
-        write_requests(output, {})
+        prompts = None
+        if wan:
+            prompts = json.loads(
+                Path(__file__).with_name("wan21_expanded_prompts.json").read_text()
+            )
+        write_requests(output, {}, prompts=prompts)
         subprocess.run(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
@@ -36,6 +47,7 @@ def main():
             "evaluation.vbench_t2v._score_MUXIC500",
             "--expected-frames",
             str(FRAMES[args.model]),
+            *(["--framewise-background"] if wan else []),
         ],
         env=env,
         check=True,

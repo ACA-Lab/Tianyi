@@ -28,3 +28,9 @@ on the same 15 prompts with 24 frames per clip.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model zeroscope_v2_576w
 ```
+
+Wan2.1 T2V 1.3B uses the 15 expanded prompts recorded by the A100 run. The VBench judges use the original prompts and check all 81 frames per clip. [Expanded prompts](wan21_expanded_prompts.json)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_1_3b
+```

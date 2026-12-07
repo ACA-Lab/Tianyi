@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def write_requests(dest, options):
+def write_requests(dest, options, *, prompts=None):
     dest.mkdir(parents=True, exist_ok=True)
     sample_count = options.get("vbench_sample_count", 15)
     fixture_file = (
@@ -25,7 +25,9 @@ def write_requests(dest, options):
     with (dest / "requests.jsonl").open("w") as file:
         for row in fixtures:
             req = {
-                "prompt": row["prompt"],
+                "prompt": row["prompt"]
+                if prompts is None
+                else prompts[row["fixture_id"]],
                 "seed": row["seed"],
                 "output": f"/outputs/videos/{row['fixture_id']}.mp4",
             }
