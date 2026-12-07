@@ -66,6 +66,14 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         shift
         ;;
+    --jasper-flux-upscaler)
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/div2k-dat:/opt/tianyi/diffusers039-text:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --flux-control-dev)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

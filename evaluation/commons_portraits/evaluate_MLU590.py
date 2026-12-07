@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 PROFILES = {
+    "jasper_flux_upscaler": "--jasper-flux-upscaler",
     "clearreality_v1": "--portrait-spandrel",
     "ultrasharp": "--portrait-spandrel",
     "ultrasharp_v2": "--portrait-spandrel",
