@@ -38,6 +38,7 @@ def main():
             "dahi_puri",
             "dalle_3_xl_lora",
             "dgspitzer_art_diffusion",
+            "dreamlike_diffusion_1_0",
             "dungeons_and_diffusion",
             "emi",
             "calcuis_hidream_i1_full_q4_k_m",
