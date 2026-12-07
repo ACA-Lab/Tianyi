@@ -11,7 +11,9 @@ from evaluation.text_benchmark import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", choices=["metaclip_h14", "siglip_so400m_384"], required=True
+        "--model",
+        choices=["laion_clip_h14", "metaclip_h14", "siglip_so400m_384"],
+        required=True,
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
