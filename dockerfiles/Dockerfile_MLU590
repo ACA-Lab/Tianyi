@@ -1633,6 +1633,8 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
         webdataset==0.2.111 braceexpand==0.1.7 \
         diffusers==0.39.0 transformers==4.57.1 tokenizers==0.22.1 sentencepiece==0.2.0 \
     && "$MLU_PYTHON" -m py_compile "$root/pid/_src/inference/from_clean.py" \
+    && mkdir -p /opt/tianyi/flux-layout \
+    && ln -s /opt/tianyi/pid/deps/diffusers /opt/tianyi/pid/deps/diffusers-0.39.0.dist-info /opt/tianyi/flux-layout/ \
     && root=/opt/tianyi/mapanything && mkdir -p "$root/dinov2" \
     && tar -xzf /mapanything-source/mapanything.tgz -C "$root" --strip-components=1 --wildcards '*/mapanything' '*/configs' '*/LICENSE' \
     && tar -xzf /mapanything-source/mapanything-dino.tgz -C "$root/dinov2" --strip-components=1 --wildcards '*/dinov2' '*/hubconf.py' '*/LICENSE' \

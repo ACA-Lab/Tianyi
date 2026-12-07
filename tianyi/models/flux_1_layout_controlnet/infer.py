@@ -22,7 +22,7 @@ def generate(pipe, layout, prompt, seed, sampling):
     ).images[0]
 
 
-def main():
+def main(*, offload_device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--layout", type=Path, required=True)
     parser.add_argument("--prompt", required=True)
@@ -32,7 +32,11 @@ def main():
 
     torch.set_num_threads(4)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(load_controlnet(config["controlnet"]), offload="sequential")
+    pipe = load_pipeline(
+        load_controlnet(config["controlnet"]),
+        offload="sequential",
+        offload_device=offload_device,
+    )
     image = generate(pipe, args.layout, args.prompt, args.seed, config["sampling"])
     args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output)

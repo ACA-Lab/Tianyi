@@ -841,6 +841,12 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --flux-layout)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/flux-layout:/opt/tianyi/magicquill:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --pid)
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
