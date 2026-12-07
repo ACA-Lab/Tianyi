@@ -56,6 +56,7 @@ def main():
             "dreamlike_photoreal_1_0",
             "dreamlike_photoreal_2_0",
             "dreamshaper_xl_1_0",
+            "dreamshaper_xl_turbo",
             "dreamshaper_xl_v2_turbo",
             "dungeons_and_diffusion",
             "el_risitas",
