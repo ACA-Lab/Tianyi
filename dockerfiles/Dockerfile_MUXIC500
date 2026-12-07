@@ -774,3 +774,23 @@ RUN . /tmp/model-sources.env \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/dust3r' '*/croco' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/mv-dust3r-inference.patch \
     && rm /tmp/model-sources.env /tmp/mv-dust3r-inference.patch
+
+ARG SHARP_REVISION=aed6527499ef91cba3b54c18d49a870f25947190
+ARG DISTS_REVISION=1267d8cb626c98706db3697422701c56a85ebf2e
+RUN root=/opt/tianyi/apple-sharp \
+    && mkdir -p "$root/DISTS_pytorch" "$root/bin" \
+    && curl -fsSL "https://codeload.github.com/apple/ml-sharp/tar.gz/$SHARP_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src/sharp' '*/LICENSE' '*/LICENSE_MODEL' '*/ACKNOWLEDGEMENTS' \
+    && release="https://raw.githubusercontent.com/dingkeyan93/DISTS/$DISTS_REVISION" \
+    && curl -fsSL "$release/LICENSE" -o "$root/DISTS_LICENSE" \
+    && curl -fsSL "$release/DISTS_pytorch/__init__.py" -o "$root/DISTS_pytorch/__init__.py" \
+    && curl -fsSL "$release/DISTS_pytorch/DISTS_pt.py" -o "$root/DISTS_pytorch/DISTS_pt.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        gsplat==1.5.3 pillow==12.3.0 pillow-heif==1.8.0 plyfile==1.1.5 timm==1.0.12 \
+        lpips==0.1.4 imageio==2.37.0 rich==13.9.4 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
+    && printf '%s\n' '#!/bin/bash' 'exec bash /opt/maca/tools/cu-bridge/bin/gnu "$@"' > "$root/bin/g++" \
+    && chmod +x "$root/bin/g++"
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/apple-sharp/deps \
+    click==8.0.3 matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 \
+    fonttools==4.53.1 kiwisolver==1.4.5 pyparsing==3.1.4
+COPY gsplat_c500.py /opt/tianyi/apple-sharp/deps/gsplat/csrc.py

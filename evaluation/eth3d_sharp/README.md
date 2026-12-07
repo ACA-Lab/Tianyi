@@ -5,3 +5,9 @@ Render both directions for eight frozen pairs at the original 6212 × 4141 resol
 ```sh
 bash scripts/run_a100.sh a100-cu124-sharp python -m evaluation.eth3d_sharp.evaluate
 ```
+
+For MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node. The first evaluation builds the GSplat extension with the mounted MetaX CUDA bridge and caches it under `HF_HOME`.
+
+```sh
+python3 evaluation/eth3d_sharp/evaluate_MUXIC500.py --model apple_sharp
+```
