@@ -1254,6 +1254,12 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --lbm-relighting)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/lbm/src:/opt/tianyi/flux2-kv:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/pid/deps:/opt/tianyi/div2k-dat:/opt/tianyi/apple-sharp/deps:/workspace)
+        shift
+        ;;
     --imgedit-native)
         runtime=(--device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache

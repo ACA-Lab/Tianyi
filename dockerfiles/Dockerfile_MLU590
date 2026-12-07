@@ -2081,6 +2081,17 @@ RUN --mount=type=bind,source=step1x-cpu-offload.patch,target=/tmp/step1x-cpu-off
     && PYTHONPATH="$root/src:/opt/tianyi/step1x-deps:/opt/tianyi/pid/deps:/opt/tianyi/comfy-ltx" \
         "$MLU_PYTHON" -c 'import diffusers; assert "Step1XEditPipelineV1P2" in dir(diffusers)'
 
+ARG LBM_REVISION=cafebc46a9ac16dcc61691d289cc4676b5c75380
+RUN --mount=type=bind,source=lbm-relighting_MLU590.patch,target=/tmp/lbm-relighting.patch \
+    root=/opt/tianyi/lbm && mkdir -p "$root" \
+    && curl -4fsSL --connect-timeout 10 --max-time 90 --retry 3 \
+        "https://codeload.github.com/gojasper/LBM/tar.gz/$LBM_REVISION" -o /tmp/lbm.tar.gz \
+    && tar -xzf /tmp/lbm.tar.gz -C "$root" --strip-components=1 --wildcards '*/src/lbm' '*/LICENCE.txt' \
+    && rm /tmp/lbm.tar.gz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lbm-relighting.patch \
+    && PYTHONPATH="$root/src:/opt/tianyi/flux2-kv:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/pid/deps:/opt/tianyi/div2k-dat:/opt/tianyi/apple-sharp/deps" \
+        "$MLU_PYTHON" -c 'import sys; sys.modules.update(xformers=None, deepspeed=None, transformer_engine=None); from lbm.inference import evaluate, get_model'
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
