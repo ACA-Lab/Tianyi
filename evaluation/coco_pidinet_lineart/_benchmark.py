@@ -1,6 +1,7 @@
 """Prepare PiDiNet conditions and score agreement with generated edges."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from statistics import mean
@@ -18,7 +19,7 @@ FIXTURES = Path(__file__).resolve().parents[1] / "geneval/coco_val2014.jsonl"
 TOLERANCE = 8
 
 
-def load_detector():
+def load_detector(device):
     weights = Path(
         hf_hub_download(
             "lllyasviel/Annotators",
@@ -28,7 +29,7 @@ def load_detector():
     )
     return PidiNetDetector.from_pretrained(
         str(weights.parent), filename=weights.name, local_files_only=True
-    ).to("cuda:0")
+    ).to(device)
 
 
 @torch.inference_mode()
@@ -42,27 +43,41 @@ def detect(detector, image):
     )
 
 
-def prepare(output, detector):
-    conditions = output / "conditions"
-    conditions.mkdir(exist_ok=True)
-    requests = []
-    for position, line in enumerate(FIXTURES.read_text().splitlines()):
-        reference = json.loads(line)
-        photo = make_reference(reference["sources"])
-        name = f"{position:03d}.png"
-        edge = detect(detector, photo).convert("RGB")
-        edge.save(conditions / name)
-        requests.append(
-            {
-                "image": f"/outputs/conditions/{name}",
-                "prompt": reference["prompt"],
-                "seed": 42 + position,
-                "output": f"/outputs/generated/{name}",
-            }
-        )
+def write_requests(output):
+    requests = [
+        {
+            "image": f"/outputs/conditions/{pos:03d}.png",
+            "prompt": json.loads(line)["prompt"],
+            "seed": 42 + pos,
+            "output": f"/outputs/generated/{pos:03d}.png",
+        }
+        for pos, line in enumerate(FIXTURES.read_text().splitlines())
+    ]
     (output / "requests.jsonl").write_text(
         "".join(json.dumps(row) + "\n" for row in requests)
     )
+
+
+def prepare(output, detector):
+    conditions = output / "conditions"
+    conditions.mkdir(exist_ok=True)
+    for position, line in enumerate(FIXTURES.read_text().splitlines()):
+        reference = json.loads(line)
+        photo = make_reference(reference["sources"])
+        edge = detect(detector, photo).convert("RGB")
+        edge.save(conditions / f"{position:03d}.png")
+    write_requests(output)
+
+
+def use_frozen_conditions(output):
+    hashes = Path(__file__).with_name("condition_pixels_sha256.txt")
+    for position, expected in enumerate(hashes.read_text().splitlines()):
+        path = output / "conditions" / f"{position:03d}.png"
+        with Image.open(path) as image:
+            digest = hashlib.sha256(image.convert("RGB").tobytes()).hexdigest()
+        if digest != expected:
+            raise ValueError(f"Unexpected PiDiNet pixels in {path}")
+    write_requests(output)
 
 
 def edges_near(edges):
@@ -114,10 +129,19 @@ def score(output, detector):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("prepare", "score"))
+    parser.add_argument("phase", choices=("prepare", "use-frozen", "score"))
+    parser.add_argument("--device", default="cuda:0")
     args = parser.parse_args()
+    output = Path("/outputs")
+    if args.phase == "use-frozen":
+        use_frozen_conditions(output)
+        return
+    if args.device == "mlu:0":
+        from tianyi.platforms.MLU_590.precision import set_precision
+
+        set_precision()
     run = prepare if args.phase == "prepare" else score
-    run(Path("/outputs"), load_detector())
+    run(output, load_detector(args.device))
 
 
 if __name__ == "__main__":

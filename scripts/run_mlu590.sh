@@ -294,6 +294,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/qr-art:/opt/tianyi/controlnet-depth:/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --controlnet-pidinet)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/pidinet:/opt/tianyi/controlnet-depth:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --sdxl-controlnet)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/workspace -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)

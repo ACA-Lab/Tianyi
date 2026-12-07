@@ -11,12 +11,14 @@ MODEL = ROOT / "tianyi/models/promeai_flux_lineart_controlnet"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument(
         "--output-dir",
         type=Path,
         default=Path("outputs") / MODEL.name / "coco_pidinet100",
     )
-    output = parser.parse_args().output_dir.resolve()
+    args = parser.parse_args()
+    output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     benchmark = [
@@ -27,6 +29,8 @@ def main():
         "evaluation.coco_pidinet_lineart._benchmark",
     ]
     subprocess.run([*benchmark, "prepare"], check=True, env=env)
+    if args.prepare_only:
+        return
     subprocess.run(
         [MODEL / "run.sh", "--requests", "/outputs/requests.jsonl"], check=True, env=env
     )

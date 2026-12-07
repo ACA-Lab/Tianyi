@@ -1579,6 +1579,11 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && PYTHONPATH="$root:/opt/tianyi/mmlu-tr451:/opt/tianyi/parquet19:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
         'from lm_eval.models.huggingface import HFLM; from transformers import Gemma3ForCausalLM' \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qr-art qrcode==8.2 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /tmp/pidinet controlnet-aux==0.0.9 \
+    && root=/opt/tianyi/pidinet && mkdir -p "$root/tianyi_pidinet" \
+    && cp -r /tmp/pidinet/controlnet_aux/pidi /tmp/pidinet/controlnet_aux/util.py "$root/tianyi_pidinet/" \
+    && cp /tmp/pidinet/controlnet_aux-0.0.9.dist-info/LICENSE.txt "$root/" \
+    && rm -rf /tmp/pidinet \
     && root=/opt/tianyi/dexined && mkdir -p "$root/tianyi_dexined" \
     && cp /dexined-source/model.py /dexined-source/LICENSE "$root/tianyi_dexined/" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" diffusers==0.30.3 \
