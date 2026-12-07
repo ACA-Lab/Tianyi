@@ -89,6 +89,7 @@ def main():
             "proteus_v0_4",
             "protogen_infinity",
             "protogen_x3_4",
+            "protogen_x5_8",
             "qwen_image",
             "qwen_image_2512",
             "qwen_image_2512_lightning_4step",
