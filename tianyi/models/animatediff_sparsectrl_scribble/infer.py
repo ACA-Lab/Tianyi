@@ -16,9 +16,10 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from PIL import Image
 
 
-def load_pipeline():
+def load_pipeline(device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    torch.backends.cuda.matmul.allow_tf32 = True
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
     options = {"torch_dtype": torch.float16, "local_files_only": True}
     pipe = AnimateDiffSparseControlNetPipeline.from_pretrained(
         snapshot_download(**config["base"]),
@@ -35,7 +36,7 @@ def load_pipeline():
         **options,
     )
     pipe.enable_vae_slicing()
-    pipe.to("cuda")
+    pipe.to(device)
     lora = Path(hf_hub_download(**config["motion_lora"]))
     pipe.load_lora_weights(
         str(lora.parent),
@@ -48,11 +49,11 @@ def load_pipeline():
 
 
 @torch.inference_mode()
-def animate(pipe, config, scribbles, prompt, seed, output):
+def animate(pipe, config, scribbles, prompt, seed, output, device="cuda"):
     frames = pipe(
         prompt=prompt,
         conditioning_frames=scribbles,
-        generator=torch.Generator(device="cuda").manual_seed(seed),
+        generator=torch.Generator(device=device).manual_seed(seed),
         output_type="pil",
         **config["sampling"],
     ).frames[0]
@@ -64,7 +65,7 @@ def animate(pipe, config, scribbles, prompt, seed, output):
     export_to_video(frames, str(output), fps=config["fps"])
 
 
-if __name__ == "__main__":
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--scribbles",
@@ -81,5 +82,9 @@ if __name__ == "__main__":
     for path in args.scribbles:
         with Image.open(path) as image:
             controls.append(image.convert("RGB"))
-    pipeline, settings = load_pipeline()
-    animate(pipeline, settings, controls, args.prompt, args.seed, args.output)
+    pipeline, settings = load_pipeline(device)
+    animate(pipeline, settings, controls, args.prompt, args.seed, args.output, device)
+
+
+if __name__ == "__main__":
+    main()
