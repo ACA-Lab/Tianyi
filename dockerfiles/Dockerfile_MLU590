@@ -1984,4 +1984,12 @@ RUN --mount=type=bind,source=requirements-meshgpt_MLU590.txt,target=/tmp/require
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/meshgpt-custom-utils.patch \
     && rm /tmp/meshgpt.tgz
 
+RUN --mount=type=bind,source=imagedream_xformers,target=/tmp/imagedream-xformers \
+    --mount=type=bind,source=imagedream_optional,target=/tmp/imagedream-optional \
+    root=/opt/tianyi/imagedream \
+    && mkdir -p "$root/xformers" \
+    && cp /tmp/imagedream-xformers/*.py "$root/xformers/" \
+    && cp /tmp/imagedream-optional/*.py "$root/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" kiui==0.2.3
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
