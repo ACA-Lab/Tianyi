@@ -175,6 +175,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model aniflatmix_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aom3_hll4_final
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model superhero_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model super_cereal_sdxl
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model guohua_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_fun_distill_4step
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo

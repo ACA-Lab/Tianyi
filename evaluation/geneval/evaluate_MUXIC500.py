@@ -80,6 +80,7 @@ def main():
             "flux_srpo_rank128_rq",
             "fofr_flux_80s_cyberpunk",
             "future_diffusion",
+            "guohua_diffusion",
             "half_illustration",
             "hasbulla",
             "hassanblend_1_4",
