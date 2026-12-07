@@ -9,12 +9,22 @@ from tianyi.models.kontext_dev.model import apply_lora
 
 
 def load_pipeline(
-    config, *, cpu_threads=None, sequential=False, offload_device=None, device=None
+    config,
+    *,
+    cpu_threads=None,
+    sequential=False,
+    offload_device=None,
+    device=None,
+    model_dir=None,
 ):
     if cpu_threads is not None:
         torch.set_num_threads(cpu_threads)
+    source = model_dir or config["repo_id"]
+    options = (
+        {"local_files_only": True} if model_dir else {"revision": config["revision"]}
+    )
     pipe = Flux2KleinPipeline.from_pretrained(
-        config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
+        source, torch_dtype=torch.bfloat16, **options
     )
     if "lora" in config:
         apply_lora(pipe, config["lora"])
