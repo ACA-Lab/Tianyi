@@ -1126,7 +1126,7 @@ COPY lightx2v-causal-optional-imports.patch lightx2v-distill-runner.patch /tmp/
 RUN set -e; . /opt/tianyi/video-sources.env; \
     for spec in "causal:$LIGHTX_CAUSAL_REVISION" "distill:$LIGHTX_DISTILL_REVISION"; do \
         revision="${spec#*:}"; dest="/opt/tianyi/lightx-${spec%%:*}"; mkdir "$dest"; \
-        curl -fsSL "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$revision" -o /tmp/lightx.tar.gz; \
+        curl -fsSL --retry 3 --retry-all-errors "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$revision" -o /tmp/lightx.tar.gz; \
         tar -xzf /tmp/lightx.tar.gz -C "$dest" --strip-components=1 "LightX2V-$revision/lightx2v" "LightX2V-$revision/README.md"; \
     done; \
     patch -d /opt/tianyi/lightx-causal -p1 < /tmp/lightx2v-causal-optional-imports.patch; \
