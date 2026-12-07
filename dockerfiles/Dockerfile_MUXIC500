@@ -958,3 +958,12 @@ RUN root=/opt/tianyi/shape-vqvae \
     && touch "$root/trellis/__init__.py" "$root/trellis/models/__init__.py" "$root/trellis/modules/__init__.py" \
     && sed -i '/^from \.\.modules import sparse as sp$/d; /^    sp\./d' "$root/trellis/modules/utils.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" trimesh==4.6.8
+
+ARG GIGATIME_REVISION=acc49b2567fd15ce95b5a82caaab5f0a295b88f7
+RUN root=/opt/tianyi/gigatime \
+    && source="GigaTIME-$GIGATIME_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/prov-gigatime/GigaTIME/tar.gz/$GIGATIME_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/scripts/archs.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        opencv-python==4.11.0.86 scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
