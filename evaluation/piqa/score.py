@@ -13,7 +13,7 @@ from evaluation.piqa.data import questions
 from tianyi.models.continuation_likelihood import log_likelihood
 
 
-def main():
+def main(platform="tianyi.models", device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -22,14 +22,14 @@ def main():
     np.random.seed(42)
     torch.manual_seed(42)
     torch.set_num_threads(4)
-    tokenizer, model = import_module(f"tianyi.models.{args.model}.infer").load()
+    tokenizer, model = import_module(f"{platform}.{args.model}.infer").load()
     predictions = []
     for row in questions():
         index = row["index"]
         prompt = f"Question: {row['goal']}\nAnswer:"
         scores = []
         for answer in (row["sol1"], row["sol2"]):
-            total = log_likelihood(model, tokenizer, prompt, answer)
+            total = log_likelihood(model, tokenizer, prompt, answer, device)
             scores.append(
                 {
                     "sum_logprob": total,
