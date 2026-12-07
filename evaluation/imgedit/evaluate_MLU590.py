@@ -12,8 +12,8 @@ CONTAINER = ROOT / "scripts/run_mlu590.sh"
 MODELS = ROOT / "tianyi/platforms/MLU_590"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(benchmark="imgedit", description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -34,18 +34,18 @@ def main():
 
     from evaluation.imgedit._benchmark import EXCLUSIONS
 
-    excluded = EXCLUSIONS.get(args.model, ())
+    excluded = EXCLUSIONS.get(args.model, ()) if benchmark == "imgedit" else ()
     count = 50 - len(excluded)
     output = (
         args.output_dir or Path("outputs") / args.model
-    ) / f"imgedit{count}-mlu590"
+    ) / f"{benchmark}{count}-mlu590"
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    prepare = [CONTAINER, "-m", "evaluation.imgedit._benchmark", "50"]
+    prepare = [CONTAINER, "-m", f"evaluation.{benchmark}._benchmark", "50"]
     instructions = Path("tianyi/models") / args.model / "imgedit_instructions.json"
-    if (ROOT / instructions).is_file():
+    if benchmark == "imgedit" and (ROOT / instructions).is_file():
         prepare.append(instructions)
-    sources = Path("evaluation/imgedit/source_descriptions") / f"{args.model}.json"
+    sources = Path("evaluation", benchmark, "source_descriptions", f"{args.model}.json")
     if (ROOT / sources).is_file():
         prepare.extend(["--source-descriptions", sources])
 
