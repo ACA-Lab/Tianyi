@@ -166,6 +166,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model vintedois_diffusion_v0_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_art_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model woolitize
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_sigma_sdxlvae_t5
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_xl_2_1024_ms
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model plasmo_woolitize
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_retro_pixel
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_epic_realism
