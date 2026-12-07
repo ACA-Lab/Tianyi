@@ -181,6 +181,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_one
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreambooth_avatar
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shirataki_mix
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_1_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_fun_distill_4step
