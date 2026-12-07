@@ -149,6 +149,7 @@ def main():
             "seek_art_mega",
             "segmind_vega",
             "semix_v1_b",
+            "shirataki_mix",
             "shou_xin",
             "small_stable_diffusion_v0",
             "something_v2",
