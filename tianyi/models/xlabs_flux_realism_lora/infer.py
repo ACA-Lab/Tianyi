@@ -86,7 +86,7 @@ def generate(
     return Image.fromarray(pixels)
 
 
-if __name__ == "__main__":
+def main():
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     models = load_models(config)
@@ -97,3 +97,7 @@ if __name__ == "__main__":
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         image.save(output)
+
+
+if __name__ == "__main__":
+    main()

@@ -888,3 +888,11 @@ RUN root=/opt/tianyi/videocof && mkdir -p "$root" \
         decord==0.6.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
     && ln -s /opt/tianyi/hairfastgan/openai-clip/clip "$root/deps/clip" \
     && ln -s /opt/tianyi/hunyuan-video15/deps/imageio_ffmpeg "$root/deps/imageio_ffmpeg"
+
+COPY video-sources.env xflux/realism-bf16.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/xflux-realism && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/XLabs-AI/x-flux/tar.gz/$XFLUX_REALISM_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/flux' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/realism-bf16.patch \
+    && rm /tmp/video-sources.env /tmp/realism-bf16.patch

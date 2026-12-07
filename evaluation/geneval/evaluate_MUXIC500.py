@@ -225,6 +225,7 @@ def main():
             "wd_1_5_beta2",
             "wd_1_5_beta3",
             "woolitize",
+            "xlabs_flux_realism_lora",
             "z_image",
             "z_image_fun_distill_4step",
             "z_image_turbo",
