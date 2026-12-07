@@ -110,6 +110,7 @@ def main():
             "sana_sprint_0_6b_teacher",
             "sdxl_anime_v52",
             "sdxs_1b",
+            "sdxs_512_0_9",
             "semix_v1_b",
             "shou_xin",
             "ssd_1b",
