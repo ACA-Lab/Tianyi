@@ -10,16 +10,17 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("omnivggt",))
+    parser.add_argument("--model", required=True, choices=("omnivggt", "map_anything"))
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or Path("outputs") / args.model / "eth3d-mlu590"
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--omnivggt",
+            "--omnivggt" if args.model == "omnivggt" else "--map-anything",
             "-m",
             "evaluation.eth3d_scene_depth._score_MLU590",
+            args.model,
         ],
         env={**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())},
         check=True,

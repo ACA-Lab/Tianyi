@@ -26,6 +26,12 @@ FROM scratch AS da3_source
 ADD --checksum=sha256:98aa2dd53ab44b96cef5190ae4841c6ae51797d099b784e08e12a1a55bd3a69b \
     https://codeload.github.com/ByteDance-Seed/Depth-Anything-3/tar.gz/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4 /da3.tgz
 
+FROM scratch AS mapanything_source
+ADD --checksum=sha256:22ad290bbbc8b48e5eb0612c0851f7b681a867f498a5dcf0f2fd3d4bf5713d3b \
+    https://codeload.github.com/facebookresearch/map-anything/tar.gz/3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9 /mapanything.tgz
+ADD --checksum=sha256:c27dcdaf50e9fb5bbdf2bb529da357716372e19c6afab17d5350f3f0094aed4b \
+    https://codeload.github.com/facebookresearch/dinov2/tar.gz/7764ea0f912e53c92e82eb78a2a1631e92725fc8 /mapanything-dino.tgz
+
 FROM scratch AS shape_vqvae_source
 ADD --checksum=sha256:a7690a20fd9f2267a1dd6a20541a31f36222f617b4113a5076cf8521e7305c0a \
     https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/LICENSE /LICENSE
@@ -1467,6 +1473,9 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     --mount=type=bind,from=mvsplat_source,source=/mvsplat.tgz,target=/tmp/mvsplat.tgz \
     --mount=type=bind,source=mvsplat-inference.patch,target=/tmp/mvsplat-inference.patch \
     --mount=type=bind,source=mvsplat_MLU590.patch,target=/tmp/mvsplat_MLU590.patch \
+    --mount=type=bind,from=mapanything_source,source=/,target=/mapanything-source \
+    --mount=type=bind,source=mapanything-local-dino.patch,target=/tmp/mapanything-local-dino.patch \
+    --mount=type=bind,source=mapanything_MLU590.patch,target=/tmp/mapanything_MLU590.patch \
     root=/opt/tianyi/medical-sr && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 \
         https://files.pythonhosted.org/packages/86/41/00a6b000f222f0fa4c6d9e1d6dcc9811a374cabb8abb9d408b77de39648c/basicsr-1.4.2.tar.gz \
@@ -1547,6 +1556,19 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         transformers==4.50.0 sentencepiece==0.2.0 regex==2024.11.6 \
     && PYTHONPATH="$root:/opt/tianyi/mmlu-tr451:/opt/tianyi/parquet19:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
-        'from lm_eval.models.huggingface import HFLM; from transformers import Gemma3ForCausalLM'
+        'from lm_eval.models.huggingface import HFLM; from transformers import Gemma3ForCausalLM' \
+    && root=/opt/tianyi/mapanything && mkdir -p "$root/dinov2" \
+    && tar -xzf /mapanything-source/mapanything.tgz -C "$root" --strip-components=1 --wildcards '*/mapanything' '*/configs' '*/LICENSE' \
+    && tar -xzf /mapanything-source/mapanything-dino.tgz -C "$root/dinov2" --strip-components=1 --wildcards '*/dinov2' '*/hubconf.py' '*/LICENSE' \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        uniception==0.1.7 hydra-core==1.3.8 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+        jaxtyping==0.3.7 wadler-lindig==0.1.8 natsort==8.4.0 orjson==3.13.0 python-box==7.4.1 \
+        numpy==1.26.4 matplotlib==3.10.9 \
+    && vbench_packages=$(/opt/tianyi/vbench/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))') \
+    && ln -s "$vbench_packages"/timm* "$root/deps/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/mapanything_MLU590.patch \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/mapanything-local-dino.patch \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
+        'from mapanything.models import MapAnything; from mapanything.utils.image import load_images'
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

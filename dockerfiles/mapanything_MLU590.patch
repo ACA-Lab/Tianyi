@@ -1,0 +1,16 @@
+--- a/mapanything/utils/device.py
++++ b/mapanything/utils/device.py
+@@ -130,4 +130,6 @@
+     if device_type == "cuda":
+         capabilities["bf16_supported"] = torch.cuda.is_bf16_supported()
++    elif device_type == "mlu":
++        capabilities["bf16_supported"] = bool(torch.mlu.is_bf16_supported())
+     elif device_type == "mps":
+         capabilities["bf16_supported"] = False
+@@ -164,4 +166,6 @@
+     if device_type == "cuda" and torch.cuda.is_available():
+         torch.cuda.empty_cache()
++    elif device_type == "mlu" and torch.mlu.is_available():
++        torch.mlu.empty_cache()
+     elif device_type == "mps" and hasattr(torch, "mps"):
+         torch.mps.empty_cache()
