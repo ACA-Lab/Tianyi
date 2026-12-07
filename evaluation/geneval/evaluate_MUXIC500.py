@@ -126,6 +126,7 @@ def main():
             "sdxs_1b",
             "sdxs_512_0_9",
             "seek_art_mega",
+            "segmind_vega",
             "semix_v1_b",
             "shou_xin",
             "ssd_1b",
