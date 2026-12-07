@@ -51,12 +51,12 @@ def generate_drawing(model, seed, output):
     Image.fromarray(pixels.cpu().numpy()).save(output)
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    generate_drawing(load_decoder(), args.seed, args.output)
+    generate_drawing(load_decoder(device), args.seed, args.output)
 
 
 if __name__ == "__main__":

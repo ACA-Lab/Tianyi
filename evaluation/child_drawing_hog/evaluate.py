@@ -131,7 +131,7 @@ def evaluate(predictions, references):
     }
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
@@ -142,7 +142,7 @@ def main():
     destination = args.predictions or args.output / "generated"
     predictions = [destination / f"{index:03d}.png" for index in range(SAMPLE_COUNT)]
     if args.predictions is None:
-        decoder = load_decoder()
+        decoder = load_decoder(device)
         for index, path in enumerate(predictions):
             generate_drawing(decoder, 42 + index, path)
     result = json.dumps(evaluate(predictions, references), indent=2)
