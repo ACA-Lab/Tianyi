@@ -24,6 +24,7 @@ def main():
             "anylora",
             "anything_preservation",
             "anything_v3",
+            "anything_v3_1",
             "anything_v4_5",
             "artiwaifu_diffusion_1_0",
             "aura_flow",
