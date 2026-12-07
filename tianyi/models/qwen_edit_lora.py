@@ -60,9 +60,10 @@ def edit_contained(pipe, request, sampling, *, size=None):
     sample_image(pipe, request, sampling, image, generator_device="cpu")
 
 
-def load_light_restoration(config):
+def load_light_restoration(config, *, offload_device=None):
     pipe = _load_base(QwenImageEditPlusPipeline, EDIT_2509)
-    pipe.enable_sequential_cpu_offload()
+    kwargs = {} if offload_device is None else {"device": offload_device}
+    pipe.enable_sequential_cpu_offload(**kwargs)
     name = config["adapter_name"]
     _load_adapter(pipe, config["lora"], name)
     pipe.set_adapters([name], adapter_weights=[1.0])
