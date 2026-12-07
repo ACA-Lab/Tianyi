@@ -1,13 +1,18 @@
 # FLUX String Sandal LoRA
 
-Apply the String Sandal LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/openfree/string-sandal/tree/520ee84da2e1a23081510c6ceeeb5adafaba8dfe) · [Sampling settings](config.json)
+This LoRA adapts FLUX.1-dev to generate product photos of string sandals. Include `SS` in the prompt. The preset uses BF16, 1024 × 1024 images, 28 FlowMatch Euler steps and guidance 3.5. [Model card](https://huggingface.co/openfree/string-sandal/blob/520ee84da2e1a23081510c6ceeeb5adafaba8dfe/README.md)
+
+## Inference
 
 ```sh
-bash tianyi/models/openfree_flux_string_sandal/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/openfree_flux_string_sandal/bench.png
+bash tianyi/models/openfree_flux_string_sandal/run.sh \
+    --prompt 'A black string sandal on a studio backdrop SS' --seed 42 --output /outputs/sample.png
 ```
 
-GenEval accepted 77/80 single-object images and 13/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.80625**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluation
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model openfree_flux_string_sandal
 ```
+
+The evaluator appends the trigger to the first 100 GenEval prompts. It uses seeds 42–141 and scores the images against the original labels.
