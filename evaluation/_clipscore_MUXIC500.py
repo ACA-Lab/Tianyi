@@ -11,12 +11,13 @@ OUTPUT = Path("/outputs")
 MODEL = "stable_diffusion_3_5_large"
 
 
-def benchmark(module, dataset, prompts, first_seed):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--score-only", action="store_true")
-    parser.add_argument("--prepare", action="store_true", help=argparse.SUPPRESS)
-    args = parser.parse_args()
+def benchmark(module, dataset, prompts, first_seed, *, args=None):
+    if args is None:
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("--output-dir", type=Path)
+        parser.add_argument("--score-only", action="store_true")
+        parser.add_argument("--prepare", action="store_true", help=argparse.SUPPRESS)
+        args = parser.parse_args()
 
     if args.prepare:
         images = OUTPUT / "images"

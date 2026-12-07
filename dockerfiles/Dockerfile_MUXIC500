@@ -530,6 +530,15 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/autoawq
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.50 \
     transformers==4.50.0 tokenizers==0.21.0
 
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && package=/opt/tianyi/coco-caption/pycocoevalcap \
+    && mkdir -p "$package/bleu" "$package/cider" \
+    && for file in license.txt bleu/bleu.py bleu/bleu_scorer.py cider/cider.py cider/cider_scorer.py; do \
+        curl -fsSL "https://raw.githubusercontent.com/salaniz/pycocoevalcap/$COCO_CAPTION_REVISION/$file" -o "$package/$file" || exit 1; \
+    done \
+    && rm /tmp/video-sources.env
+
 # InstantID uses the CPU InsightFace runtime and the original SDXL pipeline.
 ARG INSTANTID_REVISION=2145b67f9607da6234702063692330185f374486
 RUN root=/opt/tianyi/instantid \
