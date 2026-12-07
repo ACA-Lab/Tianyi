@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("gemma_2_2b_it",))
+    parser.add_argument("--model", required=True, choices=("gemma_2_2b_it", "gemma_2b"))
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 

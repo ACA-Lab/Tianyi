@@ -16,4 +16,5 @@ Build the shared C500 image and select a render node. The evaluator uses the sam
 
 ```sh
 python3 -m evaluation.mmlu.evaluate_MUXIC500 --model gemma_2_2b_it
+python3 -m evaluation.mmlu.evaluate_MUXIC500 --model gemma_2b
 ```
