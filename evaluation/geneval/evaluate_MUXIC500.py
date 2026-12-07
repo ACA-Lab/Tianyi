@@ -124,6 +124,7 @@ def main():
             "longcat_image_dev",
             "lumina_next_sft",
             "majicmix_realistic_v6",
+            "mf_base",
             "midjourney_graffiti",
             "midjourney_papercut",
             "midjourney_paintart",
