@@ -875,3 +875,16 @@ RUN root=/opt/tianyi/hunyuan-video15 && mkdir -p "$root" \
         diffusers==0.35.0 peft==0.17.0 loguru==0.7.3 qwen-vl-utils==0.0.8 \
         tiktoken==0.14.0 openai==2.8.0 jiter==0.12.0 distro==1.9.0 sniffio==1.3.1 \
         imageio-ffmpeg==0.5.1
+
+ARG VIDEOCOF_REVISION=f45b8009616b3ef8e2024a7da585249b4c74fc2b
+COPY videocof.patch /tmp/
+RUN root=/opt/tianyi/videocof && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/knightyxp/VideoCoF/tar.gz/$VIDEOCOF_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/fast_infer.py' '*/config/wan2.1/wan_civitai.yaml' '*/videox_fun' '*/metric/compute_clip_score.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/videocof.patch \
+    && rm /tmp/videocof.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        decord==0.6.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+    && ln -s /opt/tianyi/hairfastgan/openai-clip/clip "$root/deps/clip" \
+    && ln -s /opt/tianyi/hunyuan-video15/deps/imageio_ffmpeg "$root/deps/imageio_ffmpeg"
