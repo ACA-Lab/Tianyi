@@ -12,10 +12,10 @@ from PIL import Image
 from safetensors.torch import load_file
 
 
-def load_model(model, repo_id, revision):
+def load_model(model, repo_id, revision, device="cuda:0"):
     checkpoint = hf_hub_download(repo_id, "model.safetensors", revision=revision)
     model.load_state_dict(load_file(checkpoint), strict=True)
-    return model.eval().to("cuda:0")
+    return model.eval().to(device)
 
 
 def load_images(paths):
@@ -46,10 +46,11 @@ def load_images(paths):
     )
 
 
-def run_requests(predict, requests):
+def run_requests(predict, requests, device="cuda:0"):
+    device = torch.device(device)
     for request in requests:
-        images = load_images(request["images"]).unsqueeze(0).to("cuda:0")
-        with torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
+        images = load_images(request["images"]).unsqueeze(0).to(device)
+        with torch.no_grad(), torch.amp.autocast(device.type, dtype=torch.bfloat16):
             result = predict(images)
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -76,12 +77,14 @@ def read_requests(description):
     return [{"images": args.images, "output": args.output}]
 
 
-def main():
+def main(device="cuda:0"):
     from pi3.models.pi3 import Pi3
 
     requests = read_requests(__doc__)
-    model = load_model(Pi3(), "yyfz233/Pi3", "ae722e7039287d0c8fde9f11f197f804f44b510c")
-    run_requests(model, requests)
+    model = load_model(
+        Pi3(), "yyfz233/Pi3", "ae722e7039287d0c8fde9f11f197f804f44b510c", device
+    )
+    run_requests(model, requests, device)
 
 
 if __name__ == "__main__":

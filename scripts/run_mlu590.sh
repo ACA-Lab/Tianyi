@@ -552,6 +552,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/slam3r:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --pi3)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/pi3:/opt/tianyi/vggt:/opt/tianyi/parquet19:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --mv-dust3r)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1

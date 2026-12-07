@@ -1,0 +1,27 @@
+--- a/pi3/models/layers/attention.py
++++ b/pi3/models/layers/attention.py
+@@ -337 +337,3 @@
+-        if q.dtype == torch.bfloat16:
++        if q.device.type == "mlu":
++            x = scaled_dot_product_attention(q, k, v)
++        elif q.dtype == torch.bfloat16:
+--- a/pi3/models/layers/pos_embed.py
++++ b/pi3/models/layers/pos_embed.py
+@@ -122,2 +122,5 @@
+-                inv_freq = 1.0 / (self.base ** (torch.arange(0, D, 2).float().to(device) / D))
+-                t = torch.arange(seq_len, device=device, dtype=inv_freq.dtype)
++                table_device = "cpu" if device.type == "mlu" else device
++                base = torch.as_tensor(self.base, dtype=torch.float32, device=table_device)
++                axis = torch.arange(0, D, 2, dtype=torch.float32, device=table_device)
++                inv_freq = 1.0 / (base ** (axis / D))
++                t = torch.arange(seq_len, device=table_device, dtype=inv_freq.dtype)
+@@ -126,2 +129,2 @@
+-                cos = freqs.cos() # (Seq, Dim)
+-                sin = freqs.sin()
++                cos = freqs.cos().to(device=device, dtype=dtype)
++                sin = freqs.sin().to(device=device, dtype=dtype)
+--- a/pi3/models/pi3.py
++++ b/pi3/models/pi3.py
+@@ -192 +192 @@
+-        with torch.amp.autocast(device_type='cuda', enabled=False):
++        with torch.amp.autocast(device_type=imgs.device.type, enabled=False):
