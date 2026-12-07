@@ -83,6 +83,7 @@ def main():
             "flux_ghibsky_illustration",
             "flux_lumiere_alpha",
             "flux_plushy_world",
+            "flux_rolls_royce_lora",
             "flux_srpo_rank128_rq",
             "fofr_flux_80s_cyberpunk",
             "future_diffusion",
