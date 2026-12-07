@@ -159,6 +159,12 @@ RUN . /tmp/model-sources.env \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 imageio==2.37.4 \
         kornia==0.7.2 kornia-rs==0.1.9 opencv-python-headless==4.9.0.80
 
+RUN root=/opt/tianyi/michelangelo \
+    && python3 -c 'from huggingface_hub import snapshot_download; snapshot_download("Maikou/Michelangelo", revision="8a69a699a63f6876b2948b2d771f136bb7d5c066", allow_patterns=["michelangelo/*", "LICENSE"], local_dir="/opt/tianyi/michelangelo")' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        einops==0.8.1 scipy==1.15.3 scikit-image==0.22.0 lazy-loader==0.4 \
+        trimesh==4.5.3 webdataset==0.2.86 braceexpand==0.1.7
+
 COPY qwen2vl-flux-a100.patch /tmp/
 RUN root=/opt/tianyi/qwen2vl-flux \
     && revision=57e049024e9924f9295624c7001d32ce18c4db96 \

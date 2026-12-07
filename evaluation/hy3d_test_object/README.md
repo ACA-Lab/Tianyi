@@ -7,3 +7,11 @@ python3 evaluation/hy3d_test_object/evaluate.py --model hunyuan3d_2mini_turbo
 The evaluator streams the selected rendering and watertight PLY from test chunk 1263. Both entries refer to object `ff3bce683a70342989a97de2811edc8fe1c01ef3f5bafd6778b625d97c4d3bb1`. The camera views are those listed in the model's configuration. [Public dataset](https://huggingface.co/datasets/tencent/HY3D-Bench/tree/61bf79ec51ea70a98a2ce1bba49240781ca6f4d0/full/test) · [Fixture](fixture.json)
 
 For each mesh the scorer samples 20,000 surface points with seed 42, centers the cloud on its bounding box and scales the diagonal to one. It runs up to 20 rigid ICP iterations with translation and rotation, then averages the two directed mean nearest-neighbor distances. The score covers one object. The generated GLB, directed distances and fitted transform appear in `outputs/<model>/hy3d_test_object/`.
+
+## MetaX C500
+
+Build the shared C500 image and select a render node. Michelangelo uses the front render `000.png` and seeds both reconstruction and surface sampling with 42. The evaluator writes `mesh.ply` and `metrics.json` to `outputs/michelangelo/hy3d_test_object_muxic500/`. [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model michelangelo
+```
