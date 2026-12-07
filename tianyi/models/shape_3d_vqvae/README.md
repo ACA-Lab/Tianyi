@@ -1,6 +1,6 @@
 # ShapeLLM-Omni 3DVQVAE
 
-The CUDA runner encodes an OBJ mesh as 64³ surface voxels and decodes it with the original 8,192-entry codebook in FP32. It writes the input occupancy, reconstructed occupancy and token indices to NPZ. [Model code](https://github.com/JAMESYJL/ShapeLLM-Omni/tree/b8c6cc05174942cb51944e9b23af951c84fbdc61) · [Checkpoint](https://huggingface.co/yejunliang23/3DVQVAE/tree/32f548827d77c57bb5ea13e26375449133ebc218)
+The CUDA runner encodes an OBJ mesh as 64³ surface voxels and decodes it with the original 8,192-entry codebook. The input occupancy uses FP32 and the model uses its native mix of FP32 and FP16. It writes the input occupancy, reconstructed occupancy and token indices to NPZ. [Model code](https://github.com/JAMESYJL/ShapeLLM-Omni/tree/b8c6cc05174942cb51944e9b23af951c84fbdc61) · [Checkpoint](https://huggingface.co/yejunliang23/3DVQVAE/tree/32f548827d77c57bb5ea13e26375449133ebc218)
 
 ```bash
 bash tianyi/models/shape_3d_vqvae/run.sh --mesh /outputs/mesh.obj --output /outputs/reconstruction.npz
