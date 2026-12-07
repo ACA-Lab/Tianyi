@@ -26,11 +26,13 @@ def main():
     args = parser.parse_args()
 
     output = args.output_dir or ROOT / "outputs" / args.model / "eth3d_scene_depth"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     pythonpath = "/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps"
     if args.model == "omnivggt":
         pythonpath = "/opt/tianyi/omnivggt"
     elif args.model == "vgg_ttt":
         pythonpath = "/opt/tianyi/vgg-ttt:/opt/tianyi/mapanything/deps"
+        env["DISABLE_PYTORCH_USE_FLASHATTN"] = "1"
     elif args.model == "dvlt":
         pythonpath = "/opt/tianyi/dvlt/src:/opt/tianyi/dvlt/deps"
     subprocess.run(
@@ -43,11 +45,7 @@ def main():
             "--output-dir",
             "/outputs",
         ],
-        env={
-            **os.environ,
-            "TIANYI_OUTPUT_DIR": str(output.resolve()),
-            "TIANYI_MUXI_PYTHONPATH": pythonpath,
-        },
+        env={**env, "TIANYI_MUXI_PYTHONPATH": pythonpath},
         check=True,
     )
 
