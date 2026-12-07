@@ -1,0 +1,15 @@
+datasets==3.6.0
+dill==0.3.8
+evaluate==0.4.3
+huggingface-hub==0.36.0
+multiprocess==0.70.16
+numpy==1.26.4
+pandas==2.3.3
+pyarrow==19.0.1
+pytablewriter==1.2.1
+rouge-score==0.1.2
+sacrebleu==2.6.0
+scikit-learn==1.5.2
+sqlitedict==2.1.0
+word2number==1.1
+xxhash==3.6.0

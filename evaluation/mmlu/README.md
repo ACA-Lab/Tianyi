@@ -9,3 +9,11 @@ python3 evaluation/mmlu/evaluate.py --model gemma_2_2b_it
 Each model config records its context length and chat-template settings. The harness uses BF16. Seeds default to 42. Qwen3-8B uses the recorded harness defaults of 0, 1234, 1234 and 1234. Batch size defaults to one. T5Gemma uses the recorded batch size of four. It writes all subject scores, the weighted group accuracy, and per-question JSONL logs beneath `outputs/<model>/mmlu`.
 
 Gemma 3 12B IT QAT runs five independent subject groups, each on one A100. The evaluator keeps separate harness logs per group and merges the correct answers across all questions into `shards-*/metrics.json`.
+
+## MetaX C500
+
+Build the shared C500 image and select a render node. The evaluator uses the same pinned harness and MMLU revision as A100 and saves the scores and per-question logs under `outputs/<model>/mmlu-muxic500/` by default. [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md)
+
+```sh
+python3 -m evaluation.mmlu.evaluate_MUXIC500 --model gemma_2_2b_it
+```
