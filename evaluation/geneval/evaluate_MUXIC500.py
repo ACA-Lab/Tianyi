@@ -118,6 +118,7 @@ def main():
             "longcat_image_dev",
             "lumina_next_sft",
             "majicmix_realistic_v6",
+            "midjourney_graffiti",
             "min_illust_background_diffusion",
             "mitsua_diffusion_cc0",
             "mitsua_diffusion_one",
