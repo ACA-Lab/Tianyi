@@ -12,4 +12,5 @@ On MetaX C500, set `MUXI_RENDER_DEVICE` and run the same benchmark with the C500
 
 ```sh
 python3 -m evaluation.set14_sr.evaluate_MUXIC500 --model animesharp_v4_x2
+python3 -m evaluation.set14_sr.evaluate_MUXIC500 --model animesharp_x4
 ```
