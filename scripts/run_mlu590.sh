@@ -536,6 +536,15 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/triposr:/opt/tianyi/triposr/deps:/opt/tianyi/comfy-ltx-video:/opt/tianyi/mvsplat/deps:/workspace)
         shift
+        shift
+        ;;
+    --hunyuanworld-mirror)
+        runtime=(--entrypoint /workspace/tianyi/models/hunyuanworld_mirror/author_source.sh
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/hunyuanworld-mirror:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        set -- --mlu590 /torch/venv3/pytorch/bin/python "$@"
         ;;
     --dvlt)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

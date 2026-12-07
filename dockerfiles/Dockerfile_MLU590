@@ -1790,6 +1790,8 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     && tar -xzf /tmp/triposr.tgz -C "$root" --strip-components=1 --wildcards '*/tsr' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/triposr-inference.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        PyMCubes==0.1.6 trimesh==4.4.9 gdown==5.2.0
+        PyMCubes==0.1.6 trimesh==4.4.9 gdown==5.2.0 \
+    && root=/opt/tianyi/hunyuanworld-mirror && mkdir -p "$root" \
+    && ln -s /opt/tianyi/mvsplat/deps/lightning_utilities "$root/"
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

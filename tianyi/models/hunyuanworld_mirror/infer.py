@@ -13,7 +13,7 @@ from src.models.models.worldmirror import WorldMirror
 from src.utils.inference_utils import prepare_images_to_tensor
 
 
-def load_model():
+def load_model(device="cuda"):
     checkpoint = json.loads(Path(__file__).with_name("config.json").read_text())[
         "checkpoint"
     ]
@@ -24,15 +24,16 @@ def load_model():
     )
     model = WorldMirror(**json.loads((source / "config.json").read_text()))
     model.load_state_dict(load_file(source / "model.safetensors"), strict=True)
-    return model.eval().cuda()
+    return model.eval().to(device)
 
 
 @torch.no_grad()
 def infer_scene(model, paths):
+    device = next(model.parameters()).device
     images = prepare_images_to_tensor(
         [str(path) for path in paths], target_size=518, resize_strategy="crop"
-    ).cuda()
-    with torch.autocast("cuda", dtype=torch.bfloat16):
+    ).to(device)
+    with torch.autocast(device.type, dtype=torch.bfloat16):
         predictions = model({"img": images}, cond_flags=[0, 0, 0], is_inference=True)
     names = [
         "depth",
@@ -51,7 +52,7 @@ def depth_maps(arrays):
     return arrays["depth"][0, ..., 0]
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", nargs="+", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -59,7 +60,7 @@ def main():
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)
-    arrays = infer_scene(load_model(), args.images)
+    arrays = infer_scene(load_model(device), args.images)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, **arrays)
 

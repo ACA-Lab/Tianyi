@@ -15,6 +15,7 @@ def main():
         required=True,
         choices=(
             "dvlt",
+            "hunyuanworld_mirror",
             "vgg_ttt",
             "omnivggt",
             "map_anything",
@@ -25,9 +26,12 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or Path("outputs") / args.model / "eth3d-mlu590"
-    runtime = {"dvlt": "--dvlt", "vgg_ttt": "--vgg-ttt", "omnivggt": "--omnivggt"}.get(
-        args.model, "--map-anything"
-    )
+    runtime = {
+        "hunyuanworld_mirror": "--hunyuanworld-mirror",
+        "dvlt": "--dvlt",
+        "vgg_ttt": "--vgg-ttt",
+        "omnivggt": "--omnivggt",
+    }.get(args.model, "--map-anything")
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
