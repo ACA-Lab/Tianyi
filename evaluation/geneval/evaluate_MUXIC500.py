@@ -154,6 +154,7 @@ def main():
             "sammod",
             "sana_sprint_0_6b_teacher",
             "sdxl_anime_v52",
+            "sdxl_base_0_9",
             "sdxl_lightning_4step_unet",
             "sdxl_yarn_art_style",
             "sdxs_1b",
