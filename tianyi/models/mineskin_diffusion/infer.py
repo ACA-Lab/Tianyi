@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import torch
 from diffusers import DDIMScheduler, UNet2DModel
 from PIL import Image
@@ -40,8 +41,8 @@ def main():
         for timestep in scheduler.timesteps:
             prediction = unet(output, timestep).sample
             output = scheduler.step(prediction, timestep, output).prev_sample
-        rgba = (output[0].permute(1, 2, 0).clamp(0, 1) * 255).to(torch.uint8)
-        Image.fromarray(rgba.cpu().numpy()).save(
+        rgba = np.clip(output[0].permute(1, 2, 0).cpu().numpy(), 0, 1)
+        Image.fromarray((rgba * 255).astype(np.uint8)).save(
             args.output_dir / f"sample_{index:03d}_seed_{seed}.png"
         )
 

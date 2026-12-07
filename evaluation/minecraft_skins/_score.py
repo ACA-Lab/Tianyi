@@ -1,5 +1,6 @@
 """Score the Mineskin outputs against the frozen RGBA reference textures."""
 
+import argparse
 import hashlib
 import io
 import json
@@ -48,6 +49,17 @@ def reference_images():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path, nargs="?")
+    parser.add_argument("--device", choices=("cuda", "cpu"))
+    args = parser.parse_args()
+    device = args.device
+    if device is None:
+        device = (
+            json.loads(args.config.read_text())["evaluation"]["device"]
+            if args.config
+            else "cuda"
+        )
     output = Path("/outputs")
     paths = sorted((output / "generated").glob("*.png"))
     if len(paths) != 100:
@@ -65,7 +77,7 @@ def main():
         "dataset_revision": REVISION,
         "reference_count": len(reference),
         "generated_count": len(generated),
-        **score(reference, torch.stack(generated)),
+        **score(reference, torch.stack(generated), device=device),
     }
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
 
