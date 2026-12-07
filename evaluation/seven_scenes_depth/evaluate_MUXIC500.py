@@ -6,15 +6,26 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+MODEL_PATHS = {
+    "loger": "/opt/tianyi/loger:/opt/tianyi/mapanything/deps",
+    "stream3r": "/opt/tianyi/stream3r",
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("loger",))
+    parser.add_argument("--model", required=True, choices=MODEL_PATHS)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
     output = args.output_dir or ROOT / "outputs" / args.model / "seven_scenes_depth"
+    env = {
+        **os.environ,
+        "TIANYI_OUTPUT_DIR": str(output.resolve()),
+        "TIANYI_MUXI_PYTHONPATH": MODEL_PATHS[args.model],
+    }
+    if args.model == "loger":
+        env["DISABLE_PYTORCH_USE_FLASHATTN"] = "1"
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
@@ -25,12 +36,7 @@ def main():
             "--output-dir",
             "/outputs",
         ],
-        env={
-            **os.environ,
-            "DISABLE_PYTORCH_USE_FLASHATTN": "1",
-            "TIANYI_OUTPUT_DIR": str(output.resolve()),
-            "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/loger:/opt/tianyi/mapanything/deps",
-        },
+        env=env,
         check=True,
     )
 

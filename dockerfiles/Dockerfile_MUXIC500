@@ -758,3 +758,11 @@ RUN root=/opt/tianyi/loger && mkdir -p "$root" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/loger' '*/README.md' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/loger-c500-backends.patch \
     && rm /tmp/loger-c500-backends.patch
+
+COPY model-sources.env stream3r-c500-camera.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/stream3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/NIRVANALAN/STream3R/tar.gz/$STREAM3R_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/stream3r' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stream3r-c500-camera.patch \
+    && rm /tmp/model-sources.env /tmp/stream3r-c500-camera.patch

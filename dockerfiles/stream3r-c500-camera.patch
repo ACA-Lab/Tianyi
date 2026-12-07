@@ -1,0 +1,24 @@
+--- a/stream3r/models/components/layers/attention.py
++++ b/stream3r/models/components/layers/attention.py
+@@ -18,0 +19,2 @@
++    fp32_math = False
++
+@@ -68 +70,6 @@
+-        if self.fused_attn:
++        if self.fp32_math and not self.training and attn_mask is not None and q.dtype == torch.float32:
++            # MACA fused attention cannot handle the masked FP32 camera path.
++            x, _ = torch.ops.aten._scaled_dot_product_attention_math.default(
++                q, k, v, attn_mask, 0.0, False
++            )
++        elif self.fused_attn:
+@@ -98,0 +106,4 @@
++class CameraAttention(Attention):
++    fp32_math = True
++
++
+--- a/stream3r/models/components/heads/camera_head.py
++++ b/stream3r/models/components/heads/camera_head.py
+@@ -12,0 +13 @@
++from stream3r.models.components.layers.attention import CameraAttention
+@@ -55,0 +57 @@
++                    attn_class=CameraAttention,
