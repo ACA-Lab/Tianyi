@@ -17,6 +17,7 @@ def main():
             "huggingnft_alpacadabraz",
             "huggingnft_azuki",
             "huggingnft_cryptoadz",
+            "huggingnft_cryptoskulls",
             "huggingnft_nftrex",
             "huggingnft_trippytoadznft",
         ),
@@ -43,7 +44,11 @@ def main():
         check=True,
     )
     command = [ROOT / "scripts/run_muxic500.sh"]
-    gpu_scored = ("huggingnft_alpacadabraz", "huggingnft_azuki")
+    gpu_scored = (
+        "huggingnft_alpacadabraz",
+        "huggingnft_azuki",
+        "huggingnft_cryptoskulls",
+    )
     device = "cuda" if args.model in gpu_scored else "cpu"
     if device == "cpu":
         command.append("--cpu")
