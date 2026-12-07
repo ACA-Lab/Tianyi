@@ -790,6 +790,18 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/mmlu-tr581:/opt/tianyi/mmlu:/workspace)
         shift
         ;;
+    --sv3d|--sv3d-score)
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python -e HOME=/hf-cache
+            -e PYTHONPATH=/opt/tianyi/sv3d:/opt/tianyi/sv3d/deps:/opt/tianyi/comfy-ltx:/workspace)
+        if [ "$1" = --sv3d-score ]; then
+            devices=()
+            runtime+=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        fi
+        shift
+        ;;
     --controlnet-union)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

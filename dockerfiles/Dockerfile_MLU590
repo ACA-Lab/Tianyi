@@ -32,6 +32,10 @@ ADD --checksum=sha256:22ad290bbbc8b48e5eb0612c0851f7b681a867f498a5dcf0f2fd3d4bf5
 ADD --checksum=sha256:c27dcdaf50e9fb5bbdf2bb529da357716372e19c6afab17d5350f3f0094aed4b \
     https://codeload.github.com/facebookresearch/dinov2/tar.gz/7764ea0f912e53c92e82eb78a2a1631e92725fc8 /mapanything-dino.tgz
 
+FROM scratch AS sv3d_source
+ADD --checksum=sha256:a6a35a8e217871c67132705fecf8b90bfed5ca438ff9bcb13abca11a15376d28 \
+    https://codeload.github.com/Stability-AI/generative-models/tar.gz/e8cd657656fa5d61688191730d0e03242bf4ed44 /sv3d.tgz
+
 FROM scratch AS shape_vqvae_source
 ADD --checksum=sha256:a7690a20fd9f2267a1dd6a20541a31f36222f617b4113a5076cf8521e7305c0a \
     https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/LICENSE /LICENSE
@@ -1476,6 +1480,9 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     --mount=type=bind,from=mapanything_source,source=/,target=/mapanything-source \
     --mount=type=bind,source=mapanything-local-dino.patch,target=/tmp/mapanything-local-dino.patch \
     --mount=type=bind,source=mapanything_MLU590.patch,target=/tmp/mapanything_MLU590.patch \
+    --mount=type=bind,from=sv3d_source,source=/sv3d.tgz,target=/tmp/sv3d.tgz \
+    --mount=type=bind,source=sv3d-a100.patch,target=/tmp/sv3d-a100.patch \
+    --mount=type=bind,source=sv3d_MLU590.patch,target=/tmp/sv3d_MLU590.patch \
     root=/opt/tianyi/medical-sr && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 \
         https://files.pythonhosted.org/packages/86/41/00a6b000f222f0fa4c6d9e1d6dcc9811a374cabb8abb9d408b77de39648c/basicsr-1.4.2.tar.gz \
@@ -1569,6 +1576,23 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && patch --fuzz=0 -d "$root" -p1 < /tmp/mapanything_MLU590.patch \
     && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/mapanything-local-dino.patch \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
-        'from mapanything.models import MapAnything; from mapanything.utils.image import load_images'
+        'from mapanything.models import MapAnything; from mapanything.utils.image import load_images' \
+    && root=/opt/tianyi/sv3d && mkdir -p "$root/deps" \
+    && tar -xzf /tmp/sv3d.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE-CODE' '*/model_licenses' '*/sgm' '*/scripts/sampling/simple_video_sample.py' \
+        '*/scripts/sampling/configs' '*/scripts/util/detection' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/sv3d-a100.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/sv3d_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pytorch-lightning==2.0.1 lightning-fabric==2.0.1 lightning-utilities==0.8.0 torchmetrics==1.4.3 \
+        invisible-watermark==0.2.0 pywavelets==1.6.0 fire==0.5.0 termcolor==2.5.0 \
+        imageio==2.37.2 imageio-ffmpeg==0.6.0 numpy==1.26.4 \
+        scikit-image==0.25.2 lazy-loader==0.4 tifffile==2025.5.10 kornia==0.9.0 kornia-rs==0.2.0 \
+    && ln -s /opt/tianyi/diffbir-v1/deps/open_clip* "$vbench_packages"/timm* \
+        /opt/tianyi/sd-image-conditioned/clip /opt/tianyi/zero123/gdown* /opt/tianyi/zero123/bs4 \
+        /opt/tianyi/zero123/soupsieve /opt/tianyi/zero123/socks.py \
+        /opt/tianyi/mapanything/deps/omegaconf /opt/tianyi/mapanything/deps/antlr4 "$root/deps/" \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
+        'import clip, gdown; from scripts.sampling.simple_video_sample import sample'
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
