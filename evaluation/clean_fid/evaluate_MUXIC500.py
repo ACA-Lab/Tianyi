@@ -20,6 +20,7 @@ def main():
             "ddpm_colage",
             "ddpo_aesthetic_celebahq",
             "diffusion_aurora_256",
+            "fastgan_anime_face",
             "google_ddpm_bedroom",
             "google_ddpm_cat",
             "google_ddpm_celebahq",
