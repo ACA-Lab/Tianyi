@@ -104,6 +104,7 @@ def main():
             "hassanblend_1_5_1_2",
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
+            "hitokomoru_diffusion",
             "hitokomoru_diffusion_v2",
             "illustrious_xl_v1_0",
             "inkpunk_diffusion",
