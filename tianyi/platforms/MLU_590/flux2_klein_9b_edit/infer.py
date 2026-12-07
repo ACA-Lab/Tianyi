@@ -4,23 +4,16 @@ from functools import partial
 from pathlib import Path
 
 import torch_mlu  # noqa: F401
-from diffusers.models.transformers.transformer_flux2 import Flux2PosEmbed
 
 from tianyi.models.flux2_klein.model import edit, load_pipeline
 from tianyi.models.image_to_image import run_cli
+from tianyi.platforms.MLU_590.flux2_klein import use_cpu_positions
 from tianyi.platforms.MLU_590.precision import set_precision
-
-native_positions = Flux2PosEmbed.forward
-
-
-def cpu_positions(position_embed, ids):
-    values = native_positions(position_embed, ids.cpu())
-    return tuple(value.to(ids.device) for value in values)
 
 
 def load_model(config):
     set_precision()
-    Flux2PosEmbed.forward = cpu_positions
+    use_cpu_positions()
     return load_pipeline(config, offload_device="mlu:0")
 
 
