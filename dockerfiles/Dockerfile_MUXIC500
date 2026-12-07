@@ -563,6 +563,15 @@ RUN root=/opt/tianyi/vggt && mkdir -p "$root" \
         "vggt-$VGGT_REVISION/vggt" "vggt-$VGGT_REVISION/LICENSE.txt" \
     && rm /tmp/vggt.tgz
 
+# Keep the Real-ESRGAN inference modules independent of training imports.
+RUN root=/opt/tianyi/medical-sr \
+    && python3 -m pip install --no-cache-dir --no-deps --no-build-isolation \
+        --target "$root" basicsr==1.4.2 realesrgan==0.3.0 \
+    && sed -i '/^from .* import \*$/d' "$root/basicsr/__init__.py" \
+    && sed -i '/^_arch_modules = /d' "$root/basicsr/archs/__init__.py" \
+    && printf '%s\n' 'from .logger import get_root_logger' 'from .misc import scandir' > "$root/basicsr/utils/__init__.py" \
+    && printf '%s\n' 'from .utils import RealESRGANer' > "$root/realesrgan/__init__.py"
+
 ARG LUCIDFUSION_REVISION=b3fc905bbd809f4beb62f230cb013a477e6d163e
 COPY lucidfusion-muxic500.patch /tmp/
 RUN root=/opt/tianyi/lucidfusion \
