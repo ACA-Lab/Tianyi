@@ -4133,7 +4133,8 @@ RUN --mount=type=bind,from=transformer_engine_artifacts,source=/opt/te-wheels,ta
     && /opt/python310/bin/python -m pip install --no-deps --target "$root" \
         transformer-engine==1.13.0 transformer-engine-cu12==1.13.0 /tmp/te-wheels/*.whl \
     && ln -s "$nvidia/cudnn/lib/libcudnn.so.9" "$root/libcudnn.so" \
-    && PYTHONPATH="$root" LD_LIBRARY_PATH="$root:$nvidia/cudnn/lib:$nvidia/cuda_nvrtc/lib:$nvidia/cublas/lib:$nvidia/cuda_runtime/lib" \
+    && CUDA_HOME="$nvidia/cuda_nvrtc" PYTHONPATH="$root" \
+        LD_LIBRARY_PATH="$root:$nvidia/cudnn/lib:$nvidia/cuda_nvrtc/lib:$nvidia/cublas/lib:$nvidia/cuda_runtime/lib" \
         /opt/python310/bin/python -c "import torch, transformer_engine.pytorch; assert hasattr(torch.ops.tex_ts, 'rmsnorm_fwd_inf_ts')"
 LABEL io.github.aca-lab.tianyi.harmonizer=1
 

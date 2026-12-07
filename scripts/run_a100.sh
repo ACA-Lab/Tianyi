@@ -496,7 +496,7 @@ case "$profile" in
                 else
                     runtime_env=(-e PYTHONPATH="$te" -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
                 fi
-                runtime_env+=(-e LD_LIBRARY_PATH="$libs")
+                runtime_env+=(-e CUDA_HOME="$nvidia/cuda_nvrtc" -e LD_LIBRARY_PATH="$libs")
                 ;;
             a100-cu124-void|a100-cu124-void-score)
                 required_label=io.github.aca-lab.tianyi.void
