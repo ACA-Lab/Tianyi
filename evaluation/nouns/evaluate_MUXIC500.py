@@ -24,6 +24,7 @@ def main():
             "huggingnft_hapeprime",
             "huggingnft_mini_mutants",
             "huggingnft_nftrex",
+            "huggingnft_theshiboshis",
             "huggingnft_trippytoadznft",
         ),
         required=True,
