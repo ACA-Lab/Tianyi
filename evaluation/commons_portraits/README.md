@@ -10,6 +10,7 @@ On MetaX C500, set `MUXI_RENDER_DEVICE` and run the C500 inference module on the
 
 ```sh
 python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model clearreality_v1
+python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model ultrasharp
 ```
 
 For 4× super-resolution, Pillow downsamples each reference to 128 × 128 using bicubic interpolation. The evaluator scores each 512 × 512 reconstruction after rounding to 8-bit RGB. PSNR covers every channel and pixel. SSIM uses a Gaussian window with sigma 1.5 and population covariance. The output directory contains 96 PNGs, per-image scores, and the mean and median of each metric.
