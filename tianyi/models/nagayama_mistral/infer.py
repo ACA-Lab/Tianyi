@@ -41,9 +41,13 @@ def complete(tokenizer, model, question, seed):
     )
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--seed", type=int, default=1316)
     args = parser.parse_args()
     print(complete(*load(), args.prompt, args.seed))
+
+
+if __name__ == "__main__":
+    main()
