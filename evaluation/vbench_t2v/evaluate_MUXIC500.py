@@ -9,6 +9,7 @@ from pathlib import Path
 from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 FRAMES = {
+    "cinescale_1_3b": 17,
     "cogvideox_disney_3000": 49,
     "modelscope_damo_t2v_native": 16,
     "wan21_native_t2v_1_3b": 81,
@@ -26,8 +27,13 @@ def main():
 
     output = args.output_dir or ROOT / "outputs" / args.model / "vbench-t2v15-muxic500"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    cpu_score = args.model in {"cogvideox_disney_3000", "wan21_native_t2v_1_3b"}
+    cpu_score = args.model in {
+        "cinescale_1_3b",
+        "cogvideox_disney_3000",
+        "wan21_native_t2v_1_3b",
+    }
     wan = args.model == "wan21_t2v_1_3b"
+    cinescale = args.model == "cinescale_1_3b"
     if not args.score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
         prompts = None
@@ -52,7 +58,12 @@ def main():
             "--expected-frames",
             str(FRAMES[args.model]),
             *(["--device", "cpu"] if cpu_score else []),
-            *(["--framewise-background"] if wan else []),
+            *(["--framewise-background"] if wan or cinescale else []),
+            *(
+                ["--metric-name", "vbench_macro_mean_16_proxy_17f_1of5"]
+                if cinescale
+                else []
+            ),
         ],
         env=env,
         check=True,
