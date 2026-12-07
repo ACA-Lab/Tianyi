@@ -225,6 +225,7 @@ def main():
             "z_image",
             "z_image_fun_distill_4step",
             "z_image_turbo",
+            "z_image_turbo_sdnq_uint4",
             "zipatrious_xl_v1_0b",
         ),
     )
