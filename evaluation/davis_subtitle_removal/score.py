@@ -62,9 +62,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--platform", choices=["a100", "mlu590"], default="a100")
     args = parser.parse_args()
     torch.set_num_threads(4)
-    infer = import_module(f"tianyi.models.{args.model}.infer")
+    models = (
+        "tianyi.platforms.MLU_590" if args.platform == "mlu590" else "tianyi.models"
+    )
+    infer = import_module(f"{models}.{args.model}.infer")
     model = infer.load_model()
     per_clip = []
     with (args.output_dir / "frames.jsonl").open("w") as log:

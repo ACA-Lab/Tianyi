@@ -1570,6 +1570,13 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --clear-cogvideox)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python --device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/clear-cogvideox:/opt/tianyi/kiwi-edit:/workspace
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
+        shift
+        ;;
     --hunyuan-video-diffusers)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python --device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/imgedit:/opt/tianyi/flux2:/workspace

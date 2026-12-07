@@ -2052,6 +2052,22 @@ RUN root=/opt/tianyi/t2i-adapter-canny-sdxl \
     && sed -i 's/q = torch.randn((1, 2, 40), device="cuda", dtype=dtype)/q = torch.randn((1, 2, 40), device=device, dtype=dtype)/' "$attention" \
     && echo '95fb11aae543e3bcda85674bdca9dd2267330f478b7f4000f41c9e8f3f10cca1  '"$attention" | sha256sum -c -
 
+ARG CLEAR_REVISION=3cd19a2cfbc76bc7b066f6132b688327da10007e
+RUN root=/opt/tianyi/clear-cogvideox \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==1.0.1 diffusers==0.31.0 peft==0.13.2 transformers==4.46.3 tokenizers==0.20.3 \
+    && echo 'b98cefd7c49fbef729748e27213f3e6f573f9ddc026250d7c885bee93e349de0  '"$root/transformers/models/t5/modeling_t5.py" | sha256sum -c - \
+    && sed -i '/^    from apex.normalization import FusedRMSNorm$/c\    raise ImportError' "$root/transformers/models/t5/modeling_t5.py" \
+    && sed -i 's/^_xformers_available = importlib.util.find_spec.*$/_xformers_available = False/' "$root/diffusers/utils/import_utils.py" \
+    && source="https://raw.githubusercontent.com/silent-commit/CLEAR/$CLEAR_REVISION" \
+    && curl -4fsSL --connect-timeout 10 --max-time 60 --retry 3 "$source/CLEAR-CogVideoX/inference_cogvideox_clear.py" -o "$root/inference_cogvideox_clear.py" \
+    && echo '96f07de95fa58768aa152946c5963691824deba8eea51cae785e504293d6f9cf  '"$root/inference_cogvideox_clear.py" | sha256sum -c - \
+    && curl -4fsSL --connect-timeout 10 --max-time 60 --retry 3 "$source/LICENSE" -o "$root/LICENSE" \
+    && apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/* \
+    && PYTHONPATH="$root:/opt/tianyi/kiwi-edit" "$MLU_PYTHON" -c \
+        'import decord; from inference_cogvideox_clear import denoise_chunk; from transformers.models.t5.modeling_t5 import T5LayerNorm; assert T5LayerNorm.__module__ == "transformers.models.t5.modeling_t5"'
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
