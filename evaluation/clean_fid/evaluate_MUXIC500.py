@@ -30,6 +30,7 @@ def main():
             "google_ddpm_ema_cat",
             "google_ddpm_ema_celebahq",
             "google_ddpm_ema_church",
+            "huggan_stylegan_cat",
             "latent_32_ga8",
             "modern_architecture_32",
             "ncsnpp_bedroom",

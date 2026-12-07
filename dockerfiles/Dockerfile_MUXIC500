@@ -147,6 +147,13 @@ RUN source=https://raw.githubusercontent.com/nftblackmagic/catvton-flux/59dd1653
 
 COPY diffree-c500.patch model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
+    && mkdir -p /opt/tianyi/genforce \
+    && curl -fsSL "https://codeload.github.com/genforce/genforce/tar.gz/${GENFORCE_COMMIT}" -o /tmp/genforce.tar.gz \
+    && tar -xzf /tmp/genforce.tar.gz --strip-components=1 -C /opt/tianyi/genforce \
+        "genforce-${GENFORCE_COMMIT}/models" "genforce-${GENFORCE_COMMIT}/LICENSE" \
+    && rm /tmp/genforce.tar.gz
+
+RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/diffree \
     && mkdir -p "$root/k_diffusion" \
     && curl -fsSL "https://codeload.github.com/OpenGVLab/Diffree/tar.gz/$DIFFREE_REVISION" -o /tmp/diffree.tgz \
