@@ -105,6 +105,7 @@ def main():
             "majicmix_realistic_v6",
             "min_illust_background_diffusion",
             "mitsua_diffusion_cc0",
+            "mitsua_diffusion_one",
             "nitrofusion_realism",
             "openfree_flux_korea_palace",
             "openjourney",
