@@ -13,7 +13,7 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("omnivggt", "map_anything", "map_anything_apache"),
+        choices=("omnivggt", "map_anything", "map_anything_apache", "map_anything_v1"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
