@@ -303,6 +303,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dsine:/workspace)
         shift
         ;;
+    --mvsplat)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/mvsplat:/opt/tianyi/mvsplat/deps:/workspace)
+        shift
+        ;;
     --wav2vec2)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/mast3r/deps:/workspace

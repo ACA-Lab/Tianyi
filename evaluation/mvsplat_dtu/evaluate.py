@@ -126,7 +126,7 @@ def score(cases, assets, predictions, output):
     }
 
 
-def main():
+def main(renderer=render):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument(
@@ -144,7 +144,7 @@ def main():
     if predictions is None:
         dataset = output / "dataset"
         create_chunk(cases, assets, dataset)
-        predictions = render(dataset, output / "predictions")
+        predictions = renderer(dataset, output / "predictions")
 
     metrics = json.dumps(score(cases, assets, predictions, output), indent=2)
     (output / "metrics.json").write_text(metrics + "\n")

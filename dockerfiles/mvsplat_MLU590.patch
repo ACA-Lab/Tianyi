@@ -1,0 +1,5 @@
+--- a/src/model/decoder/cuda_splatting.py
++++ b/src/model/decoder/cuda_splatting.py
+@@ -5 +5 @@
+-from diff_gaussian_rasterization import (
++from tianyi.platforms.MLU_590.mvsplat.rasterizer import (

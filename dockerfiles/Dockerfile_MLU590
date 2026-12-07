@@ -14,6 +14,10 @@ FROM scratch AS dsine_source
 ADD --checksum=sha256:dbe5e176e49cd89493c9362397e7663854c213a06525190b7d7514909e847a5b \
     https://codeload.github.com/baegwangbin/DSINE/tar.gz/ef0c2afa32b4dd19cb8ca4567c652802cd92591c /dsine.tgz
 
+FROM scratch AS mvsplat_source
+ADD --checksum=sha256:3e0b9d0d681ce7eec4803522751e1e96b6c0d3dcde21c4877db8e7c26d359bd3 \
+    https://codeload.github.com/donydchen/mvsplat/tar.gz/01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01 /mvsplat.tgz
+
 FROM scratch AS shape_vqvae_source
 ADD --checksum=sha256:a7690a20fd9f2267a1dd6a20541a31f36222f617b4113a5076cf8521e7305c0a \
     https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/LICENSE /LICENSE
@@ -1448,6 +1452,9 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     --mount=type=bind,from=zero123_source,source=/zero123.tgz,target=/tmp/zero123.tgz \
     --mount=type=bind,source=zero123-inference.patch,target=/tmp/zero123-inference.patch \
     --mount=type=bind,source=zero123_MLU590.patch,target=/tmp/zero123_MLU590.patch \
+    --mount=type=bind,from=mvsplat_source,source=/mvsplat.tgz,target=/tmp/mvsplat.tgz \
+    --mount=type=bind,source=mvsplat-inference.patch,target=/tmp/mvsplat-inference.patch \
+    --mount=type=bind,source=mvsplat_MLU590.patch,target=/tmp/mvsplat_MLU590.patch \
     root=/opt/tianyi/medical-sr && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 \
         https://files.pythonhosted.org/packages/86/41/00a6b000f222f0fa4c6d9e1d6dcc9811a374cabb8abb9d408b77de39648c/basicsr-1.4.2.tar.gz \
@@ -1491,6 +1498,23 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && tar -xzf /tmp/dsine.tgz -C "$root" --strip-components=1 --wildcards '*/models' '*/utils' '*/LICENSE' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/dsine_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" geffnet==1.0.2 \
-    && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from models.dsine.v02 import DSINE_v02'
+    && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from models.dsine.v02 import DSINE_v02' \
+    && root=/opt/tianyi/mvsplat && mkdir -p "$root" \
+    && printf '%s  %s\n' 3e0b9d0d681ce7eec4803522751e1e96b6c0d3dcde21c4877db8e7c26d359bd3 /tmp/mvsplat.tgz | sha256sum -c - \
+    && tar -xzf /tmp/mvsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' '*/LICENSE' \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/mvsplat-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mvsplat_MLU590.patch \
+    && apt-get update -qq && apt-get install -y --no-install-recommends libarchive-tools \
+    && rm -rf /var/lib/apt/lists/* \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        numpy==1.26.4 scipy==1.14.1 pillow==11.0.0 scikit-image==0.23.2 lazy-loader==0.4 \
+        networkx==3.4.2 tifffile==2025.5.10 imageio==2.34.1 imageio-ffmpeg==0.6.0 \
+        pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 hydra-core==1.3.2 \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 jaxtyping==0.2.28 beartype==0.18.5 \
+        dacite==1.8.1 e3nn==0.5.1 opt-einsum==3.4.0 opt-einsum-fx==0.1.4 lpips==0.1.4 plyfile==1.0.3 \
+        moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 colorspacious==1.1.2 \
+        matplotlib==3.10.8 svg.py==1.4.3 sk-video==1.1.10 tabulate==0.9.0 \
+        wandb==0.20.1 colorama==0.4.6 protobuf==6.33.5 gitpython==3.1.45 gitdb==4.0.12 smmap==5.0.2 \
+        sentry-sdk==2.35.2 setproctitle==1.3.6
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
