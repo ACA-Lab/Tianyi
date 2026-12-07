@@ -42,6 +42,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model boogu_image_01_turbo_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model canopus_flux_face_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nerijs_flux_dark_fantasy
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model canopus_flux_ultrarealism_2
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cats_musical_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_v6
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model common_canvas_xl_c
