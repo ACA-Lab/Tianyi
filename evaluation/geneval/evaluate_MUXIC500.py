@@ -145,6 +145,7 @@ def main():
             "ssd_1b",
             "ssd_1b_anime_v2",
             "stable_diffusion_v1_4",
+            "timeless_diffusion",
             "toonimies_2_5d",
             "tron_legacy_diffusion",
             "valorant_diffusion",
