@@ -15,4 +15,5 @@ Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 ```sh
 python3 -m evaluation.eth3d_scene_depth.evaluate_MUXIC500 --model map_anything
 python3 -m evaluation.eth3d_scene_depth.evaluate_MUXIC500 --model map_anything_apache
+python3 -m evaluation.eth3d_scene_depth.evaluate_MUXIC500 --model map_anything_v1
 ```
