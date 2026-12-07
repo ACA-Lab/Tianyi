@@ -719,3 +719,10 @@ COPY diffusers019-hub.patch /tmp/diffusers019-hub.patch
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers019 diffusers==0.19.3 \
     && patch -p1 --fuzz=0 -d /opt/tianyi/diffusers019 < /tmp/diffusers019-hub.patch \
     && rm /tmp/diffusers019-hub.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/streamvggt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/wzzheng/StreamVGGT/tar.gz/$STREAMVGGT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards --exclude='*/__pycache__/*' '*/src/streamvggt' '*/LICENSE.txt' \
+    && rm /tmp/model-sources.env
