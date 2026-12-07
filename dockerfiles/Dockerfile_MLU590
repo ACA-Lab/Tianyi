@@ -14,6 +14,10 @@ FROM scratch AS dsine_source
 ADD --checksum=sha256:dbe5e176e49cd89493c9362397e7663854c213a06525190b7d7514909e847a5b \
     https://codeload.github.com/baegwangbin/DSINE/tar.gz/ef0c2afa32b4dd19cb8ca4567c652802cd92591c /dsine.tgz
 
+FROM scratch AS windowseat_source
+ADD --checksum=sha256:e180760c8dd0f259c1df46d619a7903460af7f937f6d9f55962cd3bc96a62ffb \
+    https://codeload.github.com/huawei-bayerlab/windowseat-reflection-removal/tar.gz/e5ccbebd583ba53f385092ff5cb02898f1645709 /windowseat.tgz
+
 FROM scratch AS fast3r_source
 ADD --checksum=sha256:04ba95b5263119e8efe6477fd026c41442bd55e4f4b2d32a7b40e12b7cbab499 \
     https://codeload.github.com/facebookresearch/fast3r/tar.gz/33104d4b5b8df43795ecded236194958bbdac572 /fast3r.tgz
@@ -1665,5 +1669,13 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
         /opt/tianyi/mapanything/deps/omegaconf /opt/tianyi/mapanything/deps/antlr4 "$root/deps/" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
         'import clip, gdown; from scripts.sampling.simple_video_sample import sample'
+
+RUN --mount=type=bind,from=windowseat_source,source=/windowseat.tgz,target=/tmp/windowseat.tgz \
+    --mount=type=bind,source=windowseat_MLU590.patch,target=/tmp/windowseat_MLU590.patch \
+    root=/opt/tianyi/windowseat && mkdir -p "$root" \
+    && tar -xzf /tmp/windowseat.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/windowseat_inference.py' '*/windowseat_reproducibility.py' '*/LICENSE.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/windowseat_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" piq==0.8.0
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

@@ -1007,6 +1007,19 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --windowseat)
+        second=${MLU_CARD2:-1}
+        if [ "$card" = "$second" ]; then
+            echo "WindowSeat requires two different MLU cards" >&2
+            exit 2
+        fi
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            --device "/dev/cambricon_dev$second:/dev/cambricon_dev1"
+            --device "/dev/cambricon_ipcm$second:/dev/cambricon_ipcm1"
+            -e MLU_VISIBLE_DEVICES=0,1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/windowseat:/opt/tianyi/flux-layout:/opt/tianyi/magicquill:/opt/tianyi/zero123:/opt/tianyi/sv3d/deps:/opt/tianyi/mvsplat/deps:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --qwen-edit-dual)
         second=${MLU_CARD2:-1}
         if [ "$card" = "$second" ]; then
