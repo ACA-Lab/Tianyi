@@ -27,6 +27,7 @@ def main():
             "anything_v3",
             "anything_v3_1",
             "anything_v4_5",
+            "aom3_hll4_final",
             "artiwaifu_diffusion_1_0",
             "aura_flow",
             "aura_flow_v0_2",

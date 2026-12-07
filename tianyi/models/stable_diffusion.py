@@ -49,12 +49,15 @@ def load_single_file(
             torch_dtype=torch.float16,
             local_files_only=True,
         )
+    clip_in_root = config.get("clip_in_root", False)
     encoder = download_component(
-        config["clip"], "text_encoder", ["config.json", "model.safetensors"]
+        config["clip"],
+        None if clip_in_root else "text_encoder",
+        ["config.json", "model.safetensors"],
     )
     tokens = download_component(
         config.get("clip_tokenizer", config["clip"]),
-        "tokenizer",
+        None if clip_in_root else "tokenizer",
         [
             "vocab.json",
             "merges.txt",
