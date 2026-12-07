@@ -1677,17 +1677,16 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
 RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/pixelsplat.tgz \
     --mount=type=bind,source=pixelsplat-inference.patch,target=/tmp/pixelsplat-inference.patch \
     --mount=type=bind,source=mvsplat_MLU590.patch,target=/tmp/mvsplat_MLU590.patch \
+    --mount=type=bind,from=windowseat_source,source=/windowseat.tgz,target=/tmp/windowseat.tgz \
+    --mount=type=bind,source=windowseat_MLU590.patch,target=/tmp/windowseat_MLU590.patch \
     root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
     && printf '%s  %s\n' 29db13c995c3bc9df743b96cdd612c29a0d368cd25536605e41208694c9676ef /tmp/pixelsplat.tgz | sha256sum -c - \
     && tar -xzf /tmp/pixelsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' \
     && ln -s /opt/dino "$root/dino" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/pixelsplat-inference.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/mvsplat_MLU590.patch \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" jaxtyping==0.2.31 plyfile==1.1.5
-
-RUN --mount=type=bind,from=windowseat_source,source=/windowseat.tgz,target=/tmp/windowseat.tgz \
-    --mount=type=bind,source=windowseat_MLU590.patch,target=/tmp/windowseat_MLU590.patch \
-    root=/opt/tianyi/windowseat && mkdir -p "$root" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" jaxtyping==0.2.31 plyfile==1.1.5 \
+    && root=/opt/tianyi/windowseat && mkdir -p "$root" \
     && tar -xzf /tmp/windowseat.tgz -C "$root" --strip-components=1 --wildcards \
         '*/windowseat_inference.py' '*/windowseat_reproducibility.py' '*/LICENSE.txt' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/windowseat_MLU590.patch \
