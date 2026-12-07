@@ -694,6 +694,19 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/apple-sharp/src:/opt/tianyi/apple-sharp:/opt/tianyi/apple-sharp/deps:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --object-vggt)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e PYTHONPATH=/opt/tianyi/object-vggt:/opt/tianyi/parquet19:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
+    --dora-object-eval)
+        devices=()
+        runtime=(-e PYOPENGL_PLATFORM=egl -e LIBGL_ALWAYS_SOFTWARE=1
+            -e TORCH_DEVICE_BACKEND_AUTOLOAD=0 -e MLU_VISIBLE_DEVICES=
+            -e PYTHONPATH=/opt/tianyi/dora-render:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --vggt-1b)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

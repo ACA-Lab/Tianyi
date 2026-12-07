@@ -2013,6 +2013,21 @@ RUN --mount=type=bind,source=threedtopia-xl_MLU590.patch,target=/tmp/threedtopia
     && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/threedtopia-xl_MLU590.patch \
     && rm /tmp/3dtopia-xl.tgz
 
+ARG OBJECT_VGGT_REVISION=f6720923260927333e22761fa722144d214733d9
+RUN --mount=type=bind,source=object-vggt_MLU590.patch,target=/tmp/object-vggt_MLU590.patch \
+    root=/opt/tianyi/object-vggt && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/GAP-LAB-CUHK-SZ/ReconViaGen/tar.gz/$OBJECT_VGGT_REVISION" -o /tmp/object-vggt.tgz \
+    && echo '0e3a1c5620d5210075433addef2e44b0655a044635920489a7285902af842439  /tmp/object-vggt.tgz' | sha256sum -c - \
+    && source="ReconViaGen-$OBJECT_VGGT_REVISION" \
+    && tar -xzf /tmp/object-vggt.tgz -C "$root" --strip-components=3 "$source/wheels/vggt/vggt" \
+    && tar -xzf /tmp/object-vggt.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/object-vggt_MLU590.patch \
+    && rm /tmp/object-vggt.tgz \
+    && apt-get update && apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri \
+    && rm -rf /var/lib/apt/lists/* \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/dora-render \
+        pyrender==0.1.45 PyOpenGL==3.1.10 pyglet==2.1.19 freetype-py==2.5.1 trimesh==4.4.9 remotezip==0.12.3
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
