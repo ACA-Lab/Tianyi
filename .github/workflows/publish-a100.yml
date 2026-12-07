@@ -20,6 +20,10 @@ on:
         description: Space-separated targets to rebuild when reusing native artifacts
         type: string
         default: ''
+      native_only:
+        description: Publish native artifacts without assembling the runtime image
+        type: boolean
+        default: false
       assembly_runner:
         description: Runner label for CUDA 12.4 assembly and publication
         type: string
@@ -30,7 +34,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: publish-a100-${{ inputs.cuda }}
+  group: publish-a100-${{ inputs.cuda }}${{ inputs.native_only && '-native' || '' }}
 
 jobs:
   plan:
@@ -98,7 +102,7 @@ jobs:
 
   publish:
     needs: [plan, build-cuda-extensions]
-    if: ${{ !cancelled() && (inputs.cuda == 'cu117' || (inputs.assembly_digest == '' && needs.plan.result == 'success' && (needs.build-cuda-extensions.result == 'success' || (inputs.reuse_native_artifacts && needs.build-cuda-extensions.result == 'skipped')))) }}
+    if: ${{ !cancelled() && !inputs.native_only && (inputs.cuda == 'cu117' || (inputs.assembly_digest == '' && needs.plan.result == 'success' && (needs.build-cuda-extensions.result == 'success' || (inputs.reuse_native_artifacts && needs.build-cuda-extensions.result == 'skipped')))) }}
     runs-on: ${{ inputs.cuda == 'cu124' && inputs.assembly_runner || 'ubuntu-latest' }}
     env:
       IMAGE: ghcr.io/aca-lab/tianyi:a100-${{ inputs.cuda }}
@@ -170,7 +174,7 @@ jobs:
 
   publish-cu124:
     needs: publish
-    if: ${{ !cancelled() && inputs.cuda == 'cu124' && (needs.publish.result == 'success' || inputs.assembly_digest != '') }}
+    if: ${{ !cancelled() && !inputs.native_only && inputs.cuda == 'cu124' && (needs.publish.result == 'success' || inputs.assembly_digest != '') }}
     runs-on: ${{ inputs.assembly_runner || 'ubuntu-latest' }}
     env:
       IMAGE: ghcr.io/aca-lab/tianyi:a100-cu124
