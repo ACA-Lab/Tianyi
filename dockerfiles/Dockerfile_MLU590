@@ -26,6 +26,10 @@ FROM scratch AS da3_source
 ADD --checksum=sha256:98aa2dd53ab44b96cef5190ae4841c6ae51797d099b784e08e12a1a55bd3a69b \
     https://codeload.github.com/ByteDance-Seed/Depth-Anything-3/tar.gz/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4 /da3.tgz
 
+FROM scratch AS pid_source
+ADD --checksum=sha256:826c14e769074f7a970cbdbf87f44282f593a3ba01eed7435d6c367a3aed88bc \
+    https://codeload.github.com/nv-tlabs/PiD/tar.gz/2c8814c2b91cc41a2be7809962c891e0d0ccff5f /pid.tgz
+
 FROM scratch AS mapanything_source
 ADD --checksum=sha256:22ad290bbbc8b48e5eb0612c0851f7b681a867f498a5dcf0f2fd3d4bf5713d3b \
     https://codeload.github.com/facebookresearch/map-anything/tar.gz/3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9 /mapanything.tgz
@@ -1477,6 +1481,9 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     --mount=type=bind,from=mvsplat_source,source=/mvsplat.tgz,target=/tmp/mvsplat.tgz \
     --mount=type=bind,source=mvsplat-inference.patch,target=/tmp/mvsplat-inference.patch \
     --mount=type=bind,source=mvsplat_MLU590.patch,target=/tmp/mvsplat_MLU590.patch \
+    --mount=type=bind,from=pid_source,source=/pid.tgz,target=/tmp/pid.tgz \
+    --mount=type=bind,source=pid-inference.patch,target=/tmp/pid-inference.patch \
+    --mount=type=bind,source=pid_MLU590.patch,target=/tmp/pid_MLU590.patch \
     --mount=type=bind,from=mapanything_source,source=/,target=/mapanything-source \
     --mount=type=bind,source=mapanything-local-dino.patch,target=/tmp/mapanything-local-dino.patch \
     --mount=type=bind,source=mapanything_MLU590.patch,target=/tmp/mapanything_MLU590.patch \
@@ -1564,6 +1571,20 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
         transformers==4.50.0 sentencepiece==0.2.0 regex==2024.11.6 \
     && PYTHONPATH="$root:/opt/tianyi/mmlu-tr451:/opt/tianyi/parquet19:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
         'from lm_eval.models.huggingface import HFLM; from transformers import Gemma3ForCausalLM' \
+    && root=/opt/tianyi/pid && mkdir -p "$root/deps" \
+    && tar -xzf /tmp/pid.tgz -C "$root" --strip-components=1 --wildcards '*/pid' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/pid_MLU590.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/pid-inference.patch \
+    && cp -a /workspace/Megatron-LM/megatron "$root/deps/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        hydra-core==1.3.2 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 fvcore==0.1.5.post20221221 \
+        iopath==0.1.10 portalocker==2.10.1 yacs==0.1.8 tabulate==0.9.0 termcolor==3.1.0 \
+        nvidia-ml-py==12.570.86 wandb==0.20.1 boto3==1.38.31 botocore==1.38.42 \
+        sentry-sdk==2.29.1 setproctitle==1.3.5 jmespath==1.0.1 s3transfer==0.12.0 \
+        gitpython==3.1.45 gitdb==4.0.12 smmap==5.0.2 protobuf==6.33.5 loguru==0.7.3 \
+        webdataset==0.2.111 braceexpand==0.1.7 \
+        diffusers==0.39.0 transformers==4.57.1 tokenizers==0.22.1 sentencepiece==0.2.0 \
+    && "$MLU_PYTHON" -m py_compile "$root/pid/_src/inference/from_clean.py" \
     && root=/opt/tianyi/mapanything && mkdir -p "$root/dinov2" \
     && tar -xzf /mapanything-source/mapanything.tgz -C "$root" --strip-components=1 --wildcards '*/mapanything' '*/configs' '*/LICENSE' \
     && tar -xzf /mapanything-source/mapanything-dino.tgz -C "$root/dinov2" --strip-components=1 --wildcards '*/dinov2' '*/hubconf.py' '*/LICENSE' \

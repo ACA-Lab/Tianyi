@@ -802,6 +802,15 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --pid)
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e WANDB_MODE=disabled
+            -e TOKENIZERS_PARALLELISM=false -e HOME=/hf-cache
+            -e PYTHONPATH=/opt/tianyi/pid:/opt/tianyi/pid/deps:/opt/tianyi/div2k-dat:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --controlnet-union)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
