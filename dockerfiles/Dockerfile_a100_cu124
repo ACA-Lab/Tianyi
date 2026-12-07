@@ -3011,7 +3011,7 @@ RUN root=/opt/tianyi/hunyuan3d-omni \
     && PYTHONPATH="$root:/opt/tianyi/hy3d-bench/deps:/opt/tianyi/skimage025" /opt/3dtopia-env/bin/python -c "from hy3dshape.pipelines import Hunyuan3DOmniSiTFlowMatchingPipeline"
 LABEL io.github.aca-lab.tianyi.hunyuan3d-omni=1
 
-# Direct3D-S2 uses the original TorchSparse and UDF CUDA extensions on SM80.
+# TorchSparse queries the CUDA device when imported, so locate its extension during the build.
 ARG DIRECT3D_S2_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
 COPY --from=direct3d_s2_artifacts /opt/tianyi/direct3d-s2 /opt/tianyi/direct3d-s2
 RUN --mount=type=bind,from=direct3d_s2_artifacts,source=/tmp/direct3d-s2-wheels,target=/tmp/direct3d-s2-wheels \
@@ -3021,7 +3021,8 @@ RUN --mount=type=bind,from=direct3d_s2_artifacts,source=/tmp/direct3d-s2-wheels,
         | tar xz -C "$root/dinov2" --strip-components=1 --wildcards '*/dinov2/*' '*/hubconf.py' '*/LICENSE' \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" /tmp/direct3d-s2-wheels/*.whl \
         rootpath==0.1.1 backports.cached-property==1.0.2 trimesh==4.4.9 \
-    && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025:/opt/tianyi/flash-attn" /opt/python310/bin/python -c "from direct3d_s2.pipeline import Direct3DS2Pipeline; import torchsparse.backend, udf_ext"
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/skimage025:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
+        'from importlib.machinery import PathFinder; from importlib.util import find_spec; from direct3d_s2.pipeline import Direct3DS2Pipeline; assert PathFinder.find_spec("torchsparse.backend", ["/opt/tianyi/direct3d-s2/deps/torchsparse"]); assert find_spec("udf_ext")'
 LABEL io.github.aca-lab.tianyi.direct3d-s2=1
 
 # Michelangelo uses its original Lightning modules in the shared geometry environment.

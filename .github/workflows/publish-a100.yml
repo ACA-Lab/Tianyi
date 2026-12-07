@@ -116,11 +116,13 @@ jobs:
           sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /usr/local/swift
           df -h /
       - name: Set up the builder
-        id: builder
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          if [[ "$RUNNER_ENVIRONMENT" == self-hosted ]] && docker buildx inspect tianyi-a100 >/dev/null 2>&1; then
+            exit 0
+          fi
           printf '[worker.oci]\n  max-parallelism = 1\n' > "$RUNNER_TEMP/tianyi-buildkit.toml"
           driver_options=()
           if [[ "$RUNNER_ENVIRONMENT" == self-hosted ]]; then
@@ -169,7 +171,7 @@ jobs:
             'import torch, torchvision; assert torch.version.cuda == "11.7"; assert torchvision.extension._has_ops()'
           docker push "$IMAGE"
       - name: Remove the assembly builder
-        if: ${{ always() && runner.environment == 'self-hosted' && steps.builder.outcome == 'success' }}
+        if: ${{ success() && runner.environment == 'self-hosted' }}
         run: docker buildx rm tianyi-a100
 
   publish-cu124:
