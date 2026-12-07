@@ -14,6 +14,7 @@ python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_cifar10_demo
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_colage
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpo_aesthetic_celebahq
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model diffusion_aurora_256
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model facegen_v1
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model fastgan_anime_face
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model fastgan_painting
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model google_ddpm_bedroom

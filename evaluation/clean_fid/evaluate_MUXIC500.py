@@ -20,6 +20,7 @@ def main():
             "ddpm_colage",
             "ddpo_aesthetic_celebahq",
             "diffusion_aurora_256",
+            "facegen_v1",
             "fastgan_anime_face",
             "fastgan_painting",
             "google_ddpm_bedroom",
@@ -73,6 +74,9 @@ def main():
         "/opt/tianyi/wam",
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
     ]
+    if args.model == "facegen_v1":
+        # Keep the Pillow 11.3 preprocessing used by the accepted C500 run.
+        scorer_paths[0], scorer_paths[1] = scorer_paths[1], scorer_paths[0]
     if protocol["reference"] in (
         "cifar10_test",
         "commons_aurora",
