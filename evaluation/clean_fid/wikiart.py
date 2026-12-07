@@ -13,7 +13,7 @@ from torch.hub import download_url_to_file
 RELEASE = "https://huggingface.co/datasets/huggan/wikiart/resolve/d559852d2b232e0fcf195e775866964f0564f2b5"
 
 
-def write_reference(content, path, digest):
+def write_reference(content, path, digest, vertical_first):
     # The dataset viewer encoded JPEGs with Pillow before the archive resized them.
     with Image.open(io.BytesIO(content)) as image:
         buffer = io.BytesIO()
@@ -22,14 +22,22 @@ def write_reference(content, path, digest):
         raise ValueError(f"WikiArt reference changed: {path.name}")
     buffer.seek(0)
     with Image.open(buffer) as image:
-        image.convert("RGB").resize((256, 256), Image.Resampling.LANCZOS).save(path)
+        rgb = image.convert("RGB")
+        resample = Image.Resampling.LANCZOS
+        if vertical_first:
+            rgb = rgb.resize((rgb.width, 256), resample)
+        rgb.resize((256, 256), resample).save(path)
 
 
 def wikiart_paintings(directory):
     manifest = Path(__file__).with_name("wikiart_paintings.csv")
     with manifest.open(newline="") as stream:
         selected = {
-            int(entry["row"]): (directory / f"{position:04d}.png", entry["sha256"])
+            int(entry["row"]): (
+                directory / f"{position:04d}.png",
+                entry["sha256"],
+                entry["vertical_first"] == "1",
+            )
             for position, entry in enumerate(csv.DictReader(stream))
         }
     count = len(selected)

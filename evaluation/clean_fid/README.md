@@ -15,6 +15,7 @@ python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_colage
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpo_aesthetic_celebahq
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model diffusion_aurora_256
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model fastgan_anime_face
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model fastgan_painting
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model google_ddpm_bedroom
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model google_ddpm_cat
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model google_ddpm_celebahq
@@ -39,6 +40,7 @@ python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model shoe_generator
 | CelebA-HQ Mask | The first 500 photographs in the image column of the first test shard. Apply EXIF orientation and resize RGB to 64 × 64 with bicubic interpolation. [Test shard](https://huggingface.co/datasets/eurecom-ds/celeba_hq_mask/tree/f0eca23d9462ad3549451f559805d13d15a679cd/data) | FID and KID |
 | LSUN | The complete 300-image bedroom or outdoor-church validation split in archive key order. Each reference preserves its original JPEG bytes. The mirror has no declared image license. [Dataset snapshot](https://huggingface.co/datasets/RichardErkhov/LSUN/tree/1ee52c98c617f4222220fb124d761bef00ae5fbc/scenes) | FID and polynomial KID versus 300 real images |
 | HugGAN Anime Faces | 1,000 PNGs selected by a fixed hash order. The evaluator resizes the 100 FastGAN outputs to 64 × 64 with Lanczos and scores on CPU with batches of 32 and KID seed 42. [Dataset](https://huggingface.co/datasets/huggan/anime-faces/tree/67ebcf8c69b45feb3883d695f04227078a6c9da9) | FID and KID |
+| WikiArt | 1,000 frozen rows from the [public WikiArt snapshot](https://huggingface.co/datasets/huggan/wikiart/tree/d559852d2b232e0fcf195e775866964f0564f2b5). Both platforms score 100 FastGAN outputs on CPU with batches of 32 and KID seed 42 after Lanczos resize to 256 × 256. The manifest records the references that use a vertical-first resize. [Frozen rows](wikiart_paintings.csv) | FID and KID |
 | iNaturalist domestic cats | 300 manually screened `Felis catus` photographs with user-reported observation dates from 2016–2026. The reference preserves the published large-image bytes and their individual SHA-256 values. [Photographer credits, licenses and source links](inaturalist_cats.csv) | FID and polynomial KID versus 300 real images |
 | FFHQ | Published Inception feature means and covariance from 70,000 FFHQ images at 256 × 256. [Reference statistics](https://www.cs.cmu.edu/~clean-fid/stats/ffhq_clean_trainval70k_256.npz) | FID against the stored statistics |
 | Commons 2025 portraits | 96 face-centered RGB crops from two 2025 WikiPortraits events. [Source records](../commons_portraits/README.md) | FID and KID |
