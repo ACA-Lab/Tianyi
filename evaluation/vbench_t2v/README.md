@@ -76,3 +76,9 @@ Wan2.1 Fun V1.1 1.3B InP generates 81 frames for each of the same 15 prompts. It
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_v11_1_3b_inp
 ```
+
+Wan2.1 Fun V1.1 14B Control generates 49 portrait frames per prompt at 8 fps. The C500 scorer uses frame-by-frame CLIP background embeddings from the acceptance run. [Wan2.1 Fun Control inference](../../tianyi/platforms/MUXI_C500/wan21_fun_v11_14b_control/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_v11_14b_control
+```
