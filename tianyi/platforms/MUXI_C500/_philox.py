@@ -31,3 +31,33 @@ def float32_normal(seed, offset, shape):
 
 def fp16_normal(seed, offset, shape):
     return float32_normal(seed, offset, shape).astype(np.float16)
+
+
+def prepare_pndm_latents(
+    prepare,
+    batch_size,
+    num_channels_latents,
+    height,
+    width,
+    dtype,
+    device,
+    generator,
+    latents=None,
+):
+    import torch
+
+    native = prepare(
+        batch_size,
+        num_channels_latents,
+        height,
+        width,
+        dtype,
+        device,
+        generator,
+        latents,
+    )
+    if latents is not None:
+        return native
+    # Keep the generator advance and use A100's first draw for PNDM.
+    noise = fp16_normal(generator.initial_seed(), 0, native.shape)
+    return torch.from_numpy(noise).to(device=device)

@@ -3,11 +3,9 @@
 from functools import partial
 from pathlib import Path
 
-import torch
-
 from tianyi.models.cool_japan_diffusion_2_1_0 import infer
 from tianyi.models.text_to_image import run_cli
-from tianyi.platforms.MUXI_C500._philox import fp16_normal
+from tianyi.platforms.MUXI_C500._philox import prepare_pndm_latents
 
 
 def causal_attention(
@@ -32,40 +30,12 @@ def causal_attention(
         layer.is_causal = original
 
 
-def prepare_latents(
-    prepare,
-    batch_size,
-    num_channels_latents,
-    height,
-    width,
-    dtype,
-    device,
-    generator,
-    latents=None,
-):
-    native = prepare(
-        batch_size,
-        num_channels_latents,
-        height,
-        width,
-        dtype,
-        device,
-        generator,
-        latents,
-    )
-    if latents is not None:
-        return native
-    # Keep the generator advance and use A100's first draw for PNDM.
-    noise = fp16_normal(generator.initial_seed(), 0, native.shape)
-    return torch.from_numpy(noise).to(device=device)
-
-
 def load_pipeline(config):
     pipe = infer.load_pipeline(config)
     for layer in pipe.text_encoder.text_model.encoder.layers:
         attention = layer.self_attn
         attention.forward = partial(causal_attention, attention, attention.forward)
-    pipe.prepare_latents = partial(prepare_latents, pipe.prepare_latents)
+    pipe.prepare_latents = partial(prepare_pndm_latents, pipe.prepare_latents)
     return pipe
 
 
