@@ -13,7 +13,11 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("swin2sr_classical_x2", "swin2sr_lightweight_x2"),
+        choices=(
+            "swin2sr_classical_x2",
+            "swin2sr_lightweight_x2",
+            "swin2sr_realworld_x4",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
