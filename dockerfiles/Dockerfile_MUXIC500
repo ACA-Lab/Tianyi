@@ -684,3 +684,10 @@ RUN . /tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         PyMCubes==0.1.6 trimesh==4.4.9 imageio==2.37.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
     && rm /tmp/openlrm.tgz /tmp/model-sources.env /tmp/openlrm-inference.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/ldm3d-sr && mkdir -p "$root" \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$LDM3D_SR_PIPELINE_REVISION/examples/community/pipeline_stable_diffusion_upscale_ldm3d.py" -o "$root/pipeline_stable_diffusion_upscale_ldm3d.py" \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$LDM3D_SR_PIPELINE_REVISION/LICENSE" -o "$root/LICENSE" \
+    && rm /tmp/model-sources.env
