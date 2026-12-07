@@ -13,7 +13,13 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("gemma_2_2b_it", "gemma_2b", "llama_3_2_1b_instruct", "llm_jp_3_1_8b"),
+        choices=(
+            "gemma_2_2b_it",
+            "gemma_2b",
+            "llama_3_2_1b_instruct",
+            "llm_jp_3_1_8b",
+            "qwen3_8b",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
