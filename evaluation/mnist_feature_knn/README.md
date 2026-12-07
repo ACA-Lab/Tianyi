@@ -7,3 +7,9 @@ python3 evaluation/mnist_feature_knn/evaluate.py --model dinov3_vits16plus
 ```
 
 The evaluator replicates each grayscale image into RGB, applies the model's image processor and extracts final-layer CLS tokens in batches of 32 on one A100. It L2-normalizes the FP32 vectors and assigns the label of the training example with the highest cosine similarity. Each prediction records both original IDX positions, the digit labels and the cosine score. The metric averages over all 1,000 queries and also reports accuracy by digit.
+
+On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. Both platforms use the same FP32 preprocessing, batch size of 32, and cosine scorer. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+
+```sh
+python3 -m evaluation.mnist_feature_knn.evaluate_MUXIC500 --model dinov3_vits16plus
+```
