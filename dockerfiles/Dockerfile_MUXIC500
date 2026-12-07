@@ -674,3 +674,13 @@ RUN . /tmp/model-sources.env \
     && tar -xzf /tmp/omnivggt.tgz --strip-components=1 -C "$root" --wildcards '*/omnivggt' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/omnivggt-inference.patch \
     && rm /tmp/omnivggt.tgz /tmp/model-sources.env /tmp/omnivggt-inference.patch
+
+COPY model-sources.env openlrm-inference.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/openlrm && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/3DTopia/OpenLRM/tar.gz/$OPENLRM_REVISION" -o /tmp/openlrm.tgz \
+    && tar -xzf /tmp/openlrm.tgz --strip-components=1 -C "$root" --wildcards '*/openlrm' '*/configs' '*/LICENSE*' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/openlrm-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        PyMCubes==0.1.6 trimesh==4.4.9 imageio==2.37.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+    && rm /tmp/openlrm.tgz /tmp/model-sources.env /tmp/openlrm-inference.patch
