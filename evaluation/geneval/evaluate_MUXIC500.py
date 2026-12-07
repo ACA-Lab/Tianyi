@@ -176,6 +176,7 @@ def main():
             "redshift_diffusion_768",
             "rpg_v4",
             "sammod",
+            "sana_1600m_512",
             "sana_sprint_0_6b_teacher",
             "segmoe_sd_4x2_v0",
             "sdxl_anime_v52",
