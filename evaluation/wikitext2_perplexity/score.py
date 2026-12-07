@@ -39,7 +39,7 @@ def windows(length):
 
 
 @torch.inference_mode()
-def main():
+def main(device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -52,9 +52,9 @@ def main():
     )
     torch.set_num_threads(8)
     inference = import_module(f"tianyi.models.{args.model}.infer")
-    tokenizer, model = inference.load()
+    tokenizer, model = inference.load(device)
     ids, owners, segments = corpus(tokenizer, parquet)
-    tokens = torch.tensor(ids, device="cuda")
+    tokens = torch.tensor(ids, device=device)
     total = 0.0
     for start, first, end in windows(len(ids)):
         logits = model(input_ids=tokens[None, start:end], use_cache=False).logits[0]
