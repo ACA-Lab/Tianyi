@@ -96,6 +96,7 @@ def main():
             "food_crit",
             "future_diffusion",
             "gf_style",
+            "gta5_artwork_diffusion",
             "guohua_diffusion",
             "half_illustration",
             "hasbulla",
