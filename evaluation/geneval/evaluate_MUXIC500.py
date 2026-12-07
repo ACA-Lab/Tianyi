@@ -123,6 +123,7 @@ def main():
             "openfree_flux_pierre_auguste_renoir",
             "openfree_flux_president_k_dj",
             "openjourney",
+            "openjourney_v4",
             "paper_cut_diffusion",
             "paragon_v1_0",
             "photorealistic_fuen_v1",
