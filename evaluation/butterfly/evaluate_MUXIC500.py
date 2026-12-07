@@ -1,4 +1,4 @@
-"""Evaluate the C500 Butterfly GAN against the Imageomics test specimens."""
+"""Evaluate C500 butterfly generators against the Imageomics test specimens."""
 
 import argparse
 import os
@@ -7,24 +7,24 @@ from pathlib import Path
 
 from evaluation.clean_fid.evaluate import ROOT
 
-MODEL = "ceyda_butterfly_gan"
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-dir",
-        type=Path,
-        default=ROOT / "outputs" / MODEL / "butterfly_muxic500",
+        "--model",
+        choices=("ceyda_butterfly_gan", "ffxxxx_butterflies_32"),
+        default="ceyda_butterfly_gan",
     )
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
+    output = args.output_dir or ROOT / "outputs" / args.model / "butterfly_muxic500"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
 
     if not args.score_only:
         subprocess.run(
             [
-                ROOT / "tianyi/platforms/MUXI_C500" / MODEL / "run.sh",
+                ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh",
                 "--seed",
                 "42",
                 "--count",
@@ -44,7 +44,7 @@ def main():
             "--cpu",
             "-m",
             "evaluation.butterfly._score",
-            Path("tianyi/models") / MODEL / "config.json",
+            Path("tianyi/models") / args.model / "config.json",
         ],
         env=env,
         check=True,
