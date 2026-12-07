@@ -17,6 +17,7 @@ def main():
             "diffusers_canny_sdxl",
             "diffusers_depth_sdxl",
             "xinsir_canny_sdxl",
+            "xinsir_openpose_sdxl",
             "xinsir_union_sdxl",
         ),
     )
