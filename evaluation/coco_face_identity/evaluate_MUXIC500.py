@@ -1,0 +1,62 @@
+"""Evaluate InstantID face identity on MetaX C500 with 100 COCO captions."""
+
+import argparse
+import os
+import subprocess
+from pathlib import Path
+
+from evaluation.coco_face_identity.evaluate import ROOT
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=("instantid",), required=True)
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    output = args.output_dir or ROOT / "outputs" / args.model
+    launcher = ROOT / "scripts/run_muxic500.sh"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    subprocess.run(
+        [
+            launcher,
+            "--cpu",
+            "-m",
+            "evaluation.coco_face_identity._dataset",
+            "--prompt-style",
+            args.model,
+        ],
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [
+            ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh",
+            "--requests",
+            "/outputs/requests.jsonl",
+        ],
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [
+            launcher,
+            "--cpu",
+            "-m",
+            "evaluation.coco_face_identity._score",
+            "antelopev2",
+            "--bootstrap-seed",
+            "899",
+            "--native-normalization",
+        ],
+        env={
+            **env,
+            "TIANYI_MUXI_PYTHONPATH": (
+                "/opt/tianyi/insightface:/opt/tianyi/da3:/opt/tianyi/hairfastgan/deps"
+            ),
+        },
+        check=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -530,6 +530,23 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/autoawq
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.50 \
     transformers==4.50.0 tokenizers==0.21.0
 
+# InstantID uses the CPU InsightFace runtime and the original SDXL pipeline.
+ARG INSTANTID_REVISION=2145b67f9607da6234702063692330185f374486
+RUN root=/opt/tianyi/instantid \
+    && source="InstantID-$INSTANTID_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/instantX-research/InstantID/tar.gz/$INSTANTID_REVISION" -o /tmp/instantid.tgz \
+    && tar -xzf /tmp/instantid.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+        "$source/pipeline_stable_diffusion_xl_instantid.py" "$source/ip_adapter" \
+    && rm /tmp/instantid.tgz \
+    && python3 -m pip install --no-cache-dir --no-deps --target /tmp/insightface-build cython==3.3.0 \
+    && PYTHONPATH=/tmp/insightface-build python3 -m pip install --no-cache-dir --no-build-isolation --no-deps \
+        --target /opt/tianyi/insightface insightface==0.7.3 \
+    && rm -r /tmp/insightface-build \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/insightface \
+        onnxruntime==1.18.0 albumentations==1.3.1 qudida==0.0.4 easydict==1.13 \
+        prettytable==3.10.2 cloudpickle==3.1.2 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==25.9.23
+
 ARG VGGT_REVISION=a288dd0f14786c93483e45524328726ab7b1b4ce
 RUN root=/opt/tianyi/vggt && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/facebookresearch/vggt/tar.gz/$VGGT_REVISION" -o /tmp/vggt.tgz \

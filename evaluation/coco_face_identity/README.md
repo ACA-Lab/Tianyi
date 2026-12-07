@@ -1,0 +1,9 @@
+# Face identity on COCO person captions
+
+InstantID uses 100 person captions from COCO val2014 and the author's fixed reference portrait. Each generation uses a single image, 768×768 resolution, 25 steps, guidance 5.0, and ControlNet and IP-Adapter scales of 0.8. Seeds range from 42 to 141 in caption order. [COCO annotations](https://cocodataset.org/#download) · [Reference portrait](https://github.com/instantX-research/InstantID/blob/2145b67f9607da6234702063692330185f374486/examples/yann-lecun_resize.jpg)
+
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator downloads the captions, prepares the generation requests, and scores the generated faces with InsightFace on CPU. It writes the aggregate score and individual cosines to `metrics.json`. The archived coverage-adjusted mean was 0.784049 on C500 and 0.793963 on A100. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+
+```sh
+python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model instantid
+```
