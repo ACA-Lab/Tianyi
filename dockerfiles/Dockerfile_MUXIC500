@@ -351,3 +351,14 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-f
     lmdb==1.6.2 pyarrow==19.0.1 pillow==12.3.0
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/peft-0.19 peft==0.19.1
+
+COPY model-sources.env da3-depth-imports.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/da3 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ByteDance-Seed/Depth-Anything-3/tar.gz/$DA3_REVISION" -o /tmp/da3.tgz \
+    && tar -xzf /tmp/da3.tgz --strip-components=1 -C "$root" --wildcards '*/src' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root/src/depth_anything_3" -p1 < /tmp/da3-depth-imports.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        addict==2.4.0 antlr4-python3-runtime==4.9.3 h5py==3.14.0 omegaconf==2.3.0 \
+        imageio==2.37.4 opencv-python-headless==4.9.0.80 \
+    && rm /tmp/da3.tgz /tmp/model-sources.env /tmp/da3-depth-imports.patch
