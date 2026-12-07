@@ -117,6 +117,7 @@ def main():
             "nerijs_flux_dark_fantasy",
             "nitrofusion_realism",
             "openfree_flux_korea_palace",
+            "openfree_flux_pierre_auguste_renoir",
             "openjourney",
             "paper_cut_diffusion",
             "paragon_v1_0",
