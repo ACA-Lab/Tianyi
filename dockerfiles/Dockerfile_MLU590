@@ -22,6 +22,10 @@ FROM scratch AS stable_zero123_source
 ADD --checksum=sha256:f8feeb1f8146afe30e637a05b2e5421e5d1fce1b6b12430e96c536682fc5a795 \
     https://codeload.github.com/threestudio-project/threestudio/tar.gz/28d9d80d9d00f308244adfcf3be8b17ca0cb6465 /stable-zero123.tgz
 
+FROM scratch AS da3_source
+ADD --checksum=sha256:98aa2dd53ab44b96cef5190ae4841c6ae51797d099b784e08e12a1a55bd3a69b \
+    https://codeload.github.com/ByteDance-Seed/Depth-Anything-3/tar.gz/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4 /da3.tgz
+
 FROM scratch AS shape_vqvae_source
 ADD --checksum=sha256:a7690a20fd9f2267a1dd6a20541a31f36222f617b4113a5076cf8521e7305c0a \
     https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/LICENSE /LICENSE
@@ -1453,6 +1457,9 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     --mount=type=bind,source=sd-image-conditioned_MLU590.patch,target=/tmp/sd-image-conditioned_MLU590.patch \
     --mount=type=bind,from=dsine_source,source=/dsine.tgz,target=/tmp/dsine.tgz \
     --mount=type=bind,source=dsine_MLU590.patch,target=/tmp/dsine_MLU590.patch \
+    --mount=type=bind,from=da3_source,source=/da3.tgz,target=/tmp/da3.tgz \
+    --mount=type=bind,source=da3-depth-imports.patch,target=/tmp/da3-depth-imports.patch \
+    --mount=type=bind,source=da3_MLU590.patch,target=/tmp/da3_MLU590.patch \
     --mount=type=bind,from=zero123_source,source=/zero123.tgz,target=/tmp/zero123.tgz \
     --mount=type=bind,from=stable_zero123_source,source=/stable-zero123.tgz,target=/tmp/stable-zero123.tgz \
     --mount=type=bind,source=zero123-inference.patch,target=/tmp/zero123-inference.patch \
@@ -1527,6 +1534,14 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
         moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 colorspacious==1.1.2 \
         matplotlib==3.10.8 svg.py==1.4.3 sk-video==1.1.10 tabulate==0.9.0 \
         wandb==0.20.1 colorama==0.4.6 protobuf==6.33.5 gitpython==3.1.45 gitdb==4.0.12 smmap==5.0.2 \
-        sentry-sdk==2.35.2 setproctitle==1.3.6
+        sentry-sdk==2.35.2 setproctitle==1.3.6 \
+    && root=/opt/tianyi/da3 && mkdir -p "$root" \
+    && printf '%s  %s\n' 98aa2dd53ab44b96cef5190ae4841c6ae51797d099b784e08e12a1a55bd3a69b /tmp/da3.tgz | sha256sum -c - \
+    && tar -xzf /tmp/da3.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root/src/depth_anything_3" < /tmp/da3-depth-imports.patch \
+    && patch --fuzz=0 -p1 -d "$root/src/depth_anything_3" < /tmp/da3_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        addict==2.4.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 h5py==3.14.0 \
+    && PYTHONPATH="$root:$root/src:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c 'import h5py; from depth_anything_3.api import DepthAnything3'
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
