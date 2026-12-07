@@ -21,12 +21,12 @@ def angle_errors(predicted, target):
     return np.degrees(np.arccos(np.clip(cosine, -1, 1)))
 
 
-def main():
+def main(loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["dsine"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    model = load_model()
+    model = loader()
     means = []
     with (args.output_dir / "frames.jsonl").open("w") as log:
         for index, (image, normal, intrins) in frames("rgb", "normal", "intrins"):

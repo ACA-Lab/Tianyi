@@ -10,6 +10,10 @@ FROM scratch AS zero123_source
 ADD --checksum=sha256:ecf0c35af2419dea48e106b489aa91f18022d0407100182755e925a0db771a67 \
     https://codeload.github.com/cvlab-columbia/zero123/tar.gz/f426883b1a7353d91ddc34a551dd91b6223e4ce8 /zero123.tgz
 
+FROM scratch AS dsine_source
+ADD --checksum=sha256:dbe5e176e49cd89493c9362397e7663854c213a06525190b7d7514909e847a5b \
+    https://codeload.github.com/baegwangbin/DSINE/tar.gz/ef0c2afa32b4dd19cb8ca4567c652802cd92591c /dsine.tgz
+
 FROM scratch AS shape_vqvae_source
 ADD --checksum=sha256:a7690a20fd9f2267a1dd6a20541a31f36222f617b4113a5076cf8521e7305c0a \
     https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/LICENSE /LICENSE
@@ -1439,6 +1443,8 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     --mount=type=bind,from=shape_vqvae_source,source=/,target=/shape-vqvae \
     --mount=type=bind,from=sd_image_conditioned_source,source=/sd-image-conditioned.tgz,target=/tmp/sd-image-conditioned.tgz \
     --mount=type=bind,source=sd-image-conditioned_MLU590.patch,target=/tmp/sd-image-conditioned_MLU590.patch \
+    --mount=type=bind,from=dsine_source,source=/dsine.tgz,target=/tmp/dsine.tgz \
+    --mount=type=bind,source=dsine_MLU590.patch,target=/tmp/dsine_MLU590.patch \
     --mount=type=bind,from=zero123_source,source=/zero123.tgz,target=/tmp/zero123.tgz \
     --mount=type=bind,source=zero123-inference.patch,target=/tmp/zero123-inference.patch \
     --mount=type=bind,source=zero123_MLU590.patch,target=/tmp/zero123_MLU590.patch \
@@ -1479,6 +1485,12 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         gdown==5.2.0 pooch==1.8.2 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1 \
     && PYTHONPATH="$root:/opt/tianyi/sd-image-conditioned" "$MLU_PYTHON" -c \
-        'import gdown, pooch; from ldm.models.diffusion.ddim import DDIMSampler'
+        'import gdown, pooch; from ldm.models.diffusion.ddim import DDIMSampler' \
+    && root=/opt/tianyi/dsine && mkdir -p "$root" \
+    && printf '%s  %s\n' dbe5e176e49cd89493c9362397e7663854c213a06525190b7d7514909e847a5b /tmp/dsine.tgz | sha256sum -c - \
+    && tar -xzf /tmp/dsine.tgz -C "$root" --strip-components=1 --wildcards '*/models' '*/utils' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/dsine_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" geffnet==1.0.2 \
+    && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from models.dsine.v02 import DSINE_v02'
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
