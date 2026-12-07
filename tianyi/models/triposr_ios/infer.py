@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-import onnxruntime as ort
 import torch
 import trimesh
 from huggingface_hub import snapshot_download
@@ -17,9 +16,15 @@ GRID_SIZE = 64
 PROVIDER = "CUDAExecutionProvider"
 
 
-def load_model():
+def checkpoint_dir():
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    model = Path(snapshot_download(**config))
+    return Path(snapshot_download(**config))
+
+
+def load_model():
+    import onnxruntime as ort
+
+    model = checkpoint_dir()
     sessions = [
         ort.InferenceSession(str(model / f"triposr_{name}.onnx"), providers=[PROVIDER])
         for name in ("encoder", "decoder")
@@ -68,12 +73,12 @@ def export_mesh(model, image_path, output):
     mesh.export(output)
 
 
-def main():
+def main(load=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    export_mesh(load_model(), args.image, args.output)
+    export_mesh(load(), args.image, args.output)
 
 
 if __name__ == "__main__":

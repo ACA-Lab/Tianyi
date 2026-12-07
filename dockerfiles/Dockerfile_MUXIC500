@@ -812,3 +812,6 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL "https://codeload.github.com/PKU-VCL-3DV/SLAM3R/tar.gz/$SLAM3R_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/slam3r' '*/LICENSE' \
     && rm /tmp/model-sources.env
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/triposr-ios \
+    pillow==11.3.0 trimesh==4.4.1

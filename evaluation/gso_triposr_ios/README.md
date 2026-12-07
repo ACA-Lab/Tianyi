@@ -5,3 +5,9 @@ The evaluation uses view zero of the GSO TABLEWARE_SET and its matched reference
 ```sh
 bash scripts/run_a100.sh a100-cu124-triposr-ios python -m evaluation.gso_triposr_ios.evaluate
 ```
+
+For MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node and run:
+
+```sh
+python3 evaluation/gso_triposr_ios/evaluate_MUXIC500.py --model triposr_ios
+```

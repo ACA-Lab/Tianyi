@@ -40,10 +40,16 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/gso_triposr_ios")
     )
-    output = parser.parse_args().output_dir
+    parser.add_argument("--platform", choices=("a100", "muxic500"), default="a100")
+    args = parser.parse_args()
+    load = load_model
+    if args.platform == "muxic500":
+        from tianyi.platforms.MUXI_C500.triposr_ios.infer import load_model as load
+
+    output = args.output_dir
     image, reference, transform = prepare(output / "input")
     predicted = output / "mesh.ply"
-    export_mesh(load_model(), image, predicted)
+    export_mesh(load(), image, predicted)
     metrics = score(predicted, reference, np.asarray(transform))
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
 
