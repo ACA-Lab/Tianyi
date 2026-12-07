@@ -53,6 +53,7 @@ def main():
         choices=(
             MODEL,
             "qwen3_vl_4b_instruct",
+            "qwen3_vl_8b_instruct",
             "qwen25_vl_7b_instruct",
             "qwen25_vl_3b_instruct",
         ),
