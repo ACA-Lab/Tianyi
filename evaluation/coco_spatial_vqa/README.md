@@ -9,3 +9,9 @@ python3 evaluation/coco_spatial_vqa/evaluate.py --model qwen25_vl_7b_awq
 ```
 
 Two A100s process disjoint 50-image shards. The evaluator downloads each original JPEG, uses seed 42 plus its position and saves the full answer. Only a whole-word `above` or `below` matching the keypoint relation earns a point. Capitalization, surrounding whitespace and terminal punctuation are ignored. The output directory contains the 100 answers and overall and per-class counts.
+
+On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. One C500 answers the same 100 questions in fixture order. The original JPEGs, prompts, seeds and scoring rules are shared with A100. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+
+```sh
+python3 -m evaluation.coco_spatial_vqa.evaluate_MUXIC500 --model qwen25_vl_7b_awq
+```

@@ -47,12 +47,16 @@ def answer(processor, model, image, question, seed):
     return processor.batch_decode(continuation, skip_special_tokens=True)[0].strip()
 
 
-if __name__ == "__main__":
+def main(load_model=load):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    processor, model = load(checkpoint(), "cuda:0")
+    processor, model = load_model(checkpoint(), "cuda:0")
     with Image.open(args.image) as image:
         print(answer(processor, model, image.convert("RGB"), args.prompt, args.seed))
+
+
+if __name__ == "__main__":
+    main()

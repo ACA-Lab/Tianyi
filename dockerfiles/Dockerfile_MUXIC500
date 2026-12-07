@@ -524,6 +524,9 @@ RUN . /tmp/model-sources.env \
         "$root/lm_eval/tasks/mmlu/default/_default_template_yaml" \
     && rm /tmp/model-sources.env /tmp/requirements-mmlu-muxic500.txt
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/autoawq \
+    autoawq==0.2.9 transformers==4.56.2 tokenizers==0.22.1 huggingface-hub==0.34.4
+
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \
