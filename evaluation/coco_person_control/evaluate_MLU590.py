@@ -13,7 +13,12 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("diffusers_canny_sdxl", "diffusers_depth_sdxl", "xinsir_canny_sdxl"),
+        choices=(
+            "diffusers_canny_sdxl",
+            "diffusers_depth_sdxl",
+            "xinsir_canny_sdxl",
+            "xinsir_union_sdxl",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()

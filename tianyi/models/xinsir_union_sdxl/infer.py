@@ -3,17 +3,18 @@
 from pathlib import Path
 
 import torch
-from diffusers import (
-    ControlNetUnionModel,
-    DPMSolverMultistepScheduler,
-    StableDiffusionXLControlNetUnionPipeline,
-)
 from PIL import Image
 
 from tianyi.models.image_to_image import run_cli
 
 
-def load_dpm_pipeline(config):
+def load_dpm_pipeline(config, *, offload_device=None):
+    from diffusers import (
+        ControlNetUnionModel,
+        DPMSolverMultistepScheduler,
+        StableDiffusionXLControlNetUnionPipeline,
+    )
+
     net = ControlNetUnionModel.from_pretrained(
         **config["controlnet"], torch_dtype=torch.float16, use_safetensors=True
     )
@@ -21,7 +22,7 @@ def load_dpm_pipeline(config):
         **config["base"], controlnet=net, torch_dtype=torch.float16
     )
     pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config)
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=offload_device)
     return pipe
 
 
