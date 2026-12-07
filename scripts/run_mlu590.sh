@@ -531,6 +531,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dvlt/src:/opt/tianyi/dvlt/deps:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --apple-sharp)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/apple-sharp/src:/opt/tianyi/apple-sharp:/opt/tianyi/apple-sharp/deps:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --vggt-1b)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

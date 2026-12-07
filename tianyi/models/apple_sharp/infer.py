@@ -15,28 +15,28 @@ DEVICE = torch.device("cuda:0")
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_model():
+def load_model(device=DEVICE):
     config = json.loads(CONFIG.read_text())
     checkpoint = hf_hub_download(**config["checkpoint"])
     predictor = create_predictor(PredictorParams())
     predictor.load_state_dict(
         torch.load(checkpoint, map_location="cpu", weights_only=True)
     )
-    return predictor.eval().to(DEVICE)
+    return predictor.eval().to(device)
 
 
 @torch.inference_mode()
 def predict(model, pixels, focal):
-    return predict_image(model, pixels, focal, DEVICE)
+    return predict_image(model, pixels, focal, next(model.parameters()).device)
 
 
-def main():
+def main(device=DEVICE):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     pixels, _, focal = load_rgb(args.image)
-    gaussians = predict(load_model(), pixels, focal)
+    gaussians = predict(load_model(device), pixels, focal)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     save_ply(gaussians, focal, pixels.shape[:2], args.output)
 
