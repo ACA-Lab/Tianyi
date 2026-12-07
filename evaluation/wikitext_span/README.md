@@ -7,3 +7,11 @@ Each example masks three adjacent tokens with `<extra_id_0>`; its corruption see
 ```sh
 python3 evaluation/wikitext_span/evaluate.py --model t5_v11_xxl
 ```
+
+## MetaX C500
+
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The C500 launcher uses the same test split, mask seeds and scorer as the A100 launcher. The default output directory is `outputs/<model>/wikitext_span`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+
+```sh
+python3 -m evaluation.wikitext_span.evaluate_MUXIC500 --model t5_v11_xxl
+```
