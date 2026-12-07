@@ -399,6 +399,18 @@ RUN . /tmp/evaluator-sources.env \
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
     lmdb==1.6.2 pyarrow==19.0.1 pillow==12.3.0
 
+COPY video-sources.env huggingnft-dataset-import.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/huggingnft \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/AlekseyKorshuk/huggingnft/tar.gz/$HUGGINGNFT_REV" -o /tmp/huggingnft.tar.gz \
+    && tar -xzf /tmp/huggingnft.tar.gz -C "$root" --strip-components=1 \
+        "huggingnft-$HUGGINGNFT_REV/huggingnft" "huggingnft-$HUGGINGNFT_REV/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 -i /tmp/huggingnft-dataset-import.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        kornia==0.7.4 kornia-rs==0.1.14 \
+    && rm /tmp/huggingnft.tar.gz /tmp/video-sources.env /tmp/huggingnft-dataset-import.patch
+
 ARG IMDB2_CONVERTER_REVISION=8c994deaf526ee9109d93850824166dee6a86286
 RUN root=/opt/tianyi/imdb2 \
     && mkdir -p "$root" \
