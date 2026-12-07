@@ -6,6 +6,22 @@ FROM scratch AS sd_image_conditioned_source
 ADD --checksum=sha256:e2d5bac150e83849fd566549dc4f0055af5b9cf54afe824ec2ea1c1aa4c5fb36 \
     https://codeload.github.com/justinpinkney/stable-diffusion/tar.gz/c63ca47a9229ff4e43be391500a0e36c472044bf /sd-image-conditioned.tgz
 
+FROM scratch AS zero123_source
+ADD --checksum=sha256:ecf0c35af2419dea48e106b489aa91f18022d0407100182755e925a0db771a67 \
+    https://codeload.github.com/cvlab-columbia/zero123/tar.gz/f426883b1a7353d91ddc34a551dd91b6223e4ce8 /zero123.tgz
+
+FROM scratch AS shape_vqvae_source
+ADD --checksum=sha256:a7690a20fd9f2267a1dd6a20541a31f36222f617b4113a5076cf8521e7305c0a \
+    https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/LICENSE /LICENSE
+ADD --checksum=sha256:3f3a61a35a630ea48563a31eaf19ae0912c59cc57b1d3e964e89498e3fab77f9 \
+    https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/trellis/models/sparse_structure_vqvae.py /trellis/models/sparse_structure_vqvae.py
+ADD --checksum=sha256:dffc3a789ddcab606186326ce581345bfe848912f3e590753b967f9451e5a9d7 \
+    https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/trellis/modules/norm.py /trellis/modules/norm.py
+ADD --checksum=sha256:cfab71d7106b4fdf6cbdd2885646b5590d13439f9308c5b924c069afcdbf185d \
+    https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/trellis/modules/spatial.py /trellis/modules/spatial.py
+ADD --checksum=sha256:acfdc3769ce510f79f1762638063ff796481947d33d26a04f7c061f2eccdbf09 \
+    https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/trellis/modules/utils.py /trellis/modules/utils.py
+
 FROM debian:13-slim AS s2v_ffmpeg71
 COPY stage-ubuntu-ffmpeg.sh /tmp/stage-ubuntu-ffmpeg.sh
 RUN apt-get update -qq && apt-get install -y --no-install-recommends ca-certificates \
@@ -1419,10 +1435,13 @@ RUN --mount=type=bind,source=watermark-anything_MLU590.patch,target=/tmp/waterma
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/imdb2/deps" "$MLU_PYTHON" -c \
         'from notebooks.inference_utils import load_model_from_checkpoint'
 
-ARG SHAPE_VQVAE_REVISION=b8c6cc05174942cb51944e9b23af951c84fbdc61
 RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-lightning,target=/sdk \
+    --mount=type=bind,from=shape_vqvae_source,source=/,target=/shape-vqvae \
     --mount=type=bind,from=sd_image_conditioned_source,source=/sd-image-conditioned.tgz,target=/tmp/sd-image-conditioned.tgz \
     --mount=type=bind,source=sd-image-conditioned_MLU590.patch,target=/tmp/sd-image-conditioned_MLU590.patch \
+    --mount=type=bind,from=zero123_source,source=/zero123.tgz,target=/tmp/zero123.tgz \
+    --mount=type=bind,source=zero123-inference.patch,target=/tmp/zero123-inference.patch \
+    --mount=type=bind,source=zero123_MLU590.patch,target=/tmp/zero123_MLU590.patch \
     root=/opt/tianyi/medical-sr && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 \
         https://files.pythonhosted.org/packages/86/41/00a6b000f222f0fa4c6d9e1d6dcc9811a374cabb8abb9d408b77de39648c/basicsr-1.4.2.tar.gz \
@@ -1433,12 +1452,8 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         realesrgan==0.3.0 addict==2.4.0 yapf==0.43.0 \
     && cp -a /sdk /opt/tianyi/qwen-edit-lightning \
-    && root=/opt/tianyi/shape-vqvae \
-    && mkdir -p "$root/trellis/models" "$root/trellis/modules" \
-    && source="https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/$SHAPE_VQVAE_REVISION" \
-    && for file in LICENSE trellis/models/sparse_structure_vqvae.py trellis/modules/norm.py trellis/modules/spatial.py trellis/modules/utils.py; do \
-        curl -fsSL --retry 3 --max-time 60 "$source/$file" -o "$root/$file" || exit 1; \
-    done \
+    && root=/opt/tianyi/shape-vqvae && mkdir -p "$root" \
+    && cp -a /shape-vqvae/. "$root/" \
     && touch "$root/trellis/__init__.py" "$root/trellis/models/__init__.py" "$root/trellis/modules/__init__.py" \
     && sed -i '/^from \.\.modules import sparse as sp$/d; /^    sp\./d' "$root/trellis/modules/utils.py" \
     && PYTHONPATH="$root:/opt/tianyi/trellis2/deps" "$MLU_PYTHON" -c \
@@ -1454,6 +1469,16 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
         torchmetrics==0.6.0 kornia==0.7.4 lightning-utilities==0.15.2 openai-clip==1.0.1 lpips==0.1.4 \
     && sed -i 's/^from pkg_resources import packaging$/import packaging/' "$root/clip/clip.py" \
     && PYTHONPATH="$root" "$MLU_PYTHON" -c \
-        'from ldm.models.diffusion.ddpm import LatentDiffusion; from ldm.models.diffusion.plms import PLMSSampler'
+        'from ldm.models.diffusion.ddpm import LatentDiffusion; from ldm.models.diffusion.plms import PLMSSampler' \
+    && root=/opt/tianyi/zero123 && mkdir -p "$root" \
+    && printf '%s  %s\n' ecf0c35af2419dea48e106b489aa91f18022d0407100182755e925a0db771a67 /tmp/zero123.tgz | sha256sum -c - \
+    && tar -xzf /tmp/zero123.tgz -C "$root" --strip-components=2 --wildcards '*/zero123/ldm' '*/zero123/configs' \
+    && tar -xOzf /tmp/zero123.tgz zero123-f426883b1a7353d91ddc34a551dd91b6223e4ce8/LICENSE > "$root/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/zero123-inference.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/zero123_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        gdown==5.2.0 pooch==1.8.2 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1 \
+    && PYTHONPATH="$root:/opt/tianyi/sd-image-conditioned" "$MLU_PYTHON" -c \
+        'import gdown, pooch; from ldm.models.diffusion.ddim import DDIMSampler'
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
