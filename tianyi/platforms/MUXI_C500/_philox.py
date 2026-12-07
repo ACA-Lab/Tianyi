@@ -33,6 +33,16 @@ def fp16_normal(seed, offset, shape):
     return float32_normal(seed, offset, shape).astype(np.float16)
 
 
+def flux_randn_tensor(shape, generator, device, dtype):
+    import torch
+
+    # The CUDA sampler advances one Philox block for the initial latents.
+    offset = generator.get_offset()
+    noise = float32_normal(generator.initial_seed(), offset, shape)
+    generator.set_offset(offset + 4)
+    return torch.from_numpy(noise).to(dtype=dtype).to(device=device)
+
+
 def prepare_pndm_latents(
     prepare,
     batch_size,
