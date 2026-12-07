@@ -11,7 +11,7 @@ from streamvggt.models.streamvggt import StreamVGGT
 from streamvggt.utils.load_fn import load_and_preprocess_images
 
 
-def load_model():
+def load_model(device="cuda"):
     checkpoint = json.loads(Path(__file__).with_name("config.json").read_text())[
         "checkpoint"
     ]
@@ -20,24 +20,25 @@ def load_model():
     model.load_state_dict(
         torch.load(weights, map_location="cpu", weights_only=True), strict=True
     )
-    return model.eval().cuda()
+    return model.eval().to(device)
 
 
 @torch.no_grad()
 def predict_depth(model, paths):
-    images = load_and_preprocess_images([str(path) for path in paths]).cuda()
-    with torch.autocast("cuda", dtype=torch.bfloat16):
+    device = next(model.parameters()).device
+    images = load_and_preprocess_images([str(path) for path in paths]).to(device)
+    with torch.autocast(device.type, dtype=torch.bfloat16):
         result = model.inference([{"img": image[None]} for image in images])
         depth = torch.stack([view["depth"] for view in result.ress], dim=1)
     return depth.float().cpu().numpy()
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    depth = predict_depth(load_model(), args.images)
+    depth = predict_depth(load_model(device), args.images)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, depth=depth)
 

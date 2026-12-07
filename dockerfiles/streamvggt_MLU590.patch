@@ -1,0 +1,17 @@
+--- a/src/streamvggt/models/streamvggt.py
++++ b/src/streamvggt/models/streamvggt.py
+@@ -55 +55 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast("mlu", enabled=False):
+@@ -126 +126 @@
+-            with torch.cuda.amp.autocast(enabled=False):
++            with torch.autocast("mlu", enabled=False):
+--- a/src/streamvggt/heads/utils.py
++++ b/src/streamvggt/heads/utils.py
+@@ -41,0 +42,3 @@
++    device = pos.device
++    if device.type == "mlu":
++        pos = pos.cpu()
+@@ -53 +56 @@
+-    return emb.float()
++    return emb.float().to(device)
