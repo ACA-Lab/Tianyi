@@ -12,6 +12,10 @@ on:
         description: CUDA 12.4 assembly digest to package without rebuilding
         type: string
         default: ''
+      assembly_base_digest:
+        description: Published CUDA 12.4 base digest to resume runtime assembly
+        type: string
+        default: ''
       reuse_native_artifacts:
         description: Assemble CUDA 12.4 from native artifacts already published to GHCR
         type: boolean
@@ -104,6 +108,7 @@ jobs:
     needs: [plan, build-cuda-extensions]
     if: ${{ !cancelled() && !inputs.native_only && (inputs.cuda == 'cu117' || (inputs.assembly_digest == '' && needs.plan.result == 'success' && (needs.build-cuda-extensions.result == 'success' || (inputs.reuse_native_artifacts && needs.build-cuda-extensions.result == 'skipped')))) }}
     runs-on: ${{ inputs.cuda == 'cu124' && inputs.assembly_runner || 'ubuntu-latest' }}
+    timeout-minutes: ${{ inputs.cuda == 'cu124' && inputs.assembly_runner != 'ubuntu-latest' && 1080 || 360 }}
     env:
       IMAGE: ghcr.io/aca-lab/tianyi:a100-${{ inputs.cuda }}
     outputs:
@@ -143,8 +148,11 @@ jobs:
         id: assembly
         if: inputs.cuda == 'cu124'
         env:
+          ASSEMBLY_BASE_DIGEST: ${{ inputs.assembly_base_digest }}
+          GODEBUG: http2client=0
           NATIVE_TARGETS: ${{ join(fromJSON(needs.plan.outputs.targets), ' ') }}
         run: |
+          export NO_PROXY="${NO_PROXY:+$NO_PROXY,}ghcr.io,pkg-containers.githubusercontent.com"
           contexts=()
           for target in $NATIVE_TARGETS; do
             contexts+=(--build-context "${target}_artifacts=docker-image://$IMAGE-build-$target")
@@ -158,8 +166,13 @@ jobs:
             -f dockerfiles/Dockerfile_a100_cu124
           )
           repository="${IMAGE%:*}"
-          base="$IMAGE-assembly-base-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          docker buildx build "${build_args[@]}" --target assembly_base -t "$base" dockerfiles/
+          if [[ -n "$ASSEMBLY_BASE_DIGEST" ]]; then
+            [[ "$ASSEMBLY_BASE_DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+            base="$repository@$ASSEMBLY_BASE_DIGEST"
+          else
+            base="$IMAGE-assembly-base-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            docker buildx build "${build_args[@]}" --target assembly_base -t "$base" dockerfiles/
+          fi
           base_digest=$(crane digest --platform linux/amd64 "$base")
           pack_version=$(sha256sum dockerfiles/pack_image.py | cut -c1-12)
           checkpoint="$IMAGE-base-${base_digest#sha256:}-$pack_version"
@@ -198,6 +211,7 @@ jobs:
     needs: publish
     if: ${{ !cancelled() && !inputs.native_only && inputs.cuda == 'cu124' && (needs.publish.result == 'success' || inputs.assembly_digest != '') }}
     runs-on: ${{ inputs.assembly_runner || 'ubuntu-latest' }}
+    timeout-minutes: ${{ inputs.assembly_runner != 'ubuntu-latest' && 1080 || 360 }}
     env:
       IMAGE: ghcr.io/aca-lab/tianyi:a100-cu124
       ASSEMBLY: ${{ needs.publish.outputs.assembly }}
@@ -212,7 +226,9 @@ jobs:
       - name: Pack and verify the CUDA 12.4 image
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GODEBUG: http2client=0
         run: |
+          export NO_PROXY="${NO_PROXY:+$NO_PROXY,}ghcr.io,pkg-containers.githubusercontent.com"
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           digest="${ASSEMBLY_DIGEST:-$(crane digest "$ASSEMBLY")}"
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
