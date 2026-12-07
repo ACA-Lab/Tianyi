@@ -700,3 +700,17 @@ RUN root=/opt/tianyi/lightningdit \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
     scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/flashvsr && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/OpenImagingLab/FlashVSR/tar.gz/$FLASHVSR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth/*' \
+        '*/examples/WanVSR/utils/*' '*/examples/WanVSR/prompt_tensor/*' '*/examples/WanVSR/infer_flashvsr_tiny.py' \
+    && rm /tmp/model-sources.env \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.13.0 einops==0.8.1 ftfy==6.3.1 huggingface-hub==0.34.4 imageio==2.37.0 \
+        imageio-ffmpeg==0.6.0 modelscope==1.26.0 opencv-python-headless==4.11.0.86 \
+        pandas==2.3.3 pillow==11.0.0 safetensors==0.6.2 sentencepiece==0.2.0 \
+        tokenizers==0.20.3 transformers==4.46.2 wcwidth==0.2.13
+COPY flashvsr_block_sparse_attention.py /opt/tianyi/flashvsr/block_sparse_attn/__init__.py
