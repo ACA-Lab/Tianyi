@@ -43,3 +43,9 @@ Wan2.1 I2V 14B with LightX2V generates 81 frames for each of the 15 image and pr
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_lightx2v_i2v_14b
 ```
+
+Phantom-Wan 1.3B uses one subject image for each of the same 15 prompts. VBench decodes all 81 frames and scores the ten dimensions on C500.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model phantom_wan_1_3b
+```

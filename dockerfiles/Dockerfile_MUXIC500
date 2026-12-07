@@ -364,6 +364,15 @@ RUN . /tmp/video-sources.env \
         imageio==2.37.0 imageio-ffmpeg==0.5.1 ftfy==6.3.1 wcwidth==0.2.13 \
     && rm /tmp/lightx2v.tar.gz /tmp/video-sources.env
 
+ARG PHANTOM_REVISION=bd84b602dcc949e23c89cbbf266b6f5975f2f025
+COPY phantom-a100.patch /tmp/
+RUN root=/opt/tianyi/phantom && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Phantom-video/Phantom/tar.gz/$PHANTOM_REVISION" -o /tmp/phantom.tar.gz \
+    && tar -xzf /tmp/phantom.tar.gz --strip-components=1 -C "$root" \
+        "Phantom-$PHANTOM_REVISION/phantom_wan" "Phantom-$PHANTOM_REVISION/LICENSE.txt" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/phantom-a100.patch \
+    && rm /tmp/phantom.tar.gz /tmp/phantom-a100.patch
+
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/cotracker \
     && curl -fsSL "https://codeload.github.com/facebookresearch/co-tracker/tar.gz/$COTRACKER_REVISION" -o /tmp/cotracker.tar.gz \
