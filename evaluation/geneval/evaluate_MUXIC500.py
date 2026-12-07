@@ -177,6 +177,7 @@ def main():
             "sdxl_anime_v52",
             "sdxl_base_0_9",
             "sdxl_dpo_turbo",
+            "sdxl_flash",
             "sdxl_lightning_4step_unet",
             "sdxl_yarn_art_style",
             "sdxs_1b",
