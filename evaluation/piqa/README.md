@@ -7,3 +7,9 @@ The model sees the prompt `Question: {goal}\nAnswer:` followed by a space and on
 ```sh
 python3 evaluation/piqa/evaluate.py --model llama_mesh
 ```
+
+On C500, use the shared image with `MUXI_RENDER_DEVICE` set to your allocated render node. The evaluator downloads the same PIQA split and writes the scores and accuracy to `outputs/llama_mesh/piqa` by default.
+
+```sh
+python3 -m evaluation.piqa.evaluate_MUXIC500 --model llama_mesh
+```
