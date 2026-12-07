@@ -27,6 +27,7 @@ SHARED_CPU_MODELS = (
     "shoe_generator",
     "modern_architecture_32",
     "ncsnpp_bedroom",
+    "ncsnpp_ffhq_1024",
     "ncsnpp_church",
     "r3gan_imagenet32",
     "r3gan_imagenet64",
