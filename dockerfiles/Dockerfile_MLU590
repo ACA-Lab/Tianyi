@@ -2004,4 +2004,13 @@ RUN --mount=type=bind,source=triposg_MLU590.patch,target=/tmp/triposg_MLU590.pat
         scipy==1.14.1 scikit-image==0.26.0 trimesh==4.5.3 \
     && rm /tmp/triposg.tgz
 
+RUN --mount=type=bind,source=threedtopia-xl_MLU590.patch,target=/tmp/threedtopia-xl_MLU590.patch \
+    root=/opt/3dtopia-xl \
+    && curl -fsSL --retry 3 "https://codeload.github.com/3DTopia/3DTopia-XL/tar.gz/4017e5bfbaab7f73632b47311a92a434abb9d2fc" -o /tmp/3dtopia-xl.tgz \
+    && echo 'af2dc6b51b50ea40325bfa1a0e46cc06858469b559b9f3815be1f0b1dd8f5a54  /tmp/3dtopia-xl.tgz' | sha256sum -c - \
+    && mkdir -p "$root" \
+    && tar -xzf /tmp/3dtopia-xl.tgz --strip-components=1 -C "$root" \
+    && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/threedtopia-xl_MLU590.patch \
+    && rm /tmp/3dtopia-xl.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
