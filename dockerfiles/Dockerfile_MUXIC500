@@ -469,6 +469,18 @@ RUN root=/opt/tianyi/fast3r && mkdir -p "$root" \
         pillow-heif==0.21.0 roma==1.5.4 \
     && rm /tmp/fast3r.tgz /tmp/fast3r-inference.patch /tmp/fast3r-camera.py
 
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/imagereward && pkg="$root/tianyi_imagereward" \
+    && url="https://raw.githubusercontent.com/zai-org/ImageReward/$IMAGE_REWARD_REVISION" \
+    && mkdir -p "$pkg/models/BLIP" \
+    && for file in ImageReward.py models/BLIP/blip.py models/BLIP/blip_pretrain.py models/BLIP/med.py models/BLIP/vit.py; do \
+        curl -fsSL "$url/ImageReward/$file" -o "$pkg/$file" || exit 1; \
+    done \
+    && curl -fsSL "$url/LICENSE" -o "$pkg/LICENSE" \
+    && sed -i "s|'bert-base-uncased'|'google-bert/bert-base-uncased', revision='$IMAGE_REWARD_BERT_REVISION'|" "$pkg/models/BLIP/blip.py" \
+    && rm /tmp/model-sources.env
+
 RUN root=/opt/tianyi/dsine \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" geffnet==1.0.2 \
     && sed -i 's/in_chans=in_chans, pretrained=pretrained/in_chans=in_chans, pretrained=False/' "$root/geffnet/model_factory.py"
