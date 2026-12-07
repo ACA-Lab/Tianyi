@@ -11,7 +11,9 @@ from evaluation.clean_fid.evaluate import ROOT
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("shoe_generator",))
+    parser.add_argument(
+        "--model", required=True, choices=("latent_32_ga8", "shoe_generator")
+    )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
@@ -35,11 +37,23 @@ def main():
             env=env,
             check=True,
         )
-    env["TIANYI_MUXI_PYTHONPATH"] = (
-        "/opt/tianyi/clean-fid:/opt/tianyi/wam:/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
-    )
+    scorer_paths = [
+        "/opt/tianyi/clean-fid",
+        "/opt/tianyi/wam",
+        "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
+    ]
+    if protocol["reference"] == "imdb_v2":
+        scorer_paths[:0] = [
+            "/opt/tianyi/imdb2/deps",
+            "/opt/tianyi/hairfastgan/deps",
+            "/opt/tianyi/michelangelo/deps",
+        ]
+    env["TIANYI_MUXI_PYTHONPATH"] = ":".join(scorer_paths)
+    command = [ROOT / "scripts/run_muxic500.sh"]
+    if protocol.get("device", "cpu") == "cpu":
+        command.append("--cpu")
     subprocess.run(
-        [ROOT / "scripts/run_muxic500.sh", "-m", "evaluation.clean_fid._score", config],
+        [*command, "-m", "evaluation.clean_fid._score", config],
         env=env,
         check=True,
     )

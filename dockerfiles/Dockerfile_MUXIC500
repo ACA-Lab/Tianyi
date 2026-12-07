@@ -399,6 +399,15 @@ RUN . /tmp/evaluator-sources.env \
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
     lmdb==1.6.2 pyarrow==19.0.1 pillow==12.3.0
 
+ARG IMDB2_CONVERTER_REVISION=8c994deaf526ee9109d93850824166dee6a86286
+RUN root=/opt/tianyi/imdb2 \
+    && mkdir -p "$root" \
+    && release="https://raw.githubusercontent.com/krithikarangarajan-coe/imdb_ibia/$IMDB2_CONVERTER_REVISION" \
+    && curl -fsSL "$release/LICENSE" -o "$root/LICENSE" \
+    && curl -fsSL "$release/deidentification/dicom_to_png.py" -o "$root/dicom_to_png.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pydicom==3.0.1 pylibjpeg==2.0.1 pylibjpeg-libjpeg==2.3.0
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/peft-0.19 peft==0.19.1
 
 COPY model-sources.env da3-depth-imports.patch /tmp/
