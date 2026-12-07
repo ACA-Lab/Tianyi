@@ -5,7 +5,7 @@ import torch
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
-def load_pipeline(config, *, attach=None, load_lora_first=False):
+def load_pipeline(config, *, attach=None, prepare=None, load_lora_first=False):
     import peft.tuners.lora.model as lora_model
 
     from tianyi.models.kontext_dev.model import apply_lora, load_base
@@ -25,6 +25,8 @@ def load_pipeline(config, *, attach=None, load_lora_first=False):
         return cosine.to(ids.device), sine.to(ids.device)
 
     position_embedding.forward = position_on_cpu
+    if prepare is not None:
+        prepare(pipe)
     attach = attach or apply_lora
     if load_lora_first:
         attach(pipe, config["lora"])
