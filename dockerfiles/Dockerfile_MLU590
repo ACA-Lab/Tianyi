@@ -1714,6 +1714,8 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && "$MLU_PYTHON" -m py_compile "$root/pid/_src/inference/from_clean.py" \
     && mkdir -p /opt/tianyi/flux-layout \
     && ln -s /opt/tianyi/pid/deps/diffusers /opt/tianyi/pid/deps/diffusers-0.39.0.dist-info /opt/tianyi/flux-layout/ \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qwen-controlnet-union \
+        accelerate==1.13.0 \
     && root=/opt/tianyi/mapanything && mkdir -p "$root/dinov2" \
     && tar -xzf /mapanything-source/mapanything.tgz -C "$root" --strip-components=1 --wildcards '*/mapanything' '*/configs' '*/LICENSE' \
     && tar -xzf /mapanything-source/mapanything-dino.tgz -C "$root/dinov2" --strip-components=1 --wildcards '*/dinov2' '*/hubconf.py' '*/LICENSE' \
