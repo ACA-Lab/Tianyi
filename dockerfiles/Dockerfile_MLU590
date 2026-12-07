@@ -1,4 +1,6 @@
 ARG MLU_BASE_IMAGE=cambricon-pytorch:2.9.1
+ARG MLU_QWEN_EDIT_RUNTIME_IMAGE=da85-main-m1532-reviewed-base:6f7636b
+ARG MLU_QWEN_EDIT_SDK_IMAGE=qwen_edit_sdk
 
 FROM debian:13-slim AS s2v_ffmpeg71
 COPY stage-ubuntu-ffmpeg.sh /tmp/stage-ubuntu-ffmpeg.sh
@@ -92,6 +94,15 @@ COPY min-dalle_MLU590.patch /tmp/
 COPY r3gan-reference-ops.patch /tmp/
 COPY huggingnft-dataset-import.patch /tmp/
 COPY seedvr2-a100.patch seedvr2-native_MLU590.patch seedvr2_attention.py /tmp/
+
+FROM ${MLU_QWEN_EDIT_RUNTIME_IMAGE} AS qwen_edit_runtime
+RUN --mount=type=bind,source=copy-qwen-edit-runtime.py,target=/tmp/copy-qwen-edit-runtime.py \
+    /torch/venv3/pytorch_infer/bin/python /tmp/copy-qwen-edit-runtime.py /opt/tianyi/qwen-edit-lightning
+
+FROM scratch AS qwen_edit_sdk
+COPY --from=qwen_edit_runtime /opt/tianyi/qwen-edit-lightning /opt/tianyi/qwen-edit-lightning
+
+FROM ${MLU_QWEN_EDIT_SDK_IMAGE} AS qwen_edit_packages
 
 FROM ${MLU_BASE_IMAGE} AS comfyui
 ARG MLU_PYTHON=/torch/venv3/pytorch/bin/python
@@ -1404,7 +1415,8 @@ RUN --mount=type=bind,source=watermark-anything_MLU590.patch,target=/tmp/waterma
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/imdb2/deps" "$MLU_PYTHON" -c \
         'from notebooks.inference_utils import load_model_from_checkpoint'
 
-RUN root=/opt/tianyi/medical-sr && mkdir -p "$root" \
+RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-lightning,target=/sdk \
+    root=/opt/tianyi/medical-sr && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 \
         https://files.pythonhosted.org/packages/86/41/00a6b000f222f0fa4c6d9e1d6dcc9811a374cabb8abb9d408b77de39648c/basicsr-1.4.2.tar.gz \
         -o /tmp/basicsr.tgz \
@@ -1412,6 +1424,7 @@ RUN root=/opt/tianyi/medical-sr && mkdir -p "$root" \
     && tar -xzf /tmp/basicsr.tgz -C "$root" --strip-components=1 basicsr-1.4.2/basicsr \
     && rm /tmp/basicsr.tgz \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
-        realesrgan==0.3.0 addict==2.4.0 yapf==0.43.0
+        realesrgan==0.3.0 addict==2.4.0 yapf==0.43.0 \
+    && cp -a /sdk /opt/tianyi/qwen-edit-lightning
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

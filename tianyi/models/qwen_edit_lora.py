@@ -39,13 +39,14 @@ def _load_adapter(pipe, snapshot, name=None):
     pipe.load_lora_weights(str(path.parent), weight_name=path.name, adapter_name=name)
 
 
-def load_lightning(config):
+def load_lightning(config, *, offload_device=None):
     pipe = _load_base(QwenImageEditPlusPipeline, EDIT_2509)
     name = config["adapter_name"]
     _load_adapter(pipe, config["lora"], name)
     _load_adapter(pipe, LIGHTNING, "lightning_v11")
     pipe.set_adapters([name, "lightning_v11"], adapter_weights=[1.0, 1.0])
-    pipe.enable_sequential_cpu_offload()
+    kwargs = {} if offload_device is None else {"device": offload_device}
+    pipe.enable_sequential_cpu_offload(**kwargs)
     return pipe
 
 
