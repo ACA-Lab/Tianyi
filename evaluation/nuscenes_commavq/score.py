@@ -16,7 +16,7 @@ from evaluation.tar_images import fetch_images
 NUSCENES = "https://www.nuscenes.org/data/v1.0-mini.tgz"
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -29,8 +29,8 @@ def main():
     infer = import_module(f"tianyi.models.{args.model}.infer")
     torch.set_num_threads(4)
     directory = infer.checkpoint()
-    codes = infer.encode_frames(directory, files)
-    model = infer.load_gpt(directory)
+    codes = infer.encode_frames(directory, files, device)
+    model = infer.load_gpt(directory, device)
     samples = []
     with (args.output_dir / "windows.jsonl").open("w") as output:
         for scene, group in groupby(range(len(rows)), key=lambda i: rows[i]["scene"]):

@@ -20,7 +20,7 @@ def checkpoint():
     )
 
 
-def load_gpt(directory):
+def load_gpt(directory, device="cuda"):
     config = GPTConfig()
     with torch.device("meta"):
         model = GPT(config)
@@ -41,7 +41,7 @@ def load_gpt(directory):
     mask = torch.ones((config.block_size, config.block_size), dtype=torch.bool).tril()
     state["causal_mask"] = mask[None, None]
     model.load_state_dict(state, assign=True)
-    return model.eval().to("cuda", dtype=torch.bfloat16)
+    return model.eval().to(device, dtype=torch.bfloat16)
 
 
 def crop_frame(path):
@@ -59,19 +59,19 @@ def crop_frame(path):
 
 
 @torch.inference_mode()
-def encode_frames(directory, paths):
+def encode_frames(directory, paths, device="cuda"):
     with torch.device("meta"):
         encoder = Encoder(CompressorConfig())
     state = torch.load(
         directory / "encoder_pytorch_model.bin", map_location="cpu", weights_only=True
     )
     encoder.load_state_dict(state, assign=True)
-    encoder.eval().cuda()
+    encoder.eval().to(device)
     frames = []
     for offset in range(0, len(paths), 8):
         pixels = np.stack([crop_frame(path) for path in paths[offset : offset + 8]])
         batch = (
-            torch.from_numpy(pixels).permute(0, 3, 1, 2).to("cuda", dtype=torch.float32)
+            torch.from_numpy(pixels).permute(0, 3, 1, 2).to(device, dtype=torch.float32)
         )
         frames.append(encoder(batch).cpu().numpy().astype(np.int16))
     return np.concatenate(frames)
@@ -80,19 +80,26 @@ def encode_frames(directory, paths):
 @torch.inference_mode()
 def target_logits(model, codes):
     bos = np.full((len(codes), 1), model.config.bos_token, dtype=np.int64)
-    sequence = torch.from_numpy(np.concatenate((bos, codes), axis=1).reshape(-1)).cuda()
+    device = next(model.parameters()).device
+    sequence = torch.from_numpy(np.concatenate((bos, codes), axis=1).reshape(-1)).to(
+        device
+    )
     context = (len(codes) - 1) * model.config.tokens_per_frame
     logits = model(sequence[:-1].unsqueeze(0))[0, context - 1 :].float()
     return logits, sequence[context:]
 
 
-if __name__ == "__main__":
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", nargs=20, type=Path, required=True, metavar="JPEG")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     directory = checkpoint()
-    codes = encode_frames(directory, args.frames)
-    logits, targets = target_logits(load_gpt(directory), codes)
+    codes = encode_frames(directory, args.frames, device)
+    logits, targets = target_logits(load_gpt(directory, device), codes)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez(args.output, logits=logits.cpu().numpy(), targets=targets.cpu().numpy())
+
+
+if __name__ == "__main__":
+    main()
