@@ -14,6 +14,7 @@ def main():
         "--model",
         required=True,
         choices=[
+            "llava_llama3_8b_v11",
             "qwen25_vl_3b_instruct",
             "qwen25_vl_7b_instruct",
             "qwen3_vl_4b_instruct",
