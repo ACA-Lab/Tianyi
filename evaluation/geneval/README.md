@@ -159,6 +159,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model min_illust_background_di
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model classic_anim_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_model
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_4
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_xl_v9
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_fun_distill_4step
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo

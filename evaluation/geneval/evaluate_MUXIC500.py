@@ -84,6 +84,7 @@ def main():
             "inkpunk_diffusion",
             "iso_cities",
             "itercomp",
+            "juggernaut_xl_v9",
             "jwst_deep_space_diffusion",
             "knollingcase",
             "ligne_claire_anime_diffusion",
