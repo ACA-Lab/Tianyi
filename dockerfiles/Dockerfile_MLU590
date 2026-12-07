@@ -26,6 +26,10 @@ FROM scratch AS triposr_source
 ADD --checksum=sha256:bcb414550dcfcb9f5ea6a7b9c12f2bbff889f5b4a564a493178393360d9034ec \
     https://codeload.github.com/VAST-AI-Research/TripoSR/tar.gz/107cefdc244c39106fa830359024f6a2f1c78871 /triposr.tgz
 
+FROM scratch AS mv_dust3r_source
+ADD --checksum=sha256:6d66c2811ade59a35a8dcc1fec244a081ca535e28f1cf982bc906b14ceea08a7 \
+    https://codeload.github.com/facebookresearch/mvdust3r/tar.gz/18872ead676beac7af4a919fd7e02f5d1673c2b5 /mv-dust3r.tgz
+
 FROM scratch AS dvlt_source
 ADD --checksum=sha256:b0d44274f22612411d39014d060fb949b093de56361c5b8e49b37e870f9cca7a \
     https://codeload.github.com/nv-tlabs/dvlt/tar.gz/f59bb18259ab446a7585c4f47731a77cfdefa426 /dvlt.tgz
@@ -1738,6 +1742,8 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     --mount=type=bind,source=vgg-ttt_MLU590.patch,target=/tmp/vgg-ttt_MLU590.patch \
     --mount=type=bind,from=triposr_source,source=/triposr.tgz,target=/tmp/triposr.tgz \
     --mount=type=bind,source=triposr-inference.patch,target=/tmp/triposr-inference.patch \
+    --mount=type=bind,from=mv_dust3r_source,source=/mv-dust3r.tgz,target=/tmp/mv-dust3r.tgz \
+    --mount=type=bind,source=mv-dust3r-inference.patch,target=/tmp/mv-dust3r-inference.patch \
     root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
     && printf '%s  %s\n' 29db13c995c3bc9df743b96cdd612c29a0d368cd25536605e41208694c9676ef /tmp/pixelsplat.tgz | sha256sum -c - \
     && tar -xzf /tmp/pixelsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' \
@@ -1792,6 +1798,10 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         PyMCubes==0.1.6 trimesh==4.4.9 gdown==5.2.0 \
     && root=/opt/tianyi/hunyuanworld-mirror && mkdir -p "$root" \
-    && ln -s /opt/tianyi/mvsplat/deps/lightning_utilities "$root/"
+    && ln -s /opt/tianyi/mvsplat/deps/lightning_utilities "$root/" \
+    && root=/opt/tianyi/mv-dust3r && mkdir -p "$root" \
+    && tar -xzf /tmp/mv-dust3r.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/dust3r' '*/croco' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mv-dust3r-inference.patch
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

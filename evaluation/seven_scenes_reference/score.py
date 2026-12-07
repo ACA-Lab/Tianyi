@@ -32,7 +32,7 @@ def score_reference(points, target):
     }
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["mv_dust3r"])
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -40,7 +40,7 @@ def main():
     torch.manual_seed(42)
     torch.set_num_threads(4)
     views = frames(range(0, 80, 10), args.output_dir / "inputs")
-    arrays = infer_scene(load_model(), [rgb for rgb, _ in views])
+    arrays = infer_scene(load_model(device), [rgb for rgb, _ in views])
     np.savez_compressed(args.output_dir / "predictions.npz", **arrays)
     scores = score_reference(arrays["reference_pts3d"], views[0][1])
     (args.output_dir / "metrics.json").write_text(json.dumps(scores, indent=2) + "\n")
