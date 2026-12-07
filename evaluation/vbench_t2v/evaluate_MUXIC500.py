@@ -9,6 +9,7 @@ from pathlib import Path
 from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 FRAMES = {
+    "alice_t2v_14b_moe": 81,
     "cinescale_1_3b": 17,
     "cogvideox_disney_3000": 49,
     "hunyuan_video15_480p_t2v": 49,
@@ -19,6 +20,7 @@ FRAMES = {
 }
 
 METRICS = {
+    "alice_t2v_14b_moe": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
     "cinescale_1_3b": "vbench_macro_mean_16_proxy_17f_1of5",
     "hunyuan_video15_480p_t2v": "vbench_16d_macro_mean_b1_15prompt_49frame_proxy",
 }
@@ -34,6 +36,7 @@ def main():
     output = args.output_dir or ROOT / "outputs" / args.model / "vbench-t2v15-muxic500"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = args.model in {
+        "alice_t2v_14b_moe",
         "cinescale_1_3b",
         "cogvideox_disney_3000",
         "hunyuan_video15_480p_t2v",

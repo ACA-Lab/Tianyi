@@ -58,3 +58,9 @@ HunyuanVideo 1.5 uses the same 15 prompts and seeds as the A100 run. Its CPU sco
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video15_480p_t2v
 ```
+
+Alice T2V 14B MoE generates 81 frames at 832 × 480 and 16 fps for each of the 15 prompts. The CPU evaluator checks all frames and reports the mean across 16 VBench dimensions. [Alice inference](../../tianyi/platforms/MUXI_C500/alice_t2v_14b_moe/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model alice_t2v_14b_moe
+```
