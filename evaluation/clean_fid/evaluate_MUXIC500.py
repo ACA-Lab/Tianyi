@@ -20,6 +20,7 @@ def main():
             "ddpm_colage",
             "diffusion_aurora_256",
             "google_ddpm_bedroom",
+            "google_ddpm_cat",
             "google_ddpm_church",
             "google_ddpm_cifar10",
             "google_ddpm_ema_bedroom",
@@ -60,6 +61,7 @@ def main():
         "commons_aurora",
         "hf_parquet_rgb",
         "imdb_v2",
+        "inaturalist_cats",
         "lsun_validation",
     ):
         scorer_paths[:0] = [
