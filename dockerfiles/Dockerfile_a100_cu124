@@ -4159,9 +4159,9 @@ LABEL io.github.aca-lab.tianyi.stablesr-turbo=1
 # Kandinsky 5.0 uses the native sampler with the shared Transformers and Diffusers overlays.
 ARG KANDINSKY_5_REVISION=3a74261b957df0446c1969c5cedf8bbb07969ac2
 RUN root=/opt/tianyi/kandinsky-5 \
-    && source="Kandinsky-5-$KANDINSKY_5_REVISION" \
+    && source="kandinsky-5-$KANDINSKY_5_REVISION" \
     && mkdir -p "$root" \
-    && curl -fsSL "https://codeload.github.com/ai-forever/Kandinsky-5/tar.gz/$KANDINSKY_5_REVISION" \
+    && curl -fsSL "https://codeload.github.com/kandinskylab/kandinsky-5/tar.gz/$KANDINSKY_5_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/kandinsky" \
           "$source/configs/k5_lite_i2v_5s_sft_sd.yaml"
 LABEL io.github.aca-lab.tianyi.kandinsky-5=1
