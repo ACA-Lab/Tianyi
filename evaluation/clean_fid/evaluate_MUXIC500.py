@@ -32,6 +32,7 @@ def main():
             "latent_32_ga8",
             "ncsnpp_bedroom",
             "ncsnpp_church",
+            "sd_aurora_128",
             "shoe_generator",
         ),
     )

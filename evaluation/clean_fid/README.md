@@ -58,3 +58,9 @@ NCSN++ Bedroom scores 100 generated images against the 300 LSUN bedroom validati
 ```sh
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ncsnpp_bedroom
 ```
+
+SD Aurora 128 center-crops the 110 Wikimedia Commons aurora photos to 128 × 128 and compares them with 100 generated images. Both platforms use CPU scoring with batches of 8 and KID seed 0.
+
+```sh
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model sd_aurora_128
+```
