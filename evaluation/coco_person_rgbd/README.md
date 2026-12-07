@@ -7,3 +7,9 @@ For each caption the model writes a 512 × 512 RGB image and a depth PNG. CLIP V
 ```sh
 python3 evaluation/coco_person_rgbd/evaluate.py --model ldm3d
 ```
+
+On MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node. The C500 run generates on the accelerator and scores the RGB images with FP32 CLIP on the CPU.
+
+```sh
+python3 evaluation/coco_person_rgbd/evaluate_MUXIC500.py --model ldm3d
+```
