@@ -1484,6 +1484,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/void:/opt/tianyi/void/deps:/opt/tianyi/mast3r/deps:/workspace)
         shift
         ;;
+    --ltx-restoration)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e TIANYI_MLU_LTX_RESTORATION=1
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            -e PYTHONPATH=/opt/tianyi/ltx-restoration:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --comfy-ltx-control)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_CONTROL=1)
         shift

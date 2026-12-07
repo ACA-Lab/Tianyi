@@ -2013,4 +2013,6 @@ RUN --mount=type=bind,source=threedtopia-xl_MLU590.patch,target=/tmp/threedtopia
     && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/threedtopia-xl_MLU590.patch \
     && rm /tmp/3dtopia-xl.tgz
 
+COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

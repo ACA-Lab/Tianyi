@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_output
 
 
-def restore(config, requests):
+def restore(config, requests, prepare_server=None):
     graph = json.loads(Path(__file__).with_suffix(".json").read_text())
     if "video_decoder" in config:
         graph["18"] = config["video_decoder"]
@@ -20,6 +20,8 @@ def restore(config, requests):
     with TemporaryDirectory(prefix="ltx-restoration-") as temp:
         work = Path(temp)
         prepare_workspace(work, config["models"], custom_nodes="ltx_restoration_nodes")
+        if prepare_server is not None:
+            prepare_server(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for i, request in enumerate(requests):
                 folder = f"guides-{i:03d}"
@@ -33,7 +35,7 @@ def restore(config, requests):
                 save_output(server, work, graph, request["output"], save_node="21")
 
 
-def run_cli(model_dir, description):
+def run_cli(model_dir, description, prepare_server=None):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument(
         "--frames",
@@ -45,4 +47,5 @@ def run_cli(model_dir, description):
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    restore(json.loads((model_dir / "config.json").read_text()), [vars(args)])
+    config = json.loads((model_dir / "config.json").read_text())
+    restore(config, [vars(args)], prepare_server)
