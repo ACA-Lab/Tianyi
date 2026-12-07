@@ -7,3 +7,11 @@ The scorer allows 28 greedy output tokens and compares the reconstructed span wi
 ```sh
 python3 evaluation/wikitext_byte/evaluate.py --model byt5_small
 ```
+
+## MetaX C500
+
+Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The launcher downloads the same test split and runs the same scorer as A100. It writes per-sample predictions and aggregate metrics under `outputs/byt5_small/wikitext_byte` by default. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+
+```sh
+python3 -m evaluation.wikitext_byte.evaluate_MUXIC500
+```
