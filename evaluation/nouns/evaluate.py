@@ -50,7 +50,14 @@ def main():
             ]
         )
     command.extend(
-        ["python", "-m", "evaluation.nouns._score", str(config["feature_raster"])]
+        [
+            "python",
+            "-m",
+            "evaluation.nouns._score",
+            str(config["feature_raster"]),
+            "--batch-size",
+            str(config.get("score_batch_size", 64)),
+        ]
     )
     subprocess.run(command, check=True, env=env)
 

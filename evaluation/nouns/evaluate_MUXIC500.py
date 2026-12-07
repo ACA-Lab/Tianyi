@@ -1,6 +1,7 @@
 """Evaluate HuggingNFT generations against CC0 Nouns on MetaX C500."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -13,6 +14,7 @@ def main():
     parser.add_argument(
         "--model",
         choices=(
+            "huggingnft_alpacadabraz",
             "huggingnft_cryptoadz",
             "huggingnft_nftrex",
             "huggingnft_trippytoadznft",
@@ -21,6 +23,9 @@ def main():
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
+    config = json.loads(
+        (ROOT / "tianyi/models" / args.model / "config.json").read_text()
+    )
     output = args.output_dir or ROOT / "outputs" / args.model / "nouns"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     subprocess.run(
@@ -36,15 +41,26 @@ def main():
         env=env,
         check=True,
     )
-    subprocess.run(
+    command = [ROOT / "scripts/run_muxic500.sh"]
+    device = "cuda" if args.model == "huggingnft_alpacadabraz" else "cpu"
+    if device == "cpu":
+        command.append("--cpu")
+    command.extend(
         [
-            ROOT / "scripts/run_muxic500.sh",
-            "--cpu",
             "--bash",
             "-c",
             "exec env OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 "
-            "python3 -m evaluation.nouns._score 256 --device cpu",
-        ],
+            'python3 -m evaluation.nouns._score "$@"',
+            "nouns-score",
+            str(config["feature_raster"]),
+            "--device",
+            device,
+            "--batch-size",
+            str(config.get("score_batch_size", 64)),
+        ]
+    )
+    subprocess.run(
+        command,
         env={**env, "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/clean-fid"},
         check=True,
     )
