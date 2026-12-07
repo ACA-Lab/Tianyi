@@ -9,17 +9,17 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     return StableDiffusionXLInstructPix2PixPipeline.from_pretrained(
         config["repo_id"], revision=config["revision"], torch_dtype=torch.float16
-    ).to("cuda:0")
+    ).to(device)
 
 
 @torch.inference_mode()
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, device="cuda:0"):
     with Image.open(request["image"]) as original:
         image = original.convert("RGB").resize((sampling["width"], sampling["height"]))
-    generator = torch.Generator("cuda:0").manual_seed(request["seed"])
+    generator = torch.Generator(device).manual_seed(request["seed"])
     result = pipe(
         prompt=request["prompt"], image=image, generator=generator, **sampling
     ).images[0]
