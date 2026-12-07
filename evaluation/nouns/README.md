@@ -17,6 +17,7 @@ The command writes native PNGs and their seed manifest under `outputs/<model>/no
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator generates on C500 and computes the Inception features, FID and KID on the host CPU. It writes the scores to `metrics.json` within `--output-dir`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```sh
+python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_cryptoadz
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_nftrex
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_trippytoadznft
 ```

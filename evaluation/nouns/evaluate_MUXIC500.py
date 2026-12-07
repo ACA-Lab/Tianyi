@@ -12,7 +12,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("huggingnft_nftrex", "huggingnft_trippytoadznft"),
+        choices=(
+            "huggingnft_cryptoadz",
+            "huggingnft_nftrex",
+            "huggingnft_trippytoadznft",
+        ),
         required=True,
     )
     parser.add_argument("--output-dir", type=Path)
