@@ -27,10 +27,11 @@ def main():
     requests = read_requests(__doc__, prompt_required=False)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     pipe = load_pipeline(config)
-    for request in requests:
-        if request.get("prompt") is None:
-            request["prompt"] = config["prompt"]
-        edit(pipe, request, config["sampling"], generator_device="cpu")
+    with torch.inference_mode():
+        for request in requests:
+            if request.get("prompt") is None:
+                request["prompt"] = config["prompt"]
+            edit(pipe, request, config["sampling"], generator_device="cpu")
 
 
 if __name__ == "__main__":

@@ -9,3 +9,14 @@ scripts/run_a100.sh a100-cu124-py310-cpu python -m evaluation.ref2font_atlas.eva
 ```
 
 The scorer thresholds the grayscale glyph masks at 128 and compares them in their fixed row-major cells. It averages IoU over the 71 glyphs and then across the three fonts. The archived mean IoU was **0.09231242159862153**. The score measures glyph shape and placement for these three atlases.
+
+## MetaX C500
+
+Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
+node. The evaluator renders the same fixtures with RAQM, generates the three
+atlases on the selected device, and writes `metrics.json` under
+`outputs/ref2font_v3/muxic500/`. The archived mean glyph IoU was **0.092566**.
+
+```sh
+python3 -m evaluation.ref2font_atlas.evaluate_MUXIC500
+```

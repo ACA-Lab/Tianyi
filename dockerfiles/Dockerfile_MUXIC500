@@ -321,7 +321,7 @@ RUN target=/opt/tianyi/modelscope142 \
 
 COPY requirements-vbench.txt evaluator-sources.env /tmp/
 COPY --from=detectron_build /opt/wheels /tmp/detectron
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libgl1 libglib2.0-0 \
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libfribidi0 libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 RUN sed -E '/^(torch|torchvision)==/d' /tmp/requirements-vbench.txt >/tmp/vbench-venv.txt \
     && python3 -m venv --without-pip --system-site-packages /opt/tianyi/vbench-runtime \
