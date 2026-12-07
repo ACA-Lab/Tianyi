@@ -186,6 +186,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v3_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model plat_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustrious_xl_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model everyjourney_sdxl_0_9
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_dpo_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model timeless_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hitokomoru_diffusion_v2
