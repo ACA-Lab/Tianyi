@@ -3905,7 +3905,7 @@ RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/medi
         /opt/python310/bin/python -c "import mediapipe; from controlnet_aux.mediapipe_face import MediapipeFaceDetector; from diffusers import StableDiffusionControlNetPipeline"
 LABEL io.github.aca-lab.tianyi.mediapipe-face=1
 
-# CausVid uses the existing Torch 2.5.1 and FlashAttention 2.7.3 stack.
+# CausVid creates a CUDA device while importing its T5 encoder.
 ARG CAUSVID_REVISION=adb6a5ecd07666b4d0290042915c8406e6d5ce22
 RUN root=/opt/tianyi/causvid \
     && mkdir -p "$root" \
@@ -3915,8 +3915,9 @@ RUN root=/opt/tianyi/causvid \
         --exclude="$source/causvid/evaluation" "$source/LICENSE.md" "$source/configs/wan_causal_dmd.yaml" "$source/causvid" \
     && rm /tmp/causvid.tgz \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root" omegaconf==2.3.1 \
+    && /opt/python310/bin/python -m compileall -q "$root/causvid" \
     && PYTHONPATH="$root:/opt/tianyi/wan22-torch25" /opt/python310/bin/python -c \
-        "from causvid.models.wan.causal_inference import InferencePipeline; from diffusers.utils import export_to_video; from flash_attn import flash_attn_varlen_func; from omegaconf import OmegaConf"
+        "from diffusers.utils import export_to_video; from flash_attn import flash_attn_varlen_func; from omegaconf import OmegaConf"
 LABEL io.github.aca-lab.tianyi.causvid=1
 
 # Causal Forcing uses the same Torch 2.5.1 binaries and PyAV writer as the A100 run.
