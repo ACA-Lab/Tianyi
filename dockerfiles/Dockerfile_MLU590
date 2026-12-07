@@ -18,6 +18,10 @@ FROM scratch AS mvsplat_source
 ADD --checksum=sha256:3e0b9d0d681ce7eec4803522751e1e96b6c0d3dcde21c4877db8e7c26d359bd3 \
     https://codeload.github.com/donydchen/mvsplat/tar.gz/01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01 /mvsplat.tgz
 
+FROM scratch AS stable_zero123_source
+ADD --checksum=sha256:f8feeb1f8146afe30e637a05b2e5421e5d1fce1b6b12430e96c536682fc5a795 \
+    https://codeload.github.com/threestudio-project/threestudio/tar.gz/28d9d80d9d00f308244adfcf3be8b17ca0cb6465 /stable-zero123.tgz
+
 FROM scratch AS shape_vqvae_source
 ADD --checksum=sha256:a7690a20fd9f2267a1dd6a20541a31f36222f617b4113a5076cf8521e7305c0a \
     https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/b8c6cc05174942cb51944e9b23af951c84fbdc61/LICENSE /LICENSE
@@ -1450,6 +1454,7 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     --mount=type=bind,from=dsine_source,source=/dsine.tgz,target=/tmp/dsine.tgz \
     --mount=type=bind,source=dsine_MLU590.patch,target=/tmp/dsine_MLU590.patch \
     --mount=type=bind,from=zero123_source,source=/zero123.tgz,target=/tmp/zero123.tgz \
+    --mount=type=bind,from=stable_zero123_source,source=/stable-zero123.tgz,target=/tmp/stable-zero123.tgz \
     --mount=type=bind,source=zero123-inference.patch,target=/tmp/zero123-inference.patch \
     --mount=type=bind,source=zero123_MLU590.patch,target=/tmp/zero123_MLU590.patch \
     --mount=type=bind,from=mvsplat_source,source=/mvsplat.tgz,target=/tmp/mvsplat.tgz \
@@ -1499,6 +1504,13 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && patch --fuzz=0 -d "$root" -p1 < /tmp/dsine_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" geffnet==1.0.2 \
     && PYTHONPATH="$root" "$MLU_PYTHON" -c 'from models.dsine.v02 import DSINE_v02' \
+    && root=/opt/tianyi/stable-zero123 && mkdir -p "$root" \
+    && printf '%s  %s\n' f8feeb1f8146afe30e637a05b2e5421e5d1fce1b6b12430e96c536682fc5a795 /tmp/stable-zero123.tgz | sha256sum -c - \
+    && tar -xzf /tmp/stable-zero123.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/extern/ldm_zero123' '*/extern/__init__.py' '*/load/zero123/sd-objaverse-finetune-c_concat-256.yaml' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root/extern/ldm_zero123" -p2 < /tmp/zero123_MLU590.patch \
+    && PYTHONPATH="$root:/opt/tianyi/zero123:/opt/tianyi/sd-image-conditioned" "$MLU_PYTHON" -c \
+        'import cv2; from extern.ldm_zero123.models.diffusion.ddpm import LatentDiffusion' \
     && root=/opt/tianyi/mvsplat && mkdir -p "$root" \
     && printf '%s  %s\n' 3e0b9d0d681ce7eec4803522751e1e96b6c0d3dcde21c4877db8e7c26d359bd3 /tmp/mvsplat.tgz | sha256sum -c - \
     && tar -xzf /tmp/mvsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' '*/LICENSE' \

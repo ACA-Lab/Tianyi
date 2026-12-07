@@ -294,7 +294,7 @@ case "${1:-}" in
     --zero123)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e HOME=/hf-cache
-            -e PYTHONPATH=/opt/tianyi/zero123:/opt/tianyi/sd-image-conditioned:/workspace)
+            -e PYTHONPATH=/opt/tianyi/stable-zero123:/opt/tianyi/zero123:/opt/tianyi/sd-image-conditioned:/workspace)
         shift
         ;;
     --dsine)

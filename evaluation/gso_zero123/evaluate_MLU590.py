@@ -1,4 +1,4 @@
-"""Evaluate Zero-1-to-3 on MLU590 with the registered GSO views."""
+"""Evaluate Zero123 checkpoints on MLU590 with the registered GSO views."""
 
 import argparse
 import os
@@ -10,17 +10,18 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("zero123",))
+    models = ("zero123", "stable_zero123")
+    parser.add_argument("--model", required=True, choices=models)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--calibrated", action="store_true")
     args = parser.parse_args()
-    output = args.output_dir or ROOT / "outputs" / "gso_zero123-mlu590"
+    output = args.output_dir or ROOT / "outputs" / f"gso_{args.model}-mlu590"
     command = [
         ROOT / "scripts/run_mlu590.sh",
         "--zero123",
         "-c",
         "from evaluation.gso_zero123.evaluate import main; "
-        "main('tianyi.platforms.MLU_590', ('zero123',))",
+        f"main('tianyi.platforms.MLU_590', {models!r})",
         "--model",
         args.model,
         "--output-dir",
