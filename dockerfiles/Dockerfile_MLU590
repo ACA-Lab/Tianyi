@@ -1497,6 +1497,7 @@ RUN root=/opt/tianyi/mmlu-tr451 && mkdir -p "$root" \
         'from lm_eval.models.huggingface import HFLM; from transformers import Qwen3ForCausalLM' \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --target /opt/tianyi/maxim-export \
         tensorflow-cpu==2.17.1 tf2onnx==1.16.1 onnx==1.17.0 \
+    && ln -s /opt/tianyi/fbanime-gan/onnx2torch /opt/tianyi/maxim-export/ \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/maxim onnx==1.17.0
 
 ARG LIVEPORTRAIT_REVISION=9b294b3d0536135442ea73cb01e6cb3ca7029dd3

@@ -24,7 +24,9 @@ def load_rgb(archive, filename):
 
 def main(platform="models"):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("keras_zero_dce",), required=True)
+    parser.add_argument(
+        "--model", choices=("keras_zero_dce", "keras_mirnet"), required=True
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     infer = import_module(f"tianyi.{platform}.{args.model}.infer")
