@@ -34,6 +34,10 @@ ADD --checksum=sha256:1742b9ae5c1d3aa0c47298b2f779d0f3fe6585fba015184cc6393cbd56
 ADD --checksum=sha256:857ab81e6fd7939180c7e41c4b4e5d89dac88a1b83530cb301c682aba76c4bdb \
     https://raw.githubusercontent.com/commaai/commavq/623a27f85689de4db3822cc81654cdf4db1b3da0/LICENSE /LICENSE
 
+FROM scratch AS meshanything_v2_source
+ADD --checksum=sha256:2ace17f4cc490eca9f3208711db403b5f0c975a9f7ba69e7de36ad28c9eb2cb1 \
+    https://codeload.github.com/buaacyw/MeshAnythingV2/tar.gz/461d3b6ed750ab3443281b2e4a0e30e8ee98097e /meshanything-v2.tgz
+
 FROM scratch AS openlrm_source
 ADD --checksum=sha256:18806d8465f0f9b1d8284d49a68acd769fdee6c18a77b3ac14532422035cff6c \
     https://codeload.github.com/3DTopia/OpenLRM/tar.gz/3108b6902d27912e1dcdce76970eab51436f5b21 /openlrm.tgz
@@ -1759,6 +1763,22 @@ RUN --mount=type=bind,source=diffusers019-hub.patch,target=/tmp/diffusers019-hub
     root=/opt/tianyi/diffusers019 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.19.3 \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/diffusers019-hub.patch
+
+RUN --mount=type=bind,from=meshanything_v2_source,source=/meshanything-v2.tgz,target=/tmp/meshanything-v2.tgz \
+    --mount=type=bind,source=meshanythingv2-inference.patch,target=/tmp/meshanythingv2-inference.patch \
+    --mount=type=bind,source=meshanythingv2_MLU590.patch,target=/tmp/meshanythingv2_MLU590.patch \
+    --mount=type=bind,source=meshanythingv2-runtime_MLU590.patch,target=/tmp/meshanythingv2-runtime_MLU590.patch \
+    root=/opt/tianyi/meshanything-v2 && mkdir -p "$root" \
+    && tar -xzf /tmp/meshanything-v2.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE.txt' '*/MeshAnything' '*/main.py' '*/mesh_to_pc.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/meshanythingv2-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/meshanythingv2_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.39.3 tokenizers==0.15.2 accelerate==0.28.0 einx==0.1.3 \
+        frozendict==2.4.6 optimum==1.18.0 numpy==1.26.4 safetensors==0.8.0 \
+        trimesh==4.4.9 scikit-image==0.25.2 scipy==1.15.3 omegaconf==2.3.1 \
+        einops==0.8.2 opencv-python==4.11.0.86 huggingface-hub==0.36.2 \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/meshanythingv2-runtime_MLU590.patch
 
 RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-e.tgz \
     --mount=type=bind,source=nitro-e_MLU590.patch,target=/tmp/nitro-e_MLU590.patch \

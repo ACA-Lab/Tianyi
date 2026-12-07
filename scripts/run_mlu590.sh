@@ -562,6 +562,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers019:/opt/tianyi/zero123:/workspace)
         shift
         ;;
+    --meshanything-v2)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TIANYI_DISABLE_TRANSFORMER_ENGINE=1
+            -e PYTHONPATH=/opt/tianyi/meshanything-v2:/opt/tianyi/meshanything-v2/deps:/opt/tianyi/mapanything/deps:/workspace)
+        shift
+        ;;
     --openlrm)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
