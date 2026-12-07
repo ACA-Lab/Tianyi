@@ -131,6 +131,7 @@ def main():
             "prithiv_flux_ton618_epic_realism",
             "prithiv_flux_ton618_tarot",
             "strangerzone_flux_animex_v2",
+            "strangerzone_flux_cute_3d_kawaii",
             "strangerzone_flux_ghibli_art",
             "strangerzone_flux_midjourney_mix2",
             "strangerzone_flux_super_realism",
