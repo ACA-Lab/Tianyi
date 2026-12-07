@@ -158,6 +158,7 @@ def main():
             "strangerzone_flux_super_realism",
             "proteus_v0_4",
             "protogen_infinity",
+            "prithiv_flux_ton618_stickers",
             "protogen_v2_2",
             "protogen_x3_4",
             "protogen_x5_3",
