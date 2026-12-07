@@ -12,7 +12,9 @@ FLASHVSR = "/opt/tianyi/flashvsr"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("flashvsr_tiny",))
+    parser.add_argument(
+        "--model", required=True, choices=("flashvsr_tiny", "flashvsr_v11_tiny")
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "reds"

@@ -2,12 +2,14 @@
 
 ```sh
 python3 evaluation/reds_flashvsr/evaluate.py --model flashvsr_tiny
+python3 evaluation/reds_flashvsr/evaluate.py --model flashvsr_v11_tiny
 ```
 
 For MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node and run:
 
 ```sh
 python3 evaluation/reds_flashvsr/evaluate_MUXIC500.py --model flashvsr_tiny
+python3 evaluation/reds_flashvsr/evaluate_MUXIC500.py --model flashvsr_v11_tiny
 ```
 
 The evaluator fetches the 100 paired REDS frames in sequence 027. The three input windows cover positions 0–40, 30–70 and 63–99 and use seeds 42, 72 and 105. The author’s input helper upsamples at 4×, center-crops to 1280 × 640 and supplies 41 input frames to each call. Its tiny decoder returns 37 output frames per window. [REDS](https://seungjunnah.github.io/Datasets/reds.html) · [Public archives](https://huggingface.co/datasets/snah/REDS/tree/62dc25d16e6f43d2214f1b365023abda86f7a0ae)
