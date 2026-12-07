@@ -14,6 +14,7 @@ FRAMES = {
     "cogvideox_disney_3000": 49,
     "hunyuan_video15_480p_t2v": 49,
     "modelscope_damo_t2v_native": 16,
+    "ursa_06b_fsq320": 49,
     "wan21_fun_v11_1_3b_inp": 81,
     "wan21_fun_v11_14b_control": 49,
     "wan21_native_t2v_1_3b": 81,
@@ -45,6 +46,7 @@ def main():
         "cinescale_1_3b",
         "cogvideox_disney_3000",
         "hunyuan_video15_480p_t2v",
+        "ursa_06b_fsq320",
         "wan21_native_t2v_1_3b",
         "wan22_vace_fun_a14b",
     }
