@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-import onnxruntime as ort
 import torch
 import trimesh
 from huggingface_hub import snapshot_download
@@ -18,6 +17,8 @@ PROVIDER = "CUDAExecutionProvider"
 
 
 def load_model():
+    import onnxruntime as ort
+
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     model = Path(snapshot_download(**config))
     sessions = [
@@ -29,11 +30,14 @@ def load_model():
     return sessions
 
 
-def encode(encoder, image_path):
+def encoder_pixels(image_path):
     with Image.open(image_path) as source:
         image = source.convert("RGB").resize((512, 512))
-    pixels = np.asarray(image, dtype=np.float32).transpose(2, 0, 1)[None] / 255
-    return encoder.run(None, {"input_image": pixels})[0]
+    return np.asarray(image, dtype=np.float32).transpose(2, 0, 1)[None] / 255
+
+
+def encode(encoder, image_path):
+    return encoder.run(None, {"input_image": encoder_pixels(image_path)})[0]
 
 
 @torch.inference_mode()
@@ -56,7 +60,10 @@ def decode(decoder, codes):
 
 def export_mesh(model, image_path, output):
     encoder, decoder = model
-    density = decode(decoder, encode(encoder, image_path))
+    save_mesh(decode(decoder, encode(encoder, image_path)), output)
+
+
+def save_mesh(density, output):
     level = float(np.quantile(density, 0.75))
     if not density.min() < level < density.max():
         raise ValueError("The density grid does not contain an extractable surface")

@@ -35,7 +35,7 @@ def score(predicted, reference, transform):
     }
 
 
-def main():
+def main(reconstruct=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=Path("/outputs/gso_triposr_ios")
@@ -43,7 +43,10 @@ def main():
     output = parser.parse_args().output_dir
     image, reference, transform = prepare(output / "input")
     predicted = output / "mesh.ply"
-    export_mesh(load_model(), image, predicted)
+    if reconstruct is None:
+        export_mesh(load_model(), image, predicted)
+    else:
+        reconstruct(image, predicted)
     metrics = score(predicted, reference, np.asarray(transform))
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
 
