@@ -46,15 +46,10 @@ def upload_blob(reference, blob, digest, media_type):
 
 @contextmanager
 def export_rootfs(image):
-    with subprocess.Popen(
-        ["crane", "export", image, "-"], stdout=subprocess.PIPE
-    ) as export:
-        with tarfile.open(fileobj=export.stdout, mode="r|*") as rootfs:
-            yield rootfs
-        while export.stdout.read(1024 * 1024):
-            pass
-        if export.wait():
-            raise subprocess.CalledProcessError(export.returncode, export.args)
+    with tempfile.TemporaryFile() as rootfs:
+        subprocess.run(["crane", "export", image, "-"], stdout=rootfs, check=True)
+        rootfs.seek(0)
+        yield rootfs
 
 
 def hardlink_groups(source):
@@ -119,9 +114,11 @@ def pack_layers(source, reference, links, limit):
 def publish(image, reference, limit=LAYER_BYTES):
     config = json.loads(subprocess.check_output(["crane", "config", image]))
     with export_rootfs(image) as rootfs:
-        links = hardlink_groups(rootfs)
-    with export_rootfs(image) as rootfs:
-        packed = list(pack_layers(rootfs, reference, links, limit))
+        with tarfile.open(fileobj=rootfs, mode="r:") as source:
+            links = hardlink_groups(source)
+        rootfs.seek(0)
+        with tarfile.open(fileobj=rootfs, mode="r:") as source:
+            packed = list(pack_layers(source, reference, links, limit))
     if not packed or links:
         raise ValueError(
             "The image root filesystem is empty or has unresolved hard links"
