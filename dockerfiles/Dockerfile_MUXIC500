@@ -666,3 +666,11 @@ RUN . /tmp/model-sources.env \
         timm==1.0.19 jaxtyping==0.3.7 wadler-lindig==0.1.8 natsort==8.4.0 orjson==3.13.0 python-box==7.4.1 \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/mapanything-local-dino.patch \
     && rm /tmp/mapanything.tgz /tmp/mapanything-dino.tgz /tmp/model-sources.env /tmp/mapanything-local-dino.patch
+
+COPY model-sources.env omnivggt-inference.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/omnivggt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Livioni/OmniVGGT-official/tar.gz/$OMNIVGGT_REVISION" -o /tmp/omnivggt.tgz \
+    && tar -xzf /tmp/omnivggt.tgz --strip-components=1 -C "$root" --wildcards '*/omnivggt' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/omnivggt-inference.patch \
+    && rm /tmp/omnivggt.tgz /tmp/model-sources.env /tmp/omnivggt-inference.patch

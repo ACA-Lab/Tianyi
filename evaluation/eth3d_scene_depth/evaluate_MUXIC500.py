@@ -13,12 +13,15 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("map_anything", "map_anything_apache", "map_anything_v1"),
+        choices=("map_anything", "map_anything_apache", "map_anything_v1", "omnivggt"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
     output = args.output_dir or ROOT / "outputs" / args.model / "eth3d_scene_depth"
+    pythonpath = "/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps"
+    if args.model == "omnivggt":
+        pythonpath = "/opt/tianyi/omnivggt"
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
@@ -32,7 +35,7 @@ def main():
         env={
             **os.environ,
             "TIANYI_OUTPUT_DIR": str(output.resolve()),
-            "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps",
+            "TIANYI_MUXI_PYTHONPATH": pythonpath,
         },
         check=True,
     )
