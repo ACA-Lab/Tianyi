@@ -46,3 +46,9 @@ python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model shoe_generator
 Folder-based KID uses 100 random subsets. The Commons portrait run uses 96 samples per subset with NumPy seed 42. The Pokémon run uses 100 per subset with seed 42. The ImageNet runs use 50 per subset with seed 0. The LSUN bedroom runs use 100 per subset with seed 42. Each model config records the KID seed for its reference set. The FFHQ reference contains summary statistics, so the KID field is null. These comparisons use only 100 generated images. The FFHQ scores describe a cross-dataset comparison for models trained on CelebA-HQ.
 
 The iNaturalist photos have 242 CC BY licenses and 58 CC0 declarations, as recorded by their contributors. Observation dates were not verified against EXIF capture times. Possible overlap with model training data and differences between the training and reference sources limit the interpretation of these cat scores.
+
+NCSN++ Church uses the 300 LSUN church outdoor validation JPEGs. Both platforms generate 100 images with seeds 42–141 and score on the CPU with batches of 8 and KID seed 0.
+
+```sh
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ncsnpp_church
+```

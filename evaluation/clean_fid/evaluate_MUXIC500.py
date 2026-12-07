@@ -30,6 +30,7 @@ def main():
             "google_ddpm_ema_celebahq",
             "google_ddpm_ema_church",
             "latent_32_ga8",
+            "ncsnpp_church",
             "shoe_generator",
         ),
     )
