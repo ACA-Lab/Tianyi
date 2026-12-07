@@ -68,6 +68,7 @@ def main():
             "majicmix_realistic_v6",
             "nitrofusion_realism",
             "openfree_flux_korea_palace",
+            "paragon_v1_0",
             "photorealistic_fuen_v1",
             "poison",
             "pony_diffusion",

@@ -107,6 +107,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ssd_1b_anime_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_korea_palace
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model photorealistic_fuen_v1
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model paragon_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model poison
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
