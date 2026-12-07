@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROFILES = {
     "hunyuan3d_2mini_turbo": "--hunyuan3d2",
+    "hunyuan3d_2mv": "--hunyuan3d2",
     "michelangelo": "--michelangelo",
 }
 
