@@ -13,6 +13,7 @@ python3 -m evaluation.butterfly.evaluate_MUXIC500
 python3 -m evaluation.butterfly.evaluate_MUXIC500 --model ffxxxx_butterflies_32
 python3 -m evaluation.butterfly.evaluate_MUXIC500 --model herooooooooo_butterflies_32
 python3 -m evaluation.butterfly.evaluate_MUXIC500 --model hongyu_butterflies_32
+python3 -m evaluation.butterfly.evaluate_MUXIC500 --model sd_class_butterflies_32
 python3 -m evaluation.butterfly.evaluate_MUXIC500 --model tenperformer_butterfly_diffusion
 ```
 
