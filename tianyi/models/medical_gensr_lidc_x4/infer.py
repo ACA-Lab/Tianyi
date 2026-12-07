@@ -4,15 +4,16 @@ import json
 from pathlib import Path
 
 import numpy as np
-from basicsr.archs.rrdbnet_arch import RRDBNet
 from huggingface_hub import hf_hub_download
 from PIL import Image
-from realesrgan import RealESRGANer
 
 from tianyi.models.sr_cli import main
 
 
-def load_model():
+def load_model(*, device=None):
+    from basicsr.archs.rrdbnet_arch import RRDBNet
+    from realesrgan.utils import RealESRGANer
+
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     net = RRDBNet(
         num_in_ch=3, num_out_ch=3, num_feat=64, num_block=23, num_grow_ch=32, scale=4
@@ -26,6 +27,7 @@ def load_model():
         pre_pad=0,
         half=True,
         gpu_id=0,
+        device=device,
     )
 
 

@@ -1404,4 +1404,14 @@ RUN --mount=type=bind,source=watermark-anything_MLU590.patch,target=/tmp/waterma
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/imdb2/deps" "$MLU_PYTHON" -c \
         'from notebooks.inference_utils import load_model_from_checkpoint'
 
+RUN root=/opt/tianyi/medical-sr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 \
+        https://files.pythonhosted.org/packages/86/41/00a6b000f222f0fa4c6d9e1d6dcc9811a374cabb8abb9d408b77de39648c/basicsr-1.4.2.tar.gz \
+        -o /tmp/basicsr.tgz \
+    && printf '%s  %s\n' 'b89b595a87ef964cda9913b4d99380ddb6554c965577c0c10cb7b78e31301e87' /tmp/basicsr.tgz | sha256sum -c - \
+    && tar -xzf /tmp/basicsr.tgz -C "$root" --strip-components=1 basicsr-1.4.2/basicsr \
+    && rm /tmp/basicsr.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        realesrgan==0.3.0 addict==2.4.0 yapf==0.43.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
