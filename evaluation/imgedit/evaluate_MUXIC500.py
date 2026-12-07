@@ -32,6 +32,7 @@ def main(
         "hxhy_realistic_kontext_lora",
         "extract_clothes_v2_kontext_lora",
         "zoom_out_kontext_lora",
+        "fuse_it_kontext_lora",
         "flux2_dev",
         "flux2_dev_nvfp4_edit",
         "flux2_klein_4b_edit",
@@ -118,6 +119,8 @@ def main(
         )
     if args.phase in {"all", "score"}:
         cpu_judge = args.model in ("firered_image_edit_1", "klein_refcontrol_canny")
+        if args.model == "fuse_it_kontext_lora":
+            judge_device_map = "auto"
         judge = [
             runner,
             *(["--cpu"] if cpu_judge else []),
@@ -159,6 +162,7 @@ if __name__ == "__main__":
             "hxhy_realistic_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "extract_clothes_v2_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "zoom_out_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "fuse_it_kontext_lora": "/opt/tianyi/imgedit-judge",
             "flux2_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_dev_nvfp4_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_klein_4b_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

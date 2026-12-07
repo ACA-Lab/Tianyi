@@ -241,6 +241,12 @@ Run [Zoom Out Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/zoom_out_ko
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model zoom_out_kontext_lora
 ```
 
+Run [Fuse It Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/fuse_it_kontext_lora/README.md) with the same generation prefix and original Judge instructions as A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model fuse_it_kontext_lora
+```
+
 Run [Extract Clothes V2 Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/extract_clothes_v2_kontext_lora/README.md) with the original benchmark instructions.
 
 ```sh
