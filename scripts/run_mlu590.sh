@@ -795,6 +795,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/meissonic:/workspace)
         shift
         ;;
+    --stream-diffvsr)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/stream-diffvsr:/opt/tianyi/stream-diffvsr/deps:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --motioncrafter)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0

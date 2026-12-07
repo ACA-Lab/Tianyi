@@ -1,0 +1,20 @@
+--- a/diffusers/models/attention_processor.py
++++ b/diffusers/models/attention_processor.py
+@@ -407,7 +407,7 @@
+                     ),
+                     name="xformers",
+                 )
+-            elif not torch.cuda.is_available():
++            elif not torch.mlu.is_available():
+                 raise ValueError(
+                     "torch.cuda.is_available() should be True but is False. xformers' memory efficient attention is"
+                     " only available for GPU "
+@@ -419,7 +419,7 @@
+                     if attention_op is not None:
+                         op_fw, op_bw = attention_op
+                         dtype, *_ = op_fw.SUPPORTED_DTYPES
+-                    q = torch.randn((1, 2, 40), device="cuda", dtype=dtype)
++                    q = torch.randn((1, 2, 40), device="mlu", dtype=dtype)
+                     _ = xformers.ops.memory_efficient_attention(q, q, q)
+                 except Exception as e:
+                     raise e

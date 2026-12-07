@@ -2,6 +2,10 @@ ARG MLU_BASE_IMAGE=cambricon-pytorch:2.9.1
 ARG MLU_QWEN_EDIT_RUNTIME_IMAGE=da85-main-m1532-reviewed-base:6f7636b
 ARG MLU_QWEN_EDIT_SDK_IMAGE=qwen_edit_sdk
 
+FROM scratch AS stream_diffvsr_source
+ADD --checksum=sha256:2c278432dfdc9dd2e6745853aa8ca4bcb5839ee908fd1f42db6cc38e2b90a922 \
+    https://codeload.github.com/jamichss/Stream-DiffVSR/tar.gz/9d148ee97dfad0c26c4e5fa3368ab39b4feb9bc2 /stream-diffvsr.tgz
+
 FROM scratch AS nitro_e_source
 ADD --checksum=sha256:e99bece196539eaefd8d5443fca87c55c58bee0f7c8810edac34a02d26dfdb51 \
     https://codeload.github.com/AMD-AGI/Nitro-E/tar.gz/636c6645b0e933db9a299c45043c41604fe3fef9 /nitro-e.tgz
@@ -1956,5 +1960,17 @@ RUN --mount=type=bind,source=motioncrafter-vae.patch,target=/tmp/motioncrafter-v
     && ln -s /opt/tianyi/hunyuan3d2/deps/numpy /opt/tianyi/hunyuan3d2/deps/numpy.libs \
         /opt/tianyi/hunyuan3d2/deps/numpy-1.26.4.dist-info "$root/" \
     && rm /tmp/motioncrafter.tgz
+
+RUN --mount=type=bind,from=stream_diffvsr_source,source=/stream-diffvsr.tgz,target=/tmp/stream-diffvsr.tgz \
+    --mount=type=bind,source=stream-diffvsr_MLU590.patch,target=/tmp/stream-diffvsr_MLU590.patch \
+    --mount=type=bind,source=stream-diffvsr-xformers_MLU590.patch,target=/tmp/stream-diffvsr-xformers_MLU590.patch \
+    --mount=type=bind,source=requirements-stream-diffvsr_MLU590.txt,target=/tmp/requirements-stream-diffvsr_MLU590.txt \
+    root=/opt/tianyi/stream-diffvsr && mkdir -p "$root" \
+    && tar -xzf /tmp/stream-diffvsr.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/pipeline' '*/scheduler' '*/temporal_autoencoder' '*/util' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stream-diffvsr_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --require-hashes \
+        --target "$root/deps" -r /tmp/requirements-stream-diffvsr_MLU590.txt \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/stream-diffvsr-xformers_MLU590.patch
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
