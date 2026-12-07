@@ -33,6 +33,16 @@
     "guidance_scale": 7.0,
     "clip_skip": 2,
     "num_images_per_prompt": 1,
-    "generator_device": "cuda"
-  }
+    "generator_device": "cuda",
+    "eta_noise_seed_delta": 31337
+  },
+  "hypernetwork": "hypernetworks/cornflower_v7_phantom.pt",
+  "embeddings": [
+    "embeddings/001glitch-core.pt",
+    "embeddings/8sconception.pt",
+    "embeddings/anime-background-style-v2.pt",
+    "embeddings/Cornflower.pt",
+    "embeddings/dreamcore.pt",
+    "embeddings/yaguru magiku.pt"
+  ]
 }

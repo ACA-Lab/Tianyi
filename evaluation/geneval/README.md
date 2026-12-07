@@ -157,6 +157,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model woolitize
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_yarn_art_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model min_illust_background_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model classic_anim_diffusion
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cornflower_v7
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certain_model
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hassanblend_1_5_1_2

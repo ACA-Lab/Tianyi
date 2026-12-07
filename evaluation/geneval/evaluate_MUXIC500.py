@@ -43,6 +43,7 @@ def main():
             "city96_qwen_image_q4_k_m",
             "clandestine_xl_1_0",
             "classic_anim_diffusion",
+            "cornflower_v7",
             "common_canvas_xl_c",
             "cool_japan_diffusion_2_1_0",
             "cool_japan_diffusion_for_learning_2_0",
