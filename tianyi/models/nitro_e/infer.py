@@ -14,11 +14,11 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = hf_hub_download(**config["checkpoint"])
     encoder_path = download_files(**config["text_encoder"])
     vae_path = download_files(**config["vae"])
-    device = torch.device("cuda:0")
+    device = torch.device(device)
     dtype = torch.bfloat16
 
     tokenizer = AutoTokenizer.from_pretrained(encoder_path, local_files_only=True)

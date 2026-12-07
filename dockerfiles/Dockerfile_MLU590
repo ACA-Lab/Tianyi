@@ -2,6 +2,10 @@ ARG MLU_BASE_IMAGE=cambricon-pytorch:2.9.1
 ARG MLU_QWEN_EDIT_RUNTIME_IMAGE=da85-main-m1532-reviewed-base:6f7636b
 ARG MLU_QWEN_EDIT_SDK_IMAGE=qwen_edit_sdk
 
+FROM scratch AS nitro_e_source
+ADD --checksum=sha256:e99bece196539eaefd8d5443fca87c55c58bee0f7c8810edac34a02d26dfdb51 \
+    https://codeload.github.com/AMD-AGI/Nitro-E/tar.gz/636c6645b0e933db9a299c45043c41604fe3fef9 /nitro-e.tgz
+
 FROM scratch AS sd_image_conditioned_source
 ADD --checksum=sha256:e2d5bac150e83849fd566549dc4f0055af5b9cf54afe824ec2ea1c1aa4c5fb36 \
     https://codeload.github.com/justinpinkney/stable-diffusion/tar.gz/c63ca47a9229ff4e43be391500a0e36c472044bf /sd-image-conditioned.tgz
@@ -1733,7 +1737,9 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
         'import clip, gdown; from scripts.sampling.simple_video_sample import sample'
 
-RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/pixelsplat.tgz \
+RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-e.tgz \
+    --mount=type=bind,source=nitro-e_MLU590.patch,target=/tmp/nitro-e_MLU590.patch \
+    --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/pixelsplat.tgz \
     --mount=type=bind,source=pixelsplat-inference.patch,target=/tmp/pixelsplat-inference.patch \
     --mount=type=bind,source=mvsplat_MLU590.patch,target=/tmp/mvsplat_MLU590.patch \
     --mount=type=bind,from=windowseat_source,source=/windowseat.tgz,target=/tmp/windowseat.tgz \
@@ -1766,7 +1772,13 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     --mount=type=bind,source=reloc3r_MLU590.patch,target=/tmp/reloc3r_MLU590.patch \
     --mount=type=bind,from=mv_dust3r_source,source=/mv-dust3r.tgz,target=/tmp/mv-dust3r.tgz \
     --mount=type=bind,source=mv-dust3r-inference.patch,target=/tmp/mv-dust3r-inference.patch \
-    root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
+    root=/opt/tianyi/nitro-e && mkdir -p "$root" \
+    && tar -xzf /tmp/nitro-e.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/core/__init__.py' '*/core/models' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nitro-e_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        beautifulsoup4==4.12.3 soupsieve==2.7 \
+    && root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
     && printf '%s  %s\n' 29db13c995c3bc9df743b96cdd612c29a0d368cd25536605e41208694c9676ef /tmp/pixelsplat.tgz | sha256sum -c - \
     && tar -xzf /tmp/pixelsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' \
     && ln -s /opt/dino "$root/dino" \

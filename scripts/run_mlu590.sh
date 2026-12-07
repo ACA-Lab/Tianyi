@@ -55,6 +55,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/maxim-export:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --nitro-e)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/nitro-e:/opt/tianyi/nitro-e/deps:/opt/tianyi/imgedit:/opt/tianyi/kairos/deps:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --ldm3d)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
