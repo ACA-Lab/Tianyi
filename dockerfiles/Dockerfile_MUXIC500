@@ -691,3 +691,12 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$LDM3D_SR_PIPELINE_REVISION/examples/community/pipeline_stable_diffusion_upscale_ldm3d.py" -o "$root/pipeline_stable_diffusion_upscale_ldm3d.py" \
     && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$LDM3D_SR_PIPELINE_REVISION/LICENSE" -o "$root/LICENSE" \
     && rm /tmp/model-sources.env
+
+ARG LIGHTNINGDIT_REVISION=f315f25b6aaad600b4d8e50a8167ce06f2e957f3
+RUN root=/opt/tianyi/lightningdit \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/tokenizer/autoencoder.py'
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
+    scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
