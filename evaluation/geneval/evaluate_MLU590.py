@@ -42,6 +42,7 @@ def evaluate(model, directory, count):
         prompts,
         with_references=bool(fixture),
         overrides=config.get("geneval_request_overrides"),
+        prompt_suffix=config.get("geneval_prompt_suffix", ""),
     )
 
     run = partial(subprocess.run, env=env, check=True)

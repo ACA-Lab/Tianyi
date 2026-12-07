@@ -121,7 +121,7 @@ def evaluate(
         with_references=bool(fixture),
         overrides=config.get("geneval_request_overrides"),
         fixed_reference=fixed_reference,
-        prompt_suffix=prompt_suffix,
+        prompt_suffix=prompt_suffix or config.get("geneval_prompt_suffix", ""),
     )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     if fixture:
