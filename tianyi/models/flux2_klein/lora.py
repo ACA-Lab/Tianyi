@@ -6,8 +6,8 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.flux2_klein.model import load_pipeline
 
 
-def load_prefixed_lora(config):
-    return load_pipeline(config), config["prompt_prefix"]
+def load_prefixed_lora(config, *, device=None):
+    return load_pipeline(config, device=device), config["prompt_prefix"]
 
 
 def edit(model, request, sampling, *, thumbnail=False):

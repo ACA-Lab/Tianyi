@@ -8,8 +8,8 @@ from tianyi.models.image_to_image import run_cli
 
 if __name__ == "__main__":
     run_cli(
-        load_prefixed_lora,
-        partial(edit, thumbnail=True),
+        partial(load_prefixed_lora, device="cuda:0"),
+        edit,
         Path(__file__).with_name("config.json"),
         __doc__,
     )

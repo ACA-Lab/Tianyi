@@ -462,6 +462,12 @@ RUN python -m pip install --no-deps --target /opt/tianyi/transformers457 transfo
     && PYTHONPATH=/opt/tianyi/diffusers039:/opt/tianyi/transformers457 python -c "from diffusers import CogVideoXPipeline; from transformers import T5EncoderModel"
 LABEL io.github.aca-lab.tianyi.cogvideox039=1
 
+RUN python -m pip install --no-deps --target /opt/tianyi/klein-base-lora \
+        peft==0.20.0 accelerate==1.13.0 tokenizers==0.22.2 Pillow==11.0.0 \
+    && PYTHONPATH=/opt/tianyi/klein-base-lora:/opt/tianyi/diffusers039:/opt/tianyi/transformers457 \
+        python -c "from diffusers import Flux2KleinPipeline"
+LABEL io.github.aca-lab.tianyi.klein-base-lora=1
+
 # Step1X-Edit v1.2 final and preview require their respective author branches.
 COPY step1x-cpu-offload.patch /tmp/step1x-cpu-offload.patch
 RUN set -e; . /opt/tianyi/model-sources.env; \
