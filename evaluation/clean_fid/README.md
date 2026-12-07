@@ -14,6 +14,7 @@ python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_cifar10_demo
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_colage
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model google_ddpm_bedroom
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model google_ddpm_cifar10
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model google_ddpm_ema_bedroom
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model latent_32_ga8
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model shoe_generator
 ```

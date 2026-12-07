@@ -20,6 +20,7 @@ def main():
             "ddpm_colage",
             "google_ddpm_bedroom",
             "google_ddpm_cifar10",
+            "google_ddpm_ema_bedroom",
             "latent_32_ga8",
             "shoe_generator",
         ),
