@@ -114,6 +114,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model seek_art_mega
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmind_vega
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shou_xin
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_4
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pola_photo_flux
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_infinity
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_v2_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_x3_4
