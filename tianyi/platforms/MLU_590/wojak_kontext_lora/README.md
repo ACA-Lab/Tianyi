@@ -8,7 +8,7 @@ It uses 512 × 512 inputs, 20 FlowMatch Euler steps, and guidance 3.5.
 ```bash
 bash tianyi/platforms/MLU_590/wojak_kontext_lora/run.sh \
     --image portrait.png --prompt 'Keep the original expression.' \
-    --seed 42 --output outputs/drawing.png
+    --seed 42 --output /outputs/drawing.png
 ```
 
 The same 50 ImgEdit fixtures and judge rubric are used on MLU590 and A100.

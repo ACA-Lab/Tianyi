@@ -9,7 +9,7 @@ steps, and guidance 3.5.
 ```bash
 bash tianyi/platforms/MLU_590/fuse_it_kontext_lora/run.sh \
     --image composite.png --prompt 'Blend the subject into the street scene.' \
-    --seed 42 --output outputs/fused.png
+    --seed 42 --output /outputs/fused.png
 ```
 
 Run the 50-image ImgEdit benchmark with the same inputs and judge as A100.

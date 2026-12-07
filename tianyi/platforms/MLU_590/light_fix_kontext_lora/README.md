@@ -9,7 +9,7 @@ subject so it blends into the background. The runner adds the author's
 ```bash
 bash tianyi/platforms/MLU_590/light_fix_kontext_lora/run.sh \
     --image composite.png --prompt 'Match the soft light from the window.' \
-    --seed 42 --output outputs/relit.png
+    --seed 42 --output /outputs/relit.png
 ```
 
 The evaluator runs the same 50-image ImgEdit benchmark as A100.

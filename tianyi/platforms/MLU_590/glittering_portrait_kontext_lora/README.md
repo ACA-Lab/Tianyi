@@ -9,7 +9,7 @@ FlowMatch Euler steps, and guidance 3.5.
 ```bash
 bash tianyi/platforms/MLU_590/glittering_portrait_kontext_lora/run.sh \
     --image portrait.png --prompt 'Add glitter around the eyes.' \
-    --seed 42 --output outputs/glitter.png
+    --seed 42 --output /outputs/glitter.png
 ```
 
 Run the 50-image ImgEdit benchmark with the A100 fixtures and judge rubric.

@@ -8,7 +8,7 @@ uses 512 × 512 inputs, 28 FlowMatch Euler steps, and guidance 3.5.
 ```bash
 bash tianyi/platforms/MLU_590/sketch_to_image_kontext_lora/run.sh \
     --image sketch.png --prompt 'A living room with oak furniture.' \
-    --seed 42 --output outputs/living-room.png
+    --seed 42 --output /outputs/living-room.png
 ```
 
 The evaluator uses the same 50 ImgEdit inputs and instructions as A100.
