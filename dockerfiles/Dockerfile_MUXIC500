@@ -825,3 +825,12 @@ RUN root=/opt/tianyi/stream-diffvsr && mkdir -p "$root" \
         accelerate==1.13.0 huggingface-hub==0.35.1 safetensors==0.6.2 \
         einops==0.8.1 pillow==11.3.0 matplotlib==3.8.4 contourpy==1.2.1 \
         cycler==0.12.1 fonttools==4.53.1 kiwisolver==1.4.5 pyparsing==3.1.4
+
+ARG FACEXLIB_REVISION=260620ae93990a300f4b16448df9bb459f1caba9
+RUN root=/opt/tianyi/facexlib-retinaface && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/xinntao/facexlib/tar.gz/$FACEXLIB_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/facexlib/detection' '*/facexlib/utils' \
+    && touch "$root/facexlib/__init__.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        opencv-python-headless==4.9.0.80
