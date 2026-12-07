@@ -340,17 +340,18 @@ RUN . /tmp/lumina-next.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" click==8.5.0 fairscale==0.4.13 torchdiffeq==0.2.5 \
     && rm /tmp/lumina-next.tar.gz /tmp/lumina-next.env /tmp/lumina-next-vae.patch
 
-COPY video-sources.env evaluator-sources.env /tmp/
+COPY video-sources.env evaluator-sources.env wan21-c500-prompt-import.patch /tmp/
 RUN . /tmp/video-sources.env \
     && mkdir -p /opt/tianyi/vace-preview /opt/tianyi/wan21 \
     && curl -fsSL "https://codeload.github.com/ali-vilab/VACE/tar.gz/$VACE_PREVIEW_REVISION" -o /tmp/vace-preview.tar.gz \
     && tar -xzf /tmp/vace-preview.tar.gz --strip-components=1 -C /opt/tianyi/vace-preview --wildcards \
         '*/LICENSE.txt' '*/vace/models/__init__.py' '*/vace/models/utils' '*/vace/models/wan' \
     && curl -fsSL "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/$WAN21_REVISION" -o /tmp/wan21.tar.gz \
-    && tar -xzf /tmp/wan21.tar.gz --strip-components=1 -C /opt/tianyi/wan21 --wildcards '*/LICENSE.txt' '*/wan' \
+    && tar -xzf /tmp/wan21.tar.gz --strip-components=1 -C /opt/tianyi/wan21 --wildcards '*/LICENSE.txt' '*/wan' '*/generate.py' \
+    && patch --fuzz=0 -d /opt/tianyi/wan21 -p1 < /tmp/wan21-c500-prompt-import.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/vace-preview \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 decord==0.6.0 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13 \
-    && rm /tmp/video-sources.env /tmp/vace-preview.tar.gz /tmp/wan21.tar.gz
+    && rm /tmp/video-sources.env /tmp/vace-preview.tar.gz /tmp/wan21.tar.gz /tmp/wan21-c500-prompt-import.patch
 
 COPY video-sources.env /tmp/
 RUN . /tmp/video-sources.env \

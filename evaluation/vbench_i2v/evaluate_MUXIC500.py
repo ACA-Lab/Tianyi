@@ -22,6 +22,7 @@ def main():
             "vace_wan21_1_3b_preview",
             "vdo_svd_xt_1_1",
             "wan21_lightx2v_i2v_14b",
+            "wan21_native_vace_1_3b",
         ),
     )
     parser.add_argument("--output-dir", type=Path)

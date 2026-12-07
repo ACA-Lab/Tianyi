@@ -13,6 +13,7 @@
       "models_t5_umt5-xxl-enc-bf16.pth"
     ]
   },
+  "vbench_i2v_expected_frames": 81,
   "arguments": [
     "--task",
     "vace-1.3B",
