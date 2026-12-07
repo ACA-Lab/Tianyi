@@ -11,6 +11,7 @@ from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 FRAMES = {
     "cogvideox_disney_3000": 49,
     "modelscope_damo_t2v_native": 16,
+    "wan21_native_t2v_1_3b": 81,
     "wan21_t2v_1_3b": 81,
     "zeroscope_v2_576w": 24,
 }
@@ -25,7 +26,7 @@ def main():
 
     output = args.output_dir or ROOT / "outputs" / args.model / "vbench-t2v15-muxic500"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    cpu_score = args.model == "cogvideox_disney_3000"
+    cpu_score = args.model in {"cogvideox_disney_3000", "wan21_native_t2v_1_3b"}
     wan = args.model == "wan21_t2v_1_3b"
     if not args.score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"

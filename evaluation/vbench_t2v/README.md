@@ -35,6 +35,12 @@ Wan2.1 T2V 1.3B uses the 15 expanded prompts recorded by the A100 run. The VBenc
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_1_3b
 ```
 
+Wan2.1 Native T2V 1.3B generates 81 frames from each of the original 15 VBench prompts. Scoring uses the CPU path from its C500 acceptance run.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_native_t2v_1_3b
+```
+
 CogVideoX Disney generates 49 frames per prompt and uses the CPU VBench scoring path from its C500 acceptance run.
 
 ```sh
