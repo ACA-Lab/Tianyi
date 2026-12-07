@@ -1445,6 +1445,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --comfy-kontext)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --self-forcing-vace)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e TIANYI_MLU_SELF_FORCING=1 -e TIANYI_MLU_LTX_CNNL_TF32=1
