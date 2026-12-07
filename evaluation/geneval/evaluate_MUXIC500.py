@@ -132,6 +132,7 @@ def main():
             "prithiv_flux_ton618_tarot",
             "strangerzone_flux_animex_v2",
             "strangerzone_flux_midjourney_mix2",
+            "strangerzone_flux_super_realism",
             "proteus_v0_4",
             "protogen_infinity",
             "protogen_v2_2",
