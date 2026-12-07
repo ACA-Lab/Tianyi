@@ -96,6 +96,7 @@ def main():
             "realvis_xl_v3_0_turbo",
             "realvis_xl_v4_0",
             "realvis_xl_v5_0_lightning",
+            "redshift_diffusion_768",
             "rpg_v4",
             "sdxl_anime_v52",
             "sdxs_1b",
