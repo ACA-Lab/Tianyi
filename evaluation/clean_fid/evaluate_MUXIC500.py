@@ -12,7 +12,9 @@ from evaluation.clean_fid.evaluate import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", required=True, choices=("latent_32_ga8", "shoe_generator")
+        "--model",
+        required=True,
+        choices=("cfm_cifar10_32", "latent_32_ga8", "shoe_generator"),
     )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
@@ -42,12 +44,13 @@ def main():
         "/opt/tianyi/wam",
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
     ]
-    if protocol["reference"] == "imdb_v2":
+    if protocol["reference"] in ("cifar10_test", "imdb_v2"):
         scorer_paths[:0] = [
-            "/opt/tianyi/imdb2/deps",
             "/opt/tianyi/hairfastgan/deps",
             "/opt/tianyi/michelangelo/deps",
         ]
+    if protocol["reference"] == "imdb_v2":
+        scorer_paths.insert(0, "/opt/tianyi/imdb2/deps")
     env["TIANYI_MUXI_PYTHONPATH"] = ":".join(scorer_paths)
     command = [ROOT / "scripts/run_muxic500.sh"]
     if protocol.get("device", "cpu") == "cpu":

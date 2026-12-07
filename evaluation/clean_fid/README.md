@@ -6,11 +6,12 @@ Generate the model's recorded number of images using consecutive seeds starting 
 python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo
 ```
 
-For Shoe Generator and Latent 32 GA-8 on C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+For CFM CIFAR-10, Latent 32 GA-8, and Shoe Generator on C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```bash
-python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model shoe_generator
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model cfm_cifar10_32
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model latent_32_ga8
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model shoe_generator
 ```
 
 | Reference | Frozen evaluation inputs | Reported metrics |
