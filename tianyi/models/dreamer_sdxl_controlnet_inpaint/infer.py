@@ -10,7 +10,7 @@ from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     options = {"torch_dtype": torch.float16, "variant": "fp16", "use_safetensors": True}
     adapter = config["controlnet"]
     control = ControlNetModel.from_pretrained(
@@ -22,13 +22,13 @@ def load_pipeline(config):
     base = config["base"]
     return StableDiffusionXLControlNetPipeline.from_pretrained(
         base["repo_id"], revision=base["revision"], controlnet=control, **options
-    ).to("cuda:0")
+    ).to(device)
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, device="cuda:0"):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
-    sample_image(pipe, request, sampling, image)
+    sample_image(pipe, request, sampling, image, generator_device=device)
 
 
 if __name__ == "__main__":
