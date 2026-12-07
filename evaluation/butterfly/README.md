@@ -13,6 +13,7 @@ python3 -m evaluation.butterfly.evaluate_MUXIC500
 python3 -m evaluation.butterfly.evaluate_MUXIC500 --model ffxxxx_butterflies_32
 python3 -m evaluation.butterfly.evaluate_MUXIC500 --model herooooooooo_butterflies_32
 python3 -m evaluation.butterfly.evaluate_MUXIC500 --model hongyu_butterflies_32
+python3 -m evaluation.butterfly.evaluate_MUXIC500 --model tenperformer_butterfly_diffusion
 ```
 
 The model config records whether the archived evaluation used the original 128 × 128 test PNGs or resized each reference to the generation size using Pillow RGB bicubic interpolation or, for SD Class Butterflies 32, Lanczos. Clean-FID 0.1.35 uses its clean-mode Inception features to compute FID and polynomial KID on CPU. KID uses 100 random subsets of 70 images with the model's recorded NumPy seed. The script saves both metrics to `outputs/<model>/butterfly/metrics.json`. The first run downloads the reference archive and the NVIDIA TorchScript Inception weights into the Hugging Face and Torch caches. [Clean-FID](https://github.com/GaParmar/clean-fid) · [Inception weights](https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada-pytorch/pretrained/metrics/inception-2015-12-05.pt)
