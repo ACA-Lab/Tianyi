@@ -103,6 +103,7 @@ def main():
             "paper_cut_diffusion",
             "paragon_v1_0",
             "photorealistic_fuen_v1",
+            "plat_diffusion",
             "playground_v2_1024px_aesthetic",
             "poison",
             "pony_diffusion",
