@@ -128,6 +128,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model logo_redmond
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model logo_redmond_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model itercomp
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model jwst_deep_space_diffusion
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kolors
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tron_legacy_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vishu_the_cat
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model rpg_v4

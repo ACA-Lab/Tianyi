@@ -99,6 +99,7 @@ def main():
             "juggernaut_x_v10",
             "juggernaut_xl_v9",
             "jwst_deep_space_diffusion",
+            "kolors",
             "knollingcase",
             "ligne_claire_anime_diffusion",
             "live_arca_mix",
