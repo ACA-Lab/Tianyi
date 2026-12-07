@@ -11,12 +11,12 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.sdxl_t2i_adapter import load_pipeline
 
 
-def load_components(config):
+def load_components(config, device="cuda:0"):
     weights = Path(hf_hub_download(**config["edge_detector"]))
     detector = PidiNetDetector.from_pretrained(
         str(weights.parent), filename=weights.name, local_files_only=True
-    ).to("cuda:0")
-    return load_pipeline(config), detector
+    )
+    return load_pipeline(config, device=device), detector
 
 
 def generate(components, request, sampling):
