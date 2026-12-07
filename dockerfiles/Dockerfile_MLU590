@@ -1771,6 +1771,20 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
         'import clip, gdown; from scripts.sampling.simple_video_sample import sample'
 
+RUN --mount=type=bind,source=step1x-cpu-offload.patch,target=/tmp/step1x-cpu-offload.patch \
+    . /tmp/model-sources.env \
+    && revision="$STEP1X_FINAL_REV" \
+    && root=/opt/tianyi/step1x-final \
+    && mkdir -p "$root" /opt/tianyi/step1x-deps \
+    && ln -sf /opt/tianyi/flux2/accelerate* /opt/tianyi/flux2/peft* /opt/tianyi/step1x-deps/ \
+    && curl -fsSL "https://codeload.github.com/Peyton-Chen/diffusers/tar.gz/$revision" -o /tmp/step1x.tar.gz \
+    && tar -xzf /tmp/step1x.tar.gz -C "$root" --strip-components=1 \
+        "diffusers-$revision/src/diffusers" "diffusers-$revision/LICENSE" \
+    && rm /tmp/step1x.tar.gz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/step1x-cpu-offload.patch \
+    && PYTHONPATH="$root/src:/opt/tianyi/step1x-deps:/opt/tianyi/pid/deps:/opt/tianyi/comfy-ltx" \
+        "$MLU_PYTHON" -c 'import diffusers; assert "Step1XEditPipelineV1P2" in dir(diffusers)'
+
 RUN --mount=type=bind,source=diffusers019-hub.patch,target=/tmp/diffusers019-hub.patch \
     root=/opt/tianyi/diffusers019 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.19.3 \
