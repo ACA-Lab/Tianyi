@@ -1,4 +1,4 @@
-"""Evaluate Michelangelo on the selected HY3D-Bench test object."""
+"""Evaluate a Hunyuan3D mesh on the HY3D-Bench test object with MLU590."""
 
 import argparse
 import os
@@ -10,28 +10,25 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=["michelangelo"])
+    parser.add_argument("--model", required=True, choices=("hunyuan3d_2mini_turbo",))
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-
-    output = (
-        args.output_dir or ROOT / "outputs" / args.model / "hy3d-test-object-mlu590"
-    )
+    default = ROOT / "outputs" / args.model / "hy3d-test-object-mlu590"
+    output = (args.output_dir or default).resolve()
+    output.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--michelangelo",
+            "--hunyuan3d2",
             "-c",
-            (
-                "from evaluation.hy3d_test_object.score import main;"
-                " main(model_package='tianyi.platforms.MLU_590')"
-            ),
+            "from evaluation.hy3d_test_object.score import main; "
+            'main("tianyi.platforms.MLU_590")',
             "--model",
             args.model,
             "--output-dir",
             "/outputs",
         ],
-        env={**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())},
+        env={**os.environ, "TIANYI_OUTPUT_DIR": str(output)},
         check=True,
     )
 
