@@ -1415,6 +1415,7 @@ RUN --mount=type=bind,source=watermark-anything_MLU590.patch,target=/tmp/waterma
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/imdb2/deps" "$MLU_PYTHON" -c \
         'from notebooks.inference_utils import load_model_from_checkpoint'
 
+ARG SHAPE_VQVAE_REVISION=b8c6cc05174942cb51944e9b23af951c84fbdc61
 RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-lightning,target=/sdk \
     root=/opt/tianyi/medical-sr && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 \
@@ -1425,6 +1426,16 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && rm /tmp/basicsr.tgz \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         realesrgan==0.3.0 addict==2.4.0 yapf==0.43.0 \
-    && cp -a /sdk /opt/tianyi/qwen-edit-lightning
+    && cp -a /sdk /opt/tianyi/qwen-edit-lightning \
+    && root=/opt/tianyi/shape-vqvae \
+    && mkdir -p "$root/trellis/models" "$root/trellis/modules" \
+    && source="https://raw.githubusercontent.com/JAMESYJL/ShapeLLM-Omni/$SHAPE_VQVAE_REVISION" \
+    && for file in LICENSE trellis/models/sparse_structure_vqvae.py trellis/modules/norm.py trellis/modules/spatial.py trellis/modules/utils.py; do \
+        curl -fsSL --retry 3 --max-time 60 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && touch "$root/trellis/__init__.py" "$root/trellis/models/__init__.py" "$root/trellis/modules/__init__.py" \
+    && sed -i '/^from \.\.modules import sparse as sp$/d; /^    sp\./d' "$root/trellis/modules/utils.py" \
+    && PYTHONPATH="$root:/opt/tianyi/trellis2/deps" "$MLU_PYTHON" -c \
+        'import trimesh; from trellis.models.sparse_structure_vqvae import VQVAE3D'
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

@@ -674,6 +674,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/trellis2/deps:/opt/tianyi/trellis2:/workspace)
         shift
         ;;
+    --shape-vqvae)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/shape-vqvae:/opt/tianyi/trellis2/deps:/workspace)
+        shift
+        ;;
     --renderformer)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/renderformer/deps:/opt/tianyi/renderformer:/opt/tianyi/renderformer/scene_processor:/workspace)
