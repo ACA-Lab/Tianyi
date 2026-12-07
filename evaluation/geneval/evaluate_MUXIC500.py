@@ -24,6 +24,7 @@ def main():
             "anything_v3",
             "anything_v4_5",
             "artiwaifu_diffusion_1_0",
+            "aura_flow",
             "aura_flow_v0_2",
             "aura_flow_v0_3",
             "boogu_image_01_turbo",
