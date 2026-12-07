@@ -40,6 +40,7 @@ def main():
             "dahi_puri",
             "dalle_3_xl_lora",
             "dgspitzer_art_diffusion",
+            "disney_pixar_cartoon",
             "dreamlike_diffusion_1_0",
             "dreamlike_photoreal_1_0",
             "dreamlike_photoreal_2_0",
