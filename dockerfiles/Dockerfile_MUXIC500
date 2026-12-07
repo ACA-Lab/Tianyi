@@ -582,7 +582,8 @@ RUN root=/opt/tianyi/lucidfusion \
         "$source/data/mv_input_data.py" "$source/models/gs_core/stable_diffusion.py" \
         "$source/options/demo.yaml" "$source/utils/util.py" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/lucidfusion-muxic500.patch \
-    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" gdown==5.2.0 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        gdown==5.2.0 beautifulsoup4==4.12.3 soupsieve==2.8.3 pysocks==1.7.1 \
     && rm /tmp/lucidfusion.tgz /tmp/lucidfusion-muxic500.patch
 
 ARG RELOC3R_REVISION=761fac648e9c21fd7dcda01ab2ccd4fc20058102
@@ -794,3 +795,13 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/apple-s
     click==8.0.3 matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 \
     fonttools==4.53.1 kiwisolver==1.4.5 pyparsing==3.1.4
 COPY gsplat_c500.py /opt/tianyi/apple-sharp/deps/gsplat/csrc.py
+
+ARG TRIPOSR_REVISION=107cefdc244c39106fa830359024f6a2f1c78871
+COPY triposr-inference.patch /tmp/
+RUN root=/opt/tianyi/triposr && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/VAST-AI-Research/TripoSR/tar.gz/$TRIPOSR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/tsr' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/triposr-inference.patch \
+    && rm /tmp/triposr-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        einops==0.8.2 pillow==12.3.0
