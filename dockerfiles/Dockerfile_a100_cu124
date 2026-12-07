@@ -4671,6 +4671,7 @@ LABEL io.github.aca-lab.tianyi.syncnet=1
 # AlayaWorld's four-rank A100 run used the CUDA 12.8 PyTorch wheels.
 COPY --from=alayaworld_artifacts /opt/tianyi/alayaworld /opt/tianyi/alayaworld
 RUN root=/opt/tianyi/alayaworld && py="$root/env/bin/python" \
+    && "$py" -m pip install --no-cache-dir --no-deps imageio==2.37.4 \
     && PYTHONPATH="$root:/opt/tianyi/da3/src" "$py" \
         -c "import av, flash_attn; from inference.run import main; from depth_anything_3.api import DepthAnything3"
 LABEL io.github.aca-lab.tianyi.alayaworld=1
