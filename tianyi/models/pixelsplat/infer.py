@@ -12,7 +12,7 @@ SOURCE = Path("/opt/tianyi/pixelsplat")
 AUTHOR_INDEX = SOURCE / "assets/evaluation_index_re10k.json"
 
 
-def render(dataset, output, index=AUTHOR_INDEX):
+def render(dataset, output, index=AUTHOR_INDEX, *, module="src.main"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = hf_hub_download(**config["checkpoint"])
     output = output.resolve()
@@ -20,7 +20,7 @@ def render(dataset, output, index=AUTHOR_INDEX):
         [
             sys.executable,
             "-m",
-            "src.main",
+            module,
             "+experiment=re10k",
             "mode=test",
             "dataset/view_sampler=evaluation",
@@ -36,13 +36,13 @@ def render(dataset, output, index=AUTHOR_INDEX):
     )
 
 
-def main():
+def main(renderer=render):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", required=True, type=Path)
     parser.add_argument("--index", type=Path, default=AUTHOR_INDEX)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
-    render(args.dataset, args.output_dir, args.index)
+    renderer(args.dataset, args.output_dir, args.index)
 
 
 if __name__ == "__main__":

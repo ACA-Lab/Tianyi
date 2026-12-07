@@ -96,14 +96,14 @@ def score(dataset, predictions, view_index, output):
     return metrics
 
 
-def main():
+def main(renderer=render):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["pixelsplat"])
     parser.add_argument("--output-dir", required=True, type=Path)
     output = parser.parse_args().output_dir
     dataset = output / "re10k_subset"
     prepare(dataset)
-    render(dataset, output)
+    renderer(dataset, output)
     print(json.dumps(score(dataset, output / "re10k", AUTHOR_INDEX, output)))
 
 

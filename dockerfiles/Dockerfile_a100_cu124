@@ -2320,7 +2320,7 @@ COPY evaluator-sources.env /tmp/pixelsplat-dino.env
 RUN . /opt/tianyi/model-sources.env && . /tmp/pixelsplat-dino.env \
     && root=/opt/tianyi/pixelsplat && mkdir -p "$root/dino" \
     && curl -fsSL "https://codeload.github.com/dcharatan/pixelsplat/tar.gz/$PIXELSPLAT_REVISION" \
-        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' '*/LICENSE' \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' \
     && curl -fsSL "https://codeload.github.com/facebookresearch/dino/tar.gz/$DINO_REVISION" \
         | tar xz -C "$root/dino" --strip-components=1 --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/pixelsplat-inference.patch \

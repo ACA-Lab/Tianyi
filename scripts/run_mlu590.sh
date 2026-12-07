@@ -330,6 +330,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dsine:/workspace)
         shift
         ;;
+    --pixelsplat)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/pixelsplat:/opt/tianyi/pixelsplat/deps:/opt/tianyi/mvsplat/deps:/opt/tianyi/zero123:/workspace)
+        shift
+        ;;
     --mvsplat)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0

@@ -28,6 +28,10 @@ ADD --checksum=sha256:071955822532cf1f0d4760ed894e1de227225faaecb890f54897d2fd5e
 ADD --checksum=sha256:a9054d8c55e8cfafeb2c02301ef8459674d42a71b0abf5922ecda5e1c134d8c9 \
     https://codeload.github.com/junyi42/croco/tar.gz/d681d737652622ca99cd51b9ae2895d49698b7f9 /monst3r-croco.tgz
 
+FROM scratch AS pixelsplat_source
+ADD --checksum=sha256:29db13c995c3bc9df743b96cdd612c29a0d368cd25536605e41208694c9676ef \
+    https://codeload.github.com/dcharatan/pixelsplat/tar.gz/2331f53458b8efa3975ec3cf1c2e54a6c69b5c9c /pixelsplat.tgz
+
 FROM scratch AS mvsplat_source
 ADD --checksum=sha256:3e0b9d0d681ce7eec4803522751e1e96b6c0d3dcde21c4877db8e7c26d359bd3 \
     https://codeload.github.com/donydchen/mvsplat/tar.gz/01f9a28edb5eb68416e7e63b01f8d90c3bdfbf01 /mvsplat.tgz
@@ -1669,6 +1673,17 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
         /opt/tianyi/mapanything/deps/omegaconf /opt/tianyi/mapanything/deps/antlr4 "$root/deps/" \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
         'import clip, gdown; from scripts.sampling.simple_video_sample import sample'
+
+RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/pixelsplat.tgz \
+    --mount=type=bind,source=pixelsplat-inference.patch,target=/tmp/pixelsplat-inference.patch \
+    --mount=type=bind,source=mvsplat_MLU590.patch,target=/tmp/mvsplat_MLU590.patch \
+    root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
+    && printf '%s  %s\n' 29db13c995c3bc9df743b96cdd612c29a0d368cd25536605e41208694c9676ef /tmp/pixelsplat.tgz | sha256sum -c - \
+    && tar -xzf /tmp/pixelsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' \
+    && ln -s /opt/dino "$root/dino" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/pixelsplat-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mvsplat_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" jaxtyping==0.2.31 plyfile==1.1.5
 
 RUN --mount=type=bind,from=windowseat_source,source=/windowseat.tgz,target=/tmp/windowseat.tgz \
     --mount=type=bind,source=windowseat_MLU590.patch,target=/tmp/windowseat_MLU590.patch \
