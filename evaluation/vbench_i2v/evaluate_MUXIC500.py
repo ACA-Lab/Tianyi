@@ -15,6 +15,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "ati",
             "phantom_wan_1_3b",
             "stable_video_diffusion_img2vid",
             "stable_video_diffusion_xt",
@@ -32,7 +33,7 @@ def main():
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
     frames = str(config["vbench_i2v_expected_frames"])
-    cpu_score = args.model == "wan21_lightx2v_i2v_14b"
+    cpu_score = args.model in {"ati", "wan21_lightx2v_i2v_14b"}
     runner = ROOT / "scripts/run_muxic500.sh"
     env = {
         **os.environ,

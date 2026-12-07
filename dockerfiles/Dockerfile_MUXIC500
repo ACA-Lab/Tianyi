@@ -373,6 +373,18 @@ RUN root=/opt/tianyi/phantom && mkdir -p "$root" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/phantom-a100.patch \
     && rm /tmp/phantom.tar.gz /tmp/phantom-a100.patch
 
+ARG ATI_REVISION=1a002caf7bb55cfb016dcc670c357bd803af3a0d
+COPY ati-a100.patch /tmp/
+RUN root=/opt/tianyi/ati && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/bytedance/ATI/tar.gz/$ATI_REVISION" -o /tmp/ati.tar.gz \
+    && tar -xzf /tmp/ati.tar.gz --strip-components=1 -C "$root" \
+        "ATI-$ATI_REVISION/wan" "ATI-$ATI_REVISION/examples/tracks/fish.pth" \
+        "ATI-$ATI_REVISION/LICENSE.txt" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ati-a100.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        imageio-ffmpeg==0.8.1 opencv-python-headless==4.11.0.86 \
+    && rm /tmp/ati.tar.gz /tmp/ati-a100.patch
+
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/cotracker \
     && curl -fsSL "https://codeload.github.com/facebookresearch/co-tracker/tar.gz/$COTRACKER_REVISION" -o /tmp/cotracker.tar.gz \

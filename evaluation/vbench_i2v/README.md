@@ -49,3 +49,9 @@ Phantom-Wan 1.3B uses one subject image for each of the same 15 prompts. VBench 
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model phantom_wan_1_3b
 ```
+
+ATI applies the official fish trajectory to all 15 reference images, with the same prompts and seeds as A100. It generates 81 frames per clip and runs the VBench judges on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ati
+```
