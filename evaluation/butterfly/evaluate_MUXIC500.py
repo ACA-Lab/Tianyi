@@ -20,6 +20,7 @@ def main():
             "nileshsy_butterflies_64",
             "sd_class_butterflies_32",
             "tenperformer_butterfly_diffusion",
+            "whywexist111_butterflies_32",
         ),
         default="ceyda_butterfly_gan",
     )
