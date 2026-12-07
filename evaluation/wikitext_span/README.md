@@ -14,4 +14,5 @@ Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 
 ```sh
 python3 -m evaluation.wikitext_span.evaluate_MUXIC500 --model t5_v11_xxl
+python3 -m evaluation.wikitext_span.evaluate_MUXIC500 --model umt5_xxl
 ```
