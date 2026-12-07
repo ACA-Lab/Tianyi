@@ -17,7 +17,9 @@ def evaluate():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("ltx23_ungrade",))
+    parser.add_argument(
+        "--model", required=True, choices=("ltx23_ungrade", "ltx23_uncompress")
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "davis-mlu590"

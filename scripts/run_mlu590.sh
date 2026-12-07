@@ -1498,7 +1498,7 @@ case "${1:-}" in
             -e TIANYI_MLU_LTX_RESTORATION=1
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
             -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-            -e PYTHONPATH=/opt/tianyi/ltx-restoration:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/opt/tianyi/hunyuan3d2/deps:/workspace)
+            -e PYTHONPATH=/opt/tianyi/ltx-restoration:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/diffbir-v1/deps:/workspace)
         shift
         ;;
     --comfy-ltx-control)
