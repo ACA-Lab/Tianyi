@@ -28,14 +28,14 @@ def cache_inception():
         shutil.copyfile(source, checkpoint)
 
 
-def score(reference, generated):
-    fid = FrechetInceptionDistance(feature=2048, normalize=False).cuda()
+def score(reference, generated, *, device="cuda"):
+    fid = FrechetInceptionDistance(feature=2048, normalize=False).to(device)
     kid = KernelInceptionDistance(
         subsets=100, subset_size=50, feature=2048, normalize=False
-    ).cuda()
+    ).to(device)
     for images, real in ((reference, True), (generated, False)):
         for batch in images.split(16):
-            batch = batch.cuda()
+            batch = batch.to(device)
             fid.update(batch, real=real)
             kid.update(batch, real=real)
     fid_score = fid.compute()

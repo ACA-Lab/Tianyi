@@ -54,7 +54,7 @@ def main():
         "style": scheme["style"],
         "generated_count": len(generated),
         "reference_count": len(reference),
-        **score(reference, torch.stack(generated)),
+        **score(reference, torch.stack(generated), device=scheme["device"]),
     }
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
 

@@ -7,7 +7,7 @@
   "evaluation": {
     "benchmark": "wikiart_style",
     "profile": "a100-cu124",
-    "device": "cuda",
+    "device": "cpu",
     "style": "pop_art"
   }
 }
