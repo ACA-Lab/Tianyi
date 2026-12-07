@@ -22,6 +22,7 @@ def main():
             "anything_preservation",
             "anything_v3",
             "anything_v4_5",
+            "boogu_image_01_turbo",
             "boreal_qwen_image",
             "canopus_flux_ultrarealism_2",
             "city96_flux_dev_q4_k_s",

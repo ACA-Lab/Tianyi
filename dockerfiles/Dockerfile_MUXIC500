@@ -191,6 +191,13 @@ RUN root=/opt/tianyi/umo \
         "OmniGen2-$revision/omnigen2" "OmniGen2-$revision/LICENSE" \
     && rm /tmp/omnigen2.tgz
 
+COPY boogu.env /tmp/boogu.env
+RUN . /tmp/boogu.env \
+    && mkdir -p /opt/tianyi/boogu \
+    && curl -fsSL --retry 2 --connect-timeout 10 "https://codeload.github.com/boogu-project/Boogu-Image/tar.gz/$BOOGU_REVISION" -o /tmp/boogu.tgz \
+    && tar -xzf /tmp/boogu.tgz --strip-components=1 -C /opt/tianyi/boogu --wildcards '*/boogu' '*/LICENSE' \
+    && rm /tmp/boogu.tgz /tmp/boogu.env
+
 COPY hairfastgan_MUXIC500.patch /tmp/hairfastgan.patch
 RUN root=/opt/tianyi/hairfastgan \
     && hairfast=49e98019c9243d1991c19d45764fc3340a498de2 \
