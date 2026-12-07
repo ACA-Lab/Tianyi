@@ -278,7 +278,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/workspace -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
-    --sdxl-controlnet-euler)
+    --sdxl-controlnet-euler|--sd-image-variations)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false

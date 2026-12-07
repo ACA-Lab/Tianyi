@@ -55,11 +55,11 @@ def summarize(reference, generated, bootstrap_seed=1058):
 
 
 @torch.inference_mode()
-def embedding(encoder, path):
+def embedding(encoder, path, device):
     with Image.open(path) as image:
         tensor = PREPROCESS(image.convert("RGB")).unsqueeze(0)
     return (
-        encoder(tensor.to("cuda:0", dtype=torch.float16))
+        encoder(tensor.to(device, dtype=torch.float16))
         .image_embeds[0]
         .double()
         .cpu()
@@ -67,7 +67,7 @@ def embedding(encoder, path):
     )
 
 
-def score(output):
+def score(output, *, device="cuda:0"):
     config = json.loads(MODEL_CONFIG.read_text())["checkpoint"]
     model = snapshot_download(**config, allow_patterns=["image_encoder/*"])
     encoder = (
@@ -78,15 +78,17 @@ def score(output):
             local_files_only=True,
             use_safetensors=False,
         )
-        .to("cuda:0")
+        .to(device)
         .eval()
     )
     requests = [
         json.loads(line)
         for line in (output / "requests.jsonl").read_text().splitlines()
     ]
-    reference = np.stack([embedding(encoder, row["image"]) for row in requests])
-    generated = np.stack([embedding(encoder, row["output"]) for row in requests])
+    reference = np.stack([embedding(encoder, row["image"], device) for row in requests])
+    generated = np.stack(
+        [embedding(encoder, row["output"], device) for row in requests]
+    )
     (output / "metrics.json").write_text(
         json.dumps(summarize(reference, generated), indent=2) + "\n"
     )
