@@ -1,10 +1,10 @@
-"""Compute the two original Inception pool3 distribution metrics on an A100."""
+"""Compute the original Inception pool3 distribution metrics."""
 
+import argparse
 import fcntl
 import itertools
 import json
 import os
-import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -40,23 +40,26 @@ def generated_images(output, size):
 
 @torch.inference_mode()
 def embed(model, images, size):
+    device = next(model.parameters()).device
     features = []
     while batch := list(itertools.islice(images, 64)):
         if size == 32:
             # The 32px protocol moved already-normalized float tensors to the GPU.
-            tensors = torch.stack([to_tensor(image) for image in batch]).to("cuda")
+            tensors = torch.stack([to_tensor(image) for image in batch]).to(device)
         else:
             pixels = [
                 torch.from_numpy(np.asarray(image).copy()).permute(2, 0, 1).contiguous()
                 for image in batch
             ]
-            tensors = torch.stack(pixels).to("cuda").float().div_(255)
+            tensors = torch.stack(pixels).to(device).float().div_(255)
         features.append(model(tensors)[0].squeeze(-1).squeeze(-1).cpu().numpy())
     return np.concatenate(features)
 
 
 def reference_features(model, size):
     directory = Path(torch.hub.get_dir()) / "tianyi-nouns"
+    if next(model.parameters()).device.type == "cpu":
+        directory /= "cpu"
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / f"pool3-{INCEPTION_SHA256}-{RASTER_DIGESTS[size]}.npy"
     with target.with_suffix(".lock").open("a") as lock:
@@ -74,14 +77,14 @@ def reference_features(model, size):
         return values
 
 
-def main(size):
+def main(size, device="cuda"):
     if size == 256:
         torch.set_num_threads(4)
         torch.set_num_interop_threads(4)
-    model = load_inception("cuda")
+    model = load_inception(device)
     generated = embed(model, generated_images(OUTPUT / "generated", size), size)
     reference = reference_features(model, size)
-    mean, std = polynomial_kid(generated, reference)
+    mean, std = polynomial_kid(generated, reference, device=device)
     result = {
         "fid": frechet_distance(generated, reference),
         "kid_mean": mean,
@@ -98,4 +101,8 @@ def main(size):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("size", type=int, choices=RASTER_DIGESTS)
+    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    args = parser.parse_args()
+    main(args.size, args.device)

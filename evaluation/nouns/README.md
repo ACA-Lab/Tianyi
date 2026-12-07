@@ -11,3 +11,11 @@ Each model specifies its feature raster. The 32 × 32 protocol resizes generated
 The report contains FID and the mean and sample standard deviation of unbiased cubic-polynomial KID on 100 pairs of independently sampled 1,000-image subsets (NumPy RandomState seed 42). Lower values indicate closer distributions under the chosen representation. These descriptive scores compare distinct collections, whose training membership overlap has not been audited.
 
 The command writes native PNGs and their seed manifest under `outputs/<model>/nouns/generated/` and saves `metrics.json` in the parent directory.
+
+## MetaX C500
+
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator generates on C500 and computes the Inception features, FID and KID on the host CPU. It writes the scores to `metrics.json` within `--output-dir`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+
+```sh
+python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_nftrex
+```
