@@ -195,6 +195,7 @@ def main():
             "tencent_flux_mini",
             "timeless_diffusion",
             "toonimies_2_5d",
+            "tiny_sd",
             "tron_legacy_diffusion",
             "valorant_diffusion",
             "vintedois_diffusion_v0_1",
