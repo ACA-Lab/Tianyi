@@ -41,6 +41,14 @@ Wan2.1 Native T2V 1.3B generates 81 frames from each of the original 15 VBench p
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_native_t2v_1_3b
 ```
 
+LTX-2 19B generates 121 frames per prompt at 768 × 512 and 24 fps.
+The CPU scorer checks all 15 clips and reports the mean of 16 VBench dimensions.
+[LTX-2 inference](../../tianyi/platforms/MUXI_C500/ltx_2_19b/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_2_19b
+```
+
 CogVideoX Disney generates 49 frames per prompt and uses the CPU VBench scoring path from its C500 acceptance run.
 
 ```sh

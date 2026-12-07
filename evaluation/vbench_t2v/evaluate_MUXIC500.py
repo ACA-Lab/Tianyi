@@ -13,6 +13,7 @@ FRAMES = {
     "cinescale_1_3b": 17,
     "cogvideox_disney_3000": 49,
     "hunyuan_video15_480p_t2v": 49,
+    "ltx_2_19b": 121,
     "modelscope_damo_t2v_native": 16,
     "ursa_06b_fsq320": 49,
     "ursa_17b_fsq320": 49,
@@ -28,6 +29,7 @@ METRICS = {
     "alice_t2v_14b_moe": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
     "cinescale_1_3b": "vbench_macro_mean_16_proxy_17f_1of5",
     "hunyuan_video15_480p_t2v": "vbench_16d_macro_mean_b1_15prompt_49frame_proxy",
+    "ltx_2_19b": "vbench_macro_mean_16",
     "wan21_fun_v11_14b_control": "vbench_macro_mean_16",
     "wan22_vace_fun_a14b": "vbench_macro_mean_16",
 }
@@ -47,6 +49,7 @@ def main():
         "cinescale_1_3b",
         "cogvideox_disney_3000",
         "hunyuan_video15_480p_t2v",
+        "ltx_2_19b",
         "ursa_06b_fsq320",
         "ursa_17b_fsq320",
         "wan21_native_t2v_1_3b",
