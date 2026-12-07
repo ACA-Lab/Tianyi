@@ -63,6 +63,7 @@ def main():
             "ligne_claire_anime_diffusion",
             "live_arca_mix",
             "logo_redmond",
+            "logo_redmond_v2",
             "lumina_next_sft",
             "majicmix_realistic_v6",
             "nitrofusion_realism",
