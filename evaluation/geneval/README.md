@@ -165,6 +165,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_taro
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_animex_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_cute_3d_kawaii
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_ghibli_art
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_midjourney_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_midjourney_mix2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_super_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmoe_sd_4x2_v0
