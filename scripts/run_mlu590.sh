@@ -549,6 +549,12 @@ case "${1:-}" in
             -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/ffmpeg42/bin/ffmpeg)
         shift
         ;;
+    --fibo-edit)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e PYTHONPATH=/opt/tianyi/diffusers040:/workspace)
+        shift
+        ;;
     --longcat-image-offload)
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=4
             -e PYTHONPATH=/opt/tianyi/diffusers040:/workspace)
