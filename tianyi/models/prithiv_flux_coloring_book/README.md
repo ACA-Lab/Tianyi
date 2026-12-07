@@ -1,13 +1,16 @@
 # FLUX Coloring Book LoRA
 
-Apply the Coloring Book LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/prithivMLmods/Coloring-Book-Flux-LoRA/tree/e2b797d774121d1d8c78873c6668dd5c45194e7c) · [Sampling settings](config.json)
+This adapter adds black outlines suitable for coloring pages with FLUX.1-dev. The runner adds the `Coloring Book, ` prefix.
+It runs in BF16 at 1024 × 1024 with 28 FlowMatch Euler steps and guidance 3.5.
+[Model card](https://huggingface.co/prithivMLmods/Coloring-Book-Flux-LoRA/tree/e2b797d774121d1d8c78873c6668dd5c45194e7c)
 
-```sh
-bash tianyi/models/prithiv_flux_coloring_book/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/prithiv_flux_coloring_book/bench.png
+```bash
+bash tianyi/models/prithiv_flux_coloring_book/run.sh \
+    --prompt 'a lighthouse on a cliff' --seed 42 --output /outputs/sample.png
 ```
 
-GenEval accepted 78/80 single-object images and 18/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.9375**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+GenEval uses the first 100 prompts with the model trigger and CPU seeds 42–141.
 
-```sh
+```bash
 python3 evaluation/geneval/evaluate.py --model prithiv_flux_coloring_book
 ```
