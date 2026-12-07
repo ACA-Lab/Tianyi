@@ -78,6 +78,7 @@ def main():
             "majicmix_realistic_v6",
             "nitrofusion_realism",
             "openfree_flux_korea_palace",
+            "paper_cut_diffusion",
             "paragon_v1_0",
             "photorealistic_fuen_v1",
             "playground_v2_1024px_aesthetic",
