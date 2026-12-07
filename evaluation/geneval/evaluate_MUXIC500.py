@@ -225,6 +225,7 @@ def main():
             "voxel_art_diffusion",
             "waifu_diffusion",
             "vox2",
+            "voxel_ish",
             "waifu_diffusion_v1_3",
             "wd_1_5_beta2",
             "wd_1_5_beta3",

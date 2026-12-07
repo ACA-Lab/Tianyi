@@ -226,6 +226,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_stable_diffusion_v
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model easyfluff_v11_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model food_crit
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vox2
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_ish
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_graffiti
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_papercut
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_paintart
