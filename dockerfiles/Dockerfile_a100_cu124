@@ -3992,7 +3992,7 @@ RUN root=/opt/tianyi/yume-5b \
         "from wan23 import Yume; from flash_attn import flash_attn_varlen_func; from decord import VideoReader; from fastvideo.utils.fsdp_util import get_dit_fsdp_kwargs"
 LABEL io.github.aca-lab.tianyi.yume-5b=1
 
-# Yume 540p uses the original Wan I2V loader with the Torch 2.6 FSDP runtime.
+# Yume 540p uses the Wan T5 encoder that initializes CUDA during import.
 COPY yume-i2v-540p.patch /tmp/yume-i2v-540p.patch
 RUN root=/opt/tianyi/yume-i2v-540p \
     && mkdir -p "$root" \
@@ -4002,8 +4002,11 @@ RUN root=/opt/tianyi/yume-i2v-540p \
         "$source/LICENSE" "$source/fastvideo" "$source/wan" "$source/hyvideo" \
     && patch --fuzz=0 -p1 -d "$root" -i /tmp/yume-i2v-540p.patch \
     && rm /tmp/yume-i2v-540p.tgz /tmp/yume-i2v-540p.patch \
-    && PYTHONPATH="$root:/opt/tianyi/flash-attn:/opt/tianyi/yume-deps" /opt/python310/bin/python -c \
-        "from wan import Yume; from hyvideo.diffusion import load_denoiser; from flash_attn import flash_attn_varlen_func; from decord import VideoReader"
+    && /opt/python310/bin/python -m compileall -q "$root" \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
+        tensorboard==2.21.0 tensorboard-data-server==0.7.2 grpcio==1.84.0 werkzeug==3.1.8 absl-py==2.5.0 markdown==3.10.3 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn:/opt/tianyi/yume-deps" /opt/python310/bin/python -c \
+        "from hyvideo.diffusion import load_denoiser; from flash_attn import flash_attn_varlen_func; from decord import VideoReader"
 LABEL io.github.aca-lab.tianyi.yume-i2v-540p=1
 
 # HunyuanVideo 1.5 uses Diffusers group offload and the recorded Qwen processor stack.
@@ -5310,7 +5313,8 @@ RUN root=/opt/tianyi/shotstream \
     && curl -fsSL "https://codeload.github.com/KlingAIResearch/ShotStream/tar.gz/$SHOTSTREAM_REVISION" -o /tmp/shotstream.tgz \
     && tar -xzf /tmp/shotstream.tgz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/model' '*/pipeline' '*/utils' '*/wan' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/shotstream-inference.patch \
-    && python -m pip install --no-deps --target "$root/deps" pandas==2.3.3 pytz==2026.3 tzdata==2026.2 \
+    && python -m pip install --no-deps --target "$root/deps" \
+        decord==0.6.0 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3 tzdata==2026.2 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" python -c "from pipeline import CausalInferenceArPipeline" \
     && rm /tmp/shotstream.tgz /tmp/shotstream-inference.patch
 LABEL io.github.aca-lab.tianyi.shotstream=1
@@ -6437,6 +6441,7 @@ RUN . /tmp/joyai-echo-gguf.env \
     && rm /tmp/joyai-echo-nodes.tar.gz /tmp/joyai-echo-multishot.tar.gz
 LABEL io.github.aca-lab.tianyi.joyai-echo-surgical=1
 
+# Matrix-Game 3 uses the Wan T5 encoder that initializes CUDA during import.
 ARG MATRIX_GAME_3_REVISION=f670ea99f8e3fe13a80bcd1d4238a267ee595b1d
 COPY matrix-game-3-a100.patch /tmp/
 RUN root=/opt/tianyi/matrix-game-3 \
@@ -6448,10 +6453,10 @@ RUN root=/opt/tianyi/matrix-game-3 \
     && git -C "$root" fetch --depth=1 --filter=blob:none origin "$MATRIX_GAME_3_REVISION" \
     && git -C "$root" checkout --detach FETCH_HEAD \
     && patch --fuzz=0 -p1 -d "$source" < /tmp/matrix-game-3-a100.patch \
+    && python -m compileall -q "$source" \
     && python -m pip install --no-deps --target "$root/deps" \
         pandas==2.2.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 trimesh==4.4.9 \
-    && PYTHONPATH="$source:$root/deps:/opt/tianyi/hunyuan-video15/deps" python -c \
-        'from pipeline.inference_pipeline import MatrixGame3Pipeline; from wan.configs import MAX_AREA_CONFIGS; assert MAX_AREA_CONFIGS["512*896"] == 512 * 896' \
+    && PYTHONPATH="$root/deps" python -c "import pandas; import trimesh" \
     && rm -r "$root/.git" \
     && rm /tmp/matrix-game-3-a100.patch
 LABEL io.github.aca-lab.tianyi.matrix-game-3=1
