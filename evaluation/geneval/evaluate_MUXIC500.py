@@ -146,6 +146,7 @@ def main():
             "realvis_xl_v5_0_lightning",
             "redshift_diffusion_768",
             "rpg_v4",
+            "sammod",
             "sana_sprint_0_6b_teacher",
             "sdxl_anime_v52",
             "sdxl_yarn_art_style",
