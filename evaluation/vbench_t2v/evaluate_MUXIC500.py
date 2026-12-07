@@ -16,6 +16,7 @@ FRAMES = {
     "modelscope_damo_t2v_native": 16,
     "wan21_native_t2v_1_3b": 81,
     "wan21_t2v_1_3b": 81,
+    "wan22_vace_fun_a14b": 81,
     "zeroscope_v2_576w": 24,
 }
 
@@ -23,6 +24,7 @@ METRICS = {
     "alice_t2v_14b_moe": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
     "cinescale_1_3b": "vbench_macro_mean_16_proxy_17f_1of5",
     "hunyuan_video15_480p_t2v": "vbench_16d_macro_mean_b1_15prompt_49frame_proxy",
+    "wan22_vace_fun_a14b": "vbench_macro_mean_16",
 }
 
 
@@ -41,6 +43,7 @@ def main():
         "cogvideox_disney_3000",
         "hunyuan_video15_480p_t2v",
         "wan21_native_t2v_1_3b",
+        "wan22_vace_fun_a14b",
     }
     wan = args.model == "wan21_t2v_1_3b"
     metric = METRICS.get(args.model)

@@ -923,3 +923,10 @@ RUN . /tmp/model-sources.env \
     && PYTHONPATH=/tmp/rudalle-build python3 -m pip install --no-cache-dir --no-deps --no-build-isolation \
         --target "$root/deps" youtokentome==1.0.6 \
     && rm -rf /tmp/rudalle-build /tmp/model-sources.env
+
+COPY videox-fun/install.sh /tmp/install-videox-fun.sh
+COPY video-sources.env wan22-vace-muxic500.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && VIDEOX_FUN_REVISION="$VIDEOX_FUN_REVISION" bash /tmp/install-videox-fun.sh \
+    && patch --fuzz=0 -p1 -d /opt/tianyi/videox-fun < /tmp/wan22-vace-muxic500.patch \
+    && rm /tmp/install-videox-fun.sh /tmp/video-sources.env /tmp/wan22-vace-muxic500.patch

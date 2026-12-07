@@ -1,0 +1,16 @@
+--- a/videox_fun/models/attention_utils.py
++++ b/videox_fun/models/attention_utils.py
+@@ -337,2 +337,11 @@
+-        out = torch.nn.functional.scaled_dot_product_attention(
+-            q, k, v, attn_mask=attn_mask, is_causal=causal, dropout_p=dropout_p)
++        if (
++            attn_mask is None
++            and not causal
++            and dropout_p == 0.0
++            and q.dtype == k.dtype == v.dtype == torch.bfloat16
++        ):
++            from tianyi.platforms.MUXI_C500.wan22_vace_fun_a14b.attention import dense_attention
++            out = dense_attention(q, k, v)
++        else:
++            out = torch.nn.functional.scaled_dot_product_attention(
++                q, k, v, attn_mask=attn_mask, is_causal=causal, dropout_p=dropout_p)

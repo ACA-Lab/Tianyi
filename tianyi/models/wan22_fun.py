@@ -100,7 +100,7 @@ def load_pipeline(config, source):
     return pipe
 
 
-def generate(config_path):
+def generate(config_path, *, reset_teacache=False):
     config = json.loads(config_path.read_text())
     requests = read_requests(__doc__, image_conditioned=config["image_conditioned"])
     source = Path(videox_fun.__file__).resolve().parents[1]
@@ -120,6 +120,8 @@ def generate(config_path):
         fixed_inputs["control_video"] = control
     with torch.inference_mode():
         for row in requests:
+            if reset_teacache:
+                pipe.transformer.teacache.reset()
             image = (
                 str(row["image"])
                 if "image" in row and row["image"] is not None

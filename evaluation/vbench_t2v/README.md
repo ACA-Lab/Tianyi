@@ -64,3 +64,9 @@ Alice T2V 14B MoE generates 81 frames at 832 × 480 and 16 fps for each of the 1
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model alice_t2v_14b_moe
 ```
+
+Wan2.2 VACE Fun A14B generates 81 frames per prompt and resets TeaCache for each clip. The CPU evaluator reads all frames and uses the same 16 dimensions as the accepted run. [Wan2.2 VACE inference](../../tianyi/platforms/MUXI_C500/wan22_vace_fun_a14b/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_vace_fun_a14b
+```
