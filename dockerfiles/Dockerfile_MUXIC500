@@ -930,3 +930,11 @@ RUN . /tmp/video-sources.env \
     && VIDEOX_FUN_REVISION="$VIDEOX_FUN_REVISION" bash /tmp/install-videox-fun.sh \
     && patch --fuzz=0 -p1 -d /opt/tianyi/videox-fun < /tmp/wan22-vace-muxic500.patch \
     && rm /tmp/install-videox-fun.sh /tmp/video-sources.env /tmp/wan22-vace-muxic500.patch
+
+COPY requirements-handpose.txt /tmp/requirements-handpose.txt
+RUN apt-get update && apt-get install -y --no-install-recommends libportaudio2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m pip install --no-cache-dir --target /opt/tianyi/handpose -r /tmp/requirements-handpose.txt \
+    && curl -fsSL --retry 3 https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task \
+        -o /opt/tianyi/handpose/hand_landmarker.task \
+    && rm /tmp/requirements-handpose.txt
