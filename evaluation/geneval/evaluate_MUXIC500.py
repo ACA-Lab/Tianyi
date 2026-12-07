@@ -104,6 +104,7 @@ def main():
             "lumina_next_sft",
             "majicmix_realistic_v6",
             "min_illust_background_diffusion",
+            "mitsua_diffusion_cc0",
             "nitrofusion_realism",
             "openfree_flux_korea_palace",
             "openjourney",
