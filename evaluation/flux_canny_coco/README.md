@@ -7,3 +7,9 @@ For scoring, Canny processes the generated image in grayscale at the same thresh
 ```sh
 python3 evaluation/flux_canny_coco/evaluate.py --model flux_1_canny_dev
 ```
+
+On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. Both launchers use the same captions, edge maps, sampling parameters and OpenCV scorer. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+
+```sh
+python3 -m evaluation.flux_canny_coco.evaluate_MUXIC500 --model flux_1_canny_dev
+```

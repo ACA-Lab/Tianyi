@@ -12,7 +12,6 @@ from PIL import Image
 
 from evaluation.coco_control.edge_f1 import tolerant_f1
 from evaluation.coco_images import annotation_archive, coco_sources
-from tianyi.models.flux_control import generate, load_pipeline
 
 
 def captions():
@@ -48,6 +47,8 @@ def score(control, image):
 
 
 def main():
+    from tianyi.models.flux_control import generate, load_pipeline
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["flux_1_canny_dev"])
     parser.add_argument("--output-dir", required=True, type=Path)
