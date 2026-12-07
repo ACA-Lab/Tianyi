@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("ldm3d",), required=True)
+    parser.add_argument("--model", choices=("ldm3d", "ldm3d_4c"), required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     default = ROOT / "outputs" / args.model / "coco_person_rgbd"
@@ -22,7 +22,7 @@ def main():
             "--ldm3d",
             "-c",
             "from evaluation.coco_person_rgbd.score import main; "
-            "from tianyi.platforms.MLU_590.ldm3d.infer import load_model; "
+            f"from tianyi.platforms.MLU_590.{args.model}.infer import load_model; "
             'main(device="mlu:0", load_model=load_model)',
             "--model",
             args.model,

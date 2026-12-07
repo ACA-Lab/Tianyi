@@ -8,8 +8,8 @@ from PIL import Image
 from tianyi.models.ldm3d.infer import load_pipeline, run_cli, sample
 
 
-def load_model():
-    return load_pipeline(Path(__file__).with_name("config.json"))
+def load_model(device="cuda"):
+    return load_pipeline(Path(__file__).with_name("config.json"), device=device)
 
 
 def generate(pipe, prompt, seed):
