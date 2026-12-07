@@ -18,6 +18,10 @@ FROM scratch AS sail_recon_source
 ADD --checksum=sha256:7225d7f61185a6df77fa27e35643b1bdd3156610868baf45fc9564ac069eb840 \
     https://codeload.github.com/HKUST-SAIL/sail-recon/tar.gz/9045ec5ebe3f5b16af62376ee0782907532b5120 /sail-recon.tgz
 
+FROM scratch AS dvlt_source
+ADD --checksum=sha256:b0d44274f22612411d39014d060fb949b093de56361c5b8e49b37e870f9cca7a \
+    https://codeload.github.com/nv-tlabs/dvlt/tar.gz/f59bb18259ab446a7585c4f47731a77cfdefa426 /dvlt.tgz
+
 FROM scratch AS vggt_source
 ADD --checksum=sha256:df4e7de1184bcb28ad6b4a83ead828f34ba42fb18be03c034801ffeb3a058f91 \
     https://codeload.github.com/facebookresearch/vggt/tar.gz/a288dd0f14786c93483e45524328726ab7b1b4ce /vggt.tgz
@@ -1708,6 +1712,9 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     --mount=type=bind,source=vggt_MLU590.patch,target=/tmp/vggt_MLU590.patch \
     --mount=type=bind,from=sail_recon_source,source=/sail-recon.tgz,target=/tmp/sail-recon.tgz \
     --mount=type=bind,source=sail-recon_MLU590.patch,target=/tmp/sail-recon_MLU590.patch \
+    --mount=type=bind,from=dvlt_source,source=/dvlt.tgz,target=/tmp/dvlt.tgz \
+    --mount=type=bind,source=dvlt-geometry-imports.patch,target=/tmp/dvlt-geometry-imports.patch \
+    --mount=type=bind,source=dvlt_MLU590.patch,target=/tmp/dvlt_MLU590.patch \
     root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
     && printf '%s  %s\n' 29db13c995c3bc9df743b96cdd612c29a0d368cd25536605e41208694c9676ef /tmp/pixelsplat.tgz | sha256sum -c - \
     && tar -xzf /tmp/pixelsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' \
@@ -1733,6 +1740,13 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     && patch --fuzz=0 -p1 -d "$root" < /tmp/vggt_MLU590.patch \
     && root=/opt/tianyi/sail-recon && mkdir -p "$root" \
     && tar -xzf /tmp/sail-recon.tgz -C "$root" --strip-components=1 --wildcards '*/sailrecon' '*/LICENSE.txt' \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/sail-recon_MLU590.patch
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sail-recon_MLU590.patch \
+    && root=/opt/tianyi/dvlt && mkdir -p "$root" \
+    && tar -xzf /tmp/dvlt.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/src' '*/LICENSE' '*/LICENSES' '*/THIRD_PARTY_LICENSES.md' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dvlt-geometry-imports.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dvlt_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        hydra-core==1.3.2 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

@@ -13,15 +13,24 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("omnivggt", "map_anything", "map_anything_apache", "map_anything_v1"),
+        choices=(
+            "dvlt",
+            "omnivggt",
+            "map_anything",
+            "map_anything_apache",
+            "map_anything_v1",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or Path("outputs") / args.model / "eth3d-mlu590"
+    runtime = {"dvlt": "--dvlt", "omnivggt": "--omnivggt"}.get(
+        args.model, "--map-anything"
+    )
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--omnivggt" if args.model == "omnivggt" else "--map-anything",
+            runtime,
             "-m",
             "evaluation.eth3d_scene_depth._score_MLU590",
             args.model,
