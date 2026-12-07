@@ -5428,14 +5428,14 @@ RUN root=/opt/tianyi/videocof \
 LABEL io.github.aca-lab.tianyi.videocof=1
 
 ARG FLASHHEAD_REVISION=9bc03de06bb0de82cd6bc477804512ae06144bf2
-ARG FLASHHEAD_MEDIAPIPE_WHEEL=https://files.pythonhosted.org/packages/e5/51/aca19ea1bee36989e199a99bd1c9987b6bc334035cde49b3e6786a77de95/mediapipe-0.10.14-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+ARG MEDIAPIPE_01014_WHEEL=https://files.pythonhosted.org/packages/e5/51/aca19ea1bee36989e199a99bd1c9987b6bc334035cde49b3e6786a77de95/mediapipe-0.10.14-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 RUN root=/opt/tianyi/flashhead \
     && source="SoulX-FlashHead-$FLASHHEAD_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/Soul-AILab/SoulX-FlashHead/tar.gz/$FLASHHEAD_REVISION" \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/generate_video.py" "$source/flash_head" \
     && python -m pip install --no-deps --target "$root/deps" \
-        "$FLASHHEAD_MEDIAPIPE_WHEEL" pyloudnorm==0.1.1 loguru==0.8.0 soundfile==0.13.1 soxr==0.5.0.post1 \
+        "$MEDIAPIPE_01014_WHEEL" pyloudnorm==0.1.1 loguru==0.8.0 soundfile==0.13.1 soxr==0.5.0.post1 \
     && python -m pip install --no-deps --target /opt/tianyi/syncnet-cpu scenedetect==0.6.6
 LABEL io.github.aca-lab.tianyi.flashhead=1
 
@@ -5480,7 +5480,7 @@ RUN root=/opt/tianyi/joyhallo \
     && python /tmp/joyhallo_inference.py "$root" \
     && rm /tmp/joyhallo_inference.py \
     && python -m pip install --no-deps --target "$root/deps" \
-        audio-separator==0.17.2 mediapipe==0.10.14 onnx==1.16.2 \
+        audio-separator==0.17.2 "$MEDIAPIPE_01014_WHEEL" onnx==1.16.2 \
         onnx2torch==1.5.14 protobuf==4.25.9 pydub==0.25.1
 LABEL io.github.aca-lab.tianyi.joyhallo=1
 
