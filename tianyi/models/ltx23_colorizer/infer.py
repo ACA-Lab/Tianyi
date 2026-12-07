@@ -11,13 +11,15 @@ from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_outp
 MODEL = Path(__file__).parent
 
 
-def colorize(requests):
+def colorize(requests, prepare_server=None):
     config = json.loads((MODEL / "config.json").read_text())
     graph = json.loads((MODEL / "workflow.json").read_text())
     default_prompt = graph["2483"]["inputs"]["text"]
     with TemporaryDirectory(prefix="ltx-colorizer-") as directory:
         work = Path(directory)
         prepare_workspace(work, config["models"])
+        if prepare_server is not None:
+            prepare_server(work, config)
         with comfy_server(work, config["server_args"]) as server:
             for i, request in enumerate(requests):
                 video = f"input-{i:03d}.mp4"
@@ -32,7 +34,7 @@ def colorize(requests):
                 save_output(server, work, graph, request["output"], save_node="4852")
 
 
-def main():
+def main(prepare_server=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--requests", type=Path)
@@ -57,7 +59,7 @@ def main():
         ]
         if args.prompt is not None:
             requests[0]["prompt"] = args.prompt
-    colorize(requests)
+    colorize(requests, prepare_server)
 
 
 if __name__ == "__main__":
