@@ -536,7 +536,6 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/triposr:/opt/tianyi/triposr/deps:/opt/tianyi/comfy-ltx-video:/opt/tianyi/mvsplat/deps:/workspace)
         shift
-        shift
         ;;
     --hunyuanworld-mirror)
         runtime=(--entrypoint /workspace/tianyi/models/hunyuanworld_mirror/author_source.sh
