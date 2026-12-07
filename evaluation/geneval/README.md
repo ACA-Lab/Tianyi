@@ -103,6 +103,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model cozy_book_800
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fofr_flux_80s_cyberpunk
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model half_illustration
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dalle_3_xl_lora
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ssd_1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ssd_1b_anime_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_korea_palace

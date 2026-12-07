@@ -93,6 +93,7 @@ def main():
             "sdxs_1b",
             "semix_v1_b",
             "shou_xin",
+            "ssd_1b",
             "ssd_1b_anime_v2",
             "stable_diffusion_v1_4",
             "tron_legacy_diffusion",
