@@ -15,6 +15,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "a_certainty",
             "absolute_reality_v1_8_1",
             "anime_pencil_diffusion",
             "animagine_xl_3_0",
