@@ -726,3 +726,10 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL "https://codeload.github.com/wzzheng/StreamVGGT/tar.gz/$STREAMVGGT_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards --exclude='*/__pycache__/*' '*/src/streamvggt' '*/LICENSE.txt' \
     && rm /tmp/model-sources.env
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/vgg-ttt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/nv-dvl/vgg-ttt/tar.gz/$VGG_TTT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/vggttt' '*/LICENSE' '*/THIRD_PARTY_LICENSES.md' \
+    && rm /tmp/model-sources.env

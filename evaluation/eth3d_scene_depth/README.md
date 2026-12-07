@@ -17,4 +17,5 @@ python3 -m evaluation.eth3d_scene_depth.evaluate_MUXIC500 --model map_anything
 python3 -m evaluation.eth3d_scene_depth.evaluate_MUXIC500 --model map_anything_apache
 python3 -m evaluation.eth3d_scene_depth.evaluate_MUXIC500 --model map_anything_v1
 python3 -m evaluation.eth3d_scene_depth.evaluate_MUXIC500 --model omnivggt
+python3 -m evaluation.eth3d_scene_depth.evaluate_MUXIC500 --model vgg_ttt
 ```

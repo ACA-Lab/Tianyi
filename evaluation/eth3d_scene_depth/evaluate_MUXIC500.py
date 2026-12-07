@@ -13,7 +13,13 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("map_anything", "map_anything_apache", "map_anything_v1", "omnivggt"),
+        choices=(
+            "map_anything",
+            "map_anything_apache",
+            "map_anything_v1",
+            "omnivggt",
+            "vgg_ttt",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -22,6 +28,8 @@ def main():
     pythonpath = "/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps"
     if args.model == "omnivggt":
         pythonpath = "/opt/tianyi/omnivggt"
+    elif args.model == "vgg_ttt":
+        pythonpath = "/opt/tianyi/vgg-ttt:/opt/tianyi/mapanything/deps"
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
