@@ -7,8 +7,10 @@ from transformers import AutoProcessor, LlavaForConditionalGeneration
 
 from tianyi.models.captioning import run_cli
 
+CONFIG = Path(__file__).with_name("config.json")
 
-def load(config):
+
+def load(config, load_processor=AutoProcessor.from_pretrained):
     source = {"revision": config["revision"]}
     model = LlavaForConditionalGeneration.from_pretrained(
         config["repo_id"],
@@ -17,7 +19,7 @@ def load(config):
         low_cpu_mem_usage=True,
         torch_dtype=torch.float16,
     ).eval()
-    processor = AutoProcessor.from_pretrained(config["repo_id"], **source)
+    processor = load_processor(config["repo_id"], **source)
     # The release predates the processor fields for its 24 × 24 CLIP patch grid.
     processor.patch_size = model.config.vision_config.patch_size
     processor.vision_feature_select_strategy = (
@@ -27,7 +29,9 @@ def load(config):
 
     def caption(image, _path, prompt):
         text = f"<|start_header_id|>user<|end_header_id|>\n\n<image>\n{prompt}<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
-        inputs = processor(text, image, return_tensors="pt").to("cuda", torch.float16)
+        inputs = processor(text=text, images=image, return_tensors="pt").to(
+            "cuda", torch.float16
+        )
         ids = model.generate(
             **inputs, max_new_tokens=512, do_sample=False, eos_token_id=[128001, 128009]
         )
@@ -41,4 +45,4 @@ def load(config):
 
 
 if __name__ == "__main__":
-    run_cli(load, Path(__file__).with_name("config.json"), __doc__)
+    run_cli(load, CONFIG, __doc__)

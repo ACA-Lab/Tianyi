@@ -14,6 +14,7 @@ Qwen3-VL 4B Instruct uses the same 25 images, references and scorer. Build the s
 
 ```sh
 python3 -m evaluation.coco_caption.evaluate_MUXIC500 --model qwen3_vl_4b_instruct
+python3 -m evaluation.coco_caption.evaluate_MUXIC500 --model llava_llama3_8b_v11
 ```
 
 ## Text-to-image CLIPScore on MetaX C500
