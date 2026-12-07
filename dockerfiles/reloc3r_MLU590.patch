@@ -1,0 +1,8 @@
+--- a/reloc3r/reloc3r_relpose.py
++++ b/reloc3r/reloc3r_relpose.py
+@@ -159 +159 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast(dec1[-1].device.type, enabled=False):
+@@ -188 +188 @@
+-    with torch.cuda.amp.autocast(enabled=bool(use_amp)):
++    with torch.amp.autocast(view1["img"].device.type, enabled=bool(use_amp)):
