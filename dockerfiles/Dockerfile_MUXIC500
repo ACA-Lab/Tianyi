@@ -530,6 +530,25 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/autoawq
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.50 \
     transformers==4.50.0 tokenizers==0.21.0
 
+ARG SD_IMAGE_CONDITIONED_REVISION=c63ca47a9229ff4e43be391500a0e36c472044bf
+COPY model-sources.env requirements-sd-image-conditioned-muxic500.txt /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/sd-image-conditioned && mkdir -p "$root" \
+    && source="stable-diffusion-$SD_IMAGE_CONDITIONED_REVISION" \
+    && curl -fsSL "https://codeload.github.com/justinpinkney/stable-diffusion/tar.gz/$SD_IMAGE_CONDITIONED_REVISION" -o /tmp/sd-image-conditioned.tgz \
+    && tar -xzf /tmp/sd-image-conditioned.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/ldm" "$source/configs/stable-diffusion/sd-image-condition-finetune.yaml" \
+    && curl -fsSL "https://codeload.github.com/CompVis/taming-transformers/tar.gz/$DIFFREE_TAMING_REVISION" -o /tmp/sd-image-conditioned-taming.tgz \
+    && tar -xzf /tmp/sd-image-conditioned-taming.tgz -C "$root" --strip-components=1 \
+        "taming-transformers-$DIFFREE_TAMING_REVISION/taming" \
+    && tar -xOzf /tmp/sd-image-conditioned-taming.tgz \
+        "taming-transformers-$DIFFREE_TAMING_REVISION/License.txt" > "$root/taming/LICENSE" \
+    && ln -s /opt/tianyi/hairfastgan/openai-clip/clip "$root/clip" \
+    && python3 -m pip install --no-cache-dir --no-deps --no-build-isolation --require-hashes \
+        --target "$root/deps" -r /tmp/requirements-sd-image-conditioned-muxic500.txt \
+    && rm /tmp/model-sources.env /tmp/requirements-sd-image-conditioned-muxic500.txt \
+        /tmp/sd-image-conditioned.tgz /tmp/sd-image-conditioned-taming.tgz
+
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \
