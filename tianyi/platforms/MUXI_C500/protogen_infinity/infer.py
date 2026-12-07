@@ -6,7 +6,7 @@ import torch
 
 from tianyi.models.protogen_infinity import infer
 from tianyi.models.text_to_image import run_cli
-from tianyi.platforms.MUXI_C500._sd15_downsample import use_fp32_downsample
+from tianyi.platforms.MUXI_C500._fp32_conv2d import use_fp32_downsample
 
 
 def load_pipeline(config):

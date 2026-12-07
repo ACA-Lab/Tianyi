@@ -114,6 +114,7 @@ def main():
             "tron_legacy_diffusion",
             "vintedois_diffusion_v0_1",
             "vishu_the_cat",
+            "voxel_art_diffusion",
             "waifu_diffusion",
             "waifu_diffusion_v1_3",
             "z_image",
