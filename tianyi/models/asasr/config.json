@@ -2,6 +2,6 @@
   "repo_id": "wafer-bob/ASASR",
   "revision": "4e9f495d9d63dd4014bace185bdfd667e1b3d0bf",
   "base_repo": "black-forest-labs/FLUX.1-dev",
-  "base_revision": "7a2a78fe44f3a51c8ab95f1b6de4de8148def560",
+  "base_revision": "45d95c497444bbaebe766e1528792fc9158c0c3a",
   "evaluation_profile": "a100-cu124-asasr"
 }

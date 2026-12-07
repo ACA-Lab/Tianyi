@@ -434,7 +434,7 @@ RUN root=/opt/tianyi/imdb2 \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/peft-0.19 peft==0.19.1
 
-COPY model-sources.env da3-depth-imports.patch /tmp/
+COPY model-sources.env da3-depth-imports.patch asasr-a100.patch /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/da3 && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/ByteDance-Seed/Depth-Anything-3/tar.gz/$DA3_REVISION" -o /tmp/da3.tgz \
@@ -443,7 +443,15 @@ RUN . /tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         addict==2.4.0 antlr4-python3-runtime==4.9.3 h5py==3.14.0 omegaconf==2.3.0 \
         imageio==2.37.4 opencv-python-headless==4.9.0.80 \
-    && rm /tmp/da3.tgz /tmp/model-sources.env /tmp/da3-depth-imports.patch
+    && rm /tmp/da3.tgz /tmp/da3-depth-imports.patch
+
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/asasr && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/wafer-bob/ASASR/tar.gz/$ASASR_REVISION" -o /tmp/asasr.tgz \
+    && tar -xzf /tmp/asasr.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/*' '*/tools/__init__.py' '*/tools/color_fix.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/asasr-a100.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" cloudpickle==3.1.1 \
+    && rm /tmp/asasr.tgz /tmp/asasr-a100.patch /tmp/model-sources.env
 
 RUN root=/opt/tianyi/dsine \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" geffnet==1.0.2 \
