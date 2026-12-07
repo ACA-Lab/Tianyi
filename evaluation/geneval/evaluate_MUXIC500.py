@@ -76,6 +76,7 @@ def main():
             "openfree_flux_korea_palace",
             "paragon_v1_0",
             "photorealistic_fuen_v1",
+            "playground_v2_1024px_aesthetic",
             "poison",
             "pony_diffusion",
             "pony_diffusion_v2",

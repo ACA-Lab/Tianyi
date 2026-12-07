@@ -85,6 +85,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxs_1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shou_xin
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v2
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_1024px_aesthetic
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model knollingcase
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ligne_claire_anime_diffusion
