@@ -78,6 +78,7 @@ def main():
             "future_diffusion",
             "half_illustration",
             "hasbulla",
+            "hassanblend_1_4",
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
             "inkpunk_diffusion",
