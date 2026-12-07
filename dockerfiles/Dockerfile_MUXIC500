@@ -750,3 +750,11 @@ RUN root=/opt/tianyi/hunyuanworld-mirror && mkdir -p "$root" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/training' '*/License.txt' '*/Notice.txt' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         gsplat==1.4.0 lightning-utilities==0.15.3
+
+ARG LOGER_REVISION=7685b7a41949e62ed8a69309642465aee4cb89ba
+COPY loger-c500-backends.patch /tmp/
+RUN root=/opt/tianyi/loger && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Junyi42/LoGeR/tar.gz/$LOGER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/loger' '*/README.md' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/loger-c500-backends.patch \
+    && rm /tmp/loger-c500-backends.patch
