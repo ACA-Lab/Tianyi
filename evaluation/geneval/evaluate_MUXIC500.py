@@ -86,6 +86,7 @@ def main():
             "pony_diffusion_v2",
             "pony_diffusion_v4",
             "proteus_v0_4",
+            "protogen_infinity",
             "qwen_image",
             "qwen_image_2512",
             "qwen_image_2512_lightning_4step",
