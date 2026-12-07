@@ -225,6 +225,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model guohua_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_stable_diffusion_v0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_graffiti
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_papercut
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model midjourney_paintart
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_one
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreambooth_avatar

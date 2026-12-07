@@ -120,6 +120,7 @@ def main():
             "majicmix_realistic_v6",
             "midjourney_graffiti",
             "midjourney_papercut",
+            "midjourney_paintart",
             "min_illust_background_diffusion",
             "mitsua_diffusion_cc0",
             "mitsua_diffusion_one",
