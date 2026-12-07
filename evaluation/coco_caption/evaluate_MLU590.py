@@ -13,7 +13,11 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=["qwen25_vl_3b_instruct", "qwen3_vl_8b_instruct"],
+        choices=[
+            "qwen25_vl_3b_instruct",
+            "qwen3_vl_4b_instruct",
+            "qwen3_vl_8b_instruct",
+        ],
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
