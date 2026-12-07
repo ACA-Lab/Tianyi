@@ -6,7 +6,7 @@ Generate a 1024 × 1024 image on one A100 with FP16 on the GPU and FP32 VAE deco
 bash tianyi/models/flux_1_dev_abliterated/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/flux_1_dev_abliterated/bench.png
 ```
 
-In the archived 100-prompt evaluation GenEval accepted 80/80 single-object and 20/20 two-object images. Mean category accuracy was **1**. [GenEval protocol](../../../evaluation/geneval/README.md)
+The current configuration follows the publisher's example and leaves the negative prompt at the pipeline default. With this configuration, a paired 100-prompt rerun scored **0.975** on both A100 and C500. The earlier A100 run with an explicit empty negative prompt scored **1.0**. [GenEval protocol](../../../evaluation/geneval/README.md)
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model flux_1_dev_abliterated

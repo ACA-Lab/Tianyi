@@ -55,7 +55,6 @@
     "guidance_scale": 3.5,
     "max_sequence_length": 512,
     "num_images_per_prompt": 1,
-    "negative_prompt": "",
     "generator_device": "cpu"
   }
 }

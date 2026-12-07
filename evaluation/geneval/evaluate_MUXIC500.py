@@ -79,6 +79,7 @@ def main():
             "ffusion_xl_base",
             "flux_cinestill",
             "flux_dev2pro",
+            "flux_1_dev_abliterated",
             "flux_ghibsky_illustration",
             "flux_lumiere_alpha",
             "flux_plushy_world",
