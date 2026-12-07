@@ -53,7 +53,7 @@ def load_single_file(
         config["clip"], "text_encoder", ["config.json", "model.safetensors"]
     )
     tokens = download_component(
-        config["clip"],
+        config.get("clip_tokenizer", config["clip"]),
         "tokenizer",
         [
             "vocab.json",

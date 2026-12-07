@@ -50,6 +50,7 @@ def main():
             "dreamshaper_xl_1_0",
             "dungeons_and_diffusion",
             "el_risitas",
+            "el_zipang",
             "emi",
             "calcuis_hidream_i1_full_q4_k_m",
             "calcuis_lumina2_q4_k_m",
