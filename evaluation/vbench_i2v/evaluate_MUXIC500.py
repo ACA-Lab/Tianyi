@@ -18,6 +18,7 @@ def main():
             "ati",
             "ltx23_distilled_diffusers_i2v",
             "phantom_wan_1_3b",
+            "remade_deflate",
             "stable_video_diffusion_img2vid",
             "stable_video_diffusion_xt",
             "vace_wan21_1_3b_preview",
@@ -36,7 +37,8 @@ def main():
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
     frames = str(config["vbench_i2v_expected_frames"])
-    cpu_score = args.model in {"ati", "wan21_lightx2v_i2v_14b"}
+    metric = config.get("vbench_i2v_metric")
+    cpu_score = args.model in {"ati", "remade_deflate", "wan21_lightx2v_i2v_14b"}
     runner = ROOT / "scripts/run_muxic500.sh"
     env = {
         **os.environ,
@@ -61,6 +63,7 @@ def main():
             "evaluation.vbench_i2v._score_MUXIC500",
             "--expected-frames",
             frames,
+            *(["--metric-name", metric] if metric else []),
             *(["--device", "cpu"] if cpu_score else []),
         ],
         env=env,

@@ -68,3 +68,9 @@ Wan2.2 Fun A14B Control applies the author's pose clip to each of the 15 frozen 
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_fun_a14b_control
 ```
+
+Remade Deflate generates 33 frames per reference at 480 × 320 and 8 fps with the original prompts. The C500 evaluator runs the ten VBench-I2V dimensions on CPU and reports `vbench_i2v_macro_mean_10_15sample_proxy`. [Remade Deflate inference](../../tianyi/platforms/MUXI_C500/remade_deflate/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_deflate
+```

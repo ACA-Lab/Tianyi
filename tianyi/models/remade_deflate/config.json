@@ -5,5 +5,6 @@
     "filename": "deflate_20_epochs.safetensors",
     "folder": "loras"
   },
-  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy",
+  "vbench_i2v_expected_frames": 33
 }

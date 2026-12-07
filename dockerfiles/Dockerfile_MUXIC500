@@ -967,3 +967,9 @@ RUN root=/opt/tianyi/gigatime \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/scripts/archs.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         opencv-python==4.11.0.86 scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
+
+ARG COMFYUI_V037_REVISION=73c9bad4d21e7addbe1d13bc92eee0f1431b017d
+RUN root=/opt/ComfyUI-v0.37.0 \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_V037_REVISION" \
+        | tar -xz -C "$root" --strip-components=1
