@@ -75,6 +75,7 @@ def main():
             "calcuis_lumina2_q4_k_m",
             "falai_flux2_dev_turbo_q8_0",
             "everyjourney_sdxl_0_9",
+            "evt_v2",
             "evt_v3",
             "ffusion_xl_base",
             "flux_cinestill",
