@@ -79,7 +79,7 @@ def reference_features(model, size, batch_size):
         return values
 
 
-def main(size, device="cuda", batch_size=64):
+def main(size, device="cuda", batch_size=64, kid_device=None):
     if size == 256:
         torch.set_num_threads(4)
         torch.set_num_interop_threads(4)
@@ -88,7 +88,7 @@ def main(size, device="cuda", batch_size=64):
         model, generated_images(OUTPUT / "generated", size), size, batch_size
     )
     reference = reference_features(model, size, batch_size)
-    mean, std = polynomial_kid(generated, reference, device=device)
+    mean, std = polynomial_kid(generated, reference, device=kid_device or device)
     result = {
         "fid": frechet_distance(generated, reference),
         "kid_mean": mean,
@@ -108,8 +108,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("size", type=int, choices=RASTER_DIGESTS)
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--kid-device", choices=("cuda", "cpu"))
     parser.add_argument("--batch-size", type=int, default=64)
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
-    main(args.size, args.device, args.batch_size)
+    main(args.size, args.device, args.batch_size, args.kid_device)

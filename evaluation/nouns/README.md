@@ -14,11 +14,12 @@ The command writes native PNGs and their seed manifest under `outputs/<model>/no
 
 ## MetaX C500
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. Alpacadabraz and Azuki extract Inception features from 32 × 32 images in batches of 128 on C500. CryptoSkulls extracts features from 256 × 256 images in batches of 64 on C500. These three models also compute KID on the card. CryptoAdz, NFTrex and TrippyToadz run the scorer on the host CPU. On the first run, the evaluator builds the reference feature cache using the public Nouns Parquet. Scores are written to `metrics.json` within `--output-dir`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. Alpacadabraz and Azuki extract Inception features from 32 × 32 images in batches of 128 on C500. CryptoSkulls and Bored Ape Yacht Club extract features from 256 × 256 images in batches of 64 on C500. Bored Ape Yacht Club computes KID on the host CPU, as in the archived rescore. CryptoAdz, NFTrex and TrippyToadz run the entire scorer on the host CPU. On the first run, the evaluator builds the reference feature cache using the public Nouns Parquet. Scores are written to `metrics.json` within `--output-dir`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```sh
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_alpacadabraz
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_azuki
+python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_boredapeyachtclub
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_cryptoadz
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_cryptoskulls
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_nftrex

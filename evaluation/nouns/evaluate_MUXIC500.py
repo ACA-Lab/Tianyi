@@ -16,6 +16,7 @@ def main():
         choices=(
             "huggingnft_alpacadabraz",
             "huggingnft_azuki",
+            "huggingnft_boredapeyachtclub",
             "huggingnft_cryptoadz",
             "huggingnft_cryptoskulls",
             "huggingnft_nftrex",
@@ -47,6 +48,7 @@ def main():
     gpu_scored = (
         "huggingnft_alpacadabraz",
         "huggingnft_azuki",
+        "huggingnft_boredapeyachtclub",
         "huggingnft_cryptoskulls",
     )
     device = "cuda" if args.model in gpu_scored else "cpu"
@@ -66,6 +68,8 @@ def main():
             str(config.get("score_batch_size", 64)),
         ]
     )
+    if args.model == "huggingnft_boredapeyachtclub":
+        command.extend(["--kid-device", "cpu"])
     subprocess.run(
         command,
         env={**env, "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/clean-fid"},
