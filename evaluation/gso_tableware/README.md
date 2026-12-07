@@ -14,4 +14,5 @@ Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 
 ```sh
 python3 -m evaluation.gso_tableware.evaluate_MUXIC500 --model openlrm_obj_base
+python3 -m evaluation.gso_tableware.evaluate_MUXIC500 --model openlrm_obj_large
 ```
