@@ -30,24 +30,26 @@ def read_image(path, view):
 
 
 @torch.inference_mode()
-def extract(inception, paths, view=None):
+def extract(inception, paths, view=None, *, device="cuda"):
     features = []
     for offset in range(0, len(paths), 8):
         batch = [read_image(path, view) for path in paths[offset : offset + 8]]
-        activation = inception(torch.stack(batch).to("cuda"))[0]
+        activation = inception(torch.stack(batch).to(device))[0]
         features.append(activation[:, :, 0, 0].float().cpu().numpy())
     return np.concatenate(features)
 
 
-def score(output):
+def score(output, device="cuda"):
     fixtures = json.loads(FIXTURES.read_text())
     filenames = [row["id"] + ".png" for row in fixtures]
-    inception = load_inception("cuda")
-    reference = extract(inception, [output / "inputs" / name for name in filenames])
+    inception = load_inception(device)
+    reference = extract(
+        inception, [output / "inputs" / name for name in filenames], device=device
+    )
     grids = [output / "grids" / name for name in filenames]
     scores = []
     for view in range(6):
-        features = extract(inception, grids, view)
+        features = extract(inception, grids, view, device=device)
         kid, kid_std = polynomial_kid(
             features, reference, subset_size=50, seed=42 + view, device="cpu"
         )

@@ -13,14 +13,14 @@ from huggingface_hub import snapshot_download
 from PIL import Image
 
 
-def load_pipeline(checkpoint):
+def load_pipeline(checkpoint, device="cuda"):
     source = Path(snapshot_download(**checkpoint))
     spec = spec_from_file_location("zero123plus_pipeline", source / "inference.py")
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
     pipeline = module.Zero123PlusPipeline.from_pretrained(
         source, torch_dtype=torch.float16, local_files_only=True
-    ).to("cuda")
+    ).to(device)
     pipeline.scheduler = EulerAncestralDiscreteScheduler.from_config(
         pipeline.scheduler.config, timestep_spacing="trailing"
     )
@@ -28,21 +28,26 @@ def load_pipeline(checkpoint):
 
 
 @torch.inference_mode()
-def generate(pipeline, image_path, seed, steps):
+def generate(pipeline, image_path, seed, steps, device="cuda"):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    generator = torch.Generator(device="cuda").manual_seed(seed)
+    generator = torch.Generator(device=device).manual_seed(seed)
     with Image.open(image_path) as source:
         image = source.convert("RGB")
     return (
-        pipeline(image=image, num_inference_steps=steps, generator=generator)
+        pipeline(
+            image=image,
+            num_inference_steps=steps,
+            guidance_scale=4.0,
+            generator=generator,
+        )
         .images[0]
         .convert("RGB")
     )
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--image")
@@ -58,9 +63,11 @@ def main():
         parser.error("--image requires --output")
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipeline = load_pipeline(config["checkpoint"])
+    pipeline = load_pipeline(config["checkpoint"], device)
     for request in requests:
-        grid = generate(pipeline, request["image"], request["seed"], config["steps"])
+        grid = generate(
+            pipeline, request["image"], request["seed"], config["steps"], device
+        )
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         grid.save(output)

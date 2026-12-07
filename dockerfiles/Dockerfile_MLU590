@@ -1755,6 +1755,11 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c \
         'import clip, gdown; from scripts.sampling.simple_video_sample import sample'
 
+RUN --mount=type=bind,source=diffusers019-hub.patch,target=/tmp/diffusers019-hub.patch \
+    root=/opt/tianyi/diffusers019 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.19.3 \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffusers019-hub.patch
+
 RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-e.tgz \
     --mount=type=bind,source=nitro-e_MLU590.patch,target=/tmp/nitro-e_MLU590.patch \
     --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/pixelsplat.tgz \
