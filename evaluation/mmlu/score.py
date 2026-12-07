@@ -79,6 +79,7 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--attn-implementation", choices=("eager",))
+    parser.add_argument("--single-device", action="store_true")
     args = parser.parse_args()
     model_dir = Path("tianyi/models") / args.model
     config = json.loads((model_dir / "config.json").read_text())
@@ -87,7 +88,7 @@ def main():
             args.attn_implementation
         )
     checkpoint = snapshot_download(**config["checkpoint"])
-    if "subject_shards" not in config:
+    if args.single_device or "subject_shards" not in config:
         score_tasks(config, checkpoint, "mmlu", args.output_dir)
         return
     subjects = json.loads((model_dir / config["subject_shards"]).read_text())

@@ -16,6 +16,7 @@ def main():
         choices=(
             "gemma_2_2b_it",
             "gemma_2b",
+            "gemma_3_12b_it_qat",
             "llama_3_2_1b_instruct",
             "llm_jp_3_1_8b",
             "qwen3_8b",
@@ -40,6 +41,9 @@ def main():
     pythonpath = "/opt/tianyi/lm-eval"
     if args.model == "t5gemma_2b_ul2_it":
         pythonpath = f"/opt/tianyi/transformers-5.8:{pythonpath}"
+    if args.model == "gemma_3_12b_it_qat":
+        command.append("--single-device")
+        pythonpath = f"/opt/tianyi/transformers-4.50:{pythonpath}"
     subprocess.run(
         command,
         env={

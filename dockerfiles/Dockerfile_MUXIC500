@@ -527,6 +527,9 @@ RUN . /tmp/model-sources.env \
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/autoawq \
     autoawq==0.2.9 transformers==4.56.2 tokenizers==0.22.1 huggingface-hub==0.34.4
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.50 \
+    transformers==4.50.0 tokenizers==0.21.0
+
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \
