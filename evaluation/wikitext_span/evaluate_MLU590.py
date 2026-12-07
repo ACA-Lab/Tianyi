@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("t5_v11_xxl",), required=True)
+    parser.add_argument("--model", choices=("t5_v11_xxl", "umt5_xxl"), required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs/wikitext_span_MLU590" / args.model
