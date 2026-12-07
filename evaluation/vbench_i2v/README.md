@@ -56,3 +56,9 @@ ATI applies the official fish trajectory to all 15 reference images, with the sa
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ati
 ```
+
+LTX-2.3 Distilled generates 121 frames at 24 fps for each of the same 15 pairs. Its ten VBench judges run on C500.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_distilled_diffusers_i2v
+```

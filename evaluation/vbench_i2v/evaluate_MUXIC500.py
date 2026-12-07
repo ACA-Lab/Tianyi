@@ -16,6 +16,7 @@ def main():
         required=True,
         choices=(
             "ati",
+            "ltx23_distilled_diffusers_i2v",
             "phantom_wan_1_3b",
             "stable_video_diffusion_img2vid",
             "stable_video_diffusion_xt",
