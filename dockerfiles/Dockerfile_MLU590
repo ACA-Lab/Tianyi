@@ -2042,6 +2042,16 @@ RUN --mount=type=bind,source=object-vggt_MLU590.patch,target=/tmp/object-vggt_ML
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/dora-render \
         pyrender==0.1.45 PyOpenGL==3.1.10 pyglet==2.1.19 freetype-py==2.5.1 trimesh==4.4.9 remotezip==0.12.3
 
+RUN root=/opt/tianyi/t2i-adapter-canny-sdxl \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.36.0 tokenizers==0.22.0 safetensors==0.8.0 Pillow==12.3.0 \
+    && attention="$root/diffusers/models/attention_processor.py" \
+    && echo '56559977ffe2133f9efcfdf11aa6aecc7bfe5185179f89a4dc8983653a79c822  '"$attention" | sha256sum -c - \
+    && sed -i 's/elif not torch.cuda.is_available():/elif not torch.cuda.is_available() and not (hasattr(torch, "mlu") and torch.mlu.is_available()):/' "$attention" \
+    && sed -i '/q = torch.randn((1, 2, 40), device="cuda", dtype=dtype)/i\                    device = "cuda" if torch.cuda.is_available() else "mlu"' "$attention" \
+    && sed -i 's/q = torch.randn((1, 2, 40), device="cuda", dtype=dtype)/q = torch.randn((1, 2, 40), device=device, dtype=dtype)/' "$attention" \
+    && echo '95fb11aae543e3bcda85674bdca9dd2267330f478b7f4000f41c9e8f3f10cca1  '"$attention" | sha256sum -c -
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

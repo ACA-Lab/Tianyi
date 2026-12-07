@@ -388,6 +388,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/controlnet-shuffle:/workspace)
         shift
         ;;
+    --t2i-adapter-canny-sdxl)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python --device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/t2i-adapter-canny-sdxl:/opt/tianyi/flux2:/opt/tianyi/comfy-ltx:/workspace
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
     --controlnet-normalbae)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/controlnet-aux003:/opt/tianyi/controlnet-shuffle:/workspace)

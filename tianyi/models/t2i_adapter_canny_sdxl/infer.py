@@ -16,7 +16,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.t2i_adapter_canny_sdxl.canny import canny_image
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     base, vae = config["base"], config["vae"]
     adapter = T2IAdapter.from_pretrained(
         config["repo_id"],
@@ -24,7 +24,7 @@ def load_pipeline(config):
         torch_dtype=torch.float16,
         variant="fp16",
         use_safetensors=True,
-    ).to("cuda:0")
+    ).to(device)
     scheduler = EulerAncestralDiscreteScheduler.from_pretrained(
         base["repo_id"], revision=base["revision"], subfolder="scheduler"
     )
@@ -33,7 +33,7 @@ def load_pipeline(config):
         revision=vae["revision"],
         torch_dtype=torch.float16,
         use_safetensors=True,
-    ).to("cuda:0")
+    ).to(device)
     pipe = StableDiffusionXLAdapterPipeline.from_pretrained(
         base["repo_id"],
         revision=base["revision"],
@@ -43,15 +43,15 @@ def load_pipeline(config):
         torch_dtype=torch.float16,
         variant="fp16",
         use_safetensors=True,
-    ).to("cuda:0")
+    ).to(device)
     pipe.enable_xformers_memory_efficient_attention()
     return pipe
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, device="cuda:0"):
     with Image.open(request["image"]) as source:
         edges = canny_image(source.convert("RGB"))
-    sample_image(pipe, request, sampling, edges, generator_device="cuda:0")
+    sample_image(pipe, request, sampling, edges, generator_device=device)
 
 
 if __name__ == "__main__":
