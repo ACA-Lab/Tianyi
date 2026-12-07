@@ -26,6 +26,11 @@ def load_protocol(name):
         from .depth import RelativeDepth
 
         return RelativeDepth(device="mlu:0", use_fast=False)
+    if name == "dexined":
+        configure()
+        from .dexined import DexiNedEdges
+
+        return ConditionImage(DexiNedEdges(device="mlu:0"))
     if name == "dpt_normals":
         configure()
         from .dpt_normals import DptNormals

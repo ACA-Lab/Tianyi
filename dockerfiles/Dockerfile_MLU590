@@ -26,6 +26,12 @@ FROM scratch AS da3_source
 ADD --checksum=sha256:98aa2dd53ab44b96cef5190ae4841c6ae51797d099b784e08e12a1a55bd3a69b \
     https://codeload.github.com/ByteDance-Seed/Depth-Anything-3/tar.gz/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4 /da3.tgz
 
+FROM scratch AS dexined_source
+ADD --checksum=sha256:d417d0db386205ede64267ae438f9bcb38f84f3832bced1d41bd2e011c5fab53 \
+    https://raw.githubusercontent.com/xavysp/DexiNed/08ed67ad0579f3969536a9719cdc1b829fb74fc1/model.py /model.py
+ADD --checksum=sha256:04f4ac578e12db159ba530931d754bd37a5a4256937d6a12ec2cad40ecbf9757 \
+    https://raw.githubusercontent.com/xavysp/DexiNed/08ed67ad0579f3969536a9719cdc1b829fb74fc1/LICENSE /LICENSE
+
 FROM scratch AS pid_source
 ADD --checksum=sha256:826c14e769074f7a970cbdbf87f44282f593a3ba01eed7435d6c367a3aed88bc \
     https://codeload.github.com/nv-tlabs/PiD/tar.gz/2c8814c2b91cc41a2be7809962c891e0d0ccff5f /pid.tgz
@@ -1481,6 +1487,7 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     --mount=type=bind,from=mvsplat_source,source=/mvsplat.tgz,target=/tmp/mvsplat.tgz \
     --mount=type=bind,source=mvsplat-inference.patch,target=/tmp/mvsplat-inference.patch \
     --mount=type=bind,source=mvsplat_MLU590.patch,target=/tmp/mvsplat_MLU590.patch \
+    --mount=type=bind,from=dexined_source,source=/,target=/dexined-source \
     --mount=type=bind,from=pid_source,source=/pid.tgz,target=/tmp/pid.tgz \
     --mount=type=bind,source=pid-inference.patch,target=/tmp/pid-inference.patch \
     --mount=type=bind,source=pid_MLU590.patch,target=/tmp/pid_MLU590.patch \
@@ -1571,6 +1578,9 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
         transformers==4.50.0 sentencepiece==0.2.0 regex==2024.11.6 \
     && PYTHONPATH="$root:/opt/tianyi/mmlu-tr451:/opt/tianyi/parquet19:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
         'from lm_eval.models.huggingface import HFLM; from transformers import Gemma3ForCausalLM' \
+    && root=/opt/tianyi/dexined && mkdir -p "$root/tianyi_dexined" \
+    && cp /dexined-source/model.py /dexined-source/LICENSE "$root/tianyi_dexined/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" diffusers==0.30.3 \
     && root=/opt/tianyi/pid && mkdir -p "$root/deps" \
     && tar -xzf /tmp/pid.tgz -C "$root" --strip-components=1 --wildcards '*/pid' '*/LICENSE' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/pid_MLU590.patch \

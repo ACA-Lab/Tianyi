@@ -7,6 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCHMARKS = {
+    "sdxl_dexined_controlnet": (
+        "--sdxl-dexined",
+        "evaluation.coco_control._benchmark_MLU590",
+    ),
     "sd_controlnet_normal_coco25": (
         "--sd-controlnet-normal",
         "evaluation.coco_control._benchmark_MLU590",
