@@ -373,6 +373,13 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TMPDIR=/outputs)
         shift
         ;;
+    --brightness-controlnet)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/pid/deps:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --controlnet-shuffle|--controlnet-canny|--controlnet-lineart|--controlnet-scribble|--controlnet-softedge)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/controlnet-shuffle:/workspace)

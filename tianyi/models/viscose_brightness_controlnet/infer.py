@@ -18,7 +18,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     shared_base = Path(__file__).resolve().parents[1] / "sd15_controlnet/base.json"
     sources = json.loads(shared_base.read_text())
     base = download_files(**sources["base"])
@@ -33,7 +33,7 @@ def load_pipeline(config):
     )
     options = {"torch_dtype": torch.float16, "local_files_only": True}
     controlnet = ControlNetModel.from_single_file(
-        checkpoint, config=Path(control_config).parent, **options
+        checkpoint, config=str(Path(control_config).parent), **options
     )
 
     clip = snapshot_download(
@@ -48,8 +48,8 @@ def load_pipeline(config):
         ],
     )
     pipe = StableDiffusionControlNetPipeline.from_single_file(
-        base / "v1-5-pruned-emaonly.safetensors",
-        original_config=base / "v1-inference.yaml",
+        str(base / "v1-5-pruned-emaonly.safetensors"),
+        original_config=str(base / "v1-inference.yaml"),
         config=metadata,
         controlnet=controlnet,
         text_encoder=CLIPTextModel.from_pretrained(
@@ -58,15 +58,23 @@ def load_pipeline(config):
         tokenizer=CLIPTokenizer.from_pretrained(clip, local_files_only=True),
         safety_checker=None,
         **options,
-    ).to("cuda:0")
+    ).to(device)
     pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config)
+    pipe.enable_attention_slicing()
     return pipe
 
 
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, generator_device="cpu"):
     with Image.open(request["image"]) as condition:
-        sample_image(pipe, request, sampling, condition.convert("RGB"))
+        sample_image(
+            pipe,
+            request,
+            sampling,
+            condition.convert("L"),
+            generator_device=generator_device,
+        )
 
 
 if __name__ == "__main__":
+    torch.backends.cuda.matmul.allow_tf32 = True
     run_cli(load_pipeline, generate, Path(__file__).with_name("config.json"), __doc__)
