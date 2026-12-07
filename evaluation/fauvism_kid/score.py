@@ -94,7 +94,7 @@ def score(output):
     gen = [output / "generated" / f"{i:04d}.png" for i in range(100)]
     weights = Inception_V3_Weights.DEFAULT
     transform = weights.transforms()
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device("cpu")
     model = inception_v3(weights=weights, aux_logits=True)
     model.fc = nn.Identity()
     model.aux_logits = False
