@@ -135,6 +135,7 @@ def main():
             "segmind_vega",
             "semix_v1_b",
             "shou_xin",
+            "something_v2",
             "ssd_1b",
             "ssd_1b_anime_v2",
             "stable_diffusion_v1_4",
