@@ -115,6 +115,7 @@ def main():
             "vintedois_diffusion_v0_1",
             "vishu_the_cat",
             "waifu_diffusion",
+            "waifu_diffusion_v1_3",
             "z_image",
             "z_image_fun_distill_4step",
             "z_image_turbo",
