@@ -28,6 +28,7 @@ def main():
             "aura_flow",
             "aura_flow_v0_2",
             "aura_flow_v0_3",
+            "azzy",
             "balloon_art_diffusion",
             "boogu_image_01_turbo",
             "boreal_qwen_image",

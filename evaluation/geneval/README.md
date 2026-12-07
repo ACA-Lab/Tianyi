@@ -62,6 +62,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model artiwaifu_diffusion_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aura_flow
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aura_flow_v0_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aura_flow_v0_3
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model azzy
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model balloon_art_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sana_sprint_0_6b_teacher
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_xl
