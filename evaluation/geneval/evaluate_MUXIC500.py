@@ -170,6 +170,7 @@ def main():
             "voxel_art_diffusion",
             "waifu_diffusion",
             "waifu_diffusion_v1_3",
+            "wd_1_5_beta2",
             "woolitize",
             "z_image",
             "z_image_fun_distill_4step",
