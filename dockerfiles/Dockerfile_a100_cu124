@@ -4151,7 +4151,7 @@ RUN root=/opt/tianyi/stablesr-turbo \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/stablesr-turbo.patch \
     && ln -s /opt/tianyi/diffree/clip /opt/tianyi/diffree/taming "$root/" \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
-        scikit-learn==1.7.2 joblib==1.6.0 threadpoolctl==3.7.0 \
+        scikit-learn==1.7.2 joblib==1.6.0 cloudpickle==3.1.2 threadpoolctl==3.7.0 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/lightning19:/opt/tianyi/videocrafter2/deps:/opt/tianyi/kolors-inpaint" \
         /opt/python310/bin/python -c "from scripts.sr_val_ddpm_text_T_vqganfin_old import load_model_from_config; from ldm.models.diffusion.ddpm import LatentDiffusionSRTextWT"
 LABEL io.github.aca-lab.tianyi.stablesr-turbo=1
@@ -4889,7 +4889,7 @@ RUN root=/opt/tianyi/fixer && mkdir -p "$root" \
         cosmos-predict2==1.0.9 attrs==25.1.0 hydra-core==1.3.2 antlr4-python3-runtime==4.9.3 \
         boto3==1.43.98 botocore==1.43.98 jmespath==1.1.0 s3transfer==0.19.2 \
         fvcore==0.1.5.post20221221 iopath==0.1.10 portalocker==3.2.0 yacs==0.1.8 \
-        joblib==1.6.0 tabulate==0.10.0 \
+        joblib==1.6.0 cloudpickle==3.1.2 tabulate==0.10.0 \
         loguru==0.7.2 megatron-core==0.10.0 natsort==8.4.0 nvidia-ml-py==12.560.30 \
         termcolor==2.5.0 \
     && PYTHONPATH="$root/deps" /opt/python310/bin/python -c 'import cosmos_predict2, hydra, natsort'
@@ -7059,7 +7059,8 @@ RUN --mount=type=bind,from=shaper_torchsparse_artifacts,source=/tmp/shaper-wheel
     && patch --fuzz=0 -p1 -d "$root" < /tmp/shaper-inference.patch \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
         /tmp/shaper-wheels/*.whl trimesh==4.4.9 fast-simplification==0.2.0 sophuspy==1.2.0 \
-        scikit-learn==1.7.2 joblib==1.6.0 threadpoolctl==3.7.0 torchdiffeq==0.2.5 omegaconf==2.3.1 \
+        scikit-learn==1.7.2 joblib==1.6.0 cloudpickle==3.1.2 threadpoolctl==3.7.0 \
+        torchdiffeq==0.2.5 omegaconf==2.3.1 \
     && rm -rf /tmp/shaper-inference.patch
 LABEL io.github.aca-lab.tianyi.shaper=1
 
