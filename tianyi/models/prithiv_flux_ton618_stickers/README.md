@@ -1,13 +1,15 @@
-# FLUX Ton618 Only Stickers LoRA
+# FLUX Only Sticker LoRA
 
-Apply the Ton618 Only Stickers LoRA to FLUX.1-dev on one A100. The archived settings used BF16 with model CPU offload, 512 × 512 pixels, 20 steps and a 256-token T5 limit. Guidance was 3.5 with a CUDA generator. [Adapter](https://huggingface.co/prithivMLmods/Ton618-Only-Stickers-Flux-LoRA/tree/e807d7f5734cfbdd019f659b8e2a86e1af7fd81c) · [Sampling settings](config.json)
+This LoRA generates sticker artwork with FLUX.1-dev. The runner adds the
+author's `Only Sticker, ` prefix. It uses BF16, 1024 × 1024 images, 28
+FlowMatch Euler steps, and guidance 3.5.
+[Model card](https://huggingface.co/prithivMLmods/Ton618-Only-Stickers-Flux-LoRA/tree/e807d7f5734cfbdd019f659b8e2a86e1af7fd81c)
 
-```sh
-bash tianyi/models/prithiv_flux_ton618_stickers/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/prithiv_flux_ton618_stickers/bench.png
+```bash
+bash tianyi/models/prithiv_flux_ton618_stickers/run.sh \
+    --prompt 'a small orange cat holding a pencil' --seed 42 --output /outputs/sticker.png
 ```
 
-GenEval accepted 79/80 single-object images and 18/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.94375**. [Evaluation protocol](../../../evaluation/geneval/README.md)
-
-```sh
+```bash
 python3 evaluation/geneval/evaluate.py --model prithiv_flux_ton618_stickers
 ```
