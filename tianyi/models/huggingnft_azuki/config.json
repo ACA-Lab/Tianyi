@@ -2,5 +2,6 @@
   "repo_id": "huggingnft/azuki",
   "revision": "12cbc9a910eb7e68a2cc441014b18d8687c6c213",
   "batch_size": 32,
-  "feature_raster": 32
+  "feature_raster": 32,
+  "score_batch_size": 128
 }
