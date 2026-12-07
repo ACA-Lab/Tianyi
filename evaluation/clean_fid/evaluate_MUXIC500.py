@@ -18,6 +18,7 @@ def main():
             "cfm_cifar10_32",
             "ddpm_cifar10_demo",
             "ddpm_colage",
+            "ddpo_aesthetic_celebahq",
             "diffusion_aurora_256",
             "google_ddpm_bedroom",
             "google_ddpm_cat",
