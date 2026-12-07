@@ -11,7 +11,11 @@ from evaluation.vbench_i2v.evaluate import ROOT
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("vace_wan21_1_3b_preview",))
+    parser.add_argument(
+        "--model",
+        required=True,
+        choices=("stable_video_diffusion_img2vid", "vace_wan21_1_3b_preview"),
+    )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
