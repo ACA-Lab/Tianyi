@@ -554,6 +554,19 @@ RUN root=/opt/tianyi/vggt && mkdir -p "$root" \
         "vggt-$VGGT_REVISION/vggt" "vggt-$VGGT_REVISION/LICENSE.txt" \
     && rm /tmp/vggt.tgz
 
+ARG LUCIDFUSION_REVISION=b3fc905bbd809f4beb62f230cb013a477e6d163e
+COPY lucidfusion-muxic500.patch /tmp/
+RUN root=/opt/tianyi/lucidfusion \
+    && source="LucidFusion-$LUCIDFUSION_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/EnVision-Research/LucidFusion/tar.gz/$LUCIDFUSION_REVISION" -o /tmp/lucidfusion.tgz \
+    && tar -xzf /tmp/lucidfusion.tgz -C "$root" --strip-components=1 "$source/LICENSE.txt" \
+        "$source/data/mv_input_data.py" "$source/models/gs_core/stable_diffusion.py" \
+        "$source/options/demo.yaml" "$source/utils/util.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/lucidfusion-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" gdown==5.2.0 \
+    && rm /tmp/lucidfusion.tgz /tmp/lucidfusion-muxic500.patch
+
 ARG RELOC3R_REVISION=761fac648e9c21fd7dcda01ab2ccd4fc20058102
 ARG RELOC3R_CROCO_REVISION=d7de0705845239092414480bd829228723bf20de
 RUN root=/opt/tianyi/reloc3r \

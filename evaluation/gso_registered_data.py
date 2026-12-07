@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
@@ -14,7 +15,7 @@ FIXTURES = Path(__file__).with_name("gso_triposr") / "fixtures.json"
 
 
 def rendering_archive():
-    cache = Path.home() / ".cache/torch/gso"
+    cache = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch")) / "gso"
     cache.mkdir(parents=True, exist_ok=True)
     return gdown.cached_download(
         GSO_URL,

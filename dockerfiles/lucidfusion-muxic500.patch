@@ -1,0 +1,17 @@
+--- a/data/mv_input_data.py
++++ b/data/mv_input_data.py
+@@ -5 +4,0 @@
+-import rembg
+--- a/models/gs_core/stable_diffusion.py
++++ b/models/gs_core/stable_diffusion.py
+@@ -6 +6 @@
+-from diffusers.utils.import_utils import is_xformers_available
++from diffusers.models.attention_processor import AttnProcessor2_0
+@@ -28,2 +28,2 @@
+-        self.unet.enable_xformers_memory_efficient_attention()
+-        self.vae.enable_xformers_memory_efficient_attention()
++        self.unet.set_attn_processor(AttnProcessor2_0())
++        self.vae.set_attn_processor(AttnProcessor2_0())
+@@ -48 +48 @@
+-            print(f'[INFO] loaded stable diffusion 2.1 with xformer!')
++            print('[INFO] loaded stable diffusion 2.1 with native SDPA!')
