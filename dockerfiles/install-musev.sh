@@ -7,6 +7,7 @@ fetch_sources() {
     shift 3
     git init --quiet "$directory"
     git -C "$directory" remote add origin "https://github.com/$repository.git"
+    git -C "$directory" config extensions.partialClone origin
     git -C "$directory" sparse-checkout set --no-cone "$@"
     git -C "$directory" -c http.version=HTTP/1.1 fetch --quiet --depth=1 --filter=blob:none origin "$revision"
     git -C "$directory" -c http.version=HTTP/1.1 checkout --quiet --detach FETCH_HEAD
