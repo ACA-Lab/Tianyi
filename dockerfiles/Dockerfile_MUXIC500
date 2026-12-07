@@ -805,3 +805,10 @@ RUN root=/opt/tianyi/triposr && mkdir -p "$root" \
     && rm /tmp/triposr-inference.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         einops==0.8.2 pillow==12.3.0
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/slam3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/PKU-VCL-3DV/SLAM3R/tar.gz/$SLAM3R_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/slam3r' '*/LICENSE' \
+    && rm /tmp/model-sources.env

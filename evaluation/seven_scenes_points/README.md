@@ -8,4 +8,10 @@ Depth is resized to 224 × 224 with nearest-neighbor sampling. Backprojection us
 python3 evaluation/seven_scenes_points/evaluate.py --model slam3r_i2p
 ```
 
+For MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node and run:
+
+```sh
+python3 evaluation/seven_scenes_points/evaluate_MUXIC500.py --model slam3r_i2p
+```
+
 Each sequence has its predicted point and confidence maps under `outputs/<model>/seven_scenes_points/`. The per-frame scales, counts, distances and two-frame means are in `metrics.json`.
