@@ -59,7 +59,7 @@ def main():
     reference = output / "references"
     reference_crops(rows, reference)
     prepare_inception()
-    device = torch.device("cuda:0")
+    device = torch.device("cpu")
     inception = (
         InceptionV3W("/tmp", download=False, resize_inside=False).to(device).eval()
     )
