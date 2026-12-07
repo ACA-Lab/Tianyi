@@ -21,6 +21,7 @@ def main():
             "diffusion_aurora_256",
             "google_ddpm_bedroom",
             "google_ddpm_cat",
+            "google_ddpm_celebahq",
             "google_ddpm_church",
             "google_ddpm_cifar10",
             "google_ddpm_ema_bedroom",
@@ -60,6 +61,7 @@ def main():
     if protocol["reference"] in (
         "cifar10_test",
         "commons_aurora",
+        "ffhq_trainval70k",
         "hf_parquet_rgb",
         "imdb_v2",
         "inaturalist_cats",

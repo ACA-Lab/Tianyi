@@ -34,7 +34,7 @@ FFHQ_STATS = "ffhq_clean_trainval70k_256.npz"
 FFHQ_SHA256 = "7b519e2f3dca4f5055fe912248348f0b7cd20f1c7861dab791da8e610b87a4a6"
 
 
-def score_ffhq(generated, batch_size):
+def score_ffhq(generated, batch_size, device):
     folder = Path(cleanfid.__file__).parent / "stats"
     folder.mkdir(exist_ok=True)
     destination = folder / FFHQ_STATS
@@ -55,7 +55,7 @@ def score_ffhq(generated, batch_size):
             dataset_res=256,
             dataset_split="trainval70k",
             mode="clean",
-            device=torch.device("cpu"),
+            device=torch.device(device),
             batch_size=batch_size,
             num_workers=0,
         )
@@ -74,8 +74,9 @@ def main():
     prepare_inception()
     dataset = protocol["reference"]
     batch = protocol["batch_size"]
+    device = protocol.get("device", "cpu")
     if dataset == "ffhq_trainval70k":
-        score, kid, count = score_ffhq(generated, batch), None, 70000
+        score, kid, count = score_ffhq(generated, batch, device), None, 70000
     else:
         with tempfile.TemporaryDirectory() as work:
             working = Path(work)
@@ -144,7 +145,7 @@ def main():
                 reference,
                 batch_size=batch,
                 kid_seed=protocol["kid_seed"],
-                device=protocol.get("device", "cpu"),
+                device=device,
             )
     result = {"fid": score, "kid": kid, "generated": 100, "reference": count}
     (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
