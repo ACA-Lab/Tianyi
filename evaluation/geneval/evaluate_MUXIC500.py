@@ -138,6 +138,7 @@ def main():
             "playground_v2_1024px_aesthetic",
             "poison",
             "pola_photo_flux",
+            "postercraft_v1_rl",
             "pony_diffusion",
             "pony_diffusion_v2",
             "pony_diffusion_v4",
