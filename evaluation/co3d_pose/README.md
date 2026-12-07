@@ -7,3 +7,13 @@ The scorer converts ground truth to OpenCV coordinates and forms all 28 unordere
 ```sh
 python3 evaluation/co3d_pose/evaluate.py --model vggt_1b
 ```
+
+Fast3R uses the same CO3D scenes and camera annotations and runs its author's CPU pose scorer. Set `MUXI_RENDER_DEVICE` for the C500 run.
+
+```sh
+# NVIDIA A100
+python3 -m evaluation.co3d_fast3r.evaluate --model fast3r
+
+# MetaX C500
+python3 -m evaluation.co3d_fast3r.evaluate_MUXIC500
+```

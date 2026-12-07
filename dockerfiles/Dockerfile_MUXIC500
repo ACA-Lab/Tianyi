@@ -458,6 +458,17 @@ RUN . /tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" cloudpickle==3.1.1 \
     && rm /tmp/asasr.tgz /tmp/asasr-a100.patch /tmp/model-sources.env
 
+ARG FAST3R_REVISION=33104d4b5b8df43795ecded236194958bbdac572
+COPY fast3r-inference.patch fast3r-camera.py /tmp/
+RUN root=/opt/tianyi/fast3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/fast3r/tar.gz/$FAST3R_REVISION" -o /tmp/fast3r.tgz \
+    && tar -xzf /tmp/fast3r.tgz -C "$root" --strip-components=1 --wildcards '*/fast3r' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/fast3r-inference.patch \
+    && python3 /tmp/fast3r-camera.py "$root" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pillow-heif==0.21.0 roma==1.5.4 \
+    && rm /tmp/fast3r.tgz /tmp/fast3r-inference.patch /tmp/fast3r-camera.py
+
 RUN root=/opt/tianyi/dsine \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" geffnet==1.0.2 \
     && sed -i 's/in_chans=in_chans, pretrained=pretrained/in_chans=in_chans, pretrained=False/' "$root/geffnet/model_factory.py"
