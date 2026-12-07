@@ -766,7 +766,7 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/mmlu:/workspace)
         shift
         ;;
-    --mmlu-tr450|--mmlu-tr451)
+    --mmlu-tr450|--mmlu-tr451|--t5-span)
         mmlu_deps=/opt/tianyi/mmlu-tr451
         if [ "$1" = --mmlu-tr450 ]; then
             mmlu_deps=/opt/tianyi/mmlu-tr450:$mmlu_deps
