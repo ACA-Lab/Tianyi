@@ -1012,3 +1012,17 @@ RUN root=/opt/tianyi/swiftvr && mkdir -p "$root" \
         | tar -xz -C "$root" --strip-components=1 "SwiftVR-$SWIFTVR_REVISION/LICENSE" "SwiftVR-$SWIFTVR_REVISION/swiftvr" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         einops==0.8.2 lazy-loader==0.5
+
+COPY video-sources.env bernini-muxic500.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/bernini \
+    && mkdir -p "$root/renderer" "$root/veomni" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/Bernini/tar.gz/$BERNINI_RENDERER_REVISION" \
+        | tar -xz -C "$root/renderer" --strip-components=1 --wildcards '*/LICENSE' '*/bernini' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ByteDance-Seed/VeOmni/tar.gz/$BERNINI_VEOMNI_REVISION" \
+        | tar -xz -C "$root/veomni" --strip-components=1 --wildcards '*/LICENSE' '*/veomni' \
+    && patch -p1 -d "$root/renderer" < /tmp/bernini-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.57.3 tokenizers==0.22.1 accelerate==0.34.2 decord==0.6.0 \
+        psutil==7.2.2 ftfy==6.3.1 wcwidth==0.2.13 einops==0.7.0 \
+    && rm /tmp/video-sources.env /tmp/bernini-muxic500.patch

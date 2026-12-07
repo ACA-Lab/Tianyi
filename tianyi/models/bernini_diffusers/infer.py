@@ -45,10 +45,14 @@ def generate_image(pipeline, prompt, *, seed, **sampling):
             return image.convert("RGB")
 
 
-if __name__ == "__main__":
+def main():
     run_cli(
         load_pipeline,
         Path(__file__).with_name("config.json"),
         __doc__,
         generate=generate_image,
     )
+
+
+if __name__ == "__main__":
+    main()
