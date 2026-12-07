@@ -17,3 +17,9 @@ python3 -m evaluation.co3d_fast3r.evaluate --model fast3r
 # MetaX C500
 python3 -m evaluation.co3d_fast3r.evaluate_MUXIC500
 ```
+
+On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. VGGT uses the same eight-view inputs, BF16 forward pass and per-scene scoring as A100. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+
+```sh
+python3 -m evaluation.co3d_pose.evaluate_MUXIC500 --model vggt_1b
+```

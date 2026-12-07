@@ -530,6 +530,13 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/autoawq
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.50 \
     transformers==4.50.0 tokenizers==0.21.0
 
+ARG VGGT_REVISION=a288dd0f14786c93483e45524328726ab7b1b4ce
+RUN root=/opt/tianyi/vggt && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/vggt/tar.gz/$VGGT_REVISION" -o /tmp/vggt.tgz \
+    && tar -xzf /tmp/vggt.tgz --strip-components=1 -C "$root" \
+        "vggt-$VGGT_REVISION/vggt" "vggt-$VGGT_REVISION/LICENSE.txt" \
+    && rm /tmp/vggt.tgz
+
 ARG SD_IMAGE_CONDITIONED_REVISION=c63ca47a9229ff4e43be391500a0e36c472044bf
 COPY model-sources.env requirements-sd-image-conditioned-muxic500.txt /tmp/
 RUN . /tmp/model-sources.env \
