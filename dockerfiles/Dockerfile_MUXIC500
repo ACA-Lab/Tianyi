@@ -209,6 +209,10 @@ RUN . /tmp/boogu.env \
     && tar -xzf /tmp/boogu.tgz --strip-components=1 -C /opt/tianyi/boogu --wildcards '*/boogu' '*/LICENSE' \
     && rm /tmp/boogu.tgz /tmp/boogu.env
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/boogu-fp8 \
+    accelerate==1.15.0 huggingface-hub==0.36.2 peft==0.21.0 \
+    'torchao @ https://files.pythonhosted.org/packages/c9/37/ef37ca885265e5f79a168616767dd416a3cea1cc3b28bb6b503ce4a5b652/torchao-0.17.0-py3-none-any.whl#sha256=02eba449036715b9ae784fbaa1a6f97994bb7b0421ce92d1d5d1c08e5bd6d349'
+
 COPY hairfastgan_MUXIC500.patch /tmp/hairfastgan.patch
 RUN root=/opt/tianyi/hairfastgan \
     && hairfast=49e98019c9243d1991c19d45764fc3340a498de2 \

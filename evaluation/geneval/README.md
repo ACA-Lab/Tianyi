@@ -38,6 +38,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v4_5
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boogu_image_01_turbo
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model boogu_image_01_turbo_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model canopus_flux_face_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nerijs_flux_dark_fantasy
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model canopus_flux_ultrarealism_2

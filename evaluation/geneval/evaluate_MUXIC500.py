@@ -35,6 +35,7 @@ def main():
             "azzy",
             "balloon_art_diffusion",
             "boogu_image_01_turbo",
+            "boogu_image_01_turbo_fp8",
             "boreal_qwen_image",
             "canopus_flux_face_realism",
             "canopus_flux_ultrarealism_2",
