@@ -90,6 +90,7 @@ def main():
             "pony_diffusion_v4",
             "proteus_v0_4",
             "protogen_infinity",
+            "protogen_v2_2",
             "protogen_x3_4",
             "protogen_x5_8",
             "qwen_image",
