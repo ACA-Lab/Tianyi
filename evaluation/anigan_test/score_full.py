@@ -1,5 +1,6 @@
 """Score the full AniGAN testA set with Inception pool3 FID and KID."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -18,18 +19,22 @@ from evaluation.pytorch_fid_features import (
 
 
 @torch.inference_mode()
-def features(model, paths):
+def features(model, paths, device):
     vectors = []
     for start in range(0, len(paths), 32):
         batch = []
         for path in paths[start : start + 32]:
             with Image.open(path) as image:
                 batch.append(to_tensor(image.convert("RGB")))
-        vectors.append(model(torch.stack(batch).cuda())[0].flatten(1).cpu().numpy())
+        vectors.append(model(torch.stack(batch).to(device))[0].flatten(1).cpu().numpy())
     return np.concatenate(vectors)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    args = parser.parse_args()
+
     output = Path("/outputs")
     generated_paths = [
         output / "generated" / str(shard) / f"{index:04d}.png"
@@ -37,12 +42,12 @@ def main():
         for index in range(SHARD_SIZE)
     ]
     reference_paths = fetch_full_test_a(output / "references")
-    model = load_inception("cuda")
-    fake = features(model, generated_paths)
-    real = features(model, reference_paths)
+    model = load_inception(args.device)
+    fake = features(model, generated_paths, args.device)
+    real = features(model, reference_paths, args.device)
     np.savez_compressed(output / "features.npz", generated=fake, reference=real)
     fid = frechet_distance(fake, real)
-    kid, kid_std = polynomial_kid(fake, real, subset_size=400)
+    kid, kid_std = polynomial_kid(fake, real, subset_size=400, device=args.device)
     result = {
         "fid": fid,
         "kid": kid,
