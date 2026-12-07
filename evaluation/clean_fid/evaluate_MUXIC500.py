@@ -18,6 +18,7 @@ def main():
             "cfm_cifar10_32",
             "ddpm_cifar10_demo",
             "ddpm_colage",
+            "google_ddpm_cifar10",
             "latent_32_ga8",
             "shoe_generator",
         ),
