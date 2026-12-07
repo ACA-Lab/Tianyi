@@ -12,6 +12,9 @@ For MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node and run:
 
 ```sh
 python3 evaluation/seven_scenes_points/evaluate_MUXIC500.py --model slam3r_i2p
+python3 evaluation/seven_scenes_points/evaluate_MUXIC500.py --model slam3r_l2w
 ```
+
+The C500 I2P run uses the Chess test sequence 03. The C500 L2W run reproduces the two-frame check on Chess training sequence 01.
 
 Each sequence has its predicted point and confidence maps under `outputs/<model>/seven_scenes_points/`. The per-frame scales, counts, distances and two-frame means are in `metrics.json`.
