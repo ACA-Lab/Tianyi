@@ -34,4 +34,5 @@ Build the shared C500 image and select a render node. This command downloads the
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vace_wan21_1_3b_preview
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_video_diffusion_img2vid
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_video_diffusion_xt
 ```
