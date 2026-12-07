@@ -5,7 +5,7 @@ import sys
 from tianyi.platforms.MLU_590.controlnet import configure
 
 from ._benchmark import ConditionImage, canny, run
-from .learned_lines import load_method
+from .learned_lines import load_cropped_lineart, load_method
 
 CHECK_OUTPUT_CONTRAST = {
     "controlnet_sd15_seg_coco25",
@@ -15,10 +15,16 @@ CHECK_OUTPUT_CONTRAST = {
     "sd_controlnet_mlsd_coco25",
     "sd_controlnet_normal_coco25",
     "sd_controlnet_scribble_coco25",
+    "t2i_adapter_lineart_sdxl",
 }
 
 
 def load_protocol(name):
+    if name == "lineart_384":
+        from tianyi.platforms.MLU_590.precision import set_precision
+
+        set_precision()
+        return ConditionImage(load_cropped_lineart(device="mlu:0"))
     if name == "canny":
         return ConditionImage(canny)
     if name == "depth":

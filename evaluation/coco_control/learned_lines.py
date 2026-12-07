@@ -56,14 +56,14 @@ def ink_f1(source, output):
     return tolerant_f1(source >= 128, output >= 128)
 
 
-def load_cropped_lineart():
+def load_cropped_lineart(device="cuda:0"):
     from controlnet_aux.lineart import LineartDetector
 
     weights = snapshot_download(
         REPOSITORY, revision=REVISION, allow_patterns=["sk_model.pth", "sk_model2.pth"]
     )
     return CroppedLineMaps(
-        LineartDetector.from_pretrained(weights).to("cuda:0"),
+        LineartDetector.from_pretrained(weights).to(device),
         detect_resolution=384,
         coarse=False,
     )

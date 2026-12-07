@@ -59,6 +59,10 @@ BENCHMARKS = {
         "--controlnet-lineart",
         "evaluation.coco_control._benchmark_MLU590",
     ),
+    "t2i_adapter_lineart_sdxl": (
+        "--controlnet-lineart",
+        "evaluation.coco_control._benchmark_MLU590",
+    ),
     "controlnet_v11p_sd15_canny": (
         "--controlnet-canny",
         "evaluation.coco_control._benchmark",
