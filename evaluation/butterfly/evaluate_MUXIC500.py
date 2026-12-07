@@ -15,6 +15,7 @@ def main():
         choices=(
             "ceyda_butterfly_gan",
             "ffxxxx_butterflies_32",
+            "herooooooooo_butterflies_32",
             "hongyu_butterflies_32",
         ),
         default="ceyda_butterfly_gan",
