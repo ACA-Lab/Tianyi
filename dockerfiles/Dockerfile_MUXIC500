@@ -399,6 +399,18 @@ RUN . /tmp/evaluator-sources.env \
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
     lmdb==1.6.2 pyarrow==19.0.1 pillow==12.3.0 pytorch-fid==0.3.0
 
+COPY fastgan.env /tmp/fastgan.env
+RUN . /tmp/fastgan.env \
+    && package=/opt/tianyi/fastgan/huggan_fastgan \
+    && mkdir -p "$package" \
+    && source="https://huggingface.co/huggan/fastgan-few-shot-anime-face/resolve/$FASTGAN_SOURCE_REVISION" \
+    && for file in models.py layers.py utils.py; do curl -fsSL "$source/$file" -o "$package/$file" || exit 1; done \
+    && sed -i -e 's/^from utils import /from .utils import /' \
+        -e 's/^from layers import /from .layers import /' \
+        -e 's/^from huggan.pytorch.huggan_mixin import HugGANModelHubMixin$/from huggingface_hub import PyTorchModelHubMixin as HugGANModelHubMixin/' \
+        "$package/models.py" \
+    && rm /tmp/fastgan.env
+
 COPY video-sources.env huggingnft-dataset-import.patch /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/huggingnft \
