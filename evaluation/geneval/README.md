@@ -157,6 +157,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_art_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model woolitize
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_sigma_sdxlvae_t5
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model plasmo_woolitize
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmoe_sd_4x2_v0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_base_0_9
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_lightning_4step_unet
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_yarn_art_style

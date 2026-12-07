@@ -153,6 +153,7 @@ def main():
             "rpg_v4",
             "sammod",
             "sana_sprint_0_6b_teacher",
+            "segmoe_sd_4x2_v0",
             "sdxl_anime_v52",
             "sdxl_base_0_9",
             "sdxl_lightning_4step_unet",

@@ -37,6 +37,8 @@ COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-sdpa/sitecustomize.py
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/pixart-caption \
     beautifulsoup4==4.12.3 ftfy==6.3.1 sentencepiece==0.2.2 soupsieve==2.8.3 wcwidth==0.8.3
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/segmoe segmoe==0.0.4
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/imgedit-judge \
     'triton @ https://repos.metax-tech.com/r/maca-pypi/packages/triton/3.0.0+metax3.5.3.9/triton-3.0.0+metax3.5.3.9-cp310-cp310-linux_x86_64.whl#sha256=3053bf4a3f9b1263bb06c06cebfc5d9e91797dd3af88653bea0c21d04e5d16d0'
 
