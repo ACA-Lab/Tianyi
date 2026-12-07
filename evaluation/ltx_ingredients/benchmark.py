@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -78,6 +79,9 @@ def cut_timing(differences, requested_frame, fps):
 
 
 def clip_cosines(frames, prompts):
+    # The CPU PyTorch runtime cannot load the optional MLU extension.
+    sys.modules.setdefault("torch_mlu", None)
+
     import torch
     import torch.nn.functional as F
     from transformers import CLIPModel, CLIPProcessor
