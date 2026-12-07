@@ -7,12 +7,12 @@ from pathlib import Path
 
 from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
+FRAMES = {"modelscope_damo_t2v_native": 16, "zeroscope_v2_576w": 24}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--model", required=True, choices=("modelscope_damo_t2v_native",)
-    )
+    parser.add_argument("--model", required=True, choices=FRAMES)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
@@ -35,7 +35,7 @@ def main():
             "-m",
             "evaluation.vbench_t2v._score_MUXIC500",
             "--expected-frames",
-            "16",
+            str(FRAMES[args.model]),
         ],
         env=env,
         check=True,

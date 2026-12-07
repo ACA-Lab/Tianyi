@@ -21,3 +21,10 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model modelscope_damo_t2v_n
 ```
 
 The metrics and videos are written under `outputs/modelscope_damo_t2v_native/vbench-t2v15-muxic500/`. Pass `--score-only` to evaluate videos already present in the output directory.
+
+Run [Zeroscope v2 576w on C500](../../tianyi/platforms/MUXI_C500/zeroscope_v2_576w/README.md)
+on the same 15 prompts with 24 frames per clip.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model zeroscope_v2_576w
+```
