@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", required=True, choices=("openlrm_obj_small", "openlrm_obj_large")
+        "--model",
+        required=True,
+        choices=("openlrm_obj_base", "openlrm_obj_small", "openlrm_obj_large"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
