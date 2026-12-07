@@ -938,3 +938,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends libportaudio2 \
     && curl -fsSL --retry 3 https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task \
         -o /opt/tianyi/handpose/hand_landmarker.task \
     && rm /tmp/requirements-handpose.txt
+
+COPY model-sources.env commavq-muxic500.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/commavq && mkdir -p "$root/commavq" \
+    && url="https://raw.githubusercontent.com/commaai/commavq/$COMMAVQ_REVISION" \
+    && for module in gpt vqvae; do curl -fsSL "$url/utils/$module.py" -o "$root/commavq/$module.py" || exit 1; done \
+    && curl -fsSL "$url/LICENSE" -o "$root/commavq/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/commavq-muxic500.patch \
+    && rm /tmp/model-sources.env /tmp/commavq-muxic500.patch
