@@ -44,7 +44,7 @@ def auc30(rotation, translation):
     return float(np.cumsum(counts / len(rotation)).mean())
 
 
-def main():
+def main(device="cuda"):
     from tianyi.models.vggt_1b.infer import cameras, load_model
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -53,7 +53,7 @@ def main():
     output = parser.parse_args().output_dir
     poses = output / "cameras"
     poses.mkdir(parents=True, exist_ok=True)
-    model = load_model()
+    model = load_model(device=device)
     results = []
     for name, paths, annotations in scenes(output):
         extrinsic, intrinsic = cameras(model, paths)
