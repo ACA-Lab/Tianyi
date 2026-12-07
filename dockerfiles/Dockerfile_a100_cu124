@@ -3246,6 +3246,12 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/lumina-mgpt.tgz
 LABEL io.github.aca-lab.tianyi.lumina-mgpt=1
 
+# Use the image's GCC toolchain for source-built Python extensions.
+ARG CC=gcc-10
+ARG CXX=g++-10
+ARG LDSHARED="gcc-10 -pthread -shared"
+ARG LDCXXSHARED="g++-10 -pthread -shared"
+
 # ruDALL-E uses Youtokentome for BPE and the original wavelet VQGAN decoder.
 RUN . /opt/tianyi/model-sources.env \
     && root=/opt/tianyi/rudalle && mkdir -p "$root" \
