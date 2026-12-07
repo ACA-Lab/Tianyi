@@ -18,6 +18,7 @@ def main():
             "cfm_cifar10_32",
             "ddpm_cifar10_demo",
             "ddpm_colage",
+            "diffusion_aurora_256",
             "google_ddpm_bedroom",
             "google_ddpm_church",
             "google_ddpm_cifar10",
@@ -56,6 +57,7 @@ def main():
     ]
     if protocol["reference"] in (
         "cifar10_test",
+        "commons_aurora",
         "hf_parquet_rgb",
         "imdb_v2",
         "lsun_validation",
