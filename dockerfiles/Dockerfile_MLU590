@@ -1973,4 +1973,15 @@ RUN --mount=type=bind,from=stream_diffvsr_source,source=/stream-diffvsr.tgz,targ
         --target "$root/deps" -r /tmp/requirements-stream-diffvsr_MLU590.txt \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/stream-diffvsr-xformers_MLU590.patch
 
+ARG MESHGPT_REVISION=8985669c284bd01740e6890b654a288a37896856
+RUN --mount=type=bind,source=requirements-meshgpt_MLU590.txt,target=/tmp/requirements-meshgpt.txt \
+    --mount=type=bind,source=meshgpt-custom-utils_MLU590.patch,target=/tmp/meshgpt-custom-utils.patch \
+    root=/opt/tianyi/meshgpt && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/MarcusLoppe/meshgpt-pytorch/tar.gz/$MESHGPT_REVISION" -o /tmp/meshgpt.tgz \
+    && echo '3b6fd016c2ed0dade9646bc06f720faf519d2925a7cc4eab2343152b99d202a8  /tmp/meshgpt.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/meshgpt.tgz -C "$root" --strip-components=1 --wildcards '*/meshgpt_pytorch' '*/LICENSE' \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" -r /tmp/requirements-meshgpt.txt \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/meshgpt-custom-utils.patch \
+    && rm /tmp/meshgpt.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

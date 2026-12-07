@@ -1,4 +1,4 @@
-"""Evaluate TRELLIS text meshes against the two frozen GSO scans on MLU590."""
+"""Evaluate text-generated meshes against two fixed GSO scans on MLU590."""
 
 import argparse
 import json
@@ -15,7 +15,12 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("trellis_text_base", "trellis_text_large", "trellis_text_xlarge"),
+        choices=(
+            "trellis_text_base",
+            "trellis_text_large",
+            "trellis_text_xlarge",
+            "meshgpt_preview",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -33,11 +38,10 @@ def main():
             file.write(json.dumps(request) + "\n")
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     model = ROOT / "tianyi/platforms/MLU_590" / args.model
-    subprocess.run(
-        [model / "run.sh", "--requests", "/outputs/requests.jsonl", "--steps", "8"],
-        check=True,
-        env=env,
-    )
+    generate = [model / "run.sh", "--requests", "/outputs/requests.jsonl"]
+    if args.model.startswith("trellis_text_"):
+        generate.extend(("--steps", "8"))
+    subprocess.run(generate, check=True, env=env)
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
