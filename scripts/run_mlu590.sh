@@ -1481,12 +1481,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
-    --comfy-quantstack)
+    --comfy-quantstack|--comfy-quantstack-no-tf32)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
             -e PYTHONPATH=/opt/tianyi/quantstack/deps:/opt/tianyi/comfy-ltx:/workspace)
+        if [ "$1" = --comfy-quantstack-no-tf32 ]; then
+            runtime+=(-e TIANYI_MLU_QUANTSTACK_NO_TF32=1)
+        fi
         shift
         ;;
     --comfy-flux2-edit)
