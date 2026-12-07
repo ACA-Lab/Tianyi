@@ -4,6 +4,37 @@ from functools import partial
 
 from torch.nn.functional import linear, unfold
 
+_SD15_FP32_CONVOLUTIONS = (
+    "conv_out",
+    "down_blocks.1.downsamplers.0.conv",
+    "down_blocks.2.downsamplers.0.conv",
+    "down_blocks.2.resnets.0.conv1",
+    "down_blocks.2.resnets.0.conv2",
+    "down_blocks.2.resnets.1.conv1",
+    "down_blocks.2.resnets.1.conv2",
+    "down_blocks.3.resnets.0.conv1",
+    "down_blocks.3.resnets.0.conv2",
+    "down_blocks.3.resnets.1.conv1",
+    "down_blocks.3.resnets.1.conv2",
+    "mid_block.resnets.0.conv1",
+    "mid_block.resnets.0.conv2",
+    "mid_block.resnets.1.conv1",
+    "mid_block.resnets.1.conv2",
+    "up_blocks.0.resnets.0.conv1",
+    "up_blocks.0.resnets.0.conv2",
+    "up_blocks.0.resnets.1.conv1",
+    "up_blocks.0.resnets.1.conv2",
+    "up_blocks.0.resnets.2.conv1",
+    "up_blocks.0.resnets.2.conv2",
+    "up_blocks.0.upsamplers.0.conv",
+    "up_blocks.1.resnets.0.conv1",
+    "up_blocks.1.resnets.0.conv2",
+    "up_blocks.1.resnets.1.conv1",
+    "up_blocks.1.resnets.1.conv2",
+    "up_blocks.1.resnets.2.conv1",
+    "up_blocks.1.resnets.2.conv2",
+)
+
 
 def _conv2d(layer, weight, bias, value):
     columns = unfold(
@@ -37,3 +68,8 @@ def use_fp32_conv2d(layer):
 
 def use_fp32_downsample(unet):
     use_fp32_conv2d(unet.down_blocks[1].downsamplers[0].conv)
+
+
+def use_fp32_sd15_convolutions(unet):
+    for name in _SD15_FP32_CONVOLUTIONS:
+        use_fp32_conv2d(unet.get_submodule(name))
