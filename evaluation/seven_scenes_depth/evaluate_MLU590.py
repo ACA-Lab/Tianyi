@@ -1,4 +1,4 @@
-"""Evaluate LoGeR on two RGB-D frames from 7-Scenes Chess on MLU590."""
+"""Evaluate relative depth on two 7-Scenes Chess frames on MLU590."""
 
 import argparse
 import os
@@ -10,24 +10,23 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("loger",), required=True)
-    parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/loger-mlu590"
-    )
+    parser.add_argument("--model", choices=("loger", "stream3r"), required=True)
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
+    output = args.output_dir or ROOT / "outputs" / f"{args.model}-mlu590"
     subprocess.run(
         [
             ROOT / "scripts/run_mlu590.sh",
-            "--loger",
+            f"--{args.model}",
             "-c",
             "from evaluation.seven_scenes_depth.score import main; "
-            "from tianyi.platforms.MLU_590.loger import infer; main(infer)",
+            f"from tianyi.platforms.MLU_590.{args.model} import infer; main(infer)",
             "--model",
             args.model,
             "--output-dir",
             "/outputs",
         ],
-        env={**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())},
+        env={**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())},
         check=True,
     )
 

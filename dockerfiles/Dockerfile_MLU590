@@ -14,6 +14,10 @@ FROM scratch AS dsine_source
 ADD --checksum=sha256:dbe5e176e49cd89493c9362397e7663854c213a06525190b7d7514909e847a5b \
     https://codeload.github.com/baegwangbin/DSINE/tar.gz/ef0c2afa32b4dd19cb8ca4567c652802cd92591c /dsine.tgz
 
+FROM scratch AS stream3r_source
+ADD --checksum=sha256:f720c869b7782e34f98a3f5feb8c87f9d44ce34b318d01f66c2d1e1cf4f84130 \
+    https://codeload.github.com/NIRVANALAN/STream3R/tar.gz/7bdca8cf7ec206ff8b08c0941ad8286d72087d4f /stream3r.tgz
+
 FROM scratch AS loger_source
 ADD --checksum=sha256:f3c52ce00c4370413c57d5f3c2cb3e0bfe65945e45bf143f4b69e93f12c9bbac \
     https://codeload.github.com/Junyi42/LoGeR/tar.gz/7685b7a41949e62ed8a69309642465aee4cb89ba /loger.tgz
@@ -1685,6 +1689,7 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     --mount=type=bind,source=windowseat_MLU590.patch,target=/tmp/windowseat_MLU590.patch \
     --mount=type=bind,from=loger_source,source=/loger.tgz,target=/tmp/loger.tgz \
     --mount=type=bind,source=loger_MLU590.patch,target=/tmp/loger_MLU590.patch \
+    --mount=type=bind,from=stream3r_source,source=/stream3r.tgz,target=/tmp/stream3r.tgz \
     root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
     && printf '%s  %s\n' 29db13c995c3bc9df743b96cdd612c29a0d368cd25536605e41208694c9676ef /tmp/pixelsplat.tgz | sha256sum -c - \
     && tar -xzf /tmp/pixelsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' \
@@ -1699,6 +1704,8 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" piq==0.8.0 \
     && root=/opt/tianyi/loger && mkdir -p "$root" \
     && tar -xzf /tmp/loger.tgz -C "$root" --strip-components=1 --wildcards '*/loger' \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/loger_MLU590.patch
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/loger_MLU590.patch \
+    && root=/opt/tianyi/stream3r && mkdir -p "$root" \
+    && tar -xzf /tmp/stream3r.tgz -C "$root" --strip-components=1 --wildcards '*/stream3r' '*/LICENSE'
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
