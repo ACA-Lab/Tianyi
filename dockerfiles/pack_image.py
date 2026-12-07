@@ -46,12 +46,8 @@ def upload_blob(reference, blob, digest, media_type):
     return {"mediaType": media_type, "digest": digest, "size": size}
 
 
-@contextmanager
-def export_rootfs(image):
-    layout = Path(tempfile.gettempdir()) / "tianyi-oci-cache"
-    image_tag = hashlib.sha256(image.encode()).hexdigest()
-    cached = f"ocidir://{layout}:{image_tag}"
-    copy = ["regctl", "image", "copy", image, cached]
+def copy_image(source, reference):
+    copy = ["regctl", "image", "copy", source, reference]
     for attempt in range(3):
         try:
             subprocess.run(copy, check=True)
@@ -61,6 +57,14 @@ def export_rootfs(image):
             time.sleep(2**attempt)
         else:
             break
+
+
+@contextmanager
+def export_rootfs(image):
+    layout = Path(tempfile.gettempdir()) / "tianyi-oci-cache"
+    image_tag = hashlib.sha256(image.encode()).hexdigest()
+    cached = f"ocidir://{layout}:{image_tag}"
+    copy_image(image, cached)
 
     with (
         tempfile.TemporaryFile() as rootfs,
@@ -139,14 +143,12 @@ def pack_layers(source, reference, links, limit):
             yield descriptor, uncompressed.checksum()
 
 
-def publish(image, reference, limit=LAYER_BYTES):
-    config = json.loads(subprocess.check_output(["crane", "config", image]))
-    with export_rootfs(image) as rootfs:
-        with tarfile.open(fileobj=rootfs, mode="r:") as source:
-            links = hardlink_groups(source)
-        rootfs.seek(0)
-        with tarfile.open(fileobj=rootfs, mode="r:") as source:
-            packed = list(pack_layers(source, reference, links, limit))
+def pack_rootfs(rootfs, config, reference, limit):
+    with tarfile.open(fileobj=rootfs, mode="r:") as source:
+        links = hardlink_groups(source)
+    rootfs.seek(0)
+    with tarfile.open(fileobj=rootfs, mode="r:") as source:
+        packed = list(pack_layers(source, reference, links, limit))
     if not packed or links:
         raise ValueError(
             "The image root filesystem is empty or has unresolved hard links"
@@ -174,6 +176,28 @@ def publish(image, reference, limit=LAYER_BYTES):
         input=json.dumps(manifest).encode(),
         check=True,
     )
+
+
+def packed_image_reference(image, limit):
+    layout = Path(tempfile.gettempdir()) / "tianyi-packed-cache"
+    version = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    identity = hashlib.sha256(f"{image}:{limit}:{version}".encode()).hexdigest()
+    return f"ocidir://{layout}:{identity}"
+
+
+def publish(image, reference, limit=LAYER_BYTES):
+    packed = packed_image_reference(image, limit)
+    present = subprocess.run(
+        ["regctl", "image", "digest", packed],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    if present.returncode:
+        config = json.loads(subprocess.check_output(["crane", "config", image]))
+        with export_rootfs(image) as rootfs:
+            pack_rootfs(rootfs, config, packed, limit)
+    copy_image(packed, reference)
 
 
 def main():
