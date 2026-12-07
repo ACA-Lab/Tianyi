@@ -224,6 +224,7 @@ def main():
             "vishu_the_cat",
             "voxel_art_diffusion",
             "waifu_diffusion",
+            "vox2",
             "waifu_diffusion_v1_3",
             "wd_1_5_beta2",
             "wd_1_5_beta3",
