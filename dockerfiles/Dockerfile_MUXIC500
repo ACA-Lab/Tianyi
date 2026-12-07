@@ -644,3 +644,13 @@ RUN . /tmp/model-sources.env \
         huggingface-hub==1.5.0 hf-xet==1.2.0 \
         'triton @ https://files.pythonhosted.org/packages/01/65/3ffa90e158a2c82f0716eee8d26a725d241549b7d7aaf7e4f44ac03ebd89/triton-3.2.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl#sha256=b3e54983cd51875855da7c68ec05c05cf8bb08df361b1d5b69e05e40b0c9bd62' \
     && rm /tmp/sana.tgz /tmp/mmcv.tgz /tmp/model-sources.env /tmp/sana-c500-imports.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/emu35/emu35 && mkdir -p "$root" \
+    && url="https://huggingface.co/BAAI/Emu3.5-VisionTokenizer/resolve/$EMU35_VQ_REVISION" \
+    && for file in configuration_emu3p5visionvq.py modeling_emu3p5visionvq.py; do \
+        curl -fsSL "$url/$file" -o "$root/$file" || exit 1; \
+    done \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && rm /tmp/model-sources.env
