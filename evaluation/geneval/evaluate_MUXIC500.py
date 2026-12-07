@@ -197,6 +197,7 @@ def main():
             "toonimies_2_5d",
             "tiny_sd",
             "tron_legacy_diffusion",
+            "umeairt_flux_modern_pixel_art",
             "valorant_diffusion",
             "vintedois_diffusion_v0_1",
             "vishu_the_cat",

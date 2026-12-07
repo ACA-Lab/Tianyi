@@ -11,11 +11,12 @@
     "num_inference_steps": 28,
     "guidance_scale": 3.5,
     "num_images_per_prompt": 1,
-    "max_sequence_length": 256,
+    "max_sequence_length": 512,
     "negative_prompt": ""
   },
   "upcast_vae": true,
   "cpu_offload": true,
+  "prompt_prefix": "umempart, ",
   "scheduler": {
     "num_train_timesteps": 1000,
     "shift": 3.0,
