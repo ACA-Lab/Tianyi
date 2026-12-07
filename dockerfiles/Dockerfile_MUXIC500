@@ -362,3 +362,7 @@ RUN . /tmp/model-sources.env \
         addict==2.4.0 antlr4-python3-runtime==4.9.3 h5py==3.14.0 omegaconf==2.3.0 \
         imageio==2.37.4 opencv-python-headless==4.9.0.80 \
     && rm /tmp/da3.tgz /tmp/model-sources.env /tmp/da3-depth-imports.patch
+
+RUN root=/opt/tianyi/dsine \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" geffnet==1.0.2 \
+    && sed -i 's/in_chans=in_chans, pretrained=pretrained/in_chans=in_chans, pretrained=False/' "$root/geffnet/model_factory.py"
