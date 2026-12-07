@@ -11,6 +11,7 @@ For the following C500 evaluations, build the shared image and set `MUXI_RENDER_
 ```bash
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model cfm_cifar10_32
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_cifar10_demo
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_colage
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model latent_32_ga8
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model shoe_generator
 ```
@@ -29,6 +30,7 @@ python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model shoe_generator
 | Commons 2025 portraits | 96 face-centered RGB crops from two 2025 WikiPortraits events. [Source records](../commons_portraits/README.md) | FID and KID |
 | First-generation Pokémon | Official artwork for Pokédex entries 1–151, composited onto white and resized to 64 × 64. [PokeAPI sprites](https://github.com/PokeAPI/sprites/tree/1b3b7c0a538dd2226ae08d0d2f8955125075bbd4/sprites/pokemon/other/official-artwork) | FID and KID |
 | IMDB 2.0 | 100 fixed DICOM images, one per patient. The evaluator streams the official archive and uses the authors' windowing and 512 × 512 letterbox conversion. [IBIA study](https://ibdc.dbt.gov.in/ibia/study_details_print/MAMOS_1000000050/) | CPU FID and KID |
+| PEOPLE-ILLUSTRATION-ART | All 333 illustrations from the pinned training shard, separate from the Colage training dataset. Convert to RGB and resize to 256 × 256 with Lanczos. [Reference shard](https://huggingface.co/datasets/iamkaikai/PEOPLE-ILLUSTRATION-ART/tree/c054c3efe2f3f125bdd7ca7e0207884c5ab0176c/data) | CPU FID and KID |
 
 Folder-based KID uses 100 random subsets. The Commons portrait run uses 96 samples per subset with NumPy seed 42. The Pokémon run uses 100 per subset with seed 42. The ImageNet runs use 50 per subset with seed 0. The LSUN bedroom runs use 100 per subset with seed 42. Each model config records the KID seed for its reference set. The FFHQ reference contains summary statistics, so the KID field is null. These comparisons use only 100 generated images. The FFHQ scores describe a cross-dataset comparison for models trained on CelebA-HQ.
 
