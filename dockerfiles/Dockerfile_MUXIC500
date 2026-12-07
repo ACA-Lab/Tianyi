@@ -714,3 +714,8 @@ RUN . /tmp/model-sources.env \
         pandas==2.3.3 pillow==11.0.0 safetensors==0.6.2 sentencepiece==0.2.0 \
         tokenizers==0.20.3 transformers==4.46.2 wcwidth==0.2.13
 COPY flashvsr_block_sparse_attention.py /opt/tianyi/flashvsr/block_sparse_attn/__init__.py
+
+COPY diffusers019-hub.patch /tmp/diffusers019-hub.patch
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers019 diffusers==0.19.3 \
+    && patch -p1 --fuzz=0 -d /opt/tianyi/diffusers019 < /tmp/diffusers019-hub.patch \
+    && rm /tmp/diffusers019-hub.patch
