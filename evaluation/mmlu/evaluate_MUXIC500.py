@@ -19,6 +19,7 @@ def main():
             "llama_3_2_1b_instruct",
             "llm_jp_3_1_8b",
             "qwen3_8b",
+            "t5gemma_2b_ul2_it",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -36,12 +37,15 @@ def main():
     ]
     if args.model == "llama_3_2_1b_instruct":
         command.extend(("--attn-implementation", "eager"))
+    pythonpath = "/opt/tianyi/lm-eval"
+    if args.model == "t5gemma_2b_ul2_it":
+        pythonpath = f"/opt/tianyi/transformers-5.8:{pythonpath}"
     subprocess.run(
         command,
         env={
             **os.environ,
             "TIANYI_OUTPUT_DIR": str(output.resolve()),
-            "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/lm-eval",
+            "TIANYI_MUXI_PYTHONPATH": pythonpath,
         },
         check=True,
     )
