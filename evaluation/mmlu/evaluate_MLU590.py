@@ -15,6 +15,7 @@ def main():
         required=True,
         choices=(
             "gemma_2_2b_it",
+            "gemma_3_12b_it_qat",
             "gemma_2b",
             "llama_3_2_1b_instruct",
             "llm_jp_3_1_8b",
@@ -26,6 +27,7 @@ def main():
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "mmlu-mlu590"
     runtime = {
+        "gemma_3_12b_it_qat": "--mmlu-tr450",
         "qwen3_8b": "--mmlu-tr451",
         "t5gemma_2b_ul2_it": "--mmlu-tr581",
     }.get(args.model, "--mmlu")

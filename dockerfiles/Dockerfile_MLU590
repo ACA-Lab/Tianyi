@@ -1542,6 +1542,11 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && patch --fuzz=0 -p1 -d "$root/src/depth_anything_3" < /tmp/da3_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         addict==2.4.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 h5py==3.14.0 \
-    && PYTHONPATH="$root:$root/src:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c 'import h5py; from depth_anything_3.api import DepthAnything3'
+    && PYTHONPATH="$root:$root/src:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" -c 'import h5py; from depth_anything_3.api import DepthAnything3' \
+    && root=/opt/tianyi/mmlu-tr450 \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==4.50.0 sentencepiece==0.2.0 regex==2024.11.6 \
+    && PYTHONPATH="$root:/opt/tianyi/mmlu-tr451:/opt/tianyi/parquet19:/opt/tianyi/mmlu" "$MLU_SCORE_PYTHON" -c \
+        'from lm_eval.models.huggingface import HFLM; from transformers import Gemma3ForCausalLM'
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
