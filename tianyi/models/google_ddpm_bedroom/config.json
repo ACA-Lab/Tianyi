@@ -8,6 +8,7 @@
   "evaluation": {
     "profile": "a100-cu124-py310",
     "reference": "lsun_validation",
+    "device": "cuda",
     "reference_count": 300,
     "batch_size": 32,
     "kid_seed": 0,

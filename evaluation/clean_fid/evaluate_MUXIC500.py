@@ -18,6 +18,7 @@ def main():
             "cfm_cifar10_32",
             "ddpm_cifar10_demo",
             "ddpm_colage",
+            "google_ddpm_bedroom",
             "google_ddpm_cifar10",
             "latent_32_ga8",
             "shoe_generator",
@@ -51,7 +52,12 @@ def main():
         "/opt/tianyi/wam",
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
     ]
-    if protocol["reference"] in ("cifar10_test", "hf_parquet_rgb", "imdb_v2"):
+    if protocol["reference"] in (
+        "cifar10_test",
+        "hf_parquet_rgb",
+        "imdb_v2",
+        "lsun_validation",
+    ):
         scorer_paths[:0] = [
             "/opt/tianyi/hairfastgan/deps",
             "/opt/tianyi/michelangelo/deps",
