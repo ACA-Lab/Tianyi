@@ -12,7 +12,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("ceyda_butterfly_gan", "ffxxxx_butterflies_32"),
+        choices=(
+            "ceyda_butterfly_gan",
+            "ffxxxx_butterflies_32",
+            "hongyu_butterflies_32",
+        ),
         default="ceyda_butterfly_gan",
     )
     parser.add_argument("--output-dir", type=Path)
