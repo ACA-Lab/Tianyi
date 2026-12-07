@@ -20,6 +20,7 @@ def main():
             "omnivggt",
             "vgg_ttt",
             "dvlt",
+            "hunyuanworld_mirror",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -35,6 +36,11 @@ def main():
         env["DISABLE_PYTORCH_USE_FLASHATTN"] = "1"
     elif args.model == "dvlt":
         pythonpath = "/opt/tianyi/dvlt/src:/opt/tianyi/dvlt/deps"
+    elif args.model == "hunyuanworld_mirror":
+        pythonpath = (
+            "/opt/tianyi/hunyuanworld-mirror:/opt/tianyi/hunyuanworld-mirror/deps"
+        )
+        env["DISABLE_PYTORCH_USE_FLASHATTN"] = "1"
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",

@@ -743,3 +743,10 @@ RUN . /tmp/model-sources.env \
     && rm /tmp/model-sources.env /tmp/dvlt-geometry-imports.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         accelerate==1.13.0 hydra-core==1.3.2 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3
+
+ARG HUNYUANWORLD_MIRROR_REVISION=c61300e47ce06db2f02c8e2551aae68be7ae3a0b
+RUN root=/opt/tianyi/hunyuanworld-mirror && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/tar.gz/$HUNYUANWORLD_MIRROR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/src' '*/training' '*/License.txt' '*/Notice.txt' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        gsplat==1.4.0 lightning-utilities==0.15.3
