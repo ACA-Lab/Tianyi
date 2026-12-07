@@ -21,6 +21,7 @@ def main():
             "huggingnft_cryptoskulls",
             "huggingnft_cyberkongz",
             "huggingnft_dooggies",
+            "huggingnft_etherbears",
             "huggingnft_hapeprime",
             "huggingnft_mini_mutants",
             "huggingnft_nftrex",
@@ -72,7 +73,7 @@ def main():
             str(config.get("score_batch_size", 64)),
         ]
     )
-    if args.model == "huggingnft_boredapeyachtclub":
+    if args.model in ("huggingnft_boredapeyachtclub", "huggingnft_etherbears"):
         command.extend(["--kid-device", "cpu"])
     subprocess.run(
         command,
