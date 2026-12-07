@@ -225,6 +225,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model guohua_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_stable_diffusion_v0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model easyfluff_v11_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hll_5b
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model rudalle_malevich
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model food_crit
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vox2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_ish

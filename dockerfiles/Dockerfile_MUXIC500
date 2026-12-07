@@ -910,3 +910,16 @@ RUN . /tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         qwen-vl-utils==0.0.11 decord==0.6.0 attrs==25.1.0 \
     && rm /tmp/model-sources.env
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/rudalle && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ai-forever/ru-dalle/tar.gz/$RUDALLE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/rudalle' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        more-itertools==8.12.0 PyWavelets==1.8.0 taming-transformers==0.0.1 \
+    && python3 -m pip install --no-cache-dir --no-deps --target /tmp/rudalle-build \
+        Cython==0.29.37 setuptools==79.0.1 wheel==0.45.1 \
+    && PYTHONPATH=/tmp/rudalle-build python3 -m pip install --no-cache-dir --no-deps --no-build-isolation \
+        --target "$root/deps" youtokentome==1.0.6 \
+    && rm -rf /tmp/rudalle-build /tmp/model-sources.env
