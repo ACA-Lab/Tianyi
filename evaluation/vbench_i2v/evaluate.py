@@ -47,12 +47,15 @@ def main():
         env=env,
         check=True,
     )
+    score_device = config.get("vbench_i2v_score_device", "cuda")
     score = [
         launcher,
-        "a100-cu117-vbench",
+        "a100-cu117-vbench-cpu" if score_device == "cpu" else "a100-cu117-vbench",
         "python",
         "-m",
         "evaluation.vbench_i2v._score",
+        "--device",
+        score_device,
     ]
     expected_frames = args.expected_frames
     if expected_frames is None:

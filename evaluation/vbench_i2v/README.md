@@ -74,3 +74,11 @@ Remade Deflate generates 33 frames per reference at 480 × 320 and 8 fps with th
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_deflate
 ```
+
+Wan2.1 FusionX VACE FP8 evaluates 53-frame videos at 832 × 480 and 16 fps.
+Both launchers encode the WebP frames to H.264 at CRF 23. The aligned benchmark
+scores all ten dimensions on CPU. [FusionX VACE inference](../../tianyi/platforms/MUXI_C500/wan21_fusionx_vace_fp8/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_fusionx_vace_fp8
+```

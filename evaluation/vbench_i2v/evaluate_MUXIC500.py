@@ -23,6 +23,7 @@ def main():
             "stable_video_diffusion_xt",
             "vace_wan21_1_3b_preview",
             "vdo_svd_xt_1_1",
+            "wan21_fusionx_vace_fp8",
             "wan21_lightx2v_i2v_14b",
             "wan21_native_vace_1_3b",
             "wan22_fun_a14b_control",
@@ -38,7 +39,11 @@ def main():
     )
     frames = str(config["vbench_i2v_expected_frames"])
     metric = config.get("vbench_i2v_metric")
-    cpu_score = args.model in {"ati", "remade_deflate", "wan21_lightx2v_i2v_14b"}
+    cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
+        "ati",
+        "remade_deflate",
+        "wan21_lightx2v_i2v_14b",
+    }
     runner = ROOT / "scripts/run_muxic500.sh"
     env = {
         **os.environ,
