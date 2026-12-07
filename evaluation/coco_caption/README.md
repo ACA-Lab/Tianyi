@@ -7,3 +7,11 @@ The A100 runs lowercased captions, normalized curly apostrophes and extracted al
 ```bash
 python3 evaluation/coco_caption/evaluate.py --model qwen25_vl_3b_instruct
 ```
+
+## Text-to-image CLIPScore on MetaX C500
+
+The Stable Diffusion 3.5 Large evaluation downloads the COCO val2014 captions. It uses the first caption for each of the 5,000 lowest image IDs, ordered by image ID, with seeds 2,227 through 7,226. OpenAI CLIP ViT-L/14 scores each generated image against its caption using cosine similarity multiplied by 100. [COCO annotations](https://cocodataset.org/#download) · [OpenAI CLIP](https://github.com/openai/CLIP)
+
+```sh
+python3 -m evaluation.coco_caption.evaluate_MUXIC500
+```

@@ -217,3 +217,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_fast_q4_k_m
 ```
 
 Generation uses C500. Scoring uses the same Mask2Former and OpenCLIP checkpoints on the host CPU, with MMCV's PyTorch implementation of deformable attention. The scorer downloads the two weights on first use, and `--score-only` reuses existing generated images. Outputs are written to `outputs/<model>/geneval100_muxic500/`.
+
+Stable Diffusion 3.5 Large was accepted on the full 553-prompt set. Its full-run outputs are written to `outputs/stable_diffusion_3_5_large/geneval553_muxic500/`.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_large --full
+```

@@ -180,6 +180,7 @@ def main():
             "something_v2",
             "ssd_1b",
             "ssd_1b_anime_v2",
+            "stable_diffusion_3_5_large",
             "stable_diffusion_v1_4",
             "super_cereal_sdxl",
             "superhero_diffusion",
@@ -203,9 +204,13 @@ def main():
     )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
+    parser.add_argument("--full", action="store_true", help="Score all 553 prompts")
     args = parser.parse_args()
     runner = ROOT / "scripts/run_muxic500.sh"
-    output = args.output_dir or ROOT / "outputs" / args.model / "geneval100_muxic500"
+    count = 553 if args.full else 100
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / f"geneval{count}_muxic500"
+    )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     prompts = subprocess.run(
         [
@@ -219,9 +224,11 @@ def main():
         text=True,
         check=True,
     )
-    metadata = [json.loads(line) for line in prompts.stdout.splitlines()[:100]]
-    if len(metadata) != 100:
-        raise ValueError(f"Expected 100 frozen GenEval prompts, found {len(metadata)}")
+    metadata = [json.loads(line) for line in prompts.stdout.splitlines()[:count]]
+    if len(metadata) != count:
+        raise ValueError(
+            f"Expected {count} frozen GenEval prompts, found {len(metadata)}"
+        )
     if not args.score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
         write_requests(output, metadata)
