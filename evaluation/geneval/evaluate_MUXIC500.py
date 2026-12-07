@@ -82,6 +82,7 @@ def main():
             "flux_1_dev_abliterated",
             "flux_ghibsky_illustration",
             "flux_lumiere_alpha",
+            "flux_eric_cat",
             "flux_monochrome_manga",
             "flux_plushy_world",
             "flux_rolls_royce_lora",
