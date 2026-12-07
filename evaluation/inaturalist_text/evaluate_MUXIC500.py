@@ -12,7 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=["laion_clip_h14", "metaclip_h14", "siglip_so400m_384"],
+        choices=["clip_vit_l14", "laion_clip_h14", "metaclip_h14", "siglip_so400m_384"],
         required=True,
     )
     parser.add_argument("--output-dir", type=Path)

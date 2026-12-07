@@ -10,10 +10,10 @@ One A100 scores all 10,000 image-text pairs. Each row retrieves scientific names
 
 The model's `inaturalist.json` preserves the original prompt template and tie handling. Stable ranking resolves ties by the fixture order. Expected recall gives the positive an equal probability of occupying any position in its tied group.
 
-
-On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. LAION CLIP and MetaCLIP use batches of 16. SigLIP uses batches of eight. Each model averages the ranks of tied logits. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
+On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated render node. CLIP ViT-L/14 uses batches of 16 and stable ranking. LAION CLIP and MetaCLIP use batches of 16, and SigLIP uses batches of eight. These three models use expected recall for tied logits. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```sh
+python3 -m evaluation.inaturalist_text.evaluate_MUXIC500 --model clip_vit_l14
 python3 -m evaluation.inaturalist_text.evaluate_MUXIC500 --model laion_clip_h14
 python3 -m evaluation.inaturalist_text.evaluate_MUXIC500 --model metaclip_h14
 python3 -m evaluation.inaturalist_text.evaluate_MUXIC500 --model siglip_so400m_384
