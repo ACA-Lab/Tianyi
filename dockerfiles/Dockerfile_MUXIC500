@@ -896,3 +896,17 @@ RUN . /tmp/video-sources.env \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/flux' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/realism-bf16.patch \
     && rm /tmp/video-sources.env /tmp/realism-bf16.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/cosmos-reason1 \
+    && mkdir -p "$root/tools/eval/utils" \
+    && source="https://raw.githubusercontent.com/nvidia-cosmos/cosmos-reason1/$COSMOS_REASON1_REVISION" \
+    && curl -fsSL "$source/LICENSE" -o "$root/LICENSE" \
+    && for file in tools/__init__.py tools/eval/__init__.py tools/eval/utils/__init__.py \
+        tools/eval/utils/input.py tools/eval/utils/output.py tools/eval/calculate_accuracy.py; do \
+        curl -fsSL "$source/examples/benchmark/$file" -o "$root/$file" || exit 1; \
+    done \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        qwen-vl-utils==0.0.11 decord==0.6.0 attrs==25.1.0 \
+    && rm /tmp/model-sources.env
