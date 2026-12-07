@@ -14,6 +14,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "gemma_2_2b_it",
             "gemma_2b",
             "llama_3_2_1b_instruct",
             "llm_jp_3_1_8b",
