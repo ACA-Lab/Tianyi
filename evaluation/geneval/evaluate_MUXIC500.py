@@ -67,6 +67,7 @@ def main():
             "dreamlike_photoreal_2_0",
             "dreamshaper_xl_1_0",
             "easyfluff_v11_1",
+            "hll_5b",
             "dreamshaper_xl_turbo",
             "dreamshaper_xl_v2_turbo",
             "dungeons_and_diffusion",
