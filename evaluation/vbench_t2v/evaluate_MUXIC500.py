@@ -11,10 +11,16 @@ from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 FRAMES = {
     "cinescale_1_3b": 17,
     "cogvideox_disney_3000": 49,
+    "hunyuan_video15_480p_t2v": 49,
     "modelscope_damo_t2v_native": 16,
     "wan21_native_t2v_1_3b": 81,
     "wan21_t2v_1_3b": 81,
     "zeroscope_v2_576w": 24,
+}
+
+METRICS = {
+    "cinescale_1_3b": "vbench_macro_mean_16_proxy_17f_1of5",
+    "hunyuan_video15_480p_t2v": "vbench_16d_macro_mean_b1_15prompt_49frame_proxy",
 }
 
 
@@ -30,10 +36,11 @@ def main():
     cpu_score = args.model in {
         "cinescale_1_3b",
         "cogvideox_disney_3000",
+        "hunyuan_video15_480p_t2v",
         "wan21_native_t2v_1_3b",
     }
     wan = args.model == "wan21_t2v_1_3b"
-    cinescale = args.model == "cinescale_1_3b"
+    metric = METRICS.get(args.model)
     if not args.score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
         prompts = None
@@ -58,12 +65,8 @@ def main():
             "--expected-frames",
             str(FRAMES[args.model]),
             *(["--device", "cpu"] if cpu_score else []),
-            *(["--framewise-background"] if wan or cinescale else []),
-            *(
-                ["--metric-name", "vbench_macro_mean_16_proxy_17f_1of5"]
-                if cinescale
-                else []
-            ),
+            *(["--framewise-background"] if wan or metric else []),
+            *(["--metric-name", metric] if metric else []),
         ],
         env=env,
         check=True,

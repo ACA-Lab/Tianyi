@@ -1,0 +1,24 @@
+--- a/hyvideo/utils/flash_attn_no_pad.py
++++ b/hyvideo/utils/flash_attn_no_pad.py
+@@ -29 +29 @@
+-    x_unpad, indices, cu_seqlens, max_s, used_seqlens_in_batch = unpad_input(
++    x_unpad, indices, cu_seqlens, max_s = unpad_input(
+@@ -31 +31 @@
+-    )
++    )[:4]
+@@ -65 +65 @@
+-    query_unpad, indices, cu_seqlens_q, max_seqlen_q, _ = unpad_input(
++    query_unpad, indices, cu_seqlens_q, max_seqlen_q = unpad_input(
+@@ -67,2 +67,2 @@
+-    )
+-    key_unpad, _, cu_seqlens_k, _, _ = unpad_input(
++    )[:4]
++    key_unpad, _, cu_seqlens_k, _ = unpad_input(
+@@ -70,2 +70,2 @@
+-    )
+-    value_unpad, _, _, _, _ = unpad_input(
++    )[:4]
++    value_unpad, _, _, _ = unpad_input(
+@@ -73 +73 @@
+-    )
++    )[:4]

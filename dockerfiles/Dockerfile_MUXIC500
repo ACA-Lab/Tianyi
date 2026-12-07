@@ -863,3 +863,15 @@ RUN root=/opt/tianyi/cinescale && mkdir -p "$root" \
         modelscope==1.26.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6
+
+ARG HUNYUAN_VIDEO15_REVISION=60783e704160023913bee78f0b47036d393d4dfa
+COPY hunyuan-video15-muxic500.patch /tmp/
+RUN root=/opt/tianyi/hunyuan-video15 && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Tencent-Hunyuan/HunyuanVideo-1.5/tar.gz/$HUNYUAN_VIDEO15_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/NOTICE' '*/generate.py' '*/hyvideo' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan-video15-muxic500.patch \
+    && rm /tmp/hunyuan-video15-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.35.0 peft==0.17.0 loguru==0.7.3 qwen-vl-utils==0.0.8 \
+        tiktoken==0.14.0 openai==2.8.0 jiter==0.12.0 distro==1.9.0 sniffio==1.3.1 \
+        imageio-ffmpeg==0.5.1

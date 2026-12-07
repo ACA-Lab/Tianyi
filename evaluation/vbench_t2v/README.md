@@ -52,3 +52,9 @@ CineScale 1.3B generates one 17-frame clip per prompt at 1920 × 1088 and 15 fps
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cinescale_1_3b
 ```
+
+HunyuanVideo 1.5 uses the same 15 prompts and seeds as the A100 run. Its CPU scorer checks all 49 frames and reports the 16-dimension mean in `vbench_16d_macro_mean_b1_15prompt_49frame_proxy`. [HunyuanVideo inference](../../tianyi/platforms/MUXI_C500/hunyuan_video15_480p_t2v/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video15_480p_t2v
+```
