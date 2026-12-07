@@ -118,6 +118,7 @@ def main():
             "paragon_v1_0",
             "photorealistic_fuen_v1",
             "plat_diffusion",
+            "pixart_sigma_sdxlvae_t5",
             "plasmo_woolitize",
             "playground_v2_1024px_aesthetic",
             "poison",
