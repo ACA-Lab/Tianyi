@@ -18,26 +18,27 @@ def load_controlnet(source):
     )
 
 
-def load_pipeline(controlnet, *, offload="model"):
+def load_pipeline(controlnet, *, offload="model", offload_device=None):
     bases = json.loads(Path(__file__).with_name("lora_bases.json").read_text())
     base = download_files(**bases["flux_1_dev"]["checkpoint"])
     pipe = FluxControlNetPipeline.from_pretrained(
         base, controlnet=controlnet, torch_dtype=torch.bfloat16, local_files_only=True
     )
+    offload_args = {"device": offload_device} if offload_device is not None else {}
     if offload == "sequential":
-        pipe.enable_sequential_cpu_offload()
+        pipe.enable_sequential_cpu_offload(**offload_args)
     else:
-        pipe.enable_model_cpu_offload()
+        pipe.enable_model_cpu_offload(**offload_args)
     return pipe
 
 
 @torch.inference_mode()
-def generate_with_condition(components, prompt, *, seed, **sampling):
+def generate_with_condition(components, prompt, *, seed, device="cuda:0", **sampling):
     pipe, condition = components
     image = pipe(
         prompt=prompt,
         control_image=condition,
-        generator=torch.Generator("cuda:0").manual_seed(seed),
+        generator=torch.Generator(device).manual_seed(seed),
         **sampling,
     ).images[0]
     return image.convert("RGB")

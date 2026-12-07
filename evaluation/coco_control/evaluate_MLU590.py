@@ -67,6 +67,10 @@ BENCHMARKS = {
         "--controlnet-depth",
         "evaluation.coco_control._benchmark_MLU590",
     ),
+    "flux_surface_normals_controlnet": (
+        "--controlnet-normalbae",
+        "evaluation.coco_control._benchmark",
+    ),
 }
 
 
