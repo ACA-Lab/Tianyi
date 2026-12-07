@@ -22,6 +22,7 @@ def frames(ids, output, sequence_name="seq-03"):
             f"{sequence_name}.zip",
             spec,
             output,
+            range_size=16 * 1024 * 1024,
         )
     pairs = []
     with zipfile.ZipFile(archive) as sequence:

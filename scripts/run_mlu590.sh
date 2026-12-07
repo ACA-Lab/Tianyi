@@ -519,6 +519,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/fast3r:/opt/tianyi/fast3r/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/da3:/opt/tianyi/renderformer/deps:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --loger)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e XFORMERS_DISABLED=1
+            -e PYTHONPATH=/opt/tianyi/loger:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --monst3r)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e MLU_VISIBLE_DEVICES=0

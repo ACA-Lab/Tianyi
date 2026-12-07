@@ -14,7 +14,7 @@ from PIL import Image
 from torchvision.transforms.functional import to_tensor
 
 
-def load_model():
+def load_model(device="cuda"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     source = (
         Path(
@@ -37,7 +37,7 @@ def load_model():
         for name, value in state.items()
     }
     model.load_state_dict(weights, strict=True)
-    return model.eval().cuda(), config["inference"]
+    return model.eval().to(device), config["inference"]
 
 
 def image_batch(paths):
@@ -63,8 +63,9 @@ def image_batch(paths):
 @torch.no_grad()
 def infer_scene(model_context, paths):
     model, options = model_context
-    with torch.autocast("cuda", dtype=torch.bfloat16):
-        predictions = model(image_batch(paths).cuda(), **options)
+    device = next(model.parameters()).device
+    with torch.autocast(device.type, dtype=torch.bfloat16):
+        predictions = model(image_batch(paths).to(device), **options)
     return {
         name: value.float().cpu().numpy()
         for name, value in predictions.items()
@@ -76,12 +77,12 @@ def depth_maps(arrays):
     return arrays["local_points"][0, ..., 2]
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    arrays = infer_scene(load_model(), args.images)
+    arrays = infer_scene(load_model(device), args.images)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.output, **arrays)
 
