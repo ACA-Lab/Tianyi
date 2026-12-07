@@ -7,3 +7,9 @@ The scorer discards Kinect values 0 and 65535, converts millimeters to meters, r
 ```sh
 python3 evaluation/seven_scenes_reference/evaluate.py --model mv_dust3r
 ```
+
+For MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node and run:
+
+```sh
+python3 evaluation/seven_scenes_reference/evaluate_MUXIC500.py --model mv_dust3r
+```

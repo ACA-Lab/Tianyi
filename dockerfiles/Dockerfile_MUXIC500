@@ -766,3 +766,11 @@ RUN . /tmp/model-sources.env \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/stream3r' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/stream3r-c500-camera.patch \
     && rm /tmp/model-sources.env /tmp/stream3r-c500-camera.patch
+
+COPY model-sources.env mv-dust3r-inference.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/mv-dust3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/facebookresearch/mvdust3r/tar.gz/$MV_DUST3R_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/dust3r' '*/croco' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mv-dust3r-inference.patch \
+    && rm /tmp/model-sources.env /tmp/mv-dust3r-inference.patch

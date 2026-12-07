@@ -25,6 +25,9 @@
 @@ -29 +29 @@
 -    ckpt = torch.load(model_path, map_location='cpu')
 +    ckpt = torch.load(model_path, map_location='cpu', weights_only=False)
+@@ -39 +39 @@
+-    s = net.load_state_dict(ckpt['model'], strict=False)
++    s = net.load_state_dict(ckpt['model'], strict=True)
 --- a/dust3r/utils/misc.py
 +++ b/dust3r/utils/misc.py
 @@ -122,0 +123,14 @@
