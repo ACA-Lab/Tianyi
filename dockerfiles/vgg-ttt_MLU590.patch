@@ -1,0 +1,56 @@
+--- a/vggttt/data/utils.py
++++ b/vggttt/data/utils.py
+@@ -62,2 +62,2 @@
+-    torch.cuda.empty_cache()
+-    available_memory = torch.cuda.mem_get_info()[0]  # Free memory in bytes
++    torch.mlu.empty_cache()
++    available_memory = torch.mlu.mem_get_info()[0]  # Free memory in bytes
+--- a/vggttt/nets/ttt.py
++++ b/vggttt/nets/ttt.py
+@@ -135 +135 @@
+-        chunk_out = func(chunk.cuda(non_blocking=True), *args, **kwargs)
++        chunk_out = func(chunk.to(x.device, non_blocking=True), *args, **kwargs)
+@@ -216,4 +216,4 @@
+-            ki, vi = k[:, start:end, :].cuda(non_blocking=True), v[:, start:end, :].cuda(non_blocking=True)  # bf16
+-            lr0i = lr0[:, start:end, :].cuda(non_blocking=True)  # [b, l, d/1] fp32
+-            lr1i = lr1[:, start:end, :].cuda(non_blocking=True)  # [b, l, d/1] fp32
+-            lr2i = lr2[:, start:end, :].cuda(non_blocking=True)  # [b, l, d/1] fp32
++            ki, vi = k[:, start:end, :].to(k.device, non_blocking=True), v[:, start:end, :].to(v.device, non_blocking=True)  # bf16
++            lr0i = lr0[:, start:end, :].to(lr0.device, non_blocking=True)  # [b, l, d/1] fp32
++            lr1i = lr1[:, start:end, :].to(lr1.device, non_blocking=True)  # [b, l, d/1] fp32
++            lr2i = lr2[:, start:end, :].to(lr2.device, non_blocking=True)  # [b, l, d/1] fp32
+@@ -298 +298 @@
+-            qi = q[:, start:end, :].cuda(non_blocking=True)
++            qi = q[:, start:end, :].to(q.device, non_blocking=True)
+--- a/vggttt/nets/ttt_attention.py
++++ b/vggttt/nets/ttt_attention.py
+@@ -385 +385 @@
+-        return output.cuda(non_blocking=True)
++        return output.to(x.device, non_blocking=True)
+--- a/vggttt/nets/vggt/heads/dpt_head.py
++++ b/vggttt/nets/vggt/heads/dpt_head.py
+@@ -220 +220 @@
+-        with torch.autocast("cuda", enabled=False, dtype=torch.float32):
++        with torch.autocast(device_type=out.device.type, enabled=False, dtype=torch.float32):
+@@ -259 +259 @@
+-                x = x[frames_start_idx:frames_end_idx].cuda(non_blocking=True)
++                x = x[frames_start_idx:frames_end_idx].to(x.device, non_blocking=True)
+--- a/vggttt/nets/vggt/layers/block.py
++++ b/vggttt/nets/vggt/layers/block.py
+@@ -95,2 +95,2 @@
+-        x = x + apply_chunked(mlp_branch, x, dim=1, chunk_size=chunk_size, offload_to_cpu=offload_to_cpu).cuda(
+-            non_blocking=True
++        x = x + apply_chunked(mlp_branch, x, dim=1, chunk_size=chunk_size, offload_to_cpu=offload_to_cpu).to(
++            x.device, non_blocking=True
+--- a/vggttt/nets/vggt/models/vggt.py
++++ b/vggttt/nets/vggt/models/vggt.py
+@@ -310,2 +310,2 @@
+-        dtype = dtype or torch.bfloat16 if torch.cuda.get_device_capability()[0] >= 8 else torch.float16
+-        with torch.autocast("cuda", dtype=dtype):
++        dtype = dtype or torch.bfloat16
++        with torch.autocast(device_type=images.device.type, dtype=dtype):
+@@ -325,2 +325,2 @@
+-        with torch.autocast("cuda", enabled=False):
+-            pose_enc = self.camera_head(cam_tokens.clone().cuda(non_blocking=True))[-1]
++        with torch.autocast(device_type=images.device.type, enabled=False):
++            pose_enc = self.camera_head(cam_tokens.clone().to(cam_tokens.device, non_blocking=True))[-1]

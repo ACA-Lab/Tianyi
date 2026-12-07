@@ -15,6 +15,7 @@ def main():
         required=True,
         choices=(
             "dvlt",
+            "vgg_ttt",
             "omnivggt",
             "map_anything",
             "map_anything_apache",
@@ -24,7 +25,7 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or Path("outputs") / args.model / "eth3d-mlu590"
-    runtime = {"dvlt": "--dvlt", "omnivggt": "--omnivggt"}.get(
+    runtime = {"dvlt": "--dvlt", "vgg_ttt": "--vgg-ttt", "omnivggt": "--omnivggt"}.get(
         args.model, "--map-anything"
     )
     subprocess.run(

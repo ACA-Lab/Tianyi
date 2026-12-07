@@ -18,6 +18,10 @@ FROM scratch AS sail_recon_source
 ADD --checksum=sha256:7225d7f61185a6df77fa27e35643b1bdd3156610868baf45fc9564ac069eb840 \
     https://codeload.github.com/HKUST-SAIL/sail-recon/tar.gz/9045ec5ebe3f5b16af62376ee0782907532b5120 /sail-recon.tgz
 
+FROM scratch AS vgg_ttt_source
+ADD --checksum=sha256:c6c5da61af09362c46280ee23f61762357330463b10e806d2ce983c92de0a88c \
+    https://codeload.github.com/nv-dvl/vgg-ttt/tar.gz/5b2d02d0598da9544e1dfa3b13a24ba09257a07f /vgg-ttt.tgz
+
 FROM scratch AS dvlt_source
 ADD --checksum=sha256:b0d44274f22612411d39014d060fb949b093de56361c5b8e49b37e870f9cca7a \
     https://codeload.github.com/nv-tlabs/dvlt/tar.gz/f59bb18259ab446a7585c4f47731a77cfdefa426 /dvlt.tgz
@@ -1726,6 +1730,8 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     --mount=type=bind,from=sharp_source,source=/apple-sharp.tgz,target=/tmp/apple-sharp.tgz \
     --mount=type=bind,from=dists_source,source=/dists.tgz,target=/tmp/dists.tgz \
     --mount=type=bind,source=apple-sharp_MLU590.patch,target=/tmp/apple-sharp_MLU590.patch \
+    --mount=type=bind,from=vgg_ttt_source,source=/vgg-ttt.tgz,target=/tmp/vgg-ttt.tgz \
+    --mount=type=bind,source=vgg-ttt_MLU590.patch,target=/tmp/vgg-ttt_MLU590.patch \
     root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
     && printf '%s  %s\n' 29db13c995c3bc9df743b96cdd612c29a0d368cd25536605e41208694c9676ef /tmp/pixelsplat.tgz | sha256sum -c - \
     && tar -xzf /tmp/pixelsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' \
@@ -1769,6 +1775,10 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
         gsplat==1.5.3 timm==1.0.20 pillow-heif==1.1.1 plyfile==1.1.2 \
         imageio==2.37.0 imageio-ffmpeg==0.6.0 lpips==0.1.4 jaxtyping==0.2.31 \
     && printf '%s\n' 'from tianyi.platforms.MLU_590.apple_sharp.gsplat_backend import backend as _C' \
-        > "$root/deps/gsplat/cuda/_backend.py"
+        > "$root/deps/gsplat/cuda/_backend.py" \
+    && root=/opt/tianyi/vgg-ttt && mkdir -p "$root" \
+    && tar -xzf /tmp/vgg-ttt.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/vggttt' '*/LICENSE' '*/THIRD_PARTY_LICENSES.md' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vgg-ttt_MLU590.patch
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
