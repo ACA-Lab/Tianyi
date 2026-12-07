@@ -2068,6 +2068,19 @@ RUN root=/opt/tianyi/clear-cogvideox \
     && PYTHONPATH="$root:/opt/tianyi/kiwi-edit" "$MLU_PYTHON" -c \
         'import decord; from inference_cogvideox_clear import denoise_chunk; from transformers.models.t5.modeling_t5 import T5LayerNorm; assert T5LayerNorm.__module__ == "transformers.models.t5.modeling_t5"'
 
+RUN --mount=type=bind,source=step1x-cpu-offload.patch,target=/tmp/step1x-cpu-offload.patch \
+    . /tmp/model-sources.env \
+    && revision="$STEP1X_PREVIEW_REV" \
+    && root=/opt/tianyi/step1x-preview \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/Peyton-Chen/diffusers/tar.gz/$revision" -o /tmp/step1x.tar.gz \
+    && tar -xzf /tmp/step1x.tar.gz -C "$root" --strip-components=1 \
+        "diffusers-$revision/src/diffusers" "diffusers-$revision/LICENSE" \
+    && rm /tmp/step1x.tar.gz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/step1x-cpu-offload.patch \
+    && PYTHONPATH="$root/src:/opt/tianyi/step1x-deps:/opt/tianyi/pid/deps:/opt/tianyi/comfy-ltx" \
+        "$MLU_PYTHON" -c 'import diffusers; assert "Step1XEditPipelineV1P2" in dir(diffusers)'
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
