@@ -815,3 +815,13 @@ RUN . /tmp/model-sources.env \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/triposr-ios \
     pillow==11.3.0 trimesh==4.4.1
+
+ARG STREAM_DIFFVSR_REVISION=9d148ee97dfad0c26c4e5fa3368ab39b4feb9bc2
+RUN root=/opt/tianyi/stream-diffvsr && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/jamichss/Stream-DiffVSR/tar.gz/$STREAM_DIFFVSR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/pipeline' '*/scheduler' '*/temporal_autoencoder' '*/util' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.13.0 huggingface-hub==0.35.1 safetensors==0.6.2 \
+        einops==0.8.1 pillow==11.3.0 matplotlib==3.8.4 contourpy==1.2.1 \
+        cycler==0.12.1 fonttools==4.53.1 kiwisolver==1.4.5 pyparsing==3.1.4
