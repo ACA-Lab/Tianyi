@@ -38,6 +38,7 @@ def main():
             "ncsnpp_church",
             "scoresdeve_ema_celeba_hq_mask64",
             "sd_aurora_128",
+            "sd_class_pokemon_32",
             "sd_class_pokemon_64",
             "shoe_generator",
         ),
