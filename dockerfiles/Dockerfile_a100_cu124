@@ -2210,7 +2210,7 @@ COPY --from=shaper_torchsparse_build /tmp/shaper-wheels /tmp/shaper-wheels
 FROM scratch AS geoquery_artifacts
 COPY --from=geoquery_build /tmp/geoquery-wheels /tmp/geoquery-wheels
 
-FROM geometry_source
+FROM geometry_source AS assembly_base
 COPY --from=dfloat11_artifacts /opt/tianyi/dfloat11 /opt/tianyi/dfloat11
 LABEL io.github.aca-lab.tianyi.dfloat11=1
 COPY --from=candle_video_artifacts /opt/candle-video /opt/tianyi/candle-video
@@ -4520,6 +4520,11 @@ RUN --mount=type=bind,from=mvsplat_raster_artifacts,source=/opt/mvsplat-wheels,t
         "$py" -c 'import torch; from diff_gaussian_rasterization import _C; from src.main import train; assert torch.version.cuda == "12.6"' \
     && rm -rf /tmp/mvsplat-inference.patch
 LABEL io.github.aca-lab.tianyi.mvsplat=1
+
+# The publish workflow packs assembly_base before building this stage.
+FROM assembly_base AS runtime
+ARG DEBIAN_FRONTEND=noninteractive
+ARG XFORMERS029P3_WHEEL=https://download.pytorch.org/whl/cu124/xformers-0.0.29.post3-cp310-cp310-manylinux_2_28_x86_64.whl
 
 ARG HI3D_REVISION=aeb275b084c17c8f8ab30a4bc17e9ebc703fa83e
 COPY hi3d-inference.patch /tmp/hi3d-inference.patch

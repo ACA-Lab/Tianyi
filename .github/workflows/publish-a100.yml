@@ -136,6 +136,9 @@ jobs:
           fi
           docker buildx create --name tianyi-a100 --driver docker-container \
             --buildkitd-config "$RUNNER_TEMP/tianyi-buildkit.toml" "${driver_options[@]}"
+      - name: Install registry tools
+        if: inputs.cuda == 'cu124'
+        run: bash dockerfiles/install_registry_tools.sh "$RUNNER_TEMP/bin"
       - name: Assemble the CUDA 12.4 image
         id: assembly
         if: inputs.cuda == 'cu124'
@@ -146,13 +149,30 @@ jobs:
           for target in $NATIVE_TARGETS; do
             contexts+=(--build-context "${target}_artifacts=docker-image://$IMAGE-build-$target")
           done
+          build_args=(
+            --builder tianyi-a100 --platform linux/amd64
+            --build-arg HTTP_PROXY --build-arg HTTPS_PROXY --build-arg NO_PROXY
+            --push --provenance=false --progress plain "${contexts[@]}"
+            --cache-from "type=registry,ref=$IMAGE-buildcache"
+            --cache-from "type=registry,ref=$IMAGE-isotropic3d_build-cache"
+            -f dockerfiles/Dockerfile_a100_cu124
+          )
+          repository="${IMAGE%:*}"
+          base="$IMAGE-assembly-base-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker buildx build "${build_args[@]}" --target assembly_base -t "$base" dockerfiles/
+          base_digest=$(crane digest --platform linux/amd64 "$base")
+          pack_version=$(sha256sum dockerfiles/pack_image.py | cut -c1-12)
+          checkpoint="$IMAGE-base-${base_digest#sha256:}-$pack_version"
+          if ! crane digest "$checkpoint" >/dev/null 2>&1; then
+            python3 dockerfiles/pack_image.py "$repository@$base_digest" "$checkpoint"
+          fi
+          crane config "$repository@$base_digest" | jq -S .config > "$RUNNER_TEMP/base-config.json"
+          crane config "$checkpoint" | jq -S .config > "$RUNNER_TEMP/checkpoint-config.json"
+          diff "$RUNNER_TEMP/base-config.json" "$RUNNER_TEMP/checkpoint-config.json"
+
           assembly="$IMAGE-assembly-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          docker buildx build --builder tianyi-a100 --platform linux/amd64 \
-            --build-arg HTTP_PROXY --build-arg HTTPS_PROXY --build-arg NO_PROXY \
-            --push --provenance=false --progress plain "${contexts[@]}" \
-            --cache-from "type=registry,ref=$IMAGE-buildcache" \
-            --cache-from "type=registry,ref=$IMAGE-isotropic3d_build-cache" \
-            -f dockerfiles/Dockerfile_a100_cu124 \
+          docker buildx build "${build_args[@]}" \
+            --build-context "assembly_base=docker-image://$repository@$(crane digest "$checkpoint")" \
             --label org.opencontainers.image.source=https://github.com/ACA-Lab/Tianyi \
             --label org.opencontainers.image.revision="${GITHUB_SHA}" \
             -t "$assembly" dockerfiles/
@@ -188,14 +208,7 @@ jobs:
         if: runner.environment == 'github-hosted'
         run: sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /usr/local/swift
       - name: Install registry tools
-        run: |
-          bin="$RUNNER_TEMP/bin"
-          mkdir -p "$bin"
-          curl -fsSL https://github.com/google/go-containerregistry/releases/download/v0.22.1/go-containerregistry_Linux_x86_64.tar.gz \
-            | tar -xz -C "$bin" crane
-          curl -fsSL https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-amd64 -o "$bin/regctl"
-          chmod +x "$bin/regctl"
-          printf '%s\n' "$bin" >> "$GITHUB_PATH"
+        run: bash dockerfiles/install_registry_tools.sh "$RUNNER_TEMP/bin"
       - name: Pack and verify the CUDA 12.4 image
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
