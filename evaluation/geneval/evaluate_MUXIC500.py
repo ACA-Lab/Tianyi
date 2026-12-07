@@ -48,6 +48,7 @@ def main():
             "dreamlike_photoreal_2_0",
             "dreamshaper_xl_1_0",
             "dungeons_and_diffusion",
+            "el_risitas",
             "emi",
             "calcuis_hidream_i1_full_q4_k_m",
             "calcuis_lumina2_q4_k_m",

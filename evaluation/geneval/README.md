@@ -51,6 +51,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_diffusion_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_photoreal_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_photoreal_2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamshaper_xl_1_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model el_risitas
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model artiwaifu_diffusion_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sana_sprint_0_6b_teacher
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_xl
