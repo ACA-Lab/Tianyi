@@ -48,7 +48,7 @@ def fetch_dataset(rows):
     )
 
 
-def render(rows, dataset, output):
+def render(rows, dataset, output, load_model=None):
     from tianyi.models.klein_illustration_style_transfer.infer import (
         CONFIG,
         edit,
@@ -56,7 +56,7 @@ def render(rows, dataset, output):
     )
 
     config = json.loads(CONFIG.read_text())
-    pipe = load_pipeline(config)
+    pipe = (load_model or load_pipeline)(config)
     for row in rows:
         index = row["index"]
         edit(
@@ -83,12 +83,12 @@ def summarize(rows, key):
     }
 
 
-def score(rows, dataset, predictions):
+def score(rows, dataset, predictions, *, device="cuda:0"):
     torch.set_num_threads(4)
     model = torch.hub.load(
         DINO_SOURCE, "dinov2_vitl14", source="local", pretrained=True
     )
-    model = model.eval().to("cuda:0")
+    model = model.eval().to(device)
     preprocess = transforms.Compose(
         [
             transforms.Resize(256, interpolation=transforms.InterpolationMode.BICUBIC),
@@ -108,7 +108,7 @@ def score(rows, dataset, predictions):
         ):
             with Image.open(path) as image:
                 images.append(preprocess(image.convert("RGB")))
-        batch = torch.stack(images).to("cuda:0")
+        batch = torch.stack(images).to(device)
         with torch.inference_mode():
             embeddings = normalize(
                 model.forward_features(batch)["x_norm_clstoken"], dim=-1
@@ -131,7 +131,7 @@ def score(rows, dataset, predictions):
     }
 
 
-def main():
+def main(*, load_model=None, device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument(
@@ -145,9 +145,9 @@ def main():
     predictions = args.predictions
     if predictions is None:
         predictions = output / "predictions"
-        render(rows, dataset, predictions)
-        torch.cuda.empty_cache()
-    result = score(rows, dataset, predictions)
+        render(rows, dataset, predictions, load_model)
+        torch.get_device_module(device).empty_cache()
+    result = score(rows, dataset, predictions, device=device)
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(
         json.dumps(
