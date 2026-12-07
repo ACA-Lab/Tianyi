@@ -2057,8 +2057,10 @@ COPY --from=mvsplat_raster_build /opt/mvsplat-wheels /opt/mvsplat-wheels
 
 FROM geometry_source AS cuda128_video_build
 COPY build-sm80-flash.sh /opt/tianyi/build-sm80-flash.sh
-RUN apt-get update && apt-get install -y --no-install-recommends clang \
-    && rm -rf /var/lib/apt/lists/*
+ENV CC=gcc-10 \
+    CXX=g++-10 \
+    LDSHARED="gcc-10 -pthread -shared" \
+    LDCXXSHARED="g++-10 -pthread -shared"
 
 FROM cuda128_video_build AS minisora_build
 ARG MINISORA_PYTHON=https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.11.18%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
