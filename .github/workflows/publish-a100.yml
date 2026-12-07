@@ -16,6 +16,10 @@ on:
         description: Assemble CUDA 12.4 from native artifacts already published to GHCR
         type: boolean
         default: false
+      native_targets:
+        description: Space-separated targets to rebuild when reusing native artifacts
+        type: string
+        default: ''
       assembly_runner:
         description: Runner label for CUDA 12.4 assembly and publication
         type: string
@@ -34,25 +38,37 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       targets: ${{ steps.artifacts.outputs.targets }}
+      build_targets: ${{ steps.artifacts.outputs.build_targets }}
     steps:
       - uses: actions/checkout@v7
       - name: List native artifact targets
         id: artifacts
+        env:
+          REQUESTED_TARGETS: ${{ inputs.native_targets }}
+          REUSE_NATIVE_ARTIFACTS: ${{ inputs.reuse_native_artifacts }}
         run: |
           targets=$(awk '/^FROM scratch AS [a-z0-9_]+_artifacts$/ {
             sub(/_artifacts$/, "", $4)
             print $4
           }' dockerfiles/Dockerfile_a100_cu124 | jq -Rsc 'split("\n")[:-1]')
           printf 'targets=%s\n' "$targets" >> "$GITHUB_OUTPUT"
+          if [[ "$REUSE_NATIVE_ARTIFACTS" == true ]]; then
+            build_targets=$(jq -cn --arg requested "$REQUESTED_TARGETS" --argjson targets "$targets" '
+              $requested | split(" ") | map(select(length > 0)) | unique
+              | if (. - $targets | length) == 0 then . else error("Unknown native artifact target") end')
+          else
+            build_targets="$targets"
+          fi
+          printf 'build_targets=%s\n' "$build_targets" >> "$GITHUB_OUTPUT"
 
   build-cuda-extensions:
     needs: plan
-    if: inputs.cuda == 'cu124' && inputs.assembly_digest == '' && !inputs.reuse_native_artifacts
+    if: inputs.cuda == 'cu124' && inputs.assembly_digest == '' && needs.plan.outputs.build_targets != '[]'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        target: ${{ fromJSON(needs.plan.outputs.targets) }}
+        target: ${{ fromJSON(needs.plan.outputs.build_targets) }}
     env:
       CACHE: ghcr.io/aca-lab/tianyi:a100-cu124
       TARGET: ${{ matrix.target }}
@@ -82,7 +98,7 @@ jobs:
 
   publish:
     needs: [plan, build-cuda-extensions]
-    if: ${{ !cancelled() && (inputs.cuda == 'cu117' || (inputs.assembly_digest == '' && needs.plan.result == 'success' && (inputs.reuse_native_artifacts || needs.build-cuda-extensions.result == 'success'))) }}
+    if: ${{ !cancelled() && (inputs.cuda == 'cu117' || (inputs.assembly_digest == '' && needs.plan.result == 'success' && (needs.build-cuda-extensions.result == 'success' || (inputs.reuse_native_artifacts && needs.build-cuda-extensions.result == 'skipped')))) }}
     runs-on: ${{ inputs.cuda == 'cu124' && inputs.assembly_runner || 'ubuntu-latest' }}
     env:
       IMAGE: ghcr.io/aca-lab/tianyi:a100-${{ inputs.cuda }}

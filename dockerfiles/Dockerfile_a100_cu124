@@ -2055,6 +2055,56 @@ COPY --from=isotropic3d_build /opt/isotropic3d-wheels /opt/isotropic3d-wheels
 FROM scratch AS mvsplat_raster_artifacts
 COPY --from=mvsplat_raster_build /opt/mvsplat-wheels /opt/mvsplat-wheels
 
+FROM geometry_source AS cuda128_video_build
+COPY build-sm80-flash.sh /opt/tianyi/build-sm80-flash.sh
+RUN apt-get update && apt-get install -y --no-install-recommends clang \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM cuda128_video_build AS minisora_build
+ARG MINISORA_PYTHON=https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.11.18%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+RUN . /opt/tianyi/video-sources.env \
+    && root=/opt/tianyi/minisora && mkdir -p "$root" \
+    && curl -fsSL "$MINISORA_PYTHON" -o /tmp/minisora-python.tgz \
+    && tar -xzf /tmp/minisora-python.tgz -C "$root" \
+    && curl -fsSL "https://codeload.github.com/YN35/minisora/tar.gz/$MINISORA_REVISION" -o /tmp/minisora.tgz \
+    && tar -xzf /tmp/minisora.tgz --strip-components=1 -C "$root" "minisora-$MINISORA_REVISION/src/minisora" "minisora-$MINISORA_REVISION/LICENSE" \
+    && py="$root/python/bin/python3.11" \
+    && "$py" -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu128 torch==2.8.0 torchvision==0.23.0 \
+    && "$py" -m pip install --no-cache-dir transformers==4.57.1 diffusers==0.35.2 peft==0.18.0 accelerate==1.11.0 \
+        huggingface-hub==0.36.0 tokenizers==0.22.1 safetensors==0.6.2 einops==0.8.1 numpy==2.3.4 pillow==11.3.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 \
+    && "$py" -m pip install --no-cache-dir ninja==1.11.1.3 wheel==0.45.1 setuptools==80.9.0 packaging==25.0 \
+    && /bin/bash /opt/tianyi/build-sm80-flash.sh "$py" \
+    && PYTHONPATH="$root/src" "$py" -c "import torch, flash_attn_2_cuda; from minisora.models import DiTPipeline" \
+    && rm /tmp/minisora-python.tgz /tmp/minisora.tgz
+
+FROM cuda128_video_build AS alayaworld_build
+ARG ALAYAWORLD_REVISION=7e7dcfe5b82419d665ffdd458815553e459a8a39
+COPY alayaworld-a100.patch /tmp/alayaworld-a100.patch
+RUN root=/opt/tianyi/alayaworld \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/AlayaLab/AlayaWorld/tar.gz/$ALAYAWORLD_REVISION" -o /tmp/alayaworld.tgz \
+    && tar -xzf /tmp/alayaworld.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/alaya' '*/inference' '*/ltx2' '*/fastvideo' '*/playground/case1/case1_camera.pt' \
+        '*/LICENSE' '*/NOTICE' '*/THIRD_PARTY_LICENSES.md' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/alayaworld-a100.patch \
+    && rm /tmp/alayaworld.tgz /tmp/alayaworld-a100.patch \
+    && /opt/python310/bin/python -m venv "$root/env" \
+    && py="$root/env/bin/python" \
+    && "$py" -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.7.1 torchvision==0.22.1 \
+    && "$py" -m pip install \
+        transformers==4.51.3 tokenizers==0.21.4 huggingface-hub==0.36.2 \
+        diffusers==0.36.0 safetensors==0.8.0 numpy==1.26.4 scipy==1.15.3 \
+        av==17.1.0 pillow==12.3.0 pyyaml==6.0.3 opencv-python-headless==4.11.0.86 \
+        easydict==1.13 einops==0.8.2 sentencepiece==0.2.2 addict==2.4.0 omegaconf==2.3.1 \
+        ninja==1.11.1.3 wheel==0.45.1 setuptools==80.9.0 packaging==25.0 \
+    && /bin/bash /opt/tianyi/build-sm80-flash.sh "$py"
+
+FROM scratch AS minisora_artifacts
+COPY --from=minisora_build /opt/tianyi/minisora /opt/tianyi/minisora
+
+FROM scratch AS alayaworld_artifacts
+COPY --from=alayaworld_build /opt/tianyi/alayaworld /opt/tianyi/alayaworld
+
 FROM scratch AS ffmpeg44_artifacts
 COPY --from=ffmpeg44 /opt/ffmpeg44 /opt/ffmpeg44
 
@@ -2836,24 +2886,9 @@ RUN . /opt/tianyi/model-sources.env \
     && rm /tmp/spandrel.tgz
 LABEL io.github.aca-lab.tianyi.spandrel041=1
 
-COPY build-sm80-flash.sh /opt/tianyi/build-sm80-flash.sh
-ARG MINISORA_PYTHON=https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.11.18%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
 RUN apt-get update && apt-get install -y --no-install-recommends clang \
-    && rm -rf /var/lib/apt/lists/* \
-    && . /opt/tianyi/video-sources.env \
-    && root=/opt/tianyi/minisora && mkdir -p "$root" \
-    && curl -fsSL "$MINISORA_PYTHON" -o /tmp/minisora-python.tgz \
-    && tar -xzf /tmp/minisora-python.tgz -C "$root" \
-    && curl -fsSL "https://codeload.github.com/YN35/minisora/tar.gz/$MINISORA_REVISION" -o /tmp/minisora.tgz \
-    && tar -xzf /tmp/minisora.tgz --strip-components=1 -C "$root" "minisora-$MINISORA_REVISION/src/minisora" "minisora-$MINISORA_REVISION/LICENSE" \
-    && py="$root/python/bin/python3.11" \
-    && "$py" -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu128 torch==2.8.0 torchvision==0.23.0 \
-    && "$py" -m pip install --no-cache-dir transformers==4.57.1 diffusers==0.35.2 peft==0.18.0 accelerate==1.11.0 \
-        huggingface-hub==0.36.0 tokenizers==0.22.1 safetensors==0.6.2 einops==0.8.1 numpy==2.3.4 pillow==11.3.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 \
-    && "$py" -m pip install --no-cache-dir ninja==1.11.1.3 wheel==0.45.1 setuptools==80.9.0 packaging==25.0 \
-    && /bin/bash /opt/tianyi/build-sm80-flash.sh "$py" \
-    && PYTHONPATH="$root/src" "$py" -c "import torch, flash_attn_2_cuda; from minisora.models import DiTPipeline" \
-    && rm /tmp/minisora-python.tgz /tmp/minisora.tgz
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=minisora_artifacts /opt/tianyi/minisora /opt/tianyi/minisora
 LABEL io.github.aca-lab.tianyi.minisora=1
 
 COPY --from=turbowan13_artifacts /opt/tianyi/turbodiffusion /opt/tianyi/turbodiffusion
@@ -4604,26 +4639,8 @@ RUN root=/opt/tianyi/syncnet \
 LABEL io.github.aca-lab.tianyi.syncnet=1
 
 # AlayaWorld's four-rank A100 run used the CUDA 12.8 PyTorch wheels.
-ARG ALAYAWORLD_REVISION=7e7dcfe5b82419d665ffdd458815553e459a8a39
-COPY alayaworld-a100.patch /tmp/alayaworld-a100.patch
-RUN root=/opt/tianyi/alayaworld \
-    && mkdir -p "$root" \
-    && curl -fsSL "https://codeload.github.com/AlayaLab/AlayaWorld/tar.gz/$ALAYAWORLD_REVISION" -o /tmp/alayaworld.tgz \
-    && tar -xzf /tmp/alayaworld.tgz -C "$root" --strip-components=1 --wildcards \
-        '*/alaya' '*/inference' '*/ltx2' '*/fastvideo' '*/playground/case1/case1_camera.pt' \
-        '*/LICENSE' '*/NOTICE' '*/THIRD_PARTY_LICENSES.md' \
-    && patch --fuzz=0 -d "$root" -p1 < /tmp/alayaworld-a100.patch \
-    && rm /tmp/alayaworld.tgz /tmp/alayaworld-a100.patch \
-    && /opt/python310/bin/python -m venv "$root/env" \
-    && py="$root/env/bin/python" \
-    && "$py" -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.7.1 torchvision==0.22.1 \
-    && "$py" -m pip install \
-        transformers==4.51.3 tokenizers==0.21.4 huggingface-hub==0.36.2 \
-        diffusers==0.36.0 safetensors==0.8.0 numpy==1.26.4 scipy==1.15.3 \
-        av==17.1.0 pillow==12.3.0 pyyaml==6.0.3 opencv-python-headless==4.11.0.86 \
-        easydict==1.13 einops==0.8.2 sentencepiece==0.2.2 addict==2.4.0 omegaconf==2.3.1 \
-        ninja==1.11.1.3 wheel==0.45.1 setuptools==80.9.0 packaging==25.0 \
-    && /bin/bash /opt/tianyi/build-sm80-flash.sh "$py" \
+COPY --from=alayaworld_artifacts /opt/tianyi/alayaworld /opt/tianyi/alayaworld
+RUN root=/opt/tianyi/alayaworld && py="$root/env/bin/python" \
     && PYTHONPATH="$root:/opt/tianyi/da3/src" "$py" \
         -c "import av, flash_attn; from inference.run import main; from depth_anything_3.api import DepthAnything3"
 LABEL io.github.aca-lab.tianyi.alayaworld=1
