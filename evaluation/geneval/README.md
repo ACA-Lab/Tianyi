@@ -154,6 +154,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model valorant_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vintedois_diffusion_v0_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_art_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model woolitize
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_yarn_art_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_fun_distill_4step
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo

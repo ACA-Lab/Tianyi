@@ -123,6 +123,7 @@ def main():
             "rpg_v4",
             "sana_sprint_0_6b_teacher",
             "sdxl_anime_v52",
+            "sdxl_yarn_art_style",
             "sdxs_1b",
             "sdxs_512_0_9",
             "seek_art_mega",

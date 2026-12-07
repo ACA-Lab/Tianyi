@@ -5,7 +5,7 @@ from pathlib import Path
 
 import torch
 from diffusers import DiffusionPipeline
-from huggingface_hub import hf_hub_download
+from huggingface_hub import hf_hub_download, snapshot_download
 
 from tianyi.models.modelscope_files import download_files
 
@@ -13,7 +13,13 @@ from tianyi.models.modelscope_files import download_files
 def _load_base(config):
     bases = json.loads(Path(__file__).with_name("lora_bases.json").read_text())
     base = bases[config["base"]]
-    model = download_files(**base["checkpoint"])
+    if "base_checkpoint" in config:
+        model = snapshot_download(
+            **config["base_checkpoint"],
+            allow_patterns=list(base["checkpoint"]["files"]),
+        )
+    else:
+        model = download_files(**base["checkpoint"])
     pipe = DiffusionPipeline.from_pretrained(
         model,
         torch_dtype=getattr(torch, base["torch_dtype"]),
