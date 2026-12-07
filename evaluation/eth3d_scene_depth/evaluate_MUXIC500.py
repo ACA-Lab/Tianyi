@@ -19,6 +19,7 @@ def main():
             "map_anything_v1",
             "omnivggt",
             "vgg_ttt",
+            "dvlt",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -30,6 +31,8 @@ def main():
         pythonpath = "/opt/tianyi/omnivggt"
     elif args.model == "vgg_ttt":
         pythonpath = "/opt/tianyi/vgg-ttt:/opt/tianyi/mapanything/deps"
+    elif args.model == "dvlt":
+        pythonpath = "/opt/tianyi/dvlt/src:/opt/tianyi/dvlt/deps"
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
