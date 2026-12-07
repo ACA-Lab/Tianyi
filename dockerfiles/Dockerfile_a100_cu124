@@ -416,6 +416,12 @@ RUN python -m pip install --no-deps --target /opt/tianyi/diffusers039 diffusers=
     && PYTHONPATH=/opt/tianyi/diffusers039 python -c "from diffusers import StableCascadeDecoderPipeline, StableCascadePriorPipeline; from diffusers.pipelines.deprecated.wuerstchen import PaellaVQModel"
 LABEL io.github.aca-lab.tianyi.diffusers039=1
 
+RUN python -m pip install --no-deps --target /opt/tianyi/flux-lora-bf16 \
+        transformers==4.57.0 tokenizers==0.22.1 peft==0.17.1 \
+        huggingface-hub==0.36.0 sentencepiece==0.2.1 protobuf==4.25.8 \
+    && PYTHONPATH=/opt/tianyi/flux-lora-bf16:/opt/tianyi/diffusers039 python -c "from diffusers import FluxPipeline; from peft import PeftModel"
+LABEL io.github.aca-lab.tianyi.flux-lora-bf16=1
+
 # SDNQ registers its eager quantizers on import.
 RUN python -m pip install --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6 \
     && PYTHONPATH=/opt/tianyi/sdnq python -c "import sdnq; from diffusers import ZImagePipeline"
