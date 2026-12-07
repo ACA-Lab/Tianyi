@@ -14,4 +14,5 @@ Build the shared C500 image and select a render node. The C500 entry point runs 
 
 ```sh
 python3 -m evaluation.div2k_sr.evaluate_MUXIC500 --model swin2sr_classical_x2
+python3 -m evaluation.div2k_sr.evaluate_MUXIC500 --model swin2sr_lightweight_x2
 ```
