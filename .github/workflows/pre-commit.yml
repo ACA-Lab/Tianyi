@@ -18,3 +18,15 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install pre-commit==4.5.1
       - run: pre-commit run --all-files --show-diff-on-failure
+      - name: Check C500 inference entry points
+        if: github.ref_name == 'MUXI_C500' || github.base_ref == 'MUXI_C500'
+        shell: bash
+        run: |
+          for launcher in tianyi/platforms/MUXI_C500/*/run.sh; do
+            entry=${launcher%/*}/infer.py
+            if [[ ! -f "$entry" ]]; then
+              printf 'Missing inference entry point %s\n' "$entry" >&2
+              exit 1
+            fi
+            bash -n "$launcher"
+          done

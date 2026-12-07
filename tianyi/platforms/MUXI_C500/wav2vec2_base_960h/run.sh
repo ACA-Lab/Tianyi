@@ -2,4 +2,4 @@
 set -eu
 
 root=$(cd "$(dirname "$0")/../../../.." && pwd)
-exec "$root/scripts/run_muxic500.sh" -m tianyi.models.wav2vec2_base_960h.infer "$@"
+exec "$root/scripts/run_muxic500.sh" -m tianyi.platforms.MUXI_C500.wav2vec2_base_960h.infer "$@"
