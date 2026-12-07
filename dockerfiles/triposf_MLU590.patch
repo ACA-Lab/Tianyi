@@ -1,0 +1,36 @@
+--- a/inference.py
++++ b/inference.py
+@@ -187 +187 @@
+-        with torch.autocast("cuda", dtype=torch.float32):
++        with torch.autocast(points_sample.device.type, enabled=False):
+--- a/triposf/models/triposf_vae/decoder.py
++++ b/triposf/models/triposf_vae/decoder.py
+@@ -151 +151 @@
+-        self.mesh_extractor = SparseFeatures2Mesh(res=self.resolution*4, use_color=self.rep_config.get('use_color', False), use_sparse_flexicube=use_sparse_flexicube, use_sparse_sparse_flexicube=use_sparse_sparse_flexicube)
++        self.mesh_extractor = SparseFeatures2Mesh(device="mlu", res=self.resolution*4, use_color=self.rep_config.get('use_color', False), use_sparse_flexicube=use_sparse_flexicube, use_sparse_sparse_flexicube=use_sparse_sparse_flexicube)
+@@ -281 +281 @@
+-                    torch.cuda.empty_cache()
++                    torch.mlu.empty_cache()
+@@ -343 +343 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+--- a/triposf/representations/mesh/cube2mesh.py
++++ b/triposf/representations/mesh/cube2mesh.py
+@@ -153 +153 @@
+-        reg_c_value = (reg_c_sparse.unsqueeze(1) + cube_corners_bias.unsqueeze(0).cuda()).reshape(-1)
++        reg_c_value = (reg_c_sparse.unsqueeze(1) + cube_corners_bias.unsqueeze(0).to(reg_c_sparse.device)).reshape(-1)
+--- a/triposf/modules/pointclouds/pointnet.py
++++ b/triposf/modules/pointclouds/pointnet.py
+@@ -235 +235 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/triposf/representations/mesh/utils_cube.py
++++ b/triposf/representations/mesh/utils_cube.py
+@@ -24,0 +25 @@
++from tianyi.platforms.MLU_590.triposf import voxels
+@@ -49,0 +51,2 @@
++    if value.device.type == 'mlu' and reduce == 'mean':
++        return voxels.cubes_to_verts(num_verts, cubes, value)
+@@ -72,0 +76,2 @@
++    if coords.device.type == "mlu":
++        return voxels.get_sparse_attrs(coords, feats, res, sdf_init)
