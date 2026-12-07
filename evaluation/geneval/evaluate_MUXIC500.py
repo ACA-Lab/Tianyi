@@ -128,6 +128,7 @@ def main():
             "pony_diffusion_v2",
             "pony_diffusion_v4",
             "prithiv_flux_retro_pixel",
+            "prithiv_flux_ton618_epic_realism",
             "proteus_v0_4",
             "protogen_infinity",
             "protogen_v2_2",
