@@ -431,4 +431,5 @@ RUN . /tmp/model-sources.env \
     && tar -xzf /tmp/spandrel.tgz --strip-components=3 -C "$root" \
         "spandrel-$SPANDREL041_REVISION/libs/spandrel/spandrel" \
     && tar -xOzf /tmp/spandrel.tgz "spandrel-$SPANDREL041_REVISION/LICENSE" > "$root/LICENSE" \
-    && rm /tmp/spandrel.tgz /tmp/model-sources.env
+    && rm /tmp/spandrel.tgz /tmp/model-sources.env \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/spandrel042 spandrel==0.4.2

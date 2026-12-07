@@ -14,7 +14,8 @@ SOURCES = Path(__file__).with_name("sources.jsonl")
 
 
 def references(sources=SOURCES, cache_name="commons2025-portraits", *, positions=None):
-    cache = Path.home() / ".cache/torch/datasets" / cache_name
+    torch_home = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch"))
+    cache = torch_home / "datasets" / cache_name
     cache.mkdir(parents=True, exist_ok=True)
     with requests.Session() as session:
         session.headers["User-Agent"] = (
