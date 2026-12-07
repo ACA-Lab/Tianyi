@@ -1,0 +1,12 @@
+--- a/sailrecon/layers/attention.py
++++ b/sailrecon/layers/attention.py
+@@ -92,2 +92,2 @@
+-                k = torch.cat([self.k_cache.cuda(), k], dim=2)
+-                v = torch.cat([self.v_cache.cuda(), v], dim=2)
++                k = torch.cat([self.k_cache.to(k.device), k], dim=2)
++                v = torch.cat([self.v_cache.to(v.device), v], dim=2)
+--- a/sailrecon/models/sail_recon.py
++++ b/sailrecon/models/sail_recon.py
+@@ -124 +124 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.autocast(device_type=rgbs.device.type, enabled=False):

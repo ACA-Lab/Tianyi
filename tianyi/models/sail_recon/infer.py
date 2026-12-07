@@ -11,7 +11,7 @@ from sailrecon.models.sail_recon import SailRecon
 from sailrecon.utils.load_fn import load_and_preprocess_images
 
 
-def load_model():
+def load_model(device="cuda"):
     torch.manual_seed(417)
     np.random.seed(417)
     random.seed(417)
@@ -22,14 +22,15 @@ def load_model():
     )
     model = SailRecon(kv_cache=True)
     model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
-    return model.cuda().eval()
+    return model.to(device).eval()
 
 
 @torch.no_grad()
 def predict(model, paths):
-    images = load_and_preprocess_images([str(path) for path in paths]).cuda()
+    device = next(model.parameters()).device
+    images = load_and_preprocess_images([str(path) for path in paths]).to(device)
     poses = []
-    with torch.autocast("cuda", dtype=torch.bfloat16):
+    with torch.autocast(device.type, dtype=torch.bfloat16):
         model.tmp_forward(images)
         for batch in images.split(20):
             predictions = model.reloc(batch, memory_save=False)
@@ -42,7 +43,7 @@ def save_poses(model, paths, target):
     np.savez_compressed(target, poses_w2c=predict(model, paths))
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--images", type=Path, nargs="+")
@@ -53,7 +54,7 @@ def main():
         "--output", type=Path, required=True, help="NPZ file or batch output directory"
     )
     args = parser.parse_args()
-    model = load_model()
+    model = load_model(device=device)
     if args.images:
         save_poses(model, args.images, args.output)
     else:

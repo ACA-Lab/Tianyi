@@ -14,6 +14,10 @@ FROM scratch AS dsine_source
 ADD --checksum=sha256:dbe5e176e49cd89493c9362397e7663854c213a06525190b7d7514909e847a5b \
     https://codeload.github.com/baegwangbin/DSINE/tar.gz/ef0c2afa32b4dd19cb8ca4567c652802cd92591c /dsine.tgz
 
+FROM scratch AS sail_recon_source
+ADD --checksum=sha256:7225d7f61185a6df77fa27e35643b1bdd3156610868baf45fc9564ac069eb840 \
+    https://codeload.github.com/HKUST-SAIL/sail-recon/tar.gz/9045ec5ebe3f5b16af62376ee0782907532b5120 /sail-recon.tgz
+
 FROM scratch AS vggt_source
 ADD --checksum=sha256:df4e7de1184bcb28ad6b4a83ead828f34ba42fb18be03c034801ffeb3a058f91 \
     https://codeload.github.com/facebookresearch/vggt/tar.gz/a288dd0f14786c93483e45524328726ab7b1b4ce /vggt.tgz
@@ -1702,6 +1706,8 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     --mount=type=bind,source=streamvggt_MLU590.patch,target=/tmp/streamvggt_MLU590.patch \
     --mount=type=bind,from=vggt_source,source=/vggt.tgz,target=/tmp/vggt.tgz \
     --mount=type=bind,source=vggt_MLU590.patch,target=/tmp/vggt_MLU590.patch \
+    --mount=type=bind,from=sail_recon_source,source=/sail-recon.tgz,target=/tmp/sail-recon.tgz \
+    --mount=type=bind,source=sail-recon_MLU590.patch,target=/tmp/sail-recon_MLU590.patch \
     root=/opt/tianyi/pixelsplat && mkdir -p "$root" \
     && printf '%s  %s\n' 29db13c995c3bc9df743b96cdd612c29a0d368cd25536605e41208694c9676ef /tmp/pixelsplat.tgz | sha256sum -c - \
     && tar -xzf /tmp/pixelsplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' \
@@ -1724,6 +1730,9 @@ RUN --mount=type=bind,from=pixelsplat_source,source=/pixelsplat.tgz,target=/tmp/
     && patch --fuzz=0 -p1 -d "$root" < /tmp/streamvggt_MLU590.patch \
     && root=/opt/tianyi/vggt && mkdir -p "$root" \
     && tar -xzf /tmp/vggt.tgz -C "$root" --strip-components=1 --wildcards '*/vggt' '*/LICENSE.txt' \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/vggt_MLU590.patch
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vggt_MLU590.patch \
+    && root=/opt/tianyi/sail-recon && mkdir -p "$root" \
+    && tar -xzf /tmp/sail-recon.tgz -C "$root" --strip-components=1 --wildcards '*/sailrecon' '*/LICENSE.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sail-recon_MLU590.patch
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
