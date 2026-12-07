@@ -50,7 +50,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=(MODEL, "qwen3_vl_4b_instruct", "qwen25_vl_3b_instruct"),
+        choices=(
+            MODEL,
+            "qwen3_vl_4b_instruct",
+            "qwen25_vl_7b_instruct",
+            "qwen25_vl_3b_instruct",
+        ),
         default=MODEL,
     )
     parser.add_argument("--output-dir", type=Path)
