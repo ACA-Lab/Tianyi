@@ -67,7 +67,7 @@ def summarize(rows):
 
 
 @torch.inference_mode()
-def main():
+def main(*, model_package="tianyi.models"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -82,17 +82,18 @@ def main():
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = False
-    tokenizer, model = import_module(f"tianyi.models.{args.model}.infer").load()
+    if model_package == "tianyi.models":
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
+    tokenizer, model = import_module(f"{model_package}.{args.model}.infer").load()
     rows = []
     for pos, (index, ids) in enumerate(islice(examples(tokenizer, parquet), 100)):
         seed = 42 + pos
         inputs, targets = mask_spans(ids, seed, tokenizer)
-        labels = torch.tensor([targets], device="cuda")
+        labels = torch.tensor([targets], device=model.device)
         logits = model(
-            input_ids=torch.tensor([inputs], device="cuda"), labels=labels
+            input_ids=torch.tensor([inputs], device=model.device), labels=labels
         ).logits.float()
         loss = cross_entropy(logits[0], labels[0], reduction="sum")
         rows.append(

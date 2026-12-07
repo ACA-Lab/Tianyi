@@ -753,6 +753,14 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
         shift
         ;;
+    --t5-span-nll)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/lightx2v-wan:/opt/tianyi/parquet19:/opt/tianyi/mmlu:/workspace)
+        shift
+        ;;
     --mmlu)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/mmlu:/workspace)
