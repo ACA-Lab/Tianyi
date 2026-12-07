@@ -36,6 +36,7 @@ def main():
             "balloon_art_diffusion",
             "boogu_image_01_turbo",
             "boreal_qwen_image",
+            "canopus_flux_face_realism",
             "canopus_flux_ultrarealism_2",
             "city96_flux_dev_q4_k_s",
             "city96_flux_schnell_q4_k_s",
