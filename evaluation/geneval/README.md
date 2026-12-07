@@ -117,6 +117,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_infinity
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_v2_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_x3_4
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_x5_3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model protogen_x5_8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_1024px_aesthetic
