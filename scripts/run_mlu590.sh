@@ -1172,7 +1172,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/svdq-flux-fill:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
-    --imgedit-slow|--imgedit-fa2)
+    --imgedit-slow|--imgedit-fa2|--imgedit-fa2-451)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
@@ -1180,6 +1180,9 @@ case "${1:-}" in
             runtime+=(-e TIANYI_IMGEDIT_SLOW=1)
         else
             runtime+=(-e TIANYI_IMGEDIT_NATIVE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        fi
+        if [ "$1" = --imgedit-fa2-451 ]; then
+            runtime+=(-e PYTHONPATH=/opt/tianyi/flux2:/workspace)
         fi
         shift
         ;;
