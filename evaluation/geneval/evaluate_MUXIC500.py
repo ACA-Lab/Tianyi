@@ -72,6 +72,7 @@ def main():
             "flux_plushy_world",
             "flux_srpo_rank128_rq",
             "fofr_flux_80s_cyberpunk",
+            "future_diffusion",
             "half_illustration",
             "hasbulla",
             "hidream_i1_full_q4_k_m",
