@@ -413,6 +413,15 @@ RUN . /tmp/evaluator-sources.env \
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
     lmdb==1.6.2 pyarrow==19.0.1 pillow==12.3.0 pytorch-fid==0.3.0
 
+ARG PROJECTED_GAN_REVISION=e1c246b8bdce4fac3c2bfcb69df309fc27df9b86
+RUN root=/opt/tianyi/projected-gan \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/autonomousvision/projected-gan/tar.gz/$PROJECTED_GAN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/pg_modules/blocks.py' '*/pg_modules/networks_fastgan.py' '*/LICENCE'
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wikiart-metrics \
+    torchmetrics==1.5.2 torch-fidelity==0.3.0 lightning-utilities==0.11.9 pillow==10.4.0
+
 COPY fastgan.env /tmp/fastgan.env
 RUN . /tmp/fastgan.env \
     && package=/opt/tianyi/fastgan/huggan_fastgan \

@@ -6,7 +6,7 @@ import io
 import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import torch
 from PIL import Image
@@ -19,7 +19,8 @@ def fetch_references(style):
     rows = json.loads(manifest.read_text())
 
     def fetch(row):
-        with urlopen(row["url"], timeout=60) as response:
+        request = Request(row["url"], headers={"User-Agent": "Mozilla/5.0"})
+        with urlopen(request, timeout=60) as response:
             data = response.read()
         if hashlib.sha256(data).hexdigest() != row["sha256"]:
             raise ValueError(f"WikiArt reference changed: {row['url']}")
