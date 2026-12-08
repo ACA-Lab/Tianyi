@@ -36,5 +36,8 @@
     "num_skip_start_steps": 5,
     "offload": false
   },
-  "fps": 16
+  "fps": 16,
+  "writer": "videox",
+  "vbench_decoded_frames": 81,
+  "vbench_background_frame_batch": 1
 }
