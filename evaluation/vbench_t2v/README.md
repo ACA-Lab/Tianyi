@@ -71,6 +71,14 @@ The shared 16-dimension scorer measured 0.687881 on C500 and 0.676579 on A100.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_fun_v15_5b_inp
 ```
 
+AnimateDiff Motion LoRA v1.5.3 generates 16 frames at 6.25 fps per prompt.
+The same VBench scorer measured 0.707129 on C500 and 0.701200 on A100.
+[AnimateDiff inference](../../tianyi/platforms/MUXI_C500/animatediff_lora_v1_5_3/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_lora_v1_5_3
+```
+
 CineScale 1.3B generates one 17-frame clip per prompt at 1920 × 1088 and 15 fps. The CPU scorer checks all frames and reports `vbench_macro_mean_16_proxy_17f_1of5`. [CineScale inference](../../tianyi/platforms/MUXI_C500/cinescale_1_3b/README.md)
 
 ```sh
