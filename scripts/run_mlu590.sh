@@ -1402,6 +1402,12 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
+    --unipic2)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/unipic:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --versatile-diffusion)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

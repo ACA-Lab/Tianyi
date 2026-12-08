@@ -2325,4 +2325,13 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL --retry 3 "https://codeload.github.com/NJU-PCALab/DiP/tar.gz/$DIP_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/src'
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/unipic && mkdir -p "$root/unipicv2" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" transformers==4.55.0 \
+    && raw="https://raw.githubusercontent.com/SkyworkAI/UniPic/$UNIPIC_REV" \
+    && for module in pipeline_stable_diffusion_3_kontext transformer_sd3_kontext; do \
+        curl -fsSL --retry 3 "$raw/UniPic-2/unipicv2/$module.py" -o "$root/unipicv2/$module.py" || exit 1; \
+    done \
+    && curl -fsSL --retry 3 "$raw/LICENSE" -o "$root/unipicv2/LICENSE"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
