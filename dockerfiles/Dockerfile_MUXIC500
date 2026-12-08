@@ -493,6 +493,21 @@ RUN . /tmp/evaluator-sources.env \
     && tar -xf /tmp/dino.tar.gz -C /opt/dino --strip-components=1 --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
     && rm -rf /tmp/detectron /tmp/dino.tar.gz /tmp/evaluator-sources.env /tmp/requirements-vbench.txt /tmp/vbench-venv.txt
 
+ARG LEFFA_REVISION=05a259104b6927607776c7edb3e86b75406f20aa
+ARG LEFFA_DENSEPOSE_REVISION=1e3e13bbf607b54f62205c4c33922521822fb298
+RUN root=/opt/tianyi/leffa && source="Leffa-$LEFFA_REVISION" \
+    && mkdir -p "$root/source" "$root/densepose" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/franciszzj/Leffa/tar.gz/$LEFFA_REVISION" \
+        | tar -xz -C "$root/source" --strip-components=1 "$source/leffa" "$source/leffa_utils" "$source/LICENSE" \
+    && sed -i 's/cfg.MODEL.DEVICE = "cuda" if torch.cuda.is_available() else "cpu"/cfg.MODEL.DEVICE = "cpu"/' \
+        "$root/source/leffa_utils/densepose_predictor.py" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/detectron2/tar.gz/$LEFFA_DENSEPOSE_REVISION" -o /tmp/leffa-densepose.tgz \
+    && tar -xzf /tmp/leffa-densepose.tgz -C "$root/densepose" --strip-components=3 --wildcards '*/projects/DensePose/densepose' \
+    && tar -xOzf /tmp/leffa-densepose.tgz "detectron2-$LEFFA_DENSEPOSE_REVISION/LICENSE" > "$root/densepose/LICENSE" \
+    && rm /tmp/leffa-densepose.tgz \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        iopath==0.1.9 lvis==0.5.3 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 yacs==0.1.8
+
 COPY evaluator-sources.env /tmp/wam-sources.env
 RUN . /tmp/wam-sources.env \
     && root=/opt/tianyi/wam && mkdir -p "$root" \

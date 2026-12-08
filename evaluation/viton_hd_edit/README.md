@@ -19,3 +19,9 @@ Run CATVTON-FLUX beta on the same person, agnostic mask and unpaired garment as 
 ```sh
 python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model catvton_flux_beta
 ```
+
+Run Leffa on two person images per pair. The first provides the pose and the second provides the appearance. [C500 inference setup](../../tianyi/platforms/MUXI_C500/leffa/README.md)
+
+```sh
+python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model leffa
+```
