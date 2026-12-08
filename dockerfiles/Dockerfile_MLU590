@@ -2351,4 +2351,11 @@ RUN --mount=type=bind,source=rit_MLU590.patch,target=/tmp/rit_MLU590.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/rit_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==0.9.12
 
+RUN --mount=type=bind,source=spectral-forcing_MLU590.patch,target=/tmp/spectral-forcing_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/spectral-forcing && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/WeichenFan/Spectral_Forcing/tar.gz/$SPECTRAL_FORCING_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/denoiser.py' '*/model_jit.py' '*/util/model_util.py' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/spectral-forcing_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

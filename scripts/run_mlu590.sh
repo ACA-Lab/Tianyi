@@ -530,6 +530,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/rit:/opt/tianyi/rit/deps:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --spectral-forcing)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCHDYNAMO_DISABLE=1 -e TORCH_COMPILE_DISABLE=1
+            -e PYTHONPATH=/opt/tianyi/spectral-forcing:/workspace)
+        shift
+        ;;
     --dip-imagenet)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
