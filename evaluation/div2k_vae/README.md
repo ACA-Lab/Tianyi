@@ -15,4 +15,5 @@ and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
 ```sh
 python3 -m evaluation.div2k_vae.evaluate_MUXIC500 --model sdxl_vae_fp16_fix
+python3 -m evaluation.div2k_vae.evaluate_MUXIC500 --model sdxl_vae
 ```

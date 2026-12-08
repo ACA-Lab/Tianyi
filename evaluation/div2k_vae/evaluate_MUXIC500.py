@@ -6,18 +6,19 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+DIFFUSERS = {"sdxl_vae_fp16_fix": "diffusers-0.35", "sdxl_vae": "diffusers-0.37"}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("sdxl_vae_fp16_fix",))
+    parser.add_argument("--model", required=True, choices=DIFFUSERS)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "div2k-vae-muxic500"
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
-        "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/diffusers-0.35:/opt/tianyi/wam",
+        "TIANYI_MUXI_PYTHONPATH": f"/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/{DIFFUSERS[args.model]}:/opt/tianyi/wam",
     }
     subprocess.run(
         [
