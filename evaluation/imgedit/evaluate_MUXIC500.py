@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def main(
     models=(
         "whitebox_cartoonizer",
+        "anime_background_gan_hosoda",
         "anime_background_gan_miyazaki",
         "anime_background_gan_shinkai",
         "radames_instruct_pix2pix",

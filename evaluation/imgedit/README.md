@@ -22,14 +22,31 @@ Build the C500 image and set `MUXI_RENDER_DEVICE` as shown in the [White-box Car
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model whitebox_cartoonizer
 ```
 
-Run the same benchmark for either fixed-style AnimeBackgroundGAN model.
+Run the same benchmark for the fixed-style AnimeBackgroundGAN models.
 
 ```sh
+python3 evaluation/imgedit/evaluate_MUXIC500.py --model anime_background_gan_hosoda
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model anime_background_gan_miyazaki
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model anime_background_gan_shinkai
 ```
 
 These models use the same 50 samples and Judge protocol. Requests, generated images, raw scores, and metrics are saved in `outputs/<model>/imgedit50_muxic500/`.
+
+To repeat the paired Hosoda comparison, prepare the requests and generate the edits
+on C500. On the A100 host, score that output directory with the same Judge image used
+for the A100 model outputs.
+
+```sh
+# C500 host
+python3 -m evaluation.imgedit.evaluate_MUXIC500 \
+  --model anime_background_gan_hosoda --phase prepare --output-dir /path/to/hosoda
+python3 -m evaluation.imgedit.evaluate_MUXIC500 \
+  --model anime_background_gan_hosoda --phase generate --output-dir /path/to/hosoda
+
+# A100 host, with the generated output directory available locally
+TIANYI_OUTPUT_DIR=/path/to/hosoda bash scripts/run_a100.sh \
+  a100-cu124-imgedit-eval python -m evaluation.imgedit._judge
+```
 
 For instruction-guided editing with [Radames InstructPix2Pix on C500](../../tianyi/platforms/MUXI_C500/radames_instruct_pix2pix/README.md), use:
 

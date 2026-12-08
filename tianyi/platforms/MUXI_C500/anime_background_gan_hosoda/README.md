@@ -1,0 +1,22 @@
+# AnimeBackgroundGAN-Hosoda on MetaX C500
+
+Hosoda applies a fixed cartoon style to a photo. C500 and A100 use the same
+FP32 checkpoint and resize images whose long edge exceeds 1,280 pixels.
+[Model weights](https://huggingface.co/akiyamasho/AnimeBackgroundGAN-Hosoda/tree/088b541fd09b113b286fbd032b3ed3a77f5953ca)
+
+Build the shared C500 image, set `MUXI_RENDER_DEVICE` to the allocated render node,
+and place `input.jpg` in the input directory.
+
+```sh
+TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/anime_background_gan_hosoda/run.sh \
+  --image /assets/input.jpg --output /outputs/hosoda.png
+```
+
+The ImgEdit evaluation uses 50 fixed source images. The generator receives
+the image and the Judge receives the original editing instruction.
+The paired run scored **0.348** for C500 outputs and **0.346** for A100 outputs
+using the same A100 Judge. [ImgEdit evaluation](../../../../evaluation/imgedit/README.md)
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model anime_background_gan_hosoda
+```
