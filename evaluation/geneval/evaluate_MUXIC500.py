@@ -283,6 +283,7 @@ def main():
             "apple_sd2_base_cuda",
             "coreml_sd21_base_cuda",
             "linaqruf_anything_v3_0",
+            "orange_mixs_aom3a1b",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",
