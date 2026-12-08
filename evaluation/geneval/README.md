@@ -280,6 +280,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_cc0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mitsua_diffusion_one
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreambooth_avatar
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shirataki_mix
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_qw
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_z
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_live_3d
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_stickers
