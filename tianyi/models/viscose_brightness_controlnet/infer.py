@@ -59,7 +59,9 @@ def load_pipeline(config):
         safety_checker=None,
         **options,
     ).to("cuda:0")
-    pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config)
+    pipe.scheduler = UniPCMultistepScheduler.from_config(
+        pipe.scheduler.config, timestep_spacing="leading"
+    )
     return pipe
 
 
