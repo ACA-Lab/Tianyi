@@ -2573,4 +2573,16 @@ RUN root=/opt/tianyi/sana-video && mkdir -p "$root" \
         /opt/tianyi/pid/deps/tokenizers* /opt/tianyi/flux2/accelerate* /opt/tianyi/flux2/peft* \
         /opt/tianyi/magictime/deps/imageio* "$root/"
 
+RUN --mount=type=bind,source=hidream-o1_MLU590.patch,target=/tmp/hidream-o1_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/hidream-o1 && mkdir -p "$root/models" \
+    && source="https://raw.githubusercontent.com/HiDream-ai/HiDream-O1-Image/$HIDREAM_O1_REV" \
+    && for file in LICENSE models/__init__.py models/flash_scheduler.py models/fm_solvers_unipc.py models/pipeline.py models/qwen3_vl_transformers.py models/utils.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && sed -i 's/\r$//' "$root/models/pipeline.py" "$root/models/qwen3_vl_transformers.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hidream-o1_MLU590.patch \
+    && sed -i 's/@check_model_inputs$/@check_model_inputs()/' "$root/models/qwen3_vl_transformers.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" transformers==4.57.3
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

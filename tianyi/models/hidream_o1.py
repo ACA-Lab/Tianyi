@@ -4,8 +4,10 @@ import json
 from pathlib import Path
 
 import torch
+from huggingface_hub import snapshot_download
 from models.pipeline import DEFAULT_TIMESTEPS, generate_image
 from models.qwen3_vl_transformers import Qwen3VLForConditionalGeneration
+from PIL import Image
 from transformers import AutoProcessor
 
 from tianyi.models.modelscope_files import download_files
@@ -13,15 +15,23 @@ from tianyi.models.video_diffusion import read_requests
 
 
 @torch.inference_mode()
-def run(config_path, description, *, editing=False):
+def run(config_path, description, *, editing=False, device="cuda"):
     requests = read_requests(description, image_conditioned=editing)
     config = json.loads(config_path.read_text())
     if config["fp8_checkpoint"]:
         torch.set_num_threads(8)
-    checkpoint = download_files(**config["checkpoint"])
+    source = config["checkpoint"]
+    if "hf_revision" in source:
+        checkpoint = snapshot_download(
+            source["repo_id"],
+            revision=source["hf_revision"],
+            allow_patterns=list(source["files"]),
+        )
+    else:
+        checkpoint = download_files(**source)
     processor = AutoProcessor.from_pretrained(checkpoint, local_files_only=True)
     model = Qwen3VLForConditionalGeneration.from_pretrained(
-        checkpoint, torch_dtype=torch.bfloat16, device_map="cuda", local_files_only=True
+        checkpoint, torch_dtype=torch.bfloat16, device_map=device, local_files_only=True
     ).eval()
     if config["fp8_checkpoint"]:
         model.to(dtype=torch.bfloat16)
@@ -41,6 +51,8 @@ def run(config_path, description, *, editing=False):
             timesteps_list=timesteps,
             **sampling,
         )
+        if "output_size" in config:
+            image = image.resize(tuple(config["output_size"]), Image.Resampling.LANCZOS)
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         image.save(output)

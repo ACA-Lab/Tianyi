@@ -1,0 +1,55 @@
+--- a/models/pipeline.py
++++ b/models/pipeline.py
+@@ -328,7 +328,7 @@
+         noise_scale_schedule = [noise_scale_start]
+ 
+     torch.manual_seed(seed + 1)
+-    if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed + 1)
++    if torch.mlu.is_available(): torch.mlu.manual_seed_all(seed + 1)
+ 
+     def forward_once(sample, z_in, t_pixeldit, precomputed_image_embeds=None, precomputed_deepstack_image_embeds=None):
+         with torch.autocast(device.type, dtype=dtype, cache_enabled=False):
+--- a/models/qwen3_vl_transformers.py
++++ b/models/qwen3_vl_transformers.py
+@@ -906,7 +906,7 @@
+ 
+             # Per-layer memory logging (gated by DEBUG_MEM=1)
+             if _mem_debug and (layer_idx % 4 == 0 or layer_idx == len(self.layers) - 1):
+-                _a = torch.cuda.memory_allocated() / 1e9
++                _a = torch.mlu.memory_allocated() / 1e9
+                 _rank = int(_os.environ.get('RANK', 0))
+                 print(f"[MEM][rank{_rank}][decoder] layer {layer_idx:2d}/{len(self.layers)}: alloc={_a:.2f}GB", flush=True)
+ 
+@@ -921,7 +921,7 @@
+             if return_mid_results_layers is not None and layer_idx in return_mid_results_layers:
+                 mid_results.append(hidden_states)
+ 
+-        _a = torch.cuda.memory_allocated() / 1e9
++        _a = torch.mlu.memory_allocated() / 1e9
+         if _mem_debug:
+             _rank = int(_os.environ.get('RANK', 0))
+             print(f"[MEM][rank{_rank}][decoder] LOOP END: alloc={_a:.2f}GB, GC_used={_gc_count}/{len(self.layers)} layers", flush=True)
+@@ -1562,7 +1562,7 @@
+ 
+         if _mem_debug2:
+             _rank2 = int(_os2.environ.get('RANK', 0))
+-            _a = torch.cuda.memory_allocated() / 1e9
++            _a = torch.mlu.memory_allocated() / 1e9
+             print(f"[MEM][rank{_rank2}][_forward_gen] before decoder: alloc={_a:.2f}GB, "
+                   f"total_seq_len={total_seq_len}, batch={batch_size}, flash={use_flash_attn}", flush=True)
+ 
+@@ -1591,7 +1591,7 @@
+             if _mem_debug2:
+                 _rank2 = int(_os2.environ.get('RANK', 0))
+                 _mask_gb = attention_mask_4d.element_size() * attention_mask_4d.numel() / 1e9
+-                _a = torch.cuda.memory_allocated() / 1e9
++                _a = torch.mlu.memory_allocated() / 1e9
+                 print(f"[MEM][rank{_rank2}][_forward_gen] attn_mask_4d: shape={list(attention_mask_4d.shape)}, "
+                       f"size={_mask_gb:.3f}GB, alloc={_a:.2f}GB", flush=True)
+ 
+@@ -2106,3 +2106,5 @@
+             model_kwargs["encoder_outputs"] = _expand_dict_for_generation(model_kwargs["encoder_outputs"])
+ 
+         return input_ids, model_kwargs
++
++from tianyi.platforms.MLU_590.hidream_o1_image.mlu_attention import flash_attn_func as _flash_attn_func
