@@ -266,6 +266,7 @@ def main():
             "something_v2",
             "ssd_1b",
             "ssd_1b_anime_v2",
+            "stable_cascade",
             "stable_diffusion_3_5_large",
             "small_sd",
             "stable_diffusion_v1_4",

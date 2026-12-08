@@ -259,6 +259,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model supermarionation
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tencent_flux_mini
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tiny_sd
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_sd
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_cascade
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model umeairt_flux_modern_pixel_art
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model super_cereal_sdxl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model taiyi_sd_xl_3_5b
