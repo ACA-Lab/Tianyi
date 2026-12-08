@@ -1,6 +1,7 @@
 """Generate and score 100 class-conditioned ImageNet samples on MetaX C500."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -11,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", choices=("dip_imagenet", "mar_base", "terdit_600m"), required=True
+        "--model",
+        choices=("dip_imagenet", "mar_base", "sit_xl_internal_guidance", "terdit_600m"),
+        required=True,
     )
     parser.add_argument(
         "--output-dir", type=Path, default=Path("outputs/imagenet_class_fid")
@@ -19,6 +22,9 @@ def main():
     args = parser.parse_args()
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
     model_dir = ROOT / "tianyi/platforms/MUXI_C500" / args.model
+    config = ROOT / "tianyi/models" / args.model / "config.json"
+    options = json.loads(config.read_text()) if config.is_file() else {}
+    batch_size = options.get("imagenet_class_fid", {}).get("batch_size", 32)
     subprocess.run(
         [
             model_dir / "run.sh",
@@ -33,7 +39,7 @@ def main():
         env=env,
     )
     scorer_paths = ["/opt/tianyi/clean-fid", "/opt/tianyi/wam"]
-    if args.model in ("mar_base", "terdit_600m"):
+    if args.model in ("mar_base", "sit_xl_internal_guidance", "terdit_600m"):
         scorer_paths.reverse()
     scorer_paths.append("/opt/tianyi/vbench-runtime/lib/python3.10/site-packages")
     env["TIANYI_MUXI_PYTHONPATH"] = ":".join(scorer_paths)
@@ -44,7 +50,14 @@ def main():
         env=env,
     )
     subprocess.run(
-        [launcher, "--cpu", "-m", "evaluation.imagenet_class_fid.score"],
+        [
+            launcher,
+            "--cpu",
+            "-m",
+            "evaluation.imagenet_class_fid.score",
+            "--batch-size",
+            str(batch_size),
+        ],
         check=True,
         env=env,
     )
