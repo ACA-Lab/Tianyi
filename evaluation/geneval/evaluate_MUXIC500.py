@@ -288,6 +288,7 @@ def main():
             "xlabs_flux_realism_lora",
             "yuzu_lemon_chai_latte_v9_5",
             "z_anime",
+            "zb_tech_text_to_image",
             "z_image",
             "z_image_fun_distill_4step",
             "z_image_turbo",
