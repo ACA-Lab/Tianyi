@@ -2341,4 +2341,14 @@ RUN . /tmp/model-sources.env \
           "$source/stabledelight/__init__.py" "$source/stabledelight/system/pipeline_yoso_delight.py" \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
 
+RUN --mount=type=bind,source=rit_MLU590.patch,target=/tmp/rit_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/rit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/lezhang7/RiT/tar.gz/$RIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards --no-wildcards-match-slash \
+          '*/denoiser.py' '*/model.py' '*/rae_decoder.py' '*/util' \
+          '*/decoder_config/dinov2_small' '*/stats/RAE_DINOv2_small' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/rit_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==0.9.12
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
