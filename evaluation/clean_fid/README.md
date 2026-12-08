@@ -10,6 +10,7 @@ For the following C500 evaluations, build the shared image and set `MUXI_RENDER_
 
 ```bash
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model cfm_cifar10_32
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_anime_faces_64
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_cifar10_demo
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpm_colage
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ddpo_aesthetic_celebahq
