@@ -63,6 +63,7 @@ def main(
         "umo_omnigen2",
         "yoso_delight",
         "qwen_image_edit_2509_fusion",
+        "qwen_edit_2509_workflow",
         "qwen_edit_relight",
         "qwen_edit_2509_photous",
         "qwen_edit_next_scene",
@@ -154,6 +155,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "qwen_edit_2509_workflow": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "lbm_relighting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "instructir": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "maxim_s3_sidd": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",

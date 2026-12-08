@@ -114,6 +114,12 @@ Run [Qwen-Image-Edit-2509-Fusion on C500](../../tianyi/platforms/MUXI_C500/qwen_
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit_2509_fusion
 ```
 
+Run the [Qwen Edit 2509 Workflow on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2509_workflow/README.md) with its BF16 base and full-frame DiffSynth ControlNet.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2509_workflow
+```
+
 Run [Qwen Image Edit 2509 Relight on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_relight/README.md) with the Relight and 8-step Lightning adapters.
 
 ```sh
