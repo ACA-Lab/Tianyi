@@ -2188,4 +2188,7 @@ RUN --mount=type=bind,source=leffa_MLU590.patch,target=/tmp/leffa_MLU590.patch \
         cloudpickle==3.1.2 fvcore==0.1.5.post20221221 iopath==0.1.10 portalocker==4.3.2 \
         pycocotools==2.0.11 tabulate==0.10.0 termcolor==3.3.0 yacs==0.1.8
 
+RUN --mount=type=bind,source=comfyui-ltx-split-fp8_MLU590.patch,target=/tmp/comfyui-ltx-split-fp8_MLU590.patch \
+    patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-ltx-split-fp8_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

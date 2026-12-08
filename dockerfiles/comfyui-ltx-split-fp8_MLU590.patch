@@ -1,0 +1,114 @@
+--- a/comfy/ldm/lightricks/av_model.py
++++ b/comfy/ldm/lightricks/av_model.py
+@@ -21,0 +22,2 @@
++from tianyi.platforms.MLU_590.ltx_split_fp8 import cast_modulation
++
+@@ -66 +68 @@
+-            table_values = scale_shift_table[indices].unsqueeze(0).unsqueeze(0).to(device=self.data.device, dtype=self.data.dtype)
++            table_values = cast_modulation(scale_shift_table[indices].unsqueeze(0).unsqueeze(0), self.data)
+@@ -73,3 +75 @@
+-        table_values = scale_shift_table[indices].unsqueeze(0).unsqueeze(0).to(
+-            device=self.data.device, dtype=self.data.dtype
+-        )
++        table_values = cast_modulation(scale_shift_table[indices].unsqueeze(0).unsqueeze(0), self.data)
+@@ -215 +215 @@
+-            scale_shift_table[indices].unsqueeze(0).unsqueeze(0).to(device=timestep.device, dtype=timestep.dtype)
++            cast_modulation(scale_shift_table[indices].unsqueeze(0).unsqueeze(0), timestep)
+@@ -253 +253 @@
+-                attention_mask, transformer_options,
++                attention_mask, transformer_options, modulation_cast=cast_modulation,
+@@ -1045 +1045,3 @@
+-        vx = super()._process_output(vx, v_embedded_timestep, keyframe_idxs, **kwargs)
++        vx = super()._process_output(
++            vx, v_embedded_timestep, keyframe_idxs, modulation_cast=cast_modulation, **kwargs
++        )
+@@ -1049 +1051 @@
+-            self.audio_scale_shift_table[None, None].to(device=a_embedded_timestep.device, dtype=a_embedded_timestep.dtype)
++            cast_modulation(self.audio_scale_shift_table[None, None], a_embedded_timestep)
+--- a/comfy/ldm/lightricks/embeddings_connector.py
++++ b/comfy/ldm/lightricks/embeddings_connector.py
+@@ -5,0 +6 @@
++from tianyi.platforms.MLU_590.ltx_split_fp8 import cast_modulation
+@@ -287 +288,2 @@
+-                self.learnable_registers.to(hidden_states), (num_registers_duplications, 1)
++                cast_modulation(self.learnable_registers, hidden_states),
++                (num_registers_duplications, 1),
+--- a/comfy/ldm/lightricks/model.py
++++ b/comfy/ldm/lightricks/model.py
+@@ -596 +596 @@
+-    attention_mask=None, transformer_options={},
++    attention_mask=None, transformer_options={}, *, modulation_cast=None,
+@@ -603,0 +604,5 @@
++    table_view = prompt_scale_shift_table[None, None]
++    if modulation_cast is None:
++        table_view = table_view.to(device=x.device, dtype=x.dtype)
++    else:
++        table_view = modulation_cast(table_view, x)
+@@ -605 +610 @@
+-        prompt_scale_shift_table[None, None].to(device=x.device, dtype=x.dtype)
++        table_view
+@@ -1417 +1422 @@
+-    def _process_output(self, x, embedded_timestep, keyframe_idxs, **kwargs):
++    def _process_output(self, x, embedded_timestep, keyframe_idxs, *, modulation_cast=None, **kwargs):
+@@ -1420,3 +1425,6 @@
+-        scale_shift_values = (
+-            self.scale_shift_table[None, None].to(device=x.device, dtype=x.dtype) + embedded_timestep[:, :, None]
+-        )
++        table_view = self.scale_shift_table[None, None]
++        if modulation_cast is None:
++            table_view = table_view.to(device=x.device, dtype=x.dtype)
++        else:
++            table_view = modulation_cast(table_view, x)
++        scale_shift_values = table_view + embedded_timestep[:, :, None]
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -19,0 +20 @@
++from tianyi.platforms.MLU_590.ltx_split_fp8 import cast_weight
+@@ -430 +431 @@
+-        bias = bias.to(dtype=bias_dtype)
++        bias = cast_weight(bias, bias_dtype)
+@@ -435 +435,0 @@
+-        weight = weight.to(dtype=dtype)
+@@ -437 +437,3 @@
+-            weight = weight.dequantize()
++            weight = weight.to(dtype=dtype).dequantize()
++        else:
++            weight = cast_weight(weight, dtype)
+--- a/comfy/sd.py
++++ b/comfy/sd.py
+@@ -2380,2 +2380,11 @@
+-    if dtype is None:
+-        unet_dtype = model_management.unet_dtype(model_params=parameters, supported_dtypes=unet_weight_dtype, weight_dtype=weight_dtype)
++    if model_options.get("ltx_split_fp8"):
++        if weight_dtype != torch.float8_e4m3fn or model_config.quant_config is not None:
++            raise RuntimeError("Expected a plain E4M3FN LTXAV split model")
++        if not isinstance(model_config, comfy.supported_models.LTXAV):
++            raise RuntimeError("The split checkpoint did not identify as LTXAV")
++        if not model_management.should_use_bf16(load_device):
++            raise RuntimeError("LTXAV E4M3FN requires BF16 denoiser compute")
++        # A100 selected these dtypes under its weight-memory policy. Fix the
++        # same selection on MLU without changing the UNETLoader widget.
++        unet_dtype = torch.float8_e4m3fn
++        manual_cast_dtype = torch.bfloat16
+@@ -2383,6 +2392,9 @@
+-        unet_dtype = dtype
+-
+-    if model_config.quant_config is not None:
+-        manual_cast_dtype = model_management.unet_manual_cast(None, load_device, model_config.supported_inference_dtypes)
+-    else:
+-        manual_cast_dtype = model_management.unet_manual_cast(unet_dtype, load_device, model_config.supported_inference_dtypes)
++        if dtype is None:
++            unet_dtype = model_management.unet_dtype(model_params=parameters, supported_dtypes=unet_weight_dtype, weight_dtype=weight_dtype)
++        else:
++            unet_dtype = dtype
++
++        if model_config.quant_config is not None:
++            manual_cast_dtype = model_management.unet_manual_cast(None, load_device, model_config.supported_inference_dtypes)
++        else:
++            manual_cast_dtype = model_management.unet_manual_cast(unet_dtype, load_device, model_config.supported_inference_dtypes)
+@@ -2408,0 +2421,5 @@
++    if (os.environ.get("TIANYI_MLU_LTX_SPLIT_FP8") == "1" and model_management.is_mlu() and
++            os.path.basename(unet_path) == "10Eros_v1_fp8_model.safetensors"):
++        if model_options.get("dtype") is not None or model_options.get("fp8_optimizations"):
++            raise RuntimeError("The LTXAV split denoiser requires default loader options")
++        model_options = dict(model_options, ltx_split_fp8=True)
