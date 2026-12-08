@@ -1170,3 +1170,13 @@ RUN root=/opt/tianyi/dreamcube && mkdir -p "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/dreamcube-inference.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" opencv-python-headless==4.9.0.80 \
     && rm /tmp/dreamcube-inference.patch
+
+COPY model-sources.env monst3r-inference-imports.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/monst3r && mkdir -p "$root/croco" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/junyi42/monst3r/tar.gz/$MONST3R_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/dust3r' '*/LICENSE' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/junyi42/croco/tar.gz/$MONST3R_CROCO_REVISION" \
+        | tar -xz -C "$root/croco" --strip-components=1 --wildcards '*/models' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/monst3r-inference-imports.patch \
+    && rm /tmp/model-sources.env /tmp/monst3r-inference-imports.patch
