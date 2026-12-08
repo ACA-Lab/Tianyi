@@ -27,15 +27,19 @@ def crop_reference(path):
         return image.crop((left, top, left + width, top + height))
 
 
-def run_control_workflow(model_dir, description, prepare_controls):
+def run_control_workflow(
+    model_dir, description, prepare_controls, *, custom_nodes=None, server_args=None
+):
     requests = image_requests(description)
     config = json.loads((model_dir / "config.json").read_text())
     graph = json.loads((model_dir / "workflow.json").read_text())
     with TemporaryDirectory() as directory:
         work = Path(directory)
-        prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
+        prepare_workspace(
+            work, config["models"], custom_nodes=custom_nodes or config["custom_nodes"]
+        )
         controls = prepare_controls(requests, work / "input", config)
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(work, server_args or config["server_args"]) as server:
             for index, (request, (reference, clip)) in enumerate(
                 zip(requests, controls, strict=True)
             ):

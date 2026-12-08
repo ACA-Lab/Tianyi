@@ -63,6 +63,12 @@ CogVideoX1.5 Prompt Camera Motion applies its camera adapter to the same 15 imag
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cogvideox_camera_motion
 ```
 
+LTX-Video 0.9.7 Depth converts each of the 15 reference images to a static depth clip. Its ten VBench judges run on CPU and check all 17 frames per clip. [Depth inference](../../tianyi/platforms/MUXI_C500/ltx097_depth_control/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx097_depth_control
+```
+
 LTX-2.3 Distilled generates 121 frames at 24 fps for each of the same 15 pairs. Its ten VBench judges run on C500.
 
 ```sh

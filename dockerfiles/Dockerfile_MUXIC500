@@ -143,6 +143,7 @@ RUN printf '%s  %s\n' c4896028921d737dfa55d535ffd48bb19b253c778afcb1f45b0598434b
 ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/93810483a4739a1588236919a3128d3070244146 /tmp/comfyui-0.37.tar.gz
 ADD https://codeload.github.com/city96/ComfyUI-GGUF/tar.gz/6ea2651e7df66d7585f6ffee804b20e92fb38b8a /tmp/comfyui-gguf.tar.gz
 ADD https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/61ee82b23b18b6d7665c665bef47dbc270215f7d /tmp/comfyui-ltxvideo.tar.gz
+ADD https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/4d907bee61e92c2e65af3bd6383a4e4d356126d1 /tmp/comfyui-video-helper.tar.gz
 COPY layerstyle.env layerstyle_geometry.py /tmp/
 RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13e651af /tmp/comfyui-0.37.tar.gz | sha256sum -c - \
     && printf '%s  %s\n' 688126d5c2b8c4ff061f56b23c3c6791ac01dc366e98d41ef1aaef374c36f283 /tmp/comfyui-gguf.tar.gz | sha256sum -c - \
@@ -163,11 +164,15 @@ RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13
     gguf==0.13.0 kornia==0.7.2 kornia-rs==0.1.9
 
 RUN node=/opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode \
-    && mkdir -p "$node" \
+    && depth=/opt/tianyi/ltx097-depth-nodes \
+    && mkdir -p "$node" "$depth/LTXVideo" "$depth/VideoHelperSuite" \
     && tar -xzf /tmp/comfyui-ltxvideo.tar.gz --strip-components=1 -C "$node" --wildcards \
         '*/LICENSE' '*/nodes_registry.py' '*/tiled_vae_decode.py' \
     && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import tiled_vae_decode' > "$node/__init__.py" \
-    && rm /tmp/comfyui-ltxvideo.tar.gz \
+    && tar -xzf /tmp/comfyui-ltxvideo.tar.gz --strip-components=1 -C "$depth/LTXVideo" \
+    && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import decoder_noise, easy_samplers, stg' > "$depth/LTXVideo/__init__.py" \
+    && tar -xzf /tmp/comfyui-video-helper.tar.gz --strip-components=1 -C "$depth/VideoHelperSuite" \
+    && rm /tmp/comfyui-ltxvideo.tar.gz /tmp/comfyui-video-helper.tar.gz \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/av-17.1 av==17.1.0
 
 ADD https://codeload.github.com/calcuis/gguf/tar.gz/cb433968a4d42c59fc344d659ad94200b6c16689 /tmp/calcuis-gguf.tar.gz

@@ -17,6 +17,7 @@ def main():
         choices=(
             "ati",
             "cogvideox_camera_motion",
+            "ltx097_depth_control",
             "ltx23_distilled_diffusers_i2v",
             "phantom_wan_1_3b",
             "remade_deflate",
