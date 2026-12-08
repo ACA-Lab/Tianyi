@@ -1,0 +1,135 @@
+--- a/common/distributed/basic.py
++++ b/common/distributed/basic.py
+@@ -38,5 +38,5 @@
+     Get current rank device.
+     """
+-    return torch.device("cuda", get_local_rank())
++    return torch.device("mlu", get_local_rank())
+
+
+--- a/generate.py
++++ b/generate.py
+@@ -127,5 +127,6 @@
+
+         if device in [get_device(), "cuda"]:
+-            self.dit.to(get_device())
++            # A100 40 GB adaptation: retain weights, run the DiT in BF16.
++            self.dit.to(device=get_device(), dtype=torch.bfloat16)
+
+         # Print model size.
+@@ -143,5 +144,5 @@
+         # Load vae checkpoint.
+         state = torch.load(
+-            self.config.vae.checkpoint, map_location=get_device(), mmap=True
++            self.config.vae.checkpoint, map_location="cpu", mmap=True
+         )
+         self.vae.load_state_dict(state)
+@@ -282,6 +283,5 @@
+
+                     gc.collect()            
+-                    torch.cuda.empty_cache()  
+-                    torch.cuda.ipc_collect() 
++                    torch.mlu.empty_cache()
+                     # Generate samples as a list of [C T H W] or [C H W].
+                     samples = self.inference(
+@@ -357,4 +357,5 @@
+
+     @torch.no_grad()
++    @torch.autocast(device_type="mlu", dtype=torch.bfloat16)
+     def inference(
+         self,
+--- a/models/dit/attention.py
++++ b/models/dit/attention.py
+@@ -4,5 +4,4 @@
+ import torch.nn.functional as F
+
+-from common.mfu.utils import get_device_infos
+
+
+@@ -11,60 +10,21 @@
+                            dropout_p=0.0, softmax_scale=None,
+                            causal=False, **kwargs):
+-    """Pure-PyTorch SDPA replacement for flash_attn_varlen_func.
++    """Run each packed sequence with PyTorch SDPA entirely on MLU."""
++    assert q.device.type == k.device.type == v.device.type == "mlu"
++    q_offsets = cu_seqlens_q.to("cpu").tolist()
++    k_offsets = cu_seqlens_k.to("cpu").tolist()
++    output = []
++    for qs, qe, ks, ke in zip(q_offsets[:-1], q_offsets[1:], k_offsets[:-1], k_offsets[1:]):
++        block = F.scaled_dot_product_attention(
++            q[qs:qe].transpose(0, 1)[None],
++            k[ks:ke].transpose(0, 1)[None],
++            v[ks:ke].transpose(0, 1)[None],
++            dropout_p=dropout_p, is_causal=causal, scale=softmax_scale,
++        )[0].transpose(0, 1)
++        output.append(block)
++    return torch.cat(output, dim=0)
+
+-    Unpacks variable-length packed sequences, runs torch SDPA with a padding
+-    mask, then repacks.  q/k/v: (total, num_heads, head_dim).
+-    """
+-    batch = cu_seqlens_q.shape[0] - 1
+-    H, D = q.shape[1], q.shape[2]
+-    device, dtype = q.device, q.dtype
+-    scale = softmax_scale or (D ** -0.5)
+-
+-    q_pad = q.new_zeros(batch, max_seqlen_q, H, D)
+-    k_pad = k.new_zeros(batch, max_seqlen_k, H, D)
+-    v_pad = v.new_zeros(batch, max_seqlen_k, H, D)
+-    # True = valid token (attend), False = padding (ignore)
+-    mask = torch.zeros(batch, 1, 1, max_seqlen_k, device=device, dtype=torch.bool)
+-
+-    for i in range(batch):
+-        sq = (cu_seqlens_q[i + 1] - cu_seqlens_q[i]).item()
+-        sk = (cu_seqlens_k[i + 1] - cu_seqlens_k[i]).item()
+-        q_pad[i, :sq] = q[cu_seqlens_q[i]:cu_seqlens_q[i + 1]]
+-        k_pad[i, :sk] = k[cu_seqlens_k[i]:cu_seqlens_k[i + 1]]
+-        v_pad[i, :sk] = v[cu_seqlens_k[i]:cu_seqlens_k[i + 1]]
+-        mask[i, 0, 0, :sk] = True
+-
+-    # SDPA expects (B, H, S, D)
+-    out = F.scaled_dot_product_attention(
+-        q_pad.transpose(1, 2),
+-        k_pad.transpose(1, 2),
+-        v_pad.transpose(1, 2),
+-        attn_mask=mask,
+-        dropout_p=dropout_p,
+-        scale=scale,
+-        is_causal=causal,
+-    ).transpose(1, 2)  # (B, max_q, H, D)
+-
+-    out_packed = torch.zeros_like(q)
+-    for i in range(batch):
+-        sq = (cu_seqlens_q[i + 1] - cu_seqlens_q[i]).item()
+-        out_packed[cu_seqlens_q[i]:cu_seqlens_q[i + 1]] = out[i, :sq]
+-    return out_packed
+-
+-
+-try:
+-    gpu_type, _ = get_device_infos()
+-    assert gpu_type == "H800"
+-    from flash_attn_hopper import flash_attn_varlen_func
+-
+-    USE_FA3 = True
+-except Exception:
+-    try:
+-        from flash_attn import flash_attn_varlen_func
+-
+-        USE_FA3 = False
+-    except ImportError:
+-        flash_attn_varlen_func = _sdpa_varlen_fallback
+-        USE_FA3 = False
++flash_attn_varlen_func = _sdpa_varlen_fallback
++USE_FA3 = False
+
+ from torch import nn
+--- a/main.py
++++ b/main.py
+@@ -23,4 +23,7 @@
+ # Require this for mp.spawn (async ndtimeline) to work.
+ if __name__ == "__main__":
++    from tianyi.platforms.MLU_590.precision import set_precision
++
++    set_precision()
+     # Load config.
+     config = load_config(argv[1], argv[2:])

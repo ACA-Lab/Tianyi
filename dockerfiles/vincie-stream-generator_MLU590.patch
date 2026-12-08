@@ -1,0 +1,14 @@
+--- a/transformers_stream_generator/main.py
++++ b/transformers_stream_generator/main.py
+@@ -1,2 +1,3 @@
++from transformers.generation.beam_search import BeamSearchScorer, ConstrainedBeamSearchScorer
+ from transformers import (
+     GenerationConfig,
+@@ -5,7 +6,5 @@
+     StoppingCriteriaList,
+     DisjunctiveConstraint,
+-    BeamSearchScorer,
+     PhrasalConstraint,
+-    ConstrainedBeamSearchScorer,
+     PreTrainedModel,
+ )

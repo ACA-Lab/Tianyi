@@ -58,6 +58,8 @@ def main(benchmark="imgedit", description=__doc__, settings=None, dataset_option
     if (ROOT / sources).is_file():
         prepare.extend(["--source-descriptions", sources])
 
+    if benchmark == "imgedit" and options.get("imgedit_v2_2"):
+        prepare.append("--v2-2")
     if excluded:
         prepare.extend(["--exclude", *map(str, excluded)])
     subprocess.run(prepare, env=env, check=True)

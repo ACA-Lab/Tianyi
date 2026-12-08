@@ -2528,4 +2528,26 @@ RUN root=/opt/tianyi/brushedit && mkdir -p "$root/deps" \
     && ln -s /opt/tianyi/instantir/deps/transformers* /opt/tianyi/instantir/deps/tokenizers* \
         /opt/tianyi/instantir/deps/peft* /opt/tianyi/kdtalker/deps/huggingface_hub* "$root/deps/"
 
+RUN --mount=type=bind,source=vincie_MLU590.patch,target=/tmp/vincie_MLU590.patch \
+    --mount=type=bind,source=vincie-stream-generator_MLU590.patch,target=/tmp/vincie-stream-generator_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/vincie && encoder=/opt/tianyi/vincie-qwen && mkdir -p "$root" "$encoder" \
+    && source="VINCIE-$VINCIE_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ByteDance-Seed/VINCIE/tar.gz/$VINCIE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/main.py" "$source/generate.py" "$source/configs" \
+            "$source/common" "$source/models" "$source/data" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vincie_MLU590.patch \
+    && for name in configuration_qwen cpp_kernels modeling_qwen qwen_generation_utils tokenization_qwen; do \
+        curl -fsSL --retry 3 "https://huggingface.co/ByteDance-Seed/VINCIE-3B/resolve/$VINCIE_QWEN_REVISION/llm14b/$name.py" \
+            -o "$encoder/$name.py"; \
+    done \
+    && curl -fsSL --retry 3 "https://huggingface.co/Qwen/Qwen-14B/resolve/$QWEN14B_LICENSE_REVISION/LICENSE" -o "$encoder/LICENSE" \
+    && printf '%s\n' 'Tongyi Qianwen is licensed under the Tongyi Qianwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.' > "$encoder/Notice" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        rotary-embedding-torch==0.8.6 beartype==0.22.2 tiktoken==0.9.0 \
+        transformers-stream-generator==0.0.5 mediapy==1.2.6 ipython==8.32.0 matplotlib==3.10.9 tabulate==0.10.0 \
+    && ln -s /opt/tianyi/mapanything/deps/antlr4* /opt/tianyi/mapanything/deps/omegaconf* "$root/deps/" \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/vincie-stream-generator_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
