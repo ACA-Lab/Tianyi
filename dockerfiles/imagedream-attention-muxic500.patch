@@ -1,0 +1,32 @@
+--- a/imagedream_diffusers.py
++++ b/imagedream_diffusers.py
+@@ -10,3 +9,0 @@
+-# require xformers!
+-import xformers
+-import xformers.ops
+@@ -215,3 +212 @@
+-        out = xformers.ops.memory_efficient_attention(
+-            q, k, v, attn_bias=None, op=self.attention_op
+-        )
++        out = F.scaled_dot_product_attention(q, k, v)
+@@ -229,3 +224 @@
+-            out_ip = xformers.ops.memory_efficient_attention(
+-                q, k_ip, v_ip, attn_bias=None, op=self.attention_op
+-            )
++            out_ip = F.scaled_dot_product_attention(q, k_ip, v_ip)
+--- a/mv_unet.py
++++ b/mv_unet.py
+@@ -14,3 +13,0 @@
+-# require xformers!
+-import xformers
+-import xformers.ops
+@@ -202,3 +199 @@
+-        out = xformers.ops.memory_efficient_attention(
+-            q, k, v, attn_bias=None, op=self.attention_op
+-        )
++        out = F.scaled_dot_product_attention(q, k, v)
+@@ -216,3 +211 @@
+-            out_ip = xformers.ops.memory_efficient_attention(
+-                q, k_ip, v_ip, attn_bias=None, op=self.attention_op
+-            )
++            out_ip = F.scaled_dot_product_attention(q, k_ip, v_ip)

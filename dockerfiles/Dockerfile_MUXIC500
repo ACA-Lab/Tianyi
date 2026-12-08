@@ -1219,3 +1219,12 @@ RUN root=/opt/tianyi/wala \
         timm==0.9.16 einops==0.8.1 scipy==1.15.3 trimesh==4.5.3 pillow==11.3.0 \
         ftfy==6.3.1 wcwidth==0.2.13 \
     && rm /tmp/wala-inference.patch
+
+ARG IMAGEDREAM_DIFFUSERS_REVISION=3916e5568b2ee54ea8a81ce4961609158b2c464d
+COPY imagedream-attention-muxic500.patch /tmp/imagedream-attention-muxic500.patch
+RUN root=/opt/tianyi/imagedream-diffusers && mkdir -p "$root" \
+    && url="https://huggingface.co/dylanebert/multi-view-diffusion/resolve/$IMAGEDREAM_DIFFUSERS_REVISION" \
+    && curl -fsSL --retry 3 "$url/pipeline.py" -o "$root/imagedream_diffusers.py" \
+    && curl -fsSL --retry 3 "$url/unet/mv_unet.py" -o "$root/mv_unet.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/imagedream-attention-muxic500.patch \
+    && rm /tmp/imagedream-attention-muxic500.patch

@@ -13,11 +13,19 @@ from PIL import Image
 HERE = Path(__file__).parent
 
 
-def load_pipeline(config):
+def load_pipeline(config, unet_class=None):
     torch.set_num_threads(4)
     checkpoint = snapshot_download(**config["checkpoint"])
+    components = {}
+    if unet_class is not None:
+        components["unet"] = unet_class.from_pretrained(
+            checkpoint,
+            subfolder="unet",
+            torch_dtype=torch.float16,
+            local_files_only=True,
+        )
     return MVDreamPipeline.from_pretrained(
-        checkpoint, torch_dtype=torch.float16, local_files_only=True
+        checkpoint, torch_dtype=torch.float16, local_files_only=True, **components
     )
 
 
@@ -42,7 +50,7 @@ def generate(pipe, image, prompt, seed, sampling):
     return views[: sampling["num_frames"]]
 
 
-def main():
+def main(pipeline_loader=load_pipeline):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--image", type=Path)
@@ -68,7 +76,7 @@ def main():
         ]
     )
     config = json.loads((HERE / "config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = pipeline_loader(config)
     for request in requests:
         views = generate(
             pipe,

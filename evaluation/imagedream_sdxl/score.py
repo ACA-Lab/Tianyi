@@ -19,13 +19,15 @@ def rgb(path):
 
 
 @torch.inference_mode()
-def score(root, *, composited=False):
+def score(root, *, composited=False, device="cuda"):
     checkpoint = snapshot_download(
         repo_id="openai/clip-vit-large-patch14",
         revision="32bd64288804d66eefd0ccbe215aa642df71cc41",
         allow_patterns=["*.json", "merges.txt", "model.safetensors"],
     )
-    model = CLIPModel.from_pretrained(checkpoint, local_files_only=True).eval().cuda()
+    model = (
+        CLIPModel.from_pretrained(checkpoint, local_files_only=True).eval().to(device)
+    )
     processor = CLIPProcessor.from_pretrained(checkpoint, local_files_only=True)
     fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
     results = []
@@ -38,7 +40,7 @@ def score(root, *, composited=False):
         )
         images = [rgb(reference)]
         images.extend(rgb(views / f"{view:02d}.png") for view in range(4))
-        batch = processor(images=images, return_tensors="pt").to("cuda")
+        batch = processor(images=images, return_tensors="pt").to(device)
         features = model.get_image_features(**batch)
         features = torch.nn.functional.normalize(features.float(), dim=-1)
         values = (features[1:] @ features[0]).cpu().tolist()
@@ -66,4 +68,6 @@ if __name__ == "__main__":
         action="store_true",
         help="Score against the saved RGB condition",
     )
-    score(ROOT, composited=parser.parse_args().composited)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    args = parser.parse_args()
+    score(ROOT, composited=args.composited, device=args.device)
