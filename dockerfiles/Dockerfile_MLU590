@@ -2481,4 +2481,15 @@ RUN --mount=type=bind,source=lumina-mgpt_MLU590.patch,target=/tmp/lumina-mgpt_ML
         absl-py==2.3.1 fairscale==0.4.13 \
         pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.15.2
 
+ARG XVERSE_REVISION=65e2581aac0faffe4607881a10cc486186f6499d
+RUN --mount=type=bind,source=xverse_MLU590.patch,target=/tmp/xverse_MLU590.patch \
+    root=/opt/tianyi/xverse && mkdir -p "$root/deps" \
+    && source="XVerse-$XVERSE_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/XVerse/tar.gz/$XVERSE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src" "$source/LICENCE" \
+            "$source/inference_single_sample.py" "$source/train/config/XVerse_config_demo.yaml" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/xverse_MLU590.patch \
+    && ln -s /opt/tianyi/pid/deps/webdataset* /opt/tianyi/pid/deps/braceexpand* "$root/deps/" \
+    && ln -s /opt/tianyi/mapanything/deps/omegaconf* /opt/tianyi/mapanything/deps/antlr4* "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

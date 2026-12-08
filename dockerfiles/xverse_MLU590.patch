@@ -1,0 +1,160 @@
+--- a/inference_single_sample.py
++++ b/inference_single_sample.py
+@@ -20,3 +20,2 @@
+ import torch
+-import gradio as gr
+ import string
+@@ -28,4 +27,2 @@
+ from src.utils.data_utils import get_train_config, image_grid, pil2tensor, json_dump, pad_to_square, cv2pil, merge_bboxes
+-from eval.tools.face_id import FaceID
+-from eval.tools.florence_sam import ObjectDetector
+ import shutil
+@@ -43,3 +40,3 @@
+                    indexs, num_images, device, forward_hook_manager, num_inference_steps, *args):  # 新增 num_images 参数
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     # 使用传入的 num_images
+--- a/src/utils/gpu_momory_utils.py
++++ b/src/utils/gpu_momory_utils.py
+@@ -13,4 +13,4 @@
+     def _get_available_memory(self):
+-        total = torch.cuda.get_device_properties(0).total_memory
+-        reserved = torch.cuda.memory_reserved(0)
++        total = torch.mlu.get_device_properties(0).total_memory
++        reserved = torch.mlu.memory_reserved(0)
+         return total - reserved
+@@ -27,3 +27,3 @@
+                     del self._load_order[model]
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+                 if cache_model == None:
+@@ -37,14 +37,14 @@
+     def model_to_cuda(self, model):
+-        if torch.cuda.is_available():
++        if torch.mlu.is_available():
+             origin_device = model.device if hasattr(model, 'device') else torch.device('cpu')
+             if model not in self._registered_models:
+-                if torch.cuda.is_available():
+-                    if origin_device.type == 'cuda':
++                if torch.mlu.is_available():
++                    if origin_device.type == 'mlu':
+                         model.to('cpu')
+                     with torch.no_grad():
+-                        ori_cuda_memory = torch.cuda.memory_allocated()
+-                        model.to("cuda")
+-                        cuda_memory = torch.cuda.memory_allocated() - ori_cuda_memory
++                        ori_cuda_memory = torch.mlu.memory_allocated()
++                        model.to("mlu")
++                        cuda_memory = torch.mlu.memory_allocated() - ori_cuda_memory
+                         model.to(origin_device)
+-                        torch.cuda.empty_cache()
++                        torch.mlu.empty_cache()
+                     
+@@ -59,3 +59,3 @@
+             # print(f"required_mem: {required_mem}, available_mem: {available_mem}")
+-            if origin_device.type != 'cuda':
++            if origin_device.type != 'mlu':
+                 if available_mem - self.threshold_mem < required_mem:
+@@ -73,3 +73,3 @@
+                         # raise RuntimeError(f"Insufficient GPU memory. Required: {required_mem}, Available: {self._get_available_memory()}")
+-            model.to('cuda')
++            model.to('mlu')
+             self._load_order[model]['count'] += 1
+@@ -90,11 +90,11 @@
+             origin_device = model.device if hasattr(model, 'device') else torch.device('cpu')
+-            if torch.cuda.is_available():
+-                if origin_device.type == 'cuda':
++            if torch.mlu.is_available():
++                if origin_device.type == 'mlu':
+                     model.to('cpu')
+                 with torch.no_grad():
+-                    ori_cuda_memory = torch.cuda.memory_allocated()
+-                    model.to("cuda")
+-                    cuda_memory = torch.cuda.memory_allocated() - ori_cuda_memory
++                    ori_cuda_memory = torch.mlu.memory_allocated()
++                    model.to("mlu")
++                    cuda_memory = torch.mlu.memory_allocated() - ori_cuda_memory
+                     model.to(origin_device)
+-                    torch.cuda.empty_cache()
++                    torch.mlu.empty_cache()
+                 
+@@ -108,3 +108,3 @@
+                 def custom_forward(*args, **kwargs):      
+-                    if torch.cuda.is_available():
++                    if torch.mlu.is_available():
+                         available_mem = self._get_available_memory()
+@@ -112,6 +112,6 @@
+                         origin_device = model.device if hasattr(model, 'device') else self._origin_states[model]['origin_device']
+-                        if origin_device.type != 'cuda':
++                        if origin_device.type != 'mlu':
+                             if available_mem - self.threshold_mem < required_mem:
+                                 self._free_up_memory(required_mem)
+-                            # model.to('cuda')
++                            # model.to('mlu')
+                             
+@@ -131,7 +131,7 @@
+                                 )
+-                        args = tuple(arg.cuda() if isinstance(arg, torch.Tensor) and arg.device != 'cuda' else arg     
++                        args = tuple(arg.to('mlu') if isinstance(arg, torch.Tensor) and arg.device.type != 'mlu' else arg     
+                                    for arg in args)
+-                        kwargs = {k: v.cuda() if isinstance(v, torch.Tensor) and v.device != 'cuda' else v 
++                        kwargs = {k: v.to('mlu') if isinstance(v, torch.Tensor) and v.device.type != 'mlu' else v 
+                                 for k, v in kwargs.items()}
+-                        model.to('cuda')
++                        model.to('mlu')
+                         self._origin_states[model]['in_cuda'] = True
+--- a/src/flux/pipeline_tools.py
++++ b/src/flux/pipeline_tools.py
+@@ -26,8 +26,4 @@
+ from diffusers.pipelines.flux.pipeline_flux import FluxLoraLoaderMixin
+-from diffusers.models.transformers.transformer_flux import (
+-    USE_PEFT_BACKEND,
+-    scale_lora_layers,
+-    unscale_lora_layers,
+-    logger,
+-)
++from diffusers.models.transformers.transformer_flux import logger
++from diffusers.utils import USE_PEFT_BACKEND, scale_lora_layers, unscale_lora_layers
+ from diffusers import FluxTransformer2DModel, GGUFQuantizationConfig, BitsAndBytesConfig
+@@ -35,5 +31,2 @@
+ from peft.tuners.tuners_utils import BaseTunerLayer
+-from optimum.quanto import (
+-    freeze, quantize, QTensor, qfloat8, qint8, qint4, qint2,
+-)
+ import re
+@@ -465,2 +458,3 @@
+         if qtype.endswith("quanto"):
++            from optimum.quanto import freeze, quantize, qfloat8, qint8, qint4, qint2
+             if qtype == "int2-quanto":
+@@ -494,3 +488,3 @@
+                 freeze(pipe.text_encoder_2)
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+                 print("[Quantization] Finished")
+@@ -589,3 +583,3 @@
+         self.pipe.modulation_adapters = []
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+ 
+@@ -615,3 +609,3 @@
+         print(f"[load_dit_lora] load condition lora from {condition_ckpt_dir}")
+-        pipe.transformer.load_lora_adapter(condition_ckpt_dir, use_safetensors=True, adapter_name="condition", weight_name="pytorch_lora_weights_condition.safetensors") # TODO: check if they are trainable
++        pipe.transformer.load_lora_adapter(condition_ckpt_dir, prefix=None, use_safetensors=True, adapter_name="condition", weight_name="pytorch_lora_weights_condition.safetensors") # TODO: check if they are trainable
+     else:
+@@ -647,3 +641,3 @@
+         else:
+-            pipe.transformer.load_lora_adapter(ckpt_dir, use_safetensors=True, adapter_name="default", weight_name="pytorch_lora_weights.safetensors") # TODO: check if they are trainable
++            pipe.transformer.load_lora_adapter(ckpt_dir, prefix=None, use_safetensors=True, adapter_name="default", weight_name="pytorch_lora_weights.safetensors") # TODO: check if they are trainable
+     else:
+--- a/src/flux/transformer.py
++++ b/src/flux/transformer.py
+@@ -23,8 +23,5 @@
+     Transformer2DModelOutput,
+-    USE_PEFT_BACKEND,
+-    is_torch_version,
+-    scale_lora_layers,
+-    unscale_lora_layers,
+     logger,
+ )
++from diffusers.utils import USE_PEFT_BACKEND, is_torch_version, scale_lora_layers, unscale_lora_layers
+ import numpy as np
