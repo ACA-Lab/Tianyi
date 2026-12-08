@@ -2550,4 +2550,19 @@ RUN --mount=type=bind,source=vincie_MLU590.patch,target=/tmp/vincie_MLU590.patch
     && ln -s /opt/tianyi/mapanything/deps/antlr4* /opt/tianyi/mapanything/deps/omegaconf* "$root/deps/" \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/vincie-stream-generator_MLU590.patch
 
+ARG VIDTOME_REVISION=b87f024a28fdd0ce40251f7ad4b71351d6ab8eeb
+RUN --mount=type=bind,source=vidtome-outputs.patch,target=/tmp/vidtome-outputs.patch \
+    --mount=type=bind,source=vidtome_MLU590.patch,target=/tmp/vidtome_MLU590.patch \
+    root=/opt/tianyi/vidtome && mkdir -p "$root/vidtome" "$root/deps" \
+    && source="$HF_ENDPOINT/jadechoghari/VidToMe/resolve/$VIDTOME_REVISION" \
+    && for file in README.md config_utils.py controlnet_utils.py generate.py invert.py merge.py patch.py pnp_utils.py utils.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/vidtome/$file" || exit 1; \
+    done \
+    && patch --fuzz=0 -p1 -d "$root/vidtome" < /tmp/vidtome-outputs.patch \
+    && patch --fuzz=0 -p1 -d "$root/vidtome" < /tmp/vidtome_MLU590.patch \
+    && ln -s /opt/tianyi/zipmo/deps/av* /opt/tianyi/pid/deps/diffusers* \
+        /opt/tianyi/pid/deps/transformers* /opt/tianyi/pid/deps/tokenizers* \
+        /opt/tianyi/qwen-controlnet-union/accelerate* /opt/tianyi/magictime/deps/omegaconf* \
+        /opt/tianyi/mapanything/deps/antlr4* "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
