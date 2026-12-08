@@ -8,7 +8,7 @@ The archived run uses BF16, 50 flow-matching steps, guidance scale 6, TeaCache a
 bash tianyi/models/wan22_fun_a14b_reward_loras/run.sh --prompt 'a brown bear in the water' --seed 42 --output /outputs/wan22_fun_a14b_reward_loras/sample.mp4
 ```
 
-All 15 archived text-to-video clips decoded successfully. The mean across the 16 VBench dimensions was **0.682917**. Run the full protocol from the repository root. [Evaluation protocol](../../../evaluation/vbench_t2v/README.md)
+The A100 rerun with the author's encoder scored **0.681466** across all 16 VBench dimensions. Run the full protocol from the repository root. [Evaluation protocol](../../../evaluation/vbench_t2v/README.md)
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate.py --model wan22_fun_a14b_reward_loras

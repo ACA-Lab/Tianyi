@@ -22,6 +22,7 @@ FRAMES = {
     "wan21_fun_v11_14b_control": 49,
     "wan21_native_t2v_1_3b": 81,
     "wan21_t2v_1_3b": 81,
+    "wan22_fun_a14b_reward_loras": 81,
     "wan22_vace_fun_a14b": 81,
     "zeroscope_v2_576w": 24,
 }
@@ -56,6 +57,7 @@ def main():
         "ursa_06b_fsq320",
         "ursa_17b_fsq320",
         "wan21_native_t2v_1_3b",
+        "wan22_fun_a14b_reward_loras",
         "wan22_vace_fun_a14b",
     }
     wan = args.model == "wan21_t2v_1_3b"
