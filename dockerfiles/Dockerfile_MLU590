@@ -2518,4 +2518,14 @@ RUN --mount=type=bind,source=cat-tryoff-flux_MLU590.patch,target=/tmp/cat-tryoff
         -o "$root/tryoff_inference.py" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/cat-tryoff-flux.patch
 
+ARG BRUSHEDIT_REVISION=0f415c52aa306b5d53f5cb54045fba4fe521fed5
+RUN root=/opt/tianyi/brushedit && mkdir -p "$root/deps" \
+    && source="BrushEdit-$BRUSHEDIT_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/BrushEdit/tar.gz/$BRUSHEDIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" \
+            "$source/src/diffusers" "$source/app/src/brushedit_all_in_one_pipeline.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" accelerate==0.26.0 \
+    && ln -s /opt/tianyi/instantir/deps/transformers* /opt/tianyi/instantir/deps/tokenizers* \
+        /opt/tianyi/instantir/deps/peft* /opt/tianyi/kdtalker/deps/huggingface_hub* "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
