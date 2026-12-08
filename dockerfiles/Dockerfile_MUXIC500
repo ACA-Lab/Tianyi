@@ -1159,3 +1159,14 @@ RUN root=/opt/tianyi/lgm && mkdir -p "$root" \
         objprint==0.3.0 plyfile==1.1.5 roma==1.6.1 typeguard==4.4.4 tyro==1.0.16 \
     && cp /tmp/lgm-wheels/*LICENSE* "$root/" \
     && rm -rf /tmp/lgm-wheels
+
+ARG DREAMCUBE_REVISION=aa04a53c6542581b5b0a6faa575865d2d57b5243
+COPY dreamcube-inference.patch /tmp/
+RUN root=/opt/tianyi/dreamcube && mkdir -p "$root" \
+    && source="DreamCube-$DREAMCUBE_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Yukun-Huang/DreamCube/tar.gz/$DREAMCUBE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/app.py" "$source/models" \
+            "$source/utils" "$source/external" "$source/README.md" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dreamcube-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" opencv-python-headless==4.9.0.80 \
+    && rm /tmp/dreamcube-inference.patch
