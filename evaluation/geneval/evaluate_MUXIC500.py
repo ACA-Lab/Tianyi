@@ -24,6 +24,7 @@ def main():
             "a_certain_model",
             "a_certainty",
             "absolute_reality_v1_8_1",
+            "anime_detailer_xl_lora",
             "anime_pencil_diffusion",
             "animagine_xl_3_0",
             "animagine_xl_3_1",

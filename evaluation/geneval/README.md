@@ -30,6 +30,7 @@ For a submission smoke test, `--smoke` runs the same generation and scoring step
 Build the shared image using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md), then run:
 
 ```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_detailer_xl_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anime_pencil_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model absolute_reality_v1_8_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certainty
