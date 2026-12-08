@@ -46,6 +46,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model canopus_flux_ultrarealis
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cats_musical_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_v6
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clandestine_xl_1_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model comic_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model common_canvas_xl_c
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cool_japan_diffusion_2_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cool_japan_diffusion_for_learning_2_0

@@ -54,6 +54,7 @@ def main():
             "city96_flux_lite_8b_alpha_q4_k_s",
             "city96_qwen_image_q4_k_m",
             "clandestine_xl_1_0",
+            "comic_diffusion",
             "classic_anim_diffusion",
             "cornflower_v7",
             "common_canvas_xl_c",
