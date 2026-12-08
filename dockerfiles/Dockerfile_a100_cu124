@@ -5845,6 +5845,11 @@ LABEL io.github.aca-lab.tianyi.motionpro=1
 COPY lvd/sitecustomize.py /opt/tianyi/lvd/sitecustomize.py
 LABEL io.github.aca-lab.tianyi.lvd=1
 
+# Build Python extensions with GCC 10 and the Python 3.10 compiler flags.
+ARG CC=gcc-10
+ARG CXX=g++-10
+ARG LDCXXSHARED="g++-10 -pthread -shared"
+
 # DiGIT uses Fairseq's Python 3.10 extensions and DINOv2 attention.
 ARG DIGIT_REVISION=cd6d8ca30a89d88cd5e4173ed4ec4e5f0d9493a1
 ARG FAIRSEQ_REVISION=4a388e64cd646ed7d7ad8de8fae55df2b8eea91d
@@ -5858,8 +5863,7 @@ RUN root=/opt/tianyi/digit \
     && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/fairseq/tar.gz/$FAIRSEQ_REVISION" \
         | tar xz -C /tmp/fairseq --strip-components=1 \
     && "$py" -m pip install --no-deps --target /tmp/digit-build pip==23.3.2 setuptools==79.0.1 wheel==0.45.1 Cython==0.29.37 \
-    && PYTHONPATH=/tmp/digit-build CC=gcc-10 CXX=g++-10 LDCXXSHARED="g++-10 -pthread -shared" \
-        MAX_JOBS=2 env -u CUDA_HOME "$py" -m pip install \
+    && PYTHONPATH=/tmp/digit-build MAX_JOBS=2 env -u CUDA_HOME "$py" -m pip install \
         --no-build-isolation --no-deps --target "$root/deps" /tmp/fairseq \
         hydra-core==1.0.7 omegaconf==2.0.6 antlr4-python3-runtime==4.8 \
         cffi==1.17.1 pycparser==2.22 bitarray==2.9.3 sacrebleu==2.4.3 colorama==0.4.6 portalocker==2.10.1 tabulate==0.9.0 lxml==5.4.0 \
