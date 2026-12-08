@@ -14,6 +14,11 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
         shift
         ;;
+    --nvidia-harmonizer)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        shift
+        ;;
     --crypto-gan)
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)

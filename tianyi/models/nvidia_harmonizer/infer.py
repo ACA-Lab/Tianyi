@@ -4,7 +4,6 @@ import io
 from pathlib import Path
 
 import torch
-import transformer_engine.pytorch  # noqa: F401  # Registers the tex_ts operators.
 from huggingface_hub import hf_hub_download
 from PIL import Image
 from torchvision.transforms import functional as F
@@ -13,6 +12,8 @@ from tianyi.models.image_to_image import run_cli
 
 
 def load_model(config):
+    import transformer_engine.pytorch  # noqa: F401  # Registers tex_ts.
+
     path = hf_hub_download(**config["checkpoint"])
     model = torch.jit.load(path, map_location="cuda:0").eval()
     for node in model.graph.nodes():
@@ -35,12 +36,12 @@ def load_model(config):
 
 
 @torch.inference_mode()
-def edit(model, request, sampling):
+def edit(model, request, sampling, *, device="cuda:0"):
     with Image.open(request["image"]) as source:
         original = source.convert("RGB")
     resized = original.resize(sampling["input_size"], Image.Resampling.BILINEAR)
     tensor = F.normalize(F.to_tensor(resized), [0.5], [0.5])
-    tensor = tensor[None, :, None].to(device="cuda:0", dtype=torch.bfloat16)
+    tensor = tensor[None, :, None].to(device=device, dtype=torch.bfloat16)
     restored = model(tensor)
     if restored.shape != tensor.shape or not torch.isfinite(restored).all():
         raise ValueError(f"Invalid Harmonizer output for {request['image']}")
