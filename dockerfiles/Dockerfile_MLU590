@@ -2381,4 +2381,11 @@ RUN --mount=type=bind,source=pixeldit_MLU590.patch,target=/tmp/pixeldit_MLU590.p
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/kontext-tryon blend-modes==2.2.0
 
+ARG FLASHTALK_REVISION=2ba2e1e801d59a9f526212a5aae5d374db8f2978
+RUN --mount=type=bind,source=soulx-flashtalk_MLU590.patch,target=/tmp/soulx-flashtalk_MLU590.patch \
+    root=/opt/tianyi/soulx-flashtalk && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Soul-AILab/SoulX-FlashTalk/tar.gz/$FLASHTALK_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/generate_video.py' '*/flash_talk' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/soulx-flashtalk_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

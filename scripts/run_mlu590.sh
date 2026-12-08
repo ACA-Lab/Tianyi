@@ -991,6 +991,17 @@ case "${1:-}" in
             -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
         shift
         ;;
+    --soulx-flashtalk)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1
+            -e FLASHTALK_SOURCE=/opt/tianyi/soulx-flashtalk
+            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/multitalk/bin/ffmpeg
+            -e PYTHONPATH=/opt/tianyi/soulx-flashtalk:/opt/tianyi/multitalk/deps:/opt/tianyi/imgedit:/workspace
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
+        shift
+        ;;
     --meissonic)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/meissonic:/workspace)
