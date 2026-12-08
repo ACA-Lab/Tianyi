@@ -5,25 +5,22 @@ from pathlib import Path
 
 import torch
 from diffusers import FluxFillPipeline, FluxTransformer2DModel
-from huggingface_hub import hf_hub_download
 
 from tianyi.models.full_frame_inpainting import edit_full_frame
 from tianyi.models.image_to_image import run_cli
+from tianyi.models.modelscope_files import download_files
 
 
 def load_pipeline(config, *, offload_device=None):
-    repo = config["repo_id"]
-    revision = config["revision"]
-    path = hf_hub_download(repo, config["weight_name"], revision=revision)
+    snapshot = download_files(**config["base"])
     transformer = FluxTransformer2DModel.from_single_file(
-        path,
-        config=repo,
-        config_revision=revision,
+        str(snapshot / config["weight_name"]),
+        config=str(snapshot),
         subfolder="transformer",
         torch_dtype=torch.bfloat16,
     )
     pipe = FluxFillPipeline.from_pretrained(
-        repo, revision=revision, transformer=transformer, torch_dtype=torch.bfloat16
+        snapshot, transformer=transformer, torch_dtype=torch.bfloat16
     )
     offload = {"device": offload_device} if offload_device is not None else {}
     pipe.enable_model_cpu_offload(**offload)
