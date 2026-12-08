@@ -40,6 +40,7 @@ def main():
             "aura_flow_v0_2",
             "aura_flow_v0_3",
             "azzy",
+            "bad_artist",
             "balloon_art_diffusion",
             "bernini_diffusers",
             "boogu_image_01_turbo",
