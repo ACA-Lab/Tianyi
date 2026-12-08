@@ -2263,4 +2263,8 @@ RUN --mount=type=bind,source=digit_MLU590.patch,target=/tmp/digit_MLU590.patch \
     && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/hydra-digit_MLU590.patch \
     && rm -rf "$work"
 
+RUN root=/opt/tianyi/versatile-diffusion && mkdir -p "$root" \
+    && ln -s /opt/tianyi/pid/deps/transformers /opt/tianyi/pid/deps/transformers-4.57.1.dist-info \
+        /opt/tianyi/pid/deps/tokenizers /opt/tianyi/pid/deps/tokenizers-0.22.1.dist-info "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
