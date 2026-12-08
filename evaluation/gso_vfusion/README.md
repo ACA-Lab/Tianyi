@@ -7,7 +7,9 @@ C500 evaluation.
 
 ```sh
 python3 -m evaluation.gso_vfusion.evaluate_MUXIC500 --model vfusion3d
+python3 -m evaluation.gso_vfusion.evaluate_MUXIC500 --model jade_vfusion3d
 ```
 
-With the same evaluator, the A100 reference scored 0.033131 and the C500
-run scored 0.032911 on the five scans. Lower Chamfer-L1 is better.
+Both checkpoints have identical weights. With the same evaluator, the A100
+reference scored 0.033131 and the C500 meshes scored 0.032911 on the five
+scans for both checkpoints. Lower Chamfer-L1 is better.
