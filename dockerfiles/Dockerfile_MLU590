@@ -2358,4 +2358,11 @@ RUN --mount=type=bind,source=spectral-forcing_MLU590.patch,target=/tmp/spectral-
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/denoiser.py' '*/model_jit.py' '*/util/model_util.py' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/spectral-forcing_MLU590.patch
 
+RUN --mount=type=bind,source=facm_MLU590.patch,target=/tmp/facm_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/facm && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/FACM/tar.gz/$FACM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/sampler.py' '*/ldit' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/facm_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

@@ -1,5 +1,6 @@
 """Generate a class-conditioned ImageNet image with the 100-epoch stage-two FACM."""
 
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -9,10 +10,10 @@ from ldit.model_manager import ModelManager
 from PIL import Image
 from sampler import consistency_model_sampler
 
-from tianyi.models.imagenet_sampling import main
+from tianyi.models.imagenet_sampling import main as sample_classes
 
 
-def load_model():
+def load_model(*, device):
     torch.set_num_threads(8)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
@@ -39,16 +40,21 @@ def load_model():
     stats = torch.load(
         root / "latents_stats.pt", weights_only=False, map_location="cpu"
     )
-    return model.cuda().eval(), vae, stats["mean"].cuda(), stats["std"].cuda()
+    return (
+        model.to(device).eval(),
+        vae,
+        stats["mean"].to(device),
+        stats["std"].to(device),
+    )
 
 
 @torch.inference_mode()
-def generate(model, vae, mean, std, *, label, seed):
+def generate(model, vae, mean, std, *, label, seed, device):
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    getattr(torch, device).manual_seed_all(seed)
     np.random.seed(seed)
-    noise = torch.randn(1, 32, 16, 16, device="cuda")
-    labels = torch.tensor([label], device="cuda")
+    noise = torch.randn(1, 32, 16, 16, device=device)
+    labels = torch.tensor([label], device=device)
     latent = consistency_model_sampler(
         model, noise, labels, num_steps=2, cfg_scale=1.0, guidance_low=0.125
     )
@@ -61,5 +67,14 @@ def generate(model, vae, mean, std, *, label, seed):
     return Image.fromarray((rgb * 255).round().astype(np.uint8))
 
 
+def main(device="cuda"):
+    sample_classes(
+        partial(load_model, device=device),
+        partial(generate, device=device),
+        __doc__,
+        save=Image.Image.save,
+    )
+
+
 if __name__ == "__main__":
-    main(load_model, generate, __doc__, save=Image.Image.save)
+    main()

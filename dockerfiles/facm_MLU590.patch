@@ -1,0 +1,14 @@
+--- a/ldit/model_manager.py
++++ b/ldit/model_manager.py
+@@ -79 +79 @@
+-        ).cuda().eval()
++        ).mlu().eval()
+@@ -92 +92 @@
+-            posterior = self.model.encode(images.cuda())
++            posterior = self.model.encode(images.to("mlu"))
+@@ -98 +98 @@
+-            images = self.model.decode(z.cuda())
++            images = self.model.decode(z.to("mlu"))
+@@ -103 +103 @@
+-        images = self.model.decode(z.cuda())
++        images = self.model.decode(z.to("mlu"))
