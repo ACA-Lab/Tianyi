@@ -213,6 +213,7 @@ def main():
             "sdxl_dpo_turbo",
             "sdxl_flash",
             "sdxl_lightning_4step_unet",
+            "sdxl_refiner_0_9",
             "sdxl_yarn_art_style",
             "sdxs_1b",
             "sdxs_512_0_9",

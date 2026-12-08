@@ -42,7 +42,7 @@
     ]
   },
   "sampling": {
-    "generator_device": "cuda:0",
+    "generator_device": "cpu",
     "base_sampling": {
       "num_inference_steps": 50,
       "width": 1024,
