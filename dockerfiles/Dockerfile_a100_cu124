@@ -6432,6 +6432,7 @@ COPY stepvideo-ti2v-a100.patch /tmp/
 RUN root=/opt/tianyi/stepvideo-ti2v \
     && git init -q "$root" \
     && git -C "$root" remote add origin https://github.com/stepfun-ai/Step-Video-TI2V.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone /LICENSE /api/ /stepvideo/ \
     && git -C "$root" fetch --depth=1 --filter=blob:none origin "$STEPVIDEO_TI2V_REVISION" \
     && git -C "$root" checkout --detach FETCH_HEAD \
@@ -6461,6 +6462,7 @@ RUN root=/opt/tianyi/matrix-game-3 \
     && source="$root/Matrix-Game-3" \
     && git init -q "$root" \
     && git -C "$root" remote add origin https://github.com/SkyworkAI/Matrix-Game.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone /Matrix-Game-3/LICENSE.txt /Matrix-Game-3/generate.py \
         /Matrix-Game-3/assets/images/mouse.png /Matrix-Game-3/pipeline/ /Matrix-Game-3/utils/ /Matrix-Game-3/wan/ \
     && git -C "$root" fetch --depth=1 --filter=blob:none origin "$MATRIX_GAME_3_REVISION" \
@@ -6526,6 +6528,7 @@ COPY build-cobra-entry.py /tmp/
 RUN root=/opt/tianyi/cobra \
     && git init "$root" \
     && git -C "$root" remote add origin https://github.com/Zhuang2002/Cobra.git \
+    && git -C "$root" config extensions.partialClone origin \
     && git -C "$root" sparse-checkout set --no-cone /LICENSE /app.py /cobra_utils/utils.py /diffusers/LICENSE /diffusers/src/diffusers/ \
     && git -C "$root" fetch --depth=1 --filter=blob:none origin "$COBRA_REVISION" \
     && git -C "$root" checkout --detach FETCH_HEAD \
@@ -6681,7 +6684,20 @@ LABEL io.github.aca-lab.tianyi.reactivegwm=1
 
 ARG VOYAGER_REVISION=6218ccd36df77d0254dcf24ad1fb77312f75b04a
 COPY hunyuanworld-voyager-offload.patch /tmp/voyager-offload.patch
-RUN root=/opt/tianyi/voyager     && py=/opt/tianyi/hunyuan-video-i2v/env/bin/python     && git init -q "$root"     && git -C "$root" remote add origin https://github.com/Tencent-Hunyuan/HunyuanWorld-Voyager.git     && git -C "$root" sparse-checkout set --no-cone /voyager/ /LICENSE     && git -C "$root" fetch --depth=1 --filter=blob:none origin "$VOYAGER_REVISION"     && git -C "$root" checkout --detach FETCH_HEAD     && patch --fuzz=0 -p1 -d "$root" < /tmp/voyager-offload.patch     && "$py" -m pip install --no-deps --target "$root/deps" pyexr==0.5.0 openexr==3.5.2     && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" "$py" -c         'from voyager.inference import HunyuanVideoSampler; import pyexr'     && rm -r "$root/.git"     && rm /tmp/voyager-offload.patch
+RUN root=/opt/tianyi/voyager \
+    && py=/opt/tianyi/hunyuan-video-i2v/env/bin/python \
+    && git init -q "$root" \
+    && git -C "$root" remote add origin https://github.com/Tencent-Hunyuan/HunyuanWorld-Voyager.git \
+    && git -C "$root" config extensions.partialClone origin \
+    && git -C "$root" sparse-checkout set --no-cone /voyager/ /LICENSE \
+    && git -C "$root" fetch --depth=1 --filter=blob:none origin "$VOYAGER_REVISION" \
+    && git -C "$root" checkout --detach FETCH_HEAD \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/voyager-offload.patch \
+    && "$py" -m pip install --no-deps --target "$root/deps" pyexr==0.5.0 openexr==3.5.2 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/flash-attn" "$py" -c \
+        'from voyager.inference import HunyuanVideoSampler; import pyexr' \
+    && rm -r "$root/.git" \
+    && rm /tmp/voyager-offload.patch
 LABEL io.github.aca-lab.tianyi.voyager=1
 
 ARG MAGICMOTION_REVISION=5f31f0ddc7fb554f69545e3ce390622e452d2317
