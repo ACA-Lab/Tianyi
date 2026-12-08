@@ -63,6 +63,7 @@ def main():
             "cosmos_predict2_2b_t2i",
             "counterfeit_v2_0",
             "counterfeit_v2_5",
+            "counterfeit_v3_0",
             "cyberpunk_anime_diffusion",
             "cyberrealistic_xl",
             "cyberrealistic_v6",

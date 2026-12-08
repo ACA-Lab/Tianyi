@@ -51,6 +51,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model cool_japan_diffusion_2_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cool_japan_diffusion_for_learning_2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model counterfeit_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model counterfeit_v2_5
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model counterfeit_v3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberpunk_anime_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dahi_puri
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dgspitzer_art_diffusion
