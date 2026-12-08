@@ -1,0 +1,11 @@
+--- a/lib/animation/utils.py
++++ b/lib/animation/utils.py
+@@ -5,3 +5,2 @@
+ import numpy as np
+-import nvdiffrast.torch as dr
+ import torch
+@@ -209,2 +208,4 @@
+            max_mip_level):
++    import nvdiffrast.torch as dr
++
+     pos_clip = transform_pos(mtx, pos)
