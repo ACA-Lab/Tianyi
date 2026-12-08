@@ -63,6 +63,14 @@ CogVideoX Disney generates 49 frames per prompt and uses the CPU VBench scoring 
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_disney_3000
 ```
 
+CogVideoX-Fun V1.5 5B InP generates 53 frames at 8 fps for each of the 15 prompts.
+The shared 16-dimension scorer measured 0.687881 on C500 and 0.676579 on A100.
+[CogVideoX-Fun inference](../../tianyi/platforms/MUXI_C500/cogvideox_fun_v15_5b_inp/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_fun_v15_5b_inp
+```
+
 CineScale 1.3B generates one 17-frame clip per prompt at 1920 × 1088 and 15 fps. The CPU scorer checks all frames and reports `vbench_macro_mean_16_proxy_17f_1of5`. [CineScale inference](../../tianyi/platforms/MUXI_C500/cinescale_1_3b/README.md)
 
 ```sh
