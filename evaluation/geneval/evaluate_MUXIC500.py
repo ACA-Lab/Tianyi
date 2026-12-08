@@ -148,6 +148,7 @@ def main():
             "juggernaut_xl_v9",
             "jwst_deep_space_diffusion",
             "kenshi_01_clipfix",
+            "klein_pixel_art",
             "kolors",
             "knollingcase",
             "knollingcase_sd2_embedding",
