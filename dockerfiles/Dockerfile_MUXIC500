@@ -773,6 +773,12 @@ RUN root=/opt/tianyi/vggt && mkdir -p "$root" \
         "vggt-$VGGT_REVISION/vggt" "vggt-$VGGT_REVISION/LICENSE.txt" \
     && rm /tmp/vggt.tgz
 
+ARG PI3_REVISION=9fa3ddb3f8d53041f8b2738df404f62223bbaa7b
+RUN root=/opt/tianyi/pi3 && mkdir -p "$root" \
+    && source="Pi3-$PI3_REVISION" \
+    && curl -fsSL "https://codeload.github.com/yyfz/Pi3/tar.gz/$PI3_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/pi3"
+
 # Keep the Real-ESRGAN inference modules independent of training imports.
 RUN root=/opt/tianyi/medical-sr \
     && python3 -m pip install --no-cache-dir --no-deps --no-build-isolation \

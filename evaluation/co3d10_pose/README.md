@@ -11,3 +11,13 @@ scripts/run_a100.sh a100-cu124-pi3-eval python -m evaluation.co3d10_pose.evaluat
 The evaluator scores the larger of the relative rotation and translation errors for each pair. It computes AUC@30° for each scene, then averages across scenes and reports the result on a 0–100 scale. The archived Pi3 score was **95.55952380952382**.
 
 For Pi3X, use `tianyi/models/pi3x/run.sh` in the inference step. Use a separate work directory, such as `/outputs/pi3x_co3d10`, in all three commands to keep the two sets of predictions. The archived RGB-only Pi3X score was **95.75**.
+
+## MetaX C500
+
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator runs the same CO3D-10 preparation and scoring code, with Pi3 inference on the selected card.
+
+```sh
+python3 -m evaluation.co3d10_pose.evaluate_MUXIC500 --model pi3
+```
+
+Outputs and per-scene scores are written to `outputs/pi3/co3d10_pose/` by default. [Pi3 inference](../../tianyi/platforms/MUXI_C500/pi3/README.md)
