@@ -227,6 +227,7 @@ def main():
             "timeless_diffusion",
             "toonimies_2_5d",
             "tiny_sd",
+            "trinart_characters",
             "tron_legacy_diffusion",
             "umeairt_flux_modern_pixel_art",
             "valorant_diffusion",
