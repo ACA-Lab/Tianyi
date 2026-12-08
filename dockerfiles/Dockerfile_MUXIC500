@@ -1045,6 +1045,18 @@ RUN root=/opt/tianyi/cinescale && mkdir -p "$root" \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6
 
+ARG COMFY_SDNQ_REVISION=911fe65f103870901e41058e1cd5b9bdcb85bf11
+ARG HQQSVD_REVISION=3e687d53b22f4c8c81dc26dafc64173e25bea201
+COPY qwen-edit-sdnq-muxic500.patch /tmp/
+RUN root=/opt/tianyi/qwen-edit-sdnq/custom_nodes/ComfyUI-SDNQ && mkdir -p "$root" \
+    && curl -fsSL "https://raw.githubusercontent.com/kanttouchthis/ComfyUI-SDNQ/$COMFY_SDNQ_REVISION/__init__.py" -o "$root/__init__.py" \
+    && curl -fsSL "https://raw.githubusercontent.com/kanttouchthis/ComfyUI-SDNQ/$COMFY_SDNQ_REVISION/loader.py" -o "$root/loader.py" \
+    && curl -fsSL "https://codeload.github.com/kanttouchthis/hqqsvd/tar.gz/$HQQSVD_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/hqqsvd/*.py' \
+    && sed -i 's/from hqqsvd.linear import/from .hqqsvd.linear import/' "$root/loader.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/qwen-edit-sdnq-muxic500.patch \
+    && rm /tmp/qwen-edit-sdnq-muxic500.patch
+
 ARG HUNYUAN_VIDEO15_REVISION=60783e704160023913bee78f0b47036d393d4dfa
 COPY hunyuan-video15-muxic500.patch /tmp/
 RUN root=/opt/tianyi/hunyuan-video15 && mkdir -p "$root" \

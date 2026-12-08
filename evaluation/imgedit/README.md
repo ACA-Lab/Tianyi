@@ -360,6 +360,12 @@ Run [Qwen Image Edit 2511 FP8 on C500](../../tianyi/platforms/MUXI_C500/qwen_ima
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_image_edit_2511_fp8
 ```
 
+Run [Qwen-Image-Edit-2511 SDNQ on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2511_sdnq/README.md) with the UINT4 rank-128 checkpoint.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_2511_sdnq
+```
+
 Run [Qwen Edit 2509 Flat Log Color on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_flat_log_color/README.md) with the model's fixed log-color prompt prefix.
 
 ```sh

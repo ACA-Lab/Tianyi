@@ -74,6 +74,7 @@ def main(
         "qwen_image_edit_2509",
         "qwen_image_edit_2511",
         "qwen_image_edit_2511_fp8",
+        "qwen_image_edit_2511_sdnq",
         "firered_image_edit_1",
         "qwen_edit_flat_log_color",
         "qwen_edit_book_flatten",
@@ -155,6 +156,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "qwen_image_edit_2511_sdnq": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "qwen_edit_2509_workflow": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "lbm_relighting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "instructir": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
