@@ -66,13 +66,16 @@ def main():
     parser.add_argument("--images", type=Path, required=True)
     parser.add_argument("--count", type=int, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--classifier", type=Path)
     args = parser.parse_args()
     if args.count < 2:
         parser.error("Unbiased MMD needs at least two generated images")
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
-    generated, reference, correct = extract(args.images, args.count, SEED)
+    generated, reference, correct, model = extract(
+        args.images, args.count, SEED, args.classifier
+    )
     metrics, estimates, subsets, bootstrap = score(generated, reference)
     metrics.update(
         generated_count=len(generated),
@@ -80,6 +83,15 @@ def main():
         classifier_test_accuracy=correct / len(reference),
     )
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    if args.classifier is None:
+        torch.save(
+            {
+                "state_dict": {
+                    name: value.cpu() for name, value in model.state_dict().items()
+                }
+            },
+            args.output_dir / "classifier.pt",
+        )
     (args.output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     np.savez_compressed(
         args.output_dir / "features.npz", generated=generated, reference=reference

@@ -48,11 +48,17 @@ def fit_classifier(train, seed):
     return model.eval()
 
 
-def extract(images_dir, count, seed):
+def extract(images_dir, count, seed, classifier=None):
     data_dir = Path(torch.hub.get_dir()) / "mnist"
-    train = MNIST(data_dir, train=True, download=True)
     test = MNIST(data_dir, train=False, download=True)
-    model = fit_classifier(train, seed)
+    if classifier is None:
+        train = MNIST(data_dir, train=True, download=True)
+        model = fit_classifier(train, seed)
+    else:
+        checkpoint = torch.load(classifier, map_location="cpu", weights_only=True)
+        model = MNISTFeatureNet()
+        model.load_state_dict(checkpoint["state_dict"])
+        model = model.cuda().eval()
     generated = []
     for label in range(42, 42 + count):
         with Image.open(images_dir / f"seed-{label}.png") as image:
@@ -66,4 +72,4 @@ def extract(images_dir, count, seed):
             features.append(batch_features.cpu())
         _, sample_features = model(pixels(np.stack(generated)).cuda())
     correct = (torch.cat(predictions) == test.targets).sum().item()
-    return sample_features.cpu().numpy(), torch.cat(features).numpy(), correct
+    return sample_features.cpu().numpy(), torch.cat(features).numpy(), correct, model
