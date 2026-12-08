@@ -121,3 +121,9 @@ Video-As-Prompt CogVideoX-5B pairs each condition image with the same publisher 
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model video_as_prompt_cogvideox_5b
 ```
+
+Video-As-Prompt Wan2.1-14B uses the publisher’s fixed motion reference for all 15 condition images and generates 49 frames at 832 × 480 and 16 fps. Both launchers use the same ten VBench-I2V dimensions with TF32 disabled in the judges. [Wan2.1 inference](../../tianyi/platforms/MUXI_C500/video_as_prompt_wan21_14b/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model video_as_prompt_wan21_14b
+```

@@ -28,6 +28,7 @@ def main():
             "vace_wan21_1_3b_preview",
             "vdo_svd_xt_1_1",
             "video_as_prompt_cogvideox_5b",
+            "video_as_prompt_wan21_14b",
             "wan21_fusionx_vace_fp8",
             "wan21_lightx2v_i2v_14b",
             "wan21_native_vace_1_3b",
