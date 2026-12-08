@@ -2033,6 +2033,15 @@ case "${1:-}" in
             -e TRITON_CACHE_DIR=/compiler-cache/triton -e TORCHINDUCTOR_CACHE_DIR=/compiler-cache/inductor)
         shift
         ;;
+    --vidxtend)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/vidxtend/src:/opt/tianyi/vidxtend/deps:/opt/tianyi/imgedit-slow:/workspace
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
+        shift
+        ;;
     --temporalnet-xl)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

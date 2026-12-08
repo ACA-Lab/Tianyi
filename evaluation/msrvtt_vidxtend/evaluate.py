@@ -91,7 +91,7 @@ def score_clip(inputs, output):
     }
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/vidxtend"))
     parser.add_argument("--score-only", action="store_true")
@@ -99,7 +99,7 @@ def main():
     if not args.score_only:
         from tianyi.models.vidxtend.infer import extend, load_pipeline, save_frames
 
-        pipeline, settings = load_pipeline()
+        pipeline, settings = load_pipeline(device=device)
 
     records = []
     for position, sample in enumerate(json.loads(FIXTURE.read_text())):
@@ -109,7 +109,15 @@ def main():
         output = args.output_dir / "generated" / video
         if not args.score_only:
             save_frames(
-                extend(pipeline, settings, frames[:8], sample["caption"], seed), output
+                extend(
+                    pipeline,
+                    settings,
+                    frames[:8],
+                    sample["caption"],
+                    seed,
+                    device=device,
+                ),
+                output,
             )
         records.append({"video_id": video, "seed": seed, **score_clip(frames, output)})
 

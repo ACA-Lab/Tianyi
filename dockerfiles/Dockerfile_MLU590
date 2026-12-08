@@ -195,6 +195,10 @@ COPY stage-ubuntu-ffmpeg.sh /tmp/stage-ubuntu-ffmpeg.sh
 RUN sh /tmp/stage-ubuntu-ffmpeg.sh 7:4.2.7-0ubuntu0.1 \
         libx264-155=2:0.155.2917+git0a84d98-2 /opt/ffmpeg42
 
+FROM scratch AS vidxtend_source
+ADD --checksum=sha256:0d2369965d433ff167643c9a90da4b50c0136b8eb6f041f7b5461d29a7dcb046 \
+    https://codeload.github.com/painebenjamin/vidxtend/tar.gz/76b7dc6622855536baa1d9b049f63aa1b44e53d9 /vidxtend.tgz
+
 FROM scratch AS mlu_build_inputs
 COPY comfyui_MLU590.patch comfy-kitchen_MLU590.patch /tmp/
 COPY requirements-comfyui_MLU590.txt /tmp/requirements-comfyui.txt
@@ -2616,5 +2620,16 @@ RUN root=/opt/tianyi/temporalnet-xl && mkdir -p "$root" \
 RUN root=/opt/tianyi/diffusers037 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.37.0 \
     && ln -s /opt/tianyi/digit/deps/regex /opt/tianyi/digit/deps/regex-*.dist-info "$root/"
+
+RUN --mount=type=bind,from=vidxtend_source,source=/vidxtend.tgz,target=/tmp/vidxtend.tgz \
+    root=/opt/tianyi/vidxtend && mkdir -p "$root" \
+    && tar -xzf /tmp/vidxtend.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE' \
+    && sed -i '/^from pibble\.resources\.retriever import Retriever$/d; /^from pibble\.util\.strings import get_uuid$/d' \
+        "$root/src/vidxtend/utils/image_utils.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.27.2 transformers==4.39.2 tokenizers==0.15.2 huggingface-hub==0.23.5 \
+        accelerate==0.28.0 peft==0.10.0 open-clip-torch==3.3.0 av==17.1.0 \
+        kornia==0.7.4 kornia-rs==0.1.14 timm==1.0.12 scikit-image==0.25.2 scipy==1.15.3 \
+        lazy-loader==0.4 networkx==3.4.2 tifffile==2025.5.10
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
