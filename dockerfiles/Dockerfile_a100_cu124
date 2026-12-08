@@ -6177,6 +6177,7 @@ RUN root=/opt/tianyi/hairfastgan \
     && rm /tmp/hairfastgan-native.patch \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
         addict==2.4.0 dill==0.3.6 face-alignment==1.3.4 gdown==3.12.2 \
+    && ln -s /opt/tianyi/facexlib/numba* /opt/tianyi/facexlib/llvmlite* "$root/deps/" \
     && PYTHONPATH="$root:$root/extensions:$root/deps:$root/openai-clip:/opt/tianyi/kdtalker/deps" \
         /opt/python310/bin/python -c "from hair_swap import HairFast; from utils.shape_predictor import align_face"
 LABEL io.github.aca-lab.tianyi.hairfastgan=1
