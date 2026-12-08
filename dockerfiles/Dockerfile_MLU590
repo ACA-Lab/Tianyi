@@ -2334,4 +2334,11 @@ RUN . /tmp/model-sources.env \
     done \
     && curl -fsSL --retry 3 "$raw/LICENSE" -o "$root/unipicv2/LICENSE"
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/stabledelight && source="StableDelight-$STABLEDELIGHT_REV" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Stable-X/StableDelight/tar.gz/$STABLEDELIGHT_REV" \
+        | tar -xz -C "$root" --strip-components=1 "$source/README.md" "$source/hubconf.py" \
+          "$source/stabledelight/__init__.py" "$source/stabledelight/system/pipeline_yoso_delight.py" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
