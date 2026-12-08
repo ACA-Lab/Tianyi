@@ -57,6 +57,12 @@ ATI applies the official fish trajectory to all 15 reference images, with the sa
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ati
 ```
 
+CogVideoX1.5 Prompt Camera Motion applies its camera adapter to the same 15 image and prompt pairs, with bicubic conditioning and 81 frames per clip. Its ten VBench judges run on CPU on both platforms.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cogvideox_camera_motion
+```
+
 LTX-2.3 Distilled generates 121 frames at 24 fps for each of the same 15 pairs. Its ten VBench judges run on C500.
 
 ```sh
