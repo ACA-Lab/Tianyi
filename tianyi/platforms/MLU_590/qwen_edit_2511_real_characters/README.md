@@ -2,11 +2,7 @@
 
 This LoRA turns stylized characters into realistic photographs. The runner loads the Qwen Image Edit 2511 BF16 base and the author's LoRA from Hugging Face. It resizes the source to 512 × 512 and prepends the author's trigger phrase to the edit instruction. The ImgEdit run uses 16 steps and true CFG 4, matching the A100 evaluation. [Model card](https://huggingface.co/WarmBloodAban/Anything_to_Real_Characters_2511/tree/e8f98cb5f976c9431f2bef47bd1a97caa1ee4ce7)
 
-Build the shared image from the repository root.
-
-```bash
-docker build -f dockerfiles/Dockerfile_MLU590 -t tianyi:mlu590-comfyui .
-```
+Use the shared MLU590 image. [Build instructions](../../../../dockerfiles/README.md#mlu590-images)
 
 Put the source in `outputs`.
 
