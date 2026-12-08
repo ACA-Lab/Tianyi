@@ -33,7 +33,9 @@ def load_model(config_path, *, device="cuda"):
     modeling = import_module("vfusion_native.modeling")
 
     def build_encoder(_name):
-        processor = AutoImageProcessor.from_pretrained(dino, local_files_only=True)
+        processor = AutoImageProcessor.from_pretrained(
+            dino, local_files_only=True, use_fast=False
+        )
         processor.do_center_crop = False
         model = Dinov2Model(Dinov2Config.from_pretrained(dino, local_files_only=True))
         return model, processor
