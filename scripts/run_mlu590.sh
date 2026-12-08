@@ -96,6 +96,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/deepfloyd-if:/opt/tianyi/div2k-dat:/opt/tianyi/diffusers039-text:/workspace)
         shift
         ;;
+    --icedit)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/icedit/icedit:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --flux-lora-bf16)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

@@ -1,6 +1,33 @@
 {
-  "repo_id": "black-forest-labs/FLUX.1-Fill-dev",
-  "revision": "358293da0354175698b67ec8299acf928313a78a",
+  "base": {
+    "repo_id": "AI-ModelScope/FLUX.1-Fill-dev",
+    "revision": "c9edddaf82f5b7fd8d70a65c89eddc330653154f",
+    "files": {
+      "model_index.json": "bad7cc444351a432f8d981b508e1cb569545a6078a9274b0a72a06a6e25d089a",
+      "scheduler/scheduler_config.json": "6b5905c111d5e61acd8a0c91938dae5f0838f1e4c860f96d95ddbf4652d4e29e",
+      "text_encoder/config.json": "204a02c78f2a8de3da946187559681c77a688d2fa9db41e9b3b955ee644e5c72",
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "text_encoder_2/config.json": "eb1bbf7f5b360baf88505d979fc02b47f7e82603639eb1835cdd2447b784cfb3",
+      "text_encoder_2/model-00001-of-00002.safetensors": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e",
+      "text_encoder_2/model-00002-of-00002.safetensors": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00",
+      "text_encoder_2/model.safetensors.index.json": "3bacec0f0cf392399d4a385908f67dd73df99c9e9cfee669f148858ba9fbdb0a",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "tokenizer_2/special_tokens_map.json": "7a1985a994c41886db38c719d2a3d2f40606663cc19d7c5d6a85d349320e06d2",
+      "tokenizer_2/spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "tokenizer_2/tokenizer.json": "f5dfec163765e18e270537fe896c49f5fad74db1525641d9b255a3008b999596",
+      "tokenizer_2/tokenizer_config.json": "1a3d2db64215ed77854dd4208aac5f8361c1b5471cabd19c0ef1472d1a895eb0",
+      "transformer/config.json": "d2fed8083b78160ed165899818f0f274f415c3bd188f6a85a8ba90e5ff733a5d",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors": "4cef6b166b2163ba9a01ccb68bf53054556852b69b32c0565dfe0741d28982d7",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors": "cd99fdd45ac404a9c98c939bdc986647cd5160ca48b8e679e81d3d59c2b9a1e0",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors": "ed878852603579083b4a4ea80544504faca9f42ebd41aaa103c3023ee2ebfbd5",
+      "transformer/diffusion_pytorch_model.safetensors.index.json": "9717b32f6bc87a97e4c68fd5dd0c9e5088e4c33cad4ac90414ae9f9e8b7a89b3",
+      "vae/config.json": "cf221e3f010a878b61ce41922fc875696cc0c8151004988a765396a9246262c3",
+      "vae/diffusion_pytorch_model.safetensors": "8c717328c8ad41faab2ccfd52ae17332505c6833cf176aad56e7b58f2c4d4c94"
+    }
+  },
   "lora": {
     "repo_id": "sanaka87/ICEdit-MoE-LoRA",
     "revision": "b244338fc5b711e2bf3813dd1dac80e38d261286",

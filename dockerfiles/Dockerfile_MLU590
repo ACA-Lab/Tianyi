@@ -2306,4 +2306,10 @@ RUN --mount=type=bind,source=vec2face-inference.patch,target=/tmp/vec2face-infer
           "$source/pixel_generator/vec2face/model_vec2face.py" "$source/pixel_generator/vec2face/im_decoder.py" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/vec2face-inference.patch
 
+COPY icedit/NOTICE /opt/tianyi/icedit/NOTICE
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/icedit \
+    && curl -fsSL --retry 3 "https://codeload.github.com/River-Zhang/ICEdit/tar.gz/$ICEDIT_MOE_REVISION" \
+        | tar -xz --strip-components=1 --wildcards -C "$root" '*/icedit' '*/LICENSE'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

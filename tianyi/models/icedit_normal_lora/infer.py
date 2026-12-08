@@ -10,12 +10,16 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.kontext_dev.model import apply_lora
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda", *, source=None):
+    options = {}
+    if source is None:
+        source = config["repo_id"]
+        options["revision"] = config["revision"]
     pipe = FluxFillPipeline.from_pretrained(
-        config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
+        source, torch_dtype=torch.bfloat16, **options
     )
     apply_lora(pipe, config["lora"])
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 

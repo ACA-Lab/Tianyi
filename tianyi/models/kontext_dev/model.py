@@ -4,13 +4,14 @@ import json
 from pathlib import Path
 
 import torch
-from diffusers import FluxKontextPipeline
 from PIL import Image, ImageOps
 
 from tianyi.models.modelscope_files import download_files
 
 
 def load_base():
+    from diffusers import FluxKontextPipeline
+
     base = json.loads(Path(__file__).with_name("base.json").read_text())
     return FluxKontextPipeline.from_pretrained(
         download_files(**base), torch_dtype=torch.bfloat16, local_files_only=True
