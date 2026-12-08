@@ -1035,3 +1035,9 @@ RUN root=/opt/tianyi/stylegan3 && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/stylegan3/tar.gz/$STYLEGAN3_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards \
             '*/training/networks_stylegan2.py' '*/torch_utils/*' '*/dnnlib/*' '*/LICENSE.txt'
+
+ARG NEON_EDM_REVISION=754f12ba7cf4f6a1e72827848e09cea9a0bd14ae
+RUN root=/opt/tianyi/neon-edm && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VITA-Group/Neon/tar.gz/$NEON_EDM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/edm' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" click==8.0.3

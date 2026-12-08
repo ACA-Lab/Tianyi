@@ -1,6 +1,7 @@
-"""Evaluate C500 R3GAN samples against the frozen Wikimedia portrait crops."""
+"""Evaluate C500 samples against the frozen Wikimedia portrait crops."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -11,30 +12,37 @@ from evaluation.clean_fid.evaluate import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/r3gan_ffhq64"
+        "--model", choices=("neon_edm_ffhq", "r3gan_ffhq64"), default="r3gan_ffhq64"
     )
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
-    subprocess.run(
-        [
-            ROOT / "tianyi/platforms/MUXI_C500/r3gan_ffhq64/run.sh",
-            "--count",
-            "100",
-            "--seed",
-            "42",
-            "--output-dir",
-            "/outputs/generated",
-        ],
-        env=env,
-        check=True,
-    )
+    output = args.output_dir or ROOT / "outputs" / args.model
+    config = Path("tianyi/models") / args.model / "config.json"
+    options = json.loads((ROOT / config).read_text())["evaluation"]
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    if not args.score_only:
+        launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
+        subprocess.run(
+            [
+                launcher,
+                "--count",
+                str(options.get("generated_count", 100)),
+                "--seed",
+                "42",
+                "--output-dir",
+                "/outputs/generated",
+            ],
+            env=env,
+            check=True,
+        )
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
             "--cpu",
             "-m",
             "evaluation.commons_event_portraits._score",
-            "tianyi/models/r3gan_ffhq64/config.json",
+            config,
         ],
         env={**env, "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/clean-fid:/opt/tianyi/wam"},
         check=True,
