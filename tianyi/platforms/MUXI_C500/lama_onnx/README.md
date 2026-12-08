@@ -19,4 +19,4 @@ bash tianyi/platforms/MUXI_C500/lama_onnx/run.sh \
 python3 -m evaluation.lama_imgedit.evaluate_MUXIC500 --model lama_onnx
 ```
 
-The [ImgEdit evaluation](../../../../evaluation/imgedit/README.md) uses 50 fixed masks and crops. The archived C500 score was **0.450**.
+The evaluation uses 50 fixed masks and crops from ImgEdit. The archived C500 score was **0.450**. [LaMa evaluation](../../../../evaluation/lama_imgedit/README.md)
