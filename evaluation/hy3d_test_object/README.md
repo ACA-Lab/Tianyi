@@ -30,3 +30,11 @@ Chamfer-L1 on the selected object was 0.024421 on C500 and 0.024810 on A100.
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model hunyuan3d_2mini_turbo
 ```
+
+Hunyuan3D-2mv uses front, left, and back renders of the same object in 30 steps.
+With the same scorer and Trimesh version, Chamfer-L1 was 0.023234 on C500 and
+0.023266 on A100.
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model hunyuan3d_2mv
+```

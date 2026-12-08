@@ -248,6 +248,9 @@ RUN . /tmp/model-sources.env \
         opencv-python-headless==4.9.0.80 imageio==2.37.4 tifffile==2025.5.10 lazy-loader==0.4 \
     && rm /tmp/model-sources.env /tmp/install-shape.sh
 
+RUN python3 -m pip install --no-cache-dir --no-deps \
+    --target /opt/tianyi/hunyuan3d2/geometry trimesh==4.4.9
+
 RUN root=/opt/tianyi/michelangelo \
     && python3 -c 'from huggingface_hub import snapshot_download; snapshot_download("Maikou/Michelangelo", revision="8a69a699a63f6876b2948b2d771f136bb7d5c066", allow_patterns=["michelangelo/*", "LICENSE"], local_dir="/opt/tianyi/michelangelo")' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
