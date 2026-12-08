@@ -287,6 +287,7 @@ def main():
             "fuzzyhazel",
             "dreamshaper_8_comfy",
             "pony_diffusion_v6_xl",
+            "fluxteus_v1",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",
