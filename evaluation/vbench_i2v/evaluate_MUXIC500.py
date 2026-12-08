@@ -17,6 +17,7 @@ def main():
         choices=(
             "ati",
             "cogvideox_camera_motion",
+            "hunyuan_video15_720p_i2v_q4_k_s",
             "ltx097_depth_control",
             "ltx23_distilled_diffusers_i2v",
             "phantom_wan_1_3b",
@@ -46,6 +47,7 @@ def main():
     gpu_background = config.get("vbench_i2v_gpu_background", False)
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
         "ati",
+        "hunyuan_video15_720p_i2v_q4_k_s",
         "remade_deflate",
         "skyreels_v2_i2v_540p_q3_k_s",
         "wan21_lightx2v_i2v_14b",

@@ -1522,3 +1522,5 @@ RUN . /tmp/model-sources.env \
     done \
     && touch "$root/modeling/__init__.py" "$root/utils/__init__.py" \
     && rm /tmp/model-sources.env
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/gguf-0.19 gguf==0.19.0
