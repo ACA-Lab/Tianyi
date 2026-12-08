@@ -1110,7 +1110,7 @@ RUN . /tmp/video-sources.env \
     && tar -xzf /tmp/vap.tgz -C "$vap" --strip-components=1 --wildcards \
         '*/diffusers/src' '*/diffusers/LICENSE' '*/LICENSE' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        peft==0.19.1 webdataset==0.2.111 braceexpand==0.1.7 \
+        webdataset==0.2.111 braceexpand==0.1.7 \
     && rm /tmp/xverse.tgz /tmp/vap.tgz /tmp/video-sources.env
 
 COPY video-sources.env xflux/realism-bf16.patch /tmp/
