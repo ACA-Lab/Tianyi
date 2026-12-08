@@ -1,0 +1,12 @@
+--- a/src/fashn_vton/pipeline.py
++++ b/src/fashn_vton/pipeline.py
+@@ -73,3 +73,3 @@
+         self.inference_dtype = torch.float32
+-        if self.device.type == "cuda" and torch.cuda.is_bf16_supported():
++        if self.device.type == "mlu" or (self.device.type == "cuda" and torch.cuda.is_bf16_supported()):
+             self.inference_dtype = torch.bfloat16
+@@ -244,2 +244,4 @@
+             torch.cuda.manual_seed_all(seed)
++        elif self.device.type == "mlu":
++            torch.mlu.manual_seed_all(seed)
+         np.random.seed(seed)

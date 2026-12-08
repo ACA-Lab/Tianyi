@@ -14,15 +14,17 @@ from tianyi.models.image_to_image import run_cli
 class TryOnWithLocalParser(TryOnPipeline):
     """Let the native try-on loader use the pinned human-parser snapshot."""
 
-    def __init__(self, weights_dir, parser_dir):
+    def __init__(self, weights_dir, parser_dir, device="cuda"):
         self.parser_dir = parser_dir
-        super().__init__(weights_dir=str(weights_dir), device="cuda")
+        super().__init__(weights_dir=str(weights_dir), device=device)
 
     def _setup_hp_model(self):
-        self.hp_model = FashnHumanParser(model_id=self.parser_dir, device="cuda")
+        self.hp_model = FashnHumanParser(
+            model_id=self.parser_dir, device=str(self.device)
+        )
 
 
-def load_pipeline(config):
+def load_pipeline(config, pipeline=TryOnWithLocalParser):
     parser_dir = snapshot_download(
         **config["parser"],
         allow_patterns=["config.json", "model.safetensors", "preprocessor_config.json"],
@@ -35,7 +37,7 @@ def load_pipeline(config):
             hf_hub_download(**config["checkpoint"])
         )
         (weights / "dwpose").symlink_to(pose_dir, target_is_directory=True)
-        return TryOnWithLocalParser(weights, parser_dir)
+        return pipeline(weights, parser_dir)
 
 
 def edit(pipe, request, sampling):

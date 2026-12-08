@@ -2156,6 +2156,18 @@ RUN . /tmp/model-sources.env \
         accelerate==1.15.0 transformers==5.8.1 huggingface-hub==1.32.0 \
         peft==0.21.0 tokenizers==0.22.2 regex==2025.11.3
 
+COPY fashn-vton_MLU590.patch /tmp/fashn-vton_MLU590.patch
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/fashn-vton && src="fashn-vton-1.5-$FASHN_VTON_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/fashn-AI/fashn-vton-1.5/tar.gz/$FASHN_VTON_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$src/src/fashn_vton" "$src/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/fashn-vton_MLU590.patch \
+    && curl -fsSL --retry 3 --max-time 60 "https://raw.githubusercontent.com/NVlabs/SegFormer/$SEGFORMER_LICENSE_REVISION/LICENSE" -o "$root/SegFormer-LICENSE" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        fashn-human-parser==0.1.1 onnx==1.17.0 onnx2torch==1.5.15 onnxruntime==1.23.2 \
+        transformers==4.51.3 tokenizers==0.21.4 Pillow==12.3.0
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
