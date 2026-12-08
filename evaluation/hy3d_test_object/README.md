@@ -22,3 +22,11 @@ C500 and 0.022809 on A100, with all 50 steps and 2,048 tokens on both runs.
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model triposg
 ```
+
+Hunyuan3D-2mini Turbo reconstructs the same front render in five steps. The
+shared scorer uses the same 20,000 surface points and rigid ICP settings.
+Chamfer-L1 on the selected object was 0.024421 on C500 and 0.024810 on A100.
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model hunyuan3d_2mini_turbo
+```

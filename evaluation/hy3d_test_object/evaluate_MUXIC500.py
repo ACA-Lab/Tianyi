@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PYTHONPATHS = {
+    "hunyuan3d_2mini_turbo": "/opt/tianyi/hunyuan3d2:/opt/tianyi/hunyuan3d2/deps",
     "michelangelo": ":".join(
         (
             "/opt/tianyi/michelangelo",
@@ -51,7 +52,7 @@ def main():
             args.model,
             "--output-dir",
             "/outputs",
-            *(["--platform", "MUXI_C500"] if args.model == "triposg" else []),
+            *(["--platform", "MUXI_C500"] if args.model != "michelangelo" else []),
         ],
         env=env,
         check=True,

@@ -239,6 +239,15 @@ RUN root=/opt/tianyi/triposg && mkdir -p "$root" \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 einops==0.8.1 \
     && rm /tmp/triposg-inference.patch
 
+COPY model-sources.env hunyuan3d2/install-shape.sh /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/hunyuan3d2 \
+    && HUNYUAN3D_2_REVISION="$HUNYUAN3D_2_REVISION" bash /tmp/install-shape.sh "$root" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pymeshlab==2023.12.post3 trimesh==4.2.3 scikit-image==0.25.2 \
+        opencv-python-headless==4.9.0.80 imageio==2.37.4 tifffile==2025.5.10 lazy-loader==0.4 \
+    && rm /tmp/model-sources.env /tmp/install-shape.sh
+
 RUN root=/opt/tianyi/michelangelo \
     && python3 -c 'from huggingface_hub import snapshot_download; snapshot_download("Maikou/Michelangelo", revision="8a69a699a63f6876b2948b2d771f136bb7d5c066", allow_patterns=["michelangelo/*", "LICENSE"], local_dir="/opt/tianyi/michelangelo")' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
