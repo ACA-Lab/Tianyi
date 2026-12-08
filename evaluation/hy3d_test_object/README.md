@@ -15,3 +15,10 @@ Build the shared C500 image and select a render node. Michelangelo uses the fron
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model michelangelo
 ```
+
+TripoSG uses the same front render. The shared scorer measured 0.022686 on
+C500 and 0.022809 on A100, with all 50 steps and 2,048 tokens on both runs.
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model triposg
+```

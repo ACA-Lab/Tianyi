@@ -218,6 +218,19 @@ RUN . /tmp/model-sources.env \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 imageio==2.37.4 \
         kornia==0.7.2 kornia-rs==0.1.9 opencv-python-headless==4.9.0.80
 
+ARG TRIPOSG_REVISION=fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c
+COPY triposg-inference.patch /tmp/triposg-inference.patch
+RUN root=/opt/tianyi/triposg && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VAST-AI-Research/TripoSG/tar.gz/$TRIPOSG_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/triposg' '*/scripts/image_process.py' '*/LICENSE' '*/NOTICE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/triposg-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        scikit-image==0.22.0 trimesh==4.5.3 opencv-python-headless==4.9.0.80 \
+        imageio==2.37.4 tifffile==2025.5.10 lazy-loader==0.4 \
+        typeguard==4.6.0 jaxtyping==0.3.3 wadler-lindig==0.1.7 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 einops==0.8.1 \
+    && rm /tmp/triposg-inference.patch
+
 RUN root=/opt/tianyi/michelangelo \
     && python3 -c 'from huggingface_hub import snapshot_download; snapshot_download("Maikou/Michelangelo", revision="8a69a699a63f6876b2948b2d771f136bb7d5c066", allow_patterns=["michelangelo/*", "LICENSE"], local_dir="/opt/tianyi/michelangelo")' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \

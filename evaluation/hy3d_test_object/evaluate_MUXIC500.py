@@ -1,4 +1,4 @@
-"""Evaluate Michelangelo on the HY3D-Bench test object with MetaX C500."""
+"""Evaluate reconstruction on the HY3D-Bench test object with MetaX C500."""
 
 import argparse
 import os
@@ -6,20 +6,30 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PYTHONPATH = ":".join(
-    (
-        "/opt/tianyi/michelangelo",
-        "/opt/tianyi/michelangelo/deps",
-        "/opt/tianyi/diffree/deps",
-        "/opt/tianyi/qwen-edit-sdpa",
-        "/opt/tianyi/diffusers-0.37",
-    )
-)
+PYTHONPATHS = {
+    "michelangelo": ":".join(
+        (
+            "/opt/tianyi/michelangelo",
+            "/opt/tianyi/michelangelo/deps",
+            "/opt/tianyi/diffree/deps",
+            "/opt/tianyi/qwen-edit-sdpa",
+            "/opt/tianyi/diffusers-0.37",
+        )
+    ),
+    "triposg": ":".join(
+        (
+            "/opt/tianyi/triposg",
+            "/opt/tianyi/triposg/scripts",
+            "/opt/tianyi/triposg/deps",
+            "/opt/tianyi/diffusers-0.37",
+        )
+    ),
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("michelangelo",))
+    parser.add_argument("--model", required=True, choices=PYTHONPATHS)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
@@ -29,7 +39,7 @@ def main():
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
-        "TIANYI_MUXI_PYTHONPATH": PYTHONPATH,
+        "TIANYI_MUXI_PYTHONPATH": PYTHONPATHS[args.model],
     }
     env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
     subprocess.run(
@@ -41,6 +51,7 @@ def main():
             args.model,
             "--output-dir",
             "/outputs",
+            *(["--platform", "MUXI_C500"] if args.model == "triposg" else []),
         ],
         env=env,
         check=True,
