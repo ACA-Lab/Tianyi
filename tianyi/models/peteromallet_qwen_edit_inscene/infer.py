@@ -7,7 +7,13 @@ from tianyi.models.qwen_edit_lora import edit_rgb, load_original
 
 
 def edit(pipe, request, sampling):
-    edit_rgb(pipe, request, sampling, size=(sampling["width"], sampling["height"]))
+    edit_rgb(
+        pipe,
+        request,
+        sampling,
+        prompt_prefix="Show a different image in the same scene of: ",
+        size=(sampling["width"], sampling["height"]),
+    )
 
 
 if __name__ == "__main__":
