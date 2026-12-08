@@ -1685,6 +1685,16 @@ RUN root=/opt/tianyi/craftsman && mkdir -p "$root" \
         typeguard==2.13.3 cloudpickle==3.1.1 gdown==5.2.0 \
     && rm /tmp/craftsman-inference.patch
 
+ARG ZIPMO_REVISION=d0f8b4b9db8a2ee43b7a5fa751de66e1c5d29ff2
+RUN root=/opt/tianyi/zipmo && mkdir -p "$root" \
+    && source="long-term-motion-$ZIPMO_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/CompVis/long-term-motion/tar.gz/$ZIPMO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/README.md" "$source/zipmo" "$source/scripts/eval.py" \
+    && sed -i '/dino: nn.Module = torch.hub.load/d; /self.model.load_state_dict(dino.state_dict())/d' "$root/zipmo/dino.py" \
+    && sed -i '/^import wandb$/d; /            wandb.log/i\            import wandb' "$root/zipmo/vae.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        fire==0.7.1 termcolor==2.5.0 jaxtyping==0.3.7 wadler-lindig==0.1.7
+
 ARG TRELLIS_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
 ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
 ARG TRELLIS_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
