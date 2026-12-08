@@ -96,6 +96,12 @@ Run [InstructIR on C500](../../tianyi/platforms/MUXI_C500/instructir/README.md) 
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model instructir
 ```
 
+Run [MAXIM S-3 SIDD on C500](../../tianyi/platforms/MUXI_C500/maxim_s3_sidd/README.md) on the same 50 source images. The model runs its denoising stage for each source.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model maxim_s3_sidd
+```
+
 Run [Qwen-Image-Edit-2509-Fusion on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2509_fusion/README.md) on the same images and instructions.
 
 ```sh

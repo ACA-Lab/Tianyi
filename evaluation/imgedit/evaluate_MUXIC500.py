@@ -55,6 +55,7 @@ def main(
         "lcm_lora_sdxl",
         "lcm_ssd_1b",
         "instructir",
+        "maxim_s3_sidd",
         "instantx_qwen_controlnet_inpaint",
         "joyai_image_edit_plus_comfyui",
         "fibo_edit_rmbg",
@@ -153,6 +154,7 @@ if __name__ == "__main__":
     main(
         judge_pythonpaths={
             "instructir": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "maxim_s3_sidd": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "lcm_ssd_1b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "flux1_kontext_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux_dev_edit_v0": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
