@@ -225,6 +225,7 @@ def main():
             "super_cereal_sdxl",
             "superhero_diffusion",
             "supermarionation",
+            "taiyi_sd_xl_3_5b",
             "tencent_flux_mini",
             "timeless_diffusion",
             "toonimies_2_5d",
