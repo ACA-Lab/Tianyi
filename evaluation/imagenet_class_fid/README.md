@@ -13,3 +13,9 @@ python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model dip_imagenet
 Generate one 256 × 256 image for each ImageNet label 0, 10, …, 990, with seeds 42–141 in that order. Each class has one reference, the lexicographically first validation JPEG for that label across the two pinned shards. The evaluator extracts the archived JPEG bytes and writes both sets to the output directory. The source dataset is subject to the ImageNet access terms. [Reference filenames and hashes](reference.csv) · [ImageNet validation repack](https://huggingface.co/datasets/benjamin-paine/imagenet-1k-256x256/tree/1bd0400450249a7fe90c0aece37d0d03e7ea956a/data)
 
 Clean-FID 0.1.35 extracts 2,048-dimensional Inception features on CPU in batches of 32. FID compares the two 100-image feature distributions. KID uses NumPy seed 42 and 100 subsets, each containing all 100 images per set. Both sets share the same class schedule. These small-sample measurements are specific to this protocol. [Clean-FID implementation](../clean_fid/metrics.py)
+
+TerDiT uses the 600M ternary EMA weights, 50 diffusion steps and guidance 4 on MetaX C500.
+
+```sh
+python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model terdit_600m
+```
