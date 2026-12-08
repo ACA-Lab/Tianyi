@@ -293,6 +293,7 @@ def main():
             "ooo_anima",
             "evo_sdxl_jp",
             "biglove_klein_1_fp8",
+            "krea_2_realism_v2",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",
