@@ -1446,3 +1446,16 @@ RUN . /tmp/model-sources.env \
         etils==1.13.0 humanize==4.13.0 nest-asyncio==1.6.0 simplejson==3.20.2 \
         einops==0.8.2 emoji==2.14.1 ftfy==6.3.1 Unidecode==1.4.0 \
     && rm /tmp/dalle-mini.tgz /tmp/model-sources.env /tmp/dalle-jax-api.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/k-diffusion && mkdir -p "$root/k_diffusion" \
+    && source="https://raw.githubusercontent.com/crowsonkb/k-diffusion/$DIFFREE_K_DIFFUSION_REVISION" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE" \
+    && for file in external.py sampling.py utils.py; do \
+        curl -fsSL --retry 3 "$source/k_diffusion/$file" -o "$root/k_diffusion/$file" || exit 1; \
+    done \
+    && printf '%s\n' 'from . import sampling' > "$root/k_diffusion/__init__.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        torchdiffeq==0.2.5 torchsde==0.2.6 trampoline==0.1.2 \
+    && rm /tmp/model-sources.env
