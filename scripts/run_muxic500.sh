@@ -23,6 +23,9 @@ else
         --device /dev/mxcd
         --device "${MUXI_RENDER_DEVICE:?Set MUXI_RENDER_DEVICE to the allocated render node}"
     )
+    if [ -n "${MUXI_SECOND_RENDER_DEVICE:-}" ]; then
+        runtime+=(--device "$MUXI_SECOND_RENDER_DEVICE" --env MACA_VISIBLE_DEVICES=0,1)
+    fi
 fi
 runtime+=(
     --volume /opt/maca-3.5.3:/opt/maca:ro

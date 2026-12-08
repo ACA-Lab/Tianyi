@@ -1699,6 +1699,17 @@ RUN root=/opt/tianyi/zipmo && mkdir -p "$root" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         fire==0.7.1 termcolor==2.5.0 jaxtyping==0.3.7 wadler-lindig==0.1.7
 
+ARG WINDOWSEAT_REVISION=e5ccbebd583ba53f385092ff5cb02898f1645709
+RUN root=/opt/tianyi/windowseat \
+    && source="windowseat-reflection-removal-$WINDOWSEAT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/huawei-bayerlab/windowseat-reflection-removal/tar.gz/$WINDOWSEAT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE.txt" "$source/windowseat_inference.py" "$source/windowseat_reproducibility.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==1.13.0 piq==0.8.0 lpips==0.1.4 gdown==5.2.0 \
+        beautifulsoup4==4.12.3 soupsieve==2.8.3 PySocks==1.7.1
+
 ARG TRELLIS_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
 ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
 ARG TRELLIS_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
