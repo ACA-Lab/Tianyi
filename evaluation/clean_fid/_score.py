@@ -114,8 +114,16 @@ def main():
                 count = golden_retriever(reference, protocol["dataset"])
             elif dataset == "pokeapi_first_generation":
                 count = pokemon_artwork(reference)
-            elif dataset == "commons2025_portraits":
-                for position, image in references():
+            elif dataset in ("commons2025_portraits", "commons2026_dogs"):
+                options = {}
+                if dataset == "commons2026_dogs":
+                    options = {
+                        "sources": Path(__file__).with_name("commons_dogs.jsonl"),
+                        "cache_name": "commons2026-dogs",
+                        "crop_size": 256,
+                        "exif_transpose": True,
+                    }
+                for position, image in references(**options):
                     image.save(reference / f"{position:03d}.png")
                 count = len(list(reference.glob("*.png")))
             elif dataset == "inaturalist_cats":

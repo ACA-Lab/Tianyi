@@ -8,12 +8,19 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import requests
-from PIL import Image
+from PIL import Image, ImageOps
 
 SOURCES = Path(__file__).with_name("sources.jsonl")
 
 
-def references(sources=SOURCES, cache_name="commons2025-portraits", *, positions=None):
+def references(
+    sources=SOURCES,
+    cache_name="commons2025-portraits",
+    *,
+    positions=None,
+    crop_size=512,
+    exif_transpose=False,
+):
     cache = Path.home() / ".cache/torch/datasets" / cache_name
     cache.mkdir(parents=True, exist_ok=True)
     with requests.Session() as session:
@@ -34,11 +41,12 @@ def references(sources=SOURCES, cache_name="commons2025-portraits", *, positions
             response = session.get(url, timeout=60)
             response.raise_for_status()
             with Image.open(io.BytesIO(response.content)) as source:
-                image = source.convert("RGB")
+                image = ImageOps.exif_transpose(source) if exif_transpose else source
+                image = image.convert("RGB")
             if "thumbnail" in row:
                 x, y, w, h = row["crop_xywh"]
                 image = image.crop((x, y, x + w, y + h)).resize(
-                    (512, 512), Image.Resampling.LANCZOS
+                    (crop_size, crop_size), Image.Resampling.LANCZOS
                 )
             if hashlib.sha256(image.tobytes()).hexdigest() != row["rgb_sha256"]:
                 raise ValueError(

@@ -43,7 +43,12 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("latent_32_ga8", "ddpm_anime_faces_64", *SHARED_CPU_MODELS),
+        choices=(
+            "latent_32_ga8",
+            "ddpm_anime_faces_64",
+            "laikadream_v1",
+            *SHARED_CPU_MODELS,
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -68,10 +73,11 @@ def main():
     scorer = "evaluation.clean_fid._score_MLU590"
     config = model / "config.json"
     score_options = []
-    if args.model in SHARED_CPU_MODELS:
+    if args.model in SHARED_CPU_MODELS or args.model == "laikadream_v1":
         profile = "--clean-fid-cpu"
         scorer = "evaluation.clean_fid._score"
-        config = Path("tianyi/models") / args.model / "config.json"
+        if args.model in SHARED_CPU_MODELS:
+            config = Path("tianyi/models") / args.model / "config.json"
         score_options = ["--cpu"]
         protocol = json.loads((ROOT / config).read_text())["evaluation"]
         if protocol["reference"] in ("wikiart_paintings", "imagenet_golden_retriever"):

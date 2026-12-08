@@ -59,6 +59,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/vec2face:/opt/tianyi/diffbir-v1/deps:/workspace)
         shift
         ;;
+    --laikadream)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/laikadream:/workspace)
+        shift
+        ;;
     --fastgan)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
