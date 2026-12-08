@@ -13,7 +13,12 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("clearreality_v1", "ultrasharp", "ultrasharp_v2"),
+        choices=(
+            "clearreality_v1",
+            "qai_realesrgan_general_x4v3",
+            "ultrasharp",
+            "ultrasharp_v2",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()

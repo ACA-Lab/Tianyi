@@ -10,6 +10,7 @@ On MetaX C500, set `MUXI_RENDER_DEVICE` and run the C500 inference module on the
 
 ```sh
 python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model clearreality_v1
+python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model qai_realesrgan_general_x4v3
 python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model ultrasharp
 python3 -m evaluation.commons_portraits.evaluate_MUXIC500 --model ultrasharp_v2
 ```
