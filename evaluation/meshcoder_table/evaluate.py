@@ -12,7 +12,7 @@ from scipy.spatial import cKDTree
 
 ASSET = (
     "https://raw.githubusercontent.com/MarcusLoppe/meshgpt-pytorch/"
-    "8985669c284bd01740e6890b654a37896856/demo_mesh/office%20table.glb"
+    "8985669c284bd01740e6890b654a288a37896856/demo_mesh/office%20table.glb"
 )
 ASSET_SHA = "3bffc76f40a4f4127929af436362eb3ec53864651a988ded7ae60d23ba5d1a13"
 POINT_SEED = 91020260930

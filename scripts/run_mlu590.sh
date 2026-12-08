@@ -736,6 +736,17 @@ case "${1:-}" in
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e PYTHONPATH=/opt/tianyi/object-vggt:/opt/tianyi/parquet19:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --meshcoder|--meshcoder-data)
+        runtime=(-e PYTHONPATH=/opt/tianyi/meshcoder/deps:/opt/tianyi/meshcoder/src:/workspace)
+        if [ "$1" = --meshcoder ]; then
+            runtime+=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+        else
+            devices=()
+            runtime+=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        fi
+        shift
+        ;;
     --dora-object-eval)
         devices=()
         runtime=(-e PYOPENGL_PLATFORM=egl -e LIBGL_ALWAYS_SOFTWARE=1

@@ -1,0 +1,36 @@
+--- a/src/llama_recipes/custom_models/modules/pcd_proj/point_projection.py
++++ b/src/llama_recipes/custom_models/modules/pcd_proj/point_projection.py
+@@ -1,7 +1,14 @@
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+-from torch_scatter import scatter, scatter_mean, scatter_max
++def scatter(src, index, dim_size, reduce):
++    if reduce != "max":
++        raise ValueError(f"Unsupported scatter reduction: {reduce}")
++    index = index.expand_as(src)
++    out = src.new_full((*src.shape[:2], dim_size), float("-inf"))
++    out.scatter_reduce_(2, index, src, reduce="amax", include_self=True)
++    return out.masked_fill_(out == float("-inf"), 0)
++
+ # from triplane_autoencoder.unet import UNet
+ # from triplane_autoencoder.resnet_block import ResnetBlockFC
+ from llama_recipes.custom_models.modules.pcd_proj.resnet_block import ResnetBlockFC
+--- a/src/llama_recipes/custom_models/modules/shape_tokenizer.py
++++ b/src/llama_recipes/custom_models/modules/shape_tokenizer.py
+@@ -2,7 +2,6 @@
+ from llama_recipes.custom_models.modules.dinov2.models.vision_transformer import DinoVisionTransformer
+ from llama_recipes.custom_models.modules.cross_attn.transformer_1d import QueryCrossAttn
+
+-from llama_recipes.custom_models.modules.point_cross_attn.michelangelo_autoencoder import PerceiverCrossAttentionEncoder
+
+ import torch
+ import torch.nn as nn
+@@ -15,6 +14,7 @@
+         if network_type == 'triplane_tokenizer':
+             model = ShapeTokenizer(**args)
+         elif network_type == 'point_cross_attn_tokenizer':
++            from llama_recipes.custom_models.modules.point_cross_attn.michelangelo_autoencoder import PerceiverCrossAttentionEncoder
+             model = PerceiverCrossAttentionEncoder(**args)
+     else:
+         model = ShapeTokenizer(**args)

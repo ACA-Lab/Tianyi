@@ -2114,6 +2114,31 @@ RUN . /tmp/model-sources.env \
         '*/src/custom_controlnet_aux/depth_anything_v2' \
     && rm /tmp/controlnet-aux.tgz
 
+ARG MESHCODER_REVISION=2f7b3e45ee515caf6bb152a2fad06a1298612496
+ARG MESHCODER_PYTORCH3D_REVISION=33824be3cbc87a7dd1db0f6a9a9de9ac81b2d0ba
+COPY meshcoder_MLU590.patch /tmp/meshcoder_MLU590.patch
+RUN root=/opt/tianyi/meshcoder \
+    && mkdir -p "$root" /tmp/meshcoder-pytorch3d \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/InternRobotics/MeshCoder/tar.gz/$MESHCODER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "MeshCoder-$MESHCODER_REVISION/LICENSE" "MeshCoder-$MESHCODER_REVISION/src" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/meshcoder_MLU590.patch \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/facebookresearch/pytorch3d/tar.gz/$MESHCODER_PYTORCH3D_REVISION" \
+        | tar -xz -C /tmp/meshcoder-pytorch3d --strip-components=1 \
+    && PYTORCH3D_FORCE_NO_CUDA=1 FORCE_CUDA=0 MAX_JOBS=2 "$MLU_PYTHON" -m pip install \
+        --no-cache-dir --no-deps --no-build-isolation --target "$root/deps" /tmp/meshcoder-pytorch3d \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.51.3 tokenizers==0.21.4 peft==0.21.0 iopath==0.1.10 fvcore==0.1.5.post20221221 \
+        numpy==1.26.4 scipy==1.14.1 trimesh==4.5.3 portalocker==4.3.2 yacs==0.1.8 termcolor==3.3.0 tabulate==0.9.0 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+        --platform linux_x86_64 --python-version 3.10 --target "$root/blender-deps" \
+        --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+        --platform manylinux2014_x86_64 --python-version 3.10 --target "$root/blender-deps" \
+        filelock==3.16.1 fsspec==2024.12.0 Jinja2==3.1.6 MarkupSafe==3.0.2 mpmath==1.3.0 \
+        networkx==3.4.2 sympy==1.13.1 typing-extensions==4.12.2 trimesh==4.5.3 setuptools==75.8.0 \
+    && rm -rf /tmp/meshcoder-pytorch3d /tmp/meshcoder_MLU590.patch
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
