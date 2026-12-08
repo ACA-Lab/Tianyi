@@ -62,3 +62,11 @@ scorer measured Chamfer-L1 of 0.025109 on C500 and 0.025812 on A100.
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model trellis_normal
 ```
+
+TRELLIS Image Large uses the front render, seed 42 and eight steps in each
+sampling stage. The shared scorer measured Chamfer-L1 of 0.025556 on C500
+and 0.024355 on A100.
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model trellis_image_large
+```
