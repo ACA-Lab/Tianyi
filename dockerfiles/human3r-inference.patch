@@ -5,7 +5,7 @@
 +from pathlib import Path
 @@ -12 +14 @@
 -        self.encoder = torch.hub.load('facebookresearch/dinov2', self.name, pretrained=pretrained)
-+        self.encoder = torch.hub.load(Path(__file__).resolve().parents[3] / "dinov2", self.name, source="local", pretrained=pretrained)
++        self.encoder = torch.hub.load(str(Path(__file__).resolve().parents[3] / "dinov2"), self.name, source="local", pretrained=pretrained)
 --- a/src/dust3r/utils/__init__.py
 +++ b/src/dust3r/utils/__init__.py
 @@ -3,3 +3,8 @@

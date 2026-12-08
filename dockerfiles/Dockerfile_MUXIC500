@@ -22,6 +22,11 @@ RUN root=/tmp/lgm-raster && mkdir -p "$root" /tmp/lgm-wheels \
     && cp "$root/LICENSE.md" /tmp/lgm-wheels/RASTER_LICENSE.md \
     && cp "$root/third_party/glm/copying.txt" /tmp/lgm-wheels/GLM_LICENSE.txt
 
+FROM llama_metax_build AS human3r_build
+
+COPY build-human3r-muxic500.sh human3r-inference.patch /tmp/
+RUN bash /tmp/build-human3r-muxic500.sh
+
 FROM mx-model-adapter:3.5.3 AS detectron_build
 
 # VBench's Detectron2 extension uses CPU operators and the PyTorch 2.8 C++ ABI.
@@ -1180,3 +1185,9 @@ RUN . /tmp/model-sources.env \
         | tar -xz -C "$root/croco" --strip-components=1 --wildcards '*/models' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/monst3r-inference-imports.patch \
     && rm /tmp/model-sources.env /tmp/monst3r-inference-imports.patch
+
+COPY --from=human3r_build /opt/tianyi/human3r /opt/tianyi/human3r
+RUN root=/opt/tianyi/human3r \
+    && ln -s /opt/tianyi/mapanything/dinov2 "$root/dinov2" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        roma==1.8.0 smplx==0.1.28
