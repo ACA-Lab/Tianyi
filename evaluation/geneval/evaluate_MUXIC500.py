@@ -128,6 +128,7 @@ def main():
             "inkpunk_diffusion",
             "iso_cities",
             "itercomp",
+            "japanese_stable_diffusion",
             "juggernaut_x_v10",
             "juggernaut_xl_lightning",
             "juggernaut_xl_v9",
