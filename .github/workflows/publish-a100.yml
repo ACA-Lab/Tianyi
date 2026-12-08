@@ -245,7 +245,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GODEBUG: http2client=0
         run: |
-          export NO_PROXY="${NO_PROXY:+$NO_PROXY,}ghcr.io,pkg-containers.githubusercontent.com"
+          export NO_PROXY="${NO_PROXY:+$NO_PROXY,}ghcr.io"
+          export no_proxy="$NO_PROXY"
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           digest="${ASSEMBLY_DIGEST:-$(crane digest "$ASSEMBLY")}"
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
