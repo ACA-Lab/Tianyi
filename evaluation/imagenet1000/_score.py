@@ -1,5 +1,6 @@
 """Compare 1,000 class-matched images using ImageNet Inception pool features."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -13,9 +14,9 @@ from evaluation.imagenet_reference import prepare_references
 
 
 @torch.inference_mode()
-def features(paths, model):
-    mean = torch.tensor([0.485, 0.456, 0.406], device="cuda").view(1, 3, 1, 1)
-    std = torch.tensor([0.229, 0.224, 0.225], device="cuda").view(1, 3, 1, 1)
+def features(paths, model, device):
+    mean = torch.tensor([0.485, 0.456, 0.406], device=device).view(1, 3, 1, 1)
+    std = torch.tensor([0.229, 0.224, 0.225], device=device).view(1, 3, 1, 1)
     vectors = []
     for start in range(0, len(paths), 32):
         tensors = []
@@ -24,7 +25,7 @@ def features(paths, model):
                 rgb = image.convert("RGB").resize((299, 299), Image.Resampling.BILINEAR)
                 pixels = np.asarray(rgb, dtype=np.float32) / 255
             tensors.append(torch.from_numpy(pixels).permute(2, 0, 1))
-        batch = (torch.stack(tensors).cuda() - mean) / std
+        batch = (torch.stack(tensors).to(device) - mean) / std
         vectors.append(model(batch).float().cpu().numpy())
     return np.concatenate(vectors)
 
@@ -55,7 +56,14 @@ def score(fake, real):
     return {"fid": float(fid), "kid": float(kid)}
 
 
-def main():
+def main(device="cuda"):
+    if device == "mlu":
+        import torch_mlu  # noqa: F401
+
+        torch.set_float32_matmul_precision("highest")
+        torch.backends.mlu.matmul.allow_tf32 = False
+        torch.backends.cnnl.allow_tf32 = True
+        torch.backends.mlu.custom.allow_tf32 = False
     output = Path("/outputs")
     generated = sorted((output / "generated").glob("*.png"))
     if [p.name for p in generated] != [f"{i:06d}.png" for i in range(1000)]:
@@ -65,9 +73,9 @@ def main():
     model = inception_v3(weights=Inception_V3_Weights.IMAGENET1K_V1)
     model.transform_input = False
     model.fc = torch.nn.Identity()
-    model.eval().cuda()
-    real = features(references, model)
-    fake = features(generated, model)
+    model.eval().to(device)
+    real = features(references, model, device)
+    fake = features(generated, model, device)
     result = {
         "generated_count": len(fake),
         "reference_count": len(real),
@@ -77,4 +85,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cuda", "mlu"), default="cuda")
+    main(parser.parse_args().device)

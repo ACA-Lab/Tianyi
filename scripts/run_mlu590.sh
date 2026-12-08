@@ -530,6 +530,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/rit:/opt/tianyi/rit/deps:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --lightningdit)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/lightningdit:/opt/tianyi/lumina-video/deps:/opt/tianyi/puffin/deps:/opt/tianyi/terdit/fairscale:/workspace)
+        shift
+        ;;
+    --imagenet1000)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/parquet19:/opt/tianyi/imgedit-slow:/workspace)
+        shift
+        ;;
     --facm-stage2)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1

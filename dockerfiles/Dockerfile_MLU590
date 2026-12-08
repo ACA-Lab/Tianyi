@@ -2365,4 +2365,9 @@ RUN --mount=type=bind,source=facm_MLU590.patch,target=/tmp/facm_MLU590.patch \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/sampler.py' '*/ldit' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/facm_MLU590.patch
 
+ARG LIGHTNINGDIT_REVISION=f315f25b6aaad600b4d8e50a8167ce06f2e957f3
+RUN root=/opt/tianyi/lightningdit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/models' '*/tokenizer' '*/transport'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
