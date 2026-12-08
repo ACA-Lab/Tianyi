@@ -24,6 +24,7 @@ def main():
             "facegen_v1",
             "fastgan_anime_face",
             "fastgan_painting",
+            "gi_fastgan",
             "google_ddpm_bedroom",
             "google_ddpm_cat",
             "google_ddpm_celebahq",
@@ -77,7 +78,7 @@ def main():
         "/opt/tianyi/wam",
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
     ]
-    if args.model in ("facegen_v1", "vec2face"):
+    if args.model in ("facegen_v1", "gi_fastgan", "vec2face"):
         # Keep the Pillow 11.3 preprocessing used by the accepted C500 run.
         scorer_paths[0], scorer_paths[1] = scorer_paths[1], scorer_paths[0]
     if protocol["reference"] in (

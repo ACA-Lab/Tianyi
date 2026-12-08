@@ -89,3 +89,11 @@ Modern Architecture 32 compares 100 FP32 generations with the frozen 166-photo a
 ```sh
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model modern_architecture_32
 ```
+
+### GI FastGAN
+
+Both platforms compare 100 generated RGB images with the lowest numbered frame from each of 29 CVC-ClinicDB sequences. The scorer downloads the fixed public sample and uses CPU inference, batch size 32, and KID seed 42. [Frame manifest](clinicdb_frames.jsonl) · [CVC-ClinicDB](https://polyp.grand-challenge.org/CVCClinicDB/)
+
+```sh
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model gi_fastgan
+```
