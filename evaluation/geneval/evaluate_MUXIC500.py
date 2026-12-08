@@ -323,6 +323,7 @@ def main():
             "voxel_ish",
             "waifu_diffusion_v1_3",
             "waifu_diffusion_v1_4",
+            "watercolor_style_xl",
             "wd_1_5_beta2",
             "wd_1_5_beta3",
             "woolitize",
