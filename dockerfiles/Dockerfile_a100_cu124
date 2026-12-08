@@ -6419,7 +6419,7 @@ RUN root=/opt/tianyi/stepvideo-t2v \
         flask==3.0.3 flask-restful==0.3.10 aiohttp==3.13.2 beautifulsoup4==4.14.3 ffmpeg-python==0.2.0 \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
         xfuser==0.4.2rc2 distvae==0.1.0 yunchang==0.6.0 \
-        transformers==4.48.2 tokenizers==0.21.0 diffusers==0.36.0 \
+        transformers==4.48.2 tokenizers==0.21.0 diffusers==0.36.0 peft==0.17.0 \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/xfuser-cpu-import.patch \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/one-to-all/deps" /opt/python310/bin/python -c \
         'from stepvideo.diffusion.video_pipeline import StepVideoPipeline; from xfuser.model_executor.models.customized.step_video_t2v.tp_applicator import TensorParallelApplicator' \
