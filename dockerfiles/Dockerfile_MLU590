@@ -2422,4 +2422,11 @@ RUN --mount=type=bind,source=comfyui-rmbg_MLU590.patch,target=/tmp/comfyui-rmbg_
     && patch --fuzz=0 -d "$root" -p1 < /tmp/comfyui-rmbg_MLU590.patch \
     && printf '%s\n' 'from .AILab_RMBG import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS' > "$root/__init__.py"
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/onereward \
+    && source="https://raw.githubusercontent.com/bytedance/OneReward/$ONEREWARD_REV" \
+    && mkdir -p "$root/src" \
+    && curl -fsSL --retry 3 "$source/src/pipeline_flux_fill_with_cfg.py" -o "$root/src/pipeline_flux_fill_with_cfg.py" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

@@ -1138,6 +1138,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/qwen-image-headshotx:/opt/tianyi/diffusers039-text:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --onereward)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/onereward:/opt/tianyi/diffusers040:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --krea2-raw)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e PYTHONPATH=/opt/tianyi/krea2-raw:/workspace -e TRITON_CACHE_DIR=/hf-cache/triton)
@@ -1432,15 +1438,17 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/videox-fun:/opt/tianyi/flux2:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
-    --imgedit-stock-451|--imgedit-rotary-451)
+    --imgedit-stock-451|--imgedit-rotary-451|--imgedit-rotary-451-original)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e TIANYI_IMGEDIT_PRECISION=1 -e TIANYI_IMGEDIT_451=1
             -e TOKENIZERS_PARALLELISM=false -e TRITON_CACHE_DIR=/triton-cache
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g)
         if [ "$1" = --imgedit-stock-451 ]; then
             runtime+=(-e TIANYI_IMGEDIT_STOCK=1)
-        else
+        elif [ "$1" = --imgedit-rotary-451 ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/flux2:/workspace)
+        else
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         fi
         shift
         ;;
