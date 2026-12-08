@@ -217,6 +217,7 @@ def main():
             "sana_sprint_0_6b_teacher",
             "segmoe_sd_4x2_v0",
             "sdxl_anime_v52",
+            "sd_3_5_medium_turbo",
             "sdxl_base_0_9",
             "sdxl_dpo_turbo",
             "sdxl_flash",
