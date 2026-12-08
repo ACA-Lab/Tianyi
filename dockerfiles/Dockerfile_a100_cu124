@@ -6198,20 +6198,17 @@ ARG SURFA_REVISION=ca4e26317d3556776268ede7de20752743bf49a2
 COPY wavedit-sampling.patch /tmp/wavedit-sampling.patch
 RUN root=/opt/tianyi/wavedit \
     && source="WaveDiT-$WAVEDIT_REVISION" \
-    && medical="MedicalNet-$MEDICALNET_REVISION" \
+    && medicalnet="https://raw.githubusercontent.com/Tencent/MedicalNet/$MEDICALNET_REVISION" \
+    && synthstrip="https://raw.githubusercontent.com/freesurfer/freesurfer/$SYNTHSTRIP_REVISION" \
     && mkdir -p "$root/medicalnet" "$root/synthstrip" \
     && curl -fsSL "https://codeload.github.com/sisinflab/WaveDiT/tar.gz/$WAVEDIT_REVISION" \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/wavedit" "$source/scripts/generate.py" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/wavedit-sampling.patch \
     && rm /tmp/wavedit-sampling.patch \
-    && curl -fsSL "https://codeload.github.com/Tencent/MedicalNet/tar.gz/$MEDICALNET_REVISION" \
-        | tar xz -C "$root/medicalnet" --strip-components=1 "$medical/LICENSE" "$medical/models/resnet.py" \
-    && mv "$root/medicalnet/models/resnet.py" "$root/medicalnet/resnet.py" \
-    && stem=https://api.github.com/repos/freesurfer/freesurfer/contents \
-    && curl -fsSL -H 'Accept: application/vnd.github.raw+json' \
-        "$stem/mri_synthstrip/mri_synthstrip?ref=$SYNTHSTRIP_REVISION" -o "$root/synthstrip/mri_synthstrip.py" \
-    && curl -fsSL -H 'Accept: application/vnd.github.raw+json' \
-        "$stem/LICENSE.txt?ref=$SYNTHSTRIP_REVISION" -o "$root/synthstrip/LICENSE.txt" \
+    && curl -fsSL "$medicalnet/LICENSE" -o "$root/medicalnet/LICENSE" \
+    && curl -fsSL "$medicalnet/models/resnet.py" -o "$root/medicalnet/resnet.py" \
+    && curl -fsSL "$synthstrip/mri_synthstrip/mri_synthstrip" -o "$root/synthstrip/mri_synthstrip.py" \
+    && curl -fsSL "$synthstrip/LICENSE.txt" -o "$root/synthstrip/LICENSE.txt" \
     && /opt/python310/bin/python -m pip install --target "$root/deps" \
         numpy==1.26.4 scipy==1.15.3 pandas==2.2.3 matplotlib==3.10.9 pillow==12.3.0 \
         antspyx==0.6.1 nibabel==5.3.2 PyWavelets==1.8.0 wandb==0.19.9 xxhash==3.5.0 \
