@@ -6,3 +6,13 @@ The evaluator retrieves tournament prompt 70, the cabin example at position 2 of
 bash scripts/run_a100.sh a100-cu124-py310 \
   python -m evaluation.worldgen_gpteval3d.evaluate
 ```
+
+## MetaX C500
+
+The C500 evaluation uses the same prompt and adapter trigger and runs the same
+CLIP checkpoint on the host CPU. With this scorer, C500 scored **0.24392**
+and A100 scored **0.24745**.
+
+```sh
+python3 -m evaluation.worldgen_gpteval3d.evaluate_MUXIC500 --model worldgen_panorama
+```
