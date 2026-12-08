@@ -53,6 +53,7 @@ def main(
         "fluffy_kontext_lora",
         "dreamer_sdxl_controlnet_inpaint",
         "lcm_lora_sdxl",
+        "lcm_ssd_1b",
         "instantx_qwen_controlnet_inpaint",
         "joyai_image_edit_plus_comfyui",
         "fibo_edit_rmbg",
@@ -150,6 +151,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "lcm_ssd_1b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "flux1_kontext_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux_dev_edit_v0": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux1_kontext_dev_fp8": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

@@ -84,6 +84,12 @@ Run [LCM-LoRA for SDXL on C500](../../tianyi/platforms/MUXI_C500/lcm_lora_sdxl/R
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model lcm_lora_sdxl
 ```
 
+Run [LCM SSD-1B on C500](../../tianyi/platforms/MUXI_C500/lcm_ssd_1b/README.md) with four LCM steps and strength 0.5.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_ssd_1b
+```
+
 Run [Qwen-Image-Edit-2509-Fusion on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2509_fusion/README.md) on the same images and instructions.
 
 ```sh
