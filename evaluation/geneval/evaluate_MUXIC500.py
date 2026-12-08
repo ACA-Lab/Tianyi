@@ -114,6 +114,7 @@ def main():
             "hidream_i1_fast_q4_k_m",
             "hidream_o1_dev",
             "hidream_o1_dev_2604",
+            "hidream_o1_dev_fp8",
             "hidream_o1_fp8",
             "hitokomoru_diffusion",
             "hitokomoru_diffusion_v2",
