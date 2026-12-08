@@ -557,6 +557,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/lumina-video/deps:/opt/tianyi/puffin/deps:/workspace)
         shift
         ;;
+    --kontext-tryon)
+        runtime=(--entrypoint /bin/bash
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0
+            -e PYTHONPATH=/opt/tianyi/kontext-tryon:/opt/tianyi/facexlib:/opt/tianyi/liveportrait/deps:/opt/tianyi/apple-sharp/deps:/workspace)
+        shift
+        ;;
     --mar-base)
         runtime=(--entrypoint /bin/bash
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

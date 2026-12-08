@@ -11,7 +11,6 @@ import numpy as np
 import torch
 from comfy_extras.nodes_edit_model import ReferenceLatent
 from comfy_extras.nodes_flux import FluxGuidance, FluxKontextImageScale
-from filelock import FileLock
 from huggingface_hub import hf_hub_download, snapshot_download
 from PIL import Image
 from torch.hub import download_url_to_file, get_dir
@@ -30,11 +29,10 @@ def prepare_assets(root, config):
         dest.parent.mkdir(parents=True, exist_ok=True)
         if "url" in source:
             cached = facexlib / dest.name
-            with FileLock(str(cached) + ".lock"):
-                if not cached.exists():
-                    download_url_to_file(
-                        source["url"], cached, hash_prefix=source["sha256"]
-                    )
+            if not cached.exists():
+                download_url_to_file(
+                    source["url"], cached, hash_prefix=source["sha256"]
+                )
         else:
             cached = hf_hub_download(**source)
         dest.symlink_to(cached)
@@ -51,7 +49,7 @@ def image_tensor(image):
 
 
 class KontextTryOn:
-    def __init__(self, config):
+    def __init__(self, config, face_provider):
         from pulid_flux import NODE_CLASS_MAPPINGS as pulid
 
         model = nodes.UNETLoader().load_unet(
@@ -73,7 +71,7 @@ class KontextTryOn:
                 0
             ],
             pulid["PulidFluxEvaClipLoader"]().load_eva_clip()[0],
-            pulid["PulidFluxInsightFaceLoader"]().load_insightface("CUDA")[0],
+            pulid["PulidFluxInsightFaceLoader"]().load_insightface(face_provider)[0],
         )
 
     @torch.inference_mode()
@@ -114,7 +112,7 @@ def read_image(path, mode):
         return image.convert(mode)
 
 
-def main():
+def main(face_provider="CUDA"):
     requests = read_requests(__doc__, image_count=3)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     torch.set_num_threads(4)
@@ -123,7 +121,7 @@ def main():
     )
     with TemporaryDirectory() as directory:
         prepare_assets(Path(directory), config)
-        pipeline = KontextTryOn(config)
+        pipeline = KontextTryOn(config, face_provider)
         for request in requests:
             person, mask, garment = [
                 read_image(path, mode)

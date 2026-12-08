@@ -2378,4 +2378,7 @@ RUN --mount=type=bind,source=pixeldit_MLU590.patch,target=/tmp/pixeldit_MLU590.p
           '*/c2i/src/diffusion.py' '*/c2i/configs/pix256_xl.yaml' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/pixeldit_MLU590.patch
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
+    --target /opt/tianyi/kontext-tryon blend-modes==2.2.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
