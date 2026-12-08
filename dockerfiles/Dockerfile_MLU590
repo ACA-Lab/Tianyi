@@ -2092,6 +2092,15 @@ RUN --mount=type=bind,source=lbm-relighting_MLU590.patch,target=/tmp/lbm-relight
     && PYTHONPATH="$root/src:/opt/tianyi/flux2-kv:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/pid/deps:/opt/tianyi/div2k-dat:/opt/tianyi/apple-sharp/deps" \
         "$MLU_PYTHON" -c 'import sys; sys.modules.update(xformers=None, deepspeed=None, transformer_engine=None); from lbm.inference import evaluate, get_model'
 
+RUN --mount=type=bind,source=bitdance_MLU590.patch,target=/tmp/bitdance.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/bitdance && mkdir -p "$root" \
+    && curl -4fsSL --connect-timeout 10 --retry 3 --max-time 120 "https://codeload.github.com/shallowdream204/BitDance/tar.gz/$BITDANCE_REVISION" -o /tmp/bitdance.tgz \
+    && echo '057fb633a12487ba05c2e7eed9d57643f70f36158aba90f8e22f75c46e4ce307  /tmp/bitdance.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/bitdance.tgz --strip-components=1 -C "$root" --wildcards '*/modeling' '*/utils/fs.py' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/bitdance.patch \
+    && rm /tmp/bitdance.tgz
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

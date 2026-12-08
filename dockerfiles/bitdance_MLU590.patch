@@ -1,0 +1,19 @@
+--- a/modeling/t2i_pipeline.py
++++ b/modeling/t2i_pipeline.py
+@@ -129,3 +129,3 @@
+
+-        with torch.amp.autocast("cuda", enabled=True, dtype=torch.bfloat16):
++        with torch.amp.autocast(torch.device(self.device).type, enabled=True, dtype=torch.bfloat16):
+             gen_images = self.gen_image(
+--- a/modeling/vision_head/sampling_x.py
++++ b/modeling/vision_head/sampling_x.py
+@@ -24,3 +24,3 @@
+ def euler_step(x, v, dt: float, cfg: float, cfg_mult: int):
+-    with torch.amp.autocast("cuda", enabled=False):
++    with torch.amp.autocast(x.device.type, enabled=False):
+         v = v.to(torch.float32)
+@@ -33,3 +33,3 @@
+ def euler_maruyama_step(x, v, t, dt: float, cfg: float, cfg_mult: int):
+-    with torch.amp.autocast("cuda", enabled=False):
++    with torch.amp.autocast(x.device.type, enabled=False):
+         v = v.to(torch.float32)
