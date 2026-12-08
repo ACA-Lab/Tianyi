@@ -5,3 +5,8 @@
 +    from tianyi.platforms.MLU_590.vbench_i2v import sample_grid
 +
 +    return sample_grid(
+@@ -420 +422,3 @@
+-    return F.grid_sample(
++    from tianyi.platforms.MLU_590.vbench_i2v import sample_grid
++
++    return sample_grid(

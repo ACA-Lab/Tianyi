@@ -13,7 +13,7 @@ def copy_silent_video(files, output):
     shutil.copyfile(silent, output)
 
 
-if __name__ == "__main__":
+def main(prepare_server=None, *, load_workflow=None):
     run_image_workflow(
         Path(__file__).resolve().parent,
         __doc__,
@@ -25,4 +25,10 @@ if __name__ == "__main__":
         save_node="140",
         output_key="gifs",
         encode=copy_silent_video,
+        prepare_adapter=prepare_server,
+        load_workflow=load_workflow,
     )
+
+
+if __name__ == "__main__":
+    main()
