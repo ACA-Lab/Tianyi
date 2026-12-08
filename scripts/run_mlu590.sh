@@ -1002,6 +1002,14 @@ case "${1:-}" in
             -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
         shift
         ;;
+    --latentsync)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/latentsync:/opt/tianyi/latentsync/deps:/opt/tianyi/multitalk/deps:/opt/tianyi/invsr/deps:/workspace
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
+        shift
+        ;;
     --meissonic)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/meissonic:/workspace)

@@ -16,11 +16,11 @@ MODEL = {
 }
 
 
-def score_video(scorer, video, work):
+def score_video(scorer, video, work, device):
     source = work / "source.mp4"
     source.symlink_to(video)
     detect = work / "detect"
-    detector = SyncNetDetector(device="cuda", detect_results_dir=str(detect))
+    detector = SyncNetDetector(device=device, detect_results_dir=str(detect))
     detector(video_path=str(source), min_track=50, scale=False)
 
     tracks = []
@@ -62,7 +62,7 @@ def summarize(samples):
     }
 
 
-def main(output):
+def main(output, device="cuda"):
     import torch
 
     torch.set_num_threads(4)
@@ -72,7 +72,7 @@ def main(output):
     ]
     if len(requests) != 100:
         raise ValueError(f"Expected 100 frozen clips, found {len(requests)}")
-    scorer = SyncNetEval(device="cuda")
+    scorer = SyncNetEval(device=device)
     scorer.loadParameters(
         hf_hub_download(**MODEL, filename="auxiliary/syncnet_v2.model")
     )
@@ -91,7 +91,10 @@ def main(output):
                     with TemporaryDirectory(dir=work) as sample_dir:
                         samples.append(
                             score_video(
-                                scorer, Path(request["output"]), Path(sample_dir)
+                                scorer,
+                                Path(request["output"]),
+                                Path(sample_dir),
+                                device,
                             )
                         )
         finally:

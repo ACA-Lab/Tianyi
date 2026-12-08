@@ -22,7 +22,7 @@ def fetch(source, expected, target):
     target.write_bytes(data)
 
 
-def prepare_clip(raw, processed, row):
+def prepare_clip(raw, processed, row, ffmpeg):
     clip = row["clip_id"]
     video = raw / f"{clip}.flv"
     audio = raw / f"{clip}.wav"
@@ -31,7 +31,7 @@ def prepare_clip(raw, processed, row):
     target = processed / f"{clip}.mp4"
     subprocess.run(
         [
-            "ffmpeg",
+            ffmpeg,
             "-nostdin",
             "-hide_banner",
             "-loglevel",
@@ -61,7 +61,7 @@ def prepare_clip(raw, processed, row):
     return target, audio
 
 
-def main(output):
+def main(output, ffmpeg="ffmpeg"):
     raw = output / "raw"
     processed = output / "source_videos"
     for directory in (raw, processed):
@@ -69,7 +69,9 @@ def main(output):
     with FIXTURE.open(newline="") as file:
         rows = list(csv.DictReader(file))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        samples = list(pool.map(lambda row: prepare_clip(raw, processed, row), rows))
+        samples = list(
+            pool.map(lambda row: prepare_clip(raw, processed, row, ffmpeg), rows)
+        )
     with (output / "requests.jsonl").open("w") as file:
         for position, (video, audio) in enumerate(samples):
             request = {
@@ -83,4 +85,8 @@ def main(output):
 
 
 if __name__ == "__main__":
-    main(Path("/outputs"))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ffmpeg", default="ffmpeg")
+    main(Path("/outputs"), parser.parse_args().ffmpeg)

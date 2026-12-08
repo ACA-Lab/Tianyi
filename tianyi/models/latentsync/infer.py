@@ -18,7 +18,7 @@ VAE = {
 }
 
 
-def load_pipeline(work, model):
+def load_pipeline(work, model, device):
     import torch
     from diffusers import AutoencoderKL, DDIMScheduler
     from huggingface_hub import hf_hub_download, snapshot_download
@@ -52,16 +52,16 @@ def load_pipeline(work, model):
     unet.to(dtype=dtype)
     audio_encoder = Audio2Feature(
         model_path=hf_hub_download(**model, filename="whisper/tiny.pt"),
-        device="cuda",
+        device=device,
         num_frames=config.data.num_frames,
     )
     pipeline = LipsyncPipeline(
         vae=vae, audio_encoder=audio_encoder, unet=unet, scheduler=scheduler
     )
-    return pipeline.to("cuda"), config.data
+    return pipeline.to(device), config.data
 
 
-def generate(requests, steps, guidance, model):
+def generate(requests, steps, guidance, model, device):
     import torch
     from accelerate.utils import set_seed
 
@@ -70,7 +70,7 @@ def generate(requests, steps, guidance, model):
         (work / "latentsync").symlink_to(
             SOURCE / "latentsync", target_is_directory=True
         )
-        pipeline, config = load_pipeline(work, model)
+        pipeline, config = load_pipeline(work, model, device)
         current = Path.cwd()
         os.chdir(work)
         try:
@@ -97,7 +97,7 @@ def generate(requests, steps, guidance, model):
             os.chdir(current)
 
 
-def main(model=MODEL):
+def main(model=MODEL, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--requests", type=Path)
@@ -117,7 +117,7 @@ def main(model=MODEL):
     for request in requests:
         for key in ("video", "audio", "output"):
             request[key] = Path(request[key]).resolve()
-    generate(requests, args.steps, args.guidance, model)
+    generate(requests, args.steps, args.guidance, model, device)
 
 
 if __name__ == "__main__":
