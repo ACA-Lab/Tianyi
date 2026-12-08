@@ -1112,3 +1112,8 @@ RUN root=/opt/tianyi/cogvideox-canny \
     && curl -fsSL --retry 3 "https://codeload.github.com/TheDenk/cogvideox-controlnet/tar.gz/$COGVIDEOX_CANNY_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/cogvideo_controlnet.py" \
             "$source/cogvideo_transformer.py" "$source/controlnet_pipeline.py"
+
+ARG DIP_REVISION=949294f290f2380a7767649f343679e24dab4410
+RUN root=/opt/tianyi/dip && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NJU-PCALab/DiP/tar.gz/$DIP_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "DiP-$DIP_REVISION/src"

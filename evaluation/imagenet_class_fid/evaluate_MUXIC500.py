@@ -1,0 +1,51 @@
+"""Generate and score 100 class-conditioned ImageNet samples on MetaX C500."""
+
+import argparse
+import os
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=("dip_imagenet",), required=True)
+    parser.add_argument(
+        "--output-dir", type=Path, default=Path("outputs/imagenet_class_fid")
+    )
+    args = parser.parse_args()
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
+    model_dir = ROOT / "tianyi/platforms/MUXI_C500" / args.model
+    subprocess.run(
+        [
+            model_dir / "run.sh",
+            "--class-labels",
+            *(str(label) for label in range(0, 1000, 10)),
+            "--seed",
+            "42",
+            "--output-dir",
+            "/outputs/generated",
+        ],
+        check=True,
+        env=env,
+    )
+    env["TIANYI_MUXI_PYTHONPATH"] = (
+        "/opt/tianyi/clean-fid:/opt/tianyi/wam:"
+        "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
+    )
+    launcher = ROOT / "scripts/run_muxic500.sh"
+    subprocess.run(
+        [launcher, "--cpu", "-m", "evaluation.imagenet_class_fid.reference"],
+        check=True,
+        env=env,
+    )
+    subprocess.run(
+        [launcher, "--cpu", "-m", "evaluation.imagenet_class_fid.score"],
+        check=True,
+        env=env,
+    )
+
+
+if __name__ == "__main__":
+    main()
