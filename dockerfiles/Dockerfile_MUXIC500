@@ -1090,6 +1090,29 @@ RUN root=/opt/tianyi/videocof && mkdir -p "$root" \
     && ln -s /opt/tianyi/hairfastgan/openai-clip/clip "$root/deps/clip" \
     && ln -s /opt/tianyi/hunyuan-video15/deps/imageio_ffmpeg "$root/deps/imageio_ffmpeg"
 
+COPY video-sources.env /tmp/
+ARG XVERSE_REVISION=65e2581aac0faffe4607881a10cc486186f6499d
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/xverse \
+    && vap=/opt/tianyi/video-as-prompt \
+    && mkdir -p "$root" "$vap" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/XVerse/tar.gz/$XVERSE_REVISION" -o /tmp/xverse.tgz \
+    && tar -xzf /tmp/xverse.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/src' '*/LICENCE' '*/inference_single_sample.py' '*/train/config/XVerse_config_demo.yaml' \
+    && sed -i -e '/^import gradio as gr$/d' -e '/^from eval.tools.face_id import FaceID$/d' \
+        -e '/^from eval.tools.florence_sam import ObjectDetector$/d' "$root/inference_single_sample.py" \
+    && sed -i 's/load_lora_adapter(ckpt_dir, use_safetensors/load_lora_adapter(ckpt_dir, prefix=None, use_safetensors/' \
+        "$root/src/flux/pipeline_tools.py" \
+    && sed -i -e '/^    is_torch_version,$/d' \
+        -e '/^from diffusers.pipelines import FluxPipeline$/a from diffusers.utils.import_utils import is_torch_version' \
+        "$root/src/flux/transformer.py" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/Video-As-Prompt/tar.gz/$VIDEO_AS_PROMPT_REVISION" -o /tmp/vap.tgz \
+    && tar -xzf /tmp/vap.tgz -C "$vap" --strip-components=1 --wildcards \
+        '*/diffusers/src' '*/diffusers/LICENSE' '*/LICENSE' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        peft==0.19.1 webdataset==0.2.111 braceexpand==0.1.7 \
+    && rm /tmp/xverse.tgz /tmp/vap.tgz /tmp/video-sources.env
+
 COPY video-sources.env xflux/realism-bf16.patch /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/xflux-realism && mkdir -p "$root" \

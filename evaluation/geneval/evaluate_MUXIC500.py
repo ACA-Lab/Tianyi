@@ -293,6 +293,7 @@ def main():
             "woolitize",
             "xlabs_flux_realism_lora",
             "yuzu_lemon_chai_latte_v9_5",
+            "xverse",
             "z_anime",
             "zb_tech_text_to_image",
             "z_image",
