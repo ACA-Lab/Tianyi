@@ -21,6 +21,17 @@ def headless_server(work, config):
     config["server_args"].extend(("--front-end-root", frontend))
 
 
+def prepare_gguf_server(work, config):
+    nodes = work / "custom_nodes"
+    nodes.mkdir()
+    (nodes / "ComfyUI-GGUF").symlink_to(
+        Path("/opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF"),
+        target_is_directory=True,
+    )
+    config["server_args"].extend(("--base-directory", work))
+    headless_server(work, config)
+
+
 def run(
     model,
     description,
