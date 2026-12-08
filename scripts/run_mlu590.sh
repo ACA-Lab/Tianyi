@@ -1343,6 +1343,12 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
+    --qwen-edit-original)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/flux2:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --qwen-controlnet-union)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
