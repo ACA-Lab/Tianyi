@@ -105,6 +105,7 @@ def main():
             "evt_v2",
             "evt_v3",
             "ffusion_xl_base",
+            "ffusion_xl_dreamshaper_lora",
             "flux_cinestill",
             "flux_dev2pro",
             "flux_1_dev_abliterated",

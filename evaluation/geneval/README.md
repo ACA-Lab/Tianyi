@@ -305,6 +305,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model dalle_mega
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dalle_mini
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model eimis_semi_realistic
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model replicant_v2_0
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ffusion_xl_dreamshaper_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sammod
