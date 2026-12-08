@@ -1469,3 +1469,11 @@ RUN . /tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         torchdiffeq==0.2.5 torchsde==0.2.6 trampoline==0.1.2 \
     && rm /tmp/model-sources.env
+
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && mkdir -p /opt/ComfyUI-0.18.5 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFY0185_CORE_REVISION" -o /tmp/comfyui-0.18.5.tar.gz \
+    && printf '%s  %s\n' 0ab9180469c2e97790e38ff63a97fadf7bdf1d560c6c1c97ea4c4322fcd103cc /tmp/comfyui-0.18.5.tar.gz | sha256sum -c - \
+    && tar -xzf /tmp/comfyui-0.18.5.tar.gz --strip-components=1 -C /opt/ComfyUI-0.18.5 \
+    && rm /tmp/comfyui-0.18.5.tar.gz /tmp/video-sources.env
