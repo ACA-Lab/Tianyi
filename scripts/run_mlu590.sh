@@ -1123,7 +1123,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --klein-9b-enhanced)
+    --klein-9b|--klein-9b-enhanced)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/flux-layout:/opt/tianyi/flux2:/opt/tianyi/div2k-dat:/workspace)
