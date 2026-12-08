@@ -12,7 +12,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("dip_imagenet", "facm_stage2", "rit_xl", "spectral_forcing_700m"),
+        choices=(
+            "dip_imagenet",
+            "facm_stage2",
+            "rit_xl",
+            "sit_redi_xl2",
+            "spectral_forcing_700m",
+        ),
         required=True,
     )
     parser.add_argument("--output-dir", type=Path)
