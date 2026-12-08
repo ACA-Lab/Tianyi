@@ -225,6 +225,7 @@ def main():
             "sdxs_512_0_9",
             "seek_art_mega",
             "segmind_vega",
+            "shakker_film_portrait",
             "shakker_flux_live_3d",
             "semix_v1_b",
             "shirataki_mix",
