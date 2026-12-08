@@ -860,6 +860,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/michelangelo/deps:/opt/tianyi/michelangelo:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --digit)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 -e PYTHONPATH=/opt/tianyi/digit/deps:/opt/tianyi/digit:/workspace)
+        shift
+        ;;
     --pixnerd)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/pixnerd/deps:/opt/tianyi/pixnerd:/workspace

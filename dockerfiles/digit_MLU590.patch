@@ -1,0 +1,50 @@
+--- a/fairseq_user/image_generation_stage1/generator.py
++++ b/fairseq_user/image_generation_stage1/generator.py
+@@ -31,0 +32,4 @@
++        seed = 42 + sample["id"].item()
++        torch.manual_seed(seed)
++        torch.mlu.manual_seed_all(seed)
++
+--- a/fairseq_user/image_generation_stage1/model.py
++++ b/fairseq_user/image_generation_stage1/model.py
+@@ -122,2 +122,2 @@
+-        mean = torch.Tensor([0.485, 0.456, 0.406]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+-        std = torch.Tensor([0.229, 0.224, 0.225]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        mean = torch.Tensor([0.485, 0.456, 0.406]).mlu().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        std = torch.Tensor([0.229, 0.224, 0.225]).mlu().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+--- a/fairseq_user/image_generation_stage1/model_linearprobe.py
++++ b/fairseq_user/image_generation_stage1/model_linearprobe.py
+@@ -148,2 +148,2 @@
+-        mean = torch.Tensor([0.485, 0.456, 0.406]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+-        std = torch.Tensor([0.229, 0.224, 0.225]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        mean = torch.Tensor([0.485, 0.456, 0.406]).mlu().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        std = torch.Tensor([0.229, 0.224, 0.225]).mlu().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+--- a/fairseq_user/image_generation_stage2/generator.py
++++ b/fairseq_user/image_generation_stage2/generator.py
+@@ -59,0 +60,4 @@
++        seed = 42 + sample["id"].item()
++        torch.manual_seed(seed)
++        torch.mlu.manual_seed_all(seed)
++
+--- a/fairseq_user/image_generation_stage2/model.py
++++ b/fairseq_user/image_generation_stage2/model.py
+@@ -284,2 +284,2 @@
+-        mean = torch.Tensor([0.485, 0.456, 0.406]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+-        std = torch.Tensor([0.229, 0.224, 0.225]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        mean = torch.Tensor([0.485, 0.456, 0.406]).mlu().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        std = torch.Tensor([0.229, 0.224, 0.225]).mlu().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+--- a/fairseq_user/image_generation_stage2/model_nar.py
++++ b/fairseq_user/image_generation_stage2/model_nar.py
+@@ -299,2 +299,2 @@
+-        mean = torch.Tensor([0.485, 0.456, 0.406]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+-        std = torch.Tensor([0.229, 0.224, 0.225]).cuda().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        mean = torch.Tensor([0.485, 0.456, 0.406]).mlu().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
++        std = torch.Tensor([0.229, 0.224, 0.225]).mlu().unsqueeze(0).unsqueeze(-1).unsqueeze(-1).to(imgs.dtype)
+@@ -436,2 +436,2 @@
+-            mask_len = torch.Tensor([np.floor(unknown_number_in_the_beginning * mask_ratio)]).cuda()
+-            mask_len = torch.maximum(torch.Tensor([1]).cuda(),
++            mask_len = torch.Tensor([np.floor(unknown_number_in_the_beginning * mask_ratio)]).mlu()
++            mask_len = torch.maximum(torch.Tensor([1]).mlu(),
+@@ -457 +457 @@
+-    confidence = torch.log(probs) + torch.Tensor(temperature * np.random.gumbel(size=probs.shape)).cuda()
++    confidence = torch.log(probs) + torch.Tensor(temperature * np.random.gumbel(size=probs.shape)).mlu()

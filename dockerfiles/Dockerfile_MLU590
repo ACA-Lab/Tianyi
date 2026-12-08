@@ -2238,4 +2238,29 @@ RUN --mount=type=bind,source=soulx-flashhead_MLU590.patch,target=/tmp/soulx-flas
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         mediapipe==0.10.21 protobuf==4.25.8 librosa==0.10.2.post1 loguru==0.8.0
 
+ARG DIGIT_REVISION=cd6d8ca30a89d88cd5e4173ed4ec4e5f0d9493a1
+RUN --mount=type=bind,source=digit_MLU590.patch,target=/tmp/digit_MLU590.patch \
+    --mount=type=bind,source=fairseq-digit_MLU590.patch,target=/tmp/fairseq-digit_MLU590.patch \
+    --mount=type=bind,source=hydra-digit_MLU590.patch,target=/tmp/hydra-digit_MLU590.patch \
+    root=/opt/tianyi/digit && work=$(mktemp -d) && source="DiGIT-$DIGIT_REVISION" \
+    && mkdir -p "$root/deps" "$work/fairseq" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/DAMO-NLP-SG/DiGIT/tar.gz/$DIGIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/config" "$source/fairseq_user" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/digit_MLU590.patch \
+    && curl -fsSL --retry 3 "https://files.pythonhosted.org/packages/source/f/fairseq/fairseq-0.12.2.tar.gz" -o "$work/fairseq.tar.gz" \
+    && printf '34f1b18426bf3844714534162f065ab733e049597476daa35fffb4d06a92b524  %s\n' "$work/fairseq.tar.gz" | sha256sum -c - \
+    && tar xzf "$work/fairseq.tar.gz" -C "$work/fairseq" --strip-components=1 \
+    && patch --fuzz=0 -d "$work/fairseq" -p1 < /tmp/fairseq-digit_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$work/build" \
+        pip==23.3.2 setuptools==79.0.1 wheel==0.45.1 Cython==0.29.37 \
+    && PYTHONPATH="$work/build" MAX_JOBS=2 env -u CUDA_HOME "$MLU_PYTHON" -m pip install \
+        --no-build-isolation --no-deps --target "$root/deps" "$work/fairseq" \
+        hydra-core==1.0.7 omegaconf==2.0.6 antlr4-python3-runtime==4.8 bitarray==2.9.3 \
+        cffi==1.17.1 pycparser==2.22 sacrebleu==2.4.3 colorama==0.4.6 portalocker==4.3.2 tabulate==0.10.0 \
+        lxml==5.4.0 regex==2026.9.10 timm==1.0.19 opencv-python-headless==4.11.0.86 \
+        pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 \
+        pytorch-lightning==2.6.0 torchmetrics==1.8.2 lightning-utilities==0.15.2 torch-fidelity==0.4.0 \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/hydra-digit_MLU590.patch \
+    && rm -rf "$work"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

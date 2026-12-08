@@ -4,13 +4,13 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from cleanfid import fid
-from cleanfid.downloads_helper import inception_url
 
 INCEPTION_SHA256 = "f58cb9b6ec323ed63459aa4fb441fe750cfe39fafad6da5cb504a16f19e958f4"
 
 
 def prepare_inception():
+    from cleanfid.downloads_helper import inception_url
+
     name = Path(inception_url).name
     cache = Path(torch.hub.get_dir()) / "checkpoints" / name
     if not cache.is_file():
@@ -27,6 +27,8 @@ def prepare_inception():
 def score_folders(
     generated, reference, *, batch_size, kid_seed, device="cpu", use_dataparallel=True
 ):
+    from cleanfid import fid
+
     np.random.seed(kid_seed)
     kwargs = dict(
         fdir2=str(reference),
