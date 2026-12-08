@@ -10,7 +10,7 @@ bash tianyi/platforms/MUXI_C500/wan22_fun_a14b_control/run.sh \
   --seed 42 --output /outputs/wan22-control.mp4
 ```
 
-The output has 81 frames at 480 × 832 and 16 fps. The separate VBench-I2V evaluator uses the 15 frozen prompts and reference images. The archived 10-dimension means were 0.863133 on C500 and 0.887496 on A100. [Dataset and evaluation](../../../../evaluation/vbench_i2v/README.md)
+The output has 81 frames at 480 × 832 and 16 fps. The separate VBench-I2V evaluator uses the 15 frozen prompts and reference images. With the author's video encoder on both platforms, the 10-dimension means were 0.863133 for the C500 archive and 0.865798 for the A100 rerun. [Dataset and evaluation](../../../../evaluation/vbench_i2v/README.md)
 
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_fun_a14b_control
