@@ -186,6 +186,12 @@ Run [FLUX.2 Klein 9B on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_9b_ed
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_9b_edit
 ```
 
+Run [FLUX.2 Klein 9B FP8 on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_9b_fp8_edit/README.md) with the original four-step editing graph.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_fp8_edit
+```
+
 Run [FLUX.2 Klein 9B NVFP4 on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_9b_nvfp4_edit/README.md) with the original ComfyUI workflow.
 
 ```sh
