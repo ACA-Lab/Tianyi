@@ -296,6 +296,7 @@ def main():
             "krea_2_realism_v2",
             "krea_2_turbo_hd_fp8",
             "anima_yume",
+            "flux_union_pro_2_fp8",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",
