@@ -10,25 +10,28 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("dinov2_large",))
+    parser.add_argument(
+        "--model", required=True, choices=("dinov2_large", "vgg19_block5")
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = (
         args.output_dir or ROOT / "outputs" / args.model / "inaturalist_images_muxic500"
     )
-    subprocess.run(
-        [
-            ROOT / "scripts/run_muxic500.sh",
-            "-m",
-            "evaluation.inaturalist_images.score",
-            "--model",
-            args.model,
-            "--output-dir",
-            "/outputs",
-        ],
-        env={**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())},
-        check=True,
-    )
+    command = [
+        ROOT / "scripts/run_muxic500.sh",
+        "-m",
+        "evaluation.inaturalist_images.score",
+        "--model",
+        args.model,
+        "--output-dir",
+        "/outputs",
+    ]
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    if args.model == "vgg19_block5":
+        command.extend(("--platform", "muxic500"))
+        env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/whitebox"
+    subprocess.run(command, env=env, check=True)
 
 
 if __name__ == "__main__":

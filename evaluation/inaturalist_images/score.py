@@ -28,12 +28,16 @@ def same_taxon_ranks(similarity, taxa):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--platform", choices=("a100", "muxic500"), default="a100")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     rows, paths = load_photos(
         Path(__file__).with_name("photos.jsonl"), args.output_dir / "photos"
     )
-    embeddings = import_module(f"tianyi.models.{args.model}.infer").encode(paths)
+    models = {"a100": "tianyi.models", "muxic500": "tianyi.platforms.MUXI_C500"}
+    embeddings = import_module(f"{models[args.platform]}.{args.model}.infer").encode(
+        paths
+    )
     ranks = same_taxon_ranks(
         embeddings @ embeddings.T, [row["taxon_id"] for row in rows]
     )
