@@ -9,4 +9,14 @@ bash tianyi/platforms/MUXI_C500/meshcoder/run.sh --points /outputs/table/points.
 bash tianyi/platforms/MUXI_C500/meshcoder/render.sh outputs/table/generated.py outputs/table/prediction.ply
 ```
 
-Blender 4.0.2 runs in a separate container without network access. The evaluation scores the rendered mesh against the table reference. [Evaluation](../../../../evaluation/meshcoder_table/README.md)
+## Evaluation
+
+Run the first command to prepare the table point cloud. Run the second after inference and rendering to score the mesh against the same table reference. [Dataset and scoring](../../../../evaluation/meshcoder_table/README.md)
+
+```sh
+TIANYI_MUXI_PYTHONPATH=/opt/tianyi/meshcoder/deps:/opt/tianyi/clean-fid \
+  bash scripts/run_muxic500.sh --cpu -m evaluation.meshcoder_table.evaluate_MUXIC500 --output-dir /outputs/table
+TIANYI_MUXI_PYTHONPATH=/opt/tianyi/meshcoder/deps:/opt/tianyi/clean-fid \
+  bash scripts/run_muxic500.sh --cpu -m evaluation.meshcoder_table.evaluate_MUXIC500 \
+  --output-dir /outputs/table --prediction /outputs/table/prediction.ply
+```
