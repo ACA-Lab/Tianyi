@@ -2280,4 +2280,22 @@ RUN --mount=type=bind,source=qwen-tryon-alpha_MLU590.patch,target=/tmp/qwen-tryo
     && curl -fsSL --retry 3 "$source/LICENSE" -o "$resize/LICENSE" \
     && cp /tmp/fashion-tb-kj.py "$resize/__init__.py"
 
+ARG STABLESR_REVISION=398ee9383777e255540ea027a704c8ce1f32145b
+RUN --mount=type=bind,source=stablesr-turbo.patch,target=/tmp/stablesr-turbo.patch \
+    --mount=type=bind,source=stablesr-turbo_MLU590.patch,target=/tmp/stablesr-turbo_MLU590.patch \
+    root=/opt/tianyi/stablesr-turbo && source="StableSR-$STABLESR_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/IceClear/StableSR/tar.gz/$STABLESR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/ldm" "$source/basicsr" \
+          "$source/scripts/sr_val_ddpm_text_T_vqganfin_old.py" "$source/scripts/wavelet_color_fix.py" \
+          "$source/configs/stableSRNew/v2-finetune_text_T_512.yaml" "$source/configs/autoencoder/autoencoder_kl_64x64x4_resi.yaml" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/stablesr-turbo.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/stablesr-turbo_MLU590.patch \
+    && ln -s /opt/tianyi/diffree/taming "$root/" \
+    && ln -s /opt/tianyi/puffin/deps/timm /opt/tianyi/puffin/deps/timm-1.0.12.dist-info \
+        /opt/tianyi/huggingnft/kornia_rs /opt/tianyi/huggingnft/kornia_rs-0.1.14.dist-info \
+        /opt/tianyi/leffa/deps/cloudpickle /opt/tianyi/leffa/deps/cloudpickle-3.1.2.dist-info "$root/deps/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 scikit-learn==1.7.2 joblib==1.6.0 threadpoolctl==3.7.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
