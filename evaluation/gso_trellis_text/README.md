@@ -19,3 +19,10 @@ It measured Chamfer-L1 of 0.052601 on C500 and 0.052685 on A100.
 ```sh
 python3 -m evaluation.gso_trellis_text.evaluate_MUXIC500 --model trellis_text_base
 ```
+
+Text Large uses the same two fixtures. It measured Chamfer-L1 of 0.070173
+on C500 and 0.071923 on A100.
+
+```sh
+python3 -m evaluation.gso_trellis_text.evaluate_MUXIC500 --model trellis_text_large
+```

@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", choices=("trellis_text_base",), default="trellis_text_base"
+        "--model",
+        choices=("trellis_text_base", "trellis_text_large"),
+        default="trellis_text_base",
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
