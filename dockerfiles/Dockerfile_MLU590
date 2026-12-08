@@ -2320,4 +2320,9 @@ RUN . /tmp/model-sources.env \
     && (cd "$root" && printf '%s  %s\n' \
         3cdc1804321473bf80a98deb277612394e33ee6d54a8bdd4eb35f706525cc5c8 generator.py | sha256sum -c -)
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/dip && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NJU-PCALab/DiP/tar.gz/$DIP_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/src'
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
