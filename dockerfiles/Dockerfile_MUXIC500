@@ -1122,3 +1122,9 @@ COPY philox_normal.c /tmp/
 RUN mkdir -p /opt/tianyi/flux-noise \
     && gcc -O2 -shared -fPIC /tmp/philox_normal.c -o /opt/tianyi/flux-noise/philox_normal.so -lm \
     && rm /tmp/philox_normal.c
+
+ARG HUNYUANWORLD_PANORAMA_REVISION=57fa9f3a79eae1079c279968cdb9d82c75fa7c86
+RUN root=/opt/tianyi/hunyuanworld-panorama && mkdir -p "$root" \
+    && source="HunyuanWorld-1.0-$HUNYUANWORLD_PANORAMA_REVISION/hy3dworld/models" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanWorld-1.0/tar.gz/$HUNYUANWORLD_PANORAMA_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/pano_generator.py" "$source/pipelines.py"
