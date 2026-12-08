@@ -141,6 +141,7 @@ def main():
             "kenshi_01_clipfix",
             "kolors",
             "knollingcase",
+            "lcm_dreamshaper_v7",
             "ligne_claire_anime_diffusion",
             "live_arca_mix",
             "lumina_next_t2i",
