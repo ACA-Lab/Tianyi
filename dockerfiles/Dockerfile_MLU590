@@ -2429,4 +2429,16 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL --retry 3 "$source/src/pipeline_flux_fill_with_cfg.py" -o "$root/src/pipeline_flux_fill_with_cfg.py" \
     && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE"
 
+RUN --mount=type=bind,source=krea2-outfit-processor_MLU590.patch,target=/tmp/krea2-outfit-processor_MLU590.patch \
+    --mount=type=bind,source=krea2-outfit-rope_MLU590.patch,target=/tmp/krea2-outfit-rope_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/krea2-edit/outfit && deps=/opt/tianyi/krea2-outfit \
+    && mkdir -p "$root" "$deps" \
+    && curl -fsSL --retry 3 "https://huggingface.co/ostris/Krea2OstrisEdit/resolve/$KREA2_OSTRIS_EDIT_REVISION/pipeline.py" -o "$root/pipeline.py" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/krea2-outfit-rope_MLU590.patch \
+    && cp -a /opt/tianyi/qwen-pruning/transformers /opt/tianyi/qwen-pruning/transformers-5.8.1.dist-info "$deps/" \
+    && patch --fuzz=0 -d "$deps" -p1 < /tmp/krea2-outfit-processor_MLU590.patch \
+    && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/digit/deps/regex* "$deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

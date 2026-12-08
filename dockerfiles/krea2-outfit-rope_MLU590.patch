@@ -1,0 +1,9 @@
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -151,0 +152,3 @@
++        device = ids.device
++        if device.type == "mlu":
++            ids = ids.cpu()
+@@ -161 +164 @@
+-        return cos, sin
++        return cos.to(device), sin.to(device)
