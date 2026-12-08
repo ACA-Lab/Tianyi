@@ -12,7 +12,7 @@ CONTAINER = ROOT / "scripts/run_mlu590.sh"
 MODELS = ROOT / "tianyi/platforms/MLU_590"
 
 
-def main(benchmark="imgedit", description=__doc__, settings=None):
+def main(benchmark="imgedit", description=__doc__, settings=None, dataset_options=()):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path)
@@ -41,7 +41,13 @@ def main(benchmark="imgedit", description=__doc__, settings=None):
     ) / f"{benchmark}{count}-mlu590"
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    prepare = [CONTAINER, "-m", f"evaluation.{benchmark}._benchmark", "50"]
+    prepare = [
+        CONTAINER,
+        *dataset_options,
+        "-m",
+        f"evaluation.{benchmark}._benchmark",
+        "50",
+    ]
     if benchmark == "imgedit":
         settings = settings or "imgedit_instructions.json"
     if settings:

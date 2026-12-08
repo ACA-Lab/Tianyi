@@ -36,16 +36,16 @@ def read_requests():
     ]
 
 
-def load(config, prompts):
+def load(config, prompts, device="cuda:0"):
     base = download_files(**json.loads(BASE.read_text()))
     checkpoint = hf_hub_download(**config["lora"])
-    device = torch.device("cuda:0")
+    device = torch.device(device)
     dtype = torch.bfloat16
     encoder = TextEncoder.from_pretrained(base, device=device, dtype=dtype)
     embeddings = {text: encoder.encode(text).to(device="cpu") for text in prompts}
     del encoder
     gc.collect()
-    torch.cuda.empty_cache()
+    torch.get_device_module(device).empty_cache()
     model = Model.from_pretrained(base, device=device, dtype=dtype)
     path = Path(checkpoint)
     model.transformer.load_lora_adapter(
@@ -74,11 +74,11 @@ def generate(model, embeddings, request, steps):
     result.output.save(output)
 
 
-def main():
+def main(device="cuda:0"):
     requests = read_requests()
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     prompts = dict.fromkeys(row["prompt"] for row in requests)
-    model, embeddings = load(config, prompts)
+    model, embeddings = load(config, prompts, device)
     for request in requests:
         generate(model, embeddings, request, config["num_steps"])
 

@@ -2214,4 +2214,12 @@ RUN identity=/opt/tianyi/ltx-best-face-id/nodes/BFSIdentityOverlap \
     done \
     && printf 'from .ltx_identity_overlap import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS\n' > "$identity/__init__.py"
 
+ARG FINEGRAIN_TOOLBOX_REVISION=2b2af644d4420728541baf7ceef125e10708c800
+RUN root=/opt/tianyi/finegrain-placement \
+    && source="finegrain-toolbox-$FINEGRAIN_TOOLBOX_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/finegrain-ai/finegrain-toolbox/tar.gz/$FINEGRAIN_TOOLBOX_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src/finegrain_toolbox" \
+    && ln -s /opt/tianyi/kiwi-edit/numpy* /opt/tianyi/imgedit-slow/PIL /opt/tianyi/imgedit-slow/pillow* "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

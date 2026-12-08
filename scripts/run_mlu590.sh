@@ -1265,6 +1265,12 @@ case "${1:-}" in
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g)
         shift
         ;;
+    --finegrain-placement)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/finegrain-placement/src:/opt/tianyi/finegrain-placement/deps:/opt/tianyi/flux2:/workspace)
+        shift
+        ;;
     --imgedit-stock-451|--imgedit-rotary-451)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e TIANYI_IMGEDIT_PRECISION=1 -e TIANYI_IMGEDIT_451=1
