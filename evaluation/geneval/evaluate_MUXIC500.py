@@ -76,6 +76,7 @@ def main():
             "dahi_puri",
             "dalle_3_xl_lora",
             "dalle_3_xl_v2",
+            "dalle_mega",
             "dgspitzer_art_diffusion",
             "disney_pixar_cartoon",
             "dpo_sd15_text2image_v1",

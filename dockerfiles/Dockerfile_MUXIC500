@@ -1429,3 +1429,20 @@ RUN --mount=from=triposf_build,source=/tmp/triposf-build/wheels,target=/tmp/trip
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         rootpath==0.1.1 backports.cached-property==1.0.2 /tmp/triposf-wheels/*.whl \
     && rm /tmp/triposf-seed.patch /tmp/triposf-muxic500.patch
+
+COPY model-sources.env dalle-jax-api.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/dalle-jax && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/borisdayma/dalle-mini/tar.gz/$DALLE_MINI_REVISION" -o /tmp/dalle-mini.tgz \
+    && source="dalle-mini-$DALLE_MINI_REVISION" \
+    && tar -xOzf /tmp/dalle-mini.tgz "$source/LICENSE" > "$root/LICENSE" \
+    && tar -xzf /tmp/dalle-mini.tgz -C "$root" --strip-components=2 "$source/src/dalle_mini" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dalle-jax-api.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        jax==0.6.2 jaxlib==0.6.2 flax==0.10.7 ml_dtypes==0.5.4 opt_einsum==3.4.0 \
+        optax==0.2.5 chex==0.1.90 msgpack==1.1.1 orbax-checkpoint==0.11.20 tensorstore==0.1.76 \
+        treescope==0.1.9 scipy==1.15.3 rich==14.1.0 PyYAML==6.0.2 absl-py==2.3.1 \
+        markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 wcwidth==0.2.14 toolz==1.0.0 \
+        etils==1.13.0 humanize==4.13.0 nest-asyncio==1.6.0 simplejson==3.20.2 \
+        einops==0.8.2 emoji==2.14.1 ftfy==6.3.1 Unidecode==1.4.0 \
+    && rm /tmp/dalle-mini.tgz /tmp/model-sources.env /tmp/dalle-jax-api.patch
