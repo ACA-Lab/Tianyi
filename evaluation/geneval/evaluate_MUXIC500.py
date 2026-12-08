@@ -212,6 +212,7 @@ def main():
             "raena_qwen_image",
             "portrait_plus",
             "realistic_skin_style",
+            "realistic_vision_v1_3",
             "realistic_vision_v1_4",
             "realistic_vision_v3_0_vae",
             "realistic_vision_v2_0",
