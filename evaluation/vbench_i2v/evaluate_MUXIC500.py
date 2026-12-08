@@ -20,6 +20,7 @@ def main():
             "ltx23_distilled_diffusers_i2v",
             "phantom_wan_1_3b",
             "remade_deflate",
+            "skyreels_v2_i2v_540p_q3_k_s",
             "stable_video_diffusion_img2vid",
             "stable_video_diffusion_xt",
             "vace_wan21_1_3b_preview",
@@ -45,6 +46,7 @@ def main():
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
         "ati",
         "remade_deflate",
+        "skyreels_v2_i2v_540p_q3_k_s",
         "wan21_lightx2v_i2v_14b",
     }
     runner = ROOT / "scripts/run_muxic500.sh"

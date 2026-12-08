@@ -69,6 +69,12 @@ LTX-2.3 Distilled generates 121 frames at 24 fps for each of the same 15 pairs. 
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_distilled_diffusers_i2v
 ```
 
+SkyReels-V2 I2V Q3_K_S generates 49 frames at 24 fps for each pair and runs the ten VBench judges on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model skyreels_v2_i2v_540p_q3_k_s
+```
+
 Wan2.2 Fun A14B Control applies the author's pose clip to each of the 15 frozen reference images and prompts. The ten VBench judges run on C500 and check all 81 frames per clip.
 
 ```sh
