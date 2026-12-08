@@ -26,7 +26,7 @@ from tianyi.models.video_diffusion import read_requests, write_rounded_video
 from tianyi.models.wan_fun_components import load_components
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda", *, keep_rotary_on_cpu=False):
     root = Path(snapshot_download(**config["checkpoint"]))
     source_root = Path(videox_fun.__file__).resolve().parents[1]
     settings = yaml.safe_load(
@@ -57,13 +57,14 @@ def load_pipeline(config):
         transformer=transformer, clip_image_encoder=clip_encoder, **components
     )
     if config["placement"] == "sequential":
-        replace_parameters_by_name(transformer, ["modulation"], device="cuda")
-        transformer.freqs = transformer.freqs.to(device="cuda")
-        pipe.enable_sequential_cpu_offload(device="cuda")
+        replace_parameters_by_name(transformer, ["modulation"], device=device)
+        if not keep_rotary_on_cpu:
+            transformer.freqs = transformer.freqs.to(device=device)
+        pipe.enable_sequential_cpu_offload(device=device)
     elif config["placement"] == "model":
-        pipe.enable_model_cpu_offload(device="cuda")
+        pipe.enable_model_cpu_offload(device=device)
     else:
-        pipe.to("cuda")
+        pipe.to(device)
     steps = config["sampling"]["num_inference_steps"]
     if "teacache" in config:
         coefficients = get_teacache_coefficients(config["checkpoint"]["repo_id"])
@@ -76,7 +77,7 @@ def load_pipeline(config):
             pipe,
             hf_hub_download(**config["lora"]),
             config["lora_scale"],
-            device="cuda",
+            device=device,
             dtype=dtype,
         )
     return pipe
@@ -89,11 +90,13 @@ def inpaint_inputs(image, params):
     return {"video": video, "mask_video": mask, "clip_image": clip_image}
 
 
-def generate(config_path):
+def generate(config_path, device="cuda", *, placement=None, keep_rotary_on_cpu=False):
     config = json.loads(config_path.read_text())
+    if placement is not None:
+        config["placement"] = placement
     image_conditioned = config.get("image_conditioned", False)
     requests = read_requests(__doc__, image_conditioned=image_conditioned)
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device, keep_rotary_on_cpu=keep_rotary_on_cpu)
     params = config["sampling"]
     inputs = {}
     if "control_video" in config:
@@ -128,7 +131,7 @@ def generate(config_path):
                 inputs = inpaint_inputs(str(row["image"]), params)
             frames = pipe(
                 row["prompt"],
-                generator=torch.Generator(device="cuda").manual_seed(row["seed"]),
+                generator=torch.Generator(device=device).manual_seed(row["seed"]),
                 **params,
                 **inputs,
             ).videos

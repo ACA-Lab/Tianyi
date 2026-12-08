@@ -1,0 +1,33 @@
+--- a/videox_fun/models/attention_utils.py
++++ b/videox_fun/models/attention_utils.py
+@@ -5,0 +6 @@
++from tianyi.platforms.MLU_590.wan21_fun_pose_kernels import flash_varlen
+@@ -185 +186 @@
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type == "mlu" and q.size(-1) <= 256
+@@ -225 +226 @@
+-    if (version is None or version == 3) and FLASH_ATTN_3_AVAILABLE:
++    if q.device.type != "mlu" and (version is None or version == 3) and FLASH_ATTN_3_AVAILABLE:
+@@ -247,2 +248,2 @@
+-        assert FLASH_ATTN_2_AVAILABLE
+-        x = flash_attn.flash_attn_varlen_func(
++        assert q.device.type == "mlu"
++        x = flash_varlen(
+@@ -312 +313 @@
+-    elif attention_type == "FLASH_ATTENTION" and (FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE):
++    elif attention_type == "FLASH_ATTENTION" and q.device.type == "mlu":
+--- a/videox_fun/models/wan_image_encoder.py
++++ b/videox_fun/models/wan_image_encoder.py
+@@ -526 +526 @@
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with torch.autocast(device_type=videos.device.type, dtype=self.dtype):
+--- a/videox_fun/models/wan_transformer3d.py
++++ b/videox_fun/models/wan_transformer3d.py
+@@ -902 +902 @@
+-            self.freqs = self.freqs.to(device)
++            assert self.freqs.dtype == torch.complex128 and self.freqs.device.type == "cpu"
+--- a/videox_fun/pipeline/pipeline_wan_fun_control.py
++++ b/videox_fun/pipeline/pipeline_wan_fun_control.py
+@@ -750 +750 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.autocast(device_type="mlu", dtype=weight_dtype), torch.mlu.device(device):

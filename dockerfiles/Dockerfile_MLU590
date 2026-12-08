@@ -2222,4 +2222,10 @@ RUN root=/opt/tianyi/finegrain-placement \
         | tar -xz -C "$root" --strip-components=1 "$source/src/finegrain_toolbox" \
     && ln -s /opt/tianyi/kiwi-edit/numpy* /opt/tianyi/imgedit-slow/PIL /opt/tianyi/imgedit-slow/pillow* "$root/deps/"
 
+RUN --mount=type=bind,source=videox-fun/install.sh,target=/tmp/install-videox-fun.sh \
+    --mount=type=bind,source=videox-wan-fun-pose_MLU590.patch,target=/tmp/videox-wan-fun-pose_MLU590.patch \
+    . /tmp/video-sources.env \
+    && VIDEOX_FUN_REVISION="$VIDEOX_FUN_REVISION" bash /tmp/install-videox-fun.sh \
+    && patch --fuzz=0 -p1 -d /opt/tianyi/videox-fun < /tmp/videox-wan-fun-pose_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

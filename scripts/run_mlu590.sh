@@ -1271,6 +1271,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/finegrain-placement/src:/opt/tianyi/finegrain-placement/deps:/opt/tianyi/flux2:/workspace)
         shift
         ;;
+    --wan21-fun-pose)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/videox-fun:/opt/tianyi/flux2:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --imgedit-stock-451|--imgedit-rotary-451)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e TIANYI_IMGEDIT_PRECISION=1 -e TIANYI_IMGEDIT_451=1

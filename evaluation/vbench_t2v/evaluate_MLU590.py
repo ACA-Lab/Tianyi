@@ -33,6 +33,7 @@ RUNTIMES = {
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
+    "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
     "wan21_t2v_14b_q3_k_m": "--vbench-t2v",
     "wan21_lightx2v_t2v_14b": "--vbench-t2v",
@@ -103,6 +104,21 @@ def main():
     if not config_path.is_file():
         config_path = ROOT / "tianyi/models" / args.model / "config.json"
     config = json.loads(config_path.read_text())
+    if config.get("vbench_mode") == "custom_input":
+        subprocess.run(
+            [
+                ROOT / "scripts/run_mlu590.sh",
+                RUNTIMES[args.model],
+                "-m",
+                "evaluation.vbench_t2v._custom_score",
+                "--device",
+                "mlu:0",
+                "--framewise-background",
+            ],
+            env=env,
+            check=True,
+        )
+        return
     frames = config.get("vbench_decoded_frames")
     if frames is None:
         frames = config["sampling"]["num_frames"]

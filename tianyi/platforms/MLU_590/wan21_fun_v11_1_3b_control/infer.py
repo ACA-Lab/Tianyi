@@ -1,0 +1,21 @@
+"""Generate a video from the author pose clip and a prompt on MLU590."""
+
+from pathlib import Path
+
+import torch
+from videox_fun.models import wan_transformer3d
+
+from tianyi.models.wan21_fun import generate
+from tianyi.platforms.MLU_590.precision import set_precision
+from tianyi.platforms.MLU_590.wan21_fun_pose_kernels import keep_position_math_on_cpu
+
+CONFIG = (
+    Path(__file__).resolve().parents[3]
+    / "models/wan21_fun_v11_1_3b_control/config.json"
+)
+
+if __name__ == "__main__":
+    set_precision()
+    torch.set_num_threads(8)
+    keep_position_math_on_cpu(wan_transformer3d)
+    generate(CONFIG, device="mlu:0", placement="sequential", keep_rotary_on_cpu=True)
