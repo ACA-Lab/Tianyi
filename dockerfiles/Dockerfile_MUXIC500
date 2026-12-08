@@ -1079,4 +1079,7 @@ RUN . /tmp/model-sources.env \
     && cp -a "$root/models" "$compat/" \
     && sed -i 's/@check_model_inputs$/@check_model_inputs()/;s/@check_model_inputs\r$/@check_model_inputs()\r/' \
         "$compat/models/qwen3_vl_transformers.py" \
+    && fp8="$root/fp8" && mkdir -p "$fp8" \
+    && cp -a "$root/models" "$fp8/" \
+    && sed -i 's/"use_flash_attn": True,/"use_flash_attn": False,/' "$fp8/models/pipeline.py" \
     && rm /tmp/model-sources.env

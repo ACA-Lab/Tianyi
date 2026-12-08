@@ -114,6 +114,7 @@ def main():
             "hidream_i1_fast_q4_k_m",
             "hidream_o1_dev",
             "hidream_o1_dev_2604",
+            "hidream_o1_fp8",
             "hitokomoru_diffusion",
             "hitokomoru_diffusion_v2",
             "illustrious_xl_v1_0",
@@ -299,7 +300,11 @@ def main():
         )
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
-    score_on_gpu = args.model in ("hidream_o1_dev_2604", "waifu_diffusion_v1_4")
+    score_on_gpu = args.model in (
+        "hidream_o1_dev_2604",
+        "hidream_o1_fp8",
+        "waifu_diffusion_v1_4",
+    )
     subprocess.run(
         [
             runner,

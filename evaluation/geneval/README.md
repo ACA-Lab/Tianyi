@@ -234,6 +234,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model taiyi_sd_xl_3_5b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cosmos_predict2_2b_t2i
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_dev
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_dev_2604
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_refiner_0_9
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style
