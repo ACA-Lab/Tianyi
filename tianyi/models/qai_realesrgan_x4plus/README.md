@@ -8,3 +8,5 @@ python3 evaluation/div2k_grid_sr/evaluate.py --model qai_realesrgan_x4plus
 ```
 
 Run `M001623-sr-01` reconstructed nine patches from each of the 100 DIV2K validation pairs using one A100 and ONNX Runtime 1.19.2. Mean RGB PSNR was **25.97223887583304 dB** and mean RGB SSIM was **0.7089043263**. [Evaluation](../../../evaluation/div2k_grid_sr/README.md)
+
+The A100 launcher disables TF32 to match the C500 FP32 run. With those settings the same 900 patches scored **25.971668 dB** mean PSNR and **0.7089248632** mean SSIM.
