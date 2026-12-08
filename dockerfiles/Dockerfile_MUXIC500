@@ -27,6 +27,12 @@ FROM llama_metax_build AS human3r_build
 COPY build-human3r-muxic500.sh human3r-inference.patch /tmp/
 RUN bash /tmp/build-human3r-muxic500.sh
 
+FROM llama_metax_build AS triposf_build
+
+COPY build-triposf-muxic500.sh torchsparse-muxic500.patch /tmp/
+RUN apt-get update && apt-get install -y --no-install-recommends libsparsehash-dev \
+    && bash /tmp/build-triposf-muxic500.sh
+
 FROM mx-model-adapter:3.5.3 AS detectron_build
 
 # VBench's Detectron2 extension uses CPU operators and the PyTorch 2.8 C++ ABI.
@@ -1243,3 +1249,20 @@ RUN root=/opt/tianyi/imagedream-diffusers && mkdir -p "$root" \
     && curl -fsSL --retry 3 "$url/unet/mv_unet.py" -o "$root/mv_unet.py" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/imagedream-attention-muxic500.patch \
     && rm /tmp/imagedream-attention-muxic500.patch
+
+ARG TRIPOSF_REVISION=b97b749aa5726fb64ceec359a4ef8e61e79279c7
+COPY triposf-seed.patch triposf-muxic500.patch /tmp/
+RUN --mount=from=triposf_build,source=/tmp/triposf-build/wheels,target=/tmp/triposf-wheels \
+    root=/opt/tianyi/triposf && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VAST-AI-Research/TripoSF/tar.gz/$TRIPOSF_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/triposf/*' '*/configs/TripoSFVAE_1024.yaml' '*/inference.py' '*/misc.py' '*/LICENSE' '*/NOTICE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/triposf-seed.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/triposf-muxic500.patch \
+    && sed -i "s/^BACKEND = 'spconv'.*/BACKEND = 'torchsparse'/" "$root/triposf/modules/sparse/__init__.py" \
+    && cp /tmp/triposf-wheels/*.LICENSE "$root/" \
+    && python3 -m pip install --no-cache-dir --target "$root/deps" \
+        open3d==0.19.0 numpy==1.26.4 scipy==1.15.3 trimesh==4.6.8 omegaconf==2.3.0 \
+        safetensors==0.6.2 remotezip==0.12.3 easydict==1.13 jaxtyping==0.3.3 einops==0.8.1 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        rootpath==0.1.1 backports.cached-property==1.0.2 /tmp/triposf-wheels/*.whl \
+    && rm /tmp/triposf-seed.patch /tmp/triposf-muxic500.patch

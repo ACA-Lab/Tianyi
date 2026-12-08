@@ -1,0 +1,50 @@
+--- a/setup.py
++++ b/setup.py
+@@ -28,17 +28,14 @@
+
+ sources = [os.path.join("torchsparse", "backend", pybind_fn)]
+ for fpath in glob.glob(os.path.join("torchsparse", "backend", "**", "*")):
+-    if (fpath.endswith("_cpu.cpp") and device in ["cpu", "cuda"]) or (
+-        fpath.endswith("_cuda.cu") and device == "cuda"
+-    ):
++    if ((fpath.endswith("_cpu.cpp") and device in ["cpu", "cuda"]) or (fpath.endswith("_cuda.cu") and device == "cuda")) and "implicit_gemm" not in fpath and "fetch_on_demand" not in fpath:
+         sources.append(fpath)
+
+ extension_type = CUDAExtension if device == "cuda" else CppExtension
+ extra_compile_args = {
+-    "cxx": ["-g", "-O3", "-fopenmp", "-lgomp"],
+-    "nvcc": ["-O3", "-std=c++17"],
++    'cxx': ['-g', '-O3', '-fopenmp', '-lgomp', "-I" + os.environ.get("SPHASH_INCLUDE", "")],
++    "nvcc": ['-O3', "-std=c++17", "-I" + os.environ.get("CUDA_INCLUDE", ""), "-I" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "third_party/glm/")]
+ }
+-
+ setup(
+     name="torchsparse",
+     version=version,
+--- a/torchsparse/backend/pybind_cuda.cu
++++ b/torchsparse/backend/pybind_cuda.cu
+@@ -4,11 +4,6 @@
+
+ #include "convolution/convolution_gather_scatter_cpu.h"
+ #include "convolution/convolution_gather_scatter_cuda.h"
+-#include "convolution/convolution_forward_fetch_on_demand_cuda.h"
+-#include "convolution/convolution_forward_implicit_gemm_cuda.h"
+-#include "convolution/convolution_forward_implicit_gemm_sorted_cuda.h"
+-#include "convolution/convolution_backward_wgrad_implicit_gemm_cuda.h"
+-#include "convolution/convolution_backward_wgrad_implicit_gemm_sorted_cuda.h"
+ #include "devoxelize/devoxelize_cpu.h"
+ #include "devoxelize/devoxelize_cuda.h"
+ #include "hash/hash_cpu.h"
+@@ -43,12 +38,6 @@
+         .def("lookup_coords", &hashtable32::lookup_coords);
+   m.def("conv_forward_gather_scatter_cpu", &conv_forward_gather_scatter_cpu);
+   m.def("conv_forward_gather_scatter_cuda", &conv_forward_gather_scatter_cuda);
+-  m.def("conv_forward_fetch_on_demand_cuda", &conv_forward_fetch_on_demand_cuda);
+-  m.def("conv_forward_fetch_on_demand_no_fusion_cuda", &conv_forward_fetch_on_demand_no_fusion_cuda);
+-  m.def("conv_forward_implicit_gemm_cuda", &conv_forward_implicit_gemm_cuda, py::arg("_in_feats"), py::arg("_kernel"), py::arg("_out_in_map"), py::arg("num_out_feats"),py::arg("num_out_channels"), py::arg("allow_tf32") = false, py::arg("allow_fp16") = true);
+-  m.def("conv_forward_implicit_gemm_sorted_cuda", &conv_forward_implicit_gemm_sorted_cuda, py::arg("_in_feats"), py::arg("_kernel"), py::arg("_out_in_map"), py::arg("_reduced_mask"), py::arg("_reorder_loc"), py::arg("num_out_feats"), py::arg("num_out_channels"), py::arg("allow_tf32") = false, py::arg("allow_fp16") = true);
+-  m.def("conv_backward_wgrad_implicit_gemm_cuda", &conv_backward_wgrad_implicit_gemm_cuda, py::arg("_in_feats"), py::arg("_kernel"), py::arg("_out_in_map"), py::arg("split_k_iters"), py::arg("allow_tf32") = false, py::arg("allow_fp16") = true);
+-  m.def("conv_backward_wgrad_implicit_gemm_sorted_cuda", &conv_backward_wgrad_implicit_gemm_sorted_cuda, py::arg("_in_feats"), py::arg("_kernel"), py::arg("_out_in_map"), py::arg("_reduced_mask"), py::arg("_reorder_loc"), py::arg("split_k_iters"), py::arg("allow_tf32") = false, py::arg("allow_fp16") = true);
+   m.def("conv_backward_gather_scatter_cpu", &conv_backward_gather_scatter_cpu);
+   m.def("conv_backward_gather_scatter_cuda", &conv_backward_gather_scatter_cuda);
+   m.def("voxelize_forward_cpu", &voxelize_forward_cpu);

@@ -14,7 +14,7 @@ from huggingface_hub import hf_hub_download
 from omegaconf import OmegaConf
 
 
-def load_model():
+def load_model(model_type=triposf.TripoSFVAEInference):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     source = Path(triposf.__file__).parent
     author_config = OmegaConf.load(source / "configs" / "TripoSFVAE_1024.yaml")
@@ -23,7 +23,7 @@ def load_model():
     )
     model_config.weight = hf_hub_download(**config["checkpoint"])
     torch.set_num_threads(4)
-    return triposf.TripoSFVAEInference(model_config).cuda().eval()
+    return model_type(model_config).cuda().eval()
 
 
 @torch.inference_mode()
@@ -49,7 +49,7 @@ def reconstruct(model, mesh, output, normalized, seed):
     trimesh.Trimesh(vertices=vertices, faces=faces, process=False).export(output)
 
 
-def main():
+def main(model_loader=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mesh", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -57,7 +57,7 @@ def main():
     args = parser.parse_args()
     with TemporaryDirectory() as directory:
         normalized = Path(directory) / "input.obj"
-        reconstruct(load_model(), args.mesh, args.output, normalized, args.seed)
+        reconstruct(model_loader(), args.mesh, args.output, normalized, args.seed)
 
 
 if __name__ == "__main__":

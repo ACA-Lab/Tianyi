@@ -1,0 +1,30 @@
+--- a/triposf/modules/sparse/conv/conv_torchsparse.py
++++ b/triposf/modules/sparse/conv/conv_torchsparse.py
+@@ -23,6 +23,8 @@
+
+ import torch
+ import torch.nn as nn
++from torchsparse.nn.functional.conv.conv_config import Dataflow, get_default_conv_config
++
+ from .. import SparseTensor
+
+ class SparseConv3d(nn.Module):
+@@ -33,12 +35,16 @@
+         self.conv = torchsparse.nn.Conv3d(in_channels, out_channels, kernel_size, stride, 0, dilation, bias)
+
+     def forward(self, x: SparseTensor) -> SparseTensor:
+-        out = self.conv(x.data)
++        config = get_default_conv_config().copy()
++        config.dataflow = Dataflow.GatherScatter
++        self.conv._config = config
++        with torch.autocast("cuda", enabled=False):
++            out = self.conv(x.replace(x.feats.float()).data)
+         new_shape = [x.shape[0], self.conv.out_channels]
+         out = SparseTensor(out, shape=torch.Size(new_shape), layout=x.layout if all(s == 1 for s in self.conv.stride) else None)
+         out._spatial_cache = x._spatial_cache
+         out._scale = tuple([s * stride for s, stride in zip(x._scale, self.conv.stride)])
+-        return out
++        return out.replace(out.feats.to(x.feats.dtype))
+
+
+ class SparseInverseConv3d(nn.Module):
