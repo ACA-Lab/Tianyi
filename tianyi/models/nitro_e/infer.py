@@ -14,7 +14,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, vae_device_map=None):
     checkpoint = hf_hub_download(**config["checkpoint"])
     encoder_path = download_files(**config["text_encoder"])
     vae_path = download_files(**config["vae"])
@@ -26,13 +26,15 @@ def load_pipeline(config):
     encoder = AutoModelForCausalLM.from_pretrained(
         encoder_path, torch_dtype=dtype, local_files_only=True
     ).to(device)
-    vae = (
-        AutoencoderDC.from_pretrained(
-            vae_path, torch_dtype=dtype, local_files_only=True
-        )
-        .to(device)
-        .eval()
+    vae = AutoencoderDC.from_pretrained(
+        vae_path,
+        torch_dtype=dtype,
+        local_files_only=True,
+        device_map=vae_device_map,
     )
+    if vae_device_map is None:
+        vae.to(device)
+    vae.eval()
 
     transformer = EMMDiTTransformer(sample_size=16, use_sub_attn=True).eval()
     transformer.load_state_dict(load_file(checkpoint, device="cpu"))

@@ -154,6 +154,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model live_arca_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model logo_finetune
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_next_sft
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model majicmix_realistic_v6
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nitro_e
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nitrofusion_realism
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model inkpunk_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anylora

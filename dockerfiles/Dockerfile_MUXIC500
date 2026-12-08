@@ -1484,3 +1484,14 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL --retry 3 "https://codeload.github.com/fal-ai/aura-sr/tar.gz/$AURASR_REVISION" -o /tmp/aura-sr.tgz \
     && tar -xzf /tmp/aura-sr.tgz --strip-components=1 -C "$root" --wildcards '*/aura_sr.py' '*/LICENSE.md' '*/README.md' \
     && rm /tmp/aura-sr.tgz /tmp/model-sources.env
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/nitro-e && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AMD-AGI/Nitro-E/tar.gz/$NITRO_E_REVISION" -o /tmp/nitro-e.tgz \
+    && source="Nitro-E-$NITRO_E_REVISION" \
+    && tar -xzf /tmp/nitro-e.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/core/__init__.py" "$source/core/models" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        beautifulsoup4==4.12.3 ftfy==6.3.1 soupsieve==2.6 wcwidth==0.9.2 \
+    && rm /tmp/nitro-e.tgz /tmp/model-sources.env

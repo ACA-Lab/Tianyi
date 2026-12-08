@@ -173,6 +173,7 @@ def main():
             "mitsua_diffusion_cc0",
             "mitsua_diffusion_one",
             "nerijs_flux_dark_fantasy",
+            "nitro_e",
             "nitrofusion_realism",
             "nsfw_uncensored",
             "openfree_flux_korea_palace",
