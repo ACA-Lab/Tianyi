@@ -8,3 +8,11 @@ bash scripts/run_a100.sh a100-cu124-meshgpt-preview \
 ```
 
 The archived mean was **0.15322751242617286**. The references are separate instances of the generated categories, and training overlap is unknown.
+
+On C500, build the shared image and set `MUXI_RENDER_DEVICE` to the allocated
+render node. The two C500 meshes matched the archived A100 meshes and produced
+the same mean Chamfer-L1 of **0.153228**.
+
+```sh
+python3 -m evaluation.meshgpt_gso.evaluate_MUXIC500
+```

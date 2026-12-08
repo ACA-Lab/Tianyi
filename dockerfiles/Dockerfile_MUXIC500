@@ -413,6 +413,23 @@ RUN . /tmp/model-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/hy3d-bench-inference.patch \
     && rm /tmp/hy3d-bench.tar.gz /tmp/model-sources.env /tmp/hy3d-bench-inference.patch
 
+ARG MESHGPT_BGE_REVISION=a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+COPY requirements-meshgpt-preview.txt /tmp/
+RUN root=/opt/tianyi/meshgpt-preview \
+    && python3 -m pip install --no-cache-dir --target "$root" aiohttp==3.13.3 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        -r /tmp/requirements-meshgpt-preview.txt ftfy==6.3.1 wcwidth==0.2.13 \
+    && sed -i -e 's/from packaging import version$/from packaging import version as packaging_version/' \
+        -e 's/version\.parse/packaging_version.parse/g' \
+        -e 's/self.print(/print(/' -e 's/{__version__}/{version}/' \
+        -e "s/map_location = 'cpu')/map_location = 'cpu', weights_only = False)/" \
+        "$root/pytorch_custom_utils/save_load.py" \
+    && sed -i "s/from_pretrained(name)/from_pretrained(name, revision='$MESHGPT_BGE_REVISION')/g" \
+        "$root/classifier_free_guidance_pytorch/bge.py" \
+    && sed -i '/AutoModel.from_pretrained/s/)$/, use_safetensors=True)/' \
+        "$root/classifier_free_guidance_pytorch/bge.py" \
+    && rm /tmp/requirements-meshgpt-preview.txt
+
 COPY modelscope142-lazy-dataset.patch /tmp/modelscope142-lazy-dataset.patch
 RUN target=/opt/tianyi/modelscope142 \
     && python3 -m pip install --no-cache-dir --no-deps --target "$target" \
