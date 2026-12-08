@@ -1264,6 +1264,33 @@ RUN root=/opt/tianyi/gigatime \
 
 COPY --from=ffmpeg44_build /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 
+ARG HI3D_REVISION=aeb275b084c17c8f8ab30a4bc17e9ebc703fa83e
+ARG HI3D_BASICSR_REVISION=651835a1b9d38dbbdaf45750f56906be2364f01a
+COPY hi3d-inference.patch hi3d-muxic500.patch /tmp/
+COPY hi3d_maca.py /opt/tianyi/hi3d/
+RUN root=/opt/tianyi/hi3d && mkdir -p "$root/deps" \
+    && source="Hi3D-Official-$HI3D_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/yanghb22-fdu/Hi3D-Official/tar.gz/$HI3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/annotator" "$source/configs" \
+            "$source/dataset" "$source/sgm" "$source/tools" "$source/vtdm" \
+    && sed -i 's/\r$//' "$root/vtdm/encoders.py" "$root/vtdm/util.py" \
+    && for file in "$root/vtdm/encoders.py" "$root/vtdm/util.py"; do \
+        if [ -n "$(tail -c1 "$file")" ]; then printf '\n' >> "$file"; fi; done \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hi3d-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hi3d-muxic500.patch \
+    && curl -fsSL --retry 3 "https://codeload.github.com/XPixelGroup/BasicSR/tar.gz/$HI3D_BASICSR_REVISION" \
+        | tar -xz -C "$root/deps" --strip-components=1 --wildcards '*/basicsr' '*/LICENSE.txt' \
+    && printf '%s\n' '__version__ = "1.4.2"' "__gitsha__ = '$HI3D_BASICSR_REVISION'" 'version_info = (1, 4, 2)' \
+        > "$root/deps/basicsr/version.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        open-clip-torch==3.3.0 timm==0.6.12 rembg==2.0.57 pymatting==1.1.14 pooch==1.8.2 \
+        onnxruntime==1.20.1 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
+        jsonschema==4.23.0 jsonschema-specifications==2023.12.1 attrs==25.3.0 referencing==0.35.1 rpds-py==0.20.1 \
+        lmdb==1.6.2 yapf==0.40.2 addict==2.4.0 webdataset==0.2.111 braceexpand==0.1.7 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        gdown==5.2.0 PySocks==1.7.1 beautifulsoup4==4.12.3 soupsieve==2.8.3 cloudpickle==3.1.1 \
+    && rm /tmp/hi3d-inference.patch /tmp/hi3d-muxic500.patch
+
 ARG COMFYUI_V037_REVISION=73c9bad4d21e7addbe1d13bc92eee0f1431b017d
 RUN root=/opt/ComfyUI-v0.37.0 \
     && mkdir -p "$root" \
