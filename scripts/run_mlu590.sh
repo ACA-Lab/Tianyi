@@ -542,6 +542,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/parquet19:/opt/tianyi/imgedit-slow:/workspace)
         shift
         ;;
+    --sit-xl-internal-guidance)
+        runtime=(--entrypoint /bin/bash
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=1
+            -e PYTHONPATH=/opt/tianyi/puffin/deps:/workspace)
+        shift
+        ;;
     --sit-redi-xl2)
         runtime=(--entrypoint /bin/bash
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

@@ -1,6 +1,7 @@
 """Evaluate 100 ImageNet classes generated on MLU590."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -17,6 +18,7 @@ def main():
             "facm_stage2",
             "rit_xl",
             "sit_redi_xl2",
+            "sit_xl_internal_guidance",
             "spectral_forcing_700m",
         ),
         required=True,
@@ -29,6 +31,9 @@ def main():
     )
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     env.setdefault("TIANYI_CLEAN_FID_THREADS", "4")
+    config = ROOT / "tianyi/models" / args.model / "config.json"
+    options = json.loads(config.read_text()) if config.is_file() else {}
+    batch_size = options.get("imagenet_class_fid", {}).get("batch_size", 32)
     launcher = ROOT / "scripts/run_mlu590.sh"
     runner = ROOT / "tianyi/platforms/MLU_590" / args.model / "run.sh"
     subprocess.run(
@@ -55,7 +60,14 @@ def main():
         env=env,
     )
     subprocess.run(
-        [launcher, "--clean-fid-cpu", "-m", "evaluation.imagenet_class_fid.score"],
+        [
+            launcher,
+            "--clean-fid-cpu",
+            "-m",
+            "evaluation.imagenet_class_fid.score",
+            "--batch-size",
+            str(batch_size),
+        ],
         check=True,
         env=env,
     )
