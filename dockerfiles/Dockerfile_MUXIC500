@@ -382,6 +382,19 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffuse
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.53 \
     transformers==4.53.3 tokenizers==0.21.4
 
+ARG HUNYUAN3D_OMNI_REVISION=4d47c0cc2bd0c4281963a7314ab330a5af36bfa8
+COPY hunyuan3d-omni-checkpoints.patch /tmp/
+RUN root=/opt/tianyi/hunyuan3d-omni \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan3D-Omni/tar.gz/$HUNYUAN3D_OMNI_REVISION" -o /tmp/hunyuan3d-omni.tar.gz \
+    && tar -xzf /tmp/hunyuan3d-omni.tar.gz -C "$root" --strip-components=1 --wildcards '*/hy3dshape/*' '*/License.txt' '*/Notice.txt' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d-omni-checkpoints.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pytorch-lightning==2.4.0 torchmetrics==1.6.0 lightning-utilities==0.11.9 \
+        path==17.1.1 torchdiffeq==0.2.5 torchcfm==1.0.7 timm==1.0.20 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 pygltflib==1.16.5 \
+    && rm /tmp/hunyuan3d-omni.tar.gz /tmp/hunyuan3d-omni-checkpoints.patch
+
 COPY modelscope142-lazy-dataset.patch /tmp/modelscope142-lazy-dataset.patch
 RUN target=/opt/tianyi/modelscope142 \
     && python3 -m pip install --no-cache-dir --no-deps --target "$target" \
