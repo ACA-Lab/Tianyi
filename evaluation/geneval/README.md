@@ -196,6 +196,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model apple_sd14_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model apple_sd2_base_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model coreml_sd21_base_cuda
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuerstchen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_base
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model toonimies_2_5d
