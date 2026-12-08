@@ -15,3 +15,11 @@ python3 evaluation/coco_body_keypoints/evaluate.py
 ```
 
 Pass `--score-only` to reuse the raw detections in the output directory.
+
+On MetaX C500, build the [shared image](../../dockerfiles/Dockerfile_MUXIC500)
+and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluation uses
+the same COCO images, BODY_18 checkpoint and OKS thresholds.
+
+```sh
+python3 -m evaluation.coco_body_keypoints.evaluate_MUXIC500
+```

@@ -86,6 +86,10 @@ RUN python3 -m pip install --no-cache-dir --target /opt/tianyi/whitebox \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/rdkit rdkit==2024.3.2
 
+COPY install-openpose.sh /tmp/install-openpose.sh
+RUN sh /tmp/install-openpose.sh \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/coco-keypoints pycocotools==2.0.7
+
 ARG LBM_REVISION=cafebc46a9ac16dcc61691d289cc4676b5c75380
 RUN root=/opt/tianyi/lbm && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/gojasper/LBM/tar.gz/$LBM_REVISION" \
