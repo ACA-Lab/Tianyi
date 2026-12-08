@@ -48,12 +48,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--platform", choices=("A100", "MUXI_C500"), default="A100")
     args = parser.parse_args()
     image, reference, transform = prepare(
-        args.output_dir / "inputs", with_alpha=args.model.startswith("openlrm_")
+        args.output_dir / "inputs",
+        with_alpha=args.model.startswith("openlrm_")
+        or args.model == "hunyuan3d_2_shape",
     )
-    inference = import_module(f"tianyi.models.{args.model}.infer")
-    config = json.loads(Path(inference.__file__).with_name("config.json").read_text())
+    reference_inference = import_module(f"tianyi.models.{args.model}.infer")
+    config = json.loads(
+        Path(reference_inference.__file__).with_name("config.json").read_text()
+    )
+    inference = reference_inference
+    if args.platform == "MUXI_C500":
+        inference = import_module(f"tianyi.platforms.MUXI_C500.{args.model}.infer")
     predicted = args.output_dir / ("tableware." + config.get("mesh_format", "ply"))
     inference.load_model().export(image, predicted)
     metrics = chamfer(predicted, reference, transform)
