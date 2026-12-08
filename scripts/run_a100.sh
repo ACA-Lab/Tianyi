@@ -738,11 +738,6 @@ case "$profile" in
                 fi
                 runtime_env=(-e PYTHONPATH="$packages")
                 ;;
-            a100-cu124-wan22-fun)
-                required_label=io.github.aca-lab.tianyi.wan22-fun
-                required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/videox-fun:/opt/tianyi/flash-attn)
-                ;;
             a100-cu124-videox-fun|a100-cu124-videox-fun-5b)
                 required_label=io.github.aca-lab.tianyi.videox-fun
                 required_value=1
