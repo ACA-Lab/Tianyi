@@ -172,6 +172,7 @@ def main():
             "openjourney_lora",
             "openjourney_v4",
             "panorama_360_diffusion_lora",
+            "papercut_sdxl",
             "paper_cut_diffusion",
             "pcm_sdxl_normalcfg_4step",
             "paragon_v1_0",
