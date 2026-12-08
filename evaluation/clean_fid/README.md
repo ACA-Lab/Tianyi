@@ -33,6 +33,7 @@ python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model r3gan_imagenet64
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model sd_class_pokemon_32
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model sd_class_pokemon_64
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model shoe_generator
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model vec2face
 ```
 
 | Reference | Frozen evaluation inputs | Reported metrics |

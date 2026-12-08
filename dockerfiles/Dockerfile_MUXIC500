@@ -1048,3 +1048,14 @@ RUN root=/opt/tianyi/neon-edm && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/VITA-Group/Neon/tar.gz/$NEON_EDM_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/edm' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" click==8.0.3
+
+COPY model-sources.env vec2face-inference.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/vec2face && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HaiyuWu/Vec2Face/tar.gz/$VEC2FACE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "Vec2Face-$VEC2FACE_REVISION/pixel_generator/vec2face/model_vec2face.py" \
+            "Vec2Face-$VEC2FACE_REVISION/pixel_generator/vec2face/im_decoder.py" \
+            "Vec2Face-$VEC2FACE_REVISION/configs/vec2face/vqgan.yaml" "Vec2Face-$VEC2FACE_REVISION/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vec2face-inference.patch \
+    && rm /tmp/model-sources.env /tmp/vec2face-inference.patch

@@ -44,6 +44,7 @@ def main():
             "sd_class_pokemon_32",
             "sd_class_pokemon_64",
             "shoe_generator",
+            "vec2face",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -74,7 +75,7 @@ def main():
         "/opt/tianyi/wam",
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
     ]
-    if args.model == "facegen_v1":
+    if args.model in ("facegen_v1", "vec2face"):
         # Keep the Pillow 11.3 preprocessing used by the accepted C500 run.
         scorer_paths[0], scorer_paths[1] = scorer_paths[1], scorer_paths[0]
     if protocol["reference"] in (
