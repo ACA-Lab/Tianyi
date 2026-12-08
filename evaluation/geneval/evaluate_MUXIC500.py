@@ -272,6 +272,7 @@ def main():
             "wd_1_5_beta3",
             "woolitize",
             "xlabs_flux_realism_lora",
+            "yuzu_lemon_chai_latte_v9_5",
             "z_anime",
             "z_image",
             "z_image_fun_distill_4step",
