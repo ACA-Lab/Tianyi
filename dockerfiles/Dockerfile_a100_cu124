@@ -6387,7 +6387,7 @@ LABEL io.github.aca-lab.tianyi.joyai-echo=1
 
 # CogVideoX 1.5 uses the official SAT sampler with CPU offload before VAE decode.
 ARG COGVIDEO_SAT_REVISION=7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2
-COPY cogvideo-sat-a100.patch /tmp/cogvideo-sat-a100.patch
+COPY cogvideo-sat-a100.patch deepspeed0153-cpu-import.patch /tmp/
 RUN root=/opt/tianyi/cogvideo-sat \
     && source="CogVideo-$COGVIDEO_SAT_REVISION" \
     && mkdir -p "$root" \
@@ -6398,9 +6398,10 @@ RUN root=/opt/tianyi/cogvideo-sat \
         deepspeed==0.15.3 pytorch-lightning==2.4.0 kornia==0.7.3 kornia-rs==0.1.9 \
         beartype==0.19.0 decord==0.6.0 ninja==1.11.1.3 psutil==7.2.2 \
         msgpack==1.2.4 pydantic==2.10.6 pydantic-core==2.27.2 annotated-types==0.7.0 \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/deepspeed0153-cpu-import.patch \
     && PYTHONPATH="$root/sat:$root/deps:/opt/tianyi/mtvcraft/deps" /opt/python310/bin/python -c \
         'import sample_video; import dit_video_concat; from vae_modules.autoencoder import VideoAutoencoderInferenceWrapper' \
-    && rm /tmp/cogvideo-sat.tar.gz /tmp/cogvideo-sat-a100.patch
+    && rm /tmp/cogvideo-sat.tar.gz /tmp/cogvideo-sat-a100.patch /tmp/deepspeed0153-cpu-import.patch
 LABEL io.github.aca-lab.tianyi.cogvideo-sat=1
 
 # StepVideo uses the Torch 2.5 Optimus ABI with the author's native API and TP workers.

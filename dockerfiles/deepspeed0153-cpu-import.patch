@@ -1,0 +1,7 @@
+--- a/deepspeed/__init__.py
++++ b/deepspeed/__init__.py
+@@ -15,3 +15,3 @@
+ # Skip Triton import for AMD due to pytorch-triton-rocm module breaking device API in DeepSpeed
+-if not (hasattr(torch.version, 'hip') and torch.version.hip is not None):
++if torch.cuda.is_available() and not (hasattr(torch.version, 'hip') and torch.version.hip is not None):
+     try:
