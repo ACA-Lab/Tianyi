@@ -11,21 +11,20 @@ from tempfile import TemporaryDirectory
 from huggingface_hub import snapshot_download
 
 
-def main():
+def main(*, include_detector=True):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--portrait", type=Path, required=True)
     parser.add_argument("--audio", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    files = ["ckpts/*", "pretrained_weights/liveportrait/*"]
+    if include_detector:
+        files.append("pretrained_weights/insightface/models/buffalo_l/*.onnx")
     snapshot = Path(
         snapshot_download(
             "ChaolongYang/KDTalker",
             revision="9a944da6028cb344bbc17e720f666e7a6f4209ac",
-            allow_patterns=[
-                "ckpts/*",
-                "pretrained_weights/insightface/models/buffalo_l/*.onnx",
-                "pretrained_weights/liveportrait/*",
-            ],
+            allow_patterns=files,
         )
     )
     source = Path(os.environ["TIANYI_KDTALKER_SOURCE"])

@@ -1170,6 +1170,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/leffa/source:/opt/tianyi/leffa/detectron:/opt/tianyi/leffa/deps:/opt/tianyi/hunyuan3d2/deps:/workspace)
         shift
         ;;
+    --kdtalker)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TIANYI_KDTALKER_SOURCE=/opt/tianyi/kdtalker/upstream
+            -e PATH=/opt/tianyi/multitalk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            -e PYTHONPATH=/opt/tianyi/kdtalker/deps:/opt/tianyi/hairfastgan/deps:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/multitalk/deps:/workspace)
+        shift
+        ;;
     --refcontrol-canny|--refcontrol-depth)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

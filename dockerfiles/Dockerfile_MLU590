@@ -2191,4 +2191,18 @@ RUN --mount=type=bind,source=leffa_MLU590.patch,target=/tmp/leffa_MLU590.patch \
 RUN --mount=type=bind,source=comfyui-ltx-split-fp8_MLU590.patch,target=/tmp/comfyui-ltx-split-fp8_MLU590.patch \
     patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-ltx-split-fp8_MLU590.patch
 
+ARG KDTALKER_REVISION=f78bf4c9c48d5ee639f45249be86977f7ef5a8dd
+RUN --mount=type=bind,source=kdtalker_MLU590.patch,target=/tmp/kdtalker_MLU590.patch \
+    root=/opt/tianyi/kdtalker && source="KDTalker-$KDTALKER_REVISION" \
+    && mkdir -p "$root/upstream" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/chaolongy/KDTalker/tar.gz/$KDTALKER_REVISION" \
+        | tar -xz -C "$root/upstream" --strip-components=1 "$source/README.md" "$source/inference.py" \
+            "$source/model" "$source/src" "$source/dataset_process/audio.py" \
+            "$source/dataset_process/croper.py" "$source/dataset_process/norm.npz" \
+    && patch --fuzz=0 -d "$root/upstream" -p1 < /tmp/kdtalker_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.29.0 huggingface-hub==0.25.2 einops-exts==0.0.4 \
+        rotary-embedding-torch==0.3.0 pydub==0.25.1 pykalman==0.9.7 \
+        rich==13.9.4 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
