@@ -1013,7 +1013,7 @@ RUN root=/opt/tianyi/swiftvr && mkdir -p "$root" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         einops==0.8.2 lazy-loader==0.5
 
-COPY video-sources.env bernini-muxic500.patch /tmp/
+COPY video-sources.env bernini-muxic500.patch bernini-r-muxic500.patch /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/bernini \
     && mkdir -p "$root/renderer" "$root/veomni" \
@@ -1023,9 +1023,12 @@ RUN . /tmp/video-sources.env \
         | tar -xz -C "$root/veomni" --strip-components=1 --wildcards '*/LICENSE' '*/veomni' \
     && patch -p1 -d "$root/renderer" < /tmp/bernini-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        transformers==4.57.3 tokenizers==0.22.1 accelerate==0.34.2 decord==0.6.0 \
+        tokenizers==0.22.1 accelerate==0.34.2 decord==0.6.0 \
         psutil==7.2.2 ftfy==6.3.1 wcwidth==0.2.13 einops==0.7.0 \
-    && rm /tmp/video-sources.env /tmp/bernini-muxic500.patch
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/transformers-4.57.3" transformers==4.57.3 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/renderer-deps" diffusers==0.36.0 imageio-ffmpeg==0.8.1 \
+    && patch -p1 -d "$root/renderer-deps" < /tmp/bernini-r-muxic500.patch \
+    && rm /tmp/video-sources.env /tmp/bernini-muxic500.patch /tmp/bernini-r-muxic500.patch
 
 ARG STYLEGAN3_REVISION=c233a919a6faee6e36a316ddd4eddababad1adf9
 RUN root=/opt/tianyi/stylegan3 && mkdir -p "$root" \

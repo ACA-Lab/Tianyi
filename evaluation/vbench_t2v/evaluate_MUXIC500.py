@@ -10,6 +10,7 @@ from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 FRAMES = {
     "alice_t2v_14b_moe": 81,
+    "bernini_r_1_3b_diffusers": 81,
     "cinescale_1_3b": 17,
     "cogvideox_disney_3000": 49,
     "hunyuan_video15_480p_t2v": 49,
@@ -27,6 +28,7 @@ FRAMES = {
 
 METRICS = {
     "alice_t2v_14b_moe": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
+    "bernini_r_1_3b_diffusers": "vbench_macro_mean_16_proxy_15prompts_1of5",
     "cinescale_1_3b": "vbench_macro_mean_16_proxy_17f_1of5",
     "hunyuan_video15_480p_t2v": "vbench_16d_macro_mean_b1_15prompt_49frame_proxy",
     "ltx_2_19b": "vbench_macro_mean_16",
@@ -46,6 +48,7 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = args.model in {
         "alice_t2v_14b_moe",
+        "bernini_r_1_3b_diffusers",
         "cinescale_1_3b",
         "cogvideox_disney_3000",
         "hunyuan_video15_480p_t2v",

@@ -1,0 +1,13 @@
+--- a/diffusers/models/attention_dispatch.py
++++ b/diffusers/models/attention_dispatch.py
+@@ -56,7 +56,9 @@
+ _REQUIRED_XLA_VERSION = "2.2"
+ _REQUIRED_XFORMERS_VERSION = "0.0.29"
+
+-_CAN_USE_FLASH_ATTN = is_flash_attn_available() and is_flash_attn_version(">=", _REQUIRED_FLASH_VERSION)
++# MetaX FlashAttention 2.6.3 lacks the private wrapped symbols expected below.
++# Keep author Bernini public FlashAttention detection untouched.
++_CAN_USE_FLASH_ATTN = False
+ _CAN_USE_FLASH_ATTN_3 = is_flash_attn_3_available()
+ _CAN_USE_AITER_ATTN = is_aiter_available() and is_aiter_version(">=", _REQUIRED_AITER_VERSION)
+ _CAN_USE_SAGE_ATTN = is_sageattention_available() and is_sageattention_version(">=", _REQUIRED_SAGE_VERSION)

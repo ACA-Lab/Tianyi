@@ -49,6 +49,14 @@ The CPU scorer checks all 15 clips and reports the mean of 16 VBench dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_2_19b
 ```
 
+Bernini-R 1.3B generates one 81-frame video for each of the 15 prompts. The
+CPU scores use the same 16 dimensions as the A100 1-of-5 evaluation.
+[Bernini-R inference](../../tianyi/platforms/MUXI_C500/bernini_r_1_3b_diffusers/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model bernini_r_1_3b_diffusers
+```
+
 CogVideoX Disney generates 49 frames per prompt and uses the CPU VBench scoring path from its C500 acceptance run.
 
 ```sh

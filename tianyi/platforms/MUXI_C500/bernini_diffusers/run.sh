@@ -2,5 +2,5 @@
 set -eu
 
 root=$(cd "$(dirname "$0")/../../../.." && pwd)
-export TIANYI_MUXI_PYTHONPATH=/opt/tianyi/bernini/deps:/opt/tianyi/bernini/renderer:/opt/tianyi/bernini/veomni:/opt/tianyi/ltx23
+export TIANYI_MUXI_PYTHONPATH=/opt/tianyi/bernini/transformers-4.57.3:/opt/tianyi/bernini/deps:/opt/tianyi/bernini/renderer:/opt/tianyi/bernini/veomni:/opt/tianyi/ltx23
 exec "$root/scripts/run_muxic500.sh" -m tianyi.platforms.MUXI_C500.bernini_diffusers.infer "$@"
