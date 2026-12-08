@@ -1,0 +1,54 @@
+--- a/comfy/float.py
++++ b/comfy/float.py
+@@ -76 +76,9 @@
+-            rng = torch.randint(0, 256, value.size(), dtype=torch.uint8, layout=value.layout, device=value.device, generator=generator)
++            if value.device.type == "mlu" and dtype == torch.float8_e4m3fn:
++                # MLU random_ does not implement Byte. The full interval fits in uint8.
++                rng = torch.randint(0, 256, value.size(), dtype=torch.int32,
++                                    layout=value.layout, device=value.device, generator=generator)
++                rng = rng.to(dtype=torch.uint8)
++                from comfy_kitchen.backends.eager.quantization import stochastic_rounding_fp8
++                return stochastic_rounding_fp8(value, rng, dtype)
++            else:
++                rng = torch.randint(0, 256, value.size(), dtype=torch.uint8, layout=value.layout, device=value.device, generator=generator)
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -428,0 +429,2 @@
++    from tianyi.platforms.MLU_590.qwen_tryon_alpha.fp8 import cast_parameter
++
+@@ -430 +432 @@
+-        bias = bias.to(dtype=bias_dtype)
++        bias = cast_parameter(s, bias, bias_dtype)
+@@ -435 +437 @@
+-        weight = weight.to(dtype=dtype)
++        weight = cast_parameter(s, weight, dtype)
+--- a/comfy/model_patcher.py
++++ b/comfy/model_patcher.py
+@@ -913 +913,12 @@
+-        if device_to is not None:
++        # CNNL needs the cast on the CPU before transferring FP16 weights.
++        if (device_to is not None and device_to.type == "mlu"
++                and key in self.patches and weight.device.type == "cpu"
++                and weight.dtype == torch.float8_e4m3fn and temp_dtype == torch.float16):
++            from comfy.model_base import QwenImage
++            if type(self.model) is QwenImage:
++                cpu_temp_weight = weight.to(dtype=temp_dtype, copy=True)
++                temp_weight = comfy.model_management.cast_to_device(
++                    cpu_temp_weight, device_to, temp_dtype, copy=True)
++            else:
++                temp_weight = comfy.model_management.cast_to_device(weight, device_to, temp_dtype, copy=True)
++        elif device_to is not None:
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1976 +1976 @@
+-    props = torch.cuda.get_device_properties(device)
++    props = (torch.mlu if is_mlu() else torch.cuda).get_device_properties(device)
+@@ -1985 +1985 @@
+-    bf16_works = torch.cuda.is_bf16_supported()
++    bf16_works = (torch.mlu if is_mlu() else torch.cuda).is_bf16_supported()
+--- a/main.py
++++ b/main.py
+@@ -2,0 +3,3 @@
++
++from tianyi.platforms.MLU_590.qwen_tryon_alpha.fp8 import configure
++configure()

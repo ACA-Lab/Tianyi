@@ -1523,6 +1523,13 @@ case "${1:-}" in
             -e TIANYI_MLU_QWEN_REBALANCE=1)
         shift
         ;;
+    --qwen-tryon-alpha)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=0
+            -e TIANYI_COMFY_ROOT=/opt/tianyi/qwen-tryon-alpha/comfy
+            -e PYTHONPATH=/opt/tianyi/qwen-tryon-alpha/comfy:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --comfy-ltx-fp8)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_FP8=1)
         shift

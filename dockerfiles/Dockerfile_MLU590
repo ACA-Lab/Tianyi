@@ -2267,4 +2267,17 @@ RUN root=/opt/tianyi/versatile-diffusion && mkdir -p "$root" \
     && ln -s /opt/tianyi/pid/deps/transformers /opt/tianyi/pid/deps/transformers-4.57.1.dist-info \
         /opt/tianyi/pid/deps/tokenizers /opt/tianyi/pid/deps/tokenizers-0.22.1.dist-info "$root/"
 
+RUN --mount=type=bind,source=qwen-tryon-alpha_MLU590.patch,target=/tmp/qwen-tryon-alpha_MLU590.patch \
+    --mount=type=bind,source=fashion-tb-kj.py,target=/tmp/fashion-tb-kj.py \
+    . /tmp/model-sources.env \
+    && core=/opt/tianyi/qwen-tryon-alpha/comfy && resize=/opt/tianyi/fashion-tb-nodes/KJResize \
+    && mkdir -p "$core" "$resize" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_LTX_REVISION" \
+        | tar xz -C "$core" --strip-components=1 \
+    && patch --fuzz=0 -d "$core" -p1 < /tmp/qwen-tryon-alpha_MLU590.patch \
+    && source="https://raw.githubusercontent.com/kijai/ComfyUI-KJNodes/$FASHION_TB_KJ_REVISION" \
+    && curl -fsSL --retry 3 "$source/nodes/image_nodes.py" -o "$resize/image_nodes.py" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$resize/LICENSE" \
+    && cp /tmp/fashion-tb-kj.py "$resize/__init__.py"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
