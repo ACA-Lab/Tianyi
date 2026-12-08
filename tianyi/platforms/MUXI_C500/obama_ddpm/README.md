@@ -9,4 +9,10 @@ MUXI_RENDER_DEVICE=/dev/dri/renderD128 TIANYI_OUTPUT_DIR=outputs/obama_ddpm \
   bash tianyi/platforms/MUXI_C500/obama_ddpm/run.sh --seed 42 --output-dir /outputs
 ```
 
+## Evaluation
+
+```sh
+MUXI_RENDER_DEVICE=/dev/dri/renderD128 python3 -m evaluation.obama_portraits.evaluate_MUXIC500
+```
+
 The [evaluation](../../../../evaluation/obama_portraits/README.md) compares 53 generated portraits with 53 crops from public government photographs.
