@@ -1,0 +1,12 @@
+# MetaX CUDA bridge supplies the runtime and cuBLAS-compatible ABI.
+set(CUDAToolkit_FOUND TRUE)
+set(CUDAToolkit_VERSION 11.6)
+set(CUDAToolkit_INCLUDE_DIRS /opt/maca/tools/cu-bridge/include /opt/maca/include /opt/maca/include/mcr)
+foreach(pair IN ITEMS "cudart;libsymbol_cu.so" "cuda_driver;libsymbol_cu.so" "cublas;libmcblas.so" "cublasLt;libmcblasLt.so")
+  list(GET pair 0 target)
+  list(GET pair 1 library)
+  if(NOT TARGET CUDA::${target})
+    add_library(CUDA::${target} SHARED IMPORTED)
+    set_target_properties(CUDA::${target} PROPERTIES IMPORTED_LOCATION "/opt/maca/lib/${library}" INTERFACE_INCLUDE_DIRECTORIES "${CUDAToolkit_INCLUDE_DIRS}")
+  endif()
+endforeach()

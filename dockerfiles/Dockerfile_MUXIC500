@@ -1,3 +1,8 @@
+FROM mx-model-adapter:3.5.3 AS llama_metax_build
+
+COPY build-llama-muxic500.sh llama-muxic500-sdk.txt llama-muxic500-toolkit.cmake llama-muxic500.patch llama-choice-log.patch model-sources.env /tmp/
+RUN bash /tmp/build-llama-muxic500.sh
+
 FROM mx-model-adapter:3.5.3 AS detectron_build
 
 # VBench's Detectron2 extension uses CPU operators and the PyTorch 2.8 C++ ABI.
@@ -11,6 +16,8 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/build-torch \
         python3 -m pip wheel --no-build-isolation --no-deps --wheel-dir /opt/wheels /tmp/detectron2
 
 FROM mx-model-adapter:3.5.3
+
+COPY --from=llama_metax_build /opt/tianyi/llama-metax /opt/tianyi/llama-metax
 
 RUN python3 -m pip install --no-cache-dir --no-deps \
     onnx==1.17.0 onnx2torch==1.5.15 opencv-python-headless==4.10.0.84 \

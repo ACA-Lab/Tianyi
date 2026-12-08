@@ -7,3 +7,13 @@ python3 evaluation/piqa_token/evaluate.py --model llama_mesh_q4_k_m
 ```
 
 The output records both normalized log probabilities, the predicted answer and the official validation label for each example.
+
+## MetaX C500
+
+Set `MUXI_RENDER_DEVICE` to the allocated render node and run the same questions
+with the shared C500 image. The evaluator writes `predictions.json` and
+`metrics.json` under `outputs/llama_mesh_q4_k_m/piqa-muxic500/`.
+
+```sh
+python3 -m evaluation.piqa_token.evaluate_MUXIC500
+```

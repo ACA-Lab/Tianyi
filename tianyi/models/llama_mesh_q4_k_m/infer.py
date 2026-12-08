@@ -37,7 +37,7 @@ def write_tasks(rows, path):
     )
 
 
-def rank(rows):
+def rank(rows, *, executable="/opt/tianyi/llama-b4132/llama-perplexity"):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = hf_hub_download(**config["checkpoint"])
     with tempfile.TemporaryDirectory() as tmp:
@@ -45,7 +45,7 @@ def rank(rows):
         write_tasks(rows, data)
         result = subprocess.run(
             [
-                "/opt/tianyi/llama-b4132/llama-perplexity",
+                executable,
                 "-m",
                 checkpoint,
                 "-f",
@@ -68,8 +68,8 @@ def rank(rows):
     return [choices[i] for i in range(len(rows))]
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(rank=rank, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--question", required=True)
     parser.add_argument("--solutions", required=True, nargs=2)
     args = parser.parse_args()
@@ -86,3 +86,7 @@ if __name__ == "__main__":
             )[0]
         )
     )
+
+
+if __name__ == "__main__":
+    main()

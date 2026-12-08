@@ -12,9 +12,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--platform", choices=("A100", "MUXI_C500"), default="A100")
     args = parser.parse_args()
     rows = questions()
-    results = import_module(f"tianyi.models.{args.model}.infer").rank(rows)
+    root = "models" if args.platform == "A100" else "platforms.MUXI_C500"
+    results = import_module(f"tianyi.{root}.{args.model}.infer").rank(rows)
     for row, result in zip(rows, results, strict=True):
         result.update(
             dataset_index=row["index"],
