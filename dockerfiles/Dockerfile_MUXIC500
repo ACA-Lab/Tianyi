@@ -1059,3 +1059,6 @@ RUN . /tmp/model-sources.env \
             "Vec2Face-$VEC2FACE_REVISION/configs/vec2face/vqgan.yaml" "Vec2Face-$VEC2FACE_REVISION/LICENSE" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/vec2face-inference.patch \
     && rm /tmp/model-sources.env /tmp/vec2face-inference.patch
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/cosmos-predict2 \
+    cosmos-guardrail==0.3.0 better-profanity==0.7.0 nltk==3.10.4 retinaface-py==0.0.2 defusedxml==0.7.1

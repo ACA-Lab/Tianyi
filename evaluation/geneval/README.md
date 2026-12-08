@@ -231,6 +231,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_sd
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model umeairt_flux_modern_pixel_art
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model super_cereal_sdxl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model taiyi_sd_xl_3_5b
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cosmos_predict2_2b_t2i
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model guohua_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_stable_diffusion_v0

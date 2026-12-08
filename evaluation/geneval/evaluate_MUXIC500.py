@@ -6,7 +6,13 @@ import os
 import subprocess
 from pathlib import Path
 
-from evaluation.geneval.evaluate import PROMPTS, ROOT, summarize, write_requests
+from evaluation.geneval.evaluate import (
+    PROMPTS,
+    ROOT,
+    record_refusals,
+    summarize,
+    write_requests,
+)
 
 
 def main():
@@ -52,6 +58,7 @@ def main():
             "cool_japan_diffusion_2_1_0",
             "cool_japan_diffusion_for_learning_2_0",
             "cozy_book_800",
+            "cosmos_predict2_2b_t2i",
             "counterfeit_v2_0",
             "counterfeit_v2_5",
             "cyberpunk_anime_diffusion",
@@ -300,6 +307,7 @@ def main():
         env=env,
         check=True,
     )
+    record_refusals(output, output / results, metadata)
     metrics = summarize(output / results, metadata)
     (output / "geneval_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics))
