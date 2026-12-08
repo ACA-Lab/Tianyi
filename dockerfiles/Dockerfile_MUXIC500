@@ -1743,6 +1743,16 @@ RUN root=/opt/tianyi/terdit \
     && rm /tmp/terdit-ternary.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==0.9.2
 
+ARG BRICKGPT_REVISION=da01aab83f646a700e2270b66b4c00180523448b
+COPY brickgpt-inference.patch /tmp/brickgpt-inference.patch
+RUN root=/opt/tianyi/brickgpt \
+    && source="BrickGPT-$BRICKGPT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AvaLovelace1/BrickGPT/tar.gz/$BRICKGPT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src/brickgpt" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root/src" < /tmp/brickgpt-inference.patch \
+    && rm /tmp/brickgpt-inference.patch
+
 ARG TRELLIS_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
 ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
 ARG TRELLIS_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
