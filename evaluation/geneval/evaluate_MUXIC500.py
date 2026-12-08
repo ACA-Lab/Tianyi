@@ -229,6 +229,7 @@ def main():
             "segmoe_sd_4x2_v0",
             "sdxl_anime_v52",
             "sd_3_5_medium_turbo",
+            "silicon29",
             "sdxl_base_0_9",
             "sdxl_dpo_turbo",
             "sdxl_flash",

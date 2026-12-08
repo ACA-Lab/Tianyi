@@ -196,6 +196,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model kenshi_01_clipfix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_next_t2i
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sd15_text2image_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model clarity_v3
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model silicon29
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vintedois_diffusion_v0_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_art_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model woolitize
