@@ -6023,6 +6023,7 @@ RUN root=/opt/tianyi/anysplat \
         | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
     && sed -i 's/VGGT.from_pretrained("facebook\/VGGT-1B")/VGGT()/' "$root/src/model/encoder/anysplat.py" \
     && ln -s /opt/tianyi/live2diff/deps/xformers* "$root/" \
+    && python -m pip install --no-deps --target "$root" scikit-video==1.1.11 \
     && PYTHONPATH="$root:/opt/tianyi/apple-sharp/deps:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/pixelsplat/env/lib/python3.10/site-packages" \
         python -c "from src.model.model.anysplat import AnySplat; from src.utils.pose import calculate_auc_np"
 LABEL io.github.aca-lab.tianyi.anysplat=1
