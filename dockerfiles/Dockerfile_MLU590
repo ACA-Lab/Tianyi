@@ -2607,4 +2607,10 @@ RUN --mount=type=bind,source=fixer_MLU590.patch,target=/tmp/fixer_MLU590.patch \
 RUN root=/opt/tianyi/wan22-scat-t2v && mkdir -p "$root" \
     && ln -s /opt/tianyi/magictime/deps/imageio* "$root/"
 
+RUN root=/opt/tianyi/temporalnet-xl && mkdir -p "$root" \
+    && deps=/opt/tianyi/hunyuan3d2/deps \
+    && ln -s "$deps"/diffusers* "$deps"/accelerate* "$deps"/numpy* "$deps"/pillow* "$deps"/PIL \
+        "$deps"/cv2 "$deps"/opencv_python* "$deps"/safetensors* "$deps"/huggingface_hub* \
+        /opt/tianyi/pid/deps/transformers* /opt/tianyi/pid/deps/tokenizers* "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

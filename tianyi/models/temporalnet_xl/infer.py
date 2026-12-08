@@ -15,17 +15,24 @@ from PIL import Image
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     controls = [
         ControlNetModel.from_pretrained(
-            **source, torch_dtype=torch.float16, use_safetensors=True
+            source["repo_id"],
+            revision=source["revision"],
+            torch_dtype=torch.float16,
+            use_safetensors=True,
         )
         for source in config["controlnets"]
     ]
+    options = {"add_watermarker": False} if device is not None else {}
     pipe = StableDiffusionXLControlNetPipeline.from_pretrained(
-        download_files(**config["base"]), controlnet=controls, torch_dtype=torch.float16
+        download_files(**config["base"]),
+        controlnet=controls,
+        torch_dtype=torch.float16,
+        **options,
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 
@@ -109,7 +116,7 @@ def edit_video(pipe, config, video, prompt, seed, output, frame_limit, initial_i
         )
 
 
-def main():
+def main(*, device=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--video", type=Path)
@@ -134,10 +141,11 @@ def main():
             }
         ]
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config) if device is None else None
     for request in requests:
+        pipeline = pipe if pipe is not None else load_pipeline(config, device=device)
         edit_video(
-            pipe,
+            pipeline,
             config,
             Path(request["video"]),
             request["prompt"],
@@ -146,6 +154,7 @@ def main():
             request.get("frame_limit"),
             request.get("initial_image"),
         )
+        del pipeline
 
 
 if __name__ == "__main__":

@@ -97,10 +97,16 @@ def read_frames(video):
 
 
 @torch.inference_mode()
-def score(config):
+def score(config, *, device="cuda"):
     source = config["clip"]
-    processor = CLIPProcessor.from_pretrained(**source)
-    model = CLIPModel.from_pretrained(**source, use_safetensors=True).to("cuda").eval()
+    model_id = source["repo_id"]
+    revision = source["revision"]
+    processor = CLIPProcessor.from_pretrained(model_id, revision=revision)
+    model = (
+        CLIPModel.from_pretrained(model_id, revision=revision, use_safetensors=True)
+        .to(device)
+        .eval()
+    )
     results = []
     for sample in config["samples"]:
         sample_id = sample["sample_id"]
@@ -108,8 +114,8 @@ def score(config):
         caption = sample["official_target_caption"]
         text = processor(
             text=[caption], return_tensors="pt", padding=True, truncation=True
-        ).to("cuda")
-        pixels = processor(images=frames, return_tensors="pt").to("cuda")
+        ).to(device)
+        pixels = processor(images=frames, return_tensors="pt").to(device)
         te = normalize(model.get_text_features(**text), dim=-1)
         ie = normalize(model.get_image_features(**pixels), dim=-1)
         alignment = (ie @ te.T).squeeze(-1).float().cpu().tolist()
@@ -140,8 +146,15 @@ def score(config):
     (OUTPUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 
-if __name__ == "__main__":
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["prepare", "score"])
     config = json.loads(Path(__file__).with_name("fixtures.json").read_text())
-    {"prepare": prepare, "score": score}[parser.parse_args().stage](config)
+    if parser.parse_args().stage == "prepare":
+        prepare(config)
+    else:
+        score(config, device=device)
+
+
+if __name__ == "__main__":
+    main()
