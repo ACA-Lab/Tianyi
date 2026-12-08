@@ -23,6 +23,7 @@ SHARED_CPU_MODELS = (
     "huggan_stylegan_cat",
     "fastgan_anime_face",
     "fastgan_painting",
+    "facegen_v1",
     "gi_fastgan",
     "shoe_generator",
     "modern_architecture_32",
