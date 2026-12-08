@@ -20,7 +20,7 @@ from safetensors.torch import load_file
 from transformers import AutoImageProcessor, Dinov2Config, Dinov2Model
 
 
-def load_model(config_path):
+def load_model(config_path, *, device="cuda"):
     config = json.loads(config_path.read_text())
     checkpoint = Path(snapshot_download(**config["checkpoint"]))
     dino = snapshot_download(**config["image_encoder"])
@@ -45,7 +45,7 @@ def load_model(config_path):
     )
     model = modeling.LRMGenerator(architecture)
     model.load_state_dict(load_file(checkpoint / "model.safetensors"), strict=True)
-    model = model.to("cuda").eval()
+    model = model.to(device).eval()
     model.synthesizer.forward_points = partial(
         model.synthesizer.forward_points, chunk_size=32768
     )
@@ -59,7 +59,8 @@ def export_mesh(model, image, output, seed):
     random.seed(seed)
     with Image.open(image) as source:
         pixels = np.asarray(source.convert("RGB").resize((512, 512))).copy()
-    inputs = torch.from_numpy(pixels).permute(2, 0, 1).float().div(255)[None].cuda()
+    cpu_image = torch.from_numpy(pixels).permute(2, 0, 1).float().div(255)[None]
+    inputs = cpu_image.to(next(model.parameters()).device)
     camera = inputs.new_tensor(
         [[0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0.75, 0.75, 0.5, 0.5]]
     )
@@ -76,13 +77,13 @@ def export_mesh(model, image, output, seed):
             os.chdir(previous)
 
 
-def main(config_path):
+def main(config_path, *, load=load_model):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    export_mesh(load_model(config_path), args.image, args.output, args.seed)
+    export_mesh(load(config_path), args.image, args.output, args.seed)
 
 
 if __name__ == "__main__":

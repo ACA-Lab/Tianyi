@@ -2565,4 +2565,7 @@ RUN --mount=type=bind,source=vidtome-outputs.patch,target=/tmp/vidtome-outputs.p
         /opt/tianyi/qwen-controlnet-union/accelerate* /opt/tianyi/magictime/deps/omegaconf* \
         /opt/tianyi/mapanything/deps/antlr4* "$root/deps/"
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/vfusion3d \
+        transformers==4.42.4 tokenizers==0.19.1
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
