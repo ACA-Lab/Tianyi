@@ -281,6 +281,7 @@ def main():
             "small_sd",
             "apple_sd14_cuda",
             "apple_sd2_base_cuda",
+            "coreml_sd21_base_cuda",
             "stable_diffusion_2_1_base",
             "stable_diffusion_v1_4",
             "studio_ghibli_redmond_v2",
