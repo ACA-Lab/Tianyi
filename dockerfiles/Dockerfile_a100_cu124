@@ -6359,13 +6359,13 @@ RUN root=/opt/tianyi/one-to-all \
     && mv "$root/video-generation/inference_14b.py" "$root/video-generation/one_to_all_author_14b.py" \
     && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" \
         diffusers==0.33.0 transformers==4.40.1 tokenizers==0.19.1 peft==0.13.2 accelerate==0.29.3 \
-        onnxruntime==1.20.2 decord==0.6.0 imageio==2.37.0 timm==1.0.12 \
+        decord==0.6.0 imageio==2.37.0 timm==1.0.12 \
     && torch_stack=/opt/tianyi/wan22-torch25 \
     && ln -s "$torch_stack"/torch "$torch_stack"/torch-*.dist-info "$torch_stack"/torchvision \
         "$torch_stack"/torchvision.libs "$torch_stack"/torchvision-*.dist-info "$torch_stack"/triton \
         "$torch_stack"/triton-*.dist-info "$torch_stack"/nvidia "$root/deps/" \
     && PYTHONPATH="$root/video-generation:$root/deps:/opt/tianyi/ort1202:/opt/tianyi/davis-pose/deps" \
-        /opt/python310/bin/python -c "import one_to_all_author, one_to_all_author_14b; from wanpose_utils.pose2d import Pose2d" \
+        /opt/python310/bin/python -c "import onnxruntime as ort; import one_to_all_author, one_to_all_author_14b; from wanpose_utils.pose2d import Pose2d; assert 'CPUExecutionProvider' in ort.get_available_providers()" \
     && rm /tmp/one-to-all.tar.gz /tmp/one-to-all-a100.patch
 LABEL io.github.aca-lab.tianyi.one-to-all=1
 
