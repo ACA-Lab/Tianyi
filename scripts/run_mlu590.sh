@@ -335,6 +335,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --kolors-inpaint)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/kolors-inpaint:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --rmbg2-cpu)
         devices=()
         runtime=(-e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/opt/tianyi/diffbir-v1/deps:/opt/tianyi/huggingnft:/workspace)
@@ -1463,12 +1469,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/svdq-flux-fill:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
-    --imgedit-original-slow)
+    --imgedit-original|--imgedit-original-slow)
         runtime=(--device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
             -e TIANYI_IMGEDIT_NATIVE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/imgedit:/workspace)
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        if [ "$1" = --imgedit-original-slow ]; then
+            runtime+=(-e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/imgedit:/workspace)
+        else
+            runtime+=(-e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/imgedit:/workspace)
+        fi
         shift
         ;;
     --imgedit-slow|--imgedit-fa2|--imgedit-fa2-451)

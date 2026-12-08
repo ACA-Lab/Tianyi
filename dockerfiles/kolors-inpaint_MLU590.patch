@@ -1,0 +1,27 @@
+--- a/kolors/models/modeling_chatglm.py
++++ b/kolors/models/modeling_chatglm.py
+@@ -165,4 +165,3 @@
+-@torch.jit.script
+ def apply_rotary_pos_emb(x: torch.Tensor, rope_cache: torch.Tensor) -> torch.Tensor:
+     # x: [sq, b, np, hn]
+     sq, b, np, hn = x.size(0), x.size(1), x.size(2), x.size(3)
+--- a/kolors/pipelines/pipeline_stable_diffusion_xl_chatglm_256_inpainting.py
++++ b/kolors/pipelines/pipeline_stable_diffusion_xl_chatglm_256_inpainting.py
+@@ -600,7 +600,7 @@
+                     max_length=256,
+                     truncation=True,
+                     return_tensors="pt",
+-                ).to('cuda')
++                ).to(device)
+                 output = text_encoder(
+                         input_ids=text_inputs['input_ids'] ,
+                         attention_mask=text_inputs['attention_mask'],
+@@ -654,7 +654,7 @@
+                     max_length=max_length,
+                     truncation=True,
+                     return_tensors="pt",
+-                ).to('cuda')
++                ).to(device)
+                 output = text_encoder(
+                         input_ids=uncond_input['input_ids'] ,
+                         attention_mask=uncond_input['attention_mask'],

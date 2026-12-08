@@ -2404,4 +2404,12 @@ RUN --mount=type=bind,source=latentsync_MLU590.patch,target=/tmp/latentsync_MLU5
     && sed -i "s/and 'mps' not in device:/and 'mps' not in device and 'mlu' not in device:/" \
         "$root/deps/face_alignment/detection/core.py"
 
+RUN --mount=type=bind,source=kolors-inpaint_MLU590.patch,target=/tmp/kolors-inpaint_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/kolors-inpaint && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kwai-Kolors/Kolors/tar.gz/$KOLORS_REV" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/kolors' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/kolors-inpaint_MLU590.patch \
+    && ln -s /opt/tianyi/lightx2v-wan/sentencepiece* "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
