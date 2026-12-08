@@ -1,0 +1,20 @@
+--- a/omnigen2/models/transformers/repo.py
++++ b/omnigen2/models/transformers/repo.py
+@@ -39,3 +39,10 @@
+             index = ids[:, :, i : i + 1].repeat(1, 1, freqs.shape[-1]).to(torch.int64)
+-            result.append(torch.gather(freqs.unsqueeze(0).repeat(index.shape[0], 1, 1), dim=1, index=index))
++            values = freqs.unsqueeze(0).repeat(index.shape[0], 1, 1)
++            if device.type == "mlu":
++                # MLU gather works on the real and imaginary components separately.
++                parts = torch.view_as_real(values)
++                real_index = index.unsqueeze(-1).expand(-1, -1, -1, 2)
++                result.append(torch.view_as_complex(torch.gather(parts, dim=1, index=real_index)))
++            else:
++                result.append(torch.gather(values, dim=1, index=index))
+         return torch.cat(result, dim=-1).to(device)
+--- a/omnigen2/utils/import_utils.py
++++ b/omnigen2/utils/import_utils.py
+@@ -42,3 +42,3 @@
+ def is_triton_available():
+-    return _triton_available
++    return False

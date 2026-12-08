@@ -1138,6 +1138,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/qwen-image-headshotx:/opt/tianyi/diffusers039-text:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --umo-omnigen2)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/umo-omnigen2:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --onereward)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
@@ -1442,6 +1449,12 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8
             -e PYTHONPATH=/opt/tianyi/videox-fun:/opt/tianyi/flux2:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
+    --imgedit-stock-456)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e TIANYI_IMGEDIT_STOCK=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/imgedit-456:/opt/tianyi/flux2:/opt/tianyi/imgedit-native:/workspace)
         shift
         ;;
     --imgedit-stock-451|--imgedit-rotary-451|--imgedit-rotary-451-original)

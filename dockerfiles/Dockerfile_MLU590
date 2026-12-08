@@ -2441,4 +2441,16 @@ RUN --mount=type=bind,source=krea2-outfit-processor_MLU590.patch,target=/tmp/kre
     && patch --fuzz=0 -d "$deps" -p1 < /tmp/krea2-outfit-processor_MLU590.patch \
     && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/digit/deps/regex* "$deps/"
 
+RUN --mount=type=bind,source=omnigen2_MLU590.patch,target=/tmp/omnigen2_MLU590.patch \
+    --mount=type=bind,source=imgedit-qwen25-456_MLU590.patch,target=/tmp/imgedit-qwen25-456_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/umo-omnigen2 && mkdir -p "$root" \
+    && source="OmniGen2-$UMO_OMNIGEN2_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VectorSpaceLab/OmniGen2/tar.gz/$UMO_OMNIGEN2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/omnigen2" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/omnigen2_MLU590.patch \
+    && judge=/opt/tianyi/imgedit-456 && mkdir -p "$judge" \
+    && cp -a /opt/tianyi/flux2/transformers /opt/tianyi/flux2/transformers-4.56.0.dist-info "$judge/" \
+    && patch --fuzz=0 -p1 -d "$judge" < /tmp/imgedit-qwen25-456_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
