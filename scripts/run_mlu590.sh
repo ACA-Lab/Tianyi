@@ -1530,13 +1530,16 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --comfy-flux2-edit)
+    --comfy-flux2-edit|--comfy-flux2-edit-native)
         runtime=(--device "/dev/cambricon_ipcm$card"
-            --device /dev/cambricon_gdr -e TIANYI_MLU_FLUX2_EDIT=1 -e TIANYI_MLU_LTX_CNNL_TF32=1
-            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            --device /dev/cambricon_gdr -e TIANYI_MLU_LTX_CNNL_TF32=1
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
             -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        if [ "$1" = --comfy-flux2-edit ]; then
+            runtime+=(-e TIANYI_MLU_FLUX2_EDIT=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        fi
         shift
         ;;
     --comfy-kontext)
