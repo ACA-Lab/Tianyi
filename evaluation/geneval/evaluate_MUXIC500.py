@@ -153,6 +153,7 @@ def main():
             "openjourney",
             "openjourney_v4",
             "paper_cut_diffusion",
+            "pcm_sdxl_normalcfg_4step",
             "paragon_v1_0",
             "photorealistic_fuen_v1",
             "plat_diffusion",
