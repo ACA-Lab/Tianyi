@@ -2604,4 +2604,7 @@ RUN --mount=type=bind,source=fixer_MLU590.patch,target=/tmp/fixer_MLU590.patch \
         /opt/tianyi/cosmos-predict2/cv2 /opt/tianyi/qwen-controlnet-union/accelerate* \
         /opt/tianyi/pid/deps/megatron "$root/deps/"
 
+RUN root=/opt/tianyi/wan22-scat-t2v && mkdir -p "$root" \
+    && ln -s /opt/tianyi/magictime/deps/imageio* "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
