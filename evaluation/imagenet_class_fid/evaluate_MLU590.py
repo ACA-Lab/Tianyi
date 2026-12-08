@@ -16,6 +16,7 @@ def main():
         choices=(
             "dip_imagenet",
             "facm_stage2",
+            "mar_base",
             "rit_xl",
             "sit_redi_xl2",
             "sit_xl_internal_guidance",
