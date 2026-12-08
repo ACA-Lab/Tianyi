@@ -34,7 +34,7 @@ COMPONENTS = [
 ]
 
 
-def load_model(revision, architecture):
+def load_model(revision, architecture, device):
     source = Path(
         snapshot_download(
             "BestWishYsh/MagicTime", revision=revision, allow_patterns=COMPONENTS
@@ -42,15 +42,17 @@ def load_model(revision, architecture):
     )
     base = str(source / BASE)
     tokenizer = CLIPTokenizer.from_pretrained(base, subfolder="tokenizer")
-    text_encoder = CLIPTextModel.from_pretrained(base, subfolder="text_encoder").cuda()
-    vae = AutoencoderKL.from_pretrained(base, subfolder="vae").cuda()
+    text_encoder = CLIPTextModel.from_pretrained(base, subfolder="text_encoder").to(
+        device
+    )
+    vae = AutoencoderKL.from_pretrained(base, subfolder="vae").to(device)
     unet = UNet3DConditionModel.from_pretrained_2d(
         base,
         subfolder="unet",
         unet_additional_kwargs=OmegaConf.to_container(
             architecture.unet_additional_kwargs
         ),
-    ).cuda()
+    ).to(device)
     unet.enable_xformers_memory_efficient_attention()
     pipeline = MagicTimePipeline(
         vae=vae,
@@ -58,7 +60,7 @@ def load_model(revision, architecture):
         tokenizer=tokenizer,
         unet=unet,
         scheduler=DDIMScheduler(**architecture.noise_scheduler_kwargs),
-    ).to("cuda")
+    ).to(device)
     weights = source / "Magic_Weights"
     return load_weights(
         pipeline,
@@ -67,7 +69,7 @@ def load_model(revision, architecture):
         magic_adapter_s_path=str(weights / "magic_adapter_s/magic_adapter_s.ckpt"),
         magic_adapter_t_path=str(weights / "magic_adapter_t"),
         magic_text_encoder_path=str(weights / "magic_text_encoder"),
-    ).to("cuda")
+    ).to(device)
 
 
 def save_video(pipeline, preset, prompt, seed, output):
@@ -84,7 +86,7 @@ def save_video(pipeline, preset, prompt, seed, output):
     save_videos_grid(result.videos, str(output.resolve()))
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -105,7 +107,7 @@ def main():
     preset, architecture = OmegaConf.load(PRESET)
     settings = json.loads(CONFIG.read_text())
     torch.manual_seed(214)
-    pipeline = load_model(settings["revision"], architecture)
+    pipeline = load_model(settings["revision"], architecture, device)
     for request in requests:
         save_video(
             pipeline,

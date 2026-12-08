@@ -1,0 +1,28 @@
+--- a/utils/unet_blocks.py
++++ b/utils/unet_blocks.py
+@@ -223,16 +223,18 @@
+                 name="xformers",
+             )
+-        elif not torch.cuda.is_available():
++        elif not torch.cuda.is_available() and not torch.mlu.is_available():
+             raise ValueError(
+-                "torch.cuda.is_available() should be True but is False. xformers' memory efficient attention is only"
+-                " available for GPU "
++                "No CUDA or MLU accelerator is available for xformers memory efficient attention"
+             )
+         else:
+             try:
+-                # Make sure we can run the memory efficient attention
++                # The author branch tests the installed xformers backend before
++                # enabling it. CUDA and MLU use the same memory_efficient_attention
++                # operation with identical F32 inputs and no dtype conversion.
++                accelerator_device = "cuda" if torch.cuda.is_available() else "mlu"
+                 _ = xformers.ops.memory_efficient_attention(
+-                    torch.randn((1, 2, 40), device="cuda"),
+-                    torch.randn((1, 2, 40), device="cuda"),
+-                    torch.randn((1, 2, 40), device="cuda"),
++                    torch.randn((1, 2, 40), device=accelerator_device, dtype=torch.float32),
++                    torch.randn((1, 2, 40), device=accelerator_device, dtype=torch.float32),
++                    torch.randn((1, 2, 40), device=accelerator_device, dtype=torch.float32),
+                 )
+             except Exception as e:

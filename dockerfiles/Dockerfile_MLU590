@@ -2453,4 +2453,20 @@ RUN --mount=type=bind,source=omnigen2_MLU590.patch,target=/tmp/omnigen2_MLU590.p
     && cp -a /opt/tianyi/flux2/transformers /opt/tianyi/flux2/transformers-4.56.0.dist-info "$judge/" \
     && patch --fuzz=0 -p1 -d "$judge" < /tmp/imgedit-qwen25-456_MLU590.patch
 
+ARG MAGICTIME_REVISION=3b8f6bdad9b02a96da828cde9d242267538faa8b
+RUN --mount=type=bind,source=magictime/text-encoder.patch,target=/tmp/magictime-text-encoder.patch \
+    --mount=type=bind,source=magictime_MLU590.patch,target=/tmp/magictime_MLU590.patch \
+    root=/opt/tianyi/magictime && mkdir -p "$root" \
+    && source="MagicTime-$MAGICTIME_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PKU-YuanGroup/MagicTime/tar.gz/$MAGICTIME_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/sample_configs" "$source/utils" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/magictime-text-encoder.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/magictime_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        ms-swift==2.0.0 diffusers==0.11.1 transformers==4.38.2 tokenizers==0.15.2 \
+        huggingface-hub==0.25.2 peft==0.9.0 accelerate==0.28.0 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 omegaconf==2.3.1 \
+        nltk==3.9.1 rouge==1.0.1 joblib==1.5.3 tensorboard==2.19.0 absl-py==2.3.1 \
+    && ln -s /opt/tianyi/mapanything/deps/antlr4* /opt/tianyi/krea2-diffsynth/deps/modelscope* "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
