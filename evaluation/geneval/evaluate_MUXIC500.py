@@ -152,6 +152,7 @@ def main():
             "lykon_anylora",
             "majicmix_realistic_v6",
             "mf_base",
+            "nai_anime_v1_curated",
             "midjourney_graffiti",
             "midjourney_papercut",
             "midjourney_paintart",
