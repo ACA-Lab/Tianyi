@@ -8,7 +8,7 @@ Build the shared image and generate three images from the repository root.
 The first image uses seed 42, and the seed increases by one for each label.
 
 ```bash
-docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 .
+docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles/
 bash tianyi/platforms/MLU_590/dip_imagenet/run.sh \
     --class-labels 0 10 20 --seed 42 --output-dir /outputs/dip_imagenet
 ```

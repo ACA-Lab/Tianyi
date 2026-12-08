@@ -8,7 +8,7 @@ Build the shared image and run the example from the repository root. The example
 uses seed 42 and writes `outputs/vec2face/0000.png`.
 
 ```bash
-docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 .
+docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles/
 bash tianyi/platforms/MLU_590/vec2face/run.sh
 ```
 

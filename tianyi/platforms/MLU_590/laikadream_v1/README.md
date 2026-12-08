@@ -9,7 +9,7 @@ From the repository root, build the shared image and generate one image
 with seed 42. The example writes `outputs/laikadream_v1/0000.png`.
 
 ```bash
-docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 .
+docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles/
 bash tianyi/platforms/MLU_590/laikadream_v1/run.sh
 ```
 

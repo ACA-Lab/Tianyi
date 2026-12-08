@@ -9,7 +9,7 @@ generate one image with seed 42. The image is saved to
 `outputs/facegen_v1/0000.png`.
 
 ```bash
-docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 .
+docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles/
 bash tianyi/platforms/MLU_590/facegen_v1/run.sh
 ```
 

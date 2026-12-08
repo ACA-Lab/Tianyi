@@ -9,7 +9,7 @@ Build the shared MLU590 image and run inference from the repository root. Put
 the input image under `outputs` so the container can read it at `/outputs`.
 
 ```bash
-docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 .
+docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles/
 bash tianyi/platforms/MLU_590/unipic2_kontext/run.sh \
     --image /outputs/input.jpg --prompt 'Make the sky cloudy.' \
     --seed 42 --output /outputs/unipic2.png

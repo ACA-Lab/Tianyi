@@ -12,7 +12,7 @@ from Hugging Face. Build the shared image from the repository root and put
 the input in `outputs/input.png`.
 
 ```bash
-docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 .
+docker build -t tianyi:mlu590-comfyui -f dockerfiles/Dockerfile_MLU590 dockerfiles/
 bash tianyi/platforms/MLU_590/icedit_moe_lora/run.sh \
   --image /outputs/input.png --prompt "Make the coat red." \
   --seed 42 --output /outputs/edited.png
