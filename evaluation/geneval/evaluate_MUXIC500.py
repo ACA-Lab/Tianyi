@@ -74,6 +74,7 @@ def main():
             "dalle_3_xl_lora",
             "dgspitzer_art_diffusion",
             "disney_pixar_cartoon",
+            "dpo_sd15_text2image_v1",
             "dreambooth_avatar",
             "dreamlike_anime_1_0",
             "dreamlike_diffusion_1_0",
