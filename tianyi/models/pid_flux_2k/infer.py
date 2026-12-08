@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -51,6 +52,7 @@ def upscale_manifest(manifest, output):
             f"+model.config.tokenizer.vae_pth={snapshot / config['vae']}",
         ],
         cwd=manifest.parent,
+        env={**os.environ, "WANDB_MODE": "disabled"},
         check=True,
     )
     tag = generate_tag_from_checkpoint(str(checkpoint), {"cfg": 1.0, "steps": 4})
