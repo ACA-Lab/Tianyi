@@ -136,6 +136,7 @@ def main():
             "juggernaut_xl_lightning",
             "juggernaut_xl_v9",
             "jwst_deep_space_diffusion",
+            "kenshi_01_clipfix",
             "kolors",
             "knollingcase",
             "ligne_claire_anime_diffusion",
