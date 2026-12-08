@@ -91,3 +91,14 @@
 +                num_inference_steps=20,
 +                generator=torch.Generator(device=device).manual_seed(seed),
                  black_image_cfg=black_image_cfg,
+--- a/opensora/utils/utils.py
++++ b/opensora/utils/utils.py
+@@ -15,3 +15,2 @@
+ from collections import OrderedDict
+-from torch.utils.tensorboard import SummaryWriter
+ from opensora.model_variants.embeddings import get_1d_sincos_pos_embed_from_grid
+@@ -359,2 +358,4 @@
+         # tensorboard
++        from torch.utils.tensorboard import SummaryWriter
++
+         writer = SummaryWriter(tensorboard_dir)

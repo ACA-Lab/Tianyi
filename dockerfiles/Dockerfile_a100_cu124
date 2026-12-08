@@ -6364,8 +6364,9 @@ RUN root=/opt/tianyi/one-to-all \
     && ln -s "$torch_stack"/torch "$torch_stack"/torch-*.dist-info "$torch_stack"/torchvision \
         "$torch_stack"/torchvision.libs "$torch_stack"/torchvision-*.dist-info "$torch_stack"/triton \
         "$torch_stack"/triton-*.dist-info "$torch_stack"/nvidia "$root/deps/" \
+    && ln -s "$torch_stack"/flash_attn* "$root/video-generation/" \
     && PYTHONPATH="$root/video-generation:$root/deps:/opt/tianyi/ort1202:/opt/tianyi/davis-pose/deps" \
-        /opt/python310/bin/python -c "import onnxruntime as ort; import one_to_all_author, one_to_all_author_14b; from wanpose_utils.pose2d import Pose2d; assert 'CPUExecutionProvider' in ort.get_available_providers()" \
+        /opt/python310/bin/python -c "import onnxruntime as ort; import one_to_all_author, one_to_all_author_14b; from flash_attn import flash_attn_varlen_func; from wanpose_utils.pose2d import Pose2d; assert 'CPUExecutionProvider' in ort.get_available_providers()" \
     && rm /tmp/one-to-all.tar.gz /tmp/one-to-all-a100.patch
 LABEL io.github.aca-lab.tianyi.one-to-all=1
 
