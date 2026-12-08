@@ -70,11 +70,15 @@ def main():
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--gpu-background", action="store_true")
+    parser.add_argument("--disable-tf32", action="store_true")
     parser.add_argument("--exclude-camera-motion", action="store_true")
     parser.add_argument(
         "--guardrail-refusal", help="Fixture refused in the recorded proxy"
     )
     args = parser.parse_args()
+    if args.disable_tf32:
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
     dimensions = DIMENSIONS
     metric_name = args.metric_name or "vbench_i2v_macro_mean_10"
     if args.exclude_camera_motion:
