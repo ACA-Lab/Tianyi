@@ -291,6 +291,7 @@ def main():
             "pixel_party_xl",
             "manojb_sd21_base",
             "ooo_anima",
+            "evo_sdxl_jp",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",

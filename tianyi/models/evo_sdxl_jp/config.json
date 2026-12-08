@@ -1,32 +1,31 @@
 {
-  "components": {
-    "base": {
-      "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
-      "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
-      "allow_patterns": [
-        "model_index.json",
-        "scheduler/scheduler_config.json",
-        "text_encoder_2/config.json",
-        "text_encoder_2/model.safetensors",
-        "tokenizer_2/merges.txt",
-        "tokenizer_2/special_tokens_map.json",
-        "tokenizer_2/tokenizer_config.json",
-        "tokenizer_2/vocab.json",
-        "unet/config.json",
-        "vae/config.json",
-        "vae/diffusion_pytorch_model.safetensors"
-      ]
-    },
-    "japanese_clip": {
-      "repo_id": "stabilityai/japanese-stable-diffusion-xl",
-      "revision": "5291a0a7a26e5a20fed74ec37104e5519b77eb2a",
-      "allow_patterns": [
-        "text_encoder/config.json",
-        "text_encoder/model.fp16.safetensors",
-        "tokenizer/special_tokens_map.json",
-        "tokenizer/spiece.model",
-        "tokenizer/tokenizer_config.json"
-      ]
+  "base": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "47cd5302d866fa60cf8fb81f0e34d42e38f6100c",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder_2/config.json",
+      "text_encoder_2/model.safetensors",
+      "tokenizer_2/merges.txt",
+      "tokenizer_2/special_tokens_map.json",
+      "tokenizer_2/tokenizer_config.json",
+      "tokenizer_2/vocab.json",
+      "unet/config.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "japanese": {
+    "repo_id": "stabilityai/japanese-stable-diffusion-xl",
+    "revision": "22fbc83c8c7176d6138581acba5088f0aaa954a1",
+    "files": {
+      "unet/diffusion_pytorch_model.fp16.safetensors": "aafaf646a4df541297f98a59618c9653e943ad527270d12805aae2f75368d521",
+      "text_encoder/model.fp16.safetensors": "87fd0d85864b3ca276f44bd34f33f3fedc5609dbca443149f6736e62ab8f0925",
+      "tokenizer/spiece.model": "a9f320d14d2be9078cfb2db4a98c4445ffe2e6a49a040c22eb111bc73c41f7ee",
+      "text_encoder/config.json": "ff59e3fbee7cfe36d95113bfd5421ae37bfc3c9a2899269b9542137e2c7bbe4c",
+      "tokenizer/tokenizer_config.json": "3c0bc2ed9e86e87562cf4fb983e9d6e86a684d1438f5105997ddb7b8dcab1188",
+      "tokenizer/special_tokens_map.json": "ad65b92c6d34e89cc058900e65aba73dc3fbbc80caf1fc5047fe83c93a293ec0"
     }
   },
   "initial_unets": [
@@ -43,11 +42,6 @@
     {
       "repo_id": "RunDiffusion/Juggernaut-XL-v9",
       "revision": "cf419233522daa0b9ea36c3aff98fa2cab1fb0fb",
-      "filename": "unet/diffusion_pytorch_model.fp16.safetensors"
-    },
-    {
-      "repo_id": "stabilityai/japanese-stable-diffusion-xl",
-      "revision": "5291a0a7a26e5a20fed74ec37104e5519b77eb2a",
       "filename": "unet/diffusion_pytorch_model.fp16.safetensors"
     }
   ],

@@ -10,19 +10,24 @@ from diffusers import (
 )
 from diffusers.loaders import LoraLoaderMixin
 from huggingface_hub import hf_hub_download, snapshot_download
+from safetensors.torch import load_file
 from transformers import AutoTokenizer, CLIPTextModel
 
+from tianyi.models.modelscope_files import download_files
 from tianyi.models.sdxl_merge import load_weights, merge_unets
 from tianyi.models.text_to_image import run_cli
 
 
 def load_pipeline(config, device="cuda:0"):
-    roots = {
-        name: snapshot_download(**source)
-        for name, source in config["components"].items()
-    }
-    architecture = UNet2DConditionModel.load_config(roots["base"], subfolder="unet")
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = True
+    base = snapshot_download(**config["base"])
+    japanese = download_files(**config["japanese"])
+    architecture = UNet2DConditionModel.load_config(base, subfolder="unet")
     initial = [load_weights(source) for source in config["initial_unets"]]
+    initial.append(
+        load_file(japanese / "unet/diffusion_pytorch_model.fp16.safetensors")
+    )
     unet = UNet2DConditionModel.from_config(architecture)
     unet.load_state_dict(merge_unets(initial, config["initial_mix"]))
 
@@ -43,7 +48,6 @@ def load_pipeline(config, device="cuda:0"):
     unet.load_state_dict(merged)
     del merged
 
-    japanese = roots["japanese_clip"]
     encoder = CLIPTextModel.from_pretrained(
         japanese, subfolder="text_encoder", torch_dtype=torch.float16, variant="fp16"
     )
@@ -51,7 +55,7 @@ def load_pipeline(config, device="cuda:0"):
         japanese, subfolder="tokenizer", use_fast=False
     )
     pipe = StableDiffusionXLPipeline.from_pretrained(
-        roots["base"],
+        base,
         unet=unet,
         text_encoder=encoder,
         tokenizer=tokenizer,
