@@ -2613,4 +2613,8 @@ RUN root=/opt/tianyi/temporalnet-xl && mkdir -p "$root" \
         "$deps"/cv2 "$deps"/opencv_python* "$deps"/safetensors* "$deps"/huggingface_hub* \
         /opt/tianyi/pid/deps/transformers* /opt/tianyi/pid/deps/tokenizers* "$root/"
 
+RUN root=/opt/tianyi/diffusers037 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.37.0 \
+    && ln -s /opt/tianyi/digit/deps/regex /opt/tianyi/digit/deps/regex-*.dist-info "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
