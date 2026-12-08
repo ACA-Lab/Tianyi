@@ -2026,6 +2026,13 @@ case "${1:-}" in
             -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
         shift
         ;;
+    --sana-video)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/sana-video:/workspace -e TOKENIZERS_PARALLELISM=false
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+        shift
+        ;;
     --zipmo|--zipmo-cpu)
         runtime=(-e PYTHONPATH=/opt/tianyi/zipmo:/opt/tianyi/zipmo/deps:/workspace)
         if [ "$1" = --zipmo ]; then

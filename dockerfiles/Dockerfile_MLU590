@@ -2568,4 +2568,9 @@ RUN --mount=type=bind,source=vidtome-outputs.patch,target=/tmp/vidtome-outputs.p
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/vfusion3d \
         transformers==4.42.4 tokenizers==0.19.1
 
+RUN root=/opt/tianyi/sana-video && mkdir -p "$root" \
+    && ln -s /opt/tianyi/pid/deps/diffusers* /opt/tianyi/pid/deps/transformers* \
+        /opt/tianyi/pid/deps/tokenizers* /opt/tianyi/flux2/accelerate* /opt/tianyi/flux2/peft* \
+        /opt/tianyi/magictime/deps/imageio* "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

@@ -33,6 +33,7 @@ RUNTIMES = {
     "motif_video_2b": "--vbench-t2v-native-amt",
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
+    "sana_video_2b_720p": "--vbench-t2v",
     "turbowan21_14b_480p": "--vbench-t2v",
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
@@ -55,6 +56,7 @@ CLIP_ON_MLU = {
     "ltx2_camera_jib_down",
     "ltx2_camera_static",
     "magictime",
+    "sana_video_2b_720p",
     "wan21_lightx2v_t2v_14b",
     "wan21_t2v_1_3b_q4_0",
     "wan21_t2v_14b_q3_k_m",
@@ -123,7 +125,7 @@ def main():
         return
     frames = config.get("vbench_decoded_frames")
     if frames is None:
-        frames = config["sampling"]["num_frames"]
+        frames = config["sampling"].get("num_frames") or config["sampling"]["frames"]
     score = [
         ROOT / "scripts/run_mlu590.sh",
         RUNTIMES[args.model],
