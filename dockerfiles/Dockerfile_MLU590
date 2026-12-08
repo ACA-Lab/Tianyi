@@ -2511,4 +2511,11 @@ RUN root=/opt/tianyi/idm-vton && mkdir -p "$root" \
         diffusers==0.25.1 transformers==4.36.2 tokenizers==0.15.2 \
         peft==0.10.0 accelerate==0.25.0 huggingface-hub==0.23.5
 
+ARG CAT_TRYOFF_REVISION=59dd165375c94313838c928cae0a9c22a6a25e90
+RUN --mount=type=bind,source=cat-tryoff-flux_MLU590.patch,target=/tmp/cat-tryoff-flux.patch \
+    root=/opt/tianyi/cat-tryoff-flux && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/nftblackmagic/catvton-flux/$CAT_TRYOFF_REVISION/tryoff_inference.py" \
+        -o "$root/tryoff_inference.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cat-tryoff-flux.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
