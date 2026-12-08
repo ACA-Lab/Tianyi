@@ -16,3 +16,14 @@
 -        # tensorboard
 +        from torch.utils.tensorboard import SummaryWriter
 +
+--- a/opensora/dataset/__init__.py
++++ b/opensora/dataset/__init__.py
+@@ -12,2 +11,0 @@
+-from opensora.dataset.t2v_datasets import T2V_dataset
+-from opensora.dataset.inpaint_dataset import Inpaint_dataset
+@@ -34,0 +33,2 @@
++        from opensora.dataset.t2v_datasets import T2V_dataset
++
+@@ -44,0 +45,2 @@
++        from opensora.dataset.inpaint_dataset import Inpaint_dataset
++
