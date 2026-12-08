@@ -4,5 +4,10 @@ from pathlib import Path
 
 from tianyi.models.wan22_fun import generate
 
-if __name__ == "__main__":
+
+def main():
     generate(Path(__file__).with_name("config.json"))
+
+
+if __name__ == "__main__":
+    main()

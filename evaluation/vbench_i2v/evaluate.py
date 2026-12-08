@@ -48,9 +48,12 @@ def main():
         check=True,
     )
     score_device = config.get("vbench_i2v_score_device", "cuda")
+    gpu_background = config.get("vbench_i2v_gpu_background", False)
     score = [
         launcher,
-        "a100-cu117-vbench-cpu" if score_device == "cpu" else "a100-cu117-vbench",
+        "a100-cu117-vbench-cpu"
+        if score_device == "cpu" and not gpu_background
+        else "a100-cu117-vbench",
         "python",
         "-m",
         "evaluation.vbench_i2v._score",
@@ -64,6 +67,8 @@ def main():
         score.extend(["--expected-frames", str(expected_frames)])
     if "vbench_i2v_metric" in config:
         score.extend(["--metric-name", config["vbench_i2v_metric"]])
+    if gpu_background:
+        score.append("--gpu-background")
     if config.get("vbench_i2v_exclude_camera_motion", False):
         score.append("--exclude-camera-motion")
     if refusal := config.get("vbench_i2v_guardrail_refusal"):

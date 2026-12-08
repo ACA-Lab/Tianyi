@@ -28,6 +28,7 @@ def main():
             "wan21_lightx2v_i2v_14b",
             "wan21_native_vace_1_3b",
             "wan22_fun_a14b_control",
+            "wan22_fun_a14b_inp",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -40,6 +41,7 @@ def main():
     )
     frames = str(config["vbench_i2v_expected_frames"])
     metric = config.get("vbench_i2v_metric")
+    gpu_background = config.get("vbench_i2v_gpu_background", False)
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
         "ati",
         "remade_deflate",
@@ -64,13 +66,14 @@ def main():
     subprocess.run(
         [
             runner,
-            *(["--cpu"] if cpu_score else []),
+            *(["--cpu"] if cpu_score and not gpu_background else []),
             "-m",
             "evaluation.vbench_i2v._score_MUXIC500",
             "--expected-frames",
             frames,
             *(["--metric-name", metric] if metric else []),
             *(["--device", "cpu"] if cpu_score else []),
+            *(["--gpu-background"] if gpu_background else []),
         ],
         env=env,
         check=True,

@@ -75,6 +75,15 @@ Wan2.2 Fun A14B Control applies the author's pose clip to each of the 15 frozen 
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_fun_a14b_control
 ```
 
+Wan2.2-Fun-A14B-InP uses all 15 frozen inputs and checks 81 frames per clip.
+The evaluation averages ten dimensions. Background consistency uses GPU FP16
+CLIP, and the other nine dimensions run on CPU. With the VideoX-Fun writer,
+the C500 archive scored 0.841329 and the A100 rerun scored 0.858878.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_fun_a14b_inp
+```
+
 Remade Deflate generates 33 frames per reference at 480 × 320 and 8 fps with the original prompts. The C500 evaluator runs the ten VBench-I2V dimensions on CPU and reports `vbench_i2v_macro_mean_10_15sample_proxy`. [Remade Deflate inference](../../tianyi/platforms/MUXI_C500/remade_deflate/README.md)
 
 ```sh

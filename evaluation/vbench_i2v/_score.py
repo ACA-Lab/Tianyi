@@ -69,6 +69,7 @@ def main():
     )
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--gpu-background", action="store_true")
     parser.add_argument("--exclude-camera-motion", action="store_true")
     parser.add_argument(
         "--guardrail-refusal", help="Fixture refused in the recorded proxy"
@@ -153,15 +154,27 @@ def main():
             def build_full_info_json(self, *args, **kwargs):
                 return self.full_info_dir
 
-        evaluator = FrozenVBenchI2V(args.device, str(selected), str(work))
-        evaluator.evaluate(
-            str(videos),
-            name="vbench_i2v",
-            dimension_list=dimensions,
-            local=True,
-            resolution="1-1",
-        )
-    raw = json.loads((work / "vbench_i2v_eval_results.json").read_text())
+        def evaluate(device, name, subset):
+            evaluator = FrozenVBenchI2V(device, str(selected), str(work))
+            evaluator.evaluate(
+                str(videos),
+                name=name,
+                dimension_list=subset,
+                local=True,
+                resolution="1-1",
+            )
+            return json.loads((work / f"{name}_eval_results.json").read_text())
+
+        primary = dimensions
+        if args.gpu_background:
+            primary = tuple(
+                name for name in dimensions if name != "background_consistency"
+            )
+        raw = evaluate(args.device, "vbench_i2v", primary)
+        if args.gpu_background:
+            raw.update(
+                evaluate("cuda", "vbench_i2v_background", ("background_consistency",))
+            )
     metrics = {
         **summarize(raw, scored, metric_name, dimensions),
         "decodable_rate": 1.0,
