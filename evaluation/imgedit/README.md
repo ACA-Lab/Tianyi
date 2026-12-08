@@ -90,6 +90,12 @@ Run [LCM SSD-1B on C500](../../tianyi/platforms/MUXI_C500/lcm_ssd_1b/README.md) 
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_ssd_1b
 ```
 
+Run [InstructIR on C500](../../tianyi/platforms/MUXI_C500/instructir/README.md) at each source image's original resolution.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model instructir
+```
+
 Run [Qwen-Image-Edit-2509-Fusion on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2509_fusion/README.md) on the same images and instructions.
 
 ```sh

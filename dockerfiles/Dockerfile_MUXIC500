@@ -413,6 +413,13 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffuse
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transformers-4.53 \
     transformers==4.53.3 tokenizers==0.21.4
 
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/instructir && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mv-lab/InstructIR/tar.gz/$INSTRUCTIR_REV" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/models/instructir.py' '*/models/nafnet.py' '*/models/nafnet_utils.py' '*/text/models.py'
+
 ARG HUNYUAN3D_OMNI_REVISION=4d47c0cc2bd0c4281963a7314ab330a5af36bfa8
 COPY hunyuan3d-omni-checkpoints.patch /tmp/
 RUN root=/opt/tianyi/hunyuan3d-omni \
