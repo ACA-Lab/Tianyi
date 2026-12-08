@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("latentsync",), required=True)
+    parser.add_argument(
+        "--model", choices=("latentsync", "latentsync_chunyu_li"), required=True
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or Path("outputs") / args.model / "cremad-mlu590"
