@@ -1075,4 +1075,8 @@ RUN . /tmp/model-sources.env \
         -e 's/transforms.ToImage()/transforms.PILToTensor()/' \
         -e 's|transforms.ToDtype(torch.float32, scale=True)|transforms.Lambda(lambda image: image.float().mul_(1.0 / 255))|' \
         "$root/models/pipeline.py" \
+    && compat="$root/transformers-4.57.3" && mkdir -p "$compat" \
+    && cp -a "$root/models" "$compat/" \
+    && sed -i 's/@check_model_inputs$/@check_model_inputs()/;s/@check_model_inputs\r$/@check_model_inputs()\r/' \
+        "$compat/models/qwen3_vl_transformers.py" \
     && rm /tmp/model-sources.env
