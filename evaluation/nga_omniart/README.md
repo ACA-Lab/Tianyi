@@ -4,6 +4,17 @@
 python -m evaluation.clean_fid.evaluate --model stylegan2_omniart
 ```
 
+On MetaX C500, use the shared C500 image, set `MUXI_RENDER_DEVICE` to the
+allocated render node, and run from the repository root.
+
+```bash
+python -m evaluation.nga_omniart.evaluate_MUXIC500
+```
+
+The C500 evaluator writes `metrics.json` to
+`outputs/stylegan2_omniart/nga_omniart_muxic500`. Use `--score-only` to score
+the 100 PNGs already present under that directory's `generated/` subdirectory.
+
 The evaluation compares 100 generated works (seeds 42–141) with 100 primary
 open-access paintings from the National Gallery of Art. Reference images are
 fitted to a white 256 × 256 canvas. Torchvision's ImageNet Inception-v3 pool
