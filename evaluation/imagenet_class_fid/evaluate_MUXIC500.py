@@ -17,6 +17,7 @@ def main():
             "dip_imagenet",
             "facm_stage2",
             "mar_base",
+            "pixeldit_xl_imagenet256",
             "sit_redi_xl2",
             "sit_xl_internal_guidance",
             "terdit_600m",

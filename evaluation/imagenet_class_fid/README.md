@@ -26,6 +26,12 @@ MAR-Base uses 64 masked autoregressive iterations, 100 inner diffusion steps and
 python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model mar_base
 ```
 
+PixelDiT-XL uses 100 Flow-DPM steps and guidance 2.75 with the epoch-320 checkpoint on MetaX C500.
+
+```sh
+python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model pixeldit_xl_imagenet256
+```
+
 SiT-ReDi XL/2 uses 30 Euler SDE steps, sigma diffusion and guidance 2.4 on MetaX C500, matching the A100 settings.
 
 ```sh
