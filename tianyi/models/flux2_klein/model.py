@@ -6,14 +6,21 @@ from PIL import Image
 
 from tianyi.models.diffusers_img2img import sample_image
 from tianyi.models.kontext_dev.model import apply_lora
+from tianyi.models.modelscope_files import download_files
 
 
 def load_pipeline(config, *, cpu_threads=None, sequential=False, device=None):
     if cpu_threads is not None:
         torch.set_num_threads(cpu_threads)
-    pipe = Flux2KleinPipeline.from_pretrained(
-        config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
-    )
+    if "base_checkpoint" in config:
+        checkpoint = download_files(**config["base_checkpoint"])
+        pipe = Flux2KleinPipeline.from_pretrained(
+            checkpoint, torch_dtype=torch.bfloat16, local_files_only=True
+        )
+    else:
+        pipe = Flux2KleinPipeline.from_pretrained(
+            config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
+        )
     if "lora" in config:
         apply_lora(pipe, config["lora"])
     if device is not None:
