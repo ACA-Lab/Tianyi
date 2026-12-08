@@ -1675,6 +1675,16 @@ RUN root=/opt/tianyi/en3d \
         | tar -xJ -C "/opt/blender-$EN3D_BLENDER_VERSION" --strip-components=1 \
     && rm /tmp/en3d-animation-cpu.patch
 
+ARG CRAFTSMAN_REVISION=f87d6a54ef7e818581b1c97a2aa962dc731306a0
+COPY craftsman-inference.patch /tmp/
+RUN root=/opt/tianyi/craftsman && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HKUST-SAIL/CraftsMan3D/tar.gz/$CRAFTSMAN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/craftsman' '*/README.md' \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/craftsman-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        typeguard==2.13.3 cloudpickle==3.1.1 gdown==5.2.0 \
+    && rm /tmp/craftsman-inference.patch
+
 ARG TRELLIS_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
 ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
 ARG TRELLIS_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
