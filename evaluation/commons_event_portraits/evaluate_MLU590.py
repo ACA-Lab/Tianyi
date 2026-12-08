@@ -14,7 +14,7 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("ncsnpp_ffhq_256", "r3gan_ffhq256", "r3gan_ffhq64"),
+        choices=("ncsnpp_ffhq_256", "neon_edm_ffhq", "r3gan_ffhq256", "r3gan_ffhq64"),
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
