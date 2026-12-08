@@ -64,6 +64,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelcascade128
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model replicant_test01
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_3_5_medium_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_characters
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_derrida
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_skin_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_rebalance_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mf_base

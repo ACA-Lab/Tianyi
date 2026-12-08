@@ -251,6 +251,7 @@ def main():
             "toonimies_2_5d",
             "tiny_sd",
             "trinart_characters",
+            "trinart_derrida",
             "tron_legacy_diffusion",
             "umeairt_flux_modern_pixel_art",
             "valorant_diffusion",
@@ -312,6 +313,7 @@ def main():
     score_on_gpu = args.model in (
         "hidream_o1_dev_2604",
         "hidream_o1_fp8",
+        "trinart_derrida",
         "waifu_diffusion_v1_4",
     )
     subprocess.run(
