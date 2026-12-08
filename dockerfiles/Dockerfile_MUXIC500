@@ -1105,3 +1105,10 @@ RUN . /tmp/model-sources.env \
         numpy==1.26.4 pandas==2.2.3 pillow==11.3.0 pydantic==2.11.7 \
         sentry-sdk==2.29.1 wandb==0.20.1 \
     && rm /tmp/model-sources.env /tmp/pid-inference.patch
+
+ARG COGVIDEOX_CANNY_REVISION=e21a4a3407eee8f372373fa1593297d7526caeeb
+RUN root=/opt/tianyi/cogvideox-canny \
+    && source="cogvideox-controlnet-$COGVIDEOX_CANNY_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TheDenk/cogvideox-controlnet/tar.gz/$COGVIDEOX_CANNY_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/cogvideo_controlnet.py" \
+            "$source/cogvideo_transformer.py" "$source/controlnet_pipeline.py"
