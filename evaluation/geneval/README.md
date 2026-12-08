@@ -199,6 +199,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model coreml_sd21_base_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model orange_mixs_aom3a1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fuzzyhazel
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamshaper_8_comfy
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qai_sd15_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuerstchen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_base
