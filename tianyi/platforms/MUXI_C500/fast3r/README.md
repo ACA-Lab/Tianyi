@@ -9,7 +9,7 @@ bash tianyi/platforms/MUXI_C500/fast3r/run.sh \
   --images /outputs/first.jpg /outputs/second.jpg --output /outputs/cameras.npz
 ```
 
-The [CO3D evaluation](../../../../evaluation/co3d_pose/README.md) scores all 28 camera pairs in each of 50 eight-view scenes on the CPU. The archived scene-macro AUC@30° was 0.904654 on C500 and 0.910553 on A100.
+The CO3D evaluation scores all 28 camera pairs in each of 50 eight-view scenes on the CPU. The archived scene-macro AUC@30° was 0.904654 on C500 and 0.910553 on A100. [Fast3R evaluation](../../../../evaluation/co3d_fast3r/README.md)
 
 ```sh
 python3 -m evaluation.co3d_fast3r.evaluate_MUXIC500
