@@ -529,6 +529,7 @@ case "$profile" in
                 required_label=io.github.aca-lab.tianyi.renderformer
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/renderformer:/opt/tianyi/renderformer/scene_processor:/opt/tianyi/renderformer/deps
+                             -e ATTN_IMPL=sdpa
                              -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
                 if [ "$profile" = a100-cu124-renderformer-cpu ]; then
                     use_gpu=false

@@ -1083,3 +1083,12 @@ RUN . /tmp/model-sources.env \
     && cp -a "$root/models" "$fp8/" \
     && sed -i 's/"use_flash_attn": True,/"use_flash_attn": False,/' "$fp8/models/pipeline.py" \
     && rm /tmp/model-sources.env
+
+ARG RENDERFORMER_REVISION=c51f87083d0eebb806803fe32a357b8d9aefb085
+RUN root=/opt/tianyi/renderformer \
+    && source="renderformer-$RENDERFORMER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/microsoft/renderformer/tar.gz/$RENDERFORMER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/renderformer" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        h5py==3.12.1 roma==1.5.4

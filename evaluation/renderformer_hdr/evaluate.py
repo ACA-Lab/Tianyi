@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/renderformer"))
-    output = parser.parse_args().output_dir.resolve()
+    parser.add_argument("--references-only", action="store_true")
+    args = parser.parse_args()
+    output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     launcher = ROOT / "scripts/run_a100.sh"
@@ -40,6 +42,8 @@ def main():
         check=True,
         env=env,
     )
+    if args.references_only:
+        return
     scenes = [f"/outputs/prepared/{index:04d}.h5" for index in range(100)]
     subprocess.run(
         [
