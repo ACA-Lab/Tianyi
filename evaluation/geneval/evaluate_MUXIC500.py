@@ -124,6 +124,7 @@ def main():
             "hidream_o1_fp8",
             "hyper_sdxl_8step_cfg",
             "hitokomoru_diffusion",
+            "holodayo_xl_2_1",
             "hitokomoru_diffusion_v2",
             "illustrious_xl_v1_0",
             "inkpunk_diffusion",
