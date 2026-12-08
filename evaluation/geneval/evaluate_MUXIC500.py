@@ -141,6 +141,7 @@ def main():
             "knollingcase",
             "ligne_claire_anime_diffusion",
             "live_arca_mix",
+            "lumina_next_t2i",
             "logo_finetune",
             "logo_redmond",
             "logo_redmond_v2",

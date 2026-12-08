@@ -193,6 +193,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model yuzu_lemon_chai_latte_v9
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model holodayo_xl_2_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model aurora_one
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kenshi_01_clipfix
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_next_t2i
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vintedois_diffusion_v0_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_art_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model woolitize
