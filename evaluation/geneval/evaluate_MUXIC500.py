@@ -237,6 +237,7 @@ def main():
             "realvis_xl_v4_0",
             "realvis_xl_v5_0_lightning",
             "redshift_diffusion_768",
+            "replicant_v2_0",
             "replicant_test01",
             "rpg_v4",
             "sammod",
