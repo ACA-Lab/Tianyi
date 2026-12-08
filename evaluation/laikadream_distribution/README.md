@@ -1,11 +1,17 @@
 # LaikaDream dog image distribution
 
-Generate 100 images with seeds 42 through 141 and evaluate them against the original 35 Wikimedia Commons dog crops.
+Generate 100 images with seeds 42–141 and evaluate them against 35 Wikimedia Commons dog crops. The evaluator downloads the public thumbnails and applies the recorded crop coordinates. Source pages, authors, licenses, and crop coordinates are in the [reference manifest](references.json).
 
-```bash
-python -m evaluation.laikadream_distribution.evaluate --archived-crop /path/to/002.png
+On A100:
+
+```sh
+python3 -m evaluation.laikadream_distribution.evaluate
 ```
 
-Use `expanded_evaluation/reference/reviewed_reference/002.png` from the A100 archive `M001053-dog-expanded-fid-20261108`. The current thumbnail for that file has different pixels. The evaluator downloads the other 34 sources and checks every final crop against its recorded RGB hash. Source pages, authors, licenses and crop coordinates are listed in [the reference manifest](references.json).
+On MetaX C500, build the [shared image](../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node.
 
-The archived Clean-FID 0.1.35 metrics are **FID 335.4919131669** and **KID 0.1431414135**. The small reference set is concentrated in dog events. The scores describe this subset.
+```sh
+python3 -m evaluation.laikadream_distribution.evaluate_MUXIC500
+```
+
+Wikimedia serves a recompressed thumbnail for crop 002. Both platforms use the public thumbnail by default. Pass `--archived-crop` with the original 002.png to reproduce the archived reference pixels. The small reference set is concentrated in dog events, so the Clean-FID and KID describe this subset.

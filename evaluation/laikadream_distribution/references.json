@@ -32,7 +32,15 @@
     "page": "https://commons.wikimedia.org/wiki/File:Lafayette_Square,_New_Orleans_02.jpg",
     "artist": "Ktkvtsh",
     "license": "https://creativecommons.org/licenses/by/4.0",
-    "rgb_sha256": "bebc16fbe6a07a3378e5cbb2c55e9abcacc36cd73ea1895523f8e8455f6546f8"
+    "rgb_sha256": "7bb7fe1d215292c73a0fc7343892d2f6ac5db87989ab32a726d72fde00156143",
+    "archived_rgb_sha256": "bebc16fbe6a07a3378e5cbb2c55e9abcacc36cd73ea1895523f8e8455f6546f8",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Lafayette_Square%2C_New_Orleans_02.jpg/960px-Lafayette_Square%2C_New_Orleans_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "crop_xywh": [
+      425,
+      366,
+      354,
+      354
+    ]
   },
   {
     "filename": "003.png",
