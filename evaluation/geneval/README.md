@@ -209,6 +209,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model evo_sdxl_jp
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model biglove_klein_1_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_realism_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_turbo_hd_fp8
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model anima_yume
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qai_sd15_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuerstchen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_base

@@ -295,6 +295,7 @@ def main():
             "biglove_klein_1_fp8",
             "krea_2_realism_v2",
             "krea_2_turbo_hd_fp8",
+            "anima_yume",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",

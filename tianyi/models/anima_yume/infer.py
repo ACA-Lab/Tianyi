@@ -25,10 +25,14 @@ def load_pipeline(config):
     return diffusion, clip, vae
 
 
-if __name__ == "__main__":
+def main():
     run_cli(
         load_pipeline,
         Path(__file__).with_name("config.json"),
         __doc__,
         generate=generate,
     )
+
+
+if __name__ == "__main__":
+    main()
