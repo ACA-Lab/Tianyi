@@ -88,8 +88,13 @@ def load_single(
     return pipe
 
 
-def load_original(config):
-    return load_single(config, base=EDIT, pipeline_class=QwenImageEditPipeline)
+def load_original(config, *, offload_device=None):
+    return load_single(
+        config,
+        base=EDIT,
+        pipeline_class=QwenImageEditPipeline,
+        offload_device=offload_device,
+    )
 
 
 def edit_rgb(pipe, request, sampling, *, prompt_prefix="", size=None, image_list=False):
