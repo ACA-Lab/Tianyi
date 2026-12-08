@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+from contextlib import ExitStack
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
@@ -39,13 +40,22 @@ def fetch_reference(row, directory):
 
 
 def prepare_rgb(output, fixtures):
-    with ZipFile(rendering_archive()) as archive:
+    with ExitStack() as stack:
+        archive = None
         for row in fixtures:
             key = row["object_key"]
             directory = output / key.rsplit("/", 1)[-1]
             directory.mkdir(parents=True, exist_ok=True)
-            rgb = archive.read(f"{key}/rgb/000000.png")
-            save_checked(directory / "input.png", rgb, row["rgb_sha256"])
+            image = directory / "input.png"
+            digest = row["rgb_sha256"]
+            if (
+                not image.is_file()
+                or hashlib.sha256(image.read_bytes()).hexdigest() != digest
+            ):
+                if archive is None:
+                    archive = stack.enter_context(ZipFile(rendering_archive()))
+                rgb = archive.read(f"{key}/rgb/000000.png")
+                save_checked(image, rgb, digest)
             yield row, directory
 
 

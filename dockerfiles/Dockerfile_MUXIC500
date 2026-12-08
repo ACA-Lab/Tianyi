@@ -33,6 +33,11 @@ COPY build-triposf-muxic500.sh torchsparse-muxic500.patch /tmp/
 RUN apt-get update && apt-get install -y --no-install-recommends libsparsehash-dev \
     && bash /tmp/build-triposf-muxic500.sh
 
+FROM llama_metax_build AS triplanegaussian_build
+
+COPY build-triplanegaussian-muxic500.sh triplanegaussian-inference.patch point-e-sdf.patch model-sources.env /tmp/
+RUN bash /tmp/build-triplanegaussian-muxic500.sh
+
 FROM mx-model-adapter:3.5.3 AS detectron_build
 
 # VBench's Detectron2 extension uses CPU operators and the PyTorch 2.8 C++ ABI.
@@ -260,6 +265,22 @@ RUN . /tmp/model-sources.env \
 
 RUN python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/hunyuan3d2/geometry trimesh==4.4.9
+
+COPY --from=triplanegaussian_build /opt/tianyi/triplanegaussian /opt/tianyi/triplanegaussian
+RUN --mount=from=triplanegaussian_build,source=/tmp/triplanegaussian-build/wheels,target=/tmp/tgs-wheels \
+    --mount=from=triposf_build,source=/tmp/triposf-build/wheels,target=/tmp/scatter-wheels \
+    python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/triplanegaussian/deps \
+        /tmp/tgs-wheels/*.whl /tmp/scatter-wheels/torch_scatter-*.whl \
+        diffusers==0.19.3 transformers==4.34.1 huggingface-hub==0.17.3 tokenizers==0.14.1 safetensors==0.6.2 \
+        pytorch-lightning==2.6.6 torchmetrics==1.3.2 lightning-utilities==0.15.3 \
+        scikit-image==0.22.0 imageio==2.37.4 tifffile==2025.5.10 lazy-loader==0.4 \
+        pillow==11.3.0 opencv-python-headless==4.9.0.80 trimesh==4.5.3 \
+        matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 fonttools==4.53.1 kiwisolver==1.4.5 pyparsing==3.1.4 \
+        iopath==0.1.10 portalocker==3.2.0 plyfile==1.1.3 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        jaxtyping==0.3.3 wadler-lindig==0.1.7 typeguard==4.6.0 \
+        rembg==2.0.65 pymatting==1.1.14 pooch==1.8.2 platformdirs==4.3.8 numba==0.67.0 llvmlite==0.49.0 \
+        jsonschema==4.23.0 jsonschema-specifications==2023.12.1 attrs==25.3.0 referencing==0.35.1 rpds-py==0.20.1 \
+        onnxruntime==1.18.0 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 segment-anything==1.0
 
 RUN root=/opt/tianyi/michelangelo \
     && python3 -c 'from huggingface_hub import snapshot_download; snapshot_download("Maikou/Michelangelo", revision="8a69a699a63f6876b2948b2d771f136bb7d5c066", allow_patterns=["michelangelo/*", "LICENSE"], local_dir="/opt/tianyi/michelangelo")' \
