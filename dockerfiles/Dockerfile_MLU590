@@ -2139,6 +2139,16 @@ RUN root=/opt/tianyi/meshcoder \
         networkx==3.4.2 sympy==1.13.1 typing-extensions==4.12.2 trimesh==4.5.3 setuptools==75.8.0 \
     && rm -rf /tmp/meshcoder-pytorch3d /tmp/meshcoder_MLU590.patch
 
+ARG INSTANTIR_REVISION=183ccf559446f472e4a10a276f0ecf908df4adb7
+RUN root=/opt/tianyi/instantir \
+    && source="InstantIR-$INSTANTIR_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/instantX-research/InstantIR/tar.gz/$INSTANTIR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/infer.py" \
+            "$source/module" "$source/pipelines/sdxl_instantir.py" "$source/schedulers/lcm_single_step_scheduler.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.28.1 transformers==4.36.2 tokenizers==0.15.2 peft==0.10.0 \
+        accelerate==0.25.0 huggingface-hub==0.23.5
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
