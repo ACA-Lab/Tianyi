@@ -114,6 +114,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model falai_flux2_dev_turbo_q8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ffusion_xl_base
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_cinestill
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev2pro
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev_dedistilled_mix_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_dev_abliterated
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_eric_cat
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_monochrome_manga
