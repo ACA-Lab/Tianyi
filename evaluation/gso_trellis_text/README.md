@@ -26,3 +26,9 @@ on C500 and 0.071923 on A100.
 ```sh
 python3 -m evaluation.gso_trellis_text.evaluate_MUXIC500 --model trellis_text_large
 ```
+
+Text XLarge measured Chamfer-L1 of 0.074229 on C500 and 0.075789 on A100.
+
+```sh
+python3 -m evaluation.gso_trellis_text.evaluate_MUXIC500 --model trellis_text_xlarge
+```
