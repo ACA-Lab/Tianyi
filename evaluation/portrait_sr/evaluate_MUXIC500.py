@@ -6,11 +6,15 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+PYTHONPATHS = {
+    "aura_sr_v2": "/opt/tianyi/aura-sr",
+    "deepfloyd_if_ii_m_v1": "/opt/tianyi/diffusers-0.35:/opt/tianyi/transformers-4.57",
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=("aura_sr_v2",))
+    parser.add_argument("--model", required=True, choices=PYTHONPATHS)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
@@ -29,7 +33,7 @@ def main():
         env={
             **os.environ,
             "TIANYI_OUTPUT_DIR": str(output.resolve()),
-            "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/aura-sr",
+            "TIANYI_MUXI_PYTHONPATH": PYTHONPATHS[args.model],
         },
     )
 
