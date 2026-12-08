@@ -1467,6 +1467,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/videox-fun:/opt/tianyi/flux2:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --idm-vton)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/idm-vton:/opt/tianyi/idm-vton/deps:/workspace)
+        shift
+        ;;
     --imgedit-stock-456)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_IMGEDIT_STOCK=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
@@ -1524,7 +1530,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --imgedit-slow|--imgedit-fa2|--imgedit-fa2-451)
+    --imgedit-slow|--imgedit-fa2|--imgedit-fa2-451|--imgedit-fa2-451-pillow)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
@@ -1535,6 +1541,8 @@ case "${1:-}" in
         fi
         if [ "$1" = --imgedit-fa2-451 ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/flux2:/workspace)
+        elif [ "$1" = --imgedit-fa2-451-pillow ]; then
+            runtime+=(-e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/flux2:/workspace)
         fi
         shift
         ;;

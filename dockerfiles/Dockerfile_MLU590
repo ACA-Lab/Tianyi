@@ -2502,4 +2502,13 @@ RUN root=/opt/tianyi/zipmo && mkdir -p "$root" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         fire==0.7.1 termcolor==2.5.0 jaxtyping==0.3.7 wadler-lindig==0.1.7 av==17.1.0
 
+ARG IDM_VTON_REVISION=0d5f3ec2d737487a9bb24e4100936ad254780383
+RUN root=/opt/tianyi/idm-vton && mkdir -p "$root" \
+    && source="IDM-VTON-$IDM_VTON_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/yisol/IDM-VTON/tar.gz/$IDM_VTON_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/README.md" "$source/src" "$source/ip_adapter" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.25.1 transformers==4.36.2 tokenizers==0.15.2 \
+        peft==0.10.0 accelerate==0.25.0 huggingface-hub==0.23.5
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

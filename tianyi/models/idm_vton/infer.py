@@ -27,7 +27,7 @@ TO_TENSOR = transforms.ToTensor()
 NORMALIZE = transforms.Compose([TO_TENSOR, transforms.Normalize([0.5], [0.5])])
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     root = snapshot_download(
         **config["checkpoint"],
         allow_patterns=[
@@ -55,7 +55,7 @@ def load_pipeline(config):
         ).requires_grad_(False)
         for name, cls in components.items()
     }
-    models["unet_encoder"].to("cuda", dtype).eval()
+    models["unet_encoder"].to(device, dtype).eval()
     models["unet"].eval()
     tokenizer = AutoTokenizer.from_pretrained(
         root, subfolder="tokenizer", use_fast=False
@@ -71,7 +71,7 @@ def load_pipeline(config):
         tokenizer_2=tokenizer_2,
         scheduler=DDPMScheduler.from_pretrained(root, subfolder="scheduler"),
         torch_dtype=dtype,
-    ).to("cuda")
+    ).to(device)
 
 
 def edit(pipe, request, sampling):
@@ -89,7 +89,7 @@ def edit(pipe, request, sampling):
     ).pixel_values
     description = request.get("garment_description", request["prompt"])
     generator = torch.Generator(pipe.device).manual_seed(request["seed"])
-    with torch.inference_mode(), torch.autocast("cuda"):
+    with torch.inference_mode(), torch.autocast(pipe.device.type, dtype=torch.float16):
         prompt, negative, pooled, negative_pooled = pipe.encode_prompt(
             [f"model is wearing a {description}"],
             num_images_per_prompt=1,
