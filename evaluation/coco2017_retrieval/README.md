@@ -7,3 +7,9 @@ python3 evaluation/coco2017_retrieval/evaluate.py --model siglip2_advanced_visio
 ```
 
 Image-to-text retrieval succeeds if any of the image's five captions appears in the top K. Text-to-image retrieval succeeds if the caption's image appears in the top K. The reported metric is the arithmetic mean of both directions at K = 1, 5 and 10. The output includes the six recalls and the full similarity matrix in fixture order.
+
+On MetaX C500, build the [shared image](../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE` to the allocated render node. The fixture order and image, text, and ranking parameters are shared with A100.
+
+```sh
+python3 -m evaluation.coco2017_retrieval.evaluate_MUXIC500 --model siglip2_advanced_vision
+```
