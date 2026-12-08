@@ -329,6 +329,17 @@ case "${1:-}" in
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
+    --ecomxl-inpaint)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
+    --rmbg2-cpu)
+        devices=()
+        runtime=(-e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/opt/tianyi/diffbir-v1/deps:/opt/tianyi/huggingnft:/workspace)
+        shift
+        ;;
     --sdxl-dexined)
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

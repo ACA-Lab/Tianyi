@@ -1,5 +1,6 @@
 """Use EcomXL ControlNet to edit a background and composite the original foreground."""
 
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.rmbg2_masks.prepare import mask_path
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     torch.set_num_threads(4)
     controlnet = ControlNetModel.from_pretrained(
         config["repo_id"],
@@ -29,13 +30,13 @@ def load_pipeline(config):
         controlnet=controlnet,
         torch_dtype=torch.float16,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
     pipe.scheduler = DDPMScheduler.from_config(pipe.scheduler.config)
     return pipe
 
 
 @torch.inference_mode()
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, generator_device="cuda:0"):
     size = (sampling["width"], sampling["height"])
     with Image.open(request["image"]) as source, Image.open(mask_path(request)) as mask:
         image = source.convert("RGB").resize(size, Image.Resampling.LANCZOS)
@@ -47,7 +48,7 @@ def edit(pipe, request, sampling):
         pipe(
             prompt=request["prompt"],
             image=condition,
-            generator=torch.Generator("cuda:0").manual_seed(request["seed"]),
+            generator=torch.Generator(generator_device).manual_seed(request["seed"]),
             **sampling,
         )
         .images[0]
@@ -58,5 +59,14 @@ def edit(pipe, request, sampling):
     Image.composite(generated, image, background).save(output)
 
 
+def main(device="cuda:0"):
+    run_cli(
+        partial(load_pipeline, device=device),
+        partial(edit, generator_device=device),
+        Path(__file__).with_name("config.json"),
+        __doc__,
+    )
+
+
 if __name__ == "__main__":
-    run_cli(load_pipeline, edit, Path(__file__).with_name("config.json"), __doc__)
+    main()
