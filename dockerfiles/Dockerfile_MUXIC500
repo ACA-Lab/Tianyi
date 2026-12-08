@@ -511,7 +511,8 @@ RUN target=/opt/tianyi/modelscope142 \
 
 COPY requirements-vbench.txt evaluator-sources.env /tmp/
 COPY --from=detectron_build /opt/wheels /tmp/detectron
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libfribidi0 libgl1 libglib2.0-0 \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ffmpeg libfribidi0 libgl1 libglib2.0-0 libegl1 libegl-mesa0 libgl1-mesa-dri \
     && rm -rf /var/lib/apt/lists/*
 RUN sed -E '/^(torch|torchvision)==/d' /tmp/requirements-vbench.txt >/tmp/vbench-venv.txt \
     && python3 -m venv --without-pip --system-site-packages /opt/tianyi/vbench-runtime \
@@ -783,6 +784,16 @@ RUN root=/opt/tianyi/pi3 && mkdir -p "$root" \
     && source="Pi3-$PI3_REVISION" \
     && curl -fsSL "https://codeload.github.com/yyfz/Pi3/tar.gz/$PI3_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/pi3"
+
+ARG OBJECT_VGGT_REVISION=f6720923260927333e22761fa722144d214733d9
+RUN root=/opt/tianyi/object-vggt && mkdir -p "$root" \
+    && source="ReconViaGen-$OBJECT_VGGT_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/GAP-LAB-CUHK-SZ/ReconViaGen/tar.gz/$OBJECT_VGGT_REVISION" -o /tmp/object-vggt.tgz \
+    && tar -xzf /tmp/object-vggt.tgz -C "$root" --strip-components=3 "$source/wheels/vggt/vggt" \
+    && tar -xzf /tmp/object-vggt.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+    && rm /tmp/object-vggt.tgz \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/dora-render \
+        pyrender==0.1.45 PyOpenGL==3.1.10 pyglet==2.1.19 freetype-py==2.5.1 trimesh==4.4.9 remotezip==0.12.3
 
 # Keep the Real-ESRGAN inference modules independent of training imports.
 RUN root=/opt/tianyi/medical-sr \
