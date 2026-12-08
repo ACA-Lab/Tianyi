@@ -16,7 +16,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.pixelcascade128.lora import merge_lora
 
 
-def load_prior(prior_dir, stage_c, lora_path):
+def load_prior(prior_dir, stage_c, lora_path, *, adapt_prior=None):
     pipe = StableCascadePriorPipeline.from_pretrained(
         prior_dir, variant="bf16", torch_dtype=torch.bfloat16, local_files_only=True
     )
@@ -26,6 +26,8 @@ def load_prior(prior_dir, stage_c, lora_path):
     converted = convert_stable_cascade_unet_single_file_to_diffusers(stage)
     pipe.prior.load_state_dict(converted)
     pipe.text_encoder.load_state_dict(clip)
+    if adapt_prior is not None:
+        adapt_prior(pipe.prior)
     pipe.enable_model_cpu_offload()
     return pipe
 
@@ -35,12 +37,17 @@ def generator(request):
 
 
 @torch.inference_mode()
-def render(requests, config):
+def render(requests, config, *, adapt_prior=None):
     torch.set_num_threads(4)
     prior_dir = download_files(**config["prior"])
     decoder_dir = download_files(**config["decoder"])
     adapter = hf_hub_download(**config["lora"])
-    prior = load_prior(prior_dir, decoder_dir / "stage_c_bf16.safetensors", adapter)
+    prior = load_prior(
+        prior_dir,
+        decoder_dir / "stage_c_bf16.safetensors",
+        adapter,
+        adapt_prior=adapt_prior,
+    )
     negative = config["negative_prompt"]
     embeddings = []
     for request in requests:
@@ -74,7 +81,7 @@ def render(requests, config):
         image.save(output)
 
 
-def main():
+def main(*, adapt_prior=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -89,7 +96,7 @@ def main():
     else:
         requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    render(requests, config)
+    render(requests, config, adapt_prior=adapt_prior)
 
 
 if __name__ == "__main__":

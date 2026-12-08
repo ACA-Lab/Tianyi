@@ -145,6 +145,7 @@ def main():
             "photorealistic_fuen_v1",
             "plat_diffusion",
             "pixart_sigma_sdxlvae_t5",
+            "pixelcascade128",
             "pixart_xl_2_1024_ms",
             "plasmo_woolitize",
             "playground_v2_1024px_aesthetic",
