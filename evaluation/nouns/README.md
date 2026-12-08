@@ -21,6 +21,7 @@ python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_alpacadabraz
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_azuki
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_boredapeyachtclub
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_cryptoadz
+python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_cryptopunks
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_cryptoskulls
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_cyberkongz
 python3 -m evaluation.nouns.evaluate_MUXIC500 --model huggingnft_dooggies

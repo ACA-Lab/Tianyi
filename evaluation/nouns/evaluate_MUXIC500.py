@@ -18,6 +18,7 @@ def main():
             "huggingnft_azuki",
             "huggingnft_boredapeyachtclub",
             "huggingnft_cryptoadz",
+            "huggingnft_cryptopunks",
             "huggingnft_cryptoskulls",
             "huggingnft_cyberkongz",
             "huggingnft_dooggies",
