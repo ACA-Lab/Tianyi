@@ -279,6 +279,7 @@ def main():
             "stable_cascade",
             "stable_diffusion_3_5_large",
             "small_sd",
+            "apple_sd2_base_cuda",
             "stable_diffusion_2_1_base",
             "stable_diffusion_v1_4",
             "studio_ghibli_redmond_v2",
