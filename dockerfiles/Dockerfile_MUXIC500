@@ -405,6 +405,14 @@ RUN root=/opt/tianyi/hunyuan3d-omni \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 pygltflib==1.16.5 \
     && rm /tmp/hunyuan3d-omni.tar.gz /tmp/hunyuan3d-omni-checkpoints.patch
 
+COPY model-sources.env hy3d-bench-inference.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/hy3d-bench && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HY3D-Bench/tar.gz/$HY3D_BENCH_REVISION" -o /tmp/hy3d-bench.tar.gz \
+    && tar -xzf /tmp/hy3d-bench.tar.gz -C "$root" --strip-components=1 --wildcards '*/baselines' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hy3d-bench-inference.patch \
+    && rm /tmp/hy3d-bench.tar.gz /tmp/model-sources.env /tmp/hy3d-bench-inference.patch
+
 COPY modelscope142-lazy-dataset.patch /tmp/modelscope142-lazy-dataset.patch
 RUN target=/opt/tianyi/modelscope142 \
     && python3 -m pip install --no-cache-dir --no-deps --target "$target" \

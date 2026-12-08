@@ -14,7 +14,7 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from omegaconf import OmegaConf
 
 
-def reconstruct(images, output):
+def reconstruct(images, output, pipeline_target=None):
     sources = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = hf_hub_download(**sources["checkpoint"])
     author_config = Path(infer.__file__).parents[1] / "configs/baseline_2048token.yaml"
@@ -25,6 +25,8 @@ def reconstruct(images, output):
     params.cond_stage_config.params.main_image_encoder.kwargs.version = (
         snapshot_download(**sources["dino"])
     )
+    if pipeline_target is not None:
+        params.pipeline_cfg.target = pipeline_target
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)
@@ -52,12 +54,12 @@ def reconstruct(images, output):
         (work / (image.stem + ".glb")).replace(output)
 
 
-def main():
+def main(reconstruct_mesh=reconstruct):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    reconstruct({"front": args.image}, args.output)
+    reconstruct_mesh({"front": args.image}, args.output)
 
 
 if __name__ == "__main__":

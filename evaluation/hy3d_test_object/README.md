@@ -46,3 +46,11 @@ whole reference mesh. With 1,024 tokens per part and 50 steps, Chamfer-L1 was
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model partcrafter
 ```
+
+The 2,048-token HY3D-Bench baseline uses 12 flow-matching steps and marching
+cubes at octree resolution 384. Chamfer-L1 was 0.023661 on C500 and 0.023751 on
+A100.
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model hy3d_bench_2048
+```

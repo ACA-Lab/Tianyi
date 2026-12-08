@@ -20,17 +20,21 @@ def philox_words(seed, offset, count):
     return x, y
 
 
-def float32_normal(seed, offset, shape):
+def float32_normal(seed, offset, shape, *, fused_rounding=False):
     x, y = philox_words(seed, offset, int(np.prod(shape)))
     scale = np.float32(2**-32)
     turn = np.float32(2 * np.pi * 2**-32)
-    radius = np.sqrt(-2 * np.log(x.astype(np.float32) * scale + scale / 2))
-    angle = y.astype(np.float32) * turn + turn / 2
+    source_dtype = np.float64 if fused_rounding else np.float32
+    uniform = (x.astype(source_dtype) * scale + scale / 2).astype(np.float32)
+    angle = (y.astype(source_dtype) * turn + turn / 2).astype(np.float32)
+    radius = np.sqrt(np.float32(-2) * np.log(uniform))
     return (radius * np.sin(angle)).reshape(shape)
 
 
-def fp16_normal(seed, offset, shape):
-    return float32_normal(seed, offset, shape).astype(np.float16)
+def fp16_normal(seed, offset, shape, *, fused_rounding=False):
+    return float32_normal(seed, offset, shape, fused_rounding=fused_rounding).astype(
+        np.float16
+    )
 
 
 def flux_randn_tensor(shape, generator, device, dtype):

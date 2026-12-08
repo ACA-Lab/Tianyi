@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PYTHONPATHS = {
     "hunyuan3d_2mini_turbo": "/opt/tianyi/hunyuan3d2:/opt/tianyi/hunyuan3d2/deps",
     "hunyuan3d_2mv": "/opt/tianyi/hunyuan3d2:/opt/tianyi/hunyuan3d2/geometry:/opt/tianyi/hunyuan3d2/deps",
+    "hy3d_bench_2048": "/opt/tianyi/hy3d-bench:/opt/tianyi/hunyuan3d-omni/deps:/opt/tianyi/hunyuan3d2/geometry:/opt/tianyi/hunyuan3d2/deps",
     "michelangelo": ":".join(
         (
             "/opt/tianyi/michelangelo",
