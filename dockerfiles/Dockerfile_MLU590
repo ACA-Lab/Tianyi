@@ -2149,6 +2149,13 @@ RUN root=/opt/tianyi/instantir \
         diffusers==0.28.1 transformers==4.36.2 tokenizers==0.15.2 peft==0.10.0 \
         accelerate==0.25.0 huggingface-hub==0.23.5
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/qwen-pruning \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        "diffusers @ https://codeload.github.com/huggingface/diffusers/tar.gz/$KONTEXT_DIFFUSERS_REV" \
+        accelerate==1.15.0 transformers==5.8.1 huggingface-hub==1.32.0 \
+        peft==0.21.0 tokenizers==0.22.2 regex==2025.11.3
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
