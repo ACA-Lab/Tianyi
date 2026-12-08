@@ -5,3 +5,10 @@ The evaluation uses the frozen 30-object subset of public IBRNet renderings. Fou
 ```sh
 bash scripts/run_a100.sh a100-cu124-lgm python -m evaluation.gso_lgm.evaluate
 ```
+
+On MetaX C500, the shared image provides the MetaX rasterizer. The same four
+conditioning views, held-out views and foreground masks are used.
+
+```sh
+python3 -m evaluation.gso_lgm.evaluate_MUXIC500 --model lgm
+```

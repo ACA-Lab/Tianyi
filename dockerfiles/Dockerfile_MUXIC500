@@ -3,6 +3,25 @@ FROM mx-model-adapter:3.5.3 AS llama_metax_build
 COPY build-llama-muxic500.sh llama-muxic500-sdk.txt llama-muxic500-toolkit.cmake llama-muxic500.patch llama-choice-log.patch model-sources.env /tmp/
 RUN bash /tmp/build-llama-muxic500.sh
 
+FROM llama_metax_build AS lgm_raster_build
+
+ARG LGM_RASTER_REVISION=8829d14f814fccdaf840b7b0f3021a616583c0a1
+ARG LGM_GLM_REVISION=5c46b9c07008ae65cb81ab79cd677ecc1934b903
+RUN root=/tmp/lgm-raster && mkdir -p "$root" /tmp/lgm-wheels \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ashawkey/diff-gaussian-rasterization/tar.gz/$LGM_RASTER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && mkdir -p "$root/third_party/glm" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/g-truc/glm/tar.gz/$LGM_GLM_REVISION" \
+        | tar -xz -C "$root/third_party/glm" --strip-components=1 \
+    && sed -i 's/<< </<<</g; s/>> >/>>>/g' "$root/cuda_rasterizer/"*.cu \
+    && export MACA_PATH=/opt/maca CUDA_HOME=/opt/maca/tools/cu-bridge \
+        CUCC_PATH=/opt/maca/tools/cu-bridge TORCH_CUDA_ARCH_LIST=8.0 MAX_JOBS=2 \
+        PATH="/opt/maca/bin:/opt/maca/mxgpu_llvm/bin:$PATH" \
+        LD_LIBRARY_PATH=/opt/maca/tools/cu-bridge/lib:/opt/maca/lib:/opt/maca/mxgpu_llvm/lib \
+    && python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/lgm-wheels "$root" \
+    && cp "$root/LICENSE.md" /tmp/lgm-wheels/RASTER_LICENSE.md \
+    && cp "$root/third_party/glm/copying.txt" /tmp/lgm-wheels/GLM_LICENSE.txt
+
 FROM mx-model-adapter:3.5.3 AS detectron_build
 
 # VBench's Detectron2 extension uses CPU operators and the PyTorch 2.8 C++ ABI.
@@ -1128,3 +1147,15 @@ RUN root=/opt/tianyi/hunyuanworld-panorama && mkdir -p "$root" \
     && source="HunyuanWorld-1.0-$HUNYUANWORLD_PANORAMA_REVISION/hy3dworld/models" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanWorld-1.0/tar.gz/$HUNYUANWORLD_PANORAMA_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/pano_generator.py" "$source/pipelines.py"
+
+ARG LGM_REVISION=fe8d12cff8c827df7bb77a3c8e8b37408cb6fe4c
+COPY --from=lgm_raster_build /tmp/lgm-wheels /tmp/lgm-wheels
+RUN root=/opt/tianyi/lgm && mkdir -p "$root" \
+    && source="LGM-$LGM_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/3DTopia/LGM/tar.gz/$LGM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/core" "$source/LICENSE" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        /tmp/lgm-wheels/*.whl docstring-parser==0.17.0 kiui==0.2.3 lazy-loader==0.4 \
+        objprint==0.3.0 plyfile==1.1.5 roma==1.6.1 typeguard==4.4.4 tyro==1.0.16 \
+    && cp /tmp/lgm-wheels/*LICENSE* "$root/" \
+    && rm -rf /tmp/lgm-wheels
