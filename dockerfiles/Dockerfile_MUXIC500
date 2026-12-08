@@ -1501,3 +1501,12 @@ RUN plugin=/opt/tianyi/seedvr2-1p4b/nodes/ComfyUI-SeedVR2-1.4B \
     && mkdir -p "$plugin" \
     && curl -fsSL --retry 3 "https://huggingface.co/lvladikov/SeedVR2-1.4B/resolve/$SEEDVR2_14_REV/comfyui/ComfyUI-SeedVR2-1.4B/__init__.py" -o "$plugin/__init__.py" \
     && sed -i 's/shiftA + shiftB/shiftA.contiguous() + shiftB/' /opt/ComfyUI-0.37/comfy/ldm/seedvr/model.py
+
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/fastwan-qad && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/hao-ai-lab/FastVideo/$FASTWAN_FULL_REVISION/examples/inference/optimizations/FastWan_QAD_TAEHV.py" -o "$root/FastWan_QAD_TAEHV.py" \
+    && for file in taehv.py LICENSE; do \
+        curl -fsSL --retry 3 "https://raw.githubusercontent.com/madebyollin/taehv/$TAEHV_REVISION/$file" -o "$root/$file" || exit 1; \
+    done \
+    && rm /tmp/video-sources.env
