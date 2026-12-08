@@ -63,6 +63,16 @@ RUN python3 -m pip install --no-cache-dir --target /opt/tianyi/whitebox \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/rdkit rdkit==2024.3.2
 
+ARG LBM_REVISION=cafebc46a9ac16dcc61691d289cc4676b5c75380
+RUN root=/opt/tianyi/lbm && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/gojasper/LBM/tar.gz/$LBM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/src/lbm' '*/LICENCE.txt' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.4.0 einops==0.7.0 lpips==0.1.4 peft==0.9.0 \
+        safetensors==0.8.0 tokenizers==0.19.1 transformers==4.42.3 \
+        pydantic==2.14.4 pydantic-core==2.50.5 annotated-types==0.8.0 \
+        typing-extensions==4.16.0 typing-inspection==0.4.4
+
 RUN python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/diffusers-0.32 diffusers==0.32.2 \
     && python3 -m pip install --no-cache-dir --no-deps \

@@ -102,6 +102,12 @@ Run [MAXIM S-3 SIDD on C500](../../tianyi/platforms/MUXI_C500/maxim_s3_sidd/READ
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model maxim_s3_sidd
 ```
 
+Run [LBM Relighting on C500](../../tianyi/platforms/MUXI_C500/lbm_relighting/README.md) with one BF16 relighting step per image.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lbm_relighting
+```
+
 Run [Qwen-Image-Edit-2509-Fusion on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_2509_fusion/README.md) on the same images and instructions.
 
 ```sh

@@ -56,6 +56,7 @@ def main(
         "lcm_ssd_1b",
         "instructir",
         "maxim_s3_sidd",
+        "lbm_relighting",
         "instantx_qwen_controlnet_inpaint",
         "joyai_image_edit_plus_comfyui",
         "fibo_edit_rmbg",
@@ -153,6 +154,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "lbm_relighting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "instructir": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "maxim_s3_sidd": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "lcm_ssd_1b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
