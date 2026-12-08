@@ -124,6 +124,7 @@ def main():
             "logo_redmond_v2",
             "longcat_image_dev",
             "lumina_next_sft",
+            "lykon_anylora",
             "majicmix_realistic_v6",
             "mf_base",
             "midjourney_graffiti",
