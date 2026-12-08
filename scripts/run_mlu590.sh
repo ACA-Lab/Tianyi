@@ -876,7 +876,17 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card"
             --device /dev/cambricon_gdr -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
             -e PYTHONPATH=/opt/tianyi/multitalk/deps:/opt/tianyi/multitalk:/opt/tianyi/hdtf-syncnet:/workspace)
+        shift
+        ;;
+    --soulx-flashhead)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e FLASHHEAD_SOURCE=/opt/tianyi/soulx-flashhead
+            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/multitalk/bin/ffmpeg
+            -e PYTHONPATH=/opt/tianyi/soulx-flashhead/deps:/opt/tianyi/soulx-flashhead:/opt/tianyi/imgedit:/opt/tianyi/flux2:/opt/tianyi/multitalk/deps:/workspace
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
         shift
         ;;
     --meissonic)

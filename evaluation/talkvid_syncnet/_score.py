@@ -1,5 +1,6 @@
 """Score the longest generated face track per TalkVid clip with CPU SyncNet."""
 
+import argparse
 import json
 import subprocess
 import sys
@@ -39,11 +40,11 @@ def frame_count(track):
     )
 
 
-def score(scorer, video, name, work):
+def score(scorer, video, name, work, source=SYNCNET):
     subprocess.run(
         [
             sys.executable,
-            SYNCNET / "run_pipeline.py",
+            source / "run_pipeline.py",
             "--videofile",
             video,
             "--reference",
@@ -78,7 +79,7 @@ def score(scorer, video, name, work):
     }
 
 
-def main(output):
+def main(output, source=SYNCNET):
     requests = [
         json.loads(row) for row in (output / "requests.jsonl").read_text().splitlines()
     ]
@@ -96,7 +97,7 @@ def main(output):
                 {
                     "test_row": request["test_row"],
                     "seed": request["seed"],
-                    **score(scorer, request["output"], f"{position:03d}", work),
+                    **score(scorer, request["output"], f"{position:03d}", work, source),
                 }
             )
     metrics = {
@@ -111,4 +112,6 @@ def main(output):
 
 
 if __name__ == "__main__":
-    main(Path("/outputs"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=SYNCNET)
+    main(Path("/outputs"), parser.parse_args().source)

@@ -2228,4 +2228,14 @@ RUN --mount=type=bind,source=videox-fun/install.sh,target=/tmp/install-videox-fu
     && VIDEOX_FUN_REVISION="$VIDEOX_FUN_REVISION" bash /tmp/install-videox-fun.sh \
     && patch --fuzz=0 -p1 -d /opt/tianyi/videox-fun < /tmp/videox-wan-fun-pose_MLU590.patch
 
+ARG FLASHHEAD_REVISION=9bc03de06bb0de82cd6bc477804512ae06144bf2
+RUN --mount=type=bind,source=soulx-flashhead_MLU590.patch,target=/tmp/soulx-flashhead_MLU590.patch \
+    root=/opt/tianyi/soulx-flashhead && source="SoulX-FlashHead-$FLASHHEAD_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Soul-AILab/SoulX-FlashHead/tar.gz/$FLASHHEAD_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/generate_video.py" "$source/flash_head" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/soulx-flashhead_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        mediapipe==0.10.21 protobuf==4.25.8 librosa==0.10.2.post1 loguru==0.8.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

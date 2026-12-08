@@ -1,0 +1,103 @@
+--- a/generate_video.py
++++ b/generate_video.py
+@@ -144 +144 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -153 +153 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -178 +178 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -190 +190 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+--- a/flash_head/src/pipeline/flash_head_pipeline.py
++++ b/flash_head/src/pipeline/flash_head_pipeline.py
+@@ -19,2 +19,2 @@
+-COMPILE_MODEL = True
+-COMPILE_VAE = True
++COMPILE_MODEL = False
++COMPILE_VAE = False
+@@ -244 +244 @@
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+@@ -278 +278 @@
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+@@ -285 +285 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -290 +290 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -295 +295 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+@@ -301 +301 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+@@ -306 +306 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+@@ -309 +309 @@
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+--- a/flash_head/src/distributed/usp_device.py
++++ b/flash_head/src/distributed/usp_device.py
+@@ -34 +34 @@
+-        device = "cuda"
++        device = "mlu"
+--- a/flash_head/src/modules/flash_head_model.py
++++ b/flash_head/src/modules/flash_head_model.py
+@@ -9 +8,0 @@
+-import torch.cuda.amp as amp
+@@ -11,6 +10 @@
+-from xfuser.core.distributed import (
+-    get_sequence_parallel_rank,
+-    get_sequence_parallel_world_size,
+-    get_sp_group,
+-)
+-from xfuser.core.long_ctx_attention import xFuserLongContextAttention
++from tianyi.platforms.MLU_590.flashhead_rope import rope_on_cpu
+@@ -69,0 +64,3 @@
++    device = position.device
++    if device.type == "mlu":
++        position = position.cpu()
+@@ -73 +70 @@
+-    return x.to(position.dtype)
++    return x.to(device=device, dtype=position.dtype)
+@@ -109,0 +107,2 @@
++    if x.device.type == "mlu" and not use_usp:
++        return rope_on_cpu(x, freqs, grid_sizes)
+@@ -170,0 +170,2 @@
++        if self.use_usp:
++            from xfuser.core.distributed import get_sequence_parallel_rank, get_sequence_parallel_world_size
+@@ -185,0 +187,2 @@
++
++            from xfuser.core.long_ctx_attention import xFuserLongContextAttention
+@@ -258,0 +262,2 @@
++        if self.use_usp:
++            from xfuser.core.distributed import get_sequence_parallel_rank, get_sequence_parallel_world_size
+@@ -393,0 +399,2 @@
++        if self.use_usp:
++            from xfuser.core.distributed import get_sequence_parallel_rank, get_sequence_parallel_world_size
+@@ -479,0 +487,2 @@
++            from xfuser.core.distributed import get_sp_group
++
+@@ -544 +553 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast(device_type="mlu", dtype=torch.float32):
+--- a/flash_head/ltx_video/models/autoencoders/causal_video_autoencoder.py
++++ b/flash_head/ltx_video/models/autoencoders/causal_video_autoencoder.py
+@@ -537,3 +537,7 @@
+-                repeated_last_channel = last_channel.repeat(
+-                    1, sample.shape[1] - 2, 1, 1, 1
+-                )
++                copies = sample.shape[1] - 2
++                if last_channel.device.type == "mlu":
++                    repeated_last_channel = last_channel.expand(-1, copies, -1, -1, -1).clone(
++                        memory_format=torch.contiguous_format
++                    )
++                else:
++                    repeated_last_channel = last_channel.repeat(1, copies, 1, 1, 1)
