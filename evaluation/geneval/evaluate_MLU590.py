@@ -19,11 +19,11 @@ def evaluate(model, directory, count):
     config = json.loads(config_path.read_text())
     platform = MODELS / model / "config.json"
     options = json.loads(platform.read_text()) if platform.is_file() else {}
-    scorer = (
-        (CONTAINER, "--geneval-cpu")
-        if options.get("geneval_device") == "cpu"
-        else SCORER
-    )
+    scorer = SCORER
+    if options.get("geneval_device") == "cpu":
+        scorer = (CONTAINER, "--geneval-cpu")
+    elif options.get("geneval_disable_matmul_tf32"):
+        scorer = (CONTAINER, "--score-no-tf32")
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     directory.mkdir(parents=True, exist_ok=True)
 

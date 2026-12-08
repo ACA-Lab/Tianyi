@@ -1265,8 +1265,11 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
-    --score)
+    --score|--score-no-tf32)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card")
+        if [ "$1" = --score-no-tf32 ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
+        fi
         shift
         ;;
     --map-anything)
@@ -1967,6 +1970,24 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
             --tmpfs /compiler-cache:rw,exec,nosuid,nodev,mode=0700,size=4g
             -e TRITON_CACHE_DIR=/compiler-cache/triton -e TORCHINDUCTOR_CACHE_DIR=/compiler-cache/inductor)
+        shift
+        ;;
+    --lumina-mgpt)
+        if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
+            [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
+            echo "MLU_CARDS must contain two distinct card indices" >&2
+            exit 2
+        fi
+        devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
+        logical=0
+        for ordinal in "${BASH_REMATCH[@]:1}"; do
+            devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$logical"
+                --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$logical")
+            logical=$((logical + 1))
+        done
+        runtime=(-e MLU_VISIBLE_DEVICES=0,1 -e CUDA_VISIBLE_DEVICES=
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/lumina-mgpt:/opt/tianyi/lumina-mgpt/lumina_mgpt:/opt/tianyi/lumina-mgpt/lumina_mgpt/generate_examples:/opt/tianyi/lumina-mgpt/deps:/opt/tianyi/flux2:/workspace)
         shift
         ;;
     --lumina-video)

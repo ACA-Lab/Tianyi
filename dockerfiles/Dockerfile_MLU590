@@ -2469,4 +2469,16 @@ RUN --mount=type=bind,source=magictime/text-encoder.patch,target=/tmp/magictime-
         nltk==3.9.1 rouge==1.0.1 joblib==1.5.3 tensorboard==2.19.0 absl-py==2.3.1 \
     && ln -s /opt/tianyi/mapanything/deps/antlr4* /opt/tianyi/krea2-diffsynth/deps/modelscope* "$root/deps/"
 
+RUN --mount=type=bind,source=lumina-mgpt_MLU590.patch,target=/tmp/lumina-mgpt_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/lumina-mgpt && mkdir -p "$root" \
+    && source="Lumina-mGPT-2.0-$LUMINA_MGPT_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Alpha-VLLM/Lumina-mGPT-2.0/tar.gz/$LUMINA_MGPT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/lumina_mgpt" "$source/xllmx" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lumina-mgpt_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.46.2 tokenizers==0.20.3 huggingface-hub==0.26.2 torchao==0.11.0 \
+        absl-py==2.3.1 fairscale==0.4.13 \
+        pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.15.2
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
