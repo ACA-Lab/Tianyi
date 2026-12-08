@@ -206,6 +206,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixel_party_xl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model manojb_sd21_base
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ooo_anima
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evo_sdxl_jp
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model biglove_klein_1_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qai_sd15_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuerstchen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_base

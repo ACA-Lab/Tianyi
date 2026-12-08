@@ -292,6 +292,7 @@ def main():
             "manojb_sd21_base",
             "ooo_anima",
             "evo_sdxl_jp",
+            "biglove_klein_1_fp8",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",
