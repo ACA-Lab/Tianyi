@@ -168,6 +168,7 @@ def main():
             "openfree_flux_president_k_dj",
             "openjourney",
             "openjourney_v4",
+            "panorama_360_diffusion_lora",
             "paper_cut_diffusion",
             "pcm_sdxl_normalcfg_4step",
             "paragon_v1_0",

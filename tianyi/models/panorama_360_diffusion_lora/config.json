@@ -6,29 +6,22 @@
   "checkpoint_file": "v1-5-pruned-emaonly.safetensors",
   "original_config_file": "v1-inference.yaml",
   "component_files": [
+    "feature_extractor/preprocessor_config.json",
     "model_index.json",
+    "safety_checker/config.json",
+    "scheduler/scheduler_config.json",
     "text_encoder/config.json",
     "tokenizer/merges.txt",
     "tokenizer/vocab.json",
     "tokenizer/tokenizer_config.json",
-    "tokenizer/special_tokens_map.json"
+    "tokenizer/special_tokens_map.json",
+    "unet/config.json",
+    "vae/config.json"
   ],
   "adapter": {
     "repo_id": "ProGamerGov/360-Diffusion-LoRA-sd-v1-5",
     "revision": "7e572bfa4b8590327ce6afca2dd41fa054ee7025",
     "filename": "360Diffusion_v1.safetensors"
-  },
-  "scheduler": {
-    "num_train_timesteps": 1000,
-    "beta_start": 0.00085,
-    "beta_end": 0.012,
-    "beta_schedule": "scaled_linear",
-    "trained_betas": null,
-    "skip_prk_steps": true,
-    "set_alpha_to_one": false,
-    "prediction_type": "epsilon",
-    "timestep_spacing": "leading",
-    "steps_offset": 1
   },
   "sampling": {
     "negative_prompt": "",

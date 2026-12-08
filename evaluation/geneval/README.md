@@ -181,6 +181,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_pierre_aug
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_k_dj
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney_v4
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model panorama_360_diffusion_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model photorealistic_fuen_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model paragon_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model paper_cut_diffusion
