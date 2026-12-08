@@ -1524,3 +1524,12 @@ RUN . /tmp/model-sources.env \
     && rm /tmp/model-sources.env
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/gguf-0.19 gguf==0.19.0
+
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/hotshot-xl && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hotshotco/Hotshot-XL/tar.gz/$HOTSHOT_REVISION" -o /tmp/hotshot.tgz \
+    && tar -xzf /tmp/hotshot.tgz -C "$root" --strip-components=1 --wildcards '*/hotshot_xl' '*/LICENSE' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.22.0 transformers==4.29.1 accelerate==0.18.0 huggingface-hub==0.25.2 tokenizers==0.13.3 \
+    && rm /tmp/hotshot.tgz /tmp/video-sources.env

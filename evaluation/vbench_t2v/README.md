@@ -142,3 +142,9 @@ FastWan QAD 1.3B generates 81 frames per prompt at 832 × 480 and 16 fps. The C5
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastwan_qad_1_3b
 ```
+
+Hotshot-XL generates eight frames at 672 × 384 and 8 fps for each of the 15 prompts. Its evaluator scores all 16 VBench dimensions. [Hotshot-XL inference](../../tianyi/platforms/MUXI_C500/hotshot_xl/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hotshot_xl
+```
