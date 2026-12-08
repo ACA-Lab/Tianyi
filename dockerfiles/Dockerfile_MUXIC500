@@ -239,6 +239,16 @@ RUN root=/opt/tianyi/triposg && mkdir -p "$root" \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 einops==0.8.1 \
     && rm /tmp/triposg-inference.patch
 
+COPY model-sources.env partcrafter-inference.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/partcrafter && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/wgsxm/PartCrafter/tar.gz/$PARTCRAFTER_REVISION" -o /tmp/partcrafter.tar.gz \
+    && tar -xzf /tmp/partcrafter.tar.gz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/partcrafter-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && rm /tmp/partcrafter.tar.gz /tmp/model-sources.env /tmp/partcrafter-inference.patch
+
 COPY model-sources.env hunyuan3d2/install-shape.sh /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/hunyuan3d2 \

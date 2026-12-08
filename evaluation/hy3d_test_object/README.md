@@ -38,3 +38,11 @@ With the same scorer and Trimesh version, Chamfer-L1 was 0.023234 on C500 and
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model hunyuan3d_2mv
 ```
+
+PartCrafter combines three predicted parts and scores their surface against the
+whole reference mesh. With 1,024 tokens per part and 50 steps, Chamfer-L1 was
+0.142683 on C500 and 0.142671 on A100.
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model partcrafter
+```

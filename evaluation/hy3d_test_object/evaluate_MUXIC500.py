@@ -18,6 +18,7 @@ PYTHONPATHS = {
             "/opt/tianyi/diffusers-0.37",
         )
     ),
+    "partcrafter": "/opt/tianyi/partcrafter:/opt/tianyi/partcrafter/deps:/opt/tianyi/diffusers-0.37:/opt/tianyi/hunyuan3d2/geometry:/opt/tianyi/hunyuan3d2/deps",
     "triposg": ":".join(
         (
             "/opt/tianyi/triposg",
@@ -44,6 +45,8 @@ def main():
         "TIANYI_MUXI_PYTHONPATH": PYTHONPATHS[args.model],
     }
     env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
+    if args.model == "partcrafter":
+        env["PYTORCH_ENABLE_SAME_RAND_A100"] = "1"
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
