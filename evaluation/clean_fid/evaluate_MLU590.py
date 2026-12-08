@@ -34,6 +34,7 @@ SHARED_CPU_MODELS = (
     "r3gan_imagenet64",
     "scoresdeve_ema_celeba_hq_mask64",
     "pixel_art_jrpg_background",
+    "vec2face",
 )
 
 
