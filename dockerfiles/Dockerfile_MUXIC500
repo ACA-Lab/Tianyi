@@ -27,6 +27,24 @@ FROM llama_metax_build AS human3r_build
 COPY build-human3r-muxic500.sh human3r-inference.patch /tmp/
 RUN bash /tmp/build-human3r-muxic500.sh
 
+FROM llama_metax_build AS pixelsplat_raster_build
+
+RUN . /tmp/model-sources.env \
+    && root=/tmp/pixelsplat-raster \
+    && mkdir -p "$root/third_party/glm" /tmp/pixelsplat-wheels \
+    && curl -fsSL --retry 3 "https://codeload.github.com/dcharatan/diff-gaussian-rasterization-modified/tar.gz/$PIXELSPLAT_RASTER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/g-truc/glm/tar.gz/$PIXELSPLAT_GLM_REVISION" \
+        | tar -xz -C "$root/third_party/glm" --strip-components=1 \
+    && sed -i 's/<< </<<</g; s/>> >/>>>/g' "$root/cuda_rasterizer/"*.cu \
+    && export MACA_PATH=/opt/maca CUDA_HOME=/opt/maca/tools/cu-bridge \
+        CUCC_PATH=/opt/maca/tools/cu-bridge TORCH_CUDA_ARCH_LIST=8.0 MAX_JOBS=2 \
+        PATH="/opt/maca/bin:/opt/maca/mxgpu_llvm/bin:$PATH" \
+        LD_LIBRARY_PATH=/opt/maca/tools/cu-bridge/lib:/opt/maca/lib:/opt/maca/mxgpu_llvm/lib \
+    && python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/pixelsplat-wheels "$root" \
+    && cp "$root/LICENSE.md" /tmp/pixelsplat-wheels/RASTER_LICENSE.md \
+    && cp "$root/third_party/glm/copying.txt" /tmp/pixelsplat-wheels/GLM_LICENSE.txt
+
 FROM llama_metax_build AS triposf_build
 
 COPY build-triposf-muxic500.sh torchsparse-muxic500.patch /tmp/
@@ -1053,6 +1071,26 @@ RUN root=/opt/tianyi/mvsplat && mkdir -p "$root" \
         timm==0.9.16 torchmetrics==1.4.3 wandb==0.17.0 \
         GitPython==3.1.42 gitdb==4.0.11 smmap==5.0.1 docker-pycreds==0.4.0 \
         sentry-sdk==2.13.0 setproctitle==1.3.4 click==8.0.3 platformdirs==4.3.8 psutil==6.1.1
+
+COPY --from=pixelsplat_raster_build /tmp/pixelsplat-wheels /tmp/pixelsplat-wheels
+COPY model-sources.env evaluator-sources.env pixelsplat-inference.patch /tmp/
+RUN . /tmp/model-sources.env && . /tmp/evaluator-sources.env \
+    && root=/opt/tianyi/pixelsplat && mkdir -p "$root/dino" "$root/licenses" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/dcharatan/pixelsplat/tar.gz/$PIXELSPLAT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/src' '*/config' '*/assets' '*/LICENSE' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/dino/tar.gz/$DINO_REVISION" \
+        | tar -xz -C "$root/dino" --strip-components=1 --wildcards '*/hubconf.py' '*/vision_transformer.py' '*/utils.py' '*/LICENSE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/pixelsplat-inference.patch \
+    && sed -i -e 's@load(Path(__file__).resolve().parents\[4\] / "dino",@load(str(Path(__file__).resolve().parents[4] / "dino"),@' \
+        -e 's/source="local")/source="local", pretrained=False)/' \
+        "$root/src/model/encoder/backbone/backbone_dino.py" "$root/src/model/encoder/backbone/backbone_resnet.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        /tmp/pixelsplat-wheels/*.whl jaxtyping==0.2.31 plyfile==1.1.5 lightning==2.2.4 \
+        scikit-image==0.25.2 tifffile==2025.5.10 lazy-loader==0.4 \
+        matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.53.1 \
+        kiwisolver==1.4.8 pyparsing==3.2.3 python-dateutil==2.9.0.post0 \
+    && cp /tmp/pixelsplat-wheels/*LICENSE* "$root/licenses/" \
+    && rm -rf /tmp/pixelsplat-wheels /tmp/model-sources.env /tmp/evaluator-sources.env /tmp/pixelsplat-inference.patch
 
 ARG CINESCALE_REVISION=01d0dcb91c6acc300714878f3d02d3d3cc83485b
 RUN root=/opt/tianyi/cinescale && mkdir -p "$root" \
