@@ -200,6 +200,7 @@ def main():
             "protogen_x3_4",
             "protogen_x5_3",
             "protogen_x5_8",
+            "qwen_360_diffusion",
             "qwen_image",
             "qwen_image_2512",
             "qwen_image_2512_lightning_4step",

@@ -70,6 +70,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_characters
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_derrida
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_skin_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model portrait_plus
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_360_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_rebalance_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mf_base
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bernini_diffusers
