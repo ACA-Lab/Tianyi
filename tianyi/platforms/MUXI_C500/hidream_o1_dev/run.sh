@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+
+root=$(cd "$(dirname "$0")/../../../.." && pwd)
+export FA_VERSION=2
+export TIANYI_MUXI_PYTHONPATH=/opt/tianyi/hidream-o1:/opt/tianyi/diffusers-0.35:/opt/tianyi/transformers-4.57:/opt/tianyi/accelerate-1.15:/opt/tianyi/wam
+exec "$root/scripts/run_muxic500.sh" -m tianyi.platforms.MUXI_C500.hidream_o1_dev.infer "$@"

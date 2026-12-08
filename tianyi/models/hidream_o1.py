@@ -6,6 +6,7 @@ from pathlib import Path
 import torch
 from models.pipeline import DEFAULT_TIMESTEPS, generate_image
 from models.qwen3_vl_transformers import Qwen3VLForConditionalGeneration
+from PIL import Image
 from transformers import AutoProcessor
 
 from tianyi.models.modelscope_files import download_files
@@ -13,7 +14,7 @@ from tianyi.models.video_diffusion import read_requests
 
 
 @torch.inference_mode()
-def run(config_path, description, *, editing=False):
+def run(config_path, description, *, editing=False, resize_output=False):
     requests = read_requests(description, image_conditioned=editing)
     config = json.loads(config_path.read_text())
     if config["fp8_checkpoint"]:
@@ -41,6 +42,10 @@ def run(config_path, description, *, editing=False):
             timesteps_list=timesteps,
             **sampling,
         )
+        if resize_output:
+            image = image.resize(
+                (sampling["width"], sampling["height"]), Image.Resampling.LANCZOS
+            )
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         image.save(output)

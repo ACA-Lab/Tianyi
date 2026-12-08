@@ -1062,3 +1062,17 @@ RUN . /tmp/model-sources.env \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/cosmos-predict2 \
     cosmos-guardrail==0.3.0 better-profanity==0.7.0 nltk==3.10.4 retinaface-py==0.0.2 defusedxml==0.7.1
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/hidream-o1 \
+    && url="https://raw.githubusercontent.com/HiDream-ai/HiDream-O1-Image/$HIDREAM_O1_REV" \
+    && mkdir -p "$root/models" \
+    && for file in LICENSE models/__init__.py models/flash_scheduler.py models/fm_solvers_unipc.py models/pipeline.py models/qwen3_vl_transformers.py models/utils.py; do \
+        curl -fsSL "$url/$file" -o "$root/$file" || exit 1; \
+    done \
+    && sed -i -e 's/import torchvision.transforms.v2 as transforms/import torchvision.transforms as transforms/' \
+        -e 's/transforms.ToImage()/transforms.PILToTensor()/' \
+        -e 's|transforms.ToDtype(torch.float32, scale=True)|transforms.Lambda(lambda image: image.float().mul_(1.0 / 255))|' \
+        "$root/models/pipeline.py" \
+    && rm /tmp/model-sources.env
