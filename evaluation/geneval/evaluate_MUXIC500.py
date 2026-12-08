@@ -199,6 +199,7 @@ def main():
             "quantstack_flux_1_krea_q4_k_m",
             "quantstack_qwen_image_q6_k",
             "raena_qwen_image",
+            "portrait_plus",
             "realistic_skin_style",
             "realistic_vision_v1_4",
             "realistic_vision_v3_0_vae",
