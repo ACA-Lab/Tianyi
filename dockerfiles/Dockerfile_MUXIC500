@@ -550,6 +550,16 @@ RUN . /tmp/video-sources.env \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 decord==0.6.0 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13 \
     && rm /tmp/video-sources.env /tmp/vace-preview.tar.gz /tmp/wan21.tar.gz /tmp/wan21-c500-prompt-import.patch
 
+COPY video-sources.env fastvideo-MUXIC500.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/fastwan-full && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hao-ai-lab/FastVideo/tar.gz/$FASTWAN_FULL_REVISION" -o /tmp/fastwan.tar.gz \
+    && tar -xzf /tmp/fastwan.tar.gz --strip-components=1 -C "$root" --wildcards '*/fastvideo' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/fastvideo-MUXIC500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fastwan-deps \
+        cloudpickle==3.1.2 remote-pdb==2.1.0 \
+    && rm /tmp/video-sources.env /tmp/fastwan.tar.gz /tmp/fastvideo-MUXIC500.patch
+
 COPY video-sources.env /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/lightx2v && mkdir -p "$root" \

@@ -122,3 +122,11 @@ dimensions. [URSA-0.6B inference](../../tianyi/platforms/MUXI_C500/ursa_06b_fsq3
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ursa_06b_fsq320
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ursa_17b_fsq320
 ```
+
+FastWan2.2 TI2V-5B FullAttn generates 121 frames per prompt at 24 fps. The
+scorer uses the allocated C500 and computes background embeddings frame by
+frame. [FastWan inference](../../tianyi/platforms/MUXI_C500/fastwan22_ti2v_5b_fullattn/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastwan22_ti2v_5b_fullattn
+```
