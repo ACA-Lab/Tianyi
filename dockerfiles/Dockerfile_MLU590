@@ -2370,4 +2370,12 @@ RUN root=/opt/tianyi/lightningdit && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/models' '*/tokenizer' '*/transport'
 
+RUN --mount=type=bind,source=pixeldit_MLU590.patch,target=/tmp/pixeldit_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/pixeldit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/PixelDiT/tar.gz/$PIXELDIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/pixdit_core' \
+          '*/c2i/src/diffusion.py' '*/c2i/configs/pix256_xl.yaml' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/pixeldit_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

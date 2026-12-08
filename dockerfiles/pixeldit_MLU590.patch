@@ -1,0 +1,41 @@
+--- a/c2i/src/diffusion.py
++++ b/c2i/src/diffusion.py
+@@ -13,2 +12,0 @@
+-
+-from .utils import no_grad
+@@ -82 +80 @@
+-    @torch.autocast(device_type="cuda", dtype=torch.bfloat16)
++    @torch.autocast(device_type="mlu", dtype=torch.bfloat16)
+@@ -107 +105 @@
+-    @torch.autocast("cuda", dtype=torch.bfloat16)
++    @torch.autocast("mlu", dtype=torch.bfloat16)
+@@ -405 +403 @@
+-    @torch.autocast(device_type="cuda", dtype=torch.bfloat16)
++    @torch.autocast(device_type="mlu", dtype=torch.bfloat16)
+@@ -444 +442 @@
+-        no_grad(self.encoder)
++        self.encoder.eval().requires_grad_(False)
+--- a/pixdit_core/modules.py
++++ b/pixdit_core/modules.py
+@@ -145 +145 @@
+-    return freqs_cis
++    return torch.view_as_real(freqs_cis)
+@@ -162 +162 @@
+-    return freqs_cis
++    return torch.view_as_real(freqs_cis)
+@@ -170,6 +170,9 @@
+-    freqs_cis = freqs_cis[None, :, None, :]
+-    xq_ = torch.view_as_complex(xq.float().reshape(*xq.shape[:-1], -1, 2))
+-    xk_ = torch.view_as_complex(xk.float().reshape(*xk.shape[:-1], -1, 2))
+-    xq_out = torch.view_as_real(xq_ * freqs_cis).flatten(3)
+-    xk_out = torch.view_as_real(xk_ * freqs_cis).flatten(3)
+-    return xq_out.type_as(xq), xk_out.type_as(xk)
++    freqs_cis = freqs_cis[None, :, None, :, :]
++    c, s = freqs_cis[..., 0], freqs_cis[..., 1]
++
++    def rotate(x):
++        pairs = x.float().reshape(*x.shape[:-1], -1, 2)
++        a, b = pairs[..., 0], pairs[..., 1]
++        return torch.stack((a * c - b * s, a * s + b * c), dim=-1).flatten(3).type_as(x)
++
++    return rotate(xq), rotate(xk)
