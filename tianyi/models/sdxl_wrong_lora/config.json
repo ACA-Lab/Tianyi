@@ -27,11 +27,11 @@
     "filename": "pytorch_lora_weights.bin"
   },
   "vae": {
-    "repo_id": "madebyollin/sdxl-vae-fp16-fix",
-    "revision": "207b116dae70ace3637169f1ddd2434b91b3a8cd",
+    "repo_id": "Linaqruf/animagine-xl-2.0",
+    "revision": "6591f1e6747818b06e323f3f0ea3afea45edf2c8",
     "allow_patterns": [
-      "config.json",
-      "diffusion_pytorch_model.safetensors"
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.fp16.safetensors"
     ]
   },
   "adapter_scale": 1.0,

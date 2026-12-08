@@ -204,6 +204,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model silicon29
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nai_anime_v1_curated
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lcm_dreamshaper_v7
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmind_vega_rt
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_wrong_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v5
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vintedois_diffusion_v0_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_art_diffusion

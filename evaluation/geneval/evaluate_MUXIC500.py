@@ -245,6 +245,7 @@ def main():
             "sdxl_lightning_4step_unet",
             "sdxl_refiner_0_9",
             "sdxl_little_tinies",
+            "sdxl_wrong_lora",
             "sdxl_yarn_art_style",
             "sdxs_1b",
             "sdxs_512_0_9",
