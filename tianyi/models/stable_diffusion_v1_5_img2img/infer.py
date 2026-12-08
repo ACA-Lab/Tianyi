@@ -26,7 +26,8 @@ def load_pipeline(config):
     encoder = CLIPTextModel.from_pretrained(
         clip / "text_encoder", torch_dtype=torch.float16, local_files_only=True
     )
-    tokenizer = CLIPTokenizer.from_pretrained(clip / "tokenizer", local_files_only=True)
+    tokenizer_path = snapshot_download(**config["tokenizer"])
+    tokenizer = CLIPTokenizer.from_pretrained(tokenizer_path, local_files_only=True)
     return StableDiffusionImg2ImgPipeline.from_single_file(
         str(checkpoint / "v1-5-pruned-emaonly.safetensors"),
         config=base,

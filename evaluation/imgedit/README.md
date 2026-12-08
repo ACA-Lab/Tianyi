@@ -60,6 +60,12 @@ For [Stable Diffusion 2 inpainting on C500](../../tianyi/platforms/MUXI_C500/sd2
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model sd2_inpainting
 ```
 
+Stable Diffusion v1.5 edits all 50 source images with the original CLIP tokenizer and FP16 pipeline. [Stable Diffusion v1.5 inference](../../tianyi/platforms/MUXI_C500/stable_diffusion_v1_5_img2img/README.md)
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model stable_diffusion_v1_5_img2img
+```
+
 Run [SD-Turbo on C500](../../tianyi/platforms/MUXI_C500/sd_turbo_img2img/README.md) on the same source images and instructions.
 
 ```sh
