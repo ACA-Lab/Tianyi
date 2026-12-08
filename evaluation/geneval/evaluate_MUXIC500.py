@@ -250,6 +250,7 @@ def main():
             "vox2",
             "voxel_ish",
             "waifu_diffusion_v1_3",
+            "waifu_diffusion_v1_4",
             "wd_1_5_beta2",
             "wd_1_5_beta3",
             "woolitize",
@@ -297,14 +298,16 @@ def main():
         )
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
+    score_on_gpu = args.model == "waifu_diffusion_v1_4"
     subprocess.run(
         [
             runner,
-            "--cpu",
+            *(() if score_on_gpu else ("--cpu",)),
             "-m",
             "evaluation.geneval._detect_MUXIC500",
             "/outputs/images",
             f"/outputs/{results}",
+            *(("--device", "cuda:0") if score_on_gpu else ()),
         ],
         env=env,
         check=True,

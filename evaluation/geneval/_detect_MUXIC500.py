@@ -1,4 +1,4 @@
-"""Run the GenEval detection and CLIP metrics on the C500 host CPU."""
+"""Run GenEval detection and CLIP scoring on the MetaX C500 host."""
 
 import os
 import sys
@@ -34,4 +34,5 @@ def clip_weights():
 
 if __name__ == "__main__":
     set_dir(str(Path(os.environ["HF_HOME"]) / "torch" / "hub"))
-    detect(*sys.argv[1:], options=("--clip-pretrained", clip_weights()))
+    images, results, *options = sys.argv[1:]
+    detect(images, results, options=("--clip-pretrained", clip_weights(), *options))
