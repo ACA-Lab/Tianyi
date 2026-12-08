@@ -2104,6 +2104,16 @@ RUN --mount=type=bind,source=bitdance_MLU590.patch,target=/tmp/bitdance.patch \
 RUN /opt/tianyi/vbench/bin/python -m pip install --no-cache-dir --no-deps \
         boto3==1.38.31 botocore==1.38.42 jmespath==1.0.1 s3transfer==0.13.0
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/controlnet-aux && mkdir -p "$root" \
+    && curl -4fsSL --retry 3 --max-time 120 \
+        "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$CONTROLNET_AUX_REV" -o /tmp/controlnet-aux.tgz \
+    && echo '7b85eb5ff581e5ea408ce53f6964b8790e43616d0d491563bc2c56a5512e865e  /tmp/controlnet-aux.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/controlnet-aux.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE.txt' '*/src/custom_controlnet_aux/__init__.py' '*/src/custom_controlnet_aux/util.py' \
+        '*/src/custom_controlnet_aux/depth_anything_v2' \
+    && rm /tmp/controlnet-aux.tgz
+
 COPY ltx_restoration/sitecustomize.py /opt/tianyi/ltx-restoration/sitecustomize.py
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
