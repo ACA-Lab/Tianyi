@@ -9,3 +9,13 @@ bash scripts/run_a100.sh a100-cu124-trellis-text python -m evaluation.gso_trelli
 bash scripts/run_a100.sh a100-cu124-trellis-text python -m evaluation.gso_trellis_text.evaluate --model trellis_text_large --output-dir /outputs/gso_trellis_text_large
 bash scripts/run_a100.sh a100-cu124-trellis-text python -m evaluation.gso_trellis_text.evaluate --model trellis_text_xlarge --output-dir /outputs/gso_trellis_text_xlarge
 ```
+
+## MetaX C500
+
+Build the shared C500 image and select a render node before running Text Base.
+The evaluator uses the same two reference meshes, seeds, and step counts.
+It measured Chamfer-L1 of 0.052601 on C500 and 0.052685 on A100.
+
+```sh
+python3 -m evaluation.gso_trellis_text.evaluate_MUXIC500 --model trellis_text_base
+```

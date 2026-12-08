@@ -1551,7 +1551,7 @@ ARG TRELLIS_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
 ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
 ARG TRELLIS_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
 ARG TRELLIS_UTILS3D_REVISION=9a4eb15e4021b67b12c460c7057d642626897ec8
-COPY trellis-text-inference.patch trellis-metax-sparse.patch trellis-dinov2-metax.patch /tmp/
+COPY trellis-text-inference.patch trellis-metax-sparse.patch trellis-dinov2-metax.patch trellis-clip-metax.patch /tmp/
 COPY trellis-muxic500/sitecustomize.py /opt/tianyi/trellis-muxic500/
 RUN root=/opt/tianyi/trellis-muxic500 \
     && mesh="$root/trellis/representations/mesh/flexicubes" \
@@ -1569,7 +1569,8 @@ RUN root=/opt/tianyi/trellis-muxic500 \
     && mv "$root/deps/LICENSE" "$root/licenses/utils3d.txt" \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis-text-inference.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis-metax-sparse.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/trellis-clip-metax.patch \
     && patch -p1 --fuzz=0 -d "$root/dinov2" < /tmp/trellis-dinov2-metax.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         easydict==1.13 plyfile==1.1.5 trimesh==4.2.3 \
-    && rm /tmp/trellis-text-inference.patch /tmp/trellis-metax-sparse.patch /tmp/trellis-dinov2-metax.patch
+    && rm /tmp/trellis-text-inference.patch /tmp/trellis-metax-sparse.patch /tmp/trellis-dinov2-metax.patch /tmp/trellis-clip-metax.patch
