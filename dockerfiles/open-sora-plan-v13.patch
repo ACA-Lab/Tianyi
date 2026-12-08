@@ -8,3 +8,11 @@
  import numpy as np
  import torch
  from einops import rearrange
+--- a/opensora/utils/utils.py
++++ b/opensora/utils/utils.py
+@@ -21 +20,0 @@
+-from torch.utils.tensorboard import SummaryWriter
+@@ -226 +225,2 @@
+-        # tensorboard
++        from torch.utils.tensorboard import SummaryWriter
++
