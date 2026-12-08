@@ -238,6 +238,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_dev_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_o1_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hyper_sdxl_8step_cfg
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pcm_sdxl_normalcfg_4step
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_little_tinies
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_refiner_0_9
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model gf_style
