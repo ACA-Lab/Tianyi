@@ -20,6 +20,12 @@ MAR-Base uses 64 masked autoregressive iterations, 100 inner diffusion steps and
 python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model mar_base
 ```
 
+SiT-ReDi XL/2 uses 30 Euler SDE steps, sigma diffusion and guidance 2.4 on MetaX C500, matching the A100 settings.
+
+```sh
+python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model sit_redi_xl2
+```
+
 SiT-XL/2 Internal Guidance uses 250 Euler–Maruyama steps with CFG 1.35 and internal guidance 1.4. The scorer uses batches of 16 on both platforms.
 
 ```sh

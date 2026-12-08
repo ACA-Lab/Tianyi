@@ -13,7 +13,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("dip_imagenet", "mar_base", "sit_xl_internal_guidance", "terdit_600m"),
+        choices=(
+            "dip_imagenet",
+            "mar_base",
+            "sit_redi_xl2",
+            "sit_xl_internal_guidance",
+            "terdit_600m",
+        ),
         required=True,
     )
     parser.add_argument(
@@ -39,7 +45,7 @@ def main():
         env=env,
     )
     scorer_paths = ["/opt/tianyi/clean-fid", "/opt/tianyi/wam"]
-    if args.model in ("mar_base", "sit_xl_internal_guidance", "terdit_600m"):
+    if args.model != "dip_imagenet":
         scorer_paths.reverse()
     scorer_paths.append("/opt/tianyi/vbench-runtime/lib/python3.10/site-packages")
     env["TIANYI_MUXI_PYTHONPATH"] = ":".join(scorer_paths)
