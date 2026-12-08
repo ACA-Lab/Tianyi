@@ -294,6 +294,7 @@ def main():
             "evo_sdxl_jp",
             "biglove_klein_1_fp8",
             "krea_2_realism_v2",
+            "krea_2_turbo_hd_fp8",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",
