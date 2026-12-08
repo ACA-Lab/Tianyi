@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PYTHONPATHS = {
     "aura_sr_v2": "/opt/tianyi/aura-sr",
+    "deepfloyd_if_ii_l_v1": "/opt/tianyi/diffusers-0.35:/opt/tianyi/transformers-4.57",
     "deepfloyd_if_ii_m_v1": "/opt/tianyi/diffusers-0.35:/opt/tianyi/transformers-4.57",
 }
 

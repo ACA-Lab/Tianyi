@@ -16,8 +16,9 @@ Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 python3 -m evaluation.portrait_sr.evaluate_MUXIC500 --model aura_sr_v2
 ```
 
-IF-II-M uses 256 × 256 reference crops and the same portrait prompt for all 96 images. [DeepFloyd IF-II-M inference](../../tianyi/platforms/MUXI_C500/deepfloyd_if_ii_m_v1/README.md)
+DeepFloyd IF-II-M and IF-II-L use 256 × 256 reference crops and the same portrait prompt for all 96 images. [DeepFloyd IF-II-L inference](../../tianyi/platforms/MUXI_C500/deepfloyd_if_ii_l_v1/README.md) · [DeepFloyd IF-II-M inference](../../tianyi/platforms/MUXI_C500/deepfloyd_if_ii_m_v1/README.md)
 
 ```sh
+python3 -m evaluation.portrait_sr.evaluate_MUXIC500 --model deepfloyd_if_ii_l_v1
 python3 -m evaluation.portrait_sr.evaluate_MUXIC500 --model deepfloyd_if_ii_m_v1
 ```
