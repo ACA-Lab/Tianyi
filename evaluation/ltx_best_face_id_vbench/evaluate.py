@@ -11,6 +11,14 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def prepare_fixture(output, fixture):
+    with urlopen(fixture["image_url"], timeout=60) as response:
+        portrait = response.read()
+    if hashlib.sha256(portrait).hexdigest() != fixture["image_sha256"]:
+        raise ValueError("The publisher portrait differs from the archived fixture")
+    (output / "reference.png").write_bytes(portrait)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -23,11 +31,7 @@ def main():
     fixture = json.loads(Path(__file__).with_name("fixture.json").read_text())
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     if not args.score_only:
-        with urlopen(fixture["image_url"], timeout=60) as response:
-            portrait = response.read()
-        if hashlib.sha256(portrait).hexdigest() != fixture["image_sha256"]:
-            raise ValueError("The publisher portrait differs from the archived fixture")
-        (output / "reference.png").write_bytes(portrait)
+        prepare_fixture(output, fixture)
         subprocess.run(
             [
                 ROOT / "tianyi/models/ltx_best_face_id/run.sh",
