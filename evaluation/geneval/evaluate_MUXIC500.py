@@ -290,6 +290,7 @@ def main():
             "fluxteus_v1",
             "pixel_party_xl",
             "manojb_sd21_base",
+            "ooo_anima",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",
