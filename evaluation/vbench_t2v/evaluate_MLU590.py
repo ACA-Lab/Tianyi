@@ -39,6 +39,7 @@ RUNTIMES = {
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
     "wan21_t2v_14b_q3_k_m": "--vbench-t2v",
     "wan21_lightx2v_t2v_14b": "--vbench-t2v",
+    "wan22_kinestasis_lora": "--vbench-t2v",
     "wan22_scat_t2v": "--vbench-t2v",
     "wan22_t2v_a14b_q3_k_s": "--vbench-t2v",
 }
@@ -61,6 +62,7 @@ CLIP_ON_MLU = {
     "wan21_lightx2v_t2v_14b",
     "wan21_t2v_1_3b_q4_0",
     "wan21_t2v_14b_q3_k_m",
+    "wan22_kinestasis_lora",
     "wan22_scat_t2v",
     "wan22_t2v_a14b_q3_k_s",
 }
