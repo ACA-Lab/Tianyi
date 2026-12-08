@@ -176,6 +176,7 @@ def main():
             "qwen_image_2512_lightning_4step",
             "qwen_image_headshotx",
             "qwen_image_realism",
+            "qwen_image_rebalance_v1",
             "quantstack_flux_1_krea_q4_k_m",
             "quantstack_qwen_image_q6_k",
             "raena_qwen_image",
