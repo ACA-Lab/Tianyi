@@ -6,11 +6,12 @@ from pathlib import Path
 import torch
 from diffusers import StableDiffusionPipeline
 
+from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.modelscope_files import download_files
 from tianyi.models.textual_inversion import load_embedding
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, upcast_vae=False, scheduler_class=None):
     weight_format = config.get("base_weight_format", "bin")
     if "base" in config:
         snapshot = download_files(**config["base"])
@@ -23,6 +24,20 @@ def load_pipeline(config):
             base["revision"],
             base["files"] | base["weights"][weight_format],
         )
+    components = {}
+    if scheduler_class is not None:
+        components["scheduler"] = scheduler_class.from_config(config["scheduler"])
+    if upcast_vae:
+        vae = Float32Decoder.from_pretrained(
+            snapshot,
+            subfolder="vae",
+            torch_dtype=torch.float16,
+            local_files_only=True,
+            use_safetensors=weight_format == "safetensors",
+            variant=config.get("variant"),
+        )
+        vae.register_to_config(force_upcast=False)
+        components["vae"] = vae
     pipe = StableDiffusionPipeline.from_pretrained(
         snapshot,
         local_files_only=True,
@@ -30,6 +45,10 @@ def load_pipeline(config):
         safety_checker=None,
         use_safetensors=weight_format == "safetensors",
         variant=config.get("variant"),
-    ).to("cuda:0")
+        **components,
+    )
+    if upcast_vae:
+        pipe.vae.float()
+    pipe.to("cuda:0")
     load_embedding(pipe, config["embedding"], config["token"])
     return pipe

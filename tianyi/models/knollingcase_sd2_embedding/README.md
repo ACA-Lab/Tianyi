@@ -10,4 +10,4 @@ bash tianyi/models/knollingcase_sd2_embedding/run.sh --prompt 'a model train in 
 python3 evaluation/geneval/evaluate.py --model knollingcase_sd2_embedding
 ```
 
-The archived one-A100 run scored **0.55** on the first 100 GenEval prompts. It generated 512 × 512 images with 50 DDIM steps, guidance 7.5 and CPU seeds 42–141. The benchmark uses the original prompts without inserting `kc16`, so its score measures prompt adherence only. [GenEval protocol](../../../evaluation/geneval/README.md)
+The archived one-A100 run scored **0.55** on the first 100 GenEval prompts. It generated 512 × 512 images with 50 DDIM steps, guidance 7.5 and CPU seeds 42–141. The text encoder and denoiser use FP16 and the VAE decodes in FP32. GenEval passes the original prompts unchanged. To activate the style, include `kc16` in your inference prompt. [GenEval protocol](../../../evaluation/geneval/README.md)

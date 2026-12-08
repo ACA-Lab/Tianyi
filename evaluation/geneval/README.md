@@ -146,6 +146,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_1024px_aesthetic
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model knollingcase
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model knollingcase_sd2_embedding
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ligne_claire_anime_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model live_arca_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model logo_finetune
