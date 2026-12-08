@@ -14,10 +14,11 @@ For Pi3X, use `tianyi/models/pi3x/run.sh` in the inference step. Use a separate 
 
 ## MetaX C500
 
-Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator runs the same CO3D-10 preparation and scoring code, with Pi3 inference on the selected card.
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. Both models use the same CO3D-10 preparation and scoring code, with inference on the selected card.
 
 ```sh
 python3 -m evaluation.co3d10_pose.evaluate_MUXIC500 --model pi3
+python3 -m evaluation.co3d10_pose.evaluate_MUXIC500 --model pi3x
 ```
 
-Outputs and per-scene scores are written to `outputs/pi3/co3d10_pose/` by default. [Pi3 inference](../../tianyi/platforms/MUXI_C500/pi3/README.md)
+Outputs and per-scene scores are written to `outputs/<model>/co3d10_pose/` by default. [Pi3 inference](../../tianyi/platforms/MUXI_C500/pi3/README.md) · [Pi3X inference](../../tianyi/platforms/MUXI_C500/pi3x/README.md)
