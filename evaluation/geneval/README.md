@@ -191,6 +191,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model valorant_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bad_artist
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model yuzu_lemon_chai_latte_v9_5
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model holodayo_xl_2_1
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model aurora_one
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vintedois_diffusion_v0_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxel_art_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model woolitize

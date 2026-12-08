@@ -39,6 +39,7 @@ def main():
             "aura_flow",
             "aura_flow_v0_2",
             "aura_flow_v0_3",
+            "aurora_one",
             "azzy",
             "bad_artist",
             "balloon_art_diffusion",
