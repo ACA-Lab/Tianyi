@@ -97,6 +97,7 @@ def main():
             "calcuis_hidream_i1_full_q4_k_m",
             "calcuis_lumina2_q4_k_m",
             "falai_flux2_dev_turbo_q8_0",
+            "fal_flux2_dev_turbo",
             "everyjourney_sdxl_0_9",
             "evt_v2",
             "evt_v3",

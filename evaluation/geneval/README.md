@@ -299,6 +299,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_0_no
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v5_1_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v6_0_b1_novae
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nsfw_uncensored
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model fal_flux2_dev_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sammod
