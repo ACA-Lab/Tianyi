@@ -1477,3 +1477,10 @@ RUN . /tmp/video-sources.env \
     && printf '%s  %s\n' 0ab9180469c2e97790e38ff63a97fadf7bdf1d560c6c1c97ea4c4322fcd103cc /tmp/comfyui-0.18.5.tar.gz | sha256sum -c - \
     && tar -xzf /tmp/comfyui-0.18.5.tar.gz --strip-components=1 -C /opt/ComfyUI-0.18.5 \
     && rm /tmp/comfyui-0.18.5.tar.gz /tmp/video-sources.env
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/aura-sr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/fal-ai/aura-sr/tar.gz/$AURASR_REVISION" -o /tmp/aura-sr.tgz \
+    && tar -xzf /tmp/aura-sr.tgz --strip-components=1 -C "$root" --wildcards '*/aura_sr.py' '*/LICENSE.md' '*/README.md' \
+    && rm /tmp/aura-sr.tgz /tmp/model-sources.env
