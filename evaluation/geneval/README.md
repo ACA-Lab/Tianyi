@@ -193,6 +193,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model paragon_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model paper_cut_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model poison
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model apple_sd14_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model apple_sd2_base_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_base
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
