@@ -1979,6 +1979,17 @@ case "${1:-}" in
             -e TRITON_CACHE_DIR=/compiler-cache/triton -e TORCHINDUCTOR_CACHE_DIR=/compiler-cache/inductor)
         shift
         ;;
+    --zipmo|--zipmo-cpu)
+        runtime=(-e PYTHONPATH=/opt/tianyi/zipmo:/opt/tianyi/zipmo/deps:/workspace)
+        if [ "$1" = --zipmo ]; then
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+                -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        else
+            devices=()
+        fi
+        shift
+        ;;
     --lumina-mgpt)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
