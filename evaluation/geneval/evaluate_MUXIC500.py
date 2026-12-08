@@ -35,6 +35,7 @@ def main():
             "anything_v4_5",
             "aom3_hll4_final",
             "artiwaifu_diffusion_1_0",
+            "asymflux2_klein_9b",
             "aura_flow",
             "aura_flow_v0_2",
             "aura_flow_v0_3",

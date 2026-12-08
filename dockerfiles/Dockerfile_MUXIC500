@@ -805,6 +805,13 @@ RUN . /tmp/model-sources.env \
         'triton @ https://files.pythonhosted.org/packages/01/65/3ffa90e158a2c82f0716eee8d26a725d241549b7d7aaf7e4f44ac03ebd89/triton-3.2.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl#sha256=b3e54983cd51875855da7c68ec05c05cf8bb08df361b1d5b69e05e40b0c9bd62' \
     && rm /tmp/sana.tgz /tmp/mmcv.tgz /tmp/model-sources.env /tmp/sana-c500-imports.patch
 
+RUN root=/opt/tianyi/lakonlab && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://codeload.github.com/Lakonik/LakonLab/tar.gz/refs/tags/v0.2.2 \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/lakonlab' '*/LICENSE' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        boto3==1.38.46 botocore==1.38.46 s3transfer==0.13.1 jmespath==1.0.1 \
+        imageio==2.37.0 lpips==0.1.4 bitsandbytes==0.46.1
+
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/emu35/emu35 && mkdir -p "$root" \
