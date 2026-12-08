@@ -1,4 +1,4 @@
-"""Run the original DALL-E Mega BART and VQGAN graphs on MetaX C500."""
+"""Run the original DALL-E BART and VQGAN graphs on MetaX C500."""
 
 import torch
 from torch.nn import functional as F
@@ -45,8 +45,13 @@ class Weights:
 
 
 class DalleBartC500(Weights):
-    def __init__(self, state, device):
+    def __init__(self, state, config, device):
         super().__init__(state, device)
+        self.width = config.d_model
+        self.heads = config.encoder_attention_heads
+        self.head_width = self.width // self.heads
+        self.encoder_layers = config.encoder_layers
+        self.decoder_layers = config.decoder_layers
         self.layer = None
 
     def get(self, name):
@@ -66,9 +71,21 @@ class DalleBartC500(Weights):
     def attention(self, x, prefix, kv=None, mask=None, cache=None, position=None):
         b, ql, _ = x.shape
         kv = x if kv is None else kv
-        q = self.linear(x, prefix + ".q_proj").reshape(b, ql, 32, 64).transpose(1, 2)
-        k = self.linear(kv, prefix + ".k_proj").reshape(b, -1, 32, 64).transpose(1, 2)
-        v = self.linear(kv, prefix + ".v_proj").reshape(b, -1, 32, 64).transpose(1, 2)
+        q = (
+            self.linear(x, prefix + ".q_proj")
+            .reshape(b, ql, self.heads, self.head_width)
+            .transpose(1, 2)
+        )
+        k = (
+            self.linear(kv, prefix + ".k_proj")
+            .reshape(b, -1, self.heads, self.head_width)
+            .transpose(1, 2)
+        )
+        v = (
+            self.linear(kv, prefix + ".v_proj")
+            .reshape(b, -1, self.heads, self.head_width)
+            .transpose(1, 2)
+        )
         if cache is not None:
             cache[0][:, :, position : position + ql] = k
             cache[1][:, :, position : position + ql] = v
@@ -76,7 +93,7 @@ class DalleBartC500(Weights):
             mask = torch.arange(256, device=x.device)[None, None, None, :] < (
                 position + ql
             )
-        scores = torch.matmul(q, k.transpose(-1, -2)) / 8
+        scores = torch.matmul(q, k.transpose(-1, -2)) / self.head_width**0.5
         if mask is not None:
             scores = scores + torch.where(
                 mask,
@@ -85,7 +102,7 @@ class DalleBartC500(Weights):
             )
         u = torch.exp(scores - scores.amax(-1, keepdim=True))
         probs = u / u.sum(-1, keepdim=True)
-        y = torch.matmul(probs, v).transpose(1, 2).reshape(b, ql, 2048)
+        y = torch.matmul(probs, v).transpose(1, 2).reshape(b, ql, self.width)
         return self.linear(y, prefix + ".out_proj")
 
     def glu(self, x, p):
@@ -103,7 +120,7 @@ class DalleBartC500(Weights):
         )
         x = self.layer_norm(x, "model.encoder.layernorm_embedding")
         mask = attention_mask[:, None, None, :].bool()
-        for i in range(24):
+        for i in range(self.encoder_layers):
             self.layer = i
             p = "model.encoder.layers.FlaxBartEncoderLayers"
             r = x
@@ -120,10 +137,18 @@ class DalleBartC500(Weights):
     def init_cache(self):
         return [
             [
-                torch.zeros((1, 32, 256, 64), dtype=torch.float16, device=self.device),
-                torch.zeros((1, 32, 256, 64), dtype=torch.float16, device=self.device),
+                torch.zeros(
+                    (1, self.heads, 256, self.head_width),
+                    dtype=torch.float16,
+                    device=self.device,
+                ),
+                torch.zeros(
+                    (1, self.heads, 256, self.head_width),
+                    dtype=torch.float16,
+                    device=self.device,
+                ),
             ]
-            for _ in range(24)
+            for _ in range(self.decoder_layers)
         ]
 
     def decode(self, token, encoder, encoder_mask, cache, position):
@@ -134,7 +159,7 @@ class DalleBartC500(Weights):
         )
         x = self.layer_norm(x, "model.decoder.layernorm_embedding")
         mask = encoder_mask[:, None, None, :].bool()
-        for i in range(24):
+        for i in range(self.decoder_layers):
             self.layer = i
             p = "model.decoder.layers.FlaxBartDecoderLayers"
             r = x
