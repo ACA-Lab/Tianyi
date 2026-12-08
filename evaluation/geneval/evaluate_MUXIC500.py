@@ -286,6 +286,7 @@ def main():
             "orange_mixs_aom3a1b",
             "fuzzyhazel",
             "dreamshaper_8_comfy",
+            "pony_diffusion_v6_xl",
             "qai_sd15_cuda",
             "wuerstchen",
             "stable_diffusion_2_1_base",
