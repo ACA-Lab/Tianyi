@@ -45,6 +45,7 @@ def main():
             "boogu_image_01_turbo",
             "boogu_image_01_turbo_fp8",
             "boreal_qwen_image",
+            "cafe_instagram_unofficial",
             "canopus_flux_face_realism",
             "canopus_flux_ultrarealism_2",
             "cats_musical_diffusion",
