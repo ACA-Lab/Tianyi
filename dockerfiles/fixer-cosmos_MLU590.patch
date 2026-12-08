@@ -1,0 +1,214 @@
+--- a/cosmos_predict2/models/text2image_dit.py
++++ b/cosmos_predict2/models/text2image_dit.py
+@@ -32,7 +32,8 @@
+ from torch.distributed.fsdp import fully_shard
+ from torch.utils.checkpoint import CheckpointPolicy, create_selective_checkpoint_contexts
+ from torchvision import transforms
+-from transformer_engine.pytorch.attention import DotProductAttention, apply_rotary_pos_emb
++from transformer_engine.pytorch.attention import DotProductAttention
++from transformer_engine.pytorch.attention.rope import apply_rotary_pos_emb
+ 
+ from cosmos_predict2.conditioner import DataType
+ from cosmos_predict2.module.a2a_cp import MinimalA2AAttnOp, NattenA2AAttnOp
+@@ -43,6 +44,7 @@
+ from imaginaire.constants import TEXT_ENCODER_CLASS, TextEncoderClass
+ from imaginaire.utils import log
+ from imaginaire.utils.graph import create_cuda_graph
++from tianyi.platforms.MLU_590.fixer.attention import normalize_qkv
+ 
+ 
+ # selective activation checkpoint; only apply to the minimal v4 model. if there are change in the networks, some policy will not work as we expect.
+@@ -375,6 +377,8 @@
+         if isinstance(self.attn_op, (NattenA2AAttnOp, NeighborhoodAttention)):
+             additional_args["video_size"] = video_size
+ 
++        if self.backend == "transformer_engine":
++            q, k, v = normalize_qkv(q, k, v)
+         result = self.attn_op(q, k, v, **additional_args)  # [B, S, H, D]
+         return self.output_dropout(self.output_proj(result))
+ 
+--- a/cosmos_predict2/pipelines/base.py
++++ b/cosmos_predict2/pipelines/base.py
+@@ -20,7 +20,7 @@
+ 
+ 
+ class BasePipeline(torch.nn.Module):
+-    def __init__(self, device="cuda", torch_dtype=torch.float16, height_division_factor=64, width_division_factor=64):
++    def __init__(self, device="mlu", torch_dtype=torch.float16, height_division_factor=64, width_division_factor=64):
+         super().__init__()
+         self.device = device
+         self.torch_dtype = torch_dtype
+--- a/cosmos_predict2/pipelines/text2image.py
++++ b/cosmos_predict2/pipelines/text2image.py
+@@ -47,10 +47,10 @@
+     w, h = IMAGE_RES_SIZE_INFO[resolution][aspect_ratio]
+     data_batch = {
+         "dataset_name": "image_data",
+-        "images": torch.randn(batch_size, 3, h, w).cuda(),
+-        "t5_text_embeddings": torch.randn(batch_size, 512, 1024).cuda(),
+-        "fps": torch.randint(16, 32, (batch_size,)).cuda(),
+-        "padding_mask": torch.zeros(batch_size, 1, h, w).cuda(),
++        "images": torch.randn(batch_size, 3, h, w, device="mlu"),
++        "t5_text_embeddings": torch.randn(batch_size, 512, 1024, device="mlu"),
++        "fps": torch.randint(16, 32, (batch_size,), device="mlu"),
++        "padding_mask": torch.zeros(batch_size, 1, h, w, device="mlu"),
+     }
+     return data_batch
+ 
+@@ -64,13 +64,13 @@
+ 
+     for k, v in data_batch.items():
+         if isinstance(v, torch.Tensor) and torch.is_floating_point(data_batch[k]):
+-            data_batch[k] = v.cuda().to(dtype=torch.bfloat16)
++            data_batch[k] = v.to("mlu").to(dtype=torch.bfloat16)
+ 
+     return data_batch
+ 
+ 
+ class Text2ImagePipeline(BasePipeline):
+-    def __init__(self, device: str = "cuda", torch_dtype: torch.dtype = torch.bfloat16):
++    def __init__(self, device: str = "mlu", torch_dtype: torch.dtype = torch.bfloat16):
+         super().__init__(device=device, torch_dtype=torch_dtype)
+         self.text_encoder: CosmosTextEncoder = None
+         self.dit: MiniTrainDIT = None
+@@ -88,7 +88,7 @@
+         config: LazyDict[Text2ImagePipelineConfig],
+         dit_path: str = "",
+         use_text_encoder: bool = True,
+-        device: str = "cuda",
++        device: str = "mlu",
+         torch_dtype: torch.dtype = torch.bfloat16,
+         load_ema_to_reg: bool = False,
+     ) -> Any:
+@@ -100,7 +100,7 @@
+             "float16": torch.float16,
+             "bfloat16": torch.bfloat16,
+         }[config.precision]
+-        pipe.tensor_kwargs = {"device": "cuda", "dtype": pipe.precision}
++        pipe.tensor_kwargs = {"device": "mlu", "dtype": pipe.precision}
+         log.warning(f"precision {pipe.precision}")
+ 
+         # 1. set data keys and data information
+@@ -182,7 +182,7 @@
+             pipe.dit_ema_worker.copy_to(src_model=pipe.dit, tgt_model=pipe.dit_ema)
+ 
+         pipe.dit = pipe.dit.to(device=device, dtype=torch_dtype)
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+ 
+         # 7. training states
+         if parallel_state.is_initialized():
+--- a/cosmos_predict2/tokenizers/tokenizer.py
++++ b/cosmos_predict2/tokenizers/tokenizer.py
+@@ -637,7 +637,7 @@
+         load_mean_std=False,
+         mean_std_path: str = "",
+         dtype=torch.float,
+-        device="cuda",
++        device="mlu",
+         is_amp=True,
+         temporal_window: int = 4,
+     ):
+@@ -789,10 +789,14 @@
+         self.use_state_dict = state_dict
+         self.squeeze_for_image = squeeze_for_image
+ 
+-        tokenizer_ckpt = torch.load(vae_pth)
+-
+-        self.encoder = torch.jit.load(io.BytesIO(tokenizer_ckpt["encoder"]))
+-        self.decoder = torch.jit.load(io.BytesIO(tokenizer_ckpt["decoder"]))
++        # The archived CUDA checkpoint and both nested TorchScript archives record
++        # cuda:0 storage locations. Restore payloads on CPU first; the original
++        # register_mean_std and later model .to(mlu)/dtype path then performs the
++        # unchanged device conversion.
++        tokenizer_ckpt = torch.load(vae_pth, map_location="cpu", weights_only=False)
++
++        self.encoder = torch.jit.load(io.BytesIO(tokenizer_ckpt["encoder"]), map_location="cpu")
++        self.decoder = torch.jit.load(io.BytesIO(tokenizer_ckpt["decoder"]), map_location="cpu")
+         self.encoder.eval()
+         self.decoder.eval()
+         mean_std = tokenizer_ckpt["mean_std"]
+@@ -806,8 +810,8 @@
+ 
+     def register_mean_std(self, mean, std) -> None:
+         latent_mean, latent_std = mean, std
+-        latent_mean = latent_mean.to(torch.device(torch.cuda.current_device()))
+-        latent_std = latent_std.to(torch.device(torch.cuda.current_device()))
++        latent_mean = latent_mean.to(torch.device(torch.mlu.current_device()))
++        latent_std = latent_std.to(torch.device(torch.mlu.current_device()))
+         latent_mean = latent_mean.view(self.latent_ch, -1)
+         latent_std = latent_std.view(self.latent_ch, -1)
+         target_shape = [1, self.latent_ch, 1, 1, 1]
+@@ -833,10 +837,10 @@
+             *args, **kwargs: Unused, present to allow flexibility in method calls.
+         """
+         del args, kwargs
+-        self.decoder.cuda().to(self.dtype)
+-        self.encoder.cuda().to(self.dtype)
+-        self.latent_mean = self.latent_mean.cuda().to(self.dtype)
+-        self.latent_std = self.latent_std.cuda().to(self.dtype)
++        self.decoder.to("mlu").to(self.dtype)
++        self.encoder.to("mlu").to(self.dtype)
++        self.latent_mean = self.latent_mean.to("mlu").to(self.dtype)
++        self.latent_std = self.latent_std.to("mlu").to(self.dtype)
+ 
+     def normalize_latent(self, latent: torch.Tensor) -> torch.Tensor:
+         num_frames = latent.shape[2]
+--- a/imaginaire/auxiliary/text_encoder.py
++++ b/imaginaire/auxiliary/text_encoder.py
+@@ -137,7 +137,7 @@
+ 
+ class CosmosReason1TextEncoder(CosmosTextEncoderBase):
+     def __init__(
+-        self, config: CosmosReason1TextEncoderConfig, device: str = "cuda", torch_dtype: torch.dtype | None = None
++        self, config: CosmosReason1TextEncoderConfig, device: str = "mlu", torch_dtype: torch.dtype | None = None
+     ):
+         super().__init__()
+         self.config = config
+@@ -244,7 +244,7 @@
+             else:
+                 # Do truncation:
+                 input_ids = input_ids.tolist()[:NUM_EMBEDDING_PADDING_TOKENS]
+-            input_ids = torch.LongTensor(input_ids).to(device="cuda")
++            input_ids = torch.LongTensor(input_ids).to(device="mlu")
+             input_ids_batch.append(input_ids)
+ 
+         input_ids_batch = torch.stack(input_ids_batch, dim=0)
+@@ -311,7 +311,7 @@
+     def __init__(
+         self,
+         config: CosmosT5TextEncoderConfig,
+-        device: str = "cuda",
++        device: str = "mlu",
+         torch_dtype: torch.dtype | None = None,
+     ):
+         """Initializes the T5 tokenizer and encoder.
+@@ -378,7 +378,7 @@
+ 
+ 
+ def get_cosmos_text_encoder(
+-    config: CosmosTextEncoderConfig, device: str = "cuda", torch_dtype: torch.dtype | None = None
++    config: CosmosTextEncoderConfig, device: str = "mlu", torch_dtype: torch.dtype | None = None
+ ) -> CosmosTextEncoder | None:
+     """Create a text encoder from a config.
+ 
+--- a/imaginaire/config.py
++++ b/imaginaire/config.py
+@@ -249,7 +249,7 @@
+     # Input tensor shape, for example input.
+     input_shape: list[int] | None = None
+     # Device to compile onto.
+-    device: str = "cuda"
++    device: str = "mlu"
+     # # Data type to compile onto.
+     dtype: str = "bfloat16"
+     # Strict mode for PyTorch JIT.
+@@ -401,7 +401,7 @@
+ 
+         # broadcast job.name across all ranks to make sure it is consistent
+         # otherwise, unaligned job names leads unaligned path to save checkpoints
+-        job_name_tensor = torch.ByteTensor(bytearray(self.job.name, "utf-8")).cuda()
++        job_name_tensor = torch.ByteTensor(bytearray(self.job.name, "utf-8")).to("mlu")
+         distributed.broadcast(job_name_tensor, 0)
+         self.job.name = job_name_tensor.cpu().numpy().tobytes().decode("utf-8")
+ 

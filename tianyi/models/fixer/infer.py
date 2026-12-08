@@ -11,14 +11,17 @@ from tianyi.models.image_to_image import run_cli
 
 
 def download_checkpoint(config):
-    root = Path(snapshot_download(**config["checkpoint"]))
+    return configure_checkpoint(Path(snapshot_download(**config["checkpoint"])))
+
+
+def configure_checkpoint(root):
     cosmos_config.dit_path = str(root / "base/model_fast_tokenizer.pt")
     cosmos_config.tokenizer["vae_pth"] = str(root / "base/tokenizer_fast.pth")
     return root / "pretrained/pretrained_fixer.pkl"
 
 
-def restore(checkpoint, request, sampling):
-    device = torch.device("cuda")
+def restore(checkpoint, request, sampling, *, device="cuda"):
+    device = torch.device(device)
     dtype = torch.bfloat16
     # The archived runner seeds before loading the model for each image.
     torch.manual_seed(request["seed"])

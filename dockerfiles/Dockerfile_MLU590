@@ -2585,4 +2585,23 @@ RUN --mount=type=bind,source=hidream-o1_MLU590.patch,target=/tmp/hidream-o1_MLU5
     && sed -i 's/@check_model_inputs$/@check_model_inputs()/' "$root/models/qwen3_vl_transformers.py" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" transformers==4.57.3
 
+ARG FIXER_REVISION=b39dfcaf4eeec90dc943b057ff368c16252c6c6e
+RUN --mount=type=bind,source=fixer_MLU590.patch,target=/tmp/fixer_MLU590.patch \
+    --mount=type=bind,source=fixer-cosmos_MLU590.patch,target=/tmp/fixer-cosmos_MLU590.patch \
+    root=/opt/tianyi/fixer && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nv-tlabs/Fixer/tar.gz/$FIXER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE.txt' '*/THIRD_PARTY_LICENSE.txt' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/fixer_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        cosmos-predict2==1.0.9 attrs==25.4.0 natsort==8.4.0 safetensors==0.5.3 \
+        diffusers==0.33.1 imageio==2.37.0 nvidia-ml-py==12.575.51 \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/fixer-cosmos_MLU590.patch \
+    && ln -s /opt/tianyi/pid/deps/hydra* /opt/tianyi/pid/deps/omegaconf* \
+        /opt/tianyi/pid/deps/antlr4* /opt/tianyi/pid/deps/fvcore* /opt/tianyi/pid/deps/iopath* \
+        /opt/tianyi/pid/deps/portalocker* /opt/tianyi/pid/deps/yacs* /opt/tianyi/pid/deps/tabulate* \
+        /opt/tianyi/pid/deps/termcolor* /opt/tianyi/pid/deps/boto* /opt/tianyi/pid/deps/jmespath* /opt/tianyi/pid/deps/s3transfer* \
+        /opt/tianyi/mapanything/deps/numpy* /opt/tianyi/cosmos-predict2/joblib* \
+        /opt/tianyi/cosmos-predict2/cv2 /opt/tianyi/qwen-controlnet-union/accelerate* \
+        /opt/tianyi/pid/deps/megatron "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
