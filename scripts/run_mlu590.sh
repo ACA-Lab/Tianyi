@@ -1562,6 +1562,13 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --firered-image-edit-1)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --imgedit-slow|--imgedit-fa2|--imgedit-fa2-451|--imgedit-fa2-451-pillow)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
