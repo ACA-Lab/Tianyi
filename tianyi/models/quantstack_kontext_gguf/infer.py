@@ -13,4 +13,5 @@ if __name__ == "__main__":
         seed_nodes=("13",),
         seed_field="seed",
         save_node="15",
+        copy_input=True,
     )
