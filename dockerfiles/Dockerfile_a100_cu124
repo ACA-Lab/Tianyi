@@ -4,6 +4,29 @@ FROM ubuntu:22.04 AS ffmpeg44
 COPY build-ffmpeg44.sh /tmp/build-ffmpeg44.sh
 RUN bash /tmp/build-ffmpeg44.sh
 
+# CubeComposer's PyAV pin requires FFmpeg 7 and has no Linux CPython 3.10 wheel.
+FROM python:3.10-slim-bullseye AS pyav144
+ARG FFMPEG7_VERSION=7.1.2
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential ca-certificates curl libx264-dev nasm pkg-config xz-utils \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -fsSL "https://ffmpeg.org/releases/ffmpeg-$FFMPEG7_VERSION.tar.xz" -o /tmp/ffmpeg.tar.xz \
+    && mkdir /tmp/ffmpeg \
+    && tar -xf /tmp/ffmpeg.tar.xz -C /tmp/ffmpeg --strip-components=1 \
+    && cd /tmp/ffmpeg \
+    && deps=/opt/tianyi/cubecomposer/deps \
+    && ./configure --prefix=/opt/ffmpeg7 --disable-programs --disable-doc --disable-debug \
+        --disable-autodetect --enable-gpl --enable-libx264 --enable-shared --disable-static \
+        --extra-ldflags="-Wl,-rpath,$deps/lib" \
+    && make -j4 install \
+    && mkdir -p "$deps/lib" "$deps/licenses" \
+    && cp -a /opt/ffmpeg7/lib/*.so.* /usr/lib/x86_64-linux-gnu/libx264.so.* "$deps/lib/" \
+    && cp COPYING.GPLv2 "$deps/licenses/FFmpeg-GPLv2.txt" \
+    && cp /usr/share/doc/libx264-dev/copyright "$deps/licenses/x264-copyright" \
+    && PKG_CONFIG_PATH=/opt/ffmpeg7/lib/pkgconfig LDFLAGS="-Wl,-rpath,$deps/lib" \
+        python -m pip install --no-cache-dir --no-deps --target "$deps" av==14.4.0 \
+    && PYTHONPATH="$deps" python -c 'import av; assert av.__version__ == "14.4.0"; av.Codec("libx264", "w")'
+
 FROM node:20.19.5-bullseye-slim AS hymotion_renderer
 RUN npm install --prefix /opt/hy-render --omit=dev playwright@1.56.1 three@0.160.0 \
     && PLAYWRIGHT_BROWSERS_PATH=/opt/hy-render/browsers /opt/hy-render/node_modules/.bin/playwright install chromium --no-shell \
@@ -6924,6 +6947,7 @@ LABEL io.github.aca-lab.tianyi.make-it-animatable=1
 
 ARG CUBECOMPOSER_REVISION=6ab25a8c14919bb2836e58474d2df823895f4a0c
 COPY cubecomposer-inference.patch /tmp/cubecomposer-inference.patch
+COPY --from=pyav144 /opt/tianyi/cubecomposer/deps /opt/tianyi/cubecomposer/deps
 RUN root=/opt/tianyi/cubecomposer \
     && source="CubeComposer-$CUBECOMPOSER_REVISION" \
     && mkdir -p "$root" \
@@ -6932,7 +6956,7 @@ RUN root=/opt/tianyi/cubecomposer \
             "$source/dataset" "$source/diffsynth" "$source/equilib" "$source/models" \
             "$source/assets/trajectory_rotation_fov90_2wp_20samples.json" \
     && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/cubecomposer-inference.patch \
-    && /opt/python310/bin/python -m pip install --no-deps --target "$root/deps" av==14.4.0 \
+    && PYTHONPATH="$root/deps" /opt/python310/bin/python -c 'import av; av.Codec("libx264", "w")' \
     && rm /tmp/cubecomposer-inference.patch
 LABEL io.github.aca-lab.tianyi.cubecomposer=1
 
