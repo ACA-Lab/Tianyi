@@ -53,7 +53,7 @@ def main(benchmark="imgedit", description=__doc__, settings=None, dataset_option
     if settings:
         instructions = Path("tianyi/models") / args.model / settings
         if (ROOT / instructions).is_file():
-            prepare.append(instructions)
+            prepare.append((ROOT / instructions).relative_to(ROOT))
     sources = Path("evaluation", benchmark, "source_descriptions", f"{args.model}.json")
     if (ROOT / sources).is_file():
         prepare.extend(["--source-descriptions", sources])

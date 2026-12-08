@@ -21,10 +21,13 @@ def prepare_rmbg(work, config):
     cache = work / "models" / "RMBG"
     cache.mkdir()
     (cache / "RMBG-2.0").symlink_to(model, target_is_directory=True)
+    (work / "custom_nodes").mkdir(exist_ok=True)
     config["server_args"].extend(["--base-directory", str(work)])
 
 
-def run_head_swap(model_dir, description, *, load_workflow=None):
+def run_head_swap(
+    model_dir, description, *, load_workflow=None, prepare_adapter=prepare_rmbg
+):
     run_image_workflow(
         model_dir,
         description,
@@ -34,7 +37,7 @@ def run_head_swap(model_dir, description, *, load_workflow=None):
         seed_nodes=("110",),
         save_node="163",
         copy_input=True,
-        prepare_adapter=prepare_rmbg,
+        prepare_adapter=prepare_adapter,
     )
 
 

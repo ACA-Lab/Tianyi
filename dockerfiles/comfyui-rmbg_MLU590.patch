@@ -1,0 +1,7 @@
+--- a/AILab_RMBG.py
++++ b/AILab_RMBG.py
+@@ -34 +34,3 @@
+-device = "cuda" if torch.cuda.is_available() else "cpu"
++from comfy.model_management import get_torch_device
++
++device = get_torch_device()

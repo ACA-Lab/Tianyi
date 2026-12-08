@@ -2412,4 +2412,14 @@ RUN --mount=type=bind,source=kolors-inpaint_MLU590.patch,target=/tmp/kolors-inpa
     && patch --fuzz=0 -d "$root" -p1 < /tmp/kolors-inpaint_MLU590.patch \
     && ln -s /opt/tianyi/lightx2v-wan/sentencepiece* "$root/"
 
+ARG COMFY_RMBG_REVISION=2e001e616706616f00b0afd5d150736d79721fca
+RUN --mount=type=bind,source=comfyui-rmbg_MLU590.patch,target=/tmp/comfyui-rmbg_MLU590.patch \
+    root=/opt/tianyi/rmbg-nodes/rmbg \
+    && source="ComfyUI-RMBG-$COMFY_RMBG_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/1038lab/ComfyUI-RMBG/tar.gz/$COMFY_RMBG_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/AILab_RMBG.py" \
+    && sed -i 's/\r$//' "$root/AILab_RMBG.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/comfyui-rmbg_MLU590.patch \
+    && printf '%s\n' 'from .AILab_RMBG import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS' > "$root/__init__.py"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
