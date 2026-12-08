@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", choices=("dip_imagenet", "terdit_600m"), required=True
+        "--model", choices=("dip_imagenet", "mar_base", "terdit_600m"), required=True
     )
     parser.add_argument(
         "--output-dir", type=Path, default=Path("outputs/imagenet_class_fid")
@@ -33,7 +33,7 @@ def main():
         env=env,
     )
     scorer_paths = ["/opt/tianyi/clean-fid", "/opt/tianyi/wam"]
-    if args.model == "terdit_600m":
+    if args.model in ("mar_base", "terdit_600m"):
         scorer_paths.reverse()
     scorer_paths.append("/opt/tianyi/vbench-runtime/lib/python3.10/site-packages")
     env["TIANYI_MUXI_PYTHONPATH"] = ":".join(scorer_paths)

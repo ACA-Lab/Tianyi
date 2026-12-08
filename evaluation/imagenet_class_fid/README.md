@@ -14,6 +14,12 @@ Generate one 256 × 256 image for each ImageNet label 0, 10, …, 990, with seed
 
 Clean-FID 0.1.35 extracts 2,048-dimensional Inception features on CPU in batches of 32. FID compares the two 100-image feature distributions. KID uses NumPy seed 42 and 100 subsets, each containing all 100 images per set. Both sets share the same class schedule. These small-sample measurements are specific to this protocol. [Clean-FID implementation](../clean_fid/metrics.py)
 
+MAR-Base uses 64 masked autoregressive iterations, 100 inner diffusion steps and constant guidance 4 on MetaX C500, matching the A100 settings.
+
+```sh
+python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model mar_base
+```
+
 TerDiT uses the 600M ternary EMA weights, 50 diffusion steps and guidance 4 on MetaX C500.
 
 ```sh
