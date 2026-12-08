@@ -1,0 +1,332 @@
+--- a/trellis/modules/sparse/__init__.py
++++ b/trellis/modules/sparse/__init__.py
+@@ -1,3 +1,27 @@
++# MIT License
++
++# Copyright (c) Microsoft
++
++# Permission is hereby granted, free of charge, to any person obtaining a copy
++# of this software and associated documentation files (the "Software"), to deal
++# in the Software without restriction, including without limitation the rights
++# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++# copies of the Software, and to permit persons to whom the Software is
++# furnished to do so, subject to the following conditions:
++
++# The above copyright notice and this permission notice shall be included in all
++# copies or substantial portions of the Software.
++
++# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++# SOFTWARE.
++
++# Copyright (c) [2025] [Microsoft]
++# SPDX-License-Identifier: MIT
+ from typing import *
+ 
+ BACKEND = 'spconv' 
+@@ -17,7 +41,7 @@
+     if env_sparse_attn is None:
+         env_sparse_attn = os.environ.get('ATTN_BACKEND')
+ 
+-    if env_sparse_backend is not None and env_sparse_backend in ['spconv', 'torchsparse']:
++    if env_sparse_backend is not None and env_sparse_backend in ['spconv', 'torchsparse', 'metax']:
+         BACKEND = env_sparse_backend
+     if env_sparse_debug is not None:
+         DEBUG = env_sparse_debug == '1'
+--- a/trellis/modules/sparse/basic.py
++++ b/trellis/modules/sparse/basic.py
+@@ -1,3 +1,27 @@
++# MIT License
++
++# Copyright (c) Microsoft
++
++# Permission is hereby granted, free of charge, to any person obtaining a copy
++# of this software and associated documentation files (the "Software"), to deal
++# in the Software without restriction, including without limitation the rights
++# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++# copies of the Software, and to permit persons to whom the Software is
++# furnished to do so, subject to the following conditions:
++
++# The above copyright notice and this permission notice shall be included in all
++# copies or substantial portions of the Software.
++
++# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++# SOFTWARE.
++
++# Copyright (c) [2025] [Microsoft]
++# SPDX-License-Identifier: MIT
+ from typing import *
+ import torch
+ import torch.nn as nn
+@@ -40,7 +64,11 @@
+         global SparseTensorData
+         if SparseTensorData is None:
+             import importlib
+-            if BACKEND == 'torchsparse':
++            if BACKEND == 'metax':
++                SparseTensorData = importlib.import_module(
++                    '.metax_storage', __package__
++                ).SparseTensorData
++            elif BACKEND == 'torchsparse':
+                 SparseTensorData = importlib.import_module('torchsparse').SparseTensor
+             elif BACKEND == 'spconv':
+                 SparseTensorData = importlib.import_module('spconv.pytorch').SparseConvTensor
+@@ -70,7 +98,7 @@
+                 shape = self.__cal_shape(feats, coords)
+             if layout is None:
+                 layout = self.__cal_layout(coords, shape[0])
+-            if BACKEND == 'torchsparse':
++            if BACKEND in ('torchsparse', 'metax'):
+                 self.data = SparseTensorData(feats, coords, **kwargs)
+             elif BACKEND == 'spconv':
+                 spatial_shape = list(coords.max(0)[0] + 1)[1:]
+@@ -139,28 +167,28 @@
+ 
+     @property
+     def feats(self) -> torch.Tensor:
+-        if BACKEND == 'torchsparse':
++        if BACKEND in ('torchsparse', 'metax'):
+             return self.data.F
+         elif BACKEND == 'spconv':
+             return self.data.features
+     
+     @feats.setter
+     def feats(self, value: torch.Tensor):
+-        if BACKEND == 'torchsparse':
++        if BACKEND in ('torchsparse', 'metax'):
+             self.data.F = value
+         elif BACKEND == 'spconv':
+             self.data.features = value
+ 
+     @property
+     def coords(self) -> torch.Tensor:
+-        if BACKEND == 'torchsparse':
++        if BACKEND in ('torchsparse', 'metax'):
+             return self.data.C
+         elif BACKEND == 'spconv':
+             return self.data.indices
+         
+     @coords.setter
+     def coords(self, value: torch.Tensor):
+-        if BACKEND == 'torchsparse':
++        if BACKEND in ('torchsparse', 'metax'):
+             self.data.C = value
+         elif BACKEND == 'spconv':
+             self.data.indices = value
+@@ -228,7 +256,7 @@
+         return self.replace(new_feats, new_coords)
+ 
+     def dense(self) -> torch.Tensor:
+-        if BACKEND == 'torchsparse':
++        if BACKEND in ('torchsparse', 'metax'):
+             return self.data.dense()
+         elif BACKEND == 'spconv':
+             return self.data.dense()
+@@ -243,7 +271,7 @@
+     def replace(self, feats: torch.Tensor, coords: Optional[torch.Tensor] = None) -> 'SparseTensor':
+         new_shape = [self.shape[0]]
+         new_shape.extend(feats.shape[1:])
+-        if BACKEND == 'torchsparse':
++        if BACKEND in ('torchsparse', 'metax'):
+             new_data = SparseTensorData(
+                 feats=feats,
+                 coords=self.data.coords if coords is None else coords,
+--- a/trellis/modules/sparse/conv/__init__.py
++++ b/trellis/modules/sparse/conv/__init__.py
+@@ -1,3 +1,27 @@
++# MIT License
++
++# Copyright (c) Microsoft
++
++# Permission is hereby granted, free of charge, to any person obtaining a copy
++# of this software and associated documentation files (the "Software"), to deal
++# in the Software without restriction, including without limitation the rights
++# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++# copies of the Software, and to permit persons to whom the Software is
++# furnished to do so, subject to the following conditions:
++
++# The above copyright notice and this permission notice shall be included in all
++# copies or substantial portions of the Software.
++
++# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++# SOFTWARE.
++
++# Copyright (c) [2025] [Microsoft]
++# SPDX-License-Identifier: MIT
+ from .. import BACKEND
+ 
+ 
+@@ -19,3 +43,6 @@
+     from .conv_torchsparse import *
+ elif BACKEND == 'spconv':
+     from .conv_spconv import *
++
++elif BACKEND == 'metax':
++    from .conv_metax import *
+--- /dev/null
++++ b/trellis/modules/sparse/conv/conv_metax.py
+@@ -0,0 +1,119 @@
++"""Original KRSC submanifold convolution using genuine native torch GEMMs.
++
++Integer neighbour discovery runs on CPU. All learned features, weights, GEMMs,
++accumulation and outputs stay on their original device and retain their dtype.
++The original spconv Native order is centre GEMM, then ascending offset GEMMs
++with beta=1, then bias. No dense-grid approximation or omitted neighbours.
++"""
++
++import itertools
++import math
++import torch
++from torch import nn
++
++
++def _triple(value):
++    return tuple(value) if isinstance(value, (list, tuple)) else (value,) * 3
++
++
++def neighbour_pairs(coords, kernel, dilation):
++    rows = [tuple(v) for v in coords.detach().cpu().tolist()]
++    mapping = {row: idx for idx, row in enumerate(rows)}
++    if len(mapping) != len(rows):
++        raise ValueError("Submanifold coordinates must be unique")
++    if any(len(row) != 4 for row in rows):
++        raise ValueError("Expected original batch+XYZ coordinates")
++    pairs = []
++    for offset in itertools.product(*[range(k) for k in kernel]):
++        delta = tuple((offset[i] - kernel[i] // 2) * dilation[i] for i in range(3))
++        src = []
++        dest = []
++        for j, row in enumerate(rows):
++            neighbour = (row[0],) + tuple(row[i + 1] + delta[i] for i in range(3))
++            source = mapping.get(neighbour)
++            if source is not None:
++                src.append(source)
++                dest.append(j)
++        pairs.append(
++            (
++                torch.tensor(src, dtype=torch.long, device=coords.device),
++                torch.tensor(dest, dtype=torch.long, device=coords.device),
++            )
++        )
++    return pairs
++
++
++class NativeSubmanifoldConv(nn.Module):
++    def __init__(self, in_channels, out_channels, kernel, bias):
++        super().__init__()
++        self.weight = nn.Parameter(torch.empty(out_channels, *kernel, in_channels))
++        self.bias = nn.Parameter(torch.empty(out_channels)) if bias else None
++        nn.init.kaiming_uniform_(self.weight, a=math.sqrt(5))
++        if self.bias is not None:
++            bound = 1 / math.sqrt(in_channels * math.prod(kernel))
++            nn.init.uniform_(self.bias, -bound, bound)
++
++    def forward(self, feats, pairs):
++        if feats.dtype != self.weight.dtype or feats.device != self.weight.device:
++            raise ValueError("Keep original feature/weight device and precision")
++        weight = self.weight.reshape(self.weight.shape[0], -1, self.weight.shape[-1])
++        centre = weight.shape[1] // 2
++        out = torch.mm(feats, weight[:, centre, :].transpose(0, 1))
++        for k, (source, dest) in enumerate(pairs):
++            if k == centre or source.numel() == 0:
++                continue
++            updated = torch.addmm(
++                out.index_select(0, dest),
++                feats.index_select(0, source),
++                weight[:, k, :].transpose(0, 1),
++            )
++            out = out.index_copy(0, dest, updated)
++        if self.bias is not None:
++            out = out + self.bias
++        return out
++
++
++class SparseConv3d(nn.Module):
++    def __init__(
++        self,
++        in_channels,
++        out_channels,
++        kernel_size,
++        stride=1,
++        dilation=1,
++        padding=None,
++        bias=True,
++        indice_key=None,
++    ):
++        super().__init__()
++        self.kernel = _triple(kernel_size)
++        self.dilation = _triple(dilation)
++        if (
++            _triple(stride) != (1, 1, 1)
++            or padding is not None
++            or any(k % 2 != 1 for k in self.kernel)
++        ):
++            raise NotImplementedError(
++                "This explicit backend implements exact odd-kernel submanifold convolution; no fallback for different operations"
++            )
++        self.conv = NativeSubmanifoldConv(in_channels, out_channels, self.kernel, bias)
++        self.indice_key = indice_key
++
++    def forward(self, x):
++        key = ("metax_subm", self.kernel, self.dilation)
++        cached = x.get_spatial_cache(key)
++        if cached is None or cached["coords"] is not x.coords:
++            cached = {
++                "coords": x.coords,
++                "pairs": neighbour_pairs(x.coords, self.kernel, self.dilation),
++            }
++            x.register_spatial_cache(key, cached)
++        return x.replace(self.conv(x.feats, cached["pairs"]))
++
++
++class SparseInverseConv3d(nn.Module):
++    def __init__(self, *args, **kwargs):
++        super().__init__()
++        raise NotImplementedError(
++            "Official selected TRELLIS models use submanifold convolution; inverse convolution is not implemented here"
++        )
+--- /dev/null
++++ b/trellis/modules/sparse/metax_storage.py
+@@ -0,0 +1,28 @@
++"""Explicit MetaX storage for TRELLIS; no third-party sparse package alias."""
++
++import torch
++
++
++class SparseTensorData:
++    def __init__(self, feats, coords, stride=None, spatial_range=None, **kwargs):
++        self.F = feats
++        self.C = coords
++        self.stride = stride
++        self.spatial_range = spatial_range
++        self._caches = {}
++
++    @property
++    def coords(self):
++        return self.C
++
++    def dense(self):
++        extent = self.C[:, 1:].amax(0).tolist()
++        shape = [
++            int(self.C[:, 0].max()) + 1,
++            *self.F.shape[1:],
++            *[int(v) + 1 for v in extent],
++        ]
++        out = self.F.new_zeros(shape)
++        coord = self.C.long()
++        out[coord[:, 0], :, coord[:, 1], coord[:, 2], coord[:, 3]] = self.F
++        return out

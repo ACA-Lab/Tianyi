@@ -20,6 +20,7 @@ PYTHONPATHS = {
         )
     ),
     "partcrafter": "/opt/tianyi/partcrafter:/opt/tianyi/partcrafter/deps:/opt/tianyi/diffusers-0.37:/opt/tianyi/hunyuan3d2/geometry:/opt/tianyi/hunyuan3d2/deps",
+    "trellis_normal": "/opt/tianyi/trellis-muxic500:/opt/tianyi/trellis-muxic500/deps",
     "triposg": ":".join(
         (
             "/opt/tianyi/triposg",

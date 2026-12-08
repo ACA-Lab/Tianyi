@@ -54,3 +54,11 @@ A100.
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model hy3d_bench_2048
 ```
+
+TRELLIS Normal v0.1 uses the view-zero RGBA camera normal map of the same object.
+Both platforms use seed 42 and 12 steps in each sampling stage. The shared
+scorer measured Chamfer-L1 of 0.025109 on C500 and 0.025812 on A100.
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model trellis_normal
+```
