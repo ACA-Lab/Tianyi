@@ -187,6 +187,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openjourney_v4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model panorama_360_diffusion_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model papercut_sdxl
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ikea_instructions_xl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model photorealistic_fuen_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model paragon_v1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model paper_cut_diffusion

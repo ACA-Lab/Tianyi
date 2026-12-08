@@ -182,6 +182,7 @@ def main():
             "openjourney_v4",
             "panorama_360_diffusion_lora",
             "papercut_sdxl",
+            "ikea_instructions_xl",
             "paper_cut_diffusion",
             "pcm_sdxl_normalcfg_4step",
             "paragon_v1_0",
