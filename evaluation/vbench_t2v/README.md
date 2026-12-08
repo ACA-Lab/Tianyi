@@ -130,3 +130,9 @@ frame. [FastWan inference](../../tianyi/platforms/MUXI_C500/fastwan22_ti2v_5b_fu
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastwan22_ti2v_5b_fullattn
 ```
+
+LTX-Video 0.9.1 generates one 161-frame clip per prompt at 704 × 480 and 24 fps. The C500 evaluator computes background embeddings frame by frame and averages 16 VBench dimensions. [LTX-Video 0.9.1 inference](../../tianyi/platforms/MUXI_C500/ltx_video_0_9_1/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_video_0_9_1
+```
