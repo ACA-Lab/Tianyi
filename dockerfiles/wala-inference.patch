@@ -3,7 +3,7 @@
 @@ -1086 +1086,7 @@
 -        self.dinov2 = torch.hub.load("facebookresearch/dinov2", model_name, num_register_tokens=4, interpolate_antialias=False)
 +        self.dinov2 = torch.hub.load(
-+            os.environ["WALA_DINO_SOURCE"],
++            os.environ.get("WALA_DINO_SOURCE", "/opt/tianyi/mapanything/dinov2"),
 +            model_name,
 +            source="local",
 +            num_register_tokens=4,

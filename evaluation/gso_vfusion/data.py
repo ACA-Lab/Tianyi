@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -12,7 +13,7 @@ from evaluation.gso_geometry._dataset import GSO_SHA256, GSO_URL
 
 
 def prepare(output):
-    cache = Path.home() / ".cache/torch/gso"
+    cache = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch")) / "gso"
     cache.mkdir(parents=True, exist_ok=True)
     archive_path = gdown.cached_download(
         GSO_URL,

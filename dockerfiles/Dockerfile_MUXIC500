@@ -1203,3 +1203,19 @@ RUN root=/opt/tianyi/motionstreamer && mkdir -p "$root/src" \
         lightning-utilities==0.11.8 torchmetrics==1.4.3 matplotlib==3.10.9 \
         contourpy==1.3.2 cycler==0.12.1 fonttools==4.65.0 kiwisolver==1.5.1 \
         pyparsing==3.3.2 python-dateutil==2.9.0.post0
+
+ARG WALA_REVISION=bc2bdd91769e3269b8a51829711082afb5061d22
+COPY wala-inference.patch /tmp/wala-inference.patch
+COPY wala-NOTICE /opt/tianyi/wala/NOTICE
+RUN root=/opt/tianyi/wala \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AutodeskAILab/WaLa/tar.gz/$WALA_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE.md' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wala-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        spconv==2.3.8 cumm==0.8.2 ccimport==0.4.4 pccm==0.4.16 portalocker==3.1.1 \
+        pybind11==2.13.6 lark==1.2.2 pytorch-lightning==2.2.4 lightning-utilities==0.11.8 \
+        torchmetrics==1.4.3 pytorch-wavelets==1.3.0 PyWavelets==1.8.0 PyMCubes==0.1.6 \
+        cloudpathlib==0.20.0 backoff==2.2.1 fasteners==0.19 h5py==3.13.0 \
+        timm==0.9.16 einops==0.8.1 scipy==1.15.3 trimesh==4.5.3 pillow==11.3.0 \
+        ftfy==6.3.1 wcwidth==0.2.13 \
+    && rm /tmp/wala-inference.patch
