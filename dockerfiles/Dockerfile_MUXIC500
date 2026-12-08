@@ -1510,3 +1510,15 @@ RUN . /tmp/video-sources.env \
         curl -fsSL --retry 3 "https://raw.githubusercontent.com/madebyollin/taehv/$TAEHV_REVISION/$file" -o "$root/$file" || exit 1; \
     done \
     && rm /tmp/video-sources.env
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/bitdance \
+    && url="https://raw.githubusercontent.com/shallowdream204/BitDance/$BITDANCE_REVISION" \
+    && mkdir -p "$root/modeling/vision_head" "$root/modeling/vision_encoder" "$root/utils" \
+    && for file in modeling/t2i_pipeline.py modeling/utils.py modeling/vision_encoder/autoencoder.py \
+        modeling/vision_head/flow_head_parallel_x.py modeling/vision_head/sampling_x.py utils/fs.py LICENSE; do \
+        curl -fsSL --retry 3 "$url/$file" -o "$root/$file" || exit 1; \
+    done \
+    && touch "$root/modeling/__init__.py" "$root/utils/__init__.py" \
+    && rm /tmp/model-sources.env

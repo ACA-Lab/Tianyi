@@ -355,3 +355,9 @@ Stable Diffusion 3.5 Large was accepted on the full 553-prompt set. Its full-run
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_large --full
 ```
+
+BitDance-14B-64x runs the publisher’s binary diffusion sampler for the same 100 prompts and seeds as A100. [BitDance inference](../../tianyi/platforms/MUXI_C500/bitdance_14b_64x/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bitdance_14b_64x
+```

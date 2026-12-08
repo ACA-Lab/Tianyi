@@ -47,6 +47,7 @@ def main():
             "balloon_art_diffusion",
             "bernini_diffusers",
             "bizgen",
+            "bitdance_14b_64x",
             "boogu_image_01_turbo",
             "boogu_image_01_turbo_fp8",
             "boreal_qwen_image",
