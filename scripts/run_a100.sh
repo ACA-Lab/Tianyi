@@ -1243,8 +1243,8 @@ case "$profile" in
 esac
 image="tianyi:$profile"
 # Older local images can be reused by the profiles they already support.
-installed=$(docker image inspect -f "{{ with .Config.Labels }}{{ index . \"$required_label\" }}{{ end }}" "$image" 2>/dev/null || echo missing)
-if [[ "$installed" == missing || ( -n "$required_label" && "$installed" != "$required_value" ) ]]; then
+if ! installed=$(docker image inspect -f "{{ with .Config.Labels }}{{ index . \"$required_label\" }}{{ end }}" "$image" 2>/dev/null) ||
+    [[ -n "$required_label" && "$installed" != "$required_value" ]]; then
     published="ghcr.io/aca-lab/$image"
     docker pull "$published" >&2
     docker tag "$published" "$image"
