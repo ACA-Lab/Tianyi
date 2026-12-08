@@ -15,6 +15,7 @@ def main():
         "--model",
         choices=(
             "dip_imagenet",
+            "facm_stage2",
             "mar_base",
             "sit_redi_xl2",
             "sit_xl_internal_guidance",
