@@ -32,6 +32,7 @@ RUNTIMES = {
     "magictime": "--vbench-t2v",
     "mochi_1_transformer_42": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
+    "pyramid_flow_miniflux": "--vbench-cpu",
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
     "sana_video_2b_720p": "--vbench-t2v",
