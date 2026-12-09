@@ -3066,4 +3066,21 @@ RUN --mount=type=bind,source=cosmos-h-surgical_MLU590.patch,target=/tmp/cosmos-h
         --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
         torch==2.6.0+cpu torchvision==0.21.0+cpu numpy==1.26.4
 
+RUN --mount=type=bind,source=krea-realtime-fp8_MLU590.patch,target=/tmp/krea-realtime.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/krea-realtime \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/krea-ai/realtime-video/tar.gz/$KREA_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --exclude='*.whl' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/krea-realtime.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" --no-deps \
+        python-multipart==0.0.22 fastapi==0.116.1 msgpack==1.1.1 safetensors==0.8.0 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 sentencepiece==0.2.0 starlette==0.47.2 \
+    && curl -fsSL --retry 3 https://raw.githubusercontent.com/pytorch/vision/v0.21.0/torchvision/io/video.py -o /tmp/krea-video.py \
+    && echo 'b94f13a9879e4354e93836458f4ab242b4822c1c88cce3f9762ff73ebf5eb2d4  /tmp/krea-video.py' | sha256sum -c - \
+    && { printf '%s\n' 'import av' 'import numpy as np' 'import torch' 'import warnings' \
+          'from typing import Any, Dict, Optional' 'from torchvision.utils import _log_api_usage_once' ''; \
+         sed -n '43,175p' /tmp/krea-video.py; } > "$root/deps/krea_video_writer.py" \
+    && rm /tmp/krea-video.py
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
