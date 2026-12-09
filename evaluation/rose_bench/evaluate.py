@@ -114,7 +114,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def evaluate(work_dir, score_only, device):
+def evaluate(work_dir, score_only, device, *, inference=None):
     ids = [
         (category, f"example-{i}")
         for category, count in CATEGORY_COUNTS.items()
@@ -135,8 +135,11 @@ def evaluate(work_dir, score_only, device):
         )
     )
     if not score_only:
-        from tianyi.models.rose.infer import generate, load_pipeline
+        if inference is None:
+            from tianyi.models.rose.infer import generate, load_pipeline
 
+            inference = load_pipeline, generate
+        load_pipeline, generate = inference
         pipeline = load_pipeline()
 
     metric = lpips.LPIPS(net="alex", pretrained=True, version="0.1").to(device).eval()

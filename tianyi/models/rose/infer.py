@@ -19,7 +19,7 @@ from transformers import AutoTokenizer
 CONFIG = Path("/opt/tianyi/rose/configs/wan2.1/wan_civitai.yaml")
 
 
-def load_pipeline():
+def load_pipeline(device="cuda"):
     base = Path(
         snapshot_download(
             "alibaba-pai/Wan2.1-Fun-1.3B-InP",
@@ -55,7 +55,7 @@ def load_pipeline():
         clip_image_encoder=CLIPModel.from_pretrained(
             str(base / config["image_encoder_kwargs"]["image_encoder_subpath"])
         ),
-    ).to("cuda", torch.float16)
+    ).to(device, torch.float16)
 
 
 @torch.no_grad()
@@ -78,7 +78,7 @@ def generate(pipeline, video, mask, output, prompt="", seed=42, frame_count=17):
     save_videos_grid(result, str(output), fps=15)
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(
         description="Remove the masked region from a video with ROSE."
     )
@@ -92,7 +92,7 @@ def main():
     )
     args = parser.parse_args()
     generate(
-        load_pipeline(),
+        load_pipeline(device),
         args.video,
         args.mask,
         args.output,

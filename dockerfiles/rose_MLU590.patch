@@ -1,0 +1,39 @@
+--- a/rose/models/wan_transformer3d.py
++++ b/rose/models/wan_transformer3d.py
+@@ -11,7 +11,7 @@
+
+ import numpy as np
+ import torch
+-import torch.cuda.amp as amp
++import torch.mlu.amp as amp
+ import torch.nn as nn
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from diffusers.loaders.single_file_model import FromOriginalModelMixin
+@@ -69,7 +69,7 @@
+     """
+     half_dtypes = (torch.float16, torch.bfloat16)
+     assert dtype in half_dtypes
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type == 'mlu' and q.size(-1) <= 256
+
+     # params
+     b, lq, lk, out_dtype = q.size(0), q.size(1), k.size(1), q.dtype
+--- a/rose/models/wan_image_encoder.py
++++ b/rose/models/wan_image_encoder.py
+@@ -523,7 +523,7 @@
+         videos = self.transforms.transforms[-1](videos.mul_(0.5).add_(0.5))
+
+         # forward
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with torch.mlu.amp.autocast(dtype=self.dtype):
+             out = self.model.visual(videos, use_31_block=True)
+             return out
+
+--- a/rose/pipeline/pipeline_wan_fun_inpaint.py
++++ b/rose/pipeline/pipeline_wan_fun_inpaint.py
+@@ -682,4 +682,4 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype):
++                with torch.mlu.amp.autocast(dtype=weight_dtype):
+                     noise_pred = self.transformer(
+                         x=latent_model_input,
+                         context=prompt_embeds,
