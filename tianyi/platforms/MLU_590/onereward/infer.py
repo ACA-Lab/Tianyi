@@ -1,4 +1,4 @@
-"""Run the BF16 OneReward Fill model on MLU590."""
+"""Run OneReward Fill on MLU590."""
 
 import sys
 from functools import partial
@@ -34,7 +34,7 @@ def use_mlu_rotary_tables():
     transformer_flux.get_1d_rotary_pos_embed = on_device
 
 
-def main():
+def main(config=CONFIG):
     for package in ("deepspeed", "transformer_engine", "xformers"):
         sys.modules[package] = None
     from tianyi.models.image_to_image import run_cli
@@ -43,7 +43,7 @@ def main():
     torch.mlu.set_device(0)
     set_precision()
     use_mlu_rotary_tables()
-    run_cli(partial(load_pipeline, device="mlu:0"), edit, CONFIG, __doc__)
+    run_cli(partial(load_pipeline, device="mlu:0"), edit, config, __doc__)
 
 
 if __name__ == "__main__":
