@@ -145,6 +145,17 @@ RUN root=/opt/tianyi/gpt-image-edit \
     && curl -fsSL --retry 3 "https://codeload.github.com/wyhlovecpp/GPT-Image-Edit/tar.gz/$GPT_IMAGE_EDIT_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/univa' '*/README.md'
 
+ARG IC_CUSTOM_REVISION=660fd76463651420633c822ac117df0c9d55a31a
+COPY ic-custom-cpu-decode.patch /tmp/
+RUN root=/opt/tianyi/ic-custom \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/IC-Custom/tar.gz/$IC_CUSTOM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/src/ic_custom' '*/src/inference/inference.py' '*/LICENSE' '*/NOTICE' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/ic-custom-cpu-decode.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && rm /tmp/ic-custom-cpu-decode.patch
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fivebench \
     torchmetrics==1.4.3 lightning-utilities==0.11.8
 

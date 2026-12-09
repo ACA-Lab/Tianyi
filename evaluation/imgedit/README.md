@@ -108,6 +108,12 @@ Run [GPT-Image-Edit on C500](../../tianyi/platforms/MUXI_C500/gpt_image_edit/REA
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model gpt_image_edit
 ```
 
+Run [IC-Custom on C500](../../tianyi/platforms/MUXI_C500/ic_custom/README.md) with the position-free image-editing route and the same 50 source images as A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ic_custom
+```
+
 Run [InstructIR on C500](../../tianyi/platforms/MUXI_C500/instructir/README.md) at each source image's original resolution.
 
 ```sh
