@@ -1960,6 +1960,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/fancyvideo:/opt/tianyi/fancyvideo/deps:/opt/tianyi/nv-generate/deps:/workspace)
         shift
         ;;
+    --wavedit|--wavedit-prepare)
+        runtime=(-e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
+            -e ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/wavedit:/opt/tianyi/wavedit/deps:/opt/tianyi/wavedit/medicalnet:/opt/tianyi/nv-generate/deps:/workspace)
+        if [ "$1" = --wavedit-prepare ]; then
+            devices=()
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e WAVEDIT_NA_BACKEND=torch -e K_DIFFUSION_USE_COMPILE=1)
+        fi
+        shift
+        ;;
     --nv-generate)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8

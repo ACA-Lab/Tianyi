@@ -2923,4 +2923,29 @@ RUN --mount=type=bind,source=bernini-diffusers_MLU590.patch,target=/tmp/bernini.
         | tar xz -C "$root/veomni" --strip-components=1 --wildcards '*/LICENSE' '*/veomni' \
     && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" decord==0.6.0
 
+ARG WAVEDIT_REVISION=8718f5cd8f22f6f286c2361315aee6b563b62cc2
+ARG MEDICALNET_REVISION=20f76aaab5cac8056eaf50b79ed97c09dbfbd3bd
+ARG SYNTHSTRIP_REVISION=cf4bccf24875a47245b4df9fc9372d0f1c3d784f
+ARG SURFA_REVISION=ca4e26317d3556776268ede7de20752743bf49a2
+RUN --mount=type=bind,source=wavedit_MLU590.patch,target=/tmp/wavedit.patch \
+    --mount=type=bind,source=wavedit-sampling.patch,target=/tmp/wavedit-sampling.patch \
+    root=/opt/tianyi/wavedit \
+    && source="WaveDiT-$WAVEDIT_REVISION" \
+    && medical="MedicalNet-$MEDICALNET_REVISION" \
+    && mkdir -p "$root/medicalnet" "$root/synthstrip" "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/sisinflab/WaveDiT/tar.gz/$WAVEDIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/wavedit" "$source/scripts/generate.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wavedit.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wavedit-sampling.patch \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent/MedicalNet/tar.gz/$MEDICALNET_REVISION" \
+        | tar xz -C "$root/medicalnet" --strip-components=1 "$medical/LICENSE" "$medical/models/resnet.py" \
+    && mv "$root/medicalnet/models/resnet.py" "$root/medicalnet/resnet.py" \
+    && source="https://raw.githubusercontent.com/freesurfer/freesurfer/$SYNTHSTRIP_REVISION" \
+    && curl -fsSL --retry 3 "$source/mri_synthstrip/mri_synthstrip" -o "$root/synthstrip/mri_synthstrip.py" \
+    && curl -fsSL --retry 3 "$source/LICENSE.txt" -o "$root/synthstrip/LICENSE.txt" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        antspyx==0.6.1 PyWavelets==1.8.0 xxhash==3.5.0 statsmodels==0.14.5 patsy==1.0.1 \
+        scipy==1.15.3 pandas==2.2.3 matplotlib==3.10.9 pillow==12.3.0 \
+        "https://codeload.github.com/freesurfer/surfa/tar.gz/$SURFA_REVISION"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
