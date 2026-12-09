@@ -56,5 +56,7 @@
     "--async-offload",
     "1"
   ],
+  "vbench_decoded_frames": 25,
+  "vbench_i2v_disable_custom_tf32": true,
   "vbench_i2v_metric": "vbench_i2v_macro_mean_10_15sample_proxy"
 }

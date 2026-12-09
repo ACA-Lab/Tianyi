@@ -69,10 +69,11 @@ def api(path, payload=None):
 
 
 @contextmanager
-def comfy_server(work, args, *, legacy=False):
+def comfy_server(work, args, *, legacy=False, server_module=None):
+    entry = ["-m", server_module] if server_module else [COMFY / "main.py"]
     command = [
         sys.executable,
-        COMFY / "main.py",
+        *entry,
         "--disable-auto-launch",
         "--listen",
         "127.0.0.1",
@@ -307,6 +308,7 @@ def run_image_workflow(
     configure_input=None,
     copy_input=False,
     restart_server=False,
+    server_module=None,
     prompt_key="text",
     seed_field="noise_seed",
     seed_nodes=("12",),
@@ -344,6 +346,7 @@ def run_image_workflow(
                             work,
                             config["server_args"],
                             legacy=config.get("legacy_server", False),
+                            server_module=server_module,
                         )
                     )
                 if configure_input:

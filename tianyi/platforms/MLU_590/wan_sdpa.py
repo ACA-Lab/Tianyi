@@ -12,7 +12,16 @@ ADAPTIVE_WORKSPACE = (
 
 
 def query_chunked_sdpa(
-    q, k, v, attn_mask=None, dropout_p=0.0, is_causal=False, **kwargs
+    q,
+    k,
+    v,
+    attn_mask=None,
+    dropout_p=0.0,
+    is_causal=False,
+    *,
+    attention=scaled_dot_product_attention,
+    score_multiplier=2,
+    **kwargs,
 ):
     options = {"dropout_p": dropout_p, "is_causal": is_causal, **kwargs}
     if (
@@ -30,10 +39,10 @@ def query_chunked_sdpa(
         or dropout_p
         or is_causal
     ):
-        return scaled_dot_product_attention(q, k, v, attn_mask=attn_mask, **options)
+        return attention(q, k, v, attn_mask=attn_mask, **options)
 
     batch, heads, tokens, _ = q.shape
-    bytes_per_query = 2 * batch * heads * k.shape[-2] * q.element_size()
+    bytes_per_query = score_multiplier * batch * heads * k.shape[-2] * q.element_size()
     if (
         tokens <= 64
         or tokens * bytes_per_query <= 1 << 30
@@ -43,7 +52,7 @@ def query_chunked_sdpa(
             and attn_mask.shape[-2] not in (1, tokens)
         )
     ):
-        return scaled_dot_product_attention(q, k, v, attn_mask=attn_mask, **options)
+        return attention(q, k, v, attn_mask=attn_mask, **options)
 
     budget = 6 << 30
     if ADAPTIVE_WORKSPACE:
@@ -51,7 +60,7 @@ def query_chunked_sdpa(
         budget = max(1 << 29, min(4 << 30, free // 5))
     chunk = max(64, min(tokens, budget // bytes_per_query)) // 64 * 64
     if chunk >= tokens:
-        return scaled_dot_product_attention(q, k, v, attn_mask=attn_mask, **options)
+        return attention(q, k, v, attn_mask=attn_mask, **options)
 
     output = torch.empty_like(q, memory_format=torch.contiguous_format)
     while True:
@@ -64,7 +73,7 @@ def query_chunked_sdpa(
                 query = q[..., start:stop, :]
                 if not ADAPTIVE_WORKSPACE:
                     query = query.contiguous()
-                output[..., start:stop, :] = scaled_dot_product_attention(
+                output[..., start:stop, :] = attention(
                     query, k, v, attn_mask=mask, **options
                 )
             return output
