@@ -7,13 +7,16 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+EVALUATION = {
+    "photomaker_v2": ("photomaker", []),
+    "instantid": ("instantid", ["--bootstrap-seed", "899", "--native-normalization"]),
+    "kolors_faceid_plus": ("kolors_faceid_plus", ["--bootstrap-seed", "2049"]),
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--model", choices=("photomaker_v2", "instantid"), required=True
-    )
+    parser.add_argument("--model", choices=EVALUATION, required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = (args.output_dir or Path("outputs") / args.model).resolve()
@@ -27,12 +30,7 @@ def main():
         else (ROOT / "tianyi/models" / args.model / "config.json")
     )
     pack = json.loads(config.read_text())["face_model"]
-    prompt_style = "instantid" if args.model == "instantid" else "photomaker"
-    score_options = (
-        ["--bootstrap-seed", "899", "--native-normalization"]
-        if args.model == "instantid"
-        else []
-    )
+    prompt_style, score_options = EVALUATION[args.model]
     subprocess.run(
         [
             *launcher,

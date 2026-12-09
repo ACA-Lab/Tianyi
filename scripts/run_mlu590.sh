@@ -394,6 +394,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/pid/deps:/opt/tianyi/flux2:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --kolors-faceid-plus)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e NO_ALBUMENTATIONS_UPDATE=1
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/kolors-inpaint:/opt/tianyi/pid/deps:/opt/tianyi/liveportrait/deps:/workspace)
+        shift
+        ;;
     --kolors-inpaint)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
