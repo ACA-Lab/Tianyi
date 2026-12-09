@@ -3083,4 +3083,15 @@ RUN --mount=type=bind,source=krea-realtime-fp8_MLU590.patch,target=/tmp/krea-rea
          sed -n '43,175p' /tmp/krea-video.py; } > "$root/deps/krea_video_writer.py" \
     && rm /tmp/krea-video.py
 
+RUN --mount=type=bind,source=shotstream-inference.patch,target=/tmp/shotstream-inference.patch \
+    --mount=type=bind,source=shotstream_MLU590.patch,target=/tmp/shotstream_MLU590.patch \
+    root=/opt/tianyi/shotstream \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 https://codeload.github.com/KlingAIResearch/ShotStream/tar.gz/c6a11719ee8ac203ee20afc27056446fe25cef86 \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/model' '*/pipeline' '*/utils' '*/wan' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/shotstream-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/shotstream_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

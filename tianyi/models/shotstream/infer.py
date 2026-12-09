@@ -22,14 +22,14 @@ def prepare_shot(prompt, frames):
         [
             {
                 "global_captions": [""],
-                "shots_captions": [[f"shot0:{prompt}"]],
+                "shots_captions": [[[f"shot0:{prompt}"]]],
                 "shot_flag": [0] * (2 * frames - 1),
             }
         ]
     )
 
 
-def load_pipeline(config, workspace):
+def load_pipeline(config, workspace, *, device=0):
     base = Path(snapshot_download(**config["base"]))
     checkpoint = hf_hub_download(**config["checkpoint"])
     wan_models = workspace / "wan_models"
@@ -39,7 +39,9 @@ def load_pipeline(config, workspace):
     )
     os.chdir(workspace)
     set_seed(42)
-    pipeline = CausalInferenceArPipeline(OmegaConf.create(config["sampling"]), device=0)
+    pipeline = CausalInferenceArPipeline(
+        OmegaConf.create(config["sampling"]), device=device
+    )
     weights = torch.load(checkpoint, map_location="cpu", weights_only=True)
     pipeline.generator.load_state_dict(weights["generator"], strict=True)
     return pipeline.to(dtype=torch.bfloat16)

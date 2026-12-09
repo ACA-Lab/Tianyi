@@ -2542,6 +2542,12 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
+    --shotstream)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/shotstream:/opt/tianyi/shotstream/deps:/opt/tianyi/comfy-ltx-av17:/workspace)
+        shift
+        ;;
     --stepvideo-t2v)
         IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1,2,3}"
         if [[ "${#cards[@]}" -ne 4 ]]; then
