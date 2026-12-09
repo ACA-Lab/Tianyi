@@ -2796,6 +2796,15 @@ RUN --mount=type=bind,source=fastvideo_MLU590.patch,target=/tmp/fastvideo_MLU590
 RUN mkdir -p /opt/tianyi/joyai-image-edit \
     && ln -s /opt/tianyi/flux2/accelerate* /opt/tianyi/imgedit/peft* /opt/tianyi/joyai-image-edit/
 
+ARG PUSA_V1_REVISION=8a8c4f523a0cadb94ab7c9f1e0620a4847b92991
+RUN --mount=type=bind,source=pusa-wan22_MLU590.patch,target=/tmp/pusa-wan22_MLU590.patch \
+    root=/opt/tianyi/pusa-wan22 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Yaofang-Liu/Pusa-VidGen/tar.gz/$PUSA_V1_REVISION" -o /tmp/pusa-wan22.tgz \
+    && tar -xzf /tmp/pusa-wan22.tgz -C "$root" --strip-components=2 --exclude='*/__pycache__' --wildcards '*/PusaV1/diffsynth' \
+    && tar -xzf /tmp/pusa-wan22.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' \
+    && rm /tmp/pusa-wan22.tgz \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/pusa-wan22_MLU590.patch
+
 RUN --mount=type=bind,source=pyramid-flow_MLU590.patch,target=/tmp/pyramid-flow_MLU590.patch \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/pyramid-flow && mkdir -p "$root" \
