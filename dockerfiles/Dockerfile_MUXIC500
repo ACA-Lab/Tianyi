@@ -191,7 +191,9 @@ RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13
     && rm /tmp/comfyui-0.37.tar.gz /tmp/comfyui-gguf.tar.gz /tmp/layerstyle.env /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-0.37 \
     av==17.0.0 comfy-kitchen==0.2.35 comfy-aimdo==0.5.5 simpleeval==1.0.3 blake3==1.0.8 \
-    gguf==0.13.0 kornia==0.7.2 kornia-rs==0.1.9
+    gguf==0.13.0 kornia==0.7.2 kornia-rs==0.1.9 \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-0.37 \
+    --index-url https://download.pytorch.org/whl/cpu torchaudio==2.8.0+cpu
 
 RUN node=/opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode \
     && depth=/opt/tianyi/ltx097-depth-nodes \
@@ -1312,7 +1314,8 @@ ARG COMFYUI_V037_REVISION=73c9bad4d21e7addbe1d13bc92eee0f1431b017d
 RUN root=/opt/ComfyUI-v0.37.0 \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_V037_REVISION" \
-        | tar -xz -C "$root" --strip-components=1
+        | tar -xz -C "$root" --strip-components=1 \
+    && ln -s /opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode "$root/custom_nodes/LTXVideoDecode"
 
 ARG PIXNERD_REVISION=6da060bd4b11a4a0ac2443a31b79701090e23c23
 RUN root=/opt/tianyi/pixnerd && mkdir -p "$root" \
