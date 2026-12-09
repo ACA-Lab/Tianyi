@@ -435,3 +435,10 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_anime_style_large
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model quantstack_qwen_image_distill_q6_k
 ```
+
+SD VAE FT-EMA Original uses the same SD1.5 and OpenAI CLIP checkpoints as the
+A100 replay. Both runs scored 0.61875 on the same 100 prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_vae_ft_ema_original
+```

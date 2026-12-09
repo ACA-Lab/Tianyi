@@ -276,6 +276,7 @@ def main():
             "sdxl_perturbed_attention_guidance",
             "segmind_vega_rt",
             "silicon29",
+            "sd_vae_ft_ema_original",
             "sdxl_base_0_9",
             "sdxl_dpo_turbo",
             "sdxl_flash",
