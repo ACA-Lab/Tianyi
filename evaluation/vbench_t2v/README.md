@@ -159,6 +159,14 @@ FastWan QAD 1.3B generates 81 frames per prompt at 832 × 480 and 16 fps. The C5
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastwan_qad_1_3b
 ```
 
+Wan2.1 T2V LightX2V Step Distill uses the same 15 prompts and seeds,
+81 frames at 16 fps, and four DMD2 steps on C500. The archived C500 score was
+0.683502. [LightX2V inference](../../tianyi/platforms/MUXI_C500/wan21_t2v_lightx2v_distill/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_lightx2v_distill
+```
+
 Hotshot-XL generates eight frames at 672 × 384 and 8 fps for each of the 15 prompts. Its evaluator scores all 16 VBench dimensions. [Hotshot-XL inference](../../tianyi/platforms/MUXI_C500/hotshot_xl/README.md)
 
 ```sh

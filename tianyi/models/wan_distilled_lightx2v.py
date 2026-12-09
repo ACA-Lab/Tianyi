@@ -9,7 +9,7 @@ from lightx2v import LightX2VPipeline
 from tianyi.models.video_diffusion import read_requests
 
 
-def generate(config_path, *, save_video=None):
+def generate(config_path, *, save_video=None, sampling_overrides=None):
     config = json.loads(config_path.read_text())
     image_conditioned = config["pipeline"]["task"] == "i2v"
     requests = read_requests(__doc__, image_conditioned=image_conditioned)
@@ -28,7 +28,8 @@ def generate(config_path, *, save_video=None):
         pipe.enable_lora(adapters)
     if "denoiser" in config:
         pipe.startup_config["dit_original_ckpt"] = str(root / config["denoiser"])
-    pipe.create_generator(**config["sampling"])
+    sampling = {**config["sampling"], **(sampling_overrides or {})}
+    pipe.create_generator(**sampling)
     for request in requests:
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)

@@ -29,6 +29,7 @@ FRAMES = {
     "wan21_fun_v11_14b_control": 49,
     "wan21_native_t2v_1_3b": 81,
     "wan21_t2v_1_3b": 81,
+    "wan21_t2v_lightx2v_distill": 81,
     "wan22_fun_a14b_reward_loras": 81,
     "wan22_vace_fun_a14b": 81,
     "zeroscope_v2_576w": 24,
@@ -47,6 +48,7 @@ METRICS = {
     "ltx_video_0_9_1": "vbench_macro_mean_16",
     "wan21_fun_1_3b_inp": "vbench_macro_mean_16",
     "wan21_fun_v11_14b_control": "vbench_macro_mean_16",
+    "wan21_t2v_lightx2v_distill": "vbench_macro_mean_16",
     "wan22_vace_fun_a14b": "vbench_macro_mean_16",
 }
 
