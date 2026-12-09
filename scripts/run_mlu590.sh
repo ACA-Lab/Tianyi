@@ -1964,6 +1964,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --fastwan-qad)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e FASTVIDEO_NATIVE_MLU=1 -e FASTVIDEO_ATTENTION_BACKEND=TORCH_SDPA
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=1 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/fastvideo/deps:/opt/tianyi/fastvideo:/workspace)
+        shift
+        ;;
     --comfy-flux2-lcs)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
@@ -2266,13 +2274,17 @@ case "${1:-}" in
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --vbench-t2v|--vbench-t2v-clip|--vbench-t2v-native-warp)
+    --vbench-t2v|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread)
         tf32=0
+        threads=8
+        if [ "$1" = --vbench-t2v-single-thread ]; then
+            threads=1
+        fi
         if [ "$1" = --vbench-t2v-clip ]; then
             tf32=1
         fi
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
-            -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE="$tf32" -e OMP_NUM_THREADS=8)
+            -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE="$tf32" -e OMP_NUM_THREADS="$threads")
         if [ "$1" = --vbench-t2v-native-warp ]; then
             runtime+=(-e TIANYI_VBENCH_AMT_ALIGN_CORNERS=1 -e MKL_NUM_THREADS=8)
         fi

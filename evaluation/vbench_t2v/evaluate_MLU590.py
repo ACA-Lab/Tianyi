@@ -15,6 +15,7 @@ RUNTIMES = {
     "boreal_hl_v1": "--vbench-t2v",
     "calcuis_ltxv_096_dev_f16": "--vbench-t2v",
     "fable5_ltx": "--vbench-t2v",
+    "fastwan_qad_1_3b_sa2": "--vbench-t2v-single-thread",
     "fast_hunyuan": "--vbench-t2v",
     "fast_hunyuan_q4_0": "--vbench-t2v",
     "hunyuan_video15_480p_t2v": "--vbench-t2v-native-warp",

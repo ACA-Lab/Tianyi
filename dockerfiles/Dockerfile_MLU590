@@ -2770,4 +2770,15 @@ RUN --mount=type=bind,source=comfyui-flux2-lcs_MLU590.patch,target=/tmp/comfyui-
     && rm /tmp/flux2-multigpu.tar.gz /tmp/flux2-lcs.tar.gz \
     && patch --fuzz=0 -p1 -d /opt/ComfyUI-LTX < /tmp/comfyui-flux2-lcs_MLU590.patch
 
+RUN --mount=type=bind,source=fastvideo_MLU590.patch,target=/tmp/fastvideo_MLU590.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/fastvideo && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --retry-all-errors --max-time 120 \
+        "https://codeload.github.com/hao-ai-lab/FastVideo/tar.gz/$FASTWAN_FULL_REVISION" -o /tmp/fastvideo.tar.gz \
+    && tar -xzf /tmp/fastvideo.tar.gz --strip-components=1 -C "$root" --wildcards '*/fastvideo' '*/LICENSE' \
+    && rm /tmp/fastvideo.tar.gz \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/fastvideo_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        cloudpickle==3.1.2 remote-pdb==2.1.0 imageio==2.37.4 imageio-ffmpeg==0.6.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
