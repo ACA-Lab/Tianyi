@@ -5,6 +5,6 @@ tianyi/models/kiwi_edit_5b/run.sh --video /outputs/input.mp4 --prompt "Make the 
 python3 -m evaluation.kiwi_loveu.evaluate
 ```
 
-The archived A100 run used 50 steps, guidance 5.0, BF16, and tiled VAE decoding. It used the target captions as prompts, kept the source FPS, and passed either 29 or 81 frames per video. [Author checkpoint and pipeline](https://huggingface.co/linyq/kiwi-edit-5b-instruct-reference-diffusers/tree/2760d8197b6bdb49181bce8cceb2da781568b766)
+The archived A100 run used 50 steps in BF16 and passed `guidance_scale=5.0` and `tiled=True`. The pinned pipeline uses positive-prompt conditioning and the VAE's default decoding path. It used the target captions as prompts, kept the source FPS, and passed either 29 or 81 frames per video. [Author checkpoint and pipeline](https://huggingface.co/linyq/kiwi-edit-5b-instruct-reference-diffusers/tree/2760d8197b6bdb49181bce8cceb2da781568b766)
 
 The 15-video LOVEU subset scored **19.243878913111804** on PickScore v1. [Evaluation protocol](../../../evaluation/kiwi_loveu/README.md)

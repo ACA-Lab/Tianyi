@@ -28,9 +28,9 @@ def videos(fixtures):
         yield row, [Image.fromarray(frame.numpy()) for frame in frames]
 
 
-def score_pickscore(config, fixtures):
+def score_pickscore(config, fixtures, device="cuda"):
     processor = AutoProcessor.from_pretrained(**config["pickscore_processor"])
-    model = AutoModel.from_pretrained(**config["pickscore"]).to("cuda").eval()
+    model = AutoModel.from_pretrained(**config["pickscore"]).to(device).eval()
     results = []
     for row, frames in videos(fixtures):
         text = processor(
@@ -39,7 +39,7 @@ def score_pickscore(config, fixtures):
             truncation=True,
             max_length=77,
             return_tensors="pt",
-        ).to("cuda")
+        ).to(device)
         embedding = model.get_text_features(**text).float()
         embedding = embedding / embedding.norm(dim=-1, keepdim=True)
         scale = model.logit_scale.exp().float()
@@ -51,7 +51,7 @@ def score_pickscore(config, fixtures):
                 truncation=True,
                 max_length=77,
                 return_tensors="pt",
-            ).to("cuda")
+            ).to(device)
             features = model.get_image_features(**inputs).float()
             features = features / features.norm(dim=-1, keepdim=True)
             frame_scores.extend((scale * (embedding @ features.T)[0]).cpu().tolist())
@@ -65,11 +65,11 @@ def score_pickscore(config, fixtures):
     return results
 
 
-def score_clip(config, fixtures):
+def score_clip(config, fixtures, device="cuda"):
     processor = AutoProcessor.from_pretrained(**config["clip"])
     model = (
         CLIPModel.from_pretrained(**config["clip"], use_safetensors=True)
-        .to("cuda")
+        .to(device)
         .eval()
     )
     results = []
@@ -80,9 +80,9 @@ def score_clip(config, fixtures):
             images=frames,
             return_tensors="pt",
             padding=True,
-        ).to("cuda")
+        ).to(device)
         text_logit = float(model(**inputs).logits_per_image.float().mean().cpu())
-        pixels = processor(images=frames, return_tensors="pt").to("cuda")
+        pixels = processor(images=frames, return_tensors="pt").to(device)
         features = normalize(model.get_image_features(**pixels).float(), dim=-1)
         similarity = (features @ features.T).cpu().numpy()
         count = len(frames)
@@ -101,9 +101,9 @@ def score_clip(config, fixtures):
 
 
 @torch.inference_mode()
-def score(config, fixtures):
-    picked = score_pickscore(config, fixtures)
-    clip = score_clip(config, fixtures)
+def score(config, fixtures, device="cuda"):
+    picked = score_pickscore(config, fixtures, device)
+    clip = score_clip(config, fixtures, device)
     samples = [{**a, **b} for a, b in zip(picked, clip, strict=True)]
     metrics = (
         "pickscore",
@@ -125,4 +125,9 @@ if __name__ == "__main__":
     parser.add_argument("stage", choices=["prepare", "score"])
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     fixtures = json.loads(Path(loveu.__file__).with_name("fixtures.json").read_text())
-    {"prepare": prepare, "score": score}[parser.parse_args().stage](config, fixtures)
+    parser.add_argument("--device", default="cuda")
+    args = parser.parse_args()
+    if args.stage == "prepare":
+        prepare(config, fixtures)
+    else:
+        score(config, fixtures, args.device)
