@@ -1917,6 +1917,14 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --comfy-firered-gguf)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
+            -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy -e TIANYI_MLU_QUANTSTACK_NO_TF32=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-gguf:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --comfy-flux2-edit|--comfy-flux2-edit-native)
         runtime=(--device "/dev/cambricon_ipcm$card"
             --device /dev/cambricon_gdr -e TIANYI_MLU_LTX_CNNL_TF32=1

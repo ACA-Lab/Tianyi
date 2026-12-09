@@ -2699,4 +2699,11 @@ RUN --mount=type=bind,source=comfy-qwen-edit_MLU590.patch,target=/tmp/comfy-qwen
         | tar -xz -C "$root" --strip-components=1 \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/comfy-qwen-edit_MLU590.patch
 
+ARG FIRERED_CALCUIS_REVISION=1818d232977ab68e01ba788669a01be3763c4a7f
+RUN nodes=/opt/tianyi/firered-gguf/custom_nodes \
+    && mkdir -p "$nodes/calcuis-gguf" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/calcuis/gguf/tar.gz/$FIRERED_CALCUIS_REVISION" \
+        | tar -xz --strip-components=1 -C "$nodes/calcuis-gguf" \
+    && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF "$nodes/ComfyUI-GGUF"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
