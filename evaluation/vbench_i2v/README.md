@@ -134,6 +134,12 @@ HunyuanVideo 1.5 Q4_K_S generates 121 frames at 1280 × 720 and 24 fps per condi
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model hunyuan_video15_720p_i2v_q4_k_s
 ```
 
+LTXV 0.9 Q4_K_M generates 97 frames at 768 × 512 and 24 fps for each reference image. The C500 evaluator scores the same ten VBench-I2V dimensions as A100. [LTXV inference](../../tianyi/platforms/MUXI_C500/ltxv_09_q4_k_m/README.md)
+
+~~~sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_09_q4_k_m
+~~~
+
 Video-As-Prompt CogVideoX-5B pairs each condition image with the same publisher reference clip and writes 49 frames at 720 × 480 and 16 fps. Both launchers compute the ten VBench-I2V dimensions with TF32 disabled in the judges. [CogVideoX inference](../../tianyi/platforms/MUXI_C500/video_as_prompt_cogvideox_5b/README.md)
 
 ```sh

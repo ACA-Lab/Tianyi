@@ -22,6 +22,7 @@ def main():
             "ltx097_depth_control",
             "ltx23_distilled_diffusers_i2v",
             "ltx_audio_reactive",
+            "ltxv_09_q4_k_m",
             "mova_360p",
             "phantom_wan_1_3b",
             "remade_deflate",
