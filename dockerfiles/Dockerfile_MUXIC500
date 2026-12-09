@@ -2155,3 +2155,11 @@ RUN . /tmp/ip-adapter.env \
     done \
     && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE" \
     && rm /tmp/ip-adapter.env
+
+ARG ZETA_COMFYUI_REVISION=db9e6edfa1604be0b1f738b2f67495b46cee5a8c
+COPY zeta-chroma-pixel.patch /tmp/
+RUN root=/opt/ComfyUI-Zeta-Chroma && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$ZETA_COMFYUI_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/zeta-chroma-pixel.patch \
+    && rm /tmp/zeta-chroma-pixel.patch

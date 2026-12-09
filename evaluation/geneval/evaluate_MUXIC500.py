@@ -362,6 +362,7 @@ def main():
             "z_image_fun_distill_4step",
             "z_image_turbo",
             "z_image_turbo_sdnq_uint4",
+            "zeta_chroma_dino_distance",
             "zipatrious_xl_v1_0b",
         ),
     )
