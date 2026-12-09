@@ -1949,6 +1949,13 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
+    --comfy-scail-preview)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e TIANYI_COMFY_ROOT=/opt/tianyi/pig-encoder/comfy
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            -e PYTHONPATH=/opt/tianyi/gguf017:/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --comfy-wan-s2v)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1
