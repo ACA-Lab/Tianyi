@@ -1146,6 +1146,17 @@ RUN root=/opt/tianyi/lumen && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/Lumen/tar.gz/$LUMEN_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth"
 
+ARG ROSE_REVISION=6be41c5420bf331c6d491277d5a6feaf9b3a779a
+COPY rose-muxic500.patch /tmp/rose-muxic500.patch
+RUN root=/opt/tianyi/rose \
+    && source="ROSE-$ROSE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/ROSE/tar.gz/$ROSE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/rose" "$source/configs/wan2.1/wan_civitai.yaml" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" transformers==4.53.3 \
+    && patch -l --fuzz=0 -p1 -d "$root/deps" < /tmp/rose-muxic500.patch \
+    && rm /tmp/rose-muxic500.patch
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6
 
 ARG COMFY_SDNQ_REVISION=911fe65f103870901e41058e1cd5b9bdcb85bf11
