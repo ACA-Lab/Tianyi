@@ -44,6 +44,7 @@ def main(
         "texture2albedo_v2",
         "flux2_klein_9b_nvfp4_edit",
         "flux2_klein_base_4b_edit",
+        "unsloth_flux2_klein_base_4b_gguf",
         "flux2_klein_base_4b_nvfp4_edit",
         "flux2_klein_base_9b_edit",
         "flux2_klein_base_9b_nvfp4_edit",
@@ -135,6 +136,7 @@ def main(
             "fuse_it_kontext_lora",
             "quantstack_kontext_gguf",
             "vantage_qwen_image_edit_2511_gguf",
+            "unsloth_flux2_klein_base_4b_gguf",
         ):
             judge_device_map = "auto"
         judge = [
@@ -208,6 +210,7 @@ if __name__ == "__main__":
             "unsloth_kontext_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "quantstack_kontext_gguf": "/opt/tianyi/transformers-4.57",
             "vantage_qwen_image_edit_2511_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "unsloth_flux2_klein_base_4b_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "instantx_qwen_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "joyai_image_edit_plus_comfyui": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "fibo_edit_rmbg": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

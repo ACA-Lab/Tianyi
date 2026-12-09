@@ -497,3 +497,9 @@ Run [vantagewithai Qwen-Image-Edit-2511 GGUF on C500](../../tianyi/platforms/MUX
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model vantage_qwen_image_edit_2511_gguf
 ```
+
+Run [Unsloth FLUX.2 Klein Base 4B GGUF on C500](../../tianyi/platforms/MUXI_C500/unsloth_flux2_klein_base_4b_gguf/README.md) on the same 50 edits, with the Klein workflow and its original image conditioning.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unsloth_flux2_klein_base_4b_gguf
+```
