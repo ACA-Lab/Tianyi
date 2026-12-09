@@ -34,18 +34,20 @@ bash tianyi/models/quantstack_qwen_image_q6_k/run.sh \
 
 ### Image editing
 
-Edit the bundled bench image with [FLUX.2 Klein Base 4B](tianyi/models/flux2_klein_base_4b_edit/README.md).
+Edit the bundled [castle image](docs/examples/castle.jpg) with [FLUX.2 Klein Base 4B](tianyi/models/flux2_klein_base_4b_edit/README.md).
 
 ```bash
 bash tianyi/models/flux2_klein_base_4b_edit/run.sh \
-  --image /workspace/docs/examples/bench.jpg \
-  --prompt 'Turn the wooden park bench and its surroundings into a clay animation still' \
+  --image /workspace/docs/examples/castle.jpg \
+  --prompt 'Transfer the image into a hand-sculpted claymation style.' \
   --seed 42 --output /outputs/edited.png
 ```
 
+<img src="docs/examples/flux-clay.jpg" width="280" alt="FLUX.2 output showing the castle as a hand-sculpted clay scene">
+
 ### Image to video
 
-Use the same bench image as the first frame for [LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md).
+Use the bundled [bench image](docs/examples/bench.jpg) as the first frame for [LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md).
 
 ```bash
 bash tianyi/models/ltx23_distilled_diffusers_i2v/run.sh \
@@ -53,6 +55,10 @@ bash tianyi/models/ltx23_distilled_diffusers_i2v/run.sh \
   --prompt 'The camera slowly moves toward a wooden park bench as leaves sway in the background' \
   --seed 42 --output /outputs/clip.mp4
 ```
+
+The archived VBench run shows a bear holding a fish. [Preview source](docs/examples/README.md)
+
+<img src="docs/examples/ltx-distilled.gif" width="384" alt="LTX-2.3 output video of a bear holding a fish">
 
 ### Multi-view 3D
 
@@ -64,7 +70,9 @@ bash tianyi/models/vggt_1b/run.sh \
   --output /outputs/cameras.npz
 ```
 
-<img src="docs/examples/kitchen-00.jpg" width="225" alt="Toy bulldozer, first camera view"> <img src="docs/examples/kitchen-08.jpg" width="225" alt="Toy bulldozer, second camera view">
+The plot shows eight cameras estimated by VGGT in an archived CO3D run. [Download the camera parameters](docs/examples/vggt-camera-poses.npz)
+
+<img src="docs/examples/vggt-camera-poses.png" width="390" alt="Eight camera poses estimated by VGGT plotted in 3D">
 
 [Image sources and license](docs/examples/README.md)
 

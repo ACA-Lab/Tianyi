@@ -1,6 +1,7 @@
-# Quick Start images
+# Quick Start inputs and outputs
 
-- `bench.jpg` is a Tianyi-generated example from the Qwen-Image Q6_K run for the GenEval prompt “a photo of a bench” with seed 42. [Model guide](../../tianyi/models/quantstack_qwen_image_q6_k/README.md)
+- `bench.jpg` shows the Qwen-Image Q6_K output for the GenEval prompt “a photo of a bench” with seed 42. The image also serves as the Quick Start input for LTX-2.3. [Model guide](../../tianyi/models/quantstack_qwen_image_q6_k/README.md)
+- `castle.jpg` is ImgEdit sample 683. `flux-clay.jpg` shows the output from FLUX.2 Klein Base 4B with the ImgEdit prompt and seed 42. [ImgEdit dataset](https://huggingface.co/datasets/sysuyy/ImgEdit) · [Evaluation guide](../../evaluation/imgedit/README.md)
+- `ltx-distilled.gif` previews the published LTX-2.3 Distilled VBench output for sample `vbench-i2v-15-000` with seed 42. The archived run used the benchmark's bear image. [VBench protocol](../../evaluation/vbench_i2v/README.md) · [Bear image source](https://pixabay.com/zh/photos/brown-bear-predator-wild-beast-2514853/)
 - `kitchen-00.jpg` and `kitchen-08.jpg` are two views of the same scene from the VGGT authors' example set. [Original views](https://github.com/facebookresearch/vggt/tree/a288dd0f14786c93483e45524328726ab7b1b4ce/examples/kitchen/images) · [VGGT license](VGGT-LICENSE.txt)
-
-The images were encoded as JPEG for the Quick Start.
+- `vggt-camera-poses.png` plots the camera centers and viewing directions in `vggt-camera-poses.npz`, the eight-view result for CO3D sequence `598_91832_182436`. [Evaluation guide](../../evaluation/co3d_pose/README.md)
