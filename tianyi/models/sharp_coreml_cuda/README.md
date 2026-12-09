@@ -4,7 +4,7 @@ This entry point uses the [official Apple SHARP checkpoint](https://huggingface.
 
 ```bash
 tianyi/models/sharp_coreml_cuda/run.sh \
-  --image /outputs/input.png --focal-pixels 1446.165 --output /outputs/scene.ply
+  --image /workspace/docs/examples/castle.jpg --focal-pixels 1446.165 --output /outputs/scene.ply
 
 python -m evaluation.sharp_dtu.evaluate
 ```

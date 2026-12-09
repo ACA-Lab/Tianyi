@@ -6,7 +6,7 @@ Accept the [FLUX.1-dev terms](https://huggingface.co/black-forest-labs/FLUX.1-de
 
 ```bash
 GPU_ID=0 tianyi/models/ominicontrol_subject/run.sh \
-  --image /outputs/object.png \
+  --image /workspace/docs/examples/mug.png \
   --prompt "A product photograph of the reference object on a wooden tabletop." \
   --seed 42 --output /outputs/ominicontrol.png
 ```

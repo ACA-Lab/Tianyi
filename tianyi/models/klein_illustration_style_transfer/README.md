@@ -4,7 +4,7 @@ Transfer the illustration style of a reference image to a content image on one A
 
 ```bash
 bash scripts/run_a100.sh a100-cu124-klein-style-transfer python -m tianyi.models.klein_illustration_style_transfer.infer \
-    --image /outputs/content.png /outputs/style.png \
+    --image /workspace/docs/examples/castle.jpg /workspace/docs/examples/flux-clay.jpg \
     --prompt 'Transfer the style of image2 to image1.' --seed 42 --output /outputs/stylized.png
 ```
 

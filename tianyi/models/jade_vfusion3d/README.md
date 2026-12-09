@@ -3,7 +3,7 @@
 This checkpoint has the same weights as Meta VFusion3D and uses the same 128³ mesh reconstruction on one A100. [Checkpoint](https://huggingface.co/jadechoghari/vfusion3d/tree/463bceac053a87999d40bfb2ce921683d680b060) · [Model license](https://huggingface.co/jadechoghari/vfusion3d/blob/463bceac053a87999d40bfb2ce921683d680b060/LICENSE)
 
 ```sh
-bash tianyi/models/jade_vfusion3d/run.sh --image /outputs/input.png --output /outputs/mesh.obj
+bash tianyi/models/jade_vfusion3d/run.sh --image /workspace/docs/examples/mug.png --output /outputs/mesh.obj
 python3 evaluation/gso_vfusion/evaluate.py --model jade_vfusion3d
 ```
 

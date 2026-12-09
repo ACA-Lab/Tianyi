@@ -3,7 +3,7 @@
 Predict one depth map per RGB view. The recorded evaluation supplies no camera poses, intrinsics or observed depth. OmniVGGT initializes its DINOv2 architecture locally and then loads every trained parameter from its safetensors checkpoint. [Checkpoint](https://huggingface.co/Livioni/OmniVGGT/tree/29c676258c17b950afc3f19daa62d726bc331116) · [Author implementation](https://github.com/Livioni/OmniVGGT-official/tree/c8cbfc6bcd57a07bf08a1f97804da9827847af8c)
 
 ```sh
-bash tianyi/models/omnivggt/run.sh --images /outputs/first.png /outputs/second.png --output /outputs/depths.npz
+bash tianyi/models/omnivggt/run.sh --images /workspace/docs/examples/kitchen-00.jpg /workspace/docs/examples/kitchen-08.jpg --output /outputs/depths.npz
 python3 evaluation/eth3d_scene_depth/evaluate.py --model omnivggt
 ```
 

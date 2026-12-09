@@ -3,7 +3,7 @@
 Denoise an RGB image with the final stage of the [Google MAXIM SIDD SavedModel](https://huggingface.co/google/maxim-s3-denoising-sidd/tree/141a836202bc55ec1a669f85307a560a1b045fb9). The A100 run used TensorFlow 2.17.1, FP32 and 256 × 256 output.
 
 ```bash
-bash tianyi/models/maxim_s3_sidd/run.sh --image /outputs/noisy.jpg --output /outputs/denoised.png
+bash tianyi/models/maxim_s3_sidd/run.sh --image /workspace/docs/examples/bench-noisy.png --output /outputs/denoised.png
 ```
 
 ```bash

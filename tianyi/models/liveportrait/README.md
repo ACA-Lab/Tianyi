@@ -4,7 +4,7 @@ Animate a source portrait using a driving video on one A100. The CUDA 12.4 image
 
 ```bash
 GPU_ID=0 tianyi/models/liveportrait/run.sh \
-  --source /outputs/portrait.jpg --driving /outputs/driving.mp4 \
+  --source /workspace/docs/examples/portrait.jpg --driving /outputs/driving.mp4 \
   --output-dir /outputs/liveportrait
 ```
 

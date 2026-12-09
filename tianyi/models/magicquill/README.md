@@ -6,7 +6,7 @@ using the shared `a100-cu124` image.
 
 ```bash
 bash tianyi/models/magicquill/run.sh \
-    --image outputs/scene.jpg --mask outputs/mask.png \
+    --image /workspace/docs/examples/castle.jpg --mask /workspace/docs/examples/castle-mask.png \
     --prompt "Add a red umbrella" --seed 42 --output outputs/edited.png
 python3 -m evaluation.imgedit.evaluate --model magicquill
 ```

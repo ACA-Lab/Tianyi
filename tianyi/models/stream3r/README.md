@@ -3,7 +3,7 @@
 Predict dense depth, world points, camera pose encodings and confidences from successive RGB frames in causal mode. The original evaluation used two views on one A100. [Checkpoint](https://huggingface.co/yslan/STream3R/tree/0af188b4c6cc7b393cc0066a23593e1f62789319) · [Author source and noncommercial license](https://github.com/NIRVANALAN/STream3R/tree/7bdca8cf7ec206ff8b08c0941ad8286d72087d4f)
 
 ```sh
-bash tianyi/models/stream3r/run.sh --images /outputs/first.png /outputs/second.png --output /outputs/geometry.npz
+bash tianyi/models/stream3r/run.sh --images /workspace/docs/examples/kitchen-00.jpg /workspace/docs/examples/kitchen-08.jpg --output /outputs/geometry.npz
 python3 evaluation/seven_scenes_depth/evaluate.py --model stream3r
 ```
 

@@ -4,7 +4,7 @@ Generate a GLB scene on one A100 from an RGB image and an instance-label mask. I
 
 ```sh
 bash tianyi/models/midi_3d/run.sh \
-  --image /outputs/input.png --mask /outputs/instances.png \
+  --image /workspace/docs/examples/mug.png --mask /workspace/docs/examples/mug-instances.png \
   --seed 44 --output /outputs/scene.glb
 ```
 

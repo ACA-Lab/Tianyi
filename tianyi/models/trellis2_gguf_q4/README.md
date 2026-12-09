@@ -4,7 +4,7 @@ Reconstruct a textured GLB from one image on one A100. The CUDA build of trellis
 
 ```sh
 bash tianyi/models/trellis2_gguf_q4/run.sh \
-  --image /outputs/input.png --output /outputs/trellis2_q4.glb
+  --image /workspace/docs/examples/mug.png --output /outputs/trellis2_q4.glb
 ```
 
 The archived [GSO tableware evaluation](../../../evaluation/gso_trellis2_gguf/) scored **0.24432708637682524** symmetric surface Chamfer-L1.

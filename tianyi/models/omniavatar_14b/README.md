@@ -6,7 +6,7 @@ The launcher uses one A100 per worker, BF16, 20 denoising steps and guidance 4.5
 [Author code](https://github.com/Omni-Avatar/OmniAvatar/tree/1536bf31abaec74364fb7d5883470d5b23ffa7f8) · [Weights](https://huggingface.co/OmniAvatar/OmniAvatar-14B/tree/98c30bd8dc922a3f3a36a4b16d7dd3ee957818cc)
 
 ```sh
-bash tianyi/models/omniavatar_14b/run.sh --image /outputs/portrait.png \
+bash tianyi/models/omniavatar_14b/run.sh --image /workspace/docs/examples/portrait.jpg \
     --audio /outputs/speech.wav --prompt 'A person is speaking.' --seed 42 \
     --output /outputs/talking.mp4
 python3 -m evaluation.omniavatar_syncnet.evaluate

@@ -6,7 +6,7 @@ Put the image and a JSON file with `azimuths_deg` and `elevations_deg` in `outpu
 
 ```bash
 GPU_ID=0 tianyi/models/sv3d_p/run.sh \
-  --image /outputs/object.png --camera /outputs/orbit.json \
+  --image /workspace/docs/examples/mug.png --camera /outputs/orbit.json \
   --seed 42 --output-dir /outputs/sv3d
 ```
 

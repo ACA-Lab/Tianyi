@@ -10,7 +10,7 @@ parameters from the JoyHallo checkpoint.
 [Author code and examples](https://github.com/jdh-algo/JoyHallo/tree/dbbe5b2db754ff1e707bdde3fc41a23b585aea17) · [Checkpoint](https://huggingface.co/jdh-algo/JoyHallo-v1/tree/098012a25cebbae69c9adcbf2931830c0be78024)
 
 ```sh
-bash tianyi/models/joyhallo_v1/run.sh --image /outputs/portrait.jpg \
+bash tianyi/models/joyhallo_v1/run.sh --image /workspace/docs/examples/portrait.jpg \
     --audio /outputs/mandarin.wav --output /outputs/talking.mp4
 python3 -m evaluation.joyhallo_syncnet.evaluate
 ```

@@ -7,7 +7,7 @@ expression conditioning.
 
 ```bash
 GPU_ID=0,1 bash tianyi/models/pixelsmile/run.sh \
-    --image outputs/portrait.jpg --expression happy --scale 1.0 \
+    --image /workspace/docs/examples/portrait.jpg --expression happy --scale 1.0 \
     --seed 42 --output outputs/pixelsmile.png
 python3 -m evaluation.ffe_expression.evaluate --model pixelsmile
 ```

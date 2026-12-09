@@ -1,7 +1,7 @@
 # IP-Adapter FaceID
 
 ```sh
-tianyi/models/ip_adapter_faceid/run.sh --image /outputs/reference.png \
+tianyi/models/ip_adapter_faceid/run.sh --image /workspace/docs/examples/portrait.jpg \
   --prompt 'A portrait in a garden in afternoon light' --seed 42 \
   --output /outputs/portrait.png
 ```

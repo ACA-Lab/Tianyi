@@ -6,3 +6,11 @@
 - `ltx-distilled.gif` previews the published LTX-2.3 Distilled VBench output for sample `vbench-i2v-15-000` with seed 42. The archived run used the benchmark's bear image. [VBench protocol](../../evaluation/vbench_i2v/README.md) · [Bear image source](https://pixabay.com/zh/photos/brown-bear-predator-wild-beast-2514853/)
 - `kitchen-00.jpg` and `kitchen-08.jpg` are two views of the same scene from the VGGT authors' example set. [Original views](https://github.com/facebookresearch/vggt/tree/a288dd0f14786c93483e45524328726ab7b1b4ce/examples/kitchen/images) · [VGGT license](VGGT-LICENSE.txt)
 - `vggt-camera-poses.png` plots the camera centers and viewing directions in `vggt-camera-poses.npz`, the eight-view result for CO3D sequence `598_91832_182436`. [Evaluation guide](../../evaluation/co3d_pose/README.md)
+
+## More inference inputs
+
+- `portrait.jpg` is NASA's public-domain photograph of Eileen Collins. The PNG variants serve fixed-size and grayscale inference examples. [Image source](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut)
+- The reduced, blurred and noisy bench images provide inputs for super-resolution, deblurring and denoising. `castle-mask.png` marks the editable region of the included castle image.
+- The four mug images are synthetic views of one object with a transparent background. The normal map encodes camera-space directions. The instance map labels the mug as 1 and the background as 0.
+
+The model guides pass these files to the inference CLI under `/workspace/docs/examples`. Follow each evaluation guide to obtain its benchmark fixtures.

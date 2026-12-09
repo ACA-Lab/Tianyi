@@ -3,7 +3,7 @@
 Reconstruct a mesh from a foreground RGBA image on one A100. The launcher fetches the pinned ManiFold checkpoint and Meta's DINOv2 encoder weights. Use `HF_TOKEN` from a Hugging Face account with access to the gated checkpoint. [Model card](https://huggingface.co/SVECTOR-CORPORATION/ManiFold)
 
 ```sh
-bash scripts/run_a100.sh a100-cu124-trellis-image python -m tianyi.models.manifold.infer --image /outputs/source.png --output /outputs/mesh.ply
+bash scripts/run_a100.sh a100-cu124-trellis-image python -m tianyi.models.manifold.infer --image /workspace/docs/examples/mug.png --output /outputs/mesh.ply
 python3 evaluation/hy3d_test_object/evaluate.py --model manifold
 ```
 

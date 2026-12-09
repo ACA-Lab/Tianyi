@@ -4,7 +4,7 @@ ReStyle uses a reference image to change the visual style of a clip. The CUDA 12
 
 ```bash
 GPU_ID=0 tianyi/models/ltx23_restyle/run.sh \
-    --video outputs/input-24fps.mp4 --reference outputs/style.jpg \
+    --video outputs/input-24fps.mp4 --reference /workspace/docs/examples/flux-clay.jpg \
     --prompt "Apply the reference style while preserving subjects and motion." \
     --output outputs/restyled.mp4
 ```

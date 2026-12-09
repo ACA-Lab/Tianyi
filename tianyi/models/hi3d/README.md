@@ -4,7 +4,7 @@ Generate a 16-frame orbit of an object on one A100. U2NET removes the background
 
 ```bash
 bash scripts/run_a100.sh a100-cu124-hi3d python -m tianyi.models.hi3d.infer \
-    --image /outputs/object.png --elevation 5 --seed 42 --output-dir /outputs/hi3d
+    --image /workspace/docs/examples/mug.png --elevation 5 --seed 42 --output-dir /outputs/hi3d
 ```
 
 The two stages write `first.mp4` and `second.mp4` at 8 fps. [GSO evaluation](../../../evaluation/hi3d_gso/README.md)

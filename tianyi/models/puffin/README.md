@@ -3,7 +3,7 @@
 The launcher runs the camera-understanding branch in BF16 on one A100. It downloads the pinned Puffin checkpoint and the RADIO and Qwen configuration files from Hugging Face. The model estimates roll, pitch and vertical field of view from the image. [Puffin checkpoint](https://huggingface.co/KangLiao/Puffin/tree/b56171f03e35a0be50b8d8b09dc4ccd09aa679ec) · [Author implementation](https://github.com/KangLiao929/Puffin/tree/c6d9ae5e63bc79d5d01554235b7c1d3772c327c8/Puffin)
 
 ```bash
-bash tianyi/models/puffin/run.sh --image /outputs/source.jpg --output /outputs/camera.json
+bash tianyi/models/puffin/run.sh --image /workspace/docs/examples/castle.jpg --output /outputs/camera.json
 python3 -m evaluation.puffin_und.evaluate
 ```
 

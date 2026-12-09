@@ -4,7 +4,7 @@ Generate a 640 × 960 image grid with six 320 × 320 views, ordered left to righ
 
 ```bash
 bash tianyi/models/zero123plus_v11/run.sh \
-  --image /outputs/source.png --seed 42 --output /outputs/views.png
+  --image /workspace/docs/examples/mug.png --seed 42 --output /outputs/views.png
 python3 -m evaluation.gso_zero123plus.evaluate
 ```
 

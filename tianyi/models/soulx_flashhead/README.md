@@ -6,7 +6,7 @@ Lite model with an LTX VAE. Output is 512 × 512 at 25 fps with AAC audio.
 [Author code](https://github.com/Soul-AILab/SoulX-FlashHead/tree/9bc03de06bb0de82cd6bc477804512ae06144bf2) · [Weights](https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B/tree/59119b6c681230c3eeee157e224ae1941746711e)
 
 ```sh
-bash tianyi/models/soulx_flashhead/run.sh --image /outputs/portrait.png \
+bash tianyi/models/soulx_flashhead/run.sh --image /workspace/docs/examples/portrait.jpg \
     --audio /outputs/speech.wav --seed 42 --output /outputs/talking.mp4
 python3 -m evaluation.talkvid_syncnet.evaluate
 ```

@@ -3,7 +3,7 @@
 Predict single-view relative depth with the DA3 Base checkpoint. The A100 run used the author's upper-bound resize at resolution 392 and default inference autocast. The command saves a two-dimensional floating-point depth array. [Depth Anything 3](https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4) · [Checkpoint](https://huggingface.co/depth-anything/DA3-BASE/tree/f4a6c9b3c95e41c82048423d3493a81ec3fa810e)
 
 ```sh
-bash tianyi/models/da3_base/run.sh --image /outputs/input.jpg --output /outputs/depth.npy
+bash tianyi/models/da3_base/run.sh --image /workspace/docs/examples/castle.jpg --output /outputs/depth.npy
 python3 evaluation/nyuv2_relative_depth/evaluate.py --model da3_base
 ```
 

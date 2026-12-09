@@ -4,7 +4,7 @@ Predict camera parameters, depth and world points from ordered object views. The
 
 ```bash
 GPU_ID=0 tianyi/models/object_vggt/run.sh \
-  --images /outputs/front.png /outputs/right.png /outputs/back.png /outputs/left.png \
+  --images /workspace/docs/examples/mug.png /workspace/docs/examples/mug-right.png /workspace/docs/examples/mug-back.png /workspace/docs/examples/mug-left.png \
   --output /outputs/object_cameras.npz
 ```
 

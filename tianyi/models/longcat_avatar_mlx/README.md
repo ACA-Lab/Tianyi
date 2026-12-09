@@ -4,7 +4,7 @@ Run the BF16 DMD-merged model on four A100s. The launcher uses the shared CUDA 1
 
 ```bash
 GPU_ID=0,1,2,3 bash tianyi/models/longcat_avatar_mlx/run.sh \
-  --image /workspace/inputs/portrait.png --audio /workspace/inputs/speech.wav \
+  --image /workspace/docs/examples/portrait.jpg --audio /workspace/inputs/speech.wav \
   --prompt "A person speaks to the camera." --output /outputs/longcat-avatar.mp4
 ```
 

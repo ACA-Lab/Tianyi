@@ -6,7 +6,7 @@ Place the source image and driver under `outputs/` before launching.
 
 ```bash
 GPU_ID=0 tianyi/models/hunyuan_portrait/run.sh \
-  --image /outputs/source_image.png --driver /outputs/driving_video.mp4 \
+  --image /workspace/docs/examples/portrait.jpg --driver /outputs/driving_video.mp4 \
   --output /outputs/hunyuan_portrait
 ```
 

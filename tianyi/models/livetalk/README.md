@@ -6,7 +6,7 @@ publisher patches, and downloads the LiveTalk, Wan 2.1 and Wav2Vec2 weights.
 LiveTalk's upstream code is licensed CC BY-NC-SA 4.0.
 
 ```bash
-bash tianyi/models/livetalk/run.sh --image outputs/reference.png \
+bash tianyi/models/livetalk/run.sh --image /workspace/docs/examples/portrait.jpg \
     --audio outputs/speech.wav --prompt 'A person speaks to the camera' \
     --output outputs/avatar.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model livetalk

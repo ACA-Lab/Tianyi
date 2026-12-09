@@ -3,7 +3,7 @@
 Tencent’s flow-matching shape pipeline runs on one A100 with 5 steps, seed 42, octree resolution 380 and 20,000 queries per chunk. [Author source](https://github.com/Tencent-Hunyuan/Hunyuan3D-2/tree/f8db63096c8282cb27354314d896feba5ba6ff8a) · [Checkpoint](https://huggingface.co/tencent/Hunyuan3D-2mini/tree/f90a0f7df7d5e6f71109cf333f6a95a0ae3194a6/hunyuan3d-dit-v2-mini-turbo)
 
 ```sh
-bash tianyi/models/hunyuan3d_2mini_turbo/run.sh --image /outputs/input.png --output /outputs/mesh.glb
+bash tianyi/models/hunyuan3d_2mini_turbo/run.sh --image /workspace/docs/examples/mug.png --output /outputs/mesh.glb
 python3 evaluation/hy3d_test_object/evaluate.py --model hunyuan3d_2mini_turbo
 ```
 

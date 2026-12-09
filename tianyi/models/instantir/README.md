@@ -1,7 +1,7 @@
 # InstantIR
 
 ```sh
-tianyi/models/instantir/run.sh --image degraded.jpg \
+tianyi/models/instantir/run.sh --image /workspace/docs/examples/bench-blurred.png \
   --prompt "Restore the photo and recover natural details." --output /outputs/restored.png
 ```
 

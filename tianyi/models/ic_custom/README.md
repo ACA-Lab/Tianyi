@@ -3,7 +3,7 @@
 The position-free route takes a reference image and an instruction. The author prepares the blank target and mask at the reference aspect ratio. The archived run used one A100, BF16 denoising, 30 steps, guidance 40, true CFG 3 and FlashAttention. It offloads the model and runs the FP32 decoder on CPU in row tiles to preserve the full output dimensions.
 
 ```bash
-bash tianyi/models/ic_custom/run.sh --image /outputs/reference.jpg \
+bash tianyi/models/ic_custom/run.sh --image /workspace/docs/examples/mug.png \
     --prompt "Place the object on a wooden table in a sunny room." \
     --output /outputs/custom.png
 python3 evaluation/imgedit/evaluate.py --model ic_custom

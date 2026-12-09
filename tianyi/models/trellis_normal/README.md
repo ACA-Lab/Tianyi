@@ -3,7 +3,7 @@
 Reconstruct a mesh from an RGBA camera-space normal map with a foreground mask on one A100. The launcher fetches the Stable-X checkpoint and DINOv2 encoder weights. [Model card](https://huggingface.co/Stable-X/trellis-normal-v0-1)
 
 ```sh
-bash scripts/run_a100.sh a100-cu124-trellis-image python -m tianyi.models.trellis_normal.infer --image /outputs/normal.png --output /outputs/mesh.ply
+bash scripts/run_a100.sh a100-cu124-trellis-image python -m tianyi.models.trellis_normal.infer --image /workspace/docs/examples/mug-normals.png --output /outputs/mesh.ply
 python3 evaluation/hy3d_test_object/evaluate.py --model trellis_normal
 ```
 

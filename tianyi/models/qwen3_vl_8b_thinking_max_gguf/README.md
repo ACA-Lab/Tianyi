@@ -4,7 +4,7 @@ Caption an image on one A100 using the pinned Q8_0 language model and Q8_0 visio
 
 ```bash
 bash tianyi/models/qwen3_vl_8b_thinking_max_gguf/run.sh \
-  --image /outputs/source.jpg --output /outputs/caption.txt
+  --image /workspace/docs/examples/castle.jpg --output /outputs/caption.txt
 python3 -m evaluation.coco_caption.evaluate --model qwen3_vl_8b_thinking_max_gguf
 ```
 

@@ -3,7 +3,7 @@
 Estimate camera geometry from RGB frames using LoGeR’s native test-time updates and sliding-window attention. The NPZ retains the local point maps and other tensor outputs. The launcher downloads the author implementation on startup. [Checkpoint](https://huggingface.co/Junyi42/LoGeR/tree/a216ea49123e05cc3281a6237aef7d4bc4ca7550) · [Author implementation](https://github.com/Junyi42/LoGeR/tree/7685b7a41949e62ed8a69309642465aee4cb89ba)
 
 ```sh
-bash tianyi/models/loger/run.sh --images /outputs/first.png /outputs/second.png --output /outputs/geometry.npz
+bash tianyi/models/loger/run.sh --images /workspace/docs/examples/kitchen-00.jpg /workspace/docs/examples/kitchen-08.jpg --output /outputs/geometry.npz
 python3 evaluation/seven_scenes_depth/evaluate.py --model loger
 ```
 

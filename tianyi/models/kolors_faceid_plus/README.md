@@ -4,7 +4,7 @@ Generate a portrait from a reference face and prompt on one A100. The launcher f
 
 ```bash
 GPU_ID=0 bash tianyi/models/kolors_faceid_plus/run.sh \
-    --image /outputs/reference.png --prompt "Portrait in daylight" --output /outputs/portrait.png
+    --image /workspace/docs/examples/portrait.jpg --prompt "Portrait in daylight" --output /outputs/portrait.png
 ```
 
 ```bash

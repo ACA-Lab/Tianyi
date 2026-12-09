@@ -8,7 +8,7 @@ runs sequential CPU offload. Provide at least 3.4 seconds of speech for the
 
 ```bash
 bash tianyi/models/stable_avatar/run.sh \
-    --image outputs/reference.png --audio outputs/speech.wav \
+    --image /workspace/docs/examples/portrait.jpg --audio outputs/speech.wav \
     --prompt 'A person speaking to the camera' --output outputs/avatar.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model stable_avatar
 ```

@@ -4,5 +4,5 @@ Reconstruct an OBJ mesh from one image on an A100. The launcher downloads the or
 
 ```sh
 bash tianyi/models/real3d/run.sh \
-  --image /outputs/input.png --output /outputs/real3d.obj
+  --image /workspace/docs/examples/mug.png --output /outputs/real3d.obj
 ```

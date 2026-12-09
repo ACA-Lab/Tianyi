@@ -4,6 +4,6 @@ Generate a 720 × 480 video from a reference face and a prompt. The archived run
 
 ```bash
 GPU_ID=0 tianyi/models/consisid_preview/run.sh \
-  --reference /outputs/reference.png --prompt 'The person walks along a sunlit street.' \
+  --reference /workspace/docs/examples/portrait.jpg --prompt 'The person walks along a sunlit street.' \
   --output /outputs/consisid.mp4
 ```

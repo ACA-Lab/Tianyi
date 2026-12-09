@@ -6,7 +6,7 @@ steps and guidance scale 3. The launcher downloads the published weights and
 the pinned ModelScope SD1.5 components.
 
 ```bash
-bash tianyi/models/arc2face/run.sh --image outputs/reference.png \
+bash tianyi/models/arc2face/run.sh --image /workspace/docs/examples/portrait.jpg \
     --seed 42 --output outputs/portrait.png
 python3 -m evaluation.arc2face_identity.evaluate
 ```

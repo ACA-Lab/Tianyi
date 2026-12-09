@@ -4,7 +4,7 @@ Run one A100 with a 512 × 512 reference portrait, speech audio and a V-Kps tens
 
 ```bash
 bash tianyi/models/v_express/run.sh \
-  --image /workspace/inputs/reference.jpg \
+  --image /workspace/docs/examples/portrait.jpg \
   --audio /workspace/inputs/speech.wav \
   --keypoints /workspace/inputs/kps.pth \
   --output /outputs/v-express.mp4

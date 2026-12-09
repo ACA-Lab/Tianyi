@@ -5,7 +5,7 @@ and 25 fps. One A100 runs each shard with CPU offload. Weights and the Chinese
 Wav2Vec2 encoder download from Hugging Face. [Author code](https://github.com/Soul-AILab/SoulX-FlashTalk/tree/2ba2e1e801d59a9f526212a5aae5d374db8f2978) · [Weights](https://huggingface.co/Soul-AILab/SoulX-FlashTalk-14B/tree/f3fda6499a6022862cadd39fc41ae63b64706e1b)
 
 ```sh
-bash tianyi/models/soulx_flashtalk/run.sh --image /outputs/portrait.png \
+bash tianyi/models/soulx_flashtalk/run.sh --image /workspace/docs/examples/portrait.jpg \
     --audio /outputs/speech.wav --prompt 'A person is talking.' --seed 42 \
     --output /outputs/talking.mp4
 python3 -m evaluation.flashtalk_syncnet.evaluate

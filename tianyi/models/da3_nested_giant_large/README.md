@@ -3,7 +3,7 @@
 Predict metric depth from one RGB image using DA3's nested giant and metric large networks. The author pipeline uses its upper-bound resize with a processing resolution of 504. The output is the native depth array in metres. [Checkpoint and model card](https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE-1.1/tree/b2359bdf726fb44ef62acca04d629dcf158053e7)
 
 ```sh
-bash tianyi/models/da3_nested_giant_large/run.sh --image /outputs/input.jpg --output /outputs/depth.npy
+bash tianyi/models/da3_nested_giant_large/run.sh --image /workspace/docs/examples/castle.jpg --output /outputs/depth.npy
 python3 evaluation/nyuv2_metric_depth/evaluate.py --model da3_nested_giant_large
 ```
 

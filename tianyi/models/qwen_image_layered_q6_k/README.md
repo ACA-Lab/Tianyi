@@ -7,7 +7,7 @@ Hugging Face cache holds about 40 GB of temporary BF16 shards in addition to
 the downloaded weights. [Checkpoint](https://huggingface.co/unsloth/Qwen-Image-Layered-GGUF/tree/c83e10072f369c67db4a88c71ee63871b6b4ad90)
 
 ```sh
-bash tianyi/models/qwen_image_layered_q6_k/run.sh --image /outputs/source.jpg \
+bash tianyi/models/qwen_image_layered_q6_k/run.sh --image /workspace/docs/examples/castle.jpg \
   --seed 42 --output-dir /outputs/layers
 ```
 

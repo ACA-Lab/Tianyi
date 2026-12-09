@@ -3,7 +3,7 @@
 The PyTorch model uses the author’s dual aggregation transformer and the Nomos8k photo checkpoint. Phips publishes the 4× restoration weights under CC BY 4.0. [Checkpoint and model card](https://huggingface.co/Phips/4xNomos8kDAT/tree/b727ff61e956d7c170b0a00f6c5f86efb75ea190)
 
 ```sh
-bash tianyi/models/nomos8k_dat_x4/run.sh --image /outputs/input.png --output /outputs/upscaled.png
+bash tianyi/models/nomos8k_dat_x4/run.sh --image /workspace/docs/examples/bench-128.png --output /outputs/upscaled.png
 python3 evaluation/div2k_dat/evaluate.py --model nomos8k_dat_x4
 ```
 

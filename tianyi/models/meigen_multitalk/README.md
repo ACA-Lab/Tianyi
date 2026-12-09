@@ -6,7 +6,7 @@ From the repository root, put your portrait and speech files in `inputs/` and ru
 
 ```bash
 bash tianyi/models/meigen_multitalk/run.sh \
-  --image /workspace/inputs/portrait.png \
+  --image /workspace/docs/examples/portrait.jpg \
   --audio /workspace/inputs/speech.wav \
   --prompt "A person speaking to the camera." \
   --output /outputs/multitalk.mp4

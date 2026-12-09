@@ -4,7 +4,7 @@ Predict camera poses, dense point maps and confidence from an RGB sequence. The 
 
 ```bash
 GPU_ID=0 tianyi/models/pi3x/run.sh \
-  --images /outputs/scene/*.jpg --output /outputs/pi3x/reconstruction.npz
+  --images /workspace/docs/examples/kitchen-00.jpg /workspace/docs/examples/kitchen-08.jpg --output /outputs/pi3x/reconstruction.npz
 ```
 
 The NPZ contains `camera_poses`, `points`, `local_points` and `conf`. See the [CO3D-10 evaluation](../../../evaluation/co3d10_pose/) for the frozen inputs and scoring.

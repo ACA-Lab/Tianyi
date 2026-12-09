@@ -3,7 +3,7 @@
 This 4× checkpoint uses SRVGGNetCompact with 64 feature channels, PReLU activations and a nearest-neighbor residual. The runner loads the `params` state dictionary and returns an 8-bit RGB image. [Checkpoint](https://huggingface.co/swbsong/RealESRGAN/tree/550638409c7c75a8bdae46303b7798c5a73b8bcd)
 
 ```sh
-bash tianyi/models/realesrgan_general_x4v3_pytorch/run.sh --image /outputs/input.png --output /outputs/realesrgan.png
+bash tianyi/models/realesrgan_general_x4v3_pytorch/run.sh --image /workspace/docs/examples/bench-128.png --output /outputs/realesrgan.png
 python3 evaluation/div2k_center_sr/evaluate.py --model realesrgan_general_x4v3_pytorch
 ```
 

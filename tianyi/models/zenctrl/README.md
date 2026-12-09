@@ -3,7 +3,7 @@
 [ZenCtrl](https://github.com/FotographerAI/ZenCtrl) generates a new scene from a subject image and a prompt. The launcher uses the pinned subject LoRA on the FLUX.1-schnell base from the archived A100 run. It fetches the adapter from Hugging Face and the matching base files from ModelScope.
 
 ```bash
-tianyi/models/zenctrl/run.sh --image outputs/subject.png \
+tianyi/models/zenctrl/run.sh --image /workspace/docs/examples/mug.png \
     --prompt "A studio photograph of this object on a white background" \
     --seed 42 --output outputs/zenctrl.png
 ```

@@ -3,7 +3,7 @@
 Embed a 32-bit message in an RGB image with Meta's Watermark Anything checkpoint. The encoder preserves the input dimensions. [Model weights](https://huggingface.co/facebook/watermark-anything) · [Author implementation](https://github.com/facebookresearch/watermark-anything)
 
 ```sh
-bash tianyi/models/watermark_anything/run.sh --image /outputs/photo.jpg --message 01010101010101010101010101010101 --output /outputs/marked.png
+bash tianyi/models/watermark_anything/run.sh --image /workspace/docs/examples/castle.jpg --message 01010101010101010101010101010101 --output /outputs/marked.png
 python3 evaluation/imagenetv2_watermark/evaluate.py --model watermark_anything
 ```
 

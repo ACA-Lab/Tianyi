@@ -4,7 +4,7 @@ KDTalker animates a portrait with driving speech on one A100. The launcher uses 
 
 ```bash
 GPU_ID=0 tianyi/models/kdtalker/run.sh \
-  --portrait /outputs/portrait.png --audio /outputs/driving.wav \
+  --portrait /workspace/docs/examples/portrait.jpg --audio /outputs/driving.wav \
   --output /outputs/kdtalker.mp4
 ```
 

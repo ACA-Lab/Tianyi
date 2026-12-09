@@ -6,7 +6,7 @@ and runs 30 denoising steps at guidance scale 5. The author's 1024-base resize
 buckets preserve the input aspect ratio class. Weights download from Hugging Face.
 
 ```bash
-GPU_ID=0,1 bash tianyi/models/spatialedit_16b/run.sh --image outputs/source.jpg \
+GPU_ID=0,1 bash tianyi/models/spatialedit_16b/run.sh --image /workspace/docs/examples/mug.png \
     --prompt "Rotate the object to show its front left side." --output outputs/edit.png
 python3 -m evaluation.imgedit.evaluate --model spatialedit_16b
 ```

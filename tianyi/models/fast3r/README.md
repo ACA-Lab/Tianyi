@@ -3,7 +3,7 @@
 Fast3R recovers camera poses from multiple views. The archived evaluation used one A100, FP32, the author's 512-pixel loader and 100 PnP iterations. The first view's global point map provides the initial focal estimate.
 
 ```bash
-bash tianyi/models/fast3r/run.sh --images /outputs/first.jpg /outputs/second.jpg \
+bash tianyi/models/fast3r/run.sh --images /workspace/docs/examples/kitchen-00.jpg /workspace/docs/examples/kitchen-08.jpg \
     --output /outputs/cameras.npz
 python3 -m evaluation.co3d_fast3r.evaluate --model fast3r
 ```

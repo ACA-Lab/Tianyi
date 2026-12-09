@@ -3,7 +3,7 @@
 Generate a variation from an input image. The archived A100 run used FP16, 50 PNDM steps, guidance 3 and CPU-seeded noise. The CLIP input uses a 224 × 224 bicubic resize with antialiasing disabled. [Checkpoint](https://huggingface.co/lambda/sd-image-variations-diffusers/tree/42bc0ee1726b141d49f519a6ea02ccfbf073db2e)
 
 ```sh
-bash tianyi/models/sd_image_variations/run.sh --image inputs/photo.jpg --seed 42 \
+bash tianyi/models/sd_image_variations/run.sh --image /workspace/docs/examples/castle.jpg --seed 42 \
     --output /outputs/variation.png
 ```
 

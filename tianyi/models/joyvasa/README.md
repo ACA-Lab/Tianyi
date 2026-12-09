@@ -5,7 +5,7 @@ and the animal mode adds the authors' XPose landmark detector. The launcher
 downloads the pinned JoyVASA, LivePortrait and Chinese HuBERT weights.
 
 ```bash
-bash tianyi/models/joyvasa/run.sh --image outputs/reference.png \
+bash tianyi/models/joyvasa/run.sh --image /workspace/docs/examples/portrait.jpg \
     --audio outputs/speech.wav --animation-mode human --output outputs/avatar.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model joyvasa
 ```
