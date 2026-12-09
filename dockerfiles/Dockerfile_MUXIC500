@@ -861,6 +861,13 @@ RUN root=/opt/tianyi/imdb2 \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/peft-0.19 peft==0.19.1
 
+ARG ZENCTRL_REVISION=542415e3d13f1ce7880a036c6681e9bbb1ba187d
+RUN root=/opt/tianyi/zenctrl \
+    && source="ZenCtrl-$ZENCTRL_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/FotographerAI/ZenCtrl/tar.gz/$ZENCTRL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/flux"
+
 COPY model-sources.env da3-depth-imports.patch asasr-a100.patch /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/da3 && mkdir -p "$root" \
