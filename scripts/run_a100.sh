@@ -1038,12 +1038,13 @@ case "$profile" in
                 ;;
             a100-cu124-voxtell|a100-cu124-voxtell-cpu)
                 required_label=io.github.aca-lab.tianyi.voxtell
-                required_value=1
-                runtime_env=(--shm-size=12g -e PYTHONPATH=/opt/tianyi/voxtell/deps:/opt/tianyi/transformers457:/opt/tianyi/nv-generate/deps
-                             -e OMP_NUM_THREADS=8)
+                required_value=2
+                voxtell_path=/opt/tianyi/voxtell/deps:/opt/tianyi/transformers457:/opt/tianyi/nv-generate/deps
                 if [[ "$profile" == *-cpu ]]; then
                     use_gpu=false
+                    voxtell_path=/opt/tianyi/voxtell/dicom:$voxtell_path
                 fi
+                runtime_env=(--shm-size=12g -e PYTHONPATH="$voxtell_path" -e OMP_NUM_THREADS=8)
                 ;;
             a100-cu124-anysplat|a100-cu124-anysplat-cpu)
                 required_label=io.github.aca-lab.tianyi.anysplat

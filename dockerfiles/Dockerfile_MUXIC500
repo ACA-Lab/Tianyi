@@ -765,6 +765,18 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wikiart
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/onnxruntime-maca \
     'https://repos.metax-tech.com/r/maca-pypi/packages/onnxruntime-gpu/1.12.0+maca3.3.0.10/onnxruntime_gpu-1.12.0+maca3.3.0.10-cp310-cp310-linux_x86_64.whl#sha256=7d0a2597d1b0543113594e51d2e71b350bc0426402e0ed4ffaf37f885f16883a'
 
+ARG VOXTELL_REVISION=14f459ee30a92fd3c3668a667fc33ff9b7b8d981
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/voxtell \
+    "https://codeload.github.com/MIC-DKFZ/VoxTell/tar.gz/$VOXTELL_REVISION" \
+    nnunetv2==2.7.0 acvl-utils==0.2.6 dynamic-network-architectures==0.4.2 \
+    batchgenerators==0.25.1 batchgeneratorsv2==0.3.2 SimpleITK==2.3.1 \
+    blosc2==3.5.1 msgpack==1.1.1 ndindex==1.10.0 numexpr==2.10.2 py-cpuinfo==9.0.0 \
+    positional-encodings==6.0.3 connected-components-3d==3.26.1 \
+    monai==1.5.0 nibabel==5.3.2 pydicom==3.0.2 rt-utils==2.5.0
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/voxtell-dicom \
+    opencv-python-headless==5.1.0.95
+
 COPY model-sources.env r3gan-reference-ops.patch /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/r3gan && mkdir -p "$root" \

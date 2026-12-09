@@ -5829,8 +5829,10 @@ RUN root=/opt/tianyi/voxtell \
         batchgenerators==0.25.1 batchgeneratorsv2==0.3.2 SimpleITK==2.3.1 \
         blosc2==3.5.1 msgpack==1.1.1 ndindex==1.10.0 numexpr==2.10.2 py-cpuinfo==9.0.0 \
         positional-encodings==6.0.3 connected-components-3d==3.26.1 \
-        pydicom==3.0.2 rt-utils==2.5.0
-LABEL io.github.aca-lab.tianyi.voxtell=1
+        pydicom==3.0.2 rt-utils==2.5.0 \
+    && /opt/python310/bin/python -m pip install --no-deps --target "$root/dicom" \
+        opencv-python-headless==5.1.0.95
+LABEL io.github.aca-lab.tianyi.voxtell=2
 
 # The sparse planner checkpoint already includes both DINO encoders.
 ARG ZIPMO_REVISION=d0f8b4b9db8a2ee43b7a5fa751de66e1c5d29ff2
