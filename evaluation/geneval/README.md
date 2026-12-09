@@ -411,3 +411,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model multimodalart_product_de
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_anime_style_large
 ```
+
+[QuantStack Qwen-Image-Distill Q6_K on C500](../../tianyi/platforms/MUXI_C500/quantstack_qwen_image_distill_q6_k/README.md) uses the shared 15-step Euler workflow and the same 100 prompts as A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model quantstack_qwen_image_distill_q6_k
+```

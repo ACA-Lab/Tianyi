@@ -2094,3 +2094,9 @@ RUN . /tmp/model-sources.env \
     && cp -a /opt/tianyi/diffusers-0.36 /opt/tianyi/twinflow-diffusers \
     && patch --fuzz=0 -d /opt/tianyi/twinflow-diffusers -p1 < /tmp/twinflow-diffusers-attention.patch \
     && rm /tmp/model-sources.env /tmp/twinflow-diffusers-attention.patch
+
+ARG COMFYUI_C194DD00_REVISION=c194dd00cd42aa18d9dbf27d977bf6b85d9ea565
+RUN root=/opt/ComfyUI-c194dd00 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_C194DD00_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF "$root/custom_nodes/ComfyUI-GGUF"

@@ -240,6 +240,7 @@ def main():
             "qwen_image_realism",
             "qwen_image_rebalance_v1",
             "quantstack_flux_1_krea_q4_k_m",
+            "quantstack_qwen_image_distill_q6_k",
             "quantstack_qwen_image_q6_k",
             "raena_qwen_image",
             "portrait_plus",
