@@ -692,6 +692,14 @@ RUN . /tmp/evaluator-sources.env \
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
     lmdb==1.6.2 pyarrow==19.0.1 pillow==12.3.0 pytorch-fid==0.3.0
 
+ARG ENERGY_MATCHING_REVISION=4fb994498d379324b4bfe67ee353105f0d1e3541
+RUN root=/opt/tianyi/energy-matching \
+    && source="https://raw.githubusercontent.com/m1balcerak/EnergyMatching/$ENERGY_MATCHING_REVISION" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" torchcfm==1.0.7 \
+    && sed -i '/^from .conditional_flow_matching import /d' "$root/torchcfm/__init__.py" \
+    && curl -fsSL --retry 3 "$source/experiments/cifar10/network_transformer_vit.py" -o "$root/network_transformer_vit.py" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE"
+
 ARG PROJECTED_GAN_REVISION=e1c246b8bdce4fac3c2bfcb69df309fc27df9b86
 RUN root=/opt/tianyi/projected-gan \
     && mkdir -p "$root" \
