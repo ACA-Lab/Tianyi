@@ -456,6 +456,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/pid/deps:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --alimama-flux-inpainting)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/alimama-flux-inpainting:/opt/tianyi/controlnet-shuffle:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --controlnet-shuffle|--controlnet-canny|--controlnet-lineart|--controlnet-scribble|--controlnet-softedge)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/controlnet-shuffle:/workspace)

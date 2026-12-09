@@ -870,6 +870,21 @@ root=/opt/tianyi/controlnet-aux003 \
         "$root/controlnet_aux/normalbae/__init__.py"
 )
 INSTALL
+RUN --mount=type=bind,source=alimama-flux-inpainting_MLU590.patch,target=/tmp/alimama-flux-inpainting.patch \
+    root=/opt/tianyi/alimama-flux-inpainting \
+    && mkdir -p "$root" \
+    && source=https://raw.githubusercontent.com/alimama-creative/FLUX-Controlnet-Inpainting/6ea5d92d82c47cc184f4eb545534226c92cb23da \
+    && for file in controlnet_flux.py transformer_flux.py pipeline_flux_controlnet_inpaint.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && (cd "$root" && printf '%s\n' \
+        'a58390e5461af91e4207cfb074137014111072a231fdf72564bb807fda5f2f0a  controlnet_flux.py' \
+        'adbd95d8976de96ec349dc6f93a8e3a22a7ee3d9b11323a5431cd0fc3a574c33  transformer_flux.py' \
+        '1acb1035eb53b0dea85c16bf7f4d41d2d6e3a5a755b7ccb27ff828201da8882c  pipeline_flux_controlnet_inpaint.py' \
+        | sha256sum -c -) \
+    && sed -i 's/\r$//' "$root"/*.py \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/alimama-flux-inpainting.patch
+
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/mmlu \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --target "$root" \

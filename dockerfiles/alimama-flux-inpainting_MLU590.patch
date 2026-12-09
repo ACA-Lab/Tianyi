@@ -1,0 +1,39 @@
+--- a/pipeline_flux_controlnet_inpaint.py
++++ b/pipeline_flux_controlnet_inpaint.py
+@@ -672,8 +672,8 @@
+         mask = mask.to(device=device, dtype=dtype)
+
+         # Get masked image
+-        masked_image = image.clone()
+-        masked_image[(mask > 0.5).repeat(1, 3, 1, 1)] = -1
++        # CNNL does not support this boolean indexed assignment.
++        masked_image = torch.where(mask > 0.5, torch.full_like(image, -1), image)
+
+         # Encode to latents
+         image_latents = self.vae.encode(masked_image.to(self.vae.dtype)).latent_dist.sample()
+--- a/transformer_flux.py
++++ b/transformer_flux.py
+@@ -41,17 +41,20 @@
+ def rope(pos: torch.Tensor, dim: int, theta: int) -> torch.Tensor:
+     assert dim % 2 == 0, "The dimension must be even."
+
+-    scale = torch.arange(0, dim, 2, dtype=torch.float64, device=pos.device) / dim
++    # Keep FP64 RoPE on the CPU because CNNL lacks FP64 arange.
++    pos_device = pos.device
++    pos_cpu = pos.to(device="cpu")
++    scale = torch.arange(0, dim, 2, dtype=torch.float64, device="cpu") / dim
+     omega = 1.0 / (theta**scale)
+
+     batch_size, seq_length = pos.shape
+-    out = torch.einsum("...n,d->...nd", pos, omega)
++    out = torch.einsum("...n,d->...nd", pos_cpu, omega)
+     cos_out = torch.cos(out)
+     sin_out = torch.sin(out)
+
+     stacked_out = torch.stack([cos_out, -sin_out, sin_out, cos_out], dim=-1)
+     out = stacked_out.view(batch_size, -1, dim // 2, 2, 2)
+-    return out.float()
++    return out.float().to(device=pos_device)
+
+
+ # YiYi to-do: refactor rope related functions/classes
