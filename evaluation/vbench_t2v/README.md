@@ -41,6 +41,14 @@ Wan2.1 Native T2V 1.3B generates 81 frames from each of the original 15 VBench p
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_native_t2v_1_3b
 ```
 
+Wan14B T2V FusioniX FP16 generates 81 frames at 16 fps for each of the 15 prompts.
+CPU scoring covers the same 16 VBench dimensions as A100.
+[FusioniX inference](../../tianyi/platforms/MUXI_C500/wan14b_t2v_fusionix_fp16/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan14b_t2v_fusionix_fp16
+```
+
 LTX-2 19B generates 121 frames per prompt at 768 × 512 and 24 fps.
 The CPU scorer checks all 15 clips and reports the mean of 16 VBench dimensions.
 [LTX-2 inference](../../tianyi/platforms/MUXI_C500/ltx_2_19b/README.md)

@@ -33,7 +33,7 @@ def main():
             "--output-dir",
             "/outputs",
             "--ffmpeg",
-            "/opt/tianyi/davis-scribble/imageio_ffmpeg/binaries/ffmpeg-linux64-v4.2.2",
+            "/opt/tianyi/imageio-ffmpeg-0.4.9/imageio_ffmpeg/binaries/ffmpeg-linux64-v4.2.2",
             *(["--score-only"] if args.score_only else []),
         ],
         env=env,

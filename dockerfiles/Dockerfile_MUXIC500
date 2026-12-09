@@ -135,7 +135,7 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdxl-lo
     diffusers==0.30.3 huggingface-hub==0.36.0 peft==0.13.2 \
     tokenizers==0.20.3 transformers==4.46.3
 RUN python3 -m pip install --no-cache-dir --no-deps \
-    --target /opt/tianyi/davis-scribble imageio-ffmpeg==0.4.9
+    --target /opt/tianyi/imageio-ffmpeg-0.4.9 imageio-ffmpeg==0.4.9
 RUN python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/peft-0.17 peft==0.17.1
 
