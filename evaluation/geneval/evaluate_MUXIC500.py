@@ -47,6 +47,7 @@ def main():
             "aom3_hll4_final",
             "artiwaifu_diffusion_1_0",
             "artstation_diffusion",
+            "analog_diffusion",
             "datemix",
             "asymflux2_klein_9b",
             "aura_flow",
@@ -439,6 +440,7 @@ def main():
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
     score_on_gpu = args.model in (
+        "analog_diffusion",
         "artstation_diffusion",
         "datemix",
         "ernie_image_turbo_q4_k_m",
