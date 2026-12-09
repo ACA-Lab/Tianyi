@@ -310,6 +310,13 @@ Qinglong Detailed Eyes uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qinglong_detailed_eyes
 ~~~
 
+Z-Image-Turbo SDA uses the same 100 prompts and CPU seeds as A100.
+[Z-Image-Turbo SDA inference](../../tianyi/platforms/MUXI_C500/z_image_turbo_sda/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_sda
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
