@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from tianyi.models.comfy_video import run_image_workflow
 
 
-def encode_clip(frames, output):
+def encode_clip(frames, output, *, ffmpeg="ffmpeg"):
     if len(frames) != 5:
         raise ValueError(f"Expected five decoded frames, got {len(frames)}")
     with TemporaryDirectory(prefix="chronoedit-frames-") as directory:
@@ -16,7 +16,7 @@ def encode_clip(frames, output):
             (target / f"frame_{index:03d}.png").symlink_to(frame)
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-y",
                 "-v",
                 "error",

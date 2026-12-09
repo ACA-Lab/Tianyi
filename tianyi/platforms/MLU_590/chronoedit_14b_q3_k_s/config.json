@@ -1,0 +1,5 @@
+{
+  "vbench_decoded_frames": 5,
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10_five_frame_proxy",
+  "vbench_i2v_disable_custom_tf32": true
+}

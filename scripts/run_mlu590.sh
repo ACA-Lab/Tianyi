@@ -1978,6 +1978,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/fastvideo/deps:/opt/tianyi/fastvideo:/workspace)
         shift
         ;;
+    --comfy-chronoedit)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
+            -e TIANYI_MLU_WAN_GGUF=1 -e TIANYI_MLU_LTX_CNNL_TF32=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --comfy-flux2-lcs)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
