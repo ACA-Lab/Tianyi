@@ -277,6 +277,7 @@ def main():
             "segmind_vega_rt",
             "silicon29",
             "sd_vae_ft_ema_original",
+            "sd_vae_ft_mse_original",
             "sdxl_base_0_9",
             "sdxl_dpo_turbo",
             "sdxl_flash",

@@ -442,3 +442,10 @@ A100 replay. Both runs scored 0.61875 on the same 100 prompts.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_vae_ft_ema_original
 ```
+
+SD VAE FT-MSE Original uses the same SD1.5, CLIP, and prompts. C500 scored
+0.64375 and A100 scored 0.61875.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_vae_ft_mse_original
+```
