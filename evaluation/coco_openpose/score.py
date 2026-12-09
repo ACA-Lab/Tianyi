@@ -1,5 +1,6 @@
 """Score generated people with Detectron2 and the prepared COCO keypoints."""
 
+import argparse
 import json
 from pathlib import Path
 from statistics import mean
@@ -75,7 +76,7 @@ def summarize(rows):
     }
 
 
-def main():
+def main(*, device="cuda:0"):
     import cv2
     import torch
     from detectron2 import model_zoo
@@ -92,7 +93,7 @@ def main():
     cfg.merge_from_file(model_zoo.get_config_file(CHECKPOINT))
     cfg.MODEL.WEIGHTS = str(cache)
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.5
-    cfg.MODEL.DEVICE = "cuda:0"
+    cfg.MODEL.DEVICE = device
     predict = DefaultPredictor(cfg)
 
     output = Path("/outputs")
@@ -121,4 +122,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", default="cuda:0")
+    main(device=parser.parse_args().device)
