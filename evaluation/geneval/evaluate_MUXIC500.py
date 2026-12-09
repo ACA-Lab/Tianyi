@@ -18,6 +18,7 @@ COCO_REFERENCES = {
     "mistoline_sdxl": "coco_val2014.jsonl",
     "xinsir_depth_sdxl": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_canny_v3": "coco_val2014.jsonl",
+    "xlabs_flux_controlnet_depth_v3": "coco_val2014.jsonl",
     "xlabs_flux_ip_adapter_v2": "coco_val2014.jsonl",
 }
 
@@ -365,6 +366,7 @@ def main():
             "woolitize",
             "xinsir_depth_sdxl",
             "xlabs_flux_controlnet_canny_v3",
+            "xlabs_flux_controlnet_depth_v3",
             "xlabs_flux_ip_adapter_v2",
             "xlabs_flux_realism_lora",
             "yuzu_lemon_chai_latte_v9_5",
@@ -440,6 +442,7 @@ def main():
         "unico_castagna_2",
         "waifu_diffusion_v1_4",
         "xinsir_depth_sdxl",
+        "xlabs_flux_controlnet_depth_v3",
     )
     subprocess.run(
         [
