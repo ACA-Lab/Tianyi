@@ -44,6 +44,7 @@ RUNTIMES = {
     "wan22_kinestasis_lora": "--vbench-t2v",
     "wan22_scat_t2v": "--vbench-t2v",
     "wan22_t2v_a14b_q3_k_s": "--vbench-t2v",
+    "ziyaad_pyramid_flow_sd3": "--vbench-cpu",
 }
 CLIP_ON_MLU = {
     "animatediff_lora_pan_left",
