@@ -1,0 +1,43 @@
+--- a/sam2/build_sam.py
++++ b/sam2/build_sam.py
+@@ -74 +74 @@
+-    device="cuda",
++    device="mlu",
+@@ -103 +103 @@
+-    device="cuda",
++    device="mlu",
+--- a/sam2/modeling/position_encoding.py
++++ b/sam2/modeling/position_encoding.py
+@@ -46 +46 @@
+-        if warmup_cache and torch.cuda.is_available():
++        if warmup_cache and torch.mlu.is_available():
+@@ -48 +48 @@
+-            device = torch.device("cuda")
++            device = torch.device("mlu")
+@@ -232 +232 @@
+-        if freqs_cis.is_cuda:
++        if freqs_cis.is_mlu:
+--- a/sam2/modeling/sam/transformer.py
++++ b/sam2/modeling/sam/transformer.py
+@@ -271 +271 @@
+-            freqs_cis.to("cuda") if torch.cuda.is_available() else freqs_cis
++            freqs_cis.to("mlu") if torch.mlu.is_available() else freqs_cis
+--- a/sam2/utils/misc.py
++++ b/sam2/utils/misc.py
+@@ -18,2 +18,2 @@
+-    if torch.cuda.is_available():
+-        old_gpu = torch.cuda.get_device_properties(0).major < 7
++    if torch.mlu.is_available():
++        old_gpu = torch.mlu.get_device_properties(0).major < 7
+@@ -21 +21 @@
+-        use_flash_attn = torch.cuda.get_device_properties(0).major >= 8
++        use_flash_attn = torch.mlu.get_device_properties(0).major >= 8
+@@ -179 +179 @@
+-    compute_device=torch.device("cuda"),
++    compute_device=torch.device("mlu"),
+@@ -220 +220 @@
+-    compute_device=torch.device("cuda"),
++    compute_device=torch.device("mlu"),
+@@ -286 +286 @@
+-    compute_device=torch.device("cuda"),
++    compute_device=torch.device("mlu"),

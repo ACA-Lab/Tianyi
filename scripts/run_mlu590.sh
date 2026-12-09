@@ -2330,6 +2330,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/easyvolcap:/opt/tianyi/easyvolcap/deps:/opt/tianyi/meshanything-v2/deps:/opt/tianyi/kairos/deps:/workspace)
         shift
         ;;
+    --lhm)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONHASHSEED=42 -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1
+            -e LHM_SOURCE=/opt/tianyi/lhm/source -e LHM_GFPGAN_WEIGHTS=/hf-cache/tianyi/lhm/LHM/gfpgan/weights
+            -e PYTHONPATH=/opt/tianyi/lhm/support:/opt/tianyi/lhm/packages:/opt/tianyi/lhm/source:/opt/tianyi/lhm/sam2:/workspace)
+        shift
+        ;;
     --instantid)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e NO_ALBUMENTATIONS_UPDATE=1

@@ -1,0 +1,502 @@
+--- a/LHM/models/ESRGANer_utils.py
++++ b/LHM/models/ESRGANer_utils.py
+@@ -30,3 +30,3 @@
+-    if torch.cuda.is_available():
+-        current_device_id = torch.cuda.current_device()
+-        device = f"cuda:{current_device_id}"
++    if torch.mlu.is_available():
++        current_device_id = torch.mlu.current_device()
++        device = f"mlu:{current_device_id}"
+@@ -77 +77 @@
+-                torch.device(f"cuda:{gpu_id}" if torch.cuda.is_available() else "cpu")
++                torch.device(f"mlu:{gpu_id}" if torch.mlu.is_available() else "cpu")
+@@ -83 +83 @@
+-                torch.device("cuda" if torch.cuda.is_available() else "cpu")
++                torch.device("mlu" if torch.mlu.is_available() else "cpu")
+@@ -434 +434 @@
+-                model_path="https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.3.pth",
++                model_path="./gfpgan/weights/GFPGANv1.3.pth",
+--- a/LHM/models/arcface_utils.py
++++ b/LHM/models/arcface_utils.py
+@@ -326 +326 @@
+-    model.cuda()
++    model.mlu()
+@@ -348 +348 @@
+-        img = img.cuda()
++        img = img.mlu()
+--- a/LHM/models/encoders/dinov2_dpt.py
++++ b/LHM/models/encoders/dinov2_dpt.py
+@@ -285,2 +285,2 @@
+-            "cuda"
+-            if torch.cuda.is_available()
++            "mlu"
++            if torch.mlu.is_available()
+--- a/LHM/models/encoders/sapiens_warpper.py
++++ b/LHM/models/encoders/sapiens_warpper.py
+@@ -86,5 +86,5 @@
+-    imgs = torch.randn(batch_size, 3, 1024, 768).to(dtype=torch.bfloat16).cuda()
+-    s = torch.cuda.Stream()
+-    s.wait_stream(torch.cuda.current_stream())
+-    with torch.cuda.stream(s), torch.no_grad(), torch.autocast(
+-        device_type="cuda", dtype=torch.bfloat16
++    imgs = torch.randn(batch_size, 3, 1024, 768).to(dtype=torch.bfloat16).mlu()
++    s = torch.mlu.Stream()
++    s.wait_stream(torch.mlu.current_stream())
++    with torch.mlu.stream(s), torch.no_grad(), torch.autocast(
++        device_type="mlu", dtype=torch.bfloat16
+@@ -94 +94 @@
+-    torch.cuda.current_stream().wait_stream(s)
++    torch.mlu.current_stream().wait_stream(s)
+@@ -102 +102 @@
+-        (results,) = model(imgs.to(dtype).cuda())
++        (results,) = model(imgs.to(dtype).mlu())
+@@ -200 +200 @@
+-            model = model.cuda()
++            model = model.mlu()
+@@ -223 +223 @@
+-        with torch.no_grad(), torch.autocast(device_type="cuda", dtype=torch.bfloat16):
++        with torch.no_grad(), torch.autocast(device_type="mlu", dtype=torch.bfloat16):
+@@ -238 +238 @@
+-    parser.add_argument("--device", default="cuda:0", help="Device used for inference")
++    parser.add_argument("--device", default="mlu:0", help="Device used for inference")
+@@ -281,6 +281,6 @@
+-        model = model.cuda()
+-
+-    imgs = torch.randn(2, 3, 1024, 1024).float().cuda()
+-
+-    with torch.no_grad(), torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+-        (results,) = model(imgs.cuda())
++        model = model.mlu()
++
++    imgs = torch.randn(2, 3, 1024, 1024).float().mlu()
++
++    with torch.no_grad(), torch.autocast(device_type="mlu", dtype=torch.bfloat16):
++        (results,) = model(imgs.mlu())
+--- a/LHM/models/rendering/gs_renderer.py
++++ b/LHM/models/rendering/gs_renderer.py
+@@ -1473 +1473 @@
+-    device = "cuda"
++    device = "mlu"
+@@ -1553 +1553 @@
+-    device = "cuda"
++    device = "mlu"
+--- a/LHM/models/rendering/mesh_utils.py
++++ b/LHM/models/rendering/mesh_utils.py
+@@ -126 +126 @@
+-            If it's not provided, we will try to use ``'cuda'`` as the device if it's available.
++            If it's not provided, we will try to use ``'mlu'`` as the device if it's available.
+@@ -207 +207 @@
+-            If it's not provided, we will try to use ``'cuda'`` as the device if it's available.
++            If it's not provided, we will try to use ``'mlu'`` as the device if it's available.
+@@ -296 +296 @@
+-            device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++            device = torch.device("mlu" if torch.mlu.is_available() else "cpu")
+@@ -473 +473 @@
+-            device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++            device = torch.device("mlu" if torch.mlu.is_available() else "cpu")
+--- a/LHM/models/rendering/smpl_x.py
++++ b/LHM/models/rendering/smpl_x.py
+@@ -45,3 +45,3 @@
+-    if torch.cuda.is_available():
+-        current_device_id = torch.cuda.current_device()
+-        device = f"cuda:{current_device_id}"
++    if torch.mlu.is_available():
++        current_device_id = torch.mlu.current_device()
++        device = f"mlu:{current_device_id}"
+@@ -305,2 +305,2 @@
+-        vert = self.layer["neutral"].v_template.float().cuda()
+-        face = torch.LongTensor(self.face).cuda()
++        vert = self.layer["neutral"].v_template.float().mlu()
++        face = torch.LongTensor(self.face).mlu()
+@@ -384 +384 @@
+-    def upsample_mesh(self, vert, feat_list=None, device="cuda"):
++    def upsample_mesh(self, vert, feat_list=None, device="mlu"):
+@@ -418 +418 @@
+-    def upsample_mesh_batch(self, vert, device="cuda"):
++    def upsample_mesh_batch(self, vert, device="mlu"):
+@@ -497 +497 @@
+-                faces=torch.LongTensor(self.face_upsampled).cuda()[None, :, :],
++                faces=torch.LongTensor(self.face_upsampled).mlu()[None, :, :],
+@@ -907 +907 @@
+-            axis_angle_to_matrix(pose) - torch.eye(3)[None, None, :, :].float().cuda()
++            axis_angle_to_matrix(pose) - torch.eye(3)[None, None, :, :].float().mlu()
+@@ -1082 +1082 @@
+-def read_smplx_param(smplx_data_root, shape_param_file, batch_size=1, device="cuda"):
++def read_smplx_param(smplx_data_root, shape_param_file, batch_size=1, device="mlu"):
+@@ -1124 +1124 @@
+-                k: torch.FloatTensor(v).cuda() for k, v in json.load(f).items()
++                k: torch.FloatTensor(v).mlu() for k, v in json.load(f).items()
+@@ -1163 +1163 @@
+-    smplx_model.to("cuda")
++    smplx_model.to("mlu")
+@@ -1171 +1171 @@
+-        smplx_data=smplx_data, device="cuda"
++        smplx_data=smplx_data, device="mlu"
+@@ -1183 +1183 @@
+-        smplx_data=smplx_data, device="cuda"
++        smplx_data=smplx_data, device="mlu"
+@@ -1240 +1240 @@
+-    imgs_root, smplx_params_root, img_size=896, batch_size=1, device="cuda"
++    imgs_root, smplx_params_root, img_size=896, batch_size=1, device="mlu"
+@@ -1310 +1310 @@
+-    smplx_model.to("cuda")
++    smplx_model.to("mlu")
+@@ -1387 +1387 @@
+-        smplx_data_tmp[k] = v.to("cuda")
++        smplx_data_tmp[k] = v.to("mlu")
+@@ -1391 +1391 @@
+-    intrs = data["intrs"].to("cuda")
++    intrs = data["intrs"].to("mlu")
+@@ -1406 +1406 @@
+-        smplx_data=smplx_data, device="cuda"
++        smplx_data=smplx_data, device="mlu"
+@@ -1420 +1420 @@
+-        smplx_data=smplx_data, device="cuda"
++        smplx_data=smplx_data, device="mlu"
+@@ -1465 +1465 @@
+-    smplx_model.to("cuda")
++    smplx_model.to("mlu")
+@@ -1472 +1472 @@
+-    smplx_data["betas"] = torch.zeros((1, 10)).to(device="cuda")
++    smplx_data["betas"] = torch.zeros((1, 10)).to(device="mlu")
+@@ -1474 +1474 @@
+-        smplx_model.get_query_points(smplx_data=smplx_data, device="cuda")
++        smplx_model.get_query_points(smplx_data=smplx_data, device="mlu")
+--- a/LHM/models/rendering/smpl_x_voxel_dense_sampling.py
++++ b/LHM/models/rendering/smpl_x_voxel_dense_sampling.py
+@@ -28,0 +29 @@
++from tianyi.platforms.MLU_590.lhm_1b_hf.grid_sample import grid_sample_3d_border
+@@ -49,3 +50,3 @@
+-    if torch.cuda.is_available():
+-        current_device_id = torch.cuda.current_device()
+-        device = f"cuda:{current_device_id}"
++    if torch.mlu.is_available():
++        current_device_id = torch.mlu.current_device()
++        device = f"mlu:{current_device_id}"
+@@ -366,2 +367,2 @@
+-        vert = self.layer["neutral"].v_template.float().cuda()
+-        face = torch.LongTensor(self.face).cuda()
++        vert = self.layer["neutral"].v_template.float().mlu()
++        face = torch.LongTensor(self.face).mlu()
+@@ -467 +468 @@
+-                faces=torch.LongTensor(self.face_upsampled).cuda()[None, :, :],
++                faces=torch.LongTensor(self.face_upsampled).mlu()[None, :, :],
+@@ -585 +586 @@
+-        lbs_weights = lbs_weights.cuda()
++        lbs_weights = lbs_weights.mlu()
+@@ -588,2 +589,2 @@
+-            voxel_v.unsqueeze(0).cuda(),
+-            template_v.unsqueeze(0).cuda(),
++            voxel_v.unsqueeze(0).mlu(),
++            template_v.unsqueeze(0).mlu(),
+@@ -603,2 +604,2 @@
+-            voxel_v.unsqueeze(0).cuda(),
+-            voxel_v.unsqueeze(0).cuda(),
++            voxel_v.unsqueeze(0).mlu(),
++            voxel_v.unsqueeze(0).mlu(),
+@@ -715 +716 @@
+-        coordinates = coordinates.cuda()
++        coordinates = coordinates.mlu()
+@@ -770 +771 @@
+-        dense_pts = self.dense_pts.cuda()
++        dense_pts = self.dense_pts.mlu()
+@@ -774,2 +775,2 @@
+-            dense_pts.unsqueeze(0).cuda(),
+-            template_verts.unsqueeze(0).cuda(),
++            dense_pts.unsqueeze(0).mlu(),
++            template_verts.unsqueeze(0).mlu(),
+@@ -948 +949 @@
+-        query_ws = F.grid_sample(
++        query_ws = grid_sample_3d_border(
+@@ -951,2 +951,0 @@
+-            align_corners=True,
+-            padding_mode="border",
+@@ -1094 +1093 @@
+-            axis_angle_to_matrix(pose) - torch.eye(3)[None, None, :, :].float().cuda()
++            axis_angle_to_matrix(pose) - torch.eye(3)[None, None, :, :].float().mlu()
+@@ -1507 +1506 @@
+-def read_smplx_param(smplx_data_root, shape_param_file, batch_size=1, device="cuda"):
++def read_smplx_param(smplx_data_root, shape_param_file, batch_size=1, device="mlu"):
+@@ -1547 +1546 @@
+-                k: torch.FloatTensor(v).cuda() for k, v in json.load(f).items()
++                k: torch.FloatTensor(v).mlu() for k, v in json.load(f).items()
+@@ -1586 +1585 @@
+-    smplx_model.to("cuda")
++    smplx_model.to("mlu")
+@@ -1594 +1593 @@
+-        smplx_data=smplx_data, device="cuda"
++        smplx_data=smplx_data, device="mlu"
+@@ -1606 +1605 @@
+-        smplx_data=smplx_data, device="cuda"
++        smplx_data=smplx_data, device="mlu"
+@@ -1637 +1636 @@
+-    imgs_root, smplx_params_root, img_size=896, batch_size=1, device="cuda"
++    imgs_root, smplx_params_root, img_size=896, batch_size=1, device="mlu"
+@@ -1716 +1715 @@
+-                smplx_params[k] = data[k].unsqueeze(0).cuda()
++                smplx_params[k] = data[k].unsqueeze(0).mlu()
+@@ -1748 +1747 @@
+-    smplx_model.to("cuda")
++    smplx_model.to("mlu")
+@@ -1755 +1754 @@
+-    smplx_data["betas"] = torch.zeros((1, 10)).to(device="cuda")
++    smplx_data["betas"] = torch.zeros((1, 10)).to(device="mlu")
+@@ -1757 +1756 @@
+-        smplx_model.get_query_points(smplx_data=smplx_data, device="cuda")
++        smplx_model.get_query_points(smplx_data=smplx_data, device="mlu")
+@@ -1772 +1771 @@
+-        "cuda",
++        "mlu",
+--- a/LHM/models/rendering/smplx/vis_utils.py
++++ b/LHM/models/rendering/smplx/vis_utils.py
+@@ -75,3 +75,3 @@
+-    mesh = mesh.cuda()[None,:,:]
+-    face = torch.LongTensor(face.astype(np.int64)).cuda()[None,:,:]
+-    cam_param = {k: v.cuda()[None,:] for k,v in cam_param.items()}
++    mesh = mesh.mlu()[None,:,:]
++    face = torch.LongTensor(face.astype(np.int64)).mlu()[None,:,:]
++    cam_param = {k: v.mlu()[None,:] for k,v in cam_param.items()}
+@@ -81 +81 @@
+-    textures = TexturesVertex(verts_features=torch.ones((batch_size,vertex_num,3)).float().cuda())
++    textures = TexturesVertex(verts_features=torch.ones((batch_size,vertex_num,3)).float().mlu())
+@@ -87 +87 @@
+-                                device='cuda',
++                                device='mlu',
+@@ -89 +89 @@
+-                                image_size=torch.LongTensor(render_shape).cuda().view(1,2))
++                                image_size=torch.LongTensor(render_shape).mlu().view(1,2))
+@@ -91,3 +91,3 @@
+-    rasterizer = MeshRasterizer(cameras=cameras, raster_settings=raster_settings).cuda()
+-    lights = PointLights(device='cuda')
+-    shader = SoftPhongShader(device='cuda', cameras=cameras, lights=lights)
++    rasterizer = MeshRasterizer(cameras=cameras, raster_settings=raster_settings).mlu()
++    lights = PointLights(device='mlu')
++    shader = SoftPhongShader(device='mlu', cameras=cameras, lights=lights)
+@@ -95 +95 @@
+-	device='cuda',
++	device='mlu',
+--- a/LHM/models/rendering/utils/utils.py
++++ b/LHM/models/rendering/utils/utils.py
+@@ -4 +4 @@
+-from torch.cuda.amp import custom_bwd, custom_fwd
++from torch.mlu.amp import custom_bwd, custom_fwd
+--- a/LHM/models/transformer_dit.py
++++ b/LHM/models/transformer_dit.py
+@@ -14,0 +15,4 @@
++from tianyi.platforms.MLU_590.lhm_1b_hf.attention import (
++    ChunkedJointAttention,
++    scaled_dot_product_attention as chunked_attention,
++)
+@@ -248 +252 @@
+-        hidden_states = F.scaled_dot_product_attention(
++        hidden_states = chunked_attention(
+@@ -321 +325 @@
+-        processor = JointAttnProcessor2_0()
++        processor = ChunkedJointAttention()
+@@ -507 +511 @@
+-        processor = JointAttnProcessor2_0()
++        processor = ChunkedJointAttention()
+--- a/LHM/runners/infer/human_lrm.py
++++ b/LHM/runners/infer/human_lrm.py
+@@ -31 +31,2 @@
+-    from rembg import remove
++    def remove(*args, **kwargs):
++        raise RuntimeError("SAM2 is required for LHM foreground segmentation")
+@@ -73,3 +74,3 @@
+-    if torch.cuda.is_available():
+-        current_device_id = torch.cuda.current_device()
+-        device = f"cuda:{current_device_id}"
++    if torch.mlu.is_available():
++        current_device_id = torch.mlu.current_device()
++        device = f"mlu:{current_device_id}"
+@@ -572 +573 @@
+-        device = "cuda"
++        device = "mlu"
+@@ -721 +722 @@
+-        device = "cuda"
++        device = "mlu"
+@@ -798 +799 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -1001 +1002 @@
+-        device = "cuda"
++        device = "mlu"
+--- a/LHM/utils/face_detector.py
++++ b/LHM/utils/face_detector.py
+@@ -173 +173 @@
+-    device = "cuda"
++    device = "mlu"
+--- a/LHM/utils/ffmpeg_utils.py
++++ b/LHM/utils/ffmpeg_utils.py
+@@ -96 +96 @@
+-#                 torch.cuda.empty_cache()
++#                 torch.mlu.empty_cache()
+--- a/engine/BiRefNet/config.py
++++ b/engine/BiRefNet/config.py
+@@ -175 +175 @@
+-        self.device = [0, 'cpu'][0]     # .to(0) == .to('cuda:0')
++        self.device = [0, 'cpu'][0]     # .to(0) == .to('mlu:0')
+--- a/engine/BiRefNet/inference_img.py
++++ b/engine/BiRefNet/inference_img.py
+@@ -33 +33 @@
+-device = "cuda"
++device = "mlu"
+@@ -63 +63 @@
+-    input_images = transform_image(image).unsqueeze(0).to("cuda")
++    input_images = transform_image(image).unsqueeze(0).to("mlu")
+--- a/engine/BiRefNet/loss.py
++++ b/engine/BiRefNet/loss.py
+@@ -180,2 +180,2 @@
+-            if img1.is_cuda:
+-                window = window.cuda(img1.get_device())
++            if img1.is_mlu:
++                window = window.mlu(img1.get_device())
+--- a/engine/BiRefNet/utils.py
++++ b/engine/BiRefNet/utils.py
+@@ -96 +96 @@
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+--- a/engine/SegmentAPI/SAM.py
++++ b/engine/SegmentAPI/SAM.py
+@@ -38,3 +38,3 @@
+-    if torch.cuda.is_available():
+-        current_device_id = torch.cuda.current_device()
+-        device = f"cuda:{current_device_id}"
++    if torch.mlu.is_available():
++        current_device_id = torch.mlu.current_device()
++        device = f"mlu:{current_device_id}"
+@@ -124 +124 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -127,2 +127,2 @@
+-        self.box_prior.cuda()
+-        self.image_predictor.model.cuda()
++        self.box_prior.mlu()
++        self.image_predictor.model.mlu()
+@@ -153 +153 @@
+-        # self.matting_predictor = MattingNetwork(matting_config).eval().cuda()
++        # self.matting_predictor = MattingNetwork(matting_config).eval().mlu()
+@@ -194 +194 @@
+-        bgr = torch.tensor([1.0, 1.0, 1.0]).view(3, 1, 1).cuda()  # Green background.
++        bgr = torch.tensor([1.0, 1.0, 1.0]).view(3, 1, 1).mlu()  # Green background.
+@@ -260 +260 @@
+-        input_images = self.box_transform(image).unsqueeze(0).to("cuda")
++        input_images = self.box_transform(image).unsqueeze(0).to("mlu")
+--- a/engine/SegmentAPI/base.py
++++ b/engine/SegmentAPI/base.py
+@@ -21 +21 @@
+-        self.model.cuda()
++        self.model.mlu()
+--- a/engine/pose_estimation/dinov2/dinov2/distributed/__init__.py
++++ b/engine/pose_estimation/dinov2/dinov2/distributed/__init__.py
+@@ -175 +175 @@
+-        if torch.cuda.device_count() > 0:
++        if torch.mlu.device_count() > 0:
+@@ -243 +243 @@
+-        set_cuda_current_device: If True, call torch.cuda.set_device() to set the
++        set_cuda_current_device: If True, call torch.mlu.set_device() to set the
+@@ -255 +255 @@
+-        torch.cuda.set_device(torch_env.local_rank)
++        torch.mlu.set_device(torch_env.local_rank)
+--- a/engine/pose_estimation/dinov2/dinov2/utils/utils.py
++++ b/engine/pose_estimation/dinov2/dinov2/utils/utils.py
+@@ -41 +41 @@
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+--- a/engine/pose_estimation/model.py
++++ b/engine/pose_estimation/model.py
+@@ -10,0 +11 @@
++import argparse
+@@ -44 +45 @@
+-def load_model(ckpt_path, model_path, device=torch.device("cuda")):
++def load_model(ckpt_path, model_path, device=torch.device("mlu")):
+@@ -51 +52,2 @@
+-    ckpt = torch.load(ckpt_path, map_location=device)
++    with torch.serialization.safe_globals([argparse.Namespace]):
++        ckpt = torch.load(ckpt_path, map_location=device)
+@@ -87 +89 @@
+-        with torch.cuda.amp.autocast(enabled=True):
++        with torch.mlu.amp.autocast(enabled=True):
+--- a/engine/pose_estimation/pose_estimator.py
++++ b/engine/pose_estimation/pose_estimator.py
+@@ -46 +46 @@
+-    def __init__(self, model_path, device="cuda"):
++    def __init__(self, model_path, device="mlu"):
+@@ -141 +141 @@
+-        with torch.cuda.amp.autocast(enabled=True):
++        with torch.mlu.amp.autocast(enabled=True):
+--- a/engine/pose_estimation/pose_utils/image.py
++++ b/engine/pose_estimation/pose_utils/image.py
+@@ -94 +94 @@
+-def image_pad(img, img_size, device=torch.device('cuda')):
++def image_pad(img, img_size, device=torch.device('mlu')):
+@@ -108 +108 @@
+-def image_pad_cuda(img, img_size, rot=0, device=torch.device('cuda'), vis=False):
++def image_pad_cuda(img, img_size, rot=0, device=torch.device('mlu'), vis=False):
+--- a/engine/pose_estimation/pose_utils/inference_utils.py
++++ b/engine/pose_estimation/pose_utils/inference_utils.py
+@@ -7 +7 @@
+-def get_camera_parameters(img_size, fov=60, p_x=None, p_y=None, device=torch.device("cuda")):
++def get_camera_parameters(img_size, fov=60, p_x=None, p_y=None, device=torch.device("mlu")):
+--- a/engine/pose_estimation/pose_utils/postprocess.py
++++ b/engine/pose_estimation/pose_utils/postprocess.py
+@@ -72 +72 @@
+-        self, min_cutoff=1.0, beta=0.0, sampling_rate=30, d_cutoff=1.0, device="cuda"
++        self, min_cutoff=1.0, beta=0.0, sampling_rate=30, d_cutoff=1.0, device="mlu"
+--- a/LHM/utils/model_download_utils.py
++++ b/LHM/utils/model_download_utils.py
+@@ -9,4 +9,3 @@
+-import subprocess
+-import sys
+-
+-# Need to import FileNotFoundError explicitly if we catch it specifically
++
++from huggingface_hub import snapshot_download as hf_snapshot
++
+@@ -15,3 +13,0 @@
+-# --- Hugging Face Hub Import ---
+-package_name='huggingface_hub'
+-hf_snapshot = None # Initialize
+@@ -19,3 +15 @@
+-    from huggingface_hub import snapshot_download as hf_snapshot_import
+-    hf_snapshot = hf_snapshot_import
+-    print(f"{package_name} imported successfully.")
++    from modelscope import snapshot_download as ms_snapshot
+@@ -23,29 +17 @@
+-    print(f"{package_name} is not installed. Attempting to install...")
+-    try:
+-        subprocess.check_call([sys.executable, '-m', 'pip', 'install', package_name])
+-        print(f"{package_name} has been installed.")
+-        from huggingface_hub import snapshot_download as hf_snapshot_import
+-        hf_snapshot = hf_snapshot_import
+-    except Exception as e:
+-        print(f"Failed to install or import {package_name}: {e}")
+-except Exception as e:
+-    print(f"An unexpected error occurred during {package_name} import: {e}")
+-
+-# --- ModelScope Import ---
+-package_name = "modelscope"
+-ms_snapshot = None # Initialize
+-try:
+-    from modelscope import snapshot_download as ms_snapshot_import
+-    ms_snapshot = ms_snapshot_import
+-    print(f"{package_name} imported successfully.")
+-except ImportError:
+-    print(f"{package_name} is not installed. Attempting to install...")
+-    try:
+-        subprocess.check_call([sys.executable, '-m', 'pip', 'install', package_name])
+-        print(f"{package_name} has been installed.")
+-        from modelscope import snapshot_download as ms_snapshot_import
+-        ms_snapshot = ms_snapshot_import
+-    except Exception as e:
+-        print(f"Failed to install or import {package_name}: {e}")
+-except Exception as e:
+-     print(f"An unexpected error occurred during {package_name} import: {e}")
++    ms_snapshot = None
+--- a/LHM/runners/infer/utils.py
++++ b/LHM/runners/infer/utils.py
+@@ -16 +15,0 @@
+-import decord
+@@ -273,0 +273,2 @@
++    import decord
++

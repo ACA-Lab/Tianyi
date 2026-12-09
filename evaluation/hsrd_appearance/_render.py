@@ -4,10 +4,6 @@ import math
 
 import numpy as np
 import torch
-from diff_gaussian_rasterization import (
-    GaussianRasterizationSettings,
-    GaussianRasterizer,
-)
 from PIL import Image
 
 VIEWS = {
@@ -19,6 +15,11 @@ VIEWS = {
 
 
 def render(ply, output):
+    from diff_gaussian_rasterization import (
+        GaussianRasterizationSettings,
+        GaussianRasterizer,
+    )
+
     data = ply.read_bytes().split(b"end_header\n", 1)[1]
     points = np.frombuffer(data, dtype="<f4").reshape(-1, 17).copy()
     if points.shape != (40000, 17) or not np.isfinite(points).all():

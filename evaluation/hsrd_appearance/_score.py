@@ -11,7 +11,7 @@ CLIP = {
 }
 
 
-def crop_foreground(path, model, transform, output):
+def crop_foreground(path, model, transform, output, *, device="cuda:0"):
     import cv2
     import numpy as np
     from PIL import Image
@@ -19,7 +19,7 @@ def crop_foreground(path, model, transform, output):
     image = Image.open(path).convert("RGB")
     rgb = np.asarray(image)
     probability = (
-        model(transform(image).unsqueeze(0).to("cuda:0"))[-1]
+        model(transform(image).unsqueeze(0).to(device))[-1]
         .sigmoid()[0]
         .squeeze(0)
         .float()
@@ -44,7 +44,7 @@ def crop_foreground(path, model, transform, output):
     return crop
 
 
-def score(ply, output, source):
+def score(ply, output, source, *, device="cuda:0", render_views=None):
     import torch
     from huggingface_hub import snapshot_download
     from torchvision import transforms
@@ -57,15 +57,18 @@ def score(ply, output, source):
     from engine.BiRefNet.models.birefnet import BiRefNet
     from engine.BiRefNet.utils import check_state_dict
 
-    render(ply, output / "views")
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = False
+    (render_views or render)(ply, output / "views")
+    if device.startswith("cuda"):
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+    else:
+        torch.set_float32_matmul_precision("highest")
     snapshot = snapshot_download(
         **CLIP,
         allow_patterns=["config.json", "model.safetensors", "preprocessor_config.json"],
     )
     encoder = (
-        CLIPModel.from_pretrained(snapshot, local_files_only=True).to("cuda:0").eval()
+        CLIPModel.from_pretrained(snapshot, local_files_only=True).to(device).eval()
     )
     processor = CLIPImageProcessor.from_pretrained(snapshot, local_files_only=True)
     foreground = BiRefNet(bb_pretrained=False)
@@ -75,7 +78,7 @@ def score(ply, output, source):
         weights_only=True,
     )
     foreground.load_state_dict(check_state_dict(state))
-    foreground.to("cuda:0").eval()
+    foreground.to(device).eval()
     transform = transforms.Compose(
         [
             transforms.Resize((1024, 1024)),
@@ -91,12 +94,16 @@ def score(ply, output, source):
     crops = output / "crops"
     crops.mkdir(exist_ok=True)
     with torch.inference_mode():
-        images = [crop_foreground(path, foreground, transform, crops) for path in paths]
+        images = [
+            crop_foreground(path, foreground, transform, crops, device=device)
+            for path in paths
+        ]
         values = encoder.get_image_features(
             pixel_values=processor(images=images, return_tensors="pt").pixel_values.to(
-                "cuda:0"
+                device
             )
         )
+        values = getattr(values, "pooler_output", values)
         features = torch.nn.functional.normalize(values.float(), dim=-1)
         by_view = {
             name: float(torch.dot(vec, features[0]).cpu())

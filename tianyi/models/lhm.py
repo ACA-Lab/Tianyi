@@ -66,7 +66,7 @@ def checkpoint(config):
     return directory
 
 
-def load_native(directory, allowed_missing):
+def load_native(directory, allowed_missing, *, device="cuda:0"):
     import torch
     from LHM.models.encoders.dinov2_fusion_wrapper import Dinov2FusionWrapper
     from LHM.models.modeling_human_lrm import ModelHumanLRMSapdinoBodyHeadSD3_5
@@ -101,10 +101,10 @@ def load_native(directory, allowed_missing):
         )
     # This upstream class changes mode in-place and returns None from train().
     model.train(False)
-    return model.to(device="cuda:0", dtype=torch.float32)
+    return model.to(device=device, dtype=torch.float32)
 
 
-def reconstruct(config, image, work, weights):
+def reconstruct(config, image, work, weights, *, device="cuda:0"):
     import torch
     from LHM.runners.infer import human_lrm
     from LHM.runners.infer.base_inferrer import Inferrer
@@ -146,8 +146,8 @@ def reconstruct(config, image, work, weights):
                     device=human_lrm.avaliable_device(),
                 )
             self.parsingnet = human_lrm.SAM2Seg()
-            self.model = load_native(weights, config["external_prefixes"]).to(
-                self.device
+            self.model = load_native(
+                weights, config["external_prefixes"], device=device
             )
             self.motion_dict = {}
 

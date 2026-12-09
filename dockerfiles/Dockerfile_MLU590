@@ -2981,4 +2981,22 @@ RUN --mount=type=bind,source=layerstyle.env,target=/tmp/layerstyle.env \
     && "$MLU_PYTHON" /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py "$node/imagefunc.py" \
     && rm /tmp/layerstyle-functions.py
 
+ARG LHM_REVISION=4f88aaeb3629249fbbddb4d0784a06962d9e1338
+ARG LHM_SAM2_REVISION=8d52c01a6a7a1efe5a01c193fb5a13366654cdaf
+RUN --mount=type=bind,source=lhm-mlu,target=/tmp/lhm \
+    --mount=type=bind,source=lhm/fix_legacy_imports.py,target=/tmp/fix_lhm_imports.py \
+    root=/opt/tianyi/lhm \
+    && mkdir -p "$root/source" "$root/sam2" "$root/packages" "$root/support" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/aigc3d/LHM/tar.gz/$LHM_REVISION" \
+        | tar xz -C "$root/source" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hitsz-zuoqi/sam2/tar.gz/$LHM_SAM2_REVISION" \
+        | tar xz -C "$root/sam2" --strip-components=1 \
+    && patch --fuzz=0 -l -p1 -d "$root/source" < /tmp/lhm/lhm.patch \
+    && patch --fuzz=0 -l -p1 -d "$root/sam2" < /tmp/lhm/sam.patch \
+    && cp -a /tmp/lhm/sitecustomize.py /tmp/lhm/pytorch3d /tmp/lhm/diff_gaussian_rasterization "$root/support/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/packages" -r /tmp/lhm/requirements.txt \
+    && PYTHONPATH="$root/packages" "$MLU_PYTHON" /tmp/fix_lhm_imports.py \
+    && ln -sfnT /hf-cache/tianyi/lhm/LHM/pretrained_models "$root/source/pretrained_models" \
+    && ln -sfnT /hf-cache/tianyi/lhm/LHM/gfpgan "$root/source/gfpgan"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
