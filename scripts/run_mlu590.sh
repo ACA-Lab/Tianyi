@@ -2424,6 +2424,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/lhm/support:/opt/tianyi/lhm/packages:/opt/tianyi/lhm/source:/opt/tianyi/lhm/sam2:/workspace)
         shift
         ;;
+    --ip-adapter-faceid)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e NO_ALBUMENTATIONS_UPDATE=1
+            -e PYTHONPATH=/opt/tianyi/pid/deps:/opt/tianyi/liveportrait/deps:/workspace)
+        shift
+        ;;
     --storymaker)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e NO_ALBUMENTATIONS_UPDATE=1
