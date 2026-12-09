@@ -185,6 +185,7 @@ def main():
             "min_illust_background_diffusion",
             "mitsua_diffusion_cc0",
             "mitsua_diffusion_one",
+            "multimodalart_product_design",
             "nerijs_flux_dark_fantasy",
             "nitro_e",
             "nitrofusion_realism",

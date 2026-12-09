@@ -399,3 +399,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image_turbo_q4_k_m
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model twinflow_z_image_turbo
 ```
+
+[FLUX Product Design on C500](../../tianyi/platforms/MUXI_C500/multimodalart_product_design/README.md) applies the published LoRA to the same 100 prompts at 512 × 512.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model multimodalart_product_design
+```
