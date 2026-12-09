@@ -1778,6 +1778,19 @@ RUN root=/opt/tianyi/imm \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/dnnlib" "$source/torch_utils" \
             "$source/training" "$source/configs/im256_generate_images.yaml"
 
+ARG SEEDVR2_COMFY_REVISION=4490bd1f482e026674543386bb2a4d176da245b9
+COPY seedvr2-still-seeds.patch /tmp/seedvr2-still-seeds.patch
+RUN root=/opt/tianyi/seedvr2-comfy \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/tar.gz/$SEEDVR2_COMFY_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/inference_cli.py' '*/configs_7b/*' '*/src/*' '*/pos_emb.pt' '*/neg_emb.pt' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/seedvr2-still-seeds.patch \
+    && rm /tmp/seedvr2-still-seeds.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/stills" \
+        psutil==7.2.2 rotary-embedding-torch==0.5.3 beartype==0.23.1 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3
+
 ARG TRELLIS_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
 ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
 ARG TRELLIS_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8
