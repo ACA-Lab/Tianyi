@@ -219,6 +219,13 @@ Anything Midjourney v4.1 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_midjourney_v4_1
 ~~~
 
+SD 1.5 DALLE-2 uses the same 100 prompts and CPU seeds as A100.
+[SD 1.5 DALLE-2 inference](../../tianyi/platforms/MUXI_C500/sd15_dalle2/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd15_dalle2
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
