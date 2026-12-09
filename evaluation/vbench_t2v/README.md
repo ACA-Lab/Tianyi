@@ -177,6 +177,12 @@ AnyFlow FAR Wan 14B generates 81 frames at 832 × 480 and 16 fps. Its four-step 
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model anyflow_far_wan_14b
 ~~~
 
+Mochi 1 Preview decodes 79 frames at 848 × 480 and 30 fps for each prompt. The frozen 16-dimension evaluation runs on CPU. [Mochi inference](../../tianyi/platforms/MUXI_C500/mochi_1_preview/README.md)
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model mochi_1_preview
+~~~
+
 HunyuanVideo 1.5 LightX2V generates 81 frames at 848 × 480 and 16 fps. It uses the same 15 prompts and seeds on both platforms. The archived C500 score was 0.792352. [HunyuanVideo 1.5 LightX2V inference](../../tianyi/platforms/MUXI_C500/hunyuan_video15_lightx2v_distill/README.md)
 
 ~~~sh

@@ -1,7 +1,7 @@
 {
   "checkpoint": {
-    "repo_id": "genmo/mochi-1-preview",
-    "revision": "14be5fcea23095ed330cb214647916a451e38b6e",
+    "repo_id": "Xhdyecwig/mochi-1-preview",
+    "revision": "969ac465e6fc593b3f0dd8f4b66ef58a0d49a32a",
     "allow_patterns": [
       "model_index.json",
       "scheduler/scheduler_config.json",
