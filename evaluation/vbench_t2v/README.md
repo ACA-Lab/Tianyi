@@ -78,6 +78,14 @@ The shared 16-dimension scorer measured 0.687881 on C500 and 0.676579 on A100.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_fun_v15_5b_inp
 ```
 
+CogVideoX-Fun V1.1 evaluates the HPS and MPS LoRAs on both the 2B and 5B bases.
+Each variant runs the same 15 prompts. The reported score averages the four
+16-dimension VBench scores. [Reward-LoRA inference](../../tianyi/platforms/MUXI_C500/cogvideox_fun_v11_reward_loras/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_fun_v11_reward_loras
+```
+
 AnimateDiff Motion LoRA v1.5.3 generates 16 frames at 6.25 fps per prompt.
 The same VBench scorer measured 0.707129 on C500 and 0.701200 on A100.
 [AnimateDiff inference](../../tianyi/platforms/MUXI_C500/animatediff_lora_v1_5_3/README.md)

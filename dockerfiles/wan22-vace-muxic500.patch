@@ -1,6 +1,15 @@
 --- a/videox_fun/models/attention_utils.py
 +++ b/videox_fun/models/attention_utils.py
-@@ -337,2 +337,12 @@
+@@ -45 +45,7 @@
+-from .attention_kernel import _sparse_linear_attention, get_block_map
++try:
++    from .attention_kernel import _sparse_linear_attention, get_block_map
++except ModuleNotFoundError as error:
++    if error.name not in ("triton", "triton.language"):
++        raise
++    _sparse_linear_attention = None
++    get_block_map = None
+@@ -337,2 +343,12 @@
 -        out = torch.nn.functional.scaled_dot_product_attention(
 -            q, k, v, attn_mask=attn_mask, is_causal=causal, dropout_p=dropout_p)
 +        if (

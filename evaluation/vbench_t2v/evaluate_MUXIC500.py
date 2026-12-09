@@ -16,6 +16,7 @@ FRAMES = {
     "bernini_r_1_3b_diffusers": 81,
     "cinescale_1_3b": 17,
     "cogvideox_disney_3000": 49,
+    "cogvideox_fun_v11_reward_loras": 49,
     "cogvideox_fun_v15_5b_inp": 53,
     "cogvideox_fun_v15_hps21": 85,
     "davinci_magihuman_fp8": 101,
@@ -70,16 +71,9 @@ METRICS = {
 }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=FRAMES)
-    parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--score-only", action="store_true")
-    args = parser.parse_args()
-
-    output = args.output_dir or ROOT / "outputs" / args.model / "vbench-t2v15-muxic500"
+def evaluate_variant(model, output, score_only, variant=None):
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    cpu_score = args.model in {
+    cpu_score = model in {
         "alice_t2v_14b_moe",
         "animatediff_motion_v14",
         "bernini_r_1_3b_diffusers",
@@ -96,10 +90,10 @@ def main():
         "wan22_fun_a14b_reward_loras",
         "wan22_vace_fun_a14b",
     }
-    wan = args.model == "wan21_t2v_1_3b"
-    metric = METRICS.get(args.model)
-    if not args.score_only:
-        launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
+    wan = model == "wan21_t2v_1_3b"
+    metric = METRICS.get(model)
+    if not score_only:
+        launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
         prompts = None
         if wan:
             prompts = json.loads(
@@ -107,7 +101,14 @@ def main():
             )
         write_requests(output, {}, prompts=prompts)
         subprocess.run(
-            [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+            [
+                launcher,
+                *(("--variant", variant) if variant is not None else ()),
+                "--requests",
+                "/outputs/requests.jsonl",
+            ],
+            env=env,
+            check=True,
         )
 
     env["TIANYI_MUXI_PYTHONPATH"] = (
@@ -120,7 +121,7 @@ def main():
             "-m",
             "evaluation.vbench_t2v._score_MUXIC500",
             "--expected-frames",
-            str(FRAMES[args.model]),
+            str(FRAMES[model]),
             *(["--device", "cpu"] if cpu_score else []),
             *(["--framewise-background"] if wan or metric else []),
             *(["--metric-name", metric] if metric else []),
@@ -128,6 +129,33 @@ def main():
         env=env,
         check=True,
     )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True, choices=FRAMES)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--score-only", action="store_true")
+    args = parser.parse_args()
+
+    output = args.output_dir or ROOT / "outputs" / args.model / "vbench-t2v15-muxic500"
+    if args.model != "cogvideox_fun_v11_reward_loras":
+        evaluate_variant(args.model, output, args.score_only)
+        return
+
+    config = ROOT / "tianyi/models" / args.model / "config.json"
+    variants = json.loads(config.read_text())["vbench_variants"]
+    scores = {}
+    for variant in variants:
+        directory = output / variant
+        evaluate_variant(args.model, directory, args.score_only, variant)
+        metrics = json.loads((directory / "vbench_metrics.json").read_text())
+        scores[variant] = metrics["vbench_macro_mean_16"]
+    result = {
+        "variant_macro_means": scores,
+        "mean_of_variant_macros": sum(scores.values()) / len(scores),
+    }
+    (output / "vbench_metrics.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
 if __name__ == "__main__":
