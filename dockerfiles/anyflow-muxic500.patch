@@ -1,0 +1,33 @@
+--- a/far/models/transformer_far_wan_model.py
++++ b/far/models/transformer_far_wan_model.py
+@@ -35,13 +35,28 @@
+ from diffusers.models.normalization import FP32LayerNorm
+ from diffusers.utils import logging
+ from einops import rearrange
+-from torch.nn.attention.flex_attention import create_block_mask, flex_attention
+ 
+ from far.utils.registry import MODEL_REGISTRY
+ 
+ logger = logging.get_logger(__name__)  # pylint: disable=invalid-name
+ 
+-flex_attention = torch.compile(flex_attention, dynamic=True)
++def create_block_mask(mask_mod, B, H, Q_LEN, KV_LEN, device, _compile=False):
++    return mask_mod, Q_LEN, KV_LEN
++
++
++def flex_attention(query, key, value, block_mask):
++    # Materialize the original token mask in 512-query slices on C500.
++    mask_mod, query_length, key_length = block_mask
++    keys = torch.arange(key_length, device=query.device)[None, :]
++    blocks = []
++    for start in range(0, query_length, 512):
++        end = min(start + 512, query_length)
++        queries = torch.arange(start, end, device=query.device)[:, None]
++        mask = mask_mod(None, None, queries, keys)
++        blocks.append(F.scaled_dot_product_attention(
++            query[:, :, start:end], key, value, attn_mask=mask, dropout_p=0.0
++        ))
++    return torch.cat(blocks, dim=2)
+ 
+ 
+ def build_block_mask(mask_2d, device):

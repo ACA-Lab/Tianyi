@@ -9,7 +9,12 @@ from transformers import AutoTokenizer, UMT5EncoderModel
 
 
 def load_components(
-    config, pipeline_class, *, dtype=torch.bfloat16, vae_dtype=torch.bfloat16
+    config,
+    pipeline_class,
+    *,
+    dtype=torch.bfloat16,
+    vae_dtype=torch.bfloat16,
+    use_fast_tokenizer=True,
 ):
     checkpoint = snapshot_download(**config["checkpoint"])
     transformer = FAR_Wan_Transformer3DModel.from_pretrained(
@@ -27,6 +32,8 @@ def load_components(
         scheduler=FlowMapDiscreteScheduler.from_pretrained(
             checkpoint, subfolder="scheduler"
         ),
-        tokenizer=AutoTokenizer.from_pretrained(checkpoint, subfolder="tokenizer"),
+        tokenizer=AutoTokenizer.from_pretrained(
+            checkpoint, subfolder="tokenizer", use_fast=use_fast_tokenizer
+        ),
         text_encoder=text_encoder,
     )

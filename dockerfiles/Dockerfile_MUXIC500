@@ -2004,3 +2004,15 @@ RUN . /tmp/video-sources.env \
         "$root/diffusers018/diffusers/utils/dynamic_modules_utils.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/transformers426" \
         transformers==4.26.1 tokenizers==0.13.3
+
+COPY model-sources.env anyflow-diffusers038.patch anyflow-muxic500.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/anyflow \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/AnyFlow/tar.gz/$ANYFLOW_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "AnyFlow-$ANYFLOW_REVISION/far" "AnyFlow-$ANYFLOW_REVISION/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/anyflow-diffusers038.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/anyflow-muxic500.patch \
+    && rm /tmp/model-sources.env /tmp/anyflow-diffusers038.patch /tmp/anyflow-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        imageio==2.37.0 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13

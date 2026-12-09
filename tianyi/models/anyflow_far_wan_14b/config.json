@@ -34,6 +34,8 @@
     "num_inference_steps": 4,
     "num_frames": 81,
     "guidance_scale": 1.0,
-    "output_type": "np"
+    "output_type": "np",
+    "max_sequence_length": 512,
+    "use_kv_cache": true
   }
 }
