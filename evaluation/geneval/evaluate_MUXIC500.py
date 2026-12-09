@@ -145,6 +145,7 @@ def main():
             "hidream_o1_dev_fp8",
             "hidream_o1_fp8",
             "hyper_sdxl_8step_cfg",
+            "hypernetwork_collection_1l52ve",
             "hitokomoru_diffusion",
             "holodayo_xl_2_1",
             "hitokomoru_diffusion_v2",
