@@ -2131,3 +2131,16 @@ RUN . /tmp/model-sources.env \
         curl -fsSL --retry 3 "https://raw.githubusercontent.com/rayray9999/Genfocus/$GENFOCUS_REVISION/$file" -o "$root/$file"; \
     done \
     && rm /tmp/model-sources.env
+
+ARG DWPOSE_AUX_REVISION=0cd290477128d42cdc3e76a826a402d866e8c684
+RUN root=/opt/tianyi/davis-pose && source="comfyui_controlnet_aux-$DWPOSE_AUX_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$DWPOSE_AUX_REVISION" \
+        -o /tmp/dwpose.tar.gz \
+    && tar -xzf /tmp/dwpose.tar.gz -C "$root" --strip-components=2 \
+        "$source/src/custom_controlnet_aux/__init__.py" "$source/src/custom_controlnet_aux/util.py" \
+        "$source/src/custom_controlnet_aux/dwpose" \
+    && tar -xOf /tmp/dwpose.tar.gz "$source/LICENSE" > "$root/LICENSE" \
+    && rm /tmp/dwpose.tar.gz \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
