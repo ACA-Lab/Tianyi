@@ -1,0 +1,22 @@
+--- a/__init__.py
++++ b/__init__.py
+@@ -77,4 +77,19 @@
+ __all__ = [
+     "NODE_CLASS_MAPPINGS",
+     "NODE_DISPLAY_NAME_MAPPINGS",
+ ]
++
++
++# Keep the original LTX workflow classes when the core uses the same names.
++import nodes as comfy_nodes
++
++for name in (
++    "LTXVAdainLatent",
++    "LTXVBaseSampler",
++    "LTXVFilmGrain",
++    "LTXVLatentUpsampler",
++    "LTXVLatentUpsamplerModelLoader",
++    "LTXVTiledSampler",
++    "STGGuiderAdvanced",
++):
++    comfy_nodes.NODE_CLASS_MAPPINGS[name] = NODE_CLASS_MAPPINGS[name]

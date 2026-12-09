@@ -211,6 +211,20 @@ RUN node=/opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode \
     && rm /tmp/comfyui-ltxvideo.tar.gz /tmp/comfyui-video-helper.tar.gz \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/av-17.1 av==17.1.0
 
+ADD https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/08f892eace7a20ea441440f320dfa92f6d2abf5f /tmp/ltx-distilled.tar.gz
+ADD https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/0addfc6101f7a834c7fb6e0a1b26529360ab5350 /tmp/ltx-distilled-kj.tar.gz
+COPY ltx-distilled-core.patch ltx-distilled-registry.patch /tmp/
+RUN nodes=/opt/tianyi/ltx-distilled-nodes \
+    && mkdir -p "$nodes/LTXVideo" "$nodes/KJNodes" \
+    && tar -xzf /tmp/ltx-distilled.tar.gz --strip-components=1 -C "$nodes/LTXVideo" \
+    && tar -xzf /tmp/ltx-distilled-kj.tar.gz --strip-components=1 -C "$nodes/KJNodes" \
+    && patch -d "$nodes/LTXVideo" -p1 < /tmp/ltx-distilled-core.patch \
+    && patch -d "$nodes/LTXVideo" -p1 < /tmp/ltx-distilled-registry.patch \
+    && ln -s /opt/tianyi/ltx097-depth-nodes/VideoHelperSuite "$nodes/VideoHelperSuite" \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/ltx-distilled-deps \
+        color-matcher==0.6.0 mss==10.1.0 \
+    && rm /tmp/ltx-distilled.tar.gz /tmp/ltx-distilled-kj.tar.gz /tmp/ltx-distilled-core.patch /tmp/ltx-distilled-registry.patch
+
 ADD https://codeload.github.com/calcuis/gguf/tar.gz/cb433968a4d42c59fc344d659ad94200b6c16689 /tmp/calcuis-gguf.tar.gz
 RUN printf '%s  %s\n' f3c1b39493637427ba32151681f756e06b3ac0bed747808c476ba212cb0ddc40 /tmp/calcuis-gguf.tar.gz | sha256sum -c - \
     && mkdir -p /opt/tianyi/calcuis-nodes/calcuis-gguf \

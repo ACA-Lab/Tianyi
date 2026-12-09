@@ -24,6 +24,7 @@ def main():
             "ltx_audio_reactive",
             "ltxv_095_q3_k_s",
             "ltxv_096_distilled_q4_k_m",
+            "ltxv_098_distilled_q4_k_m",
             "ltxv_09_q4_k_m",
             "mova_360p",
             "phantom_wan_1_3b",

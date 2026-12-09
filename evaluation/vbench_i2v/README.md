@@ -163,3 +163,9 @@ LTXV 0.9.6 Distilled Q4_K_M uses eight LCM steps and generates 97 frames at 1216
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_096_distilled_q4_k_m
 ```
+
+LTX-Video 0.9.8 Distilled Q4_K_M uses two sampling stages to generate 97 frames at 1280 × 852 and 24 fps. The C500 launcher generates the same 15 reference pairs and runs the ten VBench-I2V judges on CPU. [LTXV 0.9.8 inference](../../tianyi/platforms/MUXI_C500/ltxv_098_distilled_q4_k_m/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_098_distilled_q4_k_m
+```

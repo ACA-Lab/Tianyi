@@ -28,5 +28,7 @@
   "server_args": [
     "--base-directory",
     "/opt/tianyi/ltx-distilled-gguf"
-  ]
+  ],
+  "vbench_i2v_expected_frames": 97,
+  "vbench_i2v_score_device": "cpu"
 }
