@@ -16,10 +16,10 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.qwen_edit_lora import edit_rgb_pair
 
 
-def load_pipeline(config, device=None):
+def load_pipeline(config, device=None, *, base=None):
     torch.set_num_threads(4)
-    base = Path(
-        snapshot_download(
+    if base is None:
+        base = snapshot_download(
             **config["base"],
             local_files_only=HF_HUB_OFFLINE,
             allow_patterns=[
@@ -31,7 +31,7 @@ def load_pipeline(config, device=None):
                 "vae/config.json",
             ],
         )
-    )
+    base = Path(base)
     with tempfile.TemporaryDirectory() as directory:
         cache = Path(directory)
         export_tokenizer(base / "tokenizer", cache)
