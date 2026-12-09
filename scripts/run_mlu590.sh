@@ -1543,9 +1543,9 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
-    --imgedit|--sd15-controlnet)
+    --imgedit|--sd15-controlnet|--instruct-pix2pix)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card")
-        if [ "$1" = --sd15-controlnet ]; then
+        if [ "$1" != --imgedit ]; then
             runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         fi
         shift
