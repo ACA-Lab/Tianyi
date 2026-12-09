@@ -11,6 +11,7 @@ from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 FRAMES = {
     "alice_t2v_14b_moe": 81,
     "animatediff_lora_v1_5_3": 16,
+    "animatediff_motion_v14": 8,
     "anyflow_far_wan_14b": 81,
     "bernini_r_1_3b_diffusers": 81,
     "cinescale_1_3b": 17,
@@ -80,6 +81,7 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = args.model in {
         "alice_t2v_14b_moe",
+        "animatediff_motion_v14",
         "bernini_r_1_3b_diffusers",
         "cinescale_1_3b",
         "cogvideox_disney_3000",

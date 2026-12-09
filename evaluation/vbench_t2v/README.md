@@ -86,6 +86,14 @@ The same VBench scorer measured 0.707129 on C500 and 0.701200 on A100.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_lora_v1_5_3
 ```
 
+AnimateDiff Motion Adapter v1.4 produces eight frames at 10 fps per prompt. The
+launcher preserves the original GIF frames in a lossless MP4 for CPU VBench scoring.
+[AnimateDiff v1.4 inference](../../tianyi/platforms/MUXI_C500/animatediff_motion_v14/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_motion_v14
+```
+
 CineScale 1.3B generates one 17-frame clip per prompt at 1920 × 1088 and 15 fps. The CPU scorer checks all frames and reports `vbench_macro_mean_16_proxy_17f_1of5`. [CineScale inference](../../tianyi/platforms/MUXI_C500/cinescale_1_3b/README.md)
 
 ```sh
