@@ -2626,6 +2626,13 @@ RUN root=/opt/tianyi/diffusers037 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.37.0 \
     && ln -s /opt/tianyi/digit/deps/regex /opt/tianyi/digit/deps/regex-*.dist-info "$root/"
 
+ARG NUNCHAKU_QWEN_MLU_REVISION=00ba7eaf404a5995d865f8ee1cff1ef0f3562062
+RUN --mount=type=bind,source=nunchaku-qwen-edit_MLU590.patch,target=/tmp/nunchaku-qwen-edit_MLU590.patch \
+    root=/opt/tianyi/nunchaku-qwen-edit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/nunchaku-tech/nunchaku/tar.gz/$NUNCHAKU_QWEN_MLU_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/nunchaku' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/nunchaku-qwen-edit_MLU590.patch
+
 RUN --mount=type=bind,from=vidxtend_source,source=/vidxtend.tgz,target=/tmp/vidxtend.tgz \
     root=/opt/tianyi/vidxtend && mkdir -p "$root" \
     && tar -xzf /tmp/vidxtend.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE' \

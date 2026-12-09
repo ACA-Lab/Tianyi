@@ -24,7 +24,11 @@ class QwenTransformerWithTextLengths(NunchakuQwenImageTransformer2DModel):
 
 
 def load_pipeline(
-    config, *, pipeline_class, transformer_class=NunchakuQwenImageTransformer2DModel
+    config,
+    *,
+    pipeline_class,
+    transformer_class=NunchakuQwenImageTransformer2DModel,
+    device=None,
 ):
     if "cpu_threads" in config:
         torch.set_num_threads(config["cpu_threads"])
@@ -44,7 +48,7 @@ def load_pipeline(
     pipe = pipeline_class.from_pretrained(
         base, transformer=transformer, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 

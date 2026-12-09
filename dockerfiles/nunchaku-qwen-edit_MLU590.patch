@@ -1,0 +1,102 @@
+--- a/nunchaku/__init__.py
++++ b/nunchaku/__init__.py
+@@ -1,15 +1 @@
+-from .models import (
+-    NunchakuFluxTransformer2dModel,
+-    NunchakuFluxTransformer2DModelV2,
+-    NunchakuQwenImageTransformer2DModel,
+-    NunchakuSanaTransformer2DModel,
+-    NunchakuT5EncoderModel,
+-)
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuT5EncoderModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-]
++from .models.transformers.transformer_qwenimage import NunchakuQwenImageTransformer2DModel
+--- a/nunchaku/models/__init__.py
++++ b/nunchaku/models/__init__.py
+@@ -1,15 +1 @@
+-from .text_encoders.t5_encoder import NunchakuT5EncoderModel
+-from .transformers import (
+-    NunchakuFluxTransformer2dModel,
+-    NunchakuFluxTransformer2DModelV2,
+-    NunchakuQwenImageTransformer2DModel,
+-    NunchakuSanaTransformer2DModel,
+-)
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuT5EncoderModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-]
++from .transformers.transformer_qwenimage import NunchakuQwenImageTransformer2DModel
+--- a/nunchaku/models/attention.py
++++ b/nunchaku/models/attention.py
+@@ -10 +10 @@
+-from ..ops.fused import fused_gelu_mlp
++from tianyi.platforms.MLU_590.quantfunc_nunchaku_qwen_image_edit_2511.ops import fused_gelu_mlp
+--- a/nunchaku/models/attention_processors/qwenimage.py
++++ b/nunchaku/models/attention_processors/qwenimage.py
+@@ -8,2 +8 @@
+-from diffusers.models.attention_dispatch import dispatch_attention_fn
+-from diffusers.models.transformers.transformer_qwenimage import apply_rotary_emb_qwen
++from tianyi.platforms.MLU_590.quantfunc_nunchaku_qwen_image_edit_2511.ops import apply_rotary_emb_qwen, dispatch_attention_fn
+--- a/nunchaku/models/transformers/__init__.py
++++ b/nunchaku/models/transformers/__init__.py
+@@ -1,2 +0,0 @@
+-from .transformer_flux import NunchakuFluxTransformer2dModel
+-from .transformer_flux_v2 import NunchakuFluxTransformer2DModelV2
+@@ -4,8 +1,0 @@
+-from .transformer_sana import NunchakuSanaTransformer2DModel
+-
+-__all__ = [
+-    "NunchakuFluxTransformer2dModel",
+-    "NunchakuSanaTransformer2DModel",
+-    "NunchakuFluxTransformer2DModelV2",
+-    "NunchakuQwenImageTransformer2DModel",
+-]
+--- a/nunchaku/models/transformers/transformer_qwenimage.py
++++ b/nunchaku/models/transformers/transformer_qwenimage.py
+@@ -17 +16,0 @@
+-    QwenEmbedRope,
+@@ -24 +23,2 @@
+-from ...utils import get_precision
++from tianyi.platforms.MLU_590.quantfunc_nunchaku_qwen_image_edit_2511.ops import MLUQwenEmbedRope as QwenEmbedRope
++from ...utils import get_precision_from_quantization_config
+@@ -397,3 +397,3 @@
+-        precision = get_precision()
+-        if precision == "fp4":
+-            precision = "nvfp4"
++        precision = get_precision_from_quantization_config(quantization_config)
++        if precision != "int4":
++            raise ValueError("This MLU entry is bound to the original INT4 checkpoint")
+@@ -462 +462 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -530 +530 @@
+-        compute_stream = torch.cuda.current_stream()
++        compute_stream = torch.mlu.current_stream()
+@@ -534 +534 @@
+-            with torch.cuda.stream(compute_stream):
++            with torch.mlu.stream(compute_stream):
+@@ -569 +569 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- /dev/null
++++ b/nunchaku/_C.py
+@@ -0,0 +1,9 @@
++class _CudaOps:
++    def __getattr__(self, name):
++        def unsupported(*args, **kwargs):
++            raise NotImplementedError(f"Nunchaku CUDA operator has no MLU port: {name}")
++
++        return unsupported
++
++
++ops = _CudaOps()
