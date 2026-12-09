@@ -32,7 +32,7 @@ def load_pipeline_from_path(source, config):
     return place_pipeline(
         pipe,
         (
-            (pipe.text_encoder, "cuda:1"),
+            (pipe.text_encoder, config.get("text_encoder_device", "cuda:1")),
             (pipe.text_encoder_2, config.get("text_encoder_2_device", "cuda:1")),
         ),
         config["scheduler"],

@@ -127,6 +127,7 @@ def main():
             "flux_plushy_world",
             "flux_rolls_royce_lora",
             "flux_srpo_rank128_rq",
+            "rockerboo_flux_srpo",
             "fofr_flux_80s_cyberpunk",
             "food_crit",
             "future_diffusion",
