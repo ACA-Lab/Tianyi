@@ -95,6 +95,7 @@ def main(
     settings=None,
     judge_pythonpaths=None,
     judge_device_map="cuda:0",
+    judge_fast_processor=False,
 ):
     output_name = benchmark if benchmark.endswith("50") else f"{benchmark}50"
     parser = argparse.ArgumentParser(
@@ -131,7 +132,10 @@ def main(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
-        cpu_judge = args.model in ("firered_image_edit_1", "klein_refcontrol_canny")
+        cpu_judge = judge_device_map == "cpu" or args.model in (
+            "firered_image_edit_1",
+            "klein_refcontrol_canny",
+        )
         if args.model in (
             "fuse_it_kontext_lora",
             "quantstack_kontext_gguf",
@@ -160,6 +164,8 @@ def main(
             judge.append("--packed-vision")
         if args.model == "quantstack_kontext_gguf":
             judge.append("--sdpa")
+        if judge_fast_processor:
+            judge.append("--fast-processor")
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
             env["TIANYI_MUXI_PYTHONPATH"] = pythonpath

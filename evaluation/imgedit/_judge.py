@@ -52,6 +52,7 @@ def judge(
     device_map="auto",
     packed_vision=False,
     sdpa=False,
+    fast_processor=False,
 ):
     import torch
     from huggingface_hub import snapshot_download
@@ -83,7 +84,9 @@ def judge(
             / "ImgEdit_Judge"
         )
     cpu_judge = device_map == "cpu"
-    processor_options = {"use_fast": False} if cpu_judge else {}
+    processor_options = (
+        {"use_fast": fast_processor} if cpu_judge or fast_processor else {}
+    )
     if cpu_judge:
         torch.set_num_threads(24)
     processor = AutoProcessor.from_pretrained(
@@ -191,6 +194,7 @@ if __name__ == "__main__":
     parser.add_argument("--primary-exclude", nargs="+", default=())
     parser.add_argument("--packed-vision", action="store_true")
     parser.add_argument("--sdpa", action="store_true")
+    parser.add_argument("--fast-processor", action="store_true")
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--device-map", default="auto")
     args = parser.parse_args()
@@ -201,4 +205,5 @@ if __name__ == "__main__":
         device_map=args.device_map,
         packed_vision=args.packed_vision,
         sdpa=args.sdpa,
+        fast_processor=args.fast_processor,
     )

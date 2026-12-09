@@ -5,3 +5,11 @@ The Zero-DCE and MIRNet evaluations use the same 50 original low-light photograp
 Varsha Bendre, Yashvardhan Patil, Yash Kadam and Pratham Hupare published *TIMIR (Low Light – Dark Images)* in 2024 under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ImgEdit Judge compares the source and enhanced output under its **adjust** rubric. The shared instruction is “Enhance this low-light photograph to improve visibility while preserving the depicted content and natural colors.” Seeds 42–91 identify the requests. Both enhancement models take only an image. Each item averages the three Judge ratings and the reported normalized score divides the 50-item mean by five. [Judge and scoring](../imgedit/README.md)
+
+## MetaX C500
+
+[Zero-DCE on C500](../../tianyi/platforms/MUXI_C500/keras_zero_dce/README.md) reads the weights from the published SavedModel. The evaluation uses the fast image processor and runs ImgEdit Judge on the CPU with PyTorch SDPA.
+
+```sh
+python3 -m evaluation.timir_lowlight.evaluate_MUXIC500 --model keras_zero_dce
+```

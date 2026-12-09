@@ -2100,3 +2100,7 @@ RUN root=/opt/ComfyUI-c194dd00 && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_C194DD00_REVISION" \
         | tar -xz -C "$root" --strip-components=1 \
     && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF "$root/custom_nodes/ComfyUI-GGUF"
+
+RUN mkdir -p /opt/tianyi/typing-extensions \
+    && ln -s "$(python3 -c 'import typing_extensions; print(typing_extensions.__file__)')" \
+        /opt/tianyi/typing-extensions/typing_extensions.py
