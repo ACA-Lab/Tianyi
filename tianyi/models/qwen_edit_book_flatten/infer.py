@@ -14,7 +14,20 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.qwen_edit_lora import EDIT_2509
 
 
-def load_pipeline(config):
+def place_on_a100(pipe):
+    transformer = pipe.transformer
+    device_map = infer_auto_device_map(
+        transformer,
+        max_memory={0: "12GiB", 1: "16GiB", 2: "16GiB"},
+        dtype=torch.bfloat16,
+        no_split_module_classes=transformer._no_split_modules,
+    )
+    pipe.transformer = dispatch_model(transformer, device_map=device_map, main_device=0)
+    pipe.text_encoder.to("cuda:0")
+    pipe.vae.to("cuda:0")
+
+
+def load_pipeline(config, *, place_pipeline=place_on_a100):
     transformer = QwenImageTransformer2DModel.from_pretrained(
         **EDIT_2509,
         subfolder="transformer",
@@ -39,24 +52,16 @@ def load_pipeline(config):
         low_cpu_mem_usage=False,
     )
     pipe.set_adapters(["book", "lightning"], adapter_weights=[1.0, 1.0])
-    device_map = infer_auto_device_map(
-        transformer,
-        max_memory={0: "12GiB", 1: "16GiB", 2: "16GiB"},
-        dtype=torch.bfloat16,
-        no_split_module_classes=transformer._no_split_modules,
-    )
-    pipe.transformer = dispatch_model(transformer, device_map=device_map, main_device=0)
-    pipe.text_encoder.to("cuda:0")
-    pipe.vae.to("cuda:0")
+    place_pipeline(pipe)
     return pipe
 
 
-def edit(pipe, request, sampling):
+def edit(pipe, request, sampling, *, generator_device="cuda:0"):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
     instruction = "flatten and crop the book image, remove the middle crease, zoom in "
     request = {**request, "prompt": instruction + request["prompt"]}
-    sample_image(pipe, request, sampling, [image])
+    sample_image(pipe, request, sampling, [image], generator_device=generator_device)
 
 
 if __name__ == "__main__":
