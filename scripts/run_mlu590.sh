@@ -1683,6 +1683,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/finegrain-placement/src:/opt/tianyi/finegrain-placement/deps:/opt/tianyi/flux2:/workspace)
         shift
         ;;
+    --cogvideox-fun)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e VIDEOX_ATTENTION_TYPE=SDPA
+            -e TRITON_CACHE_DIR=/outputs/.triton -e PYTHONPATH=/opt/tianyi/videox-fun:/workspace)
+        shift
+        ;;
     --wan21-fun-pose)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
