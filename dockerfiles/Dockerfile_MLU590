@@ -2131,6 +2131,24 @@ RUN --mount=type=bind,source=lbm-relighting_MLU590.patch,target=/tmp/lbm-relight
     && PYTHONPATH="$root/src:/opt/tianyi/flux2-kv:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/pid/deps:/opt/tianyi/div2k-dat:/opt/tianyi/apple-sharp/deps" \
         "$MLU_PYTHON" -c 'import sys; sys.modules.update(xformers=None, deepspeed=None, transformer_engine=None); from lbm.inference import evaluate, get_model'
 
+ARG DIFFUSIONLIGHT_REVISION=7130ec43739d6c9fe1e70cf5f0389b8f72f5ddbc
+RUN --mount=type=bind,source=diffusionlight-inference.patch,target=/tmp/diffusionlight-inference.patch \
+    --mount=type=bind,source=diffusionlight_MLU590.patch,target=/tmp/diffusionlight-mlu.patch \
+    root=/opt/tianyi/diffusionlight && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 180 "https://codeload.github.com/DiffusionLight/DiffusionLight/tar.gz/$DIFFUSIONLIGHT_REVISION" -o /tmp/diffusionlight.tgz \
+    && echo '40608e225dfe47ff385a3ef6914bb5c5b1f7d1aa397419b28ed5da369c5680c4  /tmp/diffusionlight.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/diffusionlight.tgz --strip-components=1 -C "$root" --wildcards '*/relighting' '*/inpaint.py' '*/LICENSE' \
+    && rm /tmp/diffusionlight.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffusionlight-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffusionlight-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.21.0 transformers==4.36.0 huggingface-hub==0.19.4 \
+        accelerate==0.21.0 tokenizers==0.15.2 natsort==8.4.0 \
+        numpy==2.2.6 scipy==1.15.3 pillow==11.3.0 safetensors==0.7.0 \
+        scikit-image==0.25.2 imageio==2.37.0 tifffile==2025.6.11 \
+    && PYTHONPATH="$root:$root/deps" "$MLU_PYTHON" \
+        -c 'import sys; sys.modules.update(transformer_engine=None, deepspeed=None, xformers=None); import inpaint'
+
 RUN --mount=type=bind,source=bitdance_MLU590.patch,target=/tmp/bitdance.patch \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/bitdance && mkdir -p "$root" \
