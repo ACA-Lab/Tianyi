@@ -314,6 +314,7 @@ def main():
             "evo_sdxl_jp",
             "biglove_klein_1_fp8",
             "krea_2_blue_eye_samurai",
+            "krea_2_m87",
             "krea_2_realism_v2",
             "krea_2_turbo_hd_fp8",
             "anima_yume",

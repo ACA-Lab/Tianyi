@@ -499,6 +499,16 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL --retry 3 "https://huggingface.co/ostris/Krea2OstrisEdit/resolve/$KREA2_OSTRIS_EDIT_REVISION/pipeline.py" -o "$root/pipeline.py" \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
 
+COPY krea2-muxic500.patch /tmp/
+RUN root=/opt/tianyi/krea2-diffsynth \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/modelscope/DiffSynth-Studio/tar.gz/d3936694ca81bc7f8bfc6038e4a3eb087447cfac" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/krea2-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        modelscope==1.26.0 pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.1.post1 tzdata==2026.1 \
+    && rm /tmp/krea2-muxic500.patch
+
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/instructir && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/mv-lab/InstructIR/tar.gz/$INSTRUCTIR_REV" \
