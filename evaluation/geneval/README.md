@@ -394,6 +394,13 @@ FLUX Seamless Texture LoRA uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_seamless_texture
 ~~~
 
+IconsMI App Icons uses the same 100 prompts and CPU seeds as A100.
+[IconsMI App Icons inference](../../tianyi/platforms/MUXI_C500/iconsmi_app_icons/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model iconsmi_app_icons
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
