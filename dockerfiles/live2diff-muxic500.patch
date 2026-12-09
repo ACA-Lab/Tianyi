@@ -1,0 +1,19 @@
+--- a/live2diff/utils/wrapper.py
++++ b/live2diff/utils/wrapper.py
+@@ -476,2 +476 @@
+-            if acceleration == "xformers":
+-                stream.pipe.enable_xformers_memory_efficient_attention()
++            # Keep the native PyTorch attention implementation on C500.
+--- a/live2diff/animatediff/pipeline/pipeline_animatediff_depth.py
++++ b/live2diff/animatediff/pipeline/pipeline_animatediff_depth.py
+@@ -281 +281 @@
+-        mm_checkpoint = torch.load(motion_module_path, map_location="cuda")
++        mm_checkpoint = torch.load(motion_module_path, map_location="cuda", weights_only=False)
+@@ -327 +327 @@
+-        mm_checkpoint = torch.load(motion_module_path, map_location="cpu")
++        mm_checkpoint = torch.load(motion_module_path, map_location="cpu", weights_only=False)
+--- a/live2diff/MiDaS/midas/base_model.py
++++ b/live2diff/MiDaS/midas/base_model.py
+@@ -11 +11 @@
+-        parameters = torch.load(path, map_location=torch.device('cpu'))
++        parameters = torch.load(path, map_location=torch.device('cpu'), weights_only=False)
