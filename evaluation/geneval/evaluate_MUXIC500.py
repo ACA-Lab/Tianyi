@@ -142,6 +142,7 @@ def main():
             "hassanblend_1_4",
             "hassanblend_1_5_1_2",
             "heartsync_flux_lora",
+            "illustrij_v17",
             "hidream_i1_full_q4_k_m",
             "hidream_i1_fast_q4_k_m",
             "hidream_o1_dev",
