@@ -380,6 +380,13 @@ Shiba Dog uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shiba_dog
 ~~~
 
+FLUX Game Assets v2 LoRA uses the same 100 prompts and CPU seeds as A100.
+[FLUX Game Assets v2 LoRA inference](../../tianyi/platforms/MUXI_C500/flux_game_assets_v2/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_game_assets_v2
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
