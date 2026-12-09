@@ -161,3 +161,19 @@ def install():
     _install_device_map(BnB4BitDiffusersQuantizer)
     _install_device_map(Bnb4BitHfQuantizer)
     hf_bnb._validate_bnb_cuda_backend_availability = validate_backend
+
+
+def load_qwen_image_edit(config):
+    from diffusers import QwenImageEditPlusPipeline
+
+    torch.set_num_threads(8)
+    torch.set_float32_matmul_precision("highest")
+    torch.backends.mlu.matmul.allow_tf32 = False
+    torch.backends.mlu.custom.allow_tf32 = False
+    torch.backends.cnnl.allow_tf32 = True
+    install()
+    pipe = QwenImageEditPlusPipeline.from_pretrained(
+        config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
+    )
+    pipe.enable_model_cpu_offload(device="mlu")
+    return pipe
