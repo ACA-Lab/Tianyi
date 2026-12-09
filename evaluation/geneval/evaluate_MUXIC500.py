@@ -349,6 +349,7 @@ def main():
             "waifu_diffusion",
             "vox2",
             "unsloth_z_image_q8",
+            "jayn7_z_image_q4_k_s",
             "voxel_ish",
             "waifu_diffusion_v1_3",
             "waifu_diffusion_v1_4",
@@ -427,6 +428,7 @@ def main():
         "flash_sd3",
         "hidream_o1_dev_2604",
         "hidream_o1_fp8",
+        "jayn7_z_image_q4_k_s",
         "trinart_derrida",
         "waifu_diffusion_v1_4",
     )

@@ -398,6 +398,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model rockerboo_flux_srpo
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image_turbo_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model unsloth_z_image_q8
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model jayn7_z_image_q4_k_s
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ip_adapter_sd15_text_prior
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model zeta_chroma_dino_distance
 ```
