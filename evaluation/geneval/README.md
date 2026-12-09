@@ -184,6 +184,13 @@ epiCPhotoGasm uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model epic_photogasm
 ~~~
 
+Marvel What If Diffusion uses the same 100 prompts and CPU seeds as A100.
+[Marvel What If Diffusion inference](../../tianyi/platforms/MUXI_C500/marvel_what_if_diffusion/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model marvel_what_if_diffusion
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
