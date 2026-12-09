@@ -603,11 +603,11 @@ RUN . /tmp/video-sources.env \
         imageio==2.37.0 imageio-ffmpeg==0.5.1 ftfy==6.3.1 wcwidth==0.2.13 \
     && rm /tmp/lightx2v.tar.gz /tmp/video-sources.env
 
-ARG LIGHTX_WAN_DMD2_REVISION=d2d7424219abdc01b5722e7768e584bc96a5b418
-RUN root=/opt/tianyi/lightx2v-wan-dmd2 \
-    && source="LightX2V-$LIGHTX_WAN_DMD2_REVISION" \
+ARG LIGHTX_DMD2_REVISION=d2d7424219abdc01b5722e7768e584bc96a5b418
+RUN root=/opt/tianyi/lightx2v-dmd2 \
+    && source="LightX2V-$LIGHTX_DMD2_REVISION" \
     && mkdir -p "$root" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX_WAN_DMD2_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX_DMD2_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/lightx2v" "$source/lightx2v_platform" "$source/LICENSE" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" pyzmq==26.2.0
 
