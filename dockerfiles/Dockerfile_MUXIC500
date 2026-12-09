@@ -163,6 +163,10 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transfo
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-sdpa/sitecustomize.py
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/anyflow-13b \
+    'diffusers @ https://codeload.github.com/huggingface/diffusers/tar.gz/80c7ed262aeffbeb43ef13ae04baeb9b84515a69' \
+    transformers==5.17.0 tokenizers==0.23.2 safetensors==0.8.0 regex==2026.9.29
+
 ARG GPT_IMAGE_EDIT_REVISION=60eb6c8d37c1b069bb210bfa08085a58496594d2
 RUN root=/opt/tianyi/gpt-image-edit \
     && mkdir -p "$root" \

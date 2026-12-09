@@ -11,9 +11,13 @@ from tianyi.models.video_diffusion import run_cli
 
 def load_pipeline(config):
     torch.set_num_threads(8)
-    return load_components(config, FARWanAnyFlowPipeline, vae_dtype=torch.float32).to(
-        "cuda:0"
-    )
+    return load_components(
+        config,
+        FARWanAnyFlowPipeline,
+        dtype=torch.float32,
+        vae_dtype=torch.float32,
+        text_encoder_dtype=torch.bfloat16,
+    ).to("cuda:0")
 
 
 if __name__ == "__main__":

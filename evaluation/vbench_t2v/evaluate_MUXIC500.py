@@ -13,6 +13,7 @@ FRAMES = {
     "animatediff_lightning_8step": 16,
     "animatediff_lora_v1_5_3": 16,
     "animatediff_motion_v14": 8,
+    "anyflow_far_wan_13b": 81,
     "anyflow_far_wan_14b": 81,
     "bernini_r_1_3b_diffusers": 81,
     "calcuis_mochi_fp8": 25,

@@ -286,3 +286,10 @@ The CPU scorer checks all 15 clips.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_1_3b_q4_0
 ```
+
+AnyFlow FAR Wan 1.3B generates 81 frames at 832 × 480 with four FlowMap steps
+on the same 15 prompts. The scorer reports all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model anyflow_far_wan_13b
+```

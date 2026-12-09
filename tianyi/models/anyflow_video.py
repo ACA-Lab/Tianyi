@@ -14,6 +14,7 @@ def load_components(
     *,
     dtype=torch.bfloat16,
     vae_dtype=torch.bfloat16,
+    text_encoder_dtype=None,
     use_fast_tokenizer=True,
 ):
     checkpoint = snapshot_download(**config["checkpoint"])
@@ -24,7 +25,9 @@ def load_components(
         checkpoint, subfolder="vae", torch_dtype=vae_dtype
     )
     text_encoder = UMT5EncoderModel.from_pretrained(
-        checkpoint, subfolder="text_encoder", torch_dtype=dtype
+        checkpoint,
+        subfolder="text_encoder",
+        torch_dtype=text_encoder_dtype or dtype,
     )
     return pipeline_class(
         transformer=transformer,
