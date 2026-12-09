@@ -181,3 +181,9 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_098_distilled_q4
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_097_dev_q4_k_m
 ```
+
+Matrix-Game 3.0 generates 57 frames at 896 × 512 and 17 fps with the INT8 DiT. The evaluator uses the same 15 image/prompt pairs and nine dimensions as A100. [Matrix-Game 3.0 inference](../../tianyi/platforms/MUXI_C500/matrix_game_3/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model matrix_game_3
+```

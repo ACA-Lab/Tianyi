@@ -27,6 +27,7 @@ def main():
             "ltxv_097_dev_q4_k_m",
             "ltxv_098_distilled_q4_k_m",
             "ltxv_09_q4_k_m",
+            "matrix_game_3",
             "mova_360p",
             "phantom_wan_1_3b",
             "remade_deflate",
@@ -61,6 +62,7 @@ def main():
         "ati",
         "hunyuan_video15_720p_i2v_q4_k_s",
         "ltxv_097_dev_q4_k_m",
+        "matrix_game_3",
         "remade_deflate",
         "skyreels_v2_i2v_540p_q3_k_s",
         "wan21_lightx2v_i2v_14b",
@@ -93,6 +95,11 @@ def main():
             *(["--device", "cpu"] if cpu_score else []),
             *(["--gpu-background"] if gpu_background else []),
             *(["--disable-tf32"] if config.get("vbench_i2v_disable_tf32") else []),
+            *(
+                ["--exclude-camera-motion"]
+                if config.get("vbench_i2v_exclude_camera_motion")
+                else []
+            ),
         ],
         env=env,
         check=True,

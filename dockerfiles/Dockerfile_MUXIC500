@@ -2286,3 +2286,23 @@ RUN root=/opt/ComfyUI-Zeta-Chroma && mkdir -p "$root" \
         | tar -xz -C "$root" --strip-components=1 \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/zeta-chroma-pixel.patch \
     && rm /tmp/zeta-chroma-pixel.patch
+
+ARG MATRIX_GAME_3_REVISION=f670ea99f8e3fe13a80bcd1d4238a267ee595b1d
+COPY matrix-game-3-a100.patch matrix-game-3-muxic500.patch matrix-game-3-muxic500-int8.py /tmp/
+RUN root=/opt/tianyi/matrix-game-3 \
+    && source="$root/Matrix-Game-3" \
+    && git init -q "$root" \
+    && git -C "$root" remote add origin https://github.com/SkyworkAI/Matrix-Game.git \
+    && git -C "$root" sparse-checkout set --no-cone /Matrix-Game-3/LICENSE.txt /Matrix-Game-3/generate.py \
+        /Matrix-Game-3/assets/images/mouse.png /Matrix-Game-3/pipeline/ /Matrix-Game-3/utils/ /Matrix-Game-3/wan/ \
+    && git -C "$root" fetch --depth=1 --filter=blob:none origin "$MATRIX_GAME_3_REVISION" \
+    && git -C "$root" checkout --detach FETCH_HEAD \
+    && patch --fuzz=0 -p1 -d "$source" < /tmp/matrix-game-3-a100.patch \
+    && patch --fuzz=0 -p1 -d "$source" < /tmp/matrix-game-3-muxic500.patch \
+    && mv /tmp/matrix-game-3-muxic500-int8.py "$source/wan/triton_kernels.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        easydict==1.13 ftfy==6.3.1 imageio==2.37.4 imageio-ffmpeg==0.6.0 \
+        opencv-python-headless==4.9.0.80 pandas==2.3.3 python-dateutil==2.9.0.post0 \
+        pytz==2026.3.post1 tzdata==2026.4 trimesh==4.6.8 \
+    && rm -r "$root/.git" \
+    && rm /tmp/matrix-game-3-a100.patch /tmp/matrix-game-3-muxic500.patch

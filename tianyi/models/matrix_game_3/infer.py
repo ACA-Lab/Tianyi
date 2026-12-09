@@ -15,7 +15,7 @@ AUTHOR = Path("/opt/tianyi/matrix-game-3/Matrix-Game-3")
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def main():
+def main(*, rendezvous=("--standalone",)):
     requests = read_requests(__doc__, image_conditioned=True)
     config = json.loads(CONFIG.read_text())
     checkpoint = snapshot_download(**config["checkpoint"])
@@ -23,7 +23,7 @@ def main():
         sys.executable,
         "-m",
         "torch.distributed.run",
-        "--standalone",
+        *rendezvous,
         "--nproc_per_node=1",
         "generate.py",
         "--ckpt_dir",
