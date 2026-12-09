@@ -51,10 +51,11 @@ def save_view(archive, key, view, output, reference=False):
 
 def prepare(work_dir, fixtures):
     import gdown
+    import torch
 
     from evaluation.gso_geometry._dataset import GSO_SHA256, GSO_URL
 
-    cache = Path.home() / ".cache/torch/gso"
+    cache = Path(torch.hub.get_dir()) / "gso"
     cache.mkdir(parents=True, exist_ok=True)
     dataset = gdown.cached_download(
         GSO_URL,
