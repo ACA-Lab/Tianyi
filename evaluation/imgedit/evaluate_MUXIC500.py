@@ -53,6 +53,7 @@ def main(
         "klein_refcontrol_canny",
         "flux2_klein_9b_mannequin",
         "unsloth_kontext_gguf",
+        "quantstack_kontext_gguf",
         "fluffy_kontext_lora",
         "dreamer_sdxl_controlnet_inpaint",
         "lcm_lora_sdxl",
@@ -129,7 +130,7 @@ def main(
         )
     if args.phase in {"all", "score"}:
         cpu_judge = args.model in ("firered_image_edit_1", "klein_refcontrol_canny")
-        if args.model == "fuse_it_kontext_lora":
+        if args.model in ("fuse_it_kontext_lora", "quantstack_kontext_gguf"):
             judge_device_map = "auto"
         judge = [
             runner,
@@ -150,6 +151,8 @@ def main(
                 judge.extend(["--primary-exclude", *excluded])
         if args.model == "fluffy_kontext_lora":
             judge.append("--packed-vision")
+        if args.model == "quantstack_kontext_gguf":
+            judge.append("--sdpa")
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
             env["TIANYI_MUXI_PYTHONPATH"] = pythonpath
@@ -198,6 +201,7 @@ if __name__ == "__main__":
             "klein_refcontrol_canny": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/transformers-4.51",
             "flux2_klein_9b_mannequin": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "unsloth_kontext_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "quantstack_kontext_gguf": "/opt/tianyi/transformers-4.57",
             "instantx_qwen_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "joyai_image_edit_plus_comfyui": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "fibo_edit_rmbg": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

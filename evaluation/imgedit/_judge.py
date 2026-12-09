@@ -51,6 +51,7 @@ def judge(
     model_dir=None,
     device_map="auto",
     packed_vision=False,
+    sdpa=False,
 ):
     import torch
     from huggingface_hub import snapshot_download
@@ -96,7 +97,7 @@ def judge(
         model_dir,
         torch_dtype=torch.bfloat16,
         attn_implementation="sdpa"
-        if cpu_judge or packed_vision
+        if cpu_judge or packed_vision or sdpa
         else "flash_attention_2",
         device_map=device_map,
         local_files_only=True,
@@ -189,6 +190,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--primary-exclude", nargs="+", default=())
     parser.add_argument("--packed-vision", action="store_true")
+    parser.add_argument("--sdpa", action="store_true")
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--device-map", default="auto")
     args = parser.parse_args()
@@ -198,4 +200,5 @@ if __name__ == "__main__":
         model_dir=args.model_dir,
         device_map=args.device_map,
         packed_vision=args.packed_vision,
+        sdpa=args.sdpa,
     )

@@ -485,3 +485,9 @@ For masked reconstruction with [LaMa on C500](../../tianyi/platforms/MUXI_C500/l
 ```sh
 python3 -m evaluation.lama_imgedit.evaluate_MUXIC500 --model lama_onnx
 ```
+
+Run [QuantStack FLUX.1 Kontext Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/quantstack_kontext_gguf/README.md) with the same 50 reference images, instructions and Judge rubric.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantstack_kontext_gguf
+```
