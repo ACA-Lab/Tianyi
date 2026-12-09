@@ -3036,4 +3036,8 @@ RUN --mount=type=bind,source=spatialedit_MLU590.patch,target=/tmp/spatialedit.pa
         transformers==4.57.1 tokenizers==0.22.1 Pillow==12.3.0 numpy==1.26.4 \
         accelerate==1.15.0 huggingface-hub==0.36.2 loguru==0.7.3 einops==0.8.2 safetensors==0.8.0
 
+RUN root=/opt/tianyi/animate-lcm && mkdir -p "$root" \
+    && ln -s /opt/tianyi/flux2/accelerate /opt/tianyi/flux2/accelerate-*.dist-info \
+        /opt/tianyi/wan21-vae/imageio* /opt/tianyi/liveportrait/deps/imageio_ffmpeg* "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
