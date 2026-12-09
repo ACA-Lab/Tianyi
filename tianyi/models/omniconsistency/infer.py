@@ -6,10 +6,10 @@ from pathlib import Path
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     import torch
     from huggingface_hub import hf_hub_download
-    from src_inference.lora_helper import set_single_lora
+    from src_inference import lora_helper
     from src_inference.pipeline import FluxPipeline
 
     from tianyi.models.modelscope_files import download_files
@@ -26,8 +26,9 @@ def load_pipeline(config):
 
     pipe = FluxPipeline.from_pretrained(
         base, torch_dtype=torch.bfloat16, local_files_only=True
-    ).to("cuda")
-    set_single_lora(
+    ).to(device)
+    lora_helper.device = device
+    lora_helper.set_single_lora(
         pipe.transformer,
         conditioning,
         lora_weights=[1],

@@ -3014,4 +3014,14 @@ RUN --mount=type=bind,source=lhm-mlu,target=/tmp/lhm \
     && ln -sfnT /hf-cache/tianyi/lhm/LHM/pretrained_models "$root/source/pretrained_models" \
     && ln -sfnT /hf-cache/tianyi/lhm/LHM/gfpgan "$root/source/gfpgan"
 
+ARG OMNICONSISTENCY_REVISION=7ee629131893377916454ca2bfa0e0e6297cdf90
+RUN root=/opt/tianyi/omniconsistency \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/showlab/OmniConsistency/tar.gz/$OMNICONSISTENCY_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "OmniConsistency-$OMNICONSISTENCY_REVISION/src_inference" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.32.2 transformers==4.49.0 peft==0.14.0 pillow==11.0.0 \
+        tokenizers==0.21.4 easydict==1.13 einops==0.8.1 protobuf==5.29.3 \
+        requests==2.32.3 safetensors==0.5.2 sentencepiece==0.2.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
