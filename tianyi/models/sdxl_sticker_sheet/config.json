@@ -1,11 +1,19 @@
 {
   "base": "sdxl_base_1_0",
+  "base_checkpoint": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b"
+  },
+  "load_options": {
+    "use_safetensors": true
+  },
   "lora": {
     "repo_id": "Norod78/SDXL-StickerSheet-Lora",
     "revision": "18cb1c4cb7bc007ec6b6935dab27280f2e401b8a",
     "filename": "SDXL-StickerSheet-Lora.safetensors"
   },
   "sampling": {
+    "negative_prompt": "",
     "generator_device": "cpu",
     "width": 512,
     "height": 512,

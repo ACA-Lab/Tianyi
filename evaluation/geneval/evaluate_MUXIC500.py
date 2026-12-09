@@ -309,6 +309,7 @@ def main():
             "stable_diffusion_2_1_base",
             "stable_diffusion_v1_4",
             "studio_ghibli_redmond_v2",
+            "sdxl_sticker_sheet",
             "super_cereal_sdxl",
             "superhero_diffusion",
             "supermarionation",

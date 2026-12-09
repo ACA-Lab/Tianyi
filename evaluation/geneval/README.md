@@ -35,6 +35,12 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model mistoline_sdxl
 
 [coco]: https://cocodataset.org/#download
 
+SDXL StickerSheet uses the frozen GenEval100 prompts and scored 0.33750 on C500. [StickerSheet inference](../../tianyi/platforms/MUXI_C500/sdxl_sticker_sheet/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_sticker_sheet
+~~~
+
 Build the shared image using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md), then run:
 
 ```sh
