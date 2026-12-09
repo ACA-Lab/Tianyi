@@ -157,3 +157,9 @@ LTXV 0.9.5 Q3_K_S generates 97 frames at 768 × 512 and 24 fps. The evaluator ru
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_095_q3_k_s
 ```
+
+LTXV 0.9.6 Distilled Q4_K_M uses eight LCM steps and generates 97 frames at 1216 × 704 and 24 fps. The same ten VBench-I2V dimensions score the 15 A100 reference pairs. [LTXV 0.9.6 inference](../../tianyi/platforms/MUXI_C500/ltxv_096_distilled_q4_k_m/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_096_distilled_q4_k_m
+```
