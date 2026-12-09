@@ -9,7 +9,6 @@ from pathlib import Path
 import numpy as np
 
 from evaluation.davis_scribble.data import KEYFRAMES, SIZE, cases
-from tianyi.models.animatediff_sparsectrl_scribble.infer import animate, load_pipeline
 
 
 def block_ssim(a, b):
@@ -36,10 +35,10 @@ def psnr(mse):
     return 10 * math.log10(255**2 / mse) if mse else math.inf
 
 
-def score_clip(path, refs):
+def score_clip(path, refs, *, ffmpeg="ffmpeg"):
     raw = subprocess.check_output(
         [
-            "ffmpeg",
+            ffmpeg,
             "-v",
             "error",
             "-i",
@@ -83,13 +82,28 @@ def main():
         "--model", choices=["animatediff_sparsectrl_scribble"], required=True
     )
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--ffmpeg", default="ffmpeg")
+    parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
-    pipe, config = load_pipeline()
+    if not args.score_only:
+        from tianyi.models.animatediff_sparsectrl_scribble.infer import (
+            animate,
+            load_pipeline,
+        )
+
+        pipe, config = load_pipeline()
     rows = []
     for i, (seq, prompt, refs, scribbles) in enumerate(cases()):
         output = args.output_dir / f"{i:02d}-{seq}.mp4"
-        animate(pipe, config, scribbles, prompt, 42 + i, output)
-        rows.append({"sequence": seq, "seed": 42 + i, **score_clip(output, refs)})
+        if not args.score_only:
+            animate(pipe, config, scribbles, prompt, 42 + i, output)
+        rows.append(
+            {
+                "sequence": seq,
+                "seed": 42 + i,
+                **score_clip(output, refs, ffmpeg=args.ffmpeg),
+            }
+        )
     scores = {
         name: float(np.mean([r[name] for r in rows]))
         for name in (
