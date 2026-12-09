@@ -63,6 +63,13 @@ CogVideoX Disney generates 49 frames per prompt and uses the CPU VBench scoring 
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_disney_3000
 ```
 
+daVinci-MagiHuman generates 101 frames at 25 fps for each of the 15 prompts.
+VBench scores the video frames with the 16-dimension protocol used for A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model davinci_magihuman_fp8
+```
+
 CogVideoX-Fun V1.5 5B InP generates 53 frames at 8 fps for each of the 15 prompts.
 The shared 16-dimension scorer measured 0.687881 on C500 and 0.676579 on A100.
 [CogVideoX-Fun inference](../../tianyi/platforms/MUXI_C500/cogvideox_fun_v15_5b_inp/README.md)

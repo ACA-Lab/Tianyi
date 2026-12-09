@@ -170,6 +170,26 @@ RUN root=/opt/tianyi/hunyuanportrait \
         omegaconf==2.4.0 antlr4-python3-runtime==4.9.3 onnxruntime==1.20.1 \
         coloredlogs==15.0.1 humanfriendly==10.1 flatbuffers==25.12.19
 
+ARG MAGIHUMAN_REVISION=209209b7086eba2020c5439265221495a8357322
+COPY magihuman-fp8-a100.patch /tmp/
+RUN root=/opt/tianyi/magihuman-fp8 \
+    && source="daVinci-MagiHuman-$MAGIHUMAN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/GAIR-NLP/daVinci-MagiHuman/tar.gz/$MAGIHUMAN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/inference" "$source/README.md" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/magihuman-fp8-a100.patch \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/openai/whisper/tar.gz/v20250625" \
+        | tar -xz -C "$root/deps" --strip-components=1 'whisper-20250625/whisper' \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/openai/whisper/v20250625/LICENSE" -o "$root/deps/LICENSE-whisper" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.56.2 tokenizers==0.22.1 tiktoken==0.9.0 \
+        unfoldNd==0.2.3 numba==0.60.0 llvmlite==0.43.0 more-itertools==10.7.0 \
+        pydantic==2.10.6 pydantic-core==2.27.2 annotated-types==0.8.0 \
+        pydantic-settings==2.7.1 python-dotenv==1.0.1 typing-extensions==4.16.0 \
+        soundfile==0.12.1 cffi==1.17.1 pycparser==2.22 \
+    && rm /tmp/magihuman-fp8-a100.patch
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fivebench \
     torchmetrics==1.4.3 lightning-utilities==0.11.8
 
