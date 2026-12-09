@@ -2649,4 +2649,17 @@ RUN root=/opt/tianyi/photomaker && mkdir -p "$root" \
     && sed -i '/^        resume_download = kwargs.pop(/d; /^                resume_download=resume_download,$/d' \
         "$root/photomaker/pipeline.py"
 
+ARG EASYVOLCAP_REVISION=c8410c7d41b813a4fdc08fd38e47a4e5f4046656
+RUN --mount=type=bind,source=easyvolcap-mlu590.patch,target=/tmp/easyvolcap-mlu590.patch \
+    root=/opt/tianyi/easyvolcap && mkdir -p "$root/deps" \
+    && source="EasyVolcap-$EASYVOLCAP_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zju3dv/EasyVolcap/tar.gz/$EASYVOLCAP_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/license" "$source/configs" "$source/easyvolcap" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/easyvolcap-mlu590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pdbr==0.9.8 ujson==5.11.0 ruamel.yaml==0.18.16 ruamel.yaml.clib==0.2.15 \
+        h5py==3.16.0 markdown-it-py==4.3.0 \
+    && ln -s /opt/tianyi/dora-render/remotezip.py "$root/deps/remotezip.py" \
+    && ln -s /opt/tianyi/diffbir-v1/deps/lpips "$root/deps/lpips"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
