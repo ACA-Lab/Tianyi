@@ -1,5 +1,24 @@
 # VBench image-to-video evaluation on A100
 
+[Dataset selection and metric rationale](../README.md#dataset-and-metric-summaries)
+
+## Reproduce the evaluation
+
+From the repository root, keep the same model and output directory across the two stages. The generation stage starts the model process for the frozen requests. The scoring stage consumes the saved outputs.
+
+```sh
+python3 evaluation/vbench_i2v/evaluate.py --model ltx23_distilled_diffusers_i2v --generate-only
+python3 evaluation/vbench_i2v/evaluate.py --model ltx23_distilled_diffusers_i2v --score-only
+```
+
+- Model launcher and inference profile [`run.sh`](../../tianyi/models/ltx23_distilled_diffusers_i2v/run.sh) · `a100-cu124-diffusers038-tr581`
+- Evaluation and scoring [`evaluate.py`](evaluate.py) · [`_score.py`](_score.py) · `a100-cu117-vbench` scoring profile
+- Image versions and runtime dependencies [Docker recipes](../../dockerfiles/README.md) · [Profile configuration](../../scripts/a100_profiles.conf)
+
+The distilled LTX runner loads the pipeline once. Its recorded configuration uses sequential CPU offload. The benchmark keeps that placement for reproduction. A resident or model-parallel run requires a separate device plan and measured output equivalence before replacing that configuration.
+
+## Archived protocol and outputs
+
 From the repository root, generate and evaluate the frozen 15 image-conditioned videos with one A100.
 
 ```sh

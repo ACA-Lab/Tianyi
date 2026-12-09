@@ -9,40 +9,45 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def evaluate_variant(model, dest, options, *, variant=None):
+def evaluate_variant(
+    model, dest, options, *, variant=None, generate_only=False, score_only=False
+):
     dest.mkdir(parents=True, exist_ok=True)
     sample_count = options.get("vbench_sample_count", 15)
     fixture_file = (
         "fixtures.json" if sample_count == 15 else f"fixtures{sample_count}.json"
     )
-    fixtures = json.loads(Path(__file__).with_name(fixture_file).read_text())
-    layout_file = options.get("vbench_layout_file")
-    layouts = (
-        json.loads(Path(__file__).with_name(layout_file).read_text())
-        if layout_file
-        else None
-    )
-    with (dest / "requests.jsonl").open("w") as file:
-        for row in fixtures:
-            req = {
-                "prompt": row["prompt"],
-                "seed": row["seed"],
-                "output": f"/outputs/videos/{row['fixture_id']}.mp4",
-            }
-            if layouts is not None:
-                req["layout"] = layouts[row["fixture_id"]]
-            file.write(json.dumps(req) + "\n")
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(dest)}
-    subprocess.run(
-        [
-            ROOT / "tianyi/models" / model / "run.sh",
-            *(("--variant", variant) if variant else ()),
-            "--requests",
-            "/outputs/requests.jsonl",
-        ],
-        env=env,
-        check=True,
-    )
+    if not score_only:
+        fixtures = json.loads(Path(__file__).with_name(fixture_file).read_text())
+        layout_file = options.get("vbench_layout_file")
+        layouts = (
+            json.loads(Path(__file__).with_name(layout_file).read_text())
+            if layout_file
+            else None
+        )
+        with (dest / "requests.jsonl").open("w") as file:
+            for row in fixtures:
+                req = {
+                    "prompt": row["prompt"],
+                    "seed": row["seed"],
+                    "output": f"/outputs/videos/{row['fixture_id']}.mp4",
+                }
+                if layouts is not None:
+                    req["layout"] = layouts[row["fixture_id"]]
+                file.write(json.dumps(req) + "\n")
+        subprocess.run(
+            [
+                ROOT / "tianyi/models" / model / "run.sh",
+                *(("--variant", variant) if variant else ()),
+                "--requests",
+                "/outputs/requests.jsonl",
+            ],
+            env=env,
+            check=True,
+        )
+    if generate_only:
+        return
     score_module = {
         "custom_input": "_custom_score",
         "stratified_plus_all_clips": "_assigned_score",
@@ -77,7 +82,11 @@ def main():
     parser.add_argument(
         "--output-dir", type=Path, help="Parent directory for the evaluation"
     )
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument("--generate-only", action="store_true")
+    phase.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
+    stage = {"generate_only": args.generate_only, "score_only": args.score_only}
     options = json.loads(
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
@@ -89,15 +98,19 @@ def main():
     dest = ((args.output_dir or Path("outputs") / args.model) / protocol).resolve()
     variants = options.get("vbench_variants")
     if not variants:
-        evaluate_variant(args.model, dest, options)
+        evaluate_variant(args.model, dest, options, **stage)
         return
 
     scores = {}
     for variant in variants:
         folder = dest / variant
-        evaluate_variant(args.model, folder, options, variant=variant)
+        evaluate_variant(args.model, folder, options, variant=variant, **stage)
+        if args.generate_only:
+            continue
         metrics = json.loads((folder / "vbench_metrics.json").read_text())
         scores[variant] = metrics["vbench_macro_mean_16"]
+    if args.generate_only:
+        return
     result = {"variant_macro_means": scores}
     if options.get("vbench_merge_variants", True):
         result["mean_of_variant_macros"] = sum(scores.values()) / len(scores)

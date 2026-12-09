@@ -80,6 +80,8 @@ The plot shows eight cameras estimated by VGGT in an archived CO3D run. [Downloa
 
 ## 📊 Evaluation
 
+[Dataset catalog, metric rationale, and reproduction](evaluation/README.md)
+
 Generate and score the 100-prompt [GenEval subset](evaluation/geneval/README.md) with Qwen-Image Q6_K. Results go to `outputs/quantstack_qwen_image_q6_k/geneval100/`.
 
 ```bash

@@ -172,6 +172,7 @@ def evaluate(
     fixed_reference=None,
     prompt_suffix="",
     score_only=False,
+    generate_only=False,
 ):
     count = 1 if smoke else (553 if full else 100)
     config_path = ROOT / "tianyi/models" / model / "config.json"
@@ -182,6 +183,8 @@ def evaluate(
     if not score_only:
         directory.mkdir(parents=True, exist_ok=True)
         generate(model, directory, prompts, config, env, fixed_reference, prompt_suffix)
+    if generate_only:
+        return None
     return score(directory, prompts, env)
 
 
@@ -200,7 +203,11 @@ def main():
         action="store_true",
         help="Check the first image in a separate smoke directory",
     )
-    parser.add_argument(
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument(
+        "--generate-only", action="store_true", help="Generate the frozen image batch"
+    )
+    stage.add_argument(
         "--score-only", action="store_true", help="Score images from an existing run"
     )
     args = parser.parse_args()
@@ -215,7 +222,10 @@ def main():
         smoke=args.smoke,
         full=args.full,
         score_only=args.score_only,
+        generate_only=args.generate_only,
     )
+    if args.generate_only:
+        return
     print(
         f"GenEval ({metrics['geneval_records']} images): {metrics['geneval_overall']:.5f} · {directory}"
     )

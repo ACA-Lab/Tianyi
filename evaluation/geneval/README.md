@@ -1,5 +1,24 @@
 # GenEval100
 
+[Dataset selection and metric rationale](../README.md#dataset-and-metric-summaries)
+
+## Reproduce the evaluation
+
+From the repository root, keep the same model and output directory across the two stages. The generation stage starts the model process for the frozen requests. The scoring stage consumes the saved outputs.
+
+```sh
+python3 evaluation/geneval/evaluate.py --model highrise_mix --generate-only
+python3 evaluation/geneval/evaluate.py --model highrise_mix --score-only
+```
+
+- Model launcher and inference profile [`run.sh`](../../tianyi/models/highrise_mix/run.sh) · `a100-cu124`
+- Evaluation and scoring [`evaluate.py`](evaluate.py) · [`_detect.py`](_detect.py) · `a100-cu117-eval` scoring profile
+- Image versions and runtime dependencies [Docker recipes](../../dockerfiles/README.md) · [Profile configuration](../../scripts/a100_profiles.conf)
+
+For Qwen-Image Q6_K, the batch launcher starts one ComfyUI server and submits the whole request list. Reusing that service avoids restarting it and reloading weights for each image. Keep one inference GPU per archived run.
+
+## Archived protocol and outputs
+
 ```bash
 python3 evaluation/geneval/evaluate.py --model highrise_mix
 ```

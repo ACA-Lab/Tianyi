@@ -13,6 +13,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="Directory under tianyi/models")
     parser.add_argument("--output-dir", type=Path)
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument("--generate-only", action="store_true")
+    phase.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     model = Path("tianyi/models") / args.model
     config = model / "config.json"
@@ -24,19 +27,22 @@ def main():
     output = (args.output_dir or Path("outputs") / args.model / protocol).resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    subprocess.run(
-        [
-            ROOT / model / "run.sh",
-            "--seed",
-            "42",
-            "--count",
-            str(scheme.get("generated_count", 100)),
-            "--output-dir",
-            "/outputs/generated",
-        ],
-        env=env,
-        check=True,
-    )
+    if not args.score_only:
+        subprocess.run(
+            [
+                ROOT / model / "run.sh",
+                "--seed",
+                "42",
+                "--count",
+                str(scheme.get("generated_count", 100)),
+                "--output-dir",
+                "/outputs/generated",
+            ],
+            env=env,
+            check=True,
+        )
+    if args.generate_only:
+        return
     python = "/opt/vbench/bin/python" if profile == "a100-cu117-eval" else "python3"
     subprocess.run(
         [

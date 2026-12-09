@@ -1,5 +1,24 @@
 # ImgEdit Judge on the fixed 50-image subset
 
+[Dataset selection and metric rationale](../README.md#dataset-and-metric-summaries)
+
+## Reproduce the evaluation
+
+From the repository root, keep the same model and output directory across the two stages. The generation stage starts the model process for the frozen requests. The scoring stage consumes the saved outputs.
+
+```sh
+python3 evaluation/imgedit/evaluate.py --model flux2_klein_base_4b_edit --generate-only
+python3 evaluation/imgedit/evaluate.py --model flux2_klein_base_4b_edit --score-only
+```
+
+- Model launcher and inference profile [`run.sh`](../../tianyi/models/flux2_klein_base_4b_edit/run.sh) · `a100-cu124-diffusers039`
+- Evaluation and scoring [`evaluate.py`](evaluate.py) · [`_judge.py`](_judge.py) · `a100-cu124-imgedit-eval` scoring profile
+- Image versions and runtime dependencies [Docker recipes](../../dockerfiles/README.md) · [Profile configuration](../../scripts/a100_profiles.conf)
+
+FLUX.2 Klein Base 4B loads the pipeline once for the entire JSONL. Its archived route uses model CPU offload. For a separate resident run on an A100 with enough free VRAM, set `TIANYI_FLUX2_DEVICE=cuda:0` for generation and use a different `--output-dir`. This placement is available in the launcher, and its throughput and score still need an A100 run for comparison.
+
+## Archived protocol and outputs
+
 ```bash
 python3 evaluation/imgedit/evaluate.py --model qwen_image_edit_2511_fp8
 ```

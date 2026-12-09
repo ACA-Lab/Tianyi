@@ -15,25 +15,31 @@ def main():
         "--model", required=True, help="Model directory under tianyi/models"
     )
     parser.add_argument("--output-dir", type=Path)
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument("--generate-only", action="store_true")
+    phase.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     model = ROOT / "tianyi/models" / args.model
     config = json.loads((model / "config.json").read_text())
     output = (args.output_dir or Path("outputs") / args.model / "nouns").resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    subprocess.run(
-        [
-            model / "run.sh",
-            "--count",
-            "10000",
-            "--seed",
-            "42",
-            "--output-dir",
-            "/outputs/generated",
-        ],
-        check=True,
-        env=env,
-    )
+    if not args.score_only:
+        subprocess.run(
+            [
+                model / "run.sh",
+                "--count",
+                "10000",
+                "--seed",
+                "42",
+                "--output-dir",
+                "/outputs/generated",
+            ],
+            check=True,
+            env=env,
+        )
+    if args.generate_only:
+        return
     command = [ROOT / "scripts/run_a100.sh", "a100-cu124-huggingnft"]
     if config.get("blas_threads"):
         command.extend(

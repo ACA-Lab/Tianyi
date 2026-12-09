@@ -2,6 +2,7 @@
 set -eu
 
 profile=$1
+requested_profile=$profile
 shift
 build_only=false
 if [[ "${1:-}" == --build-only ]]; then
@@ -1270,6 +1271,15 @@ for name in HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all
         runtime_env+=(-e "$name")
     fi
 done
+
+if [[ -n "${TIANYI_ENV_LOG:-}" ]]; then
+    image_identity=$(docker image inspect -f '{{.Id}}{{range .RepoDigests}} {{.}}{{end}}' "$image")
+    devices=cpu
+    if $use_gpu; then
+        devices=${GPU_ID:-0}
+    fi
+    printf '%s\t%s\t%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$requested_profile" "$image" "$devices" "$image_identity" >> "$TIANYI_ENV_LOG"
+fi
 
 exec docker run --rm "${gpu_args[@]}" "${network_args[@]}" \
     "${runtime_env[@]}" -e HF_TOKEN -e HF_ENDPOINT -e HF_HUB_OFFLINE \

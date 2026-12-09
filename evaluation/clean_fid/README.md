@@ -1,5 +1,14 @@
 # Clean-FID distribution tests
 
+[Dataset selection and metric rationale](../README.md#distribution-comparisons-with-clean-fid)
+
+You can generate the frozen outputs and score them in separate invocations.
+
+```sh
+python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo --generate-only
+python3 evaluation/clean_fid/evaluate.py --model ddpm_cifar10_demo --score-only
+```
+
 Generate the model's recorded number of images using consecutive seeds starting at 42. Each model config selects the historical metric, reference set, device and scoring batch size. The first run downloads the model, evaluator weights and required reference data. Results are written to `outputs/<model>/<benchmark>/metrics.json`. [Clean-FID](https://github.com/GaParmar/clean-fid)
 
 ```bash

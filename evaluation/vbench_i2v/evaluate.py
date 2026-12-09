@@ -18,6 +18,9 @@ def main():
         "--output-dir", type=Path, help="Parent directory for the evaluation"
     )
     parser.add_argument("--expected-frames", type=int)
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument("--generate-only", action="store_true")
+    stage.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     model = ROOT / "tianyi/models" / args.model
     config = json.loads((model / "config.json").read_text())
@@ -26,27 +29,30 @@ def main():
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     judge_env = {**env, "GPU_ID": (env.get("GPU_ID") or "0").split(",")[0]}
     launcher = ROOT / "scripts/run_a100.sh"
-    subprocess.run(
-        [
-            launcher,
-            "a100-cu117-vbench-cpu",
-            "python",
-            "-m",
-            "evaluation.vbench_i2v._dataset",
-        ],
-        env=env,
-        check=True,
-    )
-    subprocess.run(
-        [
-            model / "run.sh",
-            "--requests",
-            "/outputs/requests.jsonl",
-            *config.get("vbench_i2v_inference_args", []),
-        ],
-        env=env,
-        check=True,
-    )
+    if not args.score_only:
+        subprocess.run(
+            [
+                launcher,
+                "a100-cu117-vbench-cpu",
+                "python",
+                "-m",
+                "evaluation.vbench_i2v._dataset",
+            ],
+            env=env,
+            check=True,
+        )
+        subprocess.run(
+            [
+                model / "run.sh",
+                "--requests",
+                "/outputs/requests.jsonl",
+                *config.get("vbench_i2v_inference_args", []),
+            ],
+            env=env,
+            check=True,
+        )
+    if args.generate_only:
+        return
     score = [
         launcher,
         "a100-cu117-vbench",

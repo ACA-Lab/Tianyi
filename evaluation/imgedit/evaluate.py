@@ -26,6 +26,9 @@ def main(
         action="store_true",
         help="Run the first source image and its Judge assessment",
     )
+    stage = p.add_mutually_exclusive_group()
+    stage.add_argument("--generate-only", action="store_true")
+    stage.add_argument("--score-only", action="store_true")
     args = p.parse_args()
     directory = (args.output_dir or Path("outputs") / args.model) / (
         f"{benchmark}-smoke" if args.smoke else f"{benchmark}50"
@@ -34,36 +37,42 @@ def main(
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(directory.resolve())}
     launcher = ROOT / "scripts/run_a100.sh"
     model = ROOT / "tianyi/models" / args.model
-    benchmark_args = ["1" if args.smoke else "50"]
-    task_file = model / settings
-    if task_file.is_file():
-        benchmark_args.append(str(task_file.relative_to(ROOT)))
-    descriptions = (
-        Path("evaluation") / benchmark / "source_descriptions" / f"{args.model}.json"
-    )
-    if (ROOT / descriptions).is_file():
-        benchmark_args.extend(["--source-descriptions", str(descriptions)])
-    subprocess.run(
-        [
-            launcher,
-            dataset_profile,
-            "python",
-            "-m",
-            f"evaluation.{benchmark}._benchmark",
-            *benchmark_args,
-        ],
-        env=env,
-        check=True,
-    )
-    subprocess.run(
-        [
-            model / "run.sh",
-            "--requests",
-            "/outputs/requests.jsonl",
-        ],
-        env=env,
-        check=True,
-    )
+    if not args.score_only:
+        benchmark_args = ["1" if args.smoke else "50"]
+        task_file = model / settings
+        if task_file.is_file():
+            benchmark_args.append(str(task_file.relative_to(ROOT)))
+        descriptions = (
+            Path("evaluation")
+            / benchmark
+            / "source_descriptions"
+            / f"{args.model}.json"
+        )
+        if (ROOT / descriptions).is_file():
+            benchmark_args.extend(["--source-descriptions", str(descriptions)])
+        subprocess.run(
+            [
+                launcher,
+                dataset_profile,
+                "python",
+                "-m",
+                f"evaluation.{benchmark}._benchmark",
+                *benchmark_args,
+            ],
+            env=env,
+            check=True,
+        )
+        subprocess.run(
+            [
+                model / "run.sh",
+                "--requests",
+                "/outputs/requests.jsonl",
+            ],
+            env=env,
+            check=True,
+        )
+    if args.generate_only:
+        return
     judge_args = []
     config = model / "config.json"
     if benchmark == "imgedit" and not args.smoke and config.is_file():

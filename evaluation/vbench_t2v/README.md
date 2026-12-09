@@ -1,5 +1,24 @@
 # VBench text-to-video evaluation
 
+[Dataset selection and metric rationale](../README.md#dataset-and-metric-summaries)
+
+## Reproduce the evaluation
+
+From the repository root, keep the same model and output directory across the two stages. The generation stage starts the model process for the frozen requests. The scoring stage consumes the saved outputs.
+
+```sh
+python3 evaluation/vbench_t2v/evaluate.py --model cogvideox_disney_3000 --generate-only
+python3 evaluation/vbench_t2v/evaluate.py --model cogvideox_disney_3000 --score-only
+```
+
+- Model launcher and inference profile [`run.sh`](../../tianyi/models/cogvideox_disney_3000/run.sh) · `a100-cu124-py310`
+- Evaluation and scoring [`evaluate.py`](evaluate.py) · [`_score.py`](_score.py) · `a100-cu117-vbench` scoring profile
+- Image versions and runtime dependencies [Docker recipes](../../dockerfiles/README.md) · [Profile configuration](../../scripts/a100_profiles.conf)
+
+The launcher submits each variant as an independent request batch and releases the model process before scoring. Use the model-specific placement recorded by its launcher and config. Record new parallel or resident configurations separately from the archived protocol.
+
+## Archived protocol and outputs
+
 From the repository root, run the complete evaluation with a model directory name.
 
 ```bash

@@ -45,27 +45,43 @@ def auc30(rotation, translation):
 
 
 def main():
-    from tianyi.models.vggt_1b.infer import cameras, load_model
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["vggt_1b"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    output = parser.parse_args().output_dir
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument("--generate-only", action="store_true")
+    phase.add_argument("--score-only", action="store_true")
+    args = parser.parse_args()
+    output = args.output_dir
     poses = output / "cameras"
     poses.mkdir(parents=True, exist_ok=True)
-    model = load_model()
+    if not args.score_only:
+        from tianyi.models.vggt_1b.infer import cameras, load_model
+
+        model = load_model()
     results = []
-    for name, paths, annotations in scenes(output):
-        extrinsic, intrinsic = cameras(model, paths)
+    for name, paths, annotations in scenes(
+        output, materialize_images=not args.score_only
+    ):
+        prediction = poses / f"{name}.npz"
+        if args.score_only:
+            with np.load(prediction, allow_pickle=False) as stored:
+                extrinsic, intrinsic = stored["extrinsic"], stored["intrinsic"]
+        else:
+            extrinsic, intrinsic = cameras(model, paths)
+        if args.generate_only:
+            np.savez_compressed(prediction, extrinsic=extrinsic, intrinsic=intrinsic)
+            continue
         target = np.stack([opencv_extrinsic(ann) for ann in annotations])
         rotation, translation = pose_errors(extrinsic[0], target)
-        np.savez_compressed(
-            poses / f"{name}.npz",
-            extrinsic=extrinsic,
-            intrinsic=intrinsic,
-            rotation_error=rotation,
-            translation_error=translation,
-        )
+        if not args.score_only:
+            np.savez_compressed(
+                prediction,
+                extrinsic=extrinsic,
+                intrinsic=intrinsic,
+                rotation_error=rotation,
+                translation_error=translation,
+            )
         results.append(
             {
                 "scene": name,
@@ -73,6 +89,8 @@ def main():
                 "auc30": auc30(rotation, translation),
             }
         )
+    if args.generate_only:
+        return
     summary = {
         "auc30": math.fsum(row["auc30"] for row in results) / len(results),
         "scenes": results,

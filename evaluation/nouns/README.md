@@ -1,5 +1,14 @@
 # Cross-collection FID and KID on CC0 Nouns
 
+[Dataset selection and metric rationale](../README.md#distribution-comparisons-with-clean-fid)
+
+You can generate the frozen outputs and score them in separate invocations.
+
+```sh
+python3 evaluation/nouns/evaluate.py --model huggingnft_alpacadabraz --generate-only
+python3 evaluation/nouns/evaluate.py --model huggingnft_alpacadabraz --score-only
+```
+
 ```sh
 python3 evaluation/nouns/evaluate.py --model huggingnft_alpacadabraz
 ```
