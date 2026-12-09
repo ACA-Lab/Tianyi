@@ -1374,6 +1374,17 @@ RUN . /tmp/video-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.2 \
     && rm /tmp/hunyuan-video-argv.patch /tmp/fast-hunyuan-muxic500.patch /tmp/video-sources.env
 
+ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
+RUN root=/opt/tianyi/imontage \
+    && source="iMontage-$IMONTAGE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kr1sJFU/iMontage/tar.gz/$IMONTAGE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fastvideo" \
+    && sed -i 's/video_latents\[0\].dtype,/video_latents[0].dtype if video_latents else target_dtype,/' \
+        "$root/fastvideo/models/hunyuan/diffusion/pipelines/pipeline_hunyuan_video.py" \
+    && sed -i '/^    x_unpad, indices, cu_seqlens, max_s, _ = unpad_input/s/max_s, _/max_s, *_/' \
+        "$root/fastvideo/models/flash_attn_no_pad.py"
+
 ARG HUNYUAN_VIDEO15_REVISION=60783e704160023913bee78f0b47036d393d4dfa
 COPY hunyuan-video15-muxic500.patch /tmp/
 RUN root=/opt/tianyi/hunyuan-video15 && mkdir -p "$root" \

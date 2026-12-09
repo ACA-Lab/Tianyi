@@ -354,6 +354,7 @@ def main():
             "krea_2_realism_lora",
             "krea_2_realism_v2",
             "krea_2_turbo_hd_fp8",
+            "imontage",
             "anima_yume",
             "flux_union_pro_2_fp8",
             "qai_sd15_cuda",
@@ -440,6 +441,9 @@ def evaluate(
 ):
     runner = ROOT / "scripts/run_muxic500.sh"
     fixture = COCO_REFERENCES.get(model)
+    config_path = ROOT / "tianyi/models" / model / "config.json"
+    config = json.loads(config_path.read_text()) if config_path.is_file() else {}
+    indices = config.get("geneval_rows") if count == 100 else None
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     prompts = subprocess.run(
         [
@@ -453,7 +457,9 @@ def evaluate(
         text=True,
         check=True,
     )
-    metadata = [json.loads(line) for line in prompts.stdout.splitlines()[:count]]
+    rows = prompts.stdout.splitlines()
+    selected = [rows[index] for index in indices] if indices else rows[:count]
+    metadata = [json.loads(line) for line in selected]
     if len(metadata) != count:
         raise ValueError(
             f"Expected {count} frozen GenEval prompts, found {len(metadata)}"
