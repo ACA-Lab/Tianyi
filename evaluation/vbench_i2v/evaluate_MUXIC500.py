@@ -31,6 +31,7 @@ def main():
             "matrix_game_3",
             "mova_360p",
             "phantom_wan_1_3b",
+            "remade_crush",
             "remade_deflate",
             "seine",
             "skyreels_v2_i2v_540p_q3_k_s",

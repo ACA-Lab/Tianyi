@@ -1,6 +1,7 @@
 """Animate a Wan2.1 reference with the 33-frame Remade evaluation workflow."""
 
 import json
+from functools import partial
 from pathlib import Path
 
 from tianyi.models.comfy_video import run_image_workflow
@@ -20,7 +21,7 @@ def load_workflow(config):
     return family, graph
 
 
-def run_adapter(model_dir, description, *, server_args=None):
+def run_adapter(model_dir, description, *, server_args=None, ffmpeg=None):
     run_image_workflow(
         model_dir,
         description,
@@ -31,6 +32,6 @@ def run_adapter(model_dir, description, *, server_args=None):
         seed_nodes=("12",),
         seed_field="seed",
         save_node="14",
-        encode=encode_frames,
+        encode=partial(encode_frames, ffmpeg=ffmpeg),
         server_args=server_args,
     )
