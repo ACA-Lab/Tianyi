@@ -4,17 +4,26 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 from functools import partial
 from pathlib import Path
 
-from evaluate import PROMPTS, ROOT, record_refusals, summarize, write_requests
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from evaluation.geneval.evaluate import (
+    PROMPTS,
+    ROOT,
+    record_refusals,
+    summarize,
+    write_requests,
+)
 
 MODELS = ROOT / "tianyi/platforms/MLU_590"
 CONTAINER = ROOT / "scripts/run_mlu590.sh"
 SCORER = (CONTAINER, "--score")
 
 
-def evaluate(model, directory, count):
+def evaluate(model, directory, count, *, fixed_reference=None, prompt_suffix=""):
     config_path = ROOT / "tianyi/models" / model / "config.json"
     config = json.loads(config_path.read_text())
     platform = MODELS / model / "config.json"
@@ -42,7 +51,8 @@ def evaluate(model, directory, count):
         prompts,
         with_references=bool(fixture),
         overrides=config.get("geneval_request_overrides"),
-        prompt_suffix=config.get("geneval_prompt_suffix", ""),
+        fixed_reference=fixed_reference,
+        prompt_suffix=prompt_suffix or config.get("geneval_prompt_suffix", ""),
     )
 
     run = partial(subprocess.run, env=env, check=True)

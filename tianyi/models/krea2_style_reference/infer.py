@@ -12,9 +12,15 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(
+    config,
+    *,
+    base=None,
+    pipeline_source="/opt/tianyi/krea2-edit/outfit/pipeline.py",
+    device=None,
+):
     torch.set_num_threads(4)
-    base = snapshot_download(
+    base = base or snapshot_download(
         **config["base"],
         allow_patterns=[
             "model_index.json",
@@ -27,14 +33,14 @@ def load_pipeline(config):
     )
     pipe = DiffusionPipeline.from_pretrained(
         base,
-        custom_pipeline="/opt/tianyi/krea2-edit/outfit/pipeline.py",
+        custom_pipeline=pipeline_source,
         torch_dtype=torch.bfloat16,
         local_files_only=True,
         trust_remote_code=True,
     )
     pipe.vl_processor_id = str(download_files(**config["processor"]))
     pipe.load_lora_weights(hf_hub_download(**config["adapter"]))
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 

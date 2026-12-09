@@ -14,13 +14,7 @@ REFERENCE_URL = (
 REFERENCE_SHA256 = "dd36b3495e36eb94460f9d6d403ea6b9926244ab3f940074a9a214f92e68fc69"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=Path("outputs/krea2_style_reference")
-    )
-    args = parser.parse_args()
-    directory = args.output_dir / "geneval100"
+def prepare_reference(directory):
     directory.mkdir(parents=True, exist_ok=True)
     with urlopen(REFERENCE_URL, timeout=60) as response:
         image = response.read()
@@ -28,6 +22,17 @@ def main():
         raise ValueError("The Krea 2 author reference differs from the pinned image")
     reference = "style_ref_clean.png"
     (directory / reference).write_bytes(image)
+    return reference
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir", type=Path, default=Path("outputs/krea2_style_reference")
+    )
+    args = parser.parse_args()
+    directory = args.output_dir / "geneval100"
+    reference = prepare_reference(directory)
     metrics = evaluate(
         "krea2_style_reference",
         directory,
