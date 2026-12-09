@@ -10,17 +10,16 @@ from huggingface_hub import hf_hub_download
 from PIL import Image
 
 
-def load_session(source, filename):
+def load_session(source, filename, *, provider="CUDAExecutionProvider", rewrite=None):
     checkpoint = hf_hub_download(filename=filename, **source)
-    session = ort.InferenceSession(
-        checkpoint, providers=["CUDAExecutionProvider", "CPUExecutionProvider"]
-    )
-    if session.get_providers()[0] != "CUDAExecutionProvider":
-        raise RuntimeError(f"CUDA execution provider is unavailable for {filename}")
+    model = rewrite(checkpoint) if rewrite else checkpoint
+    session = ort.InferenceSession(model, providers=[provider, "CPUExecutionProvider"])
+    if session.get_providers()[0] != provider:
+        raise RuntimeError(f"{provider} is unavailable for {filename}")
     return session
 
 
-def main():
+def main(load=load_session):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--count", type=int, default=1)
@@ -28,8 +27,8 @@ def main():
     parser.add_argument("--shard-count", type=int, default=1)
     args = parser.parse_args()
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    mapping = load_session(config["model"], "g_mapping.onnx")
-    synthesis = load_session(config["model"], "g_synthesis.onnx")
+    mapping = load(config["model"], "g_mapping.onnx")
+    synthesis = load(config["model"], "g_synthesis.onnx")
     sampling = config["sampling"]
     psi = np.array(sampling["psi"], dtype=np.float32)
     noise = np.array(sampling["noise"], dtype=np.float32)
