@@ -42,6 +42,7 @@ RUNTIMES = {
     "remade_pixar": "--vbench-cpu",
     "sana_video_2b_720p": "--vbench-t2v",
     "shotstream": "--vbench-t2v",
+    "t2v_turbo_vc2": "--vbench-cpu",
     "show_1_base": "--vbench-t2v",
     "stepvideo_t2v": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
@@ -155,9 +156,8 @@ def main():
         config.get("vbench_metric", "vbench_macro_mean_16"),
     ]
     if (
-        RUNTIMES[args.model] != "--vbench-cpu"
-        and args.model != "kairos_robot_distilled_480p"
-    ):
+        RUNTIMES[args.model] != "--vbench-cpu" or args.model == "t2v_turbo_vc2"
+    ) and args.model != "kairos_robot_distilled_480p":
         score.append("--framewise-background")
     if args.model in CLIP_ON_MLU:
         score.append("--clip-on-mlu")

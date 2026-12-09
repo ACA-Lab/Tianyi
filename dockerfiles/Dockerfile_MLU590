@@ -3094,4 +3094,13 @@ RUN --mount=type=bind,source=shotstream-inference.patch,target=/tmp/shotstream-i
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
 
+RUN --mount=type=bind,source=t2v-turbo-vc2_MLU590.patch,target=/tmp/t2v-turbo-vc2.patch \
+    root=/opt/tianyi/t2v-turbo-vc2 \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 https://codeload.github.com/Ji4chenLi/t2v-turbo/tar.gz/eaae323f10d136796a33e8f5304ed50e40def570 \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/configs' '*/lvdm' '*/pipeline' '*/scheduler' '*/utils' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/t2v-turbo-vc2.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        kornia==0.6.9 open-clip-torch==2.24.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

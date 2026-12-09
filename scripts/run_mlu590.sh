@@ -2549,6 +2549,13 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
+    --t2v-turbo-vc2)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e T2V_TURBO_SOURCE=/opt/tianyi/t2v-turbo-vc2
+            -e PYTHONPATH=/opt/tianyi/t2v-turbo-vc2:/opt/tianyi/t2v-turbo-vc2/deps:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/kiwi-edit:/opt/tianyi/comfy-ltx-av17:/workspace)
+        shift
+        ;;
     --shotstream)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
