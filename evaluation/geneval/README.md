@@ -64,6 +64,13 @@ the same checkpoint and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model unico_castagna_2
 ~~~
 
+Waifu Diffusion XL Aesthetic 0.9 uses the same 100 prompts and CPU seeds
+on C500 and A100. [Waifu Diffusion XL inference](../../tianyi/platforms/MUXI_C500/waifu_diffusion_xl/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model waifu_diffusion_xl
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
