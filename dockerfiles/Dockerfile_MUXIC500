@@ -1976,6 +1976,15 @@ RUN root=/opt/tianyi/sv3d \
         open-clip-torch==2.20.0 openai-clip==1.0.1 invisible-watermark==0.2.0 pywavelets==1.6.0 \
         fire==0.5.0 termcolor==2.5.0 imageio==2.37.0 ftfy==6.3.1
 
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && url="https://raw.githubusercontent.com/initml/diffusers/$FLASH_SD3_REV" \
+    && mkdir -p /opt/tianyi/flash-sd3 \
+    && curl -fsSL --retry 3 "$url/src/diffusers/schedulers/scheduling_flash_flow_match_euler_discrete.py" \
+        -o /opt/tianyi/diffusers-0.36/diffusers/schedulers/scheduling_flash_flow_match_euler_discrete.py \
+    && curl -fsSL --retry 3 "$url/LICENSE" -o /opt/tianyi/flash-sd3/LICENSE \
+    && rm /tmp/model-sources.env
+
 ARG MOVA_REVISION=1591b2557b42030a3421442c998dd6f5602ed9bd
 COPY mova-inference.patch mova-muxic500.patch /tmp/
 RUN root=/opt/tianyi/mova \

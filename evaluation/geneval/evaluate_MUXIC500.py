@@ -110,6 +110,7 @@ def main():
             "evt_v3",
             "ffusion_xl_base",
             "ffusion_xl_dreamshaper_lora",
+            "flash_sd3",
             "flux_cinestill",
             "flux_dev2pro",
             "flux_1_dev_abliterated",
@@ -400,6 +401,7 @@ def main():
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
     score_on_gpu = args.model in (
+        "flash_sd3",
         "hidream_o1_dev_2604",
         "hidream_o1_fp8",
         "trinart_derrida",
