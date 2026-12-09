@@ -22,13 +22,14 @@ def fetch(source, expected, target):
     target.write_bytes(data)
 
 
-def prepare_clip(raw, processed, row):
+def prepare_clip(raw, processed, row, *, x264_avx2=()):
     clip = row["clip_id"]
     video = raw / f"{clip}.flv"
     audio = raw / f"{clip}.wav"
     fetch(f"VideoFlash/{video.name}", row["video_sha256"], video)
     fetch(f"AudioWAV/{audio.name}", row["audio_sha256"], audio)
     target = processed / f"{clip}.mp4"
+    avx2 = clip in x264_avx2
     subprocess.run(
         [
             "ffmpeg",
@@ -37,6 +38,7 @@ def prepare_clip(raw, processed, row):
             "-loglevel",
             "error",
             "-y",
+            *(["-cpuflags", "-avx512"] if avx2 else []),
             "-i",
             video,
             "-an",
@@ -54,6 +56,7 @@ def prepare_clip(raw, processed, row):
             "yuv420p",
             "-movflags",
             "+faststart",
+            *(["-x264-params", "asm=avx2"] if avx2 else []),
             target,
         ],
         check=True,
@@ -61,7 +64,7 @@ def prepare_clip(raw, processed, row):
     return target, audio
 
 
-def main(output):
+def main(output, *, x264_avx2=()):
     raw = output / "raw"
     processed = output / "source_videos"
     for directory in (raw, processed):
@@ -69,7 +72,11 @@ def main(output):
     with FIXTURE.open(newline="") as file:
         rows = list(csv.DictReader(file))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        samples = list(pool.map(lambda row: prepare_clip(raw, processed, row), rows))
+        samples = list(
+            pool.map(
+                lambda row: prepare_clip(raw, processed, row, x264_avx2=x264_avx2), rows
+            )
+        )
     with (output / "requests.jsonl").open("w") as file:
         for position, (video, audio) in enumerate(samples):
             request = {
