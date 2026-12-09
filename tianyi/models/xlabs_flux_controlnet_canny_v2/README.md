@@ -3,7 +3,7 @@
 Generate an image from a photograph and a prompt on one A100. Place the input photograph under the checkout's `outputs` directory.
 
 ```sh
-bash tianyi/models/xlabs_flux_controlnet_canny_v2/run.sh --image /outputs/reference.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/xlabs_flux_controlnet_canny_v2/bench.png
+bash tianyi/models/xlabs_flux_controlnet_canny_v2/run.sh --image /workspace/docs/examples/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/xlabs_flux_controlnet_canny_v2/bench.png
 ```
 
 The native XLabs annotator resizes and pads the RGB photograph, applies Canny thresholds of 100 and 200, removes the padding, and resizes its output to 512 × 512.

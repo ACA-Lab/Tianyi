@@ -5,7 +5,7 @@ Flex2Conditioner uses RMBG-2.0 masks derived from the ImgEdit source images. The
 The BF16 workflow generates 1024 × 1024 images on one A100 with 50 Euler steps, the simple scheduler, guidance embedding 3.5 and sampler CFG 1. [Checkpoint](https://huggingface.co/ostris/Flex.2-preview/tree/04512ad16ef6072afba83ec30fa2f1ea95cd5636) · [Workflow](workflow.json)
 
 ```bash
-bash tianyi/models/flex2_preview_inpaint/run.sh --image /outputs/input.jpg --prompt 'Transfer the image into a claymation style.' --seed 42 --output /outputs/edited.png
+bash tianyi/models/flex2_preview_inpaint/run.sh --image /workspace/docs/examples/castle.jpg --prompt 'Transfer the image into a claymation style.' --seed 42 --output /outputs/edited.png
 python3 evaluation/imgedit/evaluate.py --model flex2_preview_inpaint
 ```
 

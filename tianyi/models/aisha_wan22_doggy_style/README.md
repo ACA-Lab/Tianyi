@@ -1,7 +1,7 @@
 # Aisha Wan 2.2 Doggy Style
 
 ```sh
-tianyi/models/aisha_wan22_doggy_style/run.sh --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
+tianyi/models/aisha_wan22_doggy_style/run.sh --image /workspace/docs/examples/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model aisha_wan22_doggy_style --expected-frames 17
 ```
 

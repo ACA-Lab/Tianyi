@@ -1,7 +1,7 @@
 # OmniConsistency
 
 ```sh
-tianyi/models/omniconsistency/run.sh --image /outputs/reference.png \
+tianyi/models/omniconsistency/run.sh --image /workspace/docs/examples/castle.jpg \
   --prompt 'Paint the scene in oils with visible brushstrokes' \
   --seed 42 --output /outputs/painting.png
 ```

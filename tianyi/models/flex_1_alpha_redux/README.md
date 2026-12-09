@@ -5,7 +5,7 @@ Generate a 1024 × 1024 image from a caption and a reference photo. The adapter 
 Accept the FLUX.1-dev license and set `HF_TOKEN` to download the gated base. The original Advanced Vision node selected the same SigLIP2 configuration and ComfyUI vision model used here. [Base and license](https://huggingface.co/black-forest-labs/FLUX.1-dev) · [Author’s loader](https://github.com/ostris/ComfyUI-Advanced-Vision/tree/a0d6e805fb3623a321c210c0dd1501fe5923eeb1)
 
 ```sh
-bash tianyi/models/flex_1_alpha_redux/run.sh --image /outputs/reference.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/flex_1_alpha_redux/bench.png
+bash tianyi/models/flex_1_alpha_redux/run.sh --image /workspace/docs/examples/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/flex_1_alpha_redux/bench.png
 ```
 
 Four A100 workers generated independent batches, one GPU per sample. The conditioned GenEval set used 93 original COCO photos and seven two-object composites. The official detector accepted 75/80 single-object and 11/20 two-object images for a mean category accuracy of **0.74375**. [Reference mapping](../../../evaluation/geneval/coco_val2014.jsonl) · [Evaluation](../../../evaluation/geneval/README.md)

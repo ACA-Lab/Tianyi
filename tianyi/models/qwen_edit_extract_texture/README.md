@@ -1,7 +1,7 @@
 # Qwen Edit 2509 Texture Extraction
 
 ```sh
-tianyi/models/qwen_edit_extract_texture/run.sh --image castle.jpg \
+tianyi/models/qwen_edit_extract_texture/run.sh --image /workspace/docs/examples/castle.jpg \
   --prompt "Extract rough brown brick texture from the castle tower. Extract into a texture image." \
   --output /outputs/texture.png
 ```

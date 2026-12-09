@@ -3,7 +3,7 @@
 Generate an image from a photograph and a prompt on one A100. Place the input photograph under the checkout's `outputs` directory.
 
 ```sh
-bash tianyi/models/xlabs_flux_controlnet_depth_v3/run.sh --image /outputs/reference.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/xlabs_flux_controlnet_depth_v3/bench.png
+bash tianyi/models/xlabs_flux_controlnet_depth_v3/run.sh --image /workspace/docs/examples/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/xlabs_flux_controlnet_depth_v3/bench.png
 ```
 
 DPT Hybrid estimates depth from the RGB photograph. The float32 prediction is bicubically resized to 512 × 512 and normalized to 8-bit depth per photograph. [Depth estimator](https://huggingface.co/Intel/dpt-hybrid-midas/tree/11eaf7a1cf4bd70740697dbc216f98980c0aeb03)

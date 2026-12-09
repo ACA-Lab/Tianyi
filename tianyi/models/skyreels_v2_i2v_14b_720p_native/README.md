@@ -3,7 +3,7 @@
 Generate video from an image with the publisher's native pipeline and one A100. The archived clips contain 121 frames at 1280 × 720 and 24 fps. [Checkpoint](https://huggingface.co/Skywork/SkyReels-V2-I2V-14B-720P/tree/641b1257f44f81f883bde5614f30b3c6054f2196) · [Sampling arguments](config.json)
 
 ```bash
-bash tianyi/models/skyreels_v2_i2v_14b_720p_native/run.sh --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/skyreels_v2_i2v_14b_720p_native/sample.mp4
+bash tianyi/models/skyreels_v2_i2v_14b_720p_native/run.sh --image /workspace/docs/examples/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/skyreels_v2_i2v_14b_720p_native/sample.mp4
 ```
 
 All 15 frozen clips decoded. Their VBench I2V mean across 10 dimensions was **0.8605077027195656**. [Evaluation protocol](../../../evaluation/vbench_i2v/README.md)

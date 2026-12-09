@@ -7,7 +7,7 @@ reads the image at its source dimensions.
 
 ```bash
 bash tianyi/models/qwen_edit_2509_workflow/run.sh \
-    --image outputs/source.jpg --prompt "Render this scene as a watercolor." \
+    --image /workspace/docs/examples/castle.jpg --prompt "Render this scene as a watercolor." \
     --seed 42 --output outputs/edited.png
 ```
 

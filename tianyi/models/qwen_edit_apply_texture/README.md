@@ -1,7 +1,7 @@
 # Qwen Edit 2509 Texture Application
 
 ```sh
-tianyi/models/qwen_edit_apply_texture/run.sh --image castle.jpg \
+tianyi/models/qwen_edit_apply_texture/run.sh --image /workspace/docs/examples/castle.jpg \
   --prompt "Apply crochet texture to the castle tower" --output /outputs/crochet.png
 ```
 

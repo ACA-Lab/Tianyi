@@ -3,7 +3,7 @@
 Generate a 1024 × 1024 image from a prompt and a reference image on one A100. Place the reference under the checkout's `outputs` directory.
 
 ```sh
-bash tianyi/models/t2i_adapter_midas_sdxl/run.sh --image /outputs/reference.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/t2i_adapter_midas_sdxl/bench.png
+bash tianyi/models/t2i_adapter_midas_sdxl/run.sh --image /workspace/docs/examples/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/t2i_adapter_midas_sdxl/bench.png
 ```
 
 MiDaS DPT Hybrid produces a 512 × 512 depth map from the RGB reference. The float32 depth prediction is bicubically interpolated and normalized per image. [Depth estimator](https://huggingface.co/Intel/dpt-hybrid-midas/tree/11eaf7a1cf4bd70740697dbc216f98980c0aeb03)

@@ -1,7 +1,7 @@
 # StoryMem
 
 ```sh
-tianyi/models/storymem/run.sh --image /outputs/bear.jpg --prompt "a bear catches a fish" --output /outputs/storymem.mp4
+tianyi/models/storymem/run.sh --image /workspace/docs/examples/bear.jpg --prompt "a bear catches a fish" --output /outputs/storymem.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model storymem --expected-frames 17
 ```
 

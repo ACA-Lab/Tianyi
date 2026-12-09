@@ -7,7 +7,7 @@ retrieves the pinned weights and nodes.
 
 ```bash
 bash tianyi/models/qwen_image_edit_2511_sdnq/run.sh \
-    --image outputs/source.jpg --prompt "Render this scene in claymation style." \
+    --image /workspace/docs/examples/castle.jpg --prompt "Render this scene in claymation style." \
     --seed 42 --output outputs/edited.png
 ```
 

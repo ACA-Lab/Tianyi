@@ -1,7 +1,7 @@
 # Wan 2.2 Scat I2V
 
 ```sh
-tianyi/models/wan22_scat_i2v/run.sh --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
+tianyi/models/wan22_scat_i2v/run.sh --image /workspace/docs/examples/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model wan22_scat_i2v --expected-frames 9
 ```
 

@@ -1,7 +1,7 @@
 # Wan 2.2 I2Pee V4
 
 ```sh
-tianyi/models/wan22_i2pee_v4/run.sh --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
+tianyi/models/wan22_i2pee_v4/run.sh --image /workspace/docs/examples/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model wan22_i2pee_v4 --expected-frames 81
 ```
 

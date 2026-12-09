@@ -3,7 +3,7 @@
 Edit one image with the [StepFun native checkpoint](https://huggingface.co/stepfun-ai/NextStep-1-Large-Edit/tree/bac0d9ff590906759a41292124c3b7fe6979b689). The A100 run used BF16, the author's 512 × 512 crop, 50 sampling steps and one image token before the edit instruction. [Generation settings](config.json)
 
 ```bash
-bash tianyi/models/nextstep_1_large_edit/run.sh --image /outputs/reference.jpg --prompt 'Transfer the image into a hand-sculpted claymation style.' --seed 42 --output /outputs/edited.png
+bash tianyi/models/nextstep_1_large_edit/run.sh --image /workspace/docs/examples/castle.jpg --prompt 'Transfer the image into a hand-sculpted claymation style.' --seed 42 --output /outputs/edited.png
 ```
 
 ```bash

@@ -3,7 +3,7 @@
 The RGB reference is center-cropped to 384 × 384 and conditions frame zero at strength 1. The model uses 25 DPM-Solver++ steps with Karras sigmas and renders 16 frames at 10 fps on one A100. [Publisher’s model](https://huggingface.co/guoyww/animatediff-sparsectrl-rgb/tree/b8003d681d813c095e459b9141122894daff2d13) · [Sampling settings](config.json)
 
 ```sh
-bash tianyi/models/animatediff_sparsectrl_rgb/run.sh --image /outputs/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/animatediff_sparsectrl_rgb/sample.mp4
+bash tianyi/models/animatediff_sparsectrl_rgb/run.sh --image /workspace/docs/examples/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/animatediff_sparsectrl_rgb/sample.mp4
 ```
 
 The 15-video evaluation scored **0.760479** across 10 VBench dimensions. [Evaluation protocol and dataset](../../../evaluation/vbench_i2v/README.md)

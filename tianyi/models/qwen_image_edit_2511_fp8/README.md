@@ -4,7 +4,7 @@ This image-editing model pairs the 1038lab FP8 transformer with the tokenizer, t
 
 ```bash
 bash tianyi/models/qwen_image_edit_2511_fp8/run.sh \
-  --image /workspace/input.jpg --prompt 'Turn the picture into a clay sculpture.' \
+  --image /workspace/docs/examples/castle.jpg --prompt 'Turn the picture into a clay sculpture.' \
   --seed 42 --output /outputs/edited.png
 ```
 

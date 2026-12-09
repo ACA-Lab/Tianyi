@@ -5,7 +5,7 @@ configuration uses BF16 with CPU offload on one GPU, 28 denoising steps, and
 guidance scale 3.5. Weights download from Hugging Face on first use.
 
 ```bash
-bash tianyi/models/qwen2vl_flux/run.sh --image outputs/source.jpg \
+bash tianyi/models/qwen2vl_flux/run.sh --image /workspace/docs/examples/castle.jpg \
     --prompt "Render the scene in claymation style." --seed 42 --output outputs/edit.png
 python3 -m evaluation.imgedit.evaluate --model qwen2vl_flux
 ```

@@ -6,7 +6,7 @@ Run from the repository root. Place the conditioning image in `outputs/`, which 
 
 ```bash
 tianyi/models/ltx_audio_reactive/run.sh \
-  --image /outputs/condition.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/docs/examples/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
   --seed 42 --output /outputs/ltx_audio_reactive/bear.mp4
 ```
 

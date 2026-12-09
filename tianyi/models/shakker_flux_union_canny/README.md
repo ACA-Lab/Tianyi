@@ -3,7 +3,7 @@
 Generate a 512 × 512 image from a photograph and a prompt on one A100. The launcher downloads the pinned [ControlNet and model license](https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro/tree/b8f5aa82147723080efc9221f4fa5cc030dd38c4) and [FLUX.1-dev base](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev/files).
 
 ```bash
-bash tianyi/models/shakker_flux_union_canny/run.sh --image /outputs/reference.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+bash tianyi/models/shakker_flux_union_canny/run.sh --image /workspace/docs/examples/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
 The BF16 pipeline uses Canny mode 0, thresholds 100 and 200, and a seeded CPU generator. See [generation settings](config.json) for the recorded sampling parameters.

@@ -47,16 +47,16 @@ bash tianyi/models/flux2_klein_base_4b_edit/run.sh \
 
 ### Image to video
 
-Use the bundled [bench image](docs/examples/bench.jpg) as the first frame for [LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md).
+Use the bundled [bear photo](docs/examples/bear.jpg) as the first frame for [LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md).
 
 ```bash
 bash tianyi/models/ltx23_distilled_diffusers_i2v/run.sh \
-  --image /workspace/docs/examples/bench.jpg \
-  --prompt 'The camera slowly moves toward a wooden park bench as leaves sway in the background' \
+  --image /workspace/docs/examples/bear.jpg \
+  --prompt 'a brown bear in the water with a fish in its mouth' \
   --seed 42 --output /outputs/clip.mp4
 ```
 
-The archived VBench run shows a bear holding a fish. [Preview source](docs/examples/README.md)
+The preview comes from the VBench run, which used the benchmark’s own bear photo. [Preview source](docs/examples/README.md)
 
 <img src="docs/examples/ltx-distilled.gif" width="384" alt="LTX-2.3 output video of a bear holding a fish">
 

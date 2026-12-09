@@ -5,7 +5,7 @@ The published Q4_K_M file omits `vace_patch_embedding.weight`. The evaluated che
 The one-A100 reference-image workflow requests a length of 49. Its original graph decodes the reference latents together with the video latents, yielding 53 frames at 832 × 480 and 16 fps. It uses 20 UniPC steps, the simple schedule, shift 5 and guidance scale 5. [Scored workflow](workflow.json)
 
 ```sh
-bash tianyi/models/wan21_vace_1_3b_q4_k_m_repaired/run.sh --image /outputs/subject.jpg --prompt 'a bear catching a fish' --seed 42 --output /outputs/sample.mp4
+bash tianyi/models/wan21_vace_1_3b_q4_k_m_repaired/run.sh --image /workspace/docs/examples/bear.jpg --prompt 'a bear catching a fish' --seed 42 --output /outputs/sample.mp4
 ```
 
 The 15 paired fixtures produced **0.6924348093363635** for `vbench_i2v_macro_mean_10_proxy_repaired_m001770_53f`. This ten-dimension VBench-I2V proxy applies to the repaired checkpoint at 53 frames. The source model has a B1 label and the B2 fixture protocol specifies 16 frames. [Evaluation protocol](../../../evaluation/vbench_i2v/README.md)

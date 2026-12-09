@@ -7,7 +7,7 @@ and checkpoints on demand.
 
 ```bash
 GPU_ID=0,1,2 bash tianyi/models/emu35_image/run.sh \
-    --image outputs/input.png --prompt "Turn this scene into a watercolor" \
+    --image /workspace/docs/examples/castle.jpg --prompt "Turn this scene into a watercolor" \
     --output outputs/edited.png
 python3 -m evaluation.imgedit.evaluate --model emu35_image
 ```

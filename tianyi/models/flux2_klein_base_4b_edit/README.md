@@ -1,6 +1,13 @@
 # FLUX.2 Klein Base 4B image editing
 
 ```sh
+bash tianyi/models/flux2_klein_base_4b_edit/run.sh \
+  --image /workspace/docs/examples/castle.jpg \
+  --prompt 'Transfer the image into a hand-sculpted claymation style.' \
+  --seed 42 --output /outputs/edited.png
+```
+
+```sh
 python3 evaluation/imgedit/evaluate.py --model flux2_klein_base_4b_edit
 ```
 

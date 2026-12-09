@@ -1,7 +1,7 @@
 # Pusa V1
 
 ```sh
-tianyi/models/pusa_v1/run.sh --image /outputs/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/pusa.mp4
+tianyi/models/pusa_v1/run.sh --image /workspace/docs/examples/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/pusa.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model pusa_v1
 ```
 
