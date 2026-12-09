@@ -1201,6 +1201,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/krea2-turbo:/opt/tianyi/krea2-raw:/workspace)
         shift
         ;;
+    --sd35-large-onnx)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0
+            -e PYTHONPATH=/opt/tianyi/triposr-ios:/opt/tianyi/diffusers039-text:/opt/tianyi/pid/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --skyreels-v3-a2v)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
