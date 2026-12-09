@@ -30,5 +30,6 @@
     "max_sequence_length": 512
   },
   "fps": 15,
-  "video_quality": 6
+  "video_quality": 6,
+  "vbench_i2v_expected_frames": 88
 }

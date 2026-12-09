@@ -15,6 +15,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "allegro_ti2v",
             "ati",
             "cogvideox_camera_motion",
             "hunyuan_video15_720p_i2v_q4_k_s",
@@ -50,6 +51,7 @@ def main():
     metric = config.get("vbench_i2v_metric")
     gpu_background = config.get("vbench_i2v_gpu_background", False)
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
+        "allegro_ti2v",
         "ati",
         "hunyuan_video15_720p_i2v_q4_k_s",
         "remade_deflate",

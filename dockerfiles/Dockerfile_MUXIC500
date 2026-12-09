@@ -2016,3 +2016,12 @@ RUN . /tmp/model-sources.env \
     && rm /tmp/model-sources.env /tmp/anyflow-diffusers038.patch /tmp/anyflow-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         imageio==2.37.0 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13
+
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/allegro \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/rhymes-ai/Allegro/tar.gz/$ALLEGRO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/single_inference_ti2v.py' '*/allegro/models' '*/allegro/pipelines' '*/LICENSE.txt' '*/NOTICE' \
+    && rm /tmp/video-sources.env

@@ -57,6 +57,12 @@ LTX 2.3 Audio-Reactive generates 241 frames at 24 fps per reference image and pr
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_audio_reactive
 ```
 
+Allegro TI2V uses the same first-frame inputs, prompts and seeds as A100. It generates 88 frames for each clip and scores all ten VBench I2V dimensions on CPU. [Allegro TI2V inference](../../tianyi/platforms/MUXI_C500/allegro_ti2v/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model allegro_ti2v
+```
+
 MOVA-360p generates 193 video frames and a synchronized audio track for each reference image and prompt. The ten VBench I2V dimensions score the video stream. [MOVA inference](../../tianyi/platforms/MUXI_C500/mova_360p/README.md)
 
 ```sh
