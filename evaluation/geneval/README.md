@@ -387,3 +387,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model bitdance_14b_64x
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model rockerboo_flux_srpo
 ```
+
+[ERNIE-Image Turbo Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/ernie_image_turbo_q4_k_m/README.md) scores the same 100 prompts as A100 with the native prompt enhancer enabled.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image_turbo_q4_k_m
+```

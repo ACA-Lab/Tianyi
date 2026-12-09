@@ -105,6 +105,7 @@ def main():
             "el_risitas",
             "el_zipang",
             "emi",
+            "ernie_image_turbo_q4_k_m",
             "calcuis_hidream_i1_full_q4_k_m",
             "calcuis_lumina2_q4_k_m",
             "falai_flux2_dev_turbo_q8_0",
@@ -410,6 +411,7 @@ def main():
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
     score_on_gpu = args.model in (
+        "ernie_image_turbo_q4_k_m",
         "flash_sd3",
         "hidream_o1_dev_2604",
         "hidream_o1_fp8",
