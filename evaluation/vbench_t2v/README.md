@@ -159,6 +159,13 @@ FastWan QAD 1.3B generates 81 frames per prompt at 832 × 480 and 16 fps. The C5
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastwan_qad_1_3b
 ```
 
+FastHunyuan uses 33-frame videos and one sample per prompt. The C500
+run scored 0.663072 on this 16-dimension proxy. [FastHunyuan inference](../../tianyi/platforms/MUXI_C500/fast_hunyuan/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fast_hunyuan
+```
+
 Wan2.1 T2V LightX2V Step Distill uses the same 15 prompts and seeds,
 81 frames at 16 fps, and four DMD2 steps on C500. The archived C500 score was
 0.683502. [LightX2V inference](../../tianyi/platforms/MUXI_C500/wan21_t2v_lightx2v_distill/README.md)

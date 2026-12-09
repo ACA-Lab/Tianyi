@@ -1194,6 +1194,18 @@ RUN root=/opt/tianyi/qwen-edit-sdnq/custom_nodes/ComfyUI-SDNQ && mkdir -p "$root
     && patch --fuzz=0 -p1 -d "$root" < /tmp/qwen-edit-sdnq-muxic500.patch \
     && rm /tmp/qwen-edit-sdnq-muxic500.patch
 
+COPY hunyuan-video-argv.patch fast-hunyuan-muxic500.patch video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/hunyuan-video \
+    && source="HunyuanVideo-$HUNYUAN_VIDEO_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanVideo/tar.gz/$HUNYUAN_VIDEO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/hyvideo" "$source/LICENSE.txt" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan-video-argv.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/fast-hunyuan-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.2 \
+    && rm /tmp/hunyuan-video-argv.patch /tmp/fast-hunyuan-muxic500.patch /tmp/video-sources.env
+
 ARG HUNYUAN_VIDEO15_REVISION=60783e704160023913bee78f0b47036d393d4dfa
 COPY hunyuan-video15-muxic500.patch /tmp/
 RUN root=/opt/tianyi/hunyuan-video15 && mkdir -p "$root" \

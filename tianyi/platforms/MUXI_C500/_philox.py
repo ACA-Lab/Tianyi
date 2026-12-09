@@ -41,6 +41,28 @@ def fp16_normal(seed, offset, shape, *, fused_rounding=False):
     )
 
 
+def _normal_pair(first, second):
+    scale = np.float32(2**-32)
+    turn = np.float32(2 * np.pi * 2**-32)
+    uniform = (first.astype(np.float64) * scale + scale / 2).astype(np.float32)
+    angle = (second.astype(np.float64) * turn + turn / 2).astype(np.float32)
+    radius = np.sqrt(np.float32(-2) * np.log(uniform))
+    return radius * np.sin(angle), radius * np.cos(angle)
+
+
+def a100_fp16_normal4(seed, offset, shape):
+    """Reproduce the A100 normal4 layout for a full 108-SM grid."""
+    count = int(np.prod(shape))
+    noise = np.empty(count, dtype=np.float32)
+    threads = 108 * 2048
+    size = threads * 4
+    for start in range(0, count, size):
+        x, y, z, w = philox_counters(seed, offset + start // size * 4, threads)
+        tile = np.concatenate((*_normal_pair(x, y), *_normal_pair(z, w)))
+        noise[start : start + size] = tile[: count - start]
+    return noise.reshape(shape).astype(np.float16)
+
+
 def flux_randn_tensor(shape, generator, device, dtype):
     import torch
 
