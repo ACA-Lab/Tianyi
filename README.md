@@ -1,6 +1,8 @@
 # Tianyi
 
-Tianyi helps developers run open models on accelerator hardware and reproduce their quality evaluations. Model releases often come with different dependencies, input formats, and evaluation scripts. Tianyi packages those environments in Docker, provides Python inference entry points with examples, and keeps benchmark datasets and scoring in a separate evaluation directory. Developers can reuse the inference code in their own applications, adapt a model to another device, and compare results using the same inputs and scoring protocol.
+Tianyi is an open-source project to adapt more than 2,000 AI models to different accelerator platforms and verify that the ports meet their model quality targets. We adapt inference runtimes and operators for NVIDIA A100, MetaX C500, and Cambricon MLU590, package the dependencies in Docker, and evaluate outputs using documented datasets, settings, and metrics.
+
+Developers can build on the device-specific code and reproduce the benchmarks to verify model quality before deployment. The A100 catalog records the published scores. The C500 and MLU590 branches document their available ports and evaluation results.
 
 [Quick Start](#quick-start) · [Evaluation](#evaluation) · [Supported Models](#supported-model-ecosystem) · [Contributing](#contributing)
 
