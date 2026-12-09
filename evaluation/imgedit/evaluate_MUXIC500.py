@@ -172,6 +172,7 @@ def main(
             "gpt_image_edit",
             "ic_custom",
             "leon_klein_9b_matching_pose",
+            "qwen_multi_angle_lighting",
             "quantstack_kontext_gguf",
             "lcm_lora_sd15",
         ):
