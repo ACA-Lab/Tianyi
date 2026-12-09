@@ -26,6 +26,10 @@ FROM scratch AS dsine_source
 ADD --checksum=sha256:dbe5e176e49cd89493c9362397e7663854c213a06525190b7d7514909e847a5b \
     https://codeload.github.com/baegwangbin/DSINE/tar.gz/ef0c2afa32b4dd19cb8ca4567c652802cd92591c /dsine.tgz
 
+FROM scratch AS svg_t2i_source
+ADD --checksum=sha256:b48e3152129f7d76316bd4812b8bd5d1732c04ecc3e9a657dfb503ac7cba3886 \
+    https://codeload.github.com/KlingTeam/SVG-T2I/tar.gz/03f14b61c82c6e9bbde6d27878aeac5504a234f3 /svg-t2i.tgz
+
 FROM scratch AS sail_recon_source
 ADD --checksum=sha256:7225d7f61185a6df77fa27e35643b1bdd3156610868baf45fc9564ac069eb840 \
     https://codeload.github.com/HKUST-SAIL/sail-recon/tar.gz/9045ec5ebe3f5b16af62376ee0782907532b5120 /sail-recon.tgz
@@ -3104,3 +3108,20 @@ RUN --mount=type=bind,source=t2v-turbo-vc2_MLU590.patch,target=/tmp/t2v-turbo-vc
         kornia==0.6.9 open-clip-torch==2.24.0
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
+
+RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \
+    --mount=type=bind,source=svg-t2i-inputs.patch,target=/tmp/svg-t2i-inputs.patch \
+    --mount=type=bind,source=svg-t2i_MLU590.patch,target=/tmp/svg-t2i_MLU590.patch \
+    root=/opt/tianyi/svg-t2i && mkdir -p "$root/deps" \
+    && source="SVG-T2I-03f14b61c82c6e9bbde6d27878aeac5504a234f3" \
+    && tar -xOzf /tmp/svg-t2i.tgz "$source/LICENSE" > "$root/LICENSE" \
+    && tar -xzf /tmp/svg-t2i.tgz -C "$root" --strip-components=2 \
+        "$source/svg_t2i/sample_svg_t2i.py" "$source/svg_t2i/dinov3" "$source/svg_t2i/ldm" \
+        "$source/svg_t2i/models" "$source/svg_t2i/transport" "$source/svg_t2i/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/svg-t2i-inputs.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/svg-t2i_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" \
+        fairscale==0.4.13 lightning-utilities==0.15.2 pytorch-lightning==2.6.0 timm==1.0.22 \
+        torchdiffeq==0.2.5 torchmetrics==1.8.2 accelerate==1.15.0 huggingface-hub==0.36.2 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/pid/deps:/opt/tianyi/comfy-ltx" "$MLU_PYTHON" \
+        -c 'import sys; sys.modules.update(xformers=None, transformer_engine=None); import sample_svg_t2i; from ldm.models.dinov3_decoder_native_resolution import DinoDecoder'

@@ -1,0 +1,154 @@
+--- a/sample_svg_t2i.py
++++ b/sample_svg_t2i.py
+@@ -7,7 +7,7 @@
+ import time
+ 
+-from diffusers.models import AutoencoderKL
+ import numpy as np
+ import torch
++import torch_mlu
+ import torch.distributed as dist
+ from torchvision.transforms.functional import to_pil_image
+@@ -144,6 +144,6 @@
+ 
+         prompt_embeds = text_encoder(
+-            input_ids=text_input_ids.cuda(),
+-            attention_mask=prompt_masks.cuda(),
++            input_ids=text_input_ids.mlu(),
++            attention_mask=prompt_masks.mlu(),
+             output_hidden_states=True,
+         ).hidden_states[-2]
+@@ -217,8 +217,10 @@
+     os.environ["TOKENIZERS_PARALLELISM"] = "false"
+ 
+-    dist.init_process_group("nccl")
+-    torch.cuda.set_device(rank)
+-    device = rank % torch.cuda.device_count()
+-    device_str = f"cuda:{device}"
++    torch.backends.mlu.matmul.allow_tf32 = False
++    torch.backends.cnnl.allow_tf32 = True
++    dist.init_process_group("cncl")
++    torch.mlu.set_device(rank)
++    device = rank % torch.mlu.device_count()
++    device_str = f"mlu:{device}"
+     
+     if dist.get_rank() == 0:
+@@ -234,9 +236,9 @@
+     if args.system_type == "enhance":
+         text_encoder = AutoModelForCausalLM.from_pretrained(
+-            gemma_2_ckpt, torch_dtype=dtype, device_map="cuda"
++            gemma_2_ckpt, torch_dtype=dtype, device_map="mlu"
+         ).eval()
+     else:
+         text_encoder = AutoModel.from_pretrained(
+-            gemma_2_ckpt, torch_dtype=dtype, device_map="cuda"
++            gemma_2_ckpt, torch_dtype=dtype, device_map="mlu"
+         ).eval()
+ 
+@@ -246,5 +248,5 @@
+     encoder_config = OmegaConf.load(args.autoencoder_path)
+     encoder_config.model.params.is_train = False
+-    dinov3 = instantiate_from_config(encoder_config.model).cuda().eval()
++    dinov3 = instantiate_from_config(encoder_config.model).mlu().eval()
+     z_channels = encoder_config.model.params.ddconfig.z_channels if encoder_config.model.params.ddconfig is not None else encoder_config.model.params.hyconfig.z_channels
+     num_layer = encoder_config.model.params.get("num_layer", -1)
+@@ -266,5 +268,5 @@
+         cap_feat_dim=cap_feat_dim,
+     )
+-    model.eval().to("cuda", dtype=dtype)
++    model.eval().to("mlu", dtype=dtype)
+     
+     if args.debug == False:
+@@ -340,5 +342,5 @@
+     resolution = args.resolution
+ 
+-    with torch.autocast("cuda", dtype):
++    with torch.autocast("mlu", dtype):
+         for res in resolution:
+             for idx, item in tqdm(enumerate(data)):
+@@ -407,5 +409,6 @@
+                 latent_w, latent_h = w // 16, h // 16
+                 torch.random.manual_seed(int(args.seed))
+-                z = torch.randn([1, 384, latent_w, latent_h], device="cuda").to(dtype)
++                torch.mlu.manual_seed_all(int(args.seed))
++                z = torch.randn([1, 384, latent_w, latent_h], device="mlu").to(dtype)
+                 z = z.repeat(n * 2, 1, 1, 1)
+ 
+@@ -592,3 +595,7 @@
+     assert args.num_gpus == 1, "Multi-GPU sampling is currently not supported."
+ 
+-    main(args, 0, master_port)
++    try:
++        main(args, 0, master_port)
++    finally:
++        if dist.is_initialized():
++            dist.destroy_process_group()
+--- a/models/model_dino.py
++++ b/models/model_dino.py
+@@ -155,28 +155,12 @@
+         freqs_cis: torch.Tensor,
+     ) -> torch.Tensor:
+-        """
+-        Apply rotary embeddings to input tensors using the given frequency
+-        tensor.
+-
+-        This function applies rotary embeddings to the given query 'xq' and
+-        key 'xk' tensors using the provided frequency tensor 'freqs_cis'. The
+-        input tensors are reshaped as complex numbers, and the frequency tensor
+-        is reshaped for broadcasting compatibility. The resulting tensors
+-        contain rotary embeddings and are returned as real tensors.
+-
+-        Args:
+-            x_in (torch.Tensor): Query or Key tensor to apply rotary embeddings.
+-            freqs_cis (torch.Tensor): Precomputed frequency tensor for complex
+-                exponentials.
+-
+-        Returns:
+-            Tuple[torch.Tensor, torch.Tensor]: Tuple of modified query tensor
+-                and key tensor with rotary embeddings.
+-        """
+-        with torch.cuda.amp.autocast(enabled=False):
+-            x = torch.view_as_complex(x_in.float().reshape(*x_in.shape[:-1], -1, 2))
+-            freqs_cis = freqs_cis.unsqueeze(2)
+-            x_out = torch.view_as_real(x * freqs_cis).flatten(3)
+-            return x_out.type_as(x_in)
++        """Apply rotary frequencies stored as real and imaginary FP32 pairs."""
++        with torch.autocast(x_in.device.type, enabled=False):
++            x = x_in.float().reshape(*x_in.shape[:-1], -1, 2)
++            freqs = freqs_cis.unsqueeze(2)
++            xr, xi = x.unbind(-1)
++            fr, fi = freqs.unbind(-1)
++            output = torch.stack((xr * fr - xi * fi, xr * fi + xi * fr), dim=-1)
++            return output.flatten(3).type_as(x_in)
+ 
+     # copied from huggingface modeling_llama.py
+@@ -537,17 +521,19 @@
+         self.axes_dims = axes_dims
+         self.axes_lens = axes_lens
+-        self.freqs_cis = NextDiT.precompute_freqs_cis(self.axes_dims, self.axes_lens, theta=self.theta)
++        # Keep the author's CPU frequency construction and transfer real pairs.
++        freqs = NextDiT.precompute_freqs_cis(self.axes_dims, self.axes_lens, theta=self.theta)
++        self.freqs_cis = [torch.view_as_real(values).contiguous() for values in freqs]
+ 
+     def __call__(self, ids: torch.Tensor):
+-        self.freqs_cis = [freqs_cis.to(ids.device) for freqs_cis in self.freqs_cis]
++        self.freqs_cis = [values.to(ids.device) for values in self.freqs_cis]
++        batch, length = ids.shape[:2]
+         result = []
+-        for i in range(len(self.axes_dims)):
+-            # import torch.distributed as dist
+-            # if not dist.is_initialized() or dist.get_rank() == 0:
+-            #     import pdb
+-            #     pdb.set_trace()
+-            index = ids[:, :, i:i+1].repeat(1, 1, self.freqs_cis[i].shape[-1]).to(torch.int64)
+-            result.append(torch.gather(self.freqs_cis[i].unsqueeze(0).repeat(index.shape[0], 1, 1), dim=1, index=index))
+-        return torch.cat(result, dim=-1)
++        for axis, values in enumerate(self.freqs_cis):
++            positions, pairs, components = values.shape
++            indices = ids[:, :, axis : axis + 1].to(torch.int64).unsqueeze(-1)
++            indices = indices.expand(batch, length, pairs, components)
++            frequencies = values.unsqueeze(0).expand(batch, positions, pairs, components)
++            result.append(torch.gather(frequencies, 1, indices))
++        return torch.cat(result, dim=2)
+ 
+ 
