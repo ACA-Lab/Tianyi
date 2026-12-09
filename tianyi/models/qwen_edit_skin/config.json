@@ -2,10 +2,10 @@
   "lora": {
     "repo_id": "tlennon-ie/qwen-edit-skin",
     "revision": "60fb653d46045074449f45068d91ce27f11eb1ca",
-    "filename": "qwen-edit-skin_1.1_000002750.safetensors"
+    "filename": "qwen-edit-skin.safetensors"
   },
   "adapter_name": "skin",
-  "adapter_weight": 0.8,
+  "adapter_weight": 1.0,
   "sampling": {
     "negative_prompt": " ",
     "true_cfg_scale": 4.0,
