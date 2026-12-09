@@ -2,6 +2,10 @@ ARG MLU_BASE_IMAGE=cambricon-pytorch:2.9.1
 ARG MLU_QWEN_EDIT_RUNTIME_IMAGE=da85-main-m1532-reviewed-base:6f7636b
 ARG MLU_QWEN_EDIT_SDK_IMAGE=qwen_edit_sdk
 
+FROM scratch AS instantid_source
+ADD --checksum=sha256:f934f80ad7d792241f0d6e22f83a9a8c1deba2fd47074ceb0d3a4e3ac283c68a \
+    https://codeload.github.com/instantX-research/InstantID/tar.gz/2145b67f9607da6234702063692330185f374486 /instantid.tgz
+
 FROM scratch AS stream_diffvsr_source
 ADD --checksum=sha256:2c278432dfdc9dd2e6745853aa8ca4bcb5839ee908fd1f42db6cc38e2b90a922 \
     https://codeload.github.com/jamichss/Stream-DiffVSR/tar.gz/9d148ee97dfad0c26c4e5fa3368ab39b4feb9bc2 /stream-diffvsr.tgz
@@ -2947,5 +2951,14 @@ RUN --mount=type=bind,source=wavedit_MLU590.patch,target=/tmp/wavedit.patch \
         antspyx==0.6.1 PyWavelets==1.8.0 xxhash==3.5.0 statsmodels==0.14.5 patsy==1.0.1 \
         scipy==1.15.3 pandas==2.2.3 matplotlib==3.10.9 pillow==12.3.0 \
         "https://codeload.github.com/freesurfer/surfa/tar.gz/$SURFA_REVISION"
+
+RUN --mount=type=bind,from=instantid_source,source=/instantid.tgz,target=/tmp/instantid.tgz \
+    root=/opt/tianyi/instantid \
+    && mkdir -p "$root" \
+    && tar -xzf /tmp/instantid.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/pipeline_stable_diffusion_xl_instantid.py' '*/ip_adapter' \
+    && ln -s /opt/tianyi/pid/deps/transformers /opt/tianyi/pid/deps/transformers-4.57.1.dist-info "$root/" \
+    && PYTHONPATH="$root:/opt/tianyi/diffusers039-text:/opt/tianyi/liveportrait/deps" "$MLU_PYTHON" -c \
+        'from pipeline_stable_diffusion_xl_instantid import StableDiffusionXLInstantIDPipeline; from insightface.app import FaceAnalysis'
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

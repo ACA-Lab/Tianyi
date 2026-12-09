@@ -12,7 +12,7 @@ from insightface.app import FaceAnalysis
 from tianyi.models.insightface_models import extract_pack
 
 
-def embedding(detector, path, pack):
+def embedding(detector, path, native_normalization):
     image = cv2.imread(str(path))
     if image is None:
         raise ValueError(f"Could not decode {path}")
@@ -20,7 +20,7 @@ def embedding(detector, path, pack):
     if not faces:
         return None
     face = max(faces, key=lambda item: np.prod(item.bbox[2:] - item.bbox[:2]))
-    if pack == "buffalo_l":
+    if native_normalization:
         values = np.asarray(face.normed_embedding, dtype=np.float64)
         return values if np.isfinite(values).all() else None
     values = np.asarray(face.embedding, dtype=np.float64)
@@ -28,7 +28,8 @@ def embedding(detector, path, pack):
     return values / norm if norm and np.isfinite(values).all() else None
 
 
-def cosines(output, pack):
+def cosines(output, pack, *, native_normalization=False):
+    native_normalization = native_normalization or pack == "buffalo_l"
     with TemporaryDirectory(prefix="identity-score-") as directory:
         extract_pack(Path(directory), pack)
         detector = FaceAnalysis(
@@ -38,13 +39,13 @@ def cosines(output, pack):
             allowed_modules=["detection", "recognition"],
         )
         detector.prepare(ctx_id=-1, det_size=(640, 640))
-        reference = embedding(detector, output / "reference.png", pack)
+        reference = embedding(detector, output / "reference.png", native_normalization)
         if reference is None:
             raise ValueError("The reference image has no detectable face")
         scores = []
         for index in range(100):
             candidate = embedding(
-                detector, output / "images" / f"{index:03d}.png", pack
+                detector, output / "images" / f"{index:03d}.png", native_normalization
             )
             scores.append(
                 None
@@ -83,9 +84,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pack", choices=("buffalo_l", "antelopev2"))
     parser.add_argument("--bootstrap-seed", type=int, default=2042)
+    parser.add_argument("--native-normalization", action="store_true")
     args = parser.parse_args()
     output = Path("/outputs")
-    result = summarize(cosines(output, args.pack), args.bootstrap_seed)
+    scores = cosines(output, args.pack, native_normalization=args.native_normalization)
+    result = summarize(scores, args.bootstrap_seed)
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(
         json.dumps(

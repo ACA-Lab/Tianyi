@@ -11,17 +11,36 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("photomaker_v2",), required=True)
+    parser.add_argument(
+        "--model", choices=("photomaker_v2", "instantid"), required=True
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = (args.output_dir or Path("outputs") / args.model).resolve()
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    launcher = [ROOT / "scripts/run_mlu590.sh", "--photomaker-v2"]
-    runner = ROOT / "tianyi/platforms/MLU_590" / args.model / "run.sh"
-    config = ROOT / "tianyi/models" / args.model / "config.json"
+    model = ROOT / "tianyi/platforms/MLU_590" / args.model
+    launcher = [ROOT / "scripts/run_mlu590.sh", f"--{args.model.replace('_', '-')}"]
+    runner = model / "run.sh"
+    config = (
+        model / "config.json"
+        if args.model == "instantid"
+        else (ROOT / "tianyi/models" / args.model / "config.json")
+    )
     pack = json.loads(config.read_text())["face_model"]
+    prompt_style = "instantid" if args.model == "instantid" else "photomaker"
+    score_options = (
+        ["--bootstrap-seed", "899", "--native-normalization"]
+        if args.model == "instantid"
+        else []
+    )
     subprocess.run(
-        [*launcher, "-m", "evaluation.coco_face_identity._dataset"],
+        [
+            *launcher,
+            "-m",
+            "evaluation.coco_face_identity._dataset",
+            "--prompt-style",
+            prompt_style,
+        ],
         check=True,
         env=env,
     )
@@ -29,7 +48,7 @@ def main():
         [runner, "--requests", "/outputs/requests.jsonl"], check=True, env=env
     )
     subprocess.run(
-        [*launcher, "-m", "evaluation.coco_face_identity._score", pack],
+        [*launcher, "-m", "evaluation.coco_face_identity._score", pack, *score_options],
         check=True,
         env=env,
     )
