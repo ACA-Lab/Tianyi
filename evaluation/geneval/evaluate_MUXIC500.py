@@ -14,6 +14,8 @@ from evaluation.geneval.evaluate import (
     write_requests,
 )
 
+COCO_REFERENCES = {"mistoline_sdxl": "coco_val2014.jsonl"}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -167,6 +169,7 @@ def main():
             "lykon_anylora",
             "majicmix_realistic_v6",
             "mf_base",
+            "mistoline_sdxl",
             "nai_anime_v1_curated",
             "midjourney_graffiti",
             "midjourney_papercut",
@@ -347,6 +350,9 @@ def main():
     parser.add_argument("--score-only", action="store_true")
     parser.add_argument("--full", action="store_true", help="Score all 553 prompts")
     args = parser.parse_args()
+    fixture = COCO_REFERENCES.get(args.model)
+    if fixture and args.full:
+        parser.error(f"{args.model} uses the matched 100-prompt COCO subset")
     runner = ROOT / "scripts/run_muxic500.sh"
     count = 553 if args.full else 100
     output = (
@@ -372,7 +378,20 @@ def main():
         )
     if not args.score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
-        write_requests(output, metadata)
+        write_requests(output, metadata, with_references=bool(fixture))
+        if fixture:
+            subprocess.run(
+                [
+                    runner,
+                    "--cpu",
+                    "-m",
+                    "evaluation.geneval.coco_references",
+                    Path("evaluation/geneval") / fixture,
+                    "/outputs/requests.jsonl",
+                ],
+                env=env,
+                check=True,
+            )
         subprocess.run(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )

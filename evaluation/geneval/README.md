@@ -27,6 +27,14 @@ For a submission smoke test, `--smoke` runs the same generation and scoring step
 
 ## MUXI C500
 
+MistoLine uses the same 100 prompts and matched [COCO val2014][coco] references on both platforms. The runner downloads the source photos and reconstructs the seven two-photo composites. Both archived runs scored 0.66875.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mistoline_sdxl
+~~~
+
+[coco]: https://cocodataset.org/#download
+
 Build the shared image using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md), then run:
 
 ```sh
