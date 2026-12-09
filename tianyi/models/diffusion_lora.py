@@ -56,3 +56,16 @@ def load_named_adapter(config):
     else:
         pipe.to("cuda:0")
     return pipe
+
+
+def load_fused_adapter(config):
+    torch.set_num_threads(4)
+    pipe, cpu_offload = _load_base(config)
+    adapter = Path(hf_hub_download(**config["lora"]))
+    pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
+    pipe.fuse_lora(lora_scale=config["lora_scale"])
+    if cpu_offload:
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to("cuda:0")
+    return pipe

@@ -136,6 +136,8 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdxl-lo
     tokenizers==0.20.3 transformers==4.46.3
 RUN python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/davis-scribble imageio-ffmpeg==0.4.9
+RUN python3 -m pip install --no-cache-dir --no-deps \
+    --target /opt/tianyi/peft-0.17 peft==0.17.1
 
 ARG LIVE2DIFF_REVISION=e40aa03a9a9d17f1232fd7a4566b3ee793e6893f
 ARG LIVE2DIFF_MIDAS_REVISION=2ae1545ad6941cc854c30675b2053fb8b7426aa7
