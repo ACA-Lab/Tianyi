@@ -1,6 +1,6 @@
 # Tianyi
 
-Tianyi is an open-source project to adapt more than 2,000 AI models to different accelerator platforms and verify that the ports meet their model quality targets. We adapt inference runtimes and operators for NVIDIA A100, MetaX C500, and Cambricon MLU590, package the dependencies in Docker, and evaluate outputs using documented datasets, settings, and metrics.
+Tianyi is an open-source project to adapt more than 2,000 AI models to different GPU platforms and verify that the ports meet their model quality targets. We adapt inference runtimes and operators for NVIDIA A100, MetaX C500, and Cambricon MLU590, package the dependencies in Docker, and evaluate outputs using documented datasets, settings, and metrics.
 
 Developers can build on the device-specific code and reproduce the benchmarks to verify model quality before deployment. The A100 catalog records the published scores. The C500 and MLU590 branches document their available ports and evaluation results.
 
