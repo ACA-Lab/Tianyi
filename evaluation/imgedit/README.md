@@ -228,6 +228,12 @@ Run [FLUX.2 Klein Virtual Tryoff on C500](../../tianyi/platforms/MUXI_C500/klein
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model klein_virtual_tryoff
 ```
 
+Blueprint Wireframe uses the original RGB reference and edit instruction with four denoising steps. [C500 inference](../../tianyi/platforms/MUXI_C500/klein_blueprint_wireframe/README.md)
+
+~~~sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_blueprint_wireframe
+~~~
+
 Run [FLUX.2 Klein Spritesheet LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_spritesheet_lora/README.md) with BF16 reference encoding on the CPU.
 
 ```sh
