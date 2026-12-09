@@ -2744,4 +2744,17 @@ RUN --mount=type=bind,source=bnb0455-diffusers036_MLU590.patch,target=/tmp/bnb04
     && cp -a /opt/tianyi/imgedit/diffusers /opt/tianyi/imgedit/diffusers-0.36.0.dist-info "$root/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/bnb0455-diffusers036_MLU590.patch
 
+ARG IMAGDRESSING_REVISION=2e8a2bdc1ef46a6c07e6e30f71d70d85d10558d2
+RUN --mount=type=bind,source=imagdressing_MLU590.patch,target=/tmp/imagdressing_MLU590.patch \
+    --mount=type=bind,source=imagdressing-inpainting.patch,target=/tmp/imagdressing-inpainting.patch \
+    root=/opt/tianyi/imagdressing/source && mkdir -p "$root" \
+    && name="IMAGDressing-$IMAGDRESSING_REVISION" \
+    && curl -fsSL --retry 3 --retry-all-errors --max-time 120 \
+        "https://codeload.github.com/muzishen/IMAGDressing/tar.gz/$IMAGDRESSING_REVISION" -o /tmp/imagdressing.tar.gz \
+    && tar -xzf /tmp/imagdressing.tar.gz -C "$root" --strip-components=1 "$name/LICENSE" "$name/adapter" \
+        "$name/dressing_sd" "$name/preprocess" "$name/inference_IMAGdressing_controlnetinpainting.py" \
+    && rm /tmp/imagdressing.tar.gz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/imagdressing_MLU590.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/imagdressing-inpainting.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

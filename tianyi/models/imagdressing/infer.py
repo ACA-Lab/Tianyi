@@ -22,7 +22,7 @@ TO_GARMENT_TENSOR = transforms.Compose(
 )
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     weights = Path(
         snapshot_download(
             **config["checkpoint"],
@@ -56,13 +56,13 @@ def load_pipeline(config):
             model_ckpt=weights / "IMAGDressing-v1_512.pt",
             component_root=weights,
             controlnet_root=controlnet,
-            device="cuda:0",
+            device=device,
         )
     )
     return pipeline, author.Parsing(0), author.OpenPose(0), author.CLIPImageProcessor()
 
 
-def edit(components, request, sampling):
+def edit(components, request, sampling, *, generator_device="cuda:0"):
     pipeline, parsing, openpose, clip_processor = components
     person_file, garment_file = request["image"]
     person = author.load_image(str(person_file))
@@ -74,7 +74,7 @@ def edit(components, request, sampling):
     mask, _ = author.get_mask_location("hd", "upper_body", parsed, pose)
     person, mask = person.resize((512, 512)), mask.resize((512, 512))
     control = author.make_inpaint_condition(person, mask)
-    generator = torch.Generator(device="cuda:0").manual_seed(request["seed"])
+    generator = torch.Generator(device=generator_device).manual_seed(request["seed"])
     result = pipeline(
         ref_image=TO_GARMENT_TENSOR(garment).unsqueeze(0),
         ref_clip_image=clip_processor(images=garment, return_tensors="pt").pixel_values,
