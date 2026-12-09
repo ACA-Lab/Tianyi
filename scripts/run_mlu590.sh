@@ -1931,6 +1931,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/qwen-tryon-alpha/comfy:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --joyfox-qwen-meitu)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
+            -e TOKENIZERS_PARALLELISM=false -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --comfy-ltx-fp8)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_FP8=1)
         shift

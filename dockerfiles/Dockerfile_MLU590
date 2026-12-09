@@ -2969,4 +2969,16 @@ RUN root=/opt/tianyi/krea2-edit/outpaint \
     && curl -fsSL --retry 3 "$source/outpaint.py" -o "$root/outpaint.py" \
     && curl -fsSL --retry 3 "$source/PIPELINE_LICENSE" -o "$root/LICENSE"
 
+RUN --mount=type=bind,source=layerstyle.env,target=/tmp/layerstyle.env \
+    --mount=type=bind,source=layerstyle_geometry.py,target=/tmp/layerstyle_geometry.py \
+    . /tmp/layerstyle.env \
+    && node=/opt/tianyi/layerstyle-nodes/geometry \
+    && url="https://raw.githubusercontent.com/chflame163/ComfyUI_LayerStyle/$LAYERSTYLE_REVISION" \
+    && mkdir -p "$node" \
+    && curl -fsSL --retry 3 "$url/py/image_scale_by_aspect_ratio_v2.py" -o "$node/__init__.py" \
+    && curl -fsSL --retry 3 "$url/py/imagefunc.py" -o /tmp/layerstyle-functions.py \
+    && curl -fsSL --retry 3 "$url/LICENSE" -o "$node/LICENSE" \
+    && "$MLU_PYTHON" /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py "$node/imagefunc.py" \
+    && rm /tmp/layerstyle-functions.py
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
