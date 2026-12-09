@@ -2833,4 +2833,11 @@ RUN root=/opt/tianyi/pixelsmile && mkdir -p "$root" \
     && tar -xzf /tmp/pixelsmile.tgz --strip-components=1 -C "$root" --wildcards '*/LICENSE*' '*/pixelsmile' \
     && rm /tmp/pixelsmile.tgz
 
+ARG SHOW_1_REVISION=35a71b6b107d7b73b730d26eeaacf64aa0e58d39
+RUN root=/opt/tianyi/show-1 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/showlab/Show-1/tar.gz/$SHOW_1_REVISION" -o /tmp/show-1.tgz \
+    && tar -xzf /tmp/show-1.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/showone' \
+    && rm /tmp/show-1.tgz \
+    && ln -s /opt/tianyi/hunyuan3d2/deps/huggingface_hub* "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

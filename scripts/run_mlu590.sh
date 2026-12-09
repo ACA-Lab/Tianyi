@@ -1201,6 +1201,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/krea2-turbo:/opt/tianyi/krea2-raw:/workspace)
         shift
         ;;
+    --show-1)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/show-1:/opt/tianyi/diffusers019:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/pid/deps:/opt/tianyi/fastvideo/deps:/workspace)
+        shift
+        ;;
     --hunyuan-portrait)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e XFORMERS_DISABLED=1
