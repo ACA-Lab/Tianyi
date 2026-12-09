@@ -11,3 +11,11 @@ scripts/run_a100.sh a100-cu124-void-score python evaluation/void_lime/evaluate.p
 ```
 
 The scorer compares the pre-encode RGB tensor against the author-preprocessed source at 672 × 384. PSNR uses pixels labeled background-keep by the quadmask. The archived score was **36.48 dB**. The sample provides no counterfactual video of the scene with the glass removed.
+
+## MetaX C500
+
+~~~sh
+python3 -m evaluation.void_lime.evaluate_MUXIC500
+~~~
+
+The C500 run used the same sample, mask, prompt and seed and scored **35.76130 dB**. Use `--score-only` to evaluate the saved tensor at `result/frames.pt` under `--output-dir`. [C500 inference](../../tianyi/platforms/MUXI_C500/void_video_edit/README.md)

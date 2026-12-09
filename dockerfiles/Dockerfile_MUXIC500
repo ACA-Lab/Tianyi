@@ -1157,6 +1157,21 @@ RUN root=/opt/tianyi/rose \
     && patch -l --fuzz=0 -p1 -d "$root/deps" < /tmp/rose-muxic500.patch \
     && rm /tmp/rose-muxic500.patch
 
+ARG VOID_REVISION=e3914f8f551dd4b880661991fd6b28cd1699a97a
+COPY void-pass1-muxic500.patch /tmp/void-pass1-muxic500.patch
+RUN root=/opt/tianyi/void \
+    && source="void-model-$VOID_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/netflix/void-model/tar.gz/$VOID_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/config/quadmask_cogvideox.py" \
+            "$source/inference/cogvideox_fun/predict_v2v.py" "$source/videox_fun" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/void-pass1-muxic500.patch \
+    && rm /tmp/void-pass1-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --target "$root/deps" ipython==8.32.0 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        absl-py==2.3.1 albumentations==1.3.1 cloudpickle==3.1.3 func-timeout==4.3.5 loguru==0.7.3 \
+        mediapy==1.2.4 ml-collections==1.1.0 qudida==0.0.4 safetensors==0.6.2
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6
 
 ARG COMFY_SDNQ_REVISION=911fe65f103870901e41058e1cd5b9bdcb85bf11
