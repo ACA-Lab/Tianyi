@@ -491,3 +491,9 @@ Run [QuantStack FLUX.1 Kontext Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantstack_kontext_gguf
 ```
+
+Run [vantagewithai Qwen-Image-Edit-2511 GGUF on C500](../../tianyi/platforms/MUXI_C500/vantage_qwen_image_edit_2511_gguf/README.md) with Q4_K_M weights on the same 50 reference images and instructions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model vantage_qwen_image_edit_2511_gguf
+```

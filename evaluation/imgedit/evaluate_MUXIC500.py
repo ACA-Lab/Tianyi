@@ -87,6 +87,7 @@ def main(
         "qwen_edit_2511_ultra_realistic_portrait",
         "quantstack_qwen_image_edit_2509_gguf",
         "unsloth_qwen_image_edit_2511_gguf",
+        "vantage_qwen_image_edit_2511_gguf",
         "calcuis_qwen_image_edit_gguf",
     ),
     benchmark="imgedit",
@@ -130,7 +131,11 @@ def main(
         )
     if args.phase in {"all", "score"}:
         cpu_judge = args.model in ("firered_image_edit_1", "klein_refcontrol_canny")
-        if args.model in ("fuse_it_kontext_lora", "quantstack_kontext_gguf"):
+        if args.model in (
+            "fuse_it_kontext_lora",
+            "quantstack_kontext_gguf",
+            "vantage_qwen_image_edit_2511_gguf",
+        ):
             judge_device_map = "auto"
         judge = [
             runner,
@@ -202,6 +207,7 @@ if __name__ == "__main__":
             "flux2_klein_9b_mannequin": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "unsloth_kontext_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "quantstack_kontext_gguf": "/opt/tianyi/transformers-4.57",
+            "vantage_qwen_image_edit_2511_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "instantx_qwen_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "joyai_image_edit_plus_comfyui": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "fibo_edit_rmbg": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
