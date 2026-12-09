@@ -33,6 +33,7 @@ def prepare(count, output):
         session.headers["User-Agent"] = (
             "Tianyi-Reproducibility/1.0 (https://github.com/ACA-Lab/Tianyi)"
         )
+        session.headers["Accept"] = "image/jpeg"
         for index, photo in enumerate(photos, 1):
             response = session.get(photo["url"], timeout=60)
             response.raise_for_status()

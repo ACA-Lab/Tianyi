@@ -2122,3 +2122,12 @@ RUN . /tmp/video-sources.env \
     && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF "$nodes/ComfyUI_GGUF" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" kornia==0.8.1 tomli==2.4.1 \
     && rm /tmp/video-sources.env
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/genfocus \
+    && mkdir -p "$root/Genfocus/pipeline" \
+    && for file in Genfocus/pipeline/flux.py Inference_deblurNet.py LICENSE; do \
+        curl -fsSL --retry 3 "https://raw.githubusercontent.com/rayray9999/Genfocus/$GENFOCUS_REVISION/$file" -o "$root/$file"; \
+    done \
+    && rm /tmp/model-sources.env
