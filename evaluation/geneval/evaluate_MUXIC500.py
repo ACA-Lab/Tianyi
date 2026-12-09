@@ -51,6 +51,7 @@ def main():
             "fantasy_card_diffusion",
             "fantasy_mix",
             "datemix",
+            "china_chic_illustration",
             "asymflux2_klein_9b",
             "aura_flow",
             "aura_flow_v0_2",
@@ -446,6 +447,7 @@ def main():
     score_on_gpu = args.model in (
         "analog_diffusion",
         "artstation_diffusion",
+        "china_chic_illustration",
         "datemix",
         "ernie_image_turbo_q4_k_m",
         "fantasy_card_diffusion",
