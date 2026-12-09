@@ -76,6 +76,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model disney_pixar_cartoon
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_anime_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamlike_diffusion_1_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model gta5_artwork_diffusion
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_2021_art
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flash_sd3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hitokomoru_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model japanese_stable_diffusion
