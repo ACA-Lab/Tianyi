@@ -29,8 +29,18 @@ def videos(fixtures):
 
 
 def score_pickscore(config, fixtures, device="cuda"):
-    processor = AutoProcessor.from_pretrained(**config["pickscore_processor"])
-    model = AutoModel.from_pretrained(**config["pickscore"]).to(device).eval()
+    processor_source = config["pickscore_processor"]
+    model_source = config["pickscore"]
+    processor = AutoProcessor.from_pretrained(
+        processor_source["repo_id"], revision=processor_source["revision"]
+    )
+    model = (
+        AutoModel.from_pretrained(
+            model_source["repo_id"], revision=model_source["revision"]
+        )
+        .to(device)
+        .eval()
+    )
     results = []
     for row, frames in videos(fixtures):
         text = processor(
@@ -66,9 +76,14 @@ def score_pickscore(config, fixtures, device="cuda"):
 
 
 def score_clip(config, fixtures, device="cuda"):
-    processor = AutoProcessor.from_pretrained(**config["clip"])
+    source = config["clip"]
+    processor = AutoProcessor.from_pretrained(
+        source["repo_id"], revision=source["revision"]
+    )
     model = (
-        CLIPModel.from_pretrained(**config["clip"], use_safetensors=True)
+        CLIPModel.from_pretrained(
+            source["repo_id"], revision=source["revision"], use_safetensors=True
+        )
         .to(device)
         .eval()
     )
