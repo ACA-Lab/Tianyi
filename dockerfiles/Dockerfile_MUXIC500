@@ -194,7 +194,7 @@ RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13
     && rm /tmp/comfyui-0.37.tar.gz /tmp/comfyui-gguf.tar.gz /tmp/layerstyle.env /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-0.37 \
     av==17.0.0 comfy-kitchen==0.2.35 comfy-aimdo==0.5.5 simpleeval==1.0.3 blake3==1.0.8 \
-    gguf==0.13.0 kornia==0.7.2 kornia-rs==0.1.9 \
+    gguf==0.13.0 kornia==0.7.2 kornia-rs==0.1.9 tomli==2.5.0 \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-0.37 \
     --index-url https://download.pytorch.org/whl/cpu torchaudio==2.8.0+cpu
 
