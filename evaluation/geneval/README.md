@@ -226,6 +226,13 @@ SD 1.5 DALLE-2 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd15_dalle2
 ~~~
 
+Taiyi Stable Diffusion 1B Chinese-EN v0.1 uses the same 100 prompts and CPU seeds as A100.
+[Taiyi Stable Diffusion 1B Chinese-EN v0.1 inference](../../tianyi/platforms/MUXI_C500/taiyi_sd_1b_chinese_en/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model taiyi_sd_1b_chinese_en
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
