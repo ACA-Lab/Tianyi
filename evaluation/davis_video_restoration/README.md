@@ -7,3 +7,11 @@ For Ungrade, FFmpeg applies a warm color balance, contrast 1.3 and saturation 1.
 DeArchive downscales each reference to 288 × 160, converts it to grayscale, applies a Gaussian blur with σ = 1, adjusts contrast and gamma, then upscales to 576 × 320 and encodes at H.264 CRF 18. Its FFmpeg degrades and decodes with SIMD disabled, matching the archived guide pixels.
 
 Uncompress degrades each reference at H.264 CRF 44. It also scores LPIPS-AlexNet v0.1 on CPU, comparing each pair of RGB frames in [−1, 1] and averaging by frame and clip. The torchvision AlexNet weights download automatically. [LPIPS](https://github.com/richzhang/PerceptualSimilarity)
+
+## MetaX C500
+
+Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. DeArchive uses the same five DAVIS windows, synthetic degradation, seeds and PSNR and SSIM settings as A100.
+
+~~~sh
+python3 -m evaluation.davis_video_restoration.evaluate_MUXIC500 --model ltx23_dearchive
+~~~

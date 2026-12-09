@@ -53,10 +53,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--x264-avx2", type=int, nargs="+", default=())
     args = parser.parse_args()
     model_dir = Path(__file__).resolve().parents[2] / "tianyi/models" / args.model
     config = json.loads((model_dir / "config.json").read_text())
-    cases = prepare_cases(config, args.output_dir)
+    cases = prepare_cases(config, args.output_dir, x264_avx2=args.x264_avx2)
     restore(config, cases)
     metric_names = ["psnr_db", "ssim"]
     perceptual = None

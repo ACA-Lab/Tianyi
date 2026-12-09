@@ -78,7 +78,7 @@ def prepare_target(archive, frames, sequence, start, target):
     )
 
 
-def prepare_cases(config, output):
+def prepare_cases(config, output, *, x264_avx2=()):
     cases = []
     spec = config["degradation"]
     decode_flags = ["-cpuflags", "0"] if spec.get("scalar_ffmpeg") else []
@@ -109,6 +109,7 @@ def prepare_cases(config, output):
                 "yuv420p",
                 "-threads",
                 10,
+                *(["-x264-params", "asm=avx2"] if position in x264_avx2 else []),
                 degraded,
             )
             ffmpeg(

@@ -197,8 +197,9 @@ RUN node=/opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode \
     && depth=/opt/tianyi/ltx097-depth-nodes \
     && mkdir -p "$node" "$depth/LTXVideo" "$depth/VideoHelperSuite" \
     && tar -xzf /tmp/comfyui-ltxvideo.tar.gz --strip-components=1 -C "$node" --wildcards \
-        '*/LICENSE' '*/nodes_registry.py' '*/tiled_vae_decode.py' \
-    && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import tiled_vae_decode' > "$node/__init__.py" \
+        '*/LICENSE' '*/nodes_registry.py' '*/tiled_vae_decode.py' '*/iclora.py' '*/iclora_attention.py' \
+        '*/latents.py' '*/tiled_fusion_plan.py' \
+    && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import iclora, tiled_vae_decode' > "$node/__init__.py" \
     && tar -xzf /tmp/comfyui-ltxvideo.tar.gz --strip-components=1 -C "$depth/LTXVideo" \
     && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import decoder_noise, easy_samplers, stg' > "$depth/LTXVideo/__init__.py" \
     && tar -xzf /tmp/comfyui-video-helper.tar.gz --strip-components=1 -C "$depth/VideoHelperSuite" \
