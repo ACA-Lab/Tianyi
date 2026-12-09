@@ -151,3 +151,9 @@ Video-As-Prompt Wan2.1-14B uses the publisher’s fixed motion reference for all
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model video_as_prompt_wan21_14b
 ```
+
+LTXV 0.9.5 Q3_K_S generates 97 frames at 768 × 512 and 24 fps. The evaluator runs the same ten VBench-I2V dimensions on the 15 A100 reference pairs. [LTXV 0.9.5 inference](../../tianyi/platforms/MUXI_C500/ltxv_095_q3_k_s/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_095_q3_k_s
+```
