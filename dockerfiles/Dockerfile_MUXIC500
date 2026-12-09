@@ -1799,6 +1799,13 @@ RUN root=/opt/tianyi/facm && mkdir -p "$root" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         fairscale==0.4.13 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3
 
+ARG FD_LOSS_REVISION=5c03b8112fec8b9432631e4ce053c0d918cc24bc
+RUN root=/opt/tianyi/fd-loss \
+    && source="FD-Loss-$FD_LOSS_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Jiawei-Yang/FD-Loss/tar.gz/$FD_LOSS_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/models" "$source/utils"
+
 ARG PIXELDIT_REVISION=41f73006ae532b0b41fee72b181dc22891a5a01a
 RUN root=/opt/tianyi/pixeldit \
     && source="PixelDiT-$PIXELDIT_REVISION" \

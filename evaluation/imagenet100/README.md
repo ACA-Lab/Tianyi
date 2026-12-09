@@ -27,6 +27,14 @@ The archived A100 run produced FID 172.4447169245546 and KID
 0.0031168800702336906. The evaluation writes both metrics to
 `outputs/jit_b_fd_sim_eval/metrics.json`.
 
+On C500, set `MUXI_RENDER_DEVICE` and select JiT-B with the shared evaluator.
+The archived C500 run produced FID 171.58728 and KID 0.00326982.
+[C500 inference](../../tianyi/platforms/MUXI_C500/jit_b_fd_sim/README.md)
+
+~~~sh
+python3 -m evaluation.imagenet100.evaluate_MUXIC500 --model jit_b_fd_sim
+~~~
+
 ## PixNerd XL/16 on C500
 
 Set `MUXI_RENDER_DEVICE` and run the same 100 classes and seeds with the shared image. CPU Clean-FID writes `metrics.json` under `outputs/pixnerd_xl_p16/muxic500`. Use `--score-only` to score an existing `generated/` directory. [C500 inference](../../tianyi/platforms/MUXI_C500/pixnerd_xl_p16/README.md)

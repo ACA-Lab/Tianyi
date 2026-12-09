@@ -1,6 +1,7 @@
-"""Evaluate PixNerd on the 100-class ImageNet validation subset on MetaX C500."""
+"""Evaluate a model on the 100-class ImageNet validation subset on MetaX C500."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -11,21 +12,38 @@ from evaluation.imagenet100.evaluate import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/pixnerd_xl_p16/muxic500"
+        "--model", choices=("pixnerd_xl_p16", "jit_b_fd_sim"), default="pixnerd_xl_p16"
+    )
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument(
+        "--checkpoint", help="JiT-B checkpoint path inside the container"
     )
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
+    if args.checkpoint and args.model != "jit_b_fd_sim":
+        parser.error("--checkpoint is only used by jit_b_fd_sim")
+    output = args.output_dir or ROOT / "outputs" / args.model / "muxic500"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     if not args.score_only:
+        model_args = ["--count", "100"]
+        if args.model == "jit_b_fd_sim":
+            manifest = json.loads(
+                Path(__file__).with_name("references.json").read_text()
+            )
+            model_args = [
+                "--class-labels",
+                *(str(row["label"]) for row in manifest["references"]),
+            ]
+            if args.checkpoint:
+                model_args.extend(["--checkpoint", args.checkpoint])
         subprocess.run(
             [
-                ROOT / "tianyi/platforms/MUXI_C500/pixnerd_xl_p16/run.sh",
+                ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh",
                 "--seed",
                 "42",
-                "--count",
-                "100",
                 "--output-dir",
                 "/outputs/generated",
+                *model_args,
             ],
             env=env,
             check=True,
