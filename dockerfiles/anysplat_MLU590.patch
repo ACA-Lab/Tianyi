@@ -1,0 +1,27 @@
+--- a/src/model/encoder/anysplat.py
++++ b/src/model/encoder/anysplat.py
+@@ -30 +29,0 @@
+-from torch_scatter import scatter_add, scatter_max
+@@ -133 +132 @@
+-        model_full = VGGT.from_pretrained("facebook/VGGT-1B")
++        model_full = VGGT()
+@@ -289,0 +289,2 @@
++        from torch_scatter import scatter_add, scatter_max
++
+--- a/src/model/decoder/decoder_splatting_cuda.py
++++ b/src/model/decoder/decoder_splatting_cuda.py
+@@ -14 +13,0 @@
+-from gsplat import rasterization
+@@ -53,0 +53,2 @@
++        from gsplat import rasterization
++
+--- a/src/model/encoder/heads/head_modules.py
++++ b/src/model/encoder/heads/head_modules.py
+@@ -7 +6,0 @@
+-import xformers.ops as xops
+@@ -193,0 +193,2 @@
++            import xformers.ops as xops
++
+@@ -238,0 +240,2 @@
++            import xformers.ops as xops
++

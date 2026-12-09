@@ -972,6 +972,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/vggt:/opt/tianyi/parquet19:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --anysplat|--anysplat-cpu)
+        runtime=(-e PYTHONPATH=/opt/tianyi/anysplat:/opt/tianyi/anysplat/deps:/opt/tianyi/mvsplat/deps:/opt/tianyi/parquet19:/opt/tianyi/comfy-ltx:/workspace)
+        if [ "$1" = --anysplat ]; then
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+                -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        else
+            devices=()
+            runtime+=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
+        fi
+        shift
+        ;;
     --streamvggt)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

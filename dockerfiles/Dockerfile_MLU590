@@ -34,6 +34,10 @@ FROM scratch AS svg_t2i_source
 ADD --checksum=sha256:b48e3152129f7d76316bd4812b8bd5d1732c04ecc3e9a657dfb503ac7cba3886 \
     https://codeload.github.com/KlingTeam/SVG-T2I/tar.gz/03f14b61c82c6e9bbde6d27878aeac5504a234f3 /svg-t2i.tgz
 
+FROM scratch AS anysplat_source
+ADD --checksum=sha256:f29531dc377f78f20d5ca4f6138b2a5d7c9a33b9b9c416bbb257c6cf15140440 \
+    https://codeload.github.com/Sage-PhysicalAI/AnySplat/tar.gz/5f5e208a7dd57d52e43ea0d553a95eab526e8775 /anysplat.tgz
+
 FROM scratch AS sail_recon_source
 ADD --checksum=sha256:7225d7f61185a6df77fa27e35643b1bdd3156610868baf45fc9564ac069eb840 \
     https://codeload.github.com/HKUST-SAIL/sail-recon/tar.gz/9045ec5ebe3f5b16af62376ee0782907532b5120 /sail-recon.tgz
@@ -3140,3 +3144,13 @@ RUN --mount=type=bind,from=rose_source,source=/rose.tgz,target=/tmp/rose.tgz \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" peft==0.20.0 \
     && ln -s /opt/tianyi/qwen-controlnet-union/accelerate* /opt/tianyi/wan21-vae/imageio* \
         /opt/tianyi/diffbir-v1/deps/lpips* /opt/tianyi/imdb2/deps/tifffile* "$root/deps/"
+
+RUN --mount=type=bind,from=anysplat_source,source=/anysplat.tgz,target=/tmp/anysplat.tgz \
+    --mount=type=bind,source=anysplat_MLU590.patch,target=/tmp/anysplat_MLU590.patch \
+    root=/opt/tianyi/anysplat && mkdir -p "$root/deps" \
+    && tar -xzf /tmp/anysplat.tgz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/anysplat_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        lightning==2.5.0 jaxtyping==0.2.31 typeguard==2.13.3 imageio==2.37.4 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/mvsplat/deps:/opt/tianyi/parquet19:/opt/tianyi/comfy-ltx" \
+        "$MLU_PYTHON" -c 'from src.model.model.anysplat import AnySplat; from src.utils.pose import calculate_auc_np'
