@@ -2738,4 +2738,10 @@ RUN --mount=type=bind,source=hqqsvd-dynamo_MLU590.patch,target=/tmp/hqqsvd-dynam
     && printf '\nfrom tianyi.platforms.MLU_590.qwen_image_edit_2511_sdnq.ops import install\n\ninstall()\n' \
         >> "$nodes/__init__.py"
 
+RUN --mount=type=bind,source=bnb0455-diffusers036_MLU590.patch,target=/tmp/bnb0455-diffusers036_MLU590.patch \
+    root=/opt/tianyi/flux2-bnb \
+    && mkdir -p "$root" \
+    && cp -a /opt/tianyi/imgedit/diffusers /opt/tianyi/imgedit/diffusers-0.36.0.dist-info "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/bnb0455-diffusers036_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

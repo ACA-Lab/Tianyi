@@ -116,7 +116,91 @@ def _install_ops():
     bnb.gemv_4bit = gemv
 
 
-def _install_device_map(quantizer):
+def _linear_nf4(x, packed, state, codebook, bias):
+    outputs, inputs = state.shape
+    if (
+        not x.numel()
+        or x.requires_grad
+        or x.dtype != torch.bfloat16
+        or packed.dtype != torch.uint8
+        or inputs % 64
+        or packed.numel() != outputs * inputs // 2
+        or state.absmax.numel() != outputs * inputs // 64
+        or state.absmax.dtype != torch.float32
+        or codebook.dtype != torch.float32
+        or codebook.shape != (16,)
+        or not packed.device == state.absmax.device == codebook.device == x.device
+    ):
+        raise ValueError("Expected packed block-64 NF4 weights and BF16 activations")
+    if bias is not None and (
+        bias.shape != (outputs,) or bias.dtype != x.dtype or bias.device != x.device
+    ):
+        raise ValueError("Invalid NF4 bias")
+
+    packed = packed.reshape(outputs, inputs // 2)
+    scales = state.absmax.reshape(outputs, inputs // 64)
+    vector = x.numel() == inputs
+    codebook = codebook.to(torch.bfloat16) if vector else codebook
+    result = []
+    for start in range(0, outputs, 1024):
+        stop = min(start + 1024, outputs)
+        values = packed[start:stop].to(torch.int32)
+        codes = (
+            torch.stack((values >> 4, values & 15), dim=-1).flatten().to(torch.int64)
+        )
+        weights = codebook.index_select(0, codes).reshape(stop - start, -1, 64)
+        scale = scales[start:stop, :, None]
+        bias_slice = None if bias is None else bias[start:stop]
+        if vector:
+            weights = (weights * scale.to(torch.bfloat16)).reshape(stop - start, inputs)
+            tile = _gemv(x, weights)
+            if bias_slice is not None:
+                tile = tile + bias_slice
+        else:
+            weights = (weights * scale).reshape(stop - start, inputs).to(torch.bfloat16)
+            tile = F.linear(x, weights, bias_slice)
+        result.append(tile)
+    return torch.cat(result, dim=-1)
+
+
+def _install_single_quant_ops():
+    import bitsandbytes as bnb
+
+    original_matmul = bnb.matmul_4bit
+    original_to = bnb.nn.Params4bit.to
+    canonical = bnb.functional.get_4bit_type("nf4", device="cpu")
+
+    def transfer(weight, *args, **kwargs):
+        moved = original_to(weight, *args, **kwargs)
+        if weight.bnb_quantized:
+            if moved.dtype != torch.uint8 or moved.quant_state is None:
+                raise RuntimeError("Offload changed the packed NF4 representation")
+            moved.bnb_quantized = True
+        return moved
+
+    def matmul(activation, packed, quant_state, out=None, bias=None):
+        if activation.device.type != "mlu":
+            return original_matmul(activation, packed, quant_state, out=out, bias=bias)
+        if (
+            out is not None
+            or quant_state is None
+            or quant_state.nested
+            or quant_state.quant_type != "nf4"
+            or quant_state.blocksize != 64
+            or quant_state.dtype != torch.bfloat16
+            or len(quant_state.shape) != 2
+            or quant_state.shape[1] != activation.shape[-1]
+        ):
+            raise ValueError("Expected the original single-quantized NF4 checkpoint")
+        vector = activation.numel() == activation.shape[-1]
+        table = quant_state.code if vector else canonical.to(activation.device)
+        return _linear_nf4(activation, packed, quant_state, table, bias)
+
+    bnb.matmul_4bit = matmul
+    bnb.nn.Params4bit.to = transfer
+
+
+def _install_device_map(quantizer, *, double_quant):
     original = quantizer.update_device_map
 
     @wraps(original)
@@ -127,12 +211,12 @@ def _install_device_map(quantizer):
             and config.load_in_4bit
             and not config.load_in_8bit
             and config.bnb_4bit_quant_type == "nf4"
-            and config.bnb_4bit_use_double_quant
+            and config.bnb_4bit_use_double_quant == double_quant
             and config.bnb_4bit_quant_storage == torch.uint8
             and config.bnb_4bit_compute_dtype == torch.bfloat16
         ):
             raise ValueError(
-                "The MLU loader requires prequantized BF16 double-quantized NF4"
+                "The MLU loader requires the checkpoint's prequantized BF16 NF4 layout"
             )
         if device_map is None:
             device_map = {"": f"mlu:{torch.mlu.current_device()}"}
@@ -141,7 +225,7 @@ def _install_device_map(quantizer):
     quantizer.update_device_map = update_device_map
 
 
-def install():
+def install(*, double_quant=True):
     from diffusers.quantizers.bitsandbytes.bnb_quantizer import (
         BnB4BitDiffusersQuantizer,
     )
@@ -157,9 +241,12 @@ def install():
             return True
         return original_backend_check(raise_exception)
 
-    _install_ops()
-    _install_device_map(BnB4BitDiffusersQuantizer)
-    _install_device_map(Bnb4BitHfQuantizer)
+    if double_quant:
+        _install_ops()
+    else:
+        _install_single_quant_ops()
+    _install_device_map(BnB4BitDiffusersQuantizer, double_quant=double_quant)
+    _install_device_map(Bnb4BitHfQuantizer, double_quant=double_quant)
     hf_bnb._validate_bnb_cuda_backend_availability = validate_backend
 
 
