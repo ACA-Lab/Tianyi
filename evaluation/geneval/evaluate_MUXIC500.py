@@ -257,6 +257,7 @@ def main():
             "segmoe_sd_4x2_v0",
             "sdxl_anime_v52",
             "sd_3_5_medium_turbo",
+            "sdxl_perturbed_attention_guidance",
             "segmind_vega_rt",
             "silicon29",
             "sdxl_base_0_9",
