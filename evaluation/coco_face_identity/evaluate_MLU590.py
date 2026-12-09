@@ -11,6 +11,7 @@ EVALUATION = {
     "photomaker_v2": ("photomaker", []),
     "instantid": ("instantid", ["--bootstrap-seed", "899", "--native-normalization"]),
     "kolors_faceid_plus": ("kolors_faceid_plus", ["--bootstrap-seed", "2049"]),
+    "storymaker": ("storymaker", ["--bootstrap-seed", "1686"]),
 }
 
 

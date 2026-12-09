@@ -6,6 +6,10 @@ FROM scratch AS rose_source
 ADD --checksum=sha256:1959da43725cf74e4a738e4fd2bcd3995e623da217d56dd741e5c2201331a916 \
     https://codeload.github.com/Kunbyte-AI/ROSE/tar.gz/6be41c5420bf331c6d491277d5a6feaf9b3a779a /rose.tgz
 
+FROM scratch AS storymaker_source
+ADD --checksum=sha256:91807a28e1025092d40b5fcfe0705ae070a72c2989f8cd8e7484bafe745f3559 \
+    https://codeload.github.com/RedAIGC/StoryMaker/tar.gz/a7ce766dc30753c126c14247989f8664daca0369 /storymaker.tgz
+
 FROM scratch AS instantid_source
 ADD --checksum=sha256:f934f80ad7d792241f0d6e22f83a9a8c1deba2fd47074ceb0d3a4e3ac283c68a \
     https://codeload.github.com/instantX-research/InstantID/tar.gz/2145b67f9607da6234702063692330185f374486 /instantid.tgz
@@ -3154,3 +3158,8 @@ RUN --mount=type=bind,from=anysplat_source,source=/anysplat.tgz,target=/tmp/anys
         lightning==2.5.0 jaxtyping==0.2.31 typeguard==2.13.3 imageio==2.37.4 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/mvsplat/deps:/opt/tianyi/parquet19:/opt/tianyi/comfy-ltx" \
         "$MLU_PYTHON" -c 'from src.model.model.anysplat import AnySplat; from src.utils.pose import calculate_auc_np'
+
+RUN --mount=type=bind,from=storymaker_source,source=/storymaker.tgz,target=/tmp/storymaker.tgz \
+    root=/opt/tianyi/storymaker && mkdir -p "$root" \
+    && tar -xzf /tmp/storymaker.tgz -C "$root" --strip-components=1 --wildcards '*/pipeline_sdxl_storymaker.py' '*/ip_adapter' \
+    && touch "$root/ip_adapter/__init__.py"
