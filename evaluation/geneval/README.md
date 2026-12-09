@@ -492,6 +492,13 @@ Spider-Verse Diffusion uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model spider_verse_diffusion
 ~~~
 
+VOXO uses the same 100 prompts and CPU seeds as A100.
+[VOXO inference](../../tianyi/platforms/MUXI_C500/voxo/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model voxo
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
