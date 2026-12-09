@@ -84,6 +84,12 @@ For [Dreamer SDXL ControlNet Inpaint on C500](../../tianyi/platforms/MUXI_C500/d
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model dreamer_sdxl_controlnet_inpaint
 ```
 
+Run [LCM-LoRA for SD1.5 on C500](../../tianyi/platforms/MUXI_C500/lcm_lora_sd15/README.md) with four LCM steps and strength 0.6.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_lora_sd15
+```
+
 Run [LCM-LoRA for SDXL on C500](../../tianyi/platforms/MUXI_C500/lcm_lora_sdxl/README.md) on the same images and instructions.
 
 ```sh

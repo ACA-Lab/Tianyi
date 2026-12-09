@@ -57,6 +57,7 @@ def main(
         "quantstack_kontext_gguf",
         "fluffy_kontext_lora",
         "dreamer_sdxl_controlnet_inpaint",
+        "lcm_lora_sd15",
         "lcm_lora_sdxl",
         "lcm_ssd_1b",
         "instructir",
@@ -162,9 +163,9 @@ def main(
                 judge.extend(["--primary-exclude", *excluded])
         if args.model == "fluffy_kontext_lora":
             judge.append("--packed-vision")
-        if args.model == "quantstack_kontext_gguf":
+        if args.model in ("quantstack_kontext_gguf", "lcm_lora_sd15"):
             judge.append("--sdpa")
-        if judge_fast_processor:
+        if judge_fast_processor or args.model == "lcm_lora_sd15":
             judge.append("--fast-processor")
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
@@ -180,6 +181,7 @@ if __name__ == "__main__":
             "lbm_relighting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "instructir": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "maxim_s3_sidd": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "lcm_lora_sd15": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "lcm_ssd_1b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "flux1_kontext_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux_dev_edit_v0": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
