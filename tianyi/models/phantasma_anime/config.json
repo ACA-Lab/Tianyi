@@ -1,11 +1,19 @@
 {
   "base": "sdxl_base_1_0",
+  "base_checkpoint": {
+    "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b"
+  },
+  "load_options": {
+    "use_safetensors": true
+  },
   "lora": {
     "repo_id": "alvdansen/phantasma-anime",
     "revision": "33903adfa2118d48b30c6048242a27cfe1c60168",
     "filename": "araminta_k_phantasma_anime.safetensors"
   },
   "sampling": {
+    "negative_prompt": "ugly, messy, bad",
     "generator_device": "cpu",
     "width": 512,
     "height": 512,
