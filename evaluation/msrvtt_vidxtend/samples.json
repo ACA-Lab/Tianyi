@@ -13,7 +13,8 @@
     "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/klN00Yudh8E.mp4",
     "source_sha256": "3d003ae07c8d43c037e284240c988540c117d2c66bbf53423161b8a5a4ae3e5d",
     "start_seconds": 33.64,
-    "end_seconds": 46.05
+    "end_seconds": 46.05,
+    "x264_avx2": true
   },
   {
     "video_id": "video9254",
@@ -21,7 +22,8 @@
     "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/oPjwKQo8nmQ.mp4",
     "source_sha256": "067a81042c5096b5e06470d6d960c0036550ab965408ad2b7e0e00b19ea9c84f",
     "start_seconds": 158.96,
-    "end_seconds": 169.04
+    "end_seconds": 169.04,
+    "x264_avx2": true
   },
   {
     "video_id": "video8485",
@@ -37,7 +39,8 @@
     "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/2msbfN81Gm0.mp4",
     "source_sha256": "1948d96753d8389cdf9913c5da77a536c6bf562aadd9f0aa5980f4c7d242774f",
     "start_seconds": 28.05,
-    "end_seconds": 39.45
+    "end_seconds": 39.45,
+    "x264_avx2": true
   },
   {
     "video_id": "video7376",
@@ -77,7 +80,8 @@
     "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/0SwgAb1effg.mp4",
     "source_sha256": "cfe9cf5a8f7dbbb2771ad5986ba3e86f124a859eb333f3c8257bfbc03126c37e",
     "start_seconds": 52.89,
-    "end_seconds": 64.61
+    "end_seconds": 64.61,
+    "x264_avx2": true
   },
   {
     "video_id": "video7973",
@@ -93,7 +97,8 @@
     "url": "https://huggingface.co/buckets/TornadoLabs/staging/resolve/videos/msrvtt/ttqhw6Njyuo.mp4",
     "source_sha256": "d8e5cdeb186976b3316ee95021927aded92bb4675a8c1d9d26e03f5ff22d535c",
     "start_seconds": 112.57,
-    "end_seconds": 125.09
+    "end_seconds": 125.09,
+    "x264_avx2": true
   },
   {
     "video_id": "video7568",

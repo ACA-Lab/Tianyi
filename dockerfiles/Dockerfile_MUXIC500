@@ -1791,6 +1791,22 @@ RUN root=/opt/tianyi/seedvr2-comfy \
         psutil==7.2.2 rotary-embedding-torch==0.5.3 beartype==0.23.1 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3
 
+ARG VIDXTEND_REVISION=76b7dc6622855536baa1d9b049f63aa1b44e53d9
+COPY vidxtend-muxic500.patch /tmp/vidxtend-muxic500.patch
+RUN root=/opt/tianyi/vidxtend \
+    && source="vidxtend-$VIDXTEND_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/painebenjamin/vidxtend/tar.gz/$VIDXTEND_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src" "$source/LICENSE" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/vidxtend-muxic500.patch \
+    && rm /tmp/vidxtend-muxic500.patch \
+    && sed -i '/^from pibble\.resources\.retriever import Retriever$/d; /^from pibble\.util\.strings import get_uuid$/d' \
+        "$root/src/vidxtend/utils/image_utils.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.27.2 transformers==4.39.2 tokenizers==0.15.2 huggingface-hub==0.23.5 \
+        accelerate==0.28.0 peft==0.10.0 open-clip-torch==3.3.0 kornia==0.7.4 kornia-rs==0.1.14 \
+        av==17.1.0 ftfy==6.3.1 timm==1.0.12
+
 ARG TRELLIS_REVISION=442aa1e1afb9014e80681d3bf604e8d728a86ee7
 ARG TRELLIS_FLEXICUBES_REVISION=815e075a2a400d06c48d94c347674344ed6ae5c5
 ARG TRELLIS_DINOV2_REVISION=7764ea0f912e53c92e82eb78a2a1631e92725fc8

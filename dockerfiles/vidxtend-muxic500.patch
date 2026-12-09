@@ -1,0 +1,71 @@
+--- a/src/vidxtend/models/processor.py
++++ b/src/vidxtend/models/processor.py
+@@ -5,3 +5,2 @@
+ from einops import repeat, rearrange
+-from diffusers.utils.import_utils import is_xformers_available
+
+@@ -9,7 +8,14 @@
+
+-if is_xformers_available():
+-    import xformers
+-    import xformers.ops
+-else:
+-    xformers = None
++
++def memory_efficient_attention(query, key, value, *, attn_bias, scale):
++    bias = attn_bias.unsqueeze(1) if attn_bias is not None else None
++    return F.scaled_dot_product_attention(
++        query.unsqueeze(1),
++        key.unsqueeze(1),
++        value.unsqueeze(1),
++        attn_mask=bias,
++        dropout_p=0.0,
++        is_causal=False,
++        scale=scale,
++    ).squeeze(1)
+
+@@ -158,3 +164,3 @@
+             value_condition = attn.head_to_batch_dim(value_condition).contiguous()
+-            hidden_states_condition = xformers.ops.memory_efficient_attention(
++            hidden_states_condition = memory_efficient_attention(
+                 query_condition,
+@@ -163,3 +169,2 @@
+                 attn_bias=None,
+-                op=self.attention_op,
+                 scale=attn.scale,
+@@ -207,3 +212,3 @@
+
+-            hidden_states = xformers.ops.memory_efficient_attention(
++            hidden_states = memory_efficient_attention(
+                 query,
+@@ -212,3 +217,2 @@
+                 attn_bias=attention_mask,
+-                op=self.attention_op,
+                 scale=attn.scale,
+@@ -244,3 +248,3 @@
+             value_condition = attn.head_to_batch_dim(value_condition).contiguous()
+-            hidden_states_condition = xformers.ops.memory_efficient_attention(
++            hidden_states_condition = memory_efficient_attention(
+                 query_condition,
+@@ -249,3 +253,2 @@
+                 attn_bias=None,
+-                op=self.attention_op,
+                 scale=attn.scale,
+@@ -285,3 +288,3 @@
+             value_uncondition = attn.head_to_batch_dim(value_uncondition).contiguous()
+-            hidden_states_uncondition = xformers.ops.memory_efficient_attention(
++            hidden_states_uncondition = memory_efficient_attention(
+                 query_uncondition,
+@@ -290,3 +293,2 @@
+                 attn_bias=None,
+-                op=self.attention_op,
+                 scale=attn.scale,
+@@ -318,3 +320,3 @@
+
+-            hidden_states = xformers.ops.memory_efficient_attention(
++            hidden_states = memory_efficient_attention(
+                 query,
+@@ -323,3 +325,2 @@
+                 attn_bias=attention_mask,
+-                op=self.attention_op,
+                 scale=attn.scale,

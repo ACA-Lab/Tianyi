@@ -16,7 +16,7 @@ from vidxtend.utils import fit_image
 FIXTURE = Path(__file__).with_name("samples.json")
 
 
-def prepare_frames(sample, output):
+def prepare_frames(sample, output, *, x264_avx2=False):
     names = [output / f"{i:03d}.png" for i in range(1, 17)]
     if all(path.is_file() for path in names):
         return names
@@ -30,6 +30,10 @@ def prepare_frames(sample, output):
         )
         duration = sample["end_seconds"] - sample["start_seconds"]
         ffmpeg = ["ffmpeg", "-nostdin", "-v", "error", "-y"]
+        encoder_options = []
+        if x264_avx2:
+            ffmpeg.extend(["-cpuflags", "-avx512"])
+            encoder_options = ["-x264-params", "asm=avx2"]
         subprocess.run(
             [
                 *ffmpeg,
@@ -46,6 +50,7 @@ def prepare_frames(sample, output):
                 "veryfast",
                 "-crf",
                 "20",
+                *encoder_options,
                 "-pix_fmt",
                 "yuv420p",
                 clip,
@@ -95,6 +100,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/vidxtend"))
     parser.add_argument("--score-only", action="store_true")
+    parser.add_argument("--x264-avx2", action="store_true")
     args = parser.parse_args()
     if not args.score_only:
         from tianyi.models.vidxtend.infer import extend, load_pipeline, save_frames
@@ -105,7 +111,11 @@ def main():
     for position, sample in enumerate(json.loads(FIXTURE.read_text())):
         video = sample["video_id"]
         seed = 42 + position
-        frames = prepare_frames(sample, args.output_dir / "input" / video)
+        frames = prepare_frames(
+            sample,
+            args.output_dir / "input" / video,
+            x264_avx2=args.x264_avx2 and sample.get("x264_avx2", False),
+        )
         output = args.output_dir / "generated" / video
         if not args.score_only:
             save_frames(

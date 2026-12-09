@@ -16,3 +16,9 @@ bash scripts/run_a100.sh a100-cu124-vidxtend python \
 ```
 
 Pass `--score-only` to reuse the generated PNGs.
+
+On MetaX C500, set `MUXI_RENDER_DEVICE` to the allocated render node. For the clips marked in the sample manifest, the evaluator selects the AVX2 encoder path to reproduce the frozen input and reference frames.
+
+```sh
+python3 -m evaluation.msrvtt_vidxtend.evaluate_MUXIC500
+```
