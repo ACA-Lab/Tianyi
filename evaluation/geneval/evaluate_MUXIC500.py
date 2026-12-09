@@ -313,6 +313,7 @@ def main():
             "ooo_anima",
             "evo_sdxl_jp",
             "biglove_klein_1_fp8",
+            "klein_ghost_mannequin",
             "krea_2_blue_eye_samurai",
             "krea_2_m87",
             "krea_2_realism_v2",

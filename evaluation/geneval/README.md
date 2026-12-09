@@ -227,6 +227,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model manojb_sd21_base
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ooo_anima
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evo_sdxl_jp
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model biglove_klein_1_fp8
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model klein_ghost_mannequin
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_blue_eye_samurai
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_m87
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_realism_v2
