@@ -2084,3 +2084,13 @@ RUN root=/opt/tianyi/seine \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         natsort==8.4.0 rotary-embedding-torch==0.3.5 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
         av==12.3.0 tensorboard==2.15.2 absl-py==2.1.0
+
+COPY model-sources.env twinflow-diffusers-attention.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/twinflow && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/inclusionAI/TwinFlow/tar.gz/$TWINFLOW_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/unified_sampler.py' '*/diffusers_patch' '*/src/services' \
+    && cp -a /opt/tianyi/diffusers-0.36 /opt/tianyi/twinflow-diffusers \
+    && patch --fuzz=0 -d /opt/tianyi/twinflow-diffusers -p1 < /tmp/twinflow-diffusers-attention.patch \
+    && rm /tmp/model-sources.env /tmp/twinflow-diffusers-attention.patch

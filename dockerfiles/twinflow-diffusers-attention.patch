@@ -1,0 +1,20 @@
+--- a/diffusers/models/attention_dispatch.py
++++ b/diffusers/models/attention_dispatch.py
+@@ -69,6 +69,15 @@
+ if _CAN_USE_FLASH_ATTN:
+-    from flash_attn import flash_attn_func, flash_attn_varlen_func
+-    from flash_attn.flash_attn_interface import _wrapped_flash_attn_backward, _wrapped_flash_attn_forward
++    try:
++        from flash_attn import flash_attn_func, flash_attn_varlen_func
++        from flash_attn.flash_attn_interface import _wrapped_flash_attn_backward, _wrapped_flash_attn_forward
++    except ImportError:
++        # C500 image flash_attn distribution lacks diffusers 0.36's optional wrappers.
++        # TwinFlow leaves the attention backend on the default PyTorch SDPA path.
++        _CAN_USE_FLASH_ATTN = False
++        flash_attn_func = None
++        flash_attn_varlen_func = None
++        _wrapped_flash_attn_backward = None
++        _wrapped_flash_attn_forward = None
+ else:
+     flash_attn_func = None
+     flash_attn_varlen_func = None

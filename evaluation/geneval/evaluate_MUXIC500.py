@@ -331,6 +331,7 @@ def main():
             "trinart_characters",
             "trinart_derrida",
             "tron_legacy_diffusion",
+            "twinflow_z_image_turbo",
             "umeairt_flux_modern_pixel_art",
             "valorant_diffusion",
             "vintedois_diffusion_v0_1",
