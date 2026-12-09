@@ -16,7 +16,7 @@ from skyreels_v3.utils.avatar_preprocess import preprocess_audio
 from tianyi.models.video_diffusion import parse_video_requests
 
 
-def generate(pipe, checkpoint, request, config, work):
+def generate(pipe, checkpoint, request, config, work, *, seed_all=None):
     inputs = {
         "prompt": request["prompt"],
         "cond_image": str(request["image"]),
@@ -25,7 +25,7 @@ def generate(pipe, checkpoint, request, config, work):
     inputs, _ = preprocess_audio(checkpoint, inputs, str(work))
     seed = request["seed"]
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    (seed_all or torch.cuda.manual_seed_all)(seed)
     frames = pipe.generate(input_data=inputs, seed=seed, **config["sampling"])
     silent = work / "video.mp4"
     imageio.mimwrite(

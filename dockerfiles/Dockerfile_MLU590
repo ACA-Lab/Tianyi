@@ -2840,4 +2840,17 @@ RUN root=/opt/tianyi/show-1 && mkdir -p "$root" \
     && rm /tmp/show-1.tgz \
     && ln -s /opt/tianyi/hunyuan3d2/deps/huggingface_hub* "$root/"
 
+ARG SKYREELS_V3_A2V_REVISION=28c771e8456341be6a213e3d1133ed1fd19bf75d
+ARG SKYREELS_V3_TORCHAO_WHEEL=https://files.pythonhosted.org/packages/da/3a/afb970951d5512d22d0288016ef737afb4ee5af159823c5886dbb3ede1d4/torchao-0.10.0-py3-none-any.whl
+RUN --mount=type=bind,source=skyreels-v3-a2v_MLU590.patch,target=/tmp/skyreels-a2v.patch \
+    root=/opt/tianyi/skyreels-v3-a2v && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/SkyworkAI/SkyReels-V3/tar.gz/$SKYREELS_V3_A2V_REVISION" -o /tmp/skyreels-v3.tgz \
+    && tar -xzf /tmp/skyreels-v3.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/skyreels_v3' \
+    && rm /tmp/skyreels-v3.tgz \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/skyreels-a2v.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        "$SKYREELS_V3_TORCHAO_WHEEL" numpy==2.2.6 imageio-ffmpeg==0.5.1 einops==0.8.1 kornia==0.8.1 kornia-rs==0.1.9 \
+        ftfy==6.3.1 huggingface-hub==0.36.2 \
+    && ln -s /opt/tianyi/longcat-avatar/deps/accelerate* /opt/tianyi/longcat-avatar/deps/peft* "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
