@@ -3824,9 +3824,11 @@ RUN root=/opt/tianyi/rolling-forcing \
         "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
     && patch --fuzz=0 -p1 -d "$root" -i /tmp/rolling-forcing-seed.patch \
     && rm /tmp/rolling-forcing.tgz /tmp/rolling-forcing-seed.patch \
-    && /opt/python310/bin/python -m pip install --no-deps --target "$root" omegaconf==2.3.1 \
+    && /opt/python310/bin/python -m pip install --no-cache-dir --no-deps --target "$root" \
+        av==13.1.0 lmdb==2.3.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+        einops==0.8.2 easydict==1.13 imageio==2.37.4 ftfy==6.3.1 wcwidth==0.2.13 \
     && PYTHONPATH="$root:/opt/tianyi/flash-attn" /opt/python310/bin/python -c \
-        "from pipeline import CausalInferencePipeline; from flash_attn import flash_attn_varlen_func; from torchvision.io import write_video; import av"
+        "from flash_attn import flash_attn_varlen_func; from torchvision.io import write_video; import av"
 LABEL io.github.aca-lab.tianyi.rolling-forcing=1
 
 RUN /opt/python310/bin/python -m pip install --no-deps --target /opt/tianyi/yume-deps decord==0.6.0

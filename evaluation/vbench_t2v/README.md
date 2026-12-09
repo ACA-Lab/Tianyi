@@ -220,6 +220,14 @@ PhyMotion Causal Forcing generates 45 frames at 832 × 480 and 16 fps for each p
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model phymotion_causal_forcing
 ~~~
 
+RollingForcing generates 81 frames at 832 × 480 and 16 fps.
+The C500 scorer uses the same 15 prompts and seeds as the A100 reference.
+[RollingForcing inference](../../tianyi/platforms/MUXI_C500/rolling_forcing/README.md)
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model rolling_forcing
+~~~
+
 The Wallace and Gromit LoRA uses the frozen 15 prompts verbatim and the 41-frame video preset. The C500 scorer reports the same 16-dimension VBench proxy as A100. [C500 inference](../../tianyi/platforms/MUXI_C500/ltxv_wallace_gromit/README.md)
 
 ~~~sh
