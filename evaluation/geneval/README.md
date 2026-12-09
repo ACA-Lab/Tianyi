@@ -352,6 +352,13 @@ Proteus v0.2 uses the same 100 prompts and GPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_2
 ~~~
 
+Tempest v0.1 uses the same 100 prompts and CPU seeds as A100.
+[Tempest v0.1 inference](../../tianyi/platforms/MUXI_C500/tempest_v0_1/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model tempest_v0_1
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
