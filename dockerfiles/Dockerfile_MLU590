@@ -2706,4 +2706,11 @@ RUN nodes=/opt/tianyi/firered-gguf/custom_nodes \
         | tar -xz --strip-components=1 -C "$nodes/calcuis-gguf" \
     && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF "$nodes/ComfyUI-GGUF"
 
+RUN --mount=type=bind,source=bnb0455-diffusers_MLU590.patch,target=/tmp/bnb0455-diffusers_MLU590.patch \
+    root=/opt/tianyi/qwen-nf4 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --no-compile --target "$root" bitsandbytes==0.45.5 \
+    && rm -f "$root"/bitsandbytes/libbitsandbytes_cuda*.so \
+    && cp -a /opt/tianyi/pid/deps/diffusers "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/bnb0455-diffusers_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
