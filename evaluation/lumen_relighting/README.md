@@ -12,3 +12,11 @@ scripts/run_a100.sh a100-cu124-py310-cpu python evaluation/lumen_relighting/eval
 ```
 
 The scorer computes global grayscale SSIM over the source foreground mask for each frame and averages the 49 scores. The archived mean was **0.8367854871722306**. It measures foreground structure relative to the input clip. The author example provides no target relighting video.
+
+## MetaX C500
+
+~~~sh
+python3 -m evaluation.lumen_relighting.evaluate_MUXIC500
+~~~
+
+The C500 run used the same source, mask, prompt and seed. Its mean foreground SSIM was **0.8309199869390942**. Use `--score-only` to score an existing `generated.mp4` in `--output-dir`. [C500 inference](../../tianyi/platforms/MUXI_C500/lumen/README.md)

@@ -1140,6 +1140,12 @@ RUN root=/opt/tianyi/cinescale && mkdir -p "$root" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         modelscope==1.26.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13
 
+ARG LUMEN_REVISION=e0334509001d99f8e1ebdf7743640c1627e45c7e
+RUN root=/opt/tianyi/lumen && mkdir -p "$root" \
+    && source="Lumen-$LUMEN_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/Lumen/tar.gz/$LUMEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth"
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdnq sdnq==0.2.6
 
 ARG COMFY_SDNQ_REVISION=911fe65f103870901e41058e1cd5b9bdcb85bf11
