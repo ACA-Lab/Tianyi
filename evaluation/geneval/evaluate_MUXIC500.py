@@ -370,6 +370,7 @@ def main():
             "waifu_diffusion_xl",
             "longan_mix",
             "watercolor_style_xl",
+            "wavyfusion",
             "wd_1_5_beta2",
             "wd_1_5_beta3",
             "woolitize",
@@ -458,6 +459,7 @@ def main():
         "unico_castagna_2",
         "waifu_diffusion_v1_4",
         "waifu_diffusion_xl",
+        "wavyfusion",
         "xinsir_depth_sdxl",
         "xlabs_flux_controlnet_depth_v3",
     )
