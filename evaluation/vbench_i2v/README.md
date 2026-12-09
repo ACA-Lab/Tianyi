@@ -187,3 +187,10 @@ Matrix-Game 3.0 generates 57 frames at 896 × 512 and 17 fps with the INT8 DiT. 
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model matrix_game_3
 ```
+
+Bullerwins Wan2.2 I2V A14B Q3_K_S uses the 15 fixed public conditions and
+checks all 81 decoded frames per clip in the 10-dimension evaluation.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model bullerwins_wan22_i2v_a14b_q3_k_s
+```

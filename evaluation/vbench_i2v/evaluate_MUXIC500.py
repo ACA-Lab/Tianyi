@@ -17,6 +17,7 @@ def main():
         choices=(
             "allegro_ti2v",
             "ati",
+            "bullerwins_wan22_i2v_a14b_q3_k_s",
             "cogvideox_camera_motion",
             "hunyuan_video15_720p_i2v_q4_k_s",
             "ltx097_depth_control",

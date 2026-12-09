@@ -313,6 +313,7 @@ def run_image_workflow(
     output_key="images",
     encode=None,
     server_args=None,
+    extra_server_args=(),
     restart_server=False,
 ):
     nodes = (image_node,) if isinstance(image_node, str) else image_node
@@ -351,7 +352,9 @@ def run_image_workflow(
                     process.close()
                     server = process.enter_context(
                         comfy_server(
-                            work, args, legacy=config.get("legacy_server", False)
+                            work,
+                            [*args, *extra_server_args],
+                            legacy=config.get("legacy_server", False),
                         )
                     )
                 if configure_input:
