@@ -8,6 +8,20 @@ FROM mx-model-adapter:3.5.3 AS llama_metax_build
 COPY build-llama-muxic500.sh llama-muxic500-sdk.txt llama-muxic500-toolkit.cmake llama-muxic500.patch llama-choice-log.patch model-sources.env /tmp/
 RUN bash /tmp/build-llama-muxic500.sh
 
+FROM llama_metax_build AS torch_cluster_build
+
+ADD https://files.pythonhosted.org/packages/54/31/e7f7a28253cd907404eb652607613b35779140b326d15d0636511b7b9438/torch_cluster-1.6.3.tar.gz /tmp/torch-cluster.tar.gz
+RUN printf '%s  %s\n' 78d5a930a5bbd0d8788df8c6d66addd68d6dd292fe3edb401e3dacba26308152 /tmp/torch-cluster.tar.gz | sha256sum -c - \
+    && mkdir /tmp/torch-cluster \
+    && tar -xzf /tmp/torch-cluster.tar.gz -C /tmp/torch-cluster --strip-components=1 \
+    && export MACA_PATH=/opt/maca CUDA_HOME=/opt/maca/tools/cu-bridge CUDA_VERSION=11.6 \
+        CUCC_PATH=/opt/maca/tools/cu-bridge TORCH_CUDA_ARCH_LIST=8.0 FORCE_CUDA=1 MAX_JOBS=2 \
+        PATH="/opt/maca/bin:/opt/maca/mxgpu_llvm/bin:$PATH" \
+        LD_LIBRARY_PATH=/opt/maca/tools/cu-bridge/lib:/opt/maca/lib:/opt/maca/mxgpu_llvm/lib \
+    && chmod +x "$CUDA_HOME/bin/cucc" \
+    && ln -sf cucc "$CUDA_HOME/bin/nvcc" \
+    && python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/torch-cluster-wheels /tmp/torch-cluster
+
 FROM llama_metax_build AS lgm_raster_build
 
 ARG LGM_RASTER_REVISION=8829d14f814fccdaf840b7b0f3021a616583c0a1
@@ -2144,6 +2158,23 @@ RUN root=/opt/tianyi/davis-pose && source="comfyui_controlnet_aux-$DWPOSE_AUX_RE
     && rm /tmp/dwpose.tar.gz \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
+
+ARG MAKE_IT_ANIMATABLE_REVISION=edbe5b8ddda1cc4b45e54b8ccf383a264591de29
+ARG PUPPETEER_REVISION=1c0f9fc6ad209667a0ec5ceac9b59964938a8b51
+COPY --from=torch_cluster_build /tmp/torch-cluster-wheels/ /tmp/torch-cluster-wheels/
+COPY make-it-animatable-inference.patch /tmp/
+RUN root=/opt/tianyi/make-it-animatable \
+    && source="Make-It-Animatable-$MAKE_IT_ANIMATABLE_REVISION" \
+    && mkdir -p "$root/puppeteer" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jasongzy/Make-It-Animatable/tar.gz/$MAKE_IT_ANIMATABLE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/model.py" "$source/models_ae.py" "$source/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/make-it-animatable-inference.patch \
+    && puppeteer="https://raw.githubusercontent.com/Seed3D/Puppeteer/$PUPPETEER_REVISION" \
+    && curl -fsSL --retry 3 "$puppeteer/skeleton/utils/eval_utils.py" -o "$root/puppeteer/eval_utils.py" \
+    && curl -fsSL --retry 3 "$puppeteer/LICENSE" -o "$root/puppeteer/LICENSE" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        /tmp/torch-cluster-wheels/*.whl timm==1.0.31 trimesh==4.4.9 \
+    && rm -rf /tmp/torch-cluster-wheels /tmp/make-it-animatable-inference.patch
 
 COPY ip-adapter.env /tmp/
 RUN . /tmp/ip-adapter.env \
