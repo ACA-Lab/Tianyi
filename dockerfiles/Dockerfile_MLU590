@@ -3040,4 +3040,30 @@ RUN root=/opt/tianyi/animate-lcm && mkdir -p "$root" \
     && ln -s /opt/tianyi/flux2/accelerate /opt/tianyi/flux2/accelerate-*.dist-info \
         /opt/tianyi/wan21-vae/imageio* /opt/tianyi/liveportrait/deps/imageio_ffmpeg* "$root/"
 
+ARG COSMOS_H_SURGICAL_REVISION=4f1d80a9c41682ee16e7e5361484b7a2deeb6d02
+RUN --mount=type=bind,source=cosmos-h-surgical_MLU590.patch,target=/tmp/cosmos-h-surgical.patch \
+    root=/opt/tianyi/cosmos-h-surgical \
+    && source="Cosmos-H-Surgical-Simulator-$COSMOS_H_SURGICAL_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA-Medtech/Cosmos-H-Surgical-Simulator/tar.gz/$COSMOS_H_SURGICAL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/LICENSE.weights" \
+            "$source/cosmos_predict2" "$source/packages/cosmos-oss/cosmos_oss" \
+    && sed -i 's/\r$//' "$root/cosmos_predict2/_src/predict2/action/inference/inference_open_h.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/cosmos-h-surgical.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        antlr4-python3-runtime==4.9.3 albucore==0.0.24 albumentations==2.0.8 \
+        av==16.0.1 braceexpand==0.1.7 bracex==2.6 decord==0.6.0 docstring-parser==0.17.0 \
+        ftfy==6.3.1 fvcore==0.1.5.post20221221 hydra-core==1.3.2 imageio==2.37.0 \
+        importlib-metadata==8.7.0 iopath==0.1.10 mediapy==1.2.4 multi-storage-client==0.38.1 \
+        nvidia-ml-py==13.580.82 omegaconf==2.3.0 opentelemetry-api==1.38.0 \
+        opentelemetry-sdk==1.38.0 opentelemetry-semantic-conventions==0.59b0 portalocker==3.2.0 \
+        protobuf==6.33.0 qwen-vl-utils==0.0.14 shtab==1.7.2 simsimd==6.5.3 stringzilla==4.2.3 \
+        termcolor==3.2.0 typeguard==4.4.4 tyro==0.9.35 wandb==0.22.3 wcmatch==10.1 \
+        webdataset==1.0.2 xattr==1.3.0 yacs==0.1.8 \
+        transformers==4.57.0 peft==0.17.1 pandas==3.0.1 pyarrow==19.0.1 \
+        numpy==2.2.6 opencv-python-headless==4.12.0.88 huggingface-hub==0.36.2 safetensors==0.7.0 \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --target /opt/tianyi/cosmos-h-resize \
+        --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
+        torch==2.6.0+cpu torchvision==0.21.0+cpu numpy==1.26.4
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

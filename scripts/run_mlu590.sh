@@ -8,6 +8,7 @@ outputs=${TIANYI_OUTPUT_DIR:-"$root/outputs"}
 cache=${HF_HOME:-"$HOME/.cache/huggingface"}
 devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/cambricon_dev0")
 runtime=()
+workspace=/workspace
 case "${1:-}" in
     --artgan)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
@@ -32,6 +33,22 @@ case "${1:-}" in
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/flux-layout:/opt/tianyi/flux2:/workspace)
+        shift
+        ;;
+    --cosmos-h-surgical)
+        workspace=/tianyi
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e ENABLE_FALLBACK_TO_CPU=0 -e COSMOS_INTERNAL=1 -e WANDB_MODE=offline
+            -e TOKENIZERS_PARALLELISM=false -e ALBUMENTATIONS_NO_UPDATE=1 -e NO_ALBUMENTATIONS_UPDATE=1
+            -e PYTHONPATH=/opt/tianyi/cosmos-h-surgical/deps:/opt/tianyi/cosmos-h-surgical:/opt/tianyi/cosmos-h-surgical/packages/cosmos-oss:/tianyi)
+        shift
+        ;;
+    --cosmos-h-score)
+        devices=()
+        runtime=(-e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/bin:/usr/bin:/bin)
         shift
         ;;
     --animate-lcm)
@@ -2584,7 +2601,7 @@ esac
 mkdir -p "$outputs" "$cache"
 exec docker run --rm --ipc host \
     "${devices[@]}" \
-    -v "$root:/workspace:ro" -v "$outputs:/outputs" -v "$cache:/hf-cache" \
+    -v "$root:$workspace:ro" -v "$outputs:/outputs" -v "$cache:/hf-cache" \
     -e HF_HOME=/hf-cache -e TORCH_HOME=/hf-cache/torch \
     -e HF_TOKEN -e HF_ENDPOINT -e HF_HUB_OFFLINE -e GENEVAL_CLIP_WEIGHTS \
-    "${runtime[@]}" -w /workspace "$image" "$@"
+    "${runtime[@]}" -w "$workspace" "$image" "$@"
