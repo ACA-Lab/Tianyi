@@ -2912,4 +2912,15 @@ RUN --mount=type=bind,source=fancyvideo_MLU590.patch,target=/tmp/fancyvideo.patc
     && ln -s /opt/tianyi/mapanything/deps/omegaconf /opt/tianyi/mapanything/deps/antlr4 \
         /opt/tianyi/hairfastgan/deps/ftfy "$root/deps/"
 
+RUN --mount=type=bind,source=bernini-diffusers_MLU590.patch,target=/tmp/bernini.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/bernini-diffusers \
+    && mkdir -p "$root/renderer" "$root/veomni" "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/Bernini/tar.gz/$BERNINI_RENDERER_REVISION" \
+        | tar xz -C "$root/renderer" --strip-components=1 --wildcards '*/LICENSE' '*/bernini' \
+    && patch --fuzz=0 -l -p1 -d "$root/renderer" < /tmp/bernini.patch \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ByteDance-Seed/VeOmni/tar.gz/$BERNINI_VEOMNI_REVISION" \
+        | tar xz -C "$root/veomni" --strip-components=1 --wildcards '*/LICENSE' '*/veomni' \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" decord==0.6.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

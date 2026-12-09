@@ -1,0 +1,190 @@
+--- a/bernini/models/renderer.py
++++ b/bernini/models/renderer.py
+@@ -350,7 +350,7 @@
+             else None
+         )
+         self.t5_text_encoder = self.t5_text_encoder.to("cpu")
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+         return self.diff_dec.sample(
+             prompt_embeds=prompt_embeds,
+--- a/bernini/models/scheduler.py
++++ b/bernini/models/scheduler.py
+@@ -50,7 +50,7 @@
+         if shift is not None:
+             self.shift = shift
+         if device is None:
+-            device = "cuda" if torch.cuda.is_available() else "cpu"
++            device = "mlu" if torch.mlu.is_available() else "cpu"
+         sigma_start = self.sigma_min + (self.sigma_max - self.sigma_min) * denoising_strength
+         if self.extra_one_step:
+             self.sigmas = torch.linspace(
+@@ -75,7 +75,7 @@
+
+     def step(self, model_output, timestep, sample, to_final: bool = False, **kwargs):
+         if isinstance(timestep, torch.Tensor):
+-            timestep = timestep.cuda(non_blocking=True)
++            timestep = timestep.to(self.timesteps.device)
+         timestep_id = torch.argmin((self.timesteps - timestep).abs())
+         sigma = self.sigmas[timestep_id]
+         if to_final or timestep_id + 1 >= len(self.timesteps):
+--- a/bernini/models/wan_diffusion.py
++++ b/bernini/models/wan_diffusion.py
+@@ -348,7 +348,7 @@
+         self.transformer.to(device)
+         if self.transformer_2 is not None:
+             self.transformer_2.to("cpu")
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         switched = False
+
+         # APG momentum buffers / per-condition norm thresholds.
+@@ -371,7 +371,7 @@
+
+             if t < boundary_timestep and not switched and self.transformer_2 is not None:
+                 self.transformer.to("cpu")
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+                 self.transformer_2.to(device)
+                 switched = True
+                 omega_vid *= omega_scale
+@@ -688,7 +688,7 @@
+             if self.transformer_2 is not None:
+                 self.transformer_2.to('cpu')
+             self.transformer.to(device)
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+         switched = False
+         cur_omega_txt = omega_txt
+@@ -705,7 +705,7 @@
+                 if local_device_moves:
+                     self.transformer.to('cpu')
+                     self.transformer_2.to(device)
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+                 switched = True
+                 cur_omega_txt = omega_txt * omega_scale
+                 cur_omega_tgt = omega_tgt * omega_scale
+@@ -826,7 +826,7 @@
+             self.transformer.to('cpu')
+             if self.transformer_2 is not None:
+                 self.transformer_2.to('cpu')
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         pred_vae_latent = rearrange(
+             noisy_vae_latent,
+             'b (t h w) (pt ph pw c) -> b c (t pt) (h ph) (w pw)',
+--- a/bernini/pipeline.py
++++ b/bernini/pipeline.py
+@@ -331,7 +331,7 @@
+             ]
+
+         self.vae.to("cpu")
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+         if h is None:
+             h, w = height, width
+@@ -363,7 +363,7 @@
+             momentum=momentum,
+         )
+         self.model.to("cpu")
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+         if not write_output:
+             return None
+@@ -372,7 +372,7 @@
+         self.vae.to(device)
+         output = _vae_decode(self.vae, latents)
+         self.vae.to("cpu")
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+         os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
+         save_output(output, output_path, fps=fps)
+@@ -537,7 +537,7 @@
+                 image_vae_latents.append(latent)
+             row_data['image_vae_latents'] = image_vae_latents
+             del image_tensors
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+
+         if video is not None or num_frames > 1:
+             row_data["video_embeds"] = []
+@@ -599,7 +599,7 @@
+                 row_data['video_vae_latents'].append(video_vae_latent)
+                 del video_tensor
+
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+
+         return row_data
+
+@@ -796,7 +796,7 @@
+                 mask_len = torch.Tensor([np.floor(n_query_tokens * mask_ratio)]).to(device)
+                 # masks out at least one for the next iteration
+                 mask_len = torch.maximum(
+-                    torch.Tensor([1]).cuda(), torch.minimum(torch.sum(mask, dim=-1, keepdims=True) - 1, mask_len)
++                    torch.Tensor([1]).to(device), torch.minimum(torch.sum(mask, dim=-1, keepdims=True) - 1, mask_len)
+                 )
+                 # get masking for next iteration
+                 mask_next = torch.zeros_like(mask)  # zero init
+@@ -934,8 +934,8 @@
+         random.seed(int(seed))
+         np.random.seed(int(seed))
+         torch.manual_seed(int(seed))
+-        if torch.cuda.is_available():
+-            torch.cuda.manual_seed_all(int(seed))
++        if torch.mlu.is_available():
++            torch.mlu.manual_seed_all(int(seed))
+         # Resolve fps aliases: fps sets default for both vae_fps and vit_fps
+         vae_fps = fps
+         vit_fps = fps // 8  # default vit_fps is 1/8 of vae_fps
+@@ -970,7 +970,7 @@
+             vae_fps=vae_fps,
+         )
+         self.vae.to("cpu")
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         input_dict = self.transform_inputs(
+             sample,
+             num_frames,
+@@ -1063,7 +1063,7 @@
+             self.connector.to('cpu')
+         if getattr(self.model, "vit_decoder", None) is not None:
+             self.model.vit_decoder.to('cpu')
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+         if getattr(self.model, "t5_text_encoder", None) is not None:
+             self.model.t5_text_encoder.to(device)
+@@ -1088,7 +1088,7 @@
+         cond_embeds_wotxt_wovit = torch.cat([neg_t5_embeds, cond_embeds_wotxt_wovit], dim=1)
+         if getattr(self.model, "t5_text_encoder", None) is not None:
+             self.model.t5_text_encoder.to('cpu')
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+         def is_image_vae_shape(shape):
+             shape = shape.tolist() if isinstance(shape, torch.Tensor) else shape
+@@ -1142,7 +1142,7 @@
+         if width is None or width <= 0:
+             width = int(target_vae_shape[2]) * 8
+
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         latents = self.model.diff_dec.sample_bernini_wvitcfg(
+             prompt_embeds_wtxt_wvit=cond_embeds_wtxt_wvit.to(self.weight_dtype),
+             prompt_embeds_wtxt_wovit=cond_embeds_wtxt_wovit.to(self.weight_dtype) if cond_embeds_wtxt_wovit is not None else None,
+@@ -1173,7 +1173,7 @@
+         self.vae.to(device)
+         output = _vae_decode(self.vae, latents)
+         self.vae.to("cpu")
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+         os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
+         save_output(output, output_path, fps=vae_fps)

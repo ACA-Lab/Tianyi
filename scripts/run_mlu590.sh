@@ -2176,6 +2176,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --bernini-diffusers)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/bernini-diffusers/renderer:/opt/tianyi/bernini-diffusers/veomni:/opt/tianyi/bernini-diffusers/deps:/workspace)
+        shift
+        ;;
     --bernini-r)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
