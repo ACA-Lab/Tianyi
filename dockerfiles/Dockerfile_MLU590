@@ -2692,4 +2692,11 @@ RUN mkdir /opt/tianyi/krea2-turbo \
         /opt/tianyi/qwen-edit-lightning/aenum* /opt/tianyi/qwen-edit-lightning/diffusers_mlu* \
         /opt/tianyi/qwen-edit-lightning/torch_mlu_ops* /opt/tianyi/krea2-turbo/
 
+ARG COMFYUI_QWEN_EDIT_REVISION=1fee8827cb8160c85d96c375413ac590311525dc
+RUN --mount=type=bind,source=comfy-qwen-edit_MLU590.patch,target=/tmp/comfy-qwen-edit_MLU590.patch \
+    root=/opt/ComfyUI-Qwen-Edit && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_QWEN_EDIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/comfy-qwen-edit_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

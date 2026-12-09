@@ -1,0 +1,60 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -791,6 +791,8 @@
+         fp8_dtype = weight_dtype
+ 
+     if fp8_dtype is not None:
++        if is_mlu():
++            return fp8_dtype
+         if supports_fp8_compute(device): #if fp8 compute is supported the casting is most likely not expensive
+             return fp8_dtype
+ 
+@@ -1054,6 +1056,13 @@
+         torch.xpu.current_stream().wait_stream(stream)
+ 
+ def cast_to(weight, dtype=None, device=None, non_blocking=False, copy=False, stream=None):
++    if (weight.device.type == "mlu" and weight.dtype == torch.float8_e4m3fn
++            and dtype == torch.bfloat16 and (device is None or device == weight.device)):
++        if stream is not None:
++            with stream:
++                return weight.to(torch.float32, copy=copy).to(dtype)
++        return weight.to(torch.float32, copy=copy).to(dtype)
++
+     if device is None or weight.device == device:
+         if not copy:
+             if dtype is None or weight.dtype == dtype:
+@@ -1333,12 +1342,15 @@
+                 return True
+             return False
+ 
++    if is_mlu():
++        try:
++            if getattr(torch.mlu.get_device_properties(device), "major", 0) > 3:
++                return True
++        except (RuntimeError, TypeError, ValueError):
++            pass
++        return torch.mlu.is_bf16_supported()
++
+     props = torch.cuda.get_device_properties(device)
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+-
+     if props.major >= 8:
+         return True
+ 
+--- a/comfy/float.py
++++ b/comfy/float.py
+@@ -61,7 +61,10 @@
+         num_slices = max(1, (value.numel() / (4096 * 4096)))
+         slice_size = max(1, round(value.shape[0] / num_slices))
+         for i in range(0, value.shape[0], slice_size):
+-            output[i:i+slice_size].copy_(manual_stochastic_round_to_float8(value[i:i+slice_size], dtype, generator=generator))
++            rounded = manual_stochastic_round_to_float8(value[i:i+slice_size], dtype, generator=generator)
++            if dtype == torch.float8_e4m3fn and value.device.type == "mlu" and rounded.dtype == torch.float16:
++                rounded = rounded.to(torch.float32).to(dtype)
++            output[i:i+slice_size].copy_(rounded)
+         return output
+ 
+     return value.to(dtype=dtype)
