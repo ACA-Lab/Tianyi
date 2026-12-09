@@ -32,6 +32,7 @@ def main():
             "absolute_reality_v1_8_1",
             "anime_detailer_xl_lora",
             "anime_pencil_diffusion",
+            "anima_pencil_xl",
             "animagine_xl_3_0",
             "animagine_xl_3_1",
             "anylora",
