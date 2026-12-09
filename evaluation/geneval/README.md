@@ -93,6 +93,13 @@ GenEval prompts and seeds on both platforms.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model phantasma_anime
 ~~~
 
+DateMix uses 50 DDIM steps and the penultimate CLIP layer on both platforms.
+[DateMix inference](../../tianyi/platforms/MUXI_C500/datemix/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model datemix
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)

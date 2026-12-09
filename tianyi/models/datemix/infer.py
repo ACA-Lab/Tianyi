@@ -3,16 +3,15 @@
 from pathlib import Path
 
 from diffusers import DDIMScheduler
-from transformers import CLIPImageProcessor
 
-from tianyi.models.stable_diffusion import load_single_file
+from tianyi.models.stable_diffusion import load_embedded_single_file
 from tianyi.models.text_to_image import run_cli
 
 
 def load_pipeline(config):
-    pipe = load_single_file(config, scheduler_class=DDIMScheduler)
-    pipe.register_modules(feature_extractor=CLIPImageProcessor())
-    return pipe
+    return load_embedded_single_file(
+        config, scheduler_class=DDIMScheduler, upcast_vae=False
+    )
 
 
 if __name__ == "__main__":
