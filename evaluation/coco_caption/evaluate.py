@@ -12,6 +12,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path)
+    phases = parser.add_mutually_exclusive_group()
+    phases.add_argument("--generate-only", action="store_true")
+    phases.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     output = (
         args.output_dir or ROOT / "outputs" / args.model / "coco_caption25"
@@ -25,16 +28,19 @@ def main():
         "-m",
         "evaluation.coco_caption._benchmark",
     ]
-    subprocess.run([*benchmark, "prepare"], env=env, check=True)
-    subprocess.run(
-        [
-            ROOT / "tianyi/models" / args.model / "run.sh",
-            "--requests",
-            "/outputs/requests.jsonl",
-        ],
-        env=env,
-        check=True,
-    )
+    if not args.score_only:
+        subprocess.run([*benchmark, "prepare"], env=env, check=True)
+        subprocess.run(
+            [
+                ROOT / "tianyi/models" / args.model / "run.sh",
+                "--requests",
+                "/outputs/requests.jsonl",
+            ],
+            env=env,
+            check=True,
+        )
+    if args.generate_only:
+        return
     subprocess.run([*benchmark, "score"], env=env, check=True)
 
 

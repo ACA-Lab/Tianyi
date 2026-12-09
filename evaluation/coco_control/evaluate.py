@@ -15,6 +15,9 @@ def main():
         "--model", required=True, help="Model directory under tianyi/models"
     )
     parser.add_argument("--output-dir", type=Path)
+    phases = parser.add_mutually_exclusive_group()
+    phases.add_argument("--generate-only", action="store_true")
+    phases.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     config = json.loads(
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
@@ -38,16 +41,19 @@ def main():
         "-m",
         f"evaluation.{dataset}._benchmark",
     ]
-    subprocess.run([*benchmark, "prepare", args.model], check=True, env=env)
-    subprocess.run(
-        [
-            ROOT / "tianyi/models" / args.model / "run.sh",
-            "--requests",
-            "/outputs/requests.jsonl",
-        ],
-        check=True,
-        env=env,
-    )
+    if not args.score_only:
+        subprocess.run([*benchmark, "prepare", args.model], check=True, env=env)
+        subprocess.run(
+            [
+                ROOT / "tianyi/models" / args.model / "run.sh",
+                "--requests",
+                "/outputs/requests.jsonl",
+            ],
+            check=True,
+            env=env,
+        )
+    if args.generate_only:
+        return
     subprocess.run([*benchmark, "score", args.model], check=True, env=env)
 
 
