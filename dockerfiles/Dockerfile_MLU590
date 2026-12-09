@@ -2901,4 +2901,15 @@ RUN --mount=type=bind,source=nv-generate_MLU590.patch,target=/tmp/nv-generate.pa
         monai==1.5.0 nibabel==5.3.2 fire==0.7.0 termcolor==2.5.0 scikit-image==0.25.2 \
         lazy-loader==0.4 networkx==3.4.2 tifffile==2025.5.10
 
+ARG FANCYVIDEO_REVISION=d8bac9dcd3dff1fe8df88bca0ee6181a586df1ce
+RUN --mount=type=bind,source=fancyvideo_MLU590.patch,target=/tmp/fancyvideo.patch \
+    root=/opt/tianyi/fancyvideo \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/360CVGroup/FancyVideo/tar.gz/$FANCYVIDEO_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/fancyvideo' '*/README.md' \
+    && patch --fuzz=0 -l -p1 -d "$root" < /tmp/fancyvideo.patch \
+    && mkdir "$root/deps" \
+    && ln -s /opt/tianyi/mapanything/deps/omegaconf /opt/tianyi/mapanything/deps/antlr4 \
+        /opt/tianyi/hairfastgan/deps/ftfy "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

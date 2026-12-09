@@ -1949,6 +1949,11 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
+    --fancyvideo)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/fancyvideo:/opt/tianyi/fancyvideo/deps:/opt/tianyi/nv-generate/deps:/workspace)
+        shift
+        ;;
     --nv-generate)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8

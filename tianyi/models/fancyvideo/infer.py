@@ -7,9 +7,14 @@ from pathlib import Path
 from tianyi.models.video_diffusion import read_requests
 
 
-def main():
-    requests = read_requests(__doc__)
+def write_video(path, frames, fps):
     import imageio.v2 as imageio
+
+    imageio.mimsave(str(path), frames, fps=fps)
+
+
+def main(*, encode=write_video):
+    requests = read_requests(__doc__)
     import numpy as np
     import torch
     from fancyvideo.pipelines.fancyvideo_infer_pipeline import InferPipeline
@@ -47,7 +52,7 @@ def main():
                 ]
                 output = Path(row["output"])
                 output.parent.mkdir(parents=True, exist_ok=True)
-                imageio.mimsave(str(output), frames, fps=options["fps"])
+                encode(output, frames, options["fps"])
 
 
 if __name__ == "__main__":
