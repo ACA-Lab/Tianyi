@@ -8,23 +8,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "tianyi/models/flux_1_layout_controlnet"
 OUTPUT = Path("/outputs")
+A100_RUNNER = (ROOT / "scripts/run_a100.sh", "a100-cu117-eval-cpu", "python3")
 
 
-def evaluate(output_dir):
+def evaluate(output_dir, model=MODEL, runner=A100_RUNNER):
     output_dir = output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output_dir)}
     scorer = [
-        ROOT / "scripts/run_a100.sh",
-        "a100-cu117-eval-cpu",
-        "python3",
+        *runner,
         "-m",
         "evaluation.spatialgen_layout.score",
     ]
     subprocess.run([*scorer, "prepare", OUTPUT], env=env, check=True)
     subprocess.run(
         [
-            MODEL / "run.sh",
+            model / "run.sh",
             "--layout",
             OUTPUT / "layout.jpg",
             "--prompt",
