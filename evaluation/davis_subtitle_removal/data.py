@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 from evaluation.davis_video_vae.data import validation_archive
 
 
-def subtitle_clip(source, sequence, text, path, font):
+def subtitle_clip(source, sequence, text, path, font, *, encoder_args=()):
     bounds = font.getbbox(text, stroke_width=2)
     left, top, right, bottom = bounds
     x = (720 - (right - left)) // 2 - left
@@ -44,6 +44,7 @@ def subtitle_clip(source, sequence, text, path, font):
         "yuv420p",
         "-movflags",
         "+faststart",
+        *encoder_args,
         path,
     ]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
@@ -69,7 +70,7 @@ def subtitle_clip(source, sequence, text, path, font):
     return np.stack(targets), roi
 
 
-def clips(folder):
+def clips(folder, *, encoder_args=()):
     font = ImageFont.truetype(
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 25
     )
@@ -78,5 +79,7 @@ def clips(folder):
         for row in captions:
             sequence = row["sequence"]
             path = folder / f"{sequence}-subtitled.mp4"
-            targets, roi = subtitle_clip(source, sequence, row["subtitle"], path, font)
+            targets, roi = subtitle_clip(
+                source, sequence, row["subtitle"], path, font, encoder_args=encoder_args
+            )
             yield sequence, path, targets, roi

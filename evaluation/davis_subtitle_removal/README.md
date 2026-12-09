@@ -13,3 +13,10 @@ The primary score compares decoded MPEG-4 Part 2 output frames against the origi
 | Subtitled input | 9.437679 | 22.565700 | 0.130306 | 0.929957 |
 | Decoder RGB | 11.325890 | 19.030921 | 0.108298 | 0.631309 |
 | Output MP4 | 11.306767 | 19.024771 | 0.106155 | 0.627683 |
+
+The C500 evaluation uses the same clips, seeds and scoring code. Its archived
+output MP4 scored 11.30200 dB subtitle PSNR. [C500 inference](../../tianyi/platforms/MUXI_C500/clear_cogvideox/README.md)
+
+```sh
+python3 -m evaluation.davis_subtitle_removal.evaluate_MUXIC500
+```

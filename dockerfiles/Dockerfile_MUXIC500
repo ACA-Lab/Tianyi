@@ -519,7 +519,7 @@ RUN target=/opt/tianyi/modelscope142 \
 COPY requirements-vbench.txt evaluator-sources.env /tmp/
 COPY --from=detectron_build /opt/wheels /tmp/detectron
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        ffmpeg libfribidi0 libgl1 libglib2.0-0 libegl1 libegl-mesa0 libgl1-mesa-dri \
+        ffmpeg fonts-dejavu-core libfribidi0 libgl1 libglib2.0-0 libegl1 libegl-mesa0 libgl1-mesa-dri \
     && rm -rf /var/lib/apt/lists/*
 RUN sed -E '/^(torch|torchvision)==/d' /tmp/requirements-vbench.txt >/tmp/vbench-venv.txt \
     && python3 -m venv --without-pip --system-site-packages /opt/tianyi/vbench-runtime \
@@ -1891,6 +1891,13 @@ RUN root=/opt/tianyi/anysplat \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/zeroscope-v2-xl \
     diffusers==0.19.3 transformers==4.29.1 tokenizers==0.13.3 huggingface-hub==0.25.2 accelerate==1.13.0
+
+ARG CLEAR_REVISION=3cd19a2cfbc76bc7b066f6132b688327da10007e
+RUN root=/opt/tianyi/clear-cogvideox \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==1.0.1 diffusers==0.31.0 huggingface-hub==0.26.2 sentencepiece==0.2.0 \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/silent-commit/CLEAR/$CLEAR_REVISION/CLEAR-CogVideoX/inference_cogvideox_clear.py" -o "$root/inference_cogvideox_clear.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/silent-commit/CLEAR/$CLEAR_REVISION/LICENSE" -o "$root/LICENSE"
 
 ARG LATENTSYNC_REVISION=5289c629cd23b4b3dffaebf805e0e012ea90ed23
 ARG WHISPER_MEL_REVISION=86098128c0b4f24f0e2aa2994de830614b474227
