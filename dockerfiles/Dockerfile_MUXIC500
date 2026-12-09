@@ -1845,3 +1845,6 @@ RUN root=/opt/tianyi/anysplat \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/anysplat-muxic500.patch \
     && rm /tmp/anysplat-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" lightning==2.2.4
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/zeroscope-v2-xl \
+    diffusers==0.19.3 transformers==4.29.1 tokenizers==0.13.3 huggingface-hub==0.25.2 accelerate==1.13.0

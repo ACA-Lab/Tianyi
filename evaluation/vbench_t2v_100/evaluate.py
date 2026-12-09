@@ -10,15 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = Path(__file__).with_name("prompts.json")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/zeroscope_v2_xl/vbench"
-    )
-    args = parser.parse_args()
-    output = args.output_dir.resolve()
+def write_requests(output):
     output.mkdir(parents=True, exist_ok=True)
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     prompts = json.loads(PROMPTS.read_text())
     with (output / "requests.jsonl").open("w") as requests:
         for index, prompt in enumerate(prompts):
@@ -28,6 +21,17 @@ def main():
                 "output": f"/outputs/videos/shard{index // 50}/{index:04d}.mp4",
             }
             requests.write(json.dumps(row) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT / "outputs/zeroscope_v2_xl/vbench"
+    )
+    args = parser.parse_args()
+    output = args.output_dir.resolve()
+    write_requests(output)
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
     subprocess.run(
         [
             ROOT / "tianyi/models/zeroscope_v2_xl/run.sh",
