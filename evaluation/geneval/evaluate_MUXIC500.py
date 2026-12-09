@@ -14,7 +14,10 @@ from evaluation.geneval.evaluate import (
     write_requests,
 )
 
-COCO_REFERENCES = {"mistoline_sdxl": "coco_val2014.jsonl"}
+COCO_REFERENCES = {
+    "mistoline_sdxl": "coco_val2014.jsonl",
+    "xlabs_flux_controlnet_canny_v3": "coco_val2014.jsonl",
+}
 
 
 def main():
@@ -337,6 +340,7 @@ def main():
             "wd_1_5_beta2",
             "wd_1_5_beta3",
             "woolitize",
+            "xlabs_flux_controlnet_canny_v3",
             "xlabs_flux_realism_lora",
             "yuzu_lemon_chai_latte_v9_5",
             "xverse",

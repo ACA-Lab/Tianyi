@@ -1254,6 +1254,14 @@ RUN . /tmp/video-sources.env \
         webdataset==0.2.111 braceexpand==0.1.7 \
     && rm /tmp/xverse.tgz /tmp/vap.tgz /tmp/video-sources.env
 
+COPY video-sources.env xflux/component-inputs.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/xflux && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/XLabs-AI/x-flux/tar.gz/$XFLUX_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/flux' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/component-inputs.patch \
+    && rm /tmp/video-sources.env /tmp/component-inputs.patch
+
 COPY video-sources.env xflux/realism-bf16.patch /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/xflux-realism && mkdir -p "$root" \

@@ -352,6 +352,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model watercolor_style_xl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wd_1_5_beta3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sammod
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_canny_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_realism_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xverse
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_anime
