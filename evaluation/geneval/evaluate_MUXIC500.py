@@ -421,11 +421,25 @@ def main():
     fixture = COCO_REFERENCES.get(args.model)
     if fixture and args.full:
         parser.error(f"{args.model} uses the matched 100-prompt COCO subset")
-    runner = ROOT / "scripts/run_muxic500.sh"
     count = 553 if args.full else 100
     output = (
         args.output_dir or ROOT / "outputs" / args.model / f"geneval{count}_muxic500"
     )
+    metrics = evaluate(args.model, output, count=count, score_only=args.score_only)
+    print(json.dumps(metrics))
+
+
+def evaluate(
+    model,
+    output,
+    *,
+    count=100,
+    score_only=False,
+    fixed_reference=None,
+    prompt_suffix="",
+):
+    runner = ROOT / "scripts/run_muxic500.sh"
+    fixture = COCO_REFERENCES.get(model)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     prompts = subprocess.run(
         [
@@ -444,9 +458,15 @@ def main():
         raise ValueError(
             f"Expected {count} frozen GenEval prompts, found {len(metadata)}"
         )
-    if not args.score_only:
-        launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
-        write_requests(output, metadata, with_references=bool(fixture))
+    if not score_only:
+        launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
+        write_requests(
+            output,
+            metadata,
+            with_references=bool(fixture),
+            fixed_reference=fixed_reference,
+            prompt_suffix=prompt_suffix,
+        )
         if fixture:
             subprocess.run(
                 [
@@ -465,7 +485,7 @@ def main():
         )
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
-    score_on_gpu = args.model in (
+    score_on_gpu = model in (
         "analog_diffusion",
         "artstation_diffusion",
         "china_chic_illustration",
@@ -525,7 +545,7 @@ def main():
     record_refusals(output, output / results, metadata)
     metrics = summarize(output / results, metadata)
     (output / "geneval_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
-    print(json.dumps(metrics))
+    return metrics
 
 
 if __name__ == "__main__":

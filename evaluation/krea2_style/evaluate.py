@@ -12,6 +12,18 @@ REFERENCE_URL = (
     "f7c8fb245171282be356f9fb00e9710dc1830042/images/style_ref_clean.png"
 )
 REFERENCE_SHA256 = "dd36b3495e36eb94460f9d6d403ea6b9926244ab3f940074a9a214f92e68fc69"
+PROMPT_SUFFIX = ", same painted style as the reference image"
+
+
+def prepare_reference(directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    with urlopen(REFERENCE_URL, timeout=60) as response:
+        image = response.read()
+    if hashlib.sha256(image).hexdigest() != REFERENCE_SHA256:
+        raise ValueError("The Krea 2 author reference differs from the pinned image")
+    reference = "style_ref_clean.png"
+    (directory / reference).write_bytes(image)
+    return Path("/outputs") / reference
 
 
 def main():
@@ -21,18 +33,11 @@ def main():
     )
     args = parser.parse_args()
     directory = args.output_dir / "geneval100"
-    directory.mkdir(parents=True, exist_ok=True)
-    with urlopen(REFERENCE_URL, timeout=60) as response:
-        image = response.read()
-    if hashlib.sha256(image).hexdigest() != REFERENCE_SHA256:
-        raise ValueError("The Krea 2 author reference differs from the pinned image")
-    reference = "style_ref_clean.png"
-    (directory / reference).write_bytes(image)
     metrics = evaluate(
         "krea2_style_reference",
         directory,
-        fixed_reference=Path("/outputs") / reference,
-        prompt_suffix=", same painted style as the reference image",
+        fixed_reference=prepare_reference(directory),
+        prompt_suffix=PROMPT_SUFFIX,
     )
     print(f"GenEval (100 images): {metrics['geneval_overall']:.5f} · {directory}")
 
