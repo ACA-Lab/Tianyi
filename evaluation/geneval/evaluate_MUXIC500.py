@@ -16,6 +16,7 @@ from evaluation.geneval.evaluate import (
 
 COCO_REFERENCES = {
     "mistoline_sdxl": "coco_val2014.jsonl",
+    "xinsir_depth_sdxl": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_canny_v3": "coco_val2014.jsonl",
     "xlabs_flux_ip_adapter_v2": "coco_val2014.jsonl",
 }
@@ -359,6 +360,7 @@ def main():
             "wd_1_5_beta2",
             "wd_1_5_beta3",
             "woolitize",
+            "xinsir_depth_sdxl",
             "xlabs_flux_controlnet_canny_v3",
             "xlabs_flux_ip_adapter_v2",
             "xlabs_flux_realism_lora",
@@ -433,6 +435,7 @@ def main():
         "jayn7_z_image_q4_k_s",
         "trinart_derrida",
         "waifu_diffusion_v1_4",
+        "xinsir_depth_sdxl",
     )
     subprocess.run(
         [

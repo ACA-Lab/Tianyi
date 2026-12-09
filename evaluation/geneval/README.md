@@ -33,6 +33,13 @@ MistoLine uses the same 100 prompts and matched [COCO val2014][coco] references 
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mistoline_sdxl
 ~~~
 
+Xinsir Depth ControlNet uses the same COCO references. C500 estimates depth
+from each reference image before generating the 100 GenEval outputs.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xinsir_depth_sdxl
+~~~
+
 [coco]: https://cocodataset.org/#download
 
 SDXL StickerSheet uses the frozen GenEval100 prompts and scored 0.33750 on C500. [StickerSheet inference](../../tianyi/platforms/MUXI_C500/sdxl_sticker_sheet/README.md)
