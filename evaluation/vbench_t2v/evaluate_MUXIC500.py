@@ -25,6 +25,7 @@ FRAMES = {
     "ltx_2_19b": 121,
     "ltx_video_0_9_1": 161,
     "modelscope_damo_t2v_native": 16,
+    "tuneavideo_bear_guitar": 8,
     "ursa_06b_fsq320": 49,
     "ursa_17b_fsq320": 49,
     "wan21_fun_1_3b_inp": 81,

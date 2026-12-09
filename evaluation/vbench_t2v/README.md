@@ -165,6 +165,12 @@ CogVideoX-Fun HPS2.1 generates 85-frame clips at 512 × 512 and 8 fps for the 15
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_fun_v15_hps21
 ~~~
 
+Tune-A-Video Bear Guitar generates eight frames at 512 × 512 and 8 fps for each of the 15 prompts. [Bear Guitar inference](../../tianyi/platforms/MUXI_C500/tuneavideo_bear_guitar/README.md)
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model tuneavideo_bear_guitar
+~~~
+
 HunyuanVideo 1.5 LightX2V generates 81 frames at 848 × 480 and 16 fps. It uses the same 15 prompts and seeds on both platforms. The archived C500 score was 0.792352. [HunyuanVideo 1.5 LightX2V inference](../../tianyi/platforms/MUXI_C500/hunyuan_video15_lightx2v_distill/README.md)
 
 ~~~sh
