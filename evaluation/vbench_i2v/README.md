@@ -51,6 +51,12 @@ Phantom-Wan 1.3B uses one subject image for each of the same 15 prompts. VBench 
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model phantom_wan_1_3b
 ```
 
+LTX 2.3 Audio-Reactive generates 241 frames at 24 fps per reference image and prompt. The 15 clips use the same beat track as the A100 run. [Audio-Reactive inference](../../tianyi/platforms/MUXI_C500/ltx_audio_reactive/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_audio_reactive
+```
+
 MOVA-360p generates 193 video frames and a synchronized audio track for each reference image and prompt. The ten VBench I2V dimensions score the video stream. [MOVA inference](../../tianyi/platforms/MUXI_C500/mova_360p/README.md)
 
 ```sh

@@ -34,6 +34,7 @@
     "url": "https://raw.githubusercontent.com/ACA-Lab/Tianyi/a246d341effc586356506c8983c10e6401e2e3fd45e954c5d8a8aa6a5b2d7894/tianyi/models/ltx_audio_reactive/reference_beat.wav",
     "sha256": "79ec348fd47c1b482783925281893c50f59d5740cafb7eedd8a90d325ee2b971"
   },
+  "vbench_i2v_expected_frames": 241,
   "server_args": [
     "--reserve-vram",
     "12",
