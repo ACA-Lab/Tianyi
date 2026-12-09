@@ -31,7 +31,7 @@ def load_pipeline(
     if device is not None:
         return pipe.to(device)
     if sequential:
-        pipe.enable_sequential_cpu_offload()
+        pipe.enable_sequential_cpu_offload(device=offload_device)
     else:
         pipe.enable_model_cpu_offload(device=offload_device)
     return pipe
