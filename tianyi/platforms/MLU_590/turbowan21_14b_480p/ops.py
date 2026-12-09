@@ -24,7 +24,7 @@ def _split_digits(source, rows, columns):
     return high.to(torch.int8).contiguous(), low.to(torch.int8).contiguous()
 
 
-def _int8_dot(left, right):
+def int8_dot(left, right):
     rows, inner = left.shape
     columns = right.shape[0]
     tile_rows = (rows + 63) // 64 * 64
@@ -74,7 +74,7 @@ def gemm_int8(activations, activation_scales, weights, weight_scales, output):
     for block in range(hidden // SCALE_BLOCK):
         start = block * SCALE_BLOCK
         group = slice(start, start + SCALE_BLOCK)
-        product = _int8_dot(
+        product = int8_dot(
             activations[:, group].contiguous(), weights[:, group].contiguous()
         )
         row_scales = activation_scales[:, block].repeat_interleave(SCALE_BLOCK)[:rows]

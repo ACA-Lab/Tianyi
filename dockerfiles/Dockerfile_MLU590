@@ -2720,4 +2720,22 @@ RUN --mount=type=bind,source=catvton-flux_MLU590.patch,target=/tmp/catvton-flux_
         -o "$root/tryon_inference.py" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/catvton-flux_MLU590.patch
 
+ARG SDNQ_NODE_REVISION=911fe65f103870901e41058e1cd5b9bdcb85bf11
+ARG SDNQ_HQQ_REVISION=3e687d53b22f4c8c81dc26dafc64173e25bea201
+RUN --mount=type=bind,source=hqqsvd-dynamo_MLU590.patch,target=/tmp/hqqsvd-dynamo_MLU590.patch \
+    --mount=type=bind,source=sdnq-loader_MLU590.patch,target=/tmp/sdnq-loader_MLU590.patch \
+    root=/opt/tianyi/sdnq \
+    && nodes="$root/custom_nodes/ComfyUI-SDNQ" && mkdir -p "$nodes" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/kanttouchthis/hqqsvd/tar.gz/$SDNQ_HQQ_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "hqqsvd-$SDNQ_HQQ_REVISION/hqqsvd" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hqqsvd-dynamo_MLU590.patch \
+    && for file in __init__.py loader.py; do \
+        curl -fsSL --retry 3 --max-time 120 \
+            "https://raw.githubusercontent.com/kanttouchthis/ComfyUI-SDNQ/$SDNQ_NODE_REVISION/$file" -o "$nodes/$file" \
+        || exit; \
+    done \
+    && patch --fuzz=0 -p1 -d "$nodes" < /tmp/sdnq-loader_MLU590.patch \
+    && printf '\nfrom tianyi.platforms.MLU_590.qwen_image_edit_2511_sdnq.ops import install\n\ninstall()\n' \
+        >> "$nodes/__init__.py"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

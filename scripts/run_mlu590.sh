@@ -1531,7 +1531,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit-456:/opt/tianyi/flux2:/opt/tianyi/imgedit-native:/workspace)
         shift
         ;;
-    --imgedit-stock-451|--imgedit-rotary-451|--imgedit-rotary-451-original|--imgedit-rotary-451-tf32)
+    --imgedit-stock-451|--imgedit-rotary-451|--imgedit-rotary-451-original|--imgedit-rotary-451-pillow|--imgedit-rotary-451-tf32)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e TIANYI_IMGEDIT_PRECISION=1 -e TIANYI_IMGEDIT_451=1
             -e TOKENIZERS_PARALLELISM=false -e TRITON_CACHE_DIR=/triton-cache
@@ -1544,6 +1544,9 @@ case "${1:-}" in
             runtime+=(-e PYTHONPATH=/opt/tianyi/flux2:/workspace)
         else
             runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        fi
+        if [ "$1" = --imgedit-rotary-451-pillow ]; then
+            runtime+=(-e PYTHONPATH=/opt/tianyi/imgedit-slow:/workspace)
         fi
         shift
         ;;
@@ -1911,6 +1914,13 @@ case "${1:-}" in
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_FLUX_GGUF=1
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e PYTHONPATH=/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
+    --comfy-sdnq)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/sdnq:/opt/tianyi/imgedit-slow:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
     --comfy-quantstack|--comfy-quantstack-no-tf32)
