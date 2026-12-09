@@ -2046,7 +2046,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/sdnq:/opt/tianyi/imgedit-slow:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
-    --comfy-quantstack|--comfy-quantstack-no-tf32)
+    --comfy-quantstack|--comfy-quantstack-no-tf32|--qwen-upscale-gguf)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -2054,6 +2054,8 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/quantstack/deps:/opt/tianyi/comfy-ltx:/workspace)
         if [ "$1" = --comfy-quantstack-no-tf32 ]; then
             runtime+=(-e TIANYI_MLU_QUANTSTACK_NO_TF32=1)
+        elif [ "$1" = --qwen-upscale-gguf ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1)
         fi
         shift
         ;;
