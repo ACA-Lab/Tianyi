@@ -254,6 +254,13 @@ CounterfeitXL uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model counterfeit_xl
 ~~~
 
+FLUX.1 Krea Dev uses the same 100 prompts and CPU seeds as A100.
+[FLUX.1 Krea Dev inference](../../tianyi/platforms/MUXI_C500/flux_1_krea_dev/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_krea_dev
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
