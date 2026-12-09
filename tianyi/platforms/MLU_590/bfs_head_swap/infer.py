@@ -10,7 +10,7 @@ from tianyi.platforms.MLU_590.comfy_ltx import headless_server
 WORKFLOW = Path(infer.__file__).with_name("workflow.json")
 
 
-def load_workflow(config):
+def configure_workflow(config):
     config["server_args"].extend(
         [
             "--disable-cuda-malloc",
@@ -24,6 +24,9 @@ def load_workflow(config):
             "rmbg",
         ]
     )
+
+
+def load_workflow(config):
     return config, json.loads(WORKFLOW.read_text())
 
 
@@ -32,7 +35,11 @@ def prepare_server(work, config):
     headless_server(work, config)
 
 
-if __name__ == "__main__":
+def run(model_dir, description, load_graph=load_workflow):
+    def load(config):
+        configure_workflow(config)
+        return load_graph(config)
+
     # RMBG enables TF32 for the sampler through its matmul precision setting.
     os.environ.pop("TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE", None)
     # Reuse the timm package installed in the shared image.
@@ -40,8 +47,12 @@ if __name__ == "__main__":
         os.environ.get("PYTHONPATH", "") + ":/opt/tianyi/diffbir-v1/deps"
     )
     infer.run_head_swap(
-        WORKFLOW.parent,
-        __doc__,
-        load_workflow=load_workflow,
+        model_dir,
+        description,
+        load_workflow=load,
         prepare_adapter=prepare_server,
     )
+
+
+if __name__ == "__main__":
+    run(WORKFLOW.parent, __doc__)
