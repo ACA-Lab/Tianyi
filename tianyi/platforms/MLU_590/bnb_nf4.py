@@ -164,7 +164,7 @@ def install():
 
 
 def load_qwen_image_edit(config):
-    from diffusers import QwenImageEditPlusPipeline
+    from diffusers import DiffusionPipeline
 
     torch.set_num_threads(8)
     torch.set_float32_matmul_precision("highest")
@@ -172,7 +172,7 @@ def load_qwen_image_edit(config):
     torch.backends.mlu.custom.allow_tf32 = False
     torch.backends.cnnl.allow_tf32 = True
     install()
-    pipe = QwenImageEditPlusPipeline.from_pretrained(
+    pipe = DiffusionPipeline.from_pretrained(
         config["repo_id"], revision=config["revision"], torch_dtype=torch.bfloat16
     )
     pipe.enable_model_cpu_offload(device="mlu")
