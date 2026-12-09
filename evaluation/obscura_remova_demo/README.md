@@ -13,3 +13,11 @@ scripts/run_a100.sh a100-cu124-py310-cpu python -m evaluation.obscura_remova_dem
 ```
 
 The archived global RGB PSNR was **27.23 dB**. It measures reproduction similarity to the displayed author output, including its overlays and encoding differences. The demo provides no ground-truth video.
+
+## MetaX C500
+
+~~~sh
+python3 -m evaluation.obscura_remova_demo.evaluate_MUXIC500
+~~~
+
+The launcher downloads the same author demo and scores the same 97 frames. The C500 result was **27.37770 dB** global RGB PSNR. Use `--score-only` to evaluate an existing `generated.mp4` in `--output-dir`. [C500 inference](../../tianyi/platforms/MUXI_C500/obscura_remova/README.md)
