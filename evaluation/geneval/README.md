@@ -422,6 +422,13 @@ FLUX White Background LoRA uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_white_background
 ~~~
 
+Cosmos uses the same 100 prompts and CPU seeds as A100.
+[Cosmos inference](../../tianyi/platforms/MUXI_C500/cosmos/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cosmos
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
