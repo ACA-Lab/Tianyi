@@ -247,6 +247,13 @@ Tencent SRPO uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tencent_srpo
 ~~~
 
+CounterfeitXL uses the same 100 prompts and CPU seeds as A100.
+[CounterfeitXL inference](../../tianyi/platforms/MUXI_C500/counterfeit_xl/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model counterfeit_xl
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
