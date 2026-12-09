@@ -73,14 +73,37 @@ To rescore the existing images in that directory, add `--score-only`. The [ImgEd
 
 ## 🧩 Supported Model Ecosystem
 
-The A100 catalog includes these model families.
+### 🎨 Image
 
-| Task | Models |
-| --- | --- |
-| Image generation | [Qwen-Image Q6_K](tianyi/models/quantstack_qwen_image_q6_k/README.md), [HighRiseMixV2](tianyi/models/highrise_mix/README.md) |
-| Image editing | [FLUX.2 Klein Base 4B](tianyi/models/flux2_klein_base_4b_edit/README.md), [Qwen-Image-Edit-2511 FP8](tianyi/models/qwen_image_edit_2511_fp8/README.md) |
-| Video generation | [Wan2.1 I2V](tianyi/models/wan21_lightx2v_i2v_14b/README.md), [LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md) |
-| 3D generation and reconstruction | [TRELLIS.2-4B](tianyi/models/trellis2_4b/README.md), [VGGT-1B](tianyi/models/vggt_1b/README.md) |
+[Qwen-Image Q6_K](tianyi/models/quantstack_qwen_image_q6_k/README.md) ·
+[Qwen-Image-Edit-2511 FP8](tianyi/models/qwen_image_edit_2511_fp8/README.md) ·
+[FLUX.2 Klein Base 4B](tianyi/models/flux2_klein_base_4b_edit/README.md) ·
+[Stable Diffusion 3.5 Large](tianyi/models/stable_diffusion_3_5_large/README.md) ·
+[HiDream-I1-Dev](tianyi/models/hidream_i1_dev/README.md) ·
+[Z-Image Turbo](tianyi/models/z_image_turbo/README.md) ·
+[InstructIR](tianyi/models/instructir/README.md) ·
+[Real-ESRGAN General x4v3](tianyi/models/realesrgan_general_x4v3_pytorch/README.md)
+
+### 🎬 Video
+
+[Wan2.1 I2V](tianyi/models/wan21_lightx2v_i2v_14b/README.md) ·
+[Wan2.2 I2V INT8](tianyi/models/wan22_i2v_int8_w8a8/README.md) ·
+[LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md) ·
+[HunyuanVideo 1.5 I2V](tianyi/models/hunyuan_video15_720p_i2v/README.md) ·
+[CogVideoX-Fun 5B InP](tianyi/models/cogvideox_fun_5b_inp/README.md) ·
+[AnimateDiff-Lightning](tianyi/models/animatediff_lightning_8step/README.md) ·
+[VACE Wan2.1](tianyi/models/vace_wan21_1_3b_preview/README.md) ·
+[SeedVR2 7B](tianyi/models/seedvr2_7b/README.md)
+
+### 🧊 3D
+
+[TRELLIS.2-4B](tianyi/models/trellis2_4b/README.md) ·
+[Hunyuan3D-2 Shape](tianyi/models/hunyuan3d_2_shape/README.md) ·
+[3DTopia-XL](tianyi/models/threedtopia_xl/README.md) ·
+[Stable Fast 3D](tianyi/models/stable_fast_3d/README.md) ·
+[TripoSR](tianyi/models/triposr/README.md) ·
+[VGGT-1B](tianyi/models/vggt_1b/README.md) ·
+[MVSplat](tianyi/models/mvsplat/README.md)
 
 Find the inference and evaluation entry points, benchmark protocols, and archived scores in the [full A100 model catalog](docs/a100/model-catalog.csv).
 
