@@ -23,50 +23,59 @@ The container's `/outputs` directory maps to `outputs/` in the checkout.
 
 ### Text to image
 
-Generate an image from a prompt with [HighRiseMixV2](tianyi/models/highrise_mix/README.md).
+Generate a park bench with [Qwen-Image Q6_K](tianyi/models/quantstack_qwen_image_q6_k/README.md).
 
 ```bash
-bash tianyi/models/highrise_mix/run.sh \
+bash tianyi/models/quantstack_qwen_image_q6_k/run.sh \
   --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
+<img src="docs/examples/bench.jpg" width="280" alt="Qwen-Image example of a wooden bench in a park">
+
 ### Image editing
 
-Place a source image at `outputs/source.jpg`, then edit it with [FLUX.2 Klein Base 4B](tianyi/models/flux2_klein_base_4b_edit/README.md).
+Edit the bundled bench image with [FLUX.2 Klein Base 4B](tianyi/models/flux2_klein_base_4b_edit/README.md).
 
 ```bash
 bash tianyi/models/flux2_klein_base_4b_edit/run.sh \
-  --image /outputs/source.jpg --prompt 'Make this look like a clay animation still' \
+  --image /workspace/docs/examples/bench.jpg \
+  --prompt 'Turn the wooden park bench and its surroundings into a clay animation still' \
   --seed 42 --output /outputs/edited.png
 ```
 
 ### Image to video
 
-Use `outputs/source.jpg` as the first-frame condition for [LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md).
+Use the same bench image as the first frame for [LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md).
 
 ```bash
 bash tianyi/models/ltx23_distilled_diffusers_i2v/run.sh \
-  --image /outputs/source.jpg --prompt 'A slow camera push toward the main subject' \
+  --image /workspace/docs/examples/bench.jpg \
+  --prompt 'The camera slowly moves toward a wooden park bench as leaves sway in the background' \
   --seed 42 --output /outputs/clip.mp4
 ```
 
 ### Multi-view 3D
 
-Place two views of the same scene at `outputs/view1.jpg` and `outputs/view2.jpg`. [VGGT-1B](tianyi/models/vggt_1b/README.md) estimates camera parameters in the input order.
+[VGGT-1B](tianyi/models/vggt_1b/README.md) estimates camera parameters from two bundled views of the same scene.
 
 ```bash
 bash tianyi/models/vggt_1b/run.sh \
-  --images /outputs/view1.jpg /outputs/view2.jpg --output /outputs/cameras.npz
+  --images /workspace/docs/examples/kitchen-00.jpg /workspace/docs/examples/kitchen-08.jpg \
+  --output /outputs/cameras.npz
 ```
+
+<img src="docs/examples/kitchen-00.jpg" width="225" alt="Toy bulldozer, first camera view"> <img src="docs/examples/kitchen-08.jpg" width="225" alt="Toy bulldozer, second camera view">
+
+[Image sources and license](docs/examples/README.md)
 
 <a name="evaluation"></a>
 
 ## 📊 Evaluation
 
-Generate and score the 100-prompt [GenEval subset](evaluation/geneval/README.md) with HighRiseMixV2. Results go to `outputs/highrise_mix/geneval100/`.
+Generate and score the 100-prompt [GenEval subset](evaluation/geneval/README.md) with Qwen-Image Q6_K. Results go to `outputs/quantstack_qwen_image_q6_k/geneval100/`.
 
 ```bash
-python3 evaluation/geneval/evaluate.py --model highrise_mix
+python3 evaluation/geneval/evaluate.py --model quantstack_qwen_image_q6_k
 ```
 
 To rescore the existing images in that directory, add `--score-only`. The [ImgEdit](evaluation/imgedit/README.md), [VBench I2V](evaluation/vbench_i2v/README.md), and [CO3D pose](evaluation/co3d_pose/README.md) guides show how to evaluate the other examples above.
