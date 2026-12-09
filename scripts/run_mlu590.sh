@@ -1962,6 +1962,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/gguf017:/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --comfy-vantage-scail2)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e TIANYI_COMFY_ROOT=/opt/tianyi/pig-encoder/comfy
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
+    --scail-pose-score)
+        devices=()
+        runtime=(-e PYTHONPATH=/opt/tianyi/liveportrait/deps:/workspace
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
+        shift
+        ;;
     --comfy-wan-s2v)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1

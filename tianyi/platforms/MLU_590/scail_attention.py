@@ -31,7 +31,7 @@ def native_attention(q, k, v, **options):
         backend.enable_math_sdp(math)
 
 
-def install_attention(model_type, admits):
+def install_attention(model_type, admits, kernel=native_attention):
     import comfy.ops
     from comfy.ldm.wan.model import WanSelfAttention
 
@@ -60,7 +60,7 @@ def install_attention(model_type, admits):
     @wraps(attention)
     def sdpa(q, k, v, **options):
         if SCAIL_ATTENTION.get() and admits(q, k, v, options):
-            return native_attention(q, k, v, **options)
+            return kernel(q, k, v, **options)
         return attention(q, k, v, **options)
 
     model_type.__init__ = init_scail
