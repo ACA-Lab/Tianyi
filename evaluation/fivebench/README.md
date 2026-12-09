@@ -16,3 +16,13 @@ The evaluator downloads the pinned data and weights, generates the clips, and wr
 | SSIM, unedited region | 0.8117026464 |
 | CLIP, target prompt | 26.3339940380 |
 | CLIP, edited region | 20.6910878137 |
+
+## MetaX C500
+
+Build the [shared C500 image](../../dockerfiles/Dockerfile_MUXIC500) and set `MUXI_RENDER_DEVICE`. Run inference and CPU evaluation with the same FiVE-Bench clips, prompts and seeds as A100.
+
+~~~bash
+python3 -m evaluation.fivebench.evaluate_MUXIC500
+~~~
+
+To score existing videos, pass `--predictions` with the host directory containing `000.mp4` through `099.mp4`.

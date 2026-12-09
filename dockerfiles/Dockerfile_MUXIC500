@@ -125,6 +125,9 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transfo
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-sdpa/sitecustomize.py
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fivebench \
+    torchmetrics==1.4.3 lightning-utilities==0.11.8
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/pixart-caption \
     beautifulsoup4==4.12.3 ftfy==6.3.1 sentencepiece==0.2.2 soupsieve==2.8.3 wcwidth==0.8.3
 
