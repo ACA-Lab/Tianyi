@@ -1,0 +1,33 @@
+--- a/tryon_inference.py
++++ b/tryon_inference.py
+@@ -14,7 +14,8 @@
+     num_steps=50,
+     guidance_scale=30,
+     seed=42,
+-    pipe=None
++    pipe=None,
++    device="mlu",
+ ):
+     # Build pipeline
+     if pipe is None:
+@@ -26,9 +27,9 @@
+             "black-forest-labs/FLUX.1-dev",
+             transformer=transformer,
+             torch_dtype=torch.bfloat16
+-        ).to("cuda")
++        ).to(device)
+     else:
+-        pipe.to("cuda")
++        pipe.to(device)
+ 
+     pipe.transformer.to(torch.bfloat16)
+ 
+@@ -61,7 +62,7 @@
+             f"[IMAGE1] Detailed product shot of a clothing" \
+             f"[IMAGE2] The same cloth is worn by a model in a lifestyle setting."
+ 
+-    generator = torch.Generator(device="cuda").manual_seed(seed)
++    generator = torch.Generator(device=device).manual_seed(seed)
+ 
+     result = pipe(
+         height=size[1],

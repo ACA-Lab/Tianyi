@@ -2713,4 +2713,11 @@ RUN --mount=type=bind,source=bnb0455-diffusers_MLU590.patch,target=/tmp/bnb0455-
     && cp -a /opt/tianyi/pid/deps/diffusers "$root/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/bnb0455-diffusers_MLU590.patch
 
+RUN --mount=type=bind,source=catvton-flux_MLU590.patch,target=/tmp/catvton-flux_MLU590.patch \
+    root=/opt/tianyi/cat-tryoff-flux \
+    && curl -fsSL --retry 3 --max-time 120 \
+        "https://raw.githubusercontent.com/nftblackmagic/catvton-flux/$CAT_TRYOFF_REVISION/tryon_inference.py" \
+        -o "$root/tryon_inference.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/catvton-flux_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
