@@ -2449,6 +2449,24 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --spatialedit)
+        if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
+            [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
+            echo "MLU_CARDS must contain two distinct card indices" >&2
+            exit 2
+        fi
+        devices=(--device /dev/cambricon_ctl)
+        logical=0
+        for ordinal in "${BASH_REMATCH[@]:1}"; do
+            devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$logical"
+                --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$logical")
+            logical=$((logical + 1))
+        done
+        runtime=(-e MLU_VISIBLE_DEVICES=0,1 -e CUDA_VISIBLE_DEVICES=
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/spatialedit:/opt/tianyi/spatialedit/deps:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --lumina-mgpt)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then

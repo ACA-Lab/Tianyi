@@ -41,7 +41,7 @@ def load(config):
 
 
 @torch.inference_mode()
-def encode(pipeline, request, device, base_size):
+def encode(pipeline, request, device, base_size, *, embeddings_device="cpu"):
     with Image.open(request["image"]) as source:
         image = _dynamic_resize_from_bucket(source.convert("RGB"), basesize=base_size)
     prompt, prompt_mask = pipeline.encode_prompt_multiple_images(
@@ -57,20 +57,20 @@ def encode(pipeline, request, device, base_size):
         max_sequence_length=1024,
     )
     return image, {
-        "prompt_embeds": prompt.cpu(),
-        "prompt_embeds_mask": prompt_mask.cpu(),
-        "negative_prompt_embeds": negative.cpu(),
-        "negative_prompt_embeds_mask": negative_mask.cpu(),
+        "prompt_embeds": prompt.to(embeddings_device),
+        "prompt_embeds_mask": prompt_mask.to(embeddings_device),
+        "negative_prompt_embeds": negative.to(embeddings_device),
+        "negative_prompt_embeds_mask": negative_mask.to(embeddings_device),
     }
 
 
-def place_denoiser(pipeline, device):
+def place_denoiser(pipeline, device, *, second_device="cuda:1"):
     pipeline.vae.to(device)
     dit = pipeline.transformer
     for layer in (dit.img_in, dit.condition_embedder, dit.norm_out, dit.proj_out):
         layer.to(device)
     for index, block in enumerate(dit.double_blocks):
-        block.to(device if index < 20 else "cuda:1")
+        block.to(device if index < 20 else second_device)
 
 
 @torch.inference_mode()

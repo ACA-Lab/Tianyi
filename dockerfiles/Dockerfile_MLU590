@@ -3024,4 +3024,16 @@ RUN root=/opt/tianyi/omniconsistency \
         tokenizers==0.21.4 easydict==1.13 einops==0.8.1 protobuf==5.29.3 \
         requests==2.32.3 safetensors==0.5.2 sentencepiece==0.2.0
 
+ARG SPATIALEDIT_REVISION=8b0b3519e88a7f91213f8ad4cf079f8f27f1d91d
+RUN --mount=type=bind,source=spatialedit_MLU590.patch,target=/tmp/spatialedit.patch \
+    root=/opt/tianyi/spatialedit \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/EasonXiao-888/SpatialEdit/tar.gz/$SPATIALEDIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/License' '*/src' '*/configs/spatialedit_base_config.py' '*/validation/JD_Dog.jpeg' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/spatialedit.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.57.1 tokenizers==0.22.1 Pillow==12.3.0 numpy==1.26.4 \
+        accelerate==1.15.0 huggingface-hub==0.36.2 loguru==0.7.3 einops==0.8.2 safetensors==0.8.0
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
