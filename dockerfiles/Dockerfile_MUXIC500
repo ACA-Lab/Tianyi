@@ -1937,6 +1937,25 @@ RUN root=/opt/tianyi/latentsync \
         pycparser==2.23 python-speech-features==0.6 scenedetect==0.6.1 scikit-learn==1.7.2 scipy==1.15.3 \
         soundfile==0.13.1 soxr==0.5.0.post1 threadpoolctl==3.8.0
 
+ARG JOYHALLO_REVISION=dbbe5b2db754ff1e707bdde3fc41a23b585aea17
+ARG JOYHALLO_MEDIAPIPE_WHEEL=https://files.pythonhosted.org/packages/e5/51/aca19ea1bee36989e199a99bd1c9987b6bc334035cde49b3e6786a77de95/mediapipe-0.10.14-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+COPY joyhallo_inference.py joyhallo_sdpa.py joyhallo-muxic500.patch /tmp/
+RUN root=/opt/tianyi/joyhallo \
+    && source="JoyHallo-$JOYHALLO_REVISION" \
+    && mkdir -p "$root/xformers" "$root/xformers-0.0.29.post3+mxsdpa.dist-info" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jdh-algo/JoyHallo/tar.gz/$JOYHALLO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/joyhallo" "$source/scripts/inference.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/joyhallo-muxic500.patch \
+    && python3 /tmp/joyhallo_inference.py "$root" \
+    && mv /tmp/joyhallo_sdpa.py "$root/xformers/ops.py" \
+    && printf '%s\n' 'from . import ops' > "$root/xformers/__init__.py" \
+    && printf '%s\n' 'Metadata-Version: 2.1' 'Name: xformers' 'Version: 0.0.29.post3+mxsdpa' \
+        > "$root/xformers-0.0.29.post3+mxsdpa.dist-info/METADATA" \
+    && rm /tmp/joyhallo_inference.py /tmp/joyhallo-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        "$JOYHALLO_MEDIAPIPE_WHEEL" absl-py==2.5.0 attrs==25.3.0 audio-separator==0.17.2 onnx==1.16.2 \
+        msgpack==1.1.1 onnx2torch==1.5.14 protobuf==4.25.9 pydub==0.25.1 sounddevice==0.5.2
+
 ARG SV3D_REVISION=e8cd657656fa5d61688191730d0e03242bf4ed44
 COPY sv3d-a100.patch sv3d-muxic500.patch /tmp/
 COPY sv3d_maca.py /opt/tianyi/sv3d/

@@ -1,0 +1,11 @@
+--- a/joyhallo/models/unet_3d.py
++++ b/joyhallo/models/unet_3d.py
+@@ -560,7 +560,7 @@
+             attention_mask = attention_mask.unsqueeze(1)
+ 
+         # center input if necessary
+-        if self.config.center_input_sample:
++        if getattr(self.config, "center_input_sample", False):
+             sample = 2 * sample - 1.0
+ 
+         # time
