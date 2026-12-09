@@ -2,9 +2,11 @@
 
 Tianyi helps developers run open models on accelerator hardware and reproduce their quality evaluations. Model releases often come with different dependencies, input formats, and evaluation scripts. Tianyi packages those environments in Docker, provides Python inference entry points with examples, and keeps benchmark datasets and scoring in a separate evaluation directory. Developers can reuse the inference code in their own applications, adapt a model to another device, and compare results using the same inputs and scoring protocol.
 
-[Quick Start](#quick-start) · [Evaluation](#evaluation) · [Model Catalog](#model-catalog) · [Contributing](#contributing)
+[Quick Start](#quick-start) · [Evaluation](#evaluation) · [Supported Models](#supported-model-ecosystem) · [Contributing](#contributing)
 
-## Quick Start
+<a name="quick-start"></a>
+
+## 🚀 Quick Start
 
 Run these examples from the repository root on an NVIDIA A100 host with GPU-enabled Docker and Python 3. [Sign in to GHCR](dockerfiles/README.md) before the first pull. The launchers select the runtime image and reuse the Hugging Face cache for model weights.
 
@@ -55,7 +57,9 @@ bash tianyi/models/vggt_1b/run.sh \
   --images /outputs/view1.jpg /outputs/view2.jpg --output /outputs/cameras.npz
 ```
 
-## Evaluation
+<a name="evaluation"></a>
+
+## 📊 Evaluation
 
 Generate and score the 100-prompt [GenEval subset](evaluation/geneval/README.md) with HighRiseMixV2. Results go to `outputs/highrise_mix/geneval100/`.
 
@@ -65,9 +69,20 @@ python3 evaluation/geneval/evaluate.py --model highrise_mix
 
 To rescore the existing images in that directory, add `--score-only`. The [ImgEdit](evaluation/imgedit/README.md), [VBench I2V](evaluation/vbench_i2v/README.md), and [CO3D pose](evaluation/co3d_pose/README.md) guides show how to evaluate the other examples above.
 
-## Model Catalog
+<a name="supported-model-ecosystem"></a>
 
-Use the [A100 model catalog](docs/a100/model-catalog.csv) to find a model by name or ID. Each row lists its usage guide, Python inference and evaluation entry points, benchmark, and archived score. Interpret scores using the linked benchmark and model documentation.
+## 🧩 Supported Model Ecosystem
+
+The A100 catalog includes these model families.
+
+| Task | Models |
+| --- | --- |
+| Image generation | [Qwen-Image Q6_K](tianyi/models/quantstack_qwen_image_q6_k/README.md), [HighRiseMixV2](tianyi/models/highrise_mix/README.md) |
+| Image editing | [FLUX.2 Klein Base 4B](tianyi/models/flux2_klein_base_4b_edit/README.md), [Qwen-Image-Edit-2511 FP8](tianyi/models/qwen_image_edit_2511_fp8/README.md) |
+| Video generation | [Wan2.1 I2V](tianyi/models/wan21_lightx2v_i2v_14b/README.md), [LTX-2.3 Distilled](tianyi/models/ltx23_distilled_diffusers_i2v/README.md) |
+| 3D generation and reconstruction | [TRELLIS.2-4B](tianyi/models/trellis2_4b/README.md), [VGGT-1B](tianyi/models/vggt_1b/README.md) |
+
+Find the inference and evaluation entry points, benchmark protocols, and archived scores in the [full A100 model catalog](docs/a100/model-catalog.csv).
 
 | Platform | Setup and model examples |
 | --- | --- |
