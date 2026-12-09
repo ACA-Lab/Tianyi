@@ -149,6 +149,13 @@ HARDblend uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hardblend
 ~~~
 
+BG Visual Novel v0.3 uses the same 100 prompts and CPU seeds as A100.
+[BG Visual Novel v0.3 inference](../../tianyi/platforms/MUXI_C500/bg_visualnovel_v03/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bg_visualnovel_v03
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
