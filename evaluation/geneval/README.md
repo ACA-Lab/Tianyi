@@ -261,6 +261,13 @@ FLUX.1 Krea Dev uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_krea_dev
 ~~~
 
+Fluently XL Final uses the same 100 prompts and GPU seeds as A100.
+[Fluently XL Final inference](../../tianyi/platforms/MUXI_C500/fluently_xl_final/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model fluently_xl_final
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
