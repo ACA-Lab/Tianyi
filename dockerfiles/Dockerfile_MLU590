@@ -2632,4 +2632,11 @@ RUN --mount=type=bind,from=vidxtend_source,source=/vidxtend.tgz,target=/tmp/vidx
         kornia==0.7.4 kornia-rs==0.1.14 timm==1.0.12 scikit-image==0.25.2 scipy==1.15.3 \
         lazy-loader==0.4 networkx==3.4.2 tifffile==2025.5.10
 
+ARG LUMEN_REVISION=e0334509001d99f8e1ebdf7743640c1627e45c7e
+RUN root=/opt/tianyi/lumen && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/Lumen/tar.gz/$LUMEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth' \
+    && ln -s /opt/tianyi/kiwi-edit/decord* /opt/tianyi/pid/deps/sentencepiece* \
+        /opt/tianyi/krea2-diffsynth/deps/modelscope* "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

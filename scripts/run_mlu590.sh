@@ -2033,6 +2033,13 @@ case "${1:-}" in
             -e TRITON_CACHE_DIR=/compiler-cache/triton -e TORCHINDUCTOR_CACHE_DIR=/compiler-cache/inductor)
         shift
         ;;
+    --lumen)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/lumen:/opt/tianyi/lumen/deps:/workspace)
+        shift
+        ;;
     --vidxtend)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
