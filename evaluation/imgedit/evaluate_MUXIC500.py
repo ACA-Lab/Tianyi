@@ -143,6 +143,7 @@ def main(
             "fuse_it_kontext_lora",
             "gpt_image_edit",
             "ic_custom",
+            "leon_klein_9b_matching_pose",
             "quantstack_kontext_gguf",
             "vantage_qwen_image_edit_2511_gguf",
             "unsloth_flux2_klein_base_4b_gguf",
@@ -170,6 +171,7 @@ def main(
         if args.model in (
             "gpt_image_edit",
             "ic_custom",
+            "leon_klein_9b_matching_pose",
             "quantstack_kontext_gguf",
             "lcm_lora_sd15",
         ):

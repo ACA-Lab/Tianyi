@@ -10,4 +10,5 @@ Run the same 50 portrait and mannequin pairs on C500. [C500 inference setup](../
 
 ```sh
 python3 -m evaluation.matching_pose.evaluate_MUXIC500 --model nhathoang_klein_9b_matching_pose
+python3 -m evaluation.matching_pose.evaluate_MUXIC500 --model leon_klein_9b_matching_pose
 ```
