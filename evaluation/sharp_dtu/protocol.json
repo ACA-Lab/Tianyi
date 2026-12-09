@@ -1,0 +1,24 @@
+{
+  "dataset": {
+    "repo_id": "saic3d/dtu_training",
+    "revision": "333e084ff4deeedaf0638a2c7ba4519ba349610c",
+    "filename": "dtu_training.rar",
+    "repo_type": "dataset"
+  },
+  "source": {
+    "image": "Rectified/scan103_train/rect_016_3_r5000.png",
+    "camera": "Cameras/train/00000015_cam.txt",
+    "depth": "Depths/scan103_train/depth_map_0015.pfm"
+  },
+  "target": {
+    "image": "Rectified/scan103_train/rect_024_3_r5000.png",
+    "camera": "Cameras/train/00000023_cam.txt"
+  },
+  "files": {
+    "Rectified/scan103_train/rect_016_3_r5000.png": "f1396e0f2d885c5a78bf21938b215c438d0c84a031f2ee19be40bab71585adf4",
+    "Rectified/scan103_train/rect_024_3_r5000.png": "1def320ad52c9780e0207f69b2783320ea46ae730b7945a89d49180c39e68e7d",
+    "Cameras/train/00000015_cam.txt": "2e2cd0b6d91f67ee195c65b68d0bd066d232543c5579373446d51187fe3ab615",
+    "Cameras/train/00000023_cam.txt": "7a2e765b698ff8f1738f9d2b0f4060a2685297fbadb9408dbed2d32f00a381d1",
+    "Depths/scan103_train/depth_map_0015.pfm": "fd47af0ba8aa6733a23cdd321b8c6ede689e69fadbd98166309f8b50c39d2ca5"
+  }
+}
