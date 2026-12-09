@@ -2796,6 +2796,19 @@ RUN --mount=type=bind,source=fastvideo_MLU590.patch,target=/tmp/fastvideo_MLU590
 RUN mkdir -p /opt/tianyi/joyai-image-edit \
     && ln -s /opt/tianyi/flux2/accelerate* /opt/tianyi/imgedit/peft* /opt/tianyi/joyai-image-edit/
 
+ARG HUNYUANPORTRAIT_REVISION=48bae74f79b1ab84e84e95a0ca99d0b176781a80
+RUN --mount=type=bind,source=hunyuan-portrait_MLU590.patch,target=/tmp/hunyuan-portrait_MLU590.patch \
+    root=/opt/tianyi/hunyuanportrait && mkdir -p "$root/deps" \
+    && source="HunyuanPortrait-$HUNYUANPORTRAIT_REVISION" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Tencent-Hunyuan/HunyuanPortrait/tar.gz/$HUNYUANPORTRAIT_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" "$source/src" "$source/inference.py" \
+            "$source/config/hunyuan-portrait.yaml" "$source/LICENSE" "$source/LICENSE_MODEL" "$source/NOTICE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuan-portrait_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        onnxruntime-gpu==1.20.2 moviepy==1.0.1 proglog==0.1.10 \
+    && ln -s /opt/tianyi/kdtalker/deps/diffusers* \
+        /opt/tianyi/kiwi-edit/decord* /opt/tianyi/liveportrait/deps/imageio* "$root/deps/"
+
 ARG PUSA_V1_REVISION=8a8c4f523a0cadb94ab7c9f1e0620a4847b92991
 RUN --mount=type=bind,source=pusa-wan22_MLU590.patch,target=/tmp/pusa-wan22_MLU590.patch \
     root=/opt/tianyi/pusa-wan22 && mkdir -p "$root" \

@@ -1,0 +1,64 @@
+--- a/inference.py
++++ b/inference.py
+@@ -118,4 +118,4 @@
+-    ).to(device="cuda")
+-    
+-    motion_expression_model = HeadExpression(cfg.input_expression_dim).to('cuda')
+-    motion_headpose_model = HeadPose().to('cuda')    
++    ).to(device="mlu")
++
++    motion_expression_model = HeadExpression(cfg.input_expression_dim).to('mlu')
++    motion_headpose_model = HeadPose().to('mlu')
+@@ -124 +124 @@
+-                                  num_queries=cfg.num_queries).to(device="cuda")  
++                                  num_queries=cfg.num_queries).to(device="mlu")
+@@ -137 +137 @@
+-    image_proj = ImageProjector(cfg.num_img_tokens, cfg.num_queries, dtype=unet.dtype).to(device="cuda")      
++    image_proj = ImageProjector(cfg.num_img_tokens, cfg.num_queries, dtype=unet.dtype).to(device="mlu")
+@@ -158 +158 @@
+-    motion_expression_checkpoint = torch.load(motion_expression_checkpoint_path, map_location='cuda')
++    motion_expression_checkpoint = torch.load(motion_expression_checkpoint_path, map_location='mlu')
+@@ -160 +160 @@
+-    motion_pose_checkpoint = torch.load(motion_pose_checkpoint_path, map_location='cuda')
++    motion_pose_checkpoint = torch.load(motion_pose_checkpoint_path, map_location='mlu')
+@@ -197 +197 @@
+-    pipe = pipe.to("cuda", dtype=unet.dtype)
++    pipe = pipe.to("mlu", dtype=unet.dtype)
+@@ -200 +200 @@
+-        arcface_session = ort.InferenceSession(cfg.arcface_model_path, providers=['CUDAExecutionProvider'])
++        arcface_session = ort.InferenceSession(cfg.arcface_model_path, providers=['CPUExecutionProvider'])
+@@ -208,2 +208,2 @@
+-    ref_img = sample['ref_img'].unsqueeze(0).to('cuda')
+-    transformed_images = sample['transformed_images'].unsqueeze(0).to('cuda')
++    ref_img = sample['ref_img'].unsqueeze(0).to('mlu')
++    transformed_images = sample['transformed_images'].unsqueeze(0).to('mlu')
+@@ -229,4 +229,4 @@
+-        driven_video = driven_images[idx:idx+batch].to('cuda')
+-        motion_pose_image = motion_pose_images[idx:idx+batch].to('cuda')
+-        motion_face_image = motion_face_images[idx:idx+batch].to('cuda')
+-        pose_cond_tensor = dwpose_images[idx:idx+batch].to('cuda')
++        driven_video = driven_images[idx:idx+batch].to('mlu')
++        motion_pose_image = motion_pose_images[idx:idx+batch].to('mlu')
++        motion_face_image = motion_face_images[idx:idx+batch].to('mlu')
++        pose_cond_tensor = dwpose_images[idx:idx+batch].to('mlu')
+@@ -239,2 +239,2 @@
+-        motion_bucket_id_head = torch.IntTensor([motion_bucket_id_head]).to('cuda')
+-        motion_bucket_id_exp = torch.IntTensor([motion_bucket_id_exp]).to('cuda')
++        motion_bucket_id_head = torch.IntTensor([motion_bucket_id_head]).to('mlu')
++        motion_bucket_id_exp = torch.IntTensor([motion_bucket_id_exp]).to('mlu')
+--- a/src/dataset/utils.py
++++ b/src/dataset/utils.py
+@@ -123 +123 @@
+-    def __init__(self, pt_path='checkpoints/yolov5m-face.pt', confThreshold=0.5, nmsThreshold=0.45, device='cuda'):
++    def __init__(self, pt_path='checkpoints/yolov5m-face.pt', confThreshold=0.5, nmsThreshold=0.45, device='mlu'):
+@@ -129 +129 @@
+-        self.test_device = torch.device(device if torch.cuda.is_available() else "cpu")
++        self.test_device = torch.device(device)
+@@ -279 +279 @@
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+--- a/src/pipelines/hunyuan_svd_pipeline.py
++++ b/src/pipelines/hunyuan_svd_pipeline.py
+@@ -327 +327 @@
+-        device = "cuda",
++        device = "mlu",
