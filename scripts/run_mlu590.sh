@@ -2047,6 +2047,12 @@ case "${1:-}" in
             -e TRITON_CACHE_DIR=/compiler-cache/triton -e TORCHINDUCTOR_CACHE_DIR=/compiler-cache/inductor)
         shift
         ;;
+    --photomaker-v2)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e OMP_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/photomaker:/opt/tianyi/liveportrait/deps:/workspace)
+        shift
+        ;;
     --lumen)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false

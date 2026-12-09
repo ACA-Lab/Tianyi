@@ -2642,4 +2642,11 @@ RUN root=/opt/tianyi/lumen && mkdir -p "$root/deps" \
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/firered-quanto \
     optimum-quanto==0.2.7 ftfy==6.3.1
 
+ARG PHOTOMAKER_REVISION=060b4fcb10b76a4554edf565d6106b7e36c968f0
+RUN root=/opt/tianyi/photomaker && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/PhotoMaker/tar.gz/$PHOTOMAKER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/photomaker' \
+    && sed -i '/^        resume_download = kwargs.pop(/d; /^                resume_download=resume_download,$/d' \
+        "$root/photomaker/pipeline.py"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
