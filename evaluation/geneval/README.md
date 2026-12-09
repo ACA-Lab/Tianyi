@@ -275,6 +275,13 @@ Fluently XL v4 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fluently_xl_v4
 ~~~
 
+Bria FIBO uses the same 100 prompts and GPU seeds as A100.
+[Bria FIBO inference](../../tianyi/platforms/MUXI_C500/bria_fibo/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bria_fibo
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
