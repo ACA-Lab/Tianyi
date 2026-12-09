@@ -347,6 +347,7 @@ def main():
             "tron_legacy_diffusion",
             "twinflow_z_image_turbo",
             "umeairt_flux_modern_pixel_art",
+            "unico_castagna_2",
             "valorant_diffusion",
             "vintedois_diffusion_v0_1",
             "vishu_the_cat",
@@ -436,6 +437,7 @@ def main():
         "hidream_o1_fp8",
         "jayn7_z_image_q4_k_s",
         "trinart_derrida",
+        "unico_castagna_2",
         "waifu_diffusion_v1_4",
         "xinsir_depth_sdxl",
     )

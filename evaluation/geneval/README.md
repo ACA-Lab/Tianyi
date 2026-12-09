@@ -48,6 +48,14 @@ SDXL StickerSheet uses the frozen GenEval100 prompts and scored 0.33750 on C500.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_sticker_sheet
 ~~~
 
+Unico Castagna 2.0 generates one image for each of the 100 prompts with
+the same checkpoint and CPU seeds as A100.
+[Unico inference](../../tianyi/platforms/MUXI_C500/unico_castagna_2/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model unico_castagna_2
+~~~
+
 Build the shared image using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md), then run:
 
 ```sh
