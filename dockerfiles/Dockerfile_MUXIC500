@@ -2045,3 +2045,14 @@ RUN . /tmp/video-sources.env \
         | tar -xz -C "$root" --strip-components=1 --wildcards \
             '*/single_inference_ti2v.py' '*/allegro/models' '*/allegro/pipelines' '*/LICENSE.txt' '*/NOTICE' \
     && rm /tmp/video-sources.env
+
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && mkdir -p /opt/phymotion \
+    && curl -fsSL --retry 3 "https://codeload.github.com/h6kplus/PhyMotion/tar.gz/$PHYMOTION_REVISION" \
+        | tar -xz -C /opt/phymotion --strip-components=1 --wildcards \
+            '*/LICENSE' '*/configs' '*/pipeline' '*/scripts' '*/utils' '*/wan' \
+    && rm /tmp/video-sources.env \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/phymotion-deps \
+        accelerate==1.13.0 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        PyYAML==6.0.3 ftfy==6.3.1 wcwidth==0.9.4

@@ -183,6 +183,12 @@ Mochi 1 Preview decodes 79 frames at 848 × 480 and 30 fps for each prompt. The 
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model mochi_1_preview
 ~~~
 
+PhyMotion Causal Forcing generates 45 frames at 832 × 480 and 16 fps for each prompt. The C500 scorer evaluates all 16 dimensions using the same prompts and seeds as A100. [PhyMotion inference](../../tianyi/platforms/MUXI_C500/phymotion_causal_forcing/README.md)
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model phymotion_causal_forcing
+~~~
+
 HunyuanVideo 1.5 LightX2V generates 81 frames at 848 × 480 and 16 fps. It uses the same 15 prompts and seeds on both platforms. The archived C500 score was 0.792352. [HunyuanVideo 1.5 LightX2V inference](../../tianyi/platforms/MUXI_C500/hunyuan_video15_lightx2v_distill/README.md)
 
 ~~~sh
