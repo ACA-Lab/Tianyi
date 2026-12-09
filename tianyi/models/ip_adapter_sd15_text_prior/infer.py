@@ -5,7 +5,6 @@ from types import SimpleNamespace
 
 import torch
 from diffusers import (
-    AutoencoderKL,
     DDIMScheduler,
     KandinskyV22PriorPipeline,
     StableDiffusionPipeline,
@@ -13,11 +12,12 @@ from diffusers import (
 from huggingface_hub import snapshot_download
 from ip_adapter import IPAdapter
 
+from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
-    vae = AutoencoderKL.from_pretrained(
+def load_pipeline(config, *, configure=None):
+    vae = Float32Decoder.from_pretrained(
         snapshot_download(**config["vae"]), local_files_only=True
     ).to(dtype=torch.float16)
     pipe = StableDiffusionPipeline.from_pretrained(
@@ -41,6 +41,10 @@ def load_pipeline(config):
         str(checkpoint / config["weight"]),
         "cuda:0",
     )
+    pipe.vae.float()
+    pipe.vae.register_to_config(force_upcast=False)
+    if configure is not None:
+        configure(pipe)
 
     def generate(prompt, *, generator, **sampling):
         seed = generator.initial_seed()

@@ -393,6 +393,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model rockerboo_flux_srpo
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image_turbo_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model unsloth_z_image_q8
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ip_adapter_sd15_text_prior
 ```
 
 [TwinFlow Z-Image-Turbo on C500](../../tianyi/platforms/MUXI_C500/twinflow_z_image_turbo/README.md) uses the native four-step UnifiedSampler for the 100 paired GenEval prompts.

@@ -2144,3 +2144,14 @@ RUN root=/opt/tianyi/davis-pose && source="comfyui_controlnet_aux-$DWPOSE_AUX_RE
     && rm /tmp/dwpose.tar.gz \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
+
+COPY ip-adapter.env /tmp/
+RUN . /tmp/ip-adapter.env \
+    && root=/opt/tianyi/ip-adapter \
+    && source="https://raw.githubusercontent.com/tencent-ailab/IP-Adapter/$IP_ADAPTER_REVISION" \
+    && mkdir -p "$root/ip_adapter" \
+    && for file in __init__.py ip_adapter.py utils.py attention_processor.py resampler.py; do \
+        curl -fsSL --retry 3 "$source/ip_adapter/$file" -o "$root/ip_adapter/$file" || exit 1; \
+    done \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE" \
+    && rm /tmp/ip-adapter.env

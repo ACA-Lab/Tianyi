@@ -156,6 +156,7 @@ def main():
             "inkpunk_diffusion",
             "iso_cities",
             "itercomp",
+            "ip_adapter_sd15_text_prior",
             "japanese_stable_diffusion",
             "juggernaut_x_v10",
             "juggernaut_xl_lightning",
