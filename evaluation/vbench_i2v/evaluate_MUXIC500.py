@@ -29,6 +29,7 @@ def main():
             "mova_360p",
             "phantom_wan_1_3b",
             "remade_deflate",
+            "seine",
             "skyreels_v2_i2v_540p_q3_k_s",
             "stable_video_diffusion_img2vid",
             "stable_video_diffusion_xt",

@@ -8,8 +8,10 @@
 +    if args.seed is not None:
          torch.manual_seed(args.seed)
      torch.set_grad_enabled(False)
-@@ -232,3 +232,3 @@
+@@ -232,4 +232,4 @@
      video_ = ((video_clip * 0.5 + 0.5) * 255).add_(0.5).clamp_(0, 255).to(dtype=torch.uint8).cpu().permute(0, 2, 3, 1)
 -    save_video_path = os.path.join(args.save_path,  prompt_base+ '.mp4')
+-    torchvision.io.write_video(save_video_path, video_, fps=8)
 +    save_video_path = output_path or os.path.join(args.save_path, prompt_base + '.mp4')
-     torchvision.io.write_video(save_video_path, video_, fps=8)
++    torchvision.io.write_video(save_video_path, video_, fps=8, options={"crf": "23"})
+     print(f'save in {save_video_path}')

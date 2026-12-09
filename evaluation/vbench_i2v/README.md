@@ -63,6 +63,12 @@ Allegro TI2V uses the same first-frame inputs, prompts and seeds as A100. It gen
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model allegro_ti2v
 ```
 
+SEINE uses the first reference frame and generates 16 frames at 8 fps for each of the 15 VBench pairs. The evaluator runs the ten judges on C500. [SEINE inference](../../tianyi/platforms/MUXI_C500/seine/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model seine
+```
+
 MOVA-360p generates 193 video frames and a synchronized audio track for each reference image and prompt. The ten VBench I2V dimensions score the video stream. [MOVA inference](../../tianyi/platforms/MUXI_C500/mova_360p/README.md)
 
 ```sh

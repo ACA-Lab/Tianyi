@@ -31,5 +31,6 @@
     "do_classifier_free_guidance": true,
     "mask_type": "first1",
     "use_mask": true
-  }
+  },
+  "vbench_i2v_expected_frames": 16
 }
