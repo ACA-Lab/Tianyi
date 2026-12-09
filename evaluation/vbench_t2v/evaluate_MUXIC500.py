@@ -15,6 +15,7 @@ FRAMES = {
     "animatediff_motion_v14": 8,
     "anyflow_far_wan_14b": 81,
     "bernini_r_1_3b_diffusers": 81,
+    "calcuis_mochi_fp8": 25,
     "cinescale_1_3b": 17,
     "cogvideox_disney_3000": 49,
     "cogvideox_fun_v11_reward_loras": 49,
@@ -53,6 +54,7 @@ FRAMES = {
 METRICS = {
     "alice_t2v_14b_moe": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
     "bernini_r_1_3b_diffusers": "vbench_macro_mean_16_proxy_15prompts_1of5",
+    "calcuis_mochi_fp8": "vbench_macro_mean_16dims_T2V_proxy_15prompts_25f_512sq_30step",
     "cinescale_1_3b": "vbench_macro_mean_16_proxy_17f_1of5",
     "cogvideox_fun_v15_5b_inp": "vbench_macro_mean_16",
     "cogvideox_fun_v15_hps21": "vbench_macro_mean_16",
@@ -81,6 +83,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "animatediff_lightning_8step",
         "animatediff_motion_v14",
         "bernini_r_1_3b_diffusers",
+        "calcuis_mochi_fp8",
         "cinescale_1_3b",
         "cogvideox_disney_3000",
         "davinci_magihuman_fp8",

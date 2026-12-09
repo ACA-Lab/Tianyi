@@ -272,3 +272,10 @@ all 81 frames in each of the 15 clips.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b_q3_k_s
 ```
+
+calcuis Mochi FP8 produces 25 frames at 512 × 512 for each fixed prompt.
+The CPU scorer reports all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model calcuis_mochi_fp8
+```

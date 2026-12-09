@@ -26,7 +26,7 @@ def encode_rgb(files, output):
             writer.append_data(np.asarray(frame.convert("RGB")))
 
 
-if __name__ == "__main__":
+def main(*, extra_server_args=()):
     run_text_workflow(
         Path(__file__).resolve().parent,
         "6",
@@ -35,4 +35,9 @@ if __name__ == "__main__":
         seed_field="seed",
         save_node="28",
         encode=encode_rgb,
+        extra_server_args=extra_server_args,
     )
+
+
+if __name__ == "__main__":
+    main()
