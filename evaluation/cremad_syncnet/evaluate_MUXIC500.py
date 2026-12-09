@@ -5,7 +5,8 @@ import os
 import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+from evaluation.cremad_syncnet.evaluate import MODELS, ROOT
+
 # Limit x264 to the AVX2 path used for the C500 replay of these clips.
 X264_AVX2 = frozenset(
     """
@@ -22,12 +23,13 @@ X264_AVX2 = frozenset(
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/latentsync/cremad-muxic500"
-    )
+    parser.add_argument("--variant", choices=MODELS, default="bytedance")
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
+    model, _ = MODELS[args.variant]
+    output = args.output_dir or ROOT / "outputs" / model / "cremad-muxic500"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     launcher = ROOT / "scripts/run_muxic500.sh"
     if not args.score_only:
         subprocess.run(
@@ -45,7 +47,7 @@ def main():
         )
         subprocess.run(
             [
-                ROOT / "tianyi/platforms/MUXI_C500/latentsync/run.sh",
+                ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh",
                 "--requests",
                 "/outputs/requests.jsonl",
             ],
@@ -56,18 +58,17 @@ def main():
         "/opt/tianyi/latentsync:/opt/tianyi/latentsync/deps:/opt/tianyi/transformers-4.51:"
         "/opt/tianyi/vace-preview:/opt/tianyi/gigatime/deps:/opt/tianyi/da3:/opt/tianyi/stream-diffvsr/deps"
     )
-    subprocess.run(
-        [
-            launcher,
+    if args.variant == "chunyu":
+        score = ("--cpu", "-m", "evaluation.cremad_syncnet.score", "--device", "cpu")
+    else:
+        score = (
             "--bash",
             "-c",
             'export PATH="/opt/maca/ffmpeg/bin:$PATH"; '
             'export LD_LIBRARY_PATH="/opt/maca/ffmpeg/lib:/opt/maca/ffmpeg/thirdparty/lib:$LD_LIBRARY_PATH"; '
             "exec python3 -B -m evaluation.cremad_syncnet.score",
-        ],
-        check=True,
-        env=env,
-    )
+        )
+    subprocess.run([launcher, *score], check=True, env=env)
 
 
 if __name__ == "__main__":
