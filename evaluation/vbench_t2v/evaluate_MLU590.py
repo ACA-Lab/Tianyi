@@ -38,6 +38,7 @@ RUNTIMES = {
     "remade_pixar": "--vbench-cpu",
     "sana_video_2b_720p": "--vbench-t2v",
     "show_1_base": "--vbench-t2v",
+    "stepvideo_t2v": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",

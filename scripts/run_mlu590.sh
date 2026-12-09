@@ -2366,6 +2366,30 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
+    --stepvideo-t2v)
+        IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1,2,3}"
+        if [[ "${#cards[@]}" -ne 4 ]]; then
+            echo "MLU_CARDS must contain four card indices in ascending order" >&2
+            exit 2
+        fi
+        devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
+        previous=-1
+        for index in "${!cards[@]}"; do
+            ordinal=${cards[$index]}
+            if [[ ! "$ordinal" =~ ^(0|[1-9][0-9]*)$ || "$ordinal" -le "$previous" ]]; then
+                echo "MLU_CARDS must contain four card indices in ascending order" >&2
+                exit 2
+            fi
+            devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$index"
+                --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$index")
+            previous=$ordinal
+        done
+        runtime=(-e MLU_VISIBLE_DEVICES=0,1,2,3 -e CUDA_VISIBLE_DEVICES=
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/stepvideo-t2v:/opt/tianyi/stepvideo-t2v/deps:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/workspace)
+        shift
+        ;;
     --vbench-t2v-native-amt)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)

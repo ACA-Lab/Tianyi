@@ -1,0 +1,147 @@
+--- a/xfuser/__init__.py
++++ b/xfuser/__init__.py
+@@ -1,26 +1,4 @@
+-from xfuser.model_executor.pipelines import (
+-    xFuserPixArtAlphaPipeline,
+-    xFuserPixArtSigmaPipeline,
+-    xFuserStableDiffusion3Pipeline,
+-    xFuserFluxPipeline,
+-    xFuserLattePipeline,
+-    xFuserHunyuanDiTPipeline,
+-    xFuserCogVideoXPipeline,
+-    xFuserConsisIDPipeline,
+-)
+-from xfuser.config import xFuserArgs, EngineConfig
+-from xfuser.parallel import xDiTParallel
+-
+-__all__ = [
+-    "xFuserPixArtAlphaPipeline",
+-    "xFuserPixArtSigmaPipeline",
+-    "xFuserStableDiffusion3Pipeline",
+-    "xFuserFluxPipeline",
+-    "xFuserLattePipeline",
+-    "xFuserHunyuanDiTPipeline",
+-    "xFuserCogVideoXPipeline",
+-    "xFuserConsisIDPipeline",
+-    "xFuserArgs",
+-    "EngineConfig",
+-    "xDiTParallel",
+-]
++# M001966 uses only the distributed and StepVideo tensor-parallel helpers.  The
++# upstream root eagerly imports unrelated video pipelines whose optional model
++# families are not part of this model's closure.
++__all__ = []
+--- a/xfuser/core/__init__.py
++++ b/xfuser/core/__init__.py
+@@ -1,9 +1,3 @@
+-from .cache_manager import CacheManager
+-from .long_ctx_attention import xFuserLongContextAttention
+-from .utils import gpu_timer_decorator
+-
+-__all__ = [
+-    "CacheManager",
+-    "xFuserLongContextAttention",
+-    "gpu_timer_decorator",
+-]
++# Keep optional yunchang/ring-attention imports lazy for the StepVideo TP-only
++# route.  M001966 uses Ulysses=1 and the tensors are replicated for all ranks.
++__all__ = []
+--- a/xfuser/core/distributed/group_coordinator.py
++++ b/xfuser/core/distributed/group_coordinator.py
+@@ -131,6 +131,8 @@
+ 
+         if torch.cuda.is_available():
+             self.device = torch.device(f"cuda:{local_rank}")
++        elif hasattr(torch, "mlu") and torch.mlu.is_available():
++            self.device = torch.device(f"mlu:{local_rank}")
+         else:
+             self.device = torch.device("cpu")
+ 
+@@ -694,6 +696,8 @@
+ 
+         if torch.cuda.is_available():
+             self.device = torch.device(f"cuda:{local_rank}")
++        elif hasattr(torch, "mlu") and torch.mlu.is_available():
++            self.device = torch.device(f"mlu:{local_rank}")
+         else:
+             self.device = torch.device("cpu")
+ 
+--- a/xfuser/core/distributed/parallel_state.py
++++ b/xfuser/core/distributed/parallel_state.py
+@@ -217,7 +217,10 @@
+             world_size=world_size,
+             rank=rank,
+         )
+-        torch.cuda.set_device(torch.distributed.get_rank() % torch.cuda.device_count())
++        if torch.cuda.is_available():
++            torch.cuda.set_device(torch.distributed.get_rank() % torch.cuda.device_count())
++        elif hasattr(torch, "mlu") and torch.mlu.is_available():
++            torch.mlu.set_device(torch.distributed.get_rank() % torch.mlu.device_count())
+     # set the local rank
+     # local_rank is not available in torch ProcessGroup,
+     # see https://github.com/pytorch/pytorch/issues/122816
+--- a/xfuser/envs.py
++++ b/xfuser/envs.py
+@@ -42,7 +42,7 @@
+ variables: Dict[str, Callable[[], Any]] = {
+     # ================== Other Vars ==================
+     # used in version checking
+-    "CUDA_VERSION": lambda: version.parse(torch.version.cuda),
++    "CUDA_VERSION": lambda: version.parse(torch.version.cuda) if torch.version.cuda else None,
+     "TORCH_VERSION": lambda: version.parse(
+         version.parse(torch.__version__).base_version
+     ),
+@@ -67,17 +67,13 @@
+ 
+     def check_flash_attn(self):
+         try:
+-            device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+-            gpu_name = torch.cuda.get_device_name(device)
+-            if "Turing" in gpu_name or "Tesla" in gpu_name or "T4" in gpu_name:
++            if not torch.cuda.is_available():
+                 return False
+-            else:
+-                from flash_attn import flash_attn_func
+-                from flash_attn import __version__
+-
+-                if __version__ < "2.6.0":
+-                    raise ImportError(f"install flash_attn >= 2.6.0")
+-                return True
++            from flash_attn import flash_attn_func  # noqa: F401
++            from flash_attn import __version__
++            if __version__ < "2.6.0":
++                raise ImportError("install flash_attn >= 2.6.0")
++            return True
+         except ImportError:
+             logger.warning(
+                 f'Flash Attention library "flash_attn" not found, '
+--- a/xfuser/model_executor/models/__init__.py
++++ b/xfuser/model_executor/models/__init__.py
+@@ -1,5 +1,2 @@
+-from .base_model import xFuserModelBaseWrapper
+-
+-__all__ = [
+-    "xFuserModelBaseWrapper"
+-]
+\ No newline at end of file
++# Only the StepVideo custom model is in M001966's import closure.
++__all__ = []
+--- a/xfuser/model_executor/models/customized/step_video_t2v/attentions.py
++++ b/xfuser/model_executor/models/customized/step_video_t2v/attentions.py
+@@ -1,6 +1,7 @@
+ import torch
+ import torch.nn as nn
+ from einops import rearrange
++from xfuser.core.distributed.parallel_state import get_sequence_parallel_world_size
+ 
+ try:
+     from xfuser.core.long_ctx_attention import xFuserLongContextAttention
+@@ -53,6 +54,8 @@
+             causal=False,
+             **kwargs
+     ):
++        if get_sequence_parallel_world_size() == 1:
++            return self.torch_attn_func(q, k, v, causal=causal, **kwargs)
+         assert xFuserLongContextAttention is not None;
+         'to use sequence parallel attention, xFuserLongContextAttention should be imported...'
+         hybrid_seq_parallel_attn = xFuserLongContextAttention()

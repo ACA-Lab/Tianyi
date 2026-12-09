@@ -2853,4 +2853,14 @@ RUN --mount=type=bind,source=skyreels-v3-a2v_MLU590.patch,target=/tmp/skyreels-a
         ftfy==6.3.1 huggingface-hub==0.36.2 \
     && ln -s /opt/tianyi/longcat-avatar/deps/accelerate* /opt/tianyi/longcat-avatar/deps/peft* "$root/deps/"
 
+ARG STEPVIDEO_T2V_REVISION=675e08c0dd08aaf60b4da1a2ce57e9bd0d8af31c
+RUN --mount=type=bind,source=stepvideo-t2v_MLU590.patch,target=/tmp/stepvideo-t2v.patch \
+    --mount=type=bind,source=stepvideo-xfuser_MLU590.patch,target=/tmp/stepvideo-xfuser.patch \
+    root=/opt/tianyi/stepvideo-t2v && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/stepfun-ai/Step-Video-T2V/tar.gz/$STEPVIDEO_T2V_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/api' '*/stepvideo' \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" xfuser==0.4.2rc2 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/stepvideo-t2v.patch \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/stepvideo-xfuser.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

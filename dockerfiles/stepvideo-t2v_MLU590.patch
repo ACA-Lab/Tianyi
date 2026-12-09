@@ -1,0 +1,338 @@
+--- a/stepvideo/diffusion/video_pipeline.py
++++ b/stepvideo/diffusion/video_pipeline.py
+@@ -15,6 +15,13 @@
+ from stepvideo.utils import VideoProcessor
+ 
+ 
++def _empty_device_cache(device):
++    if device.type == "mlu":
++        torch.mlu.empty_cache()
++    elif device.type == "cuda":
++        torch.cuda.empty_cache()
++
++
+ def call_api_gen(url, api, port=8080):
+     url =f"http://{url}:{port}/{api}-api"
+     import aiohttp
+@@ -303,6 +310,12 @@
+                 
+                 progress_bar.update()
+ 
++        # Free every TP shard before the separate native VAE API uses its GPU.
++        self.transformer.cpu()
++        _empty_device_cache(device)
++        if torch.distributed.is_initialized():
++            torch.distributed.barrier()
++
+         if not torch.distributed.is_initialized() or int(torch.distributed.get_rank())==0:
+             if not output_type == "latent":
+                 video = self.decode_vae(latents)
+@@ -319,4 +332,4 @@
+             return StepVideoPipelineOutput(video=video)
+         
+ 
+-        
+\ No newline at end of file
++        
+--- a/stepvideo/parallel.py
++++ b/stepvideo/parallel.py
+@@ -1,13 +1,37 @@
+ import torch.distributed as dist
+ import xfuser
+ import torch
++import os
++
++
++def _device_backend():
++    backend = os.environ.get("M001966_DIST_BACKEND", "cncl")
++    device_type = os.environ.get("M001966_DEVICE_TYPE", "mlu")
++    return backend, device_type
++
++
++def _set_local_device(local_rank, device_type):
++    if device_type == "mlu":
++        import torch_mlu  # noqa: F401
++        torch.mlu.set_device(local_rank)
++    elif device_type == "cuda":
++        torch.cuda.set_device(local_rank)
++    elif device_type == "cpu":
++        return
++    else:
++        raise ValueError(f"unsupported device type: {device_type}")
+ 
+ 
+ def initialize_parall_group(ring_degree, ulysses_degree, tensor_parallel_degree):
+-    dist.init_process_group("nccl")
++    backend, device_type = _device_backend()
++    local_rank = int(os.environ.get("LOCAL_RANK", dist.get_rank() if dist.is_initialized() else 0))
++    _set_local_device(local_rank, device_type)
++    dist.init_process_group(backend)
+     xfuser.core.distributed.init_distributed_environment(
+         rank=dist.get_rank(), 
+-        world_size=dist.get_world_size()
++        world_size=dist.get_world_size(),
++        local_rank=local_rank,
++        backend=backend,
+     )
+     
+     xfuser.core.distributed.initialize_model_parallel(
+@@ -15,8 +39,8 @@
+         ring_degree=ring_degree,
+         ulysses_degree=ulysses_degree,
+         tensor_parallel_degree=tensor_parallel_degree,
++        backend=backend,
+     )
+-    torch.cuda.set_device(dist.get_rank())
+ 
+ def get_parallel_group():
+     return xfuser.core.distributed.get_world_group()
+@@ -44,4 +68,4 @@
+         
+         return output
+      
+-    return wrapTheFunction
+\ No newline at end of file
++    return wrapTheFunction
+--- a/stepvideo/text_encoder/__init__.py
++++ b/stepvideo/text_encoder/__init__.py
+@@ -9,12 +9,13 @@
+     '2.5': 'liboptimus_ths-torch2.5-cu124.cpython-310-x86_64-linux-gnu.so',
+ }
+ 
+-try:
+-    args = parse_args()
+-    version = '.'.join(torch.__version__.split('.')[:2])
+-    if version in accepted_version:
+-        torch.ops.load_library(os.path.join(args.model_dir, f'lib/{accepted_version[version]}'))
+-    else:
+-        raise ValueError("Not supported torch version for liboptimus")
+-except Exception as err:
+-    print(err)
++if torch.cuda.is_available():
++    try:
++        args = parse_args()
++        version = '.'.join(torch.__version__.split('.')[:2])
++        if version in accepted_version:
++            torch.ops.load_library(os.path.join(args.model_dir, f'lib/{accepted_version[version]}'))
++        else:
++            raise ValueError("Not supported torch version for liboptimus")
++    except Exception as err:
++        print(err)
+--- a/stepvideo/text_encoder/flashattention.py
++++ b/stepvideo/text_encoder/flashattention.py
+@@ -11,9 +11,19 @@
+ # copies or substantial portions of the Software.
+ # ==============================================================================
+ import torch
++import torch.nn.functional as F
+ 
+ def flash_attn_func(q, k, v, dropout_p=0.0, softmax_scale=None, causal=True,
+                     return_attn_probs=False, tp_group_rank=0, tp_group_size=1):
++    if q.device.type != "cuda" or not hasattr(torch.ops, "Optimus"):
++        if return_attn_probs:
++            raise RuntimeError("SDPA fallback does not return attention probabilities")
++        q, k, v = (x.transpose(1, 2) for x in (q, k, v))
++        output = F.scaled_dot_product_attention(
++            q, k, v, dropout_p=dropout_p, is_causal=causal,
++            scale=softmax_scale,
++        )
++        return output.transpose(1, 2)
+     softmax_scale = q.size(-1) ** (-0.5) if softmax_scale is None else softmax_scale
+     return torch.ops.Optimus.fwd(q, k, v, None, dropout_p, softmax_scale, causal, return_attn_probs, None, tp_group_rank, tp_group_size)[0]
+ 
+--- a/stepvideo/text_encoder/stepllm.py
++++ b/stepvideo/text_encoder/stepllm.py
+@@ -287,7 +287,7 @@
+     @torch.no_grad
+     def forward(self, prompts, with_mask=True, max_length=None):
+         self.device = next(self.text_encoder.parameters()).device
+-        with torch.no_grad(), torch.cuda.amp.autocast(dtype=torch.bfloat16):
++        with torch.no_grad(), torch.autocast(device_type=self.device.type, dtype=torch.bfloat16):
+             if type(prompts) is str:
+                 prompts = [prompts]
+             
+--- a/stepvideo/utils/utils.py
++++ b/stepvideo/utils/utils.py
+@@ -9,9 +9,13 @@
+     random.seed(seed)
+     np.random.seed(seed)
+     torch.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
+-    torch.backends.cudnn.deterministic = True
+-    torch.backends.cudnn.benchmark = False
++    if torch.cuda.is_available():
++        torch.cuda.manual_seed_all(seed)
++    if hasattr(torch, "mlu") and torch.mlu.is_available():
++        torch.mlu.manual_seed_all(seed)
++    if hasattr(torch.backends, "cudnn"):
++        torch.backends.cudnn.deterministic = True
++        torch.backends.cudnn.benchmark = False
+ 
+ 
+ class EmptyInitOnDevice(torch.overrides.TorchFunctionMode):
+--- a/stepvideo/utils/video_process.py
++++ b/stepvideo/utils/video_process.py
+@@ -28,7 +28,16 @@
+             "-vf", "atadenoise=0a=0.1:0b=0.1:1a=0.1:1b=0.1",  # denoise
+         ]
+    
+-        with imageio.get_writer(output_filename, fps=fps, codec=codec, ffmpeg_params=ffmpeg_params) as vid_writer:
++        # A100 output metadata identifies FFmpeg 7.0.x.  Pin the same v2
++        # FFMPEG plugin explicitly instead of letting the MLU image's PyAV
++        # package win plugin selection.
++        with imageio.get_writer(
++            output_filename,
++            format="FFMPEG",
++            fps=fps,
++            codec=codec,
++            ffmpeg_params=ffmpeg_params,
++        ) as vid_writer:
+             for img_array in video_array:
+                 vid_writer.append_data(img_array)   
+         
+@@ -47,4 +56,4 @@
+             video_array = self.crop2standard540p(video_array)
+ 
+         self.save_imageio_video(video_array, video_path)
+-        print(f"Saved the generated video in {video_path}")
+\ No newline at end of file
++        print(f"Saved the generated video in {video_path}")
+--- a/api/call_remote_server.py
++++ b/api/call_remote_server.py
+@@ -8,8 +8,26 @@
+ import argparse
+ 
+ 
+-device = f'cuda:{torch.cuda.device_count()-1}'
+-torch.cuda.set_device(device)
++def _runtime_device():
++    device_type = os.environ.get("M001966_DEVICE_TYPE", "mlu")
++    if device_type == "mlu":
++        import torch_mlu  # noqa: F401
++        return torch.device(f"mlu:{int(os.environ.get('M001966_API_DEVICE_INDEX', '3'))}")
++    if device_type == "cuda":
++        return torch.device(f"cuda:{torch.cuda.device_count() - 1}")
++    if device_type == "cpu":
++        return torch.device("cpu")
++    raise ValueError(f"unsupported device type: {device_type}")
++
++
++def _empty_device_cache(device):
++    if device.type == "mlu":
++        torch.mlu.empty_cache()
++    elif device.type == "cuda":
++        torch.cuda.empty_cache()
++
++
++device = _runtime_device()
+ dtype = torch.bfloat16
+ 
+ def parsed_args():
+@@ -38,7 +56,7 @@
+             z_channels=z_channels,
+             model_path=model_path,
+             version=version,
+-        ).to(dtype).to(device).eval()
++        ).to(dtype).cpu().eval()
+         print("Inintialized vae...")
+         return model
+  
+@@ -47,13 +65,20 @@
+             try:
+                 dtype = next(self.vae.parameters()).dtype
+                 device = next(self.vae.parameters()).device
++                self.vae.to(globals()["device"])
++                device = globals()["device"]
+                 samples = self.vae.decode(samples.to(dtype).to(device) / self.scale_factor)
++                self.vae.cpu()
++                _empty_device_cache(globals()["device"])
+                 if hasattr(samples,'sample'):
+                     samples = samples.sample
+                 return samples
+-            except:
+-                torch.cuda.empty_cache()
+-                return None
++            except Exception as err:
++                import traceback
++                traceback.print_exc()
++                print(f'Native VAE decode failed: {err}',flush=True)
++                _empty_device_cache(globals()["device"])
++                raise
+ 
+ lock = threading.Lock()
+ class VAEapi(Resource):
+@@ -82,22 +107,40 @@
+     def __init__(self, llm_dir, clip_dir):
+         self.text_encoder = self.build_llm(llm_dir)
+         self.clip = self.build_clip(clip_dir)
++        self.embedding_cache = {}
+         
+     def build_llm(self, model_dir):
+         from stepvideo.text_encoder.stepllm import STEP1TextEncoder
+-        text_encoder = STEP1TextEncoder(model_dir, max_length=320).to(dtype).to(device).eval()
++        text_encoder = STEP1TextEncoder(model_dir, max_length=320).to(dtype).cpu().eval()
+         print("Inintialized text encoder...")
++        # Native 19B BF16 StepLLM shares the API GPU with a DiT shard.
++        # Keep original layers on CPU and transfer only the executing block.
++        handles=[]
++        def pre(module, inputs):module.to(device)
++        def post(module, inputs, outputs):
++            module.cpu()
++            return outputs
++        for block in text_encoder.text_encoder.transformer.layers:
++            handles.append(block.register_forward_pre_hook(pre))
++            handles.append(block.register_forward_hook(post))
++        text_encoder._cpu_offload_handles=handles
+         return text_encoder
+         
+     def build_clip(self, model_dir):
+         from stepvideo.text_encoder.clip import HunyuanClip
+-        clip = HunyuanClip(model_dir, max_length=77).to(device).eval()
++        clip = HunyuanClip(model_dir, max_length=77).cpu().eval()
+         print("Inintialized clip encoder...")
+         return clip
+  
+     def embedding(self, prompts, *args, **kwargs):
++        key=tuple(prompts) if not isinstance(prompts,str) else (prompts,)
++        if key in self.embedding_cache:
++            print("Exact eval conditioning cache hit",flush=True)
++            return self.embedding_cache[key]
+         with torch.no_grad():
+             try:
++                self.text_encoder.text_encoder.tok_embeddings.to(device)
++                self.clip.to(device)
+                 y, y_mask = self.text_encoder(prompts)
+                     
+                 clip_embedding, _ = self.clip(prompts)
+@@ -111,6 +154,10 @@
+                     'clip_embedding': clip_embedding.to(torch.bfloat16).detach().cpu()
+                 }
+ 
++                self.text_encoder.cpu()
++                self.clip.cpu()
++                _empty_device_cache(globals()["device"])
++                self.embedding_cache[key]=data
+                 return data
+             except Exception as err:
+                 print(f"{err}")
+@@ -177,4 +224,4 @@
+     args = parsed_args()
+     flask_server = RemoteServer(args)
+     flask_server.run(host="0.0.0.0", port=args.port)
+-    
+\ No newline at end of file
++    
+--- /dev/null
++++ b/xformers/__init__.py
+@@ -0,0 +1,2 @@
++"""Import surface for diffusers; StepVideo never calls xFormers kernels."""
++
+--- /dev/null
++++ b/xformers/ops/__init__.py
+@@ -0,0 +1,2 @@
++"""No-op xFormers ops namespace for the StepVideo import closure."""
++
+--- /dev/null
++++ b/transformer_engine.py
+@@ -0,0 +1 @@
++"""PEFT optional-probe shim. StepVideo does not use Transformer Engine."""
