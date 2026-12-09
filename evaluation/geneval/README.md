@@ -405,3 +405,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model twinflow_z_image_turbo
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model multimodalart_product_design
 ```
+
+[FLUX Anime Style Large on C500](../../tianyi/platforms/MUXI_C500/flux_anime_style_large/README.md) applies the anime LoRA to the fixed 100 GenEval prompts at 512 × 512.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_anime_style_large
+```

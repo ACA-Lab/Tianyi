@@ -117,6 +117,7 @@ def main():
             "ffusion_xl_dreamshaper_lora",
             "flash_sd3",
             "flux_cinestill",
+            "flux_anime_style_large",
             "flux_dev2pro",
             "flux_1_dev_abliterated",
             "flux_ghibsky_illustration",
