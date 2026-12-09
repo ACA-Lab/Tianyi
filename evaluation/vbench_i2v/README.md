@@ -175,3 +175,9 @@ LTX-Video 0.9.8 Distilled Q4_K_M uses two sampling stages to generate 97 frames 
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_098_distilled_q4_k_m
 ```
+
+[LTX-Video 0.9.7 Dev Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/ltxv_097_dev_q4_k_m/README.md) uses the original 15 reference images and prompts, the native Dynamic STG sampler, and the 10 Mbps H.264 output format.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_097_dev_q4_k_m
+```

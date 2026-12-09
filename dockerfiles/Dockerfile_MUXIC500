@@ -2104,3 +2104,21 @@ RUN root=/opt/ComfyUI-c194dd00 && mkdir -p "$root" \
 RUN mkdir -p /opt/tianyi/typing-extensions \
     && ln -s "$(python3 -c 'import typing_extensions; print(typing_extensions.__file__)')" \
         /opt/tianyi/typing-extensions/typing_extensions.py
+
+ARG COMFYUI_V0370_REVISION=73c9bad4d21e7addbe1d13bc92eee0f1431b017d
+COPY video-sources.env ltx097-tricks.py /tmp/
+RUN . /tmp/video-sources.env \
+    && core=/opt/ComfyUI-v0.37.0 && root=/opt/tianyi/ltx097-dev && nodes="$root/custom_nodes" \
+    && mkdir -p "$core" "$nodes/LTXVideo" "$nodes/source_bound_calcuis" "$nodes/VideoHelperSuite" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_V0370_REVISION" \
+        | tar -xz -C "$core" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/$LTX097_DEV_NODES_REVISION" \
+        | tar -xz -C "$nodes/LTXVideo" --strip-components=1 \
+    && mv /tmp/ltx097-tricks.py "$nodes/LTXVideo/tricks/__init__.py" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/calcuis/gguf/tar.gz/$LTX097_CALCUIS_REVISION" \
+        | tar -xz -C "$nodes/source_bound_calcuis" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/$VIDEO_HELPER_SUITE_REVISION" \
+        | tar -xz -C "$nodes/VideoHelperSuite" --strip-components=1 \
+    && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF "$nodes/ComfyUI_GGUF" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" kornia==0.8.1 tomli==2.4.1 \
+    && rm /tmp/video-sources.env
