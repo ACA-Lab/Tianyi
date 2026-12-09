@@ -156,6 +156,20 @@ RUN root=/opt/tianyi/ic-custom \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
     && rm /tmp/ic-custom-cpu-decode.patch
 
+ARG HUNYUANPORTRAIT_REVISION=48bae74f79b1ab84e84e95a0ca99d0b176781a80
+RUN root=/opt/tianyi/hunyuanportrait \
+    && source="HunyuanPortrait-$HUNYUANPORTRAIT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanPortrait/tar.gz/$HUNYUANPORTRAIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src" "$source/inference.py" \
+            "$source/config/hunyuan-portrait.yaml" "$source/LICENSE" "$source/LICENSE_MODEL" "$source/NOTICE" \
+    && sed -i 's/CUDAExecutionProvider/CPUExecutionProvider/' "$root/inference.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.29.0 moviepy==1.0.1 decorator==4.4.2 proglog==0.1.10 \
+        imageio==2.37.0 imageio-ffmpeg==0.8.2 scikit-video==1.1.11 decord==0.6.0 \
+        omegaconf==2.4.0 antlr4-python3-runtime==4.9.3 onnxruntime==1.20.1 \
+        coloredlogs==15.0.1 humanfriendly==10.1 flatbuffers==25.12.19
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fivebench \
     torchmetrics==1.4.3 lightning-utilities==0.11.8
 
