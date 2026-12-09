@@ -43,6 +43,7 @@ FRAMES = {
     "wan21_fun_v11_14b_control": 49,
     "wan21_native_t2v_1_3b": 81,
     "wan21_t2v_1_3b": 81,
+    "wan21_t2v_1_3b_q4_0": 25,
     "wan21_t2v_lightx2v_distill": 81,
     "wan14b_t2v_fusionix_fp16": 81,
     "wan22_t2v_a14b_q3_k_s": 81,
@@ -96,6 +97,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan14b_t2v_fusionix_fp16",
         "wan22_t2v_a14b_q3_k_s",
         "wan21_native_t2v_1_3b",
+        "wan21_t2v_1_3b_q4_0",
         "wan22_fun_a14b_reward_loras",
         "wan22_vace_fun_a14b",
     }

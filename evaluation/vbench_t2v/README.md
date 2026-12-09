@@ -279,3 +279,10 @@ The CPU scorer reports all 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model calcuis_mochi_fp8
 ```
+
+Wan2.1 T2V 1.3B Q4_0 generates 25 frames at 480 × 480 per prompt.
+The CPU scorer checks all 15 clips.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_1_3b_q4_0
+```
