@@ -48,6 +48,14 @@ SDXL StickerSheet uses the frozen GenEval100 prompts and scored 0.33750 on C500.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_sticker_sheet
 ~~~
 
+Stable Diffusion v1.4 Original uses 50 PLMS steps on both platforms.
+The evaluator runs the same 100 prompts and seeds.
+[Stable Diffusion v1.4 inference](../../tianyi/platforms/MUXI_C500/sd_v1_4_original/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_v1_4_original
+~~~
+
 Unico Castagna 2.0 generates one image for each of the 100 prompts with
 the same checkpoint and CPU seeds as A100.
 [Unico inference](../../tianyi/platforms/MUXI_C500/unico_castagna_2/README.md)

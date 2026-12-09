@@ -335,6 +335,7 @@ def main():
             "strangerzone_flux_2021_art",
             "studio_ghibli_redmond_v2",
             "sdxl_sticker_sheet",
+            "sd_v1_4_original",
             "super_cereal_sdxl",
             "superhero_diffusion",
             "supermarionation",
