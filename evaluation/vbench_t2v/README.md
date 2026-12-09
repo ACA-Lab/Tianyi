@@ -221,3 +221,9 @@ Hotshot-XL generates eight frames at 672 × 384 and 8 fps for each of the 15 pro
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hotshot_xl
 ```
+
+LTXV Arcane Style generates 41 frames at 768 × 480 and 25 fps with its style trigger and the same 15 prompts as A100. The evaluator scores the 16 VBench dimensions on CPU. [LTXV Arcane inference](../../tianyi/platforms/MUXI_C500/ltxv_arcane_style/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltxv_arcane_style
+```
