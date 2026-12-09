@@ -2757,4 +2757,17 @@ RUN --mount=type=bind,source=imagdressing_MLU590.patch,target=/tmp/imagdressing_
     && patch --fuzz=0 -p1 -d "$root" < /tmp/imagdressing_MLU590.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/imagdressing-inpainting.patch
 
+RUN --mount=type=bind,source=comfyui-flux2-lcs_MLU590.patch,target=/tmp/comfyui-flux2-lcs_MLU590.patch \
+    . /tmp/model-sources.env \
+    && nodes=/opt/tianyi/flux2-lcs \
+    && mkdir -p "$nodes/ComfyUI-MultiGPU" "$nodes/ComfyUI-LCS" \
+    && curl -fsSL --retry 3 --retry-all-errors --max-time 120 \
+        "https://codeload.github.com/pollockjj/ComfyUI-MultiGPU/tar.gz/$COMFY_MULTIGPU_REVISION" -o /tmp/flux2-multigpu.tar.gz \
+    && tar -xzf /tmp/flux2-multigpu.tar.gz --strip-components=1 -C "$nodes/ComfyUI-MultiGPU" \
+    && curl -fsSL --retry 3 --retry-all-errors --max-time 120 \
+        "https://codeload.github.com/facok/ComfyUI-LCS/tar.gz/$COMFY_LCS_REVISION" -o /tmp/flux2-lcs.tar.gz \
+    && tar -xzf /tmp/flux2-lcs.tar.gz --strip-components=1 -C "$nodes/ComfyUI-LCS" \
+    && rm /tmp/flux2-multigpu.tar.gz /tmp/flux2-lcs.tar.gz \
+    && patch --fuzz=0 -p1 -d /opt/ComfyUI-LTX < /tmp/comfyui-flux2-lcs_MLU590.patch
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

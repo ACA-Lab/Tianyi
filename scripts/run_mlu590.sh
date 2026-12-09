@@ -1964,6 +1964,25 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --comfy-flux2-lcs)
+        if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
+            [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
+            echo "MLU_CARDS must contain two distinct card indices" >&2
+            exit 2
+        fi
+        devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
+        logical=0
+        for ordinal in "${BASH_REMATCH[@]:1}"; do
+            devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$logical"
+                --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$logical")
+            logical=$((logical + 1))
+        done
+        runtime=(-e MLU_VISIBLE_DEVICES=0,1 -e TOKENIZERS_PARALLELISM=false
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_FLUX2_LCS=1
+            -e TIANYI_MLU_LTX_CNNL_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
     --comfy-flux2-edit|--comfy-flux2-edit-native)
         runtime=(--device "/dev/cambricon_ipcm$card"
             --device /dev/cambricon_gdr -e TIANYI_MLU_LTX_CNNL_TF32=1
