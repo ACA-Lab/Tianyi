@@ -1,0 +1,24 @@
+{
+  "base": {
+    "repo_id": "krea/Krea-2-Turbo",
+    "revision": "cd6ba16aff0c2179ec7564e4fa4229d27bfef79b",
+    "files": {
+      "model_index.json": "7d6c1206e369286df31244670a9a38fc73b077d8f64b4d273abb20ef9a8a8b93",
+      "scheduler/scheduler_config.json": "4d8ea4471195528cdb84fcb8d37cd54ff442b9c02ff74f7d16d0a7a2f14b9467",
+      "text_encoder/config.json": "1a1006851200920f53ab7e17ca14a8b3d1b91075dfbbff493307ba894cab0abb",
+      "text_encoder/model.safetensors": "8434db05292f95e0041589a7c82abeb39385be59c85b54ae11caa7b45e9f4f13",
+      "tokenizer/chat_template.jinja": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+      "tokenizer/tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "tokenizer/tokenizer_config.json": "c871ed314285a377eccf509b906aa5fe015d5e79a3ddab2c198467329127ead6",
+      "transformer/config.json": "65b85015e515bbfc3ffe6c03e10537a47121bd3756e0d21a1a87126da60bc4a8",
+      "transformer/diffusion_pytorch_model-00001-of-00003.safetensors": "9ca6a4951e447d8465cf64e0d7324b65da1a44d373d7d1b7d610fc395b164861",
+      "transformer/diffusion_pytorch_model-00002-of-00003.safetensors": "d092b7b22d2febe37354a54f2cfa4891b4fda397e27a3a465ee64f7597ecaad3",
+      "transformer/diffusion_pytorch_model-00003-of-00003.safetensors": "df51a0e537a56ba2ebf06c0d190d3f8571f967ae1f8e7b8acf05c33b5821cdce",
+      "transformer/diffusion_pytorch_model.safetensors.index.json": "805104fc89272b7d5fb5aea4d7d7d0281691a1b97368adf1d7f57cbc2de5cf97",
+      "vae/config.json": "54949c79def0d1060353c3fbfd4d2d2c4815ae241da6d6d28c99634c4eac6e6e",
+      "vae/diffusion_pytorch_model.safetensors": "ab1b61103959913d6c7e628cf793dbb2ca4726a40a3b3ae206c52b8e75bf6f08"
+    }
+  },
+  "imgedit_judge": "--imgedit-slow",
+  "imgedit_slow_processor": true
+}

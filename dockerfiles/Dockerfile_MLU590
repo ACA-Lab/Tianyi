@@ -2961,4 +2961,12 @@ RUN --mount=type=bind,from=instantid_source,source=/instantid.tgz,target=/tmp/in
     && PYTHONPATH="$root:/opt/tianyi/diffusers039-text:/opt/tianyi/liveportrait/deps" "$MLU_PYTHON" -c \
         'from pipeline_stable_diffusion_xl_instantid import StableDiffusionXLInstantIDPipeline; from insightface.app import FaceAnalysis'
 
+ARG KREA2_OUTPAINT_REVISION=89693244a3d284d98083bd03c648e7b141298a65
+RUN root=/opt/tianyi/krea2-edit/outpaint \
+    && mkdir -p "$root" \
+    && source="https://huggingface.co/yijunwang2/krea2-outpaint/resolve/$KREA2_OUTPAINT_REVISION" \
+    && curl -fsSL --retry 3 "$source/pipeline.py" -o "$root/pipeline.py" \
+    && curl -fsSL --retry 3 "$source/outpaint.py" -o "$root/outpaint.py" \
+    && curl -fsSL --retry 3 "$source/PIPELINE_LICENSE" -o "$root/LICENSE"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
