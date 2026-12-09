@@ -1834,3 +1834,14 @@ RUN root=/opt/tianyi/trellis-muxic500 \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         easydict==1.13 plyfile==1.1.5 trimesh==4.2.3 \
     && rm /tmp/trellis-text-inference.patch /tmp/trellis-metax-sparse.patch /tmp/trellis-dinov2-metax.patch /tmp/trellis-clip-metax.patch
+
+ARG ANYSPLAT_REVISION=5f5e208a7dd57d52e43ea0d553a95eab526e8775
+COPY anysplat-muxic500.patch /tmp/anysplat-muxic500.patch
+RUN root=/opt/tianyi/anysplat \
+    && source="AnySplat-$ANYSPLAT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Sage-PhysicalAI/AnySplat/tar.gz/$ANYSPLAT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/anysplat-muxic500.patch \
+    && rm /tmp/anysplat-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" lightning==2.2.4
