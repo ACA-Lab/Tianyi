@@ -478,6 +478,13 @@ DreamShaper 8 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamshaper_8
 ~~~
 
+Lowpoly World uses the same 100 prompts and CPU seeds as A100.
+[Lowpoly World inference](../../tianyi/platforms/MUXI_C500/lowpoly_world/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model lowpoly_world
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
