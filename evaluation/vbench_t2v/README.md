@@ -159,6 +159,12 @@ FastWan QAD 1.3B generates 81 frames per prompt at 832 × 480 and 16 fps. The C5
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastwan_qad_1_3b
 ```
 
+CogVideoX-Fun HPS2.1 generates 85-frame clips at 512 × 512 and 8 fps for the 15 frozen prompts. The archived C500 score was 0.661308. [HPS2.1 inference](../../tianyi/platforms/MUXI_C500/cogvideox_fun_v15_hps21/README.md)
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_fun_v15_hps21
+~~~
+
 HunyuanVideo 1.5 LightX2V generates 81 frames at 848 × 480 and 16 fps. It uses the same 15 prompts and seeds on both platforms. The archived C500 score was 0.792352. [HunyuanVideo 1.5 LightX2V inference](../../tianyi/platforms/MUXI_C500/hunyuan_video15_lightx2v_distill/README.md)
 
 ~~~sh
