@@ -6,7 +6,8 @@ from pathlib import Path
 from tianyi.models.comfy_video import run_text_to_video
 from tianyi.models.ltxv_webp import encode_webp_h264
 
-if __name__ == "__main__":
+
+def main(*, ffmpeg="/opt/tianyi/ffmpeg44/bin/ffmpeg", extra_server_args=()):
     run_text_to_video(
         Path(__file__).resolve().parent,
         "5",
@@ -17,6 +18,11 @@ if __name__ == "__main__":
             encode_webp_h264,
             fps=16,
             faststart=True,
-            ffmpeg="/opt/tianyi/ffmpeg44/bin/ffmpeg",
+            ffmpeg=ffmpeg,
         ),
+        extra_server_args=extra_server_args,
     )
+
+
+if __name__ == "__main__":
+    main()
