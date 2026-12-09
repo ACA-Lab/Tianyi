@@ -2908,6 +2908,20 @@ RUN --mount=type=bind,source=skyreels-v3-a2v_MLU590.patch,target=/tmp/skyreels-a
         ftfy==6.3.1 huggingface-hub==0.36.2 \
     && ln -s /opt/tianyi/longcat-avatar/deps/accelerate* /opt/tianyi/longcat-avatar/deps/peft* "$root/deps/"
 
+RUN --mount=type=bind,source=step1x-i1258_MLU590.patch,target=/tmp/step1x-i1258.patch \
+    --mount=type=bind,source=step1x-i1258-liger_MLU590.patch,target=/tmp/step1x-i1258-liger.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/step1x-i1258 && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 \
+        "https://codeload.github.com/stepfun-ai/Step1X-Edit/tar.gz/$STEP1X_I1258_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/inference.py' '*/sampling.py' '*/modules' '*/library' \
+    && patch --fuzz=0 -l -p1 -d "$root" < /tmp/step1x-i1258.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.5.2 einops==0.8.1 liger-kernel==0.5.4 qwen-vl-utils==0.0.10 tokenizers==0.21.0 \
+    && patch --fuzz=0 -l -p1 -d "$root/deps" < /tmp/step1x-i1258-liger.patch \
+    && "$MLU_PYTHON" -m compileall -q "$root/inference.py" "$root/modules" "$root/library"
+
 ARG STEPVIDEO_T2V_REVISION=675e08c0dd08aaf60b4da1a2ce57e9bd0d8af31c
 RUN --mount=type=bind,source=stepvideo-t2v_MLU590.patch,target=/tmp/stepvideo-t2v.patch \
     --mount=type=bind,source=stepvideo-xfuser_MLU590.patch,target=/tmp/stepvideo-xfuser.patch \
