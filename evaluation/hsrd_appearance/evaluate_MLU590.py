@@ -1,4 +1,4 @@
-"""Evaluate the LHM-1B-HF reconstruction on the HSRD appearance pair."""
+"""Evaluate the LHM reconstruction on the HSRD appearance pair."""
 
 import argparse
 import os
@@ -7,26 +7,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTAINER = ROOT / "scripts/run_mlu590.sh"
-RUNNER = ROOT / "tianyi/platforms/MLU_590/lhm_1b_hf/run.sh"
+MODELS = ROOT / "tianyi/platforms/MLU_590"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("lhm_1b_hf",), required=True)
+    parser.add_argument("--model", choices=("lhm_1b", "lhm_1b_hf"), required=True)
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("outputs/lhm_1b_hf/hsrd-appearance-mlu590"),
     )
     args = parser.parse_args()
 
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
+    output = args.output_dir or Path("outputs") / args.model / "hsrd-appearance-mlu590"
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     subprocess.run(
         [CONTAINER, "-m", "evaluation.hsrd_appearance._dataset"], env=env, check=True
     )
     subprocess.run(
         [
-            RUNNER,
+            MODELS / args.model / "run.sh",
             "--image",
             "/outputs/inputs/front_ymax.png",
             "--output",
@@ -36,7 +36,14 @@ def main():
         check=True,
     )
     subprocess.run(
-        [CONTAINER, "--lhm", "-m", "evaluation.hsrd_appearance.score_MLU590"],
+        [
+            CONTAINER,
+            "--lhm",
+            "-m",
+            "evaluation.hsrd_appearance.score_MLU590",
+            "--model",
+            args.model,
+        ],
         env=env,
         check=True,
     )

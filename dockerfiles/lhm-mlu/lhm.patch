@@ -382,6 +382,9 @@
 @@ -260 +260 @@
 -        input_images = self.box_transform(image).unsqueeze(0).to("cuda")
 +        input_images = self.box_transform(image).unsqueeze(0).to("mlu")
+@@ -476 +476 @@
+-        process_img = process_img.astype(np.float) / 255.0
++        process_img = process_img.astype(float) / 255.0
 --- a/engine/SegmentAPI/base.py
 +++ b/engine/SegmentAPI/base.py
 @@ -21 +21 @@

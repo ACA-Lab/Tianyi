@@ -73,6 +73,8 @@ def render_view(
     target: np.ndarray,
     size: int,
     fov_degrees: float,
+    *,
+    native_checkpoint: bool = False,
 ) -> np.ndarray:
     xyz = vertices[:, :3].astype(np.float32)
     opacity = (
@@ -100,6 +102,10 @@ def render_view(
     canvas = np.zeros((size, size, 3), dtype=np.float32)
     tan = math.tan(math.radians(fov_degrees) * 0.5)
     focal = 0.5 * size / tan
+    view_rotation = w2c[:3, :3]
+    if native_checkpoint:
+        view_rotation = view_rotation.T
+        rotations = rotations.transpose(0, 2, 1)
     block = 16
     grid = (size + block - 1) // block
 
@@ -124,7 +130,7 @@ def render_view(
             ],
             dtype=np.float32,
         )
-        tmat = w2c[:3, :3] @ jac_full
+        tmat = view_rotation @ jac_full
         cov_full = tmat.T @ cov3d.T @ tmat
         cov = cov_full[:2, :2].astype(np.float32)
         cov[0, 0] += np.float32(0.3)
@@ -189,10 +195,17 @@ def render_view(
     return np.round(np.clip(canvas, 0, 1) * 255).astype(np.uint8)
 
 
-def render(ply, output):
+def render(ply, output, *, native_checkpoint=False):
     vertices = load_ply(ply)
     target = np.array([0.0, -0.43, 0.0], dtype=np.float64)
     output.mkdir(parents=True, exist_ok=True)
     for name, position in VIEWS.items():
-        image = render_view(vertices, np.asarray(position), target, 640, 45.0)
+        image = render_view(
+            vertices,
+            np.asarray(position),
+            target,
+            640,
+            45.0,
+            native_checkpoint=native_checkpoint,
+        )
         Image.fromarray(image).save(output / f"{name}.png")
