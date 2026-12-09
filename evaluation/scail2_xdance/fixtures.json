@@ -1,0 +1,112 @@
+{
+  "repo_id": "MCG-NJU/X-Dance",
+  "repo_type": "dataset",
+  "revision": "da23eb05841d22367d69505bc8deb42a9e9f181f",
+  "samples": [
+    {
+      "image": "Ref-Female-Whole-Body/00001.png",
+      "image_sha256": "499f265ac8c255947f5b30223e7af11b833073b582f042c3a6f63afb05e775af",
+      "control": "Video-Complex/00001/video.mp4",
+      "control_sha256": "0faefdf6829bccc1b4aca586afb630412d6be467c27c08975959656759ef803f",
+      "prompt": "Video-Complex/00001/prompt.txt"
+    },
+    {
+      "image": "Ref-Female-Whole-Body/00002.png",
+      "image_sha256": "693132129ec96a208740901425b1687243e96e31a47cae68756c048a2b25311d",
+      "control": "Video-Complex/00002/video.mp4",
+      "control_sha256": "448fa9b1bdcf42c7053a5b0e3e1feedf1226f319eaab19af25a28169f556c949",
+      "prompt": "Video-Complex/00002/prompt.txt"
+    },
+    {
+      "image": "Ref-Male-Whole-Body/00001.png",
+      "image_sha256": "5d8e6253b9dd737422c21ec15b70a0d1a142621bd16ad3b5318add3e7e05261d",
+      "control": "Video-Complex/00003/video.mp4",
+      "control_sha256": "643d99e4de0b2decbde297fba231f2a87e402415ca5a0eeb0982151835957174",
+      "prompt": "Video-Complex/00003/prompt.txt"
+    },
+    {
+      "image": "Ref-Male-Whole-Body/00002.png",
+      "image_sha256": "befdef11d07a6919616b52358a8e885bf8c565785c2c635a8d9b07f7b3c38641",
+      "control": "Video-Complex/00004/video.mp4",
+      "control_sha256": "7dab74e0014e10a9d2c3cba4cde503732b6e7e98936111ccc52defe9437bb5c0",
+      "prompt": "Video-Complex/00004/prompt.txt"
+    },
+    {
+      "image": "Ref-Male-Whole-Body/00003.png",
+      "image_sha256": "47f0bd1ceb78334081166f9bb0bc919e248d566bb98a8cad51219493e70d1af4",
+      "control": "Video-Complex/00005/video.mp4",
+      "control_sha256": "86a289def802ddc05f34399f5a1b0c7fae1a3e7e4ee6c08dd79839367df4bea7",
+      "prompt": "Video-Complex/00005/prompt.txt"
+    },
+    {
+      "image": "Ref-Female-Whole-Body/00001.png",
+      "image_sha256": "499f265ac8c255947f5b30223e7af11b833073b582f042c3a6f63afb05e775af",
+      "control": "Video-Complex/00006/video.mp4",
+      "control_sha256": "fd9f0443109f61484d2ce1bb91f02d45486131d4cdbfde035339d4d1dea1e609",
+      "prompt": "Video-Complex/00006/prompt.txt"
+    },
+    {
+      "image": "Ref-Female-Whole-Body/00002.png",
+      "image_sha256": "693132129ec96a208740901425b1687243e96e31a47cae68756c048a2b25311d",
+      "control": "Video-Complex/00007/video.mp4",
+      "control_sha256": "d752565dd25a8c3987c2f8331faba93a1115bbf84d4b9fe6b805c29361988408",
+      "prompt": "Video-Complex/00007/prompt.txt"
+    },
+    {
+      "image": "Ref-Male-Whole-Body/00001.png",
+      "image_sha256": "5d8e6253b9dd737422c21ec15b70a0d1a142621bd16ad3b5318add3e7e05261d",
+      "control": "Video-Complex/00008/video.mp4",
+      "control_sha256": "ab50881d08c33ebc0c8a41ba4a1ae3949c7aecd1c3f2b19aea7a2804dcfde691",
+      "prompt": "Video-Complex/00008/prompt.txt"
+    },
+    {
+      "image": "Ref-Male-Whole-Body/00002.png",
+      "image_sha256": "befdef11d07a6919616b52358a8e885bf8c565785c2c635a8d9b07f7b3c38641",
+      "control": "Video-Simple/00001/video.mp4",
+      "control_sha256": "96567a61946db731a03d9bca94f06ea732ef5b5120935baf851cfc7e32cdab8e",
+      "prompt": "Video-Simple/00001/prompt.txt"
+    },
+    {
+      "image": "Ref-Male-Whole-Body/00003.png",
+      "image_sha256": "47f0bd1ceb78334081166f9bb0bc919e248d566bb98a8cad51219493e70d1af4",
+      "control": "Video-Simple/00002/video.mp4",
+      "control_sha256": "4ebd62ead7acf0da64b94defb70b2f421893227d84916b5e2c259be74b541417",
+      "prompt": "Video-Simple/00002/prompt.txt"
+    },
+    {
+      "image": "Ref-Female-Whole-Body/00001.png",
+      "image_sha256": "499f265ac8c255947f5b30223e7af11b833073b582f042c3a6f63afb05e775af",
+      "control": "Video-Simple/00003/video.mp4",
+      "control_sha256": "96dfcc596dc19a802b8a7b39ff4e6f77d4c624866a54081b839b28ed97f0ded7",
+      "prompt": "Video-Simple/00003/prompt.txt"
+    },
+    {
+      "image": "Ref-Female-Whole-Body/00002.png",
+      "image_sha256": "693132129ec96a208740901425b1687243e96e31a47cae68756c048a2b25311d",
+      "control": "Video-Simple/00004/video.mp4",
+      "control_sha256": "b0aa9ca72296d353a712b34164d83e090e2d4144741fdd25ed45c85530c8ad6c",
+      "prompt": "Video-Simple/00004/prompt.txt"
+    },
+    {
+      "image": "Ref-Male-Whole-Body/00001.png",
+      "image_sha256": "5d8e6253b9dd737422c21ec15b70a0d1a142621bd16ad3b5318add3e7e05261d",
+      "control": "Video-Complex/00001/video.mp4",
+      "control_sha256": "0faefdf6829bccc1b4aca586afb630412d6be467c27c08975959656759ef803f",
+      "prompt": "Video-Complex/00001/prompt.txt"
+    },
+    {
+      "image": "Ref-Male-Whole-Body/00002.png",
+      "image_sha256": "befdef11d07a6919616b52358a8e885bf8c565785c2c635a8d9b07f7b3c38641",
+      "control": "Video-Complex/00002/video.mp4",
+      "control_sha256": "448fa9b1bdcf42c7053a5b0e3e1feedf1226f319eaab19af25a28169f556c949",
+      "prompt": "Video-Complex/00002/prompt.txt"
+    },
+    {
+      "image": "Ref-Male-Whole-Body/00003.png",
+      "image_sha256": "47f0bd1ceb78334081166f9bb0bc919e248d566bb98a8cad51219493e70d1af4",
+      "control": "Video-Complex/00003/video.mp4",
+      "control_sha256": "643d99e4de0b2decbde297fba231f2a87e402415ca5a0eeb0982151835957174",
+      "prompt": "Video-Complex/00003/prompt.txt"
+    }
+  ]
+}

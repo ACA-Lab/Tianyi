@@ -1955,7 +1955,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/nv-generate:/opt/tianyi/nv-generate/deps:/opt/tianyi/nv-generate/radimagenet:/workspace)
         shift
         ;;
-    --comfy-scail-preview)
+    --comfy-scail-preview|--comfy-scail2)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/tianyi/pig-encoder/comfy
             -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
