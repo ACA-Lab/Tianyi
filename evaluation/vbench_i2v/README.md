@@ -132,6 +132,12 @@ Remade Crush uses the 15 original image and prompt pairs, with 33 frames at 480 
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_crush
 ```
 
+Remade Car Chase uses the same 15 image and prompt pairs, with 49 frames at 832 × 480 and 16 fps. The CPU evaluator scores ten dimensions on both platforms. [Remade Car Chase inference](../../tianyi/platforms/MUXI_C500/remade_car_chase/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_car_chase
+```
+
 Wan2.1 FusionX VACE FP8 evaluates 53-frame videos at 832 × 480 and 16 fps.
 Both launchers encode the WebP frames to H.264 at CRF 23. The aligned benchmark
 scores all ten dimensions on CPU. [FusionX VACE inference](../../tianyi/platforms/MUXI_C500/wan21_fusionx_vace_fp8/README.md)
