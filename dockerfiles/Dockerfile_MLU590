@@ -2639,4 +2639,7 @@ RUN root=/opt/tianyi/lumen && mkdir -p "$root/deps" \
     && ln -s /opt/tianyi/kiwi-edit/decord* /opt/tianyi/pid/deps/sentencepiece* \
         /opt/tianyi/krea2-diffsynth/deps/modelscope* "$root/deps/"
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/firered-quanto \
+    optimum-quanto==0.2.7 ftfy==6.3.1
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
