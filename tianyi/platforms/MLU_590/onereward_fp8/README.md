@@ -4,9 +4,11 @@ OneReward FP8 edits an image with the author's FLUX Fill pipeline. The FP8 trans
 
 ## Inference
 
+Put `source.jpg` in the repository’s `outputs` directory.
+
 ```sh
-TIANYI_INPUT_DIR="$PWD/inputs" bash tianyi/platforms/MLU_590/onereward_fp8/run.sh \
-  --image /inputs/source.jpg --prompt "Render the scene in watercolor." \
+bash tianyi/platforms/MLU_590/onereward_fp8/run.sh \
+  --image /outputs/source.jpg --prompt "Render the scene in watercolor." \
   --seed 42 --output /outputs/edited.png
 ```
 

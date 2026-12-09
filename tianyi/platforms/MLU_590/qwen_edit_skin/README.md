@@ -4,11 +4,11 @@ Qwen Edit Skin is a Qwen Image Edit 2509 LoRA for restoring natural skin texture
 
 ## Inference
 
-Set `TIANYI_INPUT_DIR` to the directory containing `portrait.jpg`. The edited image is written to the output directory.
+Put `portrait.jpg` in the repository’s `outputs` directory.
 
 ```sh
-TIANYI_INPUT_DIR="$PWD/inputs" bash tianyi/platforms/MLU_590/qwen_edit_skin/run.sh \
-  --image /inputs/portrait.jpg --prompt "Keep the original lighting and expression" --seed 42 \
+bash tianyi/platforms/MLU_590/qwen_edit_skin/run.sh \
+  --image /outputs/portrait.jpg --prompt "Keep the original lighting and expression" --seed 42 \
   --output /outputs/portrait.png
 ```
 
