@@ -259,6 +259,13 @@ LTXV Arcane Style generates 41 frames at 768 × 480 and 25 fps with its style tr
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltxv_arcane_style
 ```
 
+AnimateDiff-Lightning uses the same 15 prompts and 16 VBench dimensions as
+A100. The CPU scorer checks all 16 frames in each clip.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_lightning_8step
+```
+
 Wan2.2 T2V A14B Q3_K_S preserves the 416 × 240 VAE output. CPU scoring uses
 all 81 frames in each of the 15 clips.
 
