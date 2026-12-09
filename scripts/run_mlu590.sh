@@ -1810,6 +1810,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/turbodiffusion/src/turbodiffusion:/opt/tianyi/turbodiffusion/deps:/workspace)
         shift
         ;;
+    --wan-single-t2v)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e PYTHONPATH=/opt/tianyi/wan21:/workspace -e TIANYI_MLU_WAN_T2V=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        shift
+        ;;
     --wan-native-t2v)
         IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1}"
         if [ "${#cards[@]}" -ne 2 ]; then

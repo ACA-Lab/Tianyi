@@ -44,6 +44,7 @@ RUNTIMES = {
     "turbowan21_14b_480p": "--vbench-t2v",
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
+    "wan_flat_color_v2": "--vbench-cpu",
     "wan21_t2v_14b_q3_k_m": "--vbench-t2v",
     "wan21_lightx2v_t2v_14b": "--vbench-t2v",
     "wan22_kinestasis_lora": "--vbench-t2v",
