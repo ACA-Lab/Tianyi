@@ -3,7 +3,7 @@
 import numpy as np
 
 
-def philox_words(seed, offset, count):
+def philox_counters(seed, offset, count):
     mask = (1 << 32) - 1
     block = offset // 4
     x = np.full(count, block & mask, dtype=np.uint64)
@@ -17,7 +17,11 @@ def philox_words(seed, offset, count):
         z, w = (left >> 32) ^ w ^ key1, left & mask
         key0 = (key0 + 0x9E3779B9) & mask
         key1 = (key1 + 0xBB67AE85) & mask
-    return x, y
+    return x, y, z, w
+
+
+def philox_words(seed, offset, count):
+    return philox_counters(seed, offset, count)[:2]
 
 
 def float32_normal(seed, offset, shape, *, fused_rounding=False):

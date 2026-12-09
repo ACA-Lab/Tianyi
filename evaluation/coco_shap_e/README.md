@@ -8,3 +8,12 @@ CLIP ViT-L/14 ranks the 25 captions against each normalized mean view embedding.
 TIANYI_OUTPUT_DIR="$PWD/outputs/shap_e_img2img" \
   bash scripts/run_a100.sh a100-cu124-diffusers039-tr456 python -m evaluation.coco_shap_e.evaluate
 ```
+
+## MetaX C500
+
+Set `MUXI_RENDER_DEVICE` and use the shared C500 image. The C500 evaluator uses the same frozen COCO validation images, captions, seeds and CLIP scoring settings as A100.
+
+~~~sh
+TIANYI_MUXI_PYTHONPATH=/opt/tianyi/diffusers-0.37:/opt/tianyi/transformers-4.57 \
+  bash scripts/run_muxic500.sh -m evaluation.coco_shap_e.evaluate_MUXIC500
+~~~
