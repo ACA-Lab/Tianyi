@@ -2662,4 +2662,28 @@ RUN --mount=type=bind,source=easyvolcap-mlu590.patch,target=/tmp/easyvolcap-mlu5
     && ln -s /opt/tianyi/dora-render/remotezip.py "$root/deps/remotezip.py" \
     && ln -s /opt/tianyi/diffbir-v1/deps/lpips "$root/deps/lpips"
 
+ARG ASSET_HARVESTER_REVISION=fc581868172b284ca50a1fa70825e73769791713
+RUN --mount=type=bind,source=asset-harvester-inference.patch,target=/tmp/asset-harvester-inference.patch \
+    --mount=type=bind,source=asset-harvester-mlu590.patch,target=/tmp/asset-harvester-mlu590.patch \
+    root=/opt/tianyi/asset-harvester && mkdir -p "$root/deps" \
+    && source="asset-harvester-$ASSET_HARVESTER_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA/asset-harvester/tar.gz/$ASSET_HARVESTER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/THIRD_PARTY_LICENSE.txt" \
+            "$source/asset_harvester" "$source/run_inference.py" "$source/benchmark/utils.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/asset-harvester-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/asset-harvester-mlu590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --no-compile --target "$root/deps" \
+        transformers==4.48.3 tokenizers==0.21.0 kiui==0.3.5 tyro==1.0.17 webdataset==1.0.2 \
+        omegaconf==2.4.0 torchmetrics==1.9.0 lightning-utilities==0.15.3 docstring-parser==0.18.0 \
+        typeguard==4.6.1 jaxtyping==0.3.7 wadler-lindig==0.1.7 markdown-it-py==4.3.0 \
+    && printf "%s\n" "from typing import *" "from torch import Tensor" "from numpy import ndarray" \
+        >> "$root/deps/kiui/typing.py" \
+    && ln -s /opt/tianyi/kiwi-edit/diffusers /opt/tianyi/kiwi-edit/diffusers-*.dist-info \
+        /opt/tianyi/vidxtend/deps/open_clip /opt/tianyi/vidxtend/deps/open_clip_torch-*.dist-info \
+        /opt/tianyi/stable-velocity/StableVM/timm /opt/tianyi/stable-velocity/StableVM/timm-*.dist-info \
+        /opt/tianyi/fast3r/deps/roma /opt/tianyi/fast3r/deps/roma-*.dist-info \
+        /opt/tianyi/vidxtend/deps/skimage /opt/tianyi/vidxtend/deps/scikit_image* \
+        /opt/tianyi/vidxtend/deps/lazy_loader* /opt/tianyi/vidxtend/deps/tifffile* \
+        /opt/tianyi/michelangelo/deps/braceexpand* "$root/deps/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]

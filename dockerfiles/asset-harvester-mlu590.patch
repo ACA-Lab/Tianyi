@@ -1,0 +1,307 @@
+--- a/asset_harvester/multiview_diffusion/pipelines/sparseviewdit_pipeline.py
++++ b/asset_harvester/multiview_diffusion/pipelines/sparseviewdit_pipeline.py
+@@ -264,7 +264,7 @@
+         import math
+         from statistics import NormalDist
+ 
+-        from torchvision.transforms.functional import resize as torch_resize
++        from tianyi.platforms.MLU_590.asset_harvester.resize import resize_rays as torch_resize
+ 
+         VAE_MINIBATCH_SIZE = 16
+ 
+@@ -510,7 +510,7 @@
+         try:
+             device = self._execution_device
+         except AttributeError:
+-            device = "cuda" if torch.cuda.is_available() else "cpu"
++            device = "mlu:0"
+             print(f"Using device: {device}")
+ 
+         do_classifier_free_guidance = guidance_scale > 1.0
+@@ -519,9 +519,9 @@
+         model_dtype = next(self.transformer.parameters()).dtype
+ 
+         # Prepare all multiview inputs using data_dict
+-        t_prepare_start = torch.cuda.Event(enable_timing=True)
+-        t_prepare_end = torch.cuda.Event(enable_timing=True)
+-        torch.cuda.synchronize()
++        t_prepare_start = torch.mlu.Event(enable_timing=True)
++        t_prepare_end = torch.mlu.Event(enable_timing=True)
++        torch.mlu.synchronize()
+         t_prepare_start.record()
+         mv_inputs = self.prepare_multiview_inputs(
+             data_dict=data_dict,
+@@ -530,7 +530,7 @@
+             do_classifier_free_guidance=do_classifier_free_guidance,
+         )
+         t_prepare_end.record()
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+         prepare_ms = t_prepare_start.elapsed_time(t_prepare_end)
+         print(f"   Prepare multiview inputs: {prepare_ms / 1000:.2f}s")
+ 
+@@ -538,9 +538,9 @@
+         num_target_views = data_dict.n_target
+ 
+         # Extract conditioning images for c-radio from data_dict
+-        t_extract_start = torch.cuda.Event(enable_timing=True)
+-        t_extract_end = torch.cuda.Event(enable_timing=True)
+-        torch.cuda.synchronize()
++        t_extract_start = torch.mlu.Event(enable_timing=True)
++        t_extract_end = torch.mlu.Event(enable_timing=True)
++        torch.mlu.synchronize()
+         t_extract_start.record()
+         if prompt_embeds is None:
+             conditioning_images = self._extract_conditioning_images(
+@@ -559,7 +559,7 @@
+                 do_classifier_free_guidance=do_classifier_free_guidance,
+             )
+         t_extract_end.record()
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+         extract_ms = t_extract_start.elapsed_time(t_extract_end)
+         print(f"   Extract conditioning images: {extract_ms / 1000:.2f}s")
+         # Prepare initial latents from clean_images shape
+@@ -599,9 +599,9 @@
+             getattr(self.transformer.config, "timestep_scale", 1.0) if hasattr(self.transformer, "config") else 1.0
+         )
+ 
+-        t_loop_start = torch.cuda.Event(enable_timing=True)
+-        t_loop_end = torch.cuda.Event(enable_timing=True)
+-        with torch.autocast("cuda", dtype=model_dtype):
++        t_loop_start = torch.mlu.Event(enable_timing=True)
++        t_loop_end = torch.mlu.Event(enable_timing=True)
++        with torch.autocast("mlu", dtype=model_dtype):
+             t_loop_start.record()
+             for i, t in tqdm.tqdm(enumerate(sched_timesteps), total=len(sched_timesteps), desc="Denoising"):
+                 latent_model_input = torch.cat([latents] * 2) if do_classifier_free_guidance else latents
+@@ -626,7 +626,7 @@
+                 latents = self.scheduler.step(noise_pred, t, latents, return_dict=False)[0]
+ 
+             t_loop_end.record()
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             loop_ms = t_loop_start.elapsed_time(t_loop_end)
+             print(
+                 f"   Denoising loop: {loop_ms / 1000:.2f}s "
+@@ -635,19 +635,19 @@
+ 
+             # --- 7. Extract target views and decode ---
+             denoised_latents = latents[:num_target_views]
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+ 
+             if output_type == "latent":
+                 if return_dict:
+                     return {"images": denoised_latents, "n_target": num_target_views}
+                 return (denoised_latents,)
+ 
+-            t_decode_start = torch.cuda.Event(enable_timing=True)
+-            t_decode_end = torch.cuda.Event(enable_timing=True)
++            t_decode_start = torch.mlu.Event(enable_timing=True)
++            t_decode_end = torch.mlu.Event(enable_timing=True)
+             t_decode_start.record()
+             images = self.decode_latents(denoised_latents, output_type=output_type)
+             t_decode_end.record()
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+             decode_ms = t_decode_start.elapsed_time(t_decode_end)
+             print(f"   VAE decode: {decode_ms / 1000:.2f}s")
+ 
+--- a/asset_harvester/multiview_diffusion/utils/model_builder.py
++++ b/asset_harvester/multiview_diffusion/utils/model_builder.py
+@@ -22,7 +22,6 @@
+ - Null image prompt generation
+ """
+ 
+-# Tianyi: use the frozen C-RADIO and VAE snapshots.
+ import os
+ 
+ import numpy as np
+@@ -117,7 +116,7 @@
+         scaling_factor = ae.config.scaling_factor if ae.config.scaling_factor else 0.41407
+         try:
+             samples = ae.decode(latent / scaling_factor, return_dict=False)[0]
+-        except torch.cuda.OutOfMemoryError:
++        except torch.OutOfMemoryError:
+             print("Warning: OOM during VAE decoding, retrying with tiled VAE decoding.")
+             ae.enable_tiling(tile_sample_min_height=1024, tile_sample_min_width=1024)
+             samples = ae.decode(latent / scaling_factor, return_dict=False)[0]
+--- a/asset_harvester/tokengs/attention.py
++++ b/asset_harvester/tokengs/attention.py
+@@ -507,7 +507,7 @@
+ 
+         if self.opt.num_dynamic_gs_tokens > 0:
+             block_id = [0 for _ in range(self.opt.num_gs_tokens)] + [1 for _ in range(self.opt.num_dynamic_gs_tokens)]
+-            block_id = torch.tensor(block_id).cuda()
++            block_id = torch.tensor(block_id).to("mlu:0")
+ 
+             def block_causal_score_mod(score, b, h, q_idx, kv_idx):
+                 same_block_mask = block_id[q_idx] == block_id[kv_idx]
+--- a/asset_harvester/tokengs/gs.py
++++ b/asset_harvester/tokengs/gs.py
+@@ -15,7 +15,7 @@
+ 
+ import numpy as np
+ import torch
+-from gsplat.rendering import rasterization
++from tianyi.platforms.MLU_590.asset_harvester.rendering import rasterization
+ 
+ 
+ class DeferredBP(torch.autograd.Function):
+@@ -270,7 +270,8 @@
+ 
+         # invert activation to make it compatible with the original ply format
+         if compatible:
+-            opacity = torch.logit(opacity.clamp(1e-8, 1 - 1e-8))  # inverse sigmoid
++            bounded = opacity.clamp(1e-8, 1 - 1e-8)
++            opacity = torch.log(bounded) - torch.log1p(-bounded)  # inverse sigmoid
+             scales = torch.log(scales + 1e-8)
+             shs = (shs - 0.5) / 0.28209479177387814
+ 
+--- a/benchmark/utils.py
++++ b/benchmark/utils.py
+@@ -32,7 +32,7 @@
+ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+ 
+ import torchmetrics
+-from gsplat.rendering import rasterization
++from tianyi.platforms.MLU_590.asset_harvester.rendering import rasterization
+ from kiui.cam import orbit_camera
+ 
+ from asset_harvester.tokengs.ply_io import read_ply
+@@ -120,9 +120,9 @@
+     depths = []
+     bg_rgb = getattr(opt, "bg_color", (1.0, 1.0, 1.0))
+     if isinstance(bg_rgb, torch.Tensor):
+-        bg_color = bg_rgb.float().flatten()[:3].to("cuda")
++        bg_color = bg_rgb.float().flatten()[:3].to("mlu")
+     else:
+-        bg_color = torch.tensor(list(bg_rgb)[:3], dtype=torch.float32, device="cuda")
++        bg_color = torch.tensor(list(bg_rgb)[:3], dtype=torch.float32, device="mlu")
+ 
+     for b in range(B):
+         # pos, opacity, scale, rotation, shs
+@@ -145,7 +145,7 @@
+                     [0.0, 0.0, 1.0],
+                 ],
+                 dtype=torch.float32,
+-                device="cuda",
++                device="mlu",
+             )
+             for view_intrinsic in view_intrinsics
+         ]
+@@ -225,11 +225,11 @@
+         # Compute intrinsics for this view
+         tan_half_fov = np.tan(0.5 * np.deg2rad(fov))
+         f = output_size / (2 * tan_half_fov)
+-        intrinsics = torch.tensor([f, f, output_size / 2.0, output_size / 2.0])[None, ...].cuda()
++        intrinsics = torch.tensor([f, f, output_size / 2.0, output_size / 2.0])[None, ...].to("mlu")
+ 
+         # Create camera pose using orbit_camera (no opengl=True, matching reference)
+         cam_pose = (
+-            torch.from_numpy(orbit_camera(elevation, azimuth, radius=dist_normalized)).unsqueeze(0).cuda().float()
++            torch.from_numpy(orbit_camera(elevation, azimuth, radius=dist_normalized)).unsqueeze(0).to("mlu").float()
+         )
+         cam_pose[:, :3, 1:3] *= -1  # invert up & forward direction
+ 
+--- a/run_inference.py
++++ b/run_inference.py
+@@ -262,7 +262,7 @@
+             return
+     elif args.enable_image_guard:
+         print("\n Image guard is only applied for --image_dir inputs; skipping for data_root.")
+-    device = "cuda" if torch.cuda.is_available() else "cpu"
++    device = "mlu:0"
+     dtype = {
+         "fp16": torch.float16,
+         "fp32": torch.float32,
+@@ -339,6 +339,7 @@
+             )
+         lifting_runner = TokengsLiftingRunner(
+             args.lifting_checkpoint,
++            device=device,
+             bbox_size=0.8,
+             dtype=dtype,
+             render_img_size=512,
+@@ -348,6 +349,7 @@
+             f"lifting {lifting_runner.img_size}x{lifting_runner.img_size}, "
+             f"num_gs_tokens={lifting_runner.opt.num_gs_tokens}, render: 512x512)"
+         )
++
+ 
+     # Load and process data
+     samples = []
+@@ -464,7 +466,7 @@
+     # ---- Object-TokenGS Gaussian lifting ----
+     if lifting_runner is not None:
+         print("\n Preparing for lifting...")
+-        if args.offload_model_to_cpu and torch.cuda.is_available():
++        if args.offload_model_to_cpu and torch.mlu.is_available():
+             print("   Offloading diffusion models to CPU (can take 1–2 min)...")
+             sys.stdout.flush()
+             for name in ("vae", "transformer", "image_encoder"):
+@@ -474,27 +476,27 @@
+                         m.to("cpu")
+             pipeline.to("cpu")
+         gc.collect()
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         lift_lwh = lwh if lwh is not None else [1.0, 1.0, 1.0]
+ 
+         print("   Running lifting...")
+-        t_lift_start = torch.cuda.Event(enable_timing=True)
+-        t_lift_end = torch.cuda.Event(enable_timing=True)
++        t_lift_start = torch.mlu.Event(enable_timing=True)
++        t_lift_end = torch.mlu.Event(enable_timing=True)
+         t_lift_start.record()
+         with torch.no_grad():
+             gaussians = lifting_runner.run_lifting(images_np, fov, dist, lift_lwh)
+         t_lift_end.record()
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+         lift_ms = t_lift_start.elapsed_time(t_lift_end)
+         print(f"   Lifting: {lift_ms / 1000:.2f}s")
+ 
+         print("   Rendering out Gaussians for visualization...")
+-        t_render_start = torch.cuda.Event(enable_timing=True)
+-        t_render_end = torch.cuda.Event(enable_timing=True)
++        t_render_start = torch.mlu.Event(enable_timing=True)
++        t_render_end = torch.mlu.Event(enable_timing=True)
+         t_render_start.record()
+         rendered_images = lifting_runner.render_orbit_views(gaussians, fov, dist, lift_lwh)
+         t_render_end.record()
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+         render_ms = t_render_start.elapsed_time(t_render_end)
+         print(f"   Orbit render: {render_ms / 1000:.2f}s")
+         rendered_ims = [im.permute(1, 2, 0).numpy() for im in rendered_images]
+@@ -514,7 +516,7 @@
+                         m.to(device)
+             pipeline.to(device)
+         gc.collect()
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+ 
+ 
+ if __name__ == "__main__":
+@@ -621,15 +623,17 @@
+         help="Unsafe score threshold for image moderation (default: 0.5).",
+     )
+ 
+-    # Tianyi: expose the seed used by the A100 evaluation.
+     parser.add_argument("--seed", type=int, default=42)
+     args = parser.parse_args()
+ 
+     if not args.diffusion_checkpoint:
+         parser.error("--diffusion_checkpoint is required")
+ 
++    torch.backends.mlu.matmul.allow_tf32 = False
++    torch.backends.mlu.custom.allow_tf32 = False
++    torch.backends.cnnl.allow_tf32 = True
+     random.seed(args.seed)
+     np.random.seed(args.seed)
+     torch.manual_seed(args.seed)
+-    torch.cuda.manual_seed_all(args.seed)
++    torch.mlu.manual_seed_all(args.seed)
+     main(args)
