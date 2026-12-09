@@ -57,13 +57,13 @@ def parameter_name(source):
     return key
 
 
-def load_base(config, pipeline_class=Krea2Pipeline):
+def load_base(config, pipeline_class=Krea2Pipeline, *, checkpoint_path=None):
     dtype = getattr(torch, config["dtype"])
     with torch.device("meta"):
         transformer = Krea2Transformer2DModel()
-    with safe_open(
-        hf_hub_download(**config["checkpoint"]), framework="pt", device="cpu"
-    ) as weights:
+    if checkpoint_path is None:
+        checkpoint_path = hf_hub_download(**config["checkpoint"])
+    with safe_open(checkpoint_path, framework="pt", device="cpu") as weights:
         state = {}
         for source in weights.keys():
             name = parameter_name(source)
@@ -79,6 +79,9 @@ def load_base(config, pipeline_class=Krea2Pipeline):
     vae = AutoencoderKLQwenImage.from_pretrained(
         snapshot_download(**config["vae"]), subfolder="vae", torch_dtype=dtype
     )
+    if "vae_dtype" in config:
+        vae.to(dtype=getattr(torch, config["vae_dtype"]))
+        vae.register_to_config(force_upcast=False)
     scheduler = FlowMatchEulerDiscreteScheduler(
         use_dynamic_shifting=True,
         base_shift=0.5,

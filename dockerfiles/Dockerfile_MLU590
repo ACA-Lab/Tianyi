@@ -2686,4 +2686,10 @@ RUN --mount=type=bind,source=asset-harvester-inference.patch,target=/tmp/asset-h
         /opt/tianyi/vidxtend/deps/lazy_loader* /opt/tianyi/vidxtend/deps/tifffile* \
         /opt/tianyi/michelangelo/deps/braceexpand* "$root/deps/"
 
+RUN mkdir /opt/tianyi/krea2-turbo \
+    && ln -s /opt/tianyi/diffusers040/transformers* /opt/tianyi/diffusers040/huggingface_hub* \
+        /opt/tianyi/diffusers040/tokenizers* /opt/tianyi/qwen-pruning/regex* \
+        /opt/tianyi/qwen-edit-lightning/aenum* /opt/tianyi/qwen-edit-lightning/diffusers_mlu* \
+        /opt/tianyi/qwen-edit-lightning/torch_mlu_ops* /opt/tianyi/krea2-turbo/
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
