@@ -1986,7 +1986,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
-    --comfy-flux2-lcs)
+    --comfy-flux2-lcs|--pixelsmile)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
             echo "MLU_CARDS must contain two distinct card indices" >&2
@@ -1999,10 +1999,16 @@ case "${1:-}" in
                 --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$logical")
             logical=$((logical + 1))
         done
-        runtime=(-e MLU_VISIBLE_DEVICES=0,1 -e TOKENIZERS_PARALLELISM=false
-            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_FLUX2_LCS=1
-            -e TIANYI_MLU_LTX_CNNL_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/workspace)
+        runtime=(-e MLU_VISIBLE_DEVICES=0,1)
+        if [ "$1" = --pixelsmile ]; then
+            runtime+=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0
+                -e PYTHONPATH=/opt/tianyi/pixelsmile/pixelsmile:/opt/tianyi/joyai-image-edit:/workspace)
+        else
+            runtime+=(-e TOKENIZERS_PARALLELISM=false
+                -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_FLUX2_LCS=1
+                -e TIANYI_MLU_LTX_CNNL_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/workspace)
+        fi
         shift
         ;;
     --comfy-flux2-edit|--comfy-flux2-edit-native|--comfy-blitz-head-swap)

@@ -39,7 +39,7 @@ def read_requests():
     return [vars(args)]
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     base = snapshot_download(
         **config["base"],
         allow_patterns=[
@@ -77,17 +77,17 @@ def load_pipeline(config):
         no_split_module_classes=transformer._no_split_modules,
     )
     pipe.transformer = dispatch_model(transformer, device_map=device_map, main_device=0)
-    pipe.text_encoder.to("cuda:0")
-    pipe.vae.to("cuda:0")
+    pipe.text_encoder.to(device)
+    pipe.vae.to(device)
     return pipe
 
 
-def main():
+def main(device="cuda:0"):
     from infer import load_input_image, run_edit
 
     requests = read_requests()
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device)
     for request in requests:
         image = load_input_image(request["image"])
         result = run_edit(

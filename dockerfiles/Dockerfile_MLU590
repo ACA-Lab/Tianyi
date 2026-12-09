@@ -2784,4 +2784,11 @@ RUN --mount=type=bind,source=fastvideo_MLU590.patch,target=/tmp/fastvideo_MLU590
 RUN mkdir -p /opt/tianyi/joyai-image-edit \
     && ln -s /opt/tianyi/flux2/accelerate* /opt/tianyi/imgedit/peft* /opt/tianyi/joyai-image-edit/
 
+ARG PIXELSMILE_REVISION=904624630b2675b2137300a1eaf10f1f3dc1bfa8
+RUN root=/opt/tianyi/pixelsmile && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --retry-all-errors --max-time 120 \
+        "https://codeload.github.com/Ammmob/PixelSmile/tar.gz/$PIXELSMILE_REVISION" -o /tmp/pixelsmile.tgz \
+    && tar -xzf /tmp/pixelsmile.tgz --strip-components=1 -C "$root" --wildcards '*/LICENSE*' '*/pixelsmile' \
+    && rm /tmp/pixelsmile.tgz
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
