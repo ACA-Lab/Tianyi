@@ -49,7 +49,7 @@ def prepare(count, output):
     inputs = output / "inputs"
     inputs.mkdir(parents=True, exist_ok=True)
     rubric = {
-        "text": (ROOT / "rubric.txt").read_text(),
+        "text": (ROOT / "rubric.txt").read_text().rstrip("\n"),
         "labels": [
             "Prompt Compliance",
             "Visual Naturalness",
