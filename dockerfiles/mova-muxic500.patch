@@ -1,0 +1,77 @@
+--- a/mova/diffusion/models/dac_vae.py
++++ b/mova/diffusion/models/dac_vae.py
+@@ -12,8 +12,19 @@
+ import numpy as np
+ import torch
+ import tqdm
+-from audiotools import AudioSignal
+-from audiotools.ml import BaseModel
++try:
++    from audiotools import AudioSignal
++    from audiotools.ml import BaseModel
++except ImportError:
++    # C500 generation calls DAC.decode() and does not use the file-codec helpers.
++    # Keep their type references importable without torchaudio on MetaX images.
++    from diffusers.models.modeling_utils import ModelMixin
++
++    class AudioSignal:
++        pass
++
++    class BaseModel(ModelMixin):
++        pass
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from diffusers.models.modeling_utils import ModelMixin
+ from diffusers.utils.accelerate_utils import apply_forward_hook
+--- a/mova/diffusion/models/interactionv2.py
++++ b/mova/diffusion/models/interactionv2.py
+@@ -44,7 +44,6 @@
+     return torch.cat((-x2, x1), dim=-1)
+ 
+ 
+-@torch.compile(fullgraph=True)
+ def apply_rotary_pos_emb(q, k, cos, sin, position_ids=None, unsqueeze_dim=1):
+     """Applies Rotary Position Embedding to the query and key tensors.
+ 
+--- a/mova/diffusion/models/wan_video_dit.py
++++ b/mova/diffusion/models/wan_video_dit.py
+@@ -51,8 +51,15 @@
+     LongContextAttention = None
+     # Fallback so module import succeeds even when yunchang isn't available.
+     # `USPAttention` will error if instantiated without LongContextAttention.
+-    class AttnType:  # type: ignore
+-        FA3 = None
++    from enum import Enum
++
++    class AttnType(str, Enum):  # type: ignore
++        FA = "fa"
++        FA3 = "fa3"
++
++        @classmethod
++        def from_string(cls, value):
++            return cls(value)
+ 
+     
+ def flash_attention(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, num_heads: int, compatibility_mode=False):
+@@ -91,7 +98,6 @@
+     return x
+ 
+ 
+-@torch.compile(fullgraph=True)
+ def modulate(x: torch.Tensor, shift: torch.Tensor, scale: torch.Tensor):
+     return (x * (1 + scale) + shift)
+ 
+--- a/mova/diffusion/pipelines/pipeline_mova.py
++++ b/mova/diffusion/pipelines/pipeline_mova.py
+@@ -19,7 +19,11 @@
+ from torch.distributed.device_mesh import DeviceMesh
+ from tqdm import tqdm
+ from transformers.models import T5TokenizerFast, UMT5EncoderModel
+-from yunchang.kernels import AttnType
++try:
++    from yunchang.kernels import AttnType
++except ImportError:
++    # Single-C500 execution does not enter the context-parallel attention path.
++    from mova.diffusion.models.wan_video_dit import AttnType
+ 
+ from mova.diffusion.models import (WanAudioModel, WanModel,
+                                    sinusoidal_embedding_1d)

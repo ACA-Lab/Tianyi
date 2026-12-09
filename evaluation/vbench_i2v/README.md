@@ -51,6 +51,12 @@ Phantom-Wan 1.3B uses one subject image for each of the same 15 prompts. VBench 
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model phantom_wan_1_3b
 ```
 
+MOVA-360p generates 193 video frames and a synchronized audio track for each reference image and prompt. The ten VBench I2V dimensions score the video stream. [MOVA inference](../../tianyi/platforms/MUXI_C500/mova_360p/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model mova_360p
+```
+
 ATI applies the official fish trajectory to all 15 reference images, with the same prompts and seeds as A100. It generates 81 frames per clip and runs the VBench judges on CPU.
 
 ```sh

@@ -20,6 +20,7 @@ def main():
             "hunyuan_video15_720p_i2v_q4_k_s",
             "ltx097_depth_control",
             "ltx23_distilled_diffusers_i2v",
+            "mova_360p",
             "phantom_wan_1_3b",
             "remade_deflate",
             "skyreels_v2_i2v_540p_q3_k_s",
