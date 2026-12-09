@@ -338,6 +338,13 @@ FFXIV Cinematic Style v1.1 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ffxiv_cinematic_style
 ~~~
 
+Epic Diffusion v1.1 uses the same 100 prompts and CPU seeds as A100.
+[Epic Diffusion v1.1 inference](../../tianyi/platforms/MUXI_C500/epic_diffusion_v1_1/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model epic_diffusion_v1_1
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
