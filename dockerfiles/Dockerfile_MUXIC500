@@ -139,6 +139,12 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transfo
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-sdpa/sitecustomize.py
 
+ARG GPT_IMAGE_EDIT_REVISION=60eb6c8d37c1b069bb210bfa08085a58496594d2
+RUN root=/opt/tianyi/gpt-image-edit \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/wyhlovecpp/GPT-Image-Edit/tar.gz/$GPT_IMAGE_EDIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/univa' '*/README.md'
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fivebench \
     torchmetrics==1.4.3 lightning-utilities==0.11.8
 

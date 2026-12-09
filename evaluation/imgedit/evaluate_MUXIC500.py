@@ -60,6 +60,7 @@ def main(
         "lcm_lora_sd15",
         "lcm_lora_sdxl",
         "lcm_ssd_1b",
+        "gpt_image_edit",
         "instructir",
         "maxim_s3_sidd",
         "lbm_relighting",
@@ -139,6 +140,7 @@ def main(
         )
         if args.model in (
             "fuse_it_kontext_lora",
+            "gpt_image_edit",
             "quantstack_kontext_gguf",
             "vantage_qwen_image_edit_2511_gguf",
             "unsloth_flux2_klein_base_4b_gguf",
@@ -163,7 +165,7 @@ def main(
                 judge.extend(["--primary-exclude", *excluded])
         if args.model == "fluffy_kontext_lora":
             judge.append("--packed-vision")
-        if args.model in ("quantstack_kontext_gguf", "lcm_lora_sd15"):
+        if args.model in ("gpt_image_edit", "quantstack_kontext_gguf", "lcm_lora_sd15"):
             judge.append("--sdpa")
         if judge_fast_processor or args.model == "lcm_lora_sd15":
             judge.append("--fast-processor")
@@ -183,6 +185,7 @@ if __name__ == "__main__":
             "maxim_s3_sidd": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "lcm_lora_sd15": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "lcm_ssd_1b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "gpt_image_edit": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux1_kontext_dev": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux_dev_edit_v0": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux1_kontext_dev_fp8": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
