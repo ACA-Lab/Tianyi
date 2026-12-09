@@ -316,6 +316,7 @@ def main():
             "klein_ghost_mannequin",
             "krea_2_blue_eye_samurai",
             "krea_2_m87",
+            "krea_2_realism_lora",
             "krea_2_realism_v2",
             "krea_2_turbo_hd_fp8",
             "anima_yume",
