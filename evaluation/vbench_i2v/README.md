@@ -299,3 +299,13 @@ I2V dimensions on C500. [Inference setup](../../tianyi/platforms/MUXI_C500/alaya
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model alayaworld
 ```
+
+### HunyuanVideo I2V Q4_1 on C500
+
+The evaluator checks all 57 frames for each of the 15
+A100 reference conditions and runs the ten VBench-I2V dimensions on C500.
+[Inference setup](../../tianyi/platforms/MUXI_C500/hunyuan_video_i2v_q4_1/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model hunyuan_video_i2v_q4_1
+```

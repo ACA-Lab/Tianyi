@@ -25,6 +25,7 @@ def main():
             "fancyvideo_i2v",
             "humo_1_7b",
             "hunyuan_video15_720p_i2v_q4_k_s",
+            "hunyuan_video_i2v_q4_1",
             "ltx097_depth_control",
             "ltx23_distilled_diffusers_i2v",
             "ltx23_iced_insight",
