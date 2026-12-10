@@ -71,6 +71,7 @@ RUNTIMES = {
     "stepvideo_t2v": "--vbench-cpu",
     "text2video_zero_arcane": "--vbench-cpu",
     "thudm_cogvideox_2b": "--vbench-cpu",
+    "transpixar": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
     "ursa_17b_fsq320": "--vbench-cpu",
     "vdo_hotshot_xl": "--vbench-cpu",

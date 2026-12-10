@@ -13,14 +13,14 @@ from pipeline_rgba import CogVideoXPipeline
 from rgba_utils import decode_latents, prepare_for_rgba_inference
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     base = snapshot_download(**config["checkpoint"])
     lora = hf_hub_download(**config["lora"])
     pipe = CogVideoXPipeline.from_pretrained(base, torch_dtype=torch.bfloat16)
     pipe.scheduler = CogVideoXDPMScheduler.from_config(
         pipe.scheduler.config, timestep_spacing="trailing"
     )
-    pipe.enable_sequential_cpu_offload()
+    pipe.enable_sequential_cpu_offload(device=device)
     pipe.vae.enable_slicing()
     pipe.vae.enable_tiling()
     sampling = config["sampling"]
@@ -35,7 +35,7 @@ def load_pipeline(config):
     prepare_for_rgba_inference(
         pipe.transformer,
         rgba_weights_path=lora,
-        device="cuda",
+        device=device or "cuda",
         dtype=torch.bfloat16,
         text_length=226,
         seq_length=seq_length,
@@ -44,10 +44,10 @@ def load_pipeline(config):
 
 
 @torch.no_grad()
-def generate(pipe, prompt, seed, sampling):
+def generate(pipe, prompt, generator, sampling):
     latents = pipe(
         prompt=prompt,
-        generator=torch.manual_seed(seed),
+        generator=generator,
         output_type="latent",
         use_dynamic_cfg=True,
         **sampling,
@@ -60,7 +60,7 @@ def generate(pipe, prompt, seed, sampling):
     return frames[0] * alpha[0], alpha[0]
 
 
-def main():
+def main(*, device=None, make_generator=torch.manual_seed):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -78,14 +78,14 @@ def main():
         requests = [vars(args)]
 
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device=device)
     for request in requests:
         output = Path(request["output"])
         alpha_path = output.parent / "native_alpha" / output.name
         output.parent.mkdir(parents=True, exist_ok=True)
         alpha_path.parent.mkdir(parents=True, exist_ok=True)
         rgb, alpha = generate(
-            pipe, request["prompt"], request["seed"], config["sampling"]
+            pipe, request["prompt"], make_generator(request["seed"]), config["sampling"]
         )
         export_to_video(rgb, str(output), fps=config["fps"])
         export_to_video(alpha, str(alpha_path), fps=config["fps"])

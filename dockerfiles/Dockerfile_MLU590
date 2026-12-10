@@ -6,6 +6,10 @@ FROM scratch AS hunyuanimage21_source
 ADD --checksum=sha256:fe5a84a8470338cb1ae44eb21042d84d181be444c536bdc6e577f97ca79eec23 \
     https://codeload.github.com/Tencent-Hunyuan/HunyuanImage-2.1/tar.gz/307df8801d176740dafb67b2872c831cb9362cf9 /hunyuanimage21.tgz
 
+FROM scratch AS transpixar_source
+ADD --checksum=sha256:189360ede6db0ae4ce17b5ed00fc8778d3cfc856d3dcefadb477dab042a36ca0 \
+    https://codeload.github.com/wileewang/TransPixeler/tar.gz/a704f8037f5ceb93770eb432f9db847ad5a49c27 /transpixar.tgz
+
 FROM scratch AS rose_source
 ADD --checksum=sha256:1959da43725cf74e4a738e4fd2bcd3995e623da217d56dd741e5c2201331a916 \
     https://codeload.github.com/Kunbyte-AI/ROSE/tar.gz/6be41c5420bf331c6d491277d5a6feaf9b3a779a /rose.tgz
@@ -3941,3 +3945,15 @@ RUN --mount=type=bind,source=wan21-diffusers-unipc_MLU590.patch,target=/tmp/wan2
         "$schedulers/scheduling_unipc_multistep.py" | sha256sum -c - \
     && cp "$schedulers/scheduling_unipc_multistep.py" "$schedulers/scheduling_unipc_multistep_wan21.py" \
     && patch --fuzz=0 -d "$schedulers" -p1 < /tmp/wan21-unipc.patch
+
+RUN --mount=type=bind,from=transpixar_source,source=/transpixar.tgz,target=/tmp/transpixar.tgz \
+    root=/opt/tianyi/transpixar \
+    && deps=/opt/tianyi/sana-video-native/deps \
+    && mkdir -p "$root/deps" \
+    && tar -xzf /tmp/transpixar.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE.md' '*/CogVideoX/pipeline_rgba.py' '*/CogVideoX/rgba_utils.py' \
+    && ln -s "$deps"/transformers* "$deps"/tokenizers* /opt/tianyi/lightx2v-wan/sentencepiece* "$root/deps/" \
+    && cp -a "$deps/accelerate" "$deps/accelerate-1.10.1.dist-info" "$root/deps/" \
+    && cp /opt/tianyi/flux2/accelerate/utils/modeling.py "$root/deps/accelerate/utils/" \
+    && printf '%s  %s\n' e341cb326d09833424816b484031c71113afdac6d95418531ae30256066a8478 \
+        "$root/deps/accelerate/utils/modeling.py" | sha256sum -c -
