@@ -439,3 +439,12 @@ dimension scores on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/fake
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fakevace_22
 ```
+
+### UltraWan 1K on C500
+
+The evaluator checks all 81 frames per clip and scores the 16 VBench
+dimensions on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/ultrawan_1k/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ultrawan_1k
+```
