@@ -2898,3 +2898,25 @@ RUN root=/opt/tianyi/wan-flat-color-v2 \
     && cp -a /opt/tianyi/wan21/wan "$root/wan" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/wan21-offload-device.patch \
     && rm /tmp/wan21-offload-device.patch
+
+ARG SONIC_REVISION=c1bd2d133ecc72f1a5abd990f1de101efcc3cfdb
+ARG SONIC_WAV2LIP_REVISION=bac9a81e63ecc153202353372e5724b83d9e6322
+ARG SONIC_SYNCNET_REVISION=907c0b579c2e2d83f0eae1b2ac9e720cde4e5623
+COPY sonic-ffmpeg.patch /tmp/sonic-ffmpeg.patch
+RUN root=/opt/tianyi/sonic \
+    && source="Sonic-$SONIC_REVISION" \
+    && mkdir -p "$root/runtime" "$root/score" "$root/download/bin" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jixiaozhong/Sonic/tar.gz/$SONIC_REVISION" \
+        | tar -xz -C "$root/runtime" --strip-components=1 "$source/LICENSE" "$source/sonic.py" "$source/config" "$source/src" \
+    && patch --fuzz=0 -p1 -d "$root/runtime" < /tmp/sonic-ffmpeg.patch \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/Rudrabha/Wav2Lip/$SONIC_WAV2LIP_REVISION/evaluation/scores_LSE/SyncNetInstance_calc_scores.py" \
+        -o "$root/score/SyncNetInstance_calc_scores.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/joonson/syncnet_python/$SONIC_SYNCNET_REVISION/SyncNetModel.py" \
+        -o "$root/score/SyncNetModel.py" \
+    && curl -fsSL --retry 3 "https://github.com/yt-dlp/yt-dlp/releases/download/2026.10.26/yt-dlp_linux" \
+        -o "$root/download/bin/yt-dlp" \
+    && chmod +x "$root/download/bin/yt-dlp" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.29.0 transformers==4.43.2 tokenizers==0.19.1 \
+        einops==0.7.0 imageio==2.31.1 imageio-ffmpeg==0.5.1 opencv-python-headless==4.9.0.80 \
+    && rm /tmp/sonic-ffmpeg.patch
