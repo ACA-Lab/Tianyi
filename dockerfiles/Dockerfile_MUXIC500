@@ -2309,6 +2309,27 @@ RUN root=/opt/tianyi/sv3d \
         open-clip-torch==2.20.0 openai-clip==1.0.1 invisible-watermark==0.2.0 pywavelets==1.6.0 \
         fire==0.5.0 termcolor==2.5.0 imageio==2.37.0 ftfy==6.3.1
 
+ARG DIFFUSION_AS_SHADER_REVISION=81890a7594976b5cba6da525dfacc014243486a6
+ARG MOGE_V1_REVISION=a8c37341bc0325ca99b9d57981cc3bb2bd3e255b
+ARG MOGE_UTILS3D_REVISION=3913c65d81e05e47b9f367250cf8c0f7462a0900
+COPY diffusion-as-shader-i2v.patch diffusion-as-shader-muxic500.patch diffusion_as_shader_maca.py /tmp/
+RUN root=/opt/tianyi/diffusion-as-shader \
+    && upstream="https://raw.githubusercontent.com/IGL-HKUST/DiffusionAsShader/$DIFFUSION_AS_SHADER_REVISION" \
+    && mkdir -p "$root/models" "$root/licenses" \
+    && curl -fsSL --retry 3 "$upstream/models/pipelines.py" -o "$root/models/pipelines.py" \
+    && curl -fsSL --retry 3 "$upstream/models/cogvideox_tracking.py" -o "$root/models/cogvideox_tracking.py" \
+    && curl -fsSL --retry 3 "$upstream/LICENSE" -o "$root/licenses/DiffusionAsShader.txt" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/microsoft/MoGe/tar.gz/$MOGE_V1_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/moge' '*/LICENSE' \
+    && mv "$root/LICENSE" "$root/licenses/MoGe.txt" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/EasternJournalist/utils3d/tar.gz/$MOGE_UTILS3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/utils3d' '*/LICENSE' \
+    && mv "$root/LICENSE" "$root/licenses/utils3d.txt" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffusion-as-shader-i2v.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/diffusion-as-shader-muxic500.patch \
+    && mv /tmp/diffusion_as_shader_maca.py "$root/models/" \
+    && rm /tmp/diffusion-as-shader-i2v.patch /tmp/diffusion-as-shader-muxic500.patch
+
 ARG SAIL_RECON_REVISION=9045ec5ebe3f5b16af62376ee0782907532b5120
 COPY sail-recon-muxic500.patch sail_recon_masked_sdpa.py /tmp/
 RUN root=/opt/tianyi/sail-recon \

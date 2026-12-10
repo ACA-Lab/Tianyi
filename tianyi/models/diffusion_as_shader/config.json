@@ -14,5 +14,6 @@
     "fps": 8,
     "steps": 50,
     "guidance_scale": 6.0
-  }
+  },
+  "vbench_i2v_expected_frames": 49
 }

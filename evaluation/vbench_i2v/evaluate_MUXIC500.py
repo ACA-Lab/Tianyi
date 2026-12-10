@@ -20,6 +20,7 @@ def main():
             "ati",
             "bullerwins_wan22_i2v_a14b_q3_k_s",
             "cogvideox_camera_motion",
+            "diffusion_as_shader",
             "fancyvideo_i2v",
             "humo_1_7b",
             "hunyuan_video15_720p_i2v_q4_k_s",
@@ -75,6 +76,7 @@ def main():
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
         "allegro_ti2v",
         "ati",
+        "diffusion_as_shader",
         "hunyuan_video15_720p_i2v_q4_k_s",
         "ltxv_097_dev_q4_k_m",
         "matrix_game_3",

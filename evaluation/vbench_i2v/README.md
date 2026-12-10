@@ -280,3 +280,11 @@ checks all 81 decoded frames per clip in the 10-dimension evaluation.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model bullerwins_wan22_i2v_a14b_q3_k_s
 ```
+
+Diffusion-As-Shader generates 49 frames per input and uses the same 15
+image and prompt pairs on C500 and A100. C500 scores ten dimensions on CPU.
+[C500 inference](../../tianyi/platforms/MUXI_C500/diffusion_as_shader/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model diffusion_as_shader
+```
