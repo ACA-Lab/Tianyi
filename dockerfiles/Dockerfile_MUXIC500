@@ -2524,7 +2524,7 @@ RUN . /tmp/ip-adapter.env \
     && root=/opt/tianyi/ip-adapter \
     && source="https://raw.githubusercontent.com/tencent-ailab/IP-Adapter/$IP_ADAPTER_REVISION" \
     && mkdir -p "$root/ip_adapter" \
-    && for file in __init__.py ip_adapter.py utils.py attention_processor.py resampler.py; do \
+    && for file in __init__.py ip_adapter.py utils.py attention_processor.py resampler.py ip_adapter_faceid.py attention_processor_faceid.py; do \
         curl -fsSL --retry 3 "$source/ip_adapter/$file" -o "$root/ip_adapter/$file" || exit 1; \
     done \
     && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE" \

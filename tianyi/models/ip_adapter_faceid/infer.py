@@ -7,7 +7,13 @@ from tempfile import TemporaryDirectory
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config, *, face_root):
+def load_pipeline(
+    config,
+    *,
+    face_root,
+    providers=("CUDAExecutionProvider", "CPUExecutionProvider"),
+    face_context=0,
+):
     import torch
     from diffusers import AutoencoderKL, DDIMScheduler, StableDiffusionPipeline
     from huggingface_hub import hf_hub_download, snapshot_download
@@ -21,10 +27,10 @@ def load_pipeline(config, *, face_root):
     detector = FaceAnalysis(
         name="buffalo_l",
         root=str(face_root),
-        providers=["CUDAExecutionProvider", "CPUExecutionProvider"],
+        providers=list(providers),
         allowed_modules=["detection", "recognition"],
     )
-    detector.prepare(ctx_id=0, det_size=(640, 640))
+    detector.prepare(ctx_id=face_context, det_size=(640, 640))
     base = snapshot_download(**config["base"])
     vae = AutoencoderKL.from_pretrained(
         snapshot_download(**config["vae"]), torch_dtype=torch.float16

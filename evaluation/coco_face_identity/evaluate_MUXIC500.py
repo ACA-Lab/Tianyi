@@ -12,7 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("instantid", "kolors_faceid_plus", "storymaker"),
+        choices=("instantid", "ip_adapter_faceid", "kolors_faceid_plus", "storymaker"),
         required=True,
     )
     parser.add_argument("--output-dir", type=Path)
@@ -27,7 +27,7 @@ def main():
             "-m",
             "evaluation.coco_face_identity._dataset",
             "--prompt-style",
-            args.model,
+            "faceid" if args.model == "ip_adapter_faceid" else args.model,
         ],
         env=env,
         check=True,
@@ -44,13 +44,14 @@ def main():
     score_path = "/opt/tianyi/insightface:/opt/tianyi/da3:/opt/tianyi/hairfastgan/deps"
     face_model, bootstrap_seed = {
         "instantid": ("antelopev2", "899"),
+        "ip_adapter_faceid": ("antelopev2", "2042"),
         "kolors_faceid_plus": ("antelopev2", "2049"),
         "storymaker": ("buffalo_l", "1686"),
     }[args.model]
     score_options = ["--bootstrap-seed", bootstrap_seed]
-    if args.model == "instantid":
+    if args.model in ("instantid", "ip_adapter_faceid"):
         score_options.append("--native-normalization")
-    else:
+    if args.model != "instantid":
         score_path = f"/opt/tianyi/hunyuanportrait/deps:{score_path}"
     subprocess.run(
         [
