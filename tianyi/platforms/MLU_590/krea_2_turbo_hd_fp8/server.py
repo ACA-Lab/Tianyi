@@ -2,17 +2,15 @@
 
 import torch
 
+from tianyi.platforms.MLU_590.comfy_krea import install_er_sde_cpu_schedule
 from tianyi.platforms.MLU_590.comfy_z_image_server import force_full_load, run
 
 
 def prepare():
     import comfy_kitchen
-    from comfy import model_sampling
-    from comfy.k_diffusion import sampling
 
     torch.set_num_threads(8)
     native_dequantize = comfy_kitchen.dequantize_per_tensor_fp8
-    native_log_snr = sampling.sigma_to_half_log_snr
     fp8_tables = {}
 
     def dequantize(weight, scale, output_type=torch.bfloat16):
@@ -29,13 +27,8 @@ def prepare():
         decoded = fp8_tables[key].index_select(0, indices).reshape(weight.shape)
         return decoded * scale.to(dtype=output_type)
 
-    def sigma_to_half_log_snr(sigma, model):
-        if sigma.device.type == "mlu" and isinstance(model, model_sampling.CONST):
-            return native_log_snr(sigma.cpu(), model).to(sigma.device)
-        return native_log_snr(sigma, model)
-
     comfy_kitchen.dequantize_per_tensor_fp8 = dequantize
-    sampling.sigma_to_half_log_snr = sigma_to_half_log_snr
+    install_er_sde_cpu_schedule()
     force_full_load()
 
 
