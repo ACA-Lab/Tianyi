@@ -2472,3 +2472,20 @@ RUN root=/opt/tianyi/openvid \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/openvid-inference.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/openvid-muxic500.patch \
     && rm /tmp/openvid-inference.patch /tmp/openvid-muxic500.patch
+
+ARG KAIROS_REVISION=1bd040c44c6d6b0b651f7060edadc4ecb963167a
+COPY kairos/muxic500-inference.patch kairos/distilled-inference.patch /tmp/kairos/
+RUN root=/opt/tianyi/kairos && mkdir -p "$root" \
+    && source="kairos-$KAIROS_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/DAXIAORobotics/kairos/tar.gz/$KAIROS_REVISION" -o /tmp/kairos.tgz \
+    && tar -xzf /tmp/kairos.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/kairos" "$source/examples/example_t2v_480P.json" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/kairos/muxic500-inference.patch \
+    && truncate -s 0 "$root/kairos/third_party/fla/__init__.py" "$root/kairos/third_party/fla/layers/__init__.py" \
+    && mkdir -p /opt/tianyi/kairos-dmd \
+    && cp -a "$root/kairos" /opt/tianyi/kairos-dmd/ \
+    && patch --fuzz=0 -p1 -d /opt/tianyi/kairos-dmd < /tmp/kairos/distilled-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/awq" autoawq==0.2.9 \
+    && sed -i '/^from datasets import load_dataset$/d; /if isinstance(data, str):/a\        from datasets import load_dataset' \
+        "$root/awq/awq/utils/calib_data.py" \
+    && rm -rf /tmp/kairos /tmp/kairos.tgz
