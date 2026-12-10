@@ -2099,6 +2099,12 @@ RUN --mount=type=bind,source=postercraft_MLU590.patch,target=/tmp/postercraft.pa
     && ln -s /opt/tianyi/multitalk/deps/diffusers* /opt/tianyi/multitalk/deps/transformers* \
         /opt/tianyi/multitalk/deps/tokenizers* /opt/tianyi/longcat-avatar/deps/accelerate* "$root/deps/"
 
+RUN root=/opt/tianyi/flux-diffusers036 && mkdir -p "$root" \
+    && ln -s /opt/tianyi/multitalk/deps/diffusers* /opt/tianyi/ltx/peft* \
+        /opt/tianyi/wan22-a14b-int8/accelerate* /opt/tianyi/wan22-a14b-int8/transformers* \
+        /opt/tianyi/wan22-a14b-int8/tokenizers* /opt/tianyi/wan22-a14b-int8/sentencepiece* \
+        /opt/tianyi/wan22-a14b-int8/huggingface_hub* "$root/"
+
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/ultraflux && mkdir -p "$root/deps" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/W2GenAI-Lab/UltraFlux/tar.gz/$ULTRAFLUX_REV" \

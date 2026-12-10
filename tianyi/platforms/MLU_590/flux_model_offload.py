@@ -5,6 +5,20 @@ import torch
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
+@torch.no_grad()
+def prepare_native_pipeline(pipe):
+    torch.set_num_threads(8)
+    set_precision()
+    for component in (
+        pipe.text_encoder,
+        pipe.text_encoder_2,
+        pipe.transformer,
+        pipe.vae,
+    ):
+        for parameter in component.parameters():
+            parameter.data = parameter.data.clone()
+
+
 def load_pipeline(config):
     import diffusers_mlu  # noqa: F401
 
