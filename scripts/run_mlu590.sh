@@ -2728,7 +2728,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --comfy-sd21-base)
+    --comfy-sd21-base|--comfy-magic-wan-image)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e OMP_NUM_THREADS=8
