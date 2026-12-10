@@ -2462,3 +2462,13 @@ RUN root=/opt/tianyi/hummingbird && mkdir -p "$root" \
         kornia==0.7.4 kornia-rs==0.1.14 ftfy==6.3.1 wcwidth==0.2.13 \
         av==13.1.0 opencv-python-headless==4.11.0.86 \
     && rm /tmp/hummingbird.tgz
+
+ARG OPENVID_REVISION=215fa7dc8adbc76cb183b4704c463b312181d3d1
+COPY openvid-inference.patch openvid-muxic500.patch /tmp/
+RUN root=/opt/tianyi/openvid \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NJU-PCALab/OpenVid/tar.gz/$OPENVID_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/openvid' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/openvid-inference.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/openvid-muxic500.patch \
+    && rm /tmp/openvid-inference.patch /tmp/openvid-muxic500.patch

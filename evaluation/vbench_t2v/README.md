@@ -322,3 +322,10 @@ evaluates all 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model amd_hummingbird_t2v
 ```
+
+OpenVid STDiT generates 16 frames at 8 fps for each of the 15 frozen prompts.
+The shared VBench evaluator reports the mean of the 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model openvid_stdit
+```
