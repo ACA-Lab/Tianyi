@@ -16,3 +16,11 @@ assigns zero to an output when a face is missing.
 ```sh
 python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model kolors_faceid_plus
 ```
+
+StoryMaker uses the same 100 COCO captions and the author's reference face
+and mask on A100 and C500. The CPU evaluator uses InsightFace buffalo_l.
+[C500 inference](../../tianyi/platforms/MUXI_C500/storymaker/README.md)
+
+```sh
+python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model storymaker
+```

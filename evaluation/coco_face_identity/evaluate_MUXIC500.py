@@ -11,7 +11,9 @@ from evaluation.coco_face_identity.evaluate import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", choices=("instantid", "kolors_faceid_plus"), required=True
+        "--model",
+        choices=("instantid", "kolors_faceid_plus", "storymaker"),
+        required=True,
     )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
@@ -40,18 +42,23 @@ def main():
         check=True,
     )
     score_path = "/opt/tianyi/insightface:/opt/tianyi/da3:/opt/tianyi/hairfastgan/deps"
-    if args.model == "kolors_faceid_plus":
-        score_path = f"/opt/tianyi/hunyuanportrait/deps:{score_path}"
-        score_options = ["--bootstrap-seed", "2049"]
+    face_model, bootstrap_seed = {
+        "instantid": ("antelopev2", "899"),
+        "kolors_faceid_plus": ("antelopev2", "2049"),
+        "storymaker": ("buffalo_l", "1686"),
+    }[args.model]
+    score_options = ["--bootstrap-seed", bootstrap_seed]
+    if args.model == "instantid":
+        score_options.append("--native-normalization")
     else:
-        score_options = ["--bootstrap-seed", "899", "--native-normalization"]
+        score_path = f"/opt/tianyi/hunyuanportrait/deps:{score_path}"
     subprocess.run(
         [
             launcher,
             "--cpu",
             "-m",
             "evaluation.coco_face_identity._score",
-            "antelopev2",
+            face_model,
             *score_options,
         ],
         env={**env, "TIANYI_MUXI_PYTHONPATH": score_path},

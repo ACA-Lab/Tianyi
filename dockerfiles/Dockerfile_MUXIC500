@@ -1046,6 +1046,14 @@ RUN . /tmp/model-sources.env \
         | tar -xz --strip-components=1 -C "$root" "$source/LICENSE" "$source/kolors" \
     && rm /tmp/model-sources.env
 
+ARG STORYMAKER_REVISION=a7ce766dc30753c126c14247989f8664daca0369
+RUN root=/opt/tianyi/storymaker \
+    && source="StoryMaker-$STORYMAKER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/RedAIGC/StoryMaker/tar.gz/$STORYMAKER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/pipeline_sdxl_storymaker.py" "$source/ip_adapter" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
+
 # InstantID uses the CPU InsightFace runtime and the original SDXL pipeline.
 ARG INSTANTID_REVISION=2145b67f9607da6234702063692330185f374486
 RUN root=/opt/tianyi/instantid \
