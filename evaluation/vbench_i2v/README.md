@@ -129,6 +129,13 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_distilled_diffu
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_split_distilled
 ```
 
+LTX-2.3 Cinemagraph uses the 25-frame silent output from its two-stage
+workflow. The ten VBench judges run on CPU. [Cinemagraph inference](../../tianyi/platforms/MUXI_C500/ltx23_cinemagraph_lora/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_cinemagraph_lora
+```
+
 SkyReels-V2 I2V Q3_K_S generates 49 frames at 24 fps for each pair and runs the ten VBench judges on CPU.
 
 ```sh

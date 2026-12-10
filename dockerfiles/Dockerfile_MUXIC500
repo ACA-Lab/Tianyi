@@ -2755,3 +2755,15 @@ RUN root=/opt/tianyi/mochi-native && mkdir -p "$root" \
         aiosignal==1.3.1 frozenlist==1.5.0 jsonschema==4.23.0 jsonschema-specifications==2024.10.1 \
         attrs==24.2.0 referencing==0.35.1 rpds-py==0.20.0 \
     && rm /tmp/mochi-muxic500.tar.gz /tmp/mochi-offload-writer.patch /tmp/mochi-muxic500-attention.patch
+
+ADD https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/d3cfe21625e5170126ce06fbfcfe1d88108688c3 /tmp/ltx-kj.tar.gz
+RUN nodes=/opt/tianyi/ltx-workflow-nodes \
+    && mkdir -p "$nodes/KJControl" \
+    && tar -xzf /tmp/ltx-kj.tar.gz --strip-components=1 -C "$nodes/KJControl" \
+    && printf '%s\n' 'from .nodes.image_nodes import ImageResizeKJv2' \
+        'from .nodes.nodes import INTConstant, SimpleCalculatorKJ' \
+        'NODE_CLASS_MAPPINGS = {"INTConstant": INTConstant, "SimpleCalculatorKJ": SimpleCalculatorKJ, "ImageResizeKJv2": ImageResizeKJv2}' \
+        > "$nodes/KJControl/__init__.py" \
+    && ln -s /opt/tianyi/ltx097-depth-nodes/VideoHelperSuite "$nodes/VideoHelperSuite" \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/kornia-0.7.1 kornia==0.7.1 \
+    && rm /tmp/ltx-kj.tar.gz

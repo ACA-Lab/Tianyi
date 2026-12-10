@@ -43,6 +43,7 @@
     "--cpu-vae"
   ],
   "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_25f_1of5",
+  "vbench_i2v_expected_frames": 25,
   "custom_nodes": "/opt/tianyi/ltx-workflow-nodes",
   "seed_offsets": {
     "114": 1
