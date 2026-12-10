@@ -46,10 +46,17 @@ def run(
     format_prompt=str,
     server_args=(),
     prepare_image=None,
+    config_overrides=None,
+    node_overrides=None,
+    server_module=None,
 ):
     requests = image_requests(description)
     config = json.loads((model / "config.json").read_text())
+    if config_overrides:
+        config.update(config_overrides)
     graph = json.loads((model / "workflow.json").read_text())
+    for key, fields in (node_overrides or {}).items():
+        graph[key].update(fields)
     with TemporaryDirectory(prefix="ltx23-") as directory:
         work = Path(directory)
         prepare_workspace(
@@ -67,7 +74,9 @@ def run(
         budgets = config.get("weight_budget_mib")
         if budgets:
             os.environ["TIANYI_LTX_WEIGHT_BUDGET"] = str(budget)
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(
+            work, config["server_args"], server_module=server_module
+        ) as server:
             for index, request in enumerate(requests):
                 if budgets:
                     budget.write_text(str(int(budgets[min(index, 1)] * 1024**2)))
