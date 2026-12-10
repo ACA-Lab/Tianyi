@@ -23,17 +23,17 @@ def _load_base(config):
     return pipe, base["cpu_offload"]
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = True
     pipe, cpu_offload = _load_base(config)
     if cpu_offload:
-        pipe.enable_model_cpu_offload()
+        pipe.enable_model_cpu_offload(device=device)
     adapter = Path(hf_hub_download(**config["lora"]))
     pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
     if not cpu_offload:
-        pipe.to("cuda:0")
+        pipe.to(device or "cuda:0")
     return pipe
 
 
