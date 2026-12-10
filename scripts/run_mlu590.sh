@@ -218,6 +218,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/emu35:/opt/tianyi/renderformer/deps:/workspace)
         shift
         ;;
+    --merlin)
+        runtime=(--network host --entrypoint /usr/local/bin/tianyi-mlu-score
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/merlin:/opt/tianyi/nv-generate/deps:/opt/tianyi/cosmos-h-surgical/deps:/opt/tianyi/cosmos-predict2:/workspace)
+        shift
+        ;;
     --gigatime)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

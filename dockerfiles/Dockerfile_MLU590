@@ -3021,6 +3021,16 @@ RUN --mount=type=bind,source=nv-generate_MLU590.patch,target=/tmp/nv-generate.pa
         monai==1.5.0 nibabel==5.3.2 fire==0.7.0 termcolor==2.5.0 scikit-image==0.25.2 \
         lazy-loader==0.4 networkx==3.4.2 tifffile==2025.5.10
 
+ARG MERLIN_REVISION=e1552df771367aa2589ec7dcfd3151dc91f8ce74
+RUN --mount=type=bind,source=merlin_MLU590.patch,target=/tmp/merlin.patch \
+    root=/opt/tianyi/merlin && mkdir -p "$root" \
+    && source="Merlin-$MERLIN_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/StanfordMIMI/Merlin/tar.gz/$MERLIN_REVISION" -o /tmp/merlin.tgz \
+    && echo '5d3e5d0c289f922eaa5925a55a018c59b9978ecaa8c6632898696a50a1be60b7  /tmp/merlin.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/merlin.tgz -C "$root" --strip-components=1 "$source/merlin" "$source/LICENSE" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/merlin.patch \
+    && rm /tmp/merlin.tgz
+
 ARG FANCYVIDEO_REVISION=d8bac9dcd3dff1fe8df88bca0ee6181a586df1ce
 RUN --mount=type=bind,source=fancyvideo_MLU590.patch,target=/tmp/fancyvideo.patch \
     root=/opt/tianyi/fancyvideo \

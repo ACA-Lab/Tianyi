@@ -1,0 +1,52 @@
+--- a/merlin/models/build.py
++++ b/merlin/models/build.py
+@@ -2,7 +2,7 @@
+
+ import torch
+ from torch import nn
+-from transformers import AutoModel, AutoTokenizer
++from transformers import AutoConfig, AutoModel, AutoTokenizer
+ from nltk.tokenize import wordpunct_tokenize
+ import torchvision
+
+@@ -20,7 +20,7 @@
+         self.ImageEmbedding = ImageEmbedding
+         self.PhenotypeCls = PhenotypeCls
+         self.FiveYearPred = FiveYearPred
+-        resnet = torchvision.models.resnet152(pretrained=True)
++        resnet = torchvision.models.resnet152(weights=None)
+         self.i3_resnet = i3res.I3ResNet(
+             copy.deepcopy(resnet),
+             class_nb=1692 if not self.FiveYearPred else 6,
+@@ -44,10 +44,11 @@
+
+
+ class TextEncoder(nn.Module):
+-    def __init__(self):
++    def __init__(self, text_config):
+         super().__init__()
+-        self.tokenizer = AutoTokenizer.from_pretrained("yikuan8/Clinical-Longformer")
+-        self.text_encoder = AutoModel.from_pretrained("yikuan8/Clinical-Longformer")
++        self.tokenizer = AutoTokenizer.from_pretrained(text_config, local_files_only=True)
++        config = AutoConfig.from_pretrained(text_config, local_files_only=True)
++        self.text_encoder = AutoModel.from_config(config)
+         self.text_encoder.gradient_checkpointing_enable()
+         self.linear_layer = nn.Linear(768, 512)
+
+@@ -69,6 +70,7 @@
+ class MerlinArchitecture(nn.Module):
+     def __init__(
+         self,
++        text_config: str,
+         init_logit_scale: float = 1.0,
+         ImageEmbedding: bool = False,
+         PhenotypeCls: bool = False,
+@@ -83,7 +85,7 @@
+             PhenotypeCls=self.PhenotypeCls,
+             FiveYearPred=self.FiveYearPred,
+         )
+-        self.encode_text = TextEncoder()
++        self.encode_text = TextEncoder(text_config)
+         self.logit_scale = nn.Parameter(torch.ones([]) * init_logit_scale)
+
+     def forward(self, image, text=None):
