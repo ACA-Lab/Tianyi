@@ -351,3 +351,11 @@ platforms. The archived protocol excludes color from the average.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model echoshot
 ```
+
+Open-Sora-Plan v1.3.0 scores the same 15 prompts and 33-frame clips as A100
+using CPU for the C500 evaluation.
+[C500 inference](../../tianyi/platforms/MUXI_C500/open_sora_plan_v13/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model open_sora_plan_v13
+```

@@ -1,0 +1,24 @@
+--- a/opensora/utils/sample_utils.py
++++ b/opensora/utils/sample_utils.py
+@@ -33 +32,0 @@
+-from opensora.sample.pipeline_inpaint import OpenSoraInpaintPipeline
+@@ -35 +33,0 @@
+-from opensora.models.diffusion.opensora_v1_3.modeling_inpaint import OpenSoraInpaint_v1_3
+@@ -118,0 +117 @@
++            from opensora.models.diffusion.opensora_v1_3.modeling_inpaint import OpenSoraInpaint_v1_3
+@@ -140 +139,5 @@
+-    pipeline_class = OpenSoraInpaintPipeline if args.model_type == 'inpaint' or args.model_type == 'i2v' else OpenSoraPipeline
++    if args.model_type == 'inpaint' or args.model_type == 'i2v':
++        from opensora.sample.pipeline_inpaint import OpenSoraInpaintPipeline
++        pipeline_class = OpenSoraInpaintPipeline
++    else:
++        pipeline_class = OpenSoraPipeline
+--- a/opensora/utils/utils.py
++++ b/opensora/utils/utils.py
+@@ -21,2 +20,0 @@
+-from torch.utils.tensorboard import SummaryWriter
+-import wandb
+@@ -224,0 +223 @@
++    from torch.utils.tensorboard import SummaryWriter
+@@ -261,0 +261 @@
++    import wandb
