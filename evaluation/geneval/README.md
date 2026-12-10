@@ -1346,3 +1346,13 @@ with eight steps, guidance 0 and CPU seeds 42–141.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_turbo
 ```
+
+### Kandinsky 2.2 Composite on C500
+
+The evaluator uses the frozen 100 prompts and CPU seeds 42–141. The prior
+runs for 25 steps, then the decoder creates the 512 × 512 outputs in 50
+DDPM steps. [Kandinsky 2.2 inference](../../tianyi/platforms/MUXI_C500/kandinsky_2_2_composite/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kandinsky_2_2_composite
+```
