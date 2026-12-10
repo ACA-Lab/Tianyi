@@ -435,3 +435,13 @@ prompt pairs and scores all ten dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_a14b_q6_k
 ```
+
+### Remade Arc Shot on C500
+
+The benchmark uses 15 matched reference images, prompts and seeds.
+Each clip has 49 frames at 16 fps. The CPU evaluator reports all ten
+VBench-I2V dimensions. [Arc Shot inference](../../tianyi/platforms/MUXI_C500/remade_arc_shot/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_arc_shot
+```

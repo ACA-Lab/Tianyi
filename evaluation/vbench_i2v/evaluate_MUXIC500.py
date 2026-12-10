@@ -48,6 +48,7 @@ def main():
             "phantom_wan_1_3b",
             "remade_car_chase",
             "remade_crush",
+            "remade_arc_shot",
             "remade_deflate",
             "remade_electrify",
             "remade_laughing",
