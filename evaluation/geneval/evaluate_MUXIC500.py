@@ -53,6 +53,7 @@ def main():
             "datemix",
             "china_chic_illustration",
             "little_step_mix_v1",
+            "borderlands",
             "bracing_evo_mix_v1",
             "chilled_remix",
             "realistic_vision_v51",

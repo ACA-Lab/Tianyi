@@ -1265,3 +1265,11 @@ SD VAE FT-MSE Original uses the same SD1.5, CLIP, and prompts. C500 scored
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_vae_ft_mse_original
 ```
+
+Borderlands runs the same 100 prompts on both platforms with 50 PNDM steps
+and a CPU seed generator. The C500 evaluator scores on CPU.
+[Borderlands inference](../../tianyi/platforms/MUXI_C500/borderlands/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model borderlands
+```
