@@ -1,0 +1,339 @@
+--- a/videox_fun/models/__init__.py
++++ b/videox_fun/models/__init__.py
+@@ -1,94 +1,5 @@
+-from diffusers import AutoencoderKL
+-from transformers import (AutoProcessor, AutoTokenizer, CLIPImageProcessor,
+-                          CLIPTextModel, CLIPTokenizer,
+-                          CLIPVisionModelWithProjection,
+-                          Gemma3ForConditionalGeneration, Gemma3Processor,
+-                          GemmaTokenizer, GemmaTokenizerFast, LlamaModel,
+-                          LlamaTokenizerFast, LlavaForConditionalGeneration,
+-                          Mistral3ForConditionalGeneration, PixtralProcessor,
+-                          Qwen3Config, Qwen3ForCausalLM, T5EncoderModel,
+-                          T5Tokenizer, T5TokenizerFast, UMT5EncoderModel,
+-                          Wav2Vec2FeatureExtractor)
+-
+-try:
+-    from transformers import (Qwen2_5_VLConfig,
+-                              Qwen2_5_VLForConditionalGeneration,
+-                              Qwen2Tokenizer, Qwen2VLProcessor)
+-except Exception:
+-    Qwen2_5_VLForConditionalGeneration, Qwen2Tokenizer = None, None
+-    Qwen2VLProcessor, Qwen2_5_VLConfig = None, None
+-    print("Your transformers version is too old to load Qwen2_5_VLForConditionalGeneration and Qwen2Tokenizer. If you wish to use QwenImage, please upgrade your transformers package to the latest version.")
+-
+-try:
+-    from transformers import (Qwen2TokenizerFast,
+-                              Qwen3VLForConditionalGeneration,
+-                              Qwen3VLProcessor)
+-except:
+-    Qwen3VLForConditionalGeneration = None
+-    Qwen2TokenizerFast, Qwen3VLProcessor = None, None
+-    print("Your transformers version is too old to load Qwen3VLForConditionalGeneration. If you wish to use Qwen3VLForConditionalGeneration, please upgrade your transformers package to the latest version.")
+-
+-try:
+-    from transformers import Ministral3ForCausalLM, Mistral3Model
+-except:
+-    Mistral3Model = None
+-    Ministral3ForCausalLM = None
+-    print("Your transformers version is too old to load Mistral3Model and Ministral3ForCausalLM. If you wish to use ErnieImage, please upgrade your transformers package to the latest version.")
+-
+-try:
+-    from .lens_text_encoder import LensGptOssEncoder
+-except ImportError:
+-    LensGptOssEncoder = None
+-    print("LensGptOssEncoder not available. Lens requires transformers >= 5.8.0 for GptOssForCausalLM.")
+-
+-from .cogvideox_transformer3d import CogVideoXTransformer3DModel
+-from .cogvideox_vae import AutoencoderKLCogVideoX
+-from .ernie_image_transformer import ErnieImageTransformer2DModel
+-from .fantasytalking_audio_encoder import FantasyTalkingAudioEncoder
+-from .fantasytalking_transformer3d import FantasyTalkingTransformer3DModel
+-from .flashhead_audio_encoder import FlashHeadAudioEncoder
+-from .flashhead_transformer3d import FlashHeadTransformer3DModel
+-from .flux2_image_processor import Flux2ImageProcessor
+-from .flux2_transformer2d import Flux2Transformer2DModel
+-from .flux2_transformer2d_control import Flux2ControlTransformer2DModel
+-from .flux2_vae import AutoencoderKLFlux2
+-from .flux_transformer2d import FluxTransformer2DModel
+-from .hunyuanvideo_transformer3d import HunyuanVideoTransformer3DModel
+-from .hunyuanvideo_vae import AutoencoderKLHunyuanVideo
+-from .infinitetalk_audio_encoder import InfiniteTalkAudioEncoder
+-from .infinitetalk_transformer3d import InfiniteTalkTransformer3DModel
+-from .lens_reasoner import LensPromptReasoner
+-from .lens_transformer2d import LensTransformer2DModel
+-from .lingbot_video_transformer3d import LingBotVideoTransformer3DModel
+-from .longcatvideo_audio_encoder import (LongCatVideoAudioEncoder,
+-                                         Wav2Vec2ModelWrapper)
+-from .longcatvideo_transformer3d import LongCatVideoTransformer3DModel
+-from .longcatvideo_transformer3d_avatar import \
+-    LongCatVideoAvatarTransformer3DModel
+-from .longcatvideo_vae import AutoencoderKLLongCatVideo
+-from .ltx2_connecter import LTX2TextConnectors
+-from .ltx2_latent_upsampler import LTX2LatentUpsamplerModel
+-from .ltx2_transformer3d import LTX2VideoTransformer3DModel
+-from .ltx2_vae import AutoencoderKLLTX2Video
+-from .ltx2_vae_audio import AutoencoderKLLTX2Audio
+-from .ltx2_vocoder import LTX2Vocoder, LTX2VocoderWithBWE
+-from .minimax_h3_transformer3d import MiniMaxH3Transformer3DModel
+-from .minimax_h3_transformer3d_control import \
+-    MiniMaxH3ControlTransformer3DModel
+-from .minimax_h3_vae import AutoencoderKLMiniMaxH3
+-from .minimax_h3_vae_audio import AutoencoderKLMiniMaxH3Audio
+-from .mova_audio_transformer3d import WanAudioTransformer3DModel
+-from .mova_interactionv2 import MOVADualTowerConditionalBridge
+-from .mova_model import MOVAModel
+-from .mova_vae_audio import AutoencoderKLMOVAAudio
+-from .qwenimage21_transformer2d import (QwenImage21KVCache,
+-                                        QwenImage21Transformer2DModel)
+-from .qwenimage21_transformer2d_control import \
+-    QwenImage21ControlTransformer2DModel
+-from .qwenimage21_vae import AutoencoderKLQwenImage21
+-from .qwenimage_transformer2d import QwenImageTransformer2DModel
+-from .qwenimage_transformer2d_control import QwenImageControlTransformer2DModel
+-from .qwenimage_transformer2d_instantx import QwenImageInstantXControlNetModel
+-from .qwenimage_vae import AutoencoderKLQwenImage
+-from .turbowan_transformer3d import TurboWanTransformer3DModel
+-from .wan_audio_encoder import WanAudioEncoder
++from transformers import AutoTokenizer
++from .wan_text_encoder import WanT5EncoderModel
++from .wan_transformer3d import Wan2_2Transformer3DModel,WanTransformer3DModel
++from .wan_vae import AutoencoderKLWan
++from .wan_vae3_8 import AutoencoderKLWan3_8
+@@ -96,17 +6,0 @@
+-from .wan_latent_upsampler import WanLatentUpsamplerModel
+-from .wan_tae import AutoencoderTinyWan
+-from .wan_text_encoder import WanT5EncoderModel
+-from .wan_transformer3d import (Wan2_2Transformer3DModel, WanRMSNorm,
+-                                WanSelfAttention, WanTransformer3DModel)
+-from .wan_transformer3d_animate import Wan2_2Transformer3DModel_Animate
+-from .wan_transformer3d_flex_forcing import WanTransformer3DModel_FlexForcing
+-from .wan_transformer3d_lingbot_world import WanTransformer3DModel_LingbotWorld
+-from .wan_transformer3d_lingbot_world_fast import \
+-    WanTransformer3DModel_LingbotWorldFast
+-from .wan_transformer3d_s2v import Wan2_2Transformer3DModel_S2V
+-from .wan_transformer3d_self_forcing import WanTransformer3DModel_SelfForcing
+-from .wan_transformer3d_vace import VaceWanTransformer3DModel
+-from .wan_vae import AutoencoderKLWan, AutoencoderKLWan_
+-from .wan_vae3_8 import AutoencoderKLWan2_2_, AutoencoderKLWan3_8
+-from .z_image_transformer2d import ZImageTransformer2DModel
+-from .z_image_transformer2d_control import ZImageControlTransformer2DModel
+--- a/videox_fun/pipeline/__init__.py
++++ b/videox_fun/pipeline/__init__.py
+@@ -1,37 +1 @@
+-from .pipeline_cogvideox_fun import CogVideoXFunPipeline
+-from .pipeline_cogvideox_fun_control import CogVideoXFunControlPipeline
+-from .pipeline_cogvideox_fun_inpaint import CogVideoXFunInpaintPipeline
+-from .pipeline_ernie_image import ErnieImagePipeline
+-from .pipeline_fantasytalking import FantasyTalkingPipeline
+-from .pipeline_flashhead import FlashHeadPipeline
+-from .pipeline_flux import FluxPipeline
+-from .pipeline_flux2 import Flux2Pipeline
+-from .pipeline_flux2_control import Flux2ControlPipeline
+-from .pipeline_hunyuanvideo import HunyuanVideoPipeline
+-from .pipeline_hunyuanvideo_i2v import HunyuanVideoI2VPipeline
+-from .pipeline_infinitetalk import InfiniteTalkPipeline
+-from .pipeline_lens import LensPipeline
+-from .pipeline_lingbot_video import LingBotVideoPipeline
+-from .pipeline_lingbot_video_i2v import LingBotVideoI2VPipeline
+-from .pipeline_longcatvideo import LongCatVideoPipeline
+-from .pipeline_longcatvideo_avatar import LongCatVideoAvatarPipeline
+-from .pipeline_ltx2 import LTX2Pipeline
+-from .pipeline_ltx2_i2v import LTX2I2VPipeline
+-from .pipeline_ltx2_latent_upsample import LTX2LatentUpsamplePipeline
+-from .pipeline_minimax_h3 import (MiniMaxH3AudioReference,
+-                                  MiniMaxH3ImageReference, MiniMaxH3Pipeline,
+-                                  MiniMaxH3VideoReference)
+-from .pipeline_minimax_h3_control import MiniMaxH3ControlPipeline
+-from .pipeline_mova import MOVAPipeline
+-from .pipeline_qwenimage import QwenImagePipeline
+-from .pipeline_qwenimage21 import QwenImage21Pipeline
+-from .pipeline_qwenimage21_control import QwenImage21ControlPipeline
+-from .pipeline_qwenimage_control import QwenImageControlPipeline
+-from .pipeline_qwenimage_edit import QwenImageEditPipeline
+-from .pipeline_qwenimage_edit_plus import QwenImageEditPlusPipeline
+-from .pipeline_qwenimage_instantx import QwenImageControlNetPipeline
+-from .pipeline_qwenimage_layered import QwenImageLayeredPipeline
+-from .pipeline_taomate_h3 import (MiniMaxH3StreamingPipeline,
+-                                  TaomateH3StreamPhase, TaomateH3StreamPlan,
+-                                  TaomateH3TeacherArtifact,
+-                                  TaomateH3TeacherError)
++from .pipeline_wan2_2_fun_control import Wan2_2FunControlPipeline
+@@ -39,29 +2,0 @@
+-from .pipeline_wan2_2 import Wan2_2Pipeline
+-from .pipeline_wan2_2_animate import Wan2_2AnimatePipeline
+-from .pipeline_wan2_2_fun_control import Wan2_2FunControlPipeline
+-from .pipeline_wan2_2_fun_inpaint import Wan2_2FunInpaintPipeline
+-from .pipeline_wan2_2_s2v import Wan2_2S2VPipeline
+-from .pipeline_wan2_2_ti2v import Wan2_2TI2VPipeline
+-from .pipeline_wan2_2_vace_fun import Wan2_2VaceFunPipeline
+-from .pipeline_wan_flex_forcing import WanFlexForcingPipeline
+-from .pipeline_wan_fun_control import WanFunControlPipeline
+-from .pipeline_wan_fun_inpaint import WanFunInpaintPipeline
+-from .pipeline_wan_latent_upsample import WanLatentUpsamplePipeline
+-from .pipeline_wan_lingbot_world_fast import WanFunLingbotWorldFastPipeline
+-from .pipeline_wan_phantom import WanFunPhantomPipeline
+-from .pipeline_wan_self_forcing import WanSelfForcingPipeline
+-from .pipeline_wan_vace import WanVacePipeline
+-from .pipeline_z_image import ZImagePipeline
+-from .pipeline_z_image_control import ZImageControlPipeline
+-
+-WanFunPipeline = WanPipeline
+-WanI2VPipeline = WanFunInpaintPipeline
+-
+-Wan2_2FunPipeline = Wan2_2Pipeline
+-Wan2_2I2VPipeline = Wan2_2FunInpaintPipeline
+-
+-# Must stay last: `install` measures the pipeline classes present in this namespace, so it has to see all of them.
+-# It returns on its first line unless `VIDEOX_PERF` is set, so a default import is untouched.
+-from ..utils.perf_metrics import install as _install_perf_metrics
+-
+-_install_perf_metrics()
+--- a/videox_fun/dist/__init__.py
++++ b/videox_fun/dist/__init__.py
+@@ -1,5 +1 @@
+-from .cogvideox_xfuser import CogVideoXMultiGPUsAttnProcessor2_0
+-from .ernie_image_xfuser import ErnieImageMultiGPUsAttnProcessor
+-from .flashhead_xfuser import usp_attn_flashhead_forward
+-from .flux2_xfuser import Flux2MultiGPUsAttnProcessor2_0
+-from .flux_xfuser import FluxMultiGPUsAttnProcessor2_0
++from .fuser import get_sequence_parallel_rank,get_sequence_parallel_world_size,get_sp_group,set_multi_gpus_devices,xFuserLongContextAttention
+@@ -7,23 +3 @@
+-from .fuser import (get_sequence_parallel_rank,
+-                    get_sequence_parallel_world_size, get_sp_group,
+-                    get_world_group, init_distributed_environment,
+-                    initialize_model_parallel, model_parallel_is_initialized,
+-                    sequence_parallel_all_gather, sequence_parallel_chunk,
+-                    set_multi_gpus_devices, ulysses_all_to_all,
+-                    xFuserLongContextAttention)
+-from .hunyuanvideo_xfuser import HunyuanVideoMultiGPUsAttnProcessor2_0
+-from .infinitalk_xfuser import usp_attn_infinitetalk_forward
+-from .lens_xfuser import usp_lens_joint_attention_forward
+-from .lingbot_video_xfuser import usp_attn_lingbot_video_forward
+-from .longcatvideo_xfuser import (usp_attn_longcatvideo_avatar_forward,
+-                                  usp_attn_longcatvideo_forward,
+-                                  usp_cross_attn_longcatvideo_forward,
+-                                  usp_rope_longcatvideo_forward)
+-from .ltx2_xfuser import (LTX2MultiGPUsAttnProcessor,
+-                          LTX2PerturbedMultiGPUsAttnProcessor)
+-from .minimax_h3_xfuser import MiniMaxH3MultiGPUsAttnProcessor
+-from .qwen_xfuser import QwenImageMultiGPUsAttnProcessor2_0
+-from .qwenimage21_xfuser import QwenImage21MultiGPUsAttnProcessor
+-from .wan_xfuser import (usp_attn_forward, usp_attn_s2v_forward,
+-                         usp_attn_self_forcing_forward)
+-from .z_image_xfuser import ZMultiGPUsSingleStreamAttnProcessor
++from .wan_xfuser import usp_attn_forward
+--- a/videox_fun/data/__init__.py
++++ b/videox_fun/data/__init__.py
+@@ -1,22 +1 @@
+-from .bucket_sampler import (ASPECT_RATIO_512, ASPECT_RATIO_RANDOM_CROP_512,
+-                             ASPECT_RATIO_RANDOM_CROP_PROB,
+-                             AspectRatioBatchImageSampler,
+-                             AspectRatioBatchImageVideoSampler,
+-                             AspectRatioBatchSampler, BatchSampler,
+-                             RandomSampler, get_closest_ratio,
+-                             get_image_size_without_loading)
+-from .dataset_image import CC15M, ImageEditDataset
+-from .dataset_image_video import (ImageVideoControlDataset, ImageVideoDataset,
+-                                  ImageVideoSafetensorsDataset,
+-                                  ImageVideoSampler, LingbotImageVideoDataset,
+-                                  TextDataset)
+-from .dataset_video import (VideoAnimateDataset, VideoDataset,
+-                            VideoSpeechControlDataset, VideoSpeechDataset,
+-                            WebVid10M)
+-from .utils import (VIDEO_READER_TIMEOUT, Camera, VideoReader_contextmanager,
+-                    custom_meshgrid, get_random_mask, get_relative_pose,
+-                    get_video_reader_batch, padding_image,
+-                    prepare_lingbot_dit_cond_dict,
+-                    prepare_lingbot_dit_cond_dict_from_c2ws, process_pose_file,
+-                    process_pose_params, ray_condition, resize_frame,
+-                    resize_image_with_target_area)
++from .utils import process_pose_file
+--- a/videox_fun/dist/fuser.py
++++ b/videox_fun/dist/fuser.py
+@@ -37 +37 @@
+-    xFUserLongContextAttention = None
++    xFuserLongContextAttention = None
+@@ -58 +58 @@
+-        device = "cuda"
++        device = "mlu:0"
+--- a/videox_fun/pipeline/pipeline_wan2_2_fun_control.py
++++ b/videox_fun/pipeline/pipeline_wan2_2_fun_control.py
+@@ -852 +852 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.autocast(device_type='mlu', dtype=weight_dtype):
+--- a/videox_fun/models/wan_transformer3d.py
++++ b/videox_fun/models/wan_transformer3d.py
+@@ -46 +46,2 @@
+-    position = position.type(torch.float64)
++    original_device = position.device
++    position = position.to(device="cpu", dtype=torch.float64)
+@@ -53 +54 @@
+-    return x
++    return x.to(dtype=torch.float32).to(device=original_device)
+@@ -77 +78 @@
+-    return freqs
++    return torch.view_as_real(freqs).to(torch.float32)
+@@ -143 +143,0 @@
+-@amp.autocast(enabled=False)
+@@ -146,11 +145,0 @@
+-    """
+-    Apply rotary positional embedding to input tensor.
+-
+-    Args:
+-        x: Input tensor with shape (batch, seq_len, n_channels, c*2)
+-        grid_sizes: Grid dimensions (f, h, w) for each sample
+-        freqs: Precomputed frequency parameters
+-
+-    Returns:
+-        Tensor with RoPE applied
+-    """
+@@ -158,6 +147,4 @@
+-    n, c = x.size(2), x.size(3) // 2
+-
+-    # Split frequencies into temporal, height, and width components
+-    freqs = freqs.split([c - 2 * (c // 3), c // 3, c // 3], dim=1)
+-
+-    # Process each sample in the batch
++    heads, channels = x.size(2), x.size(3) // 2
++    frequencies = freqs.split(
++        [channels - 2 * (channels // 3), channels // 3, channels // 3], dim=1
++    )
+@@ -165,21 +152,16 @@
+-    for i, (f, h, w) in enumerate(grid_sizes.tolist()):
+-        seq_len = f * h * w
+-
+-        # Reshape and convert to complex numbers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+-            seq_len, n, -1, 2))
+-        # Broadcast frequencies to match spatial dimensions
+-        freqs_i = torch.cat([
+-                freqs[0][:f].view(f, 1, 1, -1).expand(f, h, w, -1),
+-                freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+-                freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1)
+-            ],
+-        dim=-1).reshape(seq_len, 1, -1)
+-
+-        # Apply rotation: x * exp(i*freq)
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
+-        # Concatenate with padding tokens (if any)
+-        x_i = torch.cat([x_i, x[i, seq_len:]])
+-
+-        # Append to collection
+-        output.append(x_i)
++    with torch.autocast(device_type=x.device.type, enabled=False):
++        for sample, (frames, height, width) in enumerate(grid_sizes.tolist()):
++            length = frames * height * width
++            values = x[sample, :length].float().reshape(length, heads, -1, 2)
++            angles = torch.cat(
++                [
++                    frequencies[0][:frames].view(frames, 1, 1, -1, 2).expand(frames, height, width, -1, 2),
++                    frequencies[1][:height].view(1, height, 1, -1, 2).expand(frames, height, width, -1, 2),
++                    frequencies[2][:width].view(1, 1, width, -1, 2).expand(frames, height, width, -1, 2),
++                ],
++                dim=-2,
++            ).reshape(length, 1, -1, 2)
++            real, imag = values.unbind(dim=-1)
++            cos, sin = angles.unbind(dim=-1)
++            rotated = torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1)
++            output.append(torch.cat((rotated.flatten(2), x[sample, length:]), dim=0))

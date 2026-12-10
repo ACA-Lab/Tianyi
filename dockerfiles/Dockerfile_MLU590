@@ -10,6 +10,10 @@ FROM scratch AS transpixar_source
 ADD --checksum=sha256:189360ede6db0ae4ce17b5ed00fc8778d3cfc856d3dcefadb477dab042a36ca0 \
     https://codeload.github.com/wileewang/TransPixeler/tar.gz/a704f8037f5ceb93770eb432f9db847ad5a49c27 /transpixar.tgz
 
+FROM scratch AS wan22_fun_control_source
+ADD --checksum=sha256:b69a74d782f36a32d71a9466277d559e2fc700b48bc1916efcfa8b3ba948bc2a \
+    https://codeload.github.com/aigc-apps/VideoX-Fun/tar.gz/67e3b4b8184ae8ff61ab3e3fbdb68bb817f41515 /videox-fun.tgz
+
 FROM scratch AS rose_source
 ADD --checksum=sha256:1959da43725cf74e4a738e4fd2bcd3995e623da217d56dd741e5c2201331a916 \
     https://codeload.github.com/Kunbyte-AI/ROSE/tar.gz/6be41c5420bf331c6d491277d5a6feaf9b3a779a /rose.tgz
@@ -3957,3 +3961,10 @@ RUN --mount=type=bind,from=transpixar_source,source=/transpixar.tgz,target=/tmp/
     && cp /opt/tianyi/flux2/accelerate/utils/modeling.py "$root/deps/accelerate/utils/" \
     && printf '%s  %s\n' e341cb326d09833424816b484031c71113afdac6d95418531ae30256066a8478 \
         "$root/deps/accelerate/utils/modeling.py" | sha256sum -c -
+
+RUN --mount=type=bind,from=wan22_fun_control_source,source=/videox-fun.tgz,target=/tmp/videox-fun.tgz \
+    --mount=type=bind,source=wan22-fun-5b-control_MLU590.patch,target=/tmp/wan22-fun-control.patch \
+    root=/opt/tianyi/wan22-fun-5b-control && mkdir -p "$root" \
+    && tar -xzf /tmp/videox-fun.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/videox_fun' '*/config/wan2.2/wan_civitai_5b.yaml' '*/asset/pose.mp4' \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/wan22-fun-control.patch

@@ -10,8 +10,6 @@ from huggingface_hub import hf_hub_download, snapshot_download
 from videox_fun.models import AutoencoderKLWan, Wan2_2Transformer3DModel
 from videox_fun.models.cache_utils import get_teacache_coefficients
 from videox_fun.models.wan_vae3_8 import AutoencoderKLWan3_8
-from videox_fun.pipeline.pipeline_wan2_2_fun_control import Wan2_2FunControlPipeline
-from videox_fun.pipeline.pipeline_wan2_2_fun_inpaint import Wan2_2FunInpaintPipeline
 from videox_fun.utils.fp8_optimization import replace_parameters_by_name
 from videox_fun.utils.utils import (
     get_image_latent,
@@ -24,7 +22,7 @@ from tianyi.models.video_diffusion import read_requests, write_rounded_video
 from tianyi.models.wan_fun_components import load_components
 
 
-def load_pipeline(config, source):
+def load_pipeline(config, source, *, device="cuda"):
     root = Path(snapshot_download(**config["checkpoint"]))
     settings = yaml.safe_load((source / config["architecture"]).read_text())
     options = settings["transformer_additional_kwargs"]
@@ -35,13 +33,20 @@ def load_pipeline(config, source):
 
         transformer_class = VaceWanTransformer3DModel
         pipeline = Wan2_2VaceFunPipeline
-    else:
-        transformer_class = Wan2_2Transformer3DModel
-        pipeline = (
-            Wan2_2FunControlPipeline
-            if "control_video" in config
-            else Wan2_2FunInpaintPipeline
+    elif "control_video" in config:
+        from videox_fun.pipeline.pipeline_wan2_2_fun_control import (
+            Wan2_2FunControlPipeline,
         )
+
+        transformer_class = Wan2_2Transformer3DModel
+        pipeline = Wan2_2FunControlPipeline
+    else:
+        from videox_fun.pipeline.pipeline_wan2_2_fun_inpaint import (
+            Wan2_2FunInpaintPipeline,
+        )
+
+        transformer_class = Wan2_2Transformer3DModel
+        pipeline = Wan2_2FunInpaintPipeline
 
     def load_transformer(subpath):
         return transformer_class.from_pretrained(
@@ -64,11 +69,11 @@ def load_pipeline(config, source):
     )
     if config["placement"] == "sequential":
         for transformer in (low, high) if high is not None else (low,):
-            replace_parameters_by_name(transformer, ["modulation"], device="cuda")
-            transformer.freqs = transformer.freqs.to(device="cuda")
-        pipe.enable_sequential_cpu_offload(device="cuda")
+            replace_parameters_by_name(transformer, ["modulation"], device=device)
+            transformer.freqs = transformer.freqs.to(device=device)
+        pipe.enable_sequential_cpu_offload(device=device)
     else:
-        pipe.enable_model_cpu_offload(device="cuda")
+        pipe.enable_model_cpu_offload(device=device)
     steps = config["sampling"]["num_inference_steps"]
     low.enable_teacache(
         get_teacache_coefficients(config["checkpoint"]["repo_id"]),
@@ -93,18 +98,18 @@ def load_pipeline(config, source):
                 pipe,
                 path,
                 weights["scale"],
-                device="cuda",
+                device=device,
                 dtype=torch.bfloat16,
                 sub_transformer_name=component,
             )
     return pipe
 
 
-def generate(config_path):
+def generate(config_path, *, device="cuda:0", inference_context=torch.inference_mode):
     config = json.loads(config_path.read_text())
     requests = read_requests(__doc__, image_conditioned=config["image_conditioned"])
     source = Path(videox_fun.__file__).resolve().parents[1]
-    pipe = load_pipeline(config, source)
+    pipe = load_pipeline(config, source, device=device)
     params = config["sampling"]
     size = [params["height"], params["width"]]
     frames = params["num_frames"]
@@ -118,7 +123,7 @@ def generate(config_path):
             ref_image=None,
         )
         fixed_inputs["control_video"] = control
-    with torch.inference_mode():
+    with inference_context():
         for row in requests:
             image = (
                 str(row["image"])
@@ -135,7 +140,7 @@ def generate(config_path):
                 row["prompt"],
                 video=video,
                 mask_video=mask,
-                generator=torch.Generator(device="cuda:0").manual_seed(row["seed"]),
+                generator=torch.Generator(device=device).manual_seed(row["seed"]),
                 **params,
                 **fixed_inputs,
             ).videos
