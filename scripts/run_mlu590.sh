@@ -2517,9 +2517,9 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/modelscope142:/opt/tianyi/michelangelo/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/diffbir-v1/deps:/workspace)
         shift
         ;;
-    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf|--comfy-z-image-gguf-full-load)
+    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf|--comfy-z-image-gguf-full-load|--comfy-native-gguf|--comfy-native-gguf-full-load)
         deps=/opt/tianyi/ooo-anima/deps:/opt/tianyi/ooo-anima/comfy:/opt/tianyi/anima/deps:/workspace
-        if [[ "$1" == --comfy-z-image-gguf* ]]; then
+        if [[ "$1" == --comfy-*-gguf* ]]; then
             deps=/opt/tianyi/comfy-ltx-gguf:$deps
         fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
@@ -2531,7 +2531,7 @@ case "${1:-}" in
         else
             runtime+=(-e TIANYI_COMFY_ROOT=/opt/tianyi/ooo-anima/comfy
                 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false)
-            if [ "$1" = --comfy-beyond-reality-z ] || [ "$1" = --comfy-z-image-gguf-full-load ]; then
+            if [[ "$1" == --comfy-beyond-reality-z || "$1" == --comfy-*-gguf-full-load ]]; then
                 runtime+=(-e TIANYI_MLU_COMFY_FULL_LOAD=1)
             fi
         fi
