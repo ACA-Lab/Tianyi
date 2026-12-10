@@ -1,0 +1,41 @@
+--- a/vwm/modules/attention.py
++++ b/vwm/modules/attention.py
+@@ -273,0 +274 @@
++        self.causal = causal
+@@ -285 +286 @@
+-        if causal:
++        if causal and XFORMERS_IS_AVAILABLE:
+@@ -384 +385 @@
+-            if batchify_xformers:
++            if batchify_xformers and XFORMERS_IS_AVAILABLE:
+@@ -400 +401 @@
+-            else:
++            elif XFORMERS_IS_AVAILABLE:
+@@ -407,0 +409,8 @@
++            else:
++                # C500/MACA task-local fallback; keep head layout and causal semantics.
++                qh = q.reshape(b, self.heads, q.shape[1], self.dim_head)
++                kh = k.reshape(b, self.heads, k.shape[1], self.dim_head)
++                vh = v.reshape(b, self.heads, v.shape[1], self.dim_head)
++                out = F.scaled_dot_product_attention(
++                    qh, kh, vh, attn_mask=None, dropout_p=0.0, is_causal=self.causal
++                ).reshape(b * self.heads, q.shape[1], self.dim_head)
+@@ -447 +456 @@
+-        if attn_mode != "softmax" and not XFORMERS_IS_AVAILABLE:
++        if attn_mode != "softmax" and not XFORMERS_IS_AVAILABLE and not action_control:
+--- a/vwm/modules/diffusionmodules/model.py
++++ b/vwm/modules/diffusionmodules/model.py
+@@ -216,3 +216,10 @@
+-        out = xformers.ops.memory_efficient_attention(
+-            q, k, v, attn_bias=None, op=self.attention_op
+-        )
++        if XFORMERS_IS_AVAILABLE:
++            out = xformers.ops.memory_efficient_attention(
++                q, k, v, attn_bias=None, op=self.attention_op
++            )
++        else:
++            # C500/MACA task-local fallback: preserve single-head scaled dot-product semantics.
++            out = F.scaled_dot_product_attention(
++                q.unsqueeze(1), k.unsqueeze(1), v.unsqueeze(1),
++                attn_mask=None, dropout_p=0.0, is_causal=False
++            ).squeeze(1)

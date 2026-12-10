@@ -2286,6 +2286,23 @@ RUN root=/opt/tianyi/sv3d \
         open-clip-torch==2.20.0 openai-clip==1.0.1 invisible-watermark==0.2.0 pywavelets==1.6.0 \
         fire==0.5.0 termcolor==2.5.0 imageio==2.37.0 ftfy==6.3.1
 
+ARG VISTA_REVISION=cc9821b4253ca7987c32757613d2fc2448fa9f5d
+COPY vista-muxic500.patch /tmp/
+RUN root=/opt/tianyi/vista \
+    && source="Vista-$VISTA_REVISION" \
+    && mkdir -p "$root/src" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/OpenDriveLab/Vista/tar.gz/$VISTA_REVISION" \
+        | tar -xz -C "$root/src" --strip-components=1 \
+            "$source/LICENSE" "$source/configs/inference/vista.yaml" "$source/vwm" \
+            "$source/init_proj_path.py" "$source/sample.py" "$source/sample_utils.py" "$source/train.py" \
+    && patch --fuzz=0 -p1 -d "$root/src" < /tmp/vista-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        kornia==0.7.4 kornia-rs==0.1.14 natsort==8.4.0 timm==1.0.12 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 fonttools==4.53.1 \
+        kiwisolver==1.4.5 pyparsing==3.1.4 \
+    && rm /tmp/vista-muxic500.patch
+
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
     && url="https://raw.githubusercontent.com/initml/diffusers/$FLASH_SD3_REV" \
