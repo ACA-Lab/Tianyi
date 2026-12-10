@@ -82,6 +82,7 @@ def main(
         "qwen2vl_flux",
         "qwen_image_edit_2509",
         "qwen_image_edit_2511",
+        "panelpainter",
         "qwen_image_edit_2511_fp8",
         "qwen_image_edit_2511_sdnq",
         "firered_image_edit_1",
@@ -180,6 +181,7 @@ def main(
             "qwen_multi_angle_lighting",
             "quantstack_kontext_gguf",
             "lcm_lora_sd15",
+            "panelpainter",
         ):
             judge.append("--sdpa")
         if (
@@ -197,6 +199,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "panelpainter": "/opt/tianyi/imgedit-judge:/opt/tianyi/qwen-edit",
             "qwen_image_edit_2511_sdnq": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "qwen_edit_2509_workflow": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "lbm_relighting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",

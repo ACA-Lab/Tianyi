@@ -2775,3 +2775,10 @@ RUN . /tmp/model-sources.env \
     && url="https://raw.githubusercontent.com/kijai/ComfyUI-KJNodes/$FASHION_TB_KJ_REVISION" \
     && curl -fsSL --retry 3 "$url/nodes/image_nodes.py" -o "$root/image_nodes.py" \
     && curl -fsSL --retry 3 "$url/LICENSE" -o "$root/LICENSE"
+
+RUN . /tmp/model-sources.env \
+    && nodes=/opt/tianyi/panelpainter-nodes \
+    && mkdir -p "$nodes/qwen_sampler" \
+    && ln -s /opt/tianyi/layerstyle-nodes/geometry "$nodes/geometry" \
+    && url="https://raw.githubusercontent.com/luguoli/ComfyUI-Qwen-Image-Integrated-KSampler/$QWEN_INTEGRATED_SAMPLER_REVISION" \
+    && for file in __init__.py nodes.py utils.py cache.py LICENSE; do curl -fsSL "$url/$file" -o "$nodes/qwen_sampler/$file" || exit 1; done

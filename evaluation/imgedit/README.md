@@ -529,3 +529,14 @@ Run [Unsloth FLUX.2 Klein Base 4B GGUF on C500](../../tianyi/platforms/MUXI_C500
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unsloth_flux2_klein_base_4b_gguf
 ```
+
+### PanelPainter V3 on C500
+
+PanelPainter V3 uses the frozen 50-image ImgEdit subset. The evaluator
+applies the original editing instructions and CPU seeds, then runs the
+ImgEdit Judge on C500.
+[PanelPainter inference](../../tianyi/platforms/MUXI_C500/panelpainter/README.md)
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model panelpainter
+```
