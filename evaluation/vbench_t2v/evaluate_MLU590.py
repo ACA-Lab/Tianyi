@@ -32,6 +32,7 @@ RUNTIMES = {
     "hunyuanvideo_tuxemons": "--vbench-t2v-native-amt",
     "kairos_robot_distilled_480p": "--vbench-t2v-native-warp",
     "krea_realtime_video_fp8": "--vbench-t2v-native-amt",
+    "long_animatediff": "--vbench-cpu",
     "longcat_video": "--vbench-t2v-clip",
     "longlive_rag": "--vbench-cpu",
     "ltx_video_0_9_1": "--vbench-cpu",
