@@ -57,6 +57,13 @@ The CPU scorer checks all 15 clips and reports the mean of 16 VBench dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_2_19b
 ```
 
+LTX-2.3 Transition LoRA generates 25 frames at 576 × 320 and 24 fps from each
+frozen text prompt. The CPU scorer averages the 16 VBench dimensions. [Transition LoRA inference](../../tianyi/platforms/MUXI_C500/ltx23_transition_lora/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_transition_lora
+```
+
 LTX 2.3 VR-Outpaint generates 97 frames at 768 × 512 and 24 fps from each frozen
 text prompt. The CPU scorer applies the 16-dimension VBench protocol. [VR-Outpaint inference](../../tianyi/platforms/MUXI_C500/ltx23_vr_outpaint/README.md)
 
