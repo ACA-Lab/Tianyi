@@ -57,6 +57,12 @@ The CPU scorer checks all 15 clips and reports the mean of 16 VBench dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_2_19b
 ```
 
+LTX 2.3 Distilled Q6_K generates 121 frames with audio at 768 × 512 and 24 fps. The GPU evaluator scores all 15 clips and extracts background embeddings one frame at a time on both platforms. [LTX 2.3 Distilled inference](../../tianyi/platforms/MUXI_C500/ltx_distilled_gguf/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_distilled_gguf
+```
+
 Sulphur 2 Q4_K_M generates 241 frames with audio per prompt at 1344 × 768 and 24 fps. The GPU scorer averages 16 VBench dimensions across all 15 prompts. [aman5g inference](../../tianyi/platforms/MUXI_C500/sulphur_2_q4_k_m/README.md) · [Abiray inference](../../tianyi/platforms/MUXI_C500/abiray_sulphur_2_q4_k_m/README.md)
 
 ```sh
