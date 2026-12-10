@@ -5,3 +5,12 @@ Generate the coarse mesh with the 2,048-token HY3D-Bench baseline from view 000 
 ```sh
 python3 evaluation/hy3d_mesh_refinement/evaluate.py --model ultrashape
 ```
+
+## MetaX C500
+
+Use the `coarse.glb` produced by the A100 command above. Both refiners then receive the same coarse mesh and the same publicly downloaded view. The scorer uses the same watertight reference, point sampling and ICP settings.
+
+```sh
+python3 -m evaluation.hy3d_mesh_refinement.evaluate_MUXIC500 --model ultrashape \
+  --coarse outputs/ultrashape/hy3d_mesh_refinement/coarse.glb
+```

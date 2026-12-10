@@ -1,0 +1,58 @@
+--- a/ultrashape/__init__.py
++++ b/ultrashape/__init__.py
+@@ -13,5 +13,4 @@
+ # by Tencent in accordance with TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT.
+ 
+ from .pipelines import UltraShapePipeline
+-from .postprocessors import FaceReducer, FloaterRemover, DegenerateFaceRemover, MeshSimplifier
+ from .preprocessors import ImageProcessorV2, IMAGE_PROCESSORS, DEFAULT_IMAGEPROCESSOR
+--- a/ultrashape/models/autoencoders/surface_extractors.py
++++ b/ultrashape/models/autoencoders/surface_extractors.py
+@@ -24,7 +24,10 @@
+ import numpy as np
+ import torch
+ from skimage import measure
+-import cubvh
++try:
++    import cubvh
++except ImportError:  # optional CUDA extension is not built for MACA
++    cubvh = None
+ 
+ 
+ class Latent2MeshOutput:
+@@ -215,10 +218,24 @@
+         grid_logit = grid_logit.detach()
+ 
+         sparse_coords, sparse_logits = get_sparse_valid_voxels(grid_logit)
+-        # Convert to float32 only for the sparse set
+-        vertices, faces = cubvh.sparse_marching_cubes(sparse_coords, sparse_logits.float(), mc_level)
+-
+-        vertices, faces = vertices.cpu().numpy(), faces.cpu().numpy()
++        if cubvh is not None:
++            # Convert to float32 only for the sparse set
++            vertices, faces = cubvh.sparse_marching_cubes(
++                sparse_coords, sparse_logits.float(), mc_level
++            )
++            vertices, faces = vertices.cpu().numpy(), faces.cpu().numpy()
++        else:
++            # C500 fallback: use scikit-image's CPU implementation on the
++            # bounded dense field. Keep NaN voxels masked so sparse regions
++            # outside the active surface do not introduce artificial faces.
++            grid = grid_logit.detach().float().cpu().numpy()
++            valid = np.isfinite(grid)
++            if not valid.any():
++                raise ValueError("UltraShape predicted no valid voxels for surface extraction")
++            dense = np.where(valid, grid, float(mc_level) + 1.0)
++            vertices, faces, _, _ = measure.marching_cubes(
++                dense, level=mc_level, mask=valid
++            )
+         # vertices, faces, normals, _ = measure.marching_cubes(grid_logit,
+         #             mc_level, method="lewiner", mask=(~np.isnan(grid_logit)))
+         grid_size, bbox_min, bbox_size = self._compute_box_stat(bounds, octree_resolution)
+--- a/scripts/infer_dit_refine.py
++++ b/scripts/infer_dit_refine.py
+@@ -12 +11,0 @@
+-from ultrashape.rembg import BackgroundRemover
+@@ -88,0 +88,2 @@
++        from ultrashape.rembg import BackgroundRemover
++

@@ -2489,3 +2489,14 @@ RUN root=/opt/tianyi/kairos && mkdir -p "$root" \
     && sed -i '/^from datasets import load_dataset$/d; /if isinstance(data, str):/a\        from datasets import load_dataset' \
         "$root/awq/awq/utils/calib_data.py" \
     && rm -rf /tmp/kairos /tmp/kairos.tgz
+
+COPY model-sources.env ultrashape-muxic500.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/ultrashape && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PKU-YuanGroup/UltraShape-1.0/tar.gz/$ULTRASHAPE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/configs/infer_dit_refine.yaml' '*/scripts/infer_dit_refine.py' '*/ultrashape' '*/LICENSE' '*/Notice.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/ultrashape-muxic500.patch \
+    && mv "$root/scripts/infer_dit_refine.py" "$root/" \
+    && rm /tmp/model-sources.env /tmp/ultrashape-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        timm==0.9.16 torchdiffeq==0.2.5
