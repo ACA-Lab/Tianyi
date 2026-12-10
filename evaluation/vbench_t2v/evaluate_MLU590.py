@@ -65,6 +65,7 @@ RUNTIMES = {
     "t2v_turbo_vc2": "--vbench-cpu",
     "show_1_base": "--vbench-t2v",
     "stepvideo_t2v": "--vbench-cpu",
+    "text2video_zero_arcane": "--vbench-cpu",
     "thudm_cogvideox_2b": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
     "vdo_hotshot_xl": "--vbench-cpu",
@@ -173,7 +174,12 @@ def main():
         return
     frames = config.get("vbench_decoded_frames")
     if frames is None:
-        frames = config["sampling"].get("num_frames") or config["sampling"]["frames"]
+        sampling = config["sampling"]
+        frames = (
+            sampling.get("num_frames")
+            or sampling.get("frames")
+            or sampling["video_length"]
+        )
     score = [
         ROOT / "scripts/run_mlu590.sh",
         RUNTIMES[args.model],
