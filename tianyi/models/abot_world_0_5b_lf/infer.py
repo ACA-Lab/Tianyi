@@ -15,10 +15,10 @@ WIDTH, HEIGHT = 1280, 704
 FPS = 12
 
 
-def load_config(source):
+def load_config(source, root):
     config = OmegaConf.merge(
-        OmegaConf.load(ROOT / "configs/default_config.yaml"),
-        OmegaConf.load(ROOT / "configs/long_forcing_dmd.yaml"),
+        OmegaConf.load(root / "configs/default_config.yaml"),
+        OmegaConf.load(root / "configs/long_forcing_dmd.yaml"),
     )
     config.model_kwargs.model_name = str(source)
     config.text_encoder_kwargs.tokenizer_path = str(source / "google/umt5-xxl")
@@ -31,7 +31,7 @@ def load_config(source):
 
 
 @torch.no_grad()
-def load_pipeline(revision):
+def load_pipeline(revision, *, root, device, force_dynamic_swap):
     from pipeline import CausalInferencePipeline
     from utils.memory import DynamicSwapInstaller, get_cuda_free_memory_gb, gpu
     from utils.misc import set_seed
@@ -56,14 +56,14 @@ def load_pipeline(revision):
         )
     )
     set_seed(42)
-    config = load_config(source)
+    config = load_config(source, root)
     pipeline = CausalInferencePipeline(
-        config, device=torch.device("cuda"), vae=create_vae_from_config(config)
+        config, device=torch.device(device), vae=create_vae_from_config(config)
     )
     replace_all_norms_with_flash_norms(pipeline.generator.model)
     replace_rope_with_flash_rope()
     pipeline.to(dtype=torch.bfloat16)
-    if get_cuda_free_memory_gb(gpu) < 40:
+    if force_dynamic_swap or get_cuda_free_memory_gb(gpu) < 40:
         DynamicSwapInstaller.install_model(pipeline.text_encoder, device=gpu)
     else:
         pipeline.text_encoder.to(device=gpu)
@@ -122,7 +122,7 @@ def rollout(pipeline, prompt, image, seed):
     return output.frames
 
 
-def main():
+def main(*, root=ROOT, device="cuda", force_dynamic_swap=False):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--image", type=Path)
@@ -148,12 +148,19 @@ def main():
             }
         ]
     )
-    pipeline = load_pipeline(json.loads(CONFIG.read_text())["revision"])
+    pipeline = load_pipeline(
+        json.loads(CONFIG.read_text())["revision"],
+        root=root,
+        device=device,
+        force_dynamic_swap=force_dynamic_swap,
+    )
     for request in requests:
         frames = rollout(pipeline, request["prompt"], request["image"], request["seed"])
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
-        imageio.mimsave(output, frames, fps=FPS)
+        imageio.mimsave(
+            output, frames, fps=FPS, codec="libx264", quality=8, macro_block_size=None
+        )
 
 
 if __name__ == "__main__":

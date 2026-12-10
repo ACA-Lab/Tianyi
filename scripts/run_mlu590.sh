@@ -1405,6 +1405,14 @@ case "${1:-}" in
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g -e TRITON_CACHE_DIR=/triton-cache)
         shift
         ;;
+    --abot-world)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/abot-world/deps:/opt/tianyi/abot-world:/workspace
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g -e TRITON_CACHE_DIR=/triton-cache)
+        shift
+        ;;
     --kairos)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e PYTHONPATH=/opt/tianyi/kairos/deps:/opt/tianyi/kairos:/opt/tianyi/imgedit:/opt/tianyi/flux2:/opt/tianyi/krea2-diffsynth/deps:/workspace
