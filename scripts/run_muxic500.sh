@@ -18,6 +18,22 @@ fi
 
 if [ "${1:-}" = --cpu ]; then
     shift
+elif [ -n "${MUXI_RENDER_DEVICES:-}" ]; then
+    IFS=, read -r -a renders <<< "$MUXI_RENDER_DEVICES"
+    ordinals=()
+    runtime+=(--device /dev/mxcd)
+    for render in "${renders[@]}"; do
+        runtime+=(--device "$render")
+        for card in /sys/class/drm/"${render##*/}"/device/drm/card[0-9]*; do
+            node=/dev/dri/${card##*/}
+            if [ -c "$node" ]; then
+                runtime+=(--device "$node")
+            fi
+        done
+        ordinals+=("${#ordinals[@]}")
+    done
+    visible=$(IFS=,; echo "${ordinals[*]}")
+    runtime+=(--env "MACA_VISIBLE_DEVICES=$visible" --env "CUDA_VISIBLE_DEVICES=$visible")
 else
     runtime+=(
         --device /dev/mxcd
@@ -44,7 +60,7 @@ else
 fi
 
 mkdir -p "$outputs" "$cache"
-exec docker run --rm --shm-size 8g "${runtime[@]}" \
+exec docker run --rm --shm-size "${TIANYI_MUXI_SHM_SIZE:-8g}" "${runtime[@]}" \
     --volume "$root:/workspace:ro" --workdir /workspace \
     --volume "$outputs:/outputs" --volume "$cache:/hf" --env HF_HOME=/hf --env HF_ENDPOINT --env HF_TOKEN \
     --env DISABLE_PYTORCH_USE_FLASHATTN \

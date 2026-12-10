@@ -785,6 +785,16 @@ RUN . /tmp/video-sources.env \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 decord==0.6.0 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13 \
     && rm /tmp/video-sources.env /tmp/vace-preview.tar.gz /tmp/wan21.tar.gz /tmp/wan21-c500-prompt-import.patch
 
+COPY morphic-frames-to-video-bf16.patch wan22-lazy-device.patch /tmp/
+RUN root=/opt/tianyi/morphic-frames-to-video \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 https://codeload.github.com/morphicfilms/frames-to-video/tar.gz/d2525c97a97bd1574bffa172c514c32554c6ed23 \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/wan' '*/LICENSE.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/morphic-frames-to-video-bf16.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wan22-lazy-device.patch \
+    && sed -i '/^from \.speech2video import/d' "$root/wan/__init__.py" \
+    && rm /tmp/morphic-frames-to-video-bf16.patch /tmp/wan22-lazy-device.patch
+
 ARG ROLLING_FORCING_REVISION=a1477d09e85dc759a6a6728f55f77f59342ce388
 COPY rolling-forcing-seed.patch /tmp/
 RUN root=/opt/tianyi/rolling-forcing && mkdir -p "$root" \
