@@ -398,3 +398,13 @@ dimensions as the A100 53-frame proxy. [Inference setup](../../tianyi/platforms/
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_vace_1_3b_q4_k_m_repaired
 ```
+
+#### Wan2.2 Orbit Shot on C500
+
+Orbit Shot generates 81 frames at 16 fps for each of the 15 official
+condition images. The CPU evaluator reports all ten VBench I2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan22_i2v_orbit_shot/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_orbit_shot
+```
