@@ -1375,3 +1375,13 @@ LoRA, eight steps, guidance 0 and the same CPU seeds as A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_retroanime
 ```
+
+### FLUX.1 Merged on C500
+
+The evaluator uses the frozen first 100 GenEval prompts with the same four
+steps, 1184 × 880 dimensions and seed sequence as A100.
+[FLUX.1 Merged inference](../../tianyi/platforms/MUXI_C500/flux_1_merged/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_merged
+```

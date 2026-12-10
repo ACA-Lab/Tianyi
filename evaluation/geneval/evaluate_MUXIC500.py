@@ -138,6 +138,7 @@ def main():
             "fluently_xl_v4",
             "fluently_xl_final",
             "flux_1_krea_dev",
+            "flux_1_merged",
             "counterfeit_xl",
             "tencent_srpo",
             "taiyi_sd_1b_chinese",
