@@ -1,8 +1,10 @@
 # SkyReels-A1
 
+Example inputs · [portrait.jpg](portrait.jpg) · [portrait-motion.mp4](portrait-motion.mp4)
+
 ```sh
-GPU_ID=0 tianyi/models/skyreels_a1/run.sh --reference /outputs/reference.png \
-  --driving-video /outputs/driver.mp4 --output /outputs/generated.mp4
+GPU_ID=0 tianyi/models/skyreels_a1/run.sh --reference /workspace/tianyi/models/skyreels_a1/portrait.jpg \
+  --driving-video /workspace/tianyi/models/skyreels_a1/portrait-motion.mp4 --output /outputs/generated.mp4
 ```
 
 The sampler transfers facial motion from the driving video to the reference

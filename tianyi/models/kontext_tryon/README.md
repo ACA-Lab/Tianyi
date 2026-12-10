@@ -6,9 +6,13 @@ conditioning and runs FLUX.1 Kontext FP8 with the try-on and Turbo LoRAs.
 It follows author workflow `1939762212267593730`. The archived run used one
 A100, 12 Euler steps, the simple scheduler, and guidance 2.5.
 
+Example inputs · [avatar.png](avatar.png) · [example-shirt.png](example-shirt.png) · [avatar-garment-mask.png](avatar-garment-mask.png)
+
+The person and agnostic garment mask are aligned.
+
 ```bash
 bash tianyi/models/kontext_tryon/run.sh \
-    --image outputs/person.jpg outputs/mask.png outputs/garment.jpg \
+    --image /workspace/tianyi/models/kontext_tryon/avatar.png /workspace/tianyi/models/kontext_tryon/avatar-garment-mask.png /workspace/tianyi/models/kontext_tryon/example-shirt.png \
     --prompt "Put the supplied garment onto the person using the provided agnostic mask." \
     --output outputs/tryon.png
 python3 -m evaluation.viton_hd_edit.evaluate --model kontext_tryon

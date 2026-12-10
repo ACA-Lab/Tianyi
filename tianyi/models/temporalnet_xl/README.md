@@ -1,8 +1,10 @@
 # TemporalNetXL
 
+Example input · [road-motion.mp4](road-motion.mp4)
+
 ```sh
-tianyi/models/temporalnet_xl/run.sh --video /outputs/source.mp4 \
-  --prompt "People play hockey on an ice rink, brightly colored cyberpunk style." \
+tianyi/models/temporalnet_xl/run.sh --video /workspace/tianyi/models/temporalnet_xl/road-motion.mp4 \
+  --prompt "A winding road in a brightly colored cyberpunk landscape." \
   --output /outputs/edited.mp4
 ```
 

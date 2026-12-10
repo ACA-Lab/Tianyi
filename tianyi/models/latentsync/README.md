@@ -5,9 +5,11 @@ the official 256-pixel fixed-mask pipeline, with 20 denoising steps and
 guidance 1.5 on one A100. Model weights and the VAE download from Hugging Face.
 [Author source](https://github.com/bytedance/LatentSync/tree/5289c629cd23b4b3dffaebf805e0e012ea90ed23) · [Weights](https://huggingface.co/ByteDance/LatentSync/tree/405eda8eab9f65c1a6e0c292a5dee5a08089e2ae)
 
+Example inputs · [portrait-motion.mp4](portrait-motion.mp4) · [sample-speech.wav](sample-speech.wav)
+
 ```bash
 bash tianyi/models/latentsync/run.sh \
-    --video /outputs/source.mp4 --audio /outputs/speech.wav \
+    --video /workspace/tianyi/models/latentsync/portrait-motion.mp4 --audio /workspace/tianyi/models/latentsync/sample-speech.wav \
     --seed 42 --output /outputs/synced.mp4
 ```
 

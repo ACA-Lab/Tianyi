@@ -4,11 +4,11 @@ Animate a portrait using speech on one A100. The human mode uses LivePortrait
 and the animal mode adds the authors' XPose landmark detector. The launcher
 downloads the pinned JoyVASA, LivePortrait and Chinese HuBERT weights.
 
-Example input · [portrait.jpg](portrait.jpg)
+Example inputs · [portrait.jpg](portrait.jpg) · [sample-speech.wav](sample-speech.wav)
 
 ```bash
 bash tianyi/models/joyvasa/run.sh --image /workspace/tianyi/models/joyvasa/portrait.jpg \
-    --audio outputs/speech.wav --animation-mode human --output outputs/avatar.mp4
+    --audio /workspace/tianyi/models/joyvasa/sample-speech.wav --animation-mode human --output outputs/avatar.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model joyvasa
 ```
 

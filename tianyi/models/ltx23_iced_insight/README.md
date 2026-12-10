@@ -1,7 +1,9 @@
 # LTX-2.3 ICEdit Insight
 
+Example input · [compressed-road.mp4](compressed-road.mp4)
+
 ```sh
-tianyi/models/ltx23_iced_insight/run.sh --video /outputs/input.mp4 --prompt "Remove compression artifacts and restore fine detail." --output /outputs/restored.mp4
+tianyi/models/ltx23_iced_insight/run.sh --video /workspace/tianyi/models/ltx23_iced_insight/compressed-road.mp4 --prompt "Remove compression artifacts and restore fine detail." --output /outputs/restored.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model ltx23_iced_insight --expected-frames 17
 ```
 

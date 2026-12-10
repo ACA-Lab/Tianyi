@@ -4,9 +4,13 @@ The author pipeline takes a person, garment, clothing mask and DensePose image
 in that order. The archived run used one A100, FP16, 768 × 1024, 30 steps and
 guidance scale 2.0. The launcher uses the shared CUDA 12.4 image.
 
+Example inputs · [avatar-person.jpg](avatar-person.jpg) · [example-shirt.png](example-shirt.png) · [avatar-garment-mask.png](avatar-garment-mask.png) · [avatar-densepose.jpg](avatar-densepose.jpg)
+
+The example includes a synthetic person, garment, clothing mask and aligned DensePose-style rendering.
+
 ```bash
 bash tianyi/models/idm_vton/run.sh \
-    --image outputs/person.jpg outputs/shirt.jpg outputs/mask.png outputs/densepose.jpg \
+    --image /workspace/tianyi/models/idm_vton/avatar-person.jpg /workspace/tianyi/models/idm_vton/example-shirt.png /workspace/tianyi/models/idm_vton/avatar-garment-mask.png /workspace/tianyi/models/idm_vton/avatar-densepose.jpg \
     --prompt "Short Sleeve Round Neck T-shirts" --output outputs/tryon.png
 python3 -m evaluation.viton_hd_edit.evaluate --model idm_vton
 ```

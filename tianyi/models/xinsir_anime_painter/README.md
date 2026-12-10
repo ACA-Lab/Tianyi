@@ -2,9 +2,11 @@
 
 Generate an image from an RGB scribble map and a caption with Anime Painter and SDXL base 1.0. The launcher downloads the [ControlNet checkpoint](https://huggingface.co/xinsir/anime-painter/tree/18185a73b6e7fe49f2f2de1bb9d7db0b74a41773) from Hugging Face and the [SDXL base](https://modelscope.cn/models/stabilityai/stable-diffusion-xl-base-1.0) from ModelScope.
 
+Example input · [avatar-line.png](avatar-line.png)
+
 ```bash
 bash tianyi/models/xinsir_anime_painter/run.sh \
-    --image inputs/scribble.png --prompt 'an anime girl in a flower garden' \
+    --image /workspace/tianyi/models/xinsir_anime_painter/avatar-line.png --prompt "A cheerful cartoon character waves" \
     --seed 42 --output /outputs/anime-painter.png
 ```
 

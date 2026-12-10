@@ -2,8 +2,10 @@
 
 Restore a low-resolution video with SwiftVR's streaming 4× model. The A100 run used BF16, SDPA and 24-frame chunks with zero overlap. [SwiftVR source](https://github.com/H-oliday/SwiftVR/tree/dbec2f993ab5b0abf9a2ae2eae67117d5cadb8a7) · [Model weights](https://huggingface.co/H-oliday/SwiftVR/tree/743ed2530c550764905400f38eb6cc41af5abc80)
 
+Example input · [compressed-road.mp4](compressed-road.mp4)
+
 ```sh
-bash tianyi/models/swiftvr/run.sh --input inputs/clip.mp4 --output /outputs/restored.mp4
+bash tianyi/models/swiftvr/run.sh --input /workspace/tianyi/models/swiftvr/compressed-road.mp4 --output /outputs/restored.mp4
 ```
 
 ```sh

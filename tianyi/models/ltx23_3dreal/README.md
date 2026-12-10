@@ -1,7 +1,9 @@
 # LTX-2.3 3DREAL
 
+Example input · [mug-motion.mp4](mug-motion.mp4)
+
 ```sh
-tianyi/models/ltx23_3dreal/run.sh --video render.mp4 \
+tianyi/models/ltx23_3dreal/run.sh --video /workspace/tianyi/models/ltx23_3dreal/mug-motion.mp4 \
   --prompt "3DREAL. Make the rendered scene photorealistic and preserve its motion." \
   --output /outputs/stylized.mp4
 ```

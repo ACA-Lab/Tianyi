@@ -1,10 +1,10 @@
 # Wan2.2 S2V 14B Q6_K
 
-Example input · [portrait.jpg](portrait.jpg)
+Example inputs · [portrait.jpg](portrait.jpg) · [sample-speech.wav](sample-speech.wav)
 
 ```sh
 tianyi/models/wan22_s2v_14b_q6_k/run.sh --image /workspace/tianyi/models/wan22_s2v_14b_q6_k/portrait.jpg \
-  --audio /outputs/speech.wav --seed 42 --output /outputs/portrait.mp4
+  --audio /workspace/tianyi/models/wan22_s2v_14b_q6_k/sample-speech.wav --seed 42 --output /outputs/portrait.mp4
 ```
 
 The [Q6_K checkpoint](https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF) generates 77 frames at 832 × 480 and 16 fps with 40 UniPC steps. The original video is silent.

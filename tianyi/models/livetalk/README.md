@@ -5,11 +5,11 @@ The launcher fetches the pinned LiveTalk and OmniAvatar code, applies the six
 publisher patches, and downloads the LiveTalk, Wan 2.1 and Wav2Vec2 weights.
 LiveTalk's upstream code is licensed CC BY-NC-SA 4.0.
 
-Example input · [portrait.jpg](portrait.jpg)
+Example inputs · [portrait.jpg](portrait.jpg) · [sample-speech.wav](sample-speech.wav)
 
 ```bash
 bash tianyi/models/livetalk/run.sh --image /workspace/tianyi/models/livetalk/portrait.jpg \
-    --audio outputs/speech.wav --prompt 'A person speaks to the camera' \
+    --audio /workspace/tianyi/models/livetalk/sample-speech.wav --prompt 'A person speaks to the camera' \
     --output outputs/avatar.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model livetalk
 ```

@@ -2,9 +2,11 @@
 
 Generate an image from a caption and a colored Segment Anything region map. The archived A100 run used SD 1.5 in FP32, 512 × 512 output, 30 PNDM steps, guidance 7.5 and ControlNet scale 1.0. [ControlNet](https://huggingface.co/mfidabel/controlnet-segment-anything/tree/22bf4d81a4c7557287815a53e1f55279836e2bfa) · [Segment Anything](https://github.com/facebookresearch/segment-anything)
 
+Example input · [mug-regions.png](mug-regions.png)
+
 ```bash
-bash tianyi/models/sam_segmentation_controlnet/run.sh --image inputs/regions.png \
-    --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
+bash tianyi/models/sam_segmentation_controlnet/run.sh --image /workspace/tianyi/models/sam_segmentation_controlnet/mug-regions.png \
+    --prompt "A ceramic mug on a plain background" --seed 42 --output /outputs/bench.png
 ```
 
 ```bash

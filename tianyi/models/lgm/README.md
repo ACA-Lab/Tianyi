@@ -2,10 +2,14 @@
 
 Reconstruct a Gaussian PLY from four source images and their camera-to-world matrices. The A100 route uses the fixed-rotation FP16 checkpoint. Camera input follows the IBRNet/OpenCV convention. [Model release](https://huggingface.co/ashawkey/LGM) · [GSO evaluation](../../../evaluation/gso_lgm/)
 
+Example inputs · [cube-view-0.png](cube-view-0.png) · [cube-camera-0.txt](cube-camera-0.txt) · [cube-view-1.png](cube-view-1.png) · [cube-camera-1.txt](cube-camera-1.txt) · [cube-view-2.png](cube-view-2.png) · [cube-camera-2.txt](cube-camera-2.txt) · [cube-view-3.png](cube-view-3.png) · [cube-camera-3.txt](cube-camera-3.txt)
+
+The four views and camera matrices describe the same rendered cube.
+
 ```sh
 bash scripts/run_a100.sh a100-cu124-lgm python -m tianyi.models.lgm.infer \
-    --images /outputs/view0.png /outputs/view1.png /outputs/view2.png /outputs/view3.png \
-    --poses /outputs/pose0.txt /outputs/pose1.txt /outputs/pose2.txt /outputs/pose3.txt \
+    --images /workspace/tianyi/models/lgm/cube-view-0.png /workspace/tianyi/models/lgm/cube-view-1.png /workspace/tianyi/models/lgm/cube-view-2.png /workspace/tianyi/models/lgm/cube-view-3.png \
+    --poses /workspace/tianyi/models/lgm/cube-camera-0.txt /workspace/tianyi/models/lgm/cube-camera-1.txt /workspace/tianyi/models/lgm/cube-camera-2.txt /workspace/tianyi/models/lgm/cube-camera-3.txt \
     --output /outputs/lgm.ply
 ```
 

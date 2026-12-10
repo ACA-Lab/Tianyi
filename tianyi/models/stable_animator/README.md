@@ -5,9 +5,11 @@ downloads the StableAnimator, SVD-XT and face model weights from the pinned
 Hugging Face snapshot. Use `--poses` with a directory of `frame_<number>.png`
 files, or `--author-poses` to download the authors' case-1 motion.
 
+Example input · [avatar.png](avatar.png)
+
 ```bash
 bash tianyi/models/stable_animator/run.sh \
-    --image outputs/reference.png --author-poses --output outputs/animation.mp4
+    --image /workspace/tianyi/models/stable_animator/avatar.png --author-poses --output outputs/animation.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model stable_animator
 ```
 

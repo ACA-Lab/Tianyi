@@ -4,11 +4,11 @@ Animate a source portrait with the pose and expression from a driving video. The
 
 Place the source image and driver under `outputs/` before launching.
 
-Example input · [portrait.jpg](portrait.jpg)
+Example inputs · [portrait.jpg](portrait.jpg) · [portrait-motion.mp4](portrait-motion.mp4)
 
 ```bash
 GPU_ID=0 tianyi/models/hunyuan_portrait/run.sh \
-  --image /workspace/tianyi/models/hunyuan_portrait/portrait.jpg --driver /outputs/driving_video.mp4 \
+  --image /workspace/tianyi/models/hunyuan_portrait/portrait.jpg --driver /workspace/tianyi/models/hunyuan_portrait/portrait-motion.mp4 \
   --output /outputs/hunyuan_portrait
 ```
 

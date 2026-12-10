@@ -2,8 +2,12 @@
 
 GigaTIME predicts 23 virtual mIF marker maps from an RGB H&E patch using the author's UNet++ on one A100. The runner writes thresholded marker maps as a channel-first NumPy array. [Author code](https://github.com/prov-gigatime/GigaTIME/tree/acc49b2567fd15ce95b5a82caaab5f0a295b88f7) · [Checkpoint](config.json)
 
+Example input · [synthetic-he-patch.png](synthetic-he-patch.png)
+
+The bundled patch is a synthetic H&E-style image for trying the inference command.
+
 ```bash
-bash tianyi/models/gigatime/run.sh --image /outputs/patch.png --output-dir /outputs/masks
+bash tianyi/models/gigatime/run.sh --image /workspace/tianyi/models/gigatime/synthetic-he-patch.png --output-dir /outputs/masks
 python3 evaluation/gigatime/evaluate.py
 ```
 

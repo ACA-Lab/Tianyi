@@ -1,7 +1,9 @@
 # Kiwi-Edit 5B
 
+Example input · [road-motion.mp4](road-motion.mp4)
+
 ```sh
-tianyi/models/kiwi_edit_5b/run.sh --video /outputs/input.mp4 --prompt "Make the sky look like a watercolor painting." --output /outputs/edited.mp4
+tianyi/models/kiwi_edit_5b/run.sh --video /workspace/tianyi/models/kiwi_edit_5b/road-motion.mp4 --prompt "Make the sky look like a watercolor painting." --output /outputs/edited.mp4
 python3 -m evaluation.kiwi_loveu.evaluate
 ```
 

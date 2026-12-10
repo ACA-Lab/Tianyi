@@ -4,8 +4,12 @@ Estimate surface normals with DSINE v02 and its EfficientNet-B5 encoder. Supply 
 
 The authors distribute DSINE under an individual research licence from Imperial College London. Running either command downloads the author's unmodified source into the container for that invocation. [Author licence](https://github.com/baegwangbin/DSINE/blob/ef0c2afa32b4dd19cb8ca4567c652802cd92591c/LICENSE)
 
+Example inputs · [room-rgb.jpg](room-rgb.jpg) · [room-camera.npy](room-camera.npy)
+
+The rendered room is paired with its camera intrinsics.
+
 ```sh
-bash tianyi/models/dsine/run.sh --image /outputs/input.png --intrinsics /outputs/camera.npy --output /outputs/normals.npy
+bash tianyi/models/dsine/run.sh --image /workspace/tianyi/models/dsine/room-rgb.jpg --intrinsics /workspace/tianyi/models/dsine/room-camera.npy --output /outputs/normals.npy
 python3 evaluation/dsine_normals/evaluate.py --model dsine
 ```
 

@@ -2,9 +2,11 @@
 
 Generate an image from a ZoeDepth condition and a caption. Use light values for near objects and dark values for distant objects. [ControlNet checkpoint](https://huggingface.co/SargeZT/controlnet-v1e-sdxl-depth/tree/9adc48d52459bd0d40d5c3ecd18d090f45f284b5) · [SDXL base](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0)
 
+Example input · [room-depth-control.png](room-depth-control.png)
+
 ```bash
-bash tianyi/models/sdxl_zoe_depth_controlnet/run.sh --image inputs/depth.png \
-    --prompt 'a photo of a living room' --seed 1775 --output /outputs/room.png
+bash tianyi/models/sdxl_zoe_depth_controlnet/run.sh --image /workspace/tianyi/models/sdxl_zoe_depth_controlnet/room-depth-control.png \
+    --prompt "A blue box in a small room" --seed 1775 --output /outputs/room.png
 ```
 
 ```bash

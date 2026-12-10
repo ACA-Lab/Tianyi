@@ -2,8 +2,10 @@
 
 Reconstruct a low-polygon mesh on one CUDA 12.4 A100 with the [official MeshAnything checkpoint](https://huggingface.co/Yiwen-ntu/MeshAnything). The input is an N×6 NumPy array of XYZ coordinates and unit normals with at least 4,096 rows.
 
+Example input · [cube-points.npy](cube-points.npy)
+
 ```bash
-tianyi/models/meshanything/run.sh --input /outputs/points.npy --output /outputs/generated.obj
+tianyi/models/meshanything/run.sh --input /workspace/tianyi/models/meshanything/cube-points.npy --output /outputs/generated.obj
 ```
 
 ```bash

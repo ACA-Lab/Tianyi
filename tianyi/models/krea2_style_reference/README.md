@@ -1,7 +1,9 @@
 # Krea 2 Turbo Style Reference
 
+Example input · [flux-clay.jpg](flux-clay.jpg)
+
 ```sh
-tianyi/models/krea2_style_reference/run.sh --image /outputs/style.png --prompt "a white yeti reading a book" --output /outputs/yeti.png
+tianyi/models/krea2_style_reference/run.sh --image /workspace/tianyi/models/krea2_style_reference/flux-clay.jpg --prompt "a white yeti reading a book" --output /outputs/yeti.png
 python3 -m evaluation.krea2_style.evaluate
 ```
 

@@ -4,10 +4,12 @@ This loads the official 1,361-tensor Hugging Face checkpoint. The Sapiens and Ar
 
 ## Inference and evaluation
 
-Prepare the licensed upstream software and human-model priors, then run from the repository root. The inference entry retrieves the target checkpoint from its frozen Hugging Face revision. Put your single-person input at `outputs/person.png` for the inference example. The evaluation command downloads its HSRD data from the Digital Reality Lab release and prepares both frozen images automatically. [Prepare the LHM priors](../lhm_priors.md)
+Prepare the licensed upstream software and human-model priors, then run from the repository root. The inference entry retrieves the target checkpoint from its frozen Hugging Face revision. The evaluation command downloads its HSRD data from the Digital Reality Lab release and prepares both frozen images automatically. [Prepare the LHM priors](../lhm_priors.md)
+
+Example input · [full-person.jpg](full-person.jpg)
 
 ```bash
-tianyi/models/lhm_1b_hf/run.sh --image /outputs/person.png --output /outputs/lhm_1b_hf.ply --seed 42
+tianyi/models/lhm_1b_hf/run.sh --image /workspace/tianyi/models/lhm_1b_hf/full-person.jpg --output /outputs/lhm_1b_hf.ply --seed 42
 python3 evaluation/hsrd_appearance/evaluate.py --model lhm_1b_hf
 ```
 

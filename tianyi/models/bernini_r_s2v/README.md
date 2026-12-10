@@ -1,7 +1,9 @@
 # Bernini-R-S2V
 
+Example inputs · [portrait.jpg](portrait.jpg) · [portrait-speaker-mask.png](portrait-speaker-mask.png) · [sample-speech.wav](sample-speech.wav)
+
 ```sh
-tianyi/models/bernini_r_s2v/run.sh --image /outputs/source.jpg --mask /outputs/speaker_mask.png --audio /outputs/speech.wav --output /outputs/bernini.mp4
+tianyi/models/bernini_r_s2v/run.sh --image /workspace/tianyi/models/bernini_r_s2v/portrait.jpg --mask /workspace/tianyi/models/bernini_r_s2v/portrait-speaker-mask.png --audio /workspace/tianyi/models/bernini_r_s2v/sample-speech.wav --output /outputs/bernini.mp4
 python3 -m evaluation.bernini_s2v_vbench.evaluate
 ```
 

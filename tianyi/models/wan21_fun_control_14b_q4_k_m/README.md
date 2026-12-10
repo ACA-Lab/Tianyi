@@ -2,9 +2,11 @@
 
 The A100 workflow uses the [city96 GGUF](https://huggingface.co/city96/Wan2.1-Fun-14B-Control-gguf) with the Wan 2.1 text encoder and VAE. It generates a 49-frame, 832 × 480 WebP at 16 FPS.
 
+Example input · [dancer-pose.mp4](dancer-pose.mp4)
+
 ```bash
 tianyi/models/wan21_fun_control_14b_q4_k_m/run.sh \
-  --control /outputs/control.mp4 --output /outputs/generated.webp
+  --control /workspace/tianyi/models/wan21_fun_control_14b_q4_k_m/dancer-pose.mp4 --output /outputs/generated.webp
 ```
 
 Use `--control-url` to download the control clip from an HTTPS URL. The original fixture is `source_validation/control.mp4` in the AOSS archive `s3://cq02a-aoss/result_pass/M000370-wanfun-control-vbench-proxy-20261124/`. Its SHA-256 is `466177c2cf101c1ab30d877b61122576f31432a74da156e65a157bcebf715a2c`. The defaults in the workflow use the archived prompt and seed 370.

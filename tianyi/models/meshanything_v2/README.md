@@ -2,8 +2,10 @@
 
 Simplify an OBJ mesh on one A100 using CUDA 12.4. The [official weights](https://huggingface.co/Yiwen-ntu/MeshAnythingV2) download from Hugging Face. Inference uses the author's 8,192-point mesh sampler and greedy decoding. The input and output paths in this example are inside the repository's mounted outputs directory.
 
+Example input · [cube.obj](cube.obj)
+
 ```bash
-tianyi/models/meshanything_v2/run.sh --input /outputs/input.obj --output /outputs/generated.obj
+tianyi/models/meshanything_v2/run.sh --input /workspace/tianyi/models/meshanything_v2/cube.obj --output /outputs/generated.obj
 ```
 
 ```bash

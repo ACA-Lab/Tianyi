@@ -2,9 +2,11 @@
 
 Generate images from a relative depth map and caption with the [TencentARC adapter](https://huggingface.co/TencentARC/t2i-adapter-depth-zoe-sdxl-1.0/tree/b1e696d5a87bf32f7cd6e8f4e85372f833769720) and [SDXL 1.0](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0). Use light values for near objects and dark values for distant objects.
 
+Example input · [room-depth-control.png](room-depth-control.png)
+
 ```bash
-bash tianyi/models/t2i_adapter_zoe_sdxl/run.sh --image inputs/depth.png \
-    --prompt 'a still life with a glass bottle and a bowl' --seed 42 --output /outputs/scene.png
+bash tianyi/models/t2i_adapter_zoe_sdxl/run.sh --image /workspace/tianyi/models/t2i_adapter_zoe_sdxl/room-depth-control.png \
+    --prompt "A blue box in a small room" --seed 42 --output /outputs/scene.png
 ```
 
 ```bash

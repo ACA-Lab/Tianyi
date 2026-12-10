@@ -2,8 +2,10 @@
 
 Wan-Dancer animates a source image with text and music. The archived evaluation used two A100s per process, 48 global steps and 24 local steps. It used the first five seconds of the author's K-pop track for each request and saved 144 frames at 720 × 1280 and 30 fps.
 
+Example input · [full-person.jpg](full-person.jpg)
+
 ```bash
-GPU_ID=0,1 bash tianyi/models/wan_dancer/run.sh --image /outputs/source.jpg \
+GPU_ID=0,1 bash tianyi/models/wan_dancer/run.sh --image /workspace/tianyi/models/wan_dancer/full-person.jpg \
     --prompt "A person turns and raises both arms" --output /outputs/dance.mp4
 GPU_ID=0,1 python3 -m evaluation.vbench_i2v.evaluate --model wan_dancer
 ```

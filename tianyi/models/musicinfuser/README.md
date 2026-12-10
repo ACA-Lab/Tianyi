@@ -1,7 +1,9 @@
 # MusicInfuser
 
+Example input · [music-demo.mp3](music-demo.mp3)
+
 ```sh
-GPU_ID=0 tianyi/models/musicinfuser/run.sh --audio /outputs/music.mp3 \
+GPU_ID=0 tianyi/models/musicinfuser/run.sh --audio /workspace/tianyi/models/musicinfuser/music-demo.mp3 \
   --prompt 'A solo dancer performs sharp hip-hop footwork' --seed 42 \
   --output /outputs/dance.mp4
 ```

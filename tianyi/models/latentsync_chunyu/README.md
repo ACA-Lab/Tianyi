@@ -5,9 +5,11 @@ chunyu-li release. The shared CUDA 12.4 image uses Python 3.8 and PyTorch 2.4.1
 for this entry. Each inference process uses one A100.
 [Checkpoint](https://huggingface.co/chunyu-li/LatentSync/tree/aa3ce7aadf81dfa6ce951af5643196293044972e)
 
+Example inputs · [portrait-motion.mp4](portrait-motion.mp4) · [sample-speech.wav](sample-speech.wav)
+
 ```bash
 bash tianyi/models/latentsync_chunyu/run.sh \
-    --video /outputs/source.mp4 --audio /outputs/speech.wav \
+    --video /workspace/tianyi/models/latentsync_chunyu/portrait-motion.mp4 --audio /workspace/tianyi/models/latentsync_chunyu/sample-speech.wav \
     --seed 42 --output /outputs/synced.mp4
 ```
 

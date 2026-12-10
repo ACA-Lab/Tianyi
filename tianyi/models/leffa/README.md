@@ -1,7 +1,9 @@
 # Leffa
 
+Example inputs · [dancer-pose-source.jpg](dancer-pose-source.jpg) · [full-person.jpg](full-person.jpg)
+
 ```sh
-tianyi/models/leffa/run.sh --image /outputs/pose.jpg /outputs/appearance.jpg --output /outputs/transfer.png
+tianyi/models/leffa/run.sh --image /workspace/tianyi/models/leffa/dancer-pose-source.jpg /workspace/tianyi/models/leffa/full-person.jpg --output /outputs/transfer.png
 python3 -m evaluation.viton_hd_edit.evaluate --model leffa
 ```
 

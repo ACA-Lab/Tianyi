@@ -1,8 +1,10 @@
 # Morphic Wan2.2 Frames-to-Video
 
+Example inputs · [avatar.png](avatar.png) · [avatar-end.png](avatar-end.png)
+
 ```sh
 GPU_ID=0,1,2,3 tianyi/models/morphic_frames_to_video/run.sh \
-  --start /outputs/first.png --end /outputs/last.png --output /outputs/transition.mp4
+  --start /workspace/tianyi/models/morphic_frames_to_video/avatar.png --end /workspace/tianyi/models/morphic_frames_to_video/avatar-end.png --output /outputs/transition.mp4
 ```
 
 The A100 route uses four GPUs with FSDP and Ulysses, loads the adapter on the high-noise expert, and generates 81 frames with 40 UniPC steps. [Model](https://huggingface.co/morphic/Wan2.2-frames-to-video) · [Author implementation](https://github.com/morphicfilms/frames-to-video)

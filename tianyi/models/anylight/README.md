@@ -2,9 +2,11 @@
 
 AnyLight applies lighting from a Blender render to the same subject in a Material Preview image. The A100 CUDA 12.4 launcher downloads the Qwen Image Edit 2511 base, AnyLight LoRA and eight-step Lightning LoRA from Hugging Face. [Model and usage](https://huggingface.co/lilylilith/QIE-2511-MP-AnyLight/tree/ad3ce5f3602542cc2cfae8db9616f8712e0d025c)
 
+Example inputs · [material-preview.jpg](material-preview.jpg) · [warm-studio.jpg](warm-studio.jpg)
+
 ```bash
 GPU_ID=0 tianyi/models/anylight/run.sh \
-    --image inputs/material_preview.png inputs/blender_render.png \
+    --image /workspace/tianyi/models/anylight/material-preview.jpg /workspace/tianyi/models/anylight/warm-studio.jpg \
     --prompt "Apply the lighting from image 2 to image 1." \
     --seed 42 --output /outputs/relighting.png
 ```

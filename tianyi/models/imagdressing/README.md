@@ -1,7 +1,11 @@
 # IMAGDressing-v1
 
+Example inputs · [avatar.png](avatar.png) · [example-shirt.png](example-shirt.png)
+
+The example uses an illustrated person and a synthetic shirt.
+
 ```sh
-tianyi/models/imagdressing/run.sh --image /outputs/person.jpg /outputs/garment.jpg --output /outputs/dressed.png
+tianyi/models/imagdressing/run.sh --image /workspace/tianyi/models/imagdressing/avatar.png /workspace/tianyi/models/imagdressing/example-shirt.png --output /outputs/dressed.png
 python3 -m evaluation.viton_hd_edit.evaluate --model imagdressing
 ```
 

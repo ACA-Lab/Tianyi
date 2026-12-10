@@ -1,8 +1,10 @@
 # SAMA-14B
 
+Example input · [mug-motion.mp4](mug-motion.mp4)
+
 ```sh
-GPU_ID=0 tianyi/models/sama_14b/run.sh --source /outputs/source.mp4 \
-  --prompt 'Replace the green leaf with a red flower.' --seed 42 \
+GPU_ID=0 tianyi/models/sama_14b/run.sh --source /workspace/tianyi/models/sama_14b/mug-motion.mp4 \
+  --prompt 'Replace the mug with a red flower.' --seed 42 \
   --output /outputs/edited.mp4
 ```
 

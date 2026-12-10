@@ -5,9 +5,11 @@ downloads the author weights from Hugging Face, extracts the pose and face
 on one A100, and generates the video with four-way FSDP and Ulysses.
 [Author code](https://github.com/Wan-Video/Wan2.2/tree/1ea34ff48f87168174e12956e200b1d908b1c5ff) · [Weights](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/tree/cb93a225fbaf1ca100f54e79da8f994995b689b3)
 
+Example inputs · [full-person.jpg](full-person.jpg) · [full-person-motion.mp4](full-person-motion.mp4)
+
 ```sh
 GPU_ID=0,1,2,3 bash tianyi/models/wan22_animate/run.sh \
-    --image /outputs/reference.png --driver /outputs/driving.mp4 \
+    --image /workspace/tianyi/models/wan22_animate/full-person.jpg --driver /workspace/tianyi/models/wan22_animate/full-person-motion.mp4 \
     --output /outputs/animated.mp4
 GPU_ID=0,1,2,3 python3 -m evaluation.xdance_pose.evaluate
 ```

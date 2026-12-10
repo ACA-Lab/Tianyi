@@ -5,9 +5,11 @@ author checkpoint and runs four denoising steps on one A100 with the author's
 FP8 low-VRAM and CPU offload options.
 [Author code](https://github.com/SkyworkAI/SkyReels-V3/tree/28c771e8456341be6a213e3d1133ed1fd19bf75d) · [Weights and license](https://huggingface.co/Skywork/SkyReels-V3-A2V-19B/tree/fdad4053f492aba389b5a8c3c6982118c6a1ecf3)
 
+Example inputs · [portrait.jpg](portrait.jpg) · [sample-speech.wav](sample-speech.wav)
+
 ```sh
-bash tianyi/models/skyreels_v3_a2v/run.sh --image /outputs/portrait.png \
-    --audio /outputs/speech.wav --prompt 'A man is giving a speech.' \
+bash tianyi/models/skyreels_v3_a2v/run.sh --image /workspace/tianyi/models/skyreels_v3_a2v/portrait.jpg \
+    --audio /workspace/tianyi/models/skyreels_v3_a2v/sample-speech.wav --prompt 'A person is giving a speech.' \
     --seed 42 --output /outputs/talking.mp4
 python3 -m evaluation.skyreels_v3_syncnet.evaluate
 ```

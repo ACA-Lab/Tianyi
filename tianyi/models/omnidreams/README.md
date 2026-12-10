@@ -2,9 +2,13 @@
 
 Generate a 1280 × 704 video from an initial RGB image, a prompt, and 29 numbered Ludus condition images at 30 fps. The A100 launcher uses the archived FlashDreams pipeline with Torch 2.11 and CUDA 12.8 in the shared CUDA image. Accept the checkpoint access terms on Hugging Face and pass a token with access via `HF_TOKEN`. [OmniDreams checkpoint](https://huggingface.co/nvidia/omni-dreams-models) · [Cosmos Reason1 encoder](https://huggingface.co/nvidia/Cosmos-Reason1-7B)
 
+Example inputs · [driving-initial.jpg](driving-initial.jpg) · [driving-condition](driving-condition/)
+
+The sample includes a synthetic road image and 29 projected vehicle-box renders.
+
 ```bash
 GPU_ID=0 tianyi/models/omnidreams/run.sh \
-    --image inputs/initial_rgb.png --condition inputs/condition \
+    --image /workspace/tianyi/models/omnidreams/driving-initial.jpg --condition /workspace/tianyi/models/omnidreams/driving-condition \
     --prompt "Driving scene from a front-facing car camera." \
     --seed 42 --output /outputs/driving.mp4
 ```

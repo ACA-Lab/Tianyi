@@ -2,11 +2,11 @@
 
 KDTalker animates a portrait with driving speech on one A100. The launcher uses the shared CUDA 12.4 image and downloads the pinned checkpoints. It renders at 25 fps and attaches the trimmed audio track to the MP4. [Model weights](https://huggingface.co/ChaolongYang/KDTalker)
 
-Example input · [portrait.jpg](portrait.jpg)
+Example inputs · [portrait.jpg](portrait.jpg) · [sample-speech.wav](sample-speech.wav)
 
 ```bash
 GPU_ID=0 tianyi/models/kdtalker/run.sh \
-  --portrait /workspace/tianyi/models/kdtalker/portrait.jpg --audio /outputs/driving.wav \
+  --portrait /workspace/tianyi/models/kdtalker/portrait.jpg --audio /workspace/tianyi/models/kdtalker/sample-speech.wav \
   --output /outputs/kdtalker.mp4
 ```
 

@@ -2,9 +2,13 @@
 
 The checkpoint includes Stable Diffusion and ControlNet. The archived A100 run used FP16, 24 UniPC steps and CFG 7.5. Each request ran on one card. [Checkpoint](https://huggingface.co/vllab/controlnet-hands/tree/a98aae5dbdb92ef5787f70bd633fe19dd28a2be0)
 
+Example input · [synthetic-hand-condition.png](synthetic-hand-condition.png)
+
+The image is a synthetic rendered hand condition.
+
 ```bash
 bash tianyi/models/controlnet_hands/run.sh \
-  --image /workspace/pose.png --prompt 'A person holding up a right-hand peace sign'
+  --image /workspace/tianyi/models/controlnet_hands/synthetic-hand-condition.png --prompt 'A person holding up a right-hand peace sign'
 python3 evaluation/hands_pose100/evaluate.py
 ```
 

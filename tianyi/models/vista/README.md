@@ -2,9 +2,13 @@
 
 [Vista](https://github.com/OpenDriveLab/Vista) predicts future driving frames from a starting image. This entry point uses one A100 with CUDA 12.4 and the authors' released Vista weights. It downloads Vista and its OpenCLIP image encoder from Hugging Face.
 
+Example input · [road.jpg](road.jpg)
+
+The road input is rendered for the example.
+
 ```bash
 tianyi/models/vista/run.sh \
-  --image /outputs/road.jpg --seed 42 --output-dir /outputs/vista
+  --image /workspace/tianyi/models/vista/road.jpg --seed 42 --output-dir /outputs/vista
 
 python -m evaluation.vkitti2_future.evaluate
 ```

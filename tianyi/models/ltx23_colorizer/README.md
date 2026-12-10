@@ -2,9 +2,13 @@
 
 Colorize a grayscale clip with the LTX-2.3 video guide workflow. Provide a grayscale MP4 with an audio track and its first frame as a PNG. Use a silent track for footage without audio. [Colorizer weights](https://huggingface.co/DoctorDiffusion/LTX-2.3-IC-LoRA-Colorizer/tree/2358e0e09a2205c6fda7f6e087757f0347d7f0ad)
 
+Example inputs · [avatar-gray-motion.mp4](avatar-gray-motion.mp4) · [avatar.png](avatar.png)
+
+The first frame and grayscale clip depict the same illustrated character.
+
 ```sh
-bash tianyi/models/ltx23_colorizer/run.sh --video inputs/grayscale.mp4 \
-    --first-frame inputs/frame.png --output /outputs/colorized.mp4
+bash tianyi/models/ltx23_colorizer/run.sh --video /workspace/tianyi/models/ltx23_colorizer/avatar-gray-motion.mp4 \
+    --first-frame /workspace/tianyi/models/ltx23_colorizer/avatar.png --output /outputs/colorized.mp4
 ```
 
 ```sh

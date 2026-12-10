@@ -1,7 +1,9 @@
 # Wan2.2 Attack Sprite Animation
 
+Example input · [avatar-sprite.png](avatar-sprite.png)
+
 ```sh
-tianyi/models/wan22_sprite_animation/run.sh --image /outputs/reference.jpg \
+tianyi/models/wan22_sprite_animation/run.sh --image /workspace/tianyi/models/wan22_sprite_animation/avatar-sprite.png \
   --prompt 'A sprite performs a looping animation.' --output /outputs/sprite.mp4
 ```
 

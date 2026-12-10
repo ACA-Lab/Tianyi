@@ -4,10 +4,12 @@
 
 Put the source image and sketches in `outputs/` and run:
 
+Example inputs · [avatar.png](avatar.png) · [avatar-line-end.png](avatar-line-end.png)
+
 ```bash
 GPU_ID=0 tianyi/models/tooncomposer/run.sh \
-  --image /outputs/start.png --sketch 16 /outputs/sketch.png \
-  --prompt "A girl and a silver-haired boy plant a huge flower. Anime. High quality." \
+  --image /workspace/tianyi/models/tooncomposer/avatar.png --sketch 16 /workspace/tianyi/models/tooncomposer/avatar-line-end.png \
+  --prompt "A cartoon character waves." \
   --output-dir /outputs/tooncomposer
 ```
 
