@@ -9,7 +9,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device="cuda", prepare_pipeline=None):
     checkpoint = snapshot_download(**config["checkpoint"])
     pipe = QwenImagePipeline.from_pretrained(
         checkpoint,
@@ -17,7 +17,9 @@ def load_pipeline(config):
         use_safetensors=True,
         local_files_only=True,
     )
-    pipe.enable_sequential_cpu_offload()
+    if prepare_pipeline is not None:
+        prepare_pipeline(pipe)
+    pipe.enable_sequential_cpu_offload(device=offload_device)
     return pipe
 
 
