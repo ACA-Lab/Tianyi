@@ -2367,6 +2367,11 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/sdnq:/opt/tianyi/imgedit-slow:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --memflow)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=
+            -e PYTHONPATH=/opt/tianyi/memflow/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/pid/deps:/workspace)
+        shift
+        ;;
     --comfy-lingbot)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy

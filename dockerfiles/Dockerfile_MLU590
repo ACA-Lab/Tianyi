@@ -3439,3 +3439,13 @@ RUN --mount=type=bind,source=lingbot-comfy_MLU590.patch,target=/tmp/lingbot-comf
     && mv "$root/README.md" "$nodes/" \
     && cp /usr/share/common-licenses/Apache-2.0 "$nodes/LICENSE-LINGBOT-VIDEO.txt" \
     && patch --fuzz=0 -d "$nodes" -p1 < /tmp/lingbot-comfy_MLU590.patch
+
+ARG MEMFLOW_REVISION=7ed514771f5add2af7cc60889e8310ce2b70ab1e
+RUN --mount=type=bind,source=memflow_MLU590.patch,target=/tmp/memflow_MLU590.patch \
+    root=/opt/tianyi/memflow \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/KlingTeam/MemFlow/tar.gz/$MEMFLOW_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/memflow_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 peft==0.17.0 ftfy==6.3.1
