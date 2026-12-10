@@ -359,3 +359,12 @@ clips across the ten VBench I2V dimensions.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_480p_q4_k_m
 ```
+
+### LTX 2.3 10Eros LoRA on C500
+
+The evaluator checks all 121 frames per clip and averages the ten VBench
+I2V scores computed on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/ltx_10eros/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_10eros
+```
