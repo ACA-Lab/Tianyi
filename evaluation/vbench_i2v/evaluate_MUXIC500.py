@@ -55,6 +55,7 @@ def main():
             "vdo_svd_xt_1_1",
             "video_as_prompt_cogvideox_5b",
             "video_as_prompt_wan21_14b",
+            "wan21_flf2v_q3_k_s",
             "wan21_fusionx_vace_fp8",
             "wan21_lightx2v_i2v_14b",
             "wan21_native_vace_1_3b",
@@ -85,6 +86,7 @@ def main():
         "remade_deflate",
         "skyreels_v1_hunyuan_i2v",
         "skyreels_v2_i2v_540p_q3_k_s",
+        "wan21_flf2v_q3_k_s",
         "wan21_lightx2v_i2v_14b",
     }
     runner = ROOT / "scripts/run_muxic500.sh"

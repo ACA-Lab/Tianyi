@@ -309,3 +309,13 @@ A100 reference conditions and runs the ten VBench-I2V dimensions on C500.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model hunyuan_video_i2v_q4_1
 ```
+
+### Wan2.1 FLF2V 720p Q3_K_S on C500
+
+The benchmark validates all 49 frames for each of the 15 A100 reference
+conditions and computes the ten VBench-I2V dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan21_flf2v_q3_k_s/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_flf2v_q3_k_s
+```
