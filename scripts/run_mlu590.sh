@@ -1903,13 +1903,17 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --svdq-flux-fill)
+    --svdq-flux-fill|--nunchaku-flux-fill)
+        packages=/opt/tianyi/svdq-flux-fill:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace
+        if [ "$1" = --nunchaku-flux-fill ]; then
+            packages=/opt/tianyi/nunchaku-flux-fill:$packages
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TIANYI_IMGEDIT_NATIVE=1
-            -e PYTHONPATH=/opt/tianyi/svdq-flux-fill:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
+            -e PYTHONPATH="$packages")
         shift
         ;;
     --imgedit-original|--imgedit-original-slow)
