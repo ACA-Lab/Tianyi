@@ -2058,6 +2058,19 @@ RUN --mount=type=bind,source=phymotion_MLU590.patch,target=/tmp/phymotion.patch 
         /opt/tianyi/hunyuan3d2/deps/einops* /opt/tianyi/hunyuan3d2/deps/safetensors* \
         /opt/tianyi/kairos/deps/ftfy* /opt/tianyi/wan22-a14b-int8/imageio* "$root/deps/"
 
+RUN --mount=type=bind,source=twinflow-z_MLU590.patch,target=/tmp/twinflow-z.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/twinflow && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/inclusionAI/TwinFlow/tar.gz/$TWINFLOW_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffusers_patch' '*/src/services' '*/unified_sampler.py' \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/huggingface/diffusers/v0.36.0/src/diffusers/models/transformers/transformer_z_image.py" \
+        -o "$root/base_z_image.py" \
+    && printf '%s  %s\n' cc31655e79caf2c5c710806f6108a34b4688a572a924c5d99bd332a03dd41e62 "$root/base_z_image.py" | sha256sum -c - \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/twinflow-z.patch \
+    && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/wan22-a14b-int8/transformers* \
+        /opt/tianyi/wan22-a14b-int8/accelerate* /opt/tianyi/wan22-a14b-int8/tokenizers* \
+        /opt/tianyi/wan22-a14b-int8/huggingface_hub* "$root/deps/"
+
 RUN --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/unipc-cpu-coefficients.patch \
     root=/opt/tianyi/wan22-ti2v-diffusers && mkdir -p "$root" \
     && cp -a /opt/tianyi/wan-vace/diffusers /opt/tianyi/wan-vace/diffusers-0.38.0.dist-info "$root/" \

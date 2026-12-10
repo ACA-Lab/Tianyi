@@ -1,0 +1,91 @@
+--- a/diffusers_patch/z_image/modeling_z_image.py
++++ b/diffusers_patch/z_image/modeling_z_image.py
+@@ -353,5 +353,5 @@
+             dtype=self.imgs_dtype,
+             generator=torch.Generator(device='cpu').manual_seed(seed),
+-        ).cuda()
++        ).to(self.device)
+
+         if do_cfg:
+@@ -399,5 +399,5 @@
+             images = []
+             for i in range(len(latents)):
+-                latent = latents[i : i + 1].cuda()
++                latent = latents[i : i + 1].to(self.device)
+                 image = self.latents_to_pixels(latent)
+                 images.append(image)
+@@ -405,5 +405,5 @@
+             return images
+         else:
+-            images = self.latents_to_pixels(latents.cuda())
++            images = self.latents_to_pixels(latents.to(self.device))
+
+         return images
+--- a/diffusers_patch/z_image/transformer_z_image.py
++++ b/diffusers_patch/z_image/transformer_z_image.py
+@@ -41,19 +41,19 @@
+     ):
+         super().__init__(
+-            all_patch_size,
+-            all_f_patch_size,
+-            in_channels,
+-            dim,
+-            n_layers,
+-            n_refiner_layers,
+-            n_heads,
+-            n_kv_heads,
+-            norm_eps,
+-            qk_norm,
+-            cap_feat_dim,
+-            rope_theta,
+-            t_scale,
+-            axes_dims,
+-            axes_lens,
++            all_patch_size=all_patch_size,
++            all_f_patch_size=all_f_patch_size,
++            in_channels=in_channels,
++            dim=dim,
++            n_layers=n_layers,
++            n_refiner_layers=n_refiner_layers,
++            n_heads=n_heads,
++            n_kv_heads=n_kv_heads,
++            norm_eps=norm_eps,
++            qk_norm=qk_norm,
++            cap_feat_dim=cap_feat_dim,
++            rope_theta=rope_theta,
++            t_scale=t_scale,
++            axes_dims=axes_dims,
++            axes_lens=axes_lens,
+         )
+
+@@ -83,16 +83,13 @@
+         device = x[0].device
+
+-        calc_dtype = torch.float64
+-        t_high = t.to(dtype=calc_dtype)
++        t_high = t.cpu().to(torch.float64)
+         with torch.autocast(device_type=device.type, enabled=False):
+-            t_emb = self.t_embedder(t_high.abs() * self.t_scale)
+-
++            time = (t_high.abs() * self.t_scale).float().to(device)
++            t_emb = self.t_embedder(time).cpu()
+             if target_timestep is not None:
+-                target_t_high = target_timestep.to(dtype=calc_dtype)
+-                delta_t = t_high - target_t_high
+-                delta_t_abs = delta_t.abs()
+-                t_emb_2 = self.t_embedder_2(target_t_high * self.t_scale - t_high * self.t_scale)
+-                t_emb = t_emb + \
+-                        t_emb_2 * delta_t_abs.unsqueeze(1)
++                target = target_timestep.cpu().to(torch.float64)
++                delta = (target * self.t_scale - t_high * self.t_scale).float()
++                auxiliary = self.t_embedder_2(delta.to(device)).cpu()
++                t_emb = t_emb + auxiliary * (t_high - target).abs().unsqueeze(1)
+
+         (
+@@ -114,5 +111,5 @@
+
+         # Match t_embedder output dtype to x for layerwise casting compatibility
+-        adaln_input = t_emb.type_as(x)
++        adaln_input = t_emb.to(dtype=x.dtype).to(x.device)
+         x[torch.cat(x_inner_pad_mask)] = self.x_pad_token
+         x = list(x.split(x_item_seqlens, dim=0))

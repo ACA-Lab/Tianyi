@@ -1420,6 +1420,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/phymotion/deps:/opt/tianyi/phymotion:/workspace)
         shift
         ;;
+    --twinflow)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/twinflow/deps:/opt/tianyi/twinflow:/opt/tianyi/twinflow/src:/workspace)
+        shift
+        ;;
     --kairos)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e PYTHONPATH=/opt/tianyi/kairos/deps:/opt/tianyi/kairos:/opt/tianyi/imgedit:/opt/tianyi/flux2:/opt/tianyi/krea2-diffsynth/deps:/workspace

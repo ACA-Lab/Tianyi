@@ -1,6 +1,6 @@
 """Use the original Z-Image rotary frequencies with real tensors on MLU."""
 
-from functools import partialmethod
+from functools import partial, partialmethod
 
 import torch
 from diffusers.models.transformers import transformer_z_image as zimg
@@ -8,11 +8,9 @@ from diffusers.models.transformers import transformer_z_image as zimg
 _PRECOMPUTE_COMPLEX = zimg.RopeEmbedder.precompute_freqs_cis
 
 
-def precompute_freqs_cis(dim, end, theta=256.0):
+def precompute_freqs_cis(dim, end, theta=256.0, *, original=_PRECOMPUTE_COMPLEX):
     # Exact upstream CPU frequency construction, represented by two FP32 lanes.
-    return [
-        torch.view_as_real(v).contiguous() for v in _PRECOMPUTE_COMPLEX(dim, end, theta)
-    ]
+    return [torch.view_as_real(v).contiguous() for v in original(dim, end, theta)]
 
 
 def precompute_angles(dim, end, theta):
@@ -27,11 +25,13 @@ def precompute_angles(dim, end, theta):
         ]
 
 
-def rope_call(self, ids, *, angles_on_device=False):
+def rope_call(
+    self, ids, *, angles_on_device=False, precompute_pairs=precompute_freqs_cis
+):
     assert ids.ndim == 2 and ids.shape[-1] == len(self.axes_dims)
     device = ids.device
     if self.freqs_cis is None:
-        precompute = precompute_angles if angles_on_device else precompute_freqs_cis
+        precompute = precompute_angles if angles_on_device else precompute_pairs
         self.freqs_cis = precompute(self.axes_dims, self.axes_lens, theta=self.theta)
         self.freqs_cis = [item.to(device) for item in self.freqs_cis]
     elif self.freqs_cis[0].device != device:
@@ -94,12 +94,17 @@ def attention_call(
     return output
 
 
-def install(*, angles_on_device=False):
-    zimg.RopeEmbedder.precompute_freqs_cis = staticmethod(precompute_freqs_cis)
-    zimg.RopeEmbedder.__call__ = partialmethod(
-        rope_call, angles_on_device=angles_on_device
+def install(*, angles_on_device=False, module=zimg):
+    precompute_pairs = precompute_freqs_cis
+    if module is not zimg:
+        precompute_pairs = partial(
+            precompute_freqs_cis, original=module.RopeEmbedder.precompute_freqs_cis
+        )
+    module.RopeEmbedder.precompute_freqs_cis = staticmethod(precompute_pairs)
+    module.RopeEmbedder.__call__ = partialmethod(
+        rope_call, angles_on_device=angles_on_device, precompute_pairs=precompute_pairs
     )
-    zimg.ZSingleStreamAttnProcessor.__call__ = attention_call
+    module.ZSingleStreamAttnProcessor.__call__ = attention_call
 
 
 def rotate_on_cpu(states, frequencies):
