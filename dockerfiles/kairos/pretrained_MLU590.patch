@@ -1,0 +1,13 @@
+--- a/kairos/pipelines/kairos_embodied_pipeline.py
++++ b/kairos/pipelines/kairos_embodied_pipeline.py
+@@ -1144 +1144 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)
+@@ -1149 +1149 @@
+-        tea_cache_update = ddp_or_bool(tea_cache_update, torch.device("cuda", torch.distributed.get_rank()))
++        tea_cache_update = ddp_or_bool(tea_cache_update, torch.device("mlu", torch.distributed.get_rank()))
+--- a/kairos/modules/text_encoders/text_encoder_qwenvl.py
++++ b/kairos/modules/text_encoders/text_encoder_qwenvl.py
+@@ -33 +33 @@
+-        self.text_encoder = Qwen2_5_VLForConditionalGeneration.from_pretrained(text_encoder_path, torch_dtype=dtype)
++        self.text_encoder = Qwen2_5_VLForConditionalGeneration.from_pretrained(text_encoder_path, dtype=dtype)

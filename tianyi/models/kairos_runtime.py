@@ -40,13 +40,13 @@ def restore_awq_floats(encoder, source):
                 target.copy_(expected)
 
 
-def load_model(settings, *, recover_awq):
+def load_model(settings, *, recover_awq, root=ROOT):
     from kairos.apis.builder import build_model_pipeline
     from kairos.modules.utils import parallel_state
     from mmengine import Config
 
     config = Config.fromfile(
-        str(ROOT / "kairos/configs" / settings["architecture"])
+        str(root / "kairos/configs" / settings["architecture"])
     ).pipeline
     parallel_state.reset_cfg()
 
@@ -91,7 +91,7 @@ def save_video(model, preset, prompt, seed, output, *, warmup):
     write_video(frames, str(output), fps=16, quality=5)
 
 
-def run(config, description, *, recover_awq, warmup):
+def run(config, description, *, recover_awq, warmup, root=ROOT, device="cuda"):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -109,7 +109,7 @@ def run(config, description, *, recover_awq, warmup):
         if args.requests
         else [{"prompt": args.prompt, "seed": args.seed, "output": args.output}]
     )
-    example = json.loads((ROOT / "examples/example_t2v_480P.json").read_text())
+    example = json.loads((root / "examples/example_t2v_480P.json").read_text())
     preset = {
         key: example[key]
         for key in (
@@ -121,12 +121,15 @@ def run(config, description, *, recover_awq, warmup):
             "tiled",
         )
     }
-    torch.cuda.set_device(0)
+    getattr(torch, device).set_device(0)
+    backend = "cncl" if device == "mlu" else "nccl"
     with TemporaryDirectory() as work:
-        rendezvous = (Path(work) / "nccl").as_uri()
-        dist.init_process_group("nccl", init_method=rendezvous, rank=0, world_size=1)
+        rendezvous = (Path(work) / backend).as_uri()
+        dist.init_process_group(backend, init_method=rendezvous, rank=0, world_size=1)
         try:
-            model = load_model(json.loads(config.read_text()), recover_awq=recover_awq)
+            model = load_model(
+                json.loads(config.read_text()), recover_awq=recover_awq, root=root
+            )
             for request in requests:
                 save_video(
                     model,

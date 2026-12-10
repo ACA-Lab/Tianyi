@@ -1396,6 +1396,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/longcat-video/deps:/opt/tianyi/longcat-video:/workspace)
         shift
         ;;
+    --kairos-pretrained)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            --device /dev/cambricon_gdr -e MLU_VISIBLE_DEVICES=0
+            -e PYTHONPATH=/opt/tianyi/kairos-pretrained/deps:/opt/tianyi/kairos-pretrained:/opt/tianyi/kairos/deps:/opt/tianyi/wan22-a14b-int8:/workspace
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g -e TRITON_CACHE_DIR=/triton-cache)
+        shift
+        ;;
     --kairos)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e PYTHONPATH=/opt/tianyi/kairos/deps:/opt/tianyi/kairos:/opt/tianyi/imgedit:/opt/tianyi/flux2:/opt/tianyi/krea2-diffsynth/deps:/workspace

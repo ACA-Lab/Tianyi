@@ -2019,6 +2019,19 @@ RUN --mount=type=bind,source=wan22-a14b-unipc_MLU590.patch,target=/tmp/wan22-a14
         "$root/diffusers/schedulers/scheduling_unipc_multistep.py" | sha256sum -c - \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/wan22-a14b-unipc_MLU590.patch
 
+RUN --mount=type=bind,source=kairos/pretrained_MLU590.patch,target=/tmp/kairos-pretrained.patch \
+    --mount=type=bind,source=kairos/awq4571_MLU590.patch,target=/tmp/kairos-awq4571.patch \
+    root=/opt/tianyi/kairos-pretrained && mkdir -p "$root/deps" \
+    && cp -a /opt/tianyi/kairos/kairos /opt/tianyi/kairos/examples "$root/" \
+    && cp -a /opt/tianyi/wan22-a14b-int8/transformers /opt/tianyi/wan22-a14b-int8/transformers-4.57.1.dist-info "$root/deps/" \
+    && ln -s /opt/tianyi/flux2/tokenizers* /opt/tianyi/hunyuan3d2/deps/diffusers* \
+        /opt/tianyi/krea2-diffsynth/deps/modelscope* "$root/deps/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" addict==2.4.0 \
+    && printf '%s  %s\n' 5baf6f01a5e82145961d577f41e67b7542b07c56bfdbf75d034dbe17e08121cb \
+        "$root/deps/transformers/quantizers/quantizer_awq.py" | sha256sum -c - \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/kairos-pretrained.patch \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/kairos-awq4571.patch
+
 RUN --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/unipc-cpu-coefficients.patch \
     root=/opt/tianyi/wan22-ti2v-diffusers && mkdir -p "$root" \
     && cp -a /opt/tianyi/wan-vace/diffusers /opt/tianyi/wan-vace/diffusers-0.38.0.dist-info "$root/" \
