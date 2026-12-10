@@ -68,6 +68,7 @@ RUNTIMES = {
     "text2video_zero_arcane": "--vbench-cpu",
     "thudm_cogvideox_2b": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
+    "ursa_17b_fsq320": "--vbench-cpu",
     "vdo_hotshot_xl": "--vbench-cpu",
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",

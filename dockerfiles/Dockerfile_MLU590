@@ -2043,6 +2043,16 @@ RUN --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/uni
         rich==14.2.0 s3transfer==0.14.0 safetensors==0.8.0 shellingham==1.5.4 timm==1.0.26 tokenizers==0.22.2 \
         transformers==5.8.1 typer==0.27.3 yapf==0.43.0
 
+RUN --mount=type=bind,source=ursa_MLU590.patch,target=/tmp/ursa_MLU590.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/ursa && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 \
+        "https://codeload.github.com/baaivision/URSA/tar.gz/$URSA_REVISION" -o /tmp/ursa.tgz \
+    && printf '%s\n' '325bffa44f741925cac2c40c4e80275f1cb2eaf21f6a344a7925320d5bf59eb1  /tmp/ursa.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/ursa.tgz --strip-components=1 -C "$root" --wildcards '*/diffnext' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ursa_MLU590.patch \
+    && rm /tmp/ursa.tgz
+
 RUN --mount=type=bind,from=puffin_source,source=/puffin.tgz,target=/tmp/puffin.tgz \
     --mount=type=bind,source=puffin-understanding.patch,target=/tmp/puffin-understanding.patch \
     root=/opt/tianyi/puffin && mkdir -p "$root" \

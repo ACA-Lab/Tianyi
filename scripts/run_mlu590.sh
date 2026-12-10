@@ -3043,6 +3043,13 @@ case "${1:-}" in
             -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
+    --ursa)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/ursa:/opt/tianyi/diffusers-036:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
     --text2video-zero-arcane)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
