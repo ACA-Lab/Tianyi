@@ -2862,3 +2862,18 @@ RUN root=/opt/tianyi/nava \
         moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 soundfile==0.13.1 cffi==1.17.1 \
         pycparser==2.22 opencv-python-headless==4.9.0.80 \
     && rm /tmp/nava-a100.patch
+
+ARG LIVEPORTRAIT_REVISION=9b294b3d0536135442ea73cb01e6cb3ca7029dd3
+RUN root=/opt/tianyi/liveportrait \
+    && source="LivePortrait-$LIVEPORTRAIT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/KlingAIResearch/LivePortrait/tar.gz/$LIVEPORTRAIT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/src" \
+    && sed -i 's/Cropper(crop_cfg=crop_cfg)/Cropper(crop_cfg=crop_cfg, flag_force_cpu=True)/' "$root/src/live_portrait_pipeline.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        onnxruntime==1.20.1 opencv-python-headless==4.9.0.80 scikit-image==0.25.2 \
+        networkx==3.4.2 lazy-loader==0.4 tifffile==2025.5.10 \
+        pykalman==0.9.7 tyro==0.8.5 docstring-parser==0.16 shtab==1.7.1 \
+        rich==13.7.1 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.18.0 \
+        matplotlib==3.10.7 contourpy==1.3.2 cycler==0.12.1 fonttools==4.61.1 \
+        kiwisolver==1.4.9 pyparsing==3.2.5 python-dateutil==2.9.0.post0 six==1.17.0
