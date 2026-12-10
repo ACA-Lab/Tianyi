@@ -1,5 +1,6 @@
 """Score ARPG-XXL against the ImageNetV2 matched-frequency split."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -22,6 +23,10 @@ def patches(paths):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
+    args = parser.parse_args()
+
     root = Path("/outputs")
     generated_dir = root / "generated"
     expected = {f"{i:05d}.png" for i in range(COUNT)}
@@ -44,9 +49,13 @@ def main():
         raise ValueError(f"Expected {COUNT} ImageNetV2 reference images")
     reference.sort(key=lambda path: (int(path.parent.name), path.name))
 
-    model = load_inception("cuda")
-    gen = extract_features(model, patches(generated), 32).astype("float64")
-    ref = extract_features(model, patches(reference), 32).astype("float64")
+    model = load_inception(args.device)
+    gen = extract_features(model, patches(generated), 32, device=args.device).astype(
+        "float64"
+    )
+    ref = extract_features(model, patches(reference), 32, device=args.device).astype(
+        "float64"
+    )
     kid, kid_std = polynomial_kid(gen, ref, device="cpu")
     result = {
         "fid": frechet_distance(gen, ref),
