@@ -1,7 +1,9 @@
 # CogVideoX 1.5 5B SAT
 
+Example input · [reference.jpg](reference.jpg)
+
 ```sh
-tianyi/models/cogvideox15_5b_sat/run.sh --image /outputs/reference.jpg --prompt "The bird spreads its wings." --output /outputs/video.mp4
+tianyi/models/cogvideox15_5b_sat/run.sh --image /workspace/tianyi/models/cogvideox15_5b_sat/reference.jpg --prompt "A brown bear in the water with a fish in its mouth." --output /outputs/video.mp4
 python3 -m evaluation.cogvideox15_sat_vbench.evaluate
 ```
 

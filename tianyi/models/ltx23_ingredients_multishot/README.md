@@ -3,10 +3,12 @@
 Generate a multishot video with audio using a reference sheet and a shot
 description. The model runs on one A100 in the shared CUDA 12.4 image.
 
+Example input · [reference.jpg](reference.jpg)
+
 ```bash
 bash tianyi/models/ltx23_ingredients_multishot/run.sh \
-    --image /outputs/reference.jpg \
-    --prompt "A close shot of the hiker, then cut to a wide shot of the valley." \
+    --image /workspace/tianyi/models/ltx23_ingredients_multishot/reference.jpg \
+    --prompt "A close-up of a brown bear holding a fish, then cut to a wide shot of the river." \
     --seed 1154 --output /outputs/multishot.mp4
 ```
 

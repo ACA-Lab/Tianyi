@@ -5,9 +5,11 @@ Qwen-Image-Edit-2511. The shared CUDA 12.4 image splits the transformer across
 two A100s. The author pipeline crops inputs to 512 × 512 and runs 50 steps with
 expression conditioning.
 
+Example input · [portrait.jpg](portrait.jpg)
+
 ```bash
 GPU_ID=0,1 bash tianyi/models/pixelsmile/run.sh \
-    --image /workspace/docs/examples/portrait.jpg --expression happy --scale 1.0 \
+    --image /workspace/tianyi/models/pixelsmile/portrait.jpg --expression happy --scale 1.0 \
     --seed 42 --output outputs/pixelsmile.png
 python3 -m evaluation.ffe_expression.evaluate --model pixelsmile
 ```

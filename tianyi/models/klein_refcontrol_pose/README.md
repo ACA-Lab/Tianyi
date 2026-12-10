@@ -1,7 +1,9 @@
 # FLUX.2 Klein RefControl Pose
 
+Example inputs · [portrait.jpg](portrait.jpg) · [skeleton.png](skeleton.png)
+
 ```sh
-tianyi/models/klein_refcontrol_pose/run.sh --image skeleton.png portrait.png \
+tianyi/models/klein_refcontrol_pose/run.sh --image /workspace/tianyi/models/klein_refcontrol_pose/skeleton.png /workspace/tianyi/models/klein_refcontrol_pose/portrait.jpg \
   --prompt "apply pose from image 1 with reference from image 2" --output /outputs/result.png
 ```
 

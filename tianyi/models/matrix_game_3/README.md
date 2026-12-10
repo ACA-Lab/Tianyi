@@ -1,7 +1,9 @@
 # Matrix-Game 3.0
 
+Example input · [reference.jpg](reference.jpg)
+
 ```sh
-tianyi/models/matrix_game_3/run.sh --image /outputs/reference.jpg --prompt "A close-up of a hippopotamus eating grass in a field" --output /outputs/matrix-game.mp4
+tianyi/models/matrix_game_3/run.sh --image /workspace/tianyi/models/matrix_game_3/reference.jpg --prompt "A brown bear in the water with a fish in its mouth." --output /outputs/matrix-game.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model matrix_game_3 --expected-frames 57
 ```
 

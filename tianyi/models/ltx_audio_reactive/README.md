@@ -4,9 +4,11 @@ This image-to-video adapter combines the LTX 2.3 22B development model with a di
 
 Run from the repository root. Place the conditioning image in `outputs/`, which the launcher mounts at `/outputs`. The first run retrieves four frozen weight files from Hugging Face, approximately 64 GB in total.
 
+Example input · [bear.jpg](bear.jpg)
+
 ```bash
 tianyi/models/ltx_audio_reactive/run.sh \
-  --image /workspace/docs/examples/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
+  --image /workspace/tianyi/models/ltx_audio_reactive/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" \
   --seed 42 --output /outputs/ltx_audio_reactive/bear.mp4
 ```
 

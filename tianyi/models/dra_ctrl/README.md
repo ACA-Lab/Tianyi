@@ -5,8 +5,10 @@ and an edit instruction. It uses the author's 512 × 512 pipeline with 50 steps,
 guidance scale 6, and BF16 CPU offload on one A100. The launcher downloads both
 HunyuanVideo-I2V and the style-transfer LoRA from Hugging Face.
 
+Example input · [source.jpg](source.jpg)
+
 ```bash
-bash tianyi/models/dra_ctrl/run.sh --image outputs/source.jpg \
+bash tianyi/models/dra_ctrl/run.sh --image /workspace/tianyi/models/dra_ctrl/source.jpg \
     --source-description "A stone castle on a rocky hill." \
     --prompt "Render the scene in claymation style." --output outputs/edit.png
 python3 -m evaluation.imgedit.evaluate --model dra_ctrl

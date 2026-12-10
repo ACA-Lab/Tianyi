@@ -2,8 +2,10 @@
 
 Generate an image variation with Lambda's original FP32 checkpoint and PLMS sampler. The archived A100 run used 25 steps, guidance 3 and 512 × 512 images. [Model weights](https://huggingface.co/lambda/stable-diffusion-image-conditioned/tree/c24656f0a8ef81625d4fc4ec097dd97971139ad9) · [Original inference](https://github.com/justinpinkney/stable-diffusion/blob/c63ca47a9229ff4e43be391500a0e36c472044bf/scripts/gradio_variations.py)
 
+Example input · [castle.jpg](castle.jpg)
+
 ```sh
-bash tianyi/models/sd_image_conditioned/run.sh --image /workspace/docs/examples/castle.jpg --seed 42 \
+bash tianyi/models/sd_image_conditioned/run.sh --image /workspace/tianyi/models/sd_image_conditioned/castle.jpg --seed 42 \
     --output /outputs/variation.png
 ```
 

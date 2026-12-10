@@ -2,9 +2,11 @@
 
 Generate a portrait from a reference face and prompt on one A100. The launcher fetches the pinned Kolors base and FaceID Plus adapter. The pipeline runs in FP16 with FP32 VAE decoding.
 
+Example input · [portrait.jpg](portrait.jpg)
+
 ```bash
 GPU_ID=0 bash tianyi/models/kolors_faceid_plus/run.sh \
-    --image /workspace/docs/examples/portrait.jpg --prompt "Portrait in daylight" --output /outputs/portrait.png
+    --image /workspace/tianyi/models/kolors_faceid_plus/portrait.jpg --prompt "Portrait in daylight" --output /outputs/portrait.png
 ```
 
 ```bash

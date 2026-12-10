@@ -2,8 +2,10 @@
 
 Encode an RGB image to discrete tokens and decode the quantized latent to a 256 × 256 reconstruction. The checkpoint uses FP32 on one A100. The command saves the image and its token indices. [BAAI checkpoint and model card](https://huggingface.co/BAAI/Emu3.5-VisionTokenizer/tree/a5c45bdb8084763048e094ae124778bfeca7d5ee)
 
+Example input · [castle.jpg](castle.jpg)
+
 ```sh
-bash tianyi/models/emu35_vision_tokenizer/run.sh --image /workspace/docs/examples/castle.jpg --output /outputs/reconstruction.png
+bash tianyi/models/emu35_vision_tokenizer/run.sh --image /workspace/tianyi/models/emu35_vision_tokenizer/castle.jpg --output /outputs/reconstruction.png
 python3 evaluation/nyuv2_reconstruction/evaluate.py --model emu35_vision_tokenizer
 ```
 

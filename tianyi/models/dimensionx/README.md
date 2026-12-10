@@ -2,9 +2,11 @@
 
 [DimensionX](https://github.com/wenqsun/DimensionX) generates a camera-orbit video from one image. This entry point uses the released orbit-left LoRA on CogVideoX-5B-I2V with one A100. Checkpoints download from Hugging Face.
 
+Example input · [input.png](input.png)
+
 ```bash
 tianyi/models/dimensionx/run.sh \
-  --image /outputs/input.jpg --prompt 'A coffee martini being prepared' \
+  --image /workspace/tianyi/models/dimensionx/input.png --prompt "The camera orbits a ceramic mug." \
   --output /outputs/orbit.mp4
 
 python -m evaluation.dimensionx_neu3d.evaluate

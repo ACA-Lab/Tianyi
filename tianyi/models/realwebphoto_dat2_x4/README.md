@@ -2,8 +2,10 @@
 
 The FP32 opset-17 graph runs on ONNX Runtime 1.19.2 with the CUDA execution provider. Phips publishes the 4× restoration weights under CC BY 4.0. [Checkpoint and model card](https://huggingface.co/Phips/4xRealWebPhoto_v4_dat2/tree/95e9cd50553951c27d86bafbdc1bc27ca8e750d2)
 
+Example input · [bench-128.png](bench-128.png)
+
 ```sh
-bash tianyi/models/realwebphoto_dat2_x4/run.sh --image /workspace/docs/examples/bench-128.png --output /outputs/upscaled.png
+bash tianyi/models/realwebphoto_dat2_x4/run.sh --image /workspace/tianyi/models/realwebphoto_dat2_x4/bench-128.png --output /outputs/upscaled.png
 python3 evaluation/div2k_dat/evaluate.py --model realwebphoto_dat2_x4
 ```
 

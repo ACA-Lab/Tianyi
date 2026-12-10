@@ -5,9 +5,11 @@ used one A100, BF16 and leaf-level CPU offload. The sampler produces 193
 frames at 640 × 352 and 24 fps with 50 denoising steps. The shared CUDA 12.4
 image supplies the author code, and Hugging Face supplies the checkpoint.
 
+Example input · [input.jpg](input.jpg)
+
 ```bash
 bash tianyi/models/mova_360p/run.sh \
-    --image outputs/input.jpg --prompt 'A bird takes flight over a lake' \
+    --image /workspace/tianyi/models/mova_360p/input.jpg --prompt "A brown bear in the water with a fish in its mouth." \
     --output outputs/mova.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model mova_360p
 ```

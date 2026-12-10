@@ -4,9 +4,11 @@ Generate a new scene around a reference object with OminiControl and FLUX.1-dev.
 
 Accept the [FLUX.1-dev terms](https://huggingface.co/black-forest-labs/FLUX.1-dev), set `HF_TOKEN`, and put the reference image in `outputs/`. The launcher uses the shared A100 CUDA 12.4 image and downloads the pinned weights on first use.
 
+Example input · [mug.png](mug.png)
+
 ```bash
 GPU_ID=0 tianyi/models/ominicontrol_subject/run.sh \
-  --image /workspace/docs/examples/mug.png \
+  --image /workspace/tianyi/models/ominicontrol_subject/mug.png \
   --prompt "A product photograph of the reference object on a wooden tabletop." \
   --seed 42 --output /outputs/ominicontrol.png
 ```

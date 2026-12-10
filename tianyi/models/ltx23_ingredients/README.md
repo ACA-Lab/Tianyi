@@ -4,10 +4,12 @@ Generate a video with audio from a reference sheet and a text prompt. The
 workflow uses one A100 with the shared CUDA 12.4 image. The launcher downloads
 the LTX weights from Hugging Face.
 
+Example input · [reference.jpg](reference.jpg)
+
 ```bash
 bash tianyi/models/ltx23_ingredients/run.sh \
-    --image /outputs/reference.jpg \
-    --prompt "A wide shot of the hiker walking beside the yak." \
+    --image /workspace/tianyi/models/ltx23_ingredients/reference.jpg \
+    --prompt "A wide shot of a brown bear holding a fish in a river." \
     --seed 1107 --output /outputs/ingredients.mp4
 ```
 

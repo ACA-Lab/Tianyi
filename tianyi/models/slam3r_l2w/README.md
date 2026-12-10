@@ -2,8 +2,10 @@
 
 SLAM3R first estimates point maps with its Image-to-Points checkpoint. The Local-to-World checkpoint then registers the second view to the first using the point maps and the image encoder's tokens. Both stages run on one A100. The output contains two point maps and their confidence maps. [Image-to-Points weights](https://huggingface.co/siyan824/slam3r_i2p/tree/cc168f3855052a207a579cc6f421b110cd75db7e) · [Local-to-World weights](https://huggingface.co/siyan824/slam3r_l2w/tree/4abb40ec5fb423d0beb0a2bc0804dfa603123cff) · [Author source](https://github.com/PKU-VCL-3DV/SLAM3R/tree/f531d841ab743217a4464344119a350eb0556d17)
 
+Example inputs · [kitchen-00.jpg](kitchen-00.jpg) · [kitchen-08.jpg](kitchen-08.jpg)
+
 ```sh
-bash tianyi/models/slam3r_l2w/run.sh --first /workspace/docs/examples/kitchen-00.jpg --second /workspace/docs/examples/kitchen-08.jpg --output /outputs/world.npz
+bash tianyi/models/slam3r_l2w/run.sh --first /workspace/tianyi/models/slam3r_l2w/kitchen-00.jpg --second /workspace/tianyi/models/slam3r_l2w/kitchen-08.jpg --output /outputs/world.npz
 python3 evaluation/seven_scenes_points/evaluate.py --model slam3r_l2w
 ```
 

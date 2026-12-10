@@ -5,8 +5,10 @@ loads Wan2.1 T2V 14B and applies OmniAvatar's trained audio and LoRA weights.
 The launcher uses one A100 per worker, BF16, 20 denoising steps and guidance 4.5.
 [Author code](https://github.com/Omni-Avatar/OmniAvatar/tree/1536bf31abaec74364fb7d5883470d5b23ffa7f8) · [Weights](https://huggingface.co/OmniAvatar/OmniAvatar-14B/tree/98c30bd8dc922a3f3a36a4b16d7dd3ee957818cc)
 
+Example input · [portrait.jpg](portrait.jpg)
+
 ```sh
-bash tianyi/models/omniavatar_14b/run.sh --image /workspace/docs/examples/portrait.jpg \
+bash tianyi/models/omniavatar_14b/run.sh --image /workspace/tianyi/models/omniavatar_14b/portrait.jpg \
     --audio /outputs/speech.wav --prompt 'A person is speaking.' --seed 42 \
     --output /outputs/talking.mp4
 python3 -m evaluation.omniavatar_syncnet.evaluate

@@ -1,7 +1,9 @@
 # Remade Gun-Shooting
 
+Example input · [bear.jpg](bear.jpg)
+
 ```sh
-tianyi/models/remade_gun_shooting/run.sh --image /workspace/docs/examples/bear.jpg \
+tianyi/models/remade_gun_shooting/run.sh --image /workspace/tianyi/models/remade_gun_shooting/bear.jpg \
   --prompt 'a brown bear in the water with a fish in its mouth' --output /outputs/sample.mp4
 ```
 

@@ -2,8 +2,10 @@
 
 VAREdit edits a source image using a text instruction. This entry runs the 512-pixel checkpoint with the author's padding and cropping, restoring the source dimensions.
 
+Example input · [input.jpg](input.jpg)
+
 ```bash
-bash tianyi/models/varedit/run.sh --image /outputs/input.png \
+bash tianyi/models/varedit/run.sh --image /workspace/tianyi/models/varedit/input.jpg \
   --prompt "Add a red scarf" --output /outputs/varedit.png
 python3 -m evaluation.imgedit.evaluate --model varedit
 ```

@@ -6,9 +6,11 @@ model, the two text encoders, and FLUX with its VAE on three A100s. The
 launcher downloads the publisher checkpoint from Hugging Face and the
 matching Kontext components from ModelScope.
 
+Example input · [source.jpg](source.jpg)
+
 ```bash
 GPU_ID=0,1,2 bash tianyi/models/gpt_image_edit/run.sh \
-    --image outputs/source.jpg --prompt "Change the umbrella to yellow." \
+    --image /workspace/tianyi/models/gpt_image_edit/source.jpg --prompt "Make the sky golden and keep the castle unchanged." \
     --seed 42 --output outputs/edited.png
 ```
 

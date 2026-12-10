@@ -2,8 +2,10 @@
 
 InstantID conditions SDXL on a face embedding and keypoints. Each request uses one A100 with FP16, 25 steps, guidance 5 and 768 × 768 output. The pinned public revision reproduces the archived ControlNet and IP Adapter files. [Author code](https://github.com/instantX-research/InstantID/tree/2145b67f9607da6234702063692330185f374486) · [Weights and settings](config.json)
 
+Example input · [portrait.jpg](portrait.jpg)
+
 ```bash
-bash tianyi/models/instantid/run.sh --image /workspace/docs/examples/portrait.jpg \
+bash tianyi/models/instantid/run.sh --image /workspace/tianyi/models/instantid/portrait.jpg \
     --prompt 'A studio portrait in soft light' --output /outputs/portrait.png
 python3 evaluation/coco_face_identity/evaluate.py --model instantid
 ```

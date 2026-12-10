@@ -2,8 +2,10 @@
 
 The archived A100 route uses the FP16 SDXL inpainting model with depth ControlNet and the released DiffusionLight LoRA. The author generates EV 0, −2.5 and −5 with 30 denoising steps and two iterations of 30 candidates for each exposure. The infer and evaluation entry points write the EV 0 image used by the Judge.
 
+Example input · [scene.jpg](scene.jpg)
+
 ```bash
-bash tianyi/models/diffusionlight/run.sh --image /outputs/scene.png \
+bash tianyi/models/diffusionlight/run.sh --image /workspace/tianyi/models/diffusionlight/scene.jpg \
     --prompt "a perfect mirrored reflective chrome ball sphere" \
     --output /outputs/light_probe.png
 python3 -m evaluation.diffusionlight_polyhaven.evaluate --model diffusionlight

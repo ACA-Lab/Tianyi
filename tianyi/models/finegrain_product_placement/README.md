@@ -6,9 +6,11 @@ loading FLUX.1 Kontext, then ran 28 steps in BF16 with the rank-8 placement
 LoRA. The launcher uses the shared `a100-cu124` image and downloads the author
 toolbox and checkpoints.
 
+Example inputs · [room.jpg](room.jpg) · [product.png](product.png)
+
 ```bash
 bash tianyi/models/finegrain_product_placement/run.sh \
-    --scene outputs/room.jpg --reference outputs/product.png \
+    --scene /workspace/tianyi/models/finegrain_product_placement/room.jpg --reference /workspace/tianyi/models/finegrain_product_placement/product.png \
     --bbox 40 100 280 440 --seed 42 --output outputs/placement.png
 python3 -m evaluation.finegrain_placement.evaluate --model finegrain_product_placement
 ```

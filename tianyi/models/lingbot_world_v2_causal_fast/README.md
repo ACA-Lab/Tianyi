@@ -2,8 +2,10 @@
 
 The launcher downloads the pinned checkpoint from Hugging Face and runs the BF16 model on five A100s. It uses the first 61 frames of the author's Example 03 camera path and generates at 16 fps. The archived square benchmark inputs produced 624 × 624 videos. [Author implementation](https://github.com/Robbyant/lingbot-world-v2)
 
+Example input · [source.jpg](source.jpg)
+
 ```bash
-bash tianyi/models/lingbot_world_v2_causal_fast/run.sh --image /outputs/source.jpg --prompt "A quiet street at dusk" --output /outputs/lingbot-v2.mp4
+bash tianyi/models/lingbot_world_v2_causal_fast/run.sh --image /workspace/tianyi/models/lingbot_world_v2_causal_fast/source.jpg --prompt "A brown bear in the water with a fish in its mouth." --output /outputs/lingbot-v2.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model lingbot_world_v2_causal_fast
 ```
 

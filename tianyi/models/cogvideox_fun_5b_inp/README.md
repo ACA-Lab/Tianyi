@@ -4,8 +4,10 @@ Generate a 49-frame, 672 × 384 video at 8 fps from one image and a prompt. The 
 
 The software profile uses Diffusers 0.39.0, Transformers 4.57.1 and FlashAttention 2.7.4.post1. The VAE encodes and decodes in FP32, including a cast at the decode boundary. T5 and the transformer use BF16.
 
+Example input · [bear.jpg](bear.jpg)
+
 ```sh
-bash tianyi/models/cogvideox_fun_5b_inp/run.sh --image /workspace/docs/examples/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/cogvideox_fun_5b_inp/sample.mp4
+bash tianyi/models/cogvideox_fun_5b_inp/run.sh --image /workspace/tianyi/models/cogvideox_fun_5b_inp/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/cogvideox_fun_5b_inp/sample.mp4
 ```
 
 Run the full 15-video evaluation from the repository root. All 15 archived videos decoded successfully. The mean across the ten VBench I2V dimensions was **0.8151988627749521**. [Evaluation protocol](../../../evaluation/vbench_i2v/README.md)

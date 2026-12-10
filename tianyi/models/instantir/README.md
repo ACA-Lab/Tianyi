@@ -1,7 +1,9 @@
 # InstantIR
 
+Example input · [bench-blurred.png](bench-blurred.png)
+
 ```sh
-tianyi/models/instantir/run.sh --image /workspace/docs/examples/bench-blurred.png \
+tianyi/models/instantir/run.sh --image /workspace/tianyi/models/instantir/bench-blurred.png \
   --prompt "Restore the photo and recover natural details." --output /outputs/restored.png
 ```
 

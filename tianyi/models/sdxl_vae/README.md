@@ -2,8 +2,10 @@
 
 Encode an RGB image and decode its posterior mode without sampling. The evaluated pipeline uses FP32 for both the encoder and decoder. [Checkpoint](https://huggingface.co/stabilityai/sdxl-vae/tree/6f5909a7e596173e25d4e97b07fd19cdf9611c76)
 
+Example input · [castle.jpg](castle.jpg)
+
 ```sh
-bash tianyi/models/sdxl_vae/run.sh --image /workspace/docs/examples/castle.jpg --output /outputs/reconstruction.png
+bash tianyi/models/sdxl_vae/run.sh --image /workspace/tianyi/models/sdxl_vae/castle.jpg --output /outputs/reconstruction.png
 python3 evaluation/div2k_vae/evaluate.py --model sdxl_vae
 ```
 

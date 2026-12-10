@@ -1,7 +1,9 @@
 # FLUX.2 Klein RefControl Lineart
 
+Example inputs · [drawing.png](drawing.png) · [reference.jpg](reference.jpg)
+
 ```sh
-tianyi/models/klein_refcontrol_lineart/run.sh --image drawing.png reference.jpg \
+tianyi/models/klein_refcontrol_lineart/run.sh --image /workspace/tianyi/models/klein_refcontrol_lineart/drawing.png /workspace/tianyi/models/klein_refcontrol_lineart/reference.jpg \
   --prompt "Color the drawing using the reference" --output /outputs/colored.png
 ```
 

@@ -2,8 +2,10 @@
 
 Jasper AI's Latent Bridge Matching model relights a foreground object from the background of the same composite image. The archived A100 run used BF16, one sampling step and the author's aspect buckets. The model accepts an image alone. ImgEdit50 retains each original instruction for the Judge.
 
+Example input · [composite.jpg](composite.jpg)
+
 ```bash
-bash tianyi/models/lbm_relighting/run.sh --image /outputs/composite.jpg --output /outputs/relit.png
+bash tianyi/models/lbm_relighting/run.sh --image /workspace/tianyi/models/lbm_relighting/composite.jpg --output /outputs/relit.png
 python3 evaluation/imgedit/evaluate.py --model lbm_relighting
 ```
 

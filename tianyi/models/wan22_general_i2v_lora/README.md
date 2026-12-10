@@ -1,7 +1,9 @@
 # Wan 2.2 General I2V LoRA
 
+Example input · [bear.jpg](bear.jpg)
+
 ```sh
-tianyi/models/wan22_general_i2v_lora/run.sh --image /workspace/docs/examples/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
+tianyi/models/wan22_general_i2v_lora/run.sh --image /workspace/tianyi/models/wan22_general_i2v_lora/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model wan22_general_i2v_lora --expected-frames 17
 ```
 

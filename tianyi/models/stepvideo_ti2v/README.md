@@ -1,7 +1,9 @@
 # StepVideo TI2V
 
+Example input · [reference.jpg](reference.jpg)
+
 ```sh
-GPU_ID=0,1,2,3 tianyi/models/stepvideo_ti2v/run.sh --image /outputs/reference.jpg --prompt "The subject turns toward the camera." --output /outputs/video.mp4
+GPU_ID=0,1,2,3 tianyi/models/stepvideo_ti2v/run.sh --image /workspace/tianyi/models/stepvideo_ti2v/reference.jpg --prompt "The subject turns toward the camera." --output /outputs/video.mp4
 GPU_ID=0,1,2,3 python3 -m evaluation.vbench_i2v.evaluate --model stepvideo_ti2v --expected-frames 102
 ```
 

@@ -5,8 +5,10 @@ reference image. The A100 configuration uses FP16, DPM-Solver Multistep, 25
 steps and guidance scale 3. The launcher downloads the published weights and
 the pinned ModelScope SD1.5 components.
 
+Example input · [portrait.jpg](portrait.jpg)
+
 ```bash
-bash tianyi/models/arc2face/run.sh --image /workspace/docs/examples/portrait.jpg \
+bash tianyi/models/arc2face/run.sh --image /workspace/tianyi/models/arc2face/portrait.jpg \
     --seed 42 --output outputs/portrait.png
 python3 -m evaluation.arc2face_identity.evaluate
 ```

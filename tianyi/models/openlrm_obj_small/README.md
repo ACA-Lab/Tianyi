@@ -2,8 +2,10 @@
 
 The 1.0 Objaverse checkpoint uses the original DINO ViT-B/16 encoder and a 224 × 224 input. On one A100 it predicts triplanes and extracts a colored mesh by marching cubes on a 384³ density grid at threshold 3. [Checkpoint](https://huggingface.co/zxhezexin/openlrm-small-obj-1.0/tree/7f1a62b6552a0cd52f694a007490304653ae2cfd) · [Author implementation](https://github.com/3DTopia/OpenLRM/tree/3108b6902d27912e1dcdce76970eab51436f5b21)
 
+Example input · [mug.png](mug.png)
+
 ```sh
-bash tianyi/models/openlrm_obj_small/run.sh --image /workspace/docs/examples/mug.png --output /outputs/mesh.ply
+bash tianyi/models/openlrm_obj_small/run.sh --image /workspace/tianyi/models/openlrm_obj_small/mug.png --output /outputs/mesh.ply
 python3 evaluation/gso_tableware/evaluate.py --model openlrm_obj_small
 ```
 

@@ -5,9 +5,11 @@ author's ComfyUI loader. The workflow runs on one A100 and samples with
 Euler at 20 steps, CFG 2.5, and INT8 matrix multiplication. The launcher
 retrieves the pinned weights and nodes.
 
+Example input · [castle.jpg](castle.jpg)
+
 ```bash
 bash tianyi/models/qwen_image_edit_2511_sdnq/run.sh \
-    --image /workspace/docs/examples/castle.jpg --prompt "Render this scene in claymation style." \
+    --image /workspace/tianyi/models/qwen_image_edit_2511_sdnq/castle.jpg --prompt "Render this scene in claymation style." \
     --seed 42 --output outputs/edited.png
 ```
 

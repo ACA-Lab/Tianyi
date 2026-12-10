@@ -1,7 +1,9 @@
 # Aisha Wan 2.2 Wideview
 
+Example input · [bear.jpg](bear.jpg)
+
 ```sh
-tianyi/models/aisha_wan22_wideview/run.sh --image /workspace/docs/examples/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
+tianyi/models/aisha_wan22_wideview/run.sh --image /workspace/tianyi/models/aisha_wan22_wideview/bear.jpg --prompt "a brown bear in the water with a fish in its mouth" --output /outputs/bear.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model aisha_wan22_wideview --expected-frames 17
 ```
 

@@ -2,9 +2,11 @@
 
 Roll out a scene from an initial image and a prompt using the [ABot-World LF checkpoint](https://huggingface.co/acvlab/ABot-World-0-5B-LF). The runner downloads the pinned checkpoints and uses one A100 in BF16. It advances with the `W` action for two blocks, with four denoising steps per block. The TAE decoder writes a 1280 × 704 clip with 21 frames at 12 fps.
 
+Example input · [path.jpg](path.jpg)
+
 ```bash
 bash tianyi/models/abot_world_0_5b_lf/run.sh \
-    --image inputs/path.jpg --prompt "A path through a forest in the morning" \
+    --image /workspace/tianyi/models/abot_world_0_5b_lf/path.jpg --prompt "A stone castle above a rocky hillside" \
     --seed 42 --output outputs/forest.mp4
 ```
 

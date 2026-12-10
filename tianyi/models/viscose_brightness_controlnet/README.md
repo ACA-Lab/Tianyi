@@ -2,8 +2,10 @@
 
 Generate an image from a caption and a grayscale luminance map. The archived A100 run used FP16, 512 × 512 output, 35 UniPC steps, guidance 7 and a ControlNet scale of 0.45. [ControlNet checkpoint](https://huggingface.co/ViscoseBean/control_v1p_sd15_brightness/tree/90a1984d70fdc65eb13525d93e2f7252836998af)
 
+Example input · [luminance.png](luminance.png)
+
 ```sh
-bash tianyi/models/viscose_brightness_controlnet/run.sh --image inputs/luminance.png \
+bash tianyi/models/viscose_brightness_controlnet/run.sh --image /workspace/tianyi/models/viscose_brightness_controlnet/luminance.png \
     --prompt 'a yellow ceramic mug on a wooden table' --seed 42 --output /outputs/mug.png
 ```
 

@@ -2,8 +2,10 @@
 
 Generate an image from a photograph and a prompt on one A100. Place the input photograph under the checkout's `outputs` directory.
 
+Example input · [bench.jpg](bench.jpg)
+
 ```sh
-bash tianyi/models/xlabs_flux_controlnet_hed_v3/run.sh --image /workspace/docs/examples/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/xlabs_flux_controlnet_hed_v3/bench.png
+bash tianyi/models/xlabs_flux_controlnet_hed_v3/run.sh --image /workspace/tianyi/models/xlabs_flux_controlnet_hed_v3/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/xlabs_flux_controlnet_hed_v3/bench.png
 ```
 
 The native XLabs HED detector runs its five projections on CUDA and fuses them into a 512 × 512 edge map. [Detector weights](https://huggingface.co/lllyasviel/Annotators/tree/982e7edaec38759d914a963c48c4726685de7d96)

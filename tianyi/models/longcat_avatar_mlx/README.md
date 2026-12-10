@@ -2,9 +2,11 @@
 
 Run the BF16 DMD-merged model on four A100s. The launcher uses the shared CUDA 12.4 image. The first run downloads the pinned MLX checkpoint and caches the converted CUDA layout alongside the source. The conversion renames T5 keys and permutes convolution axes without changing weight values.
 
+Example input · [portrait.jpg](portrait.jpg)
+
 ```bash
 GPU_ID=0,1,2,3 bash tianyi/models/longcat_avatar_mlx/run.sh \
-  --image /workspace/docs/examples/portrait.jpg --audio /workspace/inputs/speech.wav \
+  --image /workspace/tianyi/models/longcat_avatar_mlx/portrait.jpg --audio /workspace/inputs/speech.wav \
   --prompt "A person speaks to the camera." --output /outputs/longcat-avatar.mp4
 ```
 

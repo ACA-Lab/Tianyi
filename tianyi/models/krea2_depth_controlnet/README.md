@@ -6,9 +6,11 @@ then runs Krea 2 Turbo with the depth-control LoRA for eight denoising steps.
 The launcher uses the shared CUDA 12.4 image and downloads the pinned
 upstream source and weights.
 
+Example input · [source.jpg](source.jpg)
+
 ```bash
 bash tianyi/models/krea2_depth_controlnet/run.sh \
-    --image outputs/source.jpg \
+    --image /workspace/tianyi/models/krea2_depth_controlnet/source.jpg \
     --prompt "Render the scene as a hand-painted miniature." \
     --seed 42 --output outputs/edited.png
 ```

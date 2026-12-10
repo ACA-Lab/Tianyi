@@ -1,7 +1,9 @@
 # Wan2.2 S2V 14B Q6_K
 
+Example input · [portrait.jpg](portrait.jpg)
+
 ```sh
-tianyi/models/wan22_s2v_14b_q6_k/run.sh --image /workspace/docs/examples/portrait.jpg \
+tianyi/models/wan22_s2v_14b_q6_k/run.sh --image /workspace/tianyi/models/wan22_s2v_14b_q6_k/portrait.jpg \
   --audio /outputs/speech.wav --seed 42 --output /outputs/portrait.mp4
 ```
 

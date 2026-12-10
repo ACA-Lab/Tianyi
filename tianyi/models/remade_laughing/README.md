@@ -1,7 +1,9 @@
 # Remade Laughing
 
+Example input · [portrait.jpg](portrait.jpg)
+
 ```sh
-tianyi/models/remade_laughing/run.sh --image /workspace/docs/examples/portrait.jpg \
+tianyi/models/remade_laughing/run.sh --image /workspace/tianyi/models/remade_laughing/portrait.jpg \
   --prompt "A person smiles and starts laughing." --output /outputs/laughing.mp4
 ```
 

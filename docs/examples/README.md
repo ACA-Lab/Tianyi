@@ -13,4 +13,6 @@
 - The reduced, blurred and noisy bench images provide inputs for super-resolution, deblurring and denoising. `castle-mask.png` marks the editable region of the included castle image.
 - The four mug images are synthetic views of one object with a transparent background. The normal map encodes camera-space directions. The instance map labels the mug as 1 and the background as 0.
 
-The model guides pass these files to the inference CLI under `/workspace/docs/examples`. Follow each evaluation guide to obtain its benchmark fixtures.
+Model guides keep their example inputs beside the README and pass them to the inference CLI from `/workspace/tianyi/models/<model>/`. The Quick Start uses this shared set. Follow each evaluation guide to obtain its benchmark fixtures.
+
+Some model guides include small derived or synthetic inputs for their inference examples. Edge and inpainting inputs come from the included bench image. Relighting uses the synthetic mug composited into the VGGT kitchen view. The QR code encodes `https://example.org/tianyi/qr-demo`. The digit, glyph and standing pose were drawn for these examples.

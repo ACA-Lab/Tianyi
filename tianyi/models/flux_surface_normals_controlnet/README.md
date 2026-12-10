@@ -2,9 +2,11 @@
 
 Generate from a caption and an RGB normal map with [Jasper's ControlNet](https://huggingface.co/jasperai/Flux.1-dev-Controlnet-Surface-Normals/tree/fa201645ed8290f441b4abf4c6cc6389eede1cf2) on [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev). The launcher uses BF16 with model CPU offload.
 
+Example input · [normals.png](normals.png)
+
 ```bash
-bash tianyi/models/flux_surface_normals_controlnet/run.sh --image inputs/normals.png \
-    --prompt 'a photo of two giraffes' --seed 42 --output /outputs/normals.png
+bash tianyi/models/flux_surface_normals_controlnet/run.sh --image /workspace/tianyi/models/flux_surface_normals_controlnet/normals.png \
+    --prompt "A ceramic mug" --seed 42 --output /outputs/normals.png
 ```
 
 ```bash

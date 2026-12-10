@@ -2,9 +2,11 @@
 
 [dylanebert/multi-view-diffusion](https://huggingface.co/dylanebert/multi-view-diffusion) generates four 256 × 256 views of a reference image. This entry point uses one A100, 20 denoising steps and guidance 7.
 
+Example input · [object.png](object.png)
+
 ```bash
 tianyi/models/multi_view_diffusion/run.sh \
-  --image /outputs/object.png --prompt 'Dragon armor, 3D asset'
+  --image /workspace/tianyi/models/multi_view_diffusion/object.png --prompt "A ceramic mug"
 
 python -m evaluation.imagedream_sdxl.evaluate
 ```

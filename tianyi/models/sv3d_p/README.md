@@ -4,9 +4,11 @@ Generate a 21-frame orbit from a segmented RGBA image and a list of 21 azimuths 
 
 Put the image and a JSON file with `azimuths_deg` and `elevations_deg` in `outputs/`. Accept the checkpoint terms on Hugging Face and set `HF_TOKEN` for the first download.
 
+Example input · [mug.png](mug.png)
+
 ```bash
 GPU_ID=0 tianyi/models/sv3d_p/run.sh \
-  --image /workspace/docs/examples/mug.png --camera /outputs/orbit.json \
+  --image /workspace/tianyi/models/sv3d_p/mug.png --camera /outputs/orbit.json \
   --seed 42 --output-dir /outputs/sv3d
 ```
 

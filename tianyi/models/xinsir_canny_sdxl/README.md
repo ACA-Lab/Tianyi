@@ -2,8 +2,10 @@
 
 Use a white-on-black edge map and a caption to generate a 768 × 576 image. The single-A100 run used 20 DPM-Solver multistep iterations, CFG 7.5 and control strength 1. [ControlNet weights](https://huggingface.co/xinsir/controlnet-canny-sdxl-1.0/tree/1271357eda52d54b857c650cacb5b51144643ccb) · [SDXL base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/47cd5302d866fa60cf8fb81f0e34d42e38f6100c)
 
+Example input · [edges.png](edges.png)
+
 ```sh
-bash tianyi/models/xinsir_canny_sdxl/run.sh --image /outputs/edges.png --prompt "A cyclist riding along a path" --seed 42 --output /outputs/cyclist.png
+bash tianyi/models/xinsir_canny_sdxl/run.sh --image /workspace/tianyi/models/xinsir_canny_sdxl/edges.png --prompt "A wooden bench in a park" --seed 42 --output /outputs/cyclist.png
 python3 evaluation/coco_person_control/evaluate.py --model xinsir_canny_sdxl
 ```
 

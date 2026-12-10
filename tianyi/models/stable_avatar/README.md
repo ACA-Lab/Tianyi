@@ -6,9 +6,11 @@ A100 launcher uses the Torch 2.7 CUDA 12.6 runtime in the shared image and
 runs sequential CPU offload. Provide at least 3.4 seconds of speech for the
 81-frame denoising window.
 
+Example input · [portrait.jpg](portrait.jpg)
+
 ```bash
 bash tianyi/models/stable_avatar/run.sh \
-    --image /workspace/docs/examples/portrait.jpg --audio outputs/speech.wav \
+    --image /workspace/tianyi/models/stable_avatar/portrait.jpg --audio outputs/speech.wav \
     --prompt 'A person speaking to the camera' --output outputs/avatar.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model stable_avatar
 ```

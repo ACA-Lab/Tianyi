@@ -1,7 +1,9 @@
 # Remade Cakeify
 
+Example input · [mug.png](mug.png)
+
 ```sh
-tianyi/models/remade_cakeify/run.sh --image /workspace/docs/examples/mug.png \
+tianyi/models/remade_cakeify/run.sh --image /workspace/tianyi/models/remade_cakeify/mug.png \
   --prompt "Make the object look like a decorated cake." --output /outputs/cakeify.mp4
 ```
 

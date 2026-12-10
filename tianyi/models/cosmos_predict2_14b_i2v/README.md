@@ -1,7 +1,9 @@
 # Cosmos Predict2 14B Video2World
 
+Example input · [bench.jpg](bench.jpg)
+
 ```sh
-tianyi/models/cosmos_predict2_14b_i2v/run.sh --image /workspace/docs/examples/bench.jpg --prompt "Camera slowly moves left." --output /outputs/cosmos.mp4
+tianyi/models/cosmos_predict2_14b_i2v/run.sh --image /workspace/tianyi/models/cosmos_predict2_14b_i2v/bench.jpg --prompt "Camera slowly moves left." --output /outputs/cosmos.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model cosmos_predict2_14b_i2v --expected-frames 93
 ```
 

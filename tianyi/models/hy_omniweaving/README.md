@@ -4,8 +4,10 @@ The author's single-GPU image-to-video pipeline uses BF16, FlashAttention 2,
 50 denoising steps, and 81 frames at 16 fps. The launcher retrieves the original
 checkpoint and its auxiliary encoders from Hugging Face and ModelScope.
 
+Example input · [bench.jpg](bench.jpg)
+
 ```bash
-bash tianyi/models/hy_omniweaving/run.sh --image /workspace/docs/examples/bench.jpg \
+bash tianyi/models/hy_omniweaving/run.sh --image /workspace/tianyi/models/hy_omniweaving/bench.jpg \
     --prompt "The camera slowly moves toward the subject." \
     --seed 42 --output outputs/video.mp4
 python3 -m evaluation.vbench_i2v.evaluate --model hy_omniweaving

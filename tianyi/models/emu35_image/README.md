@@ -5,9 +5,11 @@ language model runs in BF16 across the three cards, with the original FP32
 vision tokenizer on the first card. The launcher downloads the author code
 and checkpoints on demand.
 
+Example input · [castle.jpg](castle.jpg)
+
 ```bash
 GPU_ID=0,1,2 bash tianyi/models/emu35_image/run.sh \
-    --image /workspace/docs/examples/castle.jpg --prompt "Turn this scene into a watercolor" \
+    --image /workspace/tianyi/models/emu35_image/castle.jpg --prompt "Turn this scene into a watercolor" \
     --output outputs/edited.png
 python3 -m evaluation.imgedit.evaluate --model emu35_image
 ```

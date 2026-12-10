@@ -1,7 +1,9 @@
 # OmniConsistency
 
+Example input · [castle.jpg](castle.jpg)
+
 ```sh
-tianyi/models/omniconsistency/run.sh --image /workspace/docs/examples/castle.jpg \
+tianyi/models/omniconsistency/run.sh --image /workspace/tianyi/models/omniconsistency/castle.jpg \
   --prompt 'Paint the scene in oils with visible brushstrokes' \
   --seed 42 --output /outputs/painting.png
 ```

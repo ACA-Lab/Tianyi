@@ -2,8 +2,10 @@
 
 Decompose an input image into four RGBA layers on one A100. The archived run used the original BF16 weights, sequential CPU offload with the text encoder resident on the GPU, 50 steps, true CFG 4 and the 640 resolution bucket. Qwen's captioner supplies the English prompt. [Checkpoint](https://huggingface.co/Qwen/Qwen-Image-Layered/tree/8f0ca708dfff6ba1dd5f2d85d78f8c108a040bcf)
 
+Example input · [castle.jpg](castle.jpg)
+
 ```sh
-bash tianyi/models/qwen_image_layered/run.sh --image /workspace/docs/examples/castle.jpg --seed 42 \
+bash tianyi/models/qwen_image_layered/run.sh --image /workspace/tianyi/models/qwen_image_layered/castle.jpg --seed 42 \
     --output /outputs/layers
 ```
 

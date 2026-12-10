@@ -2,9 +2,11 @@
 
 Generate from a soft-edge map and a caption with [SargeZT's ControlNet](https://huggingface.co/SargeZT/controlnet-sd-xl-1.0-softedge-dexined/tree/8d5a5ada1875299b771016abc6fa583245095b21) on [SDXL 1.0](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0).
 
+Example input · [soft-edges.png](soft-edges.png)
+
 ```bash
-bash tianyi/models/sdxl_dexined_controlnet/run.sh --image inputs/soft-edges.png \
-    --prompt 'a photo of two giraffes' --seed 42 --output /outputs/dexined.png
+bash tianyi/models/sdxl_dexined_controlnet/run.sh --image /workspace/tianyi/models/sdxl_dexined_controlnet/soft-edges.png \
+    --prompt "A wooden bench in a park" --seed 42 --output /outputs/dexined.png
 ```
 
 ```bash

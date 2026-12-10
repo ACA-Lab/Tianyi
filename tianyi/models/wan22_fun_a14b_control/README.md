@@ -4,8 +4,10 @@ Generate 81 frames at 480 × 832 and 16 fps on a single A100. The official pose 
 
 The archived run uses BF16, 50 flow-matching steps, guidance scale 6, TeaCache and model CPU offload. [Inference settings](config.json)
 
+Example input · [bear.jpg](bear.jpg)
+
 ```sh
-bash tianyi/models/wan22_fun_a14b_control/run.sh --image /workspace/docs/examples/bear.jpg --prompt 'a brown bear in the water' --seed 42 --output /outputs/wan22_fun_a14b_control/sample.mp4
+bash tianyi/models/wan22_fun_a14b_control/run.sh --image /workspace/tianyi/models/wan22_fun_a14b_control/bear.jpg --prompt 'a brown bear in the water' --seed 42 --output /outputs/wan22_fun_a14b_control/sample.mp4
 ```
 
 All 15 archived image-to-video clips decoded successfully. The mean across the 10 VBench dimensions was **0.887496**. Run the full protocol from the repository root. [Evaluation protocol](../../../evaluation/vbench_i2v/README.md)

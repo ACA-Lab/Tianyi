@@ -2,8 +2,10 @@
 
 The Flax VQGAN encodes a 256 × 256 Lanczos-fitted RGB image into codebook indices, then decodes the indices into RGB. This is a deterministic image reconstruction task. [Model weights](https://huggingface.co/dalle-mini/vqgan_imagenet_f16_16384/tree/9f990ec03ea054204706013e2176bbb498ebc387) · [Upstream Flax implementation](https://github.com/borisdayma/vqgan-jax/tree/b47cbe67363dee647cabe7564200cac3816cf454)
 
+Example input · [castle.jpg](castle.jpg)
+
 ```sh
-bash tianyi/models/vqgan_imagenet_f16_16384/run.sh --image /workspace/docs/examples/castle.jpg --output /outputs/reconstruction.png
+bash tianyi/models/vqgan_imagenet_f16_16384/run.sh --image /workspace/tianyi/models/vqgan_imagenet_f16_16384/castle.jpg --output /outputs/reconstruction.png
 python3 evaluation/imagenet_vq_reconstruction/evaluate.py --model vqgan_imagenet_f16_16384
 ```
 

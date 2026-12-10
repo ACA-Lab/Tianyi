@@ -5,9 +5,11 @@ uses the BF16 Qwen-Image-Edit-2509 base, the dx8152 DiffSynth ControlNet and
 Lightning V1.1 at eight steps. The workflow applies a full-frame mask and
 reads the image at its source dimensions.
 
+Example input · [castle.jpg](castle.jpg)
+
 ```bash
 bash tianyi/models/qwen_edit_2509_workflow/run.sh \
-    --image /workspace/docs/examples/castle.jpg --prompt "Render this scene as a watercolor." \
+    --image /workspace/tianyi/models/qwen_edit_2509_workflow/castle.jpg --prompt "Render this scene as a watercolor." \
     --seed 42 --output outputs/edited.png
 ```
 

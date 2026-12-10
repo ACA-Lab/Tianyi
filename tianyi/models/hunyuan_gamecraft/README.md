@@ -6,9 +6,11 @@ and CPU offloading. The launcher downloads the
 [GameCraft checkpoint](https://huggingface.co/tencent/Hunyuan-GameCraft-1.0)
 from Hugging Face on first use.
 
+Example input · [start.jpg](start.jpg)
+
 ```bash
 tianyi/models/hunyuan_gamecraft/run.sh \
-    --image outputs/start.jpg --prompt "A quiet museum gallery" \
+    --image /workspace/tianyi/models/hunyuan_gamecraft/start.jpg --prompt "A kitchen interior" \
     --action left --seed 42 --output outputs/gamecraft.mp4
 ```
 

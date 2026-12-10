@@ -4,8 +4,10 @@ The variation pipeline edits a reference image at 1024 × 1024. The A100
 configuration uses BF16 with CPU offload on one GPU, 28 denoising steps, and
 guidance scale 3.5. Weights download from Hugging Face on first use.
 
+Example input · [castle.jpg](castle.jpg)
+
 ```bash
-bash tianyi/models/qwen2vl_flux/run.sh --image /workspace/docs/examples/castle.jpg \
+bash tianyi/models/qwen2vl_flux/run.sh --image /workspace/tianyi/models/qwen2vl_flux/castle.jpg \
     --prompt "Render the scene in claymation style." --seed 42 --output outputs/edit.png
 python3 -m evaluation.imgedit.evaluate --model qwen2vl_flux
 ```

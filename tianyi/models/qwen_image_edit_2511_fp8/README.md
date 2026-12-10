@@ -2,9 +2,11 @@
 
 This image-editing model pairs the 1038lab FP8 transformer with the tokenizer, text encoder, processor, scheduler and VAE from Qwen-Image-Edit-2511. Inference uses bfloat16 and sequential CPU offload on one A100. The archived configuration uses 40 steps, 512 × 512 images, true CFG 4.0, guidance scale 1.0 and a CPU generator. The checkpoints and revisions are in [config.json](config.json).
 
+Example input · [castle.jpg](castle.jpg)
+
 ```bash
 bash tianyi/models/qwen_image_edit_2511_fp8/run.sh \
-  --image /workspace/docs/examples/castle.jpg --prompt 'Turn the picture into a clay sculpture.' \
+  --image /workspace/tianyi/models/qwen_image_edit_2511_fp8/castle.jpg --prompt 'Turn the picture into a clay sculpture.' \
   --seed 42 --output /outputs/edited.png
 ```
 

@@ -1,7 +1,9 @@
 # Wan2.1 HuMo 17B Q4_K_S
 
+Example input · [person.jpg](person.jpg)
+
 ```sh
-tianyi/models/wan21_humo_17b_q4_k_s/run.sh --image /outputs/person.jpg --prompt "A person walking down the street" --output /outputs/clip.mp4
+tianyi/models/wan21_humo_17b_q4_k_s/run.sh --image /workspace/tianyi/models/wan21_humo_17b_q4_k_s/person.jpg --prompt "A person looks toward the camera." --output /outputs/clip.mp4
 python3 -m evaluation.humo_coco_person_vbench.evaluate
 ```
 

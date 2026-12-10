@@ -2,9 +2,11 @@
 
 Generate an image from a pose map and caption with the [TencentARC adapter](https://huggingface.co/TencentARC/t2i-adapter-openpose-sdxl-1.0/tree/f90998885600ed3627cedc305316edff47b8b03f) on [SDXL 1.0](https://modelscope.cn/models/AI-ModelScope/stable-diffusion-xl-base-1.0).
 
+Example input · [pose.png](pose.png)
+
 ```bash
-bash tianyi/models/t2i_adapter_openpose_sdxl/run.sh --image inputs/pose.png \
-    --prompt 'full-body photo of one person' --seed 42 --output /outputs/pose.png
+bash tianyi/models/t2i_adapter_openpose_sdxl/run.sh --image /workspace/tianyi/models/t2i_adapter_openpose_sdxl/pose.png \
+    --prompt "A full-body photo of a person standing with arms slightly out" --seed 42 --output /outputs/pose.png
 ```
 
 ```bash

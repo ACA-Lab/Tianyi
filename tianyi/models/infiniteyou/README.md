@@ -5,8 +5,10 @@ identity. The single-A100 route uses BF16 with CPU offload, 864 × 1152 outputs,
 30 steps, and guidance scale 3.5. The launcher downloads the base weights from
 ModelScope and the adapter and face detector from Hugging Face.
 
+Example input · [reference.jpg](reference.jpg)
+
 ```bash
-bash tianyi/models/infiniteyou/run.sh --image outputs/reference.jpg \
+bash tianyi/models/infiniteyou/run.sh --image /workspace/tianyi/models/infiniteyou/reference.jpg \
     --prompt "A person wearing a blue jacket in a sunlit street." \
     --seed 42 --output outputs/portrait.png
 python3 -m evaluation.geneval.evaluate --model infiniteyou

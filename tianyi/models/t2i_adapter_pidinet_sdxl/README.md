@@ -2,8 +2,10 @@
 
 Generate a 1024 × 1024 image from a prompt and a reference image on one A100. Place the reference under the checkout's `outputs` directory.
 
+Example input · [bench.jpg](bench.jpg)
+
 ```sh
-bash tianyi/models/t2i_adapter_pidinet_sdxl/run.sh --image /workspace/docs/examples/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/t2i_adapter_pidinet_sdxl/bench.png
+bash tianyi/models/t2i_adapter_pidinet_sdxl/run.sh --image /workspace/tianyi/models/t2i_adapter_pidinet_sdxl/bench.jpg --prompt 'a photo of a bench' --seed 42 --output /outputs/t2i_adapter_pidinet_sdxl/bench.png
 ```
 
 PiDiNet extracts white edges on black from the RGB reference with filtering enabled. The detector and output resolutions are both 1024, preserving the aspect ratio until the SDXL pipeline resizes the condition. [Edge detector weights](https://huggingface.co/lllyasviel/Annotators/tree/982e7edaec38759d914a963c48c4726685de7d96)

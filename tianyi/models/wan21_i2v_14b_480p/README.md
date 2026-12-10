@@ -2,8 +2,10 @@
 
 The 480P run used model CPU offload. The FP32 image encoder and VAE accompany the BF16 text encoder and unquantized transformer. The author’s aspect-ratio rule resizes each reference on a 16-pixel grid. All 15 square reference images produced 624 × 624 clips. On one A100, sampling takes 50 UniPC steps with guidance 5.0 and a CPU generator to produce 81 frames at 16 fps. [Publisher checkpoint](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P-Diffusers/tree/b184e23a8a16b20f108f727c902e769e873ffc73)
 
+Example input · [bear.jpg](bear.jpg)
+
 ```sh
-bash tianyi/models/wan21_i2v_14b_480p/run.sh --image /workspace/docs/examples/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/wan21_i2v_14b_480p/sample.mp4
+bash tianyi/models/wan21_i2v_14b_480p/run.sh --image /workspace/tianyi/models/wan21_i2v_14b_480p/bear.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/wan21_i2v_14b_480p/sample.mp4
 ```
 
 All 15 videos from `M002194-i2v-39` decoded successfully. The mean across the 10 VBench dimensions was **0.767572**. [Evaluation protocol](../../../evaluation/vbench_i2v/README.md)

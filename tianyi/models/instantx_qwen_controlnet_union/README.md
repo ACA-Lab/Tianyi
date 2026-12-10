@@ -2,9 +2,11 @@
 
 Generate from a caption and control image with [InstantX ControlNet Union](https://huggingface.co/InstantX/Qwen-Image-ControlNet-Union/tree/b13036f066d6dee7c20513e263d3d673055e9de8) and [Qwen-Image](https://modelscope.cn/models/Qwen/Qwen-Image). The launcher uses BF16 and sequential CPU offload.
 
+Example input · [canny.png](canny.png)
+
 ```bash
-bash tianyi/models/instantx_qwen_controlnet_union/run.sh --image inputs/canny.png \
-    --prompt 'a photo of two giraffes' --seed 42 --output /outputs/union.png
+bash tianyi/models/instantx_qwen_controlnet_union/run.sh --image /workspace/tianyi/models/instantx_qwen_controlnet_union/canny.png \
+    --prompt "A wooden bench in a park" --seed 42 --output /outputs/union.png
 ```
 
 ```bash
