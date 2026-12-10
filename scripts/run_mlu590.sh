@@ -2346,6 +2346,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --varedit)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/varedit:/opt/tianyi/varedit/deps:/opt/tianyi/imgedit:/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx:/opt/tianyi/krea2-diffsynth/deps:/workspace)
+        shift
+        ;;
+    --varedit-score)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_IMGEDIT_451=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/comfy-gguf:/workspace)
+        shift
+        ;;
     --bernini-diffusers-t2v)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TIANYI_BERNINI_T2V_MLU=1
