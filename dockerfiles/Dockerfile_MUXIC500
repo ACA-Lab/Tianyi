@@ -2833,3 +2833,12 @@ RUN . /tmp/model-sources.env \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/ideogram4-checkpoints.patch \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/ideogram4-muxic500.patch \
     && rm /tmp/model-sources.env /tmp/ideogram4-checkpoints.patch /tmp/ideogram4-muxic500.patch
+
+ARG BFS_IDENTITY_REVISION=5c8c41abbd6ff626bba821f3b2af47df7ed0992e
+RUN identity=/opt/tianyi/ltx-best-face-id/nodes/BFSIdentityOverlap \
+    && source="https://raw.githubusercontent.com/alisson-anjos/ComfyUI-BFSNodes/$BFS_IDENTITY_REVISION" \
+    && mkdir -p "$identity" \
+    && for file in ltx_identity_overlap.py reference_temporal_offset.py LICENSE NOTICE; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$identity/$file" || exit 1; \
+    done \
+    && printf 'from .ltx_identity_overlap import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS\n' > "$identity/__init__.py"
