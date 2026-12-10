@@ -368,6 +368,7 @@ def main():
             "realistic_vision_v1_4",
             "realistic_vision_v3_0_vae",
             "realistic_vision_v2_0",
+            "realistic_vision_v4_0",
             "realistic_vision_v4_0_novae",
             "realistic_vision_v5_0_novae",
             "realistic_vision_v5_1_novae",
