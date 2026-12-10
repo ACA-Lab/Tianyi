@@ -786,6 +786,13 @@ Proteus RunDiffusion uses the same 100 prompts and GPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_rundiffusion
 ~~~
 
+Photon v1 uses the same 100 prompts and GPU seeds as A100.
+[Photon v1 inference](../../tianyi/platforms/MUXI_C500/photon_v1/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model photon_v1
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
