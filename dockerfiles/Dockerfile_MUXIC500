@@ -2696,3 +2696,14 @@ RUN root=/opt/tianyi/alayaworld \
     && rm /tmp/alayaworld-a100.patch /tmp/alayaworld-placement.patch /tmp/alayaworld-muxic500-transformers.patch
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/gguf-0.17 gguf==0.17.1
+
+ARG LUMINA_VIDEO_REVISION=1910f80b11366c0bfb754b0c781068aae875c28e
+ADD https://codeload.github.com/Alpha-VLLM/Lumina-Video/tar.gz/${LUMINA_VIDEO_REVISION} /tmp/lumina-video.tar.gz
+COPY lumina-video/inference.patch /tmp/
+RUN root=/opt/tianyi/lumina-video && mkdir -p "$root" \
+    && printf '%s  %s\n' c11d371a46eae8da40550e676e05c83f78df872d9368ba4aade307374f7a976d /tmp/lumina-video.tar.gz | sha256sum -c - \
+    && tar -xzf /tmp/lumina-video.tar.gz -C "$root" --strip-components=1 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/inference.patch \
+    && sed -i 's/torch.compile(layer)/torch.compile(layer, backend="eager")/' "$root/models/model.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" torchdiffeq==0.2.5 \
+    && rm /tmp/lumina-video.tar.gz /tmp/inference.patch

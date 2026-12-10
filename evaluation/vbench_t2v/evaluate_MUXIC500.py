@@ -42,6 +42,7 @@ FRAMES = {
     "ltxv_wallace_gromit": 41,
     "modelscope_damo_t2v_native": 16,
     "mochi_1_preview": 79,
+    "lumina_video": 96,
     "moviigen_1_1_q4_k_m": 81,
     "open_sora_plan_v13": 33,
     "openvid_stdit": 16,

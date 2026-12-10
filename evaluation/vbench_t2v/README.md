@@ -410,3 +410,13 @@ and score all 16 dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_vace_q6_k
 ```
+
+### Lumina-Video f24R960 on C500
+
+The evaluator generates 96 frames for each of the 15 A100 prompts and seeds
+and computes the 16 VBench dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/lumina_video/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model lumina_video
+```

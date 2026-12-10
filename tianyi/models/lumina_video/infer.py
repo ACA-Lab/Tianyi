@@ -13,7 +13,7 @@ from huggingface_hub import snapshot_download
 CONFIG = Path(__file__).with_name("config.json")
 
 
-def load_model(config):
+def load_model(config, *, vae_device="cuda:1"):
     checkpoint = snapshot_download(
         "Alpha-VLLM/Lumina-Video-f24R960",
         revision=config["revision"],
@@ -24,7 +24,7 @@ def load_model(config):
         args,
         gemma_revision=config["gemma_revision"],
         vae_revision=config["vae_revision"],
-        vae_device="cuda:1",
+        vae_device=vae_device,
     )
     model.vae.enable_tiling(
         tile_sample_min_height=256,
