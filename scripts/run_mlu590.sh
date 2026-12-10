@@ -218,6 +218,19 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/emu35:/opt/tianyi/renderformer/deps:/workspace)
         shift
         ;;
+    --gigatime)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=0 -e OPENBLAS_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/gigatime:/opt/tianyi/mast3r/deps:/workspace)
+        shift
+        ;;
+    --gigatime-score)
+        devices=()
+        runtime=(--network host -e OPENBLAS_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/mast3r/deps:/opt/tianyi/triposg/deps:/workspace)
+        shift
+        ;;
     --sat3dgen)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

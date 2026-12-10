@@ -2088,6 +2088,13 @@ RUN --mount=type=bind,source=threedtopia-xl_MLU590.patch,target=/tmp/threedtopia
     && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/threedtopia-xl_MLU590.patch \
     && rm /tmp/3dtopia-xl.tgz
 
+ARG GIGATIME_REVISION=acc49b2567fd15ce95b5a82caaab5f0a295b88f7
+RUN root=/opt/tianyi/gigatime \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/prov-gigatime/GigaTIME/$GIGATIME_REVISION/scripts/archs.py" -o "$root/archs.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/prov-gigatime/GigaTIME/$GIGATIME_REVISION/LICENSE" -o "$root/LICENSE" \
+    && echo "5ff994282d5c60dbb3a62bef5389b3ae85cf0184ee288b127747c01e988e3f4a  $root/archs.py" | sha256sum -c -
+
 ARG SAT3DGEN_REVISION=70763aff4d9fc5508e67685c906f84d3cebb34fe
 RUN --mount=type=bind,source=sat3dgen_MLU590.patch,target=/tmp/sat3dgen.patch \
     root=/opt/tianyi/sat3dgen && mkdir -p "$root" \
