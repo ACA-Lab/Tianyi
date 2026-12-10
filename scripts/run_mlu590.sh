@@ -2367,6 +2367,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/sdnq:/opt/tianyi/imgedit-slow:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --longlive-rag)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES= -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/longlive-rag/deps:/opt/tianyi/pyav12:/opt/tianyi/pid/deps:/workspace)
+        shift
+        ;;
     --memflow)
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=
             -e PYTHONPATH=/opt/tianyi/memflow/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/pid/deps:/workspace)

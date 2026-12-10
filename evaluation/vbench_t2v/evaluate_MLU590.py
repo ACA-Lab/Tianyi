@@ -29,6 +29,7 @@ RUNTIMES = {
     "kairos_robot_distilled_480p": "--vbench-t2v-native-warp",
     "krea_realtime_video_fp8": "--vbench-t2v-native-amt",
     "longcat_video": "--vbench-t2v-clip",
+    "longlive_rag": "--vbench-cpu",
     "ltx23_post_apocalyptic": "--vbench-t2v",
     "ltx23_transition_lora": "--vbench-t2v",
     "ltx23_vr_outpaint": "--vbench-t2v",

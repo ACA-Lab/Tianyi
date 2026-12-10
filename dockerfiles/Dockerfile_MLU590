@@ -3449,3 +3449,15 @@ RUN --mount=type=bind,source=memflow_MLU590.patch,target=/tmp/memflow_MLU590.pat
     && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/memflow_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 peft==0.17.0 ftfy==6.3.1
+
+ARG LONGLIVE_RAG_REVISION=973884a3cd3ad4b314c3d4ab42274c52e7a0b22a
+RUN --mount=type=bind,source=longlive-rag-inference.patch,target=/tmp/longlive-rag-inference.patch \
+    --mount=type=bind,source=longlive-rag_MLU590.patch,target=/tmp/longlive-rag_MLU590.patch \
+    root=/opt/tianyi/longlive-rag \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/qixinhu11/LongLive-RAG/tar.gz/$LONGLIVE_RAG_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/longlive-rag-inference.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/longlive-rag_MLU590.patch \
+    && ln -s /opt/tianyi/rose/deps/peft* /opt/tianyi/qwen-edit-lightning/torch_mlu_ops* \
+        /opt/tianyi/memflow/deps/ftfy* "$root/deps/"
