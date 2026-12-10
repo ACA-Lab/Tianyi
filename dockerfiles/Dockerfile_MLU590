@@ -2109,6 +2109,25 @@ RUN root=/opt/tianyi/gigatime \
     && curl -fsSL --retry 3 "https://raw.githubusercontent.com/prov-gigatime/GigaTIME/$GIGATIME_REVISION/LICENSE" -o "$root/LICENSE" \
     && echo "5ff994282d5c60dbb3a62bef5389b3ae85cf0184ee288b127747c01e988e3f4a  $root/archs.py" | sha256sum -c -
 
+ARG SF3D_REVISION=ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2
+RUN --mount=type=bind,source=stable-fast-3d/MLU590.patch,target=/tmp/sf3d.patch \
+    --mount=type=bind,source=stable-fast-3d/Notice,target=/tmp/sf3d-Notice \
+    root=/opt/tianyi/stable-fast-3d && mkdir -p "$root" \
+    && source="stable-fast-3d-$SF3D_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Stability-AI/stable-fast-3d/tar.gz/$SF3D_REVISION" -o /tmp/sf3d.tgz \
+    && echo 'de1252f8ea75d249dbffccaad2625be510d93dce7470722b412f278b61eeed9a  /tmp/sf3d.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/sf3d.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE.md" "$source/sf3d" "$source/load/tets/160_tets.npz" "$source/texture_baker" "$source/uv_unwrapper" \
+    && cp /tmp/sf3d-Notice "$root/Notice" \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/sf3d.patch \
+    && USE_CUDA=0 USE_METAL=0 USE_NATIVE_ARCH=0 MAX_JOBS=1 "$MLU_PYTHON" -m pip install \
+        --no-cache-dir --no-deps --no-build-isolation --target "$root/deps" "$root/texture_baker" "$root/uv_unwrapper" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.42.3 tokenizers==0.19.1 huggingface-hub==0.23.4 safetensors==0.5.3 \
+        open-clip-torch==2.24.0 timm==1.0.12 ftfy==6.3.1 einops==0.7.0 omegaconf==2.3.0 \
+        Pillow==10.4.0 trimesh==4.4.9 \
+    && rm -rf /tmp/sf3d.tgz "$root/texture_baker" "$root/uv_unwrapper"
+
 ARG TRIPLANEGAUSSIAN_REVISION=e6a4939158bf91fa480c3dbcd295cc928059c607
 ARG TRIPLANEGAUSSIAN_POINT_E_REVISION=fc8a607c08a3ea804cc82bf1ef8628f88a3a5d2f
 RUN --mount=type=bind,source=triplanegaussian_MLU590.patch,target=/tmp/triplanegaussian.patch \
