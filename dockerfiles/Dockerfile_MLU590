@@ -3934,3 +3934,10 @@ RUN --mount=type=bind,from=hunyuanimage21_source,source=/hunyuanimage21.tgz,targ
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.34.0 accelerate==1.9.0 huggingface-hub==0.36.2 safetensors==0.8.0 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 einops==0.8.2 qwen-vl-utils==0.0.8 loguru==0.7.3 webcolors==1.13
+
+RUN --mount=type=bind,source=wan21-diffusers-unipc_MLU590.patch,target=/tmp/wan21-unipc.patch \
+    schedulers=/opt/tianyi/imgedit/diffusers/schedulers \
+    && printf '%s  %s\n' e04c358d3595d97f1fa3b8c086d4bb75f4e2d9354178bfc4d70e43342535c0c8 \
+        "$schedulers/scheduling_unipc_multistep.py" | sha256sum -c - \
+    && cp "$schedulers/scheduling_unipc_multistep.py" "$schedulers/scheduling_unipc_multistep_wan21.py" \
+    && patch --fuzz=0 -d "$schedulers" -p1 < /tmp/wan21-unipc.patch
