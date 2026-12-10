@@ -82,6 +82,7 @@ RUNTIMES = {
     "wan21_longcat_step500": "--vbench-cpu",
     "wan22_kinestasis_lora": "--vbench-t2v",
     "wan22_scat_t2v": "--vbench-t2v",
+    "wan22_t2v_a14b": "--vbench-t2v",
     "wan22_t2v_a14b_q3_k_s": "--vbench-t2v",
     "wan22_ti2v_5b": "--vbench-cpu",
     "zai_cogvideox_2b": "--vbench-cpu",
@@ -114,6 +115,7 @@ CLIP_ON_MLU = {
     "wan21_t2v_14b_q3_k_m",
     "wan22_kinestasis_lora",
     "wan22_scat_t2v",
+    "wan22_t2v_a14b",
     "wan22_t2v_a14b_q3_k_s",
 }
 

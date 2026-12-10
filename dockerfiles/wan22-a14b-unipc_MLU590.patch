@@ -1,0 +1,6 @@
+--- a/diffusers/schedulers/scheduling_unipc_multistep.py
++++ b/diffusers/schedulers/scheduling_unipc_multistep.py
+@@ -1078 +1078,2 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            # This order-two coefficient solve only depends on the sigma schedule.
++            rhos_c = torch.linalg.solve(R.cpu(), b.cpu()).to(device=device, dtype=x.dtype)
