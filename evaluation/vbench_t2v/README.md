@@ -517,3 +517,13 @@ all 16 VBench dimensions. [Inference setup](../../tianyi/platforms/MUXI_C500/ani
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_motion_v15_3
 ```
+
+### Bernini-R MLX BF16 on C500
+
+The evaluator uses the frozen 15-prompt VBench subset, checks all 33
+frames per clip and computes the 16-dimension mean on CPU.
+[Bernini-R inference](../../tianyi/platforms/MUXI_C500/bernini_r_mlx_bf16/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model bernini_r_mlx_bf16
+```

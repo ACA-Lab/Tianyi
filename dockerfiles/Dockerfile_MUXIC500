@@ -1770,6 +1770,8 @@ RUN . /tmp/video-sources.env \
     && patch -p1 -d "$root/renderer-deps" < /tmp/bernini-r-muxic500.patch \
     && rm /tmp/video-sources.env /tmp/bernini-muxic500.patch /tmp/bernini-r-muxic500.patch
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/imageio-2.38 imageio==2.38.0
+
 ARG STYLEGAN3_REVISION=c233a919a6faee6e36a316ddd4eddababad1adf9
 RUN root=/opt/tianyi/stylegan3 && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/stylegan3/tar.gz/$STYLEGAN3_REVISION" \
