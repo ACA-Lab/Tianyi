@@ -379,6 +379,17 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/f
     && printf '#!/bin/sh\nexport PYTHONPATH=/opt/tianyi/flux2-kv:/opt/tianyi/flux2:${PYTHONPATH}\nexec "%s" "$@"\n' \
         "$MLU_PYTHON" > /usr/local/bin/tianyi-mlu-flux2-kv \
     && chmod 755 /usr/local/bin/tianyi-mlu-flux2*
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/genfocus \
+    && mkdir -p "$root/Genfocus/pipeline" \
+    && for file in Genfocus/pipeline/flux.py Inference_deblurNet.py LICENSE; do \
+        curl -fsSL "https://raw.githubusercontent.com/rayray9999/Genfocus/$GENFOCUS_REVISION/$file" -o "$root/$file"; \
+    done \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        pillow==11.3.0 opencv-python-headless==4.12.0.88 \
+    && ln -s /opt/tianyi/flux2/accelerate* "$root/" \
+    && PYTHONPATH="$root:/opt/tianyi/imgedit" "$MLU_PYTHON" -c \
+        'from Inference_deblurNet import resize_and_pad_image'
 ARG MLU_SCORE_PYTHON=/torch/venv3/pytorch_infer/bin/python
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/geneval \

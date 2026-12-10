@@ -1729,6 +1729,19 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/idm-vton:/opt/tianyi/idm-vton/deps:/workspace)
         shift
         ;;
+    --genfocus)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/genfocus:/workspace)
+        shift
+        ;;
+    --genfocus-data)
+        devices=()
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
+            -e PYTHONPATH=/opt/tianyi/genfocus:/workspace)
+        shift
+        ;;
     --imgedit-stock-456)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_IMGEDIT_STOCK=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1

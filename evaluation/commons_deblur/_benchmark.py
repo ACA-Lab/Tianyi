@@ -36,7 +36,10 @@ def prepare(count, output):
         for index, photo in enumerate(photos, 1):
             response = session.get(photo["url"], timeout=60)
             response.raise_for_status()
-            if hashlib.sha256(response.content).hexdigest() != photo["sha256"]:
+            if hashlib.sha256(response.content).hexdigest() not in (
+                photo["sha256"],
+                photo.get("alternate_sha256"),
+            ):
                 raise ValueError(
                     f"Frozen Commons thumbnail differs for {photo['title']}"
                 )
