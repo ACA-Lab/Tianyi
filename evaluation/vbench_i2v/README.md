@@ -378,3 +378,13 @@ prompt pairs and averages the ten VBench I2V dimension scores.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_image_to_video
 ```
+
+#### THUDM CogVideoX-5B I2V on C500
+
+CogVideoX-5B generates 49 frames at 720 × 480 and 8 fps from each condition
+image. Both launchers score the same ten official VBench I2V dimensions
+with TF32 disabled. [Inference setup](../../tianyi/platforms/MUXI_C500/thudm_cogvideox_5b_i2v/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model thudm_cogvideox_5b_i2v
+```
