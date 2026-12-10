@@ -2089,6 +2089,16 @@ RUN root=/opt/tianyi/diffusers039-transformers581 && mkdir -p "$root" \
         regex==2025.11.3 typer==0.27.3 rich==14.2.0 markdown-it-py==4.2.0 \
         mdurl==0.1.2 Pygments==2.21.0 shellingham==1.5.4
 
+RUN --mount=type=bind,source=postercraft_MLU590.patch,target=/tmp/postercraft.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/postercraft && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/ephemeral182/PosterCraft/tar.gz/$POSTERCRAFT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/inference_offload.py' \
+    && printf '%s  %s\n' cf90a1cff0655e643a98e6a04d7efe375ea25f92dea72d994fad5be7c8e1398b "$root/inference_offload.py" | sha256sum -c - \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/postercraft.patch \
+    && ln -s /opt/tianyi/multitalk/deps/diffusers* /opt/tianyi/multitalk/deps/transformers* \
+        /opt/tianyi/multitalk/deps/tokenizers* /opt/tianyi/longcat-avatar/deps/accelerate* "$root/deps/"
+
 RUN root=/opt/tianyi/ltx-audio && mkdir -p "$root/nodes" "$root/deps" \
     && ln -s /opt/ComfyUI-LTX/custom_nodes/LTXVideo "$root/nodes/LTXVideo" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \

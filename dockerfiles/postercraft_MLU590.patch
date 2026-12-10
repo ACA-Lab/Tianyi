@@ -1,0 +1,15 @@
+--- a/inference_offload.py
++++ b/inference_offload.py
+@@ -66,2 +66,2 @@
+-            is_cuda = isinstance(self.device, torch.device) and self.device.type == 'cuda'
+-            if is_cuda and torch.cuda.is_available():
++            is_cuda = isinstance(self.device, torch.device) and self.device.type == 'mlu'
++            if is_cuda and torch.mlu.is_available():
+@@ -91,2 +91,2 @@
+-            is_cuda = isinstance(self.device, torch.device) and self.device.type == 'cuda'
+-            if is_cuda and torch.cuda.is_available():
++            is_cuda = isinstance(self.device, torch.device) and self.device.type == 'mlu'
++            if is_cuda and torch.mlu.is_available():
+@@ -95 +95 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
