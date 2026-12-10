@@ -71,6 +71,13 @@ text prompt. The CPU scorer applies the 16-dimension VBench protocol. [VR-Outpai
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_vr_outpaint
 ```
 
+LTX-2 Jib Down generates 65 frames at 576 × 320 and 24 fps for each frozen
+text prompt. The CPU scorer averages all 16 VBench dimensions. [Jib Down inference](../../tianyi/platforms/MUXI_C500/ltx2_camera_jib_down/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_camera_jib_down
+```
+
 LTX 2.3 Distilled Q6_K generates 121 frames with audio at 768 × 512 and 24 fps. The GPU evaluator scores all 15 clips and extracts background embeddings one frame at a time on both platforms. [LTX 2.3 Distilled inference](../../tianyi/platforms/MUXI_C500/ltx_distilled_gguf/README.md)
 
 ```sh
