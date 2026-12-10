@@ -31,15 +31,23 @@ def force_full_load():
     management.load_models_gpu = load
 
 
-if __name__ == "__main__":
+def run(prepare=None):
     set_precision()
     # The optional CUDA Triton backend falls back to eager operators on MLU.
     sys.modules["triton"] = None
-    if os.environ.get("TIANYI_MLU_COMFY_FULL_LOAD") == "1":
+    full_load = os.environ.get("TIANYI_MLU_COMFY_FULL_LOAD") == "1"
+    if full_load or prepare is not None:
         from comfy import options
 
         options.enable_args_parsing()
+    if full_load:
         force_full_load()
+    if prepare is not None:
+        prepare()
     runpy.run_path(
         str(Path(os.environ["TIANYI_COMFY_ROOT"]) / "main.py"), run_name="__main__"
     )
+
+
+if __name__ == "__main__":
+    run()
