@@ -61,6 +61,7 @@ FRAMES = {
     "wan21_t2v_lightx2v_distill": 81,
     "wan14b_t2v_fusionix_fp16": 81,
     "wan22_t2v_a14b_q3_k_s": 81,
+    "wan22_t2v_a14b_q4_k_m": 57,
     "wan22_kinestasis_lora": 49,
     "wan22_fun_a14b_reward_loras": 81,
     "wan22_vace_fun_a14b": 81,
@@ -94,6 +95,7 @@ METRICS = {
     "wan21_fun_v11_14b_control": "vbench_macro_mean_16",
     "wan21_t2v_lightx2v_distill": "vbench_macro_mean_16",
     "wan22_kinestasis_lora": "vbench_macro_mean_16",
+    "wan22_t2v_a14b_q4_k_m": "vbench_macro_mean_16",
     "wan22_vace_fun_a14b": "vbench_macro_mean_16",
 }
 
@@ -114,6 +116,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "echoshot",
         "moviigen_1_1_q4_k_m",
         "wan22_kinestasis_lora",
+        "wan22_t2v_a14b_q4_k_m",
         "hunyuan_video15_480p_t2v",
         "ltx_2_19b",
         "ltxv_arcane_style",

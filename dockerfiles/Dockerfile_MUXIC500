@@ -2693,3 +2693,5 @@ RUN root=/opt/tianyi/alayaworld \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         easydict==1.13 einops==0.8.2 sentencepiece==0.2.2 scipy==1.15.3 \
     && rm /tmp/alayaworld-a100.patch /tmp/alayaworld-placement.patch /tmp/alayaworld-muxic500-transformers.patch
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/gguf-0.17 gguf==0.17.1

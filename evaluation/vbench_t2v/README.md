@@ -389,3 +389,14 @@ and the A100 score was **0.682324**.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_kinestasis_lora
 ```
+
+### Wan2.2 T2V A14B Q4_K_M on C500
+
+The evaluator scores the frozen 15 native 57-frame MP4s on CPU across all
+16 VBench T2V dimensions. The archived C500 score was **0.660953** and the
+A100 score was **0.657639**.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan22_t2v_a14b_q4_k_m/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b_q4_k_m
+```
