@@ -28,5 +28,6 @@
     "1"
   ],
   "vbench_metric": "VBench16D macro mean (97 frames, 1/5 sample per prompt proxy)",
+  "vbench_background_frame_batch": 1,
   "vbench_decoded_frames": 97
 }

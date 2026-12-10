@@ -478,3 +478,13 @@ averages the 16 VBench dimension scores on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model temporal_diff
 ```
+
+### Scaled LTXV FP16 on C500
+
+The evaluator checks each 97-frame clip and averages the 16 VBench
+dimension scores on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/scaled_ltxv_fp16/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model scaled_ltxv_fp16
+```
