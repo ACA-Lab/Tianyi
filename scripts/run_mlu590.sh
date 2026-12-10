@@ -1462,6 +1462,13 @@ case "${1:-}" in
         runtime=(--entrypoint /opt/tianyi/blender/blender)
         shift
         ;;
+    --imontage)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/imontage:/opt/tianyi/imontage/deps:/opt/tianyi/flux2-kv:/opt/tianyi/pid/deps:/workspace)
+        shift
+        ;;
     --terdit)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/terdit:/opt/tianyi/terdit/fairscale:/workspace)

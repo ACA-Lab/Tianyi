@@ -14,14 +14,14 @@ from tianyi.models.video_diffusion import read_requests
 SIZE = 768
 
 
-def load_sampler(root, checkpoint):
+def load_sampler(root, checkpoint, *, accelerator=torch.cuda, backend="nccl"):
     # The author resolves component paths when importing the sampler.
     os.environ["MODEL_BASE"] = str(root)
     from fastvideo.models.hunyuan.inference import HunyuanVideoSampler
     from fastvideo.utils.parallel_states import initialize_sequence_parallel_state
 
-    torch.cuda.set_device(0)
-    dist.init_process_group(backend="nccl")
+    accelerator.set_device(0)
+    dist.init_process_group(backend=backend)
     initialize_sequence_parallel_state(1)
     args = argparse.Namespace(
         model="HYVideo-T/2-cfgdistill",
@@ -86,7 +86,7 @@ def generate(sampler, requests):
         imageio.imwrite(output, pixels)
 
 
-def main():
+def main(sampler_loader=load_sampler):
     requests = read_requests("Generate images with iMontage's text-to-image mode.")
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     base = Path(snapshot_download(**config["base"]))
@@ -96,7 +96,7 @@ def main():
         (root / "hunyuan-video-i2v-720p").symlink_to(base / "hunyuan-video-t2v-720p")
         for name in ("text_encoder", "text_encoder_2"):
             (root / name).symlink_to(base / name)
-        sampler = load_sampler(root, checkpoint)
+        sampler = sampler_loader(root, checkpoint)
         try:
             generate(sampler, requests)
         finally:

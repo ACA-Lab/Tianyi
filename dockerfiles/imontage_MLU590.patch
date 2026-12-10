@@ -1,0 +1,78 @@
+--- a/fastvideo/models/hunyuan/inference.py
++++ b/fastvideo/models/hunyuan/inference.py
+@@ -97,3 +97,3 @@
+         self.args = args
+-        self.device = (device if device is not None else "cuda" if torch.cuda.is_available() else "cpu")
++        self.device = (device if device is not None else "mlu" if torch.mlu.is_available() else "cpu")
+         self.logger = logger
+@@ -116,5 +116,5 @@
+         if nccl_info.sp_size > 1:
+-            device = torch.device(f"cuda:{os.environ['LOCAL_RANK']}")
++            device = torch.device(f"mlu:{os.environ['LOCAL_RANK']}")
+         if device is None:
+-            device = "cuda" if torch.cuda.is_available() else "cpu"
++            device = "mlu" if torch.mlu.is_available() else "cpu"
+
+--- a/fastvideo/models/hunyuan/diffusion/pipelines/pipeline_hunyuan_video.py
++++ b/fastvideo/models/hunyuan/diffusion/pipelines/pipeline_hunyuan_video.py
+@@ -964,3 +964,3 @@
+
+-        device = (torch.device(f"cuda:{dist.get_rank()}") if dist.is_initialized() else self._execution_device)
++        device = (torch.device(f"mlu:{dist.get_rank()}") if dist.is_initialized() else self._execution_device)
+
+@@ -1059,3 +1059,3 @@
+
+-        with torch.autocast(device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled):
++        with torch.autocast(device_type="mlu", dtype=vae_dtype, enabled=vae_autocast_enabled):
+             video_latents = []
+@@ -1076,3 +1076,3 @@
+                 video_length, # NOTE: fixed to 1
+-                video_latents[0].dtype,
++                video_latents[0].dtype if video_latents else target_dtype,
+                 device,
+@@ -1143,3 +1143,3 @@
+                 # predict the noise residual
+-                with torch.autocast(device_type="cuda", dtype=target_dtype, enabled=autocast_enabled):
++                with torch.autocast(device_type="mlu", dtype=target_dtype, enabled=autocast_enabled):
+                     noise_pred = self.transformer(
+@@ -1222,3 +1222,3 @@
+
+-                with torch.autocast(device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled):
++                with torch.autocast(device_type="mlu", dtype=vae_dtype, enabled=vae_autocast_enabled):
+                     image_i = self.vae.decode(latent, return_dict=False, generator=generator)[0]
+--- a/fastvideo/utils/fsdp_util.py
++++ b/fastvideo/utils/fsdp_util.py
+@@ -91,3 +91,3 @@
+
+-    device_id = torch.cuda.current_device()
++    device_id = torch.mlu.current_device()
+     cpu_offload = (torch.distributed.fsdp.CPUOffload(offload_params=True) if cpu_offload else None)
+@@ -119,3 +119,3 @@
+     sharding_strategy = ShardingStrategy.NO_SHARD
+-    device_id = torch.cuda.current_device()
++    device_id = torch.mlu.current_device()
+     fsdp_kwargs = {
+--- a/fastvideo/utils/communications.py
++++ b/fastvideo/utils/communications.py
+@@ -56,3 +56,3 @@
+             dist.all_to_all_single(output, input_t, group=group)
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+         else:
+@@ -87,3 +87,3 @@
+             dist.all_to_all_single(output, input_t, group=group)
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+         else:
+--- a/fastvideo/models/hunyuan/vae/autoencoder_kl_causal_3d.py
++++ b/fastvideo/models/hunyuan/vae/autoencoder_kl_causal_3d.py
+@@ -637,3 +637,3 @@
+         del local_results
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         # first gather size to pad the results
+@@ -646,3 +646,3 @@
+         del results
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         # Gather all results

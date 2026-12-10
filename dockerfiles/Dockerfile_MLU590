@@ -3031,6 +3031,17 @@ RUN --mount=type=bind,source=bernini-diffusers_MLU590.patch,target=/tmp/bernini.
     && ln -s /opt/tianyi/imgedit/diffusers* /opt/tianyi/flux2/accelerate* /opt/tianyi/flux2/tokenizers* \
         /opt/tianyi/imgedit-slow/PIL /opt/tianyi/imgedit-slow/pillow* "$root/t2v/"
 
+ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
+RUN --mount=type=bind,source=imontage_MLU590.patch,target=/tmp/imontage.patch \
+    root=/opt/tianyi/imontage && mkdir -p "$root" \
+    && source="iMontage-$IMONTAGE_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kr1sJFU/iMontage/tar.gz/$IMONTAGE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fastvideo" \
+    && sed -i 's/\r$//' "$root/fastvideo/models/hunyuan/vae/autoencoder_kl_causal_3d.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/imontage.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.13.0 decord==0.6.0 einops==0.8.2 imageio==2.37.4 loguru==0.7.3 peft==0.20.0
+
 ARG VAREDIT_REVISION=31c9868853577c8640a8a348ae3f9d5e1b27d9b7
 RUN --mount=type=bind,source=varedit_MLU590.patch,target=/tmp/varedit_MLU590.patch \
     root=/opt/tianyi/varedit && mkdir -p "$root" \
