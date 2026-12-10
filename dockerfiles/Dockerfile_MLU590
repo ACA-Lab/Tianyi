@@ -2088,6 +2088,20 @@ RUN --mount=type=bind,source=threedtopia-xl_MLU590.patch,target=/tmp/threedtopia
     && patch --fuzz=0 --ignore-whitespace -p1 -d "$root" < /tmp/threedtopia-xl_MLU590.patch \
     && rm /tmp/3dtopia-xl.tgz
 
+ARG STEREOPILOT_REVISION=ec87563542eafda33f667da3215e1f4d8b078f49
+RUN --mount=type=bind,source=stereopilot_MLU590.patch,target=/tmp/stereopilot.patch \
+    root=/opt/tianyi/stereopilot && mkdir -p "$root" \
+    && source="StereoPilot-$STEREOPILOT_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/KlingAIResearch/StereoPilot/tar.gz/$STEREOPILOT_REVISION" -o /tmp/stereopilot.tgz \
+    && echo 'd688ca3c6fb8a205c8a9ffc40ea32c5759f7d5b27cf43699856cdacc43fb4e80  /tmp/stereopilot.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/stereopilot.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/models" "$source/utils" "$source/submodules/Wan2_1/wan" "$source/submodules/Wan2_1/LICENSE.txt" \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/stereopilot.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.5.2 transformers==4.50.0 tokenizers==0.21.1 huggingface-hub==0.29.3 \
+        safetensors==0.5.3 Pillow==11.1.0 ftfy==6.3.1 \
+    && rm /tmp/stereopilot.tgz
+
 ARG GIGATIME_REVISION=acc49b2567fd15ce95b5a82caaab5f0a295b88f7
 RUN root=/opt/tianyi/gigatime \
     && mkdir -p "$root" \
