@@ -751,6 +751,13 @@ Proteus v0.3 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model proteus_v0_3
 ~~~
 
+AbsoluteReality uses the same 100 prompts and CPU seeds as A100.
+[AbsoluteReality inference](../../tianyi/platforms/MUXI_C500/absolute_reality/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model absolute_reality
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
