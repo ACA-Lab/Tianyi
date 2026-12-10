@@ -16,5 +16,15 @@ def prepare_style(work, config):
     (work / "models" / "loras" / style["filename"]).symlink_to(checkpoint)
 
 
+def main(*, server_args=None):
+    run_text_to_video(
+        Path(__file__).resolve().parent,
+        "5",
+        __doc__,
+        prepare_style,
+        server_args=server_args,
+    )
+
+
 if __name__ == "__main__":
-    run_text_to_video(Path(__file__).resolve().parent, "5", __doc__, prepare_style)
+    main()

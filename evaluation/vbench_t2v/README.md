@@ -459,3 +459,12 @@ VBench judges. [Layouts](lvd_layouts.json)
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model llm_grounded_video_diffusion
 ```
+
+### Fable 5 LTX 2.3 on C500
+
+The evaluator generates 33 frames per prompt and averages the 16 standard
+VBench dimension scores. [Inference setup](../../tianyi/platforms/MUXI_C500/fable5_ltx/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fable5_ltx
+```

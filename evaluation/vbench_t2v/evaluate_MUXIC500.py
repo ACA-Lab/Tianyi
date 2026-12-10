@@ -27,6 +27,7 @@ FRAMES = {
     "davinci_magihuman_fp8": 101,
     "drex_potat1": 16,
     "echoshot": 119,
+    "fable5_ltx": 33,
     "fakevace_22": 81,
     "fast_hunyuan": 33,
     "fastwan22_ti2v_5b_fullattn": 121,
