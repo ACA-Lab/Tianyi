@@ -418,6 +418,7 @@ def main():
             "stable_cascade",
             "stable_diffusion_3_5_large",
             "small_sd",
+            "spark_chroma_preview",
             "apple_sd14_cuda",
             "apple_sd2_base_cuda",
             "coreml_sd21_base_cuda",

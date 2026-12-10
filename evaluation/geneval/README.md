@@ -1297,3 +1297,12 @@ seeds on both platforms. The C500 evaluator scores on CPU.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
 ```
+
+### SPARK Chroma Preview on C500
+
+The evaluator uses the frozen first 100 GenEval prompts and the same
+sampling parameters as A100. [Inference setup](../../tianyi/platforms/MUXI_C500/spark_chroma_preview/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model spark_chroma_preview
+```
