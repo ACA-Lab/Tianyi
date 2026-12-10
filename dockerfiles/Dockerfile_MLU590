@@ -1597,6 +1597,11 @@ RUN root=/opt/tianyi/mmlu-tr451 && mkdir -p "$root" \
     && ln -s /opt/tianyi/fbanime-gan/onnx2torch /opt/tianyi/maxim-export/ \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/maxim onnx==1.17.0
 
+RUN root=/opt/tianyi/whitebox-cartoonizer && mkdir -p "$root" \
+    && ln -s /opt/tianyi/maxim/onnx* /opt/tianyi/fbanime-gan/onnx2torch* \
+        /opt/tianyi/maxim-export/numpy* /opt/tianyi/maxim-export/google \
+        /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/"
+
 ARG LIVEPORTRAIT_REVISION=9b294b3d0536135442ea73cb01e6cb3ca7029dd3
 RUN --mount=type=bind,source=liveportrait_MLU590.patch,target=/tmp/liveportrait_MLU590.patch \
     root=/opt/tianyi/liveportrait && mkdir -p "$root" \
