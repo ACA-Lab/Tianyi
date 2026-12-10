@@ -2524,7 +2524,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/modelscope142:/opt/tianyi/michelangelo/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/diffbir-v1/deps:/workspace)
         shift
         ;;
-    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf|--comfy-z-image-gguf-full-load|--comfy-native-gguf|--comfy-native-gguf-full-load)
+    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf|--comfy-z-image-gguf-full-load|--comfy-native-gguf|--comfy-native-gguf-full-load|--comfy-krea-hd)
         deps=/opt/tianyi/ooo-anima/deps:/opt/tianyi/ooo-anima/comfy:/opt/tianyi/anima/deps:/workspace
         if [[ "$1" == --comfy-*-gguf* ]]; then
             deps=/opt/tianyi/comfy-ltx-gguf:$deps
