@@ -122,8 +122,11 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model animatediff_sparsectr
 
 LTX-2.3 Distilled generates 121 frames at 24 fps for each of the same 15 pairs. Its ten VBench judges run on C500.
 
+LTX-2.3 Split Distilled generates 33 frames with audio at 24 fps and runs the ten VBench I2V judges on CPU. [Split Distilled inference](../../tianyi/platforms/MUXI_C500/ltx23_split_distilled/README.md)
+
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_distilled_diffusers_i2v
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_split_distilled
 ```
 
 SkyReels-V2 I2V Q3_K_S generates 49 frames at 24 fps for each pair and runs the ten VBench judges on CPU.
