@@ -1,0 +1,34 @@
+--- a/src/flux/math.py
++++ b/src/flux/math.py
+@@ -14,12 +14,16 @@
+
+ def rope(pos: Tensor, dim: int, theta: int) -> Tensor:
+     assert dim % 2 == 0
++    # CNNL lacks float64 arange, so build the position table on CPU.
++    target_device = pos.device
++    if pos.device.type == "mlu":
++        pos = pos.cpu()
+     scale = torch.arange(0, dim, 2, dtype=torch.float64, device=pos.device) / dim
+     omega = 1.0 / (theta**scale)
+     out = torch.einsum("...n,d->...nd", pos, omega)
+     out = torch.stack([torch.cos(out), -torch.sin(out), torch.sin(out), torch.cos(out)], dim=-1)
+     out = rearrange(out, "b n d (i j) -> b n d i j", i=2, j=2)
+-    return out.float()
++    return out.float().to(target_device)
+
+
+ def apply_rope(xq: Tensor, xk: Tensor, freqs_cis: Tensor) -> tuple[Tensor, Tensor]:
+--- a/src/flux/xflux_pipeline.py
++++ b/src/flux/xflux_pipeline.py
+@@ -348,7 +348,10 @@
+         if not self.offload: return
+         for model in models:
+             model.cpu()
+-            torch.cuda.empty_cache()
++            if self.device.type == "mlu":
++                torch.mlu.empty_cache()
++            else:
++                torch.cuda.empty_cache()
+
+
+ class XFluxSampler(XFluxPipeline):

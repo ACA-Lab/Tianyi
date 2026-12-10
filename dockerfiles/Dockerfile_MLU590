@@ -392,6 +392,15 @@ RUN . /tmp/model-sources.env \
         'sys.modules.update(deepspeed=None, transformer_engine=None, xformers=None)' > "$root/sitecustomize.py" \
     && PYTHONPATH="$root:/opt/tianyi/imgedit" "$MLU_PYTHON" -c \
         'from Inference_deblurNet import resize_and_pad_image'
+RUN --mount=type=bind,source=xflux/component-inputs.patch,target=/tmp/xflux-components.patch \
+    --mount=type=bind,source=xflux/controlnet_MLU590.patch,target=/tmp/xflux-mlu.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/xflux-controlnet && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/XLabs-AI/x-flux/tar.gz/$XFLUX_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" \
+            "x-flux-$XFLUX_REVISION/LICENSE" "x-flux-$XFLUX_REVISION/src/flux" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/xflux-components.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/xflux-mlu.patch
 ARG MLU_SCORE_PYTHON=/torch/venv3/pytorch_infer/bin/python
 RUN . /tmp/evaluator-sources.env \
     && mkdir /opt/geneval \

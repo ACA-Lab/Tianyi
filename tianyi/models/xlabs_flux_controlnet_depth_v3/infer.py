@@ -8,8 +8,8 @@ from tianyi.models.midas_depth import MidasDepth
 from tianyi.models.xlabs_controlnet.model import generate, load_pipeline
 
 
-def depth_annotator(config):
-    estimate = MidasDepth(config["depth_estimator"])
+def depth_annotator(config, *, device="cuda:0"):
+    estimate = MidasDepth(config["depth_estimator"], device=device)
 
     def annotate(image, width, height):
         return estimate(image).resize((width, height))
