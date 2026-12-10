@@ -8,10 +8,14 @@ from pathlib import Path
 from tianyi.models.video_diffusion import read_requests
 
 
-def run_cli(config_path, description, *, offload_overrides=None):
+def run_cli(
+    config_path, description, *, offload_overrides=None, attention_backend=None
+):
     rows = read_requests(description)
     config = json.loads(config_path.read_text())
-    os.environ["FASTVIDEO_ATTENTION_BACKEND"] = config["attention_backend"]
+    os.environ["FASTVIDEO_ATTENTION_BACKEND"] = (
+        attention_backend or config["attention_backend"]
+    )
 
     from fastvideo import VideoGenerator
     from fastvideo.api import (

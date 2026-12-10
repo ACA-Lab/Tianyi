@@ -25,6 +25,7 @@ RUNTIMES = {
     "fable5_ltx": "--vbench-t2v",
     "fancyvideo": "--vbench-cpu",
     "fastwan21_t2v_1_3b": "--vbench-cpu",
+    "fastwan22_ti2v_5b_fullattn": "--vbench-cpu",
     "fastwan_qad_1_3b_sa2": "--vbench-t2v-single-thread",
     "fast_hunyuan": "--vbench-t2v",
     "fast_hunyuan_q4_0": "--vbench-t2v",

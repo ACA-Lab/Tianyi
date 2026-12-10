@@ -3085,19 +3085,23 @@ RUN --mount=type=bind,source=comfyui-flux2-lcs_MLU590.patch,target=/tmp/comfyui-
     && patch --fuzz=0 -p1 -d /opt/ComfyUI-LTX < /tmp/comfyui-flux2-lcs_MLU590.patch
 
 RUN --mount=type=bind,source=fastvideo_MLU590.patch,target=/tmp/fastvideo_MLU590.patch \
+    --mount=type=bind,source=fastwan-fullattn_MLU590.patch,target=/tmp/fastwan-fullattn_MLU590.patch \
     . /tmp/video-sources.env \
     && root=/opt/tianyi/fastvideo && mkdir -p "$root/deps" \
     && curl -fsSL --retry 3 --retry-all-errors --max-time 120 \
         "https://codeload.github.com/hao-ai-lab/FastVideo/tar.gz/$FASTWAN_FULL_REVISION" -o /tmp/fastvideo.tar.gz \
     && tar -xzf /tmp/fastvideo.tar.gz --strip-components=1 -C "$root" --wildcards '*/fastvideo' '*/LICENSE' \
     && rm /tmp/fastvideo.tar.gz \
+    && mkdir -p /opt/tianyi/fastwan-fullattn \
+    && cp -a "$root/fastvideo" /opt/tianyi/fastwan-fullattn/ \
+    && patch --fuzz=0 -d /opt/tianyi/fastwan-fullattn -p1 < /tmp/fastwan-fullattn_MLU590.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/fastvideo_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         cloudpickle==3.1.2 remote-pdb==2.1.0 imageio==2.37.4 imageio-ffmpeg==0.6.0
 
 RUN --mount=type=bind,source=fastwan-vsa_MLU590.patch,target=/tmp/fastwan-vsa_MLU590.patch \
     . /tmp/video-sources.env \
-    && root=/opt/tianyi/fastwan-vsa && mkdir -p "$root/deps" "$root/fastvideo_kernel/triton_kernels" \
+    && root=/opt/tianyi/fastwan-vsa && mkdir -p "$root/fastvideo_kernel/triton_kernels" \
     && curl -fsSL --retry 3 --retry-all-errors --max-time 120 \
         "https://codeload.github.com/hao-ai-lab/FastVideo/tar.gz/$FASTWAN_VSA_REVISION" -o /tmp/fastwan-vsa.tar.gz \
     && source="FastVideo-$FASTWAN_VSA_REVISION" \
@@ -3108,7 +3112,7 @@ RUN --mount=type=bind,source=fastwan-vsa_MLU590.patch,target=/tmp/fastwan-vsa_ML
         "$kernel/triton_kernels/fused_compress_topk.py" "$kernel/triton_kernels/index.py" \
     && rm /tmp/fastwan-vsa.tar.gz \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/fastwan-vsa_MLU590.patch \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fastwan-deps \
         accelerate==1.15.0 antlr4-python3-runtime==4.9.3 av==14.2.0 cloudpickle==3.1.2 \
         diffusers==0.36.0 easydict==1.13 ftfy==6.3.1 omegaconf==2.3.1 peft==0.21.0 \
         remote-pdb==2.1.0 sentencepiece==0.2.2 tokenizers==0.21.4 transformers==4.51.3 wcwidth==0.8.3
