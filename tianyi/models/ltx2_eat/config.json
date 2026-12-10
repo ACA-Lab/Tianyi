@@ -38,5 +38,6 @@
     "12",
     "--cpu-vae"
   ],
-  "custom_nodes": "ltx19_nodes"
+  "custom_nodes": "ltx19_nodes",
+  "vbench_i2v_expected_frames": 65
 }

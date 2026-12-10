@@ -456,3 +456,13 @@ dimensions of the 15-sample VBench-I2V proxy on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_crash_zoom_in
 ```
+
+### LTX-2 Eat
+
+LTX-2 Eat generates one 65-frame clip at 512 × 512 and 24 fps for each of the
+15 frozen image–prompt pairs. The CPU scorer checks all frames and averages
+the ten VBench I2V dimensions. [Inference setup](../../tianyi/platforms/MUXI_C500/ltx2_eat/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_eat
+```
