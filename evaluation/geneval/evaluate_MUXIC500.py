@@ -441,6 +441,7 @@ def main():
             "krea_2_m87",
             "krea_2_realism_lora",
             "krea_2_realism_v2",
+            "krea_2_turbo",
             "krea_2_turbo_hd_fp8",
             "imontage",
             "anima_yume",

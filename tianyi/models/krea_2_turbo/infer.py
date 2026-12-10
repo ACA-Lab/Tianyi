@@ -8,6 +8,7 @@ from tianyi.models.text_to_image import run_cli
 
 def load_pipeline(config):
     pipe = load_base(config)
+    pipe.vae.float()
     pipe.enable_model_cpu_offload()
     return pipe
 

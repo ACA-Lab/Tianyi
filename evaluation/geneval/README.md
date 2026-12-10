@@ -1336,3 +1336,13 @@ same graph, negative prompt and seeds as A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openflux_1_fp8
 ```
+
+### Krea 2 Turbo on C500
+
+The evaluator generates 1024 × 1024 images for the frozen 100 prompts
+with eight steps, guidance 0 and CPU seeds 42–141.
+[Krea 2 Turbo inference](../../tianyi/platforms/MUXI_C500/krea_2_turbo/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_turbo
+```
