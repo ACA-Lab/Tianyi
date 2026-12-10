@@ -1,0 +1,19 @@
+--- a/diffusers/models/transformers/transformer_ltx2.py
++++ b/diffusers/models/transformers/transformer_ltx2.py
+@@ -1013 +1013 @@
+-            torch.linspace(start=0.0, end=1.0, steps=self.dim // num_rope_elems, dtype=freqs_dtype, device=device),
++            torch.linspace(start=0.0, end=1.0, steps=self.dim // num_rope_elems, dtype=freqs_dtype, device=('cpu' if freqs_dtype == torch.float64 and torch.device(device).type == 'mlu' else device)),
+@@ -1015,0 +1016 @@
++        freqs = freqs.to(device)
+--- a/diffusers/pipelines/ltx2/connectors.py
++++ b/diffusers/pipelines/ltx2/connectors.py
+@@ -129 +129 @@
+-            torch.linspace(start=0.0, end=1.0, steps=self.dim // num_rope_elems, dtype=freqs_dtype, device=device),
++            torch.linspace(start=0.0, end=1.0, steps=self.dim // num_rope_elems, dtype=freqs_dtype, device=('cpu' if freqs_dtype == torch.float64 and torch.device(device).type == 'mlu' else device)),
+@@ -131,0 +132 @@
++        freqs = freqs.to(device)
+--- a/diffusers/models/autoencoders/autoencoder_kl_ltx2.py
++++ b/diffusers/models/autoencoders/autoencoder_kl_ltx2.py
+@@ -836 +836 @@
+-        last_channel = last_channel.repeat(1, hidden_states.size(1) - 2, 1, 1, 1)
++        last_channel = last_channel.expand(-1, hidden_states.size(1) - 2, -1, -1, -1).contiguous()

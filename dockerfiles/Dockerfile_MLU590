@@ -2976,6 +2976,21 @@ RUN --mount=type=bind,source=sana480-native_MLU590.patch,target=/tmp/sana480-nat
         mypy-extensions==1.1.0 webdataset==1.0.2 braceexpand==0.1.7 \
         numpy==2.2.6 pillow==11.3.0 safetensors==0.7.0 huggingface-hub==0.36.2 qwen-vl-utils==0.0.14
 
+COPY sana-wm-mlu /opt/tianyi/sana-wm/compat
+RUN --mount=type=bind,source=sana-wm_MLU590.patch,target=/tmp/sana-wm_MLU590.patch \
+    --mount=type=bind,source=sana-wm-diffusers_MLU590.patch,target=/tmp/sana-wm-diffusers_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/sana-wm && mkdir -p "$root/deps" \
+    && upstream="Sana-$SANA_IMAGE_REVISION" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/NVlabs/Sana/tar.gz/$SANA_IMAGE_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" "$upstream/LICENSE" "$upstream/diffusion" \
+            "$upstream/sana/tools" "$upstream/tools/download.py" "$upstream/inference_video_scripts/wm" \
+            "$upstream/asset/sana_wm/demo_0_pose.npy" "$upstream/asset/sana_wm/demo_0_intrinsics.npy" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/sana-wm_MLU590.patch \
+    && cp -a /opt/tianyi/wan-vace/diffusers /opt/tianyi/wan-vace/diffusers-0.38.0.dist-info "$root/deps/" \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/sana-wm-diffusers_MLU590.patch \
+    && ln -s /opt/tianyi/wan22-a14b-int8/transformers* /opt/tianyi/wan22-a14b-int8/tokenizers* "$root/deps/"
+
 RUN --mount=type=bind,source=hidream-o1_MLU590.patch,target=/tmp/hidream-o1_MLU590.patch \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/hidream-o1 && mkdir -p "$root/models" \

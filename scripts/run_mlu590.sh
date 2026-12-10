@@ -3129,6 +3129,17 @@ case "${1:-}" in
             -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
         shift
         ;;
+    --sana-wm)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            --device /dev/cambricon_gdr --tmpfs /triton-cache:rw,exec,size=2g
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e SANA_WM_REFINER_FP8_STORAGE=1 -e DISABLE_XFORMERS=1 -e GDN_DISABLE_COMPILE=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e TRITON_CACHE_DIR=/triton-cache -e TORCHINDUCTOR_CACHE_DIR=/triton-cache/inductor
+            -e PYTHONPATH=/opt/tianyi/sana-wm/compat:/opt/tianyi/sana-wm/deps:/opt/tianyi/sana-wm:/opt/tianyi/sana-video-native/deps:/workspace)
+        shift
+        ;;
     --sana-video-native)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
