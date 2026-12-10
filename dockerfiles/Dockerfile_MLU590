@@ -3397,6 +3397,9 @@ efa73004c6a00bec63a4980ce3411553374a49327d336e97c3042c48ded5ba71 pipelines/flux/
 SOURCES
 INSTALL
 
+RUN root=/opt/tianyi/qwen-image-2512-lightning && mkdir -p "$root" \
+    && ln -s /opt/tianyi/hunyuan3d2/deps/accelerate* /opt/tianyi/boogu-fp8/huggingface_hub* "$root/"
+
 RUN root=/opt/tianyi/hidream-o1-t2i \
     && sdk=/opt/tianyi/qwen-edit-lightning \
     && deps=/opt/tianyi/spatialedit/deps \
