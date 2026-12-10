@@ -2931,3 +2931,17 @@ RUN root=/opt/tianyi/res4lyf \
     && patch --fuzz=0 -p1 -d "$root/nodes/RES4LYF" < /tmp/res4lyf-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" PyWavelets==1.6.0 \
     && rm /tmp/res4lyf-muxic500.patch
+
+RUN . /opt/tianyi/video-sources.env \
+    && core=/opt/tianyi/comfy-ltx098 \
+    && mkdir -p "$core/custom_nodes/LTXVideo" "$core/custom_nodes/KJNodes" "$core/custom_nodes/VideoHelperSuite" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFY098_CORE_REVISION" \
+        | tar -xz --strip-components=1 -C "$core" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/$COMFY098_LTX_REVISION" \
+        | tar -xz --strip-components=1 -C "$core/custom_nodes/LTXVideo" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/$COMFY098_KJ_REVISION" \
+        | tar -xz --strip-components=1 -C "$core/custom_nodes/KJNodes" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/$COMFY098_VHS_REVISION" \
+        | tar -xz --strip-components=1 -C "$core/custom_nodes/VideoHelperSuite" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$core/deps" \
+        color-matcher==0.6.0 mss==10.2.0
