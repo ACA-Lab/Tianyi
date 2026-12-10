@@ -1365,3 +1365,13 @@ at 1024 × 1024. [Ponpoke text encoder inference](../../tianyi/platforms/MUXI_C5
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ponpoke_flux2_klein_9b_text_encoder
 ```
+
+### Krea 2 Retroanime on C500
+
+Krea 2 Retroanime evaluates the frozen 100 prompts using the published
+LoRA, eight steps, guidance 0 and the same CPU seeds as A100.
+[Retroanime inference](../../tianyi/platforms/MUXI_C500/krea_2_retroanime/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_retroanime
+```
