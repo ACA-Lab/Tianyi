@@ -9,14 +9,14 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device="cuda"):
     snapshot = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
     pipe = PRXPixelPipeline.from_pretrained(
         snapshot, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=offload_device)
     return pipe
 
 

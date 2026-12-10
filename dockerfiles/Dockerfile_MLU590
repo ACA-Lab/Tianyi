@@ -2080,10 +2080,11 @@ RUN --mount=type=bind,source=twinflow-z_MLU590.patch,target=/tmp/twinflow-z.patc
         /opt/tianyi/wan22-a14b-int8/huggingface_hub* "$root/deps/" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wuli-qwen peft==0.20.0
 
-RUN root=/opt/tianyi/ponpoke-klein && mkdir -p "$root" \
+RUN root=/opt/tianyi/diffusers039-transformers581 && mkdir -p "$root" \
     && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/wan22-a14b-int8/accelerate* \
         /opt/tianyi/ltx/transformers* /opt/tianyi/ltx/huggingface_hub* \
-        /opt/tianyi/ltx/tokenizers* /opt/tianyi/ltx/safetensors* "$root/" \
+        /opt/tianyi/ltx/tokenizers* /opt/tianyi/ltx/safetensors* \
+        /opt/tianyi/vace-preview/deps/ftfy* /opt/tianyi/vace-preview/deps/wcwidth* "$root/" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         regex==2025.11.3 typer==0.27.3 rich==14.2.0 markdown-it-py==4.2.0 \
         mdurl==0.1.2 Pygments==2.21.0 shellingham==1.5.4
