@@ -2496,7 +2496,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/modelscope142:/opt/tianyi/michelangelo/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/diffbir-v1/deps:/workspace)
         shift
         ;;
-    --ooo-anima|--comfy-juggernaut-z)
+    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8
@@ -2506,6 +2506,9 @@ case "${1:-}" in
         else
             runtime+=(-e TIANYI_COMFY_ROOT=/opt/tianyi/ooo-anima/comfy
                 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false)
+            if [ "$1" = --comfy-beyond-reality-z ]; then
+                runtime+=(-e TIANYI_MLU_COMFY_FULL_LOAD=1)
+            fi
         fi
         shift
         ;;

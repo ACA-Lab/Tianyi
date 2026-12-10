@@ -21,6 +21,12 @@ def headless_server(work, config):
     config["server_args"].extend(("--front-end-root", frontend))
 
 
+def prepare_native_server(work, config):
+    (work / "custom_nodes").mkdir()
+    config["server_args"].extend(("--base-directory", work))
+    headless_server(work, config)
+
+
 def prepare_gguf_server(work, config):
     nodes = work / "custom_nodes"
     nodes.mkdir()
