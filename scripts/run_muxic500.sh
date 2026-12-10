@@ -49,4 +49,5 @@ exec docker run --rm --shm-size 8g "${runtime[@]}" \
     --volume "$outputs:/outputs" --volume "$cache:/hf" --env HF_HOME=/hf --env HF_ENDPOINT --env HF_TOKEN \
     --env DISABLE_PYTORCH_USE_FLASHATTN \
     --env PYTORCH_ENABLE_SAME_RAND_A100 \
-    --env TORCH_HOME=/hf/torch --env OMP_NUM_THREADS=4 --entrypoint "$entrypoint" "$image" "$@"
+    --env TORCH_HOME=/hf/torch --env "OMP_NUM_THREADS=${TIANYI_MUXI_OMP_NUM_THREADS:-4}" \
+    --entrypoint "$entrypoint" "$image" "$@"
