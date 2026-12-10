@@ -1,4 +1,4 @@
-"""Evaluate an SDXL autoencoder on the 100 DIV2K crops using MetaX C500."""
+"""Evaluate a diffusion autoencoder on the 100 DIV2K crops using MetaX C500."""
 
 import argparse
 import os
@@ -6,7 +6,11 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DIFFUSERS = {"sdxl_vae_fp16_fix": "diffusers-0.35", "sdxl_vae": "diffusers-0.37"}
+DIFFUSERS = {
+    "sd_vae_ft_mse": "diffusers-0.37",
+    "sdxl_vae_fp16_fix": "diffusers-0.35",
+    "sdxl_vae": "diffusers-0.37",
+}
 
 
 def main():
