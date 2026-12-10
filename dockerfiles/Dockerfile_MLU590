@@ -1140,6 +1140,13 @@ RUN root=/opt/tianyi/diffusers040 \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/longcat-image_MLU590.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/motif-video_MLU590.patch
 
+ARG QWEN_IMAGE_DIFFUSERS_REVISION=1d5d056ecff3a8c1d887a7dd1aa66ca4a0323458
+RUN root=/opt/tianyi/qwen-image-sequential \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/huggingface/diffusers/tar.gz/$QWEN_IMAGE_DIFFUSERS_REVISION" \
+        | tar -xz --strip-components=2 -C "$root" --wildcards '*/src/diffusers' \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" accelerate==1.13.0
+
 ARG LONGCAT_VIDEO_REVISION=6b3f4b8582a8bc3f20f795735f5383716c4ba794
 RUN <<'INSTALL'
 set -e
