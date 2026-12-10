@@ -2787,3 +2787,17 @@ RUN . /tmp/model-sources.env \
     && ln -s /opt/tianyi/layerstyle-nodes/geometry "$nodes/geometry" \
     && url="https://raw.githubusercontent.com/luguoli/ComfyUI-Qwen-Image-Integrated-KSampler/$QWEN_INTEGRATED_SAMPLER_REVISION" \
     && for file in __init__.py nodes.py utils.py cache.py LICENSE; do curl -fsSL "$url/$file" -o "$nodes/qwen_sampler/$file" || exit 1; done
+
+ARG DRA_CTRL_REVISION=9120077dacc1eadd1b95d1eaa5af4f2f5243ae86
+COPY dra-ctrl-headless.patch /tmp/dra-ctrl-headless.patch
+RUN root=/opt/tianyi/dra-ctrl \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/DRA-Ctrl/tar.gz/$DRA_CTRL_REVISION" -o /tmp/dra-ctrl.tgz \
+    && tar -xzf /tmp/dra-ctrl.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/gradio_app_hf.py' '*/models' '*/pipelines' '*/utils' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dra-ctrl-headless.patch \
+    && sed -i -e '/^from omegaconf import OmegaConf$/d' \
+        -e '/^from flash_attn import flash_attn_func$/d' "$root/gradio_app_hf.py" \
+    && python -m pip install --no-deps --target "$root/deps" \
+        transformers==4.45.0 tokenizers==0.20.3 mmgp==3.5.1 optimum-quanto==0.2.4 psutil==7.2.2 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/diffusers-0.35:/opt/tianyi/ltx23" python -c "from gradio_app_hf import init_basemodel, process_image_and_text" \
+    && rm /tmp/dra-ctrl.tgz /tmp/dra-ctrl-headless.patch

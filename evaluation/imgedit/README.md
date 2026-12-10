@@ -540,3 +540,14 @@ ImgEdit Judge on C500.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model panelpainter
 ```
+
+### DRA-Ctrl on C500
+
+DRA-Ctrl uses the same 50 source descriptions, edit instructions and
+seeds as A100. The evaluator downloads the ImgEdit subset, runs the
+style-transfer route and scores the resulting images with the ImgEdit Judge.
+[DRA-Ctrl inference](../../tianyi/platforms/MUXI_C500/dra_ctrl/README.md)
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dra_ctrl
+```

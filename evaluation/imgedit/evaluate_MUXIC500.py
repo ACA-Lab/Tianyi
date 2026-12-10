@@ -17,6 +17,7 @@ def main(
         "anime_background_gan_shinkai",
         "radames_instruct_pix2pix",
         "diffree",
+        "dra_ctrl",
         "sd2_inpainting",
         "waifu_inpaint_xl",
         "stable_diffusion_v1_5_img2img",
@@ -128,6 +129,14 @@ def main(
             prepare.append(str(settings.relative_to(ROOT)))
         elif settings:
             prepare.append(f"tianyi/models/{args.model}/{settings}")
+        descriptions = (
+            Path("evaluation")
+            / benchmark
+            / "source_descriptions"
+            / f"{args.model}.json"
+        )
+        if (ROOT / descriptions).is_file():
+            prepare.extend(["--source-descriptions", str(descriptions)])
         subprocess.run(
             prepare,
             env=env,
@@ -182,6 +191,7 @@ def main(
             "quantstack_kontext_gguf",
             "lcm_lora_sd15",
             "panelpainter",
+            "dra_ctrl",
         ):
             judge.append("--sdpa")
         if (
@@ -199,6 +209,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "dra_ctrl": "/opt/tianyi/imgedit-judge:/opt/tianyi/qwen-edit",
             "panelpainter": "/opt/tianyi/imgedit-judge:/opt/tianyi/qwen-edit",
             "qwen_image_edit_2511_sdnq": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "qwen_edit_2509_workflow": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
