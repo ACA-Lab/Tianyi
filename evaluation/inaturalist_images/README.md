@@ -13,4 +13,5 @@ On C500, use the shared image and select a render node. The evaluator writes the
 ```sh
 python3 -m evaluation.inaturalist_images.evaluate_MUXIC500 --model dinov2_large
 python3 -m evaluation.inaturalist_images.evaluate_MUXIC500 --model vgg19_block5
+python3 -m evaluation.inaturalist_images.evaluate_MUXIC500 --model clip_vision_h
 ```
