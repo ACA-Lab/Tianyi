@@ -1,6 +1,6 @@
 # GuoFeng 3.4
 
-The A100 run used `GuoFeng3.4.safetensors` at 512 × 512, with 50 PNDM steps, guidance 7.5 and CPU-seeded noise. The text encoder and U-Net ran in FP16 and the bundled VAE decoded in FP32. [Checkpoint](https://huggingface.co/xiaolxl/GuoFeng3/tree/9d5b9ff2e31660ec58bfb552468aca42faabe12d)
+The runner loads `GuoFeng3.4.safetensors` and generates 1024 × 1024 images with 50 DDIM steps, guidance 5 and CPU-seeded noise. The text encoder and U-Net run in FP16, and the bundled VAE decodes in FP32. [Checkpoint and author settings](https://huggingface.co/xiaolxl/GuoFeng3/tree/9d5b9ff2e31660ec58bfb552468aca42faabe12d)
 
 ```bash
 bash tianyi/models/guofeng_3_4/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
@@ -10,4 +10,4 @@ bash tianyi/models/guofeng_3_4/run.sh --prompt 'a photo of a bench' --seed 42 --
 python3 evaluation/geneval/evaluate.py --model guofeng_3_4
 ```
 
-The archived 100-prompt evaluation passed 79/80 single-object and 10/20 two-object prompts. Mean category accuracy was **0.74375**. [GenEval protocol](../../../evaluation/geneval/README.md)
+The 100-prompt retest scored **0.64375** with these settings. The earlier 512 × 512 PNDM run scored **0.74375**. [GenEval protocol](../../../evaluation/geneval/README.md)
