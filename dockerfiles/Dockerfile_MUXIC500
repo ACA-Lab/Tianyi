@@ -2662,3 +2662,18 @@ RUN root=/opt/tianyi/conflux \
         numpy==1.24.4 scipy==1.10.1 \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/score" \
         --index-url https://download.pytorch.org/whl/cpu torch==2.4.1+cpu torchvision==0.19.1+cpu
+
+ARG ANYLIGHT_BLENDER_VERSION=5.2.5
+RUN root=/opt/tianyi/anylight \
+    && blender="/opt/blender-$ANYLIGHT_BLENDER_VERSION" \
+    && mkdir -p "$blender" "$root/bin" \
+    && curl -fsSL --retry 3 "https://download.blender.org/release/Blender5.2/blender-$ANYLIGHT_BLENDER_VERSION-linux-x64.tar.xz" \
+        | tar -xJ -C "$blender" --strip-components=1 \
+    && curl -fsSL --retry 3 'https://snapshot.debian.org/file/403b2a81fbc04f505369f9c6cdc553c9e6327041/libvulkan1_1.3.224.0-1~bpo11%2B1_amd64.deb' \
+        -o /tmp/anylight-vulkan.deb \
+    && dpkg-deb -x /tmp/anylight-vulkan.deb "$root/vulkan" \
+    && printf '%s\n' '#!/bin/sh' \
+        'export LD_LIBRARY_PATH=/opt/tianyi/anylight/vulkan/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}' \
+        "exec \"$blender/blender\" \"\$@\"" > "$root/bin/blender" \
+    && chmod +x "$root/bin/blender" \
+    && rm /tmp/anylight-vulkan.deb
