@@ -168,6 +168,12 @@ Remade Super Saiyan uses the 15 original image and prompt pairs. The launcher pr
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_super_saiyan
 ```
 
+FancyVideo generates 61 frames at 768 × 768 and 25 fps for each of the 15 image and prompt pairs. The evaluator scores all ten dimensions on the allocated C500. [FancyVideo inference](../../tianyi/platforms/MUXI_C500/fancyvideo_i2v/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model fancyvideo_i2v
+```
+
 Remade Laughing generates 33 frames at 480 × 480 and 16 fps for each of the 15 image and prompt pairs. The CPU evaluator scores all ten dimensions. [Remade Laughing inference](../../tianyi/platforms/MUXI_C500/remade_laughing/README.md)
 
 ```sh
