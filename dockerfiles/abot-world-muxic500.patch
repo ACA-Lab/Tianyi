@@ -1,0 +1,62 @@
+--- a/wan/modules/attention.py
++++ b/wan/modules/attention.py
+@@ -37,8 +37,11 @@
+ except ModuleNotFoundError:
+     SAGE_ATTN_3_BLACKWELL_AVAILABLE = False
+ 
+-from .sla_attn import get_block_map
+-from .sla_kernel import _attention
++def _unavailable_sla(*args, **kwargs):
++    raise RuntimeError("Sparse Triton SLA is unavailable in the C500 runtime")
++
++
++get_block_map = _attention = _unavailable_sla
+ 
+ 
+ # FLASH_ATTN_3_AVAILABLE = False
+@@ -82,7 +85,7 @@
+         'sageattn': SAGE_ATTN_AVAILABLE,
+         'flash_attn_3': FLASH_ATTN_3_AVAILABLE,
+         'flash_attn_2': FLASH_ATTN_2_AVAILABLE,
+-        'sla_triton': True,
++        'sla_triton': False,
+         'sdpa': True,
+     }
+     return availability.get(backend, False)
+--- a/wan/modules/helios_kernels/__init__.py
++++ b/wan/modules/helios_kernels/__init__.py
+@@ -1,5 +1,4 @@
+ # from .attention_dispatch import attn_varlen_func, create_navit_attention_masks
+ from .fp32_rmsnorm import replace_rmsnorm_with_fp32
+ from .tiled_linear import replace_linear_with_tiled_linear
+-from .triton_norm import replace_all_norms_with_flash_norms
+-from .triton_rope import replace_rope_with_flash_rope
++from .c500_portable import replace_all_norms_with_flash_norms, replace_rope_with_flash_rope
+--- /dev/null
++++ b/wan/modules/helios_kernels/c500_portable.py
+@@ -0,0 +1,25 @@
++from types import MethodType
++
++from diffusers.models.normalization import FP32LayerNorm, LayerNorm
++from torch.nn import functional as F
++
++
++def layer_norm(module, value):
++    return F.layer_norm(
++        value.float(),
++        module.normalized_shape,
++        module.weight.float(),
++        module.bias.float(),
++        module.eps,
++    ).to(value.dtype)
++
++
++def replace_all_norms_with_flash_norms(model):
++    for module in model.modules():
++        if isinstance(module, (LayerNorm, FP32LayerNorm)) and module.elementwise_affine:
++            module.forward = MethodType(layer_norm, module)
++    return model
++
++
++def replace_rope_with_flash_rope():
++    """Keep the native PyTorch rotary embedding on MetaX."""

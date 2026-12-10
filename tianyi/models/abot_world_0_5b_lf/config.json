@@ -1,3 +1,5 @@
 {
-  "revision": "d26a3003701e70d38cd17e2af2faf63bd4ff7632"
+  "revision": "d26a3003701e70d38cd17e2af2faf63bd4ff7632",
+  "vbench_i2v_expected_frames": 21,
+  "vbench_i2v_disable_tf32": true
 }

@@ -2354,6 +2354,19 @@ RUN root=/opt/ComfyUI-Zeta-Chroma && mkdir -p "$root" \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/zeta-chroma-pixel.patch \
     && rm /tmp/zeta-chroma-pixel.patch
 
+ARG ABOT_WORLD_REVISION=d314f6bb668451b04089a7aba98dbe99d95d382d
+COPY abot-world-muxic500.patch /tmp/
+RUN root=/opt/tianyi/abot-world && mkdir -p "$root" \
+    && source="ABot-World-$ABOT_WORLD_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/amap-cvlab/ABot-World/tar.gz/$ABOT_WORLD_REVISION" -o /tmp/abot-world.tgz \
+    && tar -xzf /tmp/abot-world.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/NOTICE" "$source/THIRD_PARTY_NOTICES.md" \
+        "$source/configs" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/abot-world-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 ftfy==6.3.1 wcwidth==0.2.13 \
+    && rm /tmp/abot-world.tgz /tmp/abot-world-muxic500.patch
+
 ARG MATRIX_GAME_3_REVISION=f670ea99f8e3fe13a80bcd1d4238a267ee595b1d
 COPY matrix-game-3-a100.patch matrix-game-3-muxic500.patch matrix-game-3-muxic500-int8.py /tmp/
 RUN root=/opt/tianyi/matrix-game-3 \
