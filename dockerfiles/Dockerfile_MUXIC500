@@ -2648,3 +2648,17 @@ RUN root=/opt/tianyi/unianimate \
     && cp /opt/tianyi/krea2-diffsynth/LICENSE "$root/LICENSE-DiffSynth" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/unianimate-dwpose.patch \
     && rm /tmp/unianimate-dwpose.patch
+
+ARG CONFLUX_SPACE_REVISION=f5efb35ab2a212c3806c45642a0d7c5cafb23e6e
+RUN root=/opt/tianyi/conflux \
+    && source="https://huggingface.co/spaces/mxvp/conflux-chest-ct-demo/resolve/$CONFLUX_SPACE_REVISION" \
+    && mkdir -p "$root/cflx" \
+    && for file in README.md pipeline.py cflx/__init__.py cflx/vae.py cflx/dit.py cflx/flow.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/prep" \
+        numpy==2.2.6 scipy==1.15.3 SimpleITK==2.5.3 pydicom==3.0.2 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/score" \
+        numpy==1.24.4 scipy==1.10.1 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/score" \
+        --index-url https://download.pytorch.org/whl/cpu torch==2.4.1+cpu torchvision==0.19.1+cpu

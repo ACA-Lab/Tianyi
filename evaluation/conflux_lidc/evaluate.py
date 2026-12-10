@@ -5,7 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from evaluation.conflux_lidc.protocol import COUNT
+from evaluation.conflux_lidc.protocol import GENERATION_ARGS
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -35,24 +35,7 @@ def main():
         subprocess.run(
             [
                 ROOT / "tianyi/models/conflux/run.sh",
-                "--finding",
-                "Cardiomegaly",
-                "--finding",
-                "Pleural effusion",
-                "--sex",
-                "M",
-                "--age",
-                "60-69",
-                "--kernel",
-                "Br40f",
-                "--steps",
-                "50",
-                "--seed",
-                "42",
-                "--count",
-                str(COUNT),
-                "--output-dir",
-                "/outputs/generated",
+                *GENERATION_ARGS,
             ],
             env=env,
             check=True,
