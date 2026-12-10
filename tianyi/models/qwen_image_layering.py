@@ -4,8 +4,8 @@ import torch
 
 
 @torch.inference_mode()
-def decompose(pipe, sampling, image, seed, output):
-    generator = torch.Generator(device="cuda").manual_seed(seed)
+def decompose(pipe, sampling, image, seed, output, *, device="cuda"):
+    generator = torch.Generator(device=device).manual_seed(seed)
     layers = pipe(image=image.convert("RGBA"), generator=generator, **sampling).images[
         0
     ]
