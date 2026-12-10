@@ -219,6 +219,10 @@ FROM scratch AS vidxtend_source
 ADD --checksum=sha256:0d2369965d433ff167643c9a90da4b50c0136b8eb6f041f7b5461d29a7dcb046 \
     https://codeload.github.com/painebenjamin/vidxtend/tar.gz/76b7dc6622855536baa1d9b049f63aa1b44e53d9 /vidxtend.tgz
 
+FROM scratch AS boogu_source
+ADD --checksum=sha256:20841f9d7d63bb7005d780217cb6a4136946329a834f8687e9406fb4b927bffd \
+    https://codeload.github.com/boogu-project/Boogu-Image/tar.gz/25f8f888298224a94e5ec2abafb98abea9031a0d /boogu.tgz
+
 FROM scratch AS mlu_build_inputs
 COPY comfyui_MLU590.patch comfy-kitchen_MLU590.patch /tmp/
 COPY requirements-comfyui_MLU590.txt /tmp/requirements-comfyui.txt
@@ -3362,6 +3366,12 @@ done <<'SOURCES'
 2e31dfe83498a963895952053dbe939840f67a30c747b11ed5ab6f71751d6a92 pipelines/z_image/pipeline_z_image.py
 SOURCES
 INSTALL
+
+RUN --mount=type=bind,from=boogu_source,source=/boogu.tgz,target=/tmp/boogu.tgz \
+    root=/opt/tianyi/boogu \
+    && mkdir -p "$root" \
+    && tar -xzf /tmp/boogu.tgz --strip-components=1 -C "$root" --wildcards '*/boogu' '*/LICENSE' \
+    && ln -s /opt/tianyi/pid/deps/transformers* /opt/tianyi/flux2/accelerate* "$root/"
 
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
