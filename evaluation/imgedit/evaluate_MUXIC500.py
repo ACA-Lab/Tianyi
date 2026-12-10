@@ -63,6 +63,7 @@ def main(
         "gpt_image_edit",
         "ic_custom",
         "instructir",
+        "fixer",
         "maxim_s3_sidd",
         "lbm_relighting",
         "instantx_qwen_controlnet_inpaint",
@@ -137,6 +138,7 @@ def main(
     if args.phase in {"all", "score"}:
         cpu_judge = judge_device_map == "cpu" or args.model in (
             "firered_image_edit_1",
+            "fixer",
             "klein_refcontrol_canny",
         )
         if args.model in (
@@ -160,12 +162,14 @@ def main(
         if args.judge_dir:
             judge.extend(["--model-dir", args.judge_dir])
         config = ROOT / "tianyi/models" / args.model / "config.json"
-        if benchmark == "imgedit" and config.is_file():
-            excluded = json.loads(config.read_text()).get(
-                "imgedit_primary_excluded_ids"
-            )
-            if excluded:
-                judge.extend(["--primary-exclude", *excluded])
+        options = (
+            json.loads(config.read_text())
+            if benchmark == "imgedit" and config.is_file()
+            else {}
+        )
+        if options.get("imgedit_primary_excluded_ids"):
+            excluded = options["imgedit_primary_excluded_ids"]
+            judge.extend(["--primary-exclude", *excluded])
         if args.model == "fluffy_kontext_lora":
             judge.append("--packed-vision")
         if args.model in (
@@ -177,7 +181,11 @@ def main(
             "lcm_lora_sd15",
         ):
             judge.append("--sdpa")
-        if judge_fast_processor or args.model == "lcm_lora_sd15":
+        if (
+            judge_fast_processor
+            or options.get("imgedit_fast_processor")
+            or args.model == "lcm_lora_sd15"
+        ):
             judge.append("--fast-processor")
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
@@ -192,6 +200,7 @@ if __name__ == "__main__":
             "qwen_edit_2509_workflow": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "lbm_relighting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "instructir": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "fixer": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "maxim_s3_sidd": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "lcm_lora_sd15": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "lcm_ssd_1b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",

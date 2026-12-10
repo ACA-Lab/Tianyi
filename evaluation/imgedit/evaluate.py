@@ -66,10 +66,13 @@ def main(
     )
     judge_args = []
     config = model / "config.json"
-    if benchmark == "imgedit" and not args.smoke and config.is_file():
-        excluded = json.loads(config.read_text()).get("imgedit_primary_excluded_ids")
-        if excluded:
-            judge_args = ["--primary-exclude", *excluded]
+    if benchmark == "imgedit" and config.is_file():
+        options = json.loads(config.read_text())
+        excluded = options.get("imgedit_primary_excluded_ids")
+        if excluded and not args.smoke:
+            judge_args.extend(["--primary-exclude", *excluded])
+        if options.get("imgedit_fast_processor"):
+            judge_args.append("--fast-processor")
     subprocess.run(
         [
             launcher,

@@ -120,6 +120,14 @@ Run [InstructIR on C500](../../tianyi/platforms/MUXI_C500/instructir/README.md) 
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model instructir
 ```
 
+[Fixer on C500](../../tianyi/platforms/MUXI_C500/fixer/README.md) restores each
+of the same 50 source images with a single BF16 step. The ImgEdit Judge runs
+on CPU and uses the original source image and edit instruction for scoring.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model fixer
+```
+
 Run [MAXIM S-3 SIDD on C500](../../tianyi/platforms/MUXI_C500/maxim_s3_sidd/README.md) on the same 50 source images. The model runs its denoising stage for each source.
 
 ```sh
