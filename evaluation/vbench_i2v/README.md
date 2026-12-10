@@ -497,3 +497,13 @@ and checks the 97-frame outputs before scoring all ten dimensions.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_video_098_13b_distilled
 ```
+
+### LTX-2 IC-LoRA Detailer on C500
+
+The evaluator checks the 33-frame clips for all 15 frozen image–prompt pairs
+and averages the ten VBench I2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx2_ic_lora_detailer/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_ic_lora_detailer
+```

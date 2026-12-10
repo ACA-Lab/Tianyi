@@ -37,6 +37,7 @@ def main():
             "ltx23_split_distilled",
             "ltx2_eat",
             "ltx2_hydraulic_press",
+            "ltx2_ic_lora_detailer",
             "ltx_audio_reactive",
             "ltx_video_098_13b_dev",
             "ltx_video_098_13b_distilled",
