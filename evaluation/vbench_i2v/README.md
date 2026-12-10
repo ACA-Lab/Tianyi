@@ -339,3 +339,13 @@ The evaluator uses the 15 frozen A100 image and prompt pairs, checks all
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_ti2v_5b_turbo_q3_k_l
 ```
+
+### LTX 2.3 10Eros v1 GGUF on C500
+
+The evaluator uses the 15 official condition images and scores the 33-frame
+clips on CPU across the ten VBench I2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx_10eros_v1_gguf/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_10eros_v1_gguf
+```
