@@ -2,8 +2,10 @@
 
 Restore a sequence of 33 blurred 576 × 320 PNG frames at 24 fps on one A100. The inference command downloads the LTX-2.3 base, both LoRAs and the text encoder. [Deblur weights](https://huggingface.co/Lightricks/LTX-2.3-22b-IC-LoRA-Deblur/tree/a71618270729530aa7968d232965bdbc99fb6577)
 
+Example input · [blurred-frames](blurred-frames/)
+
 ```sh
-bash tianyi/models/ltx23_deblur/run.sh --guides inputs/blurred-frames \
+bash tianyi/models/ltx23_deblur/run.sh --guides /workspace/tianyi/models/ltx23_deblur/blurred-frames \
     --prompt "Remove spatial defocus while preserving the shot and motion." \
     --output /outputs/deblurred.mp4
 ```

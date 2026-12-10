@@ -2,8 +2,10 @@
 
 VGGSfM reconstructs COLMAP cameras and sparse points from a directory of images. The A100 run used the v2 checkpoint, FP16 inference, DINOv2, ALIKED and PoseLib. [Author code](https://github.com/facebookresearch/vggsfm/tree/e1d9d2eb2b3575525792206fb94b2c749c58dc50) · [Model weights and license](https://huggingface.co/facebook/VGGSfM/tree/643a1eb2069dad9b4cff071960323542477272e3)
 
+Example input · [scene](scene/)
+
 ```bash
-bash tianyi/models/vggsfm/run.sh --scene /outputs/input-scene --output-dir /outputs/vggsfm
+bash tianyi/models/vggsfm/run.sh --scene /workspace/tianyi/models/vggsfm/scene --output-dir /outputs/vggsfm
 python3 evaluation/co3d_vggsfm/evaluate.py --model vggsfm
 ```
 

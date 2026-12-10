@@ -4,12 +4,14 @@ Generate 3840×2176 clips with the T3-Video Wan2.1 1.3B checkpoint. The launcher
 
 Give the launcher a JSONL file with a prompt, seed and output path per line.
 
+Example inputs · [sample-request.jsonl](sample-request.jsonl)
+
 ```json
-{"prompt":"a person swimming in ocean","seed":42,"output":"/outputs/swimming.mp4"}
+{"seed":42,"output":"/outputs/t3_video-sample.mp4","prompt":"A swimmer crosses a still lake at sunrise."}
 ```
 
 ```bash
-GPU_ID=0 tianyi/models/t3_video/run.sh --requests /outputs/requests.jsonl
+GPU_ID=0 tianyi/models/t3_video/run.sh --requests /workspace/tianyi/models/t3_video/sample-request.jsonl
 ```
 
 See the [15-video evaluation](../../../evaluation/t3_video_vbench/) for the recorded VBench protocol.

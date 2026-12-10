@@ -4,12 +4,14 @@ Transfer hair shape and color to a face with the author's HairFast pipeline. The
 
 List the face, hairstyle and color references in that order in a JSONL request.
 
+Example inputs · [sample-request.jsonl](sample-request.jsonl) · [portrait.jpg](portrait.jpg)
+
 ```json
-{"image":["/outputs/face.png","/outputs/shape.png","/outputs/color.png"],"seed":42,"output":"/outputs/edited.png"}
+{"seed":42,"output":"/outputs/hairfastgan-sample.png","image":["/workspace/tianyi/models/hairfastgan/portrait.jpg","/workspace/tianyi/models/hairfastgan/portrait.jpg","/workspace/tianyi/models/hairfastgan/portrait.jpg"]}
 ```
 
 ```bash
-GPU_ID=0 tianyi/models/hairfastgan/run.sh --requests /outputs/requests.jsonl
+GPU_ID=0 tianyi/models/hairfastgan/run.sh --requests /workspace/tianyi/models/hairfastgan/sample-request.jsonl
 ```
 
 Set `"aligned": true` for inputs already aligned with the author's FFHQ preprocessing. See the [50-triple evaluation](../../../evaluation/hairfast_rapidata/).

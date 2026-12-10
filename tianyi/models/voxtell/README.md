@@ -2,8 +2,12 @@
 
 Segment anatomical structures in a NIfTI volume on one A100 with CUDA 12.4. The [VoxTell v1.1 checkpoint and precomputed text embeddings](https://huggingface.co/mrokuss/VoxTell) download from Hugging Face. Pass each label from the embedding bank as a separate argument.
 
+Example input · [synthetic-ct.nii.gz](synthetic-ct.nii.gz)
+
+The bundled 3D CT phantom is a synthetic input for the inference example.
+
 ```bash
-tianyi/models/voxtell/run.sh --input /outputs/ct.nii.gz --output-dir /outputs/masks \
+tianyi/models/voxtell/run.sh --input /workspace/tianyi/models/voxtell/synthetic-ct.nii.gz --output-dir /outputs/masks \
   --labels liver "right kidney"
 ```
 

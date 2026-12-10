@@ -1,0 +1,10 @@
+[
+  {
+    "image": "/workspace/tianyi/models/longvie2/sphere-start.png",
+    "depth": "/workspace/tianyi/models/longvie2/sphere-depth.mp4",
+    "track": "/workspace/tianyi/models/longvie2/sphere-tracks.mp4",
+    "prompt": "A purple sphere rolls across a floor.",
+    "seed": 42,
+    "output": "/outputs/longvie.mp4"
+  }
+]

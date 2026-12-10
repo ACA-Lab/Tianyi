@@ -5,9 +5,11 @@ pose guides. The workflow uses the FP8 base, the Pose-Control IC-LoRA at
 strength 1, 50 Euler steps and CFG 4.
 [Model card](https://huggingface.co/Lightricks/LTX-2-19b-IC-LoRA-Pose-Control)
 
+Example input · [pose-guides](pose-guides/)
+
 ```sh
-bash tianyi/models/ltx2_pose_control/run.sh --guide-dir /outputs/guide \
-  --prompt 'An adult man walks smoothly from left to right' \
+bash tianyi/models/ltx2_pose_control/run.sh --guide-dir /workspace/tianyi/models/ltx2_pose_control/pose-guides \
+  --prompt 'A person slowly raises both arms' \
   --seed 42 --output /outputs/generated.mp4
 ```
 

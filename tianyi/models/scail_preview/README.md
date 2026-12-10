@@ -1,9 +1,11 @@
 # SCAIL-Preview
 
+Example input · [scail-example](scail-example/)
+
 ```sh
 GPU_ID=0,1,2,3,4 tianyi/models/scail_preview/run.sh \
   --prompt 'A person performs a dance' \
-  --condition /outputs/conditions/xdance-b2-00 --output /outputs/dance.mp4
+  --condition /workspace/tianyi/models/scail_preview/scail-example --output /outputs/dance.mp4
 ```
 
 The condition directory contains a reference image (`ref.jpg`) and a rendered

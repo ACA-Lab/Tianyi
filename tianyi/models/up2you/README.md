@@ -2,8 +2,10 @@
 
 Reconstruct a clothed human mesh from a directory of reference images on one CUDA 12.4 A100. The [UP2You checkpoint](https://huggingface.co/Co2y/UP2You) and segmentation/diffusion weights download from Hugging Face. DINOv2 downloads its pretrained weights from Meta. The author pipeline saves the reconstructed mesh as `meshes/result_clr.obj`.
 
+Example input · [person-views](person-views/)
+
 ```bash
-tianyi/models/up2you/run.sh --input-dir /outputs/photos --output-dir /outputs/up2you
+tianyi/models/up2you/run.sh --input-dir /workspace/tianyi/models/up2you/person-views --output-dir /outputs/up2you
 ```
 
 ```bash

@@ -1,0 +1,10 @@
+[
+  {
+    "image": "/workspace/tianyi/models/steadydancer_14b/full-person.jpg",
+    "positive": "/workspace/tianyi/models/steadydancer_14b/pose-jpg",
+    "negative": "/workspace/tianyi/models/steadydancer_14b/pose-negative",
+    "prompt": "A person raises both arms.",
+    "seed": 42,
+    "output": "/outputs/steadydancer.mp4"
+  }
+]

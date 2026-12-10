@@ -1,7 +1,11 @@
 # One-to-All 1.3B
 
+Example input · [pose-control](pose-control/)
+
+The bundled control folder contains an illustrated character, a foreground mask and a synthetic pose sequence.
+
 ```sh
-tianyi/models/one_to_all_13b/run.sh --control-dir /outputs/controls/sample_00_bike-packing_00000 --output-dir /outputs/generated
+tianyi/models/one_to_all_13b/run.sh --control-dir /workspace/tianyi/models/one_to_all_13b/pose-control --output-dir /outputs/generated
 python3 -m evaluation.one_to_all_davis.evaluate
 ```
 

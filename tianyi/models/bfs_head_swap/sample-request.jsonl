@@ -1,0 +1,1 @@
+{"seed":42,"output":"/outputs/bfs_head_swap-sample.png","image":["/workspace/tianyi/models/bfs_head_swap/full-person.jpg","/workspace/tianyi/models/bfs_head_swap/portrait.jpg"],"prompt":"head_swap: replace the head in Picture 1 with the head in Picture 2."}

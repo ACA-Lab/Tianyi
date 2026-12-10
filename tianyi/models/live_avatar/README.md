@@ -7,9 +7,11 @@ request, 48 frames per chunk and four Euler steps.
 
 [Author code](https://github.com/Alibaba-Quark/LiveAvatar/tree/c3c47d031d8bf3247428333c1fe610579c71a551) · [LoRA](https://huggingface.co/Quark-Vision/Live-Avatar/tree/92cdccd12a91e8a63767a7c821b7c75e51d5a172)
 
+Example inputs · [sample-request.json](sample-request.json) · [portrait.jpg](portrait.jpg) · [sample-speech.wav](sample-speech.wav)
+
 ```sh
 GPU_ID=0,1,2,3 bash tianyi/models/live_avatar/run.sh \
-    --requests /outputs/requests.json --output-dir /outputs/live_avatar
+    --requests /workspace/tianyi/models/live_avatar/sample-request.json --output-dir /outputs/live_avatar
 GPU_ID=0,1,2,3 python3 -m evaluation.live_avatar_syncnet.evaluate
 ```
 

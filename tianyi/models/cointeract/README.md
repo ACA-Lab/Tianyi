@@ -1,7 +1,9 @@
 # CoInteract
 
+Example input · [cointeract-example](cointeract-example/)
+
 ```sh
-tianyi/models/cointeract/run.sh --csv /outputs/demo.csv
+tianyi/models/cointeract/run.sh --csv /workspace/tianyi/models/cointeract/cointeract-example/demo.csv --data-dir /workspace/tianyi/models/cointeract/cointeract-example
 python3 -m evaluation.cointeract_vbench.evaluate
 ```
 

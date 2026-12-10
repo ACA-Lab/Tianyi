@@ -2,9 +2,11 @@
 
 Upscale a sequence of 17 PNG frames on one A100. The ×2 adapter uses 288 × 160 guides, and the ×4 adapter uses 160 × 96 guides. The loader downloads the selected adapter, LTX-2.3 base checkpoint and text encoder. [Model weights](https://huggingface.co/Lightricks/LTX-2.3-22b-IC-LoRA-Pixel-Spatial-Upscaler/tree/1c56f36dc45963866dd955a33531416350134318)
 
+Example input · [upsample-frames](upsample-frames/)
+
 ```sh
 bash tianyi/models/ltx23_pixel_upscaler/run.sh --scale 2 \
-    --guides inputs/frames --output /outputs/upscaled.mp4
+    --guides /workspace/tianyi/models/ltx23_pixel_upscaler/upsample-frames --output /outputs/upscaled.mp4
 ```
 
 ```sh

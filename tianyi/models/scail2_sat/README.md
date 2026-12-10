@@ -1,8 +1,10 @@
 # SCAIL-2 SAT
 
+Example input · [scail2-example](scail2-example/)
+
 ```sh
 GPU_ID=0,1 tianyi/models/scail2_sat/run.sh --prompt 'A person performs a dance' \
-  --condition /outputs/conditions/xdance-b2-00 --seed 42 --output /outputs/dance.mp4
+  --condition /workspace/tianyi/models/scail2_sat/scail2-example --seed 42 --output /outputs/dance.mp4
 ```
 
 The condition directory contains `ref.png`, `ref_mask.png`, `rendered_v2.mp4`,

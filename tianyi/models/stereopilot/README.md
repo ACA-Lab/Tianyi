@@ -2,9 +2,14 @@
 
 Generate the right-eye view from a left-camera video. The runner downloads the [StereoPilot checkpoint](https://huggingface.co/KlingTeam/StereoPilot) and pinned Wan 2.1 components. The archived A100 run used 81 frames at 832 × 480, 16 FPS, 30 UniPC steps and the parallel-stereo domain.
 
+Example inputs · [sample-request.jsonl](sample-request.jsonl) · [road-motion.mp4](road-motion.mp4)
+
+```bash
+tianyi/models/stereopilot/run.sh --requests /workspace/tianyi/models/stereopilot/sample-request.jsonl
+```
+
 ```bash
 scripts/run_a100.sh a100-cu124-vista-score python -m evaluation.stereopilot_vkitti2.evaluate --prepare-only
-tianyi/models/stereopilot/run.sh --requests /outputs/requests.jsonl
 scripts/run_a100.sh a100-cu124-vista-score python -m evaluation.stereopilot_vkitti2.evaluate
 ```
 

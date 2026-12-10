@@ -4,12 +4,14 @@ Swap a head using a base image and a reference head. The launcher downloads the 
 
 Pass a JSONL request with the base image first and the reference head second.
 
+Example inputs · [sample-request.jsonl](sample-request.jsonl) · [full-person.jpg](full-person.jpg) · [portrait.jpg](portrait.jpg)
+
 ```json
-{"image":["/outputs/base.png","/outputs/reference.png"],"prompt":"head_swap: replace the head in Picture 1 with the head in Picture 2.","seed":42,"output":"/outputs/edited.png"}
+{"seed":42,"output":"/outputs/bfs_head_swap-sample.png","image":["/workspace/tianyi/models/bfs_head_swap/full-person.jpg","/workspace/tianyi/models/bfs_head_swap/portrait.jpg"],"prompt":"head_swap: replace the head in Picture 1 with the head in Picture 2."}
 ```
 
 ```bash
-GPU_ID=0 tianyi/models/bfs_head_swap/run.sh --requests /outputs/requests.jsonl
+GPU_ID=0 tianyi/models/bfs_head_swap/run.sh --requests /workspace/tianyi/models/bfs_head_swap/sample-request.jsonl
 ```
 
 See the [Syn-Vis evaluation](../../../evaluation/bfs_head_swap/). The image includes the [ComfyUI-RMBG source and GPL-3.0 license](https://github.com/1038lab/ComfyUI-RMBG/tree/2e001e616706616f00b0afd5d150736d79721fca).

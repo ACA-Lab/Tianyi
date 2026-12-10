@@ -1,0 +1,7 @@
+[
+  {
+    "image": "/workspace/tianyi/models/mofa_video_hybrid/portrait.jpg",
+    "driver": "/workspace/tianyi/models/mofa_video_hybrid/portrait-first-25.mp4",
+    "output": "/outputs/mofa-sample.mp4"
+  }
+]

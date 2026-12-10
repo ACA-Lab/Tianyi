@@ -7,13 +7,15 @@ from Hugging Face.
 Each request supplies a prompt, an image, two 81-frame control videos, a seed and
 the output path.
 
+Example inputs · [sample-motion.json](sample-motion.json) · [sphere-start.png](sphere-start.png) · [sphere-depth.mp4](sphere-depth.mp4) · [sphere-tracks.mp4](sphere-tracks.mp4)
+
 ```json
 [
   {
     "prompt": "A colored sphere rolls across a gray floor.",
-    "image": "/outputs/first.png",
-    "depth": "/outputs/depth.mp4",
-    "track": "/outputs/track.mp4",
+    "image": "/workspace/tianyi/models/longvie2/sphere-start.png",
+    "depth": "/workspace/tianyi/models/longvie2/sphere-depth.mp4",
+    "track": "/workspace/tianyi/models/longvie2/sphere-tracks.mp4",
     "seed": 42,
     "output": "/outputs/result.mp4"
   }
@@ -21,7 +23,7 @@ the output path.
 ```
 
 ```bash
-tianyi/models/longvie2/run.sh --requests /outputs/requests.json
+tianyi/models/longvie2/run.sh --requests /workspace/tianyi/models/longvie2/sample-motion.json
 ```
 
 [Model](https://huggingface.co/Vchitect/LongVie2) · [MOVi-A evaluation](../../../evaluation/movi_longvie2/)

@@ -2,8 +2,10 @@
 
 Generate a portrait from a reference image, clothing mask, and caption on one A100. The launcher fetches the adapter and CLIP encoder from Hugging Face and the SDXL 1.0 base from ModelScope. This uses the SDXL base recorded in the archived run.
 
+Example inputs · [sample-request.jsonl](sample-request.jsonl) · [portrait.jpg](portrait.jpg) · [spacesuit-mask.png](spacesuit-mask.png)
+
 ```bash
-GPU_ID=0 bash tianyi/models/storymaker/run.sh --requests /outputs/requests.jsonl
+GPU_ID=0 bash tianyi/models/storymaker/run.sh --requests /workspace/tianyi/models/storymaker/sample-request.jsonl
 ```
 
 Each JSON line supplies `image`, `mask`, `prompt`, `seed`, and `output`. Outputs are 960×1280, with FP16 weights and 25 UniPC steps.

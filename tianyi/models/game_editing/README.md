@@ -1,7 +1,9 @@
 # Game Editing
 
+Example input · [game-buffers](game-buffers/)
+
 ```sh
-GPU_ID=0 tianyi/models/game_editing/run.sh --condition /outputs/gbuffers \
+GPU_ID=0 tianyi/models/game_editing/run.sh --condition /workspace/tianyi/models/game_editing/game-buffers \
   --prompt 'Cold winter light with falling snow' --output /outputs/relit.mp4
 ```
 

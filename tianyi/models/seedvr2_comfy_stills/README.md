@@ -1,8 +1,10 @@
 # SeedVR2 7B still-image upscaling
 
+Example input · [still](still/)
+
 ```bash
 GPU_ID=0 bash tianyi/models/seedvr2_comfy_stills/run.sh \
-    --input /outputs/input --output-dir /outputs/restored
+    --input /workspace/tianyi/models/seedvr2_comfy_stills/still --output-dir /outputs/restored
 ```
 
 The folder is processed in filename order, one image per inference pass.

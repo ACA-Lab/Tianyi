@@ -4,12 +4,14 @@ The four-step PiD pixel decoder enlarges a low-resolution image by 4×, conditio
 
 Supply a JSONL manifest with one image and caption per line. Image paths are relative to the manifest or absolute inside the container.
 
+Example inputs · [sample-request.jsonl](sample-request.jsonl) · [bench-low-res.jpg](bench-low-res.jpg)
+
 ```json
-{"image": "photo.png", "prompt": "A detailed natural photograph."}
+{"image": "bench-low-res.jpg", "prompt": "A photograph of a wooden bench."}
 ```
 
 ```sh
-bash tianyi/models/pid_flux_2k/run.sh --manifest /outputs/inputs.jsonl --output-dir /outputs/restored
+bash tianyi/models/pid_flux_2k/run.sh --manifest /workspace/tianyi/models/pid_flux_2k/sample-request.jsonl --output-dir /outputs/restored
 python3 evaluation/div2k_pid/evaluate.py --model pid_flux_2k
 ```
 

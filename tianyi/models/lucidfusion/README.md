@@ -1,7 +1,9 @@
 # LucidFusion
 
+Example input · [cube-views](cube-views/)
+
 ```sh
-tianyi/models/lucidfusion/run.sh --views /outputs/dataset/00 \
+tianyi/models/lucidfusion/run.sh --views /workspace/tianyi/models/lucidfusion/cube-views \
   --seed 42 --output /outputs/pointmaps/00.npz
 ```
 

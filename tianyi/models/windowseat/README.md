@@ -2,8 +2,10 @@
 
 Remove image reflections with the original WindowSeat inference on two A100 devices. The loader downloads the Qwen-Image-Edit-2509 VAE and transformer, WindowSeat LoRA and fixed text embeddings. [WindowSeat weights](https://huggingface.co/huawei-bayerlab/windowseat-reflection-removal-v1-0/tree/c1f59ca02bff68535c976e5e17147b3d9323309e)
 
+Example input · [reflections](reflections/)
+
 ```sh
-GPU_ID=0,1 bash tianyi/models/windowseat/run.sh --input inputs/reflections --output /outputs/windowseat
+GPU_ID=0,1 bash tianyi/models/windowseat/run.sh --input /workspace/tianyi/models/windowseat/reflections --output /outputs/windowseat
 ```
 
 ```sh

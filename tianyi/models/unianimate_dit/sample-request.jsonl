@@ -1,0 +1,1 @@
+{"image":"/workspace/tianyi/models/unianimate_dit/full-person.jpg","pose":"/workspace/tianyi/models/unianimate_dit/pose-jpg","prompt":"A person raises both arms.","negative_prompt":"","seed":42,"output":"/outputs/unianimate.mp4"}

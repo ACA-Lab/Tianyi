@@ -1,0 +1,8 @@
+{
+  "sample": {
+    "image": "/workspace/tianyi/models/live_avatar/portrait.jpg",
+    "audio": "/workspace/tianyi/models/live_avatar/sample-speech.wav",
+    "prompt": "A person speaking to the camera.",
+    "num_clip": 1
+  }
+}
