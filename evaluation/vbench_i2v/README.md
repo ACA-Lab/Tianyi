@@ -288,3 +288,14 @@ image and prompt pairs on C500 and A100. C500 scores ten dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model diffusion_as_shader
 ```
+
+### AlayaWorld on C500
+
+Use four C500 render nodes for inference. The benchmark uses the frozen 15
+VBench I2V prompts and reference images, with the author's fixed case 1
+camera path. The evaluator expects 32 frames per clip and runs all ten VBench
+I2V dimensions on C500. [Inference setup](../../tianyi/platforms/MUXI_C500/alayaworld/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model alayaworld
+```

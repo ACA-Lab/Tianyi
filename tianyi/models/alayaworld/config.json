@@ -16,5 +16,6 @@
   },
   "gpu_count": 4,
   "rounds": 1,
+  "vbench_i2v_expected_frames": 32,
   "vbench_i2v_metric": "vbench_i2v_macro_mean_10"
 }

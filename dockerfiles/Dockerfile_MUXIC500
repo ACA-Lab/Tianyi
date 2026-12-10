@@ -2677,3 +2677,19 @@ RUN root=/opt/tianyi/anylight \
         "exec \"$blender/blender\" \"\$@\"" > "$root/bin/blender" \
     && chmod +x "$root/bin/blender" \
     && rm /tmp/anylight-vulkan.deb
+
+ARG ALAYAWORLD_REVISION=7e7dcfe5b82419d665ffdd458815553e459a8a39
+COPY alayaworld-a100.patch alayaworld-muxic500-transformers.patch /tmp/
+RUN root=/opt/tianyi/alayaworld \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AlayaLab/AlayaWorld/tar.gz/$ALAYAWORLD_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/alaya' '*/inference' '*/ltx2' '*/fastvideo' '*/playground/case1/case1_camera.pt' \
+            '*/LICENSE' '*/NOTICE' '*/THIRD_PARTY_LICENSES.md' \
+    && sed '/^--- a\/ltx2\//,$d' /tmp/alayaworld-a100.patch > /tmp/alayaworld-placement.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/alayaworld-placement.patch \
+    && cp -a /opt/tianyi/transformers-4.51 "$root/deps" \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/alayaworld-muxic500-transformers.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        easydict==1.13 einops==0.8.2 sentencepiece==0.2.2 scipy==1.15.3 \
+    && rm /tmp/alayaworld-a100.patch /tmp/alayaworld-placement.patch /tmp/alayaworld-muxic500-transformers.patch

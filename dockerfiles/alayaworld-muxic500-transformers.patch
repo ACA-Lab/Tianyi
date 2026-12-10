@@ -1,0 +1,7 @@
+--- a/transformers/modeling_flash_attention_utils.py
++++ b/transformers/modeling_flash_attention_utils.py
+@@ -38 +38,3 @@
+-    from flash_attn.layers.rotary import apply_rotary_emb  # noqa
++    def apply_rotary_emb(*args, **kwargs):
++        from flash_attn.layers.rotary import apply_rotary_emb as original_apply_rotary_emb
++        return original_apply_rotary_emb(*args, **kwargs)
