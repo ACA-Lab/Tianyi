@@ -488,3 +488,12 @@ dimension scores on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model scaled_ltxv_fp16
 ```
+
+### LTX 2.3 Dev FP8 on C500
+
+The evaluator generates 121 frames per prompt and averages the 16 VBench
+scores on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/ltx23_dev_fp8/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_dev_fp8
+```
