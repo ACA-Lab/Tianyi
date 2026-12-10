@@ -49,6 +49,7 @@ def main():
             "remade_car_chase",
             "remade_crush",
             "remade_arc_shot",
+            "remade_crash_zoom_in",
             "remade_deflate",
             "remade_electrify",
             "remade_laughing",

@@ -445,3 +445,14 @@ VBench-I2V dimensions. [Arc Shot inference](../../tianyi/platforms/MUXI_C500/rem
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_arc_shot
 ```
+
+### Remade Crash Zoom In on C500
+
+The evaluator uses the frozen 15 reference images, prompts and seeds
+and checks that each video contains 33 frames. It computes the ten
+dimensions of the 15-sample VBench-I2V proxy on CPU.
+[Crash Zoom In inference](../../tianyi/platforms/MUXI_C500/remade_crash_zoom_in/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_crash_zoom_in
+```
