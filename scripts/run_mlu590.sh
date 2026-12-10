@@ -2656,6 +2656,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --fastwan-vsa)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
+            -e FASTVIDEO_VSA_TRITON=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TRITON_CACHE_DIR=/hf-cache/triton -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/fastwan-vsa/deps:/opt/tianyi/fastwan-vsa:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
     --fastwan-qad)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e FASTVIDEO_NATIVE_MLU=1 -e FASTVIDEO_ATTENTION_BACKEND=TORCH_SDPA

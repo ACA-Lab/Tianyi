@@ -8,7 +8,7 @@ from pathlib import Path
 from tianyi.models.video_diffusion import read_requests
 
 
-def run_cli(config_path, description):
+def run_cli(config_path, description, *, offload_overrides=None):
     rows = read_requests(description)
     config = json.loads(config_path.read_text())
     os.environ["FASTVIDEO_ATTENTION_BACKEND"] = config["attention_backend"]
@@ -31,15 +31,15 @@ def run_cli(config_path, description):
         # FastVideo selects its preset using the last directory name.
         checkpoint = Path(tmp) / spec["repo_id"].split("/")[-1]
         checkpoint.symlink_to(snapshot, target_is_directory=True)
+        offload = {
+            "text_encoder": True,
+            "pin_cpu_memory": config["pin_cpu_memory"],
+            "dit": False,
+            "vae": False,
+        }
+        offload.update(offload_overrides or {})
         engine = EngineConfig(
-            num_gpus=1,
-            use_fsdp_inference=False,
-            offload=OffloadConfig(
-                text_encoder=True,
-                pin_cpu_memory=config["pin_cpu_memory"],
-                dit=False,
-                vae=False,
-            ),
+            num_gpus=1, use_fsdp_inference=False, offload=OffloadConfig(**offload)
         )
         pipeline = PipelineSelection(
             workload_type="t2v", experimental=config["experimental"]

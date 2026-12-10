@@ -3095,6 +3095,24 @@ RUN --mount=type=bind,source=fastvideo_MLU590.patch,target=/tmp/fastvideo_MLU590
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         cloudpickle==3.1.2 remote-pdb==2.1.0 imageio==2.37.4 imageio-ffmpeg==0.6.0
 
+RUN --mount=type=bind,source=fastwan-vsa_MLU590.patch,target=/tmp/fastwan-vsa_MLU590.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/fastwan-vsa && mkdir -p "$root/deps" "$root/fastvideo_kernel/triton_kernels" \
+    && curl -fsSL --retry 3 --retry-all-errors --max-time 120 \
+        "https://codeload.github.com/hao-ai-lab/FastVideo/tar.gz/$FASTWAN_VSA_REVISION" -o /tmp/fastwan-vsa.tar.gz \
+    && source="FastVideo-$FASTWAN_VSA_REVISION" \
+    && tar -xzf /tmp/fastwan-vsa.tar.gz --strip-components=1 -C "$root" "$source/fastvideo" "$source/LICENSE" \
+    && kernel="$source/fastvideo-kernel/python/fastvideo_kernel" \
+    && tar -xzf /tmp/fastwan-vsa.tar.gz --strip-components=3 -C "$root" \
+        "$kernel/block_sparse_attn.py" "$kernel/triton_kernels/block_sparse_attn_triton.py" \
+        "$kernel/triton_kernels/fused_compress_topk.py" "$kernel/triton_kernels/index.py" \
+    && rm /tmp/fastwan-vsa.tar.gz \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/fastwan-vsa_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.15.0 antlr4-python3-runtime==4.9.3 av==14.2.0 cloudpickle==3.1.2 \
+        diffusers==0.36.0 easydict==1.13 ftfy==6.3.1 omegaconf==2.3.1 peft==0.21.0 \
+        remote-pdb==2.1.0 sentencepiece==0.2.2 tokenizers==0.21.4 transformers==4.51.3 wcwidth==0.8.3
+
 RUN mkdir -p /opt/tianyi/joyai-image-edit \
     && ln -s /opt/tianyi/flux2/accelerate* /opt/tianyi/imgedit/peft* /opt/tianyi/joyai-image-edit/
 
