@@ -2180,7 +2180,8 @@ RUN root=/opt/tianyi/anyline \
     && "$MLU_PYTHON" -m zipfile -e /tmp/anyline.zip /tmp/anyline-source \
     && source=/tmp/anyline-source/src/custom_controlnet_aux \
     && mkdir -p "$root/src/custom_controlnet_aux" \
-    && cp -r "$source/__init__.py" "$source/util.py" "$source/dwpose" "$root/src/custom_controlnet_aux/" \
+    && cp -r "$source/__init__.py" "$source/util.py" "$source/dwpose" "$source/manga_line" "$source/teed" \
+        "$root/src/custom_controlnet_aux/" \
     && cp /tmp/anyline-source/LICENSE.txt "$root/" \
     && rm -rf /tmp/anyline-source /tmp/anyline.zip
 

@@ -1585,7 +1585,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/controlnet-aux/src:/opt/tianyi/flux-layout:/opt/tianyi/flux2:/opt/tianyi/imgedit-slow:/opt/tianyi/div2k-dat:/workspace)
         shift
         ;;
-    --dwpose-cpu)
+    --dwpose-cpu|--anyline-cpu)
         devices=()
         runtime=(-e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=4
             -e PYTHONPATH=/opt/tianyi/anyline/src:/opt/tianyi/comfy-ltx:/opt/tianyi/liveportrait/deps:/opt/tianyi/mapanything/deps:/opt/tianyi/void/deps:/workspace)
