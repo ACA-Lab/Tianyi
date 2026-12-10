@@ -2879,3 +2879,15 @@ RUN root=/opt/tianyi/liveportrait \
         rich==13.7.1 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.18.0 \
         matplotlib==3.10.7 contourpy==1.3.2 cycler==0.12.1 fonttools==4.61.1 \
         kiwisolver==1.4.9 pyparsing==3.2.5 python-dateutil==2.9.0.post0 six==1.17.0
+
+ARG VIDTOME_REVISION=b87f024a28fdd0ce40251f7ad4b71351d6ab8eeb
+COPY vidtome-outputs.patch /tmp/
+RUN root=/opt/tianyi/vidtome/vidtome \
+    && mkdir -p "$root" \
+    && for file in README.md config_utils.py controlnet_utils.py generate.py invert.py merge.py patch.py pnp_utils.py utils.py; do \
+        curl -fsSL "https://huggingface.co/jadechoghari/VidToMe/resolve/$VIDTOME_REVISION/$file" -o "$root/$file" || exit 1; \
+    done \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vidtome-outputs.patch \
+    && ln -s /opt/tianyi/seine/deps/av /opt/tianyi/seine/deps/av.libs \
+        /opt/tianyi/seine/deps/omegaconf /opt/tianyi/seine/deps/antlr4 "$root/../" \
+    && rm /tmp/vidtome-outputs.patch
