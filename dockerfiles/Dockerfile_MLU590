@@ -2059,6 +2059,7 @@ RUN --mount=type=bind,source=phymotion_MLU590.patch,target=/tmp/phymotion.patch 
         /opt/tianyi/kairos/deps/ftfy* /opt/tianyi/wan22-a14b-int8/imageio* "$root/deps/"
 
 RUN --mount=type=bind,source=twinflow-z_MLU590.patch,target=/tmp/twinflow-z.patch \
+    --mount=type=bind,source=twinflow-qwen_MLU590.patch,target=/tmp/twinflow-qwen.patch \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/twinflow && mkdir -p "$root/deps" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/inclusionAI/TwinFlow/tar.gz/$TWINFLOW_REVISION" \
@@ -2066,7 +2067,14 @@ RUN --mount=type=bind,source=twinflow-z_MLU590.patch,target=/tmp/twinflow-z.patc
     && curl -fsSL --retry 3 "https://raw.githubusercontent.com/huggingface/diffusers/v0.36.0/src/diffusers/models/transformers/transformer_z_image.py" \
         -o "$root/base_z_image.py" \
     && printf '%s  %s\n' cc31655e79caf2c5c710806f6108a34b4688a572a924c5d99bd332a03dd41e62 "$root/base_z_image.py" | sha256sum -c - \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/huggingface/diffusers/v0.38.0/src/diffusers/models/transformers/transformer_qwenimage.py" \
+        -o "$root/base_qwen.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/huggingface/diffusers/v0.38.0/src/diffusers/pipelines/qwenimage/pipeline_qwenimage.py" \
+        -o "$root/pipeline_qwen.py" \
+    && printf '%s  %s\n' 34c864b0b066a4a9eb84e40e1bb77b7df303c165e7910600b402a0f5f8d8f94e "$root/base_qwen.py" \
+        4619075fae4061561b8b8a1e2384e237a5f55afc32c2aa1e4dc2e0496015c28a "$root/pipeline_qwen.py" | sha256sum -c - \
     && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/twinflow-z.patch \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/twinflow-qwen.patch \
     && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/wan22-a14b-int8/transformers* \
         /opt/tianyi/wan22-a14b-int8/accelerate* /opt/tianyi/wan22-a14b-int8/tokenizers* \
         /opt/tianyi/wan22-a14b-int8/huggingface_hub* "$root/deps/"

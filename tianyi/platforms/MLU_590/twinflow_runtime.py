@@ -7,8 +7,8 @@ from pathlib import Path
 ROOT = Path("/opt/tianyi/twinflow")
 
 
-def load_transformer(filename):
-    name = f"diffusers.models.transformers.tianyi_{Path(filename).stem}"
+def load_module(filename, package):
+    name = f"{package}.tianyi_{Path(filename).stem}"
     spec = importlib.util.spec_from_file_location(name, ROOT / filename)
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module

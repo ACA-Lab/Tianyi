@@ -1,0 +1,35 @@
+--- a/diffusers_patch/qwen_image/modeling_qwen_image.py
++++ b/diffusers_patch/qwen_image/modeling_qwen_image.py
+@@ -293,5 +293,5 @@
+                 ],
+                 dim=0,
+-            ).cuda()
++            ).to("mlu:0")
+         else:
+             noise = torch.randn(
+@@ -304,5 +304,5 @@
+                 dtype=self.imgs_dtype,
+                 generator=torch.Generator(device="cpu").manual_seed(seed),
+-            ).cuda()
++            ).to("mlu:0")
+
+         if do_cfg:
+@@ -346,5 +346,5 @@
+             images = []
+             for i in range(len(latents)):
+-                latent = latents[i : i + 1].cuda()
++                latent = latents[i : i + 1].to("mlu:0")
+                 image = self.latents_to_pixels(latent)
+                 images.append(image)
+@@ -354,9 +354,9 @@
+             CHUNK_SIZE = 8
+             if latents.shape[0] <= CHUNK_SIZE:
+-                images = self.latents_to_pixels(latents.cuda())
++                images = self.latents_to_pixels(latents.to("mlu:0"))
+             else:
+                 images = torch.cat(
+                     [
+-                        self.latents_to_pixels(chunk.cuda())
++                        self.latents_to_pixels(chunk.to("mlu:0"))
+                         for chunk in latents.split(CHUNK_SIZE, dim=0)
+                     ],

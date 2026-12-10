@@ -9,12 +9,12 @@ def main():
     from diffusers.models.transformers import transformer_z_image
 
     from tianyi.platforms.MLU_590.twinflow_runtime import (
-        load_transformer,
+        load_module,
         sampling_loop,
     )
     from tianyi.platforms.MLU_590.z_image_rope import install
 
-    legacy = load_transformer("base_z_image.py")
+    legacy = load_module("base_z_image.py", "diffusers.models.transformers")
     install(module=legacy)
     diffusers.ZImageTransformer2DModel = legacy.ZImageTransformer2DModel
     transformer_z_image.TimestepEmbedder = legacy.TimestepEmbedder
