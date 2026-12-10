@@ -1294,6 +1294,16 @@ RUN apt-get update \
     && tar -xJf /tmp/blender.tar.xz -C /opt/tianyi/blender --strip-components=1 \
     && rm /tmp/blender.tar.xz
 
+RUN . /tmp/comfy-edit-plugins.env \
+    && nodes=/opt/tianyi/flux-kv-nodes \
+    && mkdir -p "$nodes" \
+    && curl -fsSL --retry 3 --max-time 60 \
+        "https://raw.githubusercontent.com/YarvixPA/ComfyUI-YarvixPA/$FLUX_KV_REVISION/nodes/Flux/KV%20Cache/flux_kv_cache_gguf.py" \
+        -o "$nodes/flux_kv_cache_gguf.py" \
+    && curl -fsSL --retry 3 --max-time 60 \
+        "https://raw.githubusercontent.com/YarvixPA/ComfyUI-YarvixPA/$FLUX_KV_REVISION/LICENSE" \
+        -o /opt/tianyi/flux-kv-LICENSE
+
 ARG HIDREAM_COMFY_REVISION=2eb609766a749e3104485979615e062e401bab97
 RUN . /tmp/comfy-edit-plugins.env \
     && root=/opt/tianyi/calcuis-hidream \

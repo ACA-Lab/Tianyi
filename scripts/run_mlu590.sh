@@ -2367,6 +2367,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/sdnq:/opt/tianyi/imgedit-slow:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --comfy-klein-kv-gguf)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy
+            -e TIANYI_MLU_QUANTSTACK_NO_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx-video:/opt/tianyi/imgedit:/opt/tianyi/pig-encoder/deps:/workspace)
+        shift
+        ;;
     --comfy-quantstack|--comfy-quantstack-no-tf32|--qwen-upscale-gguf)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy
