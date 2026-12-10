@@ -59,6 +59,7 @@ RUNTIMES = {
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
     "sana_video_2b_480p": "--vbench-cpu",
+    "sana_video_2b_480p_native": "--vbench-cpu",
     "sana_video_2b_720p": "--vbench-t2v",
     "shotstream": "--vbench-t2v",
     "spectro_2b": "--vbench-t2v",

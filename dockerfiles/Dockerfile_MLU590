@@ -2946,6 +2946,20 @@ RUN root=/opt/tianyi/sana-video && mkdir -p "$root" \
         /opt/tianyi/pid/deps/tokenizers* /opt/tianyi/flux2/accelerate* /opt/tianyi/flux2/peft* \
         /opt/tianyi/magictime/deps/imageio* "$root/"
 
+RUN --mount=type=bind,source=sana480-native_MLU590.patch,target=/tmp/sana480-native_MLU590.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/sana-video-native && mkdir -p "$root" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/NVlabs/Sana/tar.gz/$SANA_IMAGE_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/sana480-native_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.57.0 tokenizers==0.22.1 accelerate==1.10.1 diffusers==0.37.1 peft==0.17.1 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 timm==0.6.13 pyrallis==0.3.1 mmcv==1.7.2 \
+        addict==2.4.0 yapf==0.43.0 termcolor==3.3.0 omegaconf==2.4.0 \
+        antlr4-python3-runtime==4.11.0 easydict==1.13 ftfy==6.3.1 typing-inspect==0.9.0 \
+        mypy-extensions==1.1.0 webdataset==1.0.2 braceexpand==0.1.7 \
+        numpy==2.2.6 pillow==11.3.0 safetensors==0.7.0 huggingface-hub==0.36.2 qwen-vl-utils==0.0.14
+
 RUN --mount=type=bind,source=hidream-o1_MLU590.patch,target=/tmp/hidream-o1_MLU590.patch \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/hidream-o1 && mkdir -p "$root/models" \
