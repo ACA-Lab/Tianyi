@@ -828,17 +828,20 @@ RUN . /tmp/video-sources.env \
         cloudpickle==3.1.2 remote-pdb==2.1.0 \
     && rm /tmp/video-sources.env /tmp/fastwan.tar.gz /tmp/fastvideo-MUXIC500.patch
 
-COPY video-sources.env /tmp/
+COPY video-sources.env lightx2v-muxic500-optional-triton.patch /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/lightx2v && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX2V_REVISION" -o /tmp/lightx2v.tar.gz \
     && tar -xzf /tmp/lightx2v.tar.gz --strip-components=1 -C "$root" \
         "LightX2V-$LIGHTX2V_REVISION/lightx2v" "LightX2V-$LIGHTX2V_REVISION/lightx2v_platform" \
         "LightX2V-$LIGHTX2V_REVISION/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lightx2v-muxic500-optional-triton.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         gguf==0.13.0 pyzmq==27.1.0 loguru==0.7.3 prometheus-client==0.21.1 \
         imageio==2.37.0 imageio-ffmpeg==0.5.1 ftfy==6.3.1 wcwidth==0.2.13 \
-    && rm /tmp/lightx2v.tar.gz /tmp/video-sources.env
+    && python3 -m pip install --no-cache-dir --target /opt/tianyi/lightx2v-wan22-runtime \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 pydantic==2.12.5 \
+    && rm /tmp/lightx2v.tar.gz /tmp/video-sources.env /tmp/lightx2v-muxic500-optional-triton.patch
 
 ARG LIGHTX_DMD2_REVISION=d2d7424219abdc01b5722e7768e584bc96a5b418
 RUN root=/opt/tianyi/lightx2v-dmd2 \

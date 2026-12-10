@@ -58,6 +58,7 @@ def main():
             "wan22_fun_a14b_control",
             "wan22_bernini_fp8",
             "wan22_fun_a14b_inp",
+            "wan22_general_i2v_lora",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
