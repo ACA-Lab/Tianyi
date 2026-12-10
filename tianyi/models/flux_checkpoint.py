@@ -54,7 +54,8 @@ def load_pipeline(config, *, device="cuda"):
     if "scheduler" in config:
         pipe.scheduler = FlowMatchEulerDiscreteScheduler(**config["scheduler"])
     if config["cpu_offload"]:
-        pipe.enable_model_cpu_offload()
+        offload = {} if device == "cuda" else {"device": device}
+        pipe.enable_model_cpu_offload(**offload)
     else:
         pipe.to(device)
     if config.get("upcast_vae"):
