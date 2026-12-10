@@ -156,6 +156,12 @@ Remade Painting uses the 15 original image and prompt pairs. The launcher produc
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_painting
 ```
 
+Remade Super Saiyan uses the 15 original image and prompt pairs. The launcher produces 33 frames at 480 × 320 and 8 fps, and the CPU evaluator scores ten VBench-I2V dimensions. [Remade Super Saiyan inference](../../tianyi/platforms/MUXI_C500/remade_super_saiyan/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_super_saiyan
+```
+
 Wan2.1 FusionX VACE FP8 evaluates 53-frame videos at 832 × 480 and 16 fps.
 Both launchers encode the WebP frames to H.264 at CRF 23. The aligned benchmark
 scores all ten dimensions on CPU. [FusionX VACE inference](../../tianyi/platforms/MUXI_C500/wan21_fusionx_vace_fp8/README.md)

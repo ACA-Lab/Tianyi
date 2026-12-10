@@ -36,6 +36,7 @@ def main():
             "remade_deflate",
             "remade_electrify",
             "seine",
+            "remade_super_saiyan",
             "remade_painting",
             "skyreels_v2_i2v_540p_q3_k_s",
             "stable_video_diffusion_img2vid",
