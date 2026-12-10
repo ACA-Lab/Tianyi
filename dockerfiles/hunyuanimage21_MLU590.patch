@@ -1,0 +1,71 @@
+--- a/hyimage/diffusion/pipelines/hunyuanimage_pipeline.py
++++ b/hyimage/diffusion/pipelines/hunyuanimage_pipeline.py
+@@ -127 +127 @@
+-        self.execution_device = 'cuda'
++        self.execution_device = 'mlu:0'
+@@ -254,2 +253,0 @@
+-        if hasattr(self, '_refiner_pipeline') and self._refiner_pipeline is not None:
+-            return self._refiner_pipeline
+@@ -257,3 +255,16 @@
+-        if self.config.enable_stage1_offloading:
+-            self.offload()
+-        self._refiner_pipeline = HunYuanImageRefinerPipeline.from_pretrained(self.config.refiner_model_name, use_fp8=self.config.use_fp8)
++        if getattr(self, "_refiner_pipeline", None) is None:
++            if self.config.enable_stage1_offloading:
++                self.offload()
++            self._refiner_pipeline = HunYuanImageRefinerPipeline.from_pretrained(
++                self.config.refiner_model_name,
++                use_fp8=self.config.use_fp8,
++                enable_stage1_offloading=False,
++                enable_refiner_offloading=False,
++                enable_text_encoder_offloading=True,
++                enable_full_dit_offloading=False,
++                enable_vae_offloading=False,
++                enable_byt5_offloading=False,
++            )
++        if self.text_encoder is not None:
++            self.text_encoder.to("cpu")
++        self._refiner_pipeline.to(self.execution_device)
+@@ -514 +525 @@
+-        with torch.no_grad(), torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=True):
++        with torch.no_grad(), torch.autocast(device_type="mlu", dtype=torch.bfloat16, enabled=True):
+@@ -648 +659 @@
+-        with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=True):
++        with torch.autocast(device_type="mlu", dtype=torch.float16, enabled=True):
+@@ -807 +818 @@
+-        stats = torch.cuda.memory_stats()
++        stats = torch.mlu.memory_stats()
+--- a/hyimage/diffusion/pipelines/hunyuanimage_refiner_pipeline.py
++++ b/hyimage/diffusion/pipelines/hunyuanimage_refiner_pipeline.py
+@@ -166 +166 @@
+-            _pil_to_tensor(image).unsqueeze(0).to("cuda", dtype=self.vae.dtype)
++            _pil_to_tensor(image).unsqueeze(0).to(self.execution_device, dtype=self.vae.dtype)
+--- a/hyimage/models/model_zoo.py
++++ b/hyimage/models/model_zoo.py
+@@ -55 +55 @@
+-            device="cuda",
++            device="mlu:0",
+@@ -109 +109 @@
+-            device="cuda",
++            device="mlu:0",
+--- a/hyimage/models/utils/fp8_quantization.py
++++ b/hyimage/models/utils/fp8_quantization.py
+@@ -5,0 +6,2 @@
++
++from tianyi.platforms.MLU_590.hunyuanimage21.fp8 import decode_fp8
+@@ -63 +65 @@
+-        B.to(out_dtype) * B_scale.to(out_dtype),
++        decode_fp8(B, out_dtype) * B_scale.to(out_dtype),
+@@ -192 +194 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/hyimage/diffusion/cfg_utils.py
++++ b/hyimage/diffusion/cfg_utils.py
+@@ -87 +87,2 @@
+-    v0, v1 = diff.double(), pred_cond.double()
++    # CNNL Norm2 requires the FP64 projection to run on CPU.
++    v0, v1 = diff.cpu().double(), pred_cond.cpu().double()
+@@ -91 +92,2 @@
+-    diff_parallel, diff_orthogonal = v0_parallel.type_as(diff), v0_orthogonal.type_as(diff)
++    diff_parallel = v0_parallel.to(dtype=diff.dtype).to(diff.device)
++    diff_orthogonal = v0_orthogonal.to(dtype=diff.dtype).to(diff.device)

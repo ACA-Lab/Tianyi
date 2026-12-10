@@ -2,6 +2,10 @@ ARG MLU_BASE_IMAGE=cambricon-pytorch:2.9.1
 ARG MLU_QWEN_EDIT_RUNTIME_IMAGE=da85-main-m1532-reviewed-base:6f7636b
 ARG MLU_QWEN_EDIT_SDK_IMAGE=qwen_edit_sdk
 
+FROM scratch AS hunyuanimage21_source
+ADD --checksum=sha256:fe5a84a8470338cb1ae44eb21042d84d181be444c536bdc6e577f97ca79eec23 \
+    https://codeload.github.com/Tencent-Hunyuan/HunyuanImage-2.1/tar.gz/307df8801d176740dafb67b2872c831cb9362cf9 /hunyuanimage21.tgz
+
 FROM scratch AS rose_source
 ADD --checksum=sha256:1959da43725cf74e4a738e4fd2bcd3995e623da217d56dd741e5c2201331a916 \
     https://codeload.github.com/Kunbyte-AI/ROSE/tar.gz/6be41c5420bf331c6d491277d5a6feaf9b3a779a /rose.tgz
@@ -3921,3 +3925,12 @@ RUN --mount=type=bind,source=vista4d-offload.patch,target=/tmp/vista4d-offload.p
     && patch --fuzz=0 -d "$root" -p1 < /tmp/vista4d-offload.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/vista4d-mlu.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" openexr==3.3.3 natsort==8.4.0
+
+RUN --mount=type=bind,from=hunyuanimage21_source,source=/hunyuanimage21.tgz,target=/tmp/hunyuanimage21.tgz \
+    --mount=type=bind,source=hunyuanimage21_MLU590.patch,target=/tmp/hunyuanimage21-mlu.patch \
+    root=/opt/tianyi/hunyuanimage21 && mkdir -p "$root/deps" \
+    && tar -xzf /tmp/hunyuanimage21.tgz -C "$root" --strip-components=1 --wildcards '*/hyimage' '*/LICENSE' '*/NOTICE' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuanimage21-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.34.0 accelerate==1.9.0 huggingface-hub==0.36.2 safetensors==0.8.0 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 einops==0.8.2 qwen-vl-utils==0.0.8 loguru==0.7.3 webcolors==1.13
