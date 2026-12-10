@@ -1578,11 +1578,17 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/kdtalker/deps:/opt/tianyi/hairfastgan/deps:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/multitalk/deps:/workspace)
         shift
         ;;
-    --refcontrol-canny|--refcontrol-depth)
+    --refcontrol-canny|--refcontrol-depth|--refcontrol-pose)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e PYTHONPATH=/opt/tianyi/controlnet-aux/src:/opt/tianyi/flux-layout:/opt/tianyi/flux2:/opt/tianyi/imgedit-slow:/opt/tianyi/div2k-dat:/workspace)
+        shift
+        ;;
+    --dwpose-cpu)
+        devices=()
+        runtime=(-e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/anyline/src:/opt/tianyi/comfy-ltx:/opt/tianyi/liveportrait/deps:/opt/tianyi/mapanything/deps:/opt/tianyi/void/deps:/workspace)
         shift
         ;;
     --klein-9b-native)
