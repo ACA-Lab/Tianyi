@@ -100,3 +100,22 @@ def install(*, angles_on_device=False):
         rope_call, angles_on_device=angles_on_device
     )
     zimg.ZSingleStreamAttnProcessor.__call__ = attention_call
+
+
+def rotate_on_cpu(states, frequencies):
+    pairs = states.cpu().float().reshape(*states.shape[:-1], -1, 2)
+    rotated = torch.view_as_complex(pairs) * frequencies.unsqueeze(2)
+    return torch.view_as_real(rotated).flatten(3).to(states.dtype).to(states.device)
+
+
+def install_complex_cpu():
+    rope = zimg.RopeEmbedder
+    original_lookup = rope.__call__
+
+    def lookup(self, ids):
+        return original_lookup(self, ids.cpu())
+
+    rope.__call__ = lookup
+    zimg.ZSingleStreamAttnProcessor.__call__ = partialmethod(
+        attention_call, rotate=rotate_on_cpu
+    )

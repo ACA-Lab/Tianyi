@@ -3347,6 +3347,8 @@ RUN --mount=type=bind,source=t2v-turbo-vc2_MLU590.patch,target=/tmp/t2v-turbo-vc
 
 RUN <<'INSTALL'
 set -eu
+mkdir -p /opt/tianyi/z-anime
+ln -s /opt/tianyi/imgedit/transformers* /opt/tianyi/imgedit/tokenizers* /opt/tianyi/z-anime/
 root=/opt/tianyi/z-image-turbo
 mkdir -p "$root"
 cp -a /opt/tianyi/qwen-edit-lightning/diffusers "$root/"
