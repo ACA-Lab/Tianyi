@@ -31,8 +31,8 @@ def force_full_load():
     management.load_models_gpu = load
 
 
-def run(prepare=None):
-    set_precision()
+def run(prepare=None, *, convolution_tf32=True):
+    set_precision(convolution_tf32=convolution_tf32)
     # The optional CUDA Triton backend falls back to eager operators on MLU.
     sys.modules["triton"] = None
     full_load = os.environ.get("TIANYI_MLU_COMFY_FULL_LOAD") == "1"

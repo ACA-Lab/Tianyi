@@ -39,3 +39,12 @@
 +        return tuple(table.to(target) for table in frequencies)
 +
      if not isinstance(theta, list):
+--- a/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
++++ b/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
+@@ -5,0 +6 @@
++import os
+@@ -256,2 +257,4 @@
+             last_channel = sample[:, -1:, ...]
++            if sample.device.type == "mlu" and os.environ.get("TIANYI_MLU_LTX_LEGACY_VAE") == "1":
++                last_channel = last_channel.contiguous()
+             num_dims = sample.dim()
