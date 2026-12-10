@@ -814,6 +814,13 @@ ChenkinNoob XL v0.2 uses the same 100 prompts and GPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chenkinnoob_xl_v0_2
 ~~~
 
+MergeStove 2.5D uses the same 100 prompts and CPU seeds as A100.
+[MergeStove 2.5D inference](../../tianyi/platforms/MUXI_C500/mergestove_2_5d/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mergestove_2_5d
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
