@@ -11,11 +11,16 @@ from huggingface_hub import snapshot_download
 from tianyi.models.video_diffusion import read_requests
 
 
-def main():
+def generate(config_path, *, device="cuda", resolve_checkpoint=None):
     requests = read_requests(__doc__)
-    config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = MochiPipeline.from_pretrained(snapshot_download(**config["checkpoint"]))
-    pipe.enable_sequential_cpu_offload()
+    config = json.loads(config_path.read_text())
+    checkpoint = (
+        resolve_checkpoint(config)
+        if resolve_checkpoint
+        else snapshot_download(**config["checkpoint"])
+    )
+    pipe = MochiPipeline.from_pretrained(checkpoint)
+    pipe.enable_sequential_cpu_offload(device=device)
     pipe.enable_vae_tiling()
     for request in requests:
         generator = torch.Generator(device=config["generator_device"]).manual_seed(
@@ -23,7 +28,9 @@ def main():
         )
         with (
             torch.inference_mode(),
-            torch.autocast("cuda", torch.bfloat16, cache_enabled=False),
+            torch.autocast(
+                torch.device(device).type, torch.bfloat16, cache_enabled=False
+            ),
         ):
             frames = pipe(
                 prompt=request["prompt"], generator=generator, **config["sampling"]
@@ -34,4 +41,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    generate(Path(__file__).with_name("config.json"))
