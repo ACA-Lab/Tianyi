@@ -2517,11 +2517,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/modelscope142:/opt/tianyi/michelangelo/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/diffbir-v1/deps:/workspace)
         shift
         ;;
-    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z)
+    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf)
+        deps=/opt/tianyi/ooo-anima/deps:/opt/tianyi/ooo-anima/comfy:/opt/tianyi/anima/deps:/workspace
+        if [ "$1" = --comfy-z-image-gguf ]; then
+            deps=/opt/tianyi/comfy-ltx-gguf:$deps
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8
-            -e PYTHONPATH=/opt/tianyi/ooo-anima/deps:/opt/tianyi/ooo-anima/comfy:/opt/tianyi/anima/deps:/workspace)
+            -e PYTHONPATH="$deps")
         if [ "$1" = --ooo-anima ]; then
             runtime+=(--network host)
         else
