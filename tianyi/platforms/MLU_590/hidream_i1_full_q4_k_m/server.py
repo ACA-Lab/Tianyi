@@ -1,29 +1,11 @@
 """Run the two small UniPC coefficient solves on CPU for MLU590."""
 
-import torch
-
-from tianyi.platforms.MLU_590.comfy_unipc import install
+from tianyi.platforms.MLU_590.comfy_unipc import install, solve_on_cpu
 from tianyi.platforms.MLU_590.comfy_z_image_server import run
 
 
-def solve_coefficients(matrix, rhs):
-    if matrix.device.type != "mlu":
-        return torch.linalg.solve(matrix, rhs)
-    size = matrix.shape[0]
-    if (
-        matrix.shape != (size, size)
-        or size not in (1, 2, 3)
-        or rhs.shape != (size,)
-        or matrix.dtype != torch.float32
-        or rhs.dtype != torch.float32
-        or rhs.device != matrix.device
-    ):
-        raise ValueError("Expected a 1–3 dimensional FP32 UniPC coefficient system")
-    return torch.linalg.solve(matrix.cpu(), rhs.cpu()).to(rhs.device)
-
-
 def prepare_sampler():
-    install(solve_coefficients)
+    install(solve_on_cpu)
 
 
 if __name__ == "__main__":
