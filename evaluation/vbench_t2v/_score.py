@@ -98,6 +98,7 @@ def main(*, configure=None):
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--framewise-background", action="store_true")
     parser.add_argument("--omit-undefined-color", action="store_true")
+    parser.add_argument("--exclude-color", action="store_true")
     parser.add_argument("--dynamic-degree-dir", type=Path)
     args = parser.parse_args()
     output = Path("/outputs")
@@ -127,6 +128,9 @@ def main(*, configure=None):
     groups = annotations(fixtures, full_info)
     scores = {}
     for dim, pairs in groups.items():
+        if args.exclude_color and dim == "color":
+            scores[dim] = None
+            continue
         folder = work / dim
         folder.mkdir(exist_ok=True)
         rows = []

@@ -25,6 +25,7 @@ FRAMES = {
     "cogvideox_fun_v15_hps21": 85,
     "davinci_magihuman_fp8": 101,
     "drex_potat1": 16,
+    "echoshot": 119,
     "fast_hunyuan": 33,
     "fastwan22_ti2v_5b_fullattn": 121,
     "fastwan_qad_1_3b": 81,
@@ -63,6 +64,7 @@ FRAMES = {
 }
 
 METRICS = {
+    "echoshot": "vbench_macro_mean_15",
     "alice_t2v_14b_moe": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
     "bernini_r_1_3b_diffusers": "vbench_macro_mean_16_proxy_15prompts_1of5",
     "calcuis_mochi_fp8": "vbench_macro_mean_16dims_T2V_proxy_15prompts_25f_512sq_30step",
@@ -101,6 +103,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "cinescale_1_3b",
         "cogvideox_disney_3000",
         "davinci_magihuman_fp8",
+        "echoshot",
         "hunyuan_video15_480p_t2v",
         "ltx_2_19b",
         "ltxv_arcane_style",
@@ -149,6 +152,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             str(FRAMES[model]),
             *(["--device", "cpu"] if cpu_score else []),
             *(["--framewise-background"] if wan or metric else []),
+            *(["--exclude-color"] if model == "echoshot" else []),
             *(["--metric-name", metric] if metric else []),
         ],
         env=env,

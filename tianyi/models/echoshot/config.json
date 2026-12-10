@@ -26,5 +26,6 @@
     "sample_guide_scale": 5.0
   },
   "vbench_decoded_frames": 119,
-  "vbench_omit_undefined_color": true
+  "vbench_metric": "vbench_macro_mean_15",
+  "vbench_exclude_color": true
 }

@@ -76,7 +76,9 @@ def evaluate_variant(model, dest, options, *, variant=None):
         cmd.extend(["--expected-frames", str(frames)])
     if device := options.get("vbench_score_device"):
         cmd.extend(["--device", device])
-    if options.get("vbench_omit_undefined_color"):
+    if options.get("vbench_exclude_color"):
+        cmd.append("--exclude-color")
+    elif options.get("vbench_omit_undefined_color"):
         cmd.append("--omit-undefined-color")
     if options.get("vbench_background_frame_batch") == 1:
         cmd.append("--framewise-background")

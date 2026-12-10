@@ -2500,3 +2500,14 @@ RUN . /tmp/model-sources.env \
     && rm /tmp/model-sources.env /tmp/ultrashape-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         timm==0.9.16 torchdiffeq==0.2.5
+
+ARG ECHOSHOT_REVISION=792061cf16ec189920d6290f9158534860a0d454
+COPY echoshot-muxic500.patch /tmp/
+RUN root=/opt/tianyi/echoshot \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/JoHnneyWang/EchoShot/tar.gz/$ECHOSHOT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/generate.py' '*/models' '*/utils' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/echoshot-muxic500.patch \
+    && rm /tmp/echoshot-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        einops==0.8.2 ftfy==6.3.1 regex==2026.9.10

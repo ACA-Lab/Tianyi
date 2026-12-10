@@ -44,7 +44,7 @@ def prepare_source(source, work):
     return entry
 
 
-def main():
+def main(*, source_dir=None):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = hf_hub_download(**config["checkpoint"])
@@ -52,7 +52,11 @@ def main():
 
     with TemporaryDirectory(prefix="echoshot-") as directory:
         work = Path(directory)
-        entry = prepare_source(config["source"], work)
+        entry = (
+            prepare_source(config["source"], work)
+            if source_dir is None
+            else source_dir / "generate.py"
+        )
         generated = work / "videos"
         options = [
             arg
@@ -77,7 +81,7 @@ def main():
                     "--out_dir",
                     generated,
                 ],
-                cwd=work,
+                cwd=entry.parent,
                 check=True,
             )
             output = Path(request["output"])
