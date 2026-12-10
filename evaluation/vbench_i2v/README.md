@@ -349,3 +349,13 @@ clips on CPU across the ten VBench I2V dimensions.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_10eros_v1_gguf
 ```
+
+### Wan2.1 I2V 480p Q4_K_M on C500
+
+The evaluator uses the 15 official condition images and scores the 49-frame
+clips across the ten VBench I2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan21_i2v_480p_q4_k_m/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_480p_q4_k_m
+```

@@ -59,6 +59,7 @@ def main():
             "video_as_prompt_wan21_14b",
             "wan21_flf2v_q3_k_s",
             "wan21_fusionx_vace_fp8",
+            "wan21_i2v_480p_q4_k_m",
             "wan21_lightx2v_i2v_14b",
             "wan21_native_vace_1_3b",
             "wan22_fun_a14b_control",
