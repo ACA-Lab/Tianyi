@@ -466,3 +466,14 @@ the ten VBench I2V dimensions. [Inference setup](../../tianyi/platforms/MUXI_C50
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_eat
 ```
+
+### LTX-2 Hydraulic Press
+
+The C500 workflow generates one 121-frame clip at 576 × 320 and 24 fps for
+each frozen image–prompt pair. The scorer checks the frame count and averages
+the ten VBench I2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx2_hydraulic_press/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_hydraulic_press
+```

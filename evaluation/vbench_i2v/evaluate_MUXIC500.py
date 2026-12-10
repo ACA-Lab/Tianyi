@@ -36,6 +36,7 @@ def main():
             "ltx23_image_to_video",
             "ltx23_split_distilled",
             "ltx2_eat",
+            "ltx2_hydraulic_press",
             "ltx_audio_reactive",
             "ltx_10eros",
             "ltx_10eros_v1_gguf",
