@@ -425,3 +425,13 @@ condition images. The CPU evaluator reports all ten VBench I2V dimensions.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_orbit_shot
 ```
+
+### Wan2.2 I2V A14B Q6_K on C500
+
+The benchmark generates 81 frames for each of the 15 frozen A100 image and
+prompt pairs and scores all ten dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan22_i2v_a14b_q6_k/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_a14b_q6_k
+```
