@@ -2306,6 +2306,17 @@ RUN root=/opt/tianyi/sv3d \
         open-clip-torch==2.20.0 openai-clip==1.0.1 invisible-watermark==0.2.0 pywavelets==1.6.0 \
         fire==0.5.0 termcolor==2.5.0 imageio==2.37.0 ftfy==6.3.1
 
+ARG SAIL_RECON_REVISION=9045ec5ebe3f5b16af62376ee0782907532b5120
+COPY sail-recon-muxic500.patch sail_recon_masked_sdpa.py /tmp/
+RUN root=/opt/tianyi/sail-recon \
+    && source="sail-recon-$SAIL_RECON_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HKUST-SAIL/sail-recon/tar.gz/$SAIL_RECON_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" "$source/LICENSE.txt" "$source/sailrecon" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sail-recon-muxic500.patch \
+    && mv /tmp/sail_recon_masked_sdpa.py "$root/sailrecon/layers/masked_sdpa_c500.py" \
+    && rm /tmp/sail-recon-muxic500.patch
+
 ARG VISTA_REVISION=cc9821b4253ca7987c32757613d2fc2448fa9f5d
 COPY vista-muxic500.patch /tmp/
 RUN root=/opt/tianyi/vista \
