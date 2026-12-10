@@ -2842,3 +2842,23 @@ RUN identity=/opt/tianyi/ltx-best-face-id/nodes/BFSIdentityOverlap \
         curl -fsSL --retry 3 "$source/$file" -o "$identity/$file" || exit 1; \
     done \
     && printf 'from .ltx_identity_overlap import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS\n' > "$identity/__init__.py"
+
+ARG NAVA_REVISION=168117080cd5a5142b94c2cea9dc4719bc5c27ca
+COPY nava-a100.patch /tmp/
+RUN root=/opt/tianyi/nava \
+    && source="NAVA-$NAVA_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/ernie-research/NAVA/tar.gz/$NAVA_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/inference_nava.py" "$source/nava_src" \
+            "$source/NAVA_FP8" "$source/pe_src" "$source/README.md" "$source/pyproject.toml" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nava-a100.patch \
+    && cp -as /usr/local/lib/python3.10/dist-packages/torchvision "$root/torchvision" \
+    && sed -i 's/frame.pict_type = "NONE"/frame.pict_type = int(av.video.frame.PictureType.NONE)/' "$root/torchvision/io/video.py" \
+    && ln -s /opt/tianyi/comfyui/av /opt/tianyi/comfyui/av.libs /opt/tianyi/comfyui-0.37/torchaudio "$root/deps/" \
+    && ln -s /opt/tianyi/lightx2v/imageio /opt/tianyi/lightx2v/imageio_ffmpeg /opt/tianyi/lightx2v/ftfy /opt/tianyi/lightx2v/wcwidth "$root/deps/" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        aiohttp==3.13.2 yarl==1.22.0 attrs==26.1.0 multidict==6.7.0 aiosignal==1.4.0 \
+        aiohappyeyeballs==2.6.1 propcache==0.4.1 frozenlist==1.8.0 async-timeout==5.0.1 \
+        moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 soundfile==0.13.1 cffi==1.17.1 \
+        pycparser==2.22 opencv-python-headless==4.9.0.80 \
+    && rm /tmp/nava-a100.patch

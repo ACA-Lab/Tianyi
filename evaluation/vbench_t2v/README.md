@@ -548,3 +548,14 @@ frames per clip and computes the 16-dimension mean on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model bernini_r_mlx_bf16
 ```
+
+### NAVA on C500
+
+NAVA generates 145 frames with audio at 1280 × 704 and 24 fps for each
+frozen prompt. The evaluation uses the 16 official VBench dimensions and
+runs the four GRIT dimensions on CPU.
+[C500 inference](../../tianyi/platforms/MUXI_C500/nava/README.md)
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nava
+~~~
