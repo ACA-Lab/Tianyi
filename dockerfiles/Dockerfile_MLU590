@@ -2854,8 +2854,13 @@ RUN --mount=type=bind,source=pixeldit_MLU590.patch,target=/tmp/pixeldit_MLU590.p
     && root=/opt/tianyi/pixeldit && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/PixelDiT/tar.gz/$PIXELDIT_REVISION" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/pixdit_core' \
-          '*/c2i/src/diffusion.py' '*/c2i/configs/pix256_xl.yaml' \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/pixeldit_MLU590.patch
+          '*/c2i/src/diffusion.py' '*/c2i/configs/pix256_xl.yaml' '*/t2i' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/pixeldit_MLU590.patch \
+    && mkdir -p "$root/t2i-deps" \
+    && ln -s /opt/tianyi/hunyuan3d2/deps/transformers* /opt/tianyi/hunyuan3d2/deps/tokenizers* "$root/t2i-deps/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/t2i-deps" \
+        timm==1.0.30 pyrallis==0.3.1 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        termcolor==3.3.0 typing-inspect==0.9.0 mypy-extensions==1.1.0
 
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/kontext-tryon blend-modes==2.2.0

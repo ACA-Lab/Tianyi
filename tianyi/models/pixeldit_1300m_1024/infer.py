@@ -12,7 +12,7 @@ from tianyi.models.native_gemma_diffusion import load_gemma, write_requests
 from tianyi.models.video_diffusion import read_requests
 
 
-def main():
+def main(*, device="cuda"):
     requests = read_requests(__doc__)
     settings = json.loads(Path(__file__).with_name("config.json").read_text())
     yaml = (
@@ -28,7 +28,7 @@ def main():
     config.cfg_scale = settings["guidance"]
     config.negative_prompt = settings["negative_prompt"]
     source.set_env(config.seed, config.image_size)
-    source.device = "cuda"
+    source.device = device
     source.latent_size = config.image_size
     source.flow_shift = config.scheduler.flow_shift
     source.guidance_type = "classifier-free"
@@ -37,12 +37,13 @@ def main():
         settings["text_encoder"],
         config.negative_prompt,
         config.text_encoder.model_max_length,
+        device=device,
     )
     model = source.build_model(
         config.model.model,
         use_fp32_attention=config.model.get("fp32_attention", False),
         **source.model_init_config(config, latent_size=config.image_size),
-    ).to("cuda")
+    ).to(device)
     state = torch.load(hf_hub_download(**settings["checkpoint"]), map_location="cpu")[
         "state_dict"
     ]

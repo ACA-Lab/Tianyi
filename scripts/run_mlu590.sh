@@ -792,6 +792,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/apple-sharp/deps:/workspace)
         shift
         ;;
+    --pixeldit-t2i)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/pixeldit/t2i-deps:/opt/tianyi/pixeldit:/opt/tianyi/pixeldit/t2i:/workspace)
+        shift
+        ;;
     --pixeldit-xl-imagenet256)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0

@@ -39,3 +39,13 @@
 +        return torch.stack((a * c - b * s, a * s + b * c), dim=-1).flatten(3).type_as(x)
 +
 +    return rotate(xq), rotate(xk)
+--- a/pixdit_core/pixeldit_t2i.py
++++ b/pixdit_core/pixeldit_t2i.py
+@@ -236,2 +236,2 @@
+-        freqs = 1.0 / (self.text_rope_theta ** (torch.arange(0, head_dim, 2, device=device).float() / head_dim))
+-        positions = torch.arange(0, length, device=device).float().unsqueeze(1)
++        freqs = 1.0 / (self.text_rope_theta ** (torch.arange(0, head_dim, 2).float() / head_dim))
++        positions = torch.arange(0, length).float().unsqueeze(1)
+@@ -239 +239 @@
+-        freqs_cis = torch.polar(torch.ones_like(angles), angles)
++        freqs_cis = torch.view_as_real(torch.polar(torch.ones_like(angles), angles)).to(device)
