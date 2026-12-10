@@ -2,6 +2,7 @@
 
 import torch
 
+from tianyi.platforms.MLU_590.comfy_unipc import install
 from tianyi.platforms.MLU_590.comfy_z_image_server import run
 
 
@@ -21,24 +22,8 @@ def solve_coefficients(matrix, rhs):
     return torch.linalg.solve(matrix.cpu(), rhs.cpu()).to(rhs.device)
 
 
-class SamplerLinalg:
-    solve = staticmethod(solve_coefficients)
-
-    def __getattr__(self, name):
-        return getattr(torch.linalg, name)
-
-
-class SamplerTorch:
-    linalg = SamplerLinalg()
-
-    def __getattr__(self, name):
-        return getattr(torch, name)
-
-
 def prepare_sampler():
-    from comfy.extra_samplers import uni_pc
-
-    uni_pc.torch = SamplerTorch()
+    install(solve_coefficients)
 
 
 if __name__ == "__main__":
