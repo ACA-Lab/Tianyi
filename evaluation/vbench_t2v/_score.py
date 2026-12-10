@@ -99,6 +99,7 @@ def main(device="cuda"):
     parser.add_argument("--framewise-background", action="store_true")
     parser.add_argument("--clip-on-mlu", action="store_true")
     parser.add_argument("--dynamic-degree-dir", type=Path)
+    parser.add_argument("--cpu-dimensions", nargs="+", default=())
     args = parser.parse_args()
     output = Path("/outputs")
     work = output / "vbench"
@@ -145,7 +146,8 @@ def main(device="cuda"):
         info = work / (dim + "_official_info.json")
         info.write_text(json.dumps(rows, indent=2) + "\n")
         dest = work / ("out_" + dim)
-        judge_device = "cpu" if args.clip_on_mlu and dim not in CLIP else device
+        use_cpu = dim in args.cpu_dimensions or (args.clip_on_mlu and dim not in CLIP)
+        judge_device = "cpu" if use_cpu else device
         if dim in GRIT:
             judge_device = torch.device(judge_device)
         judge = VBench(judge_device, str(info), str(dest))

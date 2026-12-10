@@ -217,6 +217,7 @@ def run_text_workflow(
     prompt_key="text",
     format_prompt=str,
     encode=None,
+    server_module=None,
 ):
     parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -245,7 +246,10 @@ def run_text_workflow(
         if prepare_adapter:
             prepare_adapter(work, config)
         with comfy_server(
-            work, config["server_args"], legacy=config.get("legacy_comfy", False)
+            work,
+            config["server_args"],
+            legacy=config.get("legacy_comfy", False),
+            server_module=server_module,
         ) as server:
             for index, request in enumerate(requests):
                 graph[prompt_node]["inputs"][prompt_key] = config.get(

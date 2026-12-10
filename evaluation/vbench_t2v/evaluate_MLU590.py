@@ -30,6 +30,7 @@ RUNTIMES = {
     "krea_realtime_video_fp8": "--vbench-t2v-native-amt",
     "longcat_video": "--vbench-t2v-clip",
     "ltx23_post_apocalyptic": "--vbench-t2v",
+    "ltx23_transition_lora": "--vbench-t2v",
     "ltx23_vr_outpaint": "--vbench-t2v",
     "ltx2_camera_dolly_right": "--vbench-t2v",
     "ltx2_camera_jib_down": "--vbench-t2v",
@@ -160,14 +161,19 @@ def main():
         "--metric-name",
         config.get("vbench_metric", "vbench_macro_mean_16"),
     ]
-    if (
-        config.get("vbench_background_frame_batch") == 1
-        or RUNTIMES[args.model] != "--vbench-cpu"
-        or args.model == "t2v_turbo_vc2"
-    ) and args.model != "kairos_robot_distilled_480p":
+    frame_batch = config.get("vbench_background_frame_batch")
+    if frame_batch is None:
+        frame_batch = (
+            1
+            if RUNTIMES[args.model] != "--vbench-cpu" or args.model == "t2v_turbo_vc2"
+            else None
+        )
+    if frame_batch == 1 and args.model != "kairos_robot_distilled_480p":
         score.append("--framewise-background")
     if args.model in CLIP_ON_MLU:
         score.append("--clip-on-mlu")
+    if cpu_dimensions := config.get("vbench_cpu_dimensions"):
+        score.extend(("--cpu-dimensions", *cpu_dimensions))
     subprocess.run(score, env=env, check=True)
 
 
