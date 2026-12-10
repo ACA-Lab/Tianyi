@@ -430,3 +430,12 @@ encoded frames and scores the 16 VBench dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model infinite_zoom_mochi
 ```
+
+### FakeVace2.2 on C500
+
+FakeVace2.2 generates 81 frames per prompt. The evaluator averages the 16 VBench
+dimension scores on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/fakevace_22/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fakevace_22
+```
