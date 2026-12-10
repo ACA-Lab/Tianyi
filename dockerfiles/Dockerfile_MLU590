@@ -2099,6 +2099,16 @@ RUN --mount=type=bind,source=postercraft_MLU590.patch,target=/tmp/postercraft.pa
     && ln -s /opt/tianyi/multitalk/deps/diffusers* /opt/tianyi/multitalk/deps/transformers* \
         /opt/tianyi/multitalk/deps/tokenizers* /opt/tianyi/longcat-avatar/deps/accelerate* "$root/deps/"
 
+RUN --mount=type=bind,source=anyflow-diffusers038.patch,target=/tmp/anyflow.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/anyflow && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/NVlabs/AnyFlow/tar.gz/$ANYFLOW_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/far' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/anyflow.patch \
+    && ln -s /opt/tianyi/multitalk/deps/diffusers* /opt/tianyi/multitalk/deps/transformers* \
+        /opt/tianyi/multitalk/deps/tokenizers* /opt/tianyi/vace-preview/deps/ftfy* \
+        /opt/tianyi/vace-preview/deps/wcwidth* "$root/deps/"
+
 RUN root=/opt/tianyi/flux-diffusers036 && mkdir -p "$root" \
     && ln -s /opt/tianyi/multitalk/deps/diffusers* /opt/tianyi/ltx/peft* \
         /opt/tianyi/wan22-a14b-int8/accelerate* /opt/tianyi/wan22-a14b-int8/transformers* \

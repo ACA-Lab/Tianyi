@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIMES = {
     "alice_t2v_14b_moe": "--vbench-t2v-native-warp",
+    "anyflow_wan_13b": "--vbench-cpu",
     "animate_lcm": "--vbench-cpu",
     "animatediff_lora_pan_left": "--vbench-t2v",
     "animatediff_lora_pan_right": "--vbench-cpu",
