@@ -1,0 +1,7 @@
+--- a/humo/generate_1_7B.py
++++ b/humo/generate_1_7B.py
+@@ -555,0 +556,4 @@
++        from tianyi.platforms.MUXI_C500.humo_1_7b.noise import match_initial_noise
++
++        match_initial_noise(noise[0], seed_g)
++

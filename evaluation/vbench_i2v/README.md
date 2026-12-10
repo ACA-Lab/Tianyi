@@ -168,6 +168,12 @@ Remade Super Saiyan uses the 15 original image and prompt pairs. The launcher pr
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_super_saiyan
 ```
 
+HuMo conditions each of the 15 image and prompt pairs on the author's demo audio. The CPU evaluator scores all ten dimensions on the 97-frame clips. [HuMo 1.7B inference](../../tianyi/platforms/MUXI_C500/humo_1_7b/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model humo_1_7b
+```
+
 LTX-2.3 ICEdit Insight turns each of the 15 reference images into a lossless control video and scores the 17-frame outputs across all ten dimensions. [LTX-2.3 ICEdit Insight inference](../../tianyi/platforms/MUXI_C500/ltx23_iced_insight/README.md)
 
 ```sh

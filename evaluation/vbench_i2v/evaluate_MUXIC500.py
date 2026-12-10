@@ -21,6 +21,7 @@ def main():
             "bullerwins_wan22_i2v_a14b_q3_k_s",
             "cogvideox_camera_motion",
             "fancyvideo_i2v",
+            "humo_1_7b",
             "hunyuan_video15_720p_i2v_q4_k_s",
             "ltx097_depth_control",
             "ltx23_distilled_diffusers_i2v",

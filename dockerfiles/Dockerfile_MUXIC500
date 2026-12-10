@@ -163,6 +163,23 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transfo
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 COPY qwen_edit_sitecustomize.py /opt/tianyi/qwen-edit-sdpa/sitecustomize.py
 
+ARG HUMO_REVISION=845f44736e21be93aa5d8cf406b6eb01af9bff67
+COPY humo-audio-import.patch humo-muxic500.patch /tmp/
+RUN root=/opt/tianyi/humo \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Phantom-video/HuMo/tar.gz/$HUMO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/humo' '*/examples/audio1.wav' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/humo-audio-import.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/humo-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        librosa==0.10.2.post1 soundfile==0.12.1 soxr==0.5.0.post1 \
+        numba==0.61.2 llvmlite==0.44.0 scipy==1.15.3 numpy==1.26.4 scikit-learn==1.7.2 joblib==1.4.2 \
+        audioread==3.0.1 decorator==4.4.2 pooch==1.8.2 lazy-loader==0.4 msgpack==1.1.0 cffi==1.17.1 \
+        pycparser==2.22 threadpoolctl==3.6.0 platformdirs==4.3.8 moviepy==1.0.3 proglog==0.1.12 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 matplotlib==3.10.9 contourpy==1.3.2 \
+        cycler==0.12.1 fonttools==4.61.1 kiwisolver==1.4.9 pyparsing==3.2.5 python-dateutil==2.9.0.post0 \
+    && rm /tmp/humo-audio-import.patch /tmp/humo-muxic500.patch
+
 COPY video-sources.env fancyvideo_sdpa.py /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/fancyvideo-i2v \
