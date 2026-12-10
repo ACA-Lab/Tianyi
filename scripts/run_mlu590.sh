@@ -2033,6 +2033,13 @@ case "${1:-}" in
             -e TIANYI_MLU_WAN_PUSH_IN=1)
         shift
         ;;
+    --comfy-qwen-light-migration)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=0
+            -e TIANYI_MLU_LIGHT_MIGRATION=1 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
+            -e PYTHONPATH=/opt/tianyi/flux2:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --comfy-qwen-rebalance)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
             -e TIANYI_MLU_QWEN_REBALANCE=1)

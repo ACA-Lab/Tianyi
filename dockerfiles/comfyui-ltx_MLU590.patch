@@ -153,7 +153,7 @@
 
 @@ -2041,6 +2069,8 @@
  def supports_fp64(device=None):
-+    if flux_gguf and is_mlu() and (device is None or is_device_type(device, "mlu")):
++    if (flux_gguf or os.environ.get("TIANYI_MLU_LIGHT_MIGRATION") == "1") and is_mlu() and (device is None or is_device_type(device, "mlu")):
 +        return False
      if (device is not None and is_device_mps(device)) or mps_mode():
          return False
