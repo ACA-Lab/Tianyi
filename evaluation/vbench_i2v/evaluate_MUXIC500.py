@@ -44,6 +44,7 @@ def main():
             "remade_super_saiyan",
             "remade_painting",
             "remade_puppy",
+            "skyreels_v1_hunyuan_i2v",
             "skyreels_v2_i2v_540p_q3_k_s",
             "stable_video_diffusion_img2vid",
             "stable_video_diffusion_xt",
@@ -77,6 +78,7 @@ def main():
         "ltxv_097_dev_q4_k_m",
         "matrix_game_3",
         "remade_deflate",
+        "skyreels_v1_hunyuan_i2v",
         "skyreels_v2_i2v_540p_q3_k_s",
         "wan21_lightx2v_i2v_14b",
     }

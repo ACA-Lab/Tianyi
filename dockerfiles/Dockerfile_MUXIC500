@@ -244,6 +244,24 @@ RUN root=/opt/tianyi/hunyuanportrait \
         omegaconf==2.4.0 antlr4-python3-runtime==4.9.3 onnxruntime==1.20.1 \
         coloredlogs==15.0.1 humanfriendly==10.1 flatbuffers==25.12.19
 
+COPY video-sources.env skyreels-v1-checkpoints.patch skyreels-v1-para-i2v.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/skyreels-v1 \
+    && mkdir -p "$root/diffusers-source" "$root/para" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/SkyReels-V1/tar.gz/$SKYREELS_V1_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/skyreelsinfer' '*/LICENSE.txt' '*/Notice.txt' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Howe2018/ParaAttention/tar.gz/$SKYREELS_PARA_REVISION" \
+        | tar -xz -C "$root/para" --strip-components=2 --wildcards '*/src/para_attn' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/huggingface/diffusers/tar.gz/$SKYREELS_V1_DIFFUSERS_REVISION" \
+        | tar -xz -C "$root/diffusers-source" --strip-components=1 --wildcards '*/src/diffusers' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/skyreels-v1-checkpoints.patch \
+    && patch --fuzz=0 -p1 -d "$root/para" < /tmp/skyreels-v1-para-i2v.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==1.1.1 transformers==4.46.3 tokenizers==0.20.3 torchao==0.7.0 nvtx==0.2.10 \
+    && ln -s /opt/tianyi/ltx23/imageio /opt/tianyi/ltx23/imageio-2.37.4.dist-info "$root/" \
+    && ln -s /opt/tianyi/hunyuanportrait/deps/imageio_ffmpeg* "$root/" \
+    && rm /tmp/video-sources.env /tmp/skyreels-v1-checkpoints.patch /tmp/skyreels-v1-para-i2v.patch
+
 ARG MAGIHUMAN_REVISION=209209b7086eba2020c5439265221495a8357322
 COPY magihuman-fp8-a100.patch /tmp/
 RUN root=/opt/tianyi/magihuman-fp8 \

@@ -87,6 +87,14 @@ ATI applies the official fish trajectory to all 15 reference images, with the sa
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ati
 ```
 
+SkyReels V1 Hunyuan I2V generates 49 frames for each reference image. The
+shared C500 image uses two cards for inference and scores the ten dimensions
+on CPU. [SkyReels V1 inference](../../tianyi/platforms/MUXI_C500/skyreels_v1_hunyuan_i2v/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model skyreels_v1_hunyuan_i2v
+```
+
 CogVideoX1.5 Prompt Camera Motion applies its camera adapter to the same 15 image and prompt pairs, with bicubic conditioning and 81 frames per clip. Its ten VBench judges run on CPU on both platforms.
 
 ```sh
