@@ -3408,6 +3408,13 @@ efa73004c6a00bec63a4980ce3411553374a49327d336e97c3042c48ded5ba71 pipelines/flux/
 SOURCES
 INSTALL
 
+RUN root=/opt/tianyi/cogvideox-i2v && mkdir -p "$root" \
+    && cp -a /opt/tianyi/hunyuan3d2/deps/diffusers "$root/" \
+    && ln -s /opt/tianyi/multitalk/deps/imageio* "$root/" \
+    && embeddings="$root/diffusers/models/embeddings.py" \
+    && printf '%s  %s\n' 423b06e07a34f5fc4d7789597252d823b2ccae26bae9fb827bd349d03eafc215 "$embeddings" | sha256sum -c - \
+    && sed -i 's@theta \*\* (torch.arange(0, dim, 2, dtype=freqs_dtype, device=pos.device) / dim)@torch.tensor(theta, dtype=freqs_dtype, device=pos.device) ** (torch.arange(0, dim, 2, dtype=freqs_dtype, device=pos.device) / dim)@' "$embeddings"
+
 RUN root=/opt/tianyi/qwen-image-2512-lightning && mkdir -p "$root" \
     && ln -s /opt/tianyi/hunyuan3d2/deps/accelerate* /opt/tianyi/boogu-fp8/huggingface_hub* "$root/"
 
