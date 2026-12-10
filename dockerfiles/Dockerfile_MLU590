@@ -3389,6 +3389,16 @@ RUN root=/opt/tianyi/hidream-o1-t2i \
         "$deps"/accelerate* "$deps"/tokenizers* "$deps"/safetensors* \
         "$deps"/huggingface_hub* "$deps"/einops* "$deps"/PIL "$deps"/pillow* "$root/"
 
+RUN root=/opt/tianyi/hidream-o1-fp8 \
+    && deps=/opt/tianyi/spatialedit/deps \
+    && mkdir -p "$root" \
+    && cp -a /opt/tianyi/hidream-o1/models "$root/" \
+    && sed -i 's/"use_flash_attn": True,/"use_flash_attn": False,/' "$root/models/pipeline.py" \
+    && sed -i 's/@check_model_inputs()$/@check_model_inputs/; /^from tianyi.platforms.MLU_590.hidream_o1_image.mlu_attention /d' \
+        "$root/models/qwen3_vl_transformers.py" \
+    && ln -s "$deps"/transformers* "$deps"/numpy* \
+        /opt/tianyi/boogu-fp8/huggingface_hub* "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
 RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \

@@ -2820,6 +2820,13 @@ case "${1:-}" in
             -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
+    --hidream-o1-fp8)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e FA_VERSION=auto -e USE_BF16_ROPE=0 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/hidream-o1-fp8:/opt/tianyi/hidream-o1-t2i:/workspace)
+        shift
+        ;;
     --hidream-o1|--hidream-o1-t2i)
         packages=/opt/tianyi/pid/deps:/opt/tianyi/flux2
         if [ "$1" = --hidream-o1-t2i ]; then

@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from tianyi.platforms.MLU_590.hidream_o1 import run_bf16
+from tianyi.platforms.MLU_590.hidream_o1 import run
 
 if __name__ == "__main__":
-    run_bf16(
+    run(
         Path(__file__).resolve().parents[3] / "models/hidream_o1_dev_2604/config.json",
         __doc__,
     )
