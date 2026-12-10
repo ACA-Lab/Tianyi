@@ -336,3 +336,10 @@ Kairos 4B Pretrained and Kairos Robot 4B Distilled each generate 81 frames at 16
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model kairos_pretrained_480p
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model kairos_robot_distilled_480p
 ```
+
+DREX Potat1 generates a 16-frame clip at 8 fps from each of the 15 frozen prompts.
+The evaluator reports the average of all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model drex_potat1
+```

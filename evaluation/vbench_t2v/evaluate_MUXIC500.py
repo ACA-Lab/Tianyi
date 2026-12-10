@@ -24,6 +24,7 @@ FRAMES = {
     "cogvideox_fun_v15_5b_inp": 53,
     "cogvideox_fun_v15_hps21": 85,
     "davinci_magihuman_fp8": 101,
+    "drex_potat1": 16,
     "fast_hunyuan": 33,
     "fastwan22_ti2v_5b_fullattn": 121,
     "fastwan_qad_1_3b": 81,
