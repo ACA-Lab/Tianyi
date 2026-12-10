@@ -2444,3 +2444,21 @@ RUN root=/opt/tianyi/matrix-game-3 \
         pytz==2026.3.post1 tzdata==2026.4 trimesh==4.6.8 \
     && rm -r "$root/.git" \
     && rm /tmp/matrix-game-3-a100.patch /tmp/matrix-game-3-muxic500.patch
+
+ARG HUMMINGBIRD_REVISION=cef62066c1d4ddc7475518d5d10a5abb48ddefc2
+RUN root=/opt/tianyi/hummingbird && mkdir -p "$root" \
+    && source="Hummingbird-$HUMMINGBIRD_REVISION" \
+    && turbo="$source/t2v/acceleration/t2v-turbo" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AMD-AGI/Hummingbird/tar.gz/$HUMMINGBIRD_REVISION" -o /tmp/hummingbird.tgz \
+    && tar -xzf /tmp/hummingbird.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/NOTICES" \
+        "$source/t2v/configs/inference_t2v_512_v2.0_distil_09B.yaml" \
+        "$turbo/lvdm" "$turbo/pipeline" "$turbo/scheduler" "$turbo/utils" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/pytorch/vision/v0.21.0/torchvision/io/video.py" \
+        -o "$root/torchvision_video.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        open-clip-torch==2.24.0 timm==0.9.16 pytorch-lightning==2.2.4 torchmetrics==1.4.3 \
+        lightning-utilities==0.11.8 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        kornia==0.7.4 kornia-rs==0.1.14 ftfy==6.3.1 wcwidth==0.2.13 \
+        av==13.1.0 opencv-python-headless==4.11.0.86 \
+    && rm /tmp/hummingbird.tgz

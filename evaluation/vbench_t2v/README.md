@@ -314,3 +314,11 @@ on the same 15 prompts. The scorer reports all 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model anyflow_far_wan_13b
 ```
+
+[AMD Hummingbird T2V](../../tianyi/platforms/MUXI_C500/amd_hummingbird_t2v/README.md)
+generates 26 frames at 8 fps for each of the 15 prompts. The CPU scorer
+evaluates all 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model amd_hummingbird_t2v
+```
