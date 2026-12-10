@@ -849,6 +849,13 @@ BracingEvoMix v1 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bracing_evo_mix_v1
 ~~~
 
+LittleStepMix v1 uses the same 100 prompts and CPU seeds as A100.
+[LittleStepMix v1 inference](../../tianyi/platforms/MUXI_C500/little_step_mix_v1/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model little_step_mix_v1
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
