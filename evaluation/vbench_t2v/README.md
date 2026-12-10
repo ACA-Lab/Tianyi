@@ -378,3 +378,14 @@ score is **0.721555**.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model moviigen_1_1_q4_k_m
 ```
+
+### Wan2.2 Kinestasis on C500
+
+The evaluator generates 49-frame clips for the frozen 15 prompts and scores
+all 16 VBench T2V dimensions on CPU. The archived C500 score was **0.684939**
+and the A100 score was **0.682324**.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan22_kinestasis_lora/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_kinestasis_lora
+```
