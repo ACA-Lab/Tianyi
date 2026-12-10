@@ -1326,3 +1326,13 @@ CPU detector. [Inference setup](../../tianyi/platforms/MUXI_C500/z_image_distill
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_distilled_lucis
 ```
+
+### OpenFLUX.1 FP8 on C500
+
+OpenFLUX.1 FP8 evaluates the frozen 100 prompts at 1024 × 1024 with the
+same graph, negative prompt and seeds as A100.
+[OpenFLUX.1 inference](../../tianyi/platforms/MUXI_C500/openflux_1_fp8/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openflux_1_fp8
+```

@@ -311,6 +311,7 @@ def main():
             "openfree_flux_pierre_auguste_renoir",
             "openfree_flux_president_k_dj",
             "openfree_flux_string_sandal",
+            "openflux_1_fp8",
             "openjourney",
             "openjourney_lora",
             "openjourney_v4",
