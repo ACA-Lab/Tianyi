@@ -36,6 +36,8 @@
       "sha256": "628c9998b613391f193eb67ff68da9667d75f492911e4eb3decf23460a158c38"
     }
   ],
+  "vbench_i2v_expected_frames": 33,
+  "vbench_i2v_score_device": "cpu",
   "legacy_server": true,
   "server_args": [
     "--front-end-root",

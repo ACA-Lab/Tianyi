@@ -36,6 +36,7 @@ def main():
             "remade_crush",
             "remade_deflate",
             "remade_electrify",
+            "remade_laughing",
             "seine",
             "remade_super_saiyan",
             "remade_painting",

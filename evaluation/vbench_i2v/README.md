@@ -168,6 +168,12 @@ Remade Super Saiyan uses the 15 original image and prompt pairs. The launcher pr
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_super_saiyan
 ```
 
+Remade Laughing generates 33 frames at 480 × 480 and 16 fps for each of the 15 image and prompt pairs. The CPU evaluator scores all ten dimensions. [Remade Laughing inference](../../tianyi/platforms/MUXI_C500/remade_laughing/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_laughing
+```
+
 Remade Puppy produces 49 frames at 832 × 480 and 16 fps. Both platforms add the same author trigger for inference and score the clips against the 15 original VBench-I2V prompts on CPU. [Remade Puppy inference](../../tianyi/platforms/MUXI_C500/remade_puppy/README.md)
 
 ```sh
