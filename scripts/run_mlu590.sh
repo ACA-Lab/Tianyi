@@ -2181,7 +2181,7 @@ case "${1:-}" in
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e PYTHONPATH=/opt/tianyi/vace-preview/vace:/opt/tianyi/vace-preview:/opt/tianyi/vace-preview/deps:/opt/tianyi/imgedit:/workspace)
+            -e PYTHONPATH=/opt/tianyi/vace-preview/vace:/opt/tianyi/vace-preview:/opt/tianyi/vace-preview/deps:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
     --imgedit-native)
@@ -2536,10 +2536,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/modelscope142:/opt/tianyi/michelangelo/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/diffbir-v1/deps:/workspace)
         shift
         ;;
-    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf|--comfy-z-image-gguf-full-load|--comfy-native-gguf|--comfy-native-gguf-full-load|--comfy-krea-hd|--comfy-wan-fusionix)
+    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf|--comfy-z-image-gguf-full-load|--comfy-native-gguf|--comfy-native-gguf-full-load|--comfy-krea-hd|--comfy-wan-fusionix|--comfy-wan-bernini)
         deps=/opt/tianyi/ooo-anima/deps:/opt/tianyi/ooo-anima/comfy:/opt/tianyi/anima/deps:/workspace
         if [[ "$1" == --comfy-*-gguf* ]]; then
             deps=/opt/tianyi/comfy-ltx-gguf:$deps
+        fi
+        if [ "$1" = --comfy-wan-bernini ]; then
+            deps=/opt/tianyi/video-encoder:$deps
         fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -2548,8 +2551,12 @@ case "${1:-}" in
         if [ "$1" = --ooo-anima ]; then
             runtime+=(--network host)
         else
+            cnnl_tf32=1
+            if [ "$1" = --comfy-wan-bernini ]; then
+                cnnl_tf32=0
+            fi
             runtime+=(-e TIANYI_COMFY_ROOT=/opt/tianyi/ooo-anima/comfy
-                -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false)
+                -e TORCH_ALLOW_TF32_CNNL_OVERRIDE="$cnnl_tf32" -e TOKENIZERS_PARALLELISM=false)
             if [[ "$1" == --comfy-beyond-reality-z || "$1" == --comfy-*-gguf-full-load ]]; then
                 runtime+=(-e TIANYI_MLU_COMFY_FULL_LOAD=1)
             fi

@@ -2000,7 +2000,9 @@ RUN --mount=type=bind,source=vace-preview_MLU590.patch,target=/tmp/vace-preview_
     && patch --fuzz=0 -p1 -d "$root" < /tmp/vace-preview_MLU590.patch \
     && mkdir "$root/deps" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
-        ftfy==6.3.1 wcwidth==0.2.14 imageio==2.37.4 imageio-ffmpeg==0.6.0
+        ftfy==6.3.1 wcwidth==0.2.14 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/video-encoder \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0
 
 RUN --mount=type=bind,from=puffin_source,source=/puffin.tgz,target=/tmp/puffin.tgz \
     --mount=type=bind,source=puffin-understanding.patch,target=/tmp/puffin-understanding.patch \

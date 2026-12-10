@@ -302,6 +302,7 @@ def run_image_workflow(
     *,
     image_node,
     load_workflow=None,
+    resolve_weight=download_weight,
     prompt_node,
     control_node=None,
     format_prompt=str,
@@ -334,7 +335,10 @@ def run_image_workflow(
     with TemporaryDirectory(prefix="ltx-") as tmp:
         work = Path(tmp)
         prepare_workspace(
-            work, config["models"], custom_nodes=config.get("custom_nodes")
+            work,
+            config["models"],
+            resolve_weight,
+            custom_nodes=config.get("custom_nodes"),
         )
         if "reference_audio" in config:
             audio = config["reference_audio"]
