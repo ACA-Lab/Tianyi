@@ -2824,3 +2824,12 @@ RUN root=/opt/tianyi/digit \
         pytorch-lightning==1.9.5 torchmetrics==0.6.0 lightning-utilities==0.15.2 timm==1.0.12 \
         pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 \
     && rm -rf /tmp/digit-build /tmp/digit-fairseq /tmp/digit-sample-seed.patch /tmp/digit-muxic500.patch
+
+COPY model-sources.env ideogram4-checkpoints.patch ideogram4-muxic500.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/ideogram4 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ideogram-oss/ideogram4/tar.gz/$IDEOGRAM4_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/src' '*/LICENSE.md' '*/model_licenses' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/ideogram4-checkpoints.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/ideogram4-muxic500.patch \
+    && rm /tmp/model-sources.env /tmp/ideogram4-checkpoints.patch /tmp/ideogram4-muxic500.patch

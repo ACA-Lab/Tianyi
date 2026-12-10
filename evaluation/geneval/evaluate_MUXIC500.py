@@ -30,6 +30,7 @@ def main():
         required=True,
         choices=(
             "a_certain_model",
+            "ideogram_4_arcane_lora",
             "a_certainty",
             "absolute_reality_v1_8_1",
             "anime_detailer_xl_lora",
@@ -586,6 +587,7 @@ def evaluate(
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "ideogram_4_arcane_lora",
         "analog_diffusion",
         "artstation_diffusion",
         "china_chic_illustration",

@@ -1385,3 +1385,13 @@ steps, 1184 × 880 dimensions and seed sequence as A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_merged
 ```
+
+### Ideogram 4 Arcane Style LoRA on C500
+
+The evaluator runs the first 100 GenEval prompts at 512 × 512 with seeds
+42–141 and scores the generated images on C500.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ideogram_4_arcane_lora/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ideogram_4_arcane_lora
+```
