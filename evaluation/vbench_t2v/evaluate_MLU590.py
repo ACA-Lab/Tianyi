@@ -11,6 +11,7 @@ RUNTIMES = {
     "alice_t2v_14b_moe": "--vbench-t2v-native-warp",
     "animate_lcm": "--vbench-cpu",
     "animatediff_lora_pan_left": "--vbench-t2v",
+    "animatediff_lora_v1_5_3": "--vbench-cpu",
     "animatediff_lora_zoom_in": "--vbench-t2v",
     "animatediff_lora_zoom_out": "--vbench-t2v",
     "bernini_r_1_3b": "--vbench-t2v",
