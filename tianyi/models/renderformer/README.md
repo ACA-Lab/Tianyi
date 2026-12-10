@@ -2,8 +2,12 @@
 
 RenderFormer generates a scene-linear RGB image from an HDF5 scene at 256 × 256 using FP16 on one A100. [Author source](https://github.com/microsoft/renderformer/tree/c51f87083d0eebb806803fe32a357b8d9aefb085) · [Checkpoint and settings](config.json)
 
+Example input · [cube-studio.h5](cube-studio.h5)
+
+The example places a synthetic cube on a plane under a triangular area light.
+
 ```bash
-bash tianyi/models/renderformer/run.sh --scene /outputs/scene.h5 --output-dir /outputs/rendered
+bash tianyi/models/renderformer/run.sh --scene /workspace/tianyi/models/renderformer/cube-studio.h5 --output-dir /outputs/rendered
 python3 evaluation/renderformer_hdr/evaluate.py
 ```
 
