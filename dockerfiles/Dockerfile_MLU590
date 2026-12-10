@@ -2010,15 +2010,38 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/f
     huggingface-hub==0.36.2 peft==0.21.0 transformers==4.57.1 \
     && rm /opt/tianyi/fastmochi-nf4/bitsandbytes/libbitsandbytes_*.so
 
-RUN --mount=type=bind,source=wan22-ti2v-unipc_MLU590.patch,target=/tmp/wan22-ti2v-unipc.patch \
+RUN --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/unipc-cpu-coefficients.patch \
     root=/opt/tianyi/wan22-ti2v-diffusers && mkdir -p "$root" \
     && cp -a /opt/tianyi/wan-vace/diffusers /opt/tianyi/wan-vace/diffusers-0.38.0.dist-info "$root/" \
     && printf '%s  %s\n' 5bfe1dcf55ebea6dbbf624d3af676b2529b81fbcaf493150d562ec9e1aba3872 \
         "$root/diffusers/schedulers/scheduling_unipc_multistep.py" | sha256sum -c - \
-    && patch --fuzz=0 -d "$root" -p1 < /tmp/wan22-ti2v-unipc.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/unipc-cpu-coefficients.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         accelerate==1.15.0 huggingface-hub==0.36.2 numpy==1.26.4 safetensors==0.7.0 \
         sentencepiece==0.2.0 tokenizers==0.22.2 transformers==4.57.1
+
+RUN --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/unipc-cpu-coefficients.patch \
+    root=/opt/tianyi/asymflux2-klein && mkdir -p "$root" \
+    && cp -a /opt/tianyi/pid/deps/diffusers /opt/tianyi/pid/deps/diffusers-0.39.0.dist-info "$root/" \
+    && printf '%s  %s\n' 5bfe1dcf55ebea6dbbf624d3af676b2529b81fbcaf493150d562ec9e1aba3872 \
+        "$root/diffusers/schedulers/scheduling_unipc_multistep.py" | sha256sum -c - \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/unipc-cpu-coefficients.patch \
+    && curl -fsSL --retry 3 --max-time 120 \
+        "https://codeload.github.com/Lakonik/LakonLab/tar.gz/d62218dd448d84d6e0b8e194912e452a3e1d22f8" -o /tmp/lakonlab.tgz \
+    && curl -fsSL --retry 3 --max-time 120 \
+        "https://codeload.github.com/open-mmlab/mmcv/tar.gz/4c01b026f0afa5a91a5f54aea313788da1e40f95" -o /tmp/asymflux-mmcv.tgz \
+    && printf '%s\n' \
+        'e8d16c78aea187ad887aee285ecab21bcf302a4171f09b305eff0465882cef74  /tmp/lakonlab.tgz' \
+        '06429150a46d08d487b2dc52519bf6728d7fe15497272d4513caa4abdafa1842  /tmp/asymflux-mmcv.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/lakonlab.tgz -C "$root" --strip-components=1 --wildcards '*/lakonlab' '*/LICENSE' \
+    && tar -xzf /tmp/asymflux-mmcv.tgz -C "$root" --strip-components=1 --wildcards '*/mmcv' \
+    && rm /tmp/lakonlab.tgz /tmp/asymflux-mmcv.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        addict==2.4.0 bitsandbytes==0.49.2 boto3==1.40.56 botocore==1.40.56 einops==0.8.1 \
+        huggingface-hub==1.5.0 imageio==2.37.2 jmespath==1.0.1 lpips==0.1.4 markdown-it-py==4.2.0 \
+        mdurl==0.1.2 numpy==1.26.4 Pillow==11.0.0 platformdirs==4.9.4 pygments==2.21.0 regex==2025.11.3 \
+        rich==14.2.0 s3transfer==0.14.0 safetensors==0.8.0 shellingham==1.5.4 timm==1.0.26 tokenizers==0.22.2 \
+        transformers==5.8.1 typer==0.27.3 yapf==0.43.0
 
 RUN --mount=type=bind,from=puffin_source,source=/puffin.tgz,target=/tmp/puffin.tgz \
     --mount=type=bind,source=puffin-understanding.patch,target=/tmp/puffin-understanding.patch \
