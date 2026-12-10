@@ -9,6 +9,7 @@ from pathlib import Path
 from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 FRAMES = {
+    "aidealab_videojp": 48,
     "amd_hummingbird_t2v": 26,
     "alice_t2v_14b_moe": 81,
     "animatediff_lightning_8step": 16,
@@ -96,6 +97,7 @@ METRICS = {
 def evaluate_variant(model, output, score_only, variant=None):
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = model in {
+        "aidealab_videojp",
         "amd_hummingbird_t2v",
         "alice_t2v_14b_moe",
         "animatediff_lightning_8step",

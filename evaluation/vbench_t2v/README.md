@@ -359,3 +359,11 @@ using CPU for the C500 evaluation.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model open_sora_plan_v13
 ```
+
+AIdeaLab-VideoJP generates 48-frame videos for the fixed 15 VBench prompts.
+The C500 evaluator scores the 16 dimensions on CPU.
+[C500 VideoJP inference](../../tianyi/platforms/MUXI_C500/aidealab_videojp/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model aidealab_videojp
+```
