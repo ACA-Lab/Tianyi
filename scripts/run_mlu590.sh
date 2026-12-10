@@ -66,6 +66,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit:/opt/tianyi/animate-lcm:/workspace)
         shift
         ;;
+    --animatelcm-i2v)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES= -e ENABLE_FALLBACK_TO_CPU=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/animatelcm-i2v/deps:/opt/tianyi/animatelcm-i2v:/workspace)
+        shift
+        ;;
     --magictime)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1

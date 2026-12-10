@@ -3326,6 +3326,20 @@ RUN root=/opt/tianyi/animate-lcm && mkdir -p "$root" \
     && ln -s /opt/tianyi/flux2/accelerate /opt/tianyi/flux2/accelerate-*.dist-info \
         /opt/tianyi/wan21-vae/imageio* /opt/tianyi/liveportrait/deps/imageio_ffmpeg* "$root/"
 
+RUN --mount=type=bind,source=animatelcm-safetensors.patch,target=/tmp/animatelcm-safetensors.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/animatelcm-i2v \
+    && source="AnimateLCM-$ANIMATELCM_REVISION/animatelcm_sd15" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/G-U-N/AnimateLCM/tar.gz/$ANIMATELCM_REVISION" \
+        | tar -xz -C "$root" --strip-components=2 "$source/animatelcm" "$source/configs/inference-i2v.yaml" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/animatelcm-safetensors.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.11.1 transformers==4.25.1 tokenizers==0.21.4 huggingface-hub==0.11.1 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
+    && sed -i 's/require_version_core(deps\[pkg\])/require_version_core("tokenizers==0.21.4" if pkg == "tokenizers" else deps[pkg])/' \
+        "$root/deps/transformers/dependency_versions_check.py"
+
 ARG COSMOS_H_SURGICAL_REVISION=4f1d80a9c41682ee16e7e5361484b7a2deeb6d02
 RUN --mount=type=bind,source=cosmos-h-surgical_MLU590.patch,target=/tmp/cosmos-h-surgical.patch \
     root=/opt/tianyi/cosmos-h-surgical \
