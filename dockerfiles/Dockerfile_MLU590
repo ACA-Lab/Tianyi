@@ -1817,6 +1817,8 @@ RUN --mount=type=bind,from=qwen_edit_packages,source=/opt/tianyi/qwen-edit-light
     && "$MLU_PYTHON" -m py_compile "$root/pid/_src/inference/from_clean.py" \
     && mkdir -p /opt/tianyi/flux-layout \
     && ln -s /opt/tianyi/pid/deps/diffusers /opt/tianyi/pid/deps/diffusers-0.39.0.dist-info /opt/tianyi/flux-layout/ \
+    && mkdir -p /opt/tianyi/flux2-klein-fp8 \
+    && ln -s /opt/tianyi/imgedit/peft /opt/tianyi/imgedit/peft-0.21.0.dist-info /opt/tianyi/flux2-klein-fp8/ \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qwen-controlnet-union \
         accelerate==1.13.0 \
     && root=/opt/tianyi/mapanything && mkdir -p "$root/dinov2" \

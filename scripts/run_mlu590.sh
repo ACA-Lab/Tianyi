@@ -1711,6 +1711,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/anyline/src:/opt/tianyi/comfy-ltx:/opt/tianyi/liveportrait/deps:/opt/tianyi/mapanything/deps:/opt/tianyi/void/deps:/workspace)
         shift
         ;;
+    --flux2-klein-fp8)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/flux2-klein-fp8:/opt/tianyi/flux-layout:/opt/tianyi/qwen-edit-causal:/workspace)
+        shift
+        ;;
     --klein-9b-native)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
@@ -1866,6 +1873,14 @@ case "${1:-}" in
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false
             -e PYTHONPATH=/opt/tianyi/flux2:/opt/tianyi/comfy-gguf:/workspace)
+        shift
+        ;;
+    --imgedit-stock-457)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
+            -e TIANYI_IMGEDIT_STOCK=1 -e TIANYI_IMGEDIT_PRECISION=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/imgedit-native:/workspace)
         shift
         ;;
     --imgedit-stock-456)

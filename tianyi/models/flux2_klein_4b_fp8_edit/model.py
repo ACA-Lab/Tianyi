@@ -1,4 +1,4 @@
-"""Restore the scaled FP8 FLUX.2 weights for the A100 BF16 computation."""
+"""Restore the scaled FP8 FLUX.2 weights for BF16 computation."""
 
 import torch
 from diffusers import Flux2KleinPipeline, Flux2Transformer2DModel
@@ -24,7 +24,7 @@ def load_weights(checkpoint, cast_unquantized):
     return state
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device=None):
     is_base = config["base_checkpoint"]
     if is_base:
         torch.set_num_threads(8)
@@ -53,7 +53,7 @@ def load_pipeline(config):
     pipe = Flux2KleinPipeline.from_pretrained(
         base, transformer=transformer, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=offload_device)
     if is_base:
         pipe.vae.enable_tiling()
     return pipe
