@@ -57,6 +57,13 @@ The CPU scorer checks all 15 clips and reports the mean of 16 VBench dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_2_19b
 ```
 
+LTX 2.3 VR-Outpaint generates 97 frames at 768 × 512 and 24 fps from each frozen
+text prompt. The CPU scorer applies the 16-dimension VBench protocol. [VR-Outpaint inference](../../tianyi/platforms/MUXI_C500/ltx23_vr_outpaint/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_vr_outpaint
+```
+
 LTX 2.3 Distilled Q6_K generates 121 frames with audio at 768 × 512 and 24 fps. The GPU evaluator scores all 15 clips and extracts background embeddings one frame at a time on both platforms. [LTX 2.3 Distilled inference](../../tianyi/platforms/MUXI_C500/ltx_distilled_gguf/README.md)
 
 ```sh
