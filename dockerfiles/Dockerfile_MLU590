@@ -1369,6 +1369,17 @@ RUN root=/opt/tianyi/min-dalle && mkdir -p "$root/flax-source" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" \
         flax==0.10.7 jax==0.6.2 jaxlib==0.6.2 numpy==1.26.4 scipy==1.14.1 msgpack==1.1.1 emoji==2.16.0
 
+RUN root=/opt/tianyi/flax-midjourney-v4 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.22.0 huggingface-hub==0.35.3 optax==0.2.5 chex==0.1.90 \
+    && ln -s /opt/tianyi/hunyuan3d2/deps/scipy* "$root/" \
+    && (cd "$root/diffusers/schedulers" && printf '%s\n' \
+        'ea454b1e8e5448fbb2bd30f27549657f0e2ab64d5d32513998fb5612ba5159b0  scheduling_pndm_flax.py' \
+        '8fefa9f009c8b1e5661a68dc42b74f4e42ab5a96896074f75cc93db1f61f0f83  scheduling_utils_flax.py' \
+        | sha256sum -c -) \
+    && mkdir /opt/tianyi/flax-midjourney-torch \
+    && ln -s /opt/tianyi/min-dalle/deps/numpy* /opt/tianyi/min-dalle/deps/msgpack* /opt/tianyi/flax-midjourney-torch/
+
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/r3gan && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 300 "https://codeload.github.com/brownvc/R3GAN/tar.gz/$R3GAN_REVISION" -o /tmp/r3gan.tgz \

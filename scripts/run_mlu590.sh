@@ -909,6 +909,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/flux1-merged:/opt/tianyi/pid/deps:/workspace)
         shift
         ;;
+    --flax-midjourney-v4)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=0
+            -e TIANYI_FLAX_CPU_PATH=/opt/tianyi/flax-midjourney-v4:/opt/tianyi/min-dalle/deps
+            -e PYTHONPATH=/opt/tianyi/flax-midjourney-torch:/opt/tianyi/pid/deps:/workspace)
+        shift
+        ;;
     --cogview4)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
