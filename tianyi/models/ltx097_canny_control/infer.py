@@ -6,7 +6,7 @@ from pathlib import Path
 from tianyi.models.ltx_iclora_control import crop_reference, run_control_workflow
 
 
-def prepare_canny_clips(requests, folder, config):
+def prepare_canny_clips(requests, folder, config, *, ffmpeg="ffmpeg"):
     controls = []
     for index, request in enumerate(requests):
         reference = folder / f"reference-{index:03d}.jpg"
@@ -14,7 +14,7 @@ def prepare_canny_clips(requests, folder, config):
         clip = reference.with_suffix(".mp4")
         subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg,
                 "-v",
                 "error",
                 "-y",

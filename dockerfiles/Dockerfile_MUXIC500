@@ -2,6 +2,8 @@ FROM ubuntu:22.04 AS ffmpeg44_build
 
 COPY build-ffmpeg44.sh /tmp/build-ffmpeg44.sh
 RUN bash /tmp/build-ffmpeg44.sh
+COPY build-ffmpeg42.sh /tmp/build-ffmpeg42.sh
+RUN bash /tmp/build-ffmpeg42.sh
 
 FROM mx-model-adapter:3.5.3 AS llama_metax_build
 
@@ -394,6 +396,24 @@ RUN nodes=/opt/tianyi/ltx-distilled-nodes \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/ltx-distilled-deps \
         color-matcher==0.6.0 mss==10.1.0 \
     && rm /tmp/ltx-distilled.tar.gz /tmp/ltx-distilled-kj.tar.gz /tmp/ltx-distilled-core.patch /tmp/ltx-distilled-registry.patch
+
+ADD https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/ba2626426fb6b4255c92706c01ce31f5e795619d /tmp/ltx097-canny.tar.gz
+ADD https://codeload.github.com/cubiq/ComfyUI_essentials/tar.gz/9d9f4bedfc9f0321c19faf71855e228c93bd0dc9 /tmp/ltx097-essentials.tar.gz
+RUN nodes=/opt/tianyi/ltx097-canny-nodes \
+    && kj=/opt/tianyi/ltx-distilled-nodes/KJNodes \
+    && mkdir -p "$nodes/LTXVideo" "$nodes/Essentials" "$nodes/KJControl/nodes" \
+    && tar -xzf /tmp/ltx097-canny.tar.gz --strip-components=1 -C "$nodes/LTXVideo" \
+    && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import decoder_noise, easy_samplers, stg' > "$nodes/LTXVideo/__init__.py" \
+    && tar -xzf /tmp/ltx097-essentials.tar.gz --strip-components=1 -C "$nodes/Essentials" --wildcards \
+        '*/LICENSE' '*/image.py' '*/utils.py' \
+    && printf '%s\n' 'from .image import ImageResize' 'NODE_CLASS_MAPPINGS = {"ImageResize+": ImageResize}' > "$nodes/Essentials/__init__.py" \
+    && ln -s /opt/tianyi/ltx097-depth-nodes/VideoHelperSuite "$nodes/VideoHelperSuite" \
+    && ln -s "$kj/utility" "$nodes/KJControl/utility" \
+    && ln -s "$kj/nodes/curve_nodes.py" "$nodes/KJControl/nodes/curve_nodes.py" \
+    && sed 's/^import model_management$/from comfy import model_management/' "$kj/nodes/nodes.py" > "$nodes/KJControl/nodes/nodes.py" \
+    && printf '%s\n' 'from .nodes.nodes import StringToFloatList' 'from .nodes.curve_nodes import FloatToSigmas' \
+        'NODE_CLASS_MAPPINGS = {"StringToFloatList": StringToFloatList, "FloatToSigmas": FloatToSigmas}' > "$nodes/KJControl/__init__.py" \
+    && rm /tmp/ltx097-canny.tar.gz /tmp/ltx097-essentials.tar.gz
 
 ADD https://codeload.github.com/calcuis/gguf/tar.gz/cb433968a4d42c59fc344d659ad94200b6c16689 /tmp/calcuis-gguf.tar.gz
 RUN printf '%s  %s\n' f3c1b39493637427ba32151681f756e06b3ac0bed747808c476ba212cb0ddc40 /tmp/calcuis-gguf.tar.gz | sha256sum -c - \
@@ -1653,6 +1673,7 @@ RUN root=/opt/tianyi/gigatime \
         opencv-python==4.11.0.86 scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
 
 COPY --from=ffmpeg44_build /opt/ffmpeg44 /opt/tianyi/ffmpeg44
+COPY --from=ffmpeg44_build /opt/ffmpeg42 /opt/tianyi/ffmpeg42
 
 ARG LTX_ICEDIT_INSIGHT_REVISION=e54392f735fa7f3e8640fb6fe70bc08c5f5dcf5d
 COPY ltx-iced-insight-muxic500.patch /tmp/
