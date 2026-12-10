@@ -8,7 +8,7 @@ if __name__ == "__main__":
         benchmark="fashion_tb",
         settings="fashion_tb.json",
         judge_pythonpaths={
-            "qwen_tryon_alpha": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "qwen_tryon_alpha": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
         },
         judge_sdpa=True,
     )
