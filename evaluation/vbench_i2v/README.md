@@ -150,6 +150,12 @@ Remade Electrify uses the 15 original image and prompt pairs and produces 49 fra
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_electrify
 ```
 
+Remade Painting uses the 15 original image and prompt pairs. The launcher produces 33 frames at 480 × 320 and 8 fps, and the CPU evaluator scores ten VBench-I2V dimensions. [Remade Painting inference](../../tianyi/platforms/MUXI_C500/remade_painting/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_painting
+```
+
 Wan2.1 FusionX VACE FP8 evaluates 53-frame videos at 832 × 480 and 16 fps.
 Both launchers encode the WebP frames to H.264 at CRF 23. The aligned benchmark
 scores all ten dimensions on CPU. [FusionX VACE inference](../../tianyi/platforms/MUXI_C500/wan21_fusionx_vace_fp8/README.md)
