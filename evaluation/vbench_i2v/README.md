@@ -388,3 +388,13 @@ with TF32 disabled. [Inference setup](../../tianyi/platforms/MUXI_C500/thudm_cog
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model thudm_cogvideox_5b_i2v
 ```
+
+#### Wan2.1 VACE 1.3B Q4_K_M on C500
+
+The repaired GGUF generates 53-frame clips at 832 × 480 and 16 fps. The
+C500 CPU evaluator scores the same 15 condition images and ten VBench I2V
+dimensions as the A100 53-frame proxy. [Inference setup](../../tianyi/platforms/MUXI_C500/wan21_vace_1_3b_q4_k_m_repaired/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_vace_1_3b_q4_k_m_repaired
+```

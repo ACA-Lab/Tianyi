@@ -40,5 +40,6 @@
       "sha256": "d5af72e8eaa5cc73a33f42955d243946126cf3f7ee0bb4a88cfb4e76f93f6b38"
     }
   },
+  "vbench_i2v_expected_frames": 53,
   "vbench_i2v_metric": "vbench_i2v_macro_mean_10_proxy_repaired_m001770_53f"
 }

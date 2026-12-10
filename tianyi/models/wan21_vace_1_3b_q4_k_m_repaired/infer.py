@@ -8,7 +8,8 @@ from tianyi.models.ltxv_webp import encode_webp_h264
 
 from .checkpoint import prepare_checkpoint
 
-if __name__ == "__main__":
+
+def main(extra_server_args=()):
     run_image_to_video(
         Path(__file__).resolve().parent,
         __doc__,
@@ -20,4 +21,9 @@ if __name__ == "__main__":
         save_node="11",
         encode=partial(encode_webp_h264, fps=16),
         prepare_adapter=prepare_checkpoint,
+        extra_server_args=extra_server_args,
     )
+
+
+if __name__ == "__main__":
+    main()
