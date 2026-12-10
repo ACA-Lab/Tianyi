@@ -1025,6 +1025,15 @@ RUN . /tmp/video-sources.env \
     done \
     && rm /tmp/video-sources.env
 
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/kolors-faceid-plus \
+    && source="Kolors-$KOLORS_REV" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kwai-Kolors/Kolors/tar.gz/$KOLORS_REV" \
+        | tar -xz --strip-components=1 -C "$root" "$source/LICENSE" "$source/kolors" \
+    && rm /tmp/model-sources.env
+
 # InstantID uses the CPU InsightFace runtime and the original SDXL pipeline.
 ARG INSTANTID_REVISION=2145b67f9607da6234702063692330185f374486
 RUN root=/opt/tianyi/instantid \

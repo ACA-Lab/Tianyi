@@ -7,3 +7,12 @@ Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render
 ```sh
 python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model instantid
 ```
+
+Kolors FaceID Plus uses the same 100 person captions and shared reference
+on A100 and C500. The evaluator uses antelopev2 with CPU scoring and
+assigns zero to an output when a face is missing.
+[C500 inference](../../tianyi/platforms/MUXI_C500/kolors_faceid_plus/README.md)
+
+```sh
+python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model kolors_faceid_plus
+```

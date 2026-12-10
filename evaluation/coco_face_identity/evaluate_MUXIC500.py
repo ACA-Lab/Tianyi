@@ -1,4 +1,4 @@
-"""Evaluate InstantID face identity on MetaX C500 with 100 COCO captions."""
+"""Evaluate face identity on MetaX C500 with 100 COCO captions."""
 
 import argparse
 import os
@@ -10,7 +10,9 @@ from evaluation.coco_face_identity.evaluate import ROOT
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("instantid",), required=True)
+    parser.add_argument(
+        "--model", choices=("instantid", "kolors_faceid_plus"), required=True
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model
@@ -37,6 +39,12 @@ def main():
         env=env,
         check=True,
     )
+    score_path = "/opt/tianyi/insightface:/opt/tianyi/da3:/opt/tianyi/hairfastgan/deps"
+    if args.model == "kolors_faceid_plus":
+        score_path = f"/opt/tianyi/hunyuanportrait/deps:{score_path}"
+        score_options = ["--bootstrap-seed", "2049"]
+    else:
+        score_options = ["--bootstrap-seed", "899", "--native-normalization"]
     subprocess.run(
         [
             launcher,
@@ -44,16 +52,9 @@ def main():
             "-m",
             "evaluation.coco_face_identity._score",
             "antelopev2",
-            "--bootstrap-seed",
-            "899",
-            "--native-normalization",
+            *score_options,
         ],
-        env={
-            **env,
-            "TIANYI_MUXI_PYTHONPATH": (
-                "/opt/tianyi/insightface:/opt/tianyi/da3:/opt/tianyi/hairfastgan/deps"
-            ),
-        },
+        env={**env, "TIANYI_MUXI_PYTHONPATH": score_path},
         check=True,
     )
 
