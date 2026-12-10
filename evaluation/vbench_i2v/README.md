@@ -168,6 +168,12 @@ Remade Super Saiyan uses the 15 original image and prompt pairs. The launcher pr
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_super_saiyan
 ```
 
+LTX-2.3 ICEdit Insight turns each of the 15 reference images into a lossless control video and scores the 17-frame outputs across all ten dimensions. [LTX-2.3 ICEdit Insight inference](../../tianyi/platforms/MUXI_C500/ltx23_iced_insight/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_iced_insight
+```
+
 FancyVideo generates 61 frames at 768 × 768 and 25 fps for each of the 15 image and prompt pairs. The evaluator scores all ten dimensions on the allocated C500. [FancyVideo inference](../../tianyi/platforms/MUXI_C500/fancyvideo_i2v/README.md)
 
 ```sh

@@ -1564,6 +1564,16 @@ RUN root=/opt/tianyi/gigatime \
 
 COPY --from=ffmpeg44_build /opt/ffmpeg44 /opt/tianyi/ffmpeg44
 
+ARG LTX_ICEDIT_INSIGHT_REVISION=e54392f735fa7f3e8640fb6fe70bc08c5f5dcf5d
+COPY ltx-iced-insight-muxic500.patch /tmp/
+RUN root=/opt/tianyi/ltx-iced-insight \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/joyfoxai/LTX2-ICEdit-Insight/tar.gz/$LTX_ICEDIT_INSIGHT_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/run_pipeline.py' '*/ltx_vendor' '*/release/hf/LTX2.3-ICEdit-Insight/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/ltx-iced-insight-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" av==15.1.0 \
+    && rm /tmp/ltx-iced-insight-muxic500.patch
+
 ARG HI3D_REVISION=aeb275b084c17c8f8ab30a4bc17e9ebc703fa83e
 ARG HI3D_BASICSR_REVISION=651835a1b9d38dbbdaf45750f56906be2364f01a
 COPY hi3d-inference.patch hi3d-muxic500.patch /tmp/

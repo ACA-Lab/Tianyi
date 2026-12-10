@@ -24,6 +24,7 @@ def main():
             "hunyuan_video15_720p_i2v_q4_k_s",
             "ltx097_depth_control",
             "ltx23_distilled_diffusers_i2v",
+            "ltx23_iced_insight",
             "ltx_audio_reactive",
             "ltxv_095_q3_k_s",
             "ltxv_096_distilled_q4_k_m",

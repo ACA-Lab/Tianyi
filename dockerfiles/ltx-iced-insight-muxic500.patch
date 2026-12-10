@@ -1,0 +1,8 @@
+--- a/ltx_vendor/ltx_core/model/audio_vae/ops.py
++++ b/ltx_vendor/ltx_core/model/audio_vae/ops.py
+@@ -2 +1,0 @@
+-import torchaudio
+@@ -18,0 +18 @@
++        import torchaudio
+@@ -39,0 +40 @@
++        import torchaudio
