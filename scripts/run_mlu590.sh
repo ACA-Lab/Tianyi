@@ -1440,6 +1440,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/postercraft/deps:/workspace)
         shift
         ;;
+    --ultraflux)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/ultraflux/deps:/opt/tianyi/ultraflux:/opt/tianyi/twinflow/deps:/workspace)
+        shift
+        ;;
     --ponpoke-klein|--prxpixel)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
