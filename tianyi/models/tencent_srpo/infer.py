@@ -11,7 +11,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, offload_device="cuda", prepare_pipeline=None):
     pipe = FluxPipeline.from_pretrained(
         download_files(**config["base"]),
         torch_dtype=torch.bfloat16,
@@ -21,7 +21,9 @@ def load_pipeline(config):
     weights = load_file(hf_hub_download(**config["transformer"]), device="cpu")
     pipe.transformer.load_state_dict(weights, strict=True)
     del weights
-    pipe.enable_model_cpu_offload()
+    if prepare_pipeline is not None:
+        prepare_pipeline(pipe)
+    pipe.enable_model_cpu_offload(device=offload_device)
     pipe.enable_vae_tiling()
     return pipe
 
