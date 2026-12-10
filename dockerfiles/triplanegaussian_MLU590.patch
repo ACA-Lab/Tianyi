@@ -1,0 +1,103 @@
+--- a/image_preprocess/utils.py
++++ b/image_preprocess/utils.py
+@@ -8,7 +8,7 @@
+ def sam_init(sam_checkpoint, device_id=0):
+     model_type = "vit_h"
+
+-    device = "cuda:{}".format(device_id) if torch.cuda.is_available() else "cpu"
++    device = "mlu:{}".format(device_id)
+
+     sam = sam_model_registry[model_type](checkpoint=sam_checkpoint).to(device=device)
+     predictor = SamPredictor(sam)
+@@ -31,7 +31,7 @@
+     out_image_bbox[:, :, 3] = (
+         masks_bbox[-1].astype(np.uint8) * 255
+     )  # np.argmax(scores_bbox)
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+     return Image.fromarray(out_image_bbox, mode="RGBA")
+
+
+--- a/tgs/models/pointclouds/pointnet.py
++++ b/tgs/models/pointclouds/pointnet.py
+@@ -2,7 +2,8 @@
+ from dataclasses import dataclass
+ import torch
+ import torch.nn as nn
+-from torch_scatter import scatter_mean, scatter_max
++from tianyi.platforms.MLU_590.triplanegaussian.ops import outside_pointcloud_route
++scatter_mean = scatter_max = outside_pointcloud_route
+
+ from tgs.utils.base import BaseModule
+ from tgs.models.networks import ResnetBlockFC
+--- a/tgs/models/renderer.py
++++ b/tgs/models/renderer.py
+@@ -1,6 +1,5 @@
+ from dataclasses import dataclass, field
+ from collections import defaultdict
+-from diff_gaussian_rasterization import GaussianRasterizationSettings, GaussianRasterizer
+ from plyfile import PlyData, PlyElement
+ import torch
+ import torch.nn as nn
+@@ -235,6 +234,7 @@
+             pass
+
+         bg_color = background_color
++        from diff_gaussian_rasterization import GaussianRasterizationSettings, GaussianRasterizer
+         # Set up rasterization configuration
+         tanfovx = math.tan(viewpoint_camera.FoVx * 0.5)
+         tanfovy = math.tan(viewpoint_camera.FoVy * 0.5)
+@@ -296,6 +296,7 @@
+
+         if ret_mask:
+             mask_bg_color = torch.zeros(3, dtype=torch.float32, device=self.device)
++            from diff_gaussian_rasterization import GaussianRasterizationSettings, GaussianRasterizer
+             raster_settings = GaussianRasterizationSettings(
+                 image_height=int(viewpoint_camera.height),
+                 image_width=int(viewpoint_camera.width),
+--- a/tgs/models/snowflake/model_spdpp.py
++++ b/tgs/models/snowflake/model_spdpp.py
+@@ -17,6 +17,7 @@
+ from pytorch3d.utils.camera_conversions import cameras_from_opencv_projection
+
+ from .utils import fps_subsample
++from tianyi.platforms.MLU_590.triplanegaussian.ops import rasterize_one_point_per_pixel
+ from einops import rearrange
+
+ from .utils import MLP_CONV
+@@ -61,8 +62,8 @@
+         w2cs[:, :3, :3], w2cs[:, :3, 3], intrinsics, image_size)
+     rasterize = PointsRasterizer(
+         cameras=cameras, raster_settings=raster_settings)
+-    fragments = rasterize(Pointclouds(points))
+-    fragments_idx: Tensor = fragments.idx.long()
++    projected = rasterize.transform(Pointclouds(points)).points_padded()
++    fragments_idx: Tensor = rasterize_one_point_per_pixel(projected, (H, W), raster_settings.radius)
+     visible_pixels = (fragments_idx > -1)  # (B, H, W, R)
+     points_to_visible_pixels = fragments_idx[visible_pixels]
+     # Reshape local features to (B, H, W, R, C)
+--- a/tgs/models/snowflake/utils.py
++++ b/tgs/models/snowflake/utils.py
+@@ -6,8 +6,9 @@
+ import torch.nn.functional as F
+ import numpy as np
+ from torch import nn, einsum
+-from pointnet2_ops.pointnet2_utils import furthest_point_sample, \
+-    gather_operation, ball_query, three_nn, three_interpolate, grouping_operation
++from tianyi.platforms.MLU_590.triplanegaussian.ops import grouping_operation, outside_pointcloud_route
++furthest_point_sample = gather_operation = ball_query = outside_pointcloud_route
++three_nn = three_interpolate = outside_pointcloud_route
+
+ class Conv1d(nn.Module):
+     def __init__(self, in_channel, out_channel, kernel_size=1, stride=1, if_bn=True, activation_fn=torch.relu):
+--- a/tgs/utils/misc.py
++++ b/tgs/utils/misc.py
+@@ -23,7 +23,7 @@
+
+
+ def get_device():
+-    return torch.device(f"cuda:{get_rank()}")
++    return torch.device("mlu:0")
+
+
+ def load_module_weights(

@@ -2109,6 +2109,26 @@ RUN root=/opt/tianyi/gigatime \
     && curl -fsSL --retry 3 "https://raw.githubusercontent.com/prov-gigatime/GigaTIME/$GIGATIME_REVISION/LICENSE" -o "$root/LICENSE" \
     && echo "5ff994282d5c60dbb3a62bef5389b3ae85cf0184ee288b127747c01e988e3f4a  $root/archs.py" | sha256sum -c -
 
+ARG TRIPLANEGAUSSIAN_REVISION=e6a4939158bf91fa480c3dbcd295cc928059c607
+ARG TRIPLANEGAUSSIAN_POINT_E_REVISION=fc8a607c08a3ea804cc82bf1ef8628f88a3a5d2f
+RUN --mount=type=bind,source=triplanegaussian_MLU590.patch,target=/tmp/triplanegaussian.patch \
+    --mount=type=bind,source=point-e-sdf.patch,target=/tmp/point-e-sdf.patch \
+    root=/opt/tianyi/triplanegaussian && mkdir -p "$root/point-e" \
+    && source="TriplaneGaussian-$TRIPLANEGAUSSIAN_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VAST-AI-Research/TriplaneGaussian/tar.gz/$TRIPLANEGAUSSIAN_REVISION" -o /tmp/tgs.tgz \
+    && curl -fsSL --retry 3 "https://codeload.github.com/openai/point-e/tar.gz/$TRIPLANEGAUSSIAN_POINT_E_REVISION" -o /tmp/point-e.tgz \
+    && echo '5e1bbdcd3d70511e5736d4f1c6e9a66ba8092d2cc4d4748d41e2367900e68c51  /tmp/tgs.tgz' | sha256sum -c - \
+    && echo 'e68961223313cce4f8abf3ff43b19bb80750e221f4aba8162b570f25334f8001  /tmp/point-e.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/tgs.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/config.yaml" "$source/infer.py" "$source/image_preprocess" "$source/tgs" \
+    && tar -xzf /tmp/point-e.tgz -C "$root/point-e" --strip-components=1 --wildcards '*/point_e' '*/LICENSE' \
+    && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/triplanegaussian.patch \
+    && patch --fuzz=0 -d "$root/point-e" -p1 < /tmp/point-e-sdf.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        rembg==2.0.65 pymatting==1.1.14 segment-anything==1.0 \
+        numba==0.64.0 llvmlite==0.46.0 jsonschema==4.23.0 \
+    && rm /tmp/tgs.tgz /tmp/point-e.tgz
+
 ARG SAT3DGEN_REVISION=70763aff4d9fc5508e67685c906f84d3cebb34fe
 RUN --mount=type=bind,source=sat3dgen_MLU590.patch,target=/tmp/sat3dgen.patch \
     root=/opt/tianyi/sat3dgen && mkdir -p "$root" \

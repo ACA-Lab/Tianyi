@@ -916,6 +916,20 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/meshanything-v2:/opt/tianyi/meshanything-v2/deps:/opt/tianyi/mapanything/deps:/workspace)
         shift
         ;;
+    --triplanegaussian)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e OMP_NUM_THREADS=4
+            -e NUMBA_CACHE_DIR=/outputs/.numba-cache -e MPLBACKEND=Agg
+            -e PYTHONPATH=/opt/tianyi/triplanegaussian:/opt/tianyi/triplanegaussian/point-e:/opt/tianyi/triplanegaussian/deps:/opt/tianyi/triposg/deps:/opt/tianyi/pid/deps:/opt/tianyi/meshcoder/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/zero123:/workspace)
+        shift
+        ;;
+    --triplanegaussian-score)
+        devices=()
+        runtime=(--network host -e HOME=/hf-cache -e OPENBLAS_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/trellis2/deps:/workspace)
+        shift
+        ;;
     --triposg)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
