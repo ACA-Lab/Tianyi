@@ -3381,6 +3381,14 @@ RUN --mount=type=bind,source=boogu-fp8-torch26.patch,target=/tmp/boogu-fp8-torch
     && sed -n '/^--- a\/diffusers\//,$p' /tmp/boogu-fp8-torch26.patch \
         | patch --fuzz=0 -d "$root" -p1
 
+RUN root=/opt/tianyi/hidream-o1-t2i \
+    && sdk=/opt/tianyi/qwen-edit-lightning \
+    && deps=/opt/tianyi/spatialedit/deps \
+    && mkdir -p "$root" \
+    && ln -s "$sdk"/diffusers "$sdk"/diffusers-*.dist-info \
+        "$deps"/accelerate* "$deps"/tokenizers* "$deps"/safetensors* \
+        "$deps"/huggingface_hub* "$deps"/einops* "$deps"/PIL "$deps"/pillow* "$root/"
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
 RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \
