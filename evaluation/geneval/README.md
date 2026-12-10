@@ -1281,3 +1281,11 @@ A100. The C500 evaluator scores the generated images on CPU.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_string_sandal
 ```
+
+Hanbok FLUX LoRA uses the same first 100 GenEval prompts and seeds on C500
+and A100, with scoring on CPU for C500.
+[Hanbok inference](../../tianyi/platforms/MUXI_C500/flux_hanbok_lora/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_hanbok_lora
+```

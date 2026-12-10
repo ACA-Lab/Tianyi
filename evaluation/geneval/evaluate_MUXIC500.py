@@ -236,6 +236,7 @@ def main():
             "flux_isometric_skeumorphic",
             "flux_lumiere_alpha",
             "flux_eric_cat",
+            "flux_hanbok_lora",
             "flux_monochrome_manga",
             "flux_plushy_world",
             "flux_rolls_royce_lora",
