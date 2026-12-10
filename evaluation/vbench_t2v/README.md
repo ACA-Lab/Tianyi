@@ -468,3 +468,13 @@ VBench dimension scores. [Inference setup](../../tianyi/platforms/MUXI_C500/fabl
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fable5_ltx
 ```
+
+### TemporalDiff on C500
+
+The evaluator generates 16 frames for each of the 15 frozen prompts and
+averages the 16 VBench dimension scores on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/temporal_diff/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model temporal_diff
+```
