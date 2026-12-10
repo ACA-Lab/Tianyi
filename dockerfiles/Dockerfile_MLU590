@@ -229,6 +229,7 @@ COPY requirements-comfyui_MLU590.txt /tmp/requirements-comfyui.txt
 COPY ip-adapter.env /tmp/ip-adapter.env
 COPY deci-v1.env /tmp/deci-v1.env
 COPY ltxv-encoder-repeat_MLU590.patch ltx-video-091-rope_MLU590.patch /tmp/
+COPY ooo-anima-comfy_MLU590.patch /tmp/
 COPY unipc_MLU590.patch /tmp/
 COPY evaluator-sources.env geneval_MLU590.patch requirements-geneval_MLU590.txt /tmp/
 COPY model-sources.env /tmp/
@@ -1338,6 +1339,17 @@ root=/opt/tianyi/anima \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         comfy-aimdo==0.6.0 comfy-angle==0.1.1 comfy-kitchen==0.2.40 kornia==0.8.3 \
         pillow==11.0.0 sentencepiece==0.2.0 tokenizers==0.22.2 trampoline==0.1.2
+)
+(
+root=/opt/tianyi/ooo-anima \
+    && mkdir -p "$root" \
+    && cp -al /opt/tianyi/anima/comfy "$root/comfy" \
+    && patch --fuzz=0 -d "$root/comfy" -p1 < /tmp/ooo-anima-comfy_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        comfy-aimdo==0.5.5 comfy-angle==0.1.1 kornia==0.8.3 kornia-rs==0.2.0 \
+        av==17.0.0 simpleeval==1.0.3 tokenizers==0.21.4 transformers==4.51.3 \
+        torchsde==0.2.6 trampoline==0.1.2 \
+        "https://files.pythonhosted.org/packages/14/60/8f075cceb07cb78d3792446b1156b7f5a41b260ac60645ef1483e34f71ce/comfy_kitchen-0.2.35-py3-none-any.whl#sha256=f95d48638add1a36eed14037820c0f85f0df765321eeb53f0750bef8906abcbe"
 )
 (
 "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/krea2-raw \

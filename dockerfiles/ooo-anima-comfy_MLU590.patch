@@ -1,0 +1,41 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1975,3 +1975,3 @@
+
+-    props = torch.cuda.get_device_properties(device)
++    props = torch.mlu.get_device_properties(device) if is_mlu() else torch.cuda.get_device_properties(device)
+
+@@ -2041,2 +2041,5 @@
+ def supports_fp64(device=None):
++    if is_mlu() and (device is None or torch.device(device).type == "mlu"):
++        return False
++
+     if (device is not None and is_device_mps(device)) or mps_mode():
+--- a/comfy/ldm/cosmos/position_embedding.py
++++ b/comfy/ldm/cosmos/position_embedding.py
+@@ -122,2 +122,11 @@
+         """
++        target = torch.device(device) if device is not None else self.dim_spatial_range.device
++        if target.type == "mlu":
++            # Only the coordinate table uses the original CPU expression.
++            if torch.is_tensor(fps):
++                fps = fps.cpu()
++            return self.generate_embeddings(
++                B_T_H_W_C, fps, h_ntk_factor, w_ntk_factor, t_ntk_factor, "cpu", dtype
++            ).to(target)
++
+         h_ntk_factor = h_ntk_factor if h_ntk_factor is not None else self.h_ntk_factor
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -514,2 +514,11 @@
+ def precompute_freqs_cis(head_dim, position_ids, theta, rope_scale=None, rope_dims=None, device=None, interleaved_mrope=False):
++    target = torch.device(device) if device is not None else position_ids.device
++    if target.type == "mlu":
++        frequencies = precompute_freqs_cis(
++            head_dim, position_ids.cpu(), theta, rope_scale, rope_dims, "cpu", interleaved_mrope
++        )
++        if isinstance(frequencies, list):
++            return [tuple(table.to(target) for table in item) for item in frequencies]
++        return tuple(table.to(target) for table in frequencies)
++
+     if not isinstance(theta, list):
