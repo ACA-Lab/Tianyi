@@ -388,6 +388,8 @@ RUN . /tmp/model-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         pillow==11.3.0 opencv-python-headless==4.12.0.88 \
     && ln -s /opt/tianyi/flux2/accelerate* "$root/" \
+    && printf '%s\n' 'import sys' \
+        'sys.modules.update(deepspeed=None, transformer_engine=None, xformers=None)' > "$root/sitecustomize.py" \
     && PYTHONPATH="$root:/opt/tianyi/imgedit" "$MLU_PYTHON" -c \
         'from Inference_deblurNet import resize_and_pad_image'
 ARG MLU_SCORE_PYTHON=/torch/venv3/pytorch_infer/bin/python
