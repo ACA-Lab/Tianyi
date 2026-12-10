@@ -230,6 +230,7 @@ COPY ip-adapter.env /tmp/ip-adapter.env
 COPY deci-v1.env /tmp/deci-v1.env
 COPY ltxv-encoder-repeat_MLU590.patch ltx-video-091-rope_MLU590.patch /tmp/
 COPY ooo-anima-comfy_MLU590.patch /tmp/
+COPY diffusers040-hub-cache.patch /tmp/
 COPY unipc_MLU590.patch /tmp/
 COPY evaluator-sources.env geneval_MLU590.patch requirements-geneval_MLU590.txt /tmp/
 COPY model-sources.env /tmp/
@@ -1143,7 +1144,12 @@ RUN root=/opt/tianyi/diffusers040 \
         tokenizers==0.22.1 safetensors==0.8.0 numpy==1.26.4 \
         filelock==3.25.2 fsspec==2025.3.0 \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/longcat-image_MLU590.patch \
-    && patch --fuzz=0 -d "$root" -p1 < /tmp/motif-video_MLU590.patch
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/motif-video_MLU590.patch \
+    && root=/opt/tianyi/cogvideox040 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.40.0 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/diffusers040-hub-cache.patch \
+    && ln -s /opt/tianyi/diffusers040/tokenizers* /opt/tianyi/hunyuan3d2/deps/accelerate \
+        /opt/tianyi/hunyuan3d2/deps/accelerate-1.15.0.dist-info "$root/"
 
 ARG QWEN_IMAGE_DIFFUSERS_REVISION=1d5d056ecff3a8c1d887a7dd1aa66ca4a0323458
 RUN root=/opt/tianyi/qwen-image-sequential \
