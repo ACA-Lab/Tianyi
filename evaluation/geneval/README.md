@@ -555,6 +555,13 @@ BK-SDM Tiny uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bk_sdm_tiny
 ~~~
 
+Basil Mix uses the same 100 prompts and CPU seeds as A100.
+[Basil Mix inference](../../tianyi/platforms/MUXI_C500/basil_mix/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model basil_mix
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
