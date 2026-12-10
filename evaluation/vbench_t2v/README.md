@@ -420,3 +420,13 @@ and computes the 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model lumina_video
 ```
+
+### InfiniteZoom Mochi on C500
+
+The benchmark uses the 15 frozen A100 prompts and seeds. It checks all 38
+encoded frames and scores the 16 VBench dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/infinite_zoom_mochi/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model infinite_zoom_mochi
+```

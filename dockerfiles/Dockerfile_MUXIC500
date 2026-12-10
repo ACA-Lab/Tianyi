@@ -2707,3 +2707,17 @@ RUN root=/opt/tianyi/lumina-video && mkdir -p "$root" \
     && sed -i 's/torch.compile(layer)/torch.compile(layer, backend="eager")/' "$root/models/model.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" torchdiffeq==0.2.5 \
     && rm /tmp/lumina-video.tar.gz /tmp/inference.patch
+
+ARG MOCHI_MUXIC500_REVISION=0c86aebf386e6622deadfb47ff1996878cefc0ac
+ADD https://codeload.github.com/temilaj/mochi-1/tar.gz/${MOCHI_MUXIC500_REVISION} /tmp/mochi-muxic500.tar.gz
+COPY mochi-offload-writer.patch mochi-muxic500-attention.patch /tmp/
+RUN root=/opt/tianyi/mochi-native && mkdir -p "$root" \
+    && printf '%s  %s\n' c9d350fad7f705b73ec2da587fa3f3ce9420fbe00c444e66cadb73c2df40a964 /tmp/mochi-muxic500.tar.gz | sha256sum -c - \
+    && tar -xzf /tmp/mochi-muxic500.tar.gz -C "$root" --strip-components=1 --wildcards '*/src/genmo' '*/LICENSE' \
+    && patch --fuzz=0 -d "$root/src" -p1 < /tmp/mochi-offload-writer.patch \
+    && patch --fuzz=0 -d "$root/src" -p1 < /tmp/mochi-muxic500-attention.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        ray==2.37.0 click==8.1.8 filelock==3.16.1 protobuf==5.28.2 PyYAML==6.0.2 \
+        aiosignal==1.3.1 frozenlist==1.5.0 jsonschema==4.23.0 jsonschema-specifications==2024.10.1 \
+        attrs==24.2.0 referencing==0.35.1 rpds-py==0.20.0 \
+    && rm /tmp/mochi-muxic500.tar.gz /tmp/mochi-offload-writer.patch /tmp/mochi-muxic500-attention.patch
