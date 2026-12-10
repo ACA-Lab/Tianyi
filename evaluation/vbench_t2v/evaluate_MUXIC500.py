@@ -38,6 +38,7 @@ FRAMES = {
     "phymotion_causal_forcing": 45,
     "rolling_forcing": 81,
     "sulphur_2_q4_k_m": 241,
+    "abiray_sulphur_2_q4_k_m": 241,
     "tuneavideo_bear_guitar": 8,
     "ursa_06b_fsq320": 49,
     "ursa_17b_fsq320": 49,
