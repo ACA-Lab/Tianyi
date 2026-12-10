@@ -319,3 +319,13 @@ conditions and computes the ten VBench-I2V dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_flf2v_q3_k_s
 ```
+
+### Cosmos 7B Video2World FP8 on C500
+
+The scorer checks all 49 frames for each of the 15 A100 reference conditions
+and reports the mean of the ten VBench-I2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/cosmos_7b_video2world_fp8/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cosmos_7b_video2world_fp8
+```

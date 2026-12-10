@@ -21,6 +21,7 @@ def main():
             "ati",
             "bullerwins_wan22_i2v_a14b_q3_k_s",
             "cogvideox_camera_motion",
+            "cosmos_7b_video2world_fp8",
             "diffusion_as_shader",
             "fancyvideo_i2v",
             "humo_1_7b",
