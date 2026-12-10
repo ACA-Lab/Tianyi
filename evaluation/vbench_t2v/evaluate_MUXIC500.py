@@ -30,6 +30,7 @@ FRAMES = {
     "hotshot_xl": 8,
     "hunyuan_video15_480p_t2v": 49,
     "hunyuan_video15_lightx2v_distill": 81,
+    "kairos_pretrained_480p": 81,
     "kairos_robot_distilled_480p": 81,
     "ltx_2_19b": 121,
     "ltx_distilled_gguf": 121,

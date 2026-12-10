@@ -330,8 +330,9 @@ The shared VBench evaluator reports the mean of the 16 dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model openvid_stdit
 ```
 
-Kairos Robot 4B Distilled generates 81 frames at 16 fps for each of the 15 prompts. The evaluator reports the mean of 16 VBench dimensions.
+Kairos 4B Pretrained and Kairos Robot 4B Distilled each generate 81 frames at 16 fps for each of the 15 prompts. The evaluator reports the mean of 16 VBench dimensions.
 
 ```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model kairos_pretrained_480p
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model kairos_robot_distilled_480p
 ```
