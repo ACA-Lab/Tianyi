@@ -3,13 +3,12 @@
 from pathlib import Path
 
 import torch
-from accelerate import init_empty_weights
 from diffusers import FluxPipeline, FluxTransformer2DModel, GGUFQuantizationConfig
 from diffusers.models.transformers.transformer_flux import FluxPosEmbed
-from diffusers.quantizers.gguf.utils import GGUFLinear, dequantize_gguf_tensor
 from huggingface_hub import hf_hub_download, snapshot_download
 
 from tianyi.models.text_to_image import run_cli
+from tianyi.platforms.MLU_590.gguf_weights import materialize_linears
 from tianyi.platforms.MLU_590.precision import set_precision
 
 _native_rope = FluxPosEmbed.forward
@@ -17,24 +16,6 @@ _native_rope = FluxPosEmbed.forward
 
 def cpu_rope(self, ids):
     return tuple(table.to(ids.device) for table in _native_rope(self, ids.cpu()))
-
-
-def materialize_linears(transformer):
-    # Preserve the native Q8_0 FP16 dequantization before the BF16 cast.
-    for name, layer in list(transformer.named_modules()):
-        if isinstance(layer, GGUFLinear):
-            with init_empty_weights():
-                dense = torch.nn.Linear(
-                    layer.in_features, layer.out_features, bias=layer.bias is not None
-                )
-            weight = dequantize_gguf_tensor(layer.weight).to(layer.compute_dtype)
-            dense.weight = torch.nn.Parameter(weight.detach(), requires_grad=False)
-            if layer.bias is not None:
-                bias = layer.bias.detach().to(layer.compute_dtype)
-                dense.bias = torch.nn.Parameter(bias, requires_grad=False)
-            parent, _, child = name.rpartition(".")
-            setattr(transformer.get_submodule(parent), child, dense)
-    transformer.hf_quantizer = None
 
 
 def load_pipeline(config):
