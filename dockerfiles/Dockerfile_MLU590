@@ -553,6 +553,8 @@ set -e
     && mkdir /opt/tianyi/wan21 \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Wan-Video/Wan2.1/tar.gz/${WAN21_REVISION}" \
         | tar -xz -C /opt/tianyi/wan21 --strip-components=1 --wildcards '*/wan' '*/generate.py' '*/LICENSE.txt' \
+    && mkdir /opt/tianyi/vace-preview \
+    && cp -a /opt/tianyi/wan21/wan /opt/tianyi/vace-preview/ \
     && patch -d /opt/tianyi/wan21 -p1 < /tmp/wan21-native_MLU590.patch \
     && patch --fuzz=0 -d /opt/tianyi/wan21 -p1 < /tmp/wan21-remade_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir dashscope==1.24.9 easydict==1.13
@@ -1988,6 +1990,17 @@ RUN --mount=type=bind,from=hunyuan3d2_source,source=/hunyuan3d2.tgz,target=/tmp/
 
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/triposr-ios \
     onnx==1.19.1 onnx2torch==1.5.15 protobuf==6.33.4 ml-dtypes==0.5.1
+
+RUN --mount=type=bind,source=vace-preview_MLU590.patch,target=/tmp/vace-preview_MLU590.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/vace-preview \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/ali-vilab/VACE/tar.gz/$VACE_PREVIEW_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards \
+            '*/LICENSE.txt' '*/vace/models/__init__.py' '*/vace/models/utils' '*/vace/models/wan' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/vace-preview_MLU590.patch \
+    && mkdir "$root/deps" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        ftfy==6.3.1 wcwidth==0.2.14 imageio==2.37.4 imageio-ffmpeg==0.6.0
 
 RUN --mount=type=bind,from=puffin_source,source=/puffin.tgz,target=/tmp/puffin.tgz \
     --mount=type=bind,source=puffin-understanding.patch,target=/tmp/puffin-understanding.patch \

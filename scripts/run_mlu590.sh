@@ -2177,6 +2177,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/lbm/src:/opt/tianyi/flux2-kv:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/pid/deps:/opt/tianyi/div2k-dat:/opt/tianyi/apple-sharp/deps:/workspace)
         shift
         ;;
+    --vace-preview)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/vace-preview/vace:/opt/tianyi/vace-preview:/opt/tianyi/vace-preview/deps:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --imgedit-native)
         runtime=(--device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
