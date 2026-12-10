@@ -3343,3 +3343,21 @@ RUN --mount=type=bind,from=storymaker_source,source=/storymaker.tgz,target=/tmp/
     root=/opt/tianyi/storymaker && mkdir -p "$root" \
     && tar -xzf /tmp/storymaker.tgz -C "$root" --strip-components=1 --wildcards '*/pipeline_sdxl_storymaker.py' '*/ip_adapter' \
     && touch "$root/ip_adapter/__init__.py"
+
+ARG VGGSFM_REVISION=e1d9d2eb2b3575525792206fb94b2c749c58dc50
+ARG VGGSFM_LIGHTGLUE_REVISION=eb42fee2d71449efb0aa5c10549752b5d75384d8
+COPY vggsfm/mlu_*.py /opt/tianyi/vggsfm/
+RUN --mount=type=bind,source=vggsfm/MLU590.patch,target=/tmp/vggsfm_MLU590.patch \
+    root=/opt/tianyi/vggsfm \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/facebookresearch/vggsfm/tar.gz/$VGGSFM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/cfgs/demo.yaml' '*/vggsfm' '*/minipytorch3d' \
+    && mkdir -p "$root/lightglue-source" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/jytime/LightGlue/tar.gz/$VGGSFM_LIGHTGLUE_REVISION" \
+        | tar -xz -C "$root/lightglue-source" --strip-components=1 --wildcards '*/LICENSE' '*/lightglue' \
+    && ln -s lightglue-source/lightglue "$root/lightglue" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/vggsfm_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        antlr4-python3-runtime==4.9.3 h5py==3.14.0 hydra-core==1.3.2 imageio==2.37.4 \
+        kornia==0.7.3 kornia-rs==0.1.9 omegaconf==2.3.0 poselib==2.0.2 pyceres==2.3 pycolmap==3.10.0 \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/mast3r/deps" "$MLU_PYTHON" \
+        -c 'import pyarrow.parquet, pyceres, pycolmap; from vggsfm.runners.runner import VGGSfMRunner'

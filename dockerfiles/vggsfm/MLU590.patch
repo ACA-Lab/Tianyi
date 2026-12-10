@@ -1,0 +1,582 @@
+--- a/vggsfm/models/camera_predictor.py
++++ b/vggsfm/models/camera_predictor.py
+@@ -226,11 +226,11 @@
+         """
+         if backbone == "dinov2s":
+             return torch.hub.load(
+-                "facebookresearch/dinov2", "dinov2_vits14_reg"
++                "/opt/tianyi/mapanything/dinov2", "dinov2_vits14_reg", source="local", pretrained=False
+             )
+         elif backbone == "dinov2b":
+             return torch.hub.load(
+-                "facebookresearch/dinov2", "dinov2_vitb14_reg"
++                "/opt/tianyi/mapanything/dinov2", "dinov2_vitb14_reg", source="local", pretrained=False
+             )
+         else:
+             raise NotImplementedError(f"Backbone '{backbone}' not implemented")
+--- a/vggsfm/models/track_modules/refine_track.py
++++ b/vggsfm/models/track_modules/refine_track.py
+@@ -91,9 +91,10 @@
+         # The shape changes from
+         # (B*S)x C_in x H x W to (B*S)x C_in x H_new x W_new x Psize x Psize
+         # where Psize is the size of patch
+-        content_to_extract = content_to_extract.unfold(2, psize, 1).unfold(
+-            3, psize, 1
+-        )
++        if content_to_extract.device.type != "mlu":
++            content_to_extract = content_to_extract.unfold(2, psize, 1).unfold(
++                3, psize, 1
++            )
+ 
+     # Floor the coarse predictions to get integers and save the fractional/decimal
+     track_int = coarse_pred.floor().int()
+@@ -120,9 +121,13 @@
+ 
+     # Extract image patches based on top left corners
+     # extracted_patches: (B*S) x N x C_in x Psize x Psize
+-    extracted_patches = content_to_extract[
+-        batch_indices, :, topleft[..., 1], topleft[..., 0]
+-    ]
++    if content_to_extract.device.type == "mlu":
++        from mlu_patch_gather import extract_patches
++        extracted_patches = extract_patches(content_to_extract, topleft, psize)
++    else:
++        extracted_patches = content_to_extract[
++            batch_indices, :, topleft[..., 1], topleft[..., 0]
++        ]
+ 
+     # Feed patches to fine fent for features
+     patch_feat = fine_fnet(
+@@ -223,7 +228,10 @@
+     # patch_feat_unfold shape:
+     # B x S x N x C_out x (psize - 2*sradius) x (psize - 2*sradius) x ssize x ssize
+     # well a bit scary, but actually not
+-    patch_feat_unfold = patch_feat.unfold(4, ssize, 1).unfold(5, ssize, 1)
++    if patch_feat.device.type == "mlu":
++        patch_feat_unfold = patch_feat  # Preserve base storage; gather below.
++    else:
++        patch_feat_unfold = patch_feat.unfold(4, ssize, 1).unfold(5, ssize, 1)
+ 
+     # Do the same stuffs above, i.e., the same as extracting patches
+     fine_prediction_floor = fine_pred_track.floor().int()
+@@ -244,15 +252,19 @@
+     y_indices = fine_level_floor_topleft[..., 0].flatten()  # Flatten H indices
+     x_indices = fine_level_floor_topleft[..., 1].flatten()  # Flatten W indices
+ 
+-    reference_frame_feat = patch_feat_unfold.reshape(
+-        B * S * N, C_out, psize - sradius * 2, psize - sradius * 2, ssize, ssize
+-    )
+-
+-    # Note again, according to pytorch convention
+-    # x_indices cooresponds to [..., 1] and y_indices cooresponds to [..., 0]
+-    reference_frame_feat = reference_frame_feat[
+-        batch_indices_score, :, x_indices, y_indices
+-    ]
++    if patch_feat.device.type == "mlu":
++        from mlu_patch_gather import extract_score_patches
++        reference_frame_feat = extract_score_patches(
++            patch_feat, batch_indices_score, x_indices, y_indices, ssize
++        )
++    else:
++        reference_frame_feat = patch_feat_unfold.reshape(
++            B * S * N, C_out, psize - sradius * 2, psize - sradius * 2, ssize, ssize
++        )
++        # Preserve original released batch-index semantics.
++        reference_frame_feat = reference_frame_feat[
++            batch_indices_score, :, x_indices, y_indices
++        ]
+     reference_frame_feat = reference_frame_feat.reshape(
+         B, S, N, C_out, ssize, ssize
+     )
+--- a/vggsfm/models/track_predictor.py
++++ b/vggsfm/models/track_predictor.py
+@@ -86,7 +86,7 @@
+             fmaps = self.process_images_to_fmaps(images)
+ 
+         if inference:
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+ 
+         # Coarse prediction
+         coarse_pred_track_lists, pred_vis = self.coarse_predictor(
+@@ -98,7 +98,7 @@
+         coarse_pred_track = coarse_pred_track_lists[-1]
+ 
+         if inference:
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+ 
+         if fine_tracking:
+             # Refine the coarse prediction
+@@ -112,7 +112,7 @@
+             )
+ 
+             if inference:
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+         else:
+             fine_pred_track = coarse_pred_track
+             pred_score = torch.ones_like(pred_vis)
+--- a/vggsfm/models/triangulator.py
++++ b/vggsfm/models/triangulator.py
+@@ -10,7 +10,7 @@
+ 
+ import pycolmap
+ import numpy as np
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ 
+ # #####################
+ from .utils import get_EFP
+@@ -67,7 +67,7 @@
+         Please note pred_tracks are defined in pixels.
+         """
+         # for safety
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+ 
+         device = pred_tracks.device
+ 
+@@ -88,7 +88,7 @@
+ 
+             extrinsics, intrinsics = get_EFP(pred_cameras, image_size, B, S)
+ 
+-            extrinsics = extrinsics.double()
++            extrinsics = extrinsics.float() if extrinsics.device.type == "mlu" else extrinsics.double()
+             inlier_fmat = preliminary_dict["fmat_inlier_mask"]
+ 
+             # Remove B dim
+--- a/vggsfm/models/utils.py
++++ b/vggsfm/models/utils.py
+@@ -407,6 +407,9 @@
+ 
+     coords -= 1
+ 
++    if input.device.type == "mlu" and input.ndim == 4 and padding_mode == "border":
++        from mlu_grid_border import grid_sample_border
++        return grid_sample_border(input, coords, align_corners)
+     return F.grid_sample(
+         input, coords, align_corners=align_corners, padding_mode=padding_mode
+     )
+--- a/vggsfm/runners/runner.py
++++ b/vggsfm/runners/runner.py
+@@ -14,8 +14,7 @@
+ 
+ import time
+ import numpy as np
+-from visdom import Visdom
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ from hydra.utils import instantiate
+ from lightglue import SuperPoint, SIFT, ALIKED
+ 
+@@ -81,7 +80,7 @@
+ 
+         self.cfg = cfg
+ 
+-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
++        self.device = "mlu"
+ 
+         self.build_vggsfm_model()
+         self.camera_predictor = self.vggsfm_model.camera_predictor
+@@ -125,7 +124,7 @@
+         if self.cfg.auto_download_ckpt:
+             vggsfm.from_pretrained(self.cfg.model_name)
+         else:
+-            checkpoint = torch.load(self.cfg.resume_ckpt)
++            checkpoint = torch.load(self.cfg.resume_ckpt, map_location="cpu", weights_only=True)
+             vggsfm.load_state_dict(checkpoint, strict=True)
+         self.vggsfm_model = vggsfm.to(self.device).eval()
+         print("VGGSfM built successfully")
+@@ -162,6 +161,7 @@
+         print(f"DepthAnythingV2 built successfully")
+ 
+     def build_visdom(self):
++        from visdom import Visdom
+         """
+         Set up a Visdom server for visualization.
+         """
+@@ -449,7 +449,7 @@
+                 images * 255, pred_track, pred_vis[..., None], filename="track"
+             )
+ 
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+ 
+         # Force predictions in padding areas as non-visible
+         if crop_params is not None:
+@@ -611,7 +611,7 @@
+                 intrinsics_original_res.append(pycam.calibration_matrix())
+             intrinsics_opencv = torch.from_numpy(
+                 np.stack(intrinsics_original_res)
+-            ).to(device)
++            ).to(device=device, dtype=torch.float32 if torch.device(device).type == "mlu" else torch.float64)
+ 
+         predictions["extrinsics_opencv"] = extrinsics_opencv
+         # NOTE! If not back_to_original_resolution, then intrinsics_opencv
+@@ -1381,7 +1381,7 @@
+             raise NotImplementedError(
+                 f"query method {method} is not supprted now"
+             )
+-        extractor = extractor.cuda().eval()
++        extractor = extractor.to("mlu").eval()
+         invalid_mask = None
+ 
+         if bound_bbox is not None:
+--- a/vggsfm/two_view_geo/essential.py
++++ b/vggsfm/two_view_geo/essential.py
+@@ -11,7 +11,7 @@
+ 
+ 
+ import torch
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ from kornia.geometry import solvers
+ from kornia.core import eye, ones_like, stack, where, zeros
+ from kornia.core.check import (
+--- a/vggsfm/two_view_geo/estimate_preliminary.py
++++ b/vggsfm/two_view_geo/estimate_preliminary.py
+@@ -16,7 +16,7 @@
+ # from pytorch3d.transforms import se3_exp_map, se3_log_map, Transform3d, so3_relative_angle
+ 
+ 
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ 
+ from .fundamental import estimate_fundamental, essential_from_fundamental
+ from .homography import estimate_homography, decompose_homography_matrix
+@@ -82,7 +82,11 @@
+         fmat.append(cur_fmat)
+         inlier_mask.append(cur_inlier_mask)
+ 
+-    fmat = torch.from_numpy(np.array(fmat)).to(query_points.device)
++    fmat = torch.from_numpy(np.array(fmat))
++    # Original CPU PoseLib returns FP64; MLU geometry uses explicit FP32.
++    if query_points.device.type == "mlu":
++        fmat = fmat.float()
++    fmat = fmat.to(query_points.device)
+     inlier_mask = torch.from_numpy(np.array(inlier_mask)).to(
+         query_points.device
+     )
+--- a/vggsfm/two_view_geo/fundamental.py
++++ b/vggsfm/two_view_geo/fundamental.py
+@@ -11,7 +11,7 @@
+ 
+ 
+ import math
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ 
+ from kornia.core.check import KORNIA_CHECK_SHAPE
+ from kornia.geometry.solvers import solve_cubic
+@@ -95,7 +95,7 @@
+ 
+     residuals = sampson_fn(points1, points2, fmat_ransac, squared=squared)
+     if loopresidual:
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+ 
+     # If we know some matches are invalid,
+     # we can simply force its corresponding errors as a huge value
+@@ -119,10 +119,10 @@
+         run_8point, points1, points2, inlier_mask, sorted_indices, lo_num=lo_num
+     )
+     if loopresidual:
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+     residuals_lo = sampson_fn(points1, points2, fmat_lo, squared=squared)
+     if loopresidual:
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+ 
+     if second_refine:
+         # We can do this again to the predictd fmats from last run of 8p algorithm
+@@ -142,12 +142,12 @@
+             lo_num=lo_more,
+         )
+         if loopresidual:
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+         residuals_lo_second = sampson_fn(
+             points1, points2, fmat_lo_second, squared=squared
+         )
+         if loopresidual:
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+         fmat_lo = torch.cat([fmat_lo, fmat_lo_second], dim=1)
+         residuals_lo = torch.cat([residuals_lo, residuals_lo_second], dim=1)
+         lo_num += lo_more
+--- a/vggsfm/two_view_geo/homography.py
++++ b/vggsfm/two_view_geo/homography.py
+@@ -21,7 +21,7 @@
+ from kornia.utils._compat import torch_version_ge
+ 
+ import math
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ 
+ from .utils import (
+     generate_samples,
+--- a/vggsfm/two_view_geo/pnp.py
++++ b/vggsfm/two_view_geo/pnp.py
+@@ -16,7 +16,7 @@
+ from kornia.utils._compat import torch_version_ge
+ 
+ import math
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ 
+ 
+ import numpy as np
+--- a/vggsfm/two_view_geo/utils.py
++++ b/vggsfm/two_view_geo/utils.py
+@@ -30,7 +30,7 @@
+ )
+ 
+ # Importing PyTorch functionalities
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ 
+ # Importing Kornia utils
+ from kornia.utils._compat import torch_version_ge
+@@ -82,7 +82,11 @@
+ 
+         residual_indicator = (thres - residual_indicator) / thres
+         # choose the one with the higher inlier number and smallest (valid) residual
+-        residual_indicator = residual_indicator.double() + inlier_num.double()
++        if residual_indicator.device.type == "mlu":
++            from mlu_residual_ranking import argmax_equivalent_score
++            residual_indicator = argmax_equivalent_score(residual_indicator, inlier_num)
++        else:
++            residual_indicator = residual_indicator.double() + inlier_num.double()
+ 
+         return residual_indicator, inlier_num, inlier_mask
+ 
+@@ -145,12 +149,12 @@
+             "bkij,bkjn->bkin", pts1_expanded, F_t
+         )  # Shape: (B, K, N, 3)
+         if evaluation:
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+         line2_in_1 = torch.einsum(
+             "bkij,bkjn->bkin", pts2_expanded, Fm
+         )  # Shape: (B, K, N, 3)
+         if evaluation:
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+ 
+         numerator = (
+             (pts2_expanded * line1_in_2).sum(dim=-1).pow(2)
+--- a/vggsfm/utils/tensor_to_pycolmap.py
++++ b/vggsfm/utils/tensor_to_pycolmap.py
+@@ -161,7 +161,7 @@
+ 
+ 
+ def pycolmap_to_batch_matrix(
+-    reconstruction, device="cuda", camera_type="SIMPLE_PINHOLE"
++    reconstruction, device="mlu", camera_type="SIMPLE_PINHOLE"
+ ):
+     """
+     Convert a PyCOLMAP Reconstruction Object to batched PyTorch tensors.
+@@ -175,13 +175,14 @@
+         tuple: A tuple containing points3D, extrinsics, intrinsics, and optionally extra_params.
+     """
+ 
++    dtype = torch.float32 if torch.device(device).type == "mlu" else torch.float64
+     num_images = len(reconstruction.images)
+     max_points3D_id = max(reconstruction.point3D_ids())
+     points3D = np.zeros((max_points3D_id, 3))
+ 
+     for point3D_id in reconstruction.points3D:
+         points3D[point3D_id - 1] = reconstruction.points3D[point3D_id].xyz
+-    points3D = torch.from_numpy(points3D).to(device)
++    points3D = torch.from_numpy(points3D).to(device=device, dtype=dtype)
+ 
+     extrinsics = []
+     intrinsics = []
+@@ -203,12 +204,12 @@
+             extra_params.append(pycam.params[-1])
+ 
+     # Convert lists to torch tensors
+-    extrinsics = torch.from_numpy(np.stack(extrinsics)).to(device)
+-
+-    intrinsics = torch.from_numpy(np.stack(intrinsics)).to(device)
++    extrinsics = torch.from_numpy(np.stack(extrinsics)).to(device=device, dtype=dtype)
++
++    intrinsics = torch.from_numpy(np.stack(intrinsics)).to(device=device, dtype=dtype)
+ 
+     if camera_type == "SIMPLE_RADIAL":
+-        extra_params = torch.from_numpy(np.stack(extra_params)).to(device)
++        extra_params = torch.from_numpy(np.stack(extra_params)).to(device=device, dtype=dtype)
+         extra_params = extra_params[:, None]
+ 
+     return points3D, extrinsics, intrinsics, extra_params
+--- a/vggsfm/utils/triangulation.py
++++ b/vggsfm/utils/triangulation.py
+@@ -14,7 +14,7 @@
+ import torch.nn.functional as F
+ 
+ 
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ 
+ from .tensor_to_pycolmap import (
+     batch_matrix_to_pycolmap,
+@@ -442,16 +442,18 @@
+ 
+     # get the optimized cameras
+     refined_extrinsics = torch.from_numpy(np.stack(refined_extrinsics)).to(
+-        tracks.device
++        device=tracks.device,
++        dtype=torch.float32 if tracks.device.type == "mlu" else torch.float64,
+     )
+     refined_intrinsics = torch.from_numpy(np.stack(refined_intrinsics)).to(
+-        tracks.device
++        device=tracks.device,
++        dtype=torch.float32 if tracks.device.type == "mlu" else torch.float64,
+     )
+     
+     if extra_params is not None:
+         refined_extra_params = torch.from_numpy(
+             np.stack(refined_extra_params)
+-        ).to(tracks.device)
++        ).to(device=tracks.device, dtype=torch.float32 if tracks.device.type == "mlu" else torch.float64)
+         if len(refined_extra_params.shape) == 1:
+             refined_extra_params = refined_extra_params[:, None]
+ 
+@@ -609,15 +611,17 @@
+ 
+     # get the optimized cameras
+     refined_extrinsics = torch.from_numpy(np.stack(refined_extrinsics)).to(
+-        tracks.device
++        device=tracks.device,
++        dtype=torch.float32 if tracks.device.type == "mlu" else torch.float64,
+     )
+     refined_intrinsics = torch.from_numpy(np.stack(refined_intrinsics)).to(
+-        tracks.device
++        device=tracks.device,
++        dtype=torch.float32 if tracks.device.type == "mlu" else torch.float64,
+     )
+     if extra_params is not None:
+         refined_extra_params = torch.from_numpy(
+             np.stack(refined_extra_params)
+-        ).to(tracks.device)
++        ).to(device=tracks.device, dtype=torch.float32 if tracks.device.type == "mlu" else torch.float64)
+         if len(refined_extra_params.shape) == 1:
+             refined_extra_params = refined_extra_params[:, None]
+ 
+--- a/vggsfm/utils/triangulation_helpers.py
++++ b/vggsfm/utils/triangulation_helpers.py
+@@ -13,7 +13,7 @@
+ import pyceres
+ import pycolmap
+ 
+-from torch.cuda.amp import autocast
++from mlu_autocast import autocast
+ from itertools import combinations
+ import math
+ 
+@@ -66,28 +66,32 @@
+     if mask is not None:
+         terms = terms * mask[:, :, None, None]
+ 
+-    A = torch.einsum("bnij,bnik->bjk", terms, terms)
+-
+-    # Compute eigenvalues and eigenvectors
+-    num_A_batch = len(A)
+-    MAX_CUSOLVER_STATUS_INVALID_VALUE = 1024000
+-    if num_A_batch > MAX_CUSOLVER_STATUS_INVALID_VALUE:
+-        # print(
+-        #     "A too big matrix for torch.linalg.eigh(); It will meet CUSOLVER_STATUS_INVALID_VALUE ERROR; Make it happy by spliting the matrix to several ones"
+-        # )
+-        num_runs = math.ceil(num_A_batch / MAX_CUSOLVER_STATUS_INVALID_VALUE)
+-        eigenvectors_list = []
+-        for run_idx in range(num_runs):
+-            start_idx = run_idx * MAX_CUSOLVER_STATUS_INVALID_VALUE
+-            end_idx = (run_idx + 1) * MAX_CUSOLVER_STATUS_INVALID_VALUE
+-            _, eigenvectors = torch.linalg.eigh(A[start_idx:end_idx])
+-            eigenvectors_list.append(eigenvectors)
+-        eigenvectors = torch.cat(eigenvectors_list)
++    if terms.device.type == "mlu":
++        from mlu_triangulation_nullspace import smallest_gram_eigenvector
++        first_eigenvector = smallest_gram_eigenvector(terms.float())
+     else:
+-        _, eigenvectors = torch.linalg.eigh(A)
+-
+-    # Select the first eigenvector
+-    first_eigenvector = eigenvectors[:, :, 0]
++        A = torch.einsum("bnij,bnik->bjk", terms, terms)
++
++        # Compute eigenvalues and eigenvectors
++        num_A_batch = len(A)
++        MAX_CUSOLVER_STATUS_INVALID_VALUE = 1024000
++        if num_A_batch > MAX_CUSOLVER_STATUS_INVALID_VALUE:
++            # print(
++            #     "A too big matrix for torch.linalg.eigh(); It will meet CUSOLVER_STATUS_INVALID_VALUE ERROR; Make it happy by spliting the matrix to several ones"
++            # )
++            num_runs = math.ceil(num_A_batch / MAX_CUSOLVER_STATUS_INVALID_VALUE)
++            eigenvectors_list = []
++            for run_idx in range(num_runs):
++                start_idx = run_idx * MAX_CUSOLVER_STATUS_INVALID_VALUE
++                end_idx = (run_idx + 1) * MAX_CUSOLVER_STATUS_INVALID_VALUE
++                _, eigenvectors = torch.linalg.eigh(A[start_idx:end_idx])
++                eigenvectors_list.append(eigenvectors)
++            eigenvectors = torch.cat(eigenvectors_list)
++        else:
++            _, eigenvectors = torch.linalg.eigh(A)
++
++        # Select the first eigenvector
++        first_eigenvector = eigenvectors[:, :, 0]
+ 
+     # Perform homogeneous normalization: divide by the last component
+     first_eigenvector_hnormalized = (
+--- a/vggsfm/utils/utils.py
++++ b/vggsfm/utils/utils.py
+@@ -110,7 +110,11 @@
+     avg_rotation_matrices = average_batch_rotation_matrices(
+         rotation_matrices.cpu().numpy()
+     )
+-    avg_rotation_matrices = torch.from_numpy(avg_rotation_matrices).to(device)
++    avg_rotation_matrices = torch.from_numpy(avg_rotation_matrices)
++    # scipy quaternion average is original CPU FP64; transfer MLU storage as FP32.
++    if torch.device(device).type == "mlu":
++        avg_rotation_matrices = avg_rotation_matrices.float()
++    avg_rotation_matrices = avg_rotation_matrices.to(device)
+ 
+     # Compute the average translation and focal length
+     avg_translation = translations.mean(0)
+--- a/minipytorch3d/cameras.py
++++ b/minipytorch3d/cameras.py
+@@ -413,10 +413,8 @@
+         kwargs = {}
+ 
+         tensor_types = {
+-            # pyre-fixme[16]: Module `cuda` has no attribute `BoolTensor`.
+-            "bool": (torch.BoolTensor, torch.cuda.BoolTensor),
+-            # pyre-fixme[16]: Module `cuda` has no attribute `LongTensor`.
+-            "long": (torch.LongTensor, torch.cuda.LongTensor),
++            "bool": (torch.BoolTensor, torch.cuda.BoolTensor, torch.mlu.BoolTensor),
++            "long": (torch.LongTensor, torch.cuda.LongTensor, torch.mlu.LongTensor),
+         }
+         if not isinstance(
+             index, (int, list, *tensor_types["bool"], *tensor_types["long"])
+--- a/lightglue/aliked.py
++++ b/lightglue/aliked.py
+@@ -617,7 +617,7 @@
+         "nms_radius": 2,
+     }
+ 
+-    checkpoint_url = "https://github.com/Shiaoming/ALIKED/raw/main/models/{}.pth"
++    checkpoint_url = "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/{}.pth"
+ 
+     n_limit_max = 20000
+ 
+@@ -690,7 +690,7 @@
+         )
+ 
+         state_dict = torch.hub.load_state_dict_from_url(
+-            self.checkpoint_url.format(conf.model_name), map_location="cpu"
++            self.checkpoint_url.format(conf.model_name), map_location="cpu", weights_only=True
+         )
+         self.load_state_dict(state_dict, strict=True)
+ 
