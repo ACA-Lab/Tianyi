@@ -2,5 +2,6 @@
   "adapter": {"repo_id": "6kplus/PhyMotion-CausalForcing-1.3B", "revision": "1f63f1ac9f178a8880e5df2a325cdd6affc67b82", "allow_patterns": ["adapter_config.json", "adapter_model.bin"]},
   "wan": {"repo_id":"Wan-AI/Wan2.1-T2V-1.3B", "revision":"37ec512624d61f7aa208f7ea8140a131f93afc9a", "allow_patterns":["config.json", "diffusion_pytorch_model.safetensors", "models_t5_umt5-xxl-enc-bf16.pth", "Wan2.1_VAE.pth", "google/umt5-xxl/*"]},
   "causal": {"repo_id":"zhuhz22/Causal-Forcing", "revision":"2f8eb8bb6eeb1238da9d13e5420d342a74d634a6", "filename":"chunkwise/causal_forcing.pt"},
+  "text_config": {"repo_id":"google/umt5-xxl", "revision":"66cb9e7e85526fe440a945569e42c72fb6cbc0ad", "filename":"config.json"},
   "sampling": {"max_samples":1,"num_frames":45,"height":480,"width":832,"guidance_scale":3.0,"denoising_steps":"1000,750,500,250","num_frame_per_block":3,"mixed_precision":"bf16"}
 }

@@ -56,6 +56,7 @@ RUNTIMES = {
     "mochi_lora_dissolve": "--vbench-cpu",
     "modelscope_damo_t2v_native": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
+    "phymotion_causal_forcing": "--vbench-cpu",
     "pyramid_flow_miniflux": "--vbench-cpu",
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
