@@ -2462,6 +2462,13 @@ case "${1:-}" in
         esac
         shift
         ;;
+    --modelscope-damo)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TMPDIR=/outputs -e MODELSCOPE_CACHE=/outputs/.modelscope
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/modelscope142:/opt/tianyi/michelangelo/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/diffbir-v1/deps:/workspace)
+        shift
+        ;;
     --ooo-anima)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
