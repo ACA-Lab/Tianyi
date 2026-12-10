@@ -2010,6 +2010,16 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/f
     huggingface-hub==0.36.2 peft==0.21.0 transformers==4.57.1 \
     && rm /opt/tianyi/fastmochi-nf4/bitsandbytes/libbitsandbytes_*.so
 
+RUN --mount=type=bind,source=wan22-ti2v-unipc_MLU590.patch,target=/tmp/wan22-ti2v-unipc.patch \
+    root=/opt/tianyi/wan22-ti2v-diffusers && mkdir -p "$root" \
+    && cp -a /opt/tianyi/wan-vace/diffusers /opt/tianyi/wan-vace/diffusers-0.38.0.dist-info "$root/" \
+    && printf '%s  %s\n' 5bfe1dcf55ebea6dbbf624d3af676b2529b81fbcaf493150d562ec9e1aba3872 \
+        "$root/diffusers/schedulers/scheduling_unipc_multistep.py" | sha256sum -c - \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/wan22-ti2v-unipc.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==1.15.0 huggingface-hub==0.36.2 numpy==1.26.4 safetensors==0.7.0 \
+        sentencepiece==0.2.0 tokenizers==0.22.2 transformers==4.57.1
+
 RUN --mount=type=bind,from=puffin_source,source=/puffin.tgz,target=/tmp/puffin.tgz \
     --mount=type=bind,source=puffin-understanding.patch,target=/tmp/puffin-understanding.patch \
     root=/opt/tianyi/puffin && mkdir -p "$root" \

@@ -1,0 +1,11 @@
+--- a/diffusers/schedulers/scheduling_unipc_multistep.py
++++ b/diffusers/schedulers/scheduling_unipc_multistep.py
+@@ -940 +940,3 @@
+-                rhos_p = torch.linalg.solve(R[:-1, :-1], b[:-1]).to(device).to(x.dtype)
++                # Solve only the sigma interpolation coefficients on CPU.
++                coefficients = torch.linalg.solve(R[:-1, :-1].cpu(), b[:-1].cpu())
++                rhos_p = coefficients.to(device).to(x.dtype)
+@@ -1078 +1080,2 @@
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            coefficients = torch.linalg.solve(R.cpu(), b.cpu())
++            rhos_c = coefficients.to(device).to(x.dtype)

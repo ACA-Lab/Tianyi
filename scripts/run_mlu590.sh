@@ -3035,6 +3035,13 @@ case "${1:-}" in
             -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
+    --wan22-ti2v-diffusers)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/wan22-ti2v-diffusers:/opt/tianyi/wan-vace:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
     --wan22-scat-t2v)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
