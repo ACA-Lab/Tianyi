@@ -230,6 +230,7 @@ def main():
             "flux_cinestill",
             "flux_anime_style_large",
             "flux_dev2pro",
+            "flex_1_alpha",
             "flux_1_dev_abliterated",
             "flux_ghibsky_illustration",
             "flux_dev_dedistilled_mix_fp8",

@@ -1289,3 +1289,11 @@ and A100, with scoring on CPU for C500.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_hanbok_lora
 ```
+
+Flex.1-alpha uses the same ComfyUI workflow, first 100 GenEval prompts and
+seeds on both platforms. The C500 evaluator scores on CPU.
+[Flex.1-alpha inference](../../tianyi/platforms/MUXI_C500/flex_1_alpha/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
+```
