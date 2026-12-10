@@ -3,7 +3,7 @@
 SemiRealMix is a Stable Diffusion checkpoint for generating text-guided
 images with a semi-realistic style. C500 uses the A100 loader and pinned
 FP16 weights at 512 × 512 with 50 PNDM steps and guidance 7.5.
-[Published checkpoint](https://huggingface.co/robotjung/SemiRealMix/tree/d968b1ded834616c12db0b857a4c359e72d7a9fe)
+[Published checkpoint](https://huggingface.co/robotjung/SemiRealMix/tree/d968b1ded834616c12db0b857a4c359e72d7a9bc)
 
 Use the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated
 render node. The launcher downloads the weights on first use.
