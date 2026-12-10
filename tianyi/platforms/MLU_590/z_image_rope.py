@@ -58,6 +58,8 @@ def attention_call(
     encoder_hidden_states=None,
     attention_mask=None,
     freqs_cis=None,
+    *,
+    rotate=apply_rotary_emb,
 ):
     query = attn.to_q(hidden_states).unflatten(-1, (attn.heads, -1))
     key = attn.to_k(hidden_states).unflatten(-1, (attn.heads, -1))
@@ -67,8 +69,8 @@ def attention_call(
     if attn.norm_k is not None:
         key = attn.norm_k(key)
     if freqs_cis is not None:
-        query = apply_rotary_emb(query, freqs_cis)
-        key = apply_rotary_emb(key, freqs_cis)
+        query = rotate(query, freqs_cis)
+        key = rotate(key, freqs_cis)
     dtype = query.dtype
     if attention_mask is not None and attention_mask.ndim == 2:
         attention_mask = attention_mask[:, None, None, :]

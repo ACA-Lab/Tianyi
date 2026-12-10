@@ -3345,6 +3345,22 @@ RUN --mount=type=bind,source=t2v-turbo-vc2_MLU590.patch,target=/tmp/t2v-turbo-vc
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         kornia==0.6.9 open-clip-torch==2.24.0
 
+RUN <<'INSTALL'
+set -eu
+root=/opt/tianyi/z-image-turbo
+mkdir -p "$root"
+cp -a /opt/tianyi/qwen-edit-lightning/diffusers "$root/"
+base=https://raw.githubusercontent.com/huggingface/diffusers/v0.39.0/src/diffusers
+while read -r checksum file; do
+    curl -fsSL --retry 3 --max-time 60 "$base/$file" -o "$root/diffusers/$file"
+    printf '%s  %s\n' "$checksum" "$root/diffusers/$file" | sha256sum -c -
+done <<'SOURCES'
+37d1679a24bccfb5c7fab537fa74e8cf6d77155afde5d7c6447ef8ea7729d0c5 models/transformers/transformer_z_image.py
+8b96f25a6170480fb02decb58904e026250d6d68be5de8a7b8785b4c721e9d80 schedulers/scheduling_flow_match_euler_discrete.py
+2e31dfe83498a963895952053dbe939840f67a30c747b11ed5ab6f71751d6a92 pipelines/z_image/pipeline_z_image.py
+SOURCES
+INSTALL
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
 RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \
