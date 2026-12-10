@@ -51,13 +51,13 @@ def resolve_weight(spec):
     return dest
 
 
-def generate(requests):
+def generate(requests, *, extra_server_args=()):
     config = json.loads((HERE / "config.json").read_text())
     graph = json.loads((HERE / "workflow.json").read_text())
     with TemporaryDirectory(prefix="bernini-") as tmp:
         work = Path(tmp)
         prepare_workspace(work, config["models"], resolve_weight)
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(work, [*config["server_args"], *extra_server_args]) as server:
             for i, request in enumerate(requests):
                 name = f"input-{i:03d}.png"
                 with Image.open(request["image"]) as image:
@@ -77,5 +77,9 @@ def generate(requests):
                 write_video(frames, output, config["fps"])
 
 
+def main(*, extra_server_args=()):
+    generate(image_requests(__doc__), extra_server_args=extra_server_args)
+
+
 if __name__ == "__main__":
-    generate(image_requests(__doc__))
+    main()

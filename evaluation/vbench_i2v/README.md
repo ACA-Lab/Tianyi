@@ -120,6 +120,12 @@ the C500 archive scored 0.841329 and the A100 rerun scored 0.858878.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_fun_a14b_inp
 ```
 
+Wan 2.2 Bernini FP8 uses all 15 frozen image and prompt pairs. Both platforms generate 17 frames at 320 × 320 and 8 fps, then score the ten VBench-I2V dimensions on CPU. [Bernini inference](../../tianyi/platforms/MUXI_C500/wan22_bernini_fp8/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_bernini_fp8
+```
+
 Remade Deflate generates 33 frames per reference at 480 × 320 and 8 fps with the original prompts. The C500 evaluator runs the ten VBench-I2V dimensions on CPU and reports `vbench_i2v_macro_mean_10_15sample_proxy`. [Remade Deflate inference](../../tianyi/platforms/MUXI_C500/remade_deflate/README.md)
 
 ```sh

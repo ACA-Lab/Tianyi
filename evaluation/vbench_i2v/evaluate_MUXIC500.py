@@ -46,6 +46,7 @@ def main():
             "wan21_lightx2v_i2v_14b",
             "wan21_native_vace_1_3b",
             "wan22_fun_a14b_control",
+            "wan22_bernini_fp8",
             "wan22_fun_a14b_inp",
         ),
     )
