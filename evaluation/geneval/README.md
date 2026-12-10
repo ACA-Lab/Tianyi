@@ -1306,3 +1306,12 @@ sampling parameters as A100. [Inference setup](../../tianyi/platforms/MUXI_C500/
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model spark_chroma_preview
 ```
+
+### FLUX Logo Design on C500
+
+Evaluate the frozen 100 prompts using the original 512 × 512 sampling
+settings. [Inference setup](../../tianyi/platforms/MUXI_C500/prithiv_flux_logo_design/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_logo_design
+```

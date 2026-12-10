@@ -334,6 +334,7 @@ def main():
             "pony_diffusion",
             "pony_diffusion_v2",
             "pony_diffusion_v4",
+            "prithiv_flux_logo_design",
             "prithiv_flux_retro_pixel",
             "prithiv_flux_ton618_epic_realism",
             "prithiv_flux_ton618_tarot",
