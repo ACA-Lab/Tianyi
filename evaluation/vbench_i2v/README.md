@@ -368,3 +368,13 @@ I2V scores computed on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/l
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_10eros
 ```
+
+### LTX 2.3 Image to Video on C500
+
+The evaluator checks 121 frames per clip across 15 official image and
+prompt pairs and averages the ten VBench I2V dimension scores.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx23_image_to_video/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_image_to_video
+```

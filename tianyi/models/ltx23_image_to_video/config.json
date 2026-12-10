@@ -15,6 +15,7 @@
       "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
     }
   ],
+  "vbench_i2v_expected_frames": 121,
   "server_args": [
     "--reserve-vram",
     "12",
