@@ -9,6 +9,41 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "evaluation/vbench_t2v/fixtures.json"
 RUN_A100 = ROOT / "scripts/run_a100.sh"
+METRIC = "vbench_macro_mean_16_proxy_81f_dyn960"
+
+
+def prepare_proxy(output, fixtures, env, ffmpeg):
+    (output / "dynamic_degree").mkdir(exist_ok=True)
+    for row in fixtures:
+        name = row["fixture_id"] + ".mp4"
+        subprocess.run(
+            [
+                *ffmpeg,
+                "-v",
+                "error",
+                "-y",
+                "-i",
+                f"/outputs/videos/{name}",
+                "-vf",
+                "scale=960:544:flags=lanczos",
+                "-vsync",
+                "0",
+                "-frames:v",
+                "81",
+                "-an",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "18",
+                "-pix_fmt",
+                "yuv420p",
+                f"/outputs/dynamic_degree/{name}",
+            ],
+            env=env,
+            check=True,
+        )
 
 
 def main():
@@ -42,39 +77,9 @@ def main():
             check=True,
         )
 
-    (output / "dynamic_degree").mkdir(exist_ok=True)
-    for row in fixtures:
-        name = row["fixture_id"] + ".mp4"
-        subprocess.run(
-            [
-                RUN_A100,
-                "a100-cu124-py310-ffmpeg44-cpu",
-                "ffmpeg",
-                "-v",
-                "error",
-                "-y",
-                "-i",
-                f"/outputs/videos/{name}",
-                "-vf",
-                "scale=960:544:flags=lanczos",
-                "-vsync",
-                "0",
-                "-frames:v",
-                "81",
-                "-an",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-crf",
-                "18",
-                "-pix_fmt",
-                "yuv420p",
-                f"/outputs/dynamic_degree/{name}",
-            ],
-            env=env,
-            check=True,
-        )
+    prepare_proxy(
+        output, fixtures, env, [RUN_A100, "a100-cu124-py310-ffmpeg44-cpu", "ffmpeg"]
+    )
     subprocess.run(
         [
             RUN_A100,
@@ -88,7 +93,7 @@ def main():
             "--dynamic-degree-dir",
             "/outputs/dynamic_degree",
             "--metric-name",
-            "vbench_macro_mean_16_proxy_81f_dyn960",
+            METRIC,
         ],
         env=env,
         check=True,

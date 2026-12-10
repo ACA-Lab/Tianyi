@@ -1441,6 +1441,13 @@ RUN root=/opt/tianyi/diffsynth-1.1.7 && mkdir -p "$root" \
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/diffsynth' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" more-itertools==10.8.0
 
+ARG T3_VIDEO_REVISION=6bfaf713ae2179ab83af4f855fd0b70b53cf87cb
+RUN root=/opt/tianyi/t3-video \
+    && source="T3-Video-$T3_VIDEO_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zhangzjn/T3-Video/tar.gz/$T3_VIDEO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth"
+
 ARG LUMEN_REVISION=e0334509001d99f8e1ebdf7743640c1627e45c7e
 RUN root=/opt/tianyi/lumen && mkdir -p "$root" \
     && source="Lumen-$LUMEN_REVISION" \
