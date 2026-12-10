@@ -367,3 +367,14 @@ The C500 evaluator scores the 16 dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model aidealab_videojp
 ```
+
+### MoviiGen1.1 Q4_K_M on C500
+
+The frozen proxy uses 15 prompts and one 81-frame clip per prompt. It scores
+16 dimensions on CPU. The archived C500 score is **0.721715** and the A100
+score is **0.721555**.
+[Inference setup](../../tianyi/platforms/MUXI_C500/moviigen_1_1_q4_k_m/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model moviigen_1_1_q4_k_m
+```
