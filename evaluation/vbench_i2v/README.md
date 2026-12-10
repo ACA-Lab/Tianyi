@@ -487,3 +487,13 @@ It checks the 97-frame outputs and averages all ten VBench I2V dimensions.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_video_098_13b_dev
 ```
+
+### LTX-Video 0.9.8 13B Distilled on C500
+
+The evaluator uses the same 15 prompts and reference JPEGs as A100
+and checks the 97-frame outputs before scoring all ten dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx_video_098_13b_distilled/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_video_098_13b_distilled
+```

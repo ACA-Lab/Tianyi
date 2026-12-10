@@ -39,6 +39,7 @@ def main():
             "ltx2_hydraulic_press",
             "ltx_audio_reactive",
             "ltx_video_098_13b_dev",
+            "ltx_video_098_13b_distilled",
             "ltx_10eros",
             "ltx_10eros_v1_gguf",
             "ltxv_095_q3_k_s",
