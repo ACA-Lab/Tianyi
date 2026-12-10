@@ -1444,6 +1444,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/qwen-edit-lightning:/workspace)
         shift
         ;;
+    --shuttle-q8)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/diffusers-036:/opt/tianyi/comfy-ltx-gguf:/workspace)
+        shift
+        ;;
     --z-image-lora-native)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

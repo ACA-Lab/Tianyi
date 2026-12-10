@@ -683,7 +683,9 @@ set -e
     && mkdir -p /opt/tianyi/ltx-gguf/custom_nodes \
     && ln -s "$nodes/GGUF" /opt/tianyi/ltx-gguf/custom_nodes/GGUF \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfy-ltx-gguf \
-        gguf==0.13.0
+        gguf==0.13.0 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers-036 \
+        diffusers==0.36.0
 )
 (
 . /tmp/video-sources.env \
