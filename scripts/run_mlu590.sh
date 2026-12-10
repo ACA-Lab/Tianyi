@@ -598,6 +598,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers039-text:/opt/tianyi/pid/deps:/opt/tianyi/imontage/deps:/workspace)
         shift
         ;;
+    --mochi-dissolve)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/imgedit:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/workspace)
+        shift
+        ;;
     --mochi-preview)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
