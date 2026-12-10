@@ -448,3 +448,14 @@ dimensions on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/ultrawan_1
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ultrawan_1k
 ```
+
+### LLM-grounded Video Diffusion on C500
+
+The evaluator uses the same manually authored GLIGEN layouts as A100 and
+scores eight-frame clips on CPU. This is a 15-prompt proxy using the standard
+VBench judges. [Layouts](lvd_layouts.json)
+· [Inference setup](../../tianyi/platforms/MUXI_C500/llm_grounded_video_diffusion/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model llm_grounded_video_diffusion
+```

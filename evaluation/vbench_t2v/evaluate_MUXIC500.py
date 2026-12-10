@@ -37,6 +37,7 @@ FRAMES = {
     "kairos_pretrained_480p": 81,
     "kairos_robot_distilled_480p": 81,
     "infinite_zoom_mochi": 38,
+    "llm_grounded_video_diffusion": 8,
     "ltx_2_19b": 121,
     "ltx_distilled_gguf": 121,
     "ltx_video_0_9_1": 161,
@@ -127,6 +128,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan22_t2v_a14b_q4_k_m",
         "hunyuan_video15_480p_t2v",
         "infinite_zoom_mochi",
+        "llm_grounded_video_diffusion",
         "ltx_2_19b",
         "ltxv_arcane_style",
         "mochi_1_preview",
@@ -151,7 +153,11 @@ def evaluate_variant(model, output, score_only, variant=None):
             prompts = json.loads(
                 Path(__file__).with_name("wan21_expanded_prompts.json").read_text()
             )
-        write_requests(output, {}, prompts=prompts)
+        options = {}
+        if model == "llm_grounded_video_diffusion":
+            config = ROOT / "tianyi/models" / model / "config.json"
+            options = json.loads(config.read_text())
+        write_requests(output, options, prompts=prompts)
         subprocess.run(
             [
                 launcher,
