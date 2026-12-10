@@ -688,6 +688,13 @@ Furry Diffusion uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model furry_diffusion
 ~~~
 
+Nilaier Waifu Diffusers uses the same 100 prompts and CPU seeds as A100.
+[Nilaier Waifu Diffusers inference](../../tianyi/platforms/MUXI_C500/nilaier_waifu_diffusers/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nilaier_waifu_diffusers
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
