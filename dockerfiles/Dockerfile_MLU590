@@ -2004,6 +2004,12 @@ RUN --mount=type=bind,source=vace-preview_MLU590.patch,target=/tmp/vace-preview_
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/video-encoder \
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 
+# FastMochi's NF4 preparation uses the PyTorch CPU kernels from bitsandbytes.
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fastmochi-nf4 \
+    accelerate==1.15.0 bitsandbytes==0.50.2 diffusers==0.38.0 ftfy==6.3.1 \
+    huggingface-hub==0.36.2 peft==0.21.0 transformers==4.57.1 \
+    && rm /opt/tianyi/fastmochi-nf4/bitsandbytes/libbitsandbytes_*.so
+
 RUN --mount=type=bind,from=puffin_source,source=/puffin.tgz,target=/tmp/puffin.tgz \
     --mount=type=bind,source=puffin-understanding.patch,target=/tmp/puffin-understanding.patch \
     root=/opt/tianyi/puffin && mkdir -p "$root" \

@@ -24,6 +24,7 @@ RUNTIMES = {
     "cogvideox_fun_v15_hps21": "--vbench-t2v",
     "fable5_ltx": "--vbench-t2v",
     "fancyvideo": "--vbench-cpu",
+    "fastmochi_nf4": "--vbench-cpu",
     "fastwan21_t2v_1_3b": "--vbench-cpu",
     "fastwan22_ti2v_5b_fullattn": "--vbench-cpu",
     "fastwan_qad_1_3b_sa2": "--vbench-t2v-single-thread",
