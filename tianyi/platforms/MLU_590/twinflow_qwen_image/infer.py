@@ -7,49 +7,15 @@ import torch
 DEVICE = "mlu:0"
 
 
-def install_rotary(legacy):
-    original_rotate = legacy.apply_rotary_emb_qwen
-    original_frequencies = legacy.QwenEmbedRope.forward
-
-    def rotate(x, freqs_cis, use_real=True, use_real_unbind_dim=-1):
-        if use_real or torch.is_complex(freqs_cis):
-            return original_rotate(x, freqs_cis, use_real, use_real_unbind_dim)
-        real, imag = x.float().reshape(*x.shape[:-1], -1, 2).unbind(-1)
-        cosine, sine = freqs_cis.unsqueeze(1).unbind(-1)
-        return (
-            torch.stack(
-                (real * cosine - imag * sine, real * sine + imag * cosine), dim=-1
-            )
-            .flatten(3)
-            .to(x.dtype)
-        )
-
-    def frequencies(
-        self, video_fhw, txt_seq_lens=None, device=None, max_txt_seq_len=None
-    ):
-        if max_txt_seq_len is None:
-            max_txt_seq_len = (
-                max(txt_seq_lens) if isinstance(txt_seq_lens, list) else txt_seq_lens
-            )
-        pairs = original_frequencies(
-            self, video_fhw, device=torch.device("cpu"), max_txt_seq_len=max_txt_seq_len
-        )
-        return tuple(
-            torch.view_as_real(pair).contiguous().to(device or "cpu") for pair in pairs
-        )
-
-    legacy.QwenEmbedRope.forward = frequencies
-    legacy.apply_rotary_emb_qwen = rotate
-
-
 def main():
     import diffusers
     from diffusers.models.transformers import transformer_qwenimage
 
+    from tianyi.platforms.MLU_590.qwen_image_rope import install
     from tianyi.platforms.MLU_590.twinflow_runtime import load_module, sampling_loop
 
     legacy = load_module("base_qwen.py", "diffusers.models.transformers")
-    install_rotary(legacy)
+    install(legacy)
     diffusers.QwenImageTransformer2DModel = legacy.QwenImageTransformer2DModel
     diffusers.models.QwenImageTransformer2DModel = legacy.QwenImageTransformer2DModel
     transformer_qwenimage.QwenTimestepProjEmbeddings = legacy.QwenTimestepProjEmbeddings

@@ -2077,7 +2077,8 @@ RUN --mount=type=bind,source=twinflow-z_MLU590.patch,target=/tmp/twinflow-z.patc
     && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/twinflow-qwen.patch \
     && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/wan22-a14b-int8/transformers* \
         /opt/tianyi/wan22-a14b-int8/accelerate* /opt/tianyi/wan22-a14b-int8/tokenizers* \
-        /opt/tianyi/wan22-a14b-int8/huggingface_hub* "$root/deps/"
+        /opt/tianyi/wan22-a14b-int8/huggingface_hub* "$root/deps/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wuli-qwen peft==0.20.0
 
 RUN root=/opt/tianyi/ltx-audio && mkdir -p "$root/nodes" "$root/deps" \
     && ln -s /opt/ComfyUI-LTX/custom_nodes/LTXVideo "$root/nodes/LTXVideo" \
