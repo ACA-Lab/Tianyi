@@ -2690,12 +2690,15 @@ case "${1:-}" in
             -e TIANYI_MLU_NETA_LUMINA=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --comfy-zeta-chroma)
+    --comfy-zeta-chroma|--comfy-spark-chroma)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_ZETA_CHROMA=1
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e OPENBLAS_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        if [ "$1" = --comfy-spark-chroma ]; then
+            runtime+=(-e MLU_VISIBLE_DEVICES=0 -e TIANYI_MLU_LIGHT_MIGRATION=1)
+        fi
         shift
         ;;
     --varedit)
