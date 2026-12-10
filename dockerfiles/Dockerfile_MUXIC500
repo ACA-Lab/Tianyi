@@ -2637,3 +2637,14 @@ RUN root=/opt/tianyi/echoshot \
     && rm /tmp/echoshot-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         einops==0.8.2 ftfy==6.3.1 regex==2026.9.10
+
+ARG UNIANIMATE_REVISION=61d882c25385042f0cf5bcdaf6853238d9756d68
+COPY unianimate-dwpose.patch /tmp/
+RUN root=/opt/tianyi/unianimate \
+    && source="UniAnimate-DiT-$UNIANIMATE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/UniAnimate-DiT/tar.gz/$UNIANIMATE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/diffsynth" "$source/dwpose" "$source/run_align_pose.py" \
+    && cp /opt/tianyi/krea2-diffsynth/LICENSE "$root/LICENSE-DiffSynth" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/unianimate-dwpose.patch \
+    && rm /tmp/unianimate-dwpose.patch
