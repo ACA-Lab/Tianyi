@@ -2367,6 +2367,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/sdnq:/opt/tianyi/imgedit-slow:/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --comfy-lingbot)
+        runtime=(--device "/dev/cambricon_ipcm$card"
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy
+            -e TIANYI_MLU_COMFY_DEFAULT_PRECISION=1
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/comfy-gguf:/opt/tianyi/pig-encoder/deps:/opt/tianyi/pid/deps:/workspace)
+        shift
+        ;;
     --comfy-klein-kv-gguf)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/tianyi/quantstack/comfy
@@ -2915,7 +2923,8 @@ case "${1:-}" in
         ;;
     --vbench-cpu|--vbench-i2v-cpu)
         devices=()
-        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench -e TIANYI_VBENCH_CPU=1)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench -e TIANYI_VBENCH_CPU=1
+            -e TIANYI_VBENCH_AMT_MEMORY_MIB)
         shift
         ;;
     --flux2|--flux2-kv|--wan-vace|--qwen-edit-causal|--vbench|--ltx|--comfy-ltx|--comfy-gguf)

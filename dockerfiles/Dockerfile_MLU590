@@ -3428,3 +3428,14 @@ RUN --mount=type=bind,source=motionpro_MLU590.patch,target=/tmp/motionpro_MLU590
         portalocker==3.1.1 timm==0.6.7 pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
     && PYTHONPATH="$root:$root/deps:$root/tools/co-tracker" "$MLU_PYTHON" \
         -c 'from eval_mc_bench import Drag; from cotracker.predictor import CoTrackerPredictor; from vtdm.motionpro_net import Net'
+
+ARG LINGBOT_COMFY_REVISION=731856c050fb097101030cf467b59f11d43ca015
+RUN --mount=type=bind,source=lingbot-comfy_MLU590.patch,target=/tmp/lingbot-comfy_MLU590.patch \
+    root=/opt/tianyi/lingbot-comfy \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/RealRebelAI/ComfyUI_Rebels_LingBot/tar.gz/$LINGBOT_COMFY_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/ComfyUI_Rebels_LingBot' '*/README.md' \
+    && nodes="$root/ComfyUI_Rebels_LingBot" \
+    && mv "$root/README.md" "$nodes/" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$nodes/LICENSE-LINGBOT-VIDEO.txt" \
+    && patch --fuzz=0 -d "$nodes" -p1 < /tmp/lingbot-comfy_MLU590.patch

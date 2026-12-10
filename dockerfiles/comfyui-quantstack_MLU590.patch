@@ -5,7 +5,7 @@
  except:
      mlu_available = False
 +
-+if mlu_available:
++if mlu_available and os.environ.get("TIANYI_MLU_COMFY_DEFAULT_PRECISION") != "1":
 +    from tianyi.platforms.MLU_590.precision import set_precision
 +
 +    set_precision(

@@ -1,0 +1,212 @@
+--- a/lingbot_nodes.py
++++ b/lingbot_nodes.py
+@@ -24,6 +24,33 @@
+ import torch
+
+ import folder_paths
++
++
++def _mlu_active():
++    """True only when torch_mlu has a usable device and CUDA does not."""
++    try:
++        import torch_mlu  # noqa: F401
++        return (not torch.cuda.is_available()) and torch.mlu.is_available()
++    except Exception:
++        return False
++
++
++def _exec_device(requested):
++    """Map the CUDA device in the workflow to MLU when available."""
++    if requested == "cuda" and _mlu_active():
++        return "mlu:0"
++    return requested
++
++
++def _empty_accel_cache():
++    if torch.cuda.is_available():
++        torch.cuda.empty_cache()
++        return
++    try:
++        if torch.mlu.is_available():
++            torch.mlu.empty_cache()
++    except Exception:
++        pass
+
+ PACK_DIR = os.path.dirname(os.path.abspath(__file__))
+ ASSETS_DIR = os.path.join(PACK_DIR, "model_assets")
+@@ -114,8 +141,7 @@
+     for o in objs:
+         del o
+     gc.collect()
+-    if torch.cuda.is_available():
+-        torch.cuda.empty_cache()
++    _empty_accel_cache()
+
+
+ # ---------------------------------------------------------------------------
+@@ -371,7 +397,7 @@
+
+         gc.collect()
+         return ({"transformer": transformer, "vae": vae, "scheduler": scheduler,
+-                 "device": device, "dtype": torch_dtype},)
++                 "device": _exec_device(device), "dtype": torch_dtype},)
+
+
+ # ---------------------------------------------------------------------------
+@@ -427,10 +453,9 @@
+         except Exception:
+             pass
+         gc.collect()
+-        if torch.cuda.is_available():
+-            torch.cuda.empty_cache()
+-
+-        device = lingbot_model["device"]
++        _empty_accel_cache()
++
++        device = _exec_device(lingbot_model["device"])
+         dtype = lingbot_model["dtype"]
+         transformer = lingbot_model["transformer"].to(device)
+         vae = lingbot_model["vae"]
+@@ -498,14 +523,14 @@
+             print("[LingBot] denoise done; evicting DiT before decode")
+             transformer.to("cpu")
+             gc.collect()
+-            if torch.cuda.is_available():
+-                torch.cuda.empty_cache()
++            _empty_accel_cache()
+
+             # Decode ladder: never lose a finished denoise to a decode OOM.
+             #   1. GPU untiled (best quality, no drift)  [skipped if user forced tiling]
+             #   2. GPU tiled   (low VRAM; slight temporal drift possible)
+             #   3. CPU         (slow, guaranteed)
+             def _try_decode(dev, tile):
++                dev = _exec_device(dev)
+                 try:
+                     if tile:
+                         vae.enable_tiling()
+@@ -521,7 +546,7 @@
+             attempts += [("cpu", False)]
+             frames = None
+             for dev, tile in attempts:
+-                if dev == "cuda" and not torch.cuda.is_available():
++                if dev == "cuda" and not (torch.cuda.is_available() or _mlu_active()):
+                     continue
+                 try:
+                     print("[LingBot] decode attempt: {} {}".format(dev, "tiled" if tile else "untiled"))
+@@ -532,12 +557,11 @@
+                         dev, "tiled" if tile else "untiled"))
+                     vae.to("cpu")
+                     gc.collect()
+-                    torch.cuda.empty_cache()
++                    _empty_accel_cache()
+             if frames is None:
+                 raise RuntimeError("decode failed on every backend")
+             vae.to("cpu")
+-            if torch.cuda.is_available():
+-                torch.cuda.empty_cache()
++            _empty_accel_cache()
+             import numpy as np
+             arr = np.asarray(frames[0] if isinstance(frames, (list, tuple)) else frames)
+             # normalize to [F,H,W,C] float32 0..1 for ComfyUI IMAGE
+@@ -562,8 +586,7 @@
+             except Exception:
+                 pass
+             gc.collect()
+-            if torch.cuda.is_available():
+-                torch.cuda.empty_cache()
++            _empty_accel_cache()
+         _free(pipe)
+         return (images,)
+
+--- a/lingbot_video/pipeline_lingbot_video.py
++++ b/lingbot_video/pipeline_lingbot_video.py
+@@ -71,9 +71,9 @@
+
+
+ def _transformer_autocast(device: torch.device, transformer_dtype: torch.dtype):
+-    if device.type != "cuda" or transformer_dtype not in {torch.bfloat16, torch.float16}:
++    if device.type not in {"cuda", "mlu"} or transformer_dtype not in {torch.bfloat16, torch.float16}:
+         return nullcontext()
+-    return torch.autocast(device_type="cuda", dtype=transformer_dtype)
++    return torch.autocast(device_type=device.type, dtype=transformer_dtype)
+
+
+ def _module_device(module: torch.nn.Module) -> torch.device:
+--- a/lingbot_video/transformer_lingbot_video.py
++++ b/lingbot_video/transformer_lingbot_video.py
+@@ -113,10 +113,16 @@
+
+
+ def apply_rotary_emb(x: torch.Tensor, freqs_cis: torch.Tensor) -> torch.Tensor:
+-    """Apply complex RoPE to `(B, S, H, D)` attention tensors."""
+-    with torch.amp.autocast("cuda", enabled=False):
+-        x_c = torch.view_as_complex(x.float().reshape(*x.shape[:-1], -1, 2))
+-        out = torch.view_as_real(x_c * freqs_cis.unsqueeze(2)).flatten(3)
++    """Apply RoPE using real FP32 pairs for MLU indexing."""
++    source = x.device.type if x.device.type in {"cuda", "mlu"} else "cpu"
++    with torch.amp.autocast(device_type=source, enabled=False):
++        x_pairs = x.float().reshape(*x.shape[:-1], -1, 2)
++        x_re, x_im = x_pairs[..., 0], x_pairs[..., 1]
++        f_re = freqs_cis[..., 0].unsqueeze(2)
++        f_im = freqs_cis[..., 1].unsqueeze(2)
++        out = torch.stack(
++            (x_re * f_re - x_im * f_im, x_re * f_im + x_im * f_re), dim=-1
++        ).flatten(3)
+         return out.type_as(x)
+
+
+@@ -129,6 +135,7 @@
+         self.axes_lens = list(axes_lens)
+         self.theta = theta
+         self.freqs_cis = None
++        self.freqs_real = None
+
+     @staticmethod
+     def precompute_freqs_cis(dim: Tuple[int, ...], end: Tuple[int, ...], theta: float):
+@@ -143,7 +150,7 @@
+         return freqs_cis
+
+     def forward(self, position_ids: torch.Tensor) -> torch.Tensor:
+-        # position_ids: (S, 3) int → (S, head_dim/2) complex64
++        # position_ids: (S, 3) int -> (S, head_dim/2, 2) float32 real pairs
+         device = position_ids.device
+         max_vals = position_ids.max(dim=0).values.tolist()
+         needs_rebuild = self.freqs_cis is None or any(m >= l for m, l in zip(max_vals, self.axes_lens))
+@@ -154,11 +161,14 @@
+             self.freqs_cis = self.precompute_freqs_cis(
+                 self.axes_dims, tuple(self.axes_lens), theta=self.theta
+             )
+-            self.freqs_cis = [freqs_cis.to(device) for freqs_cis in self.freqs_cis]
+-        elif self.freqs_cis[0].device != device:
+-            self.freqs_cis = [freqs_cis.to(device) for freqs_cis in self.freqs_cis]
+-
+-        return torch.cat([self.freqs_cis[i][position_ids[:, i]] for i in range(len(self.axes_dims))], dim=-1)
++            self.freqs_real = [torch.view_as_real(freqs_cis).to(device) for freqs_cis in self.freqs_cis]
++        elif self.freqs_real is None or self.freqs_real[0].device != device:
++            self.freqs_real = [torch.view_as_real(freqs_cis).to(device) for freqs_cis in self.freqs_cis]
++
++        return torch.cat(
++            [self.freqs_real[i][position_ids[:, i]] for i in range(len(self.axes_dims))],
++            dim=1,
++        )
+
+
+ def make_joint_position_ids(
+@@ -1156,7 +1166,7 @@
+         if packed_batch:
+             rotary = torch.cat(rotary_parts, dim=0).unsqueeze(0)
+         else:
+-            rotary = torch.stack(rotary_parts, dim=0)  # (B, S, head_dim/2) complex64
++            rotary = torch.stack(rotary_parts, dim=0)  # (B, S, head_dim/2, 2) float32
+
+         parallel_config = getattr(self, "_parallel_config", None)
+         use_packed_attention = parallel_config is not None
+@@ -1211,7 +1221,7 @@
+                         torch.zeros(
+                             rotary.shape[0],
+                             padding_size,
+-                            rotary.shape[2],
++                            *rotary.shape[2:],
+                             device=rotary.device,
+                             dtype=rotary.dtype,
+                         ),
