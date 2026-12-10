@@ -580,3 +580,13 @@ all 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_flat_color_v2
 ```
+
+### LongAnimateDiff on C500
+
+LongAnimateDiff generates 32 frames at 512 × 512 and 8 fps for each
+frozen prompt. The same 16-dimension CPU evaluator scored **0.705058**
+on C500 and **0.691704** on A100 with H.264 output. [C500 inference](../../tianyi/platforms/MUXI_C500/long_animatediff/README.md)
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model long_animatediff
+~~~
