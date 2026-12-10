@@ -18,6 +18,7 @@ def main():
             "abot_world_0_5b_lf",
             "allegro_ti2v",
             "alayaworld",
+            "animatediff_sparsectrl_rgb",
             "ati",
             "bullerwins_wan22_i2v_a14b_q3_k_s",
             "cogvideox_camera_motion",

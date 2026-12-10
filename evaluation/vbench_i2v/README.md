@@ -114,6 +114,12 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx097_canny_control
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx097_depth_control
 ```
 
+AnimateDiff SparseCtrl RGB uses the frozen reference image at frame zero and writes 16 frames at 10 fps. [SparseCtrl RGB inference](../../tianyi/platforms/MUXI_C500/animatediff_sparsectrl_rgb/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model animatediff_sparsectrl_rgb
+```
+
 LTX-2.3 Distilled generates 121 frames at 24 fps for each of the same 15 pairs. Its ten VBench judges run on C500.
 
 ```sh
