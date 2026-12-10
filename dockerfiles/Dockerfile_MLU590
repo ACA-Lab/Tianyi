@@ -2063,6 +2063,13 @@ RUN --mount=type=bind,source=ltx098_MLU590.patch,target=/tmp/ltx098_MLU590.patch
         transformers==4.51.3 tokenizers==0.21.4 sentencepiece==0.2.2 safetensors==0.7.0 \
         peft==0.21.0 accelerate==1.15.0
 
+RUN --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/unipc-cpu-coefficients.patch \
+    root=/opt/tianyi/wan21-longcat && mkdir -p "$root" \
+    && cp -a /opt/tianyi/diffusers-036/diffusers /opt/tianyi/diffusers-036/diffusers-0.36.0.dist-info "$root/" \
+    && printf '%s  %s\n' e04c358d3595d97f1fa3b8c086d4bb75f4e2d9354178bfc4d70e43342535c0c8 \
+        "$root/diffusers/schedulers/scheduling_unipc_multistep.py" | sha256sum -c - \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/unipc-cpu-coefficients.patch
+
 RUN --mount=type=bind,source=ursa_MLU590.patch,target=/tmp/ursa_MLU590.patch \
     . /tmp/video-sources.env \
     && root=/opt/tianyi/ursa && mkdir -p "$root" \

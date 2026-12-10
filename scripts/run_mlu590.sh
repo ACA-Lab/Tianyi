@@ -3066,6 +3066,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers-036:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
+    --wan21-longcat)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/wan21-longcat:/opt/tianyi/comfy-ltx098/deps:/workspace)
+        shift
+        ;;
     --wan22-ti2v-diffusers)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
