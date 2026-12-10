@@ -11,8 +11,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.video_diffusion import read_requests, write_rounded_video
 
 
-@torch.inference_mode()
-def generate(config_path):
+def generate(config_path, *, device="cuda"):
     requests = read_requests(__doc__)
     config = json.loads(config_path.read_text())
     torch.set_num_threads(8)
@@ -21,7 +20,7 @@ def generate(config_path):
         weights, torch_dtype=torch.float16, use_safetensors=True, local_files_only=True
     )
     pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
-    pipe.to("cuda")
+    pipe.to(device)
     pipe.enable_vae_slicing()
 
     sampling = dict(config["sampling"])
@@ -30,7 +29,8 @@ def generate(config_path):
     for row in requests:
         pipe.vae.to(dtype=torch.float16)
         generator = torch.Generator("cpu").manual_seed(row["seed"])
-        video = pipe(row["prompt"], generator=generator, **sampling).videos[0]
+        with torch.inference_mode():
+            video = pipe(row["prompt"], generator=generator, **sampling).videos[0]
         frames = video.detach().float().cpu().permute(1, 2, 3, 0).numpy()
         output = Path(row["output"])
         output.parent.mkdir(parents=True, exist_ok=True)

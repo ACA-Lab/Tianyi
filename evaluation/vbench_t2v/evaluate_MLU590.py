@@ -61,6 +61,7 @@ RUNTIMES = {
     "stepvideo_t2v": "--vbench-cpu",
     "thudm_cogvideox_2b": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
+    "vdo_hotshot_xl": "--vbench-cpu",
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
     "wan_flat_color_v2": "--vbench-cpu",

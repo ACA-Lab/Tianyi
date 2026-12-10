@@ -40,5 +40,6 @@
     ],
     "output_type": "tensor"
   },
-  "fps": 8
+  "fps": 8,
+  "vbench_decoded_frames": 8
 }

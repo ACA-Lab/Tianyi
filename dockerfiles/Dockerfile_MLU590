@@ -303,11 +303,47 @@ COPY --from=qwen_edit_runtime /opt/tianyi/qwen-edit-lightning /opt/tianyi/qwen-e
 
 FROM ${MLU_QWEN_EDIT_SDK_IMAGE} AS qwen_edit_packages
 
+FROM ${MLU_BASE_IMAGE} AS hotshot_runtime
+ARG MLU_PYTHON=/torch/venv3/pytorch/bin/python
+ADD --checksum=sha256:fef749c4abb4b4bde5ebf773bec550003ce5b4410579cecd69a365e5c0c5106a \
+    https://static.rust-lang.org/dist/2026-04-16/rustc-1.95.0-x86_64-unknown-linux-gnu.tar.gz /tmp/rustc.tar.gz
+ADD --checksum=sha256:edbd20f8fc0a617f85ffb79fa6c22aa6def0e570de3f94be1a6e5ab1f77f763c \
+    https://static.rust-lang.org/dist/2026-04-16/rust-std-1.95.0-x86_64-unknown-linux-gnu.tar.gz /tmp/rust-std.tar.gz
+ADD --checksum=sha256:47ebc468721a6ff3fb27dff33e632a4cb6246d0ea061814bcd4fe601d18c69a8 \
+    https://static.rust-lang.org/dist/2026-04-16/cargo-1.95.0-x86_64-unknown-linux-gnu.tar.gz /tmp/cargo.tar.gz
+ADD --checksum=sha256:2e546dbb68b623008a5442353137fbb0123d311a6d7ba52f2667c8862a75af2e \
+    https://files.pythonhosted.org/packages/source/t/tokenizers/tokenizers-0.13.3.tar.gz /tmp/tokenizers.tar.gz
+ADD --checksum=sha256:ecae5a41bff9f092003007475fe218261978391299ab6e0adb1de263e961e1c4 \
+    https://codeload.github.com/hotshotco/Hotshot-XL/tar.gz/cc01f7f82acff985a45f6214152c4a0ba033759f /tmp/hotshot.tar.gz
+COPY hotshot/tokenizers.Cargo.lock /tmp/Cargo.lock
+RUN <<'INSTALL'
+set -eu
+for component in rustc rust-std cargo; do
+    tar -xzf "/tmp/$component.tar.gz" -C /tmp
+    "/tmp/$component-1.95.0-x86_64-unknown-linux-gnu/install.sh" --prefix=/opt/rust --disable-ldconfig
+done
+tar -xzf /tmp/tokenizers.tar.gz -C /tmp
+cp /tmp/Cargo.lock /tmp/tokenizers-0.13.3/Cargo.lock
+export PATH="/opt/rust/bin:$PATH"
+cargo fetch --locked --target x86_64-unknown-linux-gnu --manifest-path /tmp/tokenizers-0.13.3/Cargo.toml
+"$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /tmp/hotshot-build \
+    setuptools==84.2.1 setuptools-rust==1.14.0 wheel==0.48.0 packaging==26.4 semantic-version==2.10.0
+PYTHONPATH=/tmp/hotshot-build CARGO_NET_OFFLINE=true PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 \
+    RUSTFLAGS="-A invalid_reference_casting" "$MLU_PYTHON" -m pip wheel \
+    --no-build-isolation --no-deps /tmp/tokenizers-0.13.3 -w /tmp/hotshot-wheels
+root=/opt/tianyi/hotshot
+"$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+    /tmp/hotshot-wheels/tokenizers-0.13.3-*.whl diffusers==0.22.0 transformers==4.29.1 \
+    huggingface-hub==0.25.2 ftfy==6.3.1 wcwidth==0.8.3
+tar -xzf /tmp/hotshot.tar.gz -C "$root" --strip-components=1 --wildcards '*/hotshot_xl' '*/LICENSE'
+INSTALL
+
 FROM ${MLU_BASE_IMAGE} AS comfyui
 ARG MLU_PYTHON=/torch/venv3/pytorch/bin/python
 ARG COMFYUI_REVISION=1332fabfcc507aa7c548cd5152071ed494c207e8
 # Stage the patches and pins together to stay within overlay2's layer limit.
 COPY --from=mlu_build_inputs /tmp/ /tmp/
+COPY --from=hotshot_runtime /opt/tianyi/hotshot /opt/tianyi/hotshot
 RUN <<'INSTALL'
 set -e
 (
