@@ -835,6 +835,13 @@ Realistic Vision v5.1 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v51
 ~~~
 
+Chilled Remix v2 uses the same 100 prompts and GPU seeds as A100.
+[Chilled Remix v2 inference](../../tianyi/platforms/MUXI_C500/chilled_remix/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chilled_remix
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
