@@ -14,6 +14,10 @@ FROM scratch AS wan22_fun_control_source
 ADD --checksum=sha256:b69a74d782f36a32d71a9466277d559e2fc700b48bc1916efcfa8b3ba948bc2a \
     https://codeload.github.com/aigc-apps/VideoX-Fun/tar.gz/67e3b4b8184ae8ff61ab3e3fbdb68bb817f41515 /videox-fun.tgz
 
+FROM scratch AS tuneavideo_source
+ADD --checksum=sha256:3bc0702e3e2aa7fb5150377433baff603a9c93b027d813e30ee24639920643b0 \
+    https://codeload.github.com/showlab/Tune-A-Video/tar.gz/7d4a89a2b90067e8d805ef1287beb4e4adf37e18 /tuneavideo.tgz
+
 FROM scratch AS rose_source
 ADD --checksum=sha256:1959da43725cf74e4a738e4fd2bcd3995e623da217d56dd741e5c2201331a916 \
     https://codeload.github.com/Kunbyte-AI/ROSE/tar.gz/6be41c5420bf331c6d491277d5a6feaf9b3a779a /rose.tgz
@@ -3968,3 +3972,8 @@ RUN --mount=type=bind,from=wan22_fun_control_source,source=/videox-fun.tgz,targe
     && tar -xzf /tmp/videox-fun.tgz -C "$root" --strip-components=1 --wildcards \
         '*/LICENSE' '*/videox_fun' '*/config/wan2.2/wan_civitai_5b.yaml' '*/asset/pose.mp4' \
     && patch --fuzz=0 --ignore-whitespace -d "$root" -p1 < /tmp/wan22-fun-control.patch
+
+RUN --mount=type=bind,from=tuneavideo_source,source=/tuneavideo.tgz,target=/tmp/tuneavideo.tgz \
+    root=/opt/tianyi/tuneavideo && mkdir -p "$root" \
+    && tar -xzf /tmp/tuneavideo.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/tuneavideo/models' '*/tuneavideo/pipelines'

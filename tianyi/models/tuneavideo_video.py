@@ -14,7 +14,7 @@ from tuneavideo.pipelines.pipeline_tuneavideo import TuneAVideoPipeline
 from tianyi.models.video_diffusion import read_requests, write_rounded_video
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     weights = Path(snapshot_download(**config["checkpoint"]))
     unet = UNet3DConditionModel.from_pretrained(
         weights / "unet", torch_dtype=torch.float16, **config.get("unet_blocks", {})
@@ -27,16 +27,16 @@ def load_pipeline(config):
         ),
         tokenizer=CLIPTokenizer.from_pretrained(weights / "tokenizer"),
         scheduler=PNDMScheduler.from_pretrained(weights / "scheduler"),
-    ).to("cuda:0")
+    ).to(device)
 
 
 @torch.inference_mode()
-def generate(config_path):
+def generate(config_path, *, device="cuda:0"):
     requests = read_requests(__doc__)
     config = json.loads(config_path.read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, device=device)
     for row in requests:
-        generator = torch.Generator("cuda:0").manual_seed(row["seed"])
+        generator = torch.Generator(device).manual_seed(row["seed"])
         video = pipe(row["prompt"], generator=generator, **config["sampling"]).videos[0]
         frames = np.asarray(video, dtype=np.float32).transpose(1, 2, 3, 0)
         output = Path(row["output"])
