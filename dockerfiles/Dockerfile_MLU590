@@ -228,7 +228,7 @@ COPY comfyui_MLU590.patch comfy-kitchen_MLU590.patch /tmp/
 COPY requirements-comfyui_MLU590.txt /tmp/requirements-comfyui.txt
 COPY ip-adapter.env /tmp/ip-adapter.env
 COPY deci-v1.env /tmp/deci-v1.env
-COPY ltxv-encoder-repeat_MLU590.patch /tmp/
+COPY ltxv-encoder-repeat_MLU590.patch ltx-video-091-rope_MLU590.patch /tmp/
 COPY unipc_MLU590.patch /tmp/
 COPY evaluator-sources.env geneval_MLU590.patch requirements-geneval_MLU590.txt /tmp/
 COPY model-sources.env /tmp/
@@ -1915,7 +1915,9 @@ RUN --mount=type=bind,from=hunyuan3d2_source,source=/hunyuan3d2.tgz,target=/tmp/
         pymeshlab==2023.12.post3 pygltflib==1.16.5 xatlas==0.0.11 scikit-image==0.25.2 \
         PyYAML==6.0.3 tqdm==4.70.1 pytorch-lightning==2.4.0 peft==0.21.0 antlr4-python3-runtime==4.9.3 \
         dataclasses-json==0.6.7 marshmallow==3.26.2 typing-inspect==0.9.0 mypy-extensions==1.1.0 \
-        deprecated==1.3.1 wrapt==2.5.0 packaging==26.3 typing-extensions==4.16.0
+        deprecated==1.3.1 wrapt==2.5.0 packaging==26.3 typing-extensions==4.16.0 \
+    && (cd "$root/deps" && echo "2c992ed7689dccb28586c727c037c720952913bbf9609abb60a1f88ad2ec16aa  diffusers/models/transformers/transformer_ltx.py" | sha256sum -c -) \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/ltx-video-091-rope_MLU590.patch
 
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/triposr-ios \
     onnx==1.19.1 onnx2torch==1.5.15 protobuf==6.33.4 ml-dtypes==0.5.1

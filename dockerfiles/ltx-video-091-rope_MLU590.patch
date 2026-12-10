@@ -1,0 +1,10 @@
+--- a/diffusers/models/transformers/transformer_ltx.py
++++ b/diffusers/models/transformers/transformer_ltx.py
+@@ -257,3 +257,6 @@
+         end = self.theta
+-        freqs = self.theta ** torch.linspace(
++        theta = self.theta
++        if hidden_states.device.type == "mlu":
++            theta = torch.tensor(theta, device=hidden_states.device, dtype=torch.float32)
++        freqs = theta ** torch.linspace(
+             math.log(start, self.theta),
