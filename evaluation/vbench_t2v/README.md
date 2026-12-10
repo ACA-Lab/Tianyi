@@ -569,3 +569,14 @@ Boreal-HL v1 generates 17 frames at 512 × 512 and 24 fps using the same
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model boreal_hl_v1
 ~~~
+
+### Wan Flat Color V2 on C500
+
+The evaluator generates a nine-frame clip at 480 × 320 and 8 fps for each
+of the 15 frozen prompts. The CPU scorer checks the frame counts and averages
+all 16 VBench dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan_flat_color_v2/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_flat_color_v2
+```

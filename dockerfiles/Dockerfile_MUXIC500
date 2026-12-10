@@ -2891,3 +2891,10 @@ RUN root=/opt/tianyi/vidtome/vidtome \
     && ln -s /opt/tianyi/seine/deps/av /opt/tianyi/seine/deps/av.libs \
         /opt/tianyi/seine/deps/omegaconf /opt/tianyi/seine/deps/antlr4 "$root/../" \
     && rm /tmp/vidtome-outputs.patch
+
+COPY wan21-offload-device.patch /tmp/
+RUN root=/opt/tianyi/wan-flat-color-v2 \
+    && mkdir -p "$root" \
+    && cp -a /opt/tianyi/wan21/wan "$root/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/wan21-offload-device.patch \
+    && rm /tmp/wan21-offload-device.patch

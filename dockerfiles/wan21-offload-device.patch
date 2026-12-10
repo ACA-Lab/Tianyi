@@ -1,0 +1,12 @@
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -523,8 +523,8 @@
+         if self.model_type == 'i2v' or self.model_type == 'flf2v':
+             assert clip_fea is not None and y is not None
+         # params
+-        device = self.patch_embedding.weight.device
++        device = x[0].device  # Offload keeps the patch embedding on meta.
+         if self.freqs.device != device:
+             self.freqs = self.freqs.to(device)
+
+         if y is not None:
