@@ -3377,3 +3377,17 @@ RUN --mount=type=bind,source=trellis-image_MLU590.patch,target=/tmp/trellis-imag
     && ATTN_BACKEND=sdpa SPARSE_BACKEND=mlu XFORMERS_DISABLED=1 \
         PYTHONPATH="$root:$root/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/trellis-text/deps" \
         "$MLU_PYTHON" -c 'from trellis.pipelines import TrellisImageTo3DPipeline; from trellis.representations import MeshExtractResult'
+
+ARG MOTIONPRO_REVISION=347097c0d1e76d299a089b00fcc247e927d9159a
+RUN --mount=type=bind,source=motionpro_MLU590.patch,target=/tmp/motionpro_MLU590.patch \
+    root=/opt/tianyi/motionpro && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/HiDream-ai/MotionPro/tar.gz/$MOTIONPRO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/eval_mc_bench.py' '*/sgm' '*/vtdm' '*/tools/co-tracker/LICENSE.md' '*/tools/co-tracker/cotracker' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/motionpro_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        colorlog==6.12.0 ftfy==6.3.1 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
+        iopath==0.1.10 open-clip-torch==2.29.0 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        portalocker==3.1.1 timm==0.6.7 pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
+    && PYTHONPATH="$root:$root/deps:$root/tools/co-tracker" "$MLU_PYTHON" \
+        -c 'from eval_mc_bench import Drag; from cotracker.predictor import CoTrackerPredictor; from vtdm.motionpro_net import Net'

@@ -1497,6 +1497,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/meshgpt:/opt/tianyi/meshgpt/deps:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --motionpro)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e MPLBACKEND=Agg
+            -e PYTHONPATH=/opt/tianyi/motionpro:/opt/tianyi/motionpro/deps:/opt/tianyi/motionpro/tools/co-tracker:/workspace)
+        shift
+        ;;
     --trellis-image)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e ATTN_BACKEND=sdpa -e SPARSE_BACKEND=mlu -e XFORMERS_DISABLED=1
