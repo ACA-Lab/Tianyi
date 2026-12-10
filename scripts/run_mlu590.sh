@@ -1893,6 +1893,13 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --imgedit-451-rotary-buffers)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_IMGEDIT_451=1 -e TIANYI_IMGEDIT_FAST=1
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=4
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        shift
+        ;;
     --imgedit-sdpa)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_IMGEDIT_SDPA=1 -e PYTHONPATH=/opt/tianyi/magicquill:/opt/tianyi/imgedit-native:/workspace)
@@ -2432,6 +2439,12 @@ case "${1:-}" in
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
             -e PYTHONPATH=/opt/tianyi/comfy-klein-nvfp4:/opt/ComfyUI-0.37:/workspace)
+        shift
+        ;;
+    --comfy-klein-base-9b-nvfp4)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
+            -e PYTHONPATH=/opt/tianyi/comfy-klein-base-9b-nvfp4:/opt/ComfyUI-0.37:/workspace)
         shift
         ;;
     --comfy-flux2-edit|--comfy-flux2-edit-native|--comfy-blitz-head-swap)

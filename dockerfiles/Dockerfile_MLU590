@@ -1415,6 +1415,12 @@ RUN --mount=type=bind,source=comfy-klein-nvfp4_MLU590.patch,target=/tmp/comfy-kl
     && ln -s /opt/tianyi/pig-encoder/deps/comfy_aimdo* "$root/" \
     && patch --fuzz=0 -d /opt -p1 < /tmp/comfy-klein-nvfp4_MLU590.patch
 
+RUN --mount=type=bind,source=comfy-kitchen-0.2.41_MLU590.patch,target=/tmp/comfy-kitchen-0.2.41_MLU590.patch \
+    root=/opt/tianyi/comfy-klein-base-9b-nvfp4 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        comfy-aimdo==0.6.0 comfy-kitchen==0.2.41 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/comfy-kitchen-0.2.41_MLU590.patch
+
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/seedvr2 \
     && mkdir -p "$root" \

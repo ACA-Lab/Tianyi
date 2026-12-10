@@ -8,7 +8,7 @@ from tianyi.platforms.MLU_590.comfy_nvfp4 import dequantize_nvfp4
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
-def main(install_backend=None):
+def main(install_backend=None, *, decode_on_cpu=False):
     sys.argv[0] = str(COMFY / "main.py")
     sys.path.insert(0, str(COMFY))
     set_precision(convolution_tf32=False)
@@ -21,7 +21,7 @@ def main(install_backend=None):
     original = TensorCoreNVFP4Layout.dequantize
 
     def dequantize(cls, packed, params):
-        if packed.device.type == "mlu":
+        if decode_on_cpu or packed.device.type == "mlu":
             return dequantize_nvfp4(cls, packed, params)
         return original(packed, params)
 
