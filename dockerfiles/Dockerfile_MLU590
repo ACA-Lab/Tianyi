@@ -3381,6 +3381,22 @@ RUN --mount=type=bind,source=boogu-fp8-torch26.patch,target=/tmp/boogu-fp8-torch
     && sed -n '/^--- a\/diffusers\//,$p' /tmp/boogu-fp8-torch26.patch \
         | patch --fuzz=0 -d "$root" -p1
 
+RUN <<'INSTALL'
+set -eu
+root=/opt/tianyi/flux1-merged
+mkdir -p "$root"
+cp -a /opt/tianyi/pid/deps/diffusers "$root/"
+base=https://raw.githubusercontent.com/huggingface/diffusers/v0.36.0/src/diffusers
+while read -r checksum source target; do
+    curl -fsSL --retry 3 --max-time 60 "$base/$source" -o "$root/diffusers/$target"
+    printf '%s  %s\n' "$checksum" "$root/diffusers/$target" | sha256sum -c -
+done <<'SOURCES'
+835b85f395259e2de9298c9b95312dba5f2dab723fab4f529f95397acae20fe5 models/transformers/transformer_flux.py models/transformers/transformer_flux.py
+efa73004c6a00bec63a4980ce3411553374a49327d336e97c3042c48ded5ba71 pipelines/flux/pipeline_flux.py pipelines/flux/pipeline_flux.py
+423b06e07a34f5fc4d7789597252d823b2ccae26bae9fb827bd349d03eafc215 models/embeddings.py models/embeddings_flux_036.py
+SOURCES
+INSTALL
+
 RUN root=/opt/tianyi/hidream-o1-t2i \
     && sdk=/opt/tianyi/qwen-edit-lightning \
     && deps=/opt/tianyi/spatialedit/deps \
