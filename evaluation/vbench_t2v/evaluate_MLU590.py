@@ -15,6 +15,7 @@ RUNTIMES = {
     "animatediff_lora_v1_5_3": "--vbench-cpu",
     "animatediff_lora_zoom_in": "--vbench-t2v",
     "animatediff_lora_zoom_out": "--vbench-t2v",
+    "animatediff_motion_v14": "--vbench-cpu",
     "bernini_r_1_3b": "--vbench-t2v",
     "bernini_r_1_3b_diffusers": "--vbench-cpu",
     "boreal_hl_v1": "--vbench-t2v",
