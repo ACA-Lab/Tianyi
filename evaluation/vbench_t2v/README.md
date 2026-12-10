@@ -400,3 +400,13 @@ A100 score was **0.657639**.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b_q4_k_m
 ```
+
+### Wan2.1 VACE 14B Q6_K on C500
+
+Run the 15 frozen A100 prompts and seeds, check 81 decoded frames per clip,
+and score all 16 dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan21_vace_q6_k/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_vace_q6_k
+```

@@ -216,6 +216,7 @@ def run_text_workflow(
     format_prompt=str,
     encode=None,
     resolve=download_weight,
+    server_args=None,
     extra_server_args=(),
 ):
     parser = argparse.ArgumentParser(description=description)
@@ -244,7 +245,8 @@ def run_text_workflow(
         )
         if prepare_adapter:
             prepare_adapter(work, config)
-        with comfy_server(work, [*config["server_args"], *extra_server_args]) as server:
+        args = config["server_args"] if server_args is None else server_args
+        with comfy_server(work, [*args, *extra_server_args]) as server:
             for index, request in enumerate(requests):
                 graph[prompt_node]["inputs"][prompt_key] = config.get(
                     "prompt_prefix", ""

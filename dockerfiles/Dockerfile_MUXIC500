@@ -1683,7 +1683,8 @@ RUN root=/opt/ComfyUI-v0.37.0 \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_V037_REVISION" \
         | tar -xz -C "$root" --strip-components=1 \
-    && ln -s /opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode "$root/custom_nodes/LTXVideoDecode"
+    && ln -s /opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode "$root/custom_nodes/LTXVideoDecode" \
+    && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF "$root/custom_nodes/ComfyUI-GGUF"
 
 ARG PIXNERD_REVISION=6da060bd4b11a4a0ac2443a31b79701090e23c23
 RUN root=/opt/tianyi/pixnerd && mkdir -p "$root" \
