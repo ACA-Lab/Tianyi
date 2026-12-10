@@ -507,3 +507,13 @@ all 16 VBench dimensions. [Inference setup](../../tianyi/platforms/MUXI_C500/ani
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_motion_v15_2
 ```
+
+#### AnimateDiff Motion Adapter v1.5-3 on C500
+
+AnimateDiff uses 25 Euler ancestral steps to generate 16 frames at 384 × 384
+and 10 fps for each of the 15 official prompts. The CPU evaluator scores
+all 16 VBench dimensions. [Inference setup](../../tianyi/platforms/MUXI_C500/animatediff_motion_v15_3/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_motion_v15_3
+```
