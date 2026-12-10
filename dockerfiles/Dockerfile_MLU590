@@ -3361,3 +3361,19 @@ RUN --mount=type=bind,source=vggsfm/MLU590.patch,target=/tmp/vggsfm_MLU590.patch
         kornia==0.7.3 kornia-rs==0.1.9 omegaconf==2.3.0 poselib==2.0.2 pyceres==2.3 pycolmap==3.10.0 \
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/mast3r/deps" "$MLU_PYTHON" \
         -c 'import pyarrow.parquet, pyceres, pycolmap; from vggsfm.runners.runner import VGGSfMRunner'
+
+ARG TRELLIS_IMAGE_UTILS3D_REVISION=9a4eb15e4021b67b12c460c7057d642626897ec8
+RUN --mount=type=bind,source=trellis-image_MLU590.patch,target=/tmp/trellis-image_MLU590.patch \
+    root=/opt/tianyi/trellis-image && mkdir -p "$root/deps" \
+    && cp -a /opt/tianyi/trellis-text/trellis /opt/tianyi/trellis-text/LICENSE "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/trellis-image_MLU590.patch \
+    && mkdir -p "$root/utils3d-source" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/EasternJournalist/utils3d/tar.gz/$TRELLIS_IMAGE_UTILS3D_REVISION" \
+        | tar -xz -C "$root/utils3d-source" --strip-components=1 --wildcards '*/LICENSE' '*/utils3d' \
+    && ln -s utils3d-source/utils3d "$root/utils3d" \
+    && ln -s /opt/tianyi/trellis-text/deps/scipy* "$root/deps/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        safetensors==0.8.0 trimesh==4.4.9 \
+    && ATTN_BACKEND=sdpa SPARSE_BACKEND=mlu XFORMERS_DISABLED=1 \
+        PYTHONPATH="$root:$root/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/trellis-text/deps" \
+        "$MLU_PYTHON" -c 'from trellis.pipelines import TrellisImageTo3DPipeline; from trellis.representations import MeshExtractResult'

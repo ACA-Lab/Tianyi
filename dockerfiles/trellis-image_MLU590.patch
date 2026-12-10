@@ -1,0 +1,243 @@
+--- a/trellis/models/structured_latent_vae/__init__.py
++++ b/trellis/models/structured_latent_vae/__init__.py
+@@ -1,12 +1,4 @@
+ from .encoder import SLatEncoder, ElasticSLatEncoder
+ from .decoder_gs import SLatGaussianDecoder, ElasticSLatGaussianDecoder
+-
+-
+-def __getattr__(name):
+-    if name in ('SLatRadianceFieldDecoder', 'ElasticSLatRadianceFieldDecoder'):
+-        from . import decoder_rf
+-        return getattr(decoder_rf, name)
+-    if name in ('SLatMeshDecoder', 'ElasticSLatMeshDecoder'):
+-        from . import decoder_mesh
+-        return getattr(decoder_mesh, name)
+-    raise AttributeError(name)
++from .decoder_rf import SLatRadianceFieldDecoder, ElasticSLatRadianceFieldDecoder
++from .decoder_mesh import SLatMeshDecoder, ElasticSLatMeshDecoder
+--- a/trellis/models/structured_latent_vae/decoder_mesh.py
++++ b/trellis/models/structured_latent_vae/decoder_mesh.py
+@@ -103,7 +103,7 @@
+         )
+         self.resolution = resolution
+         self.rep_config = representation_config
+-        self.mesh_extractor = SparseFeatures2Mesh(device='mlu:0', res=self.resolution*4, use_color=self.rep_config.get('use_color', False))
++        self.mesh_extractor = SparseFeatures2Mesh(res=self.resolution*4, use_color=self.rep_config.get('use_color', False), device='mlu')
+         self.out_channels = self.mesh_extractor.feats_channels
+         self.upsample = nn.ModuleList([
+             SparseSubdivideBlock3d(
+--- a/trellis/modules/sparse/__init__.py
++++ b/trellis/modules/sparse/__init__.py
+@@ -1,8 +1,8 @@
+ from typing import *
+ 
+-BACKEND = 'spconv' 
++BACKEND = 'mlu'
+ DEBUG = False
+-ATTN = 'flash_attn'
++ATTN = 'sdpa'
+ 
+ def __from_env():
+     import os
+@@ -30,7 +30,7 @@
+ __from_env()
+     
+ 
+-def set_backend(backend: Literal['spconv', 'torchsparse', 'mlu']):
++def set_backend(backend: Literal['spconv', 'torchsparse']):
+     global BACKEND
+     BACKEND = backend
+ 
+--- a/trellis/pipelines/__init__.py
++++ b/trellis/pipelines/__init__.py
+@@ -1,14 +1,5 @@
+ from . import samplers
+-
+-
+-def __getattr__(name):
+-    if name == 'TrellisImageTo3DPipeline':
+-        from .trellis_image_to_3d import TrellisImageTo3DPipeline
+-        return TrellisImageTo3DPipeline
+-    if name == 'TrellisTextTo3DPipeline':
+-        from .trellis_text_to_3d import TrellisTextTo3DPipeline
+-        return TrellisTextTo3DPipeline
+-    raise AttributeError(name)
++from .trellis_image_to_3d import TrellisImageTo3DPipeline
+ 
+ 
+ def from_pretrained(path: str):
+@@ -30,4 +21,4 @@
+ 
+     with open(config_file, 'r') as f:
+         config = json.load(f)
+-    return getattr(__import__(__name__, fromlist=[config['name']]), config['name']).from_pretrained(path)
++    return globals()[config['name']].from_pretrained(path)
+--- a/trellis/pipelines/trellis_image_to_3d.py
++++ b/trellis/pipelines/trellis_image_to_3d.py
+@@ -6,7 +6,6 @@
+ import numpy as np
+ from torchvision import transforms
+ from PIL import Image
+-import rembg
+ from .base import Pipeline
+ from . import samplers
+ from ..modules import sparse as sp
+@@ -71,7 +70,7 @@
+         """
+         Initialize the image conditioning model.
+         """
+-        dinov2_model = torch.hub.load('facebookresearch/dinov2', name, pretrained=True)
++        dinov2_model = torch.hub.load("/opt/tianyi/mapanything/dinov2", name, source="local", pretrained=True)
+         dinov2_model.eval()
+         self.models['image_cond_model'] = dinov2_model
+         transform = transforms.Compose([
+@@ -92,6 +91,7 @@
+         if has_alpha:
+             output = input
+         else:
++            import rembg
+             input = input.convert('RGB')
+             max_size = max(input.size)
+             scale = min(1, 1024 / max_size)
+--- a/trellis/pipelines/trellis_text_to_3d.py
++++ b/trellis/pipelines/trellis_text_to_3d.py
+@@ -1,9 +1,9 @@
+-from __future__ import annotations
+ from typing import *
+ import torch
+ import torch.nn as nn
+ import numpy as np
+ from transformers import CLIPTextModel, AutoTokenizer
++import open3d as o3d
+ from .base import Pipeline
+ from . import samplers
+ from ..modules import sparse as sp
+@@ -68,10 +68,10 @@
+         Initialize the text conditioning model.
+         """
+         # load model
+-        model = CLIPTextModel.from_pretrained(name, local_files_only=True)
+-        tokenizer = AutoTokenizer.from_pretrained(name, local_files_only=True)
++        model = CLIPTextModel.from_pretrained(name)
++        tokenizer = AutoTokenizer.from_pretrained(name)
+         model.eval()
+-        model = model.to('mlu:0')
++        model = model.cuda()
+         self.text_cond_model = {
+             'model': model,
+             'tokenizer': tokenizer,
+@@ -85,7 +85,7 @@
+         """
+         assert isinstance(text, list) and all(isinstance(t, str) for t in text), "text must be a list of strings"
+         encoding = self.text_cond_model['tokenizer'](text, max_length=77, padding='max_length', truncation=True, return_tensors='pt')
+-        tokens = encoding['input_ids'].to('mlu:0')
++        tokens = encoding['input_ids'].cuda()
+         embeddings = self.text_cond_model['model'](input_ids=tokens).last_hidden_state
+         
+         return embeddings
+@@ -235,7 +235,6 @@
+             sha256 (str): The SHA256 hash of the mesh.
+             output_dir (str): The output directory.
+         """
+-        import open3d as o3d
+         vertices = np.asarray(mesh.vertices)
+         aabb = np.stack([vertices.min(0), vertices.max(0)])
+         center = (aabb[0] + aabb[1]) / 2
+--- a/trellis/representations/__init__.py
++++ b/trellis/representations/__init__.py
+@@ -1,14 +1,4 @@
++from .radiance_field import Strivec
++from .octree import DfsOctree as Octree
+ from .gaussian import Gaussian
+-
+-
+-def __getattr__(name):
+-    if name == 'Strivec':
+-        from .radiance_field import Strivec
+-        return Strivec
+-    if name == 'Octree':
+-        from .octree import DfsOctree
+-        return DfsOctree
+-    if name == 'MeshExtractResult':
+-        from .mesh import MeshExtractResult
+-        return MeshExtractResult
+-    raise AttributeError(name)
++from .mesh import MeshExtractResult
+--- a/trellis/representations/gaussian/gaussian_model.py
++++ b/trellis/representations/gaussian/gaussian_model.py
+@@ -2,6 +2,7 @@
+ import numpy as np
+ from plyfile import PlyData, PlyElement
+ from .general_utils import inverse_sigmoid, strip_symmetric, build_scaling_rotation
++import utils3d
+ 
+ 
+ class Gaussian:
+@@ -132,8 +133,6 @@
+         if transform is not None:
+             transform = np.array(transform)
+             xyz = np.matmul(xyz, transform.T)
+-            import utils3d
+-
+             rotation = utils3d.numpy.quaternion_to_matrix(rotation)
+             rotation = np.matmul(transform, rotation)
+             rotation = utils3d.numpy.matrix_to_quaternion(rotation)
+@@ -184,8 +183,6 @@
+         if transform is not None:
+             transform = np.array(transform)
+             xyz = np.matmul(xyz, transform)
+-            import utils3d
+-
+             rotation = utils3d.numpy.quaternion_to_matrix(rotation)
+             rotation = np.matmul(rotation, transform)
+             rotation = utils3d.numpy.matrix_to_quaternion(rotation)
+--- a/trellis/representations/mesh/cube2mesh.py
++++ b/trellis/representations/mesh/cube2mesh.py
+@@ -56,7 +56,7 @@
+ 
+ 
+ class SparseFeatures2Mesh:
+-    def __init__(self, device="cuda", res=64, use_color=True):
++    def __init__(self, device="mlu", res=64, use_color=True):
+         '''
+         a model to generate a mesh from sparse features structures using flexicube
+         '''
+--- a/trellis/representations/mesh/flexicubes/flexicubes.py
++++ b/trellis/representations/mesh/flexicubes/flexicubes.py
+@@ -15,12 +15,9 @@
+ import torch
+ from .tables import *
+ def check_tensor(tensor, shape, throw=False):
+-    matches = tensor.ndim == len(shape) and all(
+-        expected is None or expected == size for expected, size in zip(shape, tensor.shape)
+-    )
+-    if throw and not matches:
+-        raise ValueError(f"Expected tensor shape {shape}, got {tuple(tensor.shape)}")
+-    return matches
++    ok = isinstance(tensor, torch.Tensor) and tensor.ndim == len(shape) and all(n is None or n == d for n, d in zip(shape, tensor.shape))
++    if throw and not ok: raise ValueError('unexpected tensor shape')
++    return ok
+ 
+ __all__ = [
+     'FlexiCubes'
+@@ -28,7 +25,7 @@
+ 
+ 
+ class FlexiCubes:
+-    def __init__(self, device="cuda"):
++    def __init__(self, device="mlu"):
+ 
+         self.device = device
+         self.dmc_table = torch.tensor(dmc_table, dtype=torch.long, device=device, requires_grad=False)
+--- a/trellis/representations/mesh/utils_cube.py
++++ b/trellis/representations/mesh/utils_cube.py
+@@ -34,7 +34,8 @@
+     M = value.shape[2] # number of channels
+     reduced = torch.zeros(num_verts, M, device=cubes.device)
+     if value.device.type == 'mlu' and reduce == 'mean':
+-        # Match scatter_reduce with include_self=False and keep empty rows zero.
++        # MLU_ADAPTATION: original include_self=False; unlike SparseDownsample,
++        # do not count the initial zero row. Unreferenced rows remain zero.
+         indices = cubes.unsqueeze(-1).expand(-1, -1, M).flatten(0, 1)
+         reduced.scatter_add_(0, indices, value.flatten(0, 1))
+         counts = torch.zeros((num_verts, 1), device=cubes.device, dtype=reduced.dtype)

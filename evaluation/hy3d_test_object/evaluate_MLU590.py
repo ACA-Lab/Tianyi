@@ -10,6 +10,7 @@ PROFILES = {
     "hunyuan3d_2mini_turbo": "--hunyuan3d2",
     "hunyuan3d_2mv": "--hunyuan3d2",
     "michelangelo": "--michelangelo",
+    "trellis_image_large": "--trellis-image",
     "triposg": "--triposg",
 }
 
