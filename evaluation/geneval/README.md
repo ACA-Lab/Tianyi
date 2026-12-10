@@ -1273,3 +1273,11 @@ and a CPU seed generator. The C500 evaluator scores on CPU.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model borderlands
 ```
+
+FLUX String Sandal uses the same 100 prompts and seed sequence on C500 and
+A100. The C500 evaluator scores the generated images on CPU.
+[String Sandal inference](../../tianyi/platforms/MUXI_C500/openfree_flux_string_sandal/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_string_sandal
+```
