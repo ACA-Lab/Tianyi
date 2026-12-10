@@ -1315,3 +1315,13 @@ settings. [Inference setup](../../tianyi/platforms/MUXI_C500/prithiv_flux_logo_d
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_logo_design
 ```
+
+#### Z-Image Distilled Lucis on C500
+
+Z-Image Distilled Lucis uses the same 100 GenEval prompts and seeds as A100.
+It generates 512 × 512 images in five steps and scores the outputs with the
+CPU detector. [Inference setup](../../tianyi/platforms/MUXI_C500/z_image_distilled_lucis/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_distilled_lucis
+```

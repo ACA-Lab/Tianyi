@@ -494,6 +494,7 @@ def main():
             "z_anime",
             "zb_tech_text_to_image",
             "z_image",
+            "z_image_distilled_lucis",
             "z_image_fun_distill_4step",
             "z_image_turbo",
             "z_image_turbo_sdnq_uint4",
