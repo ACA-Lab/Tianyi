@@ -2428,7 +2428,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/ComfyUI-0.37:/workspace)
         shift
         ;;
-    --comfy-klein-nvfp4-fp8)
+    --comfy-klein-nvfp4-fp8|--comfy-klein-nvfp4-ieee)
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
             -e PYTHONPATH=/opt/tianyi/comfy-klein-nvfp4:/opt/ComfyUI-0.37:/workspace)
