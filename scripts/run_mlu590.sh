@@ -218,6 +218,19 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/emu35:/opt/tianyi/renderformer/deps:/workspace)
         shift
         ;;
+    --sat3dgen)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/sat3dgen:/opt/tianyi/diffusers040:/opt/tianyi/liveportrait/deps:/opt/tianyi/triposg/deps:/workspace)
+        shift
+        ;;
+    --sat3dgen-score)
+        devices=()
+        runtime=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0 -e MPLBACKEND=Agg
+            -e PYTHONPATH=/opt/tianyi/sat3dgen:/opt/tianyi/triposg/deps:/opt/tianyi/raena-comfy/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/dora-render:/workspace)
+        shift
+        ;;
     --dino-features)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-flux2
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
