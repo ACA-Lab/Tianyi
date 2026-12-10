@@ -41,5 +41,6 @@
     "8",
     "--lowvram",
     "--cpu-vae"
-  ]
+  ],
+  "vbench_decoded_frames": 121
 }

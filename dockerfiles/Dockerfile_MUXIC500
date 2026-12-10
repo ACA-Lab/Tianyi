@@ -2920,3 +2920,14 @@ RUN root=/opt/tianyi/sonic \
         diffusers==0.29.0 transformers==4.43.2 tokenizers==0.19.1 \
         einops==0.7.0 imageio==2.31.1 imageio-ffmpeg==0.5.1 opencv-python-headless==4.9.0.80 \
     && rm /tmp/sonic-ffmpeg.patch
+
+ARG RES4LYF_REVISION=dbe859db7be7eeec6ad5178509d811b5c4649be7
+COPY res4lyf-muxic500.patch /tmp/
+RUN root=/opt/tianyi/res4lyf \
+    && mkdir -p "$root/nodes/RES4LYF" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ClownsharkBatwing/RES4LYF/tar.gz/$RES4LYF_REVISION" \
+        | tar -xz --strip-components=1 -C "$root/nodes/RES4LYF" \
+    && sed -i 's/\r$//' "$root/nodes/RES4LYF/__init__.py" \
+    && patch --fuzz=0 -p1 -d "$root/nodes/RES4LYF" < /tmp/res4lyf-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" PyWavelets==1.6.0 \
+    && rm /tmp/res4lyf-muxic500.patch

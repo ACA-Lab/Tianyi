@@ -590,3 +590,14 @@ on C500 and **0.691704** on A100 with H.264 output. [C500 inference](../../tiany
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model long_animatediff
 ~~~
+
+### LTX-2 Camera Control Dolly Left on C500
+
+The evaluator generates 121 frames at 1024 × 640 and 24 fps for each of the
+15 frozen prompts. It checks the frame count and scores the 16 VBench
+dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx2_camera_dolly_left/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_camera_dolly_left
+```

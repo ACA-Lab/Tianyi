@@ -1,0 +1,44 @@
+--- a/__init__.py
++++ b/__init__.py
+@@ -472,6 +472,17 @@
+
+ __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
+
+-
+-
+-
++class FrozenKSamplerSelect:
++    @classmethod
++    def INPUT_TYPES(cls):
++        return {"required": {"sampler_name": (comfy.samplers.SAMPLER_NAMES,)}}
++
++    RETURN_TYPES = ("SAMPLER",)
++    FUNCTION = "get_sampler"
++    CATEGORY = "model/sampling/samplers"
++
++    def get_sampler(self, sampler_name):
++        return (comfy.samplers.sampler_object(sampler_name),)
++
++
++NODE_CLASS_MAPPINGS["FrozenKSamplerSelect"] = FrozenKSamplerSelect
+--- a/res4lyf.py
++++ b/res4lyf.py
+@@ -264,18 +264,14 @@
+     else:
+         default_config = {}
+
+     if not os.path.exists(config_path):
+         config = default_config
+-        with open(config_path, "w") as f:
+-            json.dump(config, f, indent=4)
+     else:
+         with open(config_path, "r") as f:
+             config = json.loads(f.read())
+         config = merge_default_config(config, default_config)
+-        with open(config_path, "w") as f:
+-            json.dump(config, f, indent=4)
+
+     return config
+
+
+ def get_comfy_dir(subpath=None, mkdir=False):
