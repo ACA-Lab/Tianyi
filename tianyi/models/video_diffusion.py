@@ -102,6 +102,7 @@ def run_cli(
     image_only=False,
     prepare_condition=None,
     offload_device=None,
+    resident_device="cuda:0",
     generator_device=None,
 ):
     requests = read_requests(
@@ -125,7 +126,7 @@ def run_cli(
     if placement in ("sequential", "model_then_sequential"):
         pipe.enable_sequential_cpu_offload(**offload)
     if placement == "cuda":
-        pipe.to("cuda:0")
+        pipe.to(resident_device)
     generator_device = generator_device or config["generator_device"]
     with torch.inference_mode():
         for row in requests:

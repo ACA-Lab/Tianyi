@@ -1898,6 +1898,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/finegrain-placement/src:/opt/tianyi/finegrain-placement/deps:/opt/tianyi/flux2:/workspace)
         shift
         ;;
+    --cogvideox-native)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/qwen-edit-lightning:/opt/tianyi/diffusers039-text:/opt/tianyi/magictime/deps:/workspace)
+        shift
+        ;;
     --cogvideox-fun)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
