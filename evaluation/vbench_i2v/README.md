@@ -329,3 +329,13 @@ and reports the mean of the ten VBench-I2V dimensions.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cosmos_7b_video2world_fp8
 ```
+
+### Wan2.2 TI2V 5B Turbo Q3_K_L on C500
+
+The evaluator uses the 15 frozen A100 image and prompt pairs, checks all
+121 frames, and scores the ten VBench-I2V dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan22_ti2v_5b_turbo_q3_k_l/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_ti2v_5b_turbo_q3_k_l
+```

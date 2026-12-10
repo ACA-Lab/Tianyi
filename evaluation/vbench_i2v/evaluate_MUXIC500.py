@@ -64,6 +64,7 @@ def main():
             "wan22_bernini_fp8",
             "wan22_fun_a14b_inp",
             "wan22_general_i2v_lora",
+            "wan22_ti2v_5b_turbo_q3_k_l",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -89,6 +90,7 @@ def main():
         "skyreels_v2_i2v_540p_q3_k_s",
         "wan21_flf2v_q3_k_s",
         "wan21_lightx2v_i2v_14b",
+        "wan22_ti2v_5b_turbo_q3_k_l",
     }
     runner = ROOT / "scripts/run_muxic500.sh"
     env = {
