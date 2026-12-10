@@ -1742,6 +1742,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/genfocus:/workspace)
         shift
         ;;
+    --turnaround-sheet)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/flux2:/opt/tianyi/comfy-gguf:/workspace)
+        shift
+        ;;
     --imgedit-stock-456)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_IMGEDIT_STOCK=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
