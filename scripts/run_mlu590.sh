@@ -2421,6 +2421,13 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --comfy-klein-nvfp4)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8
+            -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
+            -e PYTHONPATH=/opt/ComfyUI-0.37:/workspace)
+        shift
+        ;;
     --comfy-flux2-edit|--comfy-flux2-edit-native|--comfy-blitz-head-swap)
         deps=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx
         if [ "$1" = --comfy-blitz-head-swap ]; then

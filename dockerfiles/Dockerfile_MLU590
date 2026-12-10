@@ -589,9 +589,10 @@ INSTALL
 
 ARG COMFYUI_LTX_REVISION=93810483a4739a1588236919a3128d3070244146
 ARG COMFYUI_LTX_NODES_REVISION=61ee82b23b18b6d7665c665bef47dbc270215f7d
-RUN mkdir -p /opt/ComfyUI-LTX \
+RUN mkdir -p /opt/ComfyUI-LTX /opt/ComfyUI-0.37 \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/${COMFYUI_LTX_REVISION}" \
-        | tar -xz -C /opt/ComfyUI-LTX --strip-components=1 \
+        | tar -xz -C /opt/ComfyUI-0.37 --strip-components=1 \
+    && cp -a /opt/ComfyUI-0.37/. /opt/ComfyUI-LTX/ \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-ltx_MLU590.patch \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-wan-push-in_MLU590.patch \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-qwen-rebalance_MLU590.patch \
