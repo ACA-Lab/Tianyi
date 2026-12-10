@@ -1433,6 +1433,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/wuli-qwen:/opt/tianyi/twinflow/deps:/workspace)
         shift
         ;;
+    --ponpoke-klein)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/ponpoke-klein:/workspace)
+        shift
+        ;;
     --ltx-audio-reactive)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
