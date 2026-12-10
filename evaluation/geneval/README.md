@@ -1356,3 +1356,12 @@ DDPM steps. [Kandinsky 2.2 inference](../../tianyi/platforms/MUXI_C500/kandinsky
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kandinsky_2_2_composite
 ```
+
+### Ponpoke FLUX.2-klein-9B on C500
+
+The evaluator uses the frozen 100 prompts with four steps and guidance 1
+at 1024 × 1024. [Ponpoke text encoder inference](../../tianyi/platforms/MUXI_C500/ponpoke_flux2_klein_9b_text_encoder/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ponpoke_flux2_klein_9b_text_encoder
+```

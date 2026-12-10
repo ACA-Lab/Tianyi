@@ -312,6 +312,7 @@ def main():
             "openfree_flux_president_k_dj",
             "openfree_flux_string_sandal",
             "openflux_1_fp8",
+            "ponpoke_flux2_klein_9b_text_encoder",
             "openjourney",
             "openjourney_lora",
             "openjourney_v4",
