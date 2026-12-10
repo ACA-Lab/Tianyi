@@ -56,6 +56,11 @@ async def generate(work, graph, requests):
 
 
 def run(model_dir, description):
+    import torch
+
+    torch.set_float32_matmul_precision("highest")
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
     requests = image_requests(description)
     config = json.loads((model_dir / "config.json").read_text())
     graph = json.loads((model_dir / "workflow.json").read_text())
