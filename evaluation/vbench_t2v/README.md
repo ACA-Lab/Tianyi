@@ -559,3 +559,13 @@ runs the four GRIT dimensions on CPU.
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nava
 ~~~
+
+### Boreal-HL v1 on C500
+
+Boreal-HL v1 generates 17 frames at 512 × 512 and 24 fps using the same
+15 prompts and seeds as A100. The CPU evaluator averages 16 VBench dimensions.
+[C500 inference](../../tianyi/platforms/MUXI_C500/boreal_hl_v1/README.md)
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model boreal_hl_v1
+~~~

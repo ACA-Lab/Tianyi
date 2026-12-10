@@ -1525,8 +1525,10 @@ RUN . /tmp/video-sources.env \
     && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanVideo/tar.gz/$HUNYUAN_VIDEO_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/hyvideo" "$source/LICENSE.txt" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan-video-argv.patch \
-    && patch --fuzz=0 -p1 -d "$root" < /tmp/fast-hunyuan-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.2 \
+    && cp -a "$root" /opt/tianyi/hunyuan-video-native \
+    && ln -s /opt/tianyi/lightx2v/imageio /opt/tianyi/lightx2v/imageio_ffmpeg /opt/tianyi/hunyuan-video-native/ \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/fast-hunyuan-muxic500.patch \
     && rm /tmp/hunyuan-video-argv.patch /tmp/fast-hunyuan-muxic500.patch /tmp/video-sources.env
 
 ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
