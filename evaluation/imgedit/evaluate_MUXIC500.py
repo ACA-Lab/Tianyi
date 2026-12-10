@@ -100,6 +100,7 @@ def main(
     judge_pythonpaths=None,
     judge_device_map="cuda:0",
     judge_fast_processor=False,
+    judge_sdpa=False,
 ):
     output_name = benchmark if benchmark.endswith("50") else f"{benchmark}50"
     parser = argparse.ArgumentParser(
@@ -172,7 +173,7 @@ def main(
             judge.extend(["--primary-exclude", *excluded])
         if args.model == "fluffy_kontext_lora":
             judge.append("--packed-vision")
-        if args.model in (
+        if judge_sdpa or args.model in (
             "gpt_image_edit",
             "ic_custom",
             "leon_klein_9b_matching_pose",
