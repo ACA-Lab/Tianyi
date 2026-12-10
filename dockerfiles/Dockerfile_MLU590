@@ -3373,6 +3373,14 @@ RUN --mount=type=bind,from=boogu_source,source=/boogu.tgz,target=/tmp/boogu.tgz 
     && tar -xzf /tmp/boogu.tgz --strip-components=1 -C "$root" --wildcards '*/boogu' '*/LICENSE' \
     && ln -s /opt/tianyi/pid/deps/transformers* /opt/tianyi/flux2/accelerate* "$root/"
 
+RUN --mount=type=bind,source=boogu-fp8-torch26.patch,target=/tmp/boogu-fp8-torch26.patch \
+    root=/opt/tianyi/boogu-fp8 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        torchao==0.17.0 huggingface-hub==0.36.0 safetensors==0.8.0 \
+    && cp -a /opt/tianyi/qwen-edit-lightning/diffusers "$root/" \
+    && sed -n '/^--- a\/diffusers\//,$p' /tmp/boogu-fp8-torch26.patch \
+        | patch --fuzz=0 -d "$root" -p1
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
 RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \
