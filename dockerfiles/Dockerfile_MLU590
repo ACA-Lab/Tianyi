@@ -3060,6 +3060,15 @@ RUN --mount=type=bind,source=layerstyle.env,target=/tmp/layerstyle.env \
     && "$MLU_PYTHON" /tmp/layerstyle_geometry.py /tmp/layerstyle-functions.py "$node/imagefunc.py" \
     && rm /tmp/layerstyle-functions.py
 
+RUN . /tmp/model-sources.env \
+    && nodes=/opt/tianyi/panelpainter-nodes \
+    && mkdir -p "$nodes/qwen_sampler" \
+    && ln -s /opt/tianyi/layerstyle-nodes/geometry "$nodes/geometry" \
+    && url="https://raw.githubusercontent.com/luguoli/ComfyUI-Qwen-Image-Integrated-KSampler/$QWEN_INTEGRATED_SAMPLER_REVISION" \
+    && for file in __init__.py nodes.py utils.py cache.py LICENSE; do \
+        curl -fsSL --retry 3 --max-time 90 "$url/$file" -o "$nodes/qwen_sampler/$file" || exit 1; \
+    done
+
 ARG LHM_REVISION=4f88aaeb3629249fbbddb4d0784a06962d9e1338
 ARG LHM_SAM2_REVISION=8d52c01a6a7a1efe5a01c193fb5a13366654cdaf
 RUN --mount=type=bind,source=lhm-mlu,target=/tmp/lhm \

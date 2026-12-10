@@ -29,7 +29,7 @@
 +        set_precision()
 +        if wan_gguf_i2v:
 +            enable_reflection_pad()
-     if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1":
+     if mlu_available and os.environ.get("TIANYI_MLU_COMFY_GGUF") != "1" and os.environ.get("TIANYI_MLU_LTX_RESTORATION") != "1":
          torch.backends.mlu.matmul.allow_tf32 = False
          torch.backends.mlu.custom.allow_tf32 = False
 @@ -2018,7 +2036,9 @@
