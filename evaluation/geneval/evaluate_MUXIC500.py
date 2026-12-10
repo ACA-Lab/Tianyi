@@ -455,6 +455,7 @@ def main():
             "wuerstchen",
             "stable_diffusion_2_1_base",
             "stable_diffusion_v1_4",
+            "runway_stable_diffusion_v1_5",
             "strangerzone_flux_2021_art",
             "studio_ghibli_redmond_v2",
             "sdxl_sticker_sheet",

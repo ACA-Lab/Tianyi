@@ -1395,3 +1395,12 @@ The evaluator runs the first 100 GenEval prompts at 512 × 512 with seeds
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ideogram_4_arcane_lora
 ```
+
+### Runway Stable Diffusion v1.5 on C500
+
+The evaluator runs the first 100 GenEval prompts at 512 × 512 using 50
+PNDM steps, guidance 7.5, and CPU seeds 42–141. [Inference setup](../../tianyi/platforms/MUXI_C500/runway_stable_diffusion_v1_5/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model runway_stable_diffusion_v1_5
+```
