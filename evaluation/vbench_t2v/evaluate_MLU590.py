@@ -14,6 +14,7 @@ RUNTIMES = {
     "animatediff_lora_zoom_in": "--vbench-t2v",
     "animatediff_lora_zoom_out": "--vbench-t2v",
     "bernini_r_1_3b": "--vbench-t2v",
+    "bernini_r_1_3b_diffusers": "--vbench-cpu",
     "boreal_hl_v1": "--vbench-t2v",
     "calcuis_ltxv_096_dev_f16": "--vbench-t2v",
     "cogvideox_fun_v15_hps21": "--vbench-t2v",
@@ -158,7 +159,9 @@ def main():
         config.get("vbench_metric", "vbench_macro_mean_16"),
     ]
     if (
-        RUNTIMES[args.model] != "--vbench-cpu" or args.model == "t2v_turbo_vc2"
+        config.get("vbench_background_frame_batch") == 1
+        or RUNTIMES[args.model] != "--vbench-cpu"
+        or args.model == "t2v_turbo_vc2"
     ) and args.model != "kairos_robot_distilled_480p":
         score.append("--framewise-background")
     if args.model in CLIP_ON_MLU:

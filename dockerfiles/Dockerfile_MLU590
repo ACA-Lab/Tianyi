@@ -3004,7 +3004,10 @@ RUN --mount=type=bind,source=bernini-diffusers_MLU590.patch,target=/tmp/bernini.
     && patch --fuzz=0 -l -p1 -d "$root/renderer" < /tmp/bernini.patch \
     && curl -fsSL --retry 3 "https://codeload.github.com/ByteDance-Seed/VeOmni/tar.gz/$BERNINI_VEOMNI_REVISION" \
         | tar xz -C "$root/veomni" --strip-components=1 --wildcards '*/LICENSE' '*/veomni' \
-    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" decord==0.6.0
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" decord==0.6.0 \
+    && mkdir "$root/t2v" \
+    && ln -s /opt/tianyi/imgedit/diffusers* /opt/tianyi/flux2/accelerate* /opt/tianyi/flux2/tokenizers* \
+        /opt/tianyi/imgedit-slow/PIL /opt/tianyi/imgedit-slow/pillow* "$root/t2v/"
 
 ARG WAVEDIT_REVISION=8718f5cd8f22f6f286c2361315aee6b563b62cc2
 ARG MEDICALNET_REVISION=20f76aaab5cac8056eaf50b79ed97c09dbfbd3bd

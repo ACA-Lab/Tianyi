@@ -2327,6 +2327,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --bernini-diffusers-t2v)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_BERNINI_T2V_MLU=1
+            -e PYTHONPATH=/opt/tianyi/bernini-diffusers/t2v:/opt/tianyi/bernini-diffusers/renderer:/opt/tianyi/bernini-diffusers/veomni:/opt/tianyi/bernini-diffusers/deps:/workspace)
+        shift
+        ;;
     --bernini-diffusers)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/bernini-diffusers/renderer:/opt/tianyi/bernini-diffusers/veomni:/opt/tianyi/bernini-diffusers/deps:/workspace)

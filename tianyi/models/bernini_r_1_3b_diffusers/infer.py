@@ -17,7 +17,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.video_diffusion import read_requests
 
 
-def main():
+def main(device="cuda:0"):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     parser = add_common_args(argparse.ArgumentParser())
@@ -25,8 +25,8 @@ def main():
     args = parser.parse_args([])
     args.config = snapshot_download(**config["model"])
     setup_logging()
-    device = torch.device("cuda:0")
-    torch.cuda.set_device(device)
+    device = torch.device(device)
+    getattr(torch, device.type).set_device(device)
     pipe = build_pipeline(args, device)
     params = generation_kwargs(args)
     system_prompt = resolve_system_prompt({"task_type": args.task_type}, args)

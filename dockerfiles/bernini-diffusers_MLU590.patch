@@ -188,3 +188,18 @@
 
          os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
          save_output(output, output_path, fps=vae_fps)
+--- a/bernini/models/modeling_qwen2_5_vl.py
++++ b/bernini/models/modeling_qwen2_5_vl.py
+@@ -114,7 +114,11 @@
+ fa2_installed = importlib.util.find_spec('flash_attn') is not None
+ fa3_hopper_installed = importlib.util.find_spec('flash_attn_interface') is not None
+
+-if fa3_hopper_installed:
++if os.environ.get("TIANYI_BERNINI_T2V_MLU") == "1":
++    from tianyi.platforms.MLU_590.bernini_r_1_3b_diffusers.attention import (
++        flash_attn_func, flash_attn_varlen_func, unpad_input,
++    )
++elif fa3_hopper_installed:
+     from flash_attn_interface import flash_attn_func, flash_attn_varlen_func
+ elif fa2_installed:
+     from flash_attn import flash_attn_func, flash_attn_varlen_func
