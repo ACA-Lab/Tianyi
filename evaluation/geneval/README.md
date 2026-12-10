@@ -695,6 +695,13 @@ Nilaier Waifu Diffusers uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nilaier_waifu_diffusers
 ~~~
 
+SakuraMix v4 uses the same 100 prompts and CPU seeds as A100.
+[SakuraMix v4 inference](../../tianyi/platforms/MUXI_C500/sakura_mix_v4/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sakura_mix_v4
+~~~
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
