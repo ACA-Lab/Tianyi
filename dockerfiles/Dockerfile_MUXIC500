@@ -3180,3 +3180,16 @@ RUN root=/opt/tianyi/thinksound \
     && ln -s /opt/tianyi/comfyui-0.37/torchaudio /opt/tianyi/comfyui-0.37/torio "$root/deps/" \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/thinksound-dac-imports.patch \
     && rm /tmp/thinksound-inference.patch /tmp/thinksound-muxic500.patch /tmp/thinksound-dac-imports.patch
+
+ARG SAT3DGEN_REVISION=70763aff4d9fc5508e67685c906f84d3cebb34fe
+RUN root=/opt/tianyi/sat3dgen \
+    && source="Sat3DGen-$SAT3DGEN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/qianmingduowan/Sat3DGen/tar.gz/$SAT3DGEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/source" \
+            "$source/DSM_processing/calculate_DSM_metric2.py" \
+    && sed -i 's/from transformers.modeling_utils import no_init_weights/from transformers.initialization import no_init_weights/' \
+        "$root/source/generator.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        easydict==1.13 remotezip==0.12.3 opencv-python-headless==4.9.0.80 \
+        scikit-image==0.25.2 imageio==2.37.0 tifffile==2025.5.10
