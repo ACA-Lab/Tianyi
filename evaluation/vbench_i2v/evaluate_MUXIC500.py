@@ -62,6 +62,7 @@ def main():
             "pusa_wan22_v1",
             "remade_gun_shooting",
             "remade_360_orbit",
+            "remade_jungle",
             "remade_car_chase",
             "remade_crane_up",
             "remade_dolly_effect",

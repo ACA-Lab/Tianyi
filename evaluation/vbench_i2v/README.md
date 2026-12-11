@@ -745,3 +745,13 @@ workflow uses a fixed forward-and-hold camera path for all prompts.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_world_v2_comfy
 ```
+
+### Remade Jungle on C500
+
+The evaluator checks 17 frames for each of the 15 fixed image/prompt
+pairs and scores the ten VBench I2V dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/remade_jungle/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_jungle
+```

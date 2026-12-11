@@ -39,5 +39,7 @@
     "--async-offload",
     "1"
   ],
-  "vbench_i2v_metric": "vbench_i2v_macro_mean_10"
+  "vbench_i2v_metric": "vbench_i2v_macro_mean_10",
+  "vbench_i2v_expected_frames": 17,
+  "vbench_i2v_score_device": "cpu"
 }
