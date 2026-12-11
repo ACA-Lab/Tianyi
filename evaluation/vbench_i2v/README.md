@@ -693,3 +693,12 @@ for scoring. Replaying both sets of videos with the same CPU scorer gave
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_lightx2v_720p_step_cfg_distill
 ```
+
+[Wan2.2 I2V Arcshot](../../tianyi/platforms/MUXI_C500/wan22_i2v_arcshot/)
+evaluates the high-noise Arcshot adapter at strength 0.8 on 15 frozen
+image and prompt pairs. With matching x264 CRF 18 encoding, the shared CPU
+evaluator gave **0.848404** on C500 and **0.848650** on A100.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_arcshot
+```
