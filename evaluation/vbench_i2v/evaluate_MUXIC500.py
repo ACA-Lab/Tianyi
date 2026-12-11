@@ -62,6 +62,7 @@ def main():
             "matrix_game_3",
             "mova_360p",
             "phantom_wan_1_3b",
+            "pusa_v1",
             "pusa_wan22_v1",
             "remade_gun_shooting",
             "remade_360_orbit",
