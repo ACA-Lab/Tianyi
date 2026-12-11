@@ -6008,7 +6008,9 @@ RUN root=/opt/tianyi/chronomagic \
     && curl -fsSL -H 'Accept: application/vnd.github.raw+json' \
         "https://api.github.com/repos/facebookresearch/co-tracker/contents/LICENSE.md?ref=$CHSCORE_COTRACKER_LICENSE_REVISION" \
         -o "$root/CHScore/cotracker/LICENSE.md" \
-    && PYTHONPATH="$root/CHScore" /opt/python310/bin/python -c "from chronomagic_author_score import get_score, process_video; from cotracker.predictor import CoTrackerPredictor"
+    && /opt/python310/bin/python -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 \
+    && PYTHONPATH="$root/CHScore:$root/deps" /opt/python310/bin/python -c "from chronomagic_author_score import get_score, process_video; from cotracker.predictor import CoTrackerPredictor"
 LABEL io.github.aca-lab.tianyi.chronomagic-chscore=1
 
 ARG HAIRFAST_CLIP_REVISION=a1d071733d7111c9c014f024669f959182114e33

@@ -3424,3 +3424,18 @@ RUN root=/opt/tianyi/scail2-sat \
         omegaconf==2.3.1 pytorch-lightning==2.6.0 torchmetrics==1.8.2 wcwidth==0.2.13 \
         webdataset==1.0.2 zstandard==0.23.0 \
     && rm /tmp/scail2-sat-inference.patch /tmp/scail2-sat-muxic500.patch
+
+ARG CHRONOMAGIC_REVISION=e6b75ffc53c20dfea9c1704024d5167845534b63
+ARG CHSCORE_COTRACKER_LICENSE_REVISION=6d62d873faafec671d3eb2188424778f84104a66
+RUN root=/opt/tianyi/chronomagic \
+    && source="ChronoMagic-Bench-$CHRONOMAGIC_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PKU-YuanGroup/ChronoMagic-Bench/tar.gz/$CHRONOMAGIC_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --exclude='*/__pycache__' \
+            "$source/LICENSE" "$source/CHScore/step0-get_CHScore.py" "$source/CHScore/cotracker/__init__.py" \
+            "$source/CHScore/cotracker/predictor.py" "$source/CHScore/cotracker/models" \
+    && mv "$root/CHScore/step0-get_CHScore.py" "$root/CHScore/chronomagic_author_score.py" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/facebookresearch/co-tracker/$CHSCORE_COTRACKER_LICENSE_REVISION/LICENSE.md" \
+        -o "$root/CHScore/cotracker/LICENSE.md" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0
