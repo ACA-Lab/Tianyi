@@ -3254,6 +3254,11 @@ RUN mkdir /opt/tianyi/krea2-turbo \
         /opt/tianyi/qwen-edit-lightning/aenum* /opt/tianyi/qwen-edit-lightning/diffusers_mlu* \
         /opt/tianyi/qwen-edit-lightning/torch_mlu_ops* /opt/tianyi/krea2-turbo/
 
+RUN --mount=type=bind,source=unipc-coefficients_MLU590.patch,target=/tmp/unipc-coefficients_MLU590.patch \
+    schedulers=/opt/tianyi/imgedit/diffusers/schedulers \
+    && cp "$schedulers/scheduling_unipc_multistep.py" "$schedulers/scheduling_unipc_multistep_coefficients_mlu.py" \
+    && patch --fuzz=0 -d "$schedulers" -p1 < /tmp/unipc-coefficients_MLU590.patch
+
 RUN --mount=type=bind,source=qwen-image-group-offload_MLU590.patch,target=/tmp/qwen-image-group-offload_MLU590.patch \
     root=/opt/tianyi/qwen-image-group-offload && mkdir "$root" \
     && cp -al /opt/tianyi/krea2-raw/diffusers /opt/tianyi/krea2-raw/diffusers-0.39.0.dist-info "$root/" \
