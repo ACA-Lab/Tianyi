@@ -3439,3 +3439,16 @@ RUN root=/opt/tianyi/chronomagic \
         -o "$root/CHScore/cotracker/LICENSE.md" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         imageio==2.37.4 imageio-ffmpeg==0.6.0
+
+ARG LHM_SAM2_REVISION=8d52c01a6a7a1efe5a01c193fb5a13366654cdaf
+COPY lhm/fix_legacy_imports.py /tmp/lhm-fix-legacy-imports.py
+RUN root=/opt/tianyi/lhm/deps \
+    && SAM2_BUILD_CUDA=0 python3 -m pip install --no-cache-dir --no-deps --no-build-isolation --target "$root" \
+        "SAM-2 @ https://codeload.github.com/hitsz-zuoqi/sam2/tar.gz/$LHM_SAM2_REVISION" \
+        chumpy==0.70 basicsr==1.4.2 gfpgan==1.3.8 facexlib==0.3.0 filterpy==1.4.5 \
+        addict==2.4.0 iopath==0.1.10 portalocker==2.10.1 lmdb==1.4.1 roma==1.5.0 \
+        realesrgan==0.3.0 timm==1.0.15 yapf==0.40.2 future==1.0.0 plyfile==1.1.5 \
+    && ln -s /opt/tianyi/triplanegaussian/deps/pytorch3d "$root/pytorch3d" \
+    && ln -s /opt/tianyi/lgm/deps/diff_gaussian_rasterization "$root/diff_gaussian_rasterization" \
+    && PYTHONPATH="$root" python3 /tmp/lhm-fix-legacy-imports.py \
+    && rm /tmp/lhm-fix-legacy-imports.py

@@ -26,3 +26,11 @@ Both commands use seed 42 on one A100. Each writes a 40,000-splat PLY, four 640 
 ## Image attribution
 
 Digital Reality Lab, *HSRD-100: 100 High-Quality 3D Human Scans Dataset from HumanScanRepository*. The evaluator downloads the Body 004 and Body 006 LOD2 archives from the fixed public Hugging Face dataset revision. Their material is licensed under CC BY 4.0. `front_ymax.png` is derived from the textured Body 006 LOD2 mesh by projecting along +Y onto a white 1024 × 1024 image, using a scale fit of 78%. `HSR0027-Body-004-Square.jpg` is the dataset's original square rendering. The preparation step writes both images under `inputs/` and verifies their archived SHA-256 values before inference. The dataset revision, archive paths, selected members and expected output hashes are in `fixtures.json`. [Dataset and attribution](https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## MetaX C500
+
+Prepare the shared C500 image and the licensed priors as described in the [LHM-1B C500 instructions](../../tianyi/platforms/MUXI_C500/lhm_1b/README.md), then run the native checkpoint on the same HSRD subject with seed 42.
+
+```bash
+python3 -m evaluation.hsrd_appearance.evaluate_MUXIC500
+```
