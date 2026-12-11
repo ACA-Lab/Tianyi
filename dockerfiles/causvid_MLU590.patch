@@ -1,0 +1,298 @@
+--- a/causvid/models/wan/causal_inference.py
++++ b/causvid/models/wan/causal_inference.py
+@@ -10,6 +10,9 @@
+ class InferencePipeline(torch.nn.Module):
+     def __init__(self, args, device):
+         super().__init__()
++        # Platform device mapping only. The author algorithm and timestep list
++        # remain unchanged; MLU runs pass "mlu" here instead of "cuda".
++        self.device = torch.device(device)
+         # Step 1: Initialize all models
+         self.generator_model_name = getattr(
+             args, "generator_name", args.model_name)
+@@ -21,14 +24,14 @@
+
+         # Step 2: Initialize all causal hyperparmeters
+         self.denoising_step_list = torch.tensor(
+-            args.denoising_step_list, dtype=torch.long, device=device)
++            args.denoising_step_list, dtype=torch.long, device=self.device)
+         assert self.denoising_step_list[-1] == 0
+         # remove the last timestep (which equals zero)
+         self.denoising_step_list = self.denoising_step_list[:-1]
+
+         self.scheduler = self.generator.get_scheduler()
+         if args.warp_denoising_step:  # Warp the denoising step according to the scheduler time shift
+-            timesteps = torch.cat((self.scheduler.timesteps.cpu(), torch.tensor([0], dtype=torch.float32))).cuda()
++            timesteps = torch.cat((self.scheduler.timesteps.cpu(), torch.tensor([0], dtype=torch.float32))).to(self.device)
+             self.denoising_step_list = timesteps[1000 - self.denoising_step_list]
+
+         self.num_transformer_blocks = 30
+@@ -165,7 +168,7 @@
+                         denoised_pred.flatten(0, 1),
+                         torch.randn_like(denoised_pred.flatten(0, 1)),
+                         next_timestep *
+-                        torch.ones([batch_size], device="cuda",
++                        torch.ones([batch_size], device=noise.device,
+                                    dtype=torch.long)
+                     ).unflatten(0, denoised_pred.shape[:2])
+                 else:
+--- a/causvid/models/wan/causal_model.py
++++ b/causvid/models/wan/causal_model.py
+@@ -28,6 +28,10 @@
+     n, c = x.size(2), x.size(3) // 2
+
+     # split freqs
++    if freqs.device.type != "cpu":
++        freqs = freqs.cpu()
++    if freqs.dtype != torch.complex128:
++        raise ValueError("RoPE frequencies must remain complex128 on CPU")
+     freqs = freqs.split([c - 2 * (c // 3), c // 3, c // 3], dim=1)
+
+     # loop over samples
+@@ -37,8 +41,10 @@
+         seq_len = f * h * w
+
+         # precompute multipliers
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float64).reshape(
+-            seq_len, n, -1, 2))
++        x_cpu_float = x[i, :seq_len].to(
++            device="cpu", dtype=torch.float64
++        ).reshape(seq_len, n, -1, 2)
++        x_i = torch.view_as_complex(x_cpu_float)
+         freqs_i = torch.cat([
+             freqs[0][start_frame:start_frame +
+                      f].view(f, 1, 1, -1).expand(f, h, w, -1),
+@@ -48,8 +54,12 @@
+             dim=-1).reshape(seq_len, 1, -1)
+
+         # apply rotary embedding
+-        x_i = torch.view_as_real(x_i * freqs_i).flatten(2)
+-        x_i = torch.cat([x_i, x[i, seq_len:]])
++        product = x_i * freqs_i
++        real_product = torch.view_as_real(product).flatten(2)
++        # Cast on CPU before copying to MLU, which has no FP64 arithmetic.
++        cast_cpu = real_product.to(dtype=x.dtype)
++        rotated = cast_cpu.to(device=x.device)
++        x_i = torch.cat([rotated, x[i, seq_len:]])
+
+         # append to collection
+         output.append(x_i)
+@@ -496,8 +506,10 @@
+             assert clip_fea is not None and y is not None
+         # params
+         device = self.patch_embedding.weight.device
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++        if self.freqs.device.type != "cpu":
++            self.freqs = self.freqs.cpu()
++        if self.freqs.dtype != torch.complex128:
++            raise ValueError("RoPE frequencies must remain complex128 on CPU")
+
+         if y is not None:
+             x = [torch.cat([u, v], dim=0) for u, v in zip(x, y)]
+--- /dev/null
++++ b/causvid/models/wan/flow_x0_cpu_fp64.py
+@@ -0,0 +1,31 @@
++"""Narrow CPU-FP64 implementation of the nonlearned flow -> x0 conversion."""
++
++import torch
++
++
++def convert_flow_pred_to_x0_cpu_fp64(flow_pred, xt, sigmas, timesteps, timestep):
++    """Original formula: x0 = xt - sigma_t * flow_pred.
++
++    The author computes this in double precision.  MLU has no real double
++    arithmetic, so the operands are moved to CPU, the formula is evaluated in
++    float64, the result is cast back to the original dtype on CPU, and only
++    that cast result is copied to the original device.
++    """
++    original_dtype = flow_pred.dtype
++    original_device = flow_pred.device
++
++    cpu_flow = flow_pred.to(device="cpu", dtype=torch.float64)
++    cpu_xt = xt.to(device="cpu", dtype=torch.float64)
++    cpu_sigmas = sigmas.to(device="cpu", dtype=torch.float64)
++    cpu_timesteps = timesteps.to(device="cpu", dtype=torch.float64)
++    cpu_timestep = timestep.to(device="cpu")
++
++    timestep_id = torch.argmin(
++        (cpu_timesteps.unsqueeze(0) - cpu_timestep.unsqueeze(1)).abs(), dim=1
++    )
++    sigma_t = cpu_sigmas[timestep_id].reshape(-1, 1, 1, 1)
++    x0_cpu = cpu_xt - sigma_t * cpu_flow
++    x0_cast = x0_cpu.to(dtype=original_dtype)
++    x0 = x0_cast.to(device=original_device)
++
++    return x0
+--- a/causvid/models/wan/wan_base/modules/attention.py
++++ b/causvid/models/wan/wan_base/modules/attention.py
+@@ -1,4 +1,5 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
++import math
+ import torch
+
+ try:
+@@ -143,7 +144,9 @@
+     dtype=torch.bfloat16,
+     fa_version=None,
+ ):
+-    if FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE:
++    # FlashAttention is selected only on CUDA. On MLU the author's existing
++    # scaled-dot-product fallback is used; the attention equation is unchanged.
++    if q.device.type == 'cuda' and (FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE):
+         return flash_attention(
+             q=q,
+             k=k,
+@@ -160,18 +163,40 @@
+             version=fa_version,
+         )
+     else:
+-        if q_lens is not None or k_lens is not None:
+-            warnings.warn(
+-                'Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.'
+-            )
+-        attn_mask = None
++        if window_size != (-1, -1):
++            raise NotImplementedError(
++                'MLU SDPA fallback does not implement non-default window_size')
+
+         q = q.transpose(1, 2).to(dtype)
+         k = k.transpose(1, 2).to(dtype)
+         v = v.transpose(1, 2).to(dtype)
++        if q_scale is not None:
++            q = q * q_scale
++        if softmax_scale is not None:
++            q = q * (softmax_scale * math.sqrt(q.size(-1)))
++
++        attn_mask = None
++        key_valid = None
++        if k_lens is not None:
++            k_lens = k_lens.to(device=k.device, dtype=torch.long)
++            key_positions = torch.arange(k.size(-2), device=k.device).unsqueeze(0)
++            key_valid = key_positions < k_lens.unsqueeze(1)
++            attn_mask = key_valid[:, None, None, :]
++
++        if causal:
++            causal_mask = torch.ones(
++                q.size(-2), k.size(-2), dtype=torch.bool, device=q.device
++            ).tril()
++            causal_mask = causal_mask.unsqueeze(0).unsqueeze(0)
++            attn_mask = causal_mask if key_valid is None else causal_mask & key_valid[:, None, None, :]
+
+         out = torch.nn.functional.scaled_dot_product_attention(
+-            q, k, v, attn_mask=attn_mask, is_causal=causal, dropout_p=dropout_p)
++            q, k, v, attn_mask=attn_mask, is_causal=False, dropout_p=dropout_p)
++
++        if q_lens is not None:
++            q_lens = q_lens.to(device=out.device, dtype=torch.long)
++            query_positions = torch.arange(out.size(-2), device=out.device).unsqueeze(0)
++            out = out * (query_positions < q_lens.unsqueeze(1))[:, None, :, None]
+
+         out = out.transpose(1, 2).contiguous()
+-        return out
++        return out.type(q.dtype if q_lens is None else v.dtype)
+--- a/causvid/models/wan/wan_base/modules/model.py
++++ b/causvid/models/wan/wan_base/modules/model.py
+@@ -7,7 +7,7 @@
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from diffusers.models.modeling_utils import ModelMixin
+
+-from .attention import flash_attention
++from .attention import attention
+
+ __all__ = ['WanModel']
+
+@@ -143,7 +143,7 @@
+
+         q, k, v = qkv_fn(x)
+
+-        x = flash_attention(
++        x = attention(
+             q=rope_apply(q, grid_sizes, freqs),
+             k=rope_apply(k, grid_sizes, freqs),
+             v=v,
+@@ -186,7 +186,7 @@
+             v = self.v(context).view(b, -1, n, d)
+
+         # compute attention
+-        x = flash_attention(q, k, v, k_lens=context_lens)
++        x = attention(q, k, v, k_lens=context_lens)
+
+         # output
+         x = x.flatten(2)
+@@ -227,9 +227,9 @@
+         v = self.v(context).view(b, -1, n, d)
+         k_img = self.norm_k_img(self.k_img(context_img)).view(b, -1, n, d)
+         v_img = self.v_img(context_img).view(b, -1, n, d)
+-        img_x = flash_attention(q, k_img, v_img, k_lens=None)
++        img_x = attention(q, k_img, v_img, k_lens=None)
+         # compute attention
+-        x = flash_attention(q, k, v, k_lens=context_lens)
++        x = attention(q, k, v, k_lens=context_lens)
+
+         # output
+         x = x.flatten(2)
+--- a/causvid/models/wan/wan_base/modules/t5.py
++++ b/causvid/models/wan/wan_base/modules/t5.py
+@@ -475,14 +475,14 @@
+         self,
+         text_len,
+         dtype=torch.bfloat16,
+-        device=torch.cuda.current_device(),
++        device=None,
+         checkpoint_path=None,
+         tokenizer_path=None,
+         shard_fn=None,
+     ):
+         self.text_len = text_len
+         self.dtype = dtype
+-        self.device = device
++        self.device = torch.device("cpu") if device is None else device
+         self.checkpoint_path = checkpoint_path
+         self.tokenizer_path = tokenizer_path
+
+@@ -491,7 +491,7 @@
+             encoder_only=True,
+             return_tokenizer=False,
+             dtype=dtype,
+-            device=device).eval().requires_grad_(False)
++            device=self.device).eval().requires_grad_(False)
+         logging.info(f'loading {checkpoint_path}')
+         model.load_state_dict(torch.load(checkpoint_path, map_location='cpu'))
+         self.model = model
+--- a/causvid/models/wan/wan_wrapper.py
++++ b/causvid/models/wan/wan_wrapper.py
+@@ -8,6 +8,7 @@
+ from causvid.models.wan.wan_base.modules.vae import _video_vae
+ from causvid.models.wan.wan_base.modules.t5 import umt5_xxl
+ from causvid.models.wan.flow_match import FlowMatchScheduler
++from causvid.models.wan.flow_x0_cpu_fp64 import convert_flow_pred_to_x0_cpu_fp64
+ from causvid.models.wan.causal_model import CausalWanModel
+ from typing import List, Tuple, Dict, Optional
+ import torch
+@@ -124,19 +125,12 @@
+         we have x0 = x_t - sigma_t * pred
+         see derivations https://chatgpt.com/share/67bf8589-3d04-8008-bc6e-4cf1a24e2d0e
+         """
+-        # use higher precision for calculations
+-        original_dtype = flow_pred.dtype
+-        flow_pred, xt, sigmas, timesteps = map(
+-            lambda x: x.double().to(flow_pred.device), [flow_pred, xt,
+-                                                        self.scheduler.sigmas,
+-                                                        self.scheduler.timesteps]
+-        )
+-
+-        timestep_id = torch.argmin(
+-            (timesteps.unsqueeze(0) - timestep.unsqueeze(1)).abs(), dim=1)
+-        sigma_t = sigmas[timestep_id].reshape(-1, 1, 1, 1)
+-        x0_pred = xt - sigma_t * flow_pred
+-        return x0_pred.to(original_dtype)
++        # The author's higher-precision formula is preserved exactly, but the
++        # float64 evaluation runs on CPU; only the cast result crosses back to
++        # the original MLU device.
++        return convert_flow_pred_to_x0_cpu_fp64(
++            flow_pred, xt, self.scheduler.sigmas, self.scheduler.timesteps, timestep
++        )
+
+     @staticmethod
+     def _convert_x0_to_flow_pred(scheduler, x0_pred: torch.Tensor, xt: torch.Tensor, timestep: torch.Tensor) -> torch.Tensor:

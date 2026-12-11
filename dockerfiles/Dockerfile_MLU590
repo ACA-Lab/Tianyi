@@ -4144,3 +4144,17 @@ RUN . /tmp/drawatoon.env \
 
 RUN mkdir -p /opt/tianyi/aura-flow036 \
     && ln -s /opt/tianyi/stereopilot/deps/tokenizers /opt/tianyi/stereopilot/deps/tokenizers-0.21.1.dist-info /opt/tianyi/aura-flow036/
+
+COPY causvid_MLU590.patch /tmp/causvid_MLU590.patch
+RUN root=/opt/tianyi/causvid && mkdir -p "$root/deps" \
+    && revision=adb6a5ecd07666b4d0290042915c8406e6d5ce22 && source="CausVid-$revision" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/tianweiy/CausVid/tar.gz/$revision" -o /tmp/causvid.tgz \
+    && printf '%s  %s\n' 73b04be21c60bbc5840b387056cae90f12694c92b07ab37c17f262fb4e6b8b12 /tmp/causvid.tgz | sha256sum -c - \
+    && tar -xzf /tmp/causvid.tgz -C "$root" --strip-components=1 \
+        --exclude="$source/causvid/evaluation" "$source/LICENSE.md" "$source/configs/wan_causal_dmd.yaml" "$source/causvid" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/causvid_MLU590.patch \
+    && rm /tmp/causvid.tgz /tmp/causvid_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.36.0 transformers==4.50.0 tokenizers==0.21.0 peft==0.21.0 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 easydict==1.13 ftfy==6.3.1 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 av==13.1.0
