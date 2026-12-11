@@ -2,13 +2,21 @@
 
 from pathlib import Path
 
-from huggingface_hub import hf_hub_download
+from huggingface_hub import hf_hub_download, snapshot_download
 
 from tianyi.models.modelscope_files import download_files
 from tianyi.platforms.MLU_590.precision import set_precision
 
 REVISION = "99d25c1651ad1a4c1db408249fbe393664a73e92"
 CHECKPOINT_SHA256 = "78bbf8f4165eda19cea3cb06c78089221932a39e2eed8af9da741f942c47ffb3"
+
+
+def download_turbo_directory(source):
+    return snapshot_download(
+        "pinecoresystems/Krea-2-Turbo",
+        revision="96c087e6055513f778d2242ce6dbf97d6ac5dde2",
+        allow_patterns=source["allow_patterns"],
+    )
 
 
 def load_turbo(config):
