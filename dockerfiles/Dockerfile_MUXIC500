@@ -3123,3 +3123,21 @@ RUN root=/opt/tianyi/joyai-echo \
         "$root/ltx-distillation/src/ltx_distillation/utils.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.57.6 tokenizers==0.22.1 safetensors==0.6.2
+
+ARG ONE_TO_ALL_REVISION=b3c9d886c93c43e767b995e93968708ee2d410cb
+COPY one-to-all-a100.patch /tmp/
+RUN root=/opt/tianyi/one-to-all \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ssj9596/One-to-All-Animation/tar.gz/$ONE_TO_ALL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/video-generation' \
+    && code="$root/video-generation" \
+    && patch --fuzz=0 -d "$code" -p1 < /tmp/one-to-all-a100.patch \
+    && mv "$code/inference_1.3b.py" "$code/one_to_all_author.py" \
+    && sed -i -e '/^from torch.utils.tensorboard import SummaryWriter$/d' \
+        -e '/^        writer = SummaryWriter(tensorboard_dir)$/i\        from torch.utils.tensorboard import SummaryWriter\n' \
+        "$code/opensora/utils/utils.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.33.0 decord==0.6.0 ftfy==6.1.1 timm==0.9.2 \
+        imageio==2.37.0 imageio-ffmpeg==0.6.0 onnxruntime==1.20.2 \
+        coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
+    && rm /tmp/one-to-all-a100.patch
