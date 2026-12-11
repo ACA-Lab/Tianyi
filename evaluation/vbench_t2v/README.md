@@ -742,3 +742,12 @@ The CPU evaluator averages the 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_alpha_comfy
 ```
+
+[Remade Vintage VHS on C500](../../tianyi/platforms/MUXI_C500/remade_vintage_vhs/README.md)
+generates the frozen 15 prompts as 29-frame clips at 16 fps. The same
+16-dimension CPU evaluator scored C500 **0.66304** and A100 **0.69680**,
+a **4.84%** relative difference.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_vintage_vhs
+```
