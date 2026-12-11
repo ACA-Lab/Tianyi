@@ -41,6 +41,7 @@ FRAMES = {
     "hotshot_xl": 8,
     "hunyuan_video15_480p_t2v": 49,
     "hunyuan_video15_lightx2v_distill": 81,
+    "hyv_reward": 65,
     "kairos_pretrained_480p": 81,
     "kairos_robot_distilled_480p": 81,
     "infinite_zoom_mochi": 38,
@@ -119,6 +120,7 @@ METRICS = {
     "hotshot_xl": "vbench_macro_mean_16",
     "hunyuan_video15_480p_t2v": "vbench_16d_macro_mean_b1_15prompt_49frame_proxy",
     "hunyuan_video15_lightx2v_distill": "vbench_macro_mean_16_proxy_81f_1of5",
+    "hyv_reward": "vbench_macro_mean_16",
     "ltx_2_19b": "vbench_macro_mean_16",
     "ltx23_dev_fp8": "vbench_macro_mean_16dims_T2V_proxy_15prompts_121f_960x544_15step",
     "ltx23_transition_lora": "vbench_macro_mean_16dims_T2V_proxy_15prompts_25f_576x320_8step",
@@ -175,6 +177,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan21_vace_q6_k",
         "wan22_t2v_a14b_q4_k_m",
         "hunyuan_video15_480p_t2v",
+        "hyv_reward",
         "infinite_zoom_mochi",
         "llm_grounded_video_diffusion",
         "long_animatediff",
@@ -285,18 +288,21 @@ def main():
     args = parser.parse_args()
 
     output = args.output_dir or ROOT / "outputs" / args.model / "vbench-t2v15-muxic500"
-    if args.model != "cogvideox_fun_v11_reward_loras":
+    if args.model not in {"cogvideox_fun_v11_reward_loras", "hyv_reward"}:
         evaluate_variant(args.model, output, args.score_only)
         return
 
     config = ROOT / "tianyi/models" / args.model / "config.json"
-    variants = json.loads(config.read_text())["vbench_variants"]
+    options = json.loads(config.read_text())
+    variants = options["vbench_variants"]
     scores = {}
     for variant in variants:
         directory = output / variant
         evaluate_variant(args.model, directory, args.score_only, variant)
         metrics = json.loads((directory / "vbench_metrics.json").read_text())
         scores[variant] = metrics["vbench_macro_mean_16"]
+    if not options.get("vbench_merge_variants", True):
+        return
     result = {
         "variant_macro_means": scores,
         "mean_of_variant_macros": sum(scores.values()) / len(scores),

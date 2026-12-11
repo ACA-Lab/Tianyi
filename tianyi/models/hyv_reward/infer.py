@@ -63,13 +63,15 @@ def prepare_vae(vae):
     vae.decode = decode_tiled
 
 
-def generate(root, adapter, requests):
+def generate(root, adapter, requests, *, encode=None):
     # The native loader resolves weight paths at import time.
     os.environ["MODEL_BASE"] = str(root)
     from hyvideo.config import parse_args
     from hyvideo.inference import HunyuanVideoSampler
     from hyvideo.modules import models
-    from hyvideo.utils.file_utils import save_videos_grid
+
+    if encode is None:
+        from hyvideo.utils.file_utils import save_videos_grid as encode
 
     attention = models.attention
 
@@ -124,10 +126,10 @@ def generate(root, adapter, requests):
         )["samples"][0]
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
-        save_videos_grid(sample.unsqueeze(0), str(output), fps=24)
+        encode(sample.unsqueeze(0), str(output), fps=24)
 
 
-def main():
+def main(*, encode=None):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant", choices=config["vbench_variants"], required=True)
@@ -147,7 +149,7 @@ def main():
             for subdir in ("text_encoder", "tokenizer"):
                 for source in (snapshot / subdir).iterdir():
                     (encoder / source.name).symlink_to(source)
-        generate(root, adapter, requests)
+        generate(root, adapter, requests, encode=encode)
 
 
 if __name__ == "__main__":

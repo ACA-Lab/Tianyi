@@ -718,3 +718,11 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_90s_animation
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model spectro_2b
 ```
+
+[HYVReward](../../tianyi/platforms/MUXI_C500/hyv_reward/README.md) evaluates the
+HPS and MPS adapters separately on the same 15 prompts. Each branch generates
+65 frames per clip and writes a separate set of CPU scores.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hyv_reward
+```
