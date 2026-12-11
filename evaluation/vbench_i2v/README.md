@@ -610,3 +610,11 @@ dimensions on CPU.
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model magref_wan21_i2v_q6_k
 ```
+
+[Remade Crane Up on C500](../../tianyi/platforms/MUXI_C500/remade_crane_up/README.md)
+generates 49 frames per reference image and prompt. VBench scores all ten
+dimensions on CPU.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_crane_up
+```

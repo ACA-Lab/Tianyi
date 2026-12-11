@@ -57,6 +57,7 @@ def main():
             "phantom_wan_1_3b",
             "remade_360_orbit",
             "remade_car_chase",
+            "remade_crane_up",
             "remade_crush",
             "remade_arc_shot",
             "remade_crash_zoom_in",
@@ -109,6 +110,7 @@ def main():
         config.get("vbench_i2v_expected_frames")
         or {
             "magref_wan21_i2v_q6_k": 17,
+            "remade_crane_up": 49,
             "remade_explode": 49,
             "remade_inflate": 33,
         }.get(args.model)
@@ -131,6 +133,7 @@ def main():
         "ltxv_097_dev_q4_k_m",
         "magref_wan21_i2v_q6_k",
         "matrix_game_3",
+        "remade_crane_up",
         "remade_deflate",
         "remade_inflate",
         "remade_explode",
