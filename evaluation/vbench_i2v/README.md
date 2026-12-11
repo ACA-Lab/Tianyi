@@ -518,3 +518,13 @@ ten VBench I2V dimensions.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vbvr_ltx23
 ```
+
+### StoryMem on C500
+
+Each of the 15 condition images serves as memory for one independent
+17-frame shot. The CPU evaluator averages the ten VBench I2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/storymem/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model storymem
+```

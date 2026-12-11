@@ -24,5 +24,7 @@
     "guide_scale": 3.5,
     "offload_model": true
   },
+  "vbench_i2v_expected_frames": 17,
+  "vbench_i2v_score_device": "cpu",
   "vbench_i2v_metric": "VBench-I2V_memory_conditioned_single_shot_proxy_mean10"
 }

@@ -2967,3 +2967,18 @@ RUN root=/opt/tianyi/shotstream \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         pandas==2.3.3 pytz==2026.3 tzdata==2026.2 \
     && rm /tmp/shotstream-inference.patch /tmp/shotstream-muxic500.patch
+
+COPY storymem.env storymem-a100.patch storymem-muxic500.patch /tmp/
+RUN . /tmp/storymem.env \
+    && root=/opt/tianyi/storymem \
+    && source="StoryMem-$STORYMEM_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kevin-thu/StoryMem/tar.gz/$STORYMEM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.md" "$source/wan" \
+    && find "$root/wan" -name '*.py' -exec sed -i 's/\r$//' {} + \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/storymem-a100.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/storymem-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.32.2 transformers==4.45.2 tokenizers==0.20.3 peft==0.14.0 \
+        accelerate==1.1.1 decord==0.6.0 \
+    && rm /tmp/storymem.env /tmp/storymem-a100.patch /tmp/storymem-muxic500.patch
