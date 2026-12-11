@@ -1761,10 +1761,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/pyramid-flow:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/comfy-gguf:/opt/tianyi/wan22-scat-t2v:/opt/tianyi/stable-velocity/StableVM:/opt/tianyi/pid/deps:/workspace)
         shift
         ;;
-    --nunchaku-qwen-edit)
+    --nunchaku-qwen-edit|--nunchaku-qwen-t2i)
+        matmul_tf32=1
+        nunchaku_deps=/opt/tianyi/qwen-controlnet-union
+        if [[ "$1" == "--nunchaku-qwen-t2i" ]]; then
+            matmul_tf32=0
+            nunchaku_deps="$nunchaku_deps:/opt/tianyi/qwen-pruning"
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e PYTHONPATH=/opt/tianyi/nunchaku-qwen-edit:/opt/tianyi/diffusers037:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/comfy-gguf:/opt/tianyi/ltx:/workspace)
+            -e MLU_VISIBLE_DEVICES=0 -e "TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=$matmul_tf32" -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e "PYTHONPATH=/opt/tianyi/nunchaku-qwen-edit:/opt/tianyi/diffusers037:$nunchaku_deps:/opt/tianyi/comfy-gguf:/opt/tianyi/ltx:/workspace")
         shift
         ;;
     --krea2-depth-controlnet)
