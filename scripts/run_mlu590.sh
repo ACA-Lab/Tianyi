@@ -3676,6 +3676,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/stepvideo-t2v:/opt/tianyi/stepvideo-t2v/deps:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/workspace)
         shift
         ;;
+    --video-as-prompt)
+        runtime=(--shm-size 16g --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/video-as-prompt/diffusers/src:/opt/tianyi/comfy-ltx098/deps:/workspace)
+        shift
+        ;;
     --vbench-t2v-native-amt)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)

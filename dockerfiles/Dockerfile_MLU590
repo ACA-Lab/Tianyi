@@ -2264,6 +2264,14 @@ RUN --mount=type=bind,source=ltx098_MLU590.patch,target=/tmp/ltx098_MLU590.patch
         transformers==4.51.3 tokenizers==0.21.4 sentencepiece==0.2.2 safetensors==0.7.0 \
         peft==0.21.0 accelerate==1.15.0
 
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/video-as-prompt \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 180 "https://codeload.github.com/bytedance/Video-As-Prompt/tar.gz/$VIDEO_AS_PROMPT_REVISION" -o /tmp/video-as-prompt.tgz \
+    && tar -xzf /tmp/video-as-prompt.tgz --strip-components=1 -C "$root" --wildcards \
+        '*/diffusers/src' '*/diffusers/LICENSE' '*/LICENSE' \
+    && rm /tmp/video-as-prompt.tgz
+
 RUN --mount=type=bind,source=unipc-cpu-coefficients_MLU590.patch,target=/tmp/unipc-cpu-coefficients.patch \
     root=/opt/tianyi/wan21-longcat && mkdir -p "$root" \
     && cp -a /opt/tianyi/diffusers-036/diffusers /opt/tianyi/diffusers-036/diffusers-0.36.0.dist-info "$root/" \
