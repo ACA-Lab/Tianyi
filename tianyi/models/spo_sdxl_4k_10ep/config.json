@@ -26,7 +26,8 @@
   "torch_dtype": "float16",
   "cpu_threads": null,
   "load_options": {
-    "use_safetensors": true
+    "use_safetensors": true,
+    "add_watermarker": false
   },
   "sampling": {
     "generator_device": "cpu",
