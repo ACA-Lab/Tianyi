@@ -4,12 +4,13 @@ from evaluation.imgedit.evaluate_MUXIC500 import main
 
 if __name__ == "__main__":
     main(
-        models=("fashn_vton_15", "catvton_flux_beta", "leffa"),
+        models=("fashn_vton_15", "catvton_flux_beta", "leffa", "kontext_tryon"),
         benchmark="viton_hd_edit",
         settings="viton.json",
         judge_pythonpaths={
             "fashn_vton_15": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "catvton_flux_beta": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "leffa": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "kontext_tryon": "/opt/tianyi/imgedit-judge:/opt/tianyi/qwen-edit",
         },
     )

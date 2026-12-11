@@ -25,3 +25,11 @@ Run Leffa on two person images per pair. The first provides the pose and the sec
 ```sh
 python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model leffa
 ```
+
+Kontext Try-On uses the same 50 person, mask and unpaired garment inputs as
+A100. The ImgEdit Judge scores prompt compliance, visual naturalness and
+physical detail. [C500 inference setup](../../tianyi/platforms/MUXI_C500/kontext_tryon/README.md)
+
+```sh
+python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model kontext_tryon
+```

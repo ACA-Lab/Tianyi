@@ -3063,3 +3063,20 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL --retry 3 "https://codeload.github.com/W2GenAI-Lab/UltraFlux/tar.gz/$ULTRAFLUX_REV" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/ultraflux" \
     && rm /tmp/model-sources.env
+
+ARG KONTEXT_TRYON_COMFY_REVISION=e18f53cca9062cc6b165e16712772437b80333f2
+ARG KONTEXT_TRYON_PULID_REVISION=ba90657fe6ffa8072ac169a949bfa5e4153bf48a
+ARG KONTEXT_TRYON_LAYERSTYLE_REVISION=a46b1e6d26d45be9784c49f7065ba44700ef2b63
+RUN root=/opt/tianyi/kontext-tryon \
+    && mkdir -p "$root/comfyui" "$root/pulid_flux" "$root/layerstyle" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$KONTEXT_TRYON_COMFY_REVISION" \
+        | tar -xz -C "$root/comfyui" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/lldacing/ComfyUI_PuLID_Flux_ll/tar.gz/$KONTEXT_TRYON_PULID_REVISION" \
+        | tar -xz -C "$root/pulid_flux" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/chflame163/ComfyUI_LayerStyle/tar.gz/$KONTEXT_TRYON_LAYERSTYLE_REVISION" \
+        | tar -xz -C "$root/layerstyle" --strip-components=1 --wildcards '*/py' '*/LICENSE' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        blend-modes==2.2.0 facexlib==0.3.0 timm==1.0.15 ftfy==6.3.1 wcwidth==0.8.3 \
+        onnxruntime-gpu==1.20.2 prettytable==3.12.0 pillow==11.3.0 \
+        scikit-image==0.25.2 tifffile==2025.5.10 \
+        opencv-python-headless==4.9.0.80

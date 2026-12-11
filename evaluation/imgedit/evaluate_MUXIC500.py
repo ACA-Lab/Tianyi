@@ -191,6 +191,7 @@ def main(
             "quantstack_kontext_gguf",
             "lcm_lora_sd15",
             "panelpainter",
+            "kontext_tryon",
             "dra_ctrl",
         ):
             judge.append("--sdpa")
