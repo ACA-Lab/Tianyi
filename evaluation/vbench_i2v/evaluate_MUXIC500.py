@@ -34,6 +34,7 @@ def main():
             "ltx23_cinemagraph_lora",
             "ltx23_distilled_diffusers_i2v",
             "ltx23_iced_insight",
+            "ltx23_lora_daddy_transition",
             "ltx23_image_to_video",
             "ltx23_split_distilled",
             "ltx2_eat",

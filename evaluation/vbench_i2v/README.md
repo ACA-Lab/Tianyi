@@ -558,3 +558,13 @@ checks each 33-frame clip and averages the ten VBench I2V dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_360_orbit
 ```
+
+### LTX 2.3 Transition LoRA on C500
+
+The evaluator checks the 33-frame clips for the 15 frozen image–prompt pairs
+and averages ten VBench I2V dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx23_lora_daddy_transition/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_lora_daddy_transition
+```
