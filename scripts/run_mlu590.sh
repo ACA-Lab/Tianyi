@@ -1476,6 +1476,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers040:/workspace)
         shift
         ;;
+    --longcat-image-native)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/longcat-image-native:/opt/tianyi/diffusers040:/workspace)
+        shift
+        ;;
     --longcat-avatar|--longcat-avatar-score|--longcat-avatar-data)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
             -e PYTHONPATH=/opt/tianyi/longcat-avatar/deps:/opt/tianyi/longcat-avatar/syncnet:/opt/tianyi/longcat-avatar:/opt/tianyi/multitalk/deps:/workspace

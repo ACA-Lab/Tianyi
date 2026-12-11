@@ -1212,7 +1212,12 @@ RUN root=/opt/tianyi/diffusers040 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" diffusers==0.40.0 \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/diffusers040-hub-cache.patch \
     && ln -s /opt/tianyi/diffusers040/tokenizers* /opt/tianyi/hunyuan3d2/deps/accelerate \
-        /opt/tianyi/hunyuan3d2/deps/accelerate-1.15.0.dist-info "$root/"
+        /opt/tianyi/hunyuan3d2/deps/accelerate-1.15.0.dist-info "$root/" \
+    && native=/opt/tianyi/longcat-image-native \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$native" \
+        tokenizers==0.22.2 safetensors==0.7.0 \
+    && ln -s "$root"/diffusers "$root"/diffusers-*.dist-info \
+        "$root"/accelerate "$root"/accelerate-*.dist-info "$native/"
 
 RUN root=/opt/tianyi/modelscope142 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
