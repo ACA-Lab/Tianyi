@@ -2258,12 +2258,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/cosmos-predict2:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/wan22-scat-t2v:/workspace)
         shift
         ;;
-    --cogvideox-disney-3000)
+    --cogvideox-disney-3000|--cogvideox-disney-4000)
+        packages=/opt/tianyi/imgedit:/opt/tianyi/flux2
+        if [ "$1" = --cogvideox-disney-4000 ]; then
+            packages=/opt/tianyi/flux2-kv:/opt/tianyi/flux2
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
             -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4
             -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
-            -e PYTHONPATH=/opt/tianyi/wuli-qwen:/opt/tianyi/video-encoder:/opt/tianyi/diffusers-036:/opt/tianyi/imgedit:/workspace)
+            -e "PYTHONPATH=/opt/tianyi/wuli-qwen:/opt/tianyi/video-encoder:/opt/tianyi/diffusers-036:$packages:/workspace")
         shift
         ;;
     --cogvideox-native)

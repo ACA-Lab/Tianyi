@@ -26,6 +26,7 @@ RUNTIMES = {
     "boreal_hl_v1": "--vbench-t2v",
     "calcuis_ltxv_096_dev_f16": "--vbench-t2v",
     "cogvideox_disney_3000": "--vbench-cpu",
+    "cogvideox_disney_4000": "--vbench-cpu",
     "cogvideox_fun_v15_hps21": "--vbench-t2v",
     "fable5_ltx": "--vbench-t2v",
     "fancyvideo": "--vbench-cpu",
