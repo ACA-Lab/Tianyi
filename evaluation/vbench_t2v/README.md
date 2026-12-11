@@ -631,3 +631,14 @@ the 15 frozen prompts. It scores the same 16 VBench dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model calcuis_hunyuan_video_gguf
 ```
+
+### Wan 2.2 ScatMaster V2 T2V on C500
+
+The evaluator generates one 81-frame clip per frozen VBench prompt and
+reports the mean across 16 dimensions. It uses the same 15 prompts, seeds,
+and generation settings as the A100 evaluation.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan22_scat_t2v/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_scat_t2v
+```
