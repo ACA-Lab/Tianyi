@@ -32,6 +32,7 @@ RUNTIMES = {
     "fastwan_qad_1_3b_sa2": "--vbench-t2v-single-thread",
     "fast_hunyuan": "--vbench-t2v",
     "fast_hunyuan_q4_0": "--vbench-t2v",
+    "helios_base": "--vbench-cpu",
     "helios_distilled": "--vbench-cpu",
     "helios_mid": "--vbench-cpu",
     "hunyuan_video15_480p_t2v": "--vbench-t2v-native-warp",

@@ -8,12 +8,14 @@ from tianyi.models.diffusers_video_checkpoint import load_pipeline as load_check
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
-def load_pipeline(config):
-    from diffusers import HeliosPyramidPipeline
+def load_pipeline(config, *, pipeline_class=None):
+    if pipeline_class is None:
+        from diffusers import HeliosPyramidPipeline
 
+        pipeline_class = HeliosPyramidPipeline
     set_precision()
     torch.set_num_threads(4)
-    pipe = load_checkpoint(config, pipeline_class=HeliosPyramidPipeline)
+    pipe = load_checkpoint(config, pipeline_class=pipeline_class)
     scheduler = pipe.scheduler
     set_timesteps = scheduler.set_timesteps
     step = scheduler.step
@@ -57,7 +59,7 @@ def load_pipeline(config):
 
 
 @contextmanager
-def inference():
+def inference(*, patch_covariance=True):
     solve, cholesky, cholesky_ex = (
         torch.linalg.solve,
         torch.linalg.cholesky,
@@ -83,8 +85,9 @@ def inference():
     # The original multivariate normal still draws on the accelerator.
     try:
         torch.linalg.solve = solve_coefficients
-        torch.linalg.cholesky = covariance_factor
-        torch.linalg.cholesky_ex = covariance_factor_ex
+        if patch_covariance:
+            torch.linalg.cholesky = covariance_factor
+            torch.linalg.cholesky_ex = covariance_factor_ex
         with torch.inference_mode():
             yield
     finally:
