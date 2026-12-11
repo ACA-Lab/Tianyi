@@ -11,7 +11,7 @@ from safetensors.torch import load_file
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     torch.set_num_threads(4)
     base = Path(snapshot_download(**config["base"]))
     pipe = ZImagePipeline.from_pretrained(
@@ -38,7 +38,7 @@ def load_pipeline(config):
             adapter[module + ".lora_B.weight"] = state[prefix + ".lora_up.weight"]
     pipe.load_lora_weights(adapter, adapter_name="detailed_eyes")
     pipe.set_adapters(["detailed_eyes"], adapter_weights=[0.8])
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 
