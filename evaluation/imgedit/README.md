@@ -552,6 +552,14 @@ style-transfer route and scores the resulting images with the ImgEdit Judge.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dra_ctrl
 ```
 
+[Kontext Big Head LoRA on C500](../../tianyi/platforms/MUXI_C500/kontext_big_head_lora/README.md)
+uses the same 50 images, instructions and seeds as A100. The shared
+ImgEdit Judge scored both sets of outputs at 2.75 out of 5.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_big_head_lora
+```
+
 [Extract Clothes Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/extract_clothes_kontext_lora/README.md)
 uses the fixed 50 ImgEdit samples and the same prompt prefix as A100.
 The C500 judge mean was 2.14 out of 5.

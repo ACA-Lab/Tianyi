@@ -28,6 +28,7 @@ def main(
         "flux1_kontext_dev",
         "flux1_kontext_dev_fp8",
         "inscene_kontext_lora",
+        "kontext_big_head_lora",
         "kontext_make_person_real",
         "glass_prism_kontext_lora",
         "overlay_kontext_lora",
@@ -156,6 +157,7 @@ def main(
             "klein_refcontrol_canny",
         )
         if args.model in (
+            "kontext_big_head_lora",
             "fuse_it_kontext_lora",
             "extract_clothes_kontext_lora",
             "gpt_image_edit",
@@ -215,6 +217,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "kontext_big_head_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "extract_clothes_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "dra_ctrl": "/opt/tianyi/imgedit-judge:/opt/tianyi/qwen-edit",
             "panelpainter": "/opt/tianyi/imgedit-judge:/opt/tianyi/qwen-edit",
