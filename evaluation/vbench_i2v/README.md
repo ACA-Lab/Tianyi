@@ -548,3 +548,13 @@ pairs and averages the ten VBench I2V dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_scat_i2v
 ```
+
+### Remade 360 Orbit on C500
+
+The evaluator uses the 15 frozen reference images and original prompts,
+checks each 33-frame clip and averages the ten VBench I2V dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/remade_360_orbit/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_360_orbit
+```

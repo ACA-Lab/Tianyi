@@ -52,6 +52,7 @@ def main():
             "matrix_game_3",
             "mova_360p",
             "phantom_wan_1_3b",
+            "remade_360_orbit",
             "remade_car_chase",
             "remade_crush",
             "remade_arc_shot",

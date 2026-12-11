@@ -360,6 +360,14 @@ RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-0.37 \
     --index-url https://download.pytorch.org/whl/cpu torchaudio==2.8.0+cpu
 
+ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/refs/tags/v0.37.0 /tmp/comfyui-v0.37.0.tar.gz
+RUN printf '%s  %s\n' 40348d8f0b0fa25b532fdf216dccbeda6d98022c6b60cd623dbafc21be1dcdd4 /tmp/comfyui-v0.37.0.tar.gz | sha256sum -c - \
+    && mkdir -p /opt/ComfyUI-v0.37.0 \
+    && tar -xzf /tmp/comfyui-v0.37.0.tar.gz --strip-components=1 -C /opt/ComfyUI-v0.37.0 \
+    && rm /tmp/comfyui-v0.37.0.tar.gz \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-v0.37.0 \
+        torchdiffeq==0.2.5
+
 ARG WAN21_WRAPPER_REVISION=4ce7e41492822e25f513f219ae11b1e0ff204b2a
 COPY wan21-wrapper-scaled-fp8.patch wan21-wrapper-muxic500.patch wan21-wrapper-LICENSE /tmp/
 RUN wrapper=/opt/ComfyUI-0.37/custom_nodes/ComfyUI-WanVideoWrapper \
