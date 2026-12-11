@@ -713,3 +713,14 @@ dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2pee_v4
 ```
+
+### LingBot 1.3B on C500
+
+The experimental image-conditioned workflow generates 41 frames per clip at
+832 × 480 and 24 fps. The evaluator uses the 15 frozen pairs and scores the
+ten VBench I2V dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/lingbot_13b_comfy/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_13b_comfy
+```

@@ -29,5 +29,7 @@
     "--disable-all-custom-nodes",
     "--whitelist-custom-nodes",
     "ComfyUI_Rebels_LingBot"
-  ]
+  ],
+  "vbench_i2v_expected_frames": 41,
+  "vbench_i2v_score_device": "cpu"
 }
