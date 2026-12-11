@@ -680,3 +680,14 @@ averages 16 visual VBench dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model joyai_echo_native
 ```
+
+### Remade Fire on C500
+
+The evaluator checks nine frames for each of the 15 frozen prompts.
+Eleven VBench dimensions use their assigned clips and five use all 15 clips.
+The reported score averages the 16 dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/remade_fire/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_fire
+```

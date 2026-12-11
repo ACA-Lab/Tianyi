@@ -19,6 +19,7 @@
   },
   "fps": 8,
   "vbench_metric": "vbench_macro_mean_16dims_proxy_9f_1sample",
+  "vbench_score_device": "cpu",
   "vbench_decoded_frames": 9,
   "vbench_mode": "stratified_plus_all_clips",
   "vbench_assigned_dimensions": [

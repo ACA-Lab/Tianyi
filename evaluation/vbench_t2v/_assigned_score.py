@@ -19,7 +19,7 @@ SUPPLEMENTAL = (
 )
 
 
-def score_group(rows, dimensions, destination):
+def score_group(rows, dimensions, destination, device):
     import numpy as np
     import torch
     from vbench.utils import init_submodules, save_json
@@ -35,7 +35,7 @@ def score_group(rows, dimensions, destination):
     counts = {}
     for dimension in dimensions:
         compute = getattr(import_module(f"vbench.{dimension}"), f"compute_{dimension}")
-        score, records = compute(str(info), torch.device("cuda:0"), modules[dimension])
+        score, records = compute(str(info), device, modules[dimension])
         save_json(
             {dimension: [score, records]}, str(destination / f"{dimension}_raw.json")
         )
@@ -44,20 +44,25 @@ def score_group(rows, dimensions, destination):
     return scores, counts
 
 
-def main():
+def main(*, configure=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metric-name", required=True)
     parser.add_argument("--expected-frames", type=int, required=True)
     parser.add_argument("--assigned-dimensions", nargs=15, required=True)
+    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     args = parser.parse_args()
     output = Path("/outputs")
     work = output / "vbench"
     work.mkdir(exist_ok=True)
     os.chdir(work)
     judges(work)
+    if configure:
+        configure()
 
+    import torch
     import vbench
 
+    device = torch.device("cuda:0" if args.device == "cuda" else args.device)
     fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
     official = json.loads(
         Path(vbench.__file__).with_name("VBench_full_info.json").read_text()
@@ -84,11 +89,11 @@ def main():
             row["auxiliary_info"] = annotation["auxiliary_info"]
         rows.append(row)
     dimensions = list(dict.fromkeys(args.assigned_dimensions))
-    scores, counts = score_group(rows, dimensions, work / "assigned")
+    scores, counts = score_group(rows, dimensions, work / "assigned", device)
     for row in rows:
         row["dimension"].extend(SUPPLEMENTAL)
     extra_scores, extra_counts = score_group(
-        rows, list(SUPPLEMENTAL), work / "supplemental"
+        rows, list(SUPPLEMENTAL), work / "supplemental", device
     )
     scores.update(extra_scores)
     metrics = {

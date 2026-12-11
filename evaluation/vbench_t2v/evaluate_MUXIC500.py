@@ -55,6 +55,7 @@ FRAMES = {
     "wan22_ti2v_5b_q6_k": 121,
     "joyai_echo_native": 121,
     "quantstack_ltx2_dev_q8": 33,
+    "remade_fire": 9,
     "ltx_distilled_gguf": 121,
     "ltx_video_0_9_1": 161,
     "ltxv_arcane_style": 41,
@@ -181,6 +182,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan22_ti2v_5b_q6_k",
         "joyai_echo_native",
         "quantstack_ltx2_dev_q8",
+        "remade_fire",
         "ltxv_arcane_style",
         "mochi_1_preview",
         "open_sora_plan_v13",
@@ -202,6 +204,10 @@ def evaluate_variant(model, output, score_only, variant=None):
     }
     wan = model == "wan21_t2v_1_3b"
     metric = METRICS.get(model)
+    options = {}
+    if model in {"llm_grounded_video_diffusion", "remade_fire"}:
+        config = ROOT / "tianyi/models" / model / "config.json"
+        options = json.loads(config.read_text())
     if not score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
         prompts = None
@@ -209,10 +215,6 @@ def evaluate_variant(model, output, score_only, variant=None):
             prompts = json.loads(
                 Path(__file__).with_name("wan21_expanded_prompts.json").read_text()
             )
-        options = {}
-        if model == "llm_grounded_video_diffusion":
-            config = ROOT / "tianyi/models" / model / "config.json"
-            options = json.loads(config.read_text())
         write_requests(output, options, prompts=prompts)
         subprocess.run(
             [
@@ -228,6 +230,26 @@ def evaluate_variant(model, output, score_only, variant=None):
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
     )
+    if dimensions := options.get("vbench_assigned_dimensions"):
+        subprocess.run(
+            [
+                ROOT / "scripts/run_muxic500.sh",
+                "--cpu",
+                "-m",
+                "evaluation.vbench_t2v._assigned_score_MUXIC500",
+                "--device",
+                "cpu",
+                "--expected-frames",
+                str(FRAMES[model]),
+                "--metric-name",
+                options["vbench_metric"],
+                "--assigned-dimensions",
+                *dimensions,
+            ],
+            env=env,
+            check=True,
+        )
+        return
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
