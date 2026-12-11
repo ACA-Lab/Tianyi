@@ -3141,3 +3141,8 @@ RUN root=/opt/tianyi/one-to-all \
         imageio==2.37.0 imageio-ffmpeg==0.6.0 onnxruntime==1.20.2 \
         coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25 \
     && rm /tmp/one-to-all-a100.patch
+
+RUN root=/opt/tianyi/one-to-all \
+    && mv "$root/video-generation/inference_14b.py" "$root/video-generation/one_to_all_author_14b.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/runtime-14b" \
+        diffusers==0.35.2 ftfy==6.3.1 imageio==2.37.4 timm==0.9.16
