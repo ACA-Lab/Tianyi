@@ -5,6 +5,11 @@ RUN bash /tmp/build-ffmpeg44.sh
 COPY build-ffmpeg42.sh /tmp/build-ffmpeg42.sh
 RUN bash /tmp/build-ffmpeg42.sh
 
+FROM node:20.19.5-bullseye-slim AS hymotion_renderer
+RUN npm install --prefix /opt/hy-render --omit=dev playwright@1.56.1 three@0.160.0 \
+    && PLAYWRIGHT_BROWSERS_PATH=/opt/hy-render/browsers /opt/hy-render/node_modules/.bin/playwright install chromium --no-shell \
+    && mkdir -p /opt/hy-render/bin && cp /usr/local/bin/node /opt/hy-render/bin/node
+
 FROM mx-model-adapter:3.5.3 AS llama_metax_build
 
 COPY build-llama-muxic500.sh llama-muxic500-sdk.txt llama-muxic500-toolkit.cmake llama-muxic500.patch llama-choice-log.patch model-sources.env /tmp/
@@ -3330,3 +3335,21 @@ RUN . /tmp/model-sources.env \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" \
             "$source/comfyui_pano_suite/__init__.py" "$source/comfyui_pano_suite/core" \
     && rm /tmp/model-sources.env
+
+
+ARG HY_MOTION_REVISION=4e426f5a1021cbcf7f375458c37b840ee7225229
+COPY --from=hymotion_renderer /opt/hy-render /opt/tianyi/hy-render
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libasound2 libatk-bridge2.0-0 libatk1.0-0 libatspi2.0-0 libcairo2 libcups2 libdrm2 libgbm1 libnspr4 libnss3 \
+        libpango-1.0-0 libx11-xcb1 libxcb1 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && root=/opt/tianyi/hy-motion && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HY-Motion-1.0/tar.gz/$HY_MOTION_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/License.txt' '*/hymotion/*' '*/stats/*' '*/scripts/gradio/static/assets/dump_wooden/*' '*/scripts/gradio/templates/index_wooden_static.html' \
+    && cd "$root" \
+    && for file in stats/*.npy scripts/gradio/static/assets/dump_wooden/*.bin; do \
+        curl -fsSL --retry 3 "https://media.githubusercontent.com/media/Tencent-Hunyuan/HY-Motion-1.0/$HY_MOTION_REVISION/$file" -o "$file" || exit 1; done \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" torchdiffeq==0.2.5 decord==0.6.0 safetensors==0.8.0 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/infer" huggingface-hub==1.5.0 typer==0.20.0 \
+    && PYTHONPATH="$root:$root/deps:$root/infer:/opt/tianyi/transformers-5.8" python3 -c "from hymotion.pipeline.motion_diffusion import MotionFlowMatching; from hymotion.network.text_encoders.text_encoder import HYTextModel" \
+    && PLAYWRIGHT_BROWSERS_PATH=/opt/tianyi/hy-render/browsers /opt/tianyi/hy-render/bin/node -e "const {chromium}=require('/opt/tianyi/hy-render/node_modules/playwright'); require('fs').accessSync(chromium.executablePath())"
