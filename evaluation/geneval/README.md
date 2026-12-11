@@ -1404,3 +1404,10 @@ PNDM steps, guidance 7.5, and CPU seeds 42–141. [Inference setup](../../tianyi
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model runway_stable_diffusion_v1_5
 ```
+
+[seawolf2357 FLUX LoRA on C500](../../tianyi/platforms/MUXI_C500/seawolf2357_flux_lora/README.md)
+uses the same 100 prompts and seeds as A100. C500 scored 0.91875.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model seawolf2357_flux_lora
+```
