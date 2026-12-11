@@ -33,6 +33,7 @@ RUNTIMES = {
     "fast_hunyuan": "--vbench-t2v",
     "fast_hunyuan_q4_0": "--vbench-t2v",
     "helios_distilled": "--vbench-cpu",
+    "helios_mid": "--vbench-cpu",
     "hunyuan_video15_480p_t2v": "--vbench-t2v-native-warp",
     "hunyuan_video15_lightx2v_distill": "--vbench-t2v",
     "hunyuanvideo_tuxemons": "--vbench-t2v-native-amt",
