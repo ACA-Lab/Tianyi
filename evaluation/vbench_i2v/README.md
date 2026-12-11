@@ -766,3 +766,11 @@ mean on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_lora_tear
 ```
+
+[ChronoEdit 14B Q3_K_S on C500](../../tianyi/platforms/MUXI_C500/chronoedit_14b_q3_k_s/README.md)
+uses the 15 frozen VBench-I2V image and prompt pairs. The CPU scorer
+evaluates the five-frame clips at 5 fps.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model chronoedit_14b_q3_k_s
+```

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 
-# Build the encoder used for the LTX-Video 0.9.7 Canny input clips.
+# Build the encoder used for LTX-Video 0.9.7 Canny and ChronoEdit clips.
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 x264=0a84d986e7020f8344f00752e3600b9769cc1e85
@@ -21,9 +21,9 @@ cd ../ffmpeg
 PKG_CONFIG_PATH="$work/codec/lib/pkgconfig" ./configure \
     --disable-debug --disable-doc --disable-network --disable-autodetect \
     --disable-ffplay --disable-ffprobe --disable-everything \
-    --enable-ffmpeg --enable-gpl --enable-libx264 --pkg-config-flags=--static \
+    --enable-ffmpeg --enable-gpl --enable-zlib --enable-libx264 --pkg-config-flags=--static \
     --enable-protocol=file,pipe --enable-demuxer=image2,image2pipe \
-    --enable-decoder=mjpeg --enable-parser=mjpeg --enable-encoder=libx264,wrapped_avframe \
+    --enable-decoder=mjpeg,png --enable-parser=mjpeg,png --enable-encoder=libx264,wrapped_avframe \
     --enable-muxer=mp4,null --enable-filter=fps,format,scale --extra-ldflags=-static
 make -j4 ffmpeg
 install -Dm755 ffmpeg "$prefix/bin/ffmpeg"
