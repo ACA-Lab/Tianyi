@@ -16,7 +16,7 @@ from transformers.models.t5gemma.modeling_t5gemma import T5GemmaEncoder
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     torch.set_num_threads(8)
     snapshot = Path(
         snapshot_download(
@@ -40,7 +40,7 @@ def load_pipeline(config):
         ),
         default_sample_size=config["default_sample_size"],
     )
-    return pipe.to(device="cuda", dtype=torch.bfloat16)
+    return pipe.to(device=device, dtype=torch.bfloat16)
 
 
 if __name__ == "__main__":
