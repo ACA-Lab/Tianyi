@@ -7,3 +7,14 @@ python3 evaluation/wan_s2v_syncnet/evaluate.py --output-dir outputs/wan22_s2v_14
 ```
 
 The evaluator creates separate scoring clips with the conditioning audio at zero offset and trims them to the audio–video overlap. SyncNet estimates the best offset for the detected face tracks. The primary metric is mean embedding distance across scored clips. Lower is better. The original 15-clip run averaged **8.561970** and detected a face track in every clip. [SyncNet](https://github.com/joonson/syncnet_python)
+
+## MetaX C500
+
+Use the [Wan2.2 S2V Q6_K launcher](../../tianyi/platforms/MUXI_C500/wan22_s2v_14b_q6_k/README.md)
+with the shared C500 image. The evaluator prepares the same LibriSpeech
+inputs and scores the 15 silent videos against their conditioning audio
+using SyncNet on CPU.
+
+```sh
+python3 -m evaluation.wan_s2v_syncnet.evaluate_MUXIC500
+```

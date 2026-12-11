@@ -3094,3 +3094,11 @@ RUN . /opt/tianyi/comfy-edit-plugins.env \
     && curl -fsSL --retry 3 "$source/nodes/Flux/KV%20Cache/flux_kv_cache_gguf.py" -o "$node/flux_kv_cache_gguf.py" \
     && curl -fsSL --retry 3 "$source/LICENSE" -o /opt/tianyi/flux-kv-LICENSE \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux-kv-deps kornia-rs==0.2.0
+
+RUN root=/opt/tianyi/syncnet \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/joonson/syncnet_python/tar.gz/$SONIC_SYNCNET_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/SyncNetInstance.py' '*/SyncNetModel.py' '*/run_pipeline.py' '*/detectors' '*/LICENSE.md' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        scenedetect==0.6.7.1 click==8.1.8 opencv-python-headless==4.9.0.80
