@@ -1,0 +1,86 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1666,11 +1666,10 @@
+                 return True
+             return False
+
++    if is_mlu():
++        return torch.mlu.get_device_properties(device).major > 3
++
+     props = torch.cuda.get_device_properties(device)
+-
+-    if is_mlu():
+-        if props.major > 3:
+-            return True
+
+     if props.major >= 8:
+         return True
+@@ -1757,6 +1756,8 @@
+         return
+     if is_intel_xpu():
+         torch.xpu.synchronize()
++    elif is_mlu():
++        torch.mlu.synchronize()
+     elif torch.cuda.is_available():
+         torch.cuda.synchronize()
+
+--- a/comfy/ldm/flux/math.py
++++ b/comfy/ldm/flux/math.py
+@@ -16,7 +16,10 @@
+
+ def rope(pos: Tensor, dim: int, theta: int) -> Tensor:
+     assert dim % 2 == 0
++    # Compute float64 RoPE on CPU, then transfer the float32 result.
++    if pos.device.type == "mlu":
++        return rope(pos.cpu(), dim, theta).to(pos.device)
+     if comfy.model_management.is_device_mps(pos.device) or comfy.model_management.is_intel_xpu() or comfy.model_management.is_directml_enabled():
+         device = torch.device("cpu")
+     else:
+         device = pos.device
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -499,6 +499,19 @@
+             self.bias = None
+             return None
+
++        def rms_norm(self, input, weight):
++            if input.device.type != "mlu" or input.dtype != torch.bfloat16:
++                return torch.nn.functional.rms_norm(input, self.normalized_shape, weight, self.eps)
++
++            # PyTorch 2.6 rounds explicit epsilon to BF16 before the FP32 reduction.
++            eps = (torch.finfo(input.dtype).eps if self.eps is None else
++                   torch.tensor(self.eps, dtype=input.dtype, device=input.device).float())
++            dims = tuple(input.ndim - i - 1 for i in range(len(self.normalized_shape)))
++            values = input.float()
++            inv = torch.rsqrt(torch.pow(values, 2).mean(dims, keepdim=True).add_(eps))
++            result = values.mul(inv).type_as(input)
++            return result.mul(weight) if weight is not None else result
++
+         def forward_comfy_cast_weights(self, input):
+             if self.weight is not None:
+                 weight, bias, offload_stream = cast_bias_weight(self, input, offloadable=True)
+@@ -506,16 +519,16 @@
+                 weight = None
+                 bias = None
+                 offload_stream = None
+-            x = torch.nn.functional.rms_norm(input, self.normalized_shape, weight, self.eps)
+-            uncast_bias_weight(self, weight, bias, offload_stream)
+-            return x
+-
+-        def forward(self, *args, **kwargs):
++            try:
++                return self.rms_norm(input, weight)
++            finally:
++                uncast_bias_weight(self, weight, bias, offload_stream)
++
++        def forward(self, input):
+             run_every_op()
+             if self.comfy_cast_weights or len(self.weight_function) > 0 or len(self.bias_function) > 0:
+-                return self.forward_comfy_cast_weights(*args, **kwargs)
+-            else:
+-                return super().forward(*args, **kwargs)
++                return self.forward_comfy_cast_weights(input)
++            return self.rms_norm(input, self.weight)
+
+     class ConvTranspose2d(torch.nn.ConvTranspose2d, CastWeightBiasOp):
+         def reset_parameters(self):

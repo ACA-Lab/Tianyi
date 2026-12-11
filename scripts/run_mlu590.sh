@@ -196,10 +196,17 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/genforce:/workspace)
         shift
         ;;
+    --flux-schnell-dev-fp8)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/ComfyUI-0.18.5:/opt/tianyi/comfy-0185:/opt/tianyi/comfy-ltx-video:/workspace)
+        shift
+        ;;
     --animesharp-v4)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e PYTHONPATH=/opt/tianyi/animesharp-v4/spandrel:/opt/tianyi/animesharp-v4/comfy:/opt/tianyi/comfy-ltx:/workspace)
+            -e PYTHONPATH=/opt/tianyi/animesharp-v4/spandrel:/opt/ComfyUI-0.18.5:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
     --ambientmix)

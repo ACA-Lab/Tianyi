@@ -202,6 +202,23 @@ def run_png_guided_workflow(model_dir, requests, filename_prefix, prepare_server
                 save_output(server, work, graph, request["output"], save_node="21")
 
 
+def text_requests(description):
+    parser = argparse.ArgumentParser(description=description)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--requests", type=Path)
+    source.add_argument("--prompt")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.requests:
+        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
+    elif args.output:
+        requests = [vars(args)]
+    else:
+        parser.error("--prompt requires --output")
+    return requests
+
+
 def run_text_workflow(
     model_dir,
     prompt_node,
@@ -219,19 +236,7 @@ def run_text_workflow(
     encode=None,
     server_module=None,
 ):
-    parser = argparse.ArgumentParser(description=description)
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--requests", type=Path)
-    source.add_argument("--prompt")
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
-    if args.requests:
-        requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
-    elif args.output:
-        requests = [vars(args)]
-    else:
-        parser.error("--prompt requires --output")
+    requests = text_requests(description)
 
     config = json.loads((model_dir / "config.json").read_text())
     if load_workflow:
