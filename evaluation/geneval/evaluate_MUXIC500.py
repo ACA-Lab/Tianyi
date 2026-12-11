@@ -234,6 +234,7 @@ def main():
             "flux_cinestill",
             "flux_anime_style_large",
             "seawolf2357_flux_lora",
+            "seawolf_flux_k9",
             "renderartist_flux_coloring_book",
             "juggernaut_z_image",
             "ultraflux_v1",
