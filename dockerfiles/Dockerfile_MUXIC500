@@ -986,6 +986,9 @@ RUN root=/opt/tianyi/imdb2 \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/peft-0.19 peft==0.19.1
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wan22-diffusers \
+    huggingface-hub==0.35.1 numpy==1.26.4 pillow==11.3.0 safetensors==0.6.2
+
 ARG ZENCTRL_REVISION=542415e3d13f1ce7880a036c6681e9bbb1ba187d
 RUN root=/opt/tianyi/zenctrl \
     && source="ZenCtrl-$ZENCTRL_REVISION" \

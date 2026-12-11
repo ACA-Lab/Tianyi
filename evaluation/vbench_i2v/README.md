@@ -538,3 +538,13 @@ image–prompt pairs and averages ten CPU VBench I2V scores.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_bodypositivity
 ```
+
+### Wan 2.2 Scat I2V on C500
+
+The evaluator checks nine frames for each of the 15 frozen image–prompt
+pairs and averages the ten VBench I2V dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan22_scat_i2v/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_scat_i2v
+```

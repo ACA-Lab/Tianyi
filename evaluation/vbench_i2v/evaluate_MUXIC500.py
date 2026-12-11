@@ -86,6 +86,7 @@ def main():
             "wan22_general_i2v_lora",
             "wan22_i2v_a14b_q6_k",
             "wan22_i2v_orbit_shot",
+            "wan22_scat_i2v",
             "wan22_ti2v_5b_turbo_q3_k_l",
         ),
     )
@@ -97,7 +98,9 @@ def main():
     config = json.loads(
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
-    frames = str(config["vbench_i2v_expected_frames"])
+    frames = (
+        config.get("vbench_i2v_expected_frames") or config["sampling"]["num_frames"]
+    )
     metric = config.get("vbench_i2v_metric")
     gpu_background = config.get("vbench_i2v_gpu_background", False)
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
@@ -121,6 +124,7 @@ def main():
         "wan21_vace_1_3b_q4_k_m_repaired",
         "wan22_i2v_a14b_q6_k",
         "wan22_i2v_orbit_shot",
+        "wan22_scat_i2v",
         "wan22_ti2v_5b_turbo_q3_k_l",
     }
     runner = ROOT / "scripts/run_muxic500.sh"
@@ -146,7 +150,7 @@ def main():
             "-m",
             "evaluation.vbench_i2v._score_MUXIC500",
             "--expected-frames",
-            frames,
+            str(frames),
             *(["--metric-name", metric] if metric else []),
             *(["--device", "cpu"] if cpu_score else []),
             *(["--gpu-background"] if gpu_background else []),
