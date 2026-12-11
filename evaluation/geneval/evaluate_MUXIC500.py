@@ -19,6 +19,7 @@ COCO_REFERENCES = {
     "xinsir_depth_sdxl": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_canny_v3": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_depth_v3": "coco_val2014.jsonl",
+    "xlabs_flux_controlnet_hed_v3": "coco_val2014.jsonl",
     "xlabs_flux_ip_adapter_v2": "coco_val2014.jsonl",
 }
 
@@ -500,6 +501,7 @@ def main():
             "xinsir_depth_sdxl",
             "xlabs_flux_controlnet_canny_v3",
             "xlabs_flux_controlnet_depth_v3",
+            "xlabs_flux_controlnet_hed_v3",
             "xlabs_flux_ip_adapter_v2",
             "xlabs_flux_realism_lora",
             "yuzu_lemon_chai_latte_v9_5",

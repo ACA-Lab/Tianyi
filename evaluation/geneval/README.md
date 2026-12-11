@@ -864,6 +864,14 @@ DPT Hybrid MiDaS to estimate depth at inference time.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_depth_v3
 ~~~
 
+XLabs FLUX ControlNet HED v3 uses the same 100 matched COCO references
+as A100. The launcher detects edges from each reference at inference time.
+[XLabs HED inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_hed_v3/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_hed_v3
+~~~
+
 Build the shared image using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md), then run:
 
 ```sh
