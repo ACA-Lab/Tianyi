@@ -22,7 +22,12 @@ def load_turbo(config):
     root = download_files(source["repo_id"], REVISION, {filename: CHECKPOINT_SHA256})
     pipe = load_base(config, checkpoint_path=root / filename)
 
-    rotary = pipe.transformer.rotary_emb
+    keep_rotary_on_cpu(pipe.transformer)
+    return pipe
+
+
+def keep_rotary_on_cpu(transformer):
+    rotary = transformer.rotary_emb
     forward = rotary.forward
 
     def rotary_tables(ids):
@@ -30,7 +35,6 @@ def load_turbo(config):
         return tuple(table.to(ids.device) for table in forward(ids.cpu()))
 
     rotary.forward = rotary_tables
-    return pipe
 
 
 def load_pipeline(config, *, adapter_name=None):
