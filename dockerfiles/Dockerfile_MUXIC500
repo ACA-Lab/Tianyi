@@ -3360,3 +3360,27 @@ RUN plugin=/opt/tianyi/bernini-r-s2v/nodes/ComfyUI-WanBerniniS2V_v2 \
     && mkdir -p "$plugin" \
     && for file in __init__.py nodes.py model_patch.py wan_audio.py audio_mask.py; do \
         curl -fsSL --retry 3 "$source/$file" -o "$plugin/$file" || exit 1; done
+
+ARG MOCHA_DEMO_REVISION=7cb2420a055f9380d03f63ef366c5c5f03171bdb
+ARG MOCHABENCH_REVISION=a4508a139a12dc6149964538c9e545563983c698
+COPY mocha-audio.patch /tmp/mocha-audio.patch
+RUN root=/opt/tianyi/mocha \
+    && source="https://raw.githubusercontent.com/congwei1230/MoCha-Demo/$MOCHA_DEMO_REVISION" \
+    && mkdir -p "$root" \
+    && for file in embed_audio.py pipeline_hunyuan_video_mocha.py transformer_hunyuan_video_mocha.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/mocha-audio.patch \
+    && rm /tmp/mocha-audio.patch \
+    && scorer=/opt/tianyi/mochabench-syncnet \
+    && source="https://raw.githubusercontent.com/congwei1230/MoChaBench/$MOCHABENCH_REVISION" \
+    && mkdir -p "$scorer/detectors/s3fd" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$scorer/LICENSE" \
+    && for file in SyncNetInstance.py SyncNetModel.py syncnet_pipeline.py detectors/__init__.py \
+        detectors/s3fd/__init__.py detectors/s3fd/box_utils.py detectors/s3fd/nets.py; do \
+        curl -fsSL --retry 3 "$source/eval-lipsync/script/$file" -o "$scorer/$file" || exit 1; \
+    done \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$scorer" \
+        click==8.5.1 ffmpeg-python==0.2.0 future==1.0.0 \
+        opencv-contrib-python-headless==4.11.0.86 platformdirs==4.12.4 \
+        python_speech_features==0.6 scenedetect==0.6.6
