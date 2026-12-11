@@ -658,3 +658,12 @@ prompts. VBench scores all ten dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_squish
 ```
+
+Pusa Wan2.2 V1 generates 49 frames at 256 × 256 and 24 fps for each of
+the same 15 image–prompt pairs as A100. The ten VBench I2V judges run on
+CPU. With matching video encoding, the mean was **0.82828** on C500 and
+**0.85186** on A100. [Pusa inference](../../tianyi/platforms/MUXI_C500/pusa_wan22_v1/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model pusa_wan22_v1
+```
