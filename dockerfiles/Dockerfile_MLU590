@@ -1493,6 +1493,13 @@ RUN root=/opt/tianyi/min-dalle && mkdir -p "$root/flax-source" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --target "$root/deps" \
         flax==0.10.7 jax==0.6.2 jaxlib==0.6.2 numpy==1.26.4 scipy==1.14.1 msgpack==1.1.1 emoji==2.16.0
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/terra-orbax \
+        orbax-checkpoint==0.11.16 simplejson==3.20.2 ml-dtypes==0.5.3 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/usgs-terrain \
+        rasterio==1.4.4 affine==2.4.0 cligj==0.7.2 click-plugins==1.1.1.2 attrs==25.3.0 pyparsing==3.2.3 \
+    && PYTHONPATH=/opt/tianyi/terra-orbax:/opt/tianyi/min-dalle/deps "$MLU_PYTHON" -c "from orbax.checkpoint import PyTreeCheckpointer" \
+    && PYTHONPATH=/opt/tianyi/usgs-terrain "$MLU_PYTHON" -c "import rasterio"
+
 RUN root=/opt/tianyi/flax-midjourney-v4 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         diffusers==0.22.0 huggingface-hub==0.35.3 optax==0.2.5 chex==0.1.90 \

@@ -1700,6 +1700,20 @@ case "${1:-}" in
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=4g -e TRITON_CACHE_DIR=/triton-cache)
         shift
         ;;
+    --terra-4m)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e JAX_PLATFORMS=cpu
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/terra-orbax:/opt/tianyi/min-dalle/deps:/workspace)
+        shift
+        ;;
+    --terra-score)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-clean-fid
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e PYTHONPATH=/opt/tianyi/usgs-terrain:/workspace)
+        shift
+        ;;
     --dalle-mini)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr -e JAX_PLATFORMS=cpu
             -e PYTHONPATH=/opt/tianyi/min-dalle:/opt/tianyi/min-dalle/deps:/workspace)
