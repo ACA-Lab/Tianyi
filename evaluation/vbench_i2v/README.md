@@ -684,3 +684,12 @@ The frozen captions omit the adapter trigger. The ten-dimension mean was
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_kissing
 ```
+
+[LightX2V Wan2.1 I2V 720p Step and CFG Distill](../../tianyi/platforms/MUXI_C500/wan21_lightx2v_720p_step_cfg_distill/)
+uses the nine-frame Q3_K_S proxy. FFV1 preserves the decoded video pixels
+for scoring. Replaying both sets of videos with the same CPU scorer gave
+**0.717991** on C500 and **0.716846** on A100.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_lightx2v_720p_step_cfg_distill
+```
