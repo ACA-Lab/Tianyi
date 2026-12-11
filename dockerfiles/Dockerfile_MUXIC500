@@ -2250,7 +2250,11 @@ RUN root=/opt/tianyi/seedvr2-comfy \
     && rm /tmp/seedvr2-still-seeds.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/stills" \
         psutil==7.2.2 rotary-embedding-torch==0.5.3 beartype==0.23.1 \
-        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/video" \
+        psutil==7.2.2 rotary-embedding-torch==0.8.8 einops==0.8.2 \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+        numpy==1.26.4 pillow==11.3.0 opencv-python-headless==4.9.0.80
 
 ARG VIDXTEND_REVISION=76b7dc6622855536baa1d9b049f63aa1b44e53d9
 COPY vidxtend-muxic500.patch /tmp/vidxtend-muxic500.patch
