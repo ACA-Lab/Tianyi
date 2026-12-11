@@ -104,6 +104,7 @@ RUNTIMES = {
     "zai_cogvideox_2b": "--vbench-cpu",
     "zai_cogvideox_5b": "--vbench-cpu",
     "ziyaad_pyramid_flow_sd3": "--vbench-cpu",
+    "zeroscope_v2_576w": "--vbench-cpu",
 }
 CLIP_ON_MLU = {
     "amd_hummingbird_t2v",
