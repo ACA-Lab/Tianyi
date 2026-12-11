@@ -734,3 +734,11 @@ HPS and MPS adapters separately on the same 15 prompts. Each branch generates
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hyv_reward
 ```
+
+[Wan-Alpha ComfyUI on C500](../../tianyi/platforms/MUXI_C500/wan_alpha_comfy/README.md)
+renders the frozen 15 prompts as 33-frame checkerboard previews at 16 fps.
+The CPU evaluator averages the 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_alpha_comfy
+```
