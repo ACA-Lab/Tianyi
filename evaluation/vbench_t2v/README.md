@@ -642,3 +642,11 @@ and generation settings as the A100 evaluation.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_scat_t2v
 ```
+
+[LTX-2 DeepZoom on C500](../../tianyi/platforms/MUXI_C500/ltx2_deepzoom/README.md)
+generates 65 frames for each of the 15 frozen prompts. VBench scores all
+16 dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_deepzoom
+```
