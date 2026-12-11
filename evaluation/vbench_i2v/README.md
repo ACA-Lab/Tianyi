@@ -675,3 +675,12 @@ with the [LiveTalk C500 environment](../../tianyi/platforms/MUXI_C500/livetalk/)
 The evaluator downloads the shared VBench subset and the author's audio,
 generates 81 frames per case, and scores the 15 videos on CPU. The shared
 CPU replay scored **0.72230** on C500 and **0.72457** on A100.
+
+[Remade Kissing](../../tianyi/platforms/MUXI_C500/remade_kissing/) uses
+the same fifteen image and caption pairs and seeds 42–56 on both platforms.
+The frozen captions omit the adapter trigger. The ten-dimension mean was
+**0.82204** on C500 and **0.82119** on A100.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_kissing
+```
