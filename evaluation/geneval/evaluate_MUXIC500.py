@@ -232,6 +232,7 @@ def main():
             "flux_cinestill",
             "flux_anime_style_large",
             "seawolf2357_flux_lora",
+            "renderartist_flux_coloring_book",
             "flux_dev2pro",
             "flex_1_alpha",
             "flux_1_dev_abliterated",

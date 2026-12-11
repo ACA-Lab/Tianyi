@@ -1411,3 +1411,10 @@ uses the same 100 prompts and seeds as A100. C500 scored 0.91875.
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model seawolf2357_flux_lora
 ```
+
+[FLUX Coloring Book LoRA on C500](../../tianyi/platforms/MUXI_C500/renderartist_flux_coloring_book/README.md)
+uses the same 100 prompts and seeds as A100. Both runs scored 0.89375.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model renderartist_flux_coloring_book
+```
