@@ -1,0 +1,32 @@
+--- a/cube_part/models/transformers/attention.py
++++ b/cube_part/models/transformers/attention.py
+@@ -153,14 +153,21 @@
+ 
+         # self-attention; Self-attend: (B, nh, T, hs) x (B, nh, hs, T) -> (B, nh, T, T)
+         # efficient attention using Flash Attention CUDA kernels
+-        y = torch.nn.functional.scaled_dot_product_attention(
+-            q,
+-            k,
+-            v,
+-            attn_mask=attn_mask,
+-            dropout_p=self.dropout if self.training else 0.0,
+-            is_causal=(attn_mask is not None) and is_causal,
+-        )
++        if not self.training and attn_mask is None and not is_causal and s >= 64000:
++            # Each softmax spans all keys. Query rows have no mutual dependency.
++            y = torch.cat([
++                torch.nn.functional.scaled_dot_product_attention(rows, k, v)
++                for rows in q.split(64, dim=-2)
++            ], dim=-2)
++        else:
++            y = torch.nn.functional.scaled_dot_product_attention(
++                q,
++                k,
++                v,
++                attn_mask=attn_mask,
++                dropout_p=self.dropout if self.training else 0.0,
++                is_causal=(attn_mask is not None) and is_causal,
++            )
+ 
+         y = (
+             y.transpose(1, 2).contiguous().view(b, l, d)

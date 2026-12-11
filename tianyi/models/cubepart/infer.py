@@ -24,6 +24,8 @@ REVISION = "28431d124e77040fcaf34c0a71623ff61d35a6c0"
 
 
 class TwoDevicePipeline(PartShapeDenoiserPipeline):
+    denoising_device = torch.device("cuda:1")
+
     def place_models(self):
         self.system.shape_model.to("cuda:0")
         self.system.base_model.to("cuda:1")
@@ -45,7 +47,7 @@ class TwoDevicePipeline(PartShapeDenoiserPipeline):
             self.device = denoising_device
 
 
-def load_pipeline():
+def load_pipeline(pipeline_cls=TwoDevicePipeline):
     encoder = json.loads(Path(__file__).with_name("encoder.json").read_text())
     image_config = Path(
         hf_hub_download(
@@ -69,7 +71,7 @@ def load_pipeline():
     with TemporaryDirectory() as directory:
         path = Path(directory) / "shape_denoiser.yaml"
         path.write_text(yaml.safe_dump(config))
-        pipeline = TwoDevicePipeline(
+        pipeline = pipeline_cls(
             config_path=str(path),
             checkpoint_path=weights,
             vae_checkpoint_path=vae,
@@ -86,7 +88,7 @@ def generate(pipeline, args):
     surface = sample_surface(mesh, num_samples=128_000)
     points = torch.from_numpy(surface).to(pipeline.device).unsqueeze(0).float()
     latents, _ = pipeline.encode_shape(points)
-    pipeline.device = torch.device("cuda:1")
+    pipeline.device = pipeline.denoising_device
     torch.cuda.empty_cache()
     meshes = pipeline.input_to_part_shape(
         ShapeInput(prompt=[args.parts], latents=latents.to(pipeline.device)),
@@ -114,7 +116,7 @@ def generate(pipeline, args):
     scene.export(args.output_dir / "parts.glb")
 
 
-def main():
+def main(pipeline_cls=TwoDevicePipeline):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mesh", type=Path, required=True)
     parser.add_argument("--parts", nargs="+", required=True)
@@ -132,7 +134,7 @@ def main():
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
     torch.set_num_threads(8)
-    generate(load_pipeline(), args)
+    generate(load_pipeline(pipeline_cls), args)
 
 
 if __name__ == "__main__":
