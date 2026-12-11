@@ -412,11 +412,21 @@ RUN node=/opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode \
         '*/LICENSE' '*/nodes_registry.py' '*/tiled_vae_decode.py' '*/iclora.py' '*/iclora_attention.py' \
         '*/latents.py' '*/tiled_fusion_plan.py' \
     && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import iclora, latents, tiled_vae_decode' > "$node/__init__.py" \
+    && int8=/opt/tianyi/int8-fast/nodes/Lightricks_ComfyUI_LTXVideo \
+    && mkdir -p "$int8" \
+    && tar -xzf /tmp/comfyui-ltxvideo.tar.gz --strip-components=1 -C "$int8" --exclude='*/example_workflows' --exclude='*/.github' \
     && tar -xzf /tmp/comfyui-ltxvideo.tar.gz --strip-components=1 -C "$depth/LTXVideo" \
     && printf '%s\n' 'from .nodes_registry import NODE_CLASS_MAPPINGS' 'from . import decoder_noise, easy_samplers, stg' > "$depth/LTXVideo/__init__.py" \
     && tar -xzf /tmp/comfyui-video-helper.tar.gz --strip-components=1 -C "$depth/VideoHelperSuite" \
     && rm /tmp/comfyui-ltxvideo.tar.gz /tmp/comfyui-video-helper.tar.gz \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/av-17.1 av==17.1.0
+
+ADD https://codeload.github.com/BobJohnson24/ComfyUI-INT8-Fast/tar.gz/48a88b2fde88e986c6444fa1f51589b6089d04f3 /tmp/int8-fast.tar.gz
+RUN plugin=/opt/tianyi/int8-fast/nodes/ComfyUI-INT8-Fast \
+    && printf '%s  %s\n' c8cec62c9a133b6ac0d63bdbb73592b6d8f0beab85b483e9e20aef268a62ffa1 /tmp/int8-fast.tar.gz | sha256sum -c - \
+    && mkdir -p "$plugin" \
+    && tar -xzf /tmp/int8-fast.tar.gz --strip-components=1 -C "$plugin" --wildcards --no-wildcards-match-slash '*/LICENSE' '*/*.py' '*/js' \
+    && rm /tmp/int8-fast.tar.gz
 
 ADD https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/08f892eace7a20ea441440f320dfa92f6d2abf5f /tmp/ltx-distilled.tar.gz
 ADD https://codeload.github.com/kijai/ComfyUI-KJNodes/tar.gz/0addfc6101f7a834c7fb6e0a1b26529360ab5350 /tmp/ltx-distilled-kj.tar.gz

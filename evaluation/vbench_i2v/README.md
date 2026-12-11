@@ -774,3 +774,12 @@ evaluates the five-frame clips at 5 fps.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model chronoedit_14b_q3_k_s
 ```
+
+[10Eros v1.4 INT8 ConvRot on C500](../../tianyi/platforms/MUXI_C500/ltx23_10eros_int8_convrot/README.md)
+uses the 15 frozen image and prompt pairs with seeds 42–56. The CPU
+evaluator checks all 65 frames per clip and averages the ten VBench-I2V
+dimension scores.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_10eros_int8_convrot
+```
