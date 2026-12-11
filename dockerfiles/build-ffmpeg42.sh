@@ -22,9 +22,10 @@ PKG_CONFIG_PATH="$work/codec/lib/pkgconfig" ./configure \
     --disable-debug --disable-doc --disable-network --disable-autodetect \
     --disable-ffplay --disable-ffprobe --disable-everything \
     --enable-ffmpeg --enable-gpl --enable-zlib --enable-libx264 --pkg-config-flags=--static \
-    --enable-protocol=file,pipe --enable-demuxer=image2,image2pipe \
-    --enable-decoder=mjpeg,png --enable-parser=mjpeg,png --enable-encoder=libx264,wrapped_avframe \
-    --enable-muxer=mp4,null --enable-filter=fps,format,scale --extra-ldflags=-static
+    --enable-protocol=file,pipe --enable-demuxer=image2,image2pipe,mov,wav \
+    --enable-decoder=mjpeg,png,pcm_s16le --enable-parser=mjpeg,png,h264,aac \
+    --enable-encoder=libx264,wrapped_avframe,aac --enable-muxer=mp4,null \
+    --enable-filter=fps,format,scale,aresample,anull --extra-ldflags=-static
 make -j4 ffmpeg
 install -Dm755 ffmpeg "$prefix/bin/ffmpeg"
 install -Dm644 COPYING.GPLv2 "$prefix/licenses/FFmpeg-GPLv2.txt"

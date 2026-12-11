@@ -3468,3 +3468,16 @@ RUN root=/opt/tianyi/cubepart \
         regex==2025.11.3 tokenizers==0.22.2 transformers==5.8.1 trimesh==4.4.9 \
         typer==0.20.0 typing-extensions==4.16.0 \
     && rm /tmp/cubepart-muxic500.patch
+
+ARG FLASHTALK_REVISION=2ba2e1e801d59a9f526212a5aae5d374db8f2978
+COPY soulx-flashtalk-muxic500.patch /tmp/
+RUN root=/opt/tianyi/flashtalk \
+    && source="SoulX-FlashTalk-$FLASHTALK_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL "https://codeload.github.com/Soul-AILab/SoulX-FlashTalk/tar.gz/$FLASHTALK_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/generate_video.py" "$source/flash_talk" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/soulx-flashtalk-muxic500.patch \
+    && rm /tmp/soulx-flashtalk-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        optimum-quanto==0.2.6 loguru==0.7.3 pyloudnorm==0.1.1 \
+    && ln -s /opt/tianyi/lightx2v/ftfy /opt/tianyi/lightx2v/wcwidth "$root/deps/"

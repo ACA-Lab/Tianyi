@@ -43,6 +43,7 @@ def main():
                 cpu_offload=True,
                 audio_encode_mode="stream",
                 save_file=str(output),
+                initial_noise=request.get("initial_noise"),
             )
         )
 
