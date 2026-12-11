@@ -48,6 +48,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/transpixar/CogVideoX:/opt/tianyi/transpixar/deps:/opt/tianyi/imgedit:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
+    --ideogram4-nf4)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/ideogram4-nf4/src:/opt/tianyi/motionstreamer/deps:/workspace)
+        shift
+        ;;
     --helios)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false

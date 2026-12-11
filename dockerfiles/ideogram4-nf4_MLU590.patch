@@ -1,0 +1,207 @@
+--- a/src/ideogram4/modeling_ideogram4.py
++++ b/src/ideogram4/modeling_ideogram4.py
+@@ -93 +93,4 @@
+-    freqs = inv_freq @ pos.unsqueeze(2)
++    # MLU matmul rounds the 65536/65537 position operands to the same value,
++    # even when both tensors are float32. Broadcasting multiply preserves
++    # each spatial coordinate and computes the identical outer product on MLU.
++    freqs = inv_freq * pos.unsqueeze(2) if position_ids.device.type == 'mlu' else inv_freq @ pos.unsqueeze(2)
+--- a/src/ideogram4/pipeline_ideogram4.py
++++ b/src/ideogram4/pipeline_ideogram4.py
+@@ -10 +10,2 @@
+-from huggingface_hub import hf_hub_download
++from huggingface_hub import hf_hub_download as _hf_hub_download
++from pathlib import Path
+@@ -14,0 +16 @@
++from transformers.modeling_utils import no_init_weights
+@@ -15,0 +18,10 @@
++
++def hf_hub_download(*, repo_id: str, filename: str, **kwargs) -> str:
++  local = Path(repo_id)
++  if local.is_dir():
++    target = local / filename
++    if not target.is_file():
++      raise FileNotFoundError(target)
++    return str(target)
++  return _hf_hub_download(repo_id=repo_id, filename=filename, **kwargs)
++
+@@ -36,0 +49 @@
++  load_mlu_nf4_state_dict,
+@@ -38,0 +52 @@
++  swap_linears_to_mlu_nf4,
+@@ -60 +74 @@
+-  except EntryNotFoundError:
++  except (EntryNotFoundError, FileNotFoundError):
+@@ -96,0 +111,22 @@
++def _load_mlu_nf4_text_encoder(repo_id: str, device: torch.device,
++                               dtype: torch.dtype, text_encoder_subfolder: str = ''):
++  config = AutoConfig.from_pretrained(repo_id, subfolder=text_encoder_subfolder,
++                                      trust_remote_code=True)
++  if getattr(config.text_config, 'rope_scaling', None) is None:
++    config.text_config.rope_scaling = {}
++  # Construct ordinary Linear modules, then replace saved NF4 layers explicitly.
++  config.quantization_config = None
++  previous = torch.get_default_dtype()
++  torch.set_default_dtype(dtype)
++  try:
++    with no_init_weights():
++      model = AutoModel.from_config(config, trust_remote_code=True)
++  finally:
++    torch.set_default_dtype(previous)
++  state_dict = _load_subfolder_state_dict(repo_id, text_encoder_subfolder, 'model')
++  swap_linears_to_mlu_nf4(model, state_dict, compute_dtype=dtype)
++  load_mlu_nf4_state_dict(model, state_dict, device=device, dtype=dtype, strict=False)
++  model.eval()
++  return model
++
++
+@@ -115,0 +152,3 @@
++  # Transformers 4.57 expects a mapping here; old target config stores a list.
++  # Added token IDs remain in tokenizer.json, so suppress only this metadata.
++  tokenizer_kwargs["extra_special_tokens"] = {}
+@@ -136,0 +176,4 @@
++  elif is_quantized and device.type == 'mlu':
++    model = _load_mlu_nf4_text_encoder(
++      repo_id, device, dtype, text_encoder_subfolder=text_encoder_subfolder or ''
++    )
+@@ -161 +204,4 @@
+-  model = Ideogram4Transformer(transformer_config)
++  # Every persistent tensor is replaced by the strict target checkpoint below.
++  # Avoid spending minutes random-initializing two temporary 9 GB models.
++  with no_init_weights():
++    model = Ideogram4Transformer(transformer_config)
+@@ -163,4 +209,12 @@
+-    if device.type != "cuda":
+-      raise ValueError(f"bnb 4-bit weights require a CUDA device, got device={device}")
+-    swap_linears_to_bnb4bit(model, compute_dtype=dtype)
+-    load_bnb4bit_state_dict(model, state_dict, device=device, dtype=dtype)
++    if device.type == 'mlu':
++      swap_linears_to_mlu_nf4(model, state_dict, compute_dtype=dtype)
++      load_mlu_nf4_state_dict(model, state_dict, device=device, dtype=dtype)
++      head_dim = model.rotary_emb.head_dim
++      inv_freq = 1.0 / (transformer_config.rope_theta ** (
++        torch.arange(0, head_dim, 2, dtype=torch.float32, device=device) / head_dim))
++      model.rotary_emb.register_buffer('inv_freq', inv_freq, persistent=False)
++    else:
++      if device.type != 'cuda':
++        raise ValueError(f'bnb 4-bit weights require CUDA or MLU, got {device}')
++      swap_linears_to_bnb4bit(model, compute_dtype=dtype)
++      load_bnb4bit_state_dict(model, state_dict, device=device, dtype=dtype)
+@@ -226 +280 @@
+-  except EntryNotFoundError:
++  except (EntryNotFoundError, FileNotFoundError):
+@@ -427,0 +482 @@
++    cache_position = torch.arange(inputs_embeds.shape[1], device=inputs_embeds.device)
+@@ -430 +485 @@
+-      inputs_embeds=inputs_embeds,
++      input_embeds=inputs_embeds,
+@@ -431,0 +487 @@
++      cache_position=cache_position,
+@@ -445,0 +502 @@
++        cache_position=cache_position,
+--- a/src/ideogram4/quantized_loading.py
++++ b/src/ideogram4/quantized_loading.py
+@@ -4,2 +4,6 @@
+-
+-import bitsandbytes as bnb
++import json
++
++try:
++  import bitsandbytes as bnb
++except ImportError:
++  bnb = None  # FP8 inference does not use the CUDA-only NF4 branch
+@@ -140,0 +145,3 @@
++_MLU_FP8_TABLES: dict[tuple[str, torch.dtype], torch.Tensor] = {}
++
++
+@@ -202,0 +210,77 @@
++class MluNF4Linear(nn.Module):
++  """bitsandbytes NF4 block-64 weight storage, dequantized entirely on MLU."""
++
++  def __init__(self, in_features: int, out_features: int, bias: bool,
++               weight: torch.Tensor, absmax: torch.Tensor, quant_map: torch.Tensor,
++               compute_dtype: torch.dtype) -> None:
++    super().__init__()
++    self.in_features = in_features
++    self.out_features = out_features
++    self.compute_dtype = compute_dtype
++    self.register_buffer('weight', torch.empty_like(weight, device='cpu'))
++    self.register_buffer('weight_absmax', torch.empty_like(absmax, device='cpu'))
++    self.register_buffer('weight_quant_map', torch.empty_like(quant_map, device='cpu'))
++    if bias:
++      self.register_buffer('bias', torch.empty(out_features, dtype=compute_dtype))
++    else:
++      self.bias = None
++
++  def forward(self, x: torch.Tensor) -> torch.Tensor:
++    packed = self.weight.reshape(-1)
++    # BNB packs the earlier scalar in the high nibble of each byte.
++    codes = torch.stack((packed >> 4, packed & 15), dim=-1).reshape(-1)
++    count = self.out_features * self.in_features
++    codes = codes[:count].long()
++    values = self.weight_quant_map[codes]
++    scales = self.weight_absmax.repeat_interleave(64)[:count]
++    weight = (values * scales).reshape(self.out_features, self.in_features).to(x.dtype)
++    bias = self.bias.to(x.dtype) if self.bias is not None else None
++    return F.linear(x, weight, bias)
++
++
++def swap_linears_to_mlu_nf4(module: nn.Module, state_dict: dict[str, torch.Tensor],
++                            compute_dtype: torch.dtype, prefix: str = '') -> None:
++  for name, child in list(module.named_children()):
++    full = f'{prefix}{name}'
++    key = f'{full}.weight'
++    marker = f'{key}.quant_state.bitsandbytes__nf4'
++    if isinstance(child, nn.Linear) and marker in state_dict:
++      metadata = json.loads(bytes(state_dict[marker].tolist()))
++      assert metadata['quant_type'] == 'nf4' and metadata['blocksize'] == 64
++      assert metadata['shape'] == [child.out_features, child.in_features]
++      assert state_dict[key].numel() * 2 >= child.out_features * child.in_features
++      setattr(module, name, MluNF4Linear(child.in_features, child.out_features,
++              child.bias is not None, state_dict[key], state_dict[key+'.absmax'],
++              state_dict[key+'.quant_map'], compute_dtype))
++    else:
++      swap_linears_to_mlu_nf4(child, state_dict, compute_dtype, prefix=full+'.')
++
++
++def load_mlu_nf4_state_dict(model: nn.Module, state_dict: dict[str, torch.Tensor],
++                            device: torch.device, dtype: torch.dtype,
++                            *, strict: bool = True) -> None:
++  prepared: dict[str, torch.Tensor] = {}
++  for key, value in state_dict.items():
++    if key.endswith('.quant_state.bitsandbytes__nf4'):
++      continue
++    if key.endswith('.weight.absmax'):
++      target = key[:-len('.weight.absmax')] + '.weight_absmax'
++      prepared[target] = value.to(device=device, dtype=torch.float32)
++    elif key.endswith('.weight.quant_map'):
++      target = key[:-len('.weight.quant_map')] + '.weight_quant_map'
++      prepared[target] = value.to(device=device, dtype=torch.float32)
++    elif value.dtype == torch.uint8 and key.endswith('.weight') and \
++         key+'.quant_state.bitsandbytes__nf4' in state_dict:
++      prepared[key] = value.to(device=device)
++    elif value.is_floating_point():
++      prepared[key] = value.to(device=device, dtype=dtype)
++    else:
++      prepared[key] = value.to(device=device)
++  missing, unexpected = model.load_state_dict(prepared, strict=False, assign=True)
++  if unexpected or (missing and strict):
++    raise RuntimeError(f'NF4 load mismatch: missing={missing[:10]}, unexpected={unexpected[:10]}')
++  if missing:
++    warnings.warn(f'NF4 load missing keys: {missing[:10]}', stacklevel=2)
++  model.to(device)
++
++
+--- a/src/ideogram4/scheduler.py
++++ b/src/ideogram4/scheduler.py
+@@ -19,2 +19,8 @@
+-    t = t.to(torch.float64)
+-    z = torch.special.ndtri(t)
++    if t.device.type == "mlu":
++      # ndtri has a CPU fallback in torch_mlu.  Phi^{-1}(t) is exactly
++      # sqrt(2) * erfinv(2*t-1), whose kernel runs on the MLU.
++      t = t.to(torch.float32)
++      z = math.sqrt(2.0) * torch.erfinv(2.0 * t - 1.0)
++    else:
++      t = t.to(torch.float64)
++      z = torch.special.ndtri(t)
