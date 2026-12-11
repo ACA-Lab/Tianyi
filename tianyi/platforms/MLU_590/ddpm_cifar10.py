@@ -99,4 +99,5 @@ def run(config_path, *, load_pipeline=None):
             device="mlu:0",
             pipeline_class=CIFAR10Pipeline,
             load_pipeline=load_pipeline,
+            generator_device="mlu:0",
         )

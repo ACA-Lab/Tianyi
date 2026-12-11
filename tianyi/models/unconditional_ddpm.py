@@ -45,6 +45,7 @@ def run_cli(
     scheduler_class=DDPMScheduler,
     load_pipeline=None,
     validate_image=None,
+    generator_device=None,
     **load_options,
 ):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -81,7 +82,7 @@ def run_cli(
         )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     batch_size = config["batch_size"]
-    generator_device = config.get("generator_device", device)
+    generator_device = generator_device or config.get("generator_device", device)
     mode = config.get("output_mode", "RGB")
     if config.get("seed_global_rng", False):
         torch.manual_seed(args.seed)
