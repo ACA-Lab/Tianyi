@@ -4008,3 +4008,14 @@ RUN --mount=type=bind,source=tuneavideo-diffusers018.patch,target=/tmp/tuneavide
 RUN --mount=type=bind,source=comfyui-srpo-refine_MLU590.patch,target=/tmp/comfyui-srpo-refine.patch \
     cp -a /opt/ComfyUI-0.37 /opt/ComfyUI-SRPO \
     && patch --fuzz=0 -d /opt/ComfyUI-SRPO -p1 < /tmp/comfyui-srpo-refine.patch
+
+ARG PHANTOM_WAN_REVISION=bd84b602dcc949e23c89cbbf266b6f5975f2f025
+RUN --mount=type=bind,source=phantom-wan_MLU590.patch,target=/tmp/phantom-wan.patch \
+    root=/opt/tianyi/phantom-wan && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Phantom-video/Phantom/tar.gz/$PHANTOM_WAN_REVISION" -o /tmp/phantom-wan.tgz \
+    && tar -xzf /tmp/phantom-wan.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE.txt' '*/phantom_wan' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/phantom-wan.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        easydict==1.13 ftfy==6.3.1 wcwidth==0.2.14 Pillow==11.3.0 \
+    && rm /tmp/phantom-wan.tgz
