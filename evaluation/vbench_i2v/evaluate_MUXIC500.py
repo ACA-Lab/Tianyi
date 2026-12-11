@@ -29,6 +29,7 @@ def main():
             "hunyuan_video15_720p_i2v_q4_k_s",
             "hunyuan_video_i2v_q4_1",
             "lingbot_13b_comfy",
+            "lingbot_world_v2_comfy",
             "livetalk",
             "ltx097_canny_control",
             "ltx097_depth_control",

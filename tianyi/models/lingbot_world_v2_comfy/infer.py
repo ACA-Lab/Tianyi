@@ -11,7 +11,7 @@ def bind_sampler_prompt(graph, request):
     graph["7"]["inputs"]["prompt_text"] = request["prompt"]
 
 
-if __name__ == "__main__":
+def main(*, extra_server_args=()):
     run_image_workflow(
         Path(__file__).resolve().parent,
         __doc__,
@@ -22,4 +22,9 @@ if __name__ == "__main__":
         save_node="8",
         configure_input=bind_sampler_prompt,
         encode=partial(encode_webp, fps=16),
+        extra_server_args=extra_server_args,
     )
+
+
+if __name__ == "__main__":
+    main()

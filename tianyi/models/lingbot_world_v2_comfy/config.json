@@ -29,5 +29,7 @@
     "--whitelist-custom-nodes",
     "ComfyUI-GGUF",
     "ComfyUI_Rebels_LingBotWorld"
-  ]
+  ],
+  "vbench_i2v_expected_frames": 21,
+  "vbench_i2v_score_device": "cpu"
 }

@@ -373,6 +373,15 @@ RUN nodes=/opt/ComfyUI-0.37/custom_nodes \
     && cp /usr/share/common-licenses/Apache-2.0 "$nodes/ComfyUI_Rebels_LingBot/LICENSE-LINGBOT-VIDEO.txt" \
     && rm /tmp/lingbot-comfy.tar.gz
 
+ARG LINGBOT_WORLD_V2_COMFY_REVISION=f310acc1109e7af447d5c6efb94f29fe746408a1
+RUN nodes=/opt/ComfyUI-0.37/custom_nodes \
+    && curl -fsSL --retry 3 "https://codeload.github.com/RealRebelAI/Rebels_LingBot-World-V2_GGUF_ComfyUI/tar.gz/$LINGBOT_WORLD_V2_COMFY_REVISION" -o /tmp/lingbot-world-v2-comfy.tar.gz \
+    && printf '%s  %s\n' dc9ef768db4619b88a5b9e103fb626f8451a588e9c2225ad0beddaa2b093e14d /tmp/lingbot-world-v2-comfy.tar.gz | sha256sum -c - \
+    && tar -xzf /tmp/lingbot-world-v2-comfy.tar.gz -C "$nodes" --strip-components=1 --wildcards '*/ComfyUI_Rebels_LingBotWorld' '*/README.md' \
+    && mv "$nodes/README.md" "$nodes/ComfyUI_Rebels_LingBotWorld/README.md" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$nodes/ComfyUI_Rebels_LingBotWorld/LICENSE-WAN.txt" \
+    && rm /tmp/lingbot-world-v2-comfy.tar.gz
+
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-v0.37.0 torchdiffeq==0.2.5
 
 ARG WAN21_WRAPPER_REVISION=4ce7e41492822e25f513f219ae11b1e0ff204b2a

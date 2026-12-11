@@ -724,3 +724,14 @@ ten VBench I2V dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_13b_comfy
 ```
+
+### LingBot World V2 14B Q6_K on C500
+
+The evaluator uses 15 frozen reference images and prompts. It checks 21
+frames per clip and reports the ten VBench I2V dimensions on CPU. The
+workflow uses a fixed forward-and-hold camera path for all prompts.
+[Inference setup](../../tianyi/platforms/MUXI_C500/lingbot_world_v2_comfy/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_world_v2_comfy
+```
