@@ -568,3 +568,13 @@ and averages ten VBench I2V dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_lora_daddy_transition
 ```
+
+### RuneXX LTX-2.3 on C500
+
+The evaluator checks 25 frames for each of the 15 frozen image–prompt pairs
+and reports the ten-dimension VBench I2V mean on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx23_runexx_workflows/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_runexx_workflows
+```
