@@ -30,7 +30,7 @@
     "num_images_per_prompt": 1,
     "max_sequence_length": 120,
     "use_resolution_binning": true,
-    "clean_caption": true,
+    "clean_caption": false,
     "generator_device": "cpu"
   },
   "scheduler": {
