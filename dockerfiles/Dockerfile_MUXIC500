@@ -3353,3 +3353,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/infer" huggingface-hub==1.5.0 typer==0.20.0 \
     && PYTHONPATH="$root:$root/deps:$root/infer:/opt/tianyi/transformers-5.8" python3 -c "from hymotion.pipeline.motion_diffusion import MotionFlowMatching; from hymotion.network.text_encoders.text_encoder import HYTextModel" \
     && PLAYWRIGHT_BROWSERS_PATH=/opt/tianyi/hy-render/browsers /opt/tianyi/hy-render/bin/node -e "const {chromium}=require('/opt/tianyi/hy-render/node_modules/playwright'); require('fs').accessSync(chromium.executablePath())"
+
+ARG BERNINI_S2V_REVISION=94a67b44b54ed512a8b0eb44ac8ec1f088ea2336
+RUN plugin=/opt/tianyi/bernini-r-s2v/nodes/ComfyUI-WanBerniniS2V_v2 \
+    && source="https://huggingface.co/rzgar/Bernini-R-S2V/resolve/$BERNINI_S2V_REVISION/ComfyUI-WanBerniniS2V_v2" \
+    && mkdir -p "$plugin" \
+    && for file in __init__.py nodes.py model_patch.py wan_audio.py audio_mask.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$plugin/$file" || exit 1; done

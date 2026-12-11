@@ -8,36 +8,48 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "tianyi/models/bernini_r_s2v"
+A100 = ROOT / "scripts/run_a100.sh"
 
 
-def main():
+def main(
+    *,
+    prepare_command=(
+        A100,
+        "a100-cu124-py310-cpu",
+        "python",
+        "-m",
+        "evaluation.bernini_s2v_vbench._prepare",
+    ),
+    generate_command=(MODEL / "run.sh",),
+    score_command=(
+        A100,
+        "a100-cu117-vbench",
+        "python",
+        "-m",
+        "evaluation.vbench_t2v.score_clip",
+    ),
+    output_name="vbench",
+):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-dir", type=Path, default=Path("outputs/bernini_r_s2v/vbench")
+        "--output-dir", type=Path, default=Path("outputs/bernini_r_s2v") / output_name
     )
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    launcher = ROOT / "scripts/run_a100.sh"
     graph = json.loads((MODEL / "workflow.json").read_text())
     prompt = graph["7"]["inputs"]["text"]
     if not args.score_only:
         subprocess.run(
-            [
-                launcher,
-                "a100-cu124-py310-cpu",
-                "python",
-                "-m",
-                "evaluation.bernini_s2v_vbench._prepare",
-            ],
+            prepare_command,
             env=env,
             check=True,
         )
         subprocess.run(
             [
-                MODEL / "run.sh",
+                *generate_command,
                 "--image",
                 "/outputs/source.jpg",
                 "--mask",
@@ -52,11 +64,7 @@ def main():
         )
     subprocess.run(
         [
-            launcher,
-            "a100-cu117-vbench",
-            "python",
-            "-m",
-            "evaluation.vbench_t2v.score_clip",
+            *score_command,
             "--video",
             "/outputs/bernini.mp4",
             "--prompt",
