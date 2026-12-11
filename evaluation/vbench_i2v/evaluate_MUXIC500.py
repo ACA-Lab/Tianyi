@@ -60,6 +60,7 @@ def main():
             "mova_360p",
             "phantom_wan_1_3b",
             "pusa_wan22_v1",
+            "remade_gun_shooting",
             "remade_360_orbit",
             "remade_car_chase",
             "remade_crane_up",
