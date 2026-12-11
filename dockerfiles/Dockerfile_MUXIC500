@@ -3146,3 +3146,17 @@ RUN root=/opt/tianyi/one-to-all \
     && mv "$root/video-generation/inference_14b.py" "$root/video-generation/one_to_all_author_14b.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/runtime-14b" \
         diffusers==0.35.2 ftfy==6.3.1 imageio==2.37.4 timm==0.9.16
+
+ARG FREESPLATTER_REVISION=70ef1ff0a8b618d80aab6eaad3cc580536da2ece
+COPY freesplatter-pose-imports.patch freesplatter-muxic500.patch /tmp/
+RUN root=/opt/tianyi/freesplatter \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/FreeSplatter/tar.gz/$FREESPLATTER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE.txt' '*/configs/freesplatter-scene.yaml' '*/freesplatter' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/freesplatter-pose-imports.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/freesplatter-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        opencv-python==4.11.0.86 pillow==12.3.0 imageio==2.37.0 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && rm /tmp/freesplatter-pose-imports.patch /tmp/freesplatter-muxic500.patch
