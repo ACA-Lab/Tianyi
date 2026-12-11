@@ -3481,3 +3481,23 @@ RUN root=/opt/tianyi/flashtalk \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         optimum-quanto==0.2.6 loguru==0.7.3 pyloudnorm==0.1.1 \
     && ln -s /opt/tianyi/lightx2v/ftfy /opt/tianyi/lightx2v/wcwidth "$root/deps/"
+
+ARG MOTIONPRO_REVISION=347097c0d1e76d299a089b00fcc247e927d9159a
+COPY motionpro-inference.patch motionpro-muxic500.patch motionpro-openclip.patch /tmp/
+RUN root=/opt/tianyi/motionpro \
+    && source="MotionPro-$MOTIONPRO_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/HiDream-ai/MotionPro/tar.gz/$MOTIONPRO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/eval_mc_bench.py" "$source/sgm" "$source/vtdm" \
+            "$source/tools/co-tracker/LICENSE.md" "$source/tools/co-tracker/cotracker" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/motionpro-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/motionpro-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        antlr4-python3-runtime==4.9.3 colorlog==6.12.0 ftfy==6.3.0 \
+        hydra-core==1.3.2 kornia==0.7.3 kornia-rs==0.2.0 omegaconf==2.3.0 \
+        open-clip-torch==2.17.1 pyDeprecate==0.3.1 pytorch-lightning==1.5.0 \
+        regex==2024.9.11 tensorboard==2.18.0 tensorboardX==2.6.2.2 \
+        timm==0.6.13 torchmetrics==0.11.4 wcwidth==0.2.13 \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/motionpro-openclip.patch \
+    && rm /tmp/motionpro-inference.patch /tmp/motionpro-muxic500.patch /tmp/motionpro-openclip.patch

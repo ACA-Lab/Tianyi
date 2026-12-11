@@ -1,0 +1,14 @@
+--- a/eval_mc_bench.py
++++ b/eval_mc_bench.py
+@@ -91,2 +91,3 @@
+         self.device = device
++        self.augmentation_noise = None
+         cf = import_filename(cfg_path)
+@@ -152,3 +153,6 @@
+         input_conditioner['cond_frames_without_noise'] = input_first_frame
+-        input_conditioner['cond_frames'] = (input_first_frame + 0.02 * torch.randn_like(input_first_frame))
++        augmentation_noise = torch.randn_like(input_first_frame)
++        if self.augmentation_noise is not None:
++            augmentation_noise = self.augmentation_noise.to(input_first_frame)
++        input_conditioner['cond_frames'] = input_first_frame + 0.02 * augmentation_noise
+         input_conditioner['motion_bucket_id'] = torch.tensor([motion_bucket_id]).to(drag.device).repeat(b * (l))
