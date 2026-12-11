@@ -15,6 +15,7 @@ SHARED_CPU_MODELS = (
     "diffusion_aurora_256",
     "sd_class_pokemon_64",
     "sd_class_pokemon_32",
+    "google_ddpm_cifar10",
     "google_ddpm_celebahq",
     "google_ddpm_cat",
     "google_ddpm_church",
