@@ -69,6 +69,7 @@ def main():
             "thudm_cogvideox_5b_i2v",
             "vace_wan21_1_3b_preview",
             "vdo_svd_xt_1_1",
+            "vbvr_ltx23",
             "video_as_prompt_cogvideox_5b",
             "video_as_prompt_wan21_14b",
             "wan21_flf2v_q3_k_s",

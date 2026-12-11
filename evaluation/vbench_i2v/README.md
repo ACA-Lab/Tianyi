@@ -507,3 +507,14 @@ and averages the ten VBench I2V dimensions.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_ic_lora_detailer
 ```
+
+### VBVR-LTX 2.3 on C500
+
+The evaluator generates 33 frames and an audio track for each of the 15
+frozen image–prompt pairs. The CPU scorer checks video coverage and averages
+ten VBench I2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/vbvr_ltx23/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vbvr_ltx23
+```

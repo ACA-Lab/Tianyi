@@ -2945,3 +2945,12 @@ RUN . /opt/tianyi/video-sources.env \
         | tar -xz --strip-components=1 -C "$core/custom_nodes/VideoHelperSuite" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$core/deps" \
         color-matcher==0.6.0 mss==10.2.0
+
+ARG VBVR_REVISION=14883ca418249c2d36e48c9f7935b93a87df047a
+RUN root=/opt/tianyi/vbvr-ltx23 \
+    && source="VBVR-Wan2.2-$VBVR_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Video-Reason/VBVR-Wan2.2/tar.gz/$VBVR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        modelscope==1.30.0 Pillow==11.3.0 safetensors==0.6.2
