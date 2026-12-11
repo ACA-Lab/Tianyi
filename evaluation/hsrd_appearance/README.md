@@ -34,3 +34,5 @@ Prepare the shared C500 image and the licensed priors as described in the [LHM-1
 ```bash
 python3 -m evaluation.hsrd_appearance.evaluate_MUXIC500
 ```
+
+Select the separate Hugging Face checkpoint with `--model lhm_1b_hf`. Both checkpoints use the same input and scorer.

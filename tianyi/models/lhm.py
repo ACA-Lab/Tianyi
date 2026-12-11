@@ -71,7 +71,7 @@ def load_native(directory, allowed_missing):
     from LHM.models.encoders.dinov2_fusion_wrapper import Dinov2FusionWrapper
     from LHM.models.modeling_human_lrm import ModelHumanLRMSapdinoBodyHeadSD3_5
     from LHM.utils.hf_hub import wrap_model_hub
-    from safetensors.torch import load_model
+    from safetensors.torch import load_file, load_model
 
     class CheckpointDino(Dinov2FusionWrapper):
         @staticmethod
@@ -91,9 +91,12 @@ def load_native(directory, allowed_missing):
     model = wrap_model_hub(CheckpointHuman)(
         json.loads((directory / "config.json").read_text())
     )
-    missing, unexpected = load_model(
-        model, str(directory / "model.safetensors"), strict=False, device="cpu"
-    )
+    weights = str(directory / "model.safetensors")
+    if allowed_missing:
+        # The HF checkpoint leaves the pretrained encoder state in place.
+        missing, unexpected = model.load_state_dict(load_file(weights), strict=False)
+    else:
+        missing, unexpected = load_model(model, weights, strict=False, device="cpu")
     missing = [name for name in missing if not name.startswith(tuple(allowed_missing))]
     if missing or unexpected:
         raise ValueError(

@@ -66,13 +66,13 @@ class JointAttention:
         return (output, context) if encoder_hidden_states is not None else output
 
 
-def main():
+def main(config=CONFIG):
     from LHM.models import transformer_dit
 
     # Partition query rows while each row still attends to every key and value.
     transformer_dit.F = SimpleNamespace(scaled_dot_product_attention=chunked_attention)
     transformer_dit.JointAttnProcessor2_0 = JointAttention
-    run_cli(CONFIG)
+    run_cli(config)
 
 
 if __name__ == "__main__":
