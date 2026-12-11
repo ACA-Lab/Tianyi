@@ -739,9 +739,10 @@ case "$profile" in
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d:/opt/tianyi/sv3d/deps:/opt/tianyi/xformers-029p2:/opt/tianyi/kolors-inpaint)
                 ;;
             a100-cu124-sdxl-watermark)
-                required_label=io.github.aca-lab.tianyi.sv3d
+                required_label=io.github.aca-lab.tianyi.sdxl-watermark
                 required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/sv3d/deps)
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/sdxl-watermark:/opt/tianyi/torch26-diffusers036)
                 ;;
             a100-cu124-mediapipe-face|a100-cu124-mediapipe-face-eval)
                 required_label=io.github.aca-lab.tianyi.mediapipe-face

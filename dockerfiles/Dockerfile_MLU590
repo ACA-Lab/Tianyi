@@ -3661,6 +3661,14 @@ RUN --mount=type=bind,source=wavedit_MLU590.patch,target=/tmp/wavedit.patch \
         scipy==1.15.3 pandas==2.2.3 matplotlib==3.10.9 pillow==12.3.0 \
         "https://codeload.github.com/freesurfer/surfa/tar.gz/$SURFA_REVISION"
 
+RUN root=/opt/tianyi/sdxl-watermark \
+    && mkdir -p "$root" \
+    && ln -s /opt/tianyi/sv3d/deps/imwatermark /opt/tianyi/sv3d/deps/invisible_watermark-0.2.0.dist-info \
+        /opt/tianyi/wavedit/deps/pywt /opt/tianyi/wavedit/deps/pywavelets-1.8.0.dist-info \
+        /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless.libs "$root/" \
+    && PYTHONPATH="$root" "$MLU_PYTHON" -c \
+        "import cv2, imwatermark, pywt; assert (cv2.__version__, pywt.__version__) == ('4.11.0', '1.8.0')"
+
 RUN --mount=type=bind,from=instantid_source,source=/instantid.tgz,target=/tmp/instantid.tgz \
     root=/opt/tianyi/instantid \
     && mkdir -p "$root" \

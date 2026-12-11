@@ -5710,6 +5710,16 @@ RUN root=/opt/tianyi/wavedit \
         "import ants, nibabel, pywt, surfa; from wavedit.generation import generate_samples; from resnet import resnet50"
 LABEL io.github.aca-lab.tianyi.wavedit=1
 
+RUN root=/opt/tianyi/sdxl-watermark \
+    && opencv=/opt/tianyi/alayaworld/env/lib/python3.10/site-packages \
+    && mkdir -p "$root" \
+    && ln -s /opt/tianyi/sv3d/deps/imwatermark /opt/tianyi/sv3d/deps/invisible_watermark-0.2.0.dist-info \
+        /opt/tianyi/wavedit/deps/pywt /opt/tianyi/wavedit/deps/pywavelets-1.8.0.dist-info \
+        "$opencv/cv2" "$opencv/opencv_python_headless.libs" "$root/" \
+    && PYTHONPATH="$root:/opt/tianyi/torch26-diffusers036" /opt/comfy/bin/python -c \
+        "import cv2, pywt; from diffusers.pipelines.stable_diffusion_xl.watermark import StableDiffusionXLWatermarker; assert (cv2.__version__, pywt.__version__) == ('4.11.0', '1.8.0'); StableDiffusionXLWatermarker()"
+LABEL io.github.aca-lab.tianyi.sdxl-watermark=1
+
 ARG IMAGDRESSING_REVISION=2e8a2bdc1ef46a6c07e6e30f71d70d85d10558d2
 COPY imagdressing-inpainting.patch /tmp/imagdressing-inpainting.patch
 RUN root=/opt/tianyi/imagdressing \
