@@ -1500,6 +1500,14 @@ RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/t
     && PYTHONPATH=/opt/tianyi/terra-orbax:/opt/tianyi/min-dalle/deps "$MLU_PYTHON" -c "from orbax.checkpoint import PyTreeCheckpointer" \
     && PYTHONPATH=/opt/tianyi/usgs-terrain "$MLU_PYTHON" -c "import rasterio"
 
+ARG HDM_XUT_REVISION=5fef7c4b71fe8386b497176021fe458810fdb7c0
+RUN root=/opt/tianyi/hdm-xut && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/KohakuBlueleaf/HDM/tar.gz/$HDM_XUT_REVISION" -o /tmp/hdm-xut.tar.gz \
+    && printf '%s  %s\n' 2378c9bffc2b8e5a2925214ca94df5d3a8ce915fe1002917f61b1fb8c5b35bc6 /tmp/hdm-xut.tar.gz | sha256sum -c - \
+    && tar -xzf /tmp/hdm-xut.tar.gz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/hdm' '*/src/xut' \
+    && ln -s /opt/tianyi/diffbir-v1/deps/omegaconf /opt/tianyi/diffbir-v1/deps/antlr4 "$root/deps/" \
+    && rm /tmp/hdm-xut.tar.gz
+
 RUN root=/opt/tianyi/flax-midjourney-v4 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         diffusers==0.22.0 huggingface-hub==0.35.3 optax==0.2.5 chex==0.1.90 \

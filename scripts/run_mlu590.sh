@@ -699,11 +699,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dexined/deps:/opt/tianyi/clear-cogvideox:/workspace)
         shift
         ;;
-    --sdxl-lora036|--diffusers036-no-tf32|--kontext-fused-036|--animatediff-lightning|--animatediff036|--f-lite|--pixelcascade128|--apple-sd2-base|--apple-sd-base)
+    --sdxl-lora036|--diffusers036-no-tf32|--kontext-fused-036|--animatediff-lightning|--animatediff036|--f-lite|--pixelcascade128|--hdm-xut|--apple-sd2-base|--apple-sd-base)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0)
-        if [[ "$1" == --diffusers036-no-tf32 || "$1" == --f-lite || "$1" == --pixelcascade128 || "$1" == --apple-sd2-base || "$1" == --apple-sd-base ]]; then
+        if [ "$1" = --hdm-xut ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        elif [[ "$1" == --diffusers036-no-tf32 || "$1" == --f-lite || "$1" == --pixelcascade128 || "$1" == --apple-sd2-base || "$1" == --apple-sd-base ]]; then
             runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
                 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
         else
@@ -711,6 +713,9 @@ case "${1:-}" in
         fi
         if [ "$1" = --f-lite ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/f-lite:/workspace)
+        elif [ "$1" = --hdm-xut ]; then
+            runtime+=(-e PYTHONPATH=/opt/tianyi/hdm-xut/src:/opt/tianyi/hdm-xut/deps:/workspace
+                --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache)
         elif [[ "$1" == --pixelcascade128 || "$1" == --apple-sd2-base || "$1" == --apple-sd-base ]]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/flux2:/workspace)
         elif [ "$1" = --kontext-fused-036 ]; then
