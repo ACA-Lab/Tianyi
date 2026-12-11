@@ -3193,3 +3193,10 @@ RUN root=/opt/tianyi/sat3dgen \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         easydict==1.13 remotezip==0.12.3 opencv-python-headless==4.9.0.80 \
         scikit-image==0.25.2 imageio==2.37.0 tifffile==2025.5.10
+
+ARG OMINICONTROL_REVISION=65d929e390a3f785b11e71344de082bb58a2c527
+RUN root=/opt/tianyi/ominicontrol && mkdir -p "$root" \
+    && source="OminiControl-$OMINICONTROL_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Yuanshi9815/OminiControl/tar.gz/$OMINICONTROL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/omini/__init__.py" "$source/omini/pipeline" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" safetensors==0.8.0
