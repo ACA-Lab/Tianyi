@@ -670,10 +670,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/pid/deps:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
-    --sdxl-lora036)
+    --sdxl-lora036|--diffusers036-no-tf32)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1)
+            -e MLU_VISIBLE_DEVICES=0)
+        if [ "$1" = --diffusers036-no-tf32 ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+        else
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1)
+        fi
         shift
         ;;
     --sdxl-lora039|--sdxl-lora039-no-tf32|--emi)
