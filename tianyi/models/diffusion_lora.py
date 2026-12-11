@@ -27,6 +27,10 @@ def load_pipeline(config, *, device=None, prepare_pipeline=None):
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = True
+    return load_lora_pipeline(config, device=device, prepare_pipeline=prepare_pipeline)
+
+
+def load_lora_pipeline(config, *, device=None, prepare_pipeline=None):
     pipe, cpu_offload = _load_base(config)
     if prepare_pipeline is not None:
         prepare_pipeline(pipe)
