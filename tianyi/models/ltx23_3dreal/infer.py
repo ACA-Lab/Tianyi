@@ -11,13 +11,13 @@ from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_outp
 MODEL = Path(__file__).resolve().parent
 
 
-def generate(requests):
+def generate(requests, *, extra_server_args=()):
     config = json.loads((MODEL / "config.json").read_text())
     graph = json.loads((MODEL / "workflow.json").read_text())
     with TemporaryDirectory(prefix="ltx-3dreal-") as directory:
         work = Path(directory)
         prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(work, [*config["server_args"], *extra_server_args]) as server:
             for index, request in enumerate(requests):
                 video = f"source-{index:03d}.mp4"
                 shutil.copyfile(request["video"], work / "input" / video)
@@ -28,7 +28,7 @@ def generate(requests):
                 save_output(server, work, graph, request["output"])
 
 
-def main():
+def main(*, extra_server_args=()):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--video", type=Path)
@@ -43,7 +43,7 @@ def main():
         if not args.prompt or args.output is None:
             parser.error("--video requires --prompt and --output")
         requests = [vars(args)]
-    generate(requests)
+    generate(requests, extra_server_args=extra_server_args)
 
 
 if __name__ == "__main__":
