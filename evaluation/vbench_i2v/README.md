@@ -642,3 +642,11 @@ dimensions on CPU.
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_muscle
 ```
+
+[Wan2.1 FusionX VACE Q6_K on C500](../../tianyi/platforms/MUXI_C500/wan21_fusionx_vace_q6_k/README.md)
+generates 49 frames for each of the 15 VBench reference images and
+prompts. The ten-dimension proxy is scored on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_fusionx_vace_q6_k
+```

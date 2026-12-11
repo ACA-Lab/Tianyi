@@ -87,6 +87,7 @@ def main():
             "video_as_prompt_wan21_14b",
             "wan21_flf2v_q3_k_s",
             "wan21_fusionx_vace_fp8",
+            "wan21_fusionx_vace_q6_k",
             "wan21_i2v_480p_q4_k_m",
             "wan21_lightx2v_i2v_14b",
             "wan21_native_vace_1_3b",
@@ -118,6 +119,7 @@ def main():
             "remade_dolly_effect": 33,
             "remade_inflate": 33,
             "remade_squish": 33,
+            "wan21_fusionx_vace_q6_k": 49,
             "remade_muscle": 33,
         }.get(args.model)
         or config["sampling"]["num_frames"]
@@ -150,6 +152,7 @@ def main():
         "skyreels_v2_i2v_540p_q3_k_s",
         "skyreels_v2_vace_q3_k_s",
         "wan21_flf2v_q3_k_s",
+        "wan21_fusionx_vace_q6_k",
         "wan21_lightx2v_i2v_14b",
         "wan21_vace_1_3b_q4_k_m_repaired",
         "wan22_i2v_a14b_q6_k",
