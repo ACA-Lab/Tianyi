@@ -652,9 +652,13 @@ INSTALL
 
 ARG COMFYUI_LTX_REVISION=93810483a4739a1588236919a3128d3070244146
 ARG COMFYUI_LTX_NODES_REVISION=61ee82b23b18b6d7665c665bef47dbc270215f7d
+COPY comfyui-flex2_MLU590.patch /tmp/comfyui-flex2_MLU590.patch
 RUN mkdir -p /opt/ComfyUI-LTX /opt/ComfyUI-0.37 \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/${COMFYUI_LTX_REVISION}" \
         | tar -xz -C /opt/ComfyUI-0.37 --strip-components=1 \
+    && mkdir -p /opt/tianyi/flex2-preview \
+    && cp -al /opt/ComfyUI-0.37 /opt/tianyi/flex2-preview/comfy \
+    && patch --fuzz=0 -d /opt/tianyi/flex2-preview/comfy -p1 < /tmp/comfyui-flex2_MLU590.patch \
     && cp -a /opt/ComfyUI-0.37/. /opt/ComfyUI-LTX/ \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-ltx_MLU590.patch \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-wan-push-in_MLU590.patch \
@@ -1423,6 +1427,15 @@ root=/opt/tianyi/ooo-anima \
         av==17.0.0 simpleeval==1.0.3 tokenizers==0.21.4 transformers==4.51.3 \
         torchsde==0.2.6 trampoline==0.1.2 \
         "https://files.pythonhosted.org/packages/14/60/8f075cceb07cb78d3792446b1156b7f5a41b260ac60645ef1483e34f71ce/comfy_kitchen-0.2.35-py3-none-any.whl#sha256=f95d48638add1a36eed14037820c0f85f0df765321eeb53f0750bef8906abcbe"
+)
+(
+plugin=/opt/tianyi/flextools/nodes/ComfyUI-FlexTools
+revision=beae587bfab42a25669feeca215adb645bbc8012
+source="ComfyUI-FlexTools-$revision"
+mkdir -p "$plugin" \
+    && curl -fsSL --retry 3 --max-time 60 "https://codeload.github.com/ostris/ComfyUI-FlexTools/tar.gz/$revision" \
+        | tar -xz -C "$plugin" --strip-components=1 "$source/LICENSE" "$source/__init__.py" \
+    && printf '%s  %s\n' bf2c3ce5706ebbaed27634b777983f37a0057a8d969c68d821ee541ee78b3dd1 "$plugin/__init__.py" | sha256sum -c -
 )
 (
 "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/krea2-raw \
