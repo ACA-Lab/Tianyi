@@ -3085,3 +3085,12 @@ ARG COMFYUI_V0359_REVISION=72212fef660bcd7d9702fa52011d089c027a64d8
 RUN mkdir -p /opt/ComfyUI-0.3.59 \
     && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_V0359_REVISION" \
         | tar -xz -C /opt/ComfyUI-0.3.59 --strip-components=1
+
+COPY comfy-edit-plugins.env /opt/tianyi/comfy-edit-plugins.env
+RUN . /opt/tianyi/comfy-edit-plugins.env \
+    && node=/opt/tianyi/flux-kv-nodes \
+    && source="https://raw.githubusercontent.com/YarvixPA/ComfyUI-YarvixPA/$FLUX_KV_REVISION" \
+    && mkdir -p "$node" \
+    && curl -fsSL --retry 3 "$source/nodes/Flux/KV%20Cache/flux_kv_cache_gguf.py" -o "$node/flux_kv_cache_gguf.py" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o /opt/tianyi/flux-kv-LICENSE \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux-kv-deps kornia-rs==0.2.0

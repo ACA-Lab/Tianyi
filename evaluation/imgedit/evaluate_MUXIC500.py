@@ -47,6 +47,7 @@ def main(
         "flux2_klein_9b_nvfp4_edit",
         "flux2_klein_base_4b_edit",
         "unsloth_flux2_klein_base_4b_gguf",
+        "quantstack_klein_9b_kv_gguf",
         "flux2_klein_base_4b_nvfp4_edit",
         "flux2_klein_base_9b_edit",
         "flux2_klein_base_9b_nvfp4_edit",
@@ -161,6 +162,7 @@ def main(
             "leon_klein_9b_matching_pose",
             "quantstack_kontext_gguf",
             "vantage_qwen_image_edit_2511_gguf",
+            "quantstack_klein_9b_kv_gguf",
             "unsloth_flux2_klein_base_4b_gguf",
         ):
             judge_device_map = "auto"
@@ -260,6 +262,7 @@ if __name__ == "__main__":
             "unsloth_kontext_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "quantstack_kontext_gguf": "/opt/tianyi/transformers-4.57",
             "vantage_qwen_image_edit_2511_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "quantstack_klein_9b_kv_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "unsloth_flux2_klein_base_4b_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "instantx_qwen_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "joyai_image_edit_plus_comfyui": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

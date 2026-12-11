@@ -559,3 +559,11 @@ The C500 judge mean was 2.14 out of 5.
 ```bash
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model extract_clothes_kontext_lora
 ```
+
+[QuantStack FLUX.2 Klein 9B KV GGUF on C500](../../tianyi/platforms/MUXI_C500/quantstack_klein_9b_kv_gguf/README.md)
+runs the same 50 ImgEdit instructions. The scorer uses the pinned BF16
+ImgEdit Judge with FlashAttention 2.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantstack_klein_9b_kv_gguf
+```
