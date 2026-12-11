@@ -567,3 +567,15 @@ ImgEdit Judge with FlashAttention 2.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantstack_klein_9b_kv_gguf
 ```
+
+[FLUX.2 Klein 4B ERP Outpaint](../../tianyi/platforms/MUXI_C500/klein_360_erp_outpaint/)
+projects each source image onto a green panoramic canvas before running
+inference. The A100 Judge scored the same 50 requests on both sets of
+outputs, giving **0.486** for C500 and **0.464** for A100.
+
+```bash
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint
+```
+
+To repeat the paired comparison, generate with `--phase prepare` and
+`--phase generate`, then score on the A100 Judge as in the Hosoda example above.

@@ -3273,3 +3273,12 @@ RUN root=/opt/tianyi/cointeract \
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/reactivegwm \
     pandas==2.2.3 pyarrow==18.1.0 python-dateutil==2.9.0.post0 pytz==2025.2 tzdata==2025.2 \
     imageio==2.37.2 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/pano-erp && mkdir -p "$root" \
+    && source="ComfyUI-Panorama-Stickers-$PANORAMA_STICKERS_REV" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$PANORAMA_STICKERS_REV" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" \
+            "$source/comfyui_pano_suite/__init__.py" "$source/comfyui_pano_suite/core" \
+    && rm /tmp/model-sources.env

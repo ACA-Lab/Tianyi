@@ -20,7 +20,7 @@ def edit(model, request, sampling):
         control = project_image(
             source.convert("RGB"), camera, (sampling["width"], sampling["height"])
         )
-    request = {**request, "prompt": f"{prefix} {request['prompt']}"}
+    request = {**request, "prompt": f"{prefix}\n{request['prompt']}"}
     sample_image(pipe, request, sampling, control, generator_device="cpu")
 
 
