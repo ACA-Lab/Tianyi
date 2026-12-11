@@ -1,0 +1,13 @@
+--- a/multitalk/multitalk_loop.py
++++ b/multitalk/multitalk_loop.py
+@@ -9,7 +9,9 @@ from .multitalk import timestep_transform, add_noise
+ from ..utils import log, print_memory, temporal_score_rescaling, offload_transformer, init_blockswap, match_and_blend_colors
+ from comfy.utils import load_torch_file
+ from ..nodes_model_loading import load_weights
+-from ..HuMo.nodes import get_audio_emb_window
++def get_audio_emb_window(*args, **kwargs):
++    from ..HuMo.nodes import get_audio_emb_window as implementation
++    return implementation(*args, **kwargs)
+ import comfy.model_management as mm
+ from tqdm import tqdm
+ import copy

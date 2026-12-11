@@ -3039,3 +3039,18 @@ RUN root=/opt/tianyi/nv-generate \
     && python3 -m pip install --no-deps --target "$root/deps" \
         monai==1.5.0 nibabel==5.3.2 fire==0.7.1 termcolor==2.5.0 gdown==5.2.0 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1 \
     && rm /tmp/nv-generate-ixi-fid.patch
+
+ADD https://codeload.github.com/kijai/ComfyUI-WanVideoWrapper/tar.gz/088128b224242e110d3906c6750e9a3a348a659b /tmp/steadydancer-wrapper.tar.gz
+COPY steadydancer-gguf-muxic500.patch /tmp/
+RUN printf '%s  %s\n' b4e4ea27bc10dc97a0d724093dfe0a12869f808bd49e402a81ae264259d4a545 /tmp/steadydancer-wrapper.tar.gz | sha256sum -c - \
+    && root=/opt/tianyi/steadydancer-gguf \
+    && mkdir -p "$root" \
+    && cp -al /opt/ComfyUI-0.37/. "$root/" \
+    && rm -rf "$root/custom_nodes" \
+    && wrapper="$root/custom_nodes/ComfyUI-WanVideoWrapper" \
+    && mkdir -p "$wrapper" \
+    && tar -xzf /tmp/steadydancer-wrapper.tar.gz --strip-components=1 -C "$wrapper" \
+    && patch --fuzz=0 -p1 -d "$wrapper" < /tmp/steadydancer-gguf-muxic500.patch \
+    && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF "$root/custom_nodes/ComfyUI-GGUF" \
+    && ln -s /opt/tianyi/ltx097-depth-nodes/VideoHelperSuite "$root/custom_nodes/ComfyUI-VideoHelperSuite" \
+    && rm /tmp/steadydancer-wrapper.tar.gz /tmp/steadydancer-gguf-muxic500.patch
