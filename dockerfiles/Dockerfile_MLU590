@@ -3041,7 +3041,13 @@ RUN --mount=type=bind,source=krea2-style-processor_MLU590.patch,target=/tmp/krea
     && ln -s /opt/tianyi/krea2-raw/diffusers* "$style/" \
     && cp -a /opt/tianyi/qwen-pruning/transformers /opt/tianyi/qwen-pruning/transformers-5.8.1.dist-info "$deps/" \
     && patch --fuzz=0 -d "$deps" -p1 < /tmp/krea2-outfit-processor_MLU590.patch \
-    && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/digit/deps/regex* "$deps/"
+    && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/digit/deps/regex* "$deps/" \
+    && reid=/opt/tianyi/krea2-edit/reid && mkdir -p "$reid" \
+    && source="https://huggingface.co/yijunwang2/krea2-reid/resolve/$KREA2_REID_REVISION" \
+    && curl -fsSL --retry 3 "$source/pipeline.py" -o "$reid/pipeline.py" \
+    && printf '%s  %s\n' 5bb41a473c717c94dc5823af6775f78b8d8062d942798265c29e2302c0c4934e "$reid/pipeline.py" | sha256sum -c - \
+    && curl -fsSL --retry 3 "$source/PIPELINE_LICENSE" -o "$reid/LICENSE" \
+    && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/digit/deps/regex* "$reid/"
 
 RUN --mount=type=bind,source=omnigen2_MLU590.patch,target=/tmp/omnigen2_MLU590.patch \
     --mount=type=bind,source=imgedit-qwen25-456_MLU590.patch,target=/tmp/imgedit-qwen25-456_MLU590.patch \

@@ -1925,6 +1925,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/krea2-edit/outpaint:/opt/tianyi/krea2-outfit:/opt/tianyi/qwen-pruning:/opt/tianyi/hunyuan3d2/deps:/workspace)
         shift
         ;;
+    --krea2-reid)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/krea2-edit/reid:/opt/tianyi/qwen-pruning:/workspace)
+        shift
+        ;;
     --krea2-outfit)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
