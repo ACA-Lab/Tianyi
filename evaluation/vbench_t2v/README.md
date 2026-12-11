@@ -702,3 +702,11 @@ the 15 frozen prompts. The CPU evaluator checks frame counts and scores the
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_90s_animation
 ```
+
+[Spectro-2B](../../tianyi/platforms/MUXI_C500/spectro_2b/README.md) generates
+33 frames per prompt. The CPU scorer uses the same 15 prompts, seeds and
+16 dimensions as the A100 evaluation.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model spectro_2b
+```
