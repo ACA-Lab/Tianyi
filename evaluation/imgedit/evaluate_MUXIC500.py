@@ -33,6 +33,7 @@ def main(
         "overlay_kontext_lora",
         "isometric_game_assets_kontext_lora",
         "hxhy_realistic_kontext_lora",
+        "extract_clothes_kontext_lora",
         "extract_clothes_v2_kontext_lora",
         "zoom_out_kontext_lora",
         "fuse_it_kontext_lora",
@@ -154,6 +155,7 @@ def main(
         )
         if args.model in (
             "fuse_it_kontext_lora",
+            "extract_clothes_kontext_lora",
             "gpt_image_edit",
             "ic_custom",
             "leon_klein_9b_matching_pose",
@@ -210,6 +212,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "extract_clothes_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "dra_ctrl": "/opt/tianyi/imgedit-judge:/opt/tianyi/qwen-edit",
             "panelpainter": "/opt/tianyi/imgedit-judge:/opt/tianyi/qwen-edit",
             "qwen_image_edit_2511_sdnq": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",

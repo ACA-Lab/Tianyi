@@ -551,3 +551,11 @@ style-transfer route and scores the resulting images with the ImgEdit Judge.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dra_ctrl
 ```
+
+[Extract Clothes Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/extract_clothes_kontext_lora/README.md)
+uses the fixed 50 ImgEdit samples and the same prompt prefix as A100.
+The C500 judge mean was 2.14 out of 5.
+
+```bash
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model extract_clothes_kontext_lora
+```
