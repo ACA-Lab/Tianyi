@@ -670,3 +670,13 @@ averages the 16 VBench dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_ti2v_5b_q6_k
 ```
+
+### JoyAI-Echo on MetaX C500
+
+The evaluator checks 121 frames for each of the 15 frozen prompts and
+averages 16 visual VBench dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/joyai_echo_native/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model joyai_echo_native
+```

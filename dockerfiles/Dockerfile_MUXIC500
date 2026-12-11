@@ -3105,3 +3105,21 @@ RUN root=/opt/tianyi/syncnet \
 
 RUN mkdir -p /opt/tianyi/wan22-ti2v-gguf/nodes \
     && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF /opt/tianyi/wan22-ti2v-gguf/nodes/ComfyUI-GGUF
+
+ARG JOYAI_ECHO_REVISION=072cd07c454a2d6bf66957dbf8ddb86cc958dbd7
+RUN root=/opt/tianyi/joyai-echo \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jd-opensource/JoyAI-Echo/tar.gz/$JOYAI_ECHO_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/LICENSE' '*/THIRD_PARTY_NOTICES.md' '*/inference.py' \
+            '*/ltx-core/src' '*/ltx-pipelines/src' '*/ltx-distillation/src' \
+    && mv "$root/inference.py" "$root/joyai_echo_author.py" \
+    && vision=$(python3 -c 'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("torchvision").origin).parent / "io/video.py")') \
+    && sed -e 's/^from \.\.utils import/from torchvision.utils import/' \
+        -e 's/^from \. import _video_opt/from torchvision.io import _video_opt/' \
+        -e 's/frame.pict_type = "NONE"/frame.pict_type = av.video.frame.PictureType.NONE/' \
+        "$vision" > "$root/joyai_echo_video.py" \
+    && sed -i 's/^from torchvision.io import write_video$/from joyai_echo_video import write_video/' \
+        "$root/ltx-distillation/src/ltx_distillation/utils.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.57.6 tokenizers==0.22.1 safetensors==0.6.2
