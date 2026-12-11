@@ -10,10 +10,15 @@ from evaluation.xdance_video_control.evaluate import ROOT
 MODEL = "wan22_fun_a14b_control_q6_k"
 
 
-def main():
+def main(
+    *,
+    model=MODEL,
+    prepare_module="evaluation.xdance_video_control._dataset",
+    prepare_args=(),
+):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs" / MODEL / "xdance-muxic500"
+        "--output-dir", type=Path, default=ROOT / "outputs" / model / "xdance-muxic500"
     )
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
@@ -24,12 +29,10 @@ def main():
     }
     runner = [ROOT / "scripts/run_muxic500.sh", "--cpu", "-m"]
     if not args.score_only:
-        subprocess.run(
-            [*runner, "evaluation.xdance_video_control._dataset"], env=env, check=True
-        )
+        subprocess.run([*runner, prepare_module, *prepare_args], env=env, check=True)
         subprocess.run(
             [
-                ROOT / "tianyi/platforms/MUXI_C500" / MODEL / "run.sh",
+                ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh",
                 "--requests",
                 "/outputs/requests.jsonl",
             ],
