@@ -15,7 +15,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = download_files(**config["checkpoint"])
     options = {"torch_dtype": torch.float16, "local_files_only": True}
     return StableDiffusionPipeline(
@@ -31,8 +31,11 @@ def load_pipeline(config):
         safety_checker=None,
         feature_extractor=None,
         requires_safety_checker=False,
-    ).to("cuda:0")
+    ).to(device)
 
 
 if __name__ == "__main__":
+    torch.set_float32_matmul_precision("highest")
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = True
     run_cli(load_pipeline, Path(__file__).with_name("config.json"), __doc__)
