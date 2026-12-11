@@ -28,6 +28,7 @@ FRAMES = {
     "calcuis_mochi_fp8": 25,
     "cinescale_1_3b": 17,
     "cogvideox_disney_3000": 49,
+    "cogvideox_disney_4000": 49,
     "cogvideox_fun_v11_reward_loras": 49,
     "cogvideox_fun_v15_5b_inp": 53,
     "cogvideox_fun_v15_hps21": 85,
@@ -174,6 +175,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "calcuis_mochi_fp8",
         "cinescale_1_3b",
         "cogvideox_disney_3000",
+        "cogvideox_disney_4000",
         "davinci_magihuman_fp8",
         "echoshot",
         "fakevace_22",
@@ -235,7 +237,16 @@ def evaluate_variant(model, output, score_only, variant=None):
             prompts = json.loads(
                 Path(__file__).with_name("wan21_expanded_prompts.json").read_text()
             )
-        write_requests(output, options, prompts=prompts)
+        initial_noise_dir = None
+        if model == "cogvideox_disney_4000":
+            if not (output / "a100-noise").is_dir():
+                raise FileNotFoundError(
+                    f"Capture the A100 initial noise in {output / 'a100-noise'}"
+                )
+            initial_noise_dir = "/outputs/a100-noise"
+        write_requests(
+            output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
+        )
         subprocess.run(
             [
                 launcher,

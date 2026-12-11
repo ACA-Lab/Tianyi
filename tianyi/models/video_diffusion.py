@@ -90,6 +90,7 @@ def run_cli(
     image_conditioned=False,
     image_only=False,
     prepare_condition=None,
+    request_inputs=None,
 ):
     requests = read_requests(
         __doc__, image_conditioned=image_conditioned, image_only=image_only
@@ -132,6 +133,8 @@ def run_cli(
                     inputs["image"] = image
                 else:
                     inputs.update(prepare_condition(image, config["sampling"]))
+            if request_inputs is not None:
+                inputs.update(request_inputs(row, config["sampling"]))
             frames = pipe(
                 generator=generator,
                 **inputs,

@@ -121,6 +121,25 @@ CogVideoX Disney generates 49 frames per prompt and uses the CPU VBench scoring 
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_disney_3000
 ```
 
+### CogVideoX Disney 4000 on C500
+
+Capture the initial BF16 noise for the 15 frozen prompts on one A100 with
+the CUDA 12.4 image. Copy the resulting `a100-noise/` directory from the
+A100 evaluation run to the same output directory on C500.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/disney4000" GPU_ID=0 \
+  bash scripts/run_a100.sh a100-cu124 python3 -m evaluation.vbench_t2v._cogvideox_a100_noise
+```
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 \
+  --model cogvideox_disney_4000 --output-dir outputs/disney4000
+```
+
+The C500 evaluator generates 49 frames per prompt and scores all 16 VBench
+dimensions on CPU.
+
 daVinci-MagiHuman generates 101 frames at 25 fps for each of the 15 prompts.
 VBench scores the video frames with the 16-dimension protocol used for A100.
 

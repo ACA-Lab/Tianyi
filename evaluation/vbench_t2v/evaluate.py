@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def write_requests(dest, options, *, prompts=None):
+def write_requests(dest, options, *, prompts=None, initial_noise_dir=None):
     dest.mkdir(parents=True, exist_ok=True)
     sample_count = options.get("vbench_sample_count", 15)
     fixture_file = (
@@ -33,6 +33,8 @@ def write_requests(dest, options, *, prompts=None):
             }
             if layouts is not None:
                 req["layout"] = layouts[row["fixture_id"]]
+            if initial_noise_dir is not None:
+                req["initial_noise"] = f"{initial_noise_dir}/{row['seed']}.pt"
             file.write(json.dumps(req) + "\n")
 
 
