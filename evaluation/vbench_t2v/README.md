@@ -660,3 +660,13 @@ on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/quantstack_ltx2_dev_q
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model quantstack_ltx2_dev_q8
 ```
+
+### Wan2.2 TI2V 5B Q6_K on MetaX C500
+
+The evaluator checks 121 frames for each of the 15 frozen prompts and
+averages the 16 VBench dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan22_ti2v_5b_q6_k/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_ti2v_5b_q6_k
+```

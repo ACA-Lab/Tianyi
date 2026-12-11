@@ -3102,3 +3102,6 @@ RUN root=/opt/tianyi/syncnet \
             '*/SyncNetInstance.py' '*/SyncNetModel.py' '*/run_pipeline.py' '*/detectors' '*/LICENSE.md' \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         scenedetect==0.6.7.1 click==8.1.8 opencv-python-headless==4.9.0.80
+
+RUN mkdir -p /opt/tianyi/wan22-ti2v-gguf/nodes \
+    && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF /opt/tianyi/wan22-ti2v-gguf/nodes/ComfyUI-GGUF
