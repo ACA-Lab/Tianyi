@@ -40,7 +40,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/transpixar/CogVideoX:/opt/tianyi/transpixar/deps:/opt/tianyi/imgedit:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
-    --wan21-t2v-diffusers)
+    --wan21-t2v-diffusers|--t2v-sketch)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e ENABLE_FALLBACK_TO_CPU=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
