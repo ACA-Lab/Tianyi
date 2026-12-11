@@ -4019,3 +4019,12 @@ RUN --mount=type=bind,source=phantom-wan_MLU590.patch,target=/tmp/phantom-wan.pa
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         easydict==1.13 ftfy==6.3.1 wcwidth==0.2.14 Pillow==11.3.0 \
     && rm /tmp/phantom-wan.tgz
+
+RUN --mount=type=bind,source=nunchaku-z-image_MLU590.patch,target=/tmp/nunchaku-z-image.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/nunchaku-z-image && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/nunchaku-tech/nunchaku/tar.gz/$NUNCHAKU_Z_REV" -o /tmp/nunchaku-z-image.tgz \
+    && tar -xzf /tmp/nunchaku-z-image.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENCE.txt' '*/nunchaku' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/nunchaku-z-image.patch \
+    && rm /tmp/nunchaku-z-image.tgz
