@@ -243,7 +243,7 @@ FROM scratch AS mlu_build_inputs
 COPY comfyui_MLU590.patch comfy-kitchen_MLU590.patch /tmp/
 COPY requirements-comfyui_MLU590.txt /tmp/requirements-comfyui.txt
 COPY ip-adapter.env /tmp/ip-adapter.env
-COPY deci-v1.env /tmp/deci-v1.env
+COPY deci-v1.env f-lite.env /tmp/deci-v1.env
 COPY ltxv-encoder-repeat_MLU590.patch ltx-video-091-rope_MLU590.patch /tmp/
 COPY ooo-anima-comfy_MLU590.patch /tmp/
 COPY diffusers040-hub-cache.patch /tmp/
@@ -437,6 +437,18 @@ RUN . /tmp/model-sources.env \
     && printf '%s  %s\n' 247ac5b1d486a1d7f9cfc2c2d107a649252e529e51bf40e25c4e87e7e0988e1c "$file" | sha256sum -c - \
     && mkdir -p /opt/tianyi/flash-sd3 \
     && curl -fsSL --retry 3 "$source/LICENSE" -o /opt/tianyi/flash-sd3/LICENSE
+
+RUN . /tmp/f-lite.env \
+    && source="https://raw.githubusercontent.com/fal-ai/f-lite/$F_LITE_REVISION" \
+    && root=/opt/tianyi/f-lite && mkdir -p "$root/f_lite" \
+    && for file in __init__.py model.py pipeline.py; do \
+        curl -fsSL --retry 3 "$source/f_lite/$file" -o "$root/f_lite/$file" || exit 1; done \
+    && cd "$root" \
+    && printf '%s\n' \
+        '71e58ebd4e164c1d3831919c0dcbf9db7e06ac842d37a8b9a31042be115eab4b  f_lite/__init__.py' \
+        '10f3f00044f16ecfa4fcffa5ebda20cecd32b4a944bdd2293e1041c0938bbbf9  f_lite/model.py' \
+        'c316d2c9e8444fad773d1144403cf7cdc3177ac3d336274510f9cbf88e8855a4  f_lite/pipeline.py' | sha256sum -c - \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o LICENSE
 
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux2 \
         accelerate==1.15.0 peft==0.21.0 transformers==4.56.0 tokenizers==0.22.1 \
