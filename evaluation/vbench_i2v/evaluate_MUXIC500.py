@@ -30,6 +30,7 @@ def main():
             "hunyuan_video_i2v_q4_1",
             "ltx097_canny_control",
             "ltx097_depth_control",
+            "ltx23_bodypositivity",
             "ltx23_cinemagraph_lora",
             "ltx23_distilled_diffusers_i2v",
             "ltx23_iced_insight",

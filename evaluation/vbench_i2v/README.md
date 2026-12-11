@@ -528,3 +528,13 @@ Each of the 15 condition images serves as memory for one independent
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model storymem
 ```
+
+### LTX-2.3 Bodypositivity on C500
+
+The evaluator generates 17-frame zoom-guided clips for the 15 frozen
+image–prompt pairs and averages ten CPU VBench I2V scores.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx23_bodypositivity/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_bodypositivity
+```
