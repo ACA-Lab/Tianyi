@@ -2954,3 +2954,16 @@ RUN root=/opt/tianyi/vbvr-ltx23 \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/diffsynth" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         modelscope==1.30.0 Pillow==11.3.0 safetensors==0.6.2
+
+ARG SHOTSTREAM_REVISION=c6a11719ee8ac203ee20afc27056446fe25cef86
+COPY shotstream-inference.patch shotstream-muxic500.patch /tmp/
+RUN root=/opt/tianyi/shotstream \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/KlingAIResearch/ShotStream/tar.gz/$SHOTSTREAM_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/model' '*/pipeline' '*/utils' '*/wan' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/shotstream-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/shotstream-muxic500.patch \
+    && ln -s /opt/tianyi/nava/torchvision "$root/torchvision" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pandas==2.3.3 pytz==2026.3 tzdata==2026.2 \
+    && rm /tmp/shotstream-inference.patch /tmp/shotstream-muxic500.patch

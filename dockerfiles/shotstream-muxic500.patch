@@ -1,0 +1,7 @@
+--- a/pipeline/causal_inference_ar.py
++++ b/pipeline/causal_inference_ar.py
+@@ -18,2 +18,4 @@ class CausalInferenceArPipeline(FrameConcatCausalModel):
+         # Step 1: Initialize all models
++        if isinstance(device, int):
++            device = torch.device("cuda", device)
+         super().__init__(args, device)

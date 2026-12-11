@@ -601,3 +601,13 @@ dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_camera_dolly_left
 ```
+
+### ShotStream on C500
+
+The evaluator uses 15 frozen prompts. Each generates one 81-frame shot
+at 832 × 480 and 16 fps. The CPU scorer averages all 16 dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/shotstream/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model shotstream
+```
