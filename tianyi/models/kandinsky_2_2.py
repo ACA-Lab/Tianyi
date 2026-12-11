@@ -20,7 +20,7 @@ from transformers import (
 )
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     prior = Path(snapshot_download(**config["prior"]))
     decoder = Path(snapshot_download(**config["decoder"]))
     weights = {"torch_dtype": torch.float16, "local_files_only": True}
@@ -52,4 +52,4 @@ def load_pipeline(config):
         prior_image_processor=CLIPImageProcessor.from_pretrained(
             prior / "image_processor", local_files_only=True
         ),
-    ).to("cuda:0")
+    ).to(device)
