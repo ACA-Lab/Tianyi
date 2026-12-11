@@ -783,3 +783,13 @@ dimension scores.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_10eros_int8_convrot
 ```
+
+### Wan2.2 I2V Seko V1 on C500
+
+The evaluator uses the same 15 reference images and seeds as A100, checks
+81 frames per clip and reports the mean across ten VBench I2V dimensions
+on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/wan22_i2v_seko_v1/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_seko_v1
+```

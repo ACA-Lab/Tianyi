@@ -112,6 +112,7 @@ def main():
             "wan22_i2v_a14b_q6_k",
             "wan22_i2pee_v4",
             "wan22_i2v_orbit_shot",
+            "wan22_i2v_seko_v1",
             "wan22_scat_i2v",
             "wan22_ti2v_5b_turbo_q3_k_l",
         ),
