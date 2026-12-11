@@ -41,6 +41,7 @@ def main():
             "ltx2_eat",
             "ltx2_hydraulic_press",
             "ltx2_ic_lora_detailer",
+            "ltx2_squish",
             "ltx_audio_reactive",
             "ltx_video_098_13b_dev",
             "ltx_video_098_13b_distilled",
@@ -113,6 +114,7 @@ def main():
     frames = (
         config.get("vbench_i2v_expected_frames")
         or {
+            "ltx2_squish": 65,
             "magref_wan21_i2v_q6_k": 17,
             "remade_crane_up": 49,
             "remade_explode": 49,
@@ -136,6 +138,7 @@ def main():
         "ltx23_runexx_workflows",
         "ltx23_split_distilled",
         "ltx2_eat",
+        "ltx2_squish",
         "ltx_10eros",
         "ltx_10eros_v1_gguf",
         "ltxv_097_dev_q4_k_m",

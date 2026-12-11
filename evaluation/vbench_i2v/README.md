@@ -650,3 +650,11 @@ prompts. The ten-dimension proxy is scored on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_fusionx_vace_q6_k
 ```
+
+[LTX-2 Squish on C500](../../tianyi/platforms/MUXI_C500/ltx2_squish/README.md)
+generates 65 frames for each of the 15 VBench reference images and
+prompts. VBench scores all ten dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_squish
+```
