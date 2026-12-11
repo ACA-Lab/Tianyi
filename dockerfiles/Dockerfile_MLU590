@@ -3977,3 +3977,9 @@ RUN --mount=type=bind,from=tuneavideo_source,source=/tuneavideo.tgz,target=/tmp/
     root=/opt/tianyi/tuneavideo && mkdir -p "$root" \
     && tar -xzf /tmp/tuneavideo.tgz -C "$root" --strip-components=1 --wildcards \
         '*/LICENSE' '*/tuneavideo/models' '*/tuneavideo/pipelines'
+
+RUN --mount=type=bind,source=tuneavideo-diffusers018.patch,target=/tmp/tuneavideo-diffusers018.patch \
+    root=/opt/tianyi/tuneavideo-018 && mkdir -p "$root/deps" \
+    && cp -a /opt/tianyi/tuneavideo "$root/source" \
+    && patch --fuzz=0 -d "$root/source" -p1 < /tmp/tuneavideo-diffusers018.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" diffusers==0.18.2
