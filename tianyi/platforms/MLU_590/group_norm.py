@@ -1,0 +1,42 @@
+"""Preserve the archived FP16 GroupNorm storage and affine operations on MLU590."""
+
+from functools import partial
+from struct import pack, unpack
+
+import torch
+
+
+def group_norm(module, original, eps, dimensions, value):
+    if value.ndim not in dimensions or value.dtype != torch.float16:
+        return original(value)
+    if value.ndim == 3:
+        return affine_group_norm(module, eps, value.unsqueeze(-1)).squeeze(-1)
+    return affine_group_norm(module, eps, value)
+
+
+def affine_group_norm(module, eps, value):
+    batch, channels, _, _ = value.shape
+    groups = module.num_groups
+    grouped = value.float().reshape(batch, groups, -1)
+    variance, mean = torch.var_mean(grouped, dim=-1, correction=0, keepdim=True)
+
+    # PyTorch 2.6 CUDA stores the group mean and reciprocal standard deviation in FP16.
+    mean = mean.half().float()
+    inv_std = torch.rsqrt(variance + eps).half().float()
+    mean = mean.expand(batch, groups, channels // groups).reshape(batch, channels, 1, 1)
+    inv_std = inv_std.expand(batch, groups, channels // groups).reshape(
+        batch, channels, 1, 1
+    )
+    scale = inv_std * module.weight.float().reshape(1, channels, 1, 1)
+    bias = module.bias.float().reshape(1, channels, 1, 1)
+    offset = torch.addcmul(bias, -scale, mean)
+    return torch.addcmul(offset, value.float(), scale).half()
+
+
+def use_fp16_group_norm(model, *, dimensions=(4,)):
+    for module in model.modules():
+        if isinstance(module, torch.nn.GroupNorm):
+            eps = unpack("e", pack("e", module.eps))[0]
+            module.forward = partial(
+                group_norm, module, module.forward, eps, dimensions
+            )
