@@ -578,3 +578,13 @@ and reports the ten-dimension VBench I2V mean on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_runexx_workflows
 ```
+
+### SkyReels V2 VACE Q3_K_S on C500
+
+The evaluation checks each 49-frame clip from the 15 frozen image–prompt pairs
+and computes the ten-dimension VBench I2V mean on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/skyreels_v2_vace_q3_k_s/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model skyreels_v2_vace_q3_k_s
+```
