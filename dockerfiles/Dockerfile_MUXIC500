@@ -3054,3 +3054,12 @@ RUN printf '%s  %s\n' b4e4ea27bc10dc97a0d724093dfe0a12869f808bd49e402a81ae264259
     && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF "$root/custom_nodes/ComfyUI-GGUF" \
     && ln -s /opt/tianyi/ltx097-depth-nodes/VideoHelperSuite "$root/custom_nodes/ComfyUI-VideoHelperSuite" \
     && rm /tmp/steadydancer-wrapper.tar.gz /tmp/steadydancer-gguf-muxic500.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/ultraflux \
+    && source="UltraFlux-$ULTRAFLUX_REV" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/W2GenAI-Lab/UltraFlux/tar.gz/$ULTRAFLUX_REV" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/ultraflux" \
+    && rm /tmp/model-sources.env

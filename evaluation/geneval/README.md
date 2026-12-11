@@ -1426,3 +1426,11 @@ C500 scored 0.975.
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_z_image
 ```
+
+[UltraFlux-v1 on C500](../../tianyi/platforms/MUXI_C500/ultraflux_v1/README.md)
+uses the first 100 prompts with the author inference pipeline and CPU seeds.
+Both platforms scored 0.89375.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ultraflux_v1
+```

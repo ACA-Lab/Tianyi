@@ -234,6 +234,7 @@ def main():
             "seawolf2357_flux_lora",
             "renderartist_flux_coloring_book",
             "juggernaut_z_image",
+            "ultraflux_v1",
             "flux_dev2pro",
             "flex_1_alpha",
             "flux_1_dev_abliterated",
