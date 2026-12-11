@@ -2095,6 +2095,13 @@ RUN --mount=type=bind,source=phymotion_MLU590.patch,target=/tmp/phymotion.patch 
         /opt/tianyi/hunyuan3d2/deps/einops* /opt/tianyi/hunyuan3d2/deps/safetensors* \
         /opt/tianyi/kairos/deps/ftfy* /opt/tianyi/wan22-a14b-int8/imageio* "$root/deps/"
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/vibe && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/ai-forever/VIBE/tar.gz/$VIBE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "VIBE-$VIBE_REVISION/vibe" "VIBE-$VIBE_REVISION/LICENSE" \
+    && ln -s /opt/tianyi/phymotion/deps/diffusers* /opt/tianyi/pid/deps/transformers* \
+        /opt/tianyi/flux2-kv/tokenizers* /opt/tianyi/pid/deps/loguru* /opt/tianyi/imgedit/peft* "$root/"
+
 RUN --mount=type=bind,source=twinflow-z_MLU590.patch,target=/tmp/twinflow-z.patch \
     --mount=type=bind,source=twinflow-qwen_MLU590.patch,target=/tmp/twinflow-qwen.patch \
     . /tmp/model-sources.env \
