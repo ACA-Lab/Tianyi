@@ -64,6 +64,7 @@ def main():
             "remade_deflate",
             "remade_inflate",
             "remade_explode",
+            "remade_squish",
             "remade_electrify",
             "remade_laughing",
             "seine",
@@ -113,6 +114,7 @@ def main():
             "remade_crane_up": 49,
             "remade_explode": 49,
             "remade_inflate": 33,
+            "remade_squish": 33,
         }.get(args.model)
         or config["sampling"]["num_frames"]
     )
@@ -137,6 +139,7 @@ def main():
         "remade_deflate",
         "remade_inflate",
         "remade_explode",
+        "remade_squish",
         "skyreels_v1_hunyuan_i2v",
         "skyreels_v2_i2v_540p_q3_k_s",
         "skyreels_v2_vace_q3_k_s",
