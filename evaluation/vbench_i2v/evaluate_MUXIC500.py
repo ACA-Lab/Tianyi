@@ -51,6 +51,7 @@ def main():
             "ltxv_097_dev_q4_k_m",
             "ltxv_098_distilled_q4_k_m",
             "ltxv_09_q4_k_m",
+            "magref_wan21_i2v_q6_k",
             "matrix_game_3",
             "mova_360p",
             "phantom_wan_1_3b",
@@ -106,7 +107,11 @@ def main():
     )
     frames = (
         config.get("vbench_i2v_expected_frames")
-        or {"remade_explode": 49, "remade_inflate": 33}.get(args.model)
+        or {
+            "magref_wan21_i2v_q6_k": 17,
+            "remade_explode": 49,
+            "remade_inflate": 33,
+        }.get(args.model)
         or config["sampling"]["num_frames"]
     )
     metric = config.get("vbench_i2v_metric")
@@ -124,6 +129,7 @@ def main():
         "ltx_10eros",
         "ltx_10eros_v1_gguf",
         "ltxv_097_dev_q4_k_m",
+        "magref_wan21_i2v_q6_k",
         "matrix_game_3",
         "remade_deflate",
         "remade_inflate",

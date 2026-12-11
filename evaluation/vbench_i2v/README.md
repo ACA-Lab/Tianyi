@@ -602,3 +602,11 @@ scores the same 15 references as A100 on CPU, using 49 frames per clip.
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_explode
 ```
+
+[MAGREF Wan2.1 I2V Q6_K on C500](../../tianyi/platforms/MUXI_C500/magref_wan21_i2v_q6_k/README.md)
+generates 17 frames per reference image and prompt. VBench scores all ten
+dimensions on CPU.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model magref_wan21_i2v_q6_k
+```
