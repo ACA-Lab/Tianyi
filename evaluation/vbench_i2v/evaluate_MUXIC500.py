@@ -60,6 +60,7 @@ def main():
             "remade_arc_shot",
             "remade_crash_zoom_in",
             "remade_deflate",
+            "remade_inflate",
             "remade_electrify",
             "remade_laughing",
             "seine",
@@ -103,7 +104,9 @@ def main():
         (ROOT / "tianyi/models" / args.model / "config.json").read_text()
     )
     frames = (
-        config.get("vbench_i2v_expected_frames") or config["sampling"]["num_frames"]
+        config.get("vbench_i2v_expected_frames")
+        or {"remade_inflate": 33}.get(args.model)
+        or config["sampling"]["num_frames"]
     )
     metric = config.get("vbench_i2v_metric")
     gpu_background = config.get("vbench_i2v_gpu_background", False)
@@ -122,6 +125,7 @@ def main():
         "ltxv_097_dev_q4_k_m",
         "matrix_game_3",
         "remade_deflate",
+        "remade_inflate",
         "skyreels_v1_hunyuan_i2v",
         "skyreels_v2_i2v_540p_q3_k_s",
         "skyreels_v2_vace_q3_k_s",

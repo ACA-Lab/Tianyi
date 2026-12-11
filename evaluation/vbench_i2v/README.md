@@ -588,3 +588,10 @@ and computes the ten-dimension VBench I2V mean on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model skyreels_v2_vace_q3_k_s
 ```
+
+[Remade Inflate on C500](../../tianyi/platforms/MUXI_C500/remade_inflate/README.md)
+runs the same 15 references as A100 and scores the 33-frame clips on CPU.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_inflate
+```

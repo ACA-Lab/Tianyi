@@ -3080,3 +3080,8 @@ RUN root=/opt/tianyi/kontext-tryon \
         onnxruntime-gpu==1.20.2 prettytable==3.12.0 pillow==11.3.0 \
         scikit-image==0.25.2 tifffile==2025.5.10 \
         opencv-python-headless==4.9.0.80
+
+ARG COMFYUI_V0359_REVISION=72212fef660bcd7d9702fa52011d089c027a64d8
+RUN mkdir -p /opt/ComfyUI-0.3.59 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$COMFYUI_V0359_REVISION" \
+        | tar -xz -C /opt/ComfyUI-0.3.59 --strip-components=1
