@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SHARED_CPU_MODELS = (
     "ddpo_aesthetic_celebahq",
     "cfm_cifar10_32",
+    "ddpm_cifar10_demo",
     "ddpm_colage",
     "diffusion_aurora_256",
     "sd_class_pokemon_64",
