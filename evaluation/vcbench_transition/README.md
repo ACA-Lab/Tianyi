@@ -13,3 +13,15 @@ bash scripts/run_a100.sh a100-cu124-ltx23-deblur python \
 ```
 
 Use `--score-only` to evaluate videos already present in the output directory.
+
+## MetaX C500
+
+Set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator uses
+the same five public source windows, prompts, and seeds 82–86 as A100.
+
+```sh
+export TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
+export TIANYI_MUXI_PYTHONPATH=/opt/tianyi/av-17.1:/opt/tianyi/transformers-4.57:/opt/tianyi/comfyui-0.37:/opt/tianyi/comfyui
+bash scripts/run_muxic500.sh -m evaluation.vcbench_transition.evaluate_MUXIC500 \
+  --output /outputs/ltx23_mergegreen
+```
