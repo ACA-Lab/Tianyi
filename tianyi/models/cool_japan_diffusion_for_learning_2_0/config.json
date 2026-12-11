@@ -24,6 +24,7 @@
     "height": 512,
     "num_inference_steps": 50,
     "guidance_scale": 7.5,
+    "negative_prompt": "",
     "generator_device": "cpu"
   }
 }
