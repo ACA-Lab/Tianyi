@@ -36,6 +36,7 @@ RUNTIMES = {
     "fastwan_qad_1_3b_sa2": "--vbench-t2v-single-thread",
     "fast_hunyuan": "--vbench-t2v",
     "fast_hunyuan_q4_0": "--vbench-t2v",
+    "ghibli_zeroscope_motiondirector": "--vbench-cpu",
     "helios_base": "--vbench-cpu",
     "helios_distilled": "--vbench-cpu",
     "helios_mid": "--vbench-cpu",

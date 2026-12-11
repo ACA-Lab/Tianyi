@@ -13,7 +13,7 @@ from utils.infer_utils.model_utils import initialize_pipeline
 from tianyi.models.video_diffusion import read_requests, write_video
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     base = Path(snapshot_download(**config["base"]))
     target = Path(snapshot_download(**config["checkpoint"]))
     # MotionDirector takes one Diffusers directory. This checkpoint supplies its own VAE.
@@ -30,6 +30,7 @@ def load_pipeline(config):
         (model / "vae").symlink_to(target / "vae")
         pipe = initialize_pipeline(
             str(model),
+            device=device,
             spatial_lora_path=str(target / "spatial/lora"),
             temporal_lora_path=str(target / "temporal/lora"),
             is_multi=True,

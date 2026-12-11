@@ -2033,6 +2033,14 @@ RUN --mount=type=bind,source=vace-preview_MLU590.patch,target=/tmp/vace-preview_
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/video-encoder \
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/motiondirector && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/showlab/MotionDirector/tar.gz/$MOTIONDIRECTOR_REV" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "MotionDirector-$MOTIONDIRECTOR_REV/models" "MotionDirector-$MOTIONDIRECTOR_REV/utils" \
+            "MotionDirector-$MOTIONDIRECTOR_REV/LICENSE" \
+    && ln -s /opt/tianyi/imgedit/transformers* /opt/tianyi/imgedit/tokenizers* "$root/deps/"
+
 # FastMochi's NF4 preparation uses the PyTorch CPU kernels from bitsandbytes.
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fastmochi-nf4 \
     accelerate==1.15.0 bitsandbytes==0.50.2 diffusers==0.38.0 ftfy==6.3.1 \

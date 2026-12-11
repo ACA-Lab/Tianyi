@@ -1,4 +1,4 @@
-"""Reproduce the first BF16 noise draw of the accepted CogVideoX runs."""
+"""Approximate the first CUDA normal draw using signed MLU tensor arithmetic."""
 
 import math
 
@@ -32,11 +32,12 @@ def unsigned_float(word):
     return high_half(word).float() * 65536.0 + (word & 65535).float()
 
 
-def initial_noise(seed, shape, device):
-    # The two archived shapes use a full launch and fit in one normal4 draw.
-    if shape not in ((1, 13, 16, 40, 64), (1, 13, 16, 40, 60)):
-        raise ValueError(f"Unsupported CogVideoX latent shape {shape}")
-    indices = torch.arange(math.prod(shape), dtype=torch.int32, device=device)
+def initial_noise(seed, shape, device, *, dtype):
+    # These latent shapes use a full A100 launch and fit in one normal4 draw.
+    size = math.prod(shape)
+    if not A100_THREADS <= size <= 4 * A100_THREADS:
+        raise ValueError(f"Unsupported initial noise shape {shape}")
+    indices = torch.arange(size, dtype=torch.int32, device=device)
     lane = torch.div(indices, A100_THREADS, rounding_mode="floor")
     c2 = indices - lane * A100_THREADS
     c0 = c1 = c3 = torch.zeros_like(c2)
@@ -57,4 +58,4 @@ def initial_noise(seed, shape, device):
     radius = torch.sqrt(torch.log(unsigned_float(x) * unit + unit / 2) * -2.0)
     angle = unsigned_float(y) * angle_unit + angle_unit / 2
     value = torch.where((lane & 1) == 0, torch.sin(angle), torch.cos(angle)) * radius
-    return (value * 1.0 + 0.0).to(torch.bfloat16).reshape(shape)
+    return (value * 1.0 + 0.0).to(dtype=dtype).reshape(shape)

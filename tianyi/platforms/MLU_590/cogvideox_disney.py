@@ -5,7 +5,7 @@ import sys
 import torch
 
 from tianyi.models.video_diffusion import load_cogvideox, run_cli
-from tianyi.platforms.MLU_590.cogvideox_initial_noise import initial_noise
+from tianyi.platforms.MLU_590.cuda_initial_noise import initial_noise
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
@@ -32,7 +32,9 @@ def load_pipeline(config):
                 height // pipe.vae_scale_factor_spatial,
                 width // pipe.vae_scale_factor_spatial,
             )
-            latents = initial_noise(generator.initial_seed(), shape, device)
+            latents = initial_noise(
+                generator.initial_seed(), shape, device, dtype=dtype
+            )
             generator.set_offset(4)
         return prepare(
             batch_size,
