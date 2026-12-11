@@ -1,5 +1,6 @@
 """Score ArcFace identity on the first, middle, and last frames of each video."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -61,13 +62,13 @@ def score_video(encoder, reference, path):
     }
 
 
-def score():
+def score(device="cuda"):
     lines = (OUTPUT / "single.jsonl").read_text().splitlines()
     lines.extend((OUTPUT / "dual.jsonl").read_text().splitlines())
     results = []
     with face_models():
         encoder = FaceEncoderArcFace()
-        encoder.init_encoder_model("cuda")
+        encoder.init_encoder_model(device)
         for line in lines:
             row = json.loads(line)
             with Image.open(row["image"]) as image:
@@ -88,4 +89,6 @@ def score():
 
 
 if __name__ == "__main__":
-    score()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    score(parser.parse_args().device)
