@@ -93,8 +93,9 @@ def attention(q, k, v):
 
 
 class DoubleBlock(nn.Module):
-    def __init__(self, linear, rms):
+    def __init__(self, linear, rms, *, residual_fma=fma):
         super().__init__()
+        self.residual_fma = residual_fma
         self.linear = nn.ModuleDict(linear)
         for k, v in rms.items():
             self.register_buffer(k, v.to("mlu"))
@@ -103,7 +104,7 @@ class DoubleBlock(nn.Module):
         parts = split_modulation(self.linear[name](silu(emb)), 6)
         shift, scale, gate, shift_ff, scale_ff, gate_ff = parts
         return (
-            fma(norm(x), scale[:, None], shift[:, None]),
+            self.residual_fma(norm(x), scale[:, None], shift[:, None]),
             gate,
             shift_ff,
             scale_ff,
@@ -130,15 +131,19 @@ class DoubleBlock(nn.Module):
             torch.cat((qi, qt), 1), torch.cat((ki, kt), 1), torch.cat((vi, vt), 1)
         )
         ai, at = attended.split((img.shape[1], txt.shape[1]), dim=1)
-        img = fma(self.linear["out_proj"](ai), gi[:, None], img)
-        txt = fma(self.linear["out_proj_context"](at), gt[:, None], txt)
-        img = fma(
-            self.feedforward(fma(norm(img), ci[:, None], si[:, None]), "mlp_"),
+        img = self.residual_fma(self.linear["out_proj"](ai), gi[:, None], img)
+        txt = self.residual_fma(self.linear["out_proj_context"](at), gt[:, None], txt)
+        img = self.residual_fma(
+            self.feedforward(
+                self.residual_fma(norm(img), ci[:, None], si[:, None]), "mlp_"
+            ),
             gfi[:, None],
             img,
         )
-        txt = fma(
-            self.feedforward(fma(norm(txt), ct[:, None], st[:, None]), "mlp_context_"),
+        txt = self.residual_fma(
+            self.feedforward(
+                self.residual_fma(norm(txt), ct[:, None], st[:, None]), "mlp_context_"
+            ),
             gft[:, None],
             txt,
         )
@@ -146,15 +151,16 @@ class DoubleBlock(nn.Module):
 
 
 class SingleBlock(nn.Module):
-    def __init__(self, linear, rms):
+    def __init__(self, linear, rms, *, residual_fma=fma):
         super().__init__()
+        self.residual_fma = residual_fma
         self.linear = nn.ModuleDict(linear)
         for k, v in rms.items():
             self.register_buffer(k, v.to("mlu"))
 
     def forward(self, x, emb, rope):
         shift, scale, gate = split_modulation(self.linear["norm_linear"](silu(emb)), 3)
-        nx = fma(norm(x), scale[:, None], shift[:, None])
+        nx = self.residual_fma(norm(x), scale[:, None], shift[:, None])
         q, k, v = qkv_norm_rope(
             self.linear["qkv_proj"](nx), self.norm_q, self.norm_k, rope
         )
@@ -162,7 +168,7 @@ class SingleBlock(nn.Module):
         y, qy = shifted_gelu(self.linear["mlp_fc1"](nx))
         ff = self.linear["mlp_fc2"](y, quant_input=qy, unsigned=True)
         # Original kernels::add rounds the two branches before gated residual FMA.
-        out = fma((a + ff).to(x.dtype), gate[:, None], x)
+        out = self.residual_fma((a + ff).to(x.dtype), gate[:, None], x)
         return out
 
 
@@ -240,7 +246,7 @@ class PackedFluxTransformer(FluxTransformer2DModel):
         return Transformer2DModelOutput(sample=output) if return_dict else (output,)
 
 
-def load_blocks(weights, stream, count, block_class):
+def load_blocks(weights, stream, count, block_class, residual_fma):
     keys = set(weights.keys())
     blocks = []
     consumed = set()
@@ -287,16 +293,18 @@ def load_blocks(weights, stream, count, block_class):
             rms[name.removesuffix(".weight")] = weights.get_tensor(key)
         if not linears:
             raise ValueError(f"No packed linear layers for {prefix}")
-        blocks.append(block_class(linears, rms))
+        blocks.append(block_class(linears, rms, residual_fma=residual_fma))
         consumed.update(block_keys)
     return blocks, consumed
 
 
-def load_transformer(root):
+def load_transformer(
+    root, *, transformer_class=PackedFluxTransformer, residual_fma=fma
+):
     root = Path(root)
-    config = PackedFluxTransformer.load_config(root)
+    config = transformer_class.load_config(root)
     with torch.device("meta"):
-        model = PackedFluxTransformer.from_config(config).to(dtype=torch.bfloat16)
+        model = transformer_class.from_config(config).to(dtype=torch.bfloat16)
 
     model.transformer_blocks = nn.ModuleList()
     model.single_transformer_blocks = nn.ModuleList()
@@ -307,10 +315,10 @@ def load_transformer(root):
 
     with safe_open(root / "transformer_blocks.safetensors", framework="pt") as weights:
         double, double_keys = load_blocks(
-            weights, "transformer_blocks", 19, DoubleBlock
+            weights, "transformer_blocks", 19, DoubleBlock, residual_fma
         )
         single, single_keys = load_blocks(
-            weights, "single_transformer_blocks", 38, SingleBlock
+            weights, "single_transformer_blocks", 38, SingleBlock, residual_fma
         )
         if double_keys | single_keys != set(weights.keys()):
             raise ValueError("Unexpected tensors in the packed FLUX checkpoint")
