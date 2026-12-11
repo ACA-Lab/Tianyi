@@ -634,3 +634,11 @@ dimensions on CPU.
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_dolly_effect
 ```
+
+[Remade Muscle on C500](../../tianyi/platforms/MUXI_C500/remade_muscle/README.md)
+generates 33 frames per reference image and prompt. VBench scores all ten
+dimensions on CPU.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_muscle
+```
