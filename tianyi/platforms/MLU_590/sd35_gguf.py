@@ -58,7 +58,7 @@ def configure_comfy():
     RMSNorm.forward = rms_norm
 
 
-async def load_nodes(work, folders):
+async def load_nodes(work, folders, extra_nodes):
     from comfy import options
 
     options.enable_args_parsing()
@@ -90,12 +90,13 @@ async def load_nodes(work, folders):
             str(extras / filename), module_parent="comfy_extras"
         ):
             raise RuntimeError(f"Could not load {filename}")
+    nodes.NODE_CLASS_MAPPINGS.update(extra_nodes or {})
     plugin = os.environ["TIANYI_CITY96_GGUF"]
     if not await nodes.load_custom_node(plugin):
         raise RuntimeError(f"Could not load GGUF nodes from {plugin}")
 
 
-def generate(requests, work, graph, config):
+def generate(requests, work, graph, config, *, extra_nodes=None):
     sys.argv = [
         sys.argv[0],
         "--disable-auto-launch",
@@ -105,7 +106,9 @@ def generate(requests, work, graph, config):
     torch.set_num_threads(8)
     torch.set_num_interop_threads(1)
     set_precision()
-    asyncio.run(load_nodes(work, {spec["folder"] for spec in config["models"]}))
+    asyncio.run(
+        load_nodes(work, {spec["folder"] for spec in config["models"]}, extra_nodes)
+    )
 
     import execution
     from comfy import model_management
@@ -139,7 +142,7 @@ def generate(requests, work, graph, config):
         shutil.move(work / "output" / saved["subfolder"] / saved["filename"], output)
 
 
-def run(model, config_path, description):
+def run(model, config_path, description, *, extra_nodes=None):
     requests = text_requests(description)
     config = json.loads((model / "config.json").read_text())
     sources = json.loads(config_path.read_text())["sources"]
@@ -151,4 +154,4 @@ def run(model, config_path, description):
     with TemporaryDirectory(prefix="sd35-gguf-") as directory:
         work = Path(directory)
         prepare_workspace(work, config["models"])
-        generate(requests, work, graph, config)
+        generate(requests, work, graph, config, extra_nodes=extra_nodes)
