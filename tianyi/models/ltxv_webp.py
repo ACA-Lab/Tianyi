@@ -22,6 +22,7 @@ def encode_webp_h264(
     faststart=False,
     ffmpeg="ffmpeg",
     pixel_format="yuv420p",
+    threads=None,
 ):
     with Image.open(files[0]) as animation:
         encode_rgb_h264(
@@ -34,6 +35,7 @@ def encode_webp_h264(
             faststart=faststart,
             ffmpeg=ffmpeg,
             pixel_format=pixel_format,
+            threads=threads,
         )
 
 
@@ -48,6 +50,7 @@ def encode_rgb_h264(
     faststart=False,
     ffmpeg="ffmpeg",
     pixel_format="yuv420p",
+    threads=None,
 ):
     width, height = size
     command = [
@@ -77,6 +80,8 @@ def encode_rgb_h264(
     ]
     if faststart:
         command.extend(["-movflags", "+faststart"])
+    if threads is not None:
+        command.extend(["-threads", str(threads)])
     command.append(str(output))
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
         with encoder.stdin as stream:

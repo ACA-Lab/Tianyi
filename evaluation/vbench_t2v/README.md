@@ -621,3 +621,13 @@ averages 16 VBench dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model longlive2_5b
 ```
+
+### Calcuis HunyuanVideo GGUF on C500
+
+The evaluator checks 73-frame H.264 outputs at 512 × 512 and 24 fps for
+the 15 frozen prompts. It scores the same 16 VBench dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/calcuis_hunyuan_video_gguf/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model calcuis_hunyuan_video_gguf
+```
