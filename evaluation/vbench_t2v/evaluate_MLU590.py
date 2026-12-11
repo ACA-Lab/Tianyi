@@ -14,6 +14,7 @@ RUNTIMES = {
     "animov_0_1_1": "--vbench-cpu",
     "anyflow_wan_13b": "--vbench-cpu",
     "animate_lcm": "--vbench-cpu",
+    "animatediff_lightning_8step": "--vbench-cpu",
     "animatediff_lora_pan_left": "--vbench-t2v",
     "animatediff_lora_pan_right": "--vbench-cpu",
     "animatediff_lora_tilt_down": "--vbench-cpu",

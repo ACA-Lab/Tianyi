@@ -2,19 +2,19 @@
 
 from pathlib import Path
 
-import torch
-from diffusers import AnimateDiffPipeline, EulerDiscreteScheduler, MotionAdapter
-from huggingface_hub import hf_hub_download
-from safetensors.torch import load_file
-
 from tianyi.models.modelscope_files import download_files
 from tianyi.models.video_diffusion import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda"):
+    import torch
+    from diffusers import AnimateDiffPipeline, EulerDiscreteScheduler, MotionAdapter
+    from huggingface_hub import hf_hub_download
+    from safetensors.torch import load_file
+
     motion_file = hf_hub_download(**config["motion"])
-    adapter = MotionAdapter().to("cuda", torch.float16)
-    adapter.load_state_dict(load_file(motion_file, device="cuda"))
+    adapter = MotionAdapter().to(device, torch.float16)
+    adapter.load_state_dict(load_file(motion_file, device=device))
     pipe = AnimateDiffPipeline.from_pretrained(
         download_files(**config["base"]),
         motion_adapter=adapter,

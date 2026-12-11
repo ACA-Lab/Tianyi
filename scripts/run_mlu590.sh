@@ -684,7 +684,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dexined/deps:/opt/tianyi/clear-cogvideox:/workspace)
         shift
         ;;
-    --sdxl-lora036|--diffusers036-no-tf32|--kontext-fused-036)
+    --sdxl-lora036|--diffusers036-no-tf32|--kontext-fused-036|--animatediff-lightning)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0)
@@ -696,6 +696,9 @@ case "${1:-}" in
         fi
         if [ "$1" = --kontext-fused-036 ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/lightx2v-wan-i2v:/workspace)
+        elif [ "$1" = --animatediff-lightning ]; then
+            runtime+=(-e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+                -e PYTHONPATH=/opt/tianyi/lightx2v-wan-i2v:/opt/tianyi/video-encoder:/workspace)
         fi
         shift
         ;;
