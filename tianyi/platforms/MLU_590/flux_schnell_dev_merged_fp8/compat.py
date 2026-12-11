@@ -1,25 +1,7 @@
-"""Keep the pinned ComfyUI graph's numerical behavior on MLU590."""
-
-from typing import List, get_args, get_origin, get_type_hints
+"""Adapt BF16 scaled dot-product attention to MLU590 tensor layout."""
 
 import torch
 from torch.nn import functional as F
-
-
-def install_schema_compat():
-    infer_schema = torch.library.infer_schema
-
-    def compatible_schema(fn, mutates_args=(), **kwargs):
-        try:
-            hints = get_type_hints(fn)
-        except (NameError, TypeError):
-            hints = {}
-        for name, hint in hints.items():
-            if get_origin(hint) is list:
-                fn.__annotations__[name] = List[get_args(hint)[0]]
-        return infer_schema(fn, mutates_args=mutates_args, **kwargs)
-
-    torch.library.infer_schema = compatible_schema
 
 
 def install_layout_compat():

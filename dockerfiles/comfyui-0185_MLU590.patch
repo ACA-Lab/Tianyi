@@ -39,12 +39,22 @@
          device = pos.device
 --- a/comfy/ops.py
 +++ b/comfy/ops.py
-@@ -499,6 +499,19 @@
+@@ -495,10 +495,29 @@
+                 return super().forward(*args, **kwargs)
+
+     class RMSNorm(torch.nn.RMSNorm, CastWeightBiasOp):
++        mlu_use_torch26_rms = False
++
+         def reset_parameters(self):
              self.bias = None
              return None
 
 +        def rms_norm(self, input, weight):
-+            if input.device.type != "mlu" or input.dtype != torch.bfloat16:
++            if (
++                not self.mlu_use_torch26_rms
++                or input.device.type != "mlu"
++                or input.dtype != torch.bfloat16
++            ):
 +                return torch.nn.functional.rms_norm(input, self.normalized_shape, weight, self.eps)
 +
 +            # PyTorch 2.6 rounds explicit epsilon to BF16 before the FP32 reduction.
@@ -59,7 +69,7 @@
          def forward_comfy_cast_weights(self, input):
              if self.weight is not None:
                  weight, bias, offload_stream = cast_bias_weight(self, input, offloadable=True)
-@@ -506,16 +519,16 @@
+@@ -506,16 +525,16 @@
                  weight = None
                  bias = None
                  offload_stream = None
