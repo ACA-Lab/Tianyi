@@ -1705,6 +1705,7 @@ RUN root=/opt/tianyi/gigatime \
         opencv-python==4.11.0.86 scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
 
 COPY --from=ffmpeg44_build /opt/ffmpeg44 /opt/tianyi/ffmpeg44
+RUN ln -s /opt/tianyi/ffmpeg44 /opt/tianyi/xdance
 COPY --from=ffmpeg44_build /opt/ffmpeg42 /opt/tianyi/ffmpeg42
 
 ARG LTX_ICEDIT_INSIGHT_REVISION=e54392f735fa7f3e8640fb6fe70bc08c5f5dcf5d
