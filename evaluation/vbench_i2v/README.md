@@ -595,3 +595,10 @@ runs the same 15 references as A100 and scores the 33-frame clips on CPU.
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_inflate
 ```
+
+[Remade Explode on C500](../../tianyi/platforms/MUXI_C500/remade_explode/README.md)
+scores the same 15 references as A100 on CPU, using 49 frames per clip.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_explode
+```

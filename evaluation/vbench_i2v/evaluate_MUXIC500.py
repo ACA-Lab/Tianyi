@@ -61,6 +61,7 @@ def main():
             "remade_crash_zoom_in",
             "remade_deflate",
             "remade_inflate",
+            "remade_explode",
             "remade_electrify",
             "remade_laughing",
             "seine",
@@ -105,7 +106,7 @@ def main():
     )
     frames = (
         config.get("vbench_i2v_expected_frames")
-        or {"remade_inflate": 33}.get(args.model)
+        or {"remade_explode": 49, "remade_inflate": 33}.get(args.model)
         or config["sampling"]["num_frames"]
     )
     metric = config.get("vbench_i2v_metric")
@@ -126,6 +127,7 @@ def main():
         "matrix_game_3",
         "remade_deflate",
         "remade_inflate",
+        "remade_explode",
         "skyreels_v1_hunyuan_i2v",
         "skyreels_v2_i2v_540p_q3_k_s",
         "skyreels_v2_vace_q3_k_s",
