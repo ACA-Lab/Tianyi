@@ -132,6 +132,7 @@ def main():
             "ffxiv_cinematic_style",
             "epic_diffusion",
             "double_exposure_diffusion",
+            "z_image_de_turbo",
             "z_image_turbo_sda",
             "qinglong_detailed_eyes",
             "the_point_flux",

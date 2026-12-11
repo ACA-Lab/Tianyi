@@ -1442,3 +1442,13 @@ Both platforms scored 0.89375.
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ultraflux_v1
 ```
+
+### Z-Image De-Turbo on MetaX C500
+
+The evaluator uses the same first 100 GenEval prompts as A100 and reports
+mean accuracy across the single-object and two-object categories.
+[Inference setup](../../tianyi/platforms/MUXI_C500/z_image_de_turbo/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_de_turbo
+```
