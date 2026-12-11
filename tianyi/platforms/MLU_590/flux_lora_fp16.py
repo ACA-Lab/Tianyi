@@ -8,7 +8,7 @@ from diffusers.utils import import_utils
 from tianyi.platforms.MLU_590.precision import set_precision
 
 
-def load_pipeline(config, *, cpu_offload):
+def load_pipeline(config, *, cpu_offload, convert_lora=None):
     # Keep the default FLUX attention processor and skip optional FlashAttention imports.
     import_utils._flash_attn_available = False
     import_utils._flash_attn_3_available = False
@@ -20,4 +20,8 @@ def load_pipeline(config, *, cpu_offload):
 
     torch.set_num_threads(8)
     set_precision()
-    return load_flux({**config, "cpu_offload": cpu_offload}, device="mlu:0")
+    return load_flux(
+        {**config, "cpu_offload": cpu_offload},
+        device="mlu:0",
+        convert_lora=convert_lora,
+    )
