@@ -3269,3 +3269,7 @@ RUN root=/opt/tianyi/cointeract \
         decorator==5.1.1 llvmlite==0.43.0 numba==0.60.0 \
     && ln -s /opt/tianyi/imageio-ffmpeg-0.4.9/imageio_ffmpeg/binaries/ffmpeg-linux64-v4.2.2 "$root/bin/ffmpeg" \
     && rm /tmp/cointeract-cpu-offload.patch
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/reactivegwm \
+    pandas==2.2.3 pyarrow==18.1.0 python-dateutil==2.9.0.post0 pytz==2025.2 tzdata==2025.2 \
+    imageio==2.37.2 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13
