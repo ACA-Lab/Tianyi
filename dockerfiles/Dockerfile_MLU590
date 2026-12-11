@@ -3254,6 +3254,15 @@ RUN mkdir /opt/tianyi/krea2-turbo \
         /opt/tianyi/qwen-edit-lightning/aenum* /opt/tianyi/qwen-edit-lightning/diffusers_mlu* \
         /opt/tianyi/qwen-edit-lightning/torch_mlu_ops* /opt/tianyi/krea2-turbo/
 
+RUN --mount=type=bind,source=qwen-image-group-offload_MLU590.patch,target=/tmp/qwen-image-group-offload_MLU590.patch \
+    root=/opt/tianyi/qwen-image-group-offload && mkdir "$root" \
+    && cp -al /opt/tianyi/krea2-raw/diffusers /opt/tianyi/krea2-raw/diffusers-0.39.0.dist-info "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/qwen-image-group-offload_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==4.56.0 accelerate==1.10.1 peft==0.17.1 huggingface-hub==0.36.2 safetensors==0.7.0 \
+    && ln -s /opt/tianyi/diffusers040/tokenizers* /opt/tianyi/qwen-edit-lightning/aenum* \
+        /opt/tianyi/qwen-edit-lightning/diffusers_mlu* /opt/tianyi/qwen-edit-lightning/torch_mlu_ops* "$root/"
+
 ARG COMFYUI_QWEN_EDIT_REVISION=1fee8827cb8160c85d96c375413ac590311525dc
 RUN --mount=type=bind,source=comfy-qwen-edit_MLU590.patch,target=/tmp/comfy-qwen-edit_MLU590.patch \
     root=/opt/ComfyUI-Qwen-Edit && mkdir -p "$root" \
