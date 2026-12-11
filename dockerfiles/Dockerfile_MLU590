@@ -4056,3 +4056,12 @@ RUN root=/opt/tianyi/hummingbird && mkdir -p "$root/deps" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
         open-clip-torch==2.24.0 timm==1.0.12 ftfy==6.3.1 kornia==0.8.3 kornia-rs==0.2.0
+
+COPY drawatoon.env /tmp/drawatoon.env
+RUN . /tmp/drawatoon.env \
+    && root=/opt/tianyi/drawatoon && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://huggingface.co/fumeisama/drawatoon-v1/resolve/$DRAWATOON_REVISION/transformer/pixart_transformer_modified.py" \
+        -o "$root/drawatoon_transformer.py" \
+    && printf '%s  %s\n' f5843809341c9058d2e87b7fa1326f66ca235f31f56e91bf27b06a04b9e471a8 "$root/drawatoon_transformer.py" | sha256sum -c - \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE.drawatoon" \
+    && ln -s /opt/tianyi/pid/deps/diffusers* /opt/tianyi/imgedit/transformers* /opt/tianyi/imgedit/tokenizers* "$root/"

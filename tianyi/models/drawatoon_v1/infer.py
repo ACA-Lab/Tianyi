@@ -23,7 +23,7 @@ class TextToImageTransformer(PixArtTransformer2DModel):
         )
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda"):
     snapshot = Path(
         snapshot_download(
             **config["checkpoint"], allow_patterns=config["component_files"]
@@ -37,7 +37,7 @@ def load_pipeline(config):
         transformer=transformer,
         torch_dtype=torch.bfloat16,
         local_files_only=True,
-    ).to("cuda")
+    ).to(device)
 
 
 if __name__ == "__main__":
