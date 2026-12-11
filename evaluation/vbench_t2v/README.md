@@ -14,6 +14,14 @@ MobileWan uses the archived [50-prompt subset](fixtures50.json), with seeds 42 t
 
 ## MetaX C500
 
+[Bernini-R LightX2V 4-step](../../tianyi/platforms/MUXI_C500/bernini_r_lightx2v_4step/README.md)
+generates 49 frames per prompt. The CPU scorer uses the same 15 prompts,
+seeds and 16 dimensions as the A100 evaluation.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model bernini_r_lightx2v_4step
+```
+
 With the shared C500 image and an allocated render node, run the native ModelScope model on the same 15 prompts. Inference and VBench scoring use the allocated card in sequence.
 
 ```sh
