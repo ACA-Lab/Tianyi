@@ -3200,3 +3200,7 @@ RUN root=/opt/tianyi/ominicontrol && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Yuanshi9815/OminiControl/tar.gz/$OMINICONTROL_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/omini/__init__.py" "$source/omini/pipeline" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" safetensors==0.8.0
+
+RUN mkdir -p /opt/tianyi/terra/bin \
+    && ln -s /opt/tianyi/imageio-ffmpeg-0.4.9/imageio_ffmpeg/binaries/ffmpeg-linux64-v4.2.2 \
+        /opt/tianyi/terra/bin/ffmpeg
