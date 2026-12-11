@@ -751,3 +751,11 @@ a **4.84%** relative difference.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_vintage_vhs
 ```
+
+[Wan 1.3B Experimental E14 on C500](../../tianyi/platforms/MUXI_C500/wan_1_3b_exp_e14/README.md)
+generates 17 frames per prompt. The CPU evaluator checks all 15 clips and
+reports the mean across 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_1_3b_exp_e14
+```
