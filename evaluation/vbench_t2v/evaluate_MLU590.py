@@ -62,6 +62,7 @@ RUNTIMES = {
     "mochi_1_transformer_42": "--vbench-cpu",
     "mochi_lora_dissolve": "--vbench-cpu",
     "modelscope_damo_t2v_native": "--vbench-cpu",
+    "modelscope_text_to_video": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
     "phymotion_causal_forcing": "--vbench-cpu",
     "pyramid_flow_miniflux": "--vbench-cpu",
