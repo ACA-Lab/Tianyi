@@ -1,0 +1,108 @@
+--- a/sat/model/position_embedding/triton_rotary.py
++++ b/sat/model/position_embedding/triton_rotary.py
+@@ -3,8 +3,23 @@
+ 
+ import torch
+ 
+-import triton
+-import triton.language as tl
++try:
++    import triton
++    import triton.language as tl
++    _HAS_TRITON = True
++except ImportError:
++    class _TritonUnavailable:
++        @staticmethod
++        def jit(function):
++            return function
++        @staticmethod
++        def cdiv(a, b):
++            return (a + b - 1) // b
++    class _LanguageUnavailable:
++        constexpr = object
++    triton = _TritonUnavailable()
++    tl = _LanguageUnavailable()
++    _HAS_TRITON = False
+ 
+ 
+ # @triton.autotune(
+@@ -198,6 +213,33 @@
+     if rotary_dim < headdim and not inplace:
+         output[..., rotary_dim:].copy_(x[..., rotary_dim:])
+ 
++    if not _HAS_TRITON:
++        offsets = seqlen_offsets
++        if isinstance(offsets, torch.Tensor):
++            offsets = offsets.to(device=position_ids.device, dtype=position_ids.dtype).view(batch, 1)
++            positions = position_ids + offsets
++        else:
++            positions = position_ids + offsets
++        if torch.any(positions < 0) or torch.any(positions >= seqlen_ro):
++            raise ValueError("rotary positions outside cosine/sine cache")
++        c = cos.index_select(0, positions.reshape(-1).long()).reshape(batch, seqlen, rotary_dim // 2)
++        s = sin.index_select(0, positions.reshape(-1).long()).reshape(batch, seqlen, rotary_dim // 2)
++        if conjugate:
++            s = -s
++        c = c[:, None, :, :]
++        s = s[:, None, :, :]
++        xrot = x[..., :rotary_dim]
++        if interleaved:
++            even = xrot[..., 0::2]
++            odd = xrot[..., 1::2]
++            y = torch.stack((even * c - odd * s, even * s + odd * c), dim=-1).flatten(-2)
++        else:
++            half = rotary_dim // 2
++            x0, x1 = xrot[..., :half], xrot[..., half:]
++            y = torch.cat((x0 * c - x1 * s, x0 * s + x1 * c), dim=-1)
++        output[..., :rotary_dim].copy_(y)
++        return output
++
+     BLOCK_K = (
+         32
+         if rotary_dim <= 32
+--- a/sat/training/model_io.py
++++ b/sat/training/model_io.py
+@@ -378,7 +378,7 @@
+                 torch.distributed.get_rank(), checkpoint_name))
+             
+     # load state_dict into CPU        
+-    sd = torch.load(checkpoint_name, map_location='cpu', weights_only=False, mmap=True)
++    sd = torch.load(checkpoint_name, map_location='cpu', weights_only=False)
+ 
+     # if given `prefix`, load a speficic prefix in the checkpoint, e.g. encoder
+     new_sd = {'module':{}}
+--- a/dit_video_crossattn_sc_xc.py
++++ b/dit_video_crossattn_sc_xc.py
+@@ -591,7 +591,7 @@
+                     t_start = 1 if ref_mask_flag[i] else 0
+                     def reshape_freq_i(freqs, t_s=t_start):
+                         freqs = freqs[t_s:kwargs['rope_T']+t_s, kwargs['global_rope_H']+kwargs['rope_H_shift']:kwargs['global_rope_H']+kwargs['rope_H']+kwargs['rope_H_shift'], kwargs['global_rope_W']+kwargs['rope_W_shift']:kwargs['global_rope_W']+kwargs['rope_W']+kwargs['rope_W_shift']].contiguous()
+-                        freqs = F.avg_pool2d(freqs.permute(0, 3, 1, 2), kernel_size=2, stride=2).permute(0, 2, 3, 1)
++                        freqs = pool_rotary_frequencies(freqs)
+                         freqs = rearrange(freqs, 't h w d -> (t h w) d')
+                         return freqs.unsqueeze(0).unsqueeze(0)
+                     freqs_cos_list.append(reshape_freq_i(self.freqs_cos))
+@@ -602,7 +602,7 @@
+                 # 全部normal: T从1开始（与原来行为一致）
+                 def reshape_freq(freqs):
+                     freqs = freqs[1:kwargs['rope_T']+1, kwargs['global_rope_H']+kwargs['rope_H_shift']:kwargs['global_rope_H']+kwargs['rope_H']+kwargs['rope_H_shift'], kwargs['global_rope_W']+kwargs['rope_W_shift']:kwargs['global_rope_W']+kwargs['rope_W']+kwargs['rope_W_shift']].contiguous()
+-                    freqs = F.avg_pool2d(freqs.permute(0, 3, 1, 2), kernel_size=2, stride=2).permute(0, 2, 3, 1)
++                    freqs = pool_rotary_frequencies(freqs)
+                     freqs = rearrange(freqs, 't h w d -> (t h w) d')
+                     freqs = freqs.unsqueeze(0).unsqueeze(0)
+                     return freqs
+@@ -647,6 +647,14 @@
+                                     log_attention_weights=log_attention_weights,
+                                     scaling_attention_score=scaling_attention_score,
+                                     **kwargs)
++
++
++def pool_rotary_frequencies(freqs):
++    top_left = freqs[:, :-1:2, :-1:2]
++    top_right = freqs[:, :-1:2, 1::2]
++    bottom_left = freqs[:, 1::2, :-1:2]
++    bottom_right = freqs[:, 1::2, 1::2]
++    return ((top_left + top_right) + bottom_left + bottom_right) * 0.25
+ 
+ 
+ def modulate(x, shift, scale):

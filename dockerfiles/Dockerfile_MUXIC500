@@ -3402,3 +3402,25 @@ RUN root=/opt/tianyi/trellis2 \
         beautifulsoup4==4.12.3 easydict==1.13 gdown==5.2.0 pysocks==1.7.1 \
         scipy==1.15.3 soupsieve==2.8.3 trimesh==4.4.9 \
     && rm -r /tmp/trellis2-muxic500 /tmp/trellis2-inference.patch /tmp/trellis2-muxic500.patch
+
+ARG SCAIL2_SAT_REVISION=ac63f8eb369e2f4fac2ce273ead0ae7e602c3919
+ARG SCAIL2_SAM_REVISION=2b90b9f5ceec907a1c18123530e92e794ad901a4
+COPY scail2-sat-inference.patch scail2-sat-muxic500.patch /tmp/
+RUN root=/opt/tianyi/scail2-sat \
+    && source="SCAIL-2-$SCAIL2_SAT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zai-org/SCAIL-2/tar.gz/$SCAIL2_SAT_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/arguments.py" "$source/data_video.py" "$source/diffusion_video.py" \
+            "$source/dit_video_crossattn_sc_xc.py" "$source/sample_video.py" "$source/sat" "$source/sgm" \
+            "$source/configs" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/scail2-sat-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/scail2-sat-muxic500.patch \
+    && SAM2_BUILD_CUDA=0 python3 -m pip install --no-cache-dir --no-deps --no-build-isolation --target "$root/deps" \
+        "SAM-2 @ https://codeload.github.com/facebookresearch/sam2/tar.gz/$SCAIL2_SAM_REVISION" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        antlr4-python3-runtime==4.9.3 beartype==0.22.8 braceexpand==0.1.7 decord==0.6.0 \
+        ftfy==6.3.1 hydra-core==1.3.2 lightning-utilities==0.15.2 more-itertools==8.12.0 \
+        omegaconf==2.3.1 pytorch-lightning==2.6.0 torchmetrics==1.8.2 wcwidth==0.2.13 \
+        webdataset==1.0.2 zstandard==0.23.0 \
+    && rm /tmp/scail2-sat-inference.patch /tmp/scail2-sat-muxic500.patch
