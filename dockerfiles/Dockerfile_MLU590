@@ -4065,3 +4065,6 @@ RUN . /tmp/drawatoon.env \
     && printf '%s  %s\n' f5843809341c9058d2e87b7fa1326f66ca235f31f56e91bf27b06a04b9e471a8 "$root/drawatoon_transformer.py" | sha256sum -c - \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE.drawatoon" \
     && ln -s /opt/tianyi/pid/deps/diffusers* /opt/tianyi/imgedit/transformers* /opt/tianyi/imgedit/tokenizers* "$root/"
+
+RUN mkdir -p /opt/tianyi/aura-flow036 \
+    && ln -s /opt/tianyi/stereopilot/deps/tokenizers /opt/tianyi/stereopilot/deps/tokenizers-0.21.1.dist-info /opt/tianyi/aura-flow036/
