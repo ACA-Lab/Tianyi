@@ -25,6 +25,11 @@
     "tokenizer_2/special_tokens_map.json",
     "tokenizer_2/tokenizer_config.json"
   ],
+  "scheduler": {
+    "steps_offset": 1,
+    "timestep_spacing": "leading",
+    "prediction_type": "epsilon"
+  },
   "sampling": {
     "negative_prompt": "",
     "width": 512,
