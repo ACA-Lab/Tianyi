@@ -9,7 +9,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     torch.set_num_threads(4)
     model = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
@@ -17,7 +17,7 @@ def load_pipeline(config):
     pipe = OvisImagePipeline.from_pretrained(
         model, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 
