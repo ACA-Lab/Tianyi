@@ -7,7 +7,7 @@ import torch
 
 from tianyi.models.text_to_image import run_cli
 from tianyi.platforms.MLU_590.precision import set_precision
-from tianyi.platforms.MLU_590.sdxl_initial_noise import generate_with_cuda_noise
+from tianyi.platforms.MLU_590.sd_initial_noise import generate_with_cuda_noise
 
 CONFIG = Path(__file__).resolve().parents[3] / "models/sdxl_wrong_lora/config.json"
 

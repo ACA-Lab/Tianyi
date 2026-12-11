@@ -1,8 +1,9 @@
-"""Generate the archived 1024 × 1024 SDXL initial noise on MLU590."""
+"""Generate the archived Stable Diffusion initial noise on MLU590."""
+
+from math import prod
 
 import torch
 
-LATENT_SHAPE = (1, 4, 128, 128)
 WORD_MASK = 0xFFFFFFFF
 
 
@@ -24,9 +25,9 @@ def signed_word(word):
     return (word + (1 << 31)) % (1 << 32) - (1 << 31)
 
 
-def initial_latents(seed, device):
-    # The archived 1024px draw uses lane 0 of one Philox subsequence per element.
-    subsequence = torch.arange(65536, dtype=torch.int32, device=device)
+def initial_latents(seed, device, shape):
+    # The archived 512px and 1024px draws use lane 0 of each Philox subsequence.
+    subsequence = torch.arange(prod(shape), dtype=torch.int32, device=device)
     zero = torch.zeros_like(subsequence)
     x, y, z, w = zero, zero, subsequence, zero
     key0, key1 = seed & WORD_MASK, (seed >> 32) & WORD_MASK
@@ -44,13 +45,15 @@ def initial_latents(seed, device):
     uniform = unsigned_float(x) * unit + unit / 2
     angle = unsigned_float(y) * turn + turn / 2
     value = torch.sin(angle) * torch.sqrt(torch.log(uniform) * -2.0)
-    return (value * 1.0 + 0.0).to(torch.float16).reshape(LATENT_SHAPE)
+    return (value * 1.0 + 0.0).to(torch.float16).reshape(shape)
 
 
 @torch.inference_mode()
 def generate_with_cuda_noise(pipe, prompt, *, seed, generator_device, **sampling):
     generator = torch.Generator(generator_device).manual_seed(seed)
-    latents = initial_latents(generator.initial_seed(), generator.device)
+    scale = pipe.vae_scale_factor
+    shape = (1, 4, sampling["height"] // scale, sampling["width"] // scale)
+    latents = initial_latents(generator.initial_seed(), generator.device, shape)
     generator.set_offset(4)
     return pipe(prompt=prompt, generator=generator, latents=latents, **sampling).images[
         0
