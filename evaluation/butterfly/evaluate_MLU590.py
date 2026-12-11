@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = (
+    "ceyda_butterfly_gan",
     "nileshsy_butterflies_64",
     "ffxxxx_butterflies_32",
     "herooooooooo_butterflies_32",
