@@ -8,7 +8,7 @@ bash tianyi/models/amd_hummingbird_t2v/run.sh \
     --output outputs/sailboat.mp4
 ```
 
-The archived run decoded all 15 videos and scored **0.7064758589333233** across the 16 [VBench dimensions](../../../evaluation/vbench_t2v/).
+The A100 run with explicit FP16 weights and autocast scored **0.70647** across the 16 [VBench dimensions](../../../evaluation/vbench_t2v/) on 15 videos.
 
 ```bash
 python3 evaluation/vbench_t2v/evaluate.py --model amd_hummingbird_t2v

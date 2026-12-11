@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIMES = {
+    "amd_hummingbird_t2v": "--vbench-t2v",
     "alice_t2v_14b_moe": "--vbench-t2v-native-warp",
     "animegen_t2v": "--vbench-cpu",
     "animov_0_1_1": "--vbench-cpu",
@@ -104,6 +105,7 @@ RUNTIMES = {
     "ziyaad_pyramid_flow_sd3": "--vbench-cpu",
 }
 CLIP_ON_MLU = {
+    "amd_hummingbird_t2v",
     "animatediff_lora_pan_left",
     "animatediff_lora_zoom_in",
     "animatediff_lora_zoom_out",

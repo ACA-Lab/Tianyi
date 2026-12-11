@@ -2,14 +2,12 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import torch
 from huggingface_hub import hf_hub_download
 from omegaconf import OmegaConf
-from pipeline.t2v_turbo_vc2_pipeline import T2VTurboVC2Pipeline
-from pytorch_lightning import seed_everything
-from scheduler.t2v_turbo_scheduler import T2VTurboScheduler
 from torchvision.io import write_video
 
 CONFIG = Path(__file__).with_name("config.json")
@@ -20,7 +18,13 @@ FPS = 8
 FRAMES = 26
 
 
-def load_model(revision):
+def load_model(revision, device):
+    for module in ("deepspeed", "xformers", "flash_attn", "transformer_engine"):
+        sys.modules[module] = None
+
+    from pipeline.t2v_turbo_vc2_pipeline import T2VTurboVC2Pipeline
+    from scheduler.t2v_turbo_scheduler import T2VTurboScheduler
+
     checkpoint = hf_hub_download(
         "amd/AMD-Hummingbird-T2V",
         filename="09B_merged_all_noflash.pt",
@@ -33,13 +37,16 @@ def load_model(revision):
         linear_start=config.params.linear_start, linear_end=config.params.linear_end
     )
     return T2VTurboVC2Pipeline(model, scheduler, config).to(
-        torch_device="cuda", torch_dtype=torch.float16
+        device=device, dtype=torch.float16
     )
 
 
-def save_video(pipeline, prompt, seed, output):
+def save_video(pipeline, prompt, seed, output, device):
+    from pytorch_lightning import seed_everything
+
     seed_everything(seed)
-    with torch.autocast("cuda", dtype=torch.float16):
+    getattr(torch, device.type).manual_seed_all(seed)
+    with torch.autocast(device.type, dtype=torch.float16):
         video = pipeline(
             prompt=prompt,
             frames=FRAMES,
@@ -55,8 +62,8 @@ def save_video(pipeline, prompt, seed, output):
     write_video(str(output), frames, fps=FPS, video_codec="h264", options={"crf": "10"})
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(device="cuda:0", description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
     source.add_argument(
@@ -73,10 +80,20 @@ def main():
         if args.requests
         else [{"prompt": args.prompt, "seed": args.seed, "output": args.output}]
     )
-    pipeline = load_model(json.loads(CONFIG.read_text())["revision"])
+    device = torch.device(device)
+    torch.set_num_threads(8)
+    if device.type == "cuda":
+        torch.set_float32_matmul_precision("highest")
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = True
+    pipeline = load_model(json.loads(CONFIG.read_text())["revision"], device)
     for request in requests:
         save_video(
-            pipeline, request["prompt"], request["seed"], Path(request["output"])
+            pipeline,
+            request["prompt"],
+            request["seed"],
+            Path(request["output"]),
+            device,
         )
 
 

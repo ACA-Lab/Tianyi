@@ -4043,3 +4043,16 @@ RUN --mount=type=bind,source=bonsai-gemlite_MLU590.patch,target=/tmp/bonsai-geml
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.37.1 transformers==5.8.1 huggingface-hub==1.5.0 \
         tokenizers==0.22.2 regex==2025.11.3 typer==0.20.0
+
+RUN root=/opt/tianyi/hummingbird && mkdir -p "$root/deps" \
+    && revision=cef62066c1d4ddc7475518d5d10a5abb48ddefc2 \
+    && source="Hummingbird-$revision" && turbo="$source/t2v/acceleration/t2v-turbo" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AMD-AGI/Hummingbird/tar.gz/$revision" -o /tmp/hummingbird.tgz \
+    && printf '%s  %s\n' ea5511f9539cc6f81dbb146266e715bea6bf1bb0f5de520b8358ba744aafc2bc /tmp/hummingbird.tgz | sha256sum -c - \
+    && tar -xzf /tmp/hummingbird.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/NOTICES" "$source/t2v/configs/inference_t2v_512_v2.0_distil_09B.yaml" \
+        "$turbo/lvdm" "$turbo/pipeline" "$turbo/scheduler" "$turbo/utils" \
+    && rm /tmp/hummingbird.tgz \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
+        open-clip-torch==2.24.0 timm==1.0.12 ftfy==6.3.1 kornia==0.8.3 kornia-rs==0.2.0
