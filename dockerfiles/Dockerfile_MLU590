@@ -4028,3 +4028,15 @@ RUN --mount=type=bind,source=nunchaku-z-image_MLU590.patch,target=/tmp/nunchaku-
         '*/LICENCE.txt' '*/nunchaku' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/nunchaku-z-image.patch \
     && rm /tmp/nunchaku-z-image.tgz
+
+RUN --mount=type=bind,source=bonsai-gemlite_MLU590.patch,target=/tmp/bonsai-gemlite.patch \
+    . /tmp/model-sources.env \
+    && root=/opt/tianyi/bonsai-gemlite && mkdir -p "$root/backend_gpu" "$root/deps" \
+    && url="https://raw.githubusercontent.com/PrismML-Eng/image-studio/$BONSAI_STUDIO_REVISION" \
+    && for file in backend_gpu/__init__.py backend_gpu/pipeline_gpu.py backend_gpu/diffusion_klein.py LICENSE; do \
+        curl -fsSL --retry 3 --max-time 60 "$url/$file" -o "$root/$file" || exit 1; \
+    done \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/bonsai-gemlite.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.37.1 transformers==5.8.1 huggingface-hub==1.5.0 \
+        tokenizers==0.22.2 regex==2025.11.3 typer==0.20.0
