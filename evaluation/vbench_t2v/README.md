@@ -691,3 +691,14 @@ The reported score averages the 16 dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_fire
 ```
+
+### LTX-2.3 90s Animation on C500
+
+The workflow generates 17 frames at 576 × 320 and 24 fps for each of
+the 15 frozen prompts. The CPU evaluator checks frame counts and scores the
+16 VBench T2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx23_90s_animation/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_90s_animation
+```
