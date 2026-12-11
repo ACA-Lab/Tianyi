@@ -44,6 +44,7 @@ def main():
             "ltx2_eat",
             "ltx2_hydraulic_press",
             "ltx2_ic_lora_detailer",
+            "ltx2_lora_tear",
             "ltx2_squish",
             "ltx_audio_reactive",
             "ltx_video_098_13b_dev",

@@ -755,3 +755,14 @@ pairs and scores the ten VBench I2V dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_jungle
 ```
+
+### LTX-2 LoRA TEAR on C500
+
+The evaluator generates 65 frames at 512 × 512 and 24 fps for each of the 15
+frozen reference images and prompts. It reports the ten-dimension VBench I2V
+mean on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/ltx2_lora_tear/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_lora_tear
+```
