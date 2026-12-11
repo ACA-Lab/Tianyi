@@ -2167,6 +2167,12 @@ RUN root=/opt/tianyi/flux-diffusers036 && mkdir -p "$root" \
 RUN root=/opt/tianyi/flux-lora-fp16 && mkdir -p "$root" \
     && ln -s /opt/tianyi/wuli-qwen/peft* /opt/tianyi/phymotion/deps/regex* "$root/"
 
+RUN root=/opt/tianyi/flux-lora039 && mkdir -p "$root" \
+    && ln -s /opt/tianyi/pid/deps/diffusers* /opt/tianyi/pid/deps/transformers* \
+        /opt/tianyi/flux-lora-fp16/peft* /opt/tianyi/flux-lora-fp16/regex* \
+        /opt/tianyi/qwen-controlnet-union/accelerate* /opt/tianyi/wan22-a14b-int8/huggingface_hub* \
+        /opt/tianyi/wan22-a14b-int8/tokenizers* /opt/tianyi/wan22-a14b-int8/sentencepiece* "$root/"
+
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/ultraflux && mkdir -p "$root/deps" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/W2GenAI-Lab/UltraFlux/tar.gz/$ULTRAFLUX_REV" \
