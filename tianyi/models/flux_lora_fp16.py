@@ -40,7 +40,7 @@ def load_pipeline(config, *, device="cuda", fuse=False, text_encoder_2_dtype=Non
             local_files_only=True,
         ).to(pipe.device)
     elif config.get("cpu_offload"):
-        pipe.enable_model_cpu_offload()
+        pipe.enable_model_cpu_offload(device=device)
     else:
         pipe.to(device)
     if config.get("upcast_vae"):
