@@ -778,3 +778,13 @@ reports the mean across 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan_1_3b_exp_e14
 ```
+
+[NVIDIA Wan2.2 T2V A14B NVFP4](../../tianyi/platforms/MUXI_C500/nvidia_wan22_t2v_a14b_nvfp4/README.md)
+uses the same 15 prompts, seeds and BF16 weights as A100. Each clip has
+81 frames at 832 × 480 and 16 fps. The CPU evaluator averages the same
+16 VBench dimensions. It scored C500 **0.70466** and A100 **0.71386**,
+a **1.29%** relative difference.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nvidia_wan22_t2v_a14b_nvfp4
+```
