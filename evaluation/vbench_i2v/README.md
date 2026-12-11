@@ -667,3 +667,11 @@ CPU. With matching video encoding, the mean was **0.82828** on C500 and
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model pusa_wan22_v1
 ```
+
+### LiveTalk 1.3B on MetaX C500
+
+Run `python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model livetalk`
+with the [LiveTalk C500 environment](../../tianyi/platforms/MUXI_C500/livetalk/).
+The evaluator downloads the shared VBench subset and the author's audio,
+generates 81 frames per case, and scores the 15 videos on CPU. The shared
+CPU replay scored **0.72230** on C500 and **0.72457** on A100.

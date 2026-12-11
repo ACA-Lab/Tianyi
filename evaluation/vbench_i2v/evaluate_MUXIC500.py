@@ -28,6 +28,7 @@ def main():
             "humo_1_7b",
             "hunyuan_video15_720p_i2v_q4_k_s",
             "hunyuan_video_i2v_q4_1",
+            "livetalk",
             "ltx097_canny_control",
             "ltx097_depth_control",
             "ltx23_bodypositivity",
@@ -115,6 +116,7 @@ def main():
     frames = (
         config.get("vbench_i2v_expected_frames")
         or {
+            "livetalk": 81,
             "ltx2_squish": 65,
             "magref_wan21_i2v_q6_k": 17,
             "remade_crane_up": 49,
@@ -134,6 +136,7 @@ def main():
         "ati",
         "diffusion_as_shader",
         "hunyuan_video15_720p_i2v_q4_k_s",
+        "livetalk",
         "ltx097_canny_control",
         "ltx23_cinemagraph_lora",
         "ltx23_runexx_workflows",
@@ -179,7 +182,14 @@ def main():
         )
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
         subprocess.run(
-            [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+            [
+                launcher,
+                "--requests",
+                "/outputs/requests.jsonl",
+                *config.get("vbench_i2v_inference_args", []),
+            ],
+            env=env,
+            check=True,
         )
     subprocess.run(
         [

@@ -3213,3 +3213,18 @@ RUN root=/opt/tianyi/pusa-wan22 \
     && tar -xOzf /tmp/pusa-wan22.tar.gz "$source/LICENSE" > "$root/LICENSE" \
     && tar -xzf /tmp/pusa-wan22.tar.gz -C "$root" --strip-components=2 "$source/PusaV1/diffsynth" \
     && rm /tmp/pusa-wan22.tar.gz
+
+ARG LIVETALK_REVISION=e0d555fc5edf8516fbed2c955f1c0f4b32476abb
+ARG LIVETALK_OMNIAVATAR_REVISION=1536bf31abaec74364fb7d5883470d5b23ffa7f8
+RUN root=/opt/tianyi/livetalk && mkdir -p "$root/OmniAvatar" \
+    && source="LiveTalk-$LIVETALK_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/GAIR-NLP/LiveTalk/tar.gz/$LIVETALK_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.md" "$source/configs" \
+            "$source/demo_utils" "$source/model" "$source/pipeline" "$source/scripts" "$source/utils" "$source/wan" \
+    && source="OmniAvatar-$LIVETALK_OMNIAVATAR_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Omni-Avatar/OmniAvatar/tar.gz/$LIVETALK_OMNIAVATAR_REVISION" \
+        | tar -xz -C "$root/OmniAvatar" --strip-components=1 "$source/LICENSE.txt" "$source/OmniAvatar" "$source/scripts" \
+    && (cd "$root" && bash scripts/add_patch.sh) \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        xfuser==0.4.1 yunchang==0.6.0 soxr==0.3.7 easydict==1.13
+COPY livetalk_xfuser_init.py /opt/tianyi/livetalk/deps/xfuser/__init__.py
