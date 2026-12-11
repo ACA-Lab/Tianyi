@@ -2611,6 +2611,18 @@ RUN root=/opt/tianyi/make-it-animatable \
         /tmp/torch-cluster-wheels/*.whl timm==1.0.31 trimesh==4.4.9 \
     && rm -rf /tmp/torch-cluster-wheels /tmp/make-it-animatable-inference.patch
 
+ARG MIDI_3D_REVISION=b6ec9f62532320ff0db671da84381cd60ac1db9b
+RUN root=/opt/tianyi/midi-3d \
+    && source="MIDI-3D-$MIDI_3D_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VAST-AI-Research/MIDI-3D/tar.gz/$MIDI_3D_REVISION" -o /tmp/midi-3d.tar.gz \
+    && printf '%s  %s\n' ec4b7265949549abb0203e2f723eb354bdbd9a51d6afa5434ecb75336a13043e /tmp/midi-3d.tar.gz | sha256sum -c - \
+    && tar -xzf /tmp/midi-3d.tar.gz -C "$root" --strip-components=1 "$source/LICENSE" "$source/midi" \
+        "$source/scripts/__init__.py" "$source/scripts/inference_midi.py" \
+    && sed -i '/^import gradio as gr$/d' "$root/scripts/inference_midi.py" \
+    && ln -s /opt/tianyi/make-it-animatable/deps/torch_cluster "$root/deps/torch_cluster" \
+    && rm /tmp/midi-3d.tar.gz
+
 COPY ip-adapter.env /tmp/
 RUN . /tmp/ip-adapter.env \
     && root=/opt/tianyi/ip-adapter \
