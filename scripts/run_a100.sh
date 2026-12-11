@@ -115,6 +115,12 @@ case "$profile" in
         bin=/opt/python310/bin
         case "$profile" in
             a100-cu124-py310) ;;
+            a100-cu124-torch26-diffusers036)
+                required_label=io.github.aca-lab.tianyi.torch26-diffusers036
+                required_value=1
+                bin="/opt/comfy/bin:$bin"
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/torch26-diffusers036)
+                ;;
             a100-cu124-flux-lora-bf16)
                 required_label=io.github.aca-lab.tianyi.flux-lora-bf16
                 required_value=1

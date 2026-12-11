@@ -1225,6 +1225,12 @@ RUN python -m venv --without-pip --system-site-packages /opt/comfy \
     && /opt/comfy/bin/python -m pip check \
     && /opt/comfy/bin/python -c "import torch, torchaudio, comfy_aimdo, comfy_kitchen, OpenImageIO; assert torch.__version__ == '2.6.0+cu124' and torchaudio.__version__ == '2.6.0+cu124'"
 
+RUN root=/opt/tianyi/torch26-diffusers036 \
+    && mkdir -p "$root" \
+    && ln -s /opt/tianyi/boogu-fp8/diffusers /opt/tianyi/boogu-fp8/diffusers-0.36.0.dist-info "$root/" \
+    && PYTHONPATH="$root" /opt/comfy/bin/python -c "import diffusers, torch, transformers; assert (torch.__version__, diffusers.__version__, transformers.__version__) == ('2.6.0+cu124', '0.36.0', '4.51.3')"
+LABEL io.github.aca-lab.tianyi.torch26-diffusers036=1
+
 # Bernini-R supplies its own APG guider for the ComfyUI sampler.
 RUN . /opt/tianyi/video-sources.env \
     && plugin=/opt/tianyi/bernini-r/nodes/ComfyUI-BerniniR && mkdir -p "$plugin" \
