@@ -650,3 +650,13 @@ generates 65 frames for each of the 15 frozen prompts. VBench scores all
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_deepzoom
 ```
+
+### QuantStack LTX-2 Dev Q8_0 on MetaX C500
+
+The evaluator uses the same 15 text prompts and seeds as A100, checks
+that each clip has 33 frames, and averages the 16 VBench video dimensions
+on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/quantstack_ltx2_dev_q8/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model quantstack_ltx2_dev_q8
+```
