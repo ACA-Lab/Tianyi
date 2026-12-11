@@ -1418,3 +1418,11 @@ uses the same 100 prompts and seeds as A100. Both runs scored 0.89375.
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model renderartist_flux_coloring_book
 ```
+
+[Juggernaut Z-Image V1 on C500](../../tianyi/platforms/MUXI_C500/juggernaut_z_image/README.md)
+uses the frozen 100 prompts and seeds with the same ComfyUI workflow as A100.
+C500 scored 0.975.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model juggernaut_z_image
+```
