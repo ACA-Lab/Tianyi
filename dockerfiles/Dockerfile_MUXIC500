@@ -3384,3 +3384,21 @@ RUN root=/opt/tianyi/mocha \
         click==8.5.1 ffmpeg-python==0.2.0 future==1.0.0 \
         opencv-contrib-python-headless==4.11.0.86 platformdirs==4.12.4 \
         python_speech_features==0.6 scenedetect==0.6.6
+
+ARG TRELLIS2_REVISION=75fbf0183001ed9876c8dbb35de6b68552ee08bd
+COPY trellis2-inference.patch trellis2-muxic500.patch /tmp/
+COPY trellis2-muxic500/ /tmp/trellis2-muxic500/
+RUN root=/opt/tianyi/trellis2 \
+    && source="TRELLIS.2-$TRELLIS2_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/microsoft/TRELLIS.2/tar.gz/$TRELLIS2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/trellis2" "$source/o-voxel/o_voxel" \
+    && git -C "$root" apply --unidiff-zero --exclude=trellis2/modules/image_feature_extractor.py /tmp/trellis2-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/trellis2-muxic500.patch \
+    && cp /tmp/trellis2-muxic500/conv_puretorch.py "$root/trellis2/modules/sparse/conv/" \
+    && cp /tmp/trellis2-muxic500/boundary_faces.py "$root/trellis2/representations/mesh/" \
+    && cp /tmp/trellis2-muxic500/_C.py "$root/o-voxel/o_voxel/" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        beautifulsoup4==4.12.3 easydict==1.13 gdown==5.2.0 pysocks==1.7.1 \
+        scipy==1.15.3 soupsieve==2.8.3 trimesh==4.4.9 \
+    && rm -r /tmp/trellis2-muxic500 /tmp/trellis2-inference.patch /tmp/trellis2-muxic500.patch
