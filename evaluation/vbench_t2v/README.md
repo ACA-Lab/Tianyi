@@ -611,3 +611,13 @@ at 832 × 480 and 16 fps. The CPU scorer averages all 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model shotstream
 ```
+
+### LongLive 2.0 5B on C500
+
+The evaluator checks 29-frame outputs for the 15 frozen text prompts and
+averages 16 VBench dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/longlive2_5b/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model longlive2_5b
+```

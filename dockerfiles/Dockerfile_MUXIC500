@@ -2982,3 +2982,17 @@ RUN . /tmp/storymem.env \
         diffusers==0.32.2 transformers==4.45.2 tokenizers==0.20.3 peft==0.14.0 \
         accelerate==1.1.1 decord==0.6.0 \
     && rm /tmp/storymem.env /tmp/storymem-a100.patch /tmp/storymem-muxic500.patch
+
+ARG LONGLIVE_REVISION=6b36d20ec6f7958d29d11a704dfa64611a9f2572
+COPY longlive2-generator.patch /tmp/
+RUN root=/opt/tianyi/longlive2 \
+    && source="LongLive-$LONGLIVE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/LongLive/tar.gz/$LONGLIVE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/configs/inference.yaml" "$source/pipeline" "$source/utils" "$source/wan_5b" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/longlive2-generator.patch \
+    && ln -s /opt/tianyi/nava/torchvision "$root/torchvision" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 ftfy==6.3.1 \
+    && rm /tmp/longlive2-generator.patch
