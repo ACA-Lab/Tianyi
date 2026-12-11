@@ -58,6 +58,7 @@ def main():
             "remade_360_orbit",
             "remade_car_chase",
             "remade_crane_up",
+            "remade_dolly_effect",
             "remade_crush",
             "remade_arc_shot",
             "remade_crash_zoom_in",
@@ -113,6 +114,7 @@ def main():
             "magref_wan21_i2v_q6_k": 17,
             "remade_crane_up": 49,
             "remade_explode": 49,
+            "remade_dolly_effect": 33,
             "remade_inflate": 33,
             "remade_squish": 33,
         }.get(args.model)
@@ -136,6 +138,7 @@ def main():
         "magref_wan21_i2v_q6_k",
         "matrix_game_3",
         "remade_crane_up",
+        "remade_dolly_effect",
         "remade_deflate",
         "remade_inflate",
         "remade_explode",
