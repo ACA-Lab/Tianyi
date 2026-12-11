@@ -17,3 +17,16 @@ To score existing WAV files with the fixture IDs:
 scripts/run_a100.sh a100-cu124-thinksound python -m evaluation.vggsound_thinksound.score \
     --audio-dir outputs/thinksound-vggsound/audio --output outputs/thinksound-vggsound/scores.json
 ```
+
+## MetaX C500
+
+Set `MUXI_RENDER_DEVICE` to the assigned card and use the
+[shared C500 image](../../dockerfiles/Dockerfile_MUXIC500). The same fixture and
+generation settings are used. With both sets of WAV files scored on the CPU,
+C500 measured 0.20125724 and A100 measured 0.20367362.
+
+```sh
+TIANYI_MUXI_PYTHONPATH=/workspace:/opt/tianyi/thinksound:/opt/tianyi/thinksound/deps \
+  bash scripts/run_muxic500.sh -m evaluation.vggsound_thinksound.evaluate_MUXIC500 \
+    --work-dir /outputs/thinksound-vggsound
+```

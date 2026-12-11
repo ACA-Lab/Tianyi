@@ -3160,3 +3160,23 @@ RUN root=/opt/tianyi/freesplatter \
         opencv-python==4.11.0.86 pillow==12.3.0 imageio==2.37.0 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
     && rm /tmp/freesplatter-pose-imports.patch /tmp/freesplatter-muxic500.patch
+
+ARG THINKSOUND_REVISION=4e2cfd57efaaf40c90460d8111b6a3c1e7dfb2f0
+COPY thinksound-inference.patch thinksound-muxic500.patch thinksound-dac-imports.patch /tmp/
+RUN root=/opt/tianyi/thinksound \
+    && source="ThinkSound-$THINKSOUND_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/QwenAudio/ThinkSound/tar.gz/$THINKSOUND_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/README.md" "$source/third_party" \
+            "$source/ThinkSound" "$source/data_utils" "$source/extract_latents.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/thinksound-inference.patch \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/thinksound-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        alias-free-torch==0.0.6 descript-audio-codec==1.0.0 open-clip-torch==2.32.0 \
+        vector-quantize-pytorch==1.9.14 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        timm==1.0.15 ftfy==6.3.1 wcwidth==0.2.13 decord==0.6.0 \
+        pandas==2.0.2 pytz==2026.1.post1 tzdata==2026.1 \
+        soundfile==0.13.1 soxr==0.5.0.post1 cffi==1.17.1 pycparser==2.22 \
+    && ln -s /opt/tianyi/comfyui-0.37/torchaudio /opt/tianyi/comfyui-0.37/torio "$root/deps/" \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/thinksound-dac-imports.patch \
+    && rm /tmp/thinksound-inference.patch /tmp/thinksound-muxic500.patch /tmp/thinksound-dac-imports.patch
