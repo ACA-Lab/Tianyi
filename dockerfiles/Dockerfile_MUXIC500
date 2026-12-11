@@ -3007,3 +3007,19 @@ RUN root=/opt/tianyi/longlive2 \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 ftfy==6.3.1 \
     && rm /tmp/longlive2-generator.patch
+
+ARG NV_GENERATE_REVISION=da438fec6484cdb6f421f8c7051d954ebefff730
+ARG RADIMAGENET_REVISION=0639bcaa1d7ac6a92a2ba1629603cb58da61d6c5
+COPY nv-generate-ixi-fid.patch /tmp/nv-generate-ixi-fid.patch
+RUN root=/opt/tianyi/nv-generate \
+    && source="NV-Generate-CTMR-$NV_GENERATE_REVISION" \
+    && rad="radimagenet-models-$RADIMAGENET_REVISION" \
+    && mkdir -p "$root/radimagenet" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA-Medtech/NV-Generate-CTMR/tar.gz/$NV_GENERATE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/configs" "$source/scripts" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Warvito/radimagenet-models/tar.gz/$RADIMAGENET_REVISION" \
+        | tar xz -C "$root/radimagenet" --strip-components=1 "$rad/LICENSE" "$rad/radimagenet_models" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nv-generate-ixi-fid.patch \
+    && python3 -m pip install --no-deps --target "$root/deps" \
+        monai==1.5.0 nibabel==5.3.2 fire==0.7.1 termcolor==2.5.0 gdown==5.2.0 beautifulsoup4==4.13.4 soupsieve==2.7 PySocks==1.7.1 \
+    && rm /tmp/nv-generate-ixi-fid.patch
