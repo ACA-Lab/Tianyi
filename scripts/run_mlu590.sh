@@ -706,6 +706,13 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --sdxl-wrong-lora)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/cosmos-predict2:/opt/tianyi/qwen-pruning:/workspace)
+        shift
+        ;;
     --sdxl-lora039|--sdxl-lora039-no-tf32|--diffusers039-no-tf32|--emi)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=4
