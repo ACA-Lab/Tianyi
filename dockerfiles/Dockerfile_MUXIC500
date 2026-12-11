@@ -364,6 +364,14 @@ RUN printf '%s  %s\n' dee45967288962430ea987a9d9b3c184825ff080785e549e0d9ea51c13
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/comfyui-0.37 \
     --index-url https://download.pytorch.org/whl/cpu torchaudio==2.8.0+cpu
 
+ADD https://codeload.github.com/neuregex/ComfyUI-BerniniR/tar.gz/1bd2745ad0a5bc0f1e3e17fe12f6dfcdb1a8366a /tmp/bernini-r.tar.gz
+RUN printf '%s  %s\n' d48db50633a3ed300dee80e0b11827ca2d52c89817a29dd0de704004e126aef0 /tmp/bernini-r.tar.gz | sha256sum -c - \
+    && plugin=/opt/tianyi/bernini-r/nodes/ComfyUI-BerniniR \
+    && mkdir -p "$plugin" \
+    && tar -xzf /tmp/bernini-r.tar.gz --strip-components=1 -C "$plugin" --wildcards \
+        '*/LICENSE' '*/__init__.py' '*/nodes.py' '*/bernini' '*/web' \
+    && rm /tmp/bernini-r.tar.gz
+
 ARG LINGBOT_COMFY_REVISION=731856c050fb097101030cf467b59f11d43ca015
 RUN nodes=/opt/ComfyUI-0.37/custom_nodes \
     && curl -fsSL --retry 3 "https://codeload.github.com/RealRebelAI/ComfyUI_Rebels_LingBot/tar.gz/$LINGBOT_COMFY_REVISION" -o /tmp/lingbot-comfy.tar.gz \
