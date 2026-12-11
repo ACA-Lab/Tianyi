@@ -702,3 +702,14 @@ evaluator gave **0.848404** on C500 and **0.848650** on A100.
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_arcshot
 ```
+
+### Wan 2.2 I2Pee V4 on C500
+
+The evaluator generates 81 frames per clip at 480 × 832 and 16 fps from the
+15 frozen reference images and prompts, then scores all ten VBench I2V
+dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan22_i2pee_v4/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2pee_v4
+```

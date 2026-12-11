@@ -30,5 +30,7 @@
     }
   ],
   "custom_nodes": "wan22_i2pee_v4/nodes",
-  "server_args": []
+  "server_args": [],
+  "vbench_i2v_expected_frames": 81,
+  "vbench_i2v_score_device": "cpu"
 }

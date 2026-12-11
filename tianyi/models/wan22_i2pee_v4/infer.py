@@ -33,7 +33,7 @@ def encode_frames(files, output):
     write_video(frames(), output, fps=16)
 
 
-if __name__ == "__main__":
+def main(extra_server_args=()):
     run_image_workflow(
         MODEL_DIR,
         __doc__,
@@ -43,4 +43,10 @@ if __name__ == "__main__":
         seed_nodes=("400",),
         save_node="403",
         encode=encode_frames,
+        copy_input=True,
+        extra_server_args=extra_server_args,
     )
+
+
+if __name__ == "__main__":
+    main()
