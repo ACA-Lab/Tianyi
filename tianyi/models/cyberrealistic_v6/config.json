@@ -11,5 +11,30 @@
     "num_inference_steps": 50,
     "guidance_scale": 7.5,
     "negative_prompt": ""
+  },
+  "clip": {
+    "repo_id": "black-forest-labs/FLUX.1-Kontext-dev",
+    "revision": "5c690de7673c75afa6fa81d0f5f198216f088d33",
+    "files": {
+      "text_encoder/config.json": "1178c969299d9896cc4a00fac39675907ac0fd23e2181675f95ccd36dd961b15",
+      "text_encoder/model.safetensors": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+      "tokenizer/tokenizer_config.json": "42f7827770491fb6c61962b9be49cb0552a93c17140d74098631861d90d5fd0c",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    }
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "trained_betas": null,
+    "skip_prk_steps": true,
+    "set_alpha_to_one": false,
+    "prediction_type": "epsilon",
+    "timestep_spacing": "leading",
+    "steps_offset": 1,
+    "clip_sample": false
   }
 }
