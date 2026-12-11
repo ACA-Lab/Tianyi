@@ -429,6 +429,15 @@ mkdir /opt/tianyi/imgedit-native \
     && ln -s /opt/tianyi/imgedit/qwen_vl_utils* /opt/tianyi/imgedit-native/
 )
 INSTALL
+RUN . /tmp/model-sources.env \
+    && source="https://raw.githubusercontent.com/initml/diffusers/$FLASH_SD3_REV" \
+    && schedulers=/opt/tianyi/imgedit/diffusers/schedulers \
+    && file="$schedulers/scheduling_flash_flow_match_euler_discrete.py" \
+    && curl -fsSL --retry 3 "$source/src/diffusers/schedulers/scheduling_flash_flow_match_euler_discrete.py" -o "$file" \
+    && printf '%s  %s\n' 247ac5b1d486a1d7f9cfc2c2d107a649252e529e51bf40e25c4e87e7e0988e1c "$file" | sha256sum -c - \
+    && mkdir -p /opt/tianyi/flash-sd3 \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o /opt/tianyi/flash-sd3/LICENSE
+
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux2 \
         accelerate==1.15.0 peft==0.21.0 transformers==4.56.0 tokenizers==0.22.1 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/flux2-kv \
