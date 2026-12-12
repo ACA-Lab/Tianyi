@@ -2901,6 +2901,25 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --ffmpeg44)
+        devices=()
+        runtime=(--entrypoint /opt/tianyi/ffmpeg44/bin/ffmpeg)
+        shift
+        ;;
+    --flashportrait)
+        second=${MLU_CARD2:-1}
+        if [ "$card" = "$second" ]; then
+            echo "FlashPortrait requires two different MLU cards" >&2
+            exit 2
+        fi
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            --device "/dev/cambricon_dev$second:/dev/cambricon_dev1"
+            --device "/dev/cambricon_ipcm$second:/dev/cambricon_ipcm1"
+            -e MLU_VISIBLE_DEVICES=0,1 -e OMP_NUM_THREADS=1 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/flashportrait:/opt/tianyi/flashportrait/deps:/workspace)
+        shift
+        ;;
     --windowseat)
         second=${MLU_CARD2:-1}
         if [ "$card" = "$second" ]; then

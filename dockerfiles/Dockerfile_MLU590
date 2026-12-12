@@ -4088,6 +4088,23 @@ RUN --mount=type=bind,source=voxtell_MLU590.patch,target=/tmp/voxtell_MLU590.pat
     && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/voxtell_MLU590.patch \
     && PYTHONPATH="$root/deps" "$MLU_PYTHON" -c 'from voxtell.inference.predictor import VoxTellPredictor; from rt_utils import RTStructBuilder'
 
+ARG FLASHPORTRAIT_REVISION=32f01e74d031f9e616a594369931d3712f7de6d9
+RUN --mount=type=bind,source=flashportrait-a100.patch,target=/tmp/flashportrait-a100.patch \
+    --mount=type=bind,source=flashportrait_MLU590.patch,target=/tmp/flashportrait_MLU590.patch \
+    root=/opt/tianyi/flashportrait && source="FlashPortrait-$FLASHPORTRAIT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Francis-Rings/FlashPortrait/tar.gz/$FLASHPORTRAIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            "$source/LICENSE" "$source/infer.py" "$source/wan/*.py" "$source/config/wan2.1/wan_civitai.yaml" \
+    && find "$root" -name '*.py' -exec sed -i 's/\r$//' {} + \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/flashportrait-a100.patch \
+    && sed -i 's/^    $//' "$root/infer.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/flashportrait_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.38.0 peft==0.20.0 transformers==4.57.1 ftfy==6.3.1 \
+        onnx==1.17.0 onnx2torch==1.5.15 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0
+
 ARG COINTERACT_REVISION=8858e65e93d68f59c1bbb384720e4ff250b1b978
 RUN --mount=type=bind,source=cointeract-cpu-offload.patch,target=/tmp/cointeract-cpu-offload.patch \
     --mount=type=bind,source=cointeract_MLU590.patch,target=/tmp/cointeract_MLU590.patch \

@@ -1,0 +1,238 @@
+--- a/infer.py
++++ b/infer.py
+@@ -6,0 +7,4 @@
++sys.modules.update(transformer_engine=None, deepspeed=None, xformers=None)
++from tianyi.platforms.MLU_590.precision import set_precision
++
++set_precision()
+@@ -33 +36,0 @@
+-from xfuser.core.distributed import (get_sequence_parallel_rank, get_sequence_parallel_world_size, get_sp_group, get_world_group, init_distributed_environment, initialize_model_parallel)
+@@ -153,16 +155,0 @@
+-    try:
+-        import xfuser
+-        from xfuser.core.distributed import (get_sequence_parallel_rank,
+-                                             get_sequence_parallel_world_size,
+-                                             get_sp_group, get_world_group,
+-                                            init_distributed_environment,
+-                                            initialize_model_parallel)
+-        from xfuser.core.long_ctx_attention import xFuserLongContextAttention
+-    except Exception as ex:
+-        get_sequence_parallel_world_size = None
+-        get_sequence_parallel_rank = None
+-        xFuserLongContextAttention = None
+-        get_sp_group = None
+-        get_world_group = None
+-        init_distributed_environment = None
+-        initialize_model_parallel = None
+@@ -170 +157 @@
+-        backend="nccl",
++        backend="cncl",
+@@ -176,5 +163,2 @@
+-    init_distributed_environment(rank=dist.get_rank(), world_size=dist.get_world_size())
+-    initialize_model_parallel(sequence_parallel_degree=dist.get_world_size(), ring_degree=ring_degree, ulysses_degree=ulysses_degree)
+-    device = torch.device(f"cuda:{get_world_group().local_rank}")
+-    print('rank=%d device=%s' % (get_world_group().rank, str(device)))
+-
++    torch.mlu.set_device(local_rank)
++    device = torch.device(f"mlu:{local_rank}")
+@@ -182,3 +166,2 @@
+-    device = "cuda"
+-
+-# device = set_multi_gpus_devices(ulysses_degree, ring_degree)
++    raise RuntimeError("FlashPortrait requires two MLU590 cards")
++
+@@ -352 +335 @@
+-def get_emo_feature(video_path, face_aligner, pd_fpg_motion, device=torch.device("cuda")):
++def get_emo_feature(video_path, face_aligner, pd_fpg_motion, device):
+@@ -434,2 +417 @@
+-    if not os.path.exists(save_path):
+-        os.makedirs(save_path, exist_ok=True)
++    os.makedirs(save_path, exist_ok=True)
+@@ -452,2 +434 @@
+-    if not os.path.exists(save_path):
+-        os.makedirs(save_path, exist_ok=True)
++    os.makedirs(save_path, exist_ok=True)
+@@ -460,8 +441 @@
+-if ulysses_degree * ring_degree > 1:
+-    import torch.distributed as dist
+-    if dist.get_rank() == 0:
+-        # save_results()
+-        simple_save_video()
+-else:
+-    # save_results()
+-
++if dist.get_rank() == 0:
+@@ -468,0 +443,3 @@
++
++dist.barrier()
++dist.destroy_process_group()
+--- a/wan/dist/fuser.py
++++ b/wan/dist/fuser.py
+@@ -6,29 +6,5 @@
+-try:
+-    # The pai_fuser is an internally developed acceleration package, which can be used on PAI.
+-    if importlib.util.find_spec("paifuser") is not None:
+-        import paifuser
+-        from paifuser.xfuser.core.distributed import (
+-            get_sequence_parallel_rank, get_sequence_parallel_world_size,
+-            get_sp_group, get_world_group, init_distributed_environment,
+-            initialize_model_parallel, model_parallel_is_initialized)
+-        from paifuser.xfuser.core.long_ctx_attention import \
+-            xFuserLongContextAttention
+-        print("Import PAI DiT Turbo")
+-    else:
+-        import xfuser
+-        from xfuser.core.distributed import (get_sequence_parallel_rank,
+-                                             get_sequence_parallel_world_size,
+-                                             get_sp_group, get_world_group,
+-                                             init_distributed_environment,
+-                                             initialize_model_parallel,
+-                                             model_parallel_is_initialized)
+-        from xfuser.core.long_ctx_attention import xFuserLongContextAttention
+-        print("Xfuser import sucessful")
+-except Exception as ex:
+-    get_sequence_parallel_world_size = None
+-    get_sequence_parallel_rank = None
+-    xFuserLongContextAttention = None
+-    get_sp_group = None
+-    get_world_group = None
+-    init_distributed_environment = None
+-    initialize_model_parallel = None
++from tianyi.platforms.MLU_590.flashportrait.parallel import (
++    get_sequence_parallel_rank, get_sequence_parallel_world_size, get_sp_group,
++    get_world_group, init_distributed_environment, initialize_model_parallel,
++    model_parallel_is_initialized, xFuserLongContextAttention,
++)
+--- a/wan/dist/wan_xfuser.py
++++ b/wan/dist/wan_xfuser.py
+@@ -2 +2 @@
+-import torch.cuda.amp as amp
++from functools import lru_cache
+@@ -7,0 +8,5 @@
++
++
++@lru_cache(maxsize=1)
++def host_freqs(freqs, version):
++    return freqs.detach().cpu().clone()
+@@ -22 +27 @@
+-@amp.autocast(enabled=False)
++@torch.autocast(device_type="mlu", enabled=False)
+@@ -29,0 +35,3 @@
++    # Keep the complex128 rotary product on CPU until the BF16 cast.
++    x = x.cpu()
++    freqs = host_freqs(freqs, freqs._version)
+@@ -78,2 +86,3 @@
+-    def half(x):
+-        return x if x.dtype in half_dtypes else x.to(dtype)
++    def half(t):
++        t = t if t.dtype in half_dtypes else t.to(dtype)
++        return t.to(x.device)
+@@ -113 +122 @@
+-@amp.autocast(enabled=False)
++@torch.autocast(device_type="mlu", enabled=False)
+--- a/wan/models/attention_utils.py
++++ b/wan/models/attention_utils.py
+@@ -4,0 +5 @@
++
+@@ -168,0 +170,19 @@
++    if q.device.type == 'mlu':
++        if any(t.device.type != 'mlu' for t in (k, v)):
++            raise RuntimeError('FlashPortrait Q/K/V must all be on MLU')
++        if window_size != (-1, -1):
++            raise RuntimeError('FlashPortrait MLU path does not support windowed attention')
++        if q_scale is not None:
++            q = q * q_scale
++        if q_lens is not None or k_lens is not None:
++            if q.size(0) != 1 or k.size(0) != 1:
++                raise RuntimeError('Variable-length MLU attention requires batch size one')
++            q_len = int(q_lens[0]) if q_lens is not None else q.size(1)
++            k_len = int(k_lens[0]) if k_lens is not None else k.size(1)
++            if q_len != q.size(1) or k_len != k.size(1):
++                raise RuntimeError('Padded variable-length MLU attention needs explicit masking')
++        out = torch.nn.functional.scaled_dot_product_attention(
++            q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2),
++            attn_mask=attn_mask, dropout_p=dropout_p, is_causal=causal,
++            scale=softmax_scale)
++        return out.transpose(1, 2).contiguous()
+--- a/wan/models/face_utils.py
++++ b/wan/models/face_utils.py
+@@ -6,2 +6 @@
+-import onnx
+-import onnxruntime
++from tianyi.platforms.MLU_590.flashportrait.face import FaceSession
+@@ -10,28 +9,2 @@
+-def create_onnx_session(onnx_path, gpu_id=None) -> onnxruntime.InferenceSession:
+-    start = time.perf_counter()
+-    onnx_model = onnx.load(onnx_path)
+-    onnx.checker.check_model(onnx_model)
+-    providers = (
+-        [
+-            (
+-                "CUDAExecutionProvider",
+-                {
+-                    "device_id": int(gpu_id),
+-                    "arena_extend_strategy": "kNextPowerOfTwo",
+-                    "cudnn_conv_algo_search": "EXHAUSTIVE",
+-                    "do_copy_in_default_stream": True,
+-                },
+-            ),
+-            "CPUExecutionProvider",
+-        ]
+-        if (gpu_id is not None and gpu_id >= 0)
+-        else ["CPUExecutionProvider"]
+-    )
+-
+-    sess = onnxruntime.InferenceSession(onnx_path, providers=providers)
+-    print(
+-        "create onnx session cost: {:.3f}s. {}".format(
+-            time.perf_counter() - start, onnx_path
+-        )
+-    )
+-    return sess
++def create_onnx_session(onnx_path, gpu_id=None):
++    return FaceSession(onnx_path)
+--- a/wan/models/wan_image_encoder.py
++++ b/wan/models/wan_image_encoder.py
+@@ -526 +526 @@
+-        with torch.cuda.amp.autocast(dtype=self.dtype):
++        with torch.autocast(device_type='mlu', dtype=self.dtype):
+--- a/wan/models/wan_transformer3d.py
++++ b/wan/models/wan_transformer3d.py
+@@ -14 +13,0 @@
+-import torch.cuda.amp as amp
+@@ -35 +34,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.to(device="cpu", dtype=torch.float64)
+@@ -41,4 +41,4 @@
+-    return x
+-
+-
+-@amp.autocast(enabled=False)
++    return x.float().to(device)
++
++
++@torch.autocast(device_type="mlu", enabled=False)
+@@ -56 +56 @@
+-@amp.autocast(enabled=False)
++@torch.autocast(device_type="mlu", enabled=False)
+@@ -135 +135 @@
+-@amp.autocast(enabled=False)
++@torch.autocast(device_type="mlu", enabled=False)
+@@ -959 +959 @@
+-        with amp.autocast(dtype=torch.float32):
++        with torch.autocast(device_type="mlu", dtype=torch.float32):
+--- a/wan/pipeline/pipeline_wan_long.py
++++ b/wan/pipeline/pipeline_wan_long.py
+@@ -759 +759 @@
+-                    with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                    with torch.autocast(device_type='mlu', dtype=weight_dtype):
+@@ -772 +772 @@
+-                        torch.cuda.empty_cache()
++                        torch.mlu.empty_cache()
+@@ -820 +820 @@
+-                    torch.cuda.empty_cache()
++                    torch.mlu.empty_cache()
+@@ -842 +842 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
