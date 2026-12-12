@@ -1584,3 +1584,15 @@ means of **0.275** on C500 and **0.2875** on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chinese_style_sd2_v0_1
 ```
+
+### PRX 1024 T2I Beta on MetaX C500
+
+The [PRX 1024 T2I Beta runner](../../tianyi/platforms/MUXI_C500/prx_1024_t2i_beta/README.md)
+uses the first 100 prompts with device seeds 42–141.
+Both platforms scored 79/80 for single objects. C500 scored 17/20 for
+two objects and A100 scored 18/20. The category means were **0.91875**
+on C500 and **0.94375** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model prx_1024_t2i_beta
+```
