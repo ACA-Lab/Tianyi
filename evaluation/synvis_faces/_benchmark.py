@@ -12,7 +12,7 @@ def prepare(count, config_file, output):
     config = json.loads(config_file.read_text())
     rubric = {
         "text": config.get("rubric")
-        or config_file.with_name("synvis_rubric.txt").read_text(),
+        or config_file.with_name("synvis_rubric.txt").read_text().removesuffix("\n"),
         "labels": config["labels"],
     }
     inputs = output / "inputs"
