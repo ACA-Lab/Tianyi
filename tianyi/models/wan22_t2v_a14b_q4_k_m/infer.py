@@ -12,4 +12,5 @@ if __name__ == "__main__":
         seed_nodes=("10",),
         seed_field="noise_seed",
         save_node="14",
+        server_module="tianyi.models.wan_comfy_server",
     )
