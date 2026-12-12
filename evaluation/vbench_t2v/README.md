@@ -45,6 +45,17 @@ on the same 15 prompts with 24 frames per clip.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model zeroscope_v2_576w
 ```
 
+[VDO Animov 512x](../../tianyi/platforms/MUXI_C500/vdo_animov_512x/README.md)
+generates eight frames at 8 fps for each of the 15 original prompts.
+C500 scores all 16 dimensions on CPU and encodes background features
+one frame at a time. To rescore on A100 with the same settings, temporarily
+set `"vbench_score_device": "cpu"` and `"vbench_background_frame_batch": 1`
+in the [A100 configuration](../../tianyi/models/vdo_animov_512x/config.json).
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model vdo_animov_512x
+```
+
 Wan2.1 T2V 1.3B uses the 15 expanded prompts recorded by the A100 run. The VBench judges use the original prompts and check all 81 frames per clip. [Expanded prompts](wan21_expanded_prompts.json)
 
 ```sh
