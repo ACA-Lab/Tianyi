@@ -45,6 +45,7 @@ def main():
             "anything_preservation",
             "anything_v3",
             "anything_v3_1",
+            "anything_v3_xiaolxl",
             "anything_v4_5",
             "anything_v5",
             "aom3_hll4_final",
@@ -605,6 +606,7 @@ def evaluate(
     score_on_gpu = model in (
         "ideogram_4_arcane_lora",
         "analog_diffusion",
+        "anything_v3_xiaolxl",
         "artstation_diffusion",
         "china_chic_illustration",
         "little_step_mix_v1",

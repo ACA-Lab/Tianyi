@@ -1529,3 +1529,14 @@ giving a mean category accuracy of **0.700**.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xynon_experimental12b
 ```
+
+### Anything V3.0 from xiaolxl on MetaX C500
+
+Use [anything_v3_xiaolxl](../../tianyi/platforms/MUXI_C500/anything_v3_xiaolxl/README.md)
+to select the checkpoint from the xiaolxl collection. On GenEval, both
+platforms scored 76/80 on single objects. C500 scored 9/20 on two objects
+and A100 scored 10/20, for category means of **0.700** and **0.725**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v3_xiaolxl
+```
