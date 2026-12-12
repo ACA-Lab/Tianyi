@@ -11,3 +11,29 @@ For depth conditioning, DPT-Hybrid MiDaS processes each original RGB photograph.
 ```sh
 python3 evaluation/coco_person_control/evaluate.py --model diffusers_canny_sdxl
 ```
+
+## ZoeDepth ControlNet SDXL on MetaX C500
+
+Reuse the `conditions/` directory from the [A100 evaluation](../../tianyi/models/diffusers_zoe_depth_sdxl/README.md)
+or prepare just the depth maps on an A100 host.
+
+```sh
+python3 -m evaluation.coco_person_control.evaluate_MUXIC500 \
+  --model diffusers_zoe_depth_sdxl --prepare-only
+```
+
+The A100 image downloads the COCO validation inputs and the
+[ZoeDepth NK checkpoint](https://github.com/isl-org/ZoeDepth/releases/tag/v1.0).
+It applies the reversed grayscale palette and resizes each RGB map to
+768 × 576 with Lanczos. Share `outputs/diffusers_zoe_depth_sdxl/coco_person_control/conditions/`
+with the [C500 host](../../tianyi/platforms/MUXI_C500/diffusers_zoe_depth_sdxl/README.md).
+
+```sh
+python3 -m evaluation.coco_person_control.evaluate_MUXIC500 \
+  --model diffusers_zoe_depth_sdxl --conditions-dir /path/to/conditions
+```
+
+C500 reads all 100 maps unchanged and uses the same COCO captions and seeds
+as A100. The mean CLIP-L/14 cosine was **0.26404** on C500 and **0.25768** on
+A100. Both runs included the same 22 all-zero maps. This score measures
+caption alignment only.
