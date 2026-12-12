@@ -1573,3 +1573,14 @@ were **0.675** on C500 and **0.66875** on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model karlo_v1_alpha
 ```
+
+### Midu Chinese Style SD 2 v0.1 on MetaX C500
+
+The [Midu runner](../../tianyi/platforms/MUXI_C500/chinese_style_sd2_v0_1/README.md)
+uses the original English prompts. C500 scored 40/80 for single objects
+and A100 scored 42/80. Both scored 1/20 for two objects, giving category
+means of **0.275** on C500 and **0.2875** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chinese_style_sd2_v0_1
+```
