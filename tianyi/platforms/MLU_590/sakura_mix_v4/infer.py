@@ -1,20 +1,27 @@
-"""Run SakuraMix v4 on MLU590."""
+"""Generate images with SakuraMix v4 on MLU590."""
 
-from functools import partial
+import sys
 from pathlib import Path
 
-import torch_mlu  # noqa: F401
-from diffusers import PNDMScheduler
-
-from tianyi.models.stable_diffusion import load_embedded_single_file
 from tianyi.models.text_to_image import run_cli
 
-if __name__ == "__main__":
-    models = Path(__file__).resolve().parents[3] / "models"
-    load = partial(
-        load_embedded_single_file,
-        scheduler_class=PNDMScheduler,
-        upcast_vae=False,
-        device="mlu:0",
+CONFIG = Path(__file__).resolve().parents[3] / "models/sakura_mix_v4/config.json"
+
+
+def load_pipeline(config):
+    for module in ("deepspeed", "xformers", "transformer_engine"):
+        sys.modules[module] = None
+
+    from diffusers import DDIMScheduler
+
+    from tianyi.models.stable_diffusion import load_embedded_single_file
+    from tianyi.platforms.MLU_590.precision import set_precision
+
+    set_precision()
+    return load_embedded_single_file(
+        config, scheduler_class=DDIMScheduler, upcast_vae=False, device="mlu:0"
     )
-    run_cli(load, models / "sakura_mix_v4" / "config.json", __doc__)
+
+
+if __name__ == "__main__":
+    run_cli(load_pipeline, CONFIG, __doc__)
