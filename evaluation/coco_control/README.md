@@ -9,3 +9,11 @@ python3 evaluation/coco_control/evaluate.py --model controlnet_v11p_sd15_canny
 ```
 
 The command writes the 25 conditions, requests, generated images, individual scores and mean under `outputs/<model>/coco_control25/`. For inference on your own edge map, run the model’s `run.sh` using `--image`, `--prompt`, `--seed` and `--output`.
+
+## MetaX C500
+
+The C500 runner prepares the same 25 COCO photographs and captions, generates one image per condition, then scores the saved images on CPU. Each device generator uses seed 42 plus the original sample index. Use `--score-only` to reuse the requests, conditions and generated images in `outputs/<model>/coco_control25_muxic500/`.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_v11p_sd15_canny
+```

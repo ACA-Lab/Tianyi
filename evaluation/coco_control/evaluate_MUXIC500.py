@@ -1,0 +1,44 @@
+"""Evaluate MetaX C500 ControlNet outputs on the COCO val2014 subset."""
+
+import argparse
+import os
+import subprocess
+from pathlib import Path
+
+from evaluation.coco_control.evaluate import ROOT
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--model", required=True, choices=("controlnet_v11p_sd15_canny",)
+    )
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--score-only", action="store_true")
+    args = parser.parse_args()
+
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / "coco_control25_muxic500"
+    )
+    env = {
+        **os.environ,
+        "TIANYI_OUTPUT_DIR": str(output.resolve()),
+        "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/sd15-controlnet",
+    }
+    benchmark = [
+        ROOT / "scripts/run_muxic500.sh",
+        "--cpu",
+        "-m",
+        "evaluation.coco_control._benchmark",
+    ]
+    if not args.score_only:
+        subprocess.run([*benchmark, "prepare", args.model], check=True, env=env)
+        launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
+        subprocess.run(
+            [launcher, "--requests", "/outputs/requests.jsonl"], check=True, env=env
+        )
+    subprocess.run([*benchmark, "score", args.model], check=True, env=env)
+
+
+if __name__ == "__main__":
+    main()

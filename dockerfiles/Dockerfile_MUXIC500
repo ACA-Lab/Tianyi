@@ -142,6 +142,8 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/transfo
     accelerate==1.15.0 huggingface-hub==0.36.2 peft==0.21.0 \
     tokenizers==0.21.4 transformers==4.51.3 \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lcm-sdxl safetensors==0.8.0
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sd15-controlnet \
+    diffusers==0.30.2 numpy==1.26.4 opencv-python-headless==4.9.0.80 pillow==11.3.0
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdxl-lora-legacy \
     diffusers==0.30.3 huggingface-hub==0.36.0 peft==0.13.2 \
     tokenizers==0.20.3 transformers==4.46.3
