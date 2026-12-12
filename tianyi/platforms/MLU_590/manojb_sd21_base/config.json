@@ -1,33 +1,3 @@
 {
-  "checkpoint": {
-    "repo_id": "Manojb/stable-diffusion-2-1-base",
-    "revision": "0094d483a120f3f33dafbd187ea4aa60d10de75c"
-  },
-  "component_files": [
-    "feature_extractor/preprocessor_config.json",
-    "scheduler/scheduler_config.json",
-    "text_encoder/config.json",
-    "text_encoder/model.safetensors",
-    "tokenizer/merges.txt",
-    "tokenizer/special_tokens_map.json",
-    "tokenizer/tokenizer_config.json",
-    "tokenizer/vocab.json",
-    "unet/config.json",
-    "unet/diffusion_pytorch_model.safetensors",
-    "vae/config.json",
-    "vae/diffusion_pytorch_model.safetensors"
-  ],
-  "load_options": {
-    "safety_checker": null,
-    "requires_safety_checker": false,
-    "use_safetensors": true
-  },
-  "sampling": {
-    "generator_device": "cpu",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
-    "negative_prompt": ""
-  }
+  "geneval_device": "cpu"
 }

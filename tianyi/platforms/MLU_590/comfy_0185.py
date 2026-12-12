@@ -56,7 +56,7 @@ def generate(
     for folder in model_folders:
         folder_paths.folder_names_and_paths[folder] = (
             [str(work / "models" / folder)],
-            {".safetensors"},
+            {".ckpt", ".safetensors"},
         )
     asyncio.run(nodes.init_extra_nodes(init_custom_nodes=False, init_api_nodes=False))
     configure()
