@@ -11,13 +11,17 @@ from evaluation.clean_fid.evaluate import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/pokemon_ddpm_32"
+        "--model",
+        choices=("pokemon_ddpm_32", "pokemon_ddpm_64"),
+        default="pokemon_ddpm_32",
     )
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(args.output_dir.resolve())}
+    output = args.output_dir or ROOT / "outputs" / args.model
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     subprocess.run(
         [
-            ROOT / "tianyi/platforms/MUXI_C500/pokemon_ddpm_32/run.sh",
+            ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh",
             "--count",
             "100",
             "--seed",
@@ -34,7 +38,7 @@ def main():
             "--cpu",
             "-m",
             "evaluation.pokemon_genix._score",
-            "tianyi/models/pokemon_ddpm_32/config.json",
+            f"tianyi/models/{args.model}/config.json",
         ],
         env={**env, "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/clean-fid"},
         check=True,
