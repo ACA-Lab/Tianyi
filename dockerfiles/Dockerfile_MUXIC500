@@ -509,6 +509,12 @@ RUN source=https://raw.githubusercontent.com/nftblackmagic/catvton-flux/59dd1653
 
 COPY diffree-c500.patch model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
+    && mkdir -p /opt/tianyi/controlnet-tile \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$TILE_DIFFUSERS_REV/examples/community/stable_diffusion_controlnet_img2img.py" \
+        -o /opt/tianyi/controlnet-tile/stable_diffusion_controlnet_img2img.py \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$TILE_DIFFUSERS_REV/LICENSE" -o /opt/tianyi/controlnet-tile/LICENSE
+
+RUN . /tmp/model-sources.env \
     && mkdir -p /opt/tianyi/genforce \
     && curl -fsSL "https://codeload.github.com/genforce/genforce/tar.gz/${GENFORCE_COMMIT}" -o /tmp/genforce.tar.gz \
     && tar -xzf /tmp/genforce.tar.gz --strip-components=1 -C /opt/tianyi/genforce \

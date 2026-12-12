@@ -108,6 +108,15 @@ Run [FLUX.1 Fill Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_fill_dev/RE
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_fill_dev
 ```
 
+[ControlNet 1.1 Tile on C500](../../tianyi/platforms/MUXI_C500/controlnet_sd15_tile/README.md)
+uses one source image for both the initial latent and the ControlNet condition.
+On 50 edits the normalized ImgEdit Judge scores were **0.550** on C500 and
+**0.532** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model controlnet_sd15_tile
+```
+
 [ControlNet 1.1 InstructPix2Pix on C500](../../tianyi/platforms/MUXI_C500/controlnet_sd15_instructpix2pix/README.md) conditions on the complete 512 × 512 RGB image. ImgEdit Judge scores all 50 edits with the same slow image processor as A100, BF16 and FlashAttention 2.
 
 ```sh
