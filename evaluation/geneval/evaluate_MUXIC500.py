@@ -748,6 +748,7 @@ def evaluate(
         "cosmos_predict2_14b_t2i",
         "flux_white_background",
         "flux_dev_scaled_fp8",
+        "valorant_diffusion",
         "stable_diffusion_v1_1",
         "sdxl_tensorrt",
         "anireal",

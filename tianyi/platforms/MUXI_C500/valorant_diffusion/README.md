@@ -13,7 +13,7 @@ bash tianyi/platforms/MUXI_C500/valorant_diffusion/run.sh \
 
 ## Evaluation
 
-The 100-prompt GenEval acceptance run scored **0.68750** on C500 and **0.70625** on A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+The C500 detector scored 78 of 80 single-object prompts and 8 of 20 two-object prompts as correct. The mean of the category scores was **0.68750** on C500 and **0.70625** on A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model valorant_diffusion

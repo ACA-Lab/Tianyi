@@ -65,6 +65,12 @@ of the two category accuracies was **0.90**.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v3_0
 ~~~
 
+[Valorant Diffusion](../../tianyi/platforms/MUXI_C500/valorant_diffusion/README.md) uses CPU seeds 42–141 for the first 100 prompts and runs the GenEval detector on C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model valorant_diffusion
+```
+
 Stable Diffusion v1.4 Original uses 50 PLMS steps on both platforms.
 The evaluator runs the same 100 prompts and seeds.
 [Stable Diffusion v1.4 inference](../../tianyi/platforms/MUXI_C500/sd_v1_4_original/README.md)
@@ -1229,7 +1235,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_bas
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model toonimies_2_5d
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model valorant_diffusion
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bad_artist
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model yuzu_lemon_chai_latte_v9_5
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model holodayo_xl_2_1
