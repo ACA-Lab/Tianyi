@@ -54,6 +54,16 @@ over valid pixels and averages the scores of the 25 COCO pairs.
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_normalbae_coco25
 ```
 
+[FLUX.1-dev Surface Normals on C500](../../tianyi/platforms/MUXI_C500/flux_surface_normals_controlnet/README.md)
+uses the same detector on ten evenly spaced photos from this subset.
+The seed is 42 plus the original sample index. Mean cosine similarity was
+**0.866872** on C500 and **0.881745** on A100. This measures agreement
+between the detector's estimates on the two images.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model flux_surface_normals_controlnet
+```
+
 ### DPT surface normals
 
 [ControlNet Normal on C500](../../tianyi/platforms/MUXI_C500/sd_controlnet_normal_coco25/README.md)

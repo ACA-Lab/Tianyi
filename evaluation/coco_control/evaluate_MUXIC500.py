@@ -30,6 +30,7 @@ def main():
             "controlnet_sd15_scribble_coco25",
             "controlnet_sd15_softedge_coco25",
             "controlnet_sd15_shuffle_coco25",
+            "flux_surface_normals_controlnet",
             "sdxl_dexined_controlnet",
         ),
     )
@@ -40,7 +41,12 @@ def main():
     config = ROOT / "tianyi/models" / args.model / "config.json"
     settings = json.loads(config.read_text())
     dataset = settings.get("condition_dataset", "coco_control")
-    output = args.output_dir or ROOT / "outputs" / args.model / f"{dataset}25_muxic500"
+    count = (
+        len(settings["condition_indices"]) if "condition_indices" in settings else 25
+    )
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / f"{dataset}{count}_muxic500"
+    )
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
