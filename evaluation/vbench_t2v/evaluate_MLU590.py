@@ -115,6 +115,7 @@ RUNTIMES = {
     "wan22_scat_t2v": "--vbench-t2v",
     "wan22_t2v_a14b": "--vbench-t2v",
     "wan22_t2v_a14b_q3_k_s": "--vbench-t2v",
+    "wan22_t2v_a14b_q4_k_m": "--vbench-t2v",
     "wan22_ti2v_5b": "--vbench-cpu",
     "zai_cogvideox_2b": "--vbench-cpu",
     "zai_cogvideox_5b": "--vbench-cpu",

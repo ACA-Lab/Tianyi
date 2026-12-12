@@ -1,4 +1,4 @@
-"""Run the Wan2.1 Q6_K workflows with full-sequence attention on MLU590."""
+"""Run the Wan GGUF workflows with full-sequence attention on MLU590."""
 
 import torch
 from torch.nn.attention import SDPBackend, sdpa_kernel
@@ -8,8 +8,12 @@ from tianyi.platforms.MLU_590.comfy_unipc import install, solve_on_cpu
 from tianyi.platforms.MLU_590.comfy_z_image_server import run
 from tianyi.platforms.MLU_590.wan14b_t2v_fusionix_fp16.server import enable_mlu_streams
 
-# 21 latent frames with 2 × 2 patches at 1024 × 576 and 1280 × 720.
-SELF_ATTENTION_SHAPES = {(1, 40, 21 * 36 * 64, 128), (1, 40, 21 * 45 * 80, 128)}
+# Each latent frame contributes one token per 2 × 2 patch.
+SELF_ATTENTION_SHAPES = {
+    (1, 40, 21 * 36 * 64, 128),
+    (1, 40, 21 * 45 * 80, 128),
+    (2, 40, 15 * 44 * 80, 128),
+}
 
 
 def prepare_server(work, config):
