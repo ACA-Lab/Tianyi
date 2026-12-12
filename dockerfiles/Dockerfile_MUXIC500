@@ -1277,7 +1277,7 @@ RUN . /tmp/model-sources.env \
     && rm /tmp/spandrel.tgz /tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/spandrel042 spandrel==0.4.2
 
-COPY model-sources.env sana-c500-imports.patch /tmp/
+COPY model-sources.env sana-c500-imports.patch sana-wm-a100.patch sana-wm-c500.patch /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/sana && deps=/opt/tianyi/sana-deps && mkdir -p "$root" "$deps" \
     && curl -fsSL "https://codeload.github.com/NVlabs/Sana/tar.gz/$SANA_IMAGE_REVISION" -o /tmp/sana.tgz \
@@ -1296,7 +1296,20 @@ RUN . /tmp/model-sources.env \
         platformdirs==4.11.11 tomli==2.4.1 termcolor==2.5.0 pytz==2026.3.post1 imageio==2.37.0 \
         huggingface-hub==1.5.0 hf-xet==1.2.0 \
         'triton @ https://files.pythonhosted.org/packages/01/65/3ffa90e158a2c82f0716eee8d26a725d241549b7d7aaf7e4f44ac03ebd89/triton-3.2.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl#sha256=b3e54983cd51875855da7c68ec05c05cf8bb08df361b1d5b69e05e40b0c9bd62' \
-    && rm /tmp/sana.tgz /tmp/mmcv.tgz /tmp/model-sources.env /tmp/sana-c500-imports.patch
+    && wm=/opt/tianyi/sana-wm && mkdir -p "$wm" \
+    && tar -xzf /tmp/sana.tgz -C "$wm" --strip-components=1 \
+        "$source/LICENSE" "$source/diffusion" "$source/sana/tools" "$source/tools/download.py" \
+        "$source/inference_video_scripts/wm" "$source/asset/sana_wm/demo_0_pose.npy" \
+        "$source/asset/sana_wm/demo_0_intrinsics.npy" \
+    && patch --fuzz=0 -p1 -d "$wm" < /tmp/sana-wm-a100.patch \
+    && patch --fuzz=0 -p1 -d "$wm" < /tmp/sana-wm-c500.patch \
+    && for dep in mmcv timm pyrallis mypy_extensions.py typing_inspect.py omegaconf antlr4 addict \
+            yapf yapf_third_party platformdirs tomli termcolor pytz imageio; do \
+        ln -s "/opt/tianyi/sana-deps/$dep" "$wm/"; \
+    done \
+    && ln -s /opt/tianyi/lightx2v/imageio_ffmpeg /opt/tianyi/lightx2v/ftfy /opt/tianyi/lightx2v/wcwidth "$wm/" \
+    && rm /tmp/sana.tgz /tmp/mmcv.tgz /tmp/model-sources.env /tmp/sana-c500-imports.patch \
+        /tmp/sana-wm-a100.patch /tmp/sana-wm-c500.patch
 
 RUN root=/opt/tianyi/lakonlab && mkdir -p "$root" \
     && curl -fsSL --retry 3 https://codeload.github.com/Lakonik/LakonLab/tar.gz/refs/tags/v0.2.2 \

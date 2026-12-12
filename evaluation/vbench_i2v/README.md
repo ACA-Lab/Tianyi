@@ -620,6 +620,20 @@ and reports the ten-dimension VBench I2V mean on CPU.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_runexx_workflows
 ```
 
+### SANA-WM Bidirectional on C500
+
+[SANA-WM](../../tianyi/platforms/MUXI_C500/sana_wm/README.md) uses the same
+camera path for all 15 image and prompt pairs. The evaluator checks the
+eight refined frames in each clip and reports the mean of ten VBench I2V
+dimensions in `vbench_metrics.json`. C500 scores on CPU. For a matched
+A100 evaluation, temporarily set `"vbench_i2v_score_device": "cpu"` in
+the [A100 configuration](../../tianyi/models/sana_wm/config.json) and
+pass `--expected-frames 8` to `evaluation.vbench_i2v.evaluate`.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model sana_wm
+```
+
 ### SkyReels V2 VACE Q3_K_S on C500
 
 The evaluation checks each 49-frame clip from the 15 frozen image–prompt pairs

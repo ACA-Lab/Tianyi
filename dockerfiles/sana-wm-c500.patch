@@ -1,0 +1,90 @@
+--- a/diffusion/model/nets/sana_gdn_blocks.py
++++ b/diffusion/model/nets/sana_gdn_blocks.py
+@@ -28 +28 @@
+-from fla.modules import ShortConvolution
++from tianyi.platforms.MUXI_C500.sana_wm.gdn import ShortConvolution
+--- a/diffusion/model/nets/sana_gdn_camctrl_blocks.py
++++ b/diffusion/model/nets/sana_gdn_camctrl_blocks.py
+@@ -45 +45 @@
+-from fla.modules import ShortConvolution
++from tianyi.platforms.MUXI_C500.sana_wm.gdn import ShortConvolution
+--- a/diffusion/model/ops/fused_gdn_chunkwise.py
++++ b/diffusion/model/ops/fused_gdn_chunkwise.py
+@@ -41,0 +42,2 @@
++
++from tianyi.platforms.MUXI_C500.sana_wm.gdn import bidirectional_scan
+@@ -1454,0 +1457,2 @@
++    elif init_state_kv is None and init_state_z is None:
++        M_hist, z_hist = bidirectional_scan(I_P_kv, A, decay, I_P_z, B_z)
+@@ -2118,12 +2122 @@
+-    M_hist, z_hist, _, _ = phase_b_triton(
+-        I_P_kv,
+-        A_,
+-        I_P_z,
+-        B_z,
+-        decay,
+-        F=F,
+-        dot_precision=dot_precision,
+-        direction=0,
+-        combined_history=True,
+-        skip_z=True,
+-    )
++    M_hist, z_hist = bidirectional_scan(I_P_kv, A_, decay)
+--- a/inference_video_scripts/wm/inference_sana_wm.py
++++ b/inference_video_scripts/wm/inference_sana_wm.py
+@@ -1014 +1014 @@
+-            name=self.config.text_encoder.text_encoder_name, device=self.device
++            name=self.config.text_encoder.text_encoder_name, device="cpu"
+@@ -1333,16 +1332,0 @@
+-        text_encoder_on_target = True
+-        try:
+-            text_encoder_device = next(self.text_encoder.parameters()).device
+-            target_device = torch.device(self.device)
+-            text_encoder_on_target = text_encoder_device.type == target_device.type and (
+-                target_device.type != "cuda"
+-                or target_device.index is None
+-                or text_encoder_device.index == target_device.index
+-            )
+-        except StopIteration:
+-            pass
+-
+-        move_text_encoder_for_encode = self.offload_text_encoder or not text_encoder_on_target
+-        if move_text_encoder_for_encode:
+-            self.text_encoder.to(self.device)
+-
+@@ -1352,14 +1336,10 @@
+-            ).to(self.device)
+-            return self.text_encoder(tok.input_ids, tok.attention_mask)[0], tok.attention_mask
+-
+-        try:
+-            cond, cond_mask = encode(prompt, max_length_all)
+-            select = [0] + list(range(-max_length + 1, 0))
+-            cond = cond[:, None][:, :, select]
+-            cond_mask = cond_mask[:, select]
+-            neg, neg_mask = encode(negative_prompt, max_length)
+-            return cond, cond_mask, neg[:, None], neg_mask
+-        finally:
+-            if move_text_encoder_for_encode:
+-                self.text_encoder.to("cpu")
+-                torch.cuda.empty_cache()
++            )
++            encoded = self.text_encoder(tok.input_ids, tok.attention_mask)[0]
++            return encoded.to(self.device), tok.attention_mask.to(self.device)
++
++        cond, cond_mask = encode(prompt, max_length_all)
++        select = [0] + list(range(-max_length + 1, 0))
++        cond = cond[:, None][:, :, select]
++        cond_mask = cond_mask[:, select]
++        neg, neg_mask = encode(negative_prompt, max_length)
++        return cond, cond_mask, neg[:, None], neg_mask
+--- a/diffusion/model/ops/fused_streaming.py
++++ b/diffusion/model/ops/fused_streaming.py
+@@ -77 +77 @@
+-from fla.modules import ShortConvolution
++from tianyi.platforms.MUXI_C500.sana_wm.gdn import ShortConvolution
+--- a/diffusion/refiner/diffusers_ltx2_refiner.py
++++ b/diffusion/refiner/diffusers_ltx2_refiner.py
+@@ -1485 +1485,2 @@
+-    gate_logits = attn.to_gate_logits(hidden_states) if attn.to_gate_logits is not None else None
++    gate_layer = getattr(attn, "to_gate_logits", None)
++    gate_logits = gate_layer(hidden_states) if gate_layer is not None else None
