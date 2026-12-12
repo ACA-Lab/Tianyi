@@ -478,6 +478,7 @@ def main():
             "shirataki_mix",
             "shou_xin",
             "small_stable_diffusion_v0",
+            "softpasty_flux_dev",
             "softserve_anime",
             "something_v2",
             "ssd_1b",
