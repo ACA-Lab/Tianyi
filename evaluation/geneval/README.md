@@ -1836,6 +1836,18 @@ on the same card. Both A100 and C500 reached a category mean of 0.975.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_anime_irl_lora
 ~~~
 
+### Unsloth Qwen-Image-2512 Q4_K_M on C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/unsloth_qwen_image_2512_q4_k_m/README.md)
+generates one image for each of the first 100 prompts with seeds 42–141.
+Mask2Former runs on the CPU. It accepted 80 of 80 single-object images
+and 18 of 20 two-object images. The mean of the two category accuracies
+was **0.95**.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model unsloth_qwen_image_2512_q4_k_m
+~~~
+
 ### Wuli Qwen-Image-2512 Turbo 2-step on C500
 
 The [2-step runner](../../tianyi/platforms/MUXI_C500/wuli_qwen_image_2512_turbo_2step/README.md)

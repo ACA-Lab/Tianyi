@@ -549,6 +549,7 @@ def main():
             "voxel_art_diffusion",
             "waifu_diffusion",
             "vox2",
+            "unsloth_qwen_image_2512_q4_k_m",
             "unsloth_z_image_q8",
             "jayn7_z_image_q4_k_s",
             "jayn7_z_image_turbo_q4_k_s",
