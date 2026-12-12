@@ -152,6 +152,9 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/control
     && printf '__version__="0.0.7"\n' > /opt/tianyi/controlnet-aux007/controlnet_aux/__init__.py
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/controlnet-aux010 controlnet-aux==0.0.10 \
     && printf '__version__="0.0.10"\n' > /opt/tianyi/controlnet-aux010/controlnet_aux/__init__.py
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/mediapipe-face \
+    mediapipe==0.10.18 protobuf==4.25.8 attrs==26.1.0 absl-py==2.5.0 flatbuffers==24.3.25 \
+    matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 fonttools==4.53.1 kiwisolver==1.4.5 pyparsing==3.1.4
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdxl-lora-legacy \
     diffusers==0.30.3 huggingface-hub==0.36.0 peft==0.13.2 \
     tokenizers==0.20.3 transformers==4.46.3
