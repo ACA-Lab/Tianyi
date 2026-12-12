@@ -1519,6 +1519,16 @@ LoRA, eight steps, guidance 0 and the same CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_retroanime
 ```
 
+### FLUX Fusion DS v0 FP8 on C500
+
+The [C500 inference script](../../tianyi/platforms/MUXI_C500/flux_fusion_ds_v0_fp8/README.md)
+uses the A100 settings of 28 steps at 1024 × 1024 and CPU seeds 42–141
+for the first 100 GenEval prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_fusion_ds_v0_fp8
+```
+
 ### FLUX.1 Merged on C500
 
 The evaluator uses the frozen first 100 GenEval prompts with the same four
