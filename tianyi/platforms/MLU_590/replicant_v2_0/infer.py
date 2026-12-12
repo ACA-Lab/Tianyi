@@ -1,6 +1,12 @@
-"""Run Replicant V2.0 on MLU590."""
+"""Generate images with Replicant v2.0 on MLU590."""
 
-from tianyi.platforms.MLU_590.stable_diffusion import run_single_file
+import sys
+
+from tianyi.platforms.MLU_590.precision import set_precision
 
 if __name__ == "__main__":
-    run_single_file("replicant_v2_0", __doc__)
+    sys.modules.update(deepspeed=None, xformers=None, transformer_engine=None)
+    from tianyi.models.replicant_v2_0.infer import main
+
+    set_precision()
+    main(device="mlu:0")

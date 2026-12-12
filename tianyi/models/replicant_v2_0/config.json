@@ -29,22 +29,25 @@
     "skip_prk_steps": true,
     "set_alpha_to_one": false,
     "prediction_type": "v_prediction",
-    "timestep_spacing": "leading",
+    "timestep_spacing": "linspace",
     "steps_offset": 1,
     "clip_sample": false,
     "clip_sample_range": 1.0,
     "dynamic_thresholding_ratio": 0.995,
     "rescale_betas_zero_snr": false,
     "sample_max_value": 1.0,
-    "thresholding": false
+    "thresholding": false,
+    "algorithm_type": "dpmsolver++",
+    "solver_order": 2,
+    "use_karras_sigmas": true
   },
   "sampling": {
     "generator_device": "cpu",
     "negative_prompt": "",
-    "width": 512,
-    "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
+    "width": 640,
+    "height": 960,
+    "num_inference_steps": 25,
+    "guidance_scale": 10.0,
     "num_images_per_prompt": 1
   }
 }
