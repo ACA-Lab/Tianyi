@@ -1,0 +1,12 @@
+--- a/model.py
++++ b/model.py
+@@ -444 +444 @@
+-            pipeline.enable_model_cpu_offload(gpu_id=0)
++            pipeline.enable_model_cpu_offload(gpu_id=0, device=self.device.type)
+@@ -454 +453,0 @@
+-            pipeline.remove_all_hooks()
+--- a/qwen2_vl/modeling_qwen2_vl.py
++++ b/qwen2_vl/modeling_qwen2_vl.py
+@@ -55 +55 @@
+-if is_flash_attn_2_available():
++if is_flash_attn_2_available() and torch.cuda.is_available():

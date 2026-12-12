@@ -18,12 +18,12 @@ def offload_encoder(encode, encoder, device):
             return encode(*args, **kwargs)
         finally:
             encoder.to("cpu")
-            torch.cuda.empty_cache()
+            torch.get_device_module(device).empty_cache()
 
     return run
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     from model import MODEL_PATHS, FluxModel
 
     checkpoint = Path(
@@ -34,7 +34,7 @@ def load_pipeline(config):
     )
     torch.manual_seed(42)
     model = FluxModel(device="cpu")
-    model.device = torch.device("cuda:0")
+    model.device = torch.device(device)
     model.connector.to(model.device)
     model.t5_context_embedder.to(model.device)
     model.compute_text_embeddings = offload_encoder(

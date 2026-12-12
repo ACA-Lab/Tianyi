@@ -3302,6 +3302,23 @@ RUN root=/opt/tianyi/yahoo-background \
     && TORCH_DEVICE_BACKEND_AUTOLOAD=0 PYTHONPATH="$root:/opt/tianyi/imgedit-slow" \
         "$MLU_PYTHON" -c 'from transparent_background import Remover'
 
+ARG QWEN2VL_FLUX_REVISION=57e049024e9924f9295624c7001d32ce18c4db96
+RUN --mount=type=bind,source=qwen2vl-flux-a100.patch,target=/tmp/qwen2vl-flux-a100.patch \
+    --mount=type=bind,source=qwen2vl-flux_MLU590.patch,target=/tmp/qwen2vl-flux_MLU590.patch \
+    root=/opt/tianyi/qwen2vl-flux && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/erwold/qwen2vl-flux/tar.gz/$QWEN2VL_FLUX_REVISION" -o /tmp/qwen2vl-flux.tgz \
+    && printf '%s  %s\n' e590c6751362b68bb87bb1032a3890f98158e2be4c18f63ac6db39b8484c98ea /tmp/qwen2vl-flux.tgz | sha256sum -c - \
+    && tar -xzf /tmp/qwen2vl-flux.tgz -C "$root" --strip-components=1 --exclude='*/__pycache__' \
+        --wildcards '*/LICENSE' '*/model.py' '*/flux' '*/qwen2_vl' \
+    && rm /tmp/qwen2vl-flux.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/qwen2vl-flux-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/qwen2vl-flux_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.45.0 diffusers==0.30.1 huggingface-hub==0.36.2 protobuf==7.36.1 \
+    && ln -s /opt/tianyi/lightx2v-wan/accelerate* /opt/tianyi/lightx2v-wan/sentencepiece* \
+        /opt/tianyi/imgedit/peft* /opt/tianyi/ltx/safetensors* /opt/tianyi/motionstreamer/deps/numpy* \
+        /opt/tianyi/clip-cpu/tokenizers* /opt/tianyi/clip-cpu/cv2 /opt/tianyi/clip-cpu/opencv_python_headless.libs "$root/deps/"
+
 ARG LUMEN_REVISION=e0334509001d99f8e1ebdf7743640c1627e45c7e
 RUN root=/opt/tianyi/lumen && mkdir -p "$root/deps" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/Lumen/tar.gz/$LUMEN_REVISION" \
