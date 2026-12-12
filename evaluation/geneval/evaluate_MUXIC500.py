@@ -263,6 +263,7 @@ def main():
             "flux_eric_cat",
             "flux_fusion_ds_v0_fp8",
             "flux_hanbok_lora",
+            "flux_turbo_alpha",
             "flux_monochrome_manga",
             "flux_plushy_world",
             "flux_rolls_royce_lora",

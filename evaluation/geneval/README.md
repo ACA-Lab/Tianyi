@@ -1480,6 +1480,14 @@ and A100, with scoring on CPU for C500.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_hanbok_lora
 ```
 
+[FLUX Turbo Alpha on C500](../../tianyi/platforms/MUXI_C500/flux_turbo_alpha/README.md)
+uses the A100 benchmark settings for the first 100 GenEval prompts, with
+seeds 42 through 141. The detector runs on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_turbo_alpha
+```
+
 Flex.1-alpha uses the same ComfyUI workflow, first 100 GenEval prompts and
 seeds on both platforms. The C500 evaluator scores on CPU.
 [Flex.1-alpha inference](../../tianyi/platforms/MUXI_C500/flex_1_alpha/README.md)
