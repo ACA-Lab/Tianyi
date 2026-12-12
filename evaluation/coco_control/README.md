@@ -76,7 +76,8 @@ python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_lin
 ### Pose and caption retrieval
 
 [ControlNet 1.1 OpenPose](../../tianyi/platforms/MUXI_C500/controlnet_sd15_openpose_coco25/README.md)
-uses the visible [COCO keypoints](https://cocodataset.org/#keypoints-2014)
+and [SD 1.5 ControlNet OpenPose](../../tianyi/platforms/MUXI_C500/sd_controlnet_openpose_coco25/README.md)
+use the visible [COCO keypoints](https://cocodataset.org/#keypoints-2014)
 to draw a pose map for each photo. The runner generates 25 images with
 the original captions. [CLIP ViT-L/14](https://huggingface.co/openai/clip-vit-large-patch14/tree/32bd64288804d66eefd0ccbe215aa642df71cc41)
 encodes the 25 captions together and the images in batches of five.
@@ -89,4 +90,5 @@ The runner saves the similarity matrix and rankings in
 
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_openpose_coco25
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_openpose_coco25
 ```
