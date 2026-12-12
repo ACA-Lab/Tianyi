@@ -83,3 +83,11 @@ def load_fused_flux(config, *, device):
     pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
     pipe.fuse_lora(lora_scale=config["lora_scale"])
     return pipe.to(device)
+
+
+def load_fused_flux_cuda(config):
+    torch.set_num_threads(4)
+    torch.set_float32_matmul_precision("highest")
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = True
+    return load_fused_flux(config, device="cuda:0")
