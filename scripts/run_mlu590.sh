@@ -24,6 +24,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/seine:/opt/tianyi/seine/deps:/workspace)
         shift
         ;;
+    --yume-5b)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            --entrypoint /torch/venv3/pytorch/bin/python
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/yume-5b:/opt/tianyi/yume-5b/deps:/opt/tianyi/video-encoder:/workspace
+            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2)
+        shift
+        ;;
     --causvid)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             --entrypoint /torch/venv3/pytorch/bin/python

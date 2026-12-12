@@ -3778,6 +3778,18 @@ RUN --mount=type=bind,source=bernini-diffusers_MLU590.patch,target=/tmp/bernini.
     && ln -s /opt/tianyi/imgedit/diffusers* /opt/tianyi/flux2/accelerate* /opt/tianyi/flux2/tokenizers* \
         /opt/tianyi/imgedit-slow/PIL /opt/tianyi/imgedit-slow/pillow* "$root/t2v/"
 
+ARG YUME_REVISION=111c3fab7fb020d1e261a68be6ec78a3fecc8d5b
+RUN --mount=type=bind,source=yume-5b-i2v.patch,target=/tmp/yume-5b-i2v.patch \
+    --mount=type=bind,source=yume-5b-i2v_MLU590.patch,target=/tmp/yume-5b-mlu.patch \
+    root=/opt/tianyi/yume-5b && mkdir -p "$root/deps" \
+    && source="YUME-$YUME_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/stdstu12/YUME/tar.gz/$YUME_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fastvideo" "$source/wan23" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/yume-5b-i2v.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/yume-5b-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        decord==0.6.0 diffusers==0.39.0 easydict==1.13 ftfy==6.3.1 peft==0.20.0 wcwidth==0.8.4
+
 ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
 RUN --mount=type=bind,source=imontage_MLU590.patch,target=/tmp/imontage.patch \
     root=/opt/tianyi/imontage && mkdir -p "$root" \
