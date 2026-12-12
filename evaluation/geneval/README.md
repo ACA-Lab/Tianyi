@@ -1771,6 +1771,18 @@ two-object accuracies.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev_panorama_2
 ~~~
 
+### FLUX Tarot v1 on C500
+
+The [Tarot v1 runner](../../tianyi/platforms/MUXI_C500/multimodalart_flux_tarot/README.md)
+uses the first 100 prompts unchanged. The CPU scorer averages single-object
+and two-object accuracy. For a matched A100 run, use the same
+[768 × 1024 settings](../../tianyi/platforms/MUXI_C500/multimodalart_flux_tarot/config.json)
+on both cards. The original A100 configuration uses 512 × 768.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model multimodalart_flux_tarot
+~~~
+
 ### FLUX Fusion DS v0 FP8 on C500
 
 The [C500 inference script](../../tianyi/platforms/MUXI_C500/flux_fusion_ds_v0_fp8/README.md)

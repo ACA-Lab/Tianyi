@@ -353,6 +353,7 @@ def main():
             "mitsua_diffusion_cc0",
             "mitsua_diffusion_one",
             "mrfakename_z_image_turbo",
+            "multimodalart_flux_tarot",
             "multimodalart_product_design",
             "nerijs_flux_dark_fantasy",
             "never_ending_dream_1_22",
