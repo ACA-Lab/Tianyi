@@ -1531,8 +1531,9 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_add_details
 ```
 
 [Shakker FLUX AntiBlur on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_antiblur/README.md)
-uses the first 100 prompts without a trigger word, with seeds 42 to 141.
-Both inference and scoring run on the assigned C500.
+uses the first 100 prompts unchanged with CPU seeds 42 to 141. One C500
+generates 768 × 1024 images in 24 steps with the LoRA fused at strength 1.5
+and scores them with GenEval.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_antiblur

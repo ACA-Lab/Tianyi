@@ -3,9 +3,8 @@
 [AntiBlur](https://huggingface.co/Shakker-Labs/FLUX.1-dev-LoRA-AntiBlur/tree/e9177c0e3a2e5f7bad2971529ee5e7672581b463)
 is a LoRA for [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev)
 that keeps distant objects in focus for greater depth of field. It needs no trigger word.
-The [A100 configuration](../../../models/shakker_flux_antiblur/config.json)
-uses FP16, LoRA strength 1.0, 28 FlowMatch Euler steps and guidance 3.5
-for 1024 × 1024 images on both platforms.
+The [inference settings](config.json) use BF16 and fuse the LoRA at strength 1.5.
+The model generates 768 × 1024 images in 24 FlowMatch Euler steps with guidance 3.5.
 
 ## Inference
 
