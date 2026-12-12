@@ -72,6 +72,12 @@ Run [SD-Turbo on C500](../../tianyi/platforms/MUXI_C500/sd_turbo_img2img/README.
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model sd_turbo_img2img
 ```
 
+[Benjamin Paine SD 1.5 Inpainting on C500](../../tianyi/platforms/MUXI_C500/benjamin_paine_sd15_inpainting/README.md) uses DDIM and a white mask over the entire 512 × 512 image.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model benjamin_paine_sd15_inpainting
+```
+
 [SDXL-Turbo image-to-image on C500](../../tianyi/platforms/MUXI_C500/sdxl_turbo_img2img/README.md) uses 512 × 512 inputs and two steps at strength 0.5.
 
 ```sh
