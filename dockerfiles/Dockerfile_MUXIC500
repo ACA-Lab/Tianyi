@@ -3562,3 +3562,10 @@ RUN root=/opt/tianyi/meigen-multitalk \
         pooch==1.9.0 platformdirs==4.12.4 msgpack==1.2.4 cffi==2.1.1 pycparser==3.11 \
         soundfile==0.14.0 soxr==1.2.0 pyloudnorm==0.2.0 \
     && ln -s /opt/tianyi/hunyuanportrait/deps/imageio_ffmpeg "$root/deps/"
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers-0.41 \
+        "diffusers @ https://codeload.github.com/huggingface/diffusers/tar.gz/$KONTEXT_DIFFUSERS_REV" \
+        safetensors==0.6.2 \
+    && rm /tmp/model-sources.env

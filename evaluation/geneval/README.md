@@ -1480,3 +1480,14 @@ two-object categories. [Inference and weights](../../tianyi/platforms/MUXI_C500/
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_qwen_image
 ```
+
+### NVIDIA Qwen-Image-Flash on C500
+
+Run the first 100 prompts with seeds 42–141 and score the images on C500.
+The detector accepted 79 of 80 single-object images and all 20 two-object
+images. The mean category accuracy was **0.99375**.
+[Inference and weights](../../tianyi/platforms/MUXI_C500/qwen_image_flash/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_flash
+```
