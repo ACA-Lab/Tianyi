@@ -1,0 +1,18 @@
+--- a/comfy/ldm/flux/math.py
++++ b/comfy/ldm/flux/math.py
+@@ -28,4 +28,6 @@
+     if mlu:
+         device = pos.device
++    elif os.environ.get("TIANYI_MLU_HUNYUAN_GGUF") == "1" and pos.device.type == "mlu":
++        device = torch.device("cpu")
+     elif (
+         comfy.model_management.flux2_edit and pos.device.type == "mlu"
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -546,4 +546,6 @@
+         ):
+             base = torch.scalar_tensor(t, dtype=exponent.dtype, device=exponent.device)
++        if exponent.device.type == "mlu" and os.environ.get("TIANYI_MLU_HUNYUAN_GGUF") == "1":
++            base = torch.as_tensor(t, dtype=exponent.dtype, device=exponent.device)
+         inv_freq = 1.0 / (base ** exponent)
+         if table_device != device:

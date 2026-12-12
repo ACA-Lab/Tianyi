@@ -267,7 +267,7 @@ COPY comfyui-ltx_MLU590.patch comfy-kitchen-ltx_MLU590.patch comfyui-wan-push-in
     comfyui-qwen-rebalance_MLU590.patch comfyui-fuzzyhazel_MLU590.patch \
     comfyui-neta-lumina_MLU590.patch comfyui-flux2-edit_MLU590.patch \
     comfyui-self-forcing_MLU590.patch ltx09-vae-repeat_MLU590.patch comfyui-wan-camera_MLU590.patch \
-    comfyui-wan-gguf_MLU590.patch comfyui-fast-hunyuan_MLU590.patch /tmp/
+    comfyui-wan-gguf_MLU590.patch comfyui-fast-hunyuan_MLU590.patch comfyui-hunyuan-gguf_MLU590.patch /tmp/
 COPY ltx-distilled-core.patch /tmp/
 COPY comfyui-bernini_MLU590.patch bernini-nodes_MLU590.patch /tmp/
 COPY comfyui-quantstack_MLU590.patch /tmp/
@@ -696,6 +696,7 @@ RUN mkdir -p /opt/ComfyUI-LTX /opt/ComfyUI-0.37 \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-wan-camera_MLU590.patch \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-wan-gguf_MLU590.patch \
     && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-fast-hunyuan_MLU590.patch \
+    && patch --fuzz=0 -d /opt/ComfyUI-LTX -p1 < /tmp/comfyui-hunyuan-gguf_MLU590.patch \
     && mkdir /opt/ComfyUI-LTX/custom_nodes/LTXVideo \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Lightricks/ComfyUI-LTXVideo/tar.gz/${COMFYUI_LTX_NODES_REVISION}" \
         | tar -xz -C /opt/ComfyUI-LTX/custom_nodes/LTXVideo --strip-components=1 \
@@ -1432,6 +1433,9 @@ RUN . /tmp/comfy-edit-plugins.env \
     && patch --fuzz=0 -d "$root/comfy" -p1 < /tmp/comfyui-hidream_MLU590.patch \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/calcuis/gguf/tar.gz/$CALCUIS_GGUF_REVISION" \
         | tar -xz --strip-components=1 -C "$root/nodes/calcuis_gguf" \
+    && mkdir -p /opt/tianyi/calcuis-nodes \
+    && cp -a "$root/nodes/calcuis_gguf" /opt/tianyi/calcuis-nodes/calcuis-gguf \
+    && ln -s /opt/tianyi/ltx-gguf/custom_nodes/GGUF /opt/tianyi/calcuis-nodes/ComfyUI-GGUF-main \
     && patch --fuzz=0 -d "$root/nodes/calcuis_gguf" -p1 < /tmp/calcuis-hidream_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         comfy-aimdo==0.4.13 comfy-kitchen==0.2.26 tokenizers==0.22.2

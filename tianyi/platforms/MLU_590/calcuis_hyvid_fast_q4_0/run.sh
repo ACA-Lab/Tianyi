@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+
+root=$(cd "$(dirname "$0")/../../../.." && pwd)
+exec "$root/scripts/run_mlu590.sh" --comfy-ltx -m tianyi.platforms.MLU_590.calcuis_hyvid_fast_q4_0.infer "$@"

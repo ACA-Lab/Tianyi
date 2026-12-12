@@ -27,6 +27,7 @@ RUNTIMES = {
     "bernini_r_1_3b": "--vbench-t2v",
     "bernini_r_1_3b_diffusers": "--vbench-cpu",
     "boreal_hl_v1": "--vbench-t2v",
+    "calcuis_hyvid_fast_q4_0": "--vbench-t2v",
     "calcuis_ltxv_096_dev_f16": "--vbench-t2v",
     "causvid": "--vbench-t2v",
     "cogvideox_disney_3000": "--vbench-cpu",
