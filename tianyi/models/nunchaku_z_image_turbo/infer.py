@@ -5,16 +5,18 @@ from pathlib import Path
 import torch
 from diffusers import ZImagePipeline
 from huggingface_hub import hf_hub_download, snapshot_download
-from nunchaku import NunchakuZImageTransformer2DModel
 
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, load_transformer=None):
+    if load_transformer is None:
+        from nunchaku import NunchakuZImageTransformer2DModel
+
+        load_transformer = NunchakuZImageTransformer2DModel.from_pretrained
+
     quant = hf_hub_download(**config["transformer"])
-    transformer = NunchakuZImageTransformer2DModel.from_pretrained(
-        quant, torch_dtype=torch.bfloat16
-    )
+    transformer = load_transformer(quant, torch_dtype=torch.bfloat16)
     pipe = ZImagePipeline.from_pretrained(
         snapshot_download(**config["base"]),
         transformer=transformer,

@@ -27,6 +27,7 @@ def run_cli(
     description,
     *,
     generate=generate_image,
+    request_inputs=None,
     allow_negative_prompt=False,
 ):
     parser = argparse.ArgumentParser(description=description)
@@ -70,7 +71,8 @@ def run_cli(
     pipe = load_pipeline(config)
     for request in requests:
         prompt = config.get("prompt_prefix", "") + request["prompt"]
-        image = generate(pipe, prompt, seed=request["seed"], **sampling)
+        inputs = request_inputs(request) if request_inputs else {}
+        image = generate(pipe, prompt, seed=request["seed"], **sampling, **inputs)
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         image.save(output)

@@ -1735,3 +1735,27 @@ C500 scored 25/80 for single objects and A100 scored 26/80. Both scored
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chenkinnoob_xl_v0_1
 ```
+
+### Nunchaku Z-Image-Turbo on C500
+
+The [INT4 R128 model](../../tianyi/platforms/MUXI_C500/nunchaku_z_image_turbo/README.md)
+uses the same 100 prompts and seeds as A100. The two devices draw different
+noise from the same seed. Capture the initial FP32 tensors once on A100
+in a directory shared by the two hosts.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/nunchaku_z_image_turbo/geneval100_muxic500" \
+  bash scripts/run_a100.sh a100-cu124-py310 python -m evaluation.geneval._z_image_a100_noise
+```
+
+On C500, keep the resulting `a100-noise/` directory under
+`outputs/nunchaku_z_image_turbo/geneval100_muxic500/`. Run the model and
+the CPU detector from the repository root.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_z_image_turbo
+```
+
+To score existing images, use `--score-only`. For all 553 prompts, use
+`--full` on both commands and replace `geneval100_muxic500` with
+`geneval553_muxic500` in the capture directory.

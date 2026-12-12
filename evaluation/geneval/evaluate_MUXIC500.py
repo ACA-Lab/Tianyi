@@ -540,6 +540,7 @@ def main():
             "z_image_distilled_lucis",
             "z_image_fun_distill_4step",
             "z_image_turbo",
+            "nunchaku_z_image_turbo",
             "z_image_turbo_sdnq_uint4",
             "zeta_chroma_dino_distance",
             "zipatrious_xl_v1_0b",
@@ -596,10 +597,20 @@ def evaluate(
         )
     if not score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
+        overrides = None
+        if model == "nunchaku_z_image_turbo":
+            noise = output / "a100-noise"
+            if not all((noise / f"{42 + i}.pt").is_file() for i in range(count)):
+                raise FileNotFoundError(f"Capture the A100 initial noise under {noise}")
+            overrides = {
+                str(i): {"initial_noise": f"/outputs/a100-noise/{42 + i}.pt"}
+                for i in range(count)
+            }
         write_requests(
             output,
             metadata,
             with_references=bool(fixture),
+            overrides=overrides,
             fixed_reference=fixed_reference,
             prompt_suffix=prompt_suffix,
         )
