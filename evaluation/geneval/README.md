@@ -355,6 +355,14 @@ Qinglong Detailed Eyes uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qinglong_detailed_eyes
 ~~~
 
+[Z-Image-Turbo DeJPEG Detailed on C500](../../tianyi/platforms/MUXI_C500/z_image_turbo_dejpeg/README.md)
+uses the first 100 prompts and CPU seeds 42–141. Both platforms scored
+80/80 for single objects and 18/20 for two objects, for a mean of **0.95**.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_dejpeg
+~~~
+
 Z-Image-Turbo SDA uses the same 100 prompts and CPU seeds as A100.
 [Z-Image-Turbo SDA inference](../../tianyi/platforms/MUXI_C500/z_image_turbo_sda/README.md)
 
