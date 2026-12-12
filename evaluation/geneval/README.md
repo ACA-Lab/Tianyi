@@ -1769,6 +1769,17 @@ The mean of the category accuracies was **0.81875**.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model resadapter_v1_sdxl
 ~~~
 
+### Open Genmoji on C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/open_genmoji/README.md)
+uses the Diverse Emoji LoRA at 160 × 160. Both platforms pass the first
+100 prompts unchanged and score the 80 single-object and 20 two-object
+images with the GPU detector.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model open_genmoji
+```
+
 ### Qwen-Image Anime IRL LoRA on C500
 
 The [C500 runner](../../tianyi/platforms/MUXI_C500/qwen_image_anime_irl_lora/README.md)
