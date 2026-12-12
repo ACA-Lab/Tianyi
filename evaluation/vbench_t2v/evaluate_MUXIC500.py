@@ -26,6 +26,7 @@ FRAMES = {
     "bernini_r_mlx_int4": 33,
     "boreal_hl_v1": 17,
     "calcuis_hunyuan_video_gguf": 73,
+    "calcuis_ltxv_096_dev_f16": 65,
     "calcuis_mochi_fp8": 25,
     "cinescale_1_3b": 17,
     "cogvideox_disney_3000": 49,

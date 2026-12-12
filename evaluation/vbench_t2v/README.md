@@ -688,6 +688,14 @@ averages 16 VBench dimensions on CPU.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model longlive2_5b
 ```
 
+### Calcuis LTXV 0.9.6 Dev F16 on C500
+
+[Calcuis LTXV 0.9.6 Dev F16](../../tianyi/platforms/MUXI_C500/calcuis_ltxv_096_dev_f16/README.md) generates 15 clips of 65 frames each. Set `MUXI_RENDER_DEVICE` to the render node used for generation and VBench scoring.
+
+```bash
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model calcuis_ltxv_096_dev_f16
+```
+
 ### Calcuis HunyuanVideo GGUF on C500
 
 The evaluator checks 73-frame H.264 outputs at 512 × 512 and 24 fps for
