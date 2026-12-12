@@ -301,6 +301,17 @@ Wan2.1 Fun V1.1 1.3B InP generates 81 frames for each of the same 15 prompts. It
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_v11_1_3b_inp
 ```
 
+[Wan2.1 Fun V1.1 1.3B Control Camera](../../tianyi/platforms/MUXI_C500/wan21_fun_v11_1_3b_control_camera/README.md)
+uses the Pan Left camera path for all 15 prompts. Each clip has 81 frames at
+16 fps. C500 scores the 16 VBench dimensions on CPU with frame-by-frame
+background embeddings. To use the same scorer settings on A100, set
+`"vbench_score_device": "cpu"` and `"vbench_background_frame_batch": 1` in the
+[A100 configuration](../../tianyi/models/wan21_fun_v11_1_3b_control_camera/config.json).
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_v11_1_3b_control_camera
+```
+
 Wan2.1 Fun V1.1 14B Control generates 49 portrait frames per prompt at 8 fps. The C500 scorer uses frame-by-frame CLIP background embeddings from the acceptance run. [Wan2.1 Fun Control inference](../../tianyi/platforms/MUXI_C500/wan21_fun_v11_14b_control/README.md)
 
 ```sh
