@@ -17,6 +17,7 @@ def main():
         choices=(
             "controlnet_v11p_sd15_canny",
             "sd_controlnet_canny_coco25",
+            "controlnet_sd15_depth_coco25",
             "controlnet_sd15_lineart_anime_toonout25",
             "controlnet_sd15_lineart_coco25",
             "controlnet_sd15_scribble_coco25",
@@ -37,6 +38,11 @@ def main():
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
         "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/sd15-controlnet:/opt/tianyi/controlnet-aux010",
     }
+    if settings["coco_condition"] == "depth":
+        # Transformers 4.51 uses the same DPT image processor as the A100 run.
+        env["TIANYI_MUXI_PYTHONPATH"] = (
+            "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/sd15-controlnet:/opt/tianyi/transformers-4.51"
+        )
     benchmark = [ROOT / "scripts/run_muxic500.sh"]
     if settings["coco_condition"] in ("canny", "shuffle"):
         benchmark.append("--cpu")
