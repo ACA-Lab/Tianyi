@@ -106,6 +106,7 @@ def main():
             "bandw_manga",
             "basil_mix",
             "bk_sdm_tiny",
+            "nextstep_1_large",
             "nitro_diffusion",
             "mo_di_diffusion",
             "ghibli_diffusion",

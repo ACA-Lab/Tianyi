@@ -2118,6 +2118,19 @@ To score existing images, use `--score-only`. For all 553 prompts, use
 `--full` on both commands and replace `geneval100_muxic500` with
 `geneval553_muxic500` in the capture directory.
 
+### NextStep-1-Large on MetaX C500
+
+[NextStep-1-Large](../../tianyi/platforms/MUXI_C500/nextstep_1_large/README.md)
+generates one 512 × 512 image per prompt on one card. GenEval scores the
+first 100 prompts with CPU Mask2Former. Both platforms passed 79 of 80
+single-object prompts. C500 passed 16 of 20 two-object prompts and A100
+passed 15. Averaging the two category accuracies gives **0.89375** on C500
+and **0.86875** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nextstep_1_large
+```
+
 ### Lumina-mGPT-2.0 on MetaX C500
 
 Set `MUXI_RENDER_DEVICES` to two comma-separated render nodes as described in
