@@ -11,7 +11,7 @@ from tianyi.platforms.MLU_590.precision import set_precision
 
 def main(model):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--steps", type=int, default=8)
+    parser.add_argument("--steps", type=int)
     args, requests = parse_video_requests(parser)
     models = Path(__file__).resolve().parents[2] / "models"
     config = json.loads((models / model / "config.json").read_text())
