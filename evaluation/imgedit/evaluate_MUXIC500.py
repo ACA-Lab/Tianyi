@@ -166,6 +166,7 @@ def main(
             "klein_refcontrol_canny",
         )
         if args.model in (
+            "blitz_head_swap",
             "kontext_big_head_lora",
             "realvisxl_v4_inpainting",
             "dreamshaper_8_inpainting",

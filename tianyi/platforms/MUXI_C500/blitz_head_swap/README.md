@@ -13,7 +13,7 @@ TIANYI_ASSET_DIR=/path/to/images bash tianyi/platforms/MUXI_C500/blitz_head_swap
 
 ## Evaluation
 
-The original ImgEdit Judge scored the 50 archived C500 outputs **0.906** and the A100 outputs **0.926**. [Syn-Vis evaluation](../../../../evaluation/bfs_head_swap/README.md)
+The [Syn-Vis evaluation](../../../../evaluation/bfs_head_swap/README.md) uses 50 image pairs and seeds 42–91. ImgEdit Judge scores prompt compliance, visual naturalness and physical detail. The mean scores were **0.906** on C500 and **0.926** on A100.
 
 ```sh
 python3 -m evaluation.bfs_head_swap.evaluate_MUXIC500 --model blitz_head_swap
