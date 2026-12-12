@@ -4167,7 +4167,7 @@ RUN root=/opt/tianyi/hi3d \
     && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hi3d-inference.patch \
     && ln -s /opt/tianyi/zero123/clip "$root/clip" \
     && /opt/lhm-env/bin/python -m pip install --no-deps --target "$root/deps" \
-        open-clip-torch==2.24.0 timm==0.6.12 webdataset==0.2.111 braceexpand==0.1.7 \
+        open-clip-torch==3.3.0 timm==1.0.12 webdataset==0.2.111 braceexpand==0.1.7 \
     && rm /tmp/hi3d-inference.patch
 LABEL io.github.aca-lab.tianyi.hi3d=1
 

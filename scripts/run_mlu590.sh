@@ -1149,6 +1149,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hunyuan3d-omni:/opt/tianyi/hunyuan3d-omni/deps:/opt/tianyi/hunyuan3d2/deps:/workspace)
         shift
         ;;
+    --hi3d)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e ENABLE_FALLBACK_TO_CPU=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e U2NET_HOME=/hf-cache/u2net -e OMP_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/hi3d:/opt/tianyi/hi3d/deps:/opt/tianyi/sd-image-conditioned:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/vidxtend/deps:/opt/tianyi/triposr/deps:/workspace)
+        shift
+        ;;
     --hunyuan3d2)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

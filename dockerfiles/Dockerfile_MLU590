@@ -4132,6 +4132,22 @@ RUN --mount=type=bind,source=hunyuan3d-omni-checkpoints.patch,target=/tmp/hunyua
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/hunyuan3d2/deps" "$MLU_PYTHON" \
         -c 'from hy3dshape.pipelines import Hunyuan3DOmniSiTFlowMatchingPipeline; from hy3dshape.models.denoisers.hunyuandit import HunYuanDiTPlain'
 
+ARG HI3D_REVISION=aeb275b084c17c8f8ab30a4bc17e9ebc703fa83e
+RUN --mount=type=bind,source=hi3d-inference.patch,target=/tmp/hi3d-inference.patch \
+    --mount=type=bind,source=hi3d_MLU590.patch,target=/tmp/hi3d_MLU590.patch \
+    root=/opt/tianyi/hi3d && mkdir -p "$root" \
+    && source="Hi3D-Official-$HI3D_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/yanghb22-fdu/Hi3D-Official/tar.gz/$HI3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/annotator" "$source/configs" \
+            "$source/dataset" "$source/sgm" "$source/tools" "$source/vtdm" \
+    && sed -i 's/\r$//' "$root/vtdm/encoders.py" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/hi3d-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hi3d_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        webdataset==0.2.111 braceexpand==0.1.7 imageio==2.37.0 ftfy==6.3.1 \
+        rembg==2.0.65 pymatting==1.1.14 pooch==1.8.2 numba==0.67.0 llvmlite==0.49.0 \
+        onnxruntime==1.18.0 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==24.3.25
+
 ARG TRELLIS_IMAGE_UTILS3D_REVISION=9a4eb15e4021b67b12c460c7057d642626897ec8
 RUN --mount=type=bind,source=trellis-image_MLU590.patch,target=/tmp/trellis-image_MLU590.patch \
     root=/opt/tianyi/trellis-image && mkdir -p "$root/deps" \

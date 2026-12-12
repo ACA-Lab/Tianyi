@@ -92,7 +92,7 @@ def score(fixtures, inputs, predictions):
     }
 
 
-def main():
+def main(*, device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument(
@@ -116,7 +116,8 @@ def main():
                     row["seed"],
                 )
                 for row in fixtures
-            ]
+            ],
+            device=device,
         )
     else:
         predictions = args.predictions
