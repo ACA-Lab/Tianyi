@@ -12,7 +12,7 @@ The command writes the 25 conditions, requests, generated images, individual sco
 
 ## MetaX C500
 
-The C500 runner prepares the same 25 COCO photographs and captions, generates one image per condition, then scores the saved images. Canny and Shuffle use the CPU for preparation and scoring. Each device generator uses seed 42 plus the original sample index. Use `--score-only` to reuse the requests, conditions and generated images in `outputs/<model>/coco_control25_muxic500/`.
+The C500 runner prepares the same 25 COCO photographs and captions, generates one image per condition, then scores the saved images. Canny, NormalBae and Shuffle use the CPU for preparation and scoring. Each device generator uses seed 42 plus the original sample index. Use `--score-only` to reuse the requests, conditions and generated images in `outputs/<model>/coco_control25_muxic500/`.
 
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_v11p_sd15_canny
@@ -40,6 +40,18 @@ and averages 25 Spearman correlations. The estimator weights use CC BY-NC 4.0.
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_depth_coco25
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_depth_coco25
+```
+
+### NormalBae
+
+[ControlNet 1.1 NormalBae on C500](../../tianyi/platforms/MUXI_C500/controlnet_sd15_normalbae_coco25/README.md)
+uses [NormalBae](https://huggingface.co/lllyasviel/Annotators/blob/982e7edaec38759d914a963c48c4726685de7d96/scannet.pt)
+on CPU to estimate surface normals before and after generation. The evaluator
+resizes each input map to 512 × 512 with Lanczos. It computes cosine similarity
+over valid pixels and averages the scores of the 25 COCO pairs.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_normalbae_coco25
 ```
 
 ### DPT surface normals

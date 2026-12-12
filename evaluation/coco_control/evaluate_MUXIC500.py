@@ -25,6 +25,7 @@ def main():
             "controlnet_sd15_depth_coco25",
             "controlnet_sd15_lineart_anime_toonout25",
             "controlnet_sd15_lineart_coco25",
+            "controlnet_sd15_normalbae_coco25",
             "controlnet_sd15_openpose_coco25",
             "controlnet_sd15_scribble_coco25",
             "controlnet_sd15_softedge_coco25",
@@ -49,8 +50,12 @@ def main():
         env["TIANYI_MUXI_PYTHONPATH"] = (
             "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/sd15-controlnet:/opt/tianyi/transformers-4.51"
         )
+    elif settings["coco_condition"] == "normalbae":
+        env["TIANYI_MUXI_PYTHONPATH"] = (
+            "/opt/tianyi/sd15-controlnet:/opt/tianyi/controlnet-aux003"
+        )
     benchmark = [ROOT / "scripts/run_muxic500.sh"]
-    if settings["coco_condition"] in ("canny", "shuffle"):
+    if settings["coco_condition"] in ("canny", "normalbae", "shuffle"):
         benchmark.append("--cpu")
     benchmark.extend(["-m", f"evaluation.{dataset}._benchmark"])
     if not args.score_only:
