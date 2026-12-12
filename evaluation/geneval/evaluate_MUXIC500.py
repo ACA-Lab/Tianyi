@@ -39,6 +39,7 @@ def main():
             "anime_pencil_diffusion",
             "anima_pencil_xl",
             "animagine_xl_3_0",
+            "animagine_xl_3_0_base",
             "animagine_xl_3_1",
             "anylora",
             "aniflatmix_v2",
