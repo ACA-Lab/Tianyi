@@ -57,6 +57,18 @@ Wan2.1 Native T2V 1.3B generates 81 frames from each of the original 15 VBench p
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_native_t2v_1_3b
 ```
 
+[Wan2.1 LongCat step 1000](../../tianyi/platforms/MUXI_C500/wan21_longcat_step1000/README.md)
+generates 81 frames at 16 fps for each of the 15 original prompts.
+We rescored both sets of videos on CPU, encoding background features
+one frame at a time. C500 uses these settings by default. To reproduce
+the A100 score, set `"vbench_score_device": "cpu"` and
+`"vbench_background_frame_batch": 1` in the [A100 configuration](../../tianyi/models/wan21_longcat_step1000/config.json).
+The 16-dimension mean was **0.684385** on C500 and **0.684438** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_longcat_step1000
+```
+
 Wan14B T2V FusioniX FP16 generates 81 frames at 16 fps for each of the 15 prompts.
 CPU scoring covers the same 16 VBench dimensions as A100.
 [FusioniX inference](../../tianyi/platforms/MUXI_C500/wan14b_t2v_fusionix_fp16/README.md)
