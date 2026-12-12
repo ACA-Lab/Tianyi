@@ -3576,3 +3576,10 @@ RUN root=/opt/tianyi/wan-move \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/Wan-Move/tar.gz/$WAN_MOVE_REVISION" \
         | tar xz -C "$root" --strip-components=1 --exclude='*/__pycache__' "$source/wan" "$source/LICENSE.txt"
+
+COPY drawatoon.env /opt/tianyi/drawatoon.env
+RUN . /opt/tianyi/drawatoon.env \
+    && release="https://huggingface.co/fumeisama/drawatoon-v1/resolve/$DRAWATOON_REVISION" \
+    && root=/opt/tianyi/diffusers-0.39-stock \
+    && curl -fsSL --retry 3 "$release/transformer/pixart_transformer_modified.py" -o "$root/drawatoon_transformer.py" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE.drawatoon"

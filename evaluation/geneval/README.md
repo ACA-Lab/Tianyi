@@ -1607,3 +1607,15 @@ giving a category mean of **0.975**.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prxpixel_t2i
 ```
+
+### Drawatoon v1 on MetaX C500
+
+The [Drawatoon v1 runner](../../tianyi/platforms/MUXI_C500/drawatoon_v1/README.md)
+uses seeds 42–141 on the card for the first 100 prompts.
+C500 scored 67/80 for single objects and A100 scored 65/80.
+Both scored 6/20 for two objects. The category means were **0.56875**
+on C500 and **0.55625** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model drawatoon_v1
+```
