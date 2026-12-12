@@ -9,7 +9,6 @@ import numpy as np
 import torch
 from demo import prepare_input
 from dust3r.smpl_model import MEAN_PARAMS
-from dust3r.utils.camera import pose_encoding_to_camera
 from huggingface_hub import hf_hub_download
 from src.dust3r.inference import inference_recurrent_lighter
 from src.dust3r.model import ARCroco3DStereo
@@ -22,6 +21,13 @@ def predict(frames):
     torch.cuda.manual_seed_all(42)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
+    return estimate_poses(frames, "cuda")
+
+
+def estimate_poses(frames, device):
+    # Import after the model so the pose head can finish initializing.
+    from dust3r.utils.camera import pose_encoding_to_camera
+
     torch.set_num_threads(4)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     mean_params = Path(MEAN_PARAMS)
@@ -33,7 +39,7 @@ def predict(frames):
             hash_prefix=config["mean_params"]["sha256"],
         )
     checkpoint = hf_hub_download(**config["checkpoint"])
-    model = ARCroco3DStereo.from_pretrained(checkpoint).to("cuda").eval()
+    model = ARCroco3DStereo.from_pretrained(checkpoint).to(device).eval()
     views = prepare_input(
         [str(frame) for frame in frames],
         [True] * len(frames),
@@ -44,7 +50,7 @@ def predict(frames):
         reset_interval=100,
     )
     with torch.inference_mode():
-        output, _ = inference_recurrent_lighter(views, model, "cuda", use_ttt3r=True)
+        output, _ = inference_recurrent_lighter(views, model, device, use_ttt3r=True)
     return np.stack(
         [
             pose_encoding_to_camera(row["camera_pose"].clone()).squeeze(0).cpu().numpy()
@@ -53,7 +59,7 @@ def predict(frames):
     )
 
 
-def main():
+def main(predict=predict):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", required=True, type=Path, nargs="+")
     parser.add_argument("--output", required=True, type=Path)

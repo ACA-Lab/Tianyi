@@ -98,6 +98,10 @@ FROM scratch AS triposr_source
 ADD --checksum=sha256:bcb414550dcfcb9f5ea6a7b9c12f2bbff889f5b4a564a493178393360d9034ec \
     https://codeload.github.com/VAST-AI-Research/TripoSR/tar.gz/107cefdc244c39106fa830359024f6a2f1c78871 /triposr.tgz
 
+FROM scratch AS human3r_source
+ADD --checksum=sha256:84bfc3c183d690b11efae4aa777f71a87dfa65dc4faf576c5cb4b98d774b629f \
+    https://codeload.github.com/fanegg/Human3R/tar.gz/402f2b2c7f20514e99cb42e4126c46b4ff75593f /human3r.tgz
+
 FROM scratch AS slam3r_source
 ADD --checksum=sha256:3ddd75f2e8db59a44f577a799e2efb7a00b3fb4be97206a2560c67dac67cb315 \
     https://codeload.github.com/PKU-VCL-3DV/SLAM3R/tar.gz/f531d841ab743217a4464344119a350eb0556d17 /slam3r.tgz
@@ -2368,6 +2372,9 @@ RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-
     --mount=type=bind,source=triposf_MLU590.patch,target=/tmp/triposf_MLU590.patch \
     --mount=type=bind,from=triposr_source,source=/triposr.tgz,target=/tmp/triposr.tgz \
     --mount=type=bind,source=triposr-inference.patch,target=/tmp/triposr-inference.patch \
+    --mount=type=bind,from=human3r_source,source=/human3r.tgz,target=/tmp/human3r.tgz \
+    --mount=type=bind,source=human3r-inference.patch,target=/tmp/human3r-inference.patch \
+    --mount=type=bind,source=human3r_MLU590.patch,target=/tmp/human3r_MLU590.patch \
     --mount=type=bind,from=slam3r_source,source=/slam3r.tgz,target=/tmp/slam3r.tgz \
     --mount=type=bind,source=slam3r_MLU590.patch,target=/tmp/slam3r_MLU590.patch \
     --mount=type=bind,from=pi3_source,source=/pi3.tgz,target=/tmp/pi3.tgz \
@@ -2456,6 +2463,14 @@ RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-
     && tar -xzf /tmp/mv-dust3r.tgz -C "$root" --strip-components=1 --wildcards \
         '*/dust3r' '*/croco' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/mv-dust3r-inference.patch \
+    && root=/opt/tianyi/human3r && mkdir -p "$root" \
+    && tar -xzf /tmp/human3r.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/src' '*/demo.py' '*/add_ckpt_path.py' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/human3r-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/human3r_MLU590.patch \
+    && ln -s /opt/tianyi/mapanything/dinov2 "$root/dinov2" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        imageio==2.37.4 roma==1.5.4 smplx==0.1.28 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
     && root=/opt/tianyi/slam3r && mkdir -p "$root" \
     && tar -xzf /tmp/slam3r.tgz -C "$root" --strip-components=1 --wildcards '*/slam3r' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/slam3r_MLU590.patch \

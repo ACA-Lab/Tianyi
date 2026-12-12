@@ -1,0 +1,99 @@
+--- a/src/croco/models/blocks.py
++++ b/src/croco/models/blocks.py
+@@ -182 +182 @@
+-            with torch.autocast(device_type="cuda", enabled=False):
++            with torch.autocast(device_type="mlu", enabled=False):
+@@ -293 +293 @@
+-                with torch.autocast(device_type="cuda", enabled=False):
++                with torch.autocast(device_type="mlu", enabled=False):
+@@ -299 +299 @@
+-                with torch.autocast(device_type="cuda", enabled=False):
++                with torch.autocast(device_type="mlu", enabled=False):
+--- a/src/croco/models/pos_embed.py
++++ b/src/croco/models/pos_embed.py
+@@ -165,0 +166,15 @@
++            if tokens.device.type == "mlu":
++                # Exact signed-coordinate equation from official curope/kernels.cu.
++                # Pose position -1 is a negative angle, never an embedding index.
++                assert tokens.shape[-1] % 4 == 0 and positions.shape == (tokens.shape[0], tokens.shape[2], 2)
++                q = tokens.shape[-1] // 4
++                base = torch.tensor(self.base, device=tokens.device, dtype=torch.float32)
++                inv = self.F0 / torch.pow(base, torch.arange(q, device=tokens.device, dtype=torch.float32) / q)
++                pieces = []
++                for axis in range(2):
++                    phase = positions[..., axis].to(torch.float32)[..., None] * inv
++                    c, sn = phase.cos()[:, None], phase.sin()[:, None]
++                    u = tokens[..., axis * 2 * q:axis * 2 * q + q].float()
++                    v = tokens[..., axis * 2 * q + q:(axis + 1) * 2 * q].float()
++                    pieces.extend([u * c - v * sn, v * c + u * sn])
++                return torch.cat(pieces, dim=-1).to(tokens.dtype)
+--- a/src/dust3r/blocks.py
++++ b/src/dust3r/blocks.py
+@@ -117 +117 @@
+-            with torch.autocast(device_type="cuda", enabled=False):
++            with torch.autocast(device_type="mlu", enabled=False):
+@@ -223 +223 @@
+-                with torch.autocast(device_type="cuda", enabled=False):
++                with torch.autocast(device_type="mlu", enabled=False):
+@@ -229 +229 @@
+-                with torch.autocast(device_type="cuda", enabled=False):
++                with torch.autocast(device_type="mlu", enabled=False):
+--- a/src/dust3r/heads/dpt_head.py
++++ b/src/dust3r/heads/dpt_head.py
+@@ -224 +224 @@
+-            with torch.cuda.amp.autocast(enabled=False):
++            with torch.amp.autocast('mlu', enabled=False):
+@@ -233 +233 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -411 +411 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -416 +416 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -426 +426 @@
+-            with torch.cuda.amp.autocast(enabled=False):
++            with torch.amp.autocast('mlu', enabled=False):
+@@ -442 +442 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -608 +608 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -618 +618 @@
+-            with torch.cuda.amp.autocast(enabled=False):
++            with torch.amp.autocast('mlu', enabled=False):
+@@ -632 +632 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+--- a/src/dust3r/heads/linear_head.py
++++ b/src/dust3r/heads/linear_head.py
+@@ -304 +304 @@
+-            with torch.cuda.amp.autocast(enabled=False):
++            with torch.amp.autocast('mlu', enabled=False):
+@@ -310 +310 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+--- a/src/dust3r/inference.py
++++ b/src/dust3r/inference.py
+@@ -75 +75 @@
+-    with torch.cuda.amp.autocast(enabled=not inference):
++    with torch.amp.autocast('mlu', enabled=not inference):
+@@ -86 +86 @@
+-        with torch.cuda.amp.autocast(enabled=False):
++        with torch.amp.autocast('mlu', enabled=False):
+@@ -127 +127 @@
+-    with torch.cuda.amp.autocast(enabled=False):
++    with torch.amp.autocast('mlu', enabled=False):
+@@ -155 +155 @@
+-    with torch.cuda.amp.autocast(enabled=False):
++    with torch.amp.autocast('mlu', enabled=False):
+@@ -168 +168 @@
+-    with torch.cuda.amp.autocast(enabled=False):
++    with torch.amp.autocast('mlu', enabled=False):
+--- a/src/dust3r/model.py
++++ b/src/dust3r/model.py
+@@ -103 +103 @@
+-    ckpt = torch.load(model_path, map_location="cpu")
++    ckpt = torch.load(model_path, map_location="cpu", weights_only=False)

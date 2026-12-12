@@ -1228,7 +1228,7 @@ case "$profile" in
             a100-cu124-human3r)
                 required_label=io.github.aca-lab.tianyi.human3r
                 required_value=1
-                runtime_env=(-e PYTHONPATH=/opt/tianyi/human3r:/opt/tianyi/human3r/src:/opt/tianyi/human3r/deps -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 -e PYTHONHASHSEED=42)
+                runtime_env=(-e PYTHONPATH=/opt/tianyi/human3r/dinov2:/opt/tianyi/human3r:/opt/tianyi/human3r/src:/opt/tianyi/human3r/deps -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 -e PYTHONHASHSEED=42)
                 ;;
             a100-cu124-pi3|a100-cu124-pi3-eval)
                 required_label=io.github.aca-lab.tianyi.pi3
