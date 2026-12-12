@@ -1,36 +1,24 @@
-"""Run FlashSDXL on MLU590."""
+"""Generate images with FlashSDXL on MLU590."""
 
+import sys
+from functools import partial
 from pathlib import Path
 
-import torch_mlu  # noqa: F401
-
-from tianyi.models.flash_sdxl.infer import load_pipeline as load_flash
 from tianyi.models.text_to_image import run_cli
 
+CONFIG = Path(__file__).resolve().parents[3] / "models/flash_sdxl/config.json"
 
-def load_pipeline(config):
-    checkpoint = {
-        **config["checkpoint"],
-        "revision": "462165984030d82259a11f4367a4eed129e94a7b",
-    }
-    files = [
-        name.replace(".safetensors", ".fp16.safetensors")
-        for name in config["component_files"]
-    ]
-    options = {**config["load_options"], "variant": "fp16", "add_watermarker": False}
-    return load_flash(
-        {
-            **config,
-            "checkpoint": checkpoint,
-            "component_files": files,
-            "load_options": options,
-        },
-        device="mlu:0",
-        fuse=True,
-        upcast_vae=False,
-    )
+
+def main():
+    for module in ("deepspeed", "xformers", "transformer_engine", "mistral_common"):
+        sys.modules[module] = None
+
+    from tianyi.models.flash_sdxl.infer import load_pipeline
+    from tianyi.platforms.MLU_590.precision import set_precision
+
+    set_precision()
+    run_cli(partial(load_pipeline, device="mlu:0"), CONFIG, __doc__)
 
 
 if __name__ == "__main__":
-    models = Path(__file__).resolve().parents[3] / "models"
-    run_cli(load_pipeline, models / "flash_sdxl" / "config.json", __doc__)
+    main()

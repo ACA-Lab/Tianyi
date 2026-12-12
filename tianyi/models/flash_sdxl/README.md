@@ -1,17 +1,19 @@
-# FlashSDXL
+# FlashSDXL on A100
 
-Generate an image on one A100.
+[FlashSDXL](https://huggingface.co/jasperai/flash-sdxl/tree/84e93604226d43e74ae9085a98ea4eaee57d8600) is a distilled LoRA that generates a 1024 × 1024 image in four steps. The first run downloads the adapter and [SDXL 1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/47cd5302d866fa60cf8fb81f0e34d42e38f6100c) from Hugging Face.
+
+## Inference
+
+Run from the repository root. The [pipeline](config.json) fuses the LoRA at scale 1 in FP32. It uses the author's LCM scheduler with trailing timesteps and guidance set to zero.
 
 ```sh
-bash tianyi/models/flash_sdxl/run.sh --prompt 'a photo of a bench' --seed 42 --output outputs/flash_sdxl/bench.png
+bash tianyi/models/flash_sdxl/run.sh --prompt 'a raccoon reading in a forest' --seed 42 --output /outputs/flash_sdxl.png
 ```
 
-The archived run activated the FlashSDXL LoRA at scale 1 on SDXL 1.0. It used 50 LCM steps with leading timestep spacing, guidance 7.5 and a CPU generator at 512 × 512. The UNet ran in FP16 and the VAE decoded in FP32. [Published adapter](https://huggingface.co/jasperai/flash-sdxl/tree/84e93604226d43e74ae9085a98ea4eaee57d8600) · [Base checkpoint](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/47cd5302d866fa60cf8fb81f0e34d42e38f6100c) · [Sampling parameters](config.json)
+## Evaluation
 
-Run the 100-prompt GenEval evaluation.
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts. Both platforms generate the initial noise on the CPU with seeds 42–141.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model flash_sdxl
 ```
-
-The archived detector marked 1/80 single-object and 0/20 two-object images correct. The mean category accuracy is **0.00625**. [GenEval protocol](../../../evaluation/geneval/README.md)
