@@ -1564,6 +1564,15 @@ uses the first 100 GenEval prompts unchanged on both platforms, with seeds
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_isometric_3d
 ```
 
+[FLUX Sketch Smudge on C500](../../tianyi/platforms/MUXI_C500/strangerzone_flux_sketch_smudge/README.md)
+uses the same 100 prompts and seeds as A100. The evaluator leaves out the
+example's trigger phrase and scores the images on CPU. The final score
+averages accuracy for single-object and two-object prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_sketch_smudge
+```
+
 Hanbok FLUX LoRA uses the same first 100 GenEval prompts and seeds on C500
 and A100, with scoring on CPU for C500.
 [Hanbok inference](../../tianyi/platforms/MUXI_C500/flux_hanbok_lora/README.md)

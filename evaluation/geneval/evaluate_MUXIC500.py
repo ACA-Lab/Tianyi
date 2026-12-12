@@ -392,6 +392,7 @@ def main():
             "strangerzone_flux_isometric_3d",
             "strangerzone_flux_midjourney_mix",
             "strangerzone_flux_midjourney_mix2",
+            "strangerzone_flux_sketch_smudge",
             "strangerzone_flux_super_realism",
             "proteus_v0_4",
             "protogen_infinity",
