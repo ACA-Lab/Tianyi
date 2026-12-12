@@ -1562,3 +1562,14 @@ scored 78/80 on single objects and 13/20 on two objects. A100 scored 77/80 and
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model unfilteredai_anime
 ```
+
+### Karlo v1 Alpha on MetaX C500
+
+The [Karlo runner](../../tianyi/platforms/MUXI_C500/karlo_v1_alpha/README.md)
+generates one 512 × 512 image per prompt. C500 scored 76/80 for single objects
+and A100 scored 75/80. Both scored 8/20 for two objects. The category means
+were **0.675** on C500 and **0.66875** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model karlo_v1_alpha
+```
