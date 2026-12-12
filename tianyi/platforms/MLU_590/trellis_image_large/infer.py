@@ -14,7 +14,7 @@ from tianyi.platforms.MLU_590.precision import set_precision
 CONFIG = Path(__file__).resolve().parents[3] / "models/trellis_image_large/config.json"
 
 
-def reconstruct(images, output, seed=42, steps=8):
+def reconstruct(images, output, seed=42, steps=8, *, config=CONFIG):
     with Image.open(images["front"]) as source:
         image = source.convert("RGBA")
     if image.getchannel("A").getextrema() == (255, 255):
@@ -24,7 +24,7 @@ def reconstruct(images, output, seed=42, steps=8):
     set_precision()
     from trellis.pipelines import TrellisImageTo3DPipeline
 
-    checkpoint = json.loads(CONFIG.read_text())["checkpoint"]
+    checkpoint = json.loads(config.read_text())["checkpoint"]
     model = snapshot_download(**checkpoint, allow_patterns=["pipeline.json", "ckpts/*"])
     pipe = TrellisImageTo3DPipeline.from_pretrained(model)
     pipe.to(torch.device("mlu"))
@@ -47,14 +47,16 @@ def reconstruct(images, output, seed=42, steps=8):
     ).export(output)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(config=CONFIG, description=__doc__, *, default_steps=8):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--steps", type=int, default=8)
+    parser.add_argument("--steps", type=int, default=default_steps)
     args = parser.parse_args()
-    reconstruct({"front": args.image}, args.output, args.seed, args.steps)
+    reconstruct(
+        {"front": args.image}, args.output, args.seed, args.steps, config=config
+    )
 
 
 if __name__ == "__main__":

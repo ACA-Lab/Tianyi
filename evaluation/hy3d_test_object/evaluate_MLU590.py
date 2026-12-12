@@ -11,6 +11,7 @@ PROFILES = {
     "hunyuan3d_2mv": "--hunyuan3d2",
     "michelangelo": "--michelangelo",
     "trellis_image_large": "--trellis-image",
+    "trellis_normal": "--trellis-image-flash",
     "triposg": "--triposg",
 }
 
