@@ -22,15 +22,20 @@
     "use_safetensors": false,
     "requires_safety_checker": false
   },
+  "scheduler": {
+    "use_karras_sigmas": true
+  },
   "sampling": {
     "generator_device": "cpu",
     "width": 512,
     "height": 512,
-    "num_inference_steps": 50,
-    "guidance_scale": 7.5,
+    "num_inference_steps": 15,
+    "guidance_scale": 8.0,
     "negative_prompt": "",
     "num_images_per_prompt": 1,
     "eta": 0.0,
-    "guidance_rescale": 0.0
+    "guidance_rescale": 0.0,
+    "hires_scale": 2,
+    "hires_strength": 0.7
   }
 }
