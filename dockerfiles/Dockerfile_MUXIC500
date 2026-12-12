@@ -3675,3 +3675,7 @@ RUN source=https://raw.githubusercontent.com/xavysp/DexiNed/08ed67ad0579f3969536
     && root=/opt/tianyi/tianyi_dexined && mkdir -p "$root" \
     && curl -fsSL --retry 3 "$source/model.py" -o "$root/model.py" \
     && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE"
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qr-art \
+    qrcode==7.4.2 pypng==0.20220715.0 pillow==12.3.0 \
+    numpy==1.26.4 opencv-python-headless==4.11.0.86

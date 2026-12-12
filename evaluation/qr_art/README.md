@@ -15,3 +15,17 @@ python3 evaluation/qr_art/evaluate.py --model qrcode_controlnet_sd15
 ```
 
 The text-to-image pipeline generates 10 images with seeds 512000–512009. The first sample is reported separately because it was used to choose decoder preprocessing. OpenCV scores the other nine both directly and after grayscale conversion, thresholding at 128, polarity inversion, and adding a 48-pixel white border. The archived exact-match rates were **0/9 direct** and **6/9 after preprocessing**. The launcher uses the same QR encoder as the SD 2.1 benchmark. All 10 bitmaps match the archive produced with qrcode 8.2.
+
+## SD 1.5 on MetaX C500
+
+Use the [C500 setup](../../tianyi/platforms/MUXI_C500/qrcode_controlnet_sd15/README.md)
+and run the benchmark from the repository root.
+
+```sh
+python3 evaluation/qr_art/evaluate_MUXIC500.py --model qrcode_controlnet_sd15
+```
+
+The C500 run uses the same ten QR bitmaps, prompt and seeds as A100.
+Q01 is the development sample. On Q02–Q10 both platforms recovered **0/9**
+URLs directly and **6/9** after the fixed preprocessing above. The per-image
+results are in `outputs/qrcode_controlnet_sd15/qr_art_muxic500/metrics.json`.
