@@ -710,6 +710,11 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffuse
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffusers-0.40-deps \
     huggingface-hub==1.23.0 safetensors==0.8.0
 
+COPY diffusers040-hub-cache.patch /tmp/
+RUN cp -a /opt/tianyi/diffusers-0.40 /opt/tianyi/cogvideox040 \
+    && patch --fuzz=0 -d /opt/tianyi/cogvideox040 -p1 < /tmp/diffusers040-hub-cache.patch \
+    && rm /tmp/diffusers040-hub-cache.patch
+
 RUN python3 -m pip install --no-cache-dir --target /opt/tianyi/httpx-0.28 \
     httpx==0.28.1 anyio==4.12.1
 

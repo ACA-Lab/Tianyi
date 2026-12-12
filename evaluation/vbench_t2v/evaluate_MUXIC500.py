@@ -106,6 +106,7 @@ FRAMES = {
     "wan22_scat_t2v": 81,
     "wan22_fun_a14b_reward_loras": 81,
     "wan22_vace_fun_a14b": 81,
+    "zai_cogvideox_15_5b": 81,
     "zeroscope_v2_576w": 24,
 }
 
@@ -230,7 +231,12 @@ def evaluate_variant(model, output, score_only, variant=None):
     wan = model == "wan21_t2v_1_3b"
     framewise_background = wan or model in METRICS
     options = {}
-    if model in {"bernini_r_mlx_int4", "llm_grounded_video_diffusion", "remade_fire"}:
+    if model in {
+        "bernini_r_mlx_int4",
+        "llm_grounded_video_diffusion",
+        "remade_fire",
+        "zai_cogvideox_15_5b",
+    }:
         config = ROOT / "tianyi/models" / model / "config.json"
         options = json.loads(config.read_text())
     metric = options.get("vbench_metric", METRICS.get(model))
@@ -243,7 +249,7 @@ def evaluate_variant(model, output, score_only, variant=None):
                 Path(__file__).with_name("wan21_expanded_prompts.json").read_text()
             )
         initial_noise_dir = None
-        if model == "cogvideox_disney_4000":
+        if model in {"cogvideox_disney_4000", "zai_cogvideox_15_5b"}:
             if not (output / "a100-noise").is_dir():
                 raise FileNotFoundError(
                     f"Capture the A100 initial noise in {output / 'a100-noise'}"

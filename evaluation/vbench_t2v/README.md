@@ -140,6 +140,26 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 \
 The C500 evaluator generates 49 frames per prompt and scores all 16 VBench
 dimensions on CPU.
 
+### CogVideoX1.5-5B on C500
+
+Capture the 15 BF16 initial noise tensors on A100 and copy the resulting
+`a100-noise/` directory to the C500 evaluation output directory.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/cogvideox15" GPU_ID=0 \
+  bash scripts/run_a100.sh a100-cu124 python3 -m evaluation.vbench_t2v._cogvideox_a100_noise \
+  --model zai_cogvideox_15_5b
+```
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 \
+  --model zai_cogvideox_15_5b --output-dir outputs/cogvideox15
+```
+
+The evaluator checks 81 frames per video and scores all 16 dimensions on CPU.
+With the same initial noise, [CogVideoX1.5-5B](../../tianyi/platforms/MUXI_C500/zai_cogvideox_15_5b/README.md)
+scored **0.567996** on C500 and **0.566677** on A100.
+
 daVinci-MagiHuman generates 101 frames at 25 fps for each of the 15 prompts.
 VBench scores the video frames with the 16-dimension protocol used for A100.
 
