@@ -12,21 +12,21 @@ from tianyi.models.kontext_dev.model import apply_lora
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, offload_device=None):
     torch.set_num_threads(4)
     base = download_files(**config["base"])
     pipe = Flux2KleinPipeline.from_pretrained(
         base, torch_dtype=torch.bfloat16, local_files_only=True
     )
     apply_lora(pipe, config["lora"])
-    pipe.enable_sequential_cpu_offload()
+    pipe.enable_sequential_cpu_offload(device=offload_device)
     return pipe
 
 
-def main():
+def main(offload_device=None):
     requests = read_requests(__doc__, prompt_required=False)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    pipe = load_pipeline(config)
+    pipe = load_pipeline(config, offload_device=offload_device)
     for request in requests:
         if request.get("prompt") is None:
             request["prompt"] = config["prompt"]

@@ -1400,7 +1400,7 @@ RUN root=/opt/tianyi/void \
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        libgl1 libglib2.0-0 libice6 libsm6 libxfixes3 libxi6 libxkbcommon0 libxrender1 libxxf86vm1 \
+        libfribidi0 libgl1 libglib2.0-0 libice6 libsm6 libxfixes3 libxi6 libxkbcommon0 libxrender1 libxxf86vm1 \
     && rm -r /var/lib/apt/lists/* \
     && mkdir -p /opt/tianyi/blender \
     && curl -fsSL --retry 3 --max-time 240 \
