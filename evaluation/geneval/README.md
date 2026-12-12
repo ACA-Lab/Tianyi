@@ -1480,6 +1480,14 @@ A100. The C500 evaluator scores the generated images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_string_sandal
 ```
 
+[Shakker FLUX AntiBlur on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_antiblur/README.md)
+uses the first 100 prompts without a trigger word, with seeds 42 to 141.
+Both inference and scoring run on the assigned C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_antiblur
+```
+
 Hanbok FLUX LoRA uses the same first 100 GenEval prompts and seeds on C500
 and A100, with scoring on CPU for C500.
 [Hanbok inference](../../tianyi/platforms/MUXI_C500/flux_hanbok_lora/README.md)
