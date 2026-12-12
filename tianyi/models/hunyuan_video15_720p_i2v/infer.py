@@ -10,13 +10,13 @@ from tempfile import TemporaryDirectory
 from tianyi.models.hunyuan_video15 import AUTHOR, prepare_assets
 
 
-def generate(model_path, sampling, request):
+def generate(model_path, sampling, request, author=AUTHOR):
     output = Path(request["output"]).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
             sys.executable,
-            AUTHOR / "generate.py",
+            author / "generate.py",
             "--model_path",
             model_path,
             "--image_path",
@@ -33,7 +33,7 @@ def generate(model_path, sampling, request):
     )
 
 
-def main():
+def main(author=AUTHOR):
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--image", type=Path)
@@ -59,7 +59,7 @@ def main():
         model_path = Path(directory)
         prepare_assets(config["checkpoints"], model_path)
         for request in requests:
-            generate(model_path, config["author_args"], request)
+            generate(model_path, config["author_args"], request, author)
 
 
 if __name__ == "__main__":

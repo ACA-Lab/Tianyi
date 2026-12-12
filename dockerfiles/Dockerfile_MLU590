@@ -585,6 +585,8 @@ set -e
     && echo '78a0874ef9280b338f0035aa1bc8e1bcc29a39d917fdc1cff1206bf5f1c157c1  /tmp/hunyuan-video15.tgz' | sha256sum -c - \
     && tar -xzf /tmp/hunyuan-video15.tgz --strip-components=1 -C "$root" --wildcards --no-wildcards-match-slash \
         '*/hyvideo' '*/generate.py' '*/LICENSE' '*/NOTICE' \
+    && mkdir "$root-i2v" \
+    && cp -a "$root/generate.py" "$root/hyvideo" "$root/LICENSE" "$root/NOTICE" "$root-i2v/" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/hunyuan-video15_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         diffusers==0.35.0 transformers==4.57.1 tokenizers==0.22.1 peft==0.17.0 \
@@ -2201,6 +2203,14 @@ RUN --mount=type=bind,source=twinflow-z_MLU590.patch,target=/tmp/twinflow-z.patc
         /opt/tianyi/wan22-a14b-int8/accelerate* /opt/tianyi/wan22-a14b-int8/tokenizers* \
         /opt/tianyi/wan22-a14b-int8/huggingface_hub* "$root/deps/" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wuli-qwen peft==0.20.0
+
+RUN --mount=type=bind,source=hunyuan-video15-i2v_MLU590.patch,target=/tmp/hunyuan-video15-i2v.patch \
+    root=/opt/tianyi/hunyuan-video15-i2v \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.39.0 accelerate==1.15.0 regex==2025.11.3 typer==0.20.0 \
+    && ltx=/opt/tianyi/ltx \
+    && ln -s "$ltx"/transformers* "$ltx"/huggingface_hub* "$ltx"/tokenizers* "$ltx"/peft* "$ltx"/safetensors* "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan-video15-i2v.patch
 
 RUN root=/opt/tianyi/diffusers039-transformers581 && mkdir -p "$root" \
     && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/wan22-a14b-int8/accelerate* \
