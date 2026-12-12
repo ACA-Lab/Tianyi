@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILES = {
     "hunyuan3d_2mini_turbo": "--hunyuan3d2",
     "hunyuan3d_2mv": "--hunyuan3d2",
+    "manifold": "--trellis-image-flash",
     "michelangelo": "--michelangelo",
     "trellis_image_large": "--trellis-image",
     "trellis_normal": "--trellis-image-flash",
