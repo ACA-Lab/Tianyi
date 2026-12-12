@@ -132,7 +132,10 @@ Run [LCM SDXL on C500](../../tianyi/platforms/MUXI_C500/lcm_sdxl/README.md) with
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_sdxl
 ```
 
-Run [LCM SSD-1B on C500](../../tianyi/platforms/MUXI_C500/lcm_ssd_1b/README.md) with four LCM steps and strength 0.5.
+[LCM SSD-1B on C500](../../tianyi/platforms/MUXI_C500/lcm_ssd_1b/README.md)
+edits the same 50 images as A100 with seeds 42–91, four LCM steps, strength
+0.5 and guidance 1.0. ImgEdit Judge scores each edit against the source
+image and instruction using BF16 and FlashAttention 2.
 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_ssd_1b
