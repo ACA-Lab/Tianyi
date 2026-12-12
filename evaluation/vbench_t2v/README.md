@@ -337,6 +337,18 @@ Tune-A-Video Bear Guitar generates eight frames at 512 × 512 and 8 fps for each
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model tuneavideo_bear_guitar
 ~~~
 
+[Tune-A-Video DF Bear Guitar](../../tianyi/platforms/MUXI_C500/tuneavideo_df_bear_guitar/README.md)
+generates three 512 × 512 frames at 8 fps for each of the 15 prompts.
+The mean over 16 VBench dimensions was **0.675088** on C500 and **0.693256**
+on A100. Both sets of videos were scored on CPU with background features
+computed one frame at a time. To reproduce this on A100, set
+`"vbench_score_device": "cpu"` and `"vbench_background_frame_batch": 1`
+in the [A100 configuration](../../tianyi/models/tuneavideo_df_bear_guitar/config.json).
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model tuneavideo_df_bear_guitar
+~~~
+
 AnyFlow FAR Wan 14B generates 81 frames at 832 × 480 and 16 fps. Its four-step generation uses the same prompts and seeds on C500 and A100. [AnyFlow inference](../../tianyi/platforms/MUXI_C500/anyflow_far_wan_14b/README.md)
 
 ~~~sh
