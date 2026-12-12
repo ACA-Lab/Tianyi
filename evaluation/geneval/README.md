@@ -1499,6 +1499,14 @@ A100. The C500 evaluator scores the generated images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_string_sandal
 ```
 
+[FLUX Icon Kit on C500](../../tianyi/platforms/MUXI_C500/strangerzone_flux_icon_kit/README.md)
+uses 28 steps and seeds 42–141. The first 100 prompts pass through unchanged,
+without the optional `Icon Kit` prefix. GenEval scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_icon_kit
+```
+
 [Shakker FLUX AntiBlur on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_antiblur/README.md)
 uses the first 100 prompts without a trigger word, with seeds 42 to 141.
 Both inference and scoring run on the assigned C500.
