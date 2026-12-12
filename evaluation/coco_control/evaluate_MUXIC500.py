@@ -22,6 +22,7 @@ def main():
             "sd_controlnet_normal_coco25",
             "sd_controlnet_openpose_coco25",
             "sd_controlnet_scribble_coco25",
+            "sd_controlnet_seg_coco25",
             "controlnet_sd15_depth_coco25",
             "controlnet_sd15_lineart_anime_toonout25",
             "controlnet_sd15_lineart_coco25",
@@ -57,6 +58,10 @@ def main():
         # Match the DPT and CLIP processors used in the reference runs.
         env["TIANYI_MUXI_PYTHONPATH"] = (
             "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/sd15-controlnet:/opt/tianyi/transformers-4.51"
+        )
+    elif settings["coco_condition"] == "segmentation":
+        env["TIANYI_MUXI_PYTHONPATH"] = (
+            "/opt/tianyi/sd15-controlnet:/opt/tianyi/transformers-4.57"
         )
     elif settings["coco_condition"] == "normalbae":
         env["TIANYI_MUXI_PYTHONPATH"] = (

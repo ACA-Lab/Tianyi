@@ -116,6 +116,17 @@ python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_scr
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_scribble_coco25
 ```
 
+[SD 1.5 ControlNet Segmentation](../../tianyi/platforms/MUXI_C500/sd_controlnet_seg_coco25/README.md)
+uses [UperNet](https://huggingface.co/openmmlab/upernet-convnext-small/tree/550b68d291f9a7e4874065c6eec0676b2ba821e6)
+to label each COCO image and its generated counterpart. The evaluator averages
+IoU over the classes present in either image, then averages the 25 image
+scores. The result measures agreement with UperNet's own labels.
+The 25-image mean IoU was 0.100116 on A100 and 0.096812 on C500.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_seg_coco25
+```
+
 ControlNet 1.1 SoftEdge and [SD 1.5 ControlNet HED](../../tianyi/platforms/MUXI_C500/sd_controlnet_hed_coco25/README.md) use continuous HED edge intensities.
 
 ```sh
