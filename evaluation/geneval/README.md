@@ -1226,6 +1226,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_union_pro_2_fp8
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qai_sd15_cuda
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuerstchen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_base
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model toonimies_2_5d
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model valorant_diffusion
