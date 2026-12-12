@@ -4021,7 +4021,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --lumina-mgpt)
+    --lumina-mgpt|--cosmos-predict2-14b)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
             echo "MLU_CARDS must contain two distinct card indices" >&2
@@ -4035,8 +4035,13 @@ case "${1:-}" in
             logical=$((logical + 1))
         done
         runtime=(-e MLU_VISIBLE_DEVICES=0,1 -e CUDA_VISIBLE_DEVICES=
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e PYTHONPATH=/opt/tianyi/lumina-mgpt:/opt/tianyi/lumina-mgpt/lumina_mgpt:/opt/tianyi/lumina-mgpt/lumina_mgpt/generate_examples:/opt/tianyi/lumina-mgpt/deps:/opt/tianyi/flux2:/workspace)
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
+        if [ "$1" = --cosmos-predict2-14b ]; then
+            runtime+=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
+                -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+        else
+            runtime+=(-e PYTHONPATH=/opt/tianyi/lumina-mgpt:/opt/tianyi/lumina-mgpt/lumina_mgpt:/opt/tianyi/lumina-mgpt/lumina_mgpt/generate_examples:/opt/tianyi/lumina-mgpt/deps:/opt/tianyi/flux2:/workspace)
+        fi
         shift
         ;;
     --lumina-video)
