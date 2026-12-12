@@ -2468,11 +2468,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/flux-layout:/opt/tianyi/flux2:/opt/tianyi/div2k-dat:/workspace)
         shift
         ;;
-    --klein-zoom-lora|--flux2-klein-037)
+    --klein-zoom-lora|--flux2-klein-037|--diffusers037-tr456)
+        tokenizer_deps=/opt/tianyi/flux2-kv
+        if [ "$1" = --diffusers037-tr456 ]; then
+            tokenizer_deps=/opt/tianyi/diffusers039-text
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e PYTHONPATH=/opt/tianyi/diffusers037:/opt/tianyi/flux2-kv:/opt/tianyi/flux2:/workspace)
+            -e "PYTHONPATH=/opt/tianyi/diffusers037:$tokenizer_deps:/opt/tianyi/flux2:/workspace")
         shift
         ;;
     --klein-illustration-style|--klein-039-451)
