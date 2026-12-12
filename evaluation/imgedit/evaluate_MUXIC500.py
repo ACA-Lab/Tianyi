@@ -22,6 +22,7 @@ def main(
         "waifu_inpaint_xl",
         "stable_diffusion_v1_5_img2img",
         "sd_turbo_img2img",
+        "sdxl_inpainting_0_1",
         "benjamin_paine_sd15_inpainting",
         "sdxl_turbo_img2img",
         "sdxl_base_1_img2img",
@@ -161,6 +162,7 @@ def main(
         )
         if args.model in (
             "kontext_big_head_lora",
+            "sdxl_inpainting_0_1",
             "benjamin_paine_sd15_inpainting",
             "sdxl_turbo_img2img",
             "fuse_it_kontext_lora",
@@ -223,6 +225,7 @@ def main(
 if __name__ == "__main__":
     main(
         judge_pythonpaths={
+            "sdxl_inpainting_0_1": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "benjamin_paine_sd15_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "sdxl_turbo_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "kontext_big_head_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
