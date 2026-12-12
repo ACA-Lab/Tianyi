@@ -1518,3 +1518,14 @@ on C500 and **0.66875** on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model unidiffuser_v1
 ```
+
+### Xynon Experimental12b on MetaX C500
+
+The [Experimental12b runner](../../tianyi/platforms/MUXI_C500/xynon_experimental12b/README.md)
+uses the checkpoint's embedded VAE. On the first 100 GenEval prompts, both
+A100 and C500 scored 72/80 for single objects and 10/20 for two objects,
+giving a mean category accuracy of **0.700**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xynon_experimental12b
+```

@@ -514,6 +514,7 @@ def main():
             "xlabs_flux_realism_lora",
             "yuzu_lemon_chai_latte_v9_5",
             "xverse",
+            "xynon_experimental12b",
             "z_anime",
             "zb_tech_text_to_image",
             "z_image",
@@ -727,6 +728,7 @@ def evaluate(
         "wavyfusion",
         "xinsir_depth_sdxl",
         "xlabs_flux_controlnet_depth_v3",
+        "xynon_experimental12b",
     )
     subprocess.run(
         [
