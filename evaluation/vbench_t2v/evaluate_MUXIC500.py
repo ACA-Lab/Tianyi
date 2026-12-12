@@ -14,6 +14,7 @@ FRAMES = {
     "alice_t2v_14b_moe": 81,
     "animatediff_lightning_8step": 16,
     "animatediff_lora_v1_5_3": 16,
+    "animatediff_lora_pan_left": 16,
     "animatediff_lora_zoom_in": 16,
     "animatediff_motion_v14": 8,
     "animatediff_motion_v15_2": 16,
@@ -117,6 +118,7 @@ FRAMES = {
 }
 
 METRICS = {
+    "animatediff_lora_pan_left": "vbench_macro_mean_16",
     "animatediff_lora_zoom_in": "vbench_macro_mean_16",
     "echoshot": "vbench_macro_mean_15",
     "alice_t2v_14b_moe": "vbench_t2v_macro_mean_16d_15prompt_seed42-56_1of5_proxy",
@@ -174,6 +176,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "amd_hummingbird_t2v",
         "alice_t2v_14b_moe",
         "animatediff_lightning_8step",
+        "animatediff_lora_pan_left",
         "animatediff_lora_zoom_in",
         "animatediff_motion_v14",
         "animatediff_motion_v15_2",
