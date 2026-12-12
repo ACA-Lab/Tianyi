@@ -60,3 +60,22 @@ python3 -m evaluation.coco_person_control.evaluate_MUXIC500 \
 
 The mean CLIP-L/14 cosine between each generated image and its caption was
 **0.26153** on C500 and **0.26249** on A100.
+
+## Xinsir OpenPose ControlNet SDXL on MetaX C500
+
+Use the [C500 setup](../../tianyi/platforms/MUXI_C500/xinsir_openpose_sdxl/README.md)
+and run the benchmark from the repository root.
+
+```sh
+python3 -m evaluation.coco_person_control.evaluate_MUXIC500 \
+  --model xinsir_openpose_sdxl
+```
+
+The evaluator downloads the [COCO 2014 validation images and annotations](https://cocodataset.org/#download).
+It draws the 100 pose maps on CPU with the same keypoints, colors and line
+widths as A100. To reuse maps prepared on A100, add
+`--conditions-dir /path/to/conditions`.
+
+The mean CLIP-L/14 cosine was **0.26152** on C500 and **0.25627** on A100.
+This score measures how closely each image matches its caption. It does
+not measure joint positions.

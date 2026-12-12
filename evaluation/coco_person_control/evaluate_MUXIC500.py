@@ -1,4 +1,4 @@
-"""Evaluate SDXL ControlNet on C500 using the same 100 depth maps as A100."""
+"""Evaluate SDXL ControlNet on C500 using the same 100 control maps as A100."""
 
 import argparse
 import json
@@ -15,16 +15,20 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=["diffusers_depth_sdxl", "diffusers_zoe_depth_sdxl"],
+        choices=[
+            "diffusers_depth_sdxl",
+            "diffusers_zoe_depth_sdxl",
+            "xinsir_openpose_sdxl",
+        ],
     )
     parser.add_argument(
-        "--conditions-dir", type=Path, help="A100 depth maps to read on C500."
+        "--conditions-dir", type=Path, help="A100 control maps to read on C500."
     )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument(
         "--prepare-only",
         action="store_true",
-        help="Prepare the public COCO depth maps on A100 and exit.",
+        help="Prepare the public COCO control maps on A100 and exit.",
     )
     args = parser.parse_args()
     default = ROOT / "outputs" / args.model
@@ -51,12 +55,19 @@ def main():
     output = args.output_dir or default / "coco_person_control_muxic500"
     env = {
         **os.environ,
-        "TIANYI_ASSET_DIR": str(conditions.resolve(strict=True)),
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
         "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/transformers-4.51",
         "TIANYI_MUXI_OMP_NUM_THREADS": "6",
     }
     runner = ROOT / "scripts/run_muxic500.sh"
+    if args.model == "xinsir_openpose_sdxl" and args.conditions_dir is None:
+        subprocess.run(
+            [runner, "--cpu", "-m", BENCHMARK, "prepare", args.model],
+            env=env,
+            check=True,
+        )
+        conditions = output / "conditions"
+    env["TIANYI_ASSET_DIR"] = str(conditions.resolve(strict=True))
     launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
     subprocess.run(
         [runner, "--cpu", "-m", BENCHMARK, "requests", args.model], env=env, check=True
