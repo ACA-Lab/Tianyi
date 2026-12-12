@@ -1,12 +1,19 @@
 # Shakker FLUX Live 3D
 
-Generate an image with the Live 3D LoRA on FLUX.1-dev. One A100 holds the FP16 pipeline. The recorded generation used 1024 × 1024 pixels, 28 FlowMatch Euler steps, guidance 3.5 and a CPU generator. The VAE decoded in FP32. [Model](https://huggingface.co/Shakker-Labs/FLUX.1-dev-LoRA-live-3D/tree/5f487d6ff68d6b94ff41a90ff5c6ab7fd5c4a66b) · [Sampling parameters](config.json)
+[Live 3D](https://huggingface.co/Shakker-Labs/FLUX.1-dev-LoRA-live-3D/tree/5f487d6ff68d6b94ff41a90ff5c6ab7fd5c4a66b) is a FLUX.1-dev LoRA that turns a prompt into a stylized 3D scene. The first run downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope and the adapter from Hugging Face.
+
+## Inference
+
+Run from the repository root. The launcher fuses the adapter at scale 1.1. No trigger word is needed.
 
 ```sh
-bash tianyi/models/shakker_flux_live_3d/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/shakker_flux_live_3d/bench.png
+bash tianyi/models/shakker_flux_live_3d/run.sh \
+    --prompt 'a plush purple monkey on a city bus' --seed 42 --output /outputs/live_3d.png
 ```
 
-The archived GenEval run used 100 prompts. The detector accepted 76/80 single-object and 14/20 two-object images, yielding mean category accuracy **0.825**. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts and CPU seeds 42–141. Both platforms use the [same settings](config.json) for BF16 inference at 1024 × 1024 with 24 FlowMatch Euler steps and guidance 3.5.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model shakker_flux_live_3d
