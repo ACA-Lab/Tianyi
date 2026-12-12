@@ -2666,7 +2666,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/vibe:/workspace)
         shift
         ;;
-    --imgedit-slow|--imgedit-fa2|--imgedit-fa2-451|--imgedit-fa2-451-pillow|--imgedit-vibe-judge)
+    --imgedit-slow|--icedit-normal|--imgedit-fa2|--imgedit-fa2-451|--imgedit-fa2-451-pillow|--imgedit-vibe-judge)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=1g -e TRITON_CACHE_DIR=/triton-cache
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
@@ -2677,6 +2677,8 @@ case "${1:-}" in
         fi
         if [ "$1" = --imgedit-fa2-451 ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/flux2:/workspace)
+        elif [ "$1" = --icedit-normal ]; then
+            runtime+=(-e MLU_VISIBLE_DEVICES=0 -e PYTHONPATH=/opt/tianyi/anima/deps:/opt/tianyi/flux2:/workspace)
         elif [ "$1" = --imgedit-fa2-451-pillow ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/flux2:/workspace)
         elif [ "$1" = --imgedit-vibe-judge ]; then
