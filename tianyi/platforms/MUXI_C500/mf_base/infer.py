@@ -1,6 +1,6 @@
 """Generate images with MyneFactory MF-Base on MetaX C500."""
 
-from tianyi.models.mf_base.infer import main
+from runpy import run_module
 
 if __name__ == "__main__":
-    main()
+    run_module("tianyi.models.mf_base.infer", run_name="__main__")
