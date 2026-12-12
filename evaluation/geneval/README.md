@@ -1732,6 +1732,17 @@ DDPM steps. [Kandinsky 2.2 inference](../../tianyi/platforms/MUXI_C500/kandinsky
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kandinsky_2_2_composite
 ```
 
+### Kandinsky 2.2 Prior on C500
+
+[Kandinsky 2.2 Prior](../../tianyi/platforms/MUXI_C500/kandinsky_2_2_prior/README.md)
+uses 50 UnCLIP prior steps and 100 DDPM decoder steps per prompt. GenEval
+runs Mask2Former on C500 and averages single-object and two-object accuracy
+over the first 100 prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kandinsky_2_2_prior
+```
+
 ### Diroverflo FLUX.2 Klein 9B on C500
 
 [Diroverflo](../../tianyi/platforms/MUXI_C500/diroverflo_flux_klein_9b/README.md)
