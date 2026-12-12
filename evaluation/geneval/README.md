@@ -63,6 +63,14 @@ The evaluator runs the same 100 prompts and seeds.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_v1_4_original
 ~~~
 
+[Uncanny Valley on C500](../../tianyi/platforms/MUXI_C500/uncanny_valley/README.md)
+uses the first 100 prompts, CPU seeds 42–141 and 50 DDIM steps, matching A100.
+The detector runs on the allocated C500.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model uncanny_valley
+~~~
+
 Unico Castagna 2.0 generates one image for each of the 100 prompts with
 the same checkpoint and CPU seeds as A100.
 [Unico inference](../../tianyi/platforms/MUXI_C500/unico_castagna_2/README.md)
