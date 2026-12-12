@@ -1,4 +1,4 @@
-"""Evaluate SLAM3R Image-to-Points with MLU590."""
+"""Evaluate SLAM3R point maps on MLU590."""
 
 import argparse
 import os
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("slam3r_i2p",), required=True)
+    parser.add_argument("--model", choices=("slam3r_i2p", "slam3r_l2w"), required=True)
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     default = ROOT / "outputs" / args.model / "seven_scenes_points"
@@ -22,7 +22,7 @@ def main():
             "--slam3r",
             "-c",
             "from evaluation.seven_scenes_points.score import main; "
-            "from tianyi.platforms.MLU_590.slam3r_i2p.infer import infer_scene; "
+            f"from tianyi.platforms.MLU_590.{args.model}.infer import infer_scene; "
             "main(predict=infer_scene)",
             "--model",
             args.model,
