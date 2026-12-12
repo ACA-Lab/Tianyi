@@ -2235,3 +2235,15 @@ an overall score of **0.81875**.
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model jovie_flux_mj5
 ~~~
+
+### Apple SDXL Base on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/apple_sdxl_base_cuda/README.md)
+uses the same SDXL Base 1.0 checkpoint, prompts and seeds as A100.
+The detector accepted 78/80 single-object and 16/20 two-object images on C500,
+compared with 80/80 and 15/20 on A100. Mean category accuracy was **0.8875**
+on C500 and **0.875** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model apple_sdxl_base_cuda
+```
