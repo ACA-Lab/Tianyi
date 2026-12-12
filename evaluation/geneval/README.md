@@ -8,6 +8,13 @@ This command reproduces the A100 evaluation from the repository root. By default
 
 The evaluator sends the full batch to the model's inference script, then runs the official Mask2Former and OpenCLIP evaluator in its scoring image. The overall score is the unweighted mean of the accuracy in each represented category. HighRiseMixV2 scored `(77/80 + 8/20) / 2 = 0.68125` in the November 7 direct run. [HighRiseMixV2 run history](../../tianyi/models/highrise_mix/) · [Image definitions and versions](../../dockerfiles/README.md)
 
+On MetaX C500, follow the [HighRiseMixV2 setup](../../tianyi/platforms/MUXI_C500/highrise_mix/README.md).
+The DDIM run scored `(77/80 + 9/20) / 2 = 0.70625` with the same 100 prompts and seeds.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model highrise_mix
+```
+
 To score images from a previous run, keep its `images/` directory and select the same model and coverage.
 
 ```bash
