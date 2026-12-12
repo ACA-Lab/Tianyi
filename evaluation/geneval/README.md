@@ -1261,6 +1261,12 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ip_adapter_sd15_text_pri
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model zeta_chroma_dino_distance
 ```
 
+[Stable Diffusion 3.5 Large Q4_0 on C500](../../tianyi/platforms/MUXI_C500/sd35_large_q4_0/README.md) uses two cards for generation and the first for scoring. Set `HF_TOKEN` for the gated SD3.5 weights and set `MUXI_RENDER_DEVICES` to the two allocated render nodes, separated by a comma. GenEval scores the first 100 prompts with seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_q4_0
+```
+
 [TwinFlow Z-Image-Turbo on C500](../../tianyi/platforms/MUXI_C500/twinflow_z_image_turbo/README.md) uses the native four-step UnifiedSampler for the 100 paired GenEval prompts.
 
 ```sh
