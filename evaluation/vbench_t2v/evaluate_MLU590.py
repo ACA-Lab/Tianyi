@@ -55,6 +55,7 @@ RUNTIMES = {
     "longlive_rag": "--vbench-cpu",
     "ltx_video_0_9_1": "--vbench-cpu",
     "ltx_video_091": "--vbench-cpu",
+    "ltx23_90s_animation": "--vbench-cpu",
     "ltx23_post_apocalyptic": "--vbench-t2v",
     "ltx23_transition_lora": "--vbench-t2v",
     "ltx23_vr_outpaint": "--vbench-t2v",
