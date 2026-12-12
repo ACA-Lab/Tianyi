@@ -19,6 +19,7 @@ def main():
             "diffusers_depth_sdxl",
             "diffusers_zoe_depth_sdxl",
             "xinsir_openpose_sdxl",
+            "xinsir_union_sdxl",
         ],
     )
     parser.add_argument(

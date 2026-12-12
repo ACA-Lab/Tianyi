@@ -79,3 +79,24 @@ widths as A100. To reuse maps prepared on A100, add
 The mean CLIP-L/14 cosine was **0.26152** on C500 and **0.25627** on A100.
 This score measures how closely each image matches its caption. It does
 not measure joint positions.
+
+## Xinsir ControlNet Union SDXL on MetaX C500
+
+Use the [A100 pipeline](../../tianyi/models/xinsir_union_sdxl/README.md) to
+prepare all 100 [DPT-Hybrid MiDaS](https://huggingface.co/Intel/dpt-hybrid-midas/tree/fc1dad95a6337f3979a108e336932338130255a0)
+depth maps from COCO 2014 validation photographs.
+
+```sh
+python3 -m evaluation.coco_person_control.evaluate_MUXIC500 \
+  --model xinsir_union_sdxl --prepare-only
+```
+
+Share `outputs/xinsir_union_sdxl/coco_person_control/conditions/` with the
+[C500 host](../../tianyi/platforms/MUXI_C500/xinsir_union_sdxl/README.md).
+Depth mode 1 uses these maps unchanged. CLIP-L/14 measures the mean cosine
+between each generated image and its original caption.
+
+```sh
+python3 -m evaluation.coco_person_control.evaluate_MUXIC500 \
+  --model xinsir_union_sdxl --conditions-dir /path/to/conditions
+```
