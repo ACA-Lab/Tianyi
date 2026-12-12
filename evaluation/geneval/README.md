@@ -1596,3 +1596,14 @@ on C500 and **0.94375** on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prx_1024_t2i_beta
 ```
+
+### PRXPixel T2I on MetaX C500
+
+The [PRXPixel T2I runner](../../tianyi/platforms/MUXI_C500/prxpixel_t2i/README.md)
+uses the first 100 prompts with device seeds 42–141.
+Both platforms scored 80/80 for single objects and 19/20 for two objects,
+giving a category mean of **0.975**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model prxpixel_t2i
+```
