@@ -42,6 +42,23 @@ python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_dep
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_depth_coco25
 ```
 
+### DPT surface normals
+
+[ControlNet Normal on C500](../../tianyi/platforms/MUXI_C500/sd_controlnet_normal_coco25/README.md)
+uses [DPT Hybrid MiDaS](https://huggingface.co/Intel/dpt-hybrid-midas/tree/11eaf7a1cf4bd70740697dbc216f98980c0aeb03)
+in FP32 on C500 to estimate depth for each COCO photo and generated image.
+Sobel gradients supply the X and Y components of each normal. The evaluator
+sets both to zero below a relative depth of 0.4, fixes Z at 2π and encodes
+the normalized vectors as a 512 × 512 RGB map.
+
+The score averages pixelwise cosine similarity over valid vectors in each
+pair, then takes the mean over 25 pairs. It measures agreement between two
+estimates from the same model. Flat backgrounds can dominate the score.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_normal_coco25
+```
+
 ### Learned edge detectors
 
 The evaluator downloads the [annotator weights](https://huggingface.co/lllyasviel/Annotators/tree/982e7edaec38759d914a963c48c4726685de7d96) and runs the same detector on the source and output images on C500. It counts grayscale values above 128 as foreground and computes edge F1 with a two-pixel tolerance. The final score is the mean over the 25 photos.
