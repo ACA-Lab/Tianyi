@@ -56,10 +56,11 @@ Scribble extracts sparse strokes with HED by setting `scribble=True` for both im
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_scribble_coco25
 ```
 
-SoftEdge uses HED with continuous edge intensities.
+ControlNet 1.1 SoftEdge and [SD 1.5 ControlNet HED](../../tianyi/platforms/MUXI_C500/sd_controlnet_hed_coco25/README.md) use continuous HED edge intensities.
 
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_softedge_coco25
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_hed_coco25
 ```
 
 ### ToonOut anime lineart

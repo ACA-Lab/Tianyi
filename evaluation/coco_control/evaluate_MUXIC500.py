@@ -17,6 +17,7 @@ def main():
         choices=(
             "controlnet_v11p_sd15_canny",
             "sd_controlnet_canny_coco25",
+            "sd_controlnet_hed_coco25",
             "sd_controlnet_openpose_coco25",
             "controlnet_sd15_depth_coco25",
             "controlnet_sd15_lineart_anime_toonout25",
