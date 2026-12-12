@@ -1671,6 +1671,18 @@ sampling parameters as A100. [Inference setup](../../tianyi/platforms/MUXI_C500/
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model spark_chroma_preview
 ```
 
+### FLUX Coloring Book by prithivMLmods on C500
+
+The [Coloring Book runner](../../tianyi/platforms/MUXI_C500/prithiv_flux_coloring_book/README.md)
+uses the first 100 GenEval prompts without adding the trigger phrase. The CPU
+scorer averages single-object and two-object accuracy. For a matched A100 run,
+use the same [1024 × 1024 configuration](../../tianyi/platforms/MUXI_C500/prithiv_flux_coloring_book/config.json)
+on both cards. The original A100 configuration uses 512 × 512.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_coloring_book
+```
+
 ### FLUX Logo Design on C500
 
 Evaluate the frozen 100 prompts using the original 512 × 512 sampling
