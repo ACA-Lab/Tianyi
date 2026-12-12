@@ -108,10 +108,10 @@ Run [FLUX.1 Fill Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_fill_dev/RE
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_fill_dev
 ```
 
-For [Dreamer SDXL ControlNet Inpaint on C500](../../tianyi/platforms/MUXI_C500/dreamer_sdxl_controlnet_inpaint/README.md), the original RGB source is the ControlNet input.
+[Dreamer SDXL ControlNet Inpaint on C500](../../tianyi/platforms/MUXI_C500/dreamer_sdxl_controlnet_inpaint/README.md) passes each original RGB image to ControlNet and generates a 768 × 1280 edit in 30 Euler steps. On the same 50 cases, ImgEdit Judge running on C500 scored the C500 edits **0.496** and the A100 edits **0.520**.
 
 ```sh
-python3 evaluation/imgedit/evaluate_MUXIC500.py --model dreamer_sdxl_controlnet_inpaint
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dreamer_sdxl_controlnet_inpaint
 ```
 
 Run [LCM-LoRA for SD1.5 on C500](../../tianyi/platforms/MUXI_C500/lcm_lora_sd15/README.md) with four LCM steps and strength 0.6.
