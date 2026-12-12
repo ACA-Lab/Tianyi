@@ -661,6 +661,13 @@ BK-SDM Tiny uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bk_sdm_tiny
 ~~~
 
+[BandW Manga](../../tianyi/platforms/MUXI_C500/bandw_manga/README.md)
+uses the same 100 prompts and device generator seeds as A100. Scoring runs on the CPU.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bandw_manga
+~~~
+
 Basil Mix uses the same 100 prompts and CPU seeds as A100.
 [Basil Mix inference](../../tianyi/platforms/MUXI_C500/basil_mix/README.md)
 

@@ -103,6 +103,7 @@ def main():
             "robo_diffusion",
             "papercutcraft_v1",
             "anime_kawai_diffusion",
+            "bandw_manga",
             "basil_mix",
             "bk_sdm_tiny",
             "nitro_diffusion",
