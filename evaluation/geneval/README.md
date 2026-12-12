@@ -1513,6 +1513,15 @@ without the optional `Icon Kit` prefix. GenEval scores the images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_icon_kit
 ```
 
+[Shakker FLUX Add Details on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_add_details/README.md)
+uses the first 100 prompts unchanged and CPU seeds 42 through 141. The
+adapter is fused at strength 1.0. One C500 generates the 768 × 1024 images
+in 24 steps and scores them with GenEval.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_add_details
+```
+
 [Shakker FLUX AntiBlur on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_antiblur/README.md)
 uses the first 100 prompts without a trigger word, with seeds 42 to 141.
 Both inference and scoring run on the assigned C500.

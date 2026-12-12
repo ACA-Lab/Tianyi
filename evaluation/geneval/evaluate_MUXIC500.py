@@ -463,6 +463,7 @@ def main():
             "shakker_awportrait_qw",
             "shakker_awportrait_z",
             "shakker_film_portrait",
+            "shakker_flux_add_details",
             "shakker_flux_antiblur",
             "shakker_flux_dark_fantasy",
             "shakker_flux_live_3d",
@@ -675,6 +676,7 @@ def evaluate(
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "shakker_flux_add_details",
         "shakker_flux_antiblur",
         "ideogram_4_arcane_lora",
         "analog_diffusion",
