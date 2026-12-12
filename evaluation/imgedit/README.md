@@ -178,6 +178,14 @@ Run [IC-Custom on C500](../../tianyi/platforms/MUXI_C500/ic_custom/README.md) wi
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ic_custom
 ```
 
+[Instruction-Tuning SD Cartoonizer on C500](../../tianyi/platforms/MUXI_C500/instruct_cartoonizer/README.md)
+edits the same 50 images as A100 with seeds 42–91. Both runs use the original
+ImgEdit instructions and the BF16 Judge with the Transformers 4.51 image processor.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model instruct_cartoonizer
+```
+
 Run [InstructIR on C500](../../tianyi/platforms/MUXI_C500/instructir/README.md) at each source image's original resolution.
 
 ```sh
