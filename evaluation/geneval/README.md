@@ -55,6 +55,16 @@ SDXL StickerSheet uses the frozen GenEval100 prompts and scored 0.33750 on C500.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_sticker_sheet
 ~~~
 
+[RealVisXL v3.0](../../tianyi/platforms/MUXI_C500/realvis_xl_v3_0/README.md)
+runs 25 DPM++ SDE Karras steps on 100 prompts. Each seed initializes both
+the latent noise and the Brownian noise on CPU. With the same inference module, both A100 and
+C500 passed 80/80 single-object and 16/20 two-object prompts. The mean
+of the two category accuracies was **0.90**.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v3_0
+~~~
+
 Stable Diffusion v1.4 Original uses 50 PLMS steps on both platforms.
 The evaluator runs the same 100 prompts and seeds.
 [Stable Diffusion v1.4 inference](../../tianyi/platforms/MUXI_C500/sd_v1_4_original/README.md)

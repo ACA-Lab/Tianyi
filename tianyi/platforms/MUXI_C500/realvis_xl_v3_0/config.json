@@ -1,0 +1,10 @@
+{
+  "sampling": {
+    "generator_device": "cpu",
+    "negative_prompt": "(worst quality, low quality, illustration, 3d, 2d, painting, cartoons, sketch), open mouth",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 25,
+    "guidance_scale": 7.0
+  }
+}
