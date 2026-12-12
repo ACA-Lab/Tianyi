@@ -11,7 +11,7 @@ from evaluation.hy3d_test_object.score import score_mesh
 from tianyi.models.ultrashape.infer import refine
 
 
-def main():
+def main(*, reuse_coarse=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=["ultrashape"])
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -19,18 +19,19 @@ def main():
     images, reference = prepare({"front": "000.png"}, output / "inputs")
     coarse = output / "coarse.glb"
     refined = output / "refined.glb"
-    subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "tianyi.models.hy3d_bench_2048.infer",
-            "--image",
-            str(images["front"]),
-            "--output",
-            str(coarse),
-        ],
-        check=True,
-    )
+    if not reuse_coarse:
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "tianyi.models.hy3d_bench_2048.infer",
+                "--image",
+                str(images["front"]),
+                "--output",
+                str(coarse),
+            ],
+            check=True,
+        )
     refine(images["front"], coarse, refined)
     coarse_cd = score_mesh(coarse, reference)["chamfer"]
     refined_cd = score_mesh(refined, reference)["chamfer"]

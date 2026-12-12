@@ -1,0 +1,197 @@
+--- a/scripts/infer_dit_refine.py
++++ b/scripts/infer_dit_refine.py
+@@ -17 +17 @@
+-def load_models(config_path, ckpt_path, device='cuda'):
++def load_models(config_path, ckpt_path, device='mlu:0'):
+@@ -60 +60 @@
+-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
++    device = torch.device("mlu:0")
+@@ -69 +69,2 @@
+-        image_processor=components['image_processor']
++        image_processor=components['image_processor'],
++        device=device,
+@@ -89 +89,0 @@
+-
+@@ -102 +102 @@
+-    with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
++    with torch.autocast(device_type="mlu", dtype=torch.bfloat16):
+--- a/ultrashape/__init__.py
++++ b/ultrashape/__init__.py
+@@ -16 +15,0 @@
+-from .postprocessors import FaceReducer, FloaterRemover, DegenerateFaceRemover, MeshSimplifier
+--- a/ultrashape/models/autoencoders/__init__.py
++++ b/ultrashape/models/autoencoders/__init__.py
+@@ -21 +20,0 @@
+-from .vae_trainer import VAETrainer
+--- a/ultrashape/models/autoencoders/surface_extractors.py
++++ b/ultrashape/models/autoencoders/surface_extractors.py
+@@ -22,0 +23 @@
++from pathlib import Path
+@@ -26,2 +26,0 @@
+-from skimage import measure
+-import cubvh
+@@ -109 +108 @@
+-def get_sparse_valid_voxels(grid_logit: torch.Tensor):
++def get_sparse_valid_voxels(grid_logit: torch.Tensor, mc_level: float = 0.0):
+@@ -155,0 +155,13 @@
++        # Gather only cells that intersect the isosurface.
++        corners = (
++            chunk[:-1, :-1, :-1], chunk[1:, :-1, :-1],
++            chunk[1:, 1:, :-1], chunk[:-1, 1:, :-1],
++            chunk[:-1, :-1, 1:], chunk[1:, :-1, 1:],
++            chunk[1:, 1:, 1:], chunk[:-1, 1:, 1:],
++        )
++        below = corners[0] < mc_level
++        above = corners[0] >= mc_level
++        for corner in corners[1:]:
++            below = below | (corner < mc_level)
++            above = above | (corner >= mc_level)
++        valid_voxel_mask = valid_voxel_mask & below & above
+@@ -195,0 +208,54 @@
++def sparse_marching_cubes_mlu(coords: torch.Tensor, logits: torch.Tensor, level: float):
++    """Share vertices by indexing each intersected grid edge once."""
++    device = coords.device
++    table_file = Path(__file__).with_name('mc_casesclassic_i8.bin')
++    table_np = np.frombuffer(table_file.read_bytes(), dtype=np.int8).copy().reshape(256, 16)
++    table = torch.from_numpy(table_np.astype(np.int32)).to(device)
++    offsets = torch.tensor([
++        [0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0],
++        [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1],
++    ], dtype=torch.float32, device=device)
++    edge_starts = torch.tensor([0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3], device=device)
++    edge_ends = torch.tensor([1, 2, 3, 0, 5, 6, 7, 4, 4, 5, 6, 7], device=device)
++    powers = torch.tensor([1, 2, 4, 8, 16, 32, 64, 128], device=device)
++    vertex_batches = []
++    key_batches = []
++    side = int(coords.max().item()) + 2 if len(coords) else 2
++    edge_min_offsets = torch.minimum(offsets[edge_starts], offsets[edge_ends]).long()
++    edge_axes = (offsets[edge_starts] != offsets[edge_ends]).long().argmax(-1)
++    for start in range(0, len(coords), 250000):
++        points = coords[start:start + 250000].float()
++        values = logits[start:start + 250000]
++        case = ((values < level).to(torch.int32) * powers).sum(-1).long()
++        tri_edges = table[case, :15].reshape(-1, 5, 3)
++        valid = (tri_edges >= 0).all(-1)
++        left = values[:, edge_starts]
++        right = values[:, edge_ends]
++        denominator = right - left
++        denominator = torch.where(denominator.abs() < 1e-12, torch.ones_like(denominator), denominator)
++        fraction = (level - left) / denominator
++        edge_points = points[:, None, :] + offsets[edge_starts][None, :, :] + (
++            fraction[:, :, None] * (offsets[edge_ends] - offsets[edge_starts])[None, :, :]
++        )
++        selected = edge_points.gather(
++            1, tri_edges.clamp_min(0).reshape(-1, 15, 1).expand(-1, -1, 3)
++        ).reshape(-1, 5, 3, 3)[valid]
++        vertex_batches.append(selected.reshape(-1, 3))
++        base = coords[start:start + 250000, None, :] + edge_min_offsets[None, :, :]
++        edge_keys = (((base[..., 0] * side + base[..., 1]) * side + base[..., 2]) * 3 + edge_axes)
++        selected_keys = edge_keys.gather(1, tri_edges.clamp_min(0).reshape(-1, 15))
++        key_batches.append(selected_keys.reshape(-1, 5, 3)[valid].reshape(-1))
++    flat_vertices = torch.cat(vertex_batches, 0) if vertex_batches else torch.empty((0, 3), device=device)
++    flat_keys = torch.cat(key_batches, 0) if key_batches else torch.empty((0,), dtype=torch.long, device=device)
++    if len(flat_keys):
++        sorted_keys, sort_order = torch.sort(flat_keys)
++        first = torch.cat((torch.ones(1, dtype=torch.bool, device=device), sorted_keys[1:] != sorted_keys[:-1]))
++        unique_keys = sorted_keys[first]
++        vertices = flat_vertices[sort_order[first]]
++        faces = torch.searchsorted(unique_keys, flat_keys).to(torch.int32).reshape(-1, 3)
++    else:
++        vertices = flat_vertices
++        faces = torch.empty((0, 3), dtype=torch.int32, device=device)
++    return vertices, faces
++
++
+@@ -217,3 +283,2 @@
+-        sparse_coords, sparse_logits = get_sparse_valid_voxels(grid_logit)
+-        # Convert to float32 only for the sparse set
+-        vertices, faces = cubvh.sparse_marching_cubes(sparse_coords, sparse_logits.float(), mc_level)
++        sparse_coords, sparse_logits = get_sparse_valid_voxels(grid_logit, mc_level)
++        vertices, faces = sparse_marching_cubes_mlu(sparse_coords, sparse_logits.float(), mc_level)
+--- a/ultrashape/models/autoencoders/volume_decoders.py
++++ b/ultrashape/models/autoencoders/volume_decoders.py
+@@ -236 +236 @@
+-            torch.cuda.empty_cache()
++            (torch.mlu if device.type == 'mlu' else torch.cuda).empty_cache()
+@@ -239,2 +239,2 @@
+-            next_points = (next_points * torch.tensor(resolution, dtype=next_points.dtype, device=device) +
+-                           torch.tensor(bbox_min, dtype=next_points.dtype, device=device))
++            next_points = (next_points * torch.from_numpy(np.asarray(resolution, dtype=np.float32)).to(device=device, dtype=next_points.dtype) +
++                           torch.from_numpy(np.asarray(bbox_min, dtype=np.float32)).to(device=device, dtype=next_points.dtype))
+@@ -387 +387 @@
+-            torch.cuda.empty_cache()
++            (torch.mlu if device.type == 'mlu' else torch.cuda).empty_cache()
+@@ -390,2 +390,2 @@
+-            next_points = (next_points * torch.tensor(resolution, dtype=torch.float32, device=device) +
+-                           torch.tensor(bbox_min, dtype=torch.float32, device=device))
++            next_points = (next_points * torch.from_numpy(np.asarray(resolution, dtype=np.float32)).to(device=device) +
++                           torch.from_numpy(np.asarray(bbox_min, dtype=np.float32)).to(device=device))
+--- a/ultrashape/models/conditioner_mask.py
++++ b/ultrashape/models/conditioner_mask.py
+@@ -88,0 +89,3 @@
++        self.resize = transforms.Resize(
++            image_size, transforms.InterpolationMode.BILINEAR, antialias=True
++        )
+@@ -91 +93,0 @@
+-                transforms.Resize(image_size, transforms.InterpolationMode.BILINEAR, antialias=True),
+@@ -113 +115,3 @@
+-        inputs = self.transform(image)
++        # MLU lacks the antialiased bilinear kernel used by DINOv2.
++        resized = self.resize(image.cpu()).to(image.device)
++        inputs = self.transform(resized)
+@@ -228 +232,3 @@
+-        inputs = self.transform(image)
++        # MLU lacks the antialiased bilinear kernel used by DINOv2.
++        resized = self.resize(image.cpu()).to(image.device)
++        inputs = self.transform(resized)
+@@ -322 +328 @@
+-            random_p = torch.rand(len(image), device='cuda')
++            random_p = torch.rand(len(image), device=image.device)
+--- a/ultrashape/models/denoisers/dit_mask.py
++++ b/ultrashape/models/denoisers/dit_mask.py
+@@ -190,0 +191,10 @@
++
++        if x.device.type == 'mlu':
++            if has_padding:
++                q, k, v = (t.bfloat16() for t in (q, k, v))
++            q_mlu, k_mlu, v_mlu = (t.transpose(1, 2) for t in (q, k, v))
++            mask = y_mask[:, None, None, :] if has_padding else None
++            context = F.scaled_dot_product_attention(
++                q_mlu, k_mlu, v_mlu, attn_mask=mask
++            ).transpose(1, 2).reshape(b, s1, -1)
++            return self.out_proj(context)
+@@ -300,0 +311,5 @@
++        if x.device.type == 'mlu':
++            x = F.scaled_dot_product_attention(q, k, v)
++            x = x.transpose(1, 2).reshape(B, N, -1)
++            return self.out_proj(x)
++
+@@ -664,3 +679,5 @@
+-    freqs_x = 1.0 / (theta ** (torch.arange(0, dim_x, 2, device=device).float() / dim_x))
+-    freqs_y = 1.0 / (theta ** (torch.arange(0, dim_y, 2, device=device).float() / dim_y))
+-    freqs_z = 1.0 / (theta ** (torch.arange(0, dim_z, 2, device=device).float() / dim_z))
++    theta_scalar = torch.tensor(theta, device=device, dtype=torch.float32)
++    one_scalar = torch.tensor(1.0, device=device, dtype=torch.float32)
++    freqs_x = one_scalar / torch.pow(theta_scalar, torch.arange(0, dim_x, 2, device=device, dtype=torch.float32) / dim_x)
++    freqs_y = one_scalar / torch.pow(theta_scalar, torch.arange(0, dim_y, 2, device=device, dtype=torch.float32) / dim_y)
++    freqs_z = one_scalar / torch.pow(theta_scalar, torch.arange(0, dim_z, 2, device=device, dtype=torch.float32) / dim_z)
+@@ -697,3 +714,5 @@
+-    freqs_x = 1.0 / (theta ** (torch.arange(0, dim_x, 2, device=device).float() / dim_x))
+-    freqs_y = 1.0 / (theta ** (torch.arange(0, dim_y, 2, device=device).float() / dim_y))
+-    freqs_z = 1.0 / (theta ** (torch.arange(0, dim_z, 2, device=device).float() / dim_z))
++    theta_scalar = torch.tensor(theta, device=device, dtype=torch.float32)
++    one_scalar = torch.tensor(1.0, device=device, dtype=torch.float32)
++    freqs_x = one_scalar / torch.pow(theta_scalar, torch.arange(0, dim_x, 2, device=device, dtype=torch.float32) / dim_x)
++    freqs_y = one_scalar / torch.pow(theta_scalar, torch.arange(0, dim_y, 2, device=device, dtype=torch.float32) / dim_y)
++    freqs_z = one_scalar / torch.pow(theta_scalar, torch.arange(0, dim_z, 2, device=device, dtype=torch.float32) / dim_z)
+--- a/ultrashape/models/denoisers/moe_layers.py
++++ b/ultrashape/models/denoisers/moe_layers.py
+@@ -19 +18,0 @@
+-from timm.models.vision_transformer import PatchEmbed, Attention, Mlp
+--- a/ultrashape/schedulers.py
++++ b/ultrashape/schedulers.py
+@@ -214 +214,3 @@
+-        sigmas = torch.from_numpy(sigmas).to(dtype=torch.float32, device=device)
++        # Avoid transferring float64 time grids to MLU, which does not support
++        # double precision. The scheduler uses float32 after this conversion.
++        sigmas = torch.from_numpy(np.asarray(sigmas, dtype=np.float32)).to(device=device)
