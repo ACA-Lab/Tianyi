@@ -1422,6 +1422,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model vantage_z_image_turbo_q4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_q4_0
 ```
 
+[SD3.5 Linear Red Light on C500](../../tianyi/platforms/MUXI_C500/sd35_linear_red_light/README.md)
+uses the first 100 GenEval prompts without the example's trigger phrase.
+One C500 generates the images with seeds 42 to 141. Mask2Former scores
+them on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_linear_red_light
+```
+
 [Stable Diffusion 3.5 Medium Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/sd35_medium_q4_k_m/README.md) uses one card for generation and scoring. Set `MUXI_RENDER_DEVICE` and `HF_TOKEN` for the gated CLIP-G and VAE weights.
 
 ```sh
