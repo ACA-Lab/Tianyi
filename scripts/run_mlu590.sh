@@ -532,6 +532,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/wam:/opt/tianyi/wam/deps:/opt/tianyi/imdb2/deps:/workspace)
         shift
         ;;
+    --thinksound|--thinksound-input)
+        runtime=(-e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/thinksound:/opt/tianyi/thinksound/deps:/opt/tianyi/ultrashape/deps:/opt/tianyi/v-express/deps:/workspace)
+        if [ "$1" = --thinksound-input ]; then
+            devices=()
+            runtime+=(-e PATH=/opt/tianyi/ffmpeg42/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)
+        else
+            runtime+=(--shm-size 16g --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+                -e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES=0 -e LD_LIBRARY_PATH=/usr/local/ffmpeg/lib:/usr/local/neuware/lib64)
+        fi
+        shift
+        ;;
     --v-express|--v-express-cpu)
         runtime=(-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e NO_ALBUMENTATIONS_UPDATE=1
             -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

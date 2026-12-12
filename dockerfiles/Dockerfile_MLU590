@@ -4525,6 +4525,18 @@ RUN plugin=/opt/tianyi/bernini-r-s2v/nodes/ComfyUI-WanBerniniS2V_v2 \
         curl -fsSL "$source/$file" -o "$plugin/$file" || exit 1; \
     done
 
+ARG THINKSOUND_REVISION=e4e7d70773f91cc014bf6da83d39f3cb4bf04698
+RUN --mount=type=bind,source=thinksound_MLU590.patch,target=/tmp/thinksound.patch \
+    root=/opt/tianyi/thinksound && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 240 "https://codeload.github.com/QwenAudio/ThinkSound/tar.gz/$THINKSOUND_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/ThinkSound' '*/data_utils' '*/extract_latents.py' \
+    && patch -l --fuzz=0 -d "$root" -p1 < /tmp/thinksound.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        alias-free-torch==0.0.6 descript-audio-codec==1.0.0 vector-quantize-pytorch==1.9.14 soxr==0.5.0.post1 \
+    && printf '%s\n' 'from . import nn' > "$root/deps/dac/__init__.py" \
+    && printf '%s\n' 'from . import layers, quantize' > "$root/deps/dac/nn/__init__.py" \
+    && printf '%s\n' 'import sys' 'sys.modules.update(deepspeed=None, transformer_engine=None, xformers=None, flash_attn=None)' > "$root/sitecustomize.py"
+
 ARG DWPOSE_AUX_REV=0cd290477128d42cdc3e76a826a402d866e8c684
 RUN mkdir -p /opt/tianyi/davis-pose \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$DWPOSE_AUX_REV" \
