@@ -2029,6 +2029,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/motionpro:/opt/tianyi/motionpro/deps:/opt/tianyi/motionpro/tools/co-tracker:/workspace)
         shift
         ;;
+    --live2diff)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/live2diff:/opt/tianyi/live2diff/deps:/workspace)
+        shift
+        ;;
     --voxtell|--voxtell-cpu)
         runtime=(-e PYTHONPATH=/opt/tianyi/voxtell/deps:/workspace -e OMP_NUM_THREADS=8)
         if [ "$1" = --voxtell-cpu ]; then

@@ -1,0 +1,100 @@
+--- a/live2diff/animatediff/models/unet_depth_streaming.py
++++ b/live2diff/animatediff/models/unet_depth_streaming.py
+@@ -651,3 +651,3 @@
+
+-        model = cls.from_config(config, **unet_additional_kwargs).to(device="cuda")
++        model = cls.from_config(config, **unet_additional_kwargs).to(device="mlu")
+         model_file = os.path.join(pretrained_model_path, SAFETENSORS_WEIGHTS_NAME)
+@@ -656,3 +656,3 @@
+
+-        with safe_open(model_file, framework="pt", device="cuda") as f:
++        with safe_open(model_file, framework="pt", device="cpu") as f:
+             state_dict = {k: f.get_tensor(k) for k in f.keys()}
+--- a/live2diff/animatediff/pipeline/pipeline_animatediff_depth.py
++++ b/live2diff/animatediff/pipeline/pipeline_animatediff_depth.py
+@@ -129,3 +129,3 @@
+
+-        device = torch.device(f"cuda:{gpu_id}")
++        device = torch.device(f"mlu:{gpu_id}")
+
+@@ -267,6 +267,6 @@
+         vae = AutoencoderKL.from_pretrained(pretrained_model_path, subfolder="vae")
+-        vae = vae.to(device="cuda", dtype=torch.bfloat16)
++        vae = vae.to(device="mlu", dtype=torch.bfloat16)
+         tokenizer = CLIPTokenizer.from_pretrained(pretrained_model_path, subfolder="tokenizer")
+         text_encoder = CLIPTextModel.from_pretrained(pretrained_model_path, subfolder="text_encoder")
+-        text_encoder = text_encoder.to(device="cuda", dtype=torch.float16)
++        text_encoder = text_encoder.to(device="mlu", dtype=torch.float16)
+
+@@ -280,3 +280,3 @@
+         # load motion module to unet
+-        mm_checkpoint = torch.load(motion_module_path, map_location="cuda")
++        mm_checkpoint = torch.load(motion_module_path, map_location="cpu")
+         if "global_step" in mm_checkpoint:
+@@ -292,3 +292,3 @@
+         unet = unet.to(dtype=torch.float16)
+-        depth_model = MidasDetector(cfg.depth_model_path).to(device="cuda", dtype=torch.float16)
++        depth_model = MidasDetector(cfg.depth_model_path).to(device="mlu", dtype=torch.float16)
+
+--- a/live2diff/pipeline_stream_animation_depth.py
++++ b/live2diff/pipeline_stream_animation_depth.py
+@@ -314,3 +314,3 @@
+         # 2. run warmup denoising
+-        self.unet_warmup = self.unet_warmup.to(device="cuda", dtype=self.dtype)
++        self.unet_warmup = self.unet_warmup.to(device="mlu", dtype=self.dtype)
+         warmup_prompt = self.prompt_embeds[0:1]
+@@ -409,3 +409,3 @@
+
+-        pe_idx = torch.arange(WINDOW_SIZE).unsqueeze(0).repeat(self.denoising_steps_num, 1).cuda()
++        pe_idx = torch.arange(WINDOW_SIZE).unsqueeze(0).repeat(self.denoising_steps_num, 1).mlu()
+         update_idx = torch.ones(self.denoising_steps_num, dtype=torch.int64, device=self.device) * WARMUP_FRAMES
+@@ -626,4 +626,4 @@
+     def __call__(self, x: Union[torch.Tensor, PIL.Image.Image, np.ndarray]) -> torch.Tensor:
+-        start = torch.cuda.Event(enable_timing=True)
+-        end = torch.cuda.Event(enable_timing=True)
++        start = torch.mlu.Event(enable_timing=True)
++        end = torch.mlu.Event(enable_timing=True)
+         start.record()
+@@ -637,4 +637,4 @@
+
+-        start_depth = torch.cuda.Event(enable_timing=True)
+-        end_depth = torch.cuda.Event(enable_timing=True)
++        start_depth = torch.mlu.Event(enable_timing=True)
++        end_depth = torch.mlu.Event(enable_timing=True)
+         start_depth.record()
+@@ -642,3 +642,3 @@
+         end_depth.record()
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+         depth_time = start_depth.elapsed_time(end_depth) / 1000
+@@ -653,3 +653,3 @@
+         end.record()
+-        torch.cuda.synchronize()
++        torch.mlu.synchronize()
+         inference_time = start.elapsed_time(end) / 1000
+--- a/live2diff/utils/wrapper.py
++++ b/live2diff/utils/wrapper.py
+@@ -28,3 +28,3 @@
+         vae_id: Optional[str] = None,
+-        device: Literal["cpu", "cuda"] = "cuda",
++        device: str = "mlu",
+         dtype: torch.dtype = torch.float16,
+@@ -588,3 +588,3 @@
+                     os.makedirs(os.path.dirname(vae_encoder_path), exist_ok=True)
+-                    vae_encoder = TorchVAEEncoder(stream.vae).to(torch.device("cuda"))
++                    vae_encoder = TorchVAEEncoder(stream.vae).to(torch.device("mlu"))
+                     max_bz = WARMUP_FRAMES
+@@ -628,3 +628,3 @@
+                 gc.collect()
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+
+--- a/deps/diffusers/models/attention_processor.py
++++ b/deps/diffusers/models/attention_processor.py
+@@ -226,2 +226,6 @@
+         """
++        if use_memory_efficient_attention_xformers and self.to_q.weight.device.type == "mlu":
++            self.set_processor(XFormersAttnProcessor(attention_op=attention_op))
++            return
++
+         is_lora = hasattr(self, "processor") and isinstance(

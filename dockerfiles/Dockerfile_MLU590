@@ -4058,6 +4058,23 @@ RUN --mount=type=bind,source=vggsfm/MLU590.patch,target=/tmp/vggsfm_MLU590.patch
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/mast3r/deps" "$MLU_PYTHON" \
         -c 'import pyarrow.parquet, pyceres, pycolmap; from vggsfm.runners.runner import VGGSfMRunner'
 
+ARG LIVE2DIFF_REVISION=e40aa03a9a9d17f1232fd7a4566b3ee793e6893f
+ARG LIVE2DIFF_MIDAS_REVISION=2ae1545ad6941cc854c30675b2053fb8b7426aa7
+RUN --mount=type=bind,source=live2diff-entry.patch,target=/tmp/live2diff-entry.patch \
+    --mount=type=bind,source=live2diff_MLU590.patch,target=/tmp/live2diff-mlu.patch \
+    root=/opt/tianyi/live2diff && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/open-mmlab/Live2Diff/tar.gz/$LIVE2DIFF_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/live2diff' '*/configs/base_config.yaml' '*/test.py' '*/LICENSE' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/lewiji/MiDaS/tar.gz/$LIVE2DIFF_MIDAS_REVISION" \
+        | tar -xz -C "$root/live2diff/MiDaS" --strip-components=1 --wildcards '*/midas' '*/LICENSE' \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.25.1 timm==0.6.7 accelerate==0.25.0 huggingface-hub==0.24.5 \
+        peft==0.10.0 tokenizers==0.19.1 transformers==4.40.2 imageio==2.37.4 \
+        pillow==12.3.0 av==17.1.0 imageio-ffmpeg==0.6.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/live2diff-mlu.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/live2diff-entry.patch \
+    && mv "$root/test.py" "$root/live2diff_runner.py"
+
 ARG VOXTELL_REVISION=14f459ee30a92fd3c3668a667fc33ff9b7b8d981
 RUN --mount=type=bind,source=voxtell_MLU590.patch,target=/tmp/voxtell_MLU590.patch \
     root=/opt/tianyi/voxtell \
