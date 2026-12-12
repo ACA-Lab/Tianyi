@@ -637,6 +637,23 @@ runs the same 15 references as A100 and scores the 33-frame clips on CPU.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_inflate
 ```
 
+[Remade Rotate on C500](../../tianyi/platforms/MUXI_C500/remade_rotate/README.md)
+scores 33-frame clips on CPU across ten dimensions. The 15 references,
+prompts and seeds match the A100 evaluation.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_rotate
+```
+
+To score the A100 clips with the same CPU evaluator, point `--output-dir`
+at a copy of the A100 evaluation directory containing the inputs,
+annotations and videos.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_rotate \
+  --score-only --output-dir outputs/rotate-a100-copy
+```
+
 [Remade Explode on C500](../../tianyi/platforms/MUXI_C500/remade_explode/README.md)
 scores the same 15 references as A100 on CPU, using 49 frames per clip.
 
