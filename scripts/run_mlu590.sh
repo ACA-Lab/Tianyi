@@ -852,6 +852,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/controlnet-depth:/opt/tianyi/controlnet-shuffle:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --onlyflow)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/onlyflow:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/wan22-a14b-int8:/workspace)
+        shift
+        ;;
     --openpose)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/annotators-openpose:/workspace)

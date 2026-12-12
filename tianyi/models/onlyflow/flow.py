@@ -30,7 +30,8 @@ def load_raft():
 
 @torch.inference_mode()
 def extract_flow(raft, frames):
-    pixels = ConvertImageDtype(torch.float32)(frames).unsqueeze(0).cuda()
+    device = next(raft.parameters()).device
+    pixels = ConvertImageDtype(torch.float32)(frames).unsqueeze(0).to(device)
     return get_optical_flow(
         raft,
         pixel_values=pixels * 2 - 1,

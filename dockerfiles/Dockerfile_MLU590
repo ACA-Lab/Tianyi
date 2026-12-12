@@ -4460,3 +4460,13 @@ RUN mkdir -p /opt/tianyi/davis-pose \
     && curl -fsSL --max-time 120 "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$DWPOSE_AUX_REV" \
         | tar -xz -C /opt/tianyi/davis-pose --strip-components=2 --wildcards \
             '*/src/custom_controlnet_aux/__init__.py' '*/src/custom_controlnet_aux/util.py' '*/src/custom_controlnet_aux/dwpose'
+
+ARG ONLYFLOW_REVISION=d7f323e37b68be078eb744ee9dd427d3c10e9af4
+RUN --mount=type=bind,source=onlyflow-freenoise.patch,target=/tmp/onlyflow-freenoise.patch \
+    root=/opt/tianyi/onlyflow && source="OnlyFlow-$ONLYFLOW_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/obvious-research/OnlyFlow/tar.gz/$ONLYFLOW_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/onlyflow" "$source/tools/optical_flow.py" "$source/LICENSE.txt" \
+    && cp -al /opt/tianyi/hunyuan3d2/deps/diffusers "$root/diffusers" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/onlyflow-freenoise.patch \
+    && printf '%s\n' 'import sys' 'sys.modules.update(deepspeed=None, peft=None)' > "$root/sitecustomize.py"
