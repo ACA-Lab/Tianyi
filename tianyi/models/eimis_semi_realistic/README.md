@@ -1,13 +1,17 @@
 # EimisSemiRealistic v1.0
 
-Generate a semi-realistic illustration on one NVIDIA A100. The runner downloads the author's Stable Diffusion 1.5 checkpoint and uses the separately pinned CLIP text encoder and tokenizer. Inference uses FP16, 512 × 512 images, a CUDA seed generator and 20 PNDM steps with guidance scale 7.5. [Model release](https://huggingface.co/eimiss/EimisSemiRealistic/tree/843b45bf38c9fb56a402fc2b6843a79feb8b2a8a) · [Component revisions](config.json)
+[EimisSemiRealistic](https://huggingface.co/eimiss/EimisSemiRealistic/tree/843b45bf38c9fb56a402fc2b6843a79feb8b2a8a) is a Stable Diffusion 1.5 model for semi-realistic illustrations. The launcher downloads the checkpoint and loads its embedded CLIP weights. The loader reads the FP16 checkpoint, then switches the text encoder, denoiser and VAE to FP32. Inference follows the author's 896 × 768 example with 20 DPM++ 2S a Karras steps and guidance 8.
 
-```bash
-bash tianyi/models/eimis_semi_realistic/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/eimis_semi_realistic/bench.png
+## Inference
+
+```sh
+bash tianyi/models/eimis_semi_realistic/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-Run all 100 prompts in the archived GenEval protocol. The official evaluator found the requested objects in 77 of 80 single-object prompts and 8 of 20 two-object prompts. The mean of the two category accuracies was **0.68125**. [GenEval dataset and evaluation procedure](../../../evaluation/geneval/README.md)
+## Evaluation
 
-```bash
+[GenEval](../../../evaluation/geneval/) uses the first 100 prompts and seeds 42–141. A seeded CPU generator draws the initial noise and each ancestral noise tensor in FP32.
+
+```sh
 python3 evaluation/geneval/evaluate.py --model eimis_semi_realistic
 ```

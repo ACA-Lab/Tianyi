@@ -966,6 +966,9 @@ RUN . /tmp/model-sources.env \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         omegaconf==2.1.1 torchdiffeq==0.2.5 transformers==4.56.0 \
     && ln -s /opt/tianyi/lightx2v/antlr4* "$root/"
+
+RUN mkdir /opt/tianyi/k-diffusion \
+    && ln -s /opt/tianyi/diffree/k_diffusion /opt/tianyi/diffree/torchdiffeq /opt/tianyi/k-diffusion/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/magicquill && source="MagicQuill-$MAGICQUILL_REVISION" \
     && mkdir -p "$root" \

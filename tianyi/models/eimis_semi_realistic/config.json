@@ -4,19 +4,13 @@
     "revision": "843b45bf38c9fb56a402fc2b6843a79feb8b2a8a",
     "filename": "EimisSemiRealistic_1-0v.ckpt"
   },
-  "original_config": {
-    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
-    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
-    "filename": "v1-inference.yaml"
-  },
-  "clip": {
-    "repo_id": "unsloth/FLUX.1-schnell",
-    "revision": "9df3faa7ae3b6ddf0b2b69bb78616372897cc65c"
-  },
   "sampling": {
-    "width": 512,
-    "height": 512,
+    "generator_device": "cpu",
+    "width": 896,
+    "height": 768,
     "num_inference_steps": 20,
-    "guidance_scale": 7.5
+    "guidance_scale": 8.0,
+    "negative_prompt": "",
+    "use_karras_sigmas": true
   }
 }

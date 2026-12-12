@@ -2538,6 +2538,9 @@ RUN . /opt/tianyi/model-sources.env \
         "from diffree_sampler import CompVisDenoiser; from ldm.models.diffusion.ddpm_diffree import LatentDiffusion; from ldm.modules.encoders.modules import FrozenCLIPEmbedder"
 LABEL io.github.aca-lab.tianyi.diffree=1
 
+RUN mkdir /opt/tianyi/k-diffusion \
+    && ln -s /opt/tianyi/diffree/k_diffusion /opt/tianyi/diffree/torchdiffeq /opt/tianyi/k-diffusion/
+
 # DiffBIR's SwinIR validation hook uses AlexNet; inference loads both general checkpoints directly.
 COPY diffbir-validation-lpips.patch /tmp/diffbir-validation-lpips.patch
 RUN . /opt/tianyi/model-sources.env \
