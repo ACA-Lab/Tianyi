@@ -108,6 +108,15 @@ GenEval prompts and seeds on both platforms.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model phantasma_anime
 ~~~
 
+[ProtoThing 200](../../tianyi/platforms/MUXI_C500/protothing_200/README.md)
+uses the first 100 prompts with CPU seeds 42–141. The A100 reference scored
+**0.7375** with 74/80 single-object and 11/20 two-object prompts correct.
+C500 scored **0.74375** with 75/80 and 11/20 correct, respectively.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model protothing_200
+~~~
+
 DateMix uses 50 DDIM steps and the penultimate CLIP layer on both platforms.
 [DateMix inference](../../tianyi/platforms/MUXI_C500/datemix/README.md)
 
