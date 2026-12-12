@@ -16,4 +16,5 @@ The C500 runner prepares the same 25 COCO photographs and captions, generates on
 
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_v11p_sd15_canny
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_canny_coco25
 ```

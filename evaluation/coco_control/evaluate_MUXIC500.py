@@ -11,7 +11,9 @@ from evaluation.coco_control.evaluate import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", required=True, choices=("controlnet_v11p_sd15_canny",)
+        "--model",
+        required=True,
+        choices=("controlnet_v11p_sd15_canny", "sd_controlnet_canny_coco25"),
     )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
