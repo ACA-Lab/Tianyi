@@ -259,7 +259,7 @@ COPY modelscope142-damo_MLU590.patch /tmp/
 COPY unipc_MLU590.patch /tmp/
 COPY evaluator-sources.env geneval_MLU590.patch requirements-geneval_MLU590.txt /tmp/
 COPY model-sources.env /tmp/
-COPY video-sources.env wan21-native_MLU590.patch wan21-remade_MLU590.patch /tmp/
+COPY video-sources.env wan21-native_MLU590.patch wan21-remade_MLU590.patch allegro-ti2v_MLU590.patch /tmp/
 COPY hunyuan-video-argv.patch hunyuan-video_MLU590.patch /tmp/
 COPY hunyuan-i2v-training-import.patch hunyuan-i2v_MLU590.patch /tmp/
 COPY hunyuan-video15_MLU590.patch /tmp/
@@ -605,6 +605,12 @@ set -e
     && "$MLU_PYTHON" -m pip install --no-cache-dir dashscope==1.24.9 easydict==1.13
 )
 INSTALL
+RUN . /tmp/video-sources.env \
+    && mkdir -p /opt/tianyi/allegro \
+    && curl -fsSL --retry 3 "https://codeload.github.com/rhymes-ai/Allegro/tar.gz/$ALLEGRO_REVISION" \
+        | tar -xz --strip-components=1 -C /opt/tianyi/allegro --wildcards \
+            '*/single_inference_ti2v.py' '*/allegro/models' '*/allegro/pipelines' '*/LICENSE.txt' '*/NOTICE' \
+    && patch --fuzz=0 -d /opt/tianyi/allegro -p1 < /tmp/allegro-ti2v_MLU590.patch
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/wan21-wrapper \
     && wrapper="$root/custom_nodes/ComfyUI-WanVideoWrapper" \

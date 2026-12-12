@@ -19,7 +19,7 @@ from transformers import T5EncoderModel, T5Tokenizer
 from tianyi.models.video_diffusion import read_requests
 
 
-def load_pipeline(checkpoint):
+def load_pipeline(checkpoint, device):
     source = Path(snapshot_download(**checkpoint))
     pipe = AllegroTI2VPipeline(
         vae=AllegroAutoencoderKL3D.from_pretrained(
@@ -34,17 +34,17 @@ def load_pipeline(checkpoint):
         ).eval(),
         scheduler=EulerAncestralDiscreteScheduler(),
     )
-    pipe.to("cuda:0")
-    pipe.enable_sequential_cpu_offload()
+    pipe.to(device)
+    pipe.enable_sequential_cpu_offload(device=device)
     return pipe
 
 
 @torch.inference_mode()
-def main():
+def main(device):
     requests = read_requests(__doc__, image_conditioned=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     torch.set_num_threads(8)
-    pipe = load_pipeline(config["checkpoint"])
+    pipe = load_pipeline(config["checkpoint"], device)
     sampling = config["sampling"]
     for row in requests:
         condition = preprocess_images(
@@ -52,11 +52,11 @@ def main():
             "",
             sampling["height"],
             sampling["width"],
-            "cuda:0",
+            device,
             torch.bfloat16,
         )
         prompt = prompt_formatting(row["prompt"], config["prompt_template"])
-        generator = torch.Generator("cuda:0").manual_seed(row["seed"])
+        generator = torch.Generator(device).manual_seed(row["seed"])
         frames = pipe(prompt, generator=generator, **condition, **sampling).video[0]
         output = Path(row["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -66,4 +66,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = True
+    main("cuda:0")
