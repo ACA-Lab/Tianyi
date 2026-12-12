@@ -518,6 +518,7 @@ def main():
             "sdxl_sticker_sheet",
             "sd_v1_4_original",
             "super_cereal_sdxl",
+            "svenn_sdxl_emoji",
             "synthwave_punk_v2",
             "superhero_diffusion",
             "supermarionation",

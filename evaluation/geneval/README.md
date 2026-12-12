@@ -1698,6 +1698,15 @@ PNDM steps, guidance 7.5, and CPU seeds 42–141. [Inference setup](../../tianyi
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model runway_stable_diffusion_v1_5
 ```
 
+[SvenN SDXL Emoji on C500](../../tianyi/platforms/MUXI_C500/svenn_sdxl_emoji/README.md)
+replaces the opening `a photo of` with `An <s0><s1> emoji of` for generation.
+GenEval scores the images against the original metadata. The A100 reference
+with the trigger and LoRA strength 0.8 scored **0.625**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model svenn_sdxl_emoji
+```
+
 [Simple Vector Flux v2 on C500](../../tianyi/platforms/MUXI_C500/simple_vector_flux/README.md)
 uses FlowMatch Euler and LoRA strength 1.0. Both platforms use the first
 100 unmodified prompts and device seeds 42–141.
