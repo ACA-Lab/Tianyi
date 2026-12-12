@@ -83,6 +83,7 @@ RUNTIMES = {
     "pyramid_flow_miniflux": "--vbench-cpu",
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
+    "rolling_forcing": "--vbench-t2v-no-fallback",
     "sana_video_2b_480p": "--vbench-cpu",
     "sana_video_2b_480p_native": "--vbench-cpu",
     "sana_video_2b_720p": "--vbench-t2v",

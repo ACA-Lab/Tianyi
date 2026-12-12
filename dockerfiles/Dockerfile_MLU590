@@ -4574,3 +4574,19 @@ RUN --mount=type=bind,source=seine-output-path.patch,target=/tmp/seine-output-pa
     && ln -s /opt/tianyi/fastwan-deps/av* /opt/tianyi/fastwan-deps/omegaconf* /opt/tianyi/fastwan-deps/antlr* "$root/deps/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/seine-output-path.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/seine_MLU590.patch
+
+ARG ROLLING_FORCING_REVISION=a1477d09e85dc759a6a6728f55f77f59342ce388
+RUN --mount=type=bind,source=rolling-forcing-seed.patch,target=/tmp/rolling-forcing-seed.patch \
+    --mount=type=bind,source=rolling-forcing_MLU590.patch,target=/tmp/rolling-forcing_MLU590.patch \
+    root=/opt/tianyi/rolling-forcing && source="RollingForcing-$ROLLING_FORCING_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/RollingForcing/tar.gz/$ROLLING_FORCING_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference.py" "$source/configs" \
+            "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/rolling-forcing-seed.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/rolling-forcing_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" lmdb==1.7.3 imageio==2.37.0 \
+    && ln -s /opt/tianyi/fastmochi-nf4/diffusers* "$root/deps/" \
+    && for package in accelerate antlr4 av easydict ftfy omegaconf peft sentencepiece wcwidth; do \
+        ln -s /opt/tianyi/fastwan-deps/"$package"* "$root/deps/" || exit 1; \
+    done

@@ -22,5 +22,6 @@
     "author_config": "configs/rolling_forcing_dmd.yaml",
     "latent_frames": 21
   },
-  "vbench_decoded_frames": 81
+  "vbench_decoded_frames": 81,
+  "vbench_background_frame_batch": 1
 }
