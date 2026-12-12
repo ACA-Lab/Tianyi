@@ -9,29 +9,26 @@ from diffusers.loaders.single_file_utils import (
     create_diffusers_clip_model_from_ldm,
     load_single_file_checkpoint,
 )
-from huggingface_hub import hf_hub_download
+from huggingface_hub import hf_hub_download, snapshot_download
 from transformers import CLIPTextModel, CLIPTokenizer
 
-from tianyi.models.text_to_image import download_component, run_cli
+from tianyi.models.text_to_image import run_cli
 
 
 def load_pipeline(config, device="cuda:0"):
     checkpoint = hf_hub_download(**config["checkpoint"])
     original_config = hf_hub_download(**config["original_config"])
-    encoder_config = hf_hub_download(
-        **config["clip"], subfolder="text_encoder", filename="config.json"
-    )
-    tokens = download_component(
-        config["clip"],
-        "tokenizer",
-        [
+    clip = snapshot_download(
+        **config["clip"],
+        allow_patterns=[
+            "config.json",
             "vocab.json",
             "merges.txt",
             "special_tokens_map.json",
             "tokenizer_config.json",
         ],
     )
-    tokenizer = CLIPTokenizer.from_pretrained(tokens, local_files_only=True)
+    tokenizer = CLIPTokenizer.from_pretrained(clip, local_files_only=True)
     # The training checkpoint contains NumPy scalar metadata alongside the weights.
     scalar_types = [
         np.core.multiarray.scalar,
@@ -44,7 +41,7 @@ def load_pipeline(config, device="cuda:0"):
         text_encoder = create_diffusers_clip_model_from_ldm(
             CLIPTextModel,
             state,
-            config=str(Path(encoder_config).parent),
+            config=clip,
             torch_dtype=torch.float16,
             local_files_only=True,
         )
@@ -52,7 +49,6 @@ def load_pipeline(config, device="cuda:0"):
         pipe = StableDiffusionPipeline.from_single_file(
             checkpoint,
             original_config=original_config,
-            cache_dir=Path(original_config).parent,
             text_encoder=text_encoder,
             tokenizer=tokenizer,
             torch_dtype=torch.float16,

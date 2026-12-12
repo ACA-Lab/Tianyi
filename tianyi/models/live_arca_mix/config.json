@@ -10,8 +10,8 @@
     "filename": "v1-inference.yaml"
   },
   "clip": {
-    "repo_id": "ostris/Flex.1-alpha",
-    "revision": "5dd0b1bc2a9421b891abcf7c9218993f696dd550"
+    "repo_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
   },
   "sampling": {
     "width": 512,
