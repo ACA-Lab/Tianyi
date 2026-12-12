@@ -213,10 +213,12 @@ the model's `config.json` before running the A100 evaluator.
 | --- | ---: | ---: | ---: | --- |
 | [Zoom In](../../tianyi/platforms/MUXI_C500/animatediff_lora_zoom_in/README.md) | 10 | 0.358017 | 0.358624 | [config.json](../../tianyi/models/animatediff_lora_zoom_in/config.json) |
 | [Pan Left](../../tianyi/platforms/MUXI_C500/animatediff_lora_pan_left/README.md) | 10 | 0.373581 | 0.373654 | [config.json](../../tianyi/models/animatediff_lora_pan_left/config.json) |
+| [Pan Right](../../tianyi/platforms/MUXI_C500/animatediff_lora_pan_right/README.md) | 8 | 0.379853 | 0.379333 | [config.json](../../tianyi/models/animatediff_lora_pan_right/config.json) |
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_lora_zoom_in
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_lora_pan_left
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_lora_pan_right
 ```
 
 AnimateDiff Motion Adapter v1.4 produces eight frames at 10 fps per prompt. The
