@@ -1785,6 +1785,15 @@ uses the same 100 prompts and seeds as A100. Both runs scored 0.89375.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model renderartist_flux_coloring_book
 ```
 
+[Toy Box Flux v2 on C500](../../tianyi/platforms/MUXI_C500/renderartist_flux_toy_box/README.md)
+uses FlowMatch Euler and the first 100 prompts with device seeds 42–141.
+For the matched A100 run, set the adapter weight to 0.8 after loading
+the LoRA. Both runs use the original prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model renderartist_flux_toy_box
+```
+
 [Juggernaut Z-Image V1 on C500](../../tianyi/platforms/MUXI_C500/juggernaut_z_image/README.md)
 uses the frozen 100 prompts and seeds with the same ComfyUI workflow as A100.
 C500 scored 0.975.
