@@ -1,0 +1,10 @@
+{
+  "vbench_decoded_frames": 65,
+  "vbench_cpu_dimensions": [
+    "object_class",
+    "multiple_objects",
+    "color",
+    "spatial_relationship",
+    "scene"
+  ]
+}
