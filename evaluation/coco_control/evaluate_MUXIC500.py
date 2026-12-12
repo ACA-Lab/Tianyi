@@ -1,6 +1,7 @@
 """Evaluate MetaX C500 ControlNet outputs on the COCO val2014 subset."""
 
 import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -16,6 +17,7 @@ def main():
         choices=(
             "controlnet_v11p_sd15_canny",
             "sd_controlnet_canny_coco25",
+            "controlnet_sd15_lineart_coco25",
             "controlnet_sd15_shuffle_coco25",
         ),
     )
@@ -31,12 +33,12 @@ def main():
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
         "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/sd15-controlnet:/opt/tianyi/controlnet-aux010",
     }
-    benchmark = [
-        ROOT / "scripts/run_muxic500.sh",
-        "--cpu",
-        "-m",
-        "evaluation.coco_control._benchmark",
-    ]
+    config = ROOT / "tianyi/models" / args.model / "config.json"
+    condition = json.loads(config.read_text())["coco_condition"]
+    benchmark = [ROOT / "scripts/run_muxic500.sh"]
+    if condition in ("canny", "shuffle"):
+        benchmark.append("--cpu")
+    benchmark.extend(["-m", "evaluation.coco_control._benchmark"])
     if not args.score_only:
         subprocess.run([*benchmark, "prepare", args.model], check=True, env=env)
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"

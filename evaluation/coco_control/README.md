@@ -12,7 +12,7 @@ The command writes the 25 conditions, requests, generated images, individual sco
 
 ## MetaX C500
 
-The C500 runner prepares the same 25 COCO photographs and captions, generates one image per condition, then scores the saved images on CPU. Each device generator uses seed 42 plus the original sample index. Use `--score-only` to reuse the requests, conditions and generated images in `outputs/<model>/coco_control25_muxic500/`.
+The C500 runner prepares the same 25 COCO photographs and captions, generates one image per condition, then scores the saved images. Canny and Shuffle use the CPU for preparation and scoring. Each device generator uses seed 42 plus the original sample index. Use `--score-only` to reuse the requests, conditions and generated images in `outputs/<model>/coco_control25_muxic500/`.
 
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_v11p_sd15_canny
@@ -25,4 +25,14 @@ For each COCO photo, the evaluator seeds NumPy with 42 plus the original sample 
 
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_shuffle_coco25
+```
+
+### Learned edge detectors
+
+The evaluator downloads the [annotator weights](https://huggingface.co/lllyasviel/Annotators/tree/982e7edaec38759d914a963c48c4726685de7d96) and runs the same detector on the source and output images on C500. It counts grayscale values above 128 as foreground and computes edge F1 with a two-pixel tolerance. The final score is the mean over the 25 photos.
+
+Lineart uses the fine Lineart detector.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_lineart_coco25
 ```
