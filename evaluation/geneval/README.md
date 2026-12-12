@@ -1293,6 +1293,16 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model ip_adapter_sd15_text_pri
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model zeta_chroma_dino_distance
 ```
 
+[Z-Image-Turbo Q4_K_S on C500](../../tianyi/platforms/MUXI_C500/jayn7_z_image_turbo_q4_k_s/README.md)
+uses one card for generation and detection. On the first 100 prompts
+with seeds 42–141, C500 scored 79/80 for single objects and 17/20 for
+two objects. A100 scored 80/80 and 18/20. The category means were
+**0.91875** on C500 and **0.95** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model jayn7_z_image_turbo_q4_k_s
+```
+
 [Stable Diffusion 3.5 Large Q4_0 on C500](../../tianyi/platforms/MUXI_C500/sd35_large_q4_0/README.md) uses two cards for generation and the first for scoring. Set `HF_TOKEN` for the gated SD3.5 weights and set `MUXI_RENDER_DEVICES` to the two allocated render nodes, separated by a comma. GenEval scores the first 100 prompts with seeds 42–141.
 
 ```sh
