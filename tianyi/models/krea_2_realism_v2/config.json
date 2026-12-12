@@ -29,6 +29,8 @@
     "height": 512,
     "num_inference_steps": 8,
     "guidance_scale": 0.0,
-    "generator_device": "cpu"
-  }
+    "generator_device": "cpu",
+    "max_sequence_length": 512
+  },
+  "adapter_scale": 1.5
 }
