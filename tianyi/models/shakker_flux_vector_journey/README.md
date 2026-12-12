@@ -1,12 +1,19 @@
 # Shakker FLUX Vector Journey
 
-Generate an image with the Vector Journey LoRA on FLUX.1-dev. One A100 holds the FP16 pipeline. The recorded generation used 1024 × 1024 pixels, 28 FlowMatch Euler steps, guidance 3.5 and a CPU generator. [Model](https://huggingface.co/Shakker-Labs/FLUX.1-dev-LoRA-Vector-Journey/tree/69d86c16cd87008cd1c4c15ba8a6307375672539) · [Sampling parameters](config.json)
+[Vector Journey](https://huggingface.co/Shakker-Labs/FLUX.1-dev-LoRA-Vector-Journey/tree/69d86c16cd87008cd1c4c15ba8a6307375672539) is a FLUX.1-dev LoRA for illustrations with flat colors and realistic details. The first run downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) from ModelScope and the adapter from Hugging Face. The launcher appends the author’s trigger phrase `artistic style blends reality and illustration elements.` to each prompt.
+
+## Inference
+
+The [author's settings](config.json) fuse the LoRA at scale 1.0. One A100 runs the BF16 pipeline at 768 × 1024 with 24 FlowMatch Euler steps and guidance 3.5.
 
 ```sh
-bash tianyi/models/shakker_flux_vector_journey/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/shakker_flux_vector_journey/bench.png
+bash tianyi/models/shakker_flux_vector_journey/run.sh \
+    --prompt 'a yellow tram climbing a steep street at sunset' --seed 42 --output /outputs/vector_journey.png
 ```
 
-The archived GenEval run used 100 prompts. The detector accepted 79/80 single-object and 19/20 two-object images, yielding mean category accuracy **0.96875**. [GenEval protocol](../../../evaluation/geneval/README.md)
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/README.md) generates one image for each of the first 100 prompts using CPU seeds 42–141. It averages the single-object and two-object accuracies.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model shakker_flux_vector_journey
