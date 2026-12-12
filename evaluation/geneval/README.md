@@ -516,6 +516,14 @@ Texture Diffusion uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model texture_diffusion
 ~~~
 
+DreamShaper XL Lightning uses 50 Euler steps and guidance 7.5 for the
+same 100 prompts and CPU seeds as A100.
+[DreamShaper XL Lightning inference](../../tianyi/platforms/MUXI_C500/dreamshaper_xl_lightning/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamshaper_xl_lightning
+~~~
+
 DreamShaper 8 uses the same 100 prompts and CPU seeds as A100.
 [DreamShaper 8 inference](../../tianyi/platforms/MUXI_C500/dreamshaper_8/README.md)
 

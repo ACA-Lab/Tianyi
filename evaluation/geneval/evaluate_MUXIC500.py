@@ -221,6 +221,7 @@ def main():
             "eimis_semi_realistic",
             "hll_5b",
             "rudalle_malevich",
+            "dreamshaper_xl_lightning",
             "dreamshaper_xl_turbo",
             "dreamshaper_xl_v2_turbo",
             "dungeons_and_diffusion",
