@@ -4,7 +4,7 @@ CATVTON-FLUX beta puts a reference garment on a person using an agnostic mask to
 
 ## Inference
 
-Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. Accept the FLUX.1 Fill terms on Hugging Face and provide `HF_TOKEN` with read access. Pass the person, mask and garment in that order. [C500 setup](../whitebox_cartoonizer/README.md)
+Build the shared image and set `MUXI_RENDER_DEVICE` to the allocated C500 render node. Accept the FLUX.1 Fill terms on Hugging Face and provide `HF_TOKEN` with read access. Pass the person, mask and garment in that order. The model uses a fixed prompt. [C500 setup](../whitebox_cartoonizer/README.md)
 
 ```sh
 TIANYI_ASSET_DIR=/path/to/inputs bash tianyi/platforms/MUXI_C500/catvton_flux_beta/run.sh \
