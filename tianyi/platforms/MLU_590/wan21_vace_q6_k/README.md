@@ -20,7 +20,7 @@ tianyi/platforms/MLU_590/wan21_vace_q6_k/run.sh \
 
 [VBench T2V](../../../../evaluation/vbench_t2v/README.md) uses the same 15 prompts
 and seeds (42–56) as A100. The mean over 16 dimensions was **0.707589** on
-MLU590 and **0.710022** on A100.
+MLU590 and **0.710368** on A100.
 
 ```bash
 python3 evaluation/vbench_t2v/evaluate_MLU590.py --model wan21_vace_q6_k

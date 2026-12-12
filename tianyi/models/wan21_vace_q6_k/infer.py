@@ -12,4 +12,5 @@ if __name__ == "__main__":
         seed_nodes=("3",),
         seed_field="seed",
         save_node="114",
+        server_module="tianyi.models.wan_comfy_server",
     )
