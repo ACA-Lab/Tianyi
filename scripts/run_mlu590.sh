@@ -3566,6 +3566,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/photomaker:/opt/tianyi/liveportrait/deps:/workspace)
         shift
         ;;
+    --dreamomni2)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
+            --device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/dreamomni2:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --qwen2vl-flux)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
