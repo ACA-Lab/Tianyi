@@ -72,6 +72,12 @@ Run [SD-Turbo on C500](../../tianyi/platforms/MUXI_C500/sd_turbo_img2img/README.
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model sd_turbo_img2img
 ```
 
+[RealVisXL V4.0 Inpainting on C500](../../tianyi/platforms/MUXI_C500/realvisxl_v4_inpainting/README.md) uses a white mask at 768 × 768 and the A100 negative prompt.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model realvisxl_v4_inpainting
+```
+
 [DreamShaper 8 Inpainting on C500](../../tianyi/platforms/MUXI_C500/dreamshaper_8_inpainting/README.md) uses a full-frame mask and 25 DEIS steps at 512 × 512.
 
 ```sh
