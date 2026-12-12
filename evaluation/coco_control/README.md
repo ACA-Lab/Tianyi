@@ -42,3 +42,9 @@ Scribble extracts sparse strokes with HED by setting `scribble=True` for both im
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_scribble_coco25
 ```
+
+SoftEdge uses HED with continuous edge intensities.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_softedge_coco25
+```
