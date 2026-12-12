@@ -265,6 +265,15 @@ RUN root=/opt/tianyi/hunyuanportrait \
         omegaconf==2.4.0 antlr4-python3-runtime==4.9.3 onnxruntime==1.20.1 \
         coloredlogs==15.0.1 humanfriendly==10.1 flatbuffers==25.12.19
 
+COPY video-sources.env skyreels/sdpa.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/skyreels \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/SkyReels-V2/tar.gz/$SKYREELS_V2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/skyreels_v2_infer' '*/generate_video.py' '*/LICENSE.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/sdpa.patch \
+    && rm /tmp/video-sources.env /tmp/sdpa.patch
+
 COPY video-sources.env skyreels-v1-checkpoints.patch skyreels-v1-para-i2v.patch /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/skyreels-v1 \

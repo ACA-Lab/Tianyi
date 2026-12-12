@@ -101,6 +101,20 @@ on CPU. [SkyReels V1 inference](../../tianyi/platforms/MUXI_C500/skyreels_v1_hun
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model skyreels_v1_hunyuan_i2v
 ```
 
+[SkyReels V2 I2V 1.3B](../../tianyi/platforms/MUXI_C500/skyreels_v2_i2v_1_3b_540p_native/README.md)
+generates 97 frames at 24 fps for each of the 15 reference images. The
+CPU scorer checks each clip and averages ten VBench dimensions. To match
+the scoring setup on A100, set `"vbench_i2v_score_device": "cpu"` and
+`"vbench_i2v_expected_frames": 97` in the
+[A100 configuration](../../tianyi/models/skyreels_v2_i2v_1_3b_540p_native/config.json).
+With an empty shared Hugging Face cache, run C500 first to download the
+XLM-R tokenizer into the model snapshot. The ten-dimension mean was
+0.850208 on A100 and 0.827159 on C500 with CPU scoring.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model skyreels_v2_i2v_1_3b_540p_native
+```
+
 CogVideoX1.5 Prompt Camera Motion applies its camera adapter to the same 15 image and prompt pairs, with bicubic conditioning and 81 frames per clip. Its ten VBench judges run on CPU on both platforms.
 
 ```sh
