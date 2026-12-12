@@ -18,6 +18,7 @@ def main():
             "controlnet_v11p_sd15_canny",
             "sd_controlnet_canny_coco25",
             "controlnet_sd15_lineart_coco25",
+            "controlnet_sd15_scribble_coco25",
             "controlnet_sd15_shuffle_coco25",
         ),
     )

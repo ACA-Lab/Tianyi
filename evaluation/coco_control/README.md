@@ -36,3 +36,9 @@ Lineart uses the fine Lineart detector.
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_lineart_coco25
 ```
+
+Scribble extracts sparse strokes with HED by setting `scribble=True` for both images.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_scribble_coco25
+```
