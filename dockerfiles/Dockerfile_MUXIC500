@@ -3531,3 +3531,15 @@ RUN root=/opt/tianyi/nunchaku-c500 \
         hf-xet==1.3.0 httpcore==1.0.9 httpx==0.28.1 huggingface-hub==1.5.0 idna==3.11 \
         regex==2025.11.3 safetensors==0.6.2 shellingham==1.5.4 tokenizers==0.22.2 typer-slim==0.21.1 \
     && rm /tmp/nunchaku.whl
+
+COPY model-sources.env invsr-dataset-import.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/invsr && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zsyOAOA/InvSR/tar.gz/$INVSR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/diffusers/*' \
+            '*/utils/*' '*/configs/sample-sd-turbo.yaml' '*/sampler_invsr.py' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/invsr-dataset-import.patch \
+    && rm /tmp/model-sources.env /tmp/invsr-dataset-import.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        loguru==0.7.2 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
