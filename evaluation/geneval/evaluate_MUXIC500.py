@@ -458,6 +458,7 @@ def main():
             "shakker_awportrait_z",
             "shakker_film_portrait",
             "shakker_flux_antiblur",
+            "shakker_flux_dark_fantasy",
             "shakker_flux_live_3d",
             "shakker_lumatales",
             "semix_v1_b",

@@ -1488,6 +1488,14 @@ Both inference and scoring run on the assigned C500.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_antiblur
 ```
 
+[Shakker FLUX Dark Fantasy on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_dark_fantasy/README.md)
+uses strength 0.8 for the first 100 GenEval prompts and seeds 42 to 141
+on both platforms. The C500 evaluator scores the generated images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_dark_fantasy
+```
+
 Hanbok FLUX LoRA uses the same first 100 GenEval prompts and seeds on C500
 and A100, with scoring on CPU for C500.
 [Hanbok inference](../../tianyi/platforms/MUXI_C500/flux_hanbok_lora/README.md)

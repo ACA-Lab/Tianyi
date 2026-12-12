@@ -4,6 +4,8 @@
     "revision": "84d3cc06c5e0673655d593da39ed9f4be20de53c",
     "filename": "FLUX.1-dev-lora-Dark-Fantasy.safetensors"
   },
+  "adapter_name": "dark_fantasy",
+  "adapter_scale": 0.8,
   "sampling": {
     "generator_device": "cpu",
     "width": 1024,
