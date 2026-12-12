@@ -13,7 +13,7 @@ bash tianyi/platforms/MUXI_C500/small_stable_diffusion_v0/run.sh \
 
 ## Evaluation
 
-The 100-prompt GenEval acceptance run scored **0.53750** on both C500 and A100. [GenEval evaluation](../../../../evaluation/geneval/README.md)
+GenEval uses the first 100 prompts and seeds 42–141. C500 and A100 both scored **0.5375**. [GenEval evaluation](../../../../evaluation/geneval/README.md)
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model small_stable_diffusion_v0
