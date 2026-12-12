@@ -387,6 +387,17 @@ clips on CPU across the ten VBench I2V dimensions.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_10eros_v1_gguf
 ```
 
+### Wan2.1 Cyberpunk Realistic on C500
+
+The [Cyberpunk Realistic workflow](../../tianyi/platforms/MUXI_C500/wan21_cyberpunk_realistic/README.md)
+generates one 17-frame clip for each of the 15 frozen image and prompt
+pairs. The CPU evaluator checks all frames and averages ten dimensions
+for `vbench_i2v_macro_mean_10_proxy_17f_1of5`.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_cyberpunk_realistic
+```
+
 ### Wan2.1 I2V 480p Q4_K_M on C500
 
 The evaluator uses the 15 official condition images and scores the 49-frame
