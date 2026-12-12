@@ -80,6 +80,21 @@ The 16-dimension mean was **0.684385** on C500 and **0.684438** on A100.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_longcat_step1000
 ```
 
+[Wan2.1 LongCat step 1500](../../tianyi/platforms/MUXI_C500/wan21_longcat_step1500/README.md)
+uses 50 steps to generate 81 frames at 16 fps for each of the 15 original
+prompts. Both runs used CPU scoring with one background frame per batch.
+The mean over 16 dimensions was **0.685931** on C500 and **0.687014** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_longcat_step1500
+```
+
+To reproduce the 81-frame A100 result, set `fps` to 16, `sampling.num_frames`
+to 81 and `sampling.num_inference_steps` to 50 in the
+[A100 configuration](../../tianyi/models/wan21_longcat_step1500/config.json).
+Set `vbench_score_device` to `"cpu"` and `vbench_background_frame_batch` to 1
+at the top level. The original A100 defaults generate 17 frames.
+
 Wan14B T2V FusioniX FP16 generates 81 frames at 16 fps for each of the 15 prompts.
 CPU scoring covers the same 16 VBench dimensions as A100.
 [FusioniX inference](../../tianyi/platforms/MUXI_C500/wan14b_t2v_fusionix_fp16/README.md)

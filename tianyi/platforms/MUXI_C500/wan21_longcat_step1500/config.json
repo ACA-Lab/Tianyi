@@ -1,0 +1,43 @@
+{
+  "generator_device": "cpu",
+  "fps": 16,
+  "sampling": {
+    "height": 480,
+    "width": 832,
+    "num_frames": 81,
+    "negative_prompt": "blurry, distorted, low quality",
+    "guidance_scale": 4.5,
+    "num_inference_steps": 50,
+    "output_type": "np"
+  },
+  "base": {
+    "repo_id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+    "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+    "allow_patterns": [
+      "model_index.json",
+      "scheduler/scheduler_config.json",
+      "text_encoder/config.json",
+      "text_encoder/model-00001-of-00005.safetensors",
+      "text_encoder/model-00002-of-00005.safetensors",
+      "text_encoder/model-00003-of-00005.safetensors",
+      "text_encoder/model-00004-of-00005.safetensors",
+      "text_encoder/model-00005-of-00005.safetensors",
+      "text_encoder/model.safetensors.index.json",
+      "tokenizer/special_tokens_map.json",
+      "tokenizer/spiece.model",
+      "tokenizer/tokenizer.json",
+      "tokenizer/tokenizer_config.json",
+      "transformer/config.json",
+      "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+      "transformer/diffusion_pytorch_model.safetensors.index.json",
+      "vae/config.json",
+      "vae/diffusion_pytorch_model.safetensors"
+    ]
+  },
+  "adapter": {
+    "repo_id": "lightx2v/Wan2.1-T2V-1.3B-longcat-step1500",
+    "revision": "791dc13f1e672d4643c736b273d8c91a85da6b40",
+    "filename": "adapter_model.safetensors"
+  }
+}
