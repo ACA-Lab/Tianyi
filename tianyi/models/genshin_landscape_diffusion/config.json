@@ -22,6 +22,7 @@
     "requires_safety_checker": false,
     "use_safetensors": false
   },
+  "prompt_prefix": "ggenshin landscape, ",
   "sampling": {
     "generator_device": "cpu",
     "width": 512,

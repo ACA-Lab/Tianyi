@@ -169,3 +169,22 @@ def _load_embedded_pipeline(
         pipe.vae.float()
         pipe.vae.register_to_config(force_upcast=False)
     return pipe
+
+
+class CPUTextPipeline(StableDiffusionPipeline):
+    @property
+    def _execution_device(self):
+        return self.unet.device
+
+    def encode_prompt(self, prompt, device, *args, **kwargs):
+        embeddings = super().encode_prompt(prompt, "cpu", *args, **kwargs)
+        return tuple(
+            tensor.to(device) if tensor is not None else None for tensor in embeddings
+        )
+
+
+def use_cpu_text(pipe):
+    """Run the original text encoder on the CPU at its loaded precision."""
+    pipe = CPUTextPipeline(**pipe.components)
+    pipe.text_encoder.to("cpu")
+    return pipe

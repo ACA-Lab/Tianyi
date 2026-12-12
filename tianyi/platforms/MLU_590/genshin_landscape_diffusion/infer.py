@@ -1,15 +1,12 @@
 """Generate images with Genshin Landscape Diffusion on MLU590."""
 
-from pathlib import Path
+import sys
 
-from tianyi.models.text_to_image import run_cli
-from tianyi.platforms.MLU_590.sd15_diffusers import load_pretrained
-
-CONFIG = (
-    Path(__file__).resolve().parents[3]
-    / "models/genshin_landscape_diffusion/config.json"
-)
-
+from tianyi.platforms.MLU_590.precision import set_precision
 
 if __name__ == "__main__":
-    run_cli(load_pretrained, CONFIG, __doc__)
+    sys.modules.update(deepspeed=None, xformers=None, transformer_engine=None)
+    from tianyi.models.genshin_landscape_diffusion.infer import main
+
+    set_precision()
+    main(device="mlu:0")
