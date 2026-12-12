@@ -517,6 +517,19 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/wam:/opt/tianyi/wam/deps:/opt/tianyi/imdb2/deps:/workspace)
         shift
         ;;
+    --v-express|--v-express-cpu)
+        runtime=(-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e NO_ALBUMENTATIONS_UPDATE=1
+            -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PATH=/opt/tianyi/ffmpeg42/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            -e PYTHONPATH=/opt/tianyi/v-express:/opt/tianyi/v-express/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/multitalk/deps:/workspace)
+        if [ "$1" = --v-express-cpu ]; then
+            devices=()
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=
+                -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2)
+        fi
+        shift
+        ;;
     --liveportrait)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0

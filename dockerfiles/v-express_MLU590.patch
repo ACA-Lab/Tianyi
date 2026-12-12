@@ -1,0 +1,83 @@
+--- a/inference.py
++++ b/inference.py
+@@ -10,2 +10,3 @@
+ import torchaudio
++from tianyi.models.wav2vec2_audio import read_audio
+ from PIL import Image
+@@ -26,3 +27,3 @@
+
+-def parse_args():
++def parse_args(argv=None):
+     parser = argparse.ArgumentParser()
+@@ -71,3 +72,3 @@
+
+-    args = parser.parse_args()
++    args = parser.parse_args(argv)
+
+@@ -138,4 +139,4 @@
+
+-def main():
+-    args = parse_args()
++def main(argv=None):
++    args = parse_args(argv)
+     start_time = time.time()
+@@ -242,5 +243,6 @@
+         del app
+-    torch.cuda.empty_cache()
+-
+-    audio_waveform, audio_sampling_rate = torchaudio.load(args.audio_path)
++    torch.mlu.empty_cache()
++
++    audio_waveform = torch.from_numpy(read_audio(args.audio_path, ffmpeg="ffmpeg"))[None]
++    audio_sampling_rate = 16000
+     print(f'Length of audio is {audio_waveform.shape[1]} with the sampling rate of {audio_sampling_rate}.')
+--- a/pipelines/v_express_pipeline.py
++++ b/pipelines/v_express_pipeline.py
+@@ -364,3 +364,3 @@
+             kps_feature.append(feature)
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+         kps_feature = torch.cat(kps_feature, dim=2)
+@@ -474,3 +474,3 @@
+             del self.v_kps_guider
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+         audio_embeddings = self.prepare_audio_embeddings(
+@@ -483,3 +483,3 @@
+             del self.audio_processor, self.audio_encoder, self.audio_projection
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+@@ -511,3 +511,3 @@
+             del self.reference_net
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+--- a/pipelines/utils.py
++++ b/pipelines/utils.py
+@@ -2,2 +2,3 @@
+ import os
++import subprocess
+ import pathlib
+@@ -83,5 +84,8 @@
+
+-    cmd = (f'{get_ffmpeg_exe()} -i "{temp_output_path}" -i "{audio_path}" '
+-           f'-map 0:v -map 1:a -c:v h264 -shortest -y "{output_path}" -loglevel quiet')
+-    os.system(cmd)
++    subprocess.run(
++        [get_ffmpeg_exe(), "-i", temp_output_path, "-i", audio_path,
++         "-map", "0:v", "-map", "1:a", "-c:v", "h264", "-shortest",
++         "-y", output_path, "-loglevel", "error"],
++        check=True,
++    )
+     os.remove(temp_output_path)
+--- a/insightface/model_zoo/model_zoo.py
++++ b/insightface/model_zoo/model_zoo.py
+@@ -24,3 +24,6 @@
+     def __init__(self, model_path, **kwargs):
+-        super().__init__(model_path, **kwargs)
++        options = onnxruntime.SessionOptions()
++        options.intra_op_num_threads = 8
++        options.inter_op_num_threads = 1
++        super().__init__(model_path, sess_options=options, **kwargs)
+         self.model_path = model_path

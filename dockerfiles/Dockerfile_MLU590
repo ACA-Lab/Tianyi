@@ -4069,6 +4069,17 @@ RUN root=/opt/tianyi/hidream-o1-fp8 \
     && ln -s "$deps"/transformers* "$deps"/numpy* \
         /opt/tianyi/boogu-fp8/huggingface_hub* "$root/"
 
+ARG V_EXPRESS_REVISION=6814f7db362dc9e26644162034b4d28c5277651a
+RUN --mount=type=bind,source=v-express_MLU590.patch,target=/tmp/v-express.patch \
+    root=/opt/tianyi/v-express && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 240 "https://codeload.github.com/tencent-ailab/V-Express/tar.gz/$V_EXPRESS_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/inference.py' '*/inference_v2.yaml' '*/modules' '*/pipelines' '*/datasets' \
+    && cp -a /opt/tianyi/liveportrait/deps/insightface "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/v-express.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        accelerate==1.10.1 antlr4-python3-runtime==4.9.3 omegaconf==2.3.0 yt-dlp==2026.12.6
+
 ENTRYPOINT ["/usr/local/bin/tianyi-mlu-python"]
 
 RUN --mount=type=bind,from=svg_t2i_source,source=/svg-t2i.tgz,target=/tmp/svg-t2i.tgz \
