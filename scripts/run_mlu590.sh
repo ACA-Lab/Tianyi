@@ -3213,6 +3213,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/ooo-anima/deps:/opt/ComfyUI-0.37:/workspace)
         shift
         ;;
+    --comfy-wan-ti2v-gguf)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+            -e TOKENIZERS_PARALLELISM=false -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
+            -e PYTHONPATH=/opt/tianyi/gguf017:/opt/tianyi/ltx-audio/deps:/opt/tianyi/ooo-anima/deps:/opt/tianyi/anima/deps:/opt/ComfyUI-0.37:/workspace)
+        shift
+        ;;
     --comfy-wan-quantstack)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0

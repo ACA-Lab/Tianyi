@@ -117,6 +117,7 @@ RUNTIMES = {
     "wan22_t2v_a14b_q3_k_s": "--vbench-t2v",
     "wan22_t2v_a14b_q4_k_m": "--vbench-t2v",
     "wan22_ti2v_5b": "--vbench-cpu",
+    "wan22_ti2v_5b_q6_k": "--vbench-t2v",
     "zai_cogvideox_2b": "--vbench-cpu",
     "zai_cogvideox_5b": "--vbench-cpu",
     "ziyaad_pyramid_flow_sd3": "--vbench-cpu",
