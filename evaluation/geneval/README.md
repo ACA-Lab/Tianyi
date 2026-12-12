@@ -1457,6 +1457,14 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_medium_q4_k_m
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model twinflow_z_image_turbo
 ```
 
+[Cine Aesthetic on C500](../../tianyi/platforms/MUXI_C500/mgwr_cine_aesthetic/README.md)
+uses strength 0.8 and device seeds 42–141. Inference adds `mgwr/cine` to
+each input. GenEval scores the original 100 prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mgwr_cine_aesthetic
+```
+
 [FLUX Product Design on C500](../../tianyi/platforms/MUXI_C500/multimodalart_product_design/README.md) applies the published LoRA to the same 100 prompts at 512 × 512.
 
 ```sh

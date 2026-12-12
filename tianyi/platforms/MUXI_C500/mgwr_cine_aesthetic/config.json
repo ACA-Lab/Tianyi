@@ -1,0 +1,19 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "mgwr/Cine-Aesthetic",
+    "revision": "5295cc0ff8bb6f05a2ede74be4750adfaafc10ac",
+    "filename": "MGWR_Cine.safetensors"
+  },
+  "prompt_prefix": "mgwr/cine, ",
+  "adapter_scale": 0.8,
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 256
+  }
+}
