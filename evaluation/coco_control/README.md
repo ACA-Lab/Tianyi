@@ -95,6 +95,23 @@ python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_sof
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_hed_coco25
 ```
 
+### DexiNed soft edges
+
+[SDXL DexiNed ControlNet on C500](../../tianyi/platforms/MUXI_C500/sdxl_dexined_controlnet/README.md)
+uses the [BIPED checkpoint](https://huggingface.co/kornia/dexined/tree/49f77dcd38b6d3612bc762390e27792e9898d6e1)
+with the [original DexiNed detector](https://github.com/xavysp/DexiNed/tree/08ed67ad0579f3969536a9719cdc1b829fb74fc1).
+The evaluator center-crops each COCO photo to a square and resizes it to
+512 × 512 with Lanczos. DexiNed runs in FP32 on C500 to produce a soft
+edge map for each photo and generated image.
+
+Pixels with intensity at least 128 count as edges. The score averages
+per-image F1 over the 25 pairs with a two-pixel tolerance. It measures
+how closely the generated edges follow the input from the same detector.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sdxl_dexined_controlnet
+```
+
 ### ToonOut anime lineart
 
 [ControlNet Anime Lineart](../../tianyi/platforms/MUXI_C500/controlnet_sd15_lineart_anime_toonout25/README.md)

@@ -3658,3 +3658,8 @@ RUN . /tmp/model-sources.env \
         pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
         accelerate==1.15.0 huggingface-hub==0.36.2 \
     && rm /tmp/lumina-mgpt.tgz /tmp/model-sources.env /tmp/lumina-mgpt-inputs.patch
+
+RUN source=https://raw.githubusercontent.com/xavysp/DexiNed/08ed67ad0579f3969536a9719cdc1b829fb74fc1 \
+    && root=/opt/tianyi/tianyi_dexined && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "$source/model.py" -o "$root/model.py" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE"

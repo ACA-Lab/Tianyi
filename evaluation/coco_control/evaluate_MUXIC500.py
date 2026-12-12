@@ -30,6 +30,7 @@ def main():
             "controlnet_sd15_scribble_coco25",
             "controlnet_sd15_softedge_coco25",
             "controlnet_sd15_shuffle_coco25",
+            "sdxl_dexined_controlnet",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -54,6 +55,8 @@ def main():
         env["TIANYI_MUXI_PYTHONPATH"] = (
             "/opt/tianyi/sd15-controlnet:/opt/tianyi/controlnet-aux003"
         )
+    elif settings["coco_condition"] == "dexined":
+        env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/sd15-controlnet:/opt/tianyi"
     benchmark = [ROOT / "scripts/run_muxic500.sh"]
     if settings["coco_condition"] in ("canny", "normalbae", "shuffle"):
         benchmark.append("--cpu")
