@@ -1936,6 +1936,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/mocha/syncnet:/opt/tianyi/mocha/syncnet/deps:/opt/tianyi/opencv410:/opt/tianyi/wan-s2v-deps:/opt/tianyi/multitalk/deps:/workspace)
         shift
         ;;
+    --skyreels-v2-df)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e TIANYI_SKYREELS_ROOT=/opt/tianyi/skyreels-v2-df
+            -e PYTHONPATH=/opt/tianyi/skyreels-v2-df:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/vace-preview/deps:/workspace)
+        shift
+        ;;
     --skyreels-v2-i2v)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1

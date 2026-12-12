@@ -3590,6 +3590,14 @@ RUN root=/opt/tianyi/show-1 && mkdir -p "$root" \
     && rm /tmp/show-1.tgz \
     && ln -s /opt/tianyi/hunyuan3d2/deps/huggingface_hub* "$root/"
 
+RUN --mount=type=bind,source=skyreels-v2-df_MLU590.patch,target=/tmp/skyreels-df.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/skyreels-v2-df && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/SkyworkAI/SkyReels-V2/tar.gz/$SKYREELS_V2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE.txt' '*/generate_video_df.py' '*/skyreels_v2_infer' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/skyreels-df.patch \
+    && ln -s /opt/tianyi/stereopilot/deps/tokenizers* "$root/"
+
 RUN --mount=type=bind,source=skyreels/sdpa.patch,target=/tmp/skyreels-sdpa.patch \
     --mount=type=bind,source=skyreels-v2-i2v_MLU590.patch,target=/tmp/skyreels-i2v.patch \
     . /tmp/video-sources.env \

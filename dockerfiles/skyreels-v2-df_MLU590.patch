@@ -1,0 +1,115 @@
+--- a/generate_video_df.py
++++ b/generate_video_df.py
+@@ -10,0 +11 @@
++from tianyi.platforms.MLU_590.precision import set_precision
+@@ -15 +15,0 @@
+-from moviepy.editor import VideoFileClip
+@@ -18,0 +19,2 @@
++    from moviepy.editor import VideoFileClip
++
+@@ -26,0 +29 @@
++    set_precision()
+@@ -110,2 +113,2 @@
+-        torch.cuda.set_device(dist.get_rank())
+-        device = "cuda"
++        torch.mlu.set_device(dist.get_rank())
++        device = "mlu"
+@@ -129 +132 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -134 +137 @@
+-        device=torch.device("cuda"),
++        device=torch.device("mlu"),
+@@ -173 +176 @@
+-            generator=torch.Generator(device="cuda").manual_seed(args.seed),
++            generator=torch.Generator(device="mlu").manual_seed(args.seed),
+@@ -195 +198 @@
+-        with torch.cuda.amp.autocast(dtype=pipe.transformer.dtype), torch.no_grad():
++        with torch.mlu.amp.autocast(dtype=pipe.transformer.dtype), torch.no_grad():
+@@ -207 +210 @@
+-                generator=torch.Generator(device="cuda").manual_seed(args.seed),
++                generator=torch.Generator(device="mlu").manual_seed(args.seed),
+--- a/skyreels_v2_infer/modules/__init__.py
++++ b/skyreels_v2_infer/modules/__init__.py
+@@ -26 +26 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -41 +41 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -46 +46 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -57 +57 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+@@ -68 +68 @@
+-    torch.cuda.empty_cache()
++    torch.mlu.empty_cache()
+--- a/skyreels_v2_infer/modules/attention.py
++++ b/skyreels_v2_infer/modules/attention.py
+@@ -56 +56 @@
+-    assert q.device.type == "cuda" and q.size(-1) <= 256
++    assert q.device.type == "mlu" and q.size(-1) <= 256
+@@ -84 +83,0 @@
+-    torch.cuda.nvtx.range_push(f"{list(q.shape)}-{list(k.shape)}-{list(v.shape)}-{q.dtype}-{k.dtype}-{v.dtype}")
+@@ -126 +124,0 @@
+-    torch.cuda.nvtx.range_pop()
+--- a/skyreels_v2_infer/modules/t5.py
++++ b/skyreels_v2_infer/modules/t5.py
+@@ -452 +452 @@
+-        context = context * mask.unsqueeze(-1).cuda()
++        context = context * mask.unsqueeze(-1).to(context.device)
+--- a/skyreels_v2_infer/modules/transformer.py
++++ b/skyreels_v2_infer/modules/transformer.py
+@@ -11 +11 @@
+-from torch.backends.cuda import sdp_kernel
++from torch.backends.mlu import sdp_kernel
+@@ -38 +38 @@
+-@amp.autocast("cuda", enabled=False)
++@amp.autocast("mlu", enabled=False)
+@@ -48 +48 @@
+-@amp.autocast("cuda", enabled=False)
++@amp.autocast("mlu", enabled=False)
+@@ -320 +320 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("mlu", dtype=torch.float32):
+@@ -324 +324 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("mlu", dtype=torch.float32):
+@@ -331 +331 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+@@ -339 +339 @@
+-            with amp.autocast("cuda", dtype=torch.float32):
++            with amp.autocast("mlu", dtype=torch.float32):
+@@ -369 +369 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+@@ -673 +673 @@
+-        with amp.autocast("cuda", dtype=torch.float32):
++        with amp.autocast("mlu", dtype=torch.float32):
+--- a/skyreels_v2_infer/pipelines/diffusion_forcing_pipeline.py
++++ b/skyreels_v2_infer/pipelines/diffusion_forcing_pipeline.py
+@@ -14,2 +13,0 @@
+-import decord
+-from decord import VideoReader
+@@ -196,0 +195,3 @@
++        import decord
++        from decord import VideoReader
++
+@@ -247 +248 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -362 +363 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+@@ -424 +425 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -521 +522 @@
+-                torch.cuda.empty_cache()
++                torch.mlu.empty_cache()
+@@ -643 +644 @@
+-                    torch.cuda.empty_cache()
++                    torch.mlu.empty_cache()
