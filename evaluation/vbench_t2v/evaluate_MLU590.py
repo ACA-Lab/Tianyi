@@ -61,6 +61,7 @@ RUNTIMES = {
     "ltx2_camera_dolly_right": "--vbench-t2v",
     "ltx2_camera_jib_down": "--vbench-t2v",
     "ltx2_camera_static": "--vbench-t2v",
+    "ltx2_clay_stop_motion": "--vbench-cpu",
     "ltx2_fluid_burst": "--vbench-t2v",
     "ltxv_arcane_style": "--vbench-cpu",
     "ltxv_wallace_gromit": "--vbench-t2v",

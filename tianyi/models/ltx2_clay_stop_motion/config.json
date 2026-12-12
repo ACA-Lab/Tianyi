@@ -6,5 +6,6 @@
     "folder": "loras"
   },
   "vbench_metric": "vbench_macro_mean_16dims_T2V_proxy_15prompts_65f_576x320_8step",
-  "vbench_decoded_frames": 65
+  "vbench_decoded_frames": 65,
+  "vbench_background_frame_batch": 1
 }

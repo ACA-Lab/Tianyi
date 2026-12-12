@@ -7,11 +7,11 @@ def initial_device(load_device, offload_device, model_size=0):
     return offload_device
 
 
-def prepare_tear():
+def prepare_ltx():
     from comfy import model_management
 
     model_management.text_encoder_initial_device = initial_device
 
 
 if __name__ == "__main__":
-    run(prepare_tear)
+    run(prepare_ltx)

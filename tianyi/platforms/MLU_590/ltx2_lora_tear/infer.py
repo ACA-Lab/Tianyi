@@ -23,5 +23,5 @@ if __name__ == "__main__":
         prompt_node="5",
         copy_input=True,
         prepare_adapter=prepare_server,
-        server_module="tianyi.platforms.MLU_590.ltx2_lora_tear.server",
+        server_module="tianyi.platforms.MLU_590.ltx19_server",
     )
