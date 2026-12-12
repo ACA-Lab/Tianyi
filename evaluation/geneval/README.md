@@ -2200,6 +2200,16 @@ C500 scored 73/80 for single objects and 15/20 for two objects. A100 scored
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model t5b_z_image_turbo_fp8
 ```
 
+### NovelAI Anime V2 on MetaX C500
+
+The [Anime V2 runner](../../tianyi/platforms/MUXI_C500/nai_anime_v2/README.md)
+uses the penultimate CLIP layer for text conditioning. It generates 100 images
+with 50 DDIM steps and CPU seeds 42–141. GenEval scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nai_anime_v2
+```
+
 ### ChenkinNoob XL v0.1 on MetaX C500
 
 The [ChenkinNoob XL v0.1 runner](../../tianyi/platforms/MUXI_C500/chenkinnoob_xl_v0_1/README.md)

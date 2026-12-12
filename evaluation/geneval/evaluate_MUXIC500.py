@@ -345,6 +345,7 @@ def main():
             "mgwr_cine_aesthetic",
             "mistoline_sdxl",
             "nai_anime_v1_curated",
+            "nai_anime_v2",
             "midjourney_graffiti",
             "midjourney_papercut",
             "midjourney_paintart",
