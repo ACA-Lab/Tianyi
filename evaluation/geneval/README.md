@@ -1717,3 +1717,14 @@ C500 scored 73/80 for single objects and 15/20 for two objects. A100 scored
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model t5b_z_image_turbo_fp8
 ```
+
+### ChenkinNoob XL v0.1 on MetaX C500
+
+The [ChenkinNoob XL v0.1 runner](../../tianyi/platforms/MUXI_C500/chenkinnoob_xl_v0_1/README.md)
+uses a single card for generation and detection. On the first 100 prompts,
+C500 scored 25/80 for single objects and A100 scored 26/80. Both scored
+0/20 for two objects.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chenkinnoob_xl_v0_1
+```
