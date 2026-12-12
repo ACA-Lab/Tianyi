@@ -40,3 +40,22 @@
  
      for i in range(batch_size):
          s = text_len[i] + img_len
+--- a/hyvideo/modules/fp8_optimization.py
++++ b/hyvideo/modules/fp8_optimization.py
+@@ -50,3 +50,5 @@
+ def fp8_activation_dequant(qdq_out, scale, dtype):
+-    qdq_out = qdq_out.type(dtype)
++    from tianyi.platforms.MLU_590.fp8 import widen
++
++    qdq_out = widen(qdq_out, dtype)
+     quant_dequant_x = qdq_out * scale.to(dtype)
+@@ -82,2 +84,4 @@
+ def convert_fp8_linear(module, dit_weight_path, original_dtype, params_to_keep={}):
++    from tianyi.platforms.MLU_590.fp8 import narrow
++
+     setattr(module, "fp8_matmul_enabled", True)
+@@ -96,3 +100,3 @@
+             original_forward = layer.forward
+-            layer.weight = torch.nn.Parameter(layer.weight.to(torch.float8_e4m3fn))
++            layer.weight = torch.nn.Parameter(narrow(layer.weight))
+             setattr(layer, "fp8_scale", fp8_map[key].to(dtype=original_dtype))
