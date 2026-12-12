@@ -72,3 +72,21 @@ how closely the generated lines follow those conditions.
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_lineart_anime_toonout25
 ```
+
+### Pose and caption retrieval
+
+[ControlNet 1.1 OpenPose](../../tianyi/platforms/MUXI_C500/controlnet_sd15_openpose_coco25/README.md)
+uses the visible [COCO keypoints](https://cocodataset.org/#keypoints-2014)
+to draw a pose map for each photo. The runner generates 25 images with
+the original captions. [CLIP ViT-L/14](https://huggingface.co/openai/clip-vit-large-patch14/tree/32bd64288804d66eefd0ccbe215aa642df71cc41)
+encodes the 25 captions together and the images in batches of five.
+R-Precision@1 is the fraction of images whose own caption ranks first
+by cosine similarity. This measures caption retrieval. It does not
+score keypoint placement.
+
+The runner saves the similarity matrix and rankings in
+`outputs/<model>/coco_pose_retrieval25_muxic500/result.json`.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_openpose_coco25
+```
