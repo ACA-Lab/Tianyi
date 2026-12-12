@@ -571,7 +571,13 @@ case "${1:-}" in
         runtime=(--device "/dev/cambricon_ipcm$card" -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
         shift
         ;;
-    --ecomxl-inpaint)
+    --yahoo-mask)
+        devices=()
+        runtime=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0 -e HOME=/tmp
+            -e PYTHONPATH=/opt/tianyi/yahoo-background:/opt/tianyi/imgedit-slow:/workspace)
+        shift
+        ;;
+    --ecomxl-inpaint|--yahoo-background)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
