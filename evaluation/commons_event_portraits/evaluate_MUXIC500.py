@@ -12,7 +12,9 @@ from evaluation.clean_fid.evaluate import ROOT
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--model", choices=("neon_edm_ffhq", "r3gan_ffhq64"), default="r3gan_ffhq64"
+        "--model",
+        choices=("ncsnpp_ffhq_256", "neon_edm_ffhq", "r3gan_ffhq64"),
+        default="r3gan_ffhq64",
     )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
