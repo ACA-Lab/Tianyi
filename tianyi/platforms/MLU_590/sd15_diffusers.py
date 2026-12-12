@@ -26,3 +26,14 @@ def run(model, description, *, generator_device):
         description,
         sampling_overrides={"generator_device": generator_device},
     )
+
+
+def load_pretrained(config):
+    for module in ("deepspeed", "xformers", "transformer_engine"):
+        sys.modules[module] = None
+
+    from tianyi.models.stable_diffusion import load_pipeline as load_sd
+    from tianyi.platforms.MLU_590.precision import set_precision
+
+    set_precision()
+    return load_sd(config, device="mlu:0")
