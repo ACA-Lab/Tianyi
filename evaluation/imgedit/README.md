@@ -123,6 +123,14 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model controlnet_sd15_tile
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model controlnet_sd15_instructpix2pix
 ```
 
+[ControlNet 1.1 Inpaint on C500](../../tianyi/platforms/MUXI_C500/controlnet_sd15_inpaint/README.md)
+uses a full-frame mask for each of the 50 inputs. ImgEdit Judge compares
+the original image and the 512 × 512 edit against the instruction.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model controlnet_sd15_inpaint
+```
+
 [Dreamer SDXL ControlNet Inpaint on C500](../../tianyi/platforms/MUXI_C500/dreamer_sdxl_controlnet_inpaint/README.md) passes each original RGB image to ControlNet and generates a 768 × 1280 edit in 30 Euler steps. On the same 50 cases, ImgEdit Judge running on C500 scored the C500 edits **0.496** and the A100 edits **0.520**.
 
 ```sh
