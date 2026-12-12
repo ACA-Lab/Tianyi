@@ -1642,3 +1642,14 @@ on C500 and **0.925** on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mrfakename_z_image_turbo
 ```
+
+### Kandinsky 3 on MetaX C500
+
+The [Kandinsky 3 runner](../../tianyi/platforms/MUXI_C500/kandinsky_3/README.md)
+uses the first 100 prompts with CPU seeds 42–141. C500 scored 80/80 for
+single objects and 11/20 for two objects. A100 scored 79/80 and 10/20,
+respectively. The category means were **0.775** on C500 and **0.74375** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kandinsky_3
+```
