@@ -22,13 +22,13 @@ CONFIG = (
 )
 
 
-def load_mlu_pipeline(config):
+def load_mlu_pipeline(config, *, pipeline_class=QwenImageEditPlusPipeline):
     set_precision()
     SVDQW4A4Linear.forward = svd_forward
     AWQW4A16Linear.forward = awq_forward
     return load_pipeline(
         config,
-        pipeline_class=QwenImageEditPlusPipeline,
+        pipeline_class=pipeline_class,
         transformer_class=QwenTransformerWithTextLengths,
         device="mlu:0",
     )

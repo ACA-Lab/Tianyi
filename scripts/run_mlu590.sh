@@ -1941,6 +1941,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/pyramid-flow:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/comfy-gguf:/opt/tianyi/wan22-scat-t2v:/opt/tianyi/stable-velocity/StableVM:/opt/tianyi/pid/deps:/workspace)
         shift
         ;;
+    --nunchaku-qwen-edit-036)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/nunchaku-qwen-edit:/opt/tianyi/nunchaku-qwen-036:/opt/tianyi/qwen-edit-lightning:/workspace)
+        shift
+        ;;
     --nunchaku-qwen-edit|--nunchaku-qwen-t2i)
         matmul_tf32=1
         nunchaku_deps=/opt/tianyi/qwen-controlnet-union

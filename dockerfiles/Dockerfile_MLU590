@@ -3276,6 +3276,11 @@ RUN --mount=type=bind,source=nunchaku-qwen-edit_MLU590.patch,target=/tmp/nunchak
         | tar -xz --strip-components=1 -C "$root" --wildcards '*/nunchaku' \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/nunchaku-qwen-edit_MLU590.patch
 
+# Only the original Qwen Image Edit pipeline came from Diffusers 0.37.
+RUN root=/opt/tianyi/nunchaku-qwen-036 \
+    && mkdir -p "$root" && cp -a /opt/tianyi/qwen-edit-lightning/diffusers "$root/" \
+    && cp /opt/tianyi/diffusers037/diffusers/pipelines/qwenimage/pipeline_qwenimage_edit.py "$root/diffusers/pipelines/qwenimage/"
+
 RUN --mount=type=bind,source=nunchaku-flux-fill_MLU590.patch,target=/tmp/nunchaku-flux-fill_MLU590.patch \
     root=/opt/tianyi/nunchaku-flux-fill && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/nunchaku-tech/nunchaku/tar.gz/$NUNCHAKU_QWEN_MLU_REVISION" \
