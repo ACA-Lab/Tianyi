@@ -2116,6 +2116,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/lightx2v-wan:/opt/tianyi/parquet19:/opt/tianyi/mmlu:/workspace)
         shift
         ;;
+    --blenderllm)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES= -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/mmlu-tr451:/opt/tianyi/qwen-edit-causal:/opt/tianyi/parquet19:/opt/tianyi/mmlu:/workspace)
+        shift
+        ;;
     --mmlu)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score --device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/mmlu:/workspace)

@@ -38,7 +38,7 @@ def extract_script(text):
     return (text[bpy_import.start() :] if bpy_import else text).strip()
 
 
-def execute_script(script):
+def execute_script(script, blender=("tianyi:a100-cu124", "/opt/blender-4.0.2/blender")):
     name = f"tianyi-cadbench-{uuid4().hex}"
     command = [
         "docker",
@@ -67,8 +67,7 @@ def execute_script(script):
         "OPENBLAS_NUM_THREADS=1",
         "--mount",
         f"type=bind,src={script},dst=/input/script.py,readonly",
-        "tianyi:a100-cu124",
-        "/opt/blender-4.0.2/blender",
+        *blender,
         "--background",
         "--threads",
         "1",
@@ -89,7 +88,7 @@ def execute_script(script):
     return result.returncode == 0, result.stdout
 
 
-def score_case(directory, index, case):
+def score_case(directory, index, case, execute=execute_script):
     raw = (directory / f"{index:02}.txt").read_text()
     code = extract_script(raw)
     script = directory / f"{index:02}.py"
@@ -107,18 +106,12 @@ def score_case(directory, index, case):
             "error": str(error),
         }
 
-    success, log = execute_script(script)
+    success, log = execute(script)
     script.with_suffix(".blender.log").write_bytes(log)
     return {**result, "syntax_valid": True, "execution_success": success}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=ROOT / "outputs/blenderllm/cadbench"
-    )
-    args = parser.parse_args()
-    directory = args.output_dir.resolve()
+def evaluate(directory, runner, execute=execute_script, build=None):
     directory.mkdir(parents=True, exist_ok=True)
     cases = load_cases()
     (directory / "requests.jsonl").write_text(
@@ -134,20 +127,16 @@ def main():
             for index, case in enumerate(cases)
         )
     )
+    if build:
+        subprocess.run(build, check=True)
     subprocess.run(
-        [ROOT / "scripts/run_a100.sh", "a100-cu124-meshcoder", "--build-only"],
-        check=True,
-    )
-    subprocess.run(
-        [
-            ROOT / "tianyi/models/blenderllm/run.sh",
-            "--requests",
-            "/outputs/requests.jsonl",
-        ],
+        [runner, "--requests", "/outputs/requests.jsonl"],
         env={**os.environ, "TIANYI_OUTPUT_DIR": str(directory)},
         check=True,
     )
-    details = [score_case(directory, index, case) for index, case in enumerate(cases)]
+    details = [
+        score_case(directory, index, case, execute) for index, case in enumerate(cases)
+    ]
     executed = sum(row["execution_success"] for row in details)
     metrics = {
         "sample_count": len(cases),
@@ -158,6 +147,18 @@ def main():
     (directory / "score_details.json").write_text(json.dumps(details, indent=2) + "\n")
     (directory / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     print(json.dumps(metrics, indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT / "outputs/blenderllm/cadbench"
+    )
+    args = parser.parse_args()
+    directory = args.output_dir.resolve()
+    runner = ROOT / "tianyi/models/blenderllm/run.sh"
+    build = [ROOT / "scripts/run_a100.sh", "a100-cu124-meshcoder", "--build-only"]
+    evaluate(directory, runner, build=build)
 
 
 if __name__ == "__main__":
