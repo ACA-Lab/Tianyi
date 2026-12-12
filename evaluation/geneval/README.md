@@ -709,6 +709,14 @@ SakuraMix v4 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sakura_mix_v4
 ~~~
 
+[Lumatales](../../tianyi/platforms/MUXI_C500/shakker_lumatales/README.md) uses the first
+100 prompts unchanged and seeds 42–141. C500 scored 78/80 on single objects and
+16/20 on two objects. The mean category accuracy was **0.8875** on C500 and **0.85** on A100.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_lumatales
+~~~
+
 [Softserve Anime](../../tianyi/platforms/MUXI_C500/softserve_anime/README.md) uses the
 first 100 prompts unchanged, with seeds 42–141 on both platforms. C500 scored
 73/80 on single objects and 11/20 on two objects, for an overall **0.73125**.

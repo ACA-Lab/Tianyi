@@ -424,6 +424,7 @@ def main():
             "shakker_awportrait_z",
             "shakker_film_portrait",
             "shakker_flux_live_3d",
+            "shakker_lumatales",
             "semix_v1_b",
             "shirataki_mix",
             "shou_xin",
