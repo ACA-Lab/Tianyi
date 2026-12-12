@@ -86,6 +86,7 @@ FRAMES = {
     "sulphur_2_q4_k_m": 241,
     "abiray_sulphur_2_q4_k_m": 241,
     "temporal_diff": 16,
+    "thudm_cogvideox_2b": 49,
     "tuneavideo_bear_guitar": 8,
     "ultrawan_1k": 81,
     "ursa_06b_fsq320": 49,
