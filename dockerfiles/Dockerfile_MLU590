@@ -4606,3 +4606,5 @@ RUN --mount=type=bind,source=rolling-forcing-seed.patch,target=/tmp/rolling-forc
     && for package in accelerate antlr4 av easydict ftfy omegaconf peft sentencepiece wcwidth; do \
         ln -s /opt/tianyi/fastwan-deps/"$package"* "$root/deps/" || exit 1; \
     done
+
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/z-image-sdnq sdnq==0.2.6

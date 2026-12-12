@@ -1914,6 +1914,14 @@ case "${1:-}" in
         runtime+=(-e PYTHONPATH="$deps")
         shift
         ;;
+    --z-image-sdnq)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e SDNQ_DEVICE=mlu -e SDNQ_USE_TORCH_COMPILE=0
+            -e PYTHONPATH=/opt/tianyi/z-image-sdnq:/opt/tianyi/wuli-qwen:/opt/tianyi/twinflow/deps:/workspace)
+        shift
+        ;;
     --z-image-turbo-native)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
