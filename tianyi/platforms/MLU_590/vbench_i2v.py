@@ -1,7 +1,9 @@
 """Device operations used by the official VBench I2V judges on MLU590."""
 
+import os
 from collections import OrderedDict
 from hashlib import sha256
+from itertools import product
 
 import torch
 from torch.nn.functional import grid_sample
@@ -9,8 +11,37 @@ from torch.nn.functional import grid_sample
 AMT_SHA256 = "07e7e03405c213fe4405678db9b42d05671e48c56faf6a441b99bb0047d3cf77"
 
 
+def _neighbors(coord, size):
+    pixel = ((coord + 1) * (size - 1) / 2).clamp(0, size - 1)
+    lower = pixel.floor()
+    fraction = (pixel - lower).unsqueeze(1)
+    index = lower.long()
+    return (index, 1 - fraction), ((index + 1).clamp(max=size - 1), fraction)
+
+
+def _gather_border(input, grid):
+    """CoTracker samples both 2D feature maps and 3D video volumes."""
+    batch, channels, *sizes = input.shape
+    flat = input.flatten(2)
+    # Grid coordinates are x, y, z. Visit corners with x changing fastest.
+    axes = [_neighbors(grid[..., -i], size) for i, size in enumerate(sizes, start=1)]
+    result = None
+    for corner in product(*axes):
+        offset = corner[0][0]
+        for size, (index, _) in zip(sizes[1:], corner[1:]):
+            offset = offset * size + index
+        indices = offset.reshape(batch, 1, -1).expand(-1, channels, -1)
+        term = flat.gather(2, indices).reshape(batch, channels, *grid.shape[1:-1])
+        for _, weight in reversed(corner):
+            term = term * weight
+        result = term if result is None else result + term
+    return result
+
+
 def sample_grid(input, grid, *, align_corners, padding_mode):
     if input.device.type == "mlu" and align_corners and padding_mode == "border":
+        if os.environ.get("TIANYI_VBENCH_GATHER") == "1":
+            return _gather_border(input, grid)
         # Rescale the normalized grid so both conventions address the same pixels.
         scale = grid.new_tensor(
             [(size - 1) / size for size in reversed(input.shape[2:])]

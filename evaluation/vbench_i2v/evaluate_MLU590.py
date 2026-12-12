@@ -36,6 +36,8 @@ def main():
         runtime = "--vbench-cpu"
         if memory := settings.get("vbench_i2v_amt_memory_mib"):
             env["TIANYI_VBENCH_AMT_MEMORY_MIB"] = str(memory)
+    elif settings.get("vbench_i2v_gather"):
+        runtime = "--vbench-i2v-gather"
     elif settings.get("vbench_i2v_legacy_resize"):
         runtime = "--vbench-i2v-legacy-resize"
     elif settings.get("vbench_i2v_disable_custom_tf32"):

@@ -3835,7 +3835,7 @@ case "${1:-}" in
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --vbench-t2v|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread)
+    --vbench-t2v|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread|--vbench-i2v-gather)
         tf32=0
         threads=8
         if [ "$1" = --vbench-t2v-single-thread ]; then
@@ -3846,6 +3846,11 @@ case "${1:-}" in
         fi
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE="$tf32" -e OMP_NUM_THREADS="$threads")
+        # This I2V run uses the same CPU AMT warp as T2V. CoTracker stays on MLU.
+        if [ "$1" = --vbench-i2v-gather ]; then
+            runtime+=(-e TIANYI_VBENCH_GATHER=1 -e MKL_NUM_THREADS=8
+                -e OPENBLAS_NUM_THREADS=8 -e OPENCV_FOR_THREADS_NUM=8)
+        fi
         if [ "$1" = --vbench-t2v-native-warp ]; then
             runtime+=(-e TIANYI_VBENCH_AMT_ALIGN_CORNERS=1 -e MKL_NUM_THREADS=8)
         fi

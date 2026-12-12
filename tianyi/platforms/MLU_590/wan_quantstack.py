@@ -1,4 +1,4 @@
-"""Run the Wan GGUF workflows with full-sequence attention on MLU590."""
+"""Run the QuantStack Wan workflows with full-sequence attention on MLU590."""
 
 import torch
 from torch.nn.attention import SDPBackend, sdpa_kernel
@@ -12,6 +12,7 @@ from tianyi.platforms.MLU_590.wan14b_t2v_fusionix_fp16.server import enable_mlu_
 SELF_ATTENTION_SHAPES = {
     (1, 40, 21 * 36 * 64, 128),
     (1, 40, 21 * 45 * 80, 128),
+    (2, 40, 14 * 30 * 52, 128),
     (2, 40, 15 * 44 * 80, 128),
     (2, 24, 31 * 22 * 40, 128),
 }
