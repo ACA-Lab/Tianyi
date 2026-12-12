@@ -3619,3 +3619,17 @@ RUN root=/opt/tianyi/lingbot-world-v2 \
     && rm -rf "$root/.git" /tmp/lingbot-world-v2-a100.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         imageio==2.37.4 imageio-ffmpeg==0.8.2 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13
+
+COPY model-sources.env lumina-mgpt-inputs.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/lumina-mgpt && mkdir -p "$root" \
+    && source="Lumina-mGPT-2.0-$LUMINA_MGPT_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Alpha-VLLM/Lumina-mGPT-2.0/tar.gz/$LUMINA_MGPT_REVISION" -o /tmp/lumina-mgpt.tgz \
+    && tar -xzf /tmp/lumina-mgpt.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/lumina_mgpt" "$source/xllmx" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lumina-mgpt-inputs.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.46.2 tokenizers==0.20.3 torchao==0.11.0 absl-py==2.5.0 fairscale==0.4.13 \
+        pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
+        accelerate==1.15.0 huggingface-hub==0.36.2 \
+    && rm /tmp/lumina-mgpt.tgz /tmp/model-sources.env /tmp/lumina-mgpt-inputs.patch

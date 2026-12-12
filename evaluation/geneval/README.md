@@ -1975,3 +1975,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_z_image_turbo
 To score existing images, use `--score-only`. For all 553 prompts, use
 `--full` on both commands and replace `geneval100_muxic500` with
 `geneval553_muxic500` in the capture directory.
+
+### Lumina-mGPT-2.0 on MetaX C500
+
+Set `MUXI_RENDER_DEVICES` to two comma-separated render nodes as described in
+[the inference instructions](../../tianyi/platforms/MUXI_C500/lumina_mgpt_2/README.md).
+The first 100 prompts use seeds 42–141. C500 passed 80/80 single-object
+and 12/20 two-object prompts. A100 passed 76/80 and 13/20 respectively.
+The mean of the two category accuracies was **0.8** on both platforms.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_mgpt_2
+```
