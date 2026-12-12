@@ -48,3 +48,14 @@ SoftEdge uses HED with continuous edge intensities.
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_softedge_coco25
 ```
+
+### ToonOut anime lineart
+
+[ControlNet Anime Lineart](../../tianyi/platforms/MUXI_C500/controlnet_sd15_lineart_anime_toonout25/README.md)
+uses the [ToonOut test split](../toonout_lineart/README.md). The evaluator
+extracts anime lines from 15 action images and 10 pose images, then measures
+how closely the generated lines follow those conditions.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_lineart_anime_toonout25
+```

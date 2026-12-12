@@ -1,4 +1,4 @@
-"""Evaluate MetaX C500 ControlNet outputs on the COCO val2014 subset."""
+"""Evaluate MetaX C500 ControlNet outputs on COCO and ToonOut."""
 
 import argparse
 import json
@@ -17,6 +17,7 @@ def main():
         choices=(
             "controlnet_v11p_sd15_canny",
             "sd_controlnet_canny_coco25",
+            "controlnet_sd15_lineart_anime_toonout25",
             "controlnet_sd15_lineart_coco25",
             "controlnet_sd15_scribble_coco25",
             "controlnet_sd15_softedge_coco25",
@@ -27,20 +28,19 @@ def main():
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
 
-    output = (
-        args.output_dir or ROOT / "outputs" / args.model / "coco_control25_muxic500"
-    )
+    config = ROOT / "tianyi/models" / args.model / "config.json"
+    settings = json.loads(config.read_text())
+    dataset = settings.get("condition_dataset", "coco_control")
+    output = args.output_dir or ROOT / "outputs" / args.model / f"{dataset}25_muxic500"
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
         "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/sd15-controlnet:/opt/tianyi/controlnet-aux010",
     }
-    config = ROOT / "tianyi/models" / args.model / "config.json"
-    condition = json.loads(config.read_text())["coco_condition"]
     benchmark = [ROOT / "scripts/run_muxic500.sh"]
-    if condition in ("canny", "shuffle"):
+    if settings["coco_condition"] in ("canny", "shuffle"):
         benchmark.append("--cpu")
-    benchmark.extend(["-m", "evaluation.coco_control._benchmark"])
+    benchmark.extend(["-m", f"evaluation.{dataset}._benchmark"])
     if not args.score_only:
         subprocess.run([*benchmark, "prepare", args.model], check=True, env=env)
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
