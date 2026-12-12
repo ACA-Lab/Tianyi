@@ -1395,6 +1395,12 @@ Stable Diffusion 3.5 Large was accepted on the full 553-prompt set. Its full-run
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_large --full
 ```
 
+[BitDance-14B-16x on C500](../../tianyi/platforms/MUXI_C500/bitdance_14b_16x/README.md) uses two cards for generation and the first card for scoring. Set the two render nodes to match your allocation. The first 100 prompts gave 79/80 single-object and 20/20 two-object successes, for a GenEval score of **0.99375** on C500 and **0.975** on A100.
+
+```sh
+MUXI_RENDER_DEVICES=/dev/dri/renderD134,/dev/dri/renderD135 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bitdance_14b_16x
+```
+
 BitDance-14B-64x runs the publisher’s binary diffusion sampler for the same 100 prompts and seeds as A100. [BitDance inference](../../tianyi/platforms/MUXI_C500/bitdance_14b_64x/README.md)
 
 ```sh
