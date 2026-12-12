@@ -1516,6 +1516,15 @@ SD VAE FT-MSE Original uses the same SD1.5, CLIP, and prompts. C500 scored
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_vae_ft_mse_original
 ```
 
+[Bonsai Image Ternary 4B](../../tianyi/platforms/MUXI_C500/bonsai_image_ternary_4b_gemlite/README.md)
+uses the first 100 prompts and CPU seeds 42–141. The detector runs on C500.
+Both platforms passed 79/80 single-object prompts and 14/20 two-object
+prompts, for a mean category accuracy of 0.84375.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bonsai_image_ternary_4b_gemlite
+```
+
 Borderlands runs the same 100 prompts on both platforms with 50 PNDM steps
 and a CPU seed generator. The C500 evaluator scores on CPU.
 [Borderlands inference](../../tianyi/platforms/MUXI_C500/borderlands/README.md)

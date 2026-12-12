@@ -3708,3 +3708,14 @@ RUN source=https://raw.githubusercontent.com/xavysp/DexiNed/08ed67ad0579f3969536
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/qr-art \
     qrcode==7.4.2 pypng==0.20220715.0 pillow==12.3.0 \
     numpy==1.26.4 opencv-python-headless==4.11.0.86
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/bonsai && mkdir -p "$root/backend_gpu" \
+    && url="https://raw.githubusercontent.com/PrismML-Eng/image-studio/$BONSAI_STUDIO_REVISION" \
+    && for file in backend_gpu/__init__.py backend_gpu/pipeline_gpu.py backend_gpu/diffusion_klein.py LICENSE; do \
+        curl -fsSL --retry 3 "$url/$file" -o "$root/$file" || exit 1; \
+    done \
+    && DISABLE_CUDA=1 python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        hqq==0.2.8.post1 termcolor==3.3.0 \
+    && rm /tmp/model-sources.env
