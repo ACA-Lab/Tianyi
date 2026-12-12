@@ -3604,3 +3604,18 @@ RUN . /opt/tianyi/drawatoon.env \
     && root=/opt/tianyi/diffusers-0.39-stock \
     && curl -fsSL --retry 3 "$release/transformer/pixart_transformer_modified.py" -o "$root/drawatoon_transformer.py" \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE.drawatoon"
+
+ARG LINGBOT_WORLD_V2_REVISION=1895d300d8ac936401689b26389f51cbd36530eb
+COPY lingbot-world-v2-a100.patch /tmp/lingbot-world-v2-a100.patch
+RUN root=/opt/tianyi/lingbot-world-v2 \
+    && git init -q "$root" \
+    && git -C "$root" config http.version HTTP/1.1 \
+    && git -C "$root" remote add origin https://github.com/Robbyant/lingbot-world-v2.git \
+    && git -C "$root" config extensions.partialClone origin \
+    && git -C "$root" sparse-checkout set --no-cone /wan/ /LICENSE.txt /examples/03/poses.npy /examples/03/intrinsics.npy \
+    && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_V2_REVISION" \
+    && git -C "$root" checkout -q --detach FETCH_HEAD \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lingbot-world-v2-a100.patch \
+    && rm -rf "$root/.git" /tmp/lingbot-world-v2-a100.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        imageio==2.37.4 imageio-ffmpeg==0.8.2 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13

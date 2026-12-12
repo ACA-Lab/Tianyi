@@ -755,6 +755,17 @@ ten VBench I2V dimensions on CPU.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_13b_comfy
 ```
 
+### LingBot World V2 14B Causal Fast Diffusers on C500
+
+The [four-card launcher](../../tianyi/platforms/MUXI_C500/lingbot_world_v2_causal_fast_diffusers/README.md)
+generates 61 frames for each of the 15 frozen pairs. The CPU scorer averages
+nine dimensions. Camera motion is excluded because the shared Example 03
+trajectory turns opposite to the left-pan prompts.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_world_v2_causal_fast_diffusers
+```
+
 ### LingBot World V2 14B Q6_K on C500
 
 The evaluator uses 15 frozen reference images and prompts. It checks 21

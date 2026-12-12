@@ -14,5 +14,6 @@
   "chunk_size": 4,
   "local_attn_size": 18,
   "sink_size": 6,
+  "vbench_i2v_expected_frames": 61,
   "vbench_i2v_exclude_camera_motion": true
 }
