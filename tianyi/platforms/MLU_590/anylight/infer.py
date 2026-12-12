@@ -41,12 +41,19 @@ def load_pipeline(config):
 
 def edit(pipe, request, sampling):
     import torch
+    from PIL import Image
 
     from tianyi.models.qwen_edit_lora import edit_rgb_pair
 
+    with Image.open(request["image"][0]) as preview:
+        width, height = preview.size
+    options = dict(sampling)
+    scale = options.pop("minimum_side") / min(width, height)
+    options.update(width=round(width * scale), height=round(height * scale))
+
     torch.manual_seed(request["seed"])
     torch.mlu.manual_seed_all(request["seed"])
-    edit_rgb_pair(pipe, request, sampling)
+    edit_rgb_pair(pipe, request, options)
 
 
 if __name__ == "__main__":

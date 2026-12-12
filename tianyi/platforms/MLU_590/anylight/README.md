@@ -1,9 +1,12 @@
 # AnyLight (M001144)
 
-MLU runs the BF16 Qwen 2511 model with CPU offload, the AnyLight adapter and the eight-step Lightning adapter.
+AnyLight applies the lighting from the second image to the subject in the first. It runs Qwen-Image-Edit-2511 in BF16 with the AnyLight and eight-step Lightning adapters. The first image sets the aspect ratio, with 1,080 pixels on the short side.
 
 ```bash
-bash tianyi/platforms/MLU_590/anylight/run.sh --image /outputs/preview.png /outputs/lighting.png --prompt 'Apply the lighting from image 2 to image 1.' --output /outputs/edited.png
+bash tianyi/platforms/MLU_590/anylight/run.sh --image /outputs/preview.png /outputs/lighting.png --prompt 'Apply the lighting from image 2 to image 1.' --seed 42 --output /outputs/edited.png
+```
+
+```bash
 python3 evaluation/anylight_relighting/evaluate_MLU590.py --model anylight
 ```
 

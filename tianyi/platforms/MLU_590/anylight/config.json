@@ -31,7 +31,6 @@
     "num_inference_steps": 8,
     "true_cfg_scale": 1.0,
     "negative_prompt": " ",
-    "height": 1080,
-    "width": 1080
+    "minimum_side": 1080
   }
 }
