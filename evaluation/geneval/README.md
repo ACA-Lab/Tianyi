@@ -1617,6 +1617,16 @@ two-object categories. [Inference and weights](../../tianyi/platforms/MUXI_C500/
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_qwen_image
 ```
 
+### Wuli Qwen-Image-2512 Turbo 4-step on C500
+
+The [Wuli 4-step runner](../../tianyi/platforms/MUXI_C500/wuli_qwen_image_2512_turbo_4step/README.md)
+uses the BF16 V3.0 adapter and CPU seeds 42–141. Both platforms scored
+1.0 across the first 100 prompts.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuli_qwen_image_2512_turbo_4step
+~~~
+
 ### NVIDIA Qwen-Image-Flash on C500
 
 Run the first 100 prompts with seeds 42–141 and score the images on C500.
