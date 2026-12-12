@@ -148,6 +148,8 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sd15-co
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/controlnet-aux003 controlnet-aux==0.0.3 \
     && printf '__version__="0.0.3"\n' > /opt/tianyi/controlnet-aux003/controlnet_aux/__init__.py \
     && : > /opt/tianyi/controlnet-aux003/controlnet_aux/open_pose/__init__.py
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/controlnet-aux007 controlnet-aux==0.0.7 \
+    && printf '__version__="0.0.7"\n' > /opt/tianyi/controlnet-aux007/controlnet_aux/__init__.py
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/controlnet-aux010 controlnet-aux==0.0.10 \
     && printf '__version__="0.0.10"\n' > /opt/tianyi/controlnet-aux010/controlnet_aux/__init__.py
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdxl-lora-legacy \

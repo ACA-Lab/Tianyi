@@ -123,6 +123,25 @@ python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_sof
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_hed_coco25
 ```
 
+### TencentARC lineart adapter
+
+[Lineart SDXL on C500](../../tianyi/platforms/MUXI_C500/t2i_adapter_lineart_sdxl/README.md)
+uses the [25 COCO photos and captions](samples.json) at indices 0, 4, …, 96.
+The evaluator center-crops each photo and resizes it to 512 × 512 with
+Lanczos. The fine [LineartDetector](https://huggingface.co/lllyasviel/Annotators/tree/982e7edaec38759d914a963c48c4726685de7d96)
+from `controlnet-aux` 0.0.7 runs on C500 at detection resolution 384 and
+returns a 512 × 512 map. The generator uses seed 42 plus the original index.
+
+The same detector extracts lines from the generated image. If the input
+map's mean brightness exceeds 127, pixels below 128 count as ink in both
+maps. Otherwise, pixels at or above 128 count as ink. Mean F1 with a
+two-pixel tolerance was **0.392176** on C500 and **0.398722** on A100.
+This measures contour alignment. Colors can still differ substantially.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model t2i_adapter_lineart_sdxl
+```
+
 ### DexiNed soft edges
 
 [SDXL DexiNed ControlNet on C500](../../tianyi/platforms/MUXI_C500/sdxl_dexined_controlnet/README.md)

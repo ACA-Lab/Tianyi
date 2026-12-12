@@ -33,6 +33,7 @@ def main():
             "flux_surface_normals_controlnet",
             "instantx_qwen_controlnet_union",
             "sdxl_dexined_controlnet",
+            "t2i_adapter_lineart_sdxl",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -60,6 +61,10 @@ def main():
     elif settings["coco_condition"] == "normalbae":
         env["TIANYI_MUXI_PYTHONPATH"] = (
             "/opt/tianyi/sd15-controlnet:/opt/tianyi/controlnet-aux003"
+        )
+    elif settings["coco_condition"] == "lineart_384":
+        env["TIANYI_MUXI_PYTHONPATH"] = (
+            "/opt/tianyi/sd15-controlnet:/opt/tianyi/controlnet-aux007"
         )
     elif settings["coco_condition"] == "dexined":
         env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/sd15-controlnet:/opt/tianyi"
