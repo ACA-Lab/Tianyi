@@ -263,6 +263,7 @@ def main():
             "rockerboo_flux_srpo",
             "fofr_flux_80s_cyberpunk",
             "food_crit",
+            "foto_assisted_diffusion_v0",
             "future_diffusion",
             "gf_style",
             "gta5_artwork_diffusion",

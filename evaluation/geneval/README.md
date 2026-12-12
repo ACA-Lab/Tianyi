@@ -114,6 +114,13 @@ Analog Diffusion uses the same 100 prompts and CPU seeds on both platforms.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model analog_diffusion
 ~~~
 
+Foto Assisted Diffusion v0 uses the 512 × 512 A100 settings and CPU seeds 42–141.
+[Foto Assisted Diffusion v0 inference](../../tianyi/platforms/MUXI_C500/foto_assisted_diffusion_v0/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model foto_assisted_diffusion_v0
+~~~
+
 Fantasy Card Diffusion uses the same 100 prompts and CPU seeds as A100.
 [Fantasy Card Diffusion inference](../../tianyi/platforms/MUXI_C500/fantasy_card_diffusion/README.md)
 
