@@ -2269,6 +2269,18 @@ RUN root=/opt/tianyi/meshanything \
         einops==0.7.0 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
         pytorch-lightning==2.2.5 torchmetrics==1.3.2 lightning-utilities==0.11.9
 
+ARG MESHANYTHINGV2_REVISION=461d3b6ed750ab3443281b2e4a0e30e8ee98097e
+COPY meshanythingv2-inference.patch meshanything-muxic500.patch /tmp/
+RUN root=/opt/tianyi/meshanythingv2 \
+    && source="MeshAnythingV2-$MESHANYTHINGV2_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/buaacyw/MeshAnythingV2/tar.gz/$MESHANYTHINGV2_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE.txt" "$source/MeshAnything" "$source/main.py" "$source/mesh_to_pc.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/meshanythingv2-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/meshanything-muxic500.patch \
+    && rm /tmp/meshanythingv2-inference.patch /tmp/meshanything-muxic500.patch
+
 ARG PRUNAVAED_REVISION=4baacd7ef66a6131439542c1f05872afe042e128
 RUN root=/opt/tianyi/prunavaed \
     && mkdir -p "$root" \
