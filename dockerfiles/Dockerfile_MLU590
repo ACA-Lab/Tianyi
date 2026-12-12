@@ -4383,3 +4383,15 @@ ARG DEPTHCRAFTER_NODES_REVISION=f469414d48cd0393ed43ae47af692009ca071706
 RUN mkdir -p /opt/tianyi/depthcrafter \
     && curl -fsSL --max-time 120 "https://codeload.github.com/akatz-ai/ComfyUI-DepthCrafter-Nodes/tar.gz/$DEPTHCRAFTER_NODES_REVISION" \
         | tar -xz -C /opt/tianyi/depthcrafter --strip-components=1 --wildcards '*/depthcrafter' '*/LICENSE'
+
+ARG BERNINI_S2V_REVISION=94a67b44b54ed512a8b0eb44ac8ec1f088ea2336
+ARG BERNINI_S2V_COMFY_REVISION=73c9bad4d21e7addbe1d13bc92eee0f1431b017d
+RUN plugin=/opt/tianyi/bernini-r-s2v/nodes/ComfyUI-WanBerniniS2V_v2 \
+    && source="https://huggingface.co/rzgar/Bernini-R-S2V/resolve/$BERNINI_S2V_REVISION/ComfyUI-WanBerniniS2V_v2" \
+    && comfy=/opt/tianyi/bernini-r-s2v/comfy \
+    && mkdir -p "$plugin" "$comfy" \
+    && curl -fsSL "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$BERNINI_S2V_COMFY_REVISION" \
+        | tar -xz -C "$comfy" --strip-components=1 \
+    && for file in __init__.py nodes.py model_patch.py wan_audio.py audio_mask.py; do \
+        curl -fsSL "$source/$file" -o "$plugin/$file" || exit 1; \
+    done

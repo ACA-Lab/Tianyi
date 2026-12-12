@@ -3530,6 +3530,20 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --bernini-r-s2v-inputs)
+        devices=()
+        runtime=(-e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/bin:/usr/bin:/bin
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx:/workspace)
+        shift
+        ;;
+    --bernini-r-s2v)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TIANYI_COMFY_ROOT=/opt/tianyi/bernini-r-s2v/comfy -e OMP_NUM_THREADS=8
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/bin:/usr/bin:/bin
+            -e PYTHONPATH=/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/tianyi/bernini-r-s2v/comfy:/workspace)
+        shift
+        ;;
     --ltx-depth-guides)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

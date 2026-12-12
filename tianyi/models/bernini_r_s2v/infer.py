@@ -12,7 +12,7 @@ from tianyi.models.comfy_video import comfy_server, prepare_workspace, save_outp
 MODEL = Path(__file__).resolve().parent
 
 
-def main():
+def main(*, prepare_server=None, server_module=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--mask", required=True, type=Path)
@@ -27,6 +27,8 @@ def main():
     with TemporaryDirectory(prefix="bernini-s2v-") as directory:
         work = Path(directory)
         prepare_workspace(work, config["models"], custom_nodes=config["custom_nodes"])
+        if prepare_server is not None:
+            prepare_server(work, config)
         for node, field, path, name in (
             ("9", "audio", args.audio, "speech"),
             ("12", "image", args.mask, "speaker-mask"),
@@ -39,7 +41,9 @@ def main():
             graph["7"]["inputs"]["text"] = args.prompt
         graph["15"]["inputs"]["noise_seed"] = args.seed
         silent = work / "silent.mp4"
-        with comfy_server(work, config["server_args"]) as server:
+        with comfy_server(
+            work, config["server_args"], server_module=server_module
+        ) as server:
             save_output(server, work, graph, silent, save_node="19")
         args.output.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(

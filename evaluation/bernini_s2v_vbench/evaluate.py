@@ -8,27 +8,33 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "tianyi/models/bernini_r_s2v"
+A100 = ROOT / "scripts/run_a100.sh"
 
 
-def main():
+def main(
+    *,
+    model=None,
+    prepare=(A100, "a100-cu124-py310-cpu", "python"),
+    infer=MODEL / "run.sh",
+    score=(A100, "a100-cu117-vbench", "python"),
+    device="cuda:0",
+    output_dir=Path("outputs/bernini_r_s2v/vbench"),
+):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=Path("outputs/bernini_r_s2v/vbench")
-    )
+    if model:
+        parser.add_argument("--model", choices=[model], default=model)
+    parser.add_argument("--output-dir", type=Path, default=output_dir)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    launcher = ROOT / "scripts/run_a100.sh"
     graph = json.loads((MODEL / "workflow.json").read_text())
     prompt = graph["7"]["inputs"]["text"]
     if not args.score_only:
         subprocess.run(
             [
-                launcher,
-                "a100-cu124-py310-cpu",
-                "python",
+                *prepare,
                 "-m",
                 "evaluation.bernini_s2v_vbench._prepare",
             ],
@@ -37,7 +43,7 @@ def main():
         )
         subprocess.run(
             [
-                MODEL / "run.sh",
+                infer,
                 "--image",
                 "/outputs/source.jpg",
                 "--mask",
@@ -52,11 +58,11 @@ def main():
         )
     subprocess.run(
         [
-            launcher,
-            "a100-cu117-vbench",
-            "python",
+            *score,
             "-m",
             "evaluation.vbench_t2v.score_clip",
+            "--device",
+            device,
             "--video",
             "/outputs/bernini.mp4",
             "--prompt",
