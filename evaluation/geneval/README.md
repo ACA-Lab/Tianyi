@@ -1695,3 +1695,14 @@ two objects. A100 scored 80/80 and 19/20. The category means were
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image
 ```
+
+### DrBaph Z-Image-Turbo FP8 on MetaX C500
+
+The [DrBaph Z-Image-Turbo FP8 runner](../../tianyi/platforms/MUXI_C500/drbaph_z_image_turbo_fp8/README.md)
+uses one card for generation and detection. On the first 100 prompts,
+C500 scored 73/80 for single objects and 15/20 for two objects. A100 scored
+73/80 and 14/20 respectively.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model drbaph_z_image_turbo_fp8
+```
