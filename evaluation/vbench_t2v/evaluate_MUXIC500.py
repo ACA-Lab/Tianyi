@@ -64,6 +64,7 @@ FRAMES = {
     "joyai_echo_native": 121,
     "quantstack_ltx2_dev_q8": 33,
     "remade_fire": 9,
+    "remade_pov_driving": 29,
     "remade_vintage_vhs": 29,
     "ltx_distilled_gguf": 121,
     "ltx_video_0_9_1": 161,
@@ -210,6 +211,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "joyai_echo_native",
         "quantstack_ltx2_dev_q8",
         "remade_fire",
+        "remade_pov_driving",
         "remade_vintage_vhs",
         "ltxv_arcane_style",
         "mochi_1_preview",
@@ -242,6 +244,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "bernini_r_mlx_int4",
         "llm_grounded_video_diffusion",
         "remade_fire",
+        "remade_pov_driving",
         "zai_cogvideox_15_5b",
     }:
         config = ROOT / "tianyi/models" / model / "config.json"
