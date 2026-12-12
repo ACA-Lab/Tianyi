@@ -1,0 +1,5 @@
+{
+  "vbench_decoded_frames": 97,
+  "vbench_i2v_disable_custom_tf32": true,
+  "vbench_i2v_amt_memory_mib": 40441.4
+}

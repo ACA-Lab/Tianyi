@@ -1894,6 +1894,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/mocha/syncnet:/opt/tianyi/mocha/syncnet/deps:/opt/tianyi/opencv410:/opt/tianyi/wan-s2v-deps:/opt/tianyi/multitalk/deps:/workspace)
         shift
         ;;
+    --skyreels-v2-i2v)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TIANYI_SKYREELS_ROOT=/opt/tianyi/skyreels-v2
+            -e PYTHONPATH=/opt/tianyi/skyreels-v2:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/vace-preview/deps:/workspace)
+        shift
+        ;;
     --skyreels-v3-a2v)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
@@ -3872,6 +3879,7 @@ case "${1:-}" in
         ;;
     --vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
+            -e TIANYI_VBENCH_AMT_MEMORY_MIB
             -e TIANYI_VBENCH_DISABLE_CUSTOM_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         if [ "$1" = --vbench-i2v-legacy-resize ]; then

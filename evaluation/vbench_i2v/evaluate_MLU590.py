@@ -31,11 +31,11 @@ def main():
 
     output = (args.output_dir or Path("outputs") / args.model) / "vbench-i2v15-mlu590"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    if memory := settings.get("vbench_i2v_amt_memory_mib"):
+        env["TIANYI_VBENCH_AMT_MEMORY_MIB"] = str(memory)
     runtime = "--vbench"
     if settings.get("vbench_i2v_cpu"):
         runtime = "--vbench-cpu"
-        if memory := settings.get("vbench_i2v_amt_memory_mib"):
-            env["TIANYI_VBENCH_AMT_MEMORY_MIB"] = str(memory)
     elif settings.get("vbench_i2v_gather"):
         runtime = "--vbench-i2v-gather"
     elif settings.get("vbench_i2v_legacy_resize"):
