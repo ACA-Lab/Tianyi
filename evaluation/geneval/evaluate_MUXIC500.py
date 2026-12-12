@@ -226,6 +226,7 @@ def main():
             "dpo_sd15_text2image_v1",
             "drawatoon_v1",
             "dreambooth_avatar",
+            "dreambox_mix",
             "dreamlike_anime_1_0",
             "dreamlike_diffusion_1_0",
             "dreamlike_photoreal_1_0",
