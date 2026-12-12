@@ -3930,6 +3930,15 @@ efa73004c6a00bec63a4980ce3411553374a49327d336e97c3042c48ded5ba71 pipelines/flux/
 SOURCES
 INSTALL
 
+ARG COGVIDEOX_CANNY_REVISION=e21a4a3407eee8f372373fa1593297d7526caeeb
+RUN root=/opt/tianyi/cogvideox-canny \
+    && source="cogvideox-controlnet-$COGVIDEOX_CANNY_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TheDenk/cogvideox-controlnet/tar.gz/$COGVIDEOX_CANNY_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/cogvideo_controlnet.py" \
+            "$source/cogvideo_transformer.py" "$source/controlnet_pipeline.py" \
+    && echo '004aeb33fe06d2f364720b407262b578db1a066ab1307cf2b5db89e8e29cd330  '"$root/controlnet_pipeline.py" | sha256sum -c - \
+    && sed -i "s/device='cuda'/device=self._execution_device/" "$root/controlnet_pipeline.py"
+
 RUN root=/opt/tianyi/cogvideox-i2v && mkdir -p "$root" \
     && cp -a /opt/tianyi/hunyuan3d2/deps/diffusers "$root/" \
     && ln -s /opt/tianyi/multitalk/deps/imageio* "$root/" \
