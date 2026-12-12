@@ -1,5 +1,6 @@
 """Prepare the 15 official VBench I2V condition images and their inference requests."""
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -10,7 +11,7 @@ import gdown
 HERE = Path(__file__).resolve().parent
 
 
-def prepare(crop_zip, annotations, fixtures, output):
+def prepare(crop_zip, annotations, fixtures, output, initial_noise_dir=None):
     inputs = output / "inputs"
     inputs.mkdir(parents=True, exist_ok=True)
     selected = []
@@ -28,12 +29,20 @@ def prepare(crop_zip, annotations, fixtures, output):
                 "seed": fixture["seed"],
                 "output": str(output / "videos" / (fixture["fixture_id"] + ".mp4")),
             }
+            if initial_noise_dir is not None:
+                request["initial_noise"] = str(
+                    initial_noise_dir / f"{fixture['seed']}.pt"
+                )
             requests.write(json.dumps(request) + "\n")
             selected.append(row)
     (output / "annotations.json").write_text(json.dumps(selected, indent=2) + "\n")
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--initial-noise-dir", type=Path)
+    args = parser.parse_args()
+
     spec = json.loads((HERE / "fixtures.json").read_text())
     cache = Path(os.environ.get("TORCH_HOME", Path.home() / ".cache/torch"))
     cache = cache / "vbench-i2v" / spec["revision"]
@@ -52,6 +61,7 @@ def main():
         json.loads(Path(annotations).read_text()),
         spec["fixtures"],
         Path("/outputs"),
+        args.initial_noise_dir,
     )
 
 

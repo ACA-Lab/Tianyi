@@ -28,6 +28,7 @@ def main():
             "fancyvideo_i2v",
             "humo_1_7b",
             "hunyuan_video15_720p_i2v_q4_k_s",
+            "hunyuanworld_voyager",
             "hunyuan_video_i2v_q4_1",
             "lingbot_13b_comfy",
             "lingbot_world_v2_comfy",
@@ -151,6 +152,7 @@ def main():
         "ati",
         "diffusion_as_shader",
         "hunyuan_video15_720p_i2v_q4_k_s",
+        "hunyuanworld_voyager",
         "livetalk",
         "ltx097_canny_control",
         "ltx23_cinemagraph_lora",
@@ -194,11 +196,14 @@ def main():
         "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
     }
     if not args.score_only:
-        subprocess.run(
-            [runner, "--cpu", "-m", "evaluation.vbench_i2v._dataset"],
-            env=env,
-            check=True,
-        )
+        dataset_command = [runner, "--cpu", "-m", "evaluation.vbench_i2v._dataset"]
+        if args.model == "hunyuanworld_voyager":
+            if not (output / "a100-noise").is_dir():
+                raise FileNotFoundError(
+                    f"Capture the A100 initial noise in {output / 'a100-noise'}"
+                )
+            dataset_command.extend(["--initial-noise-dir", "/outputs/a100-noise"])
+        subprocess.run(dataset_command, env=env, check=True)
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
         subprocess.run(
             [

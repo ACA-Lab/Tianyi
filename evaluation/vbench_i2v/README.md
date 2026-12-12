@@ -298,6 +298,26 @@ checks all 81 decoded frames per clip in the 10-dimension evaluation.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model bullerwins_wan22_i2v_a14b_q3_k_s
 ```
 
+### HunyuanWorld-Voyager on C500
+
+Voyager uses the 15 frozen images for synthetic planar camera conditioning.
+Each scored RGB clip has 45 frames at 576 × 320 and 24 fps. The CPU scorer
+averages nine visual dimensions.
+[Voyager inference](../../tianyi/platforms/MUXI_C500/hunyuanworld_voyager/README.md)
+
+Capture the FP16 initial noise on A100 and copy the resulting `a100-noise/`
+directory to the C500 evaluation output directory.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/voyager" GPU_ID=0 \
+  bash scripts/run_a100.sh a100-cu124 python3 -m evaluation.vbench_i2v._voyager_a100_noise
+```
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 \
+  --model hunyuanworld_voyager --output-dir outputs/voyager
+```
+
 Diffusion-As-Shader generates 49 frames per input and uses the same 15
 image and prompt pairs on C500 and A100. C500 scores ten dimensions on CPU.
 [C500 inference](../../tianyi/platforms/MUXI_C500/diffusion_as_shader/README.md)
