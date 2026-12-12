@@ -13,7 +13,11 @@ def main():
     parser.add_argument(
         "--model",
         required=True,
-        choices=("controlnet_v11p_sd15_canny", "sd_controlnet_canny_coco25"),
+        choices=(
+            "controlnet_v11p_sd15_canny",
+            "sd_controlnet_canny_coco25",
+            "controlnet_sd15_shuffle_coco25",
+        ),
     )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
@@ -25,7 +29,7 @@ def main():
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
-        "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/sd15-controlnet",
+        "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/sd15-controlnet:/opt/tianyi/controlnet-aux010",
     }
     benchmark = [
         ROOT / "scripts/run_muxic500.sh",

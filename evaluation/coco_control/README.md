@@ -18,3 +18,11 @@ The C500 runner prepares the same 25 COCO photographs and captions, generates on
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_v11p_sd15_canny
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_canny_coco25
 ```
+
+### ControlNet Shuffle
+
+For each COCO photo, the evaluator seeds NumPy with 42 plus the original sample index and runs `ContentShuffleDetector` from [controlnet-aux 0.0.10](https://pypi.org/project/controlnet-aux/0.0.10/). It resizes the shuffled RGB image to 512 × 512 with bilinear interpolation. The score averages the Bhattacharyya coefficients of 32-bin color histograms across all three channels and 25 images.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_shuffle_coco25
+```
