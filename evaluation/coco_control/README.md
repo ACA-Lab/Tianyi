@@ -50,10 +50,11 @@ Lineart uses the fine Lineart detector.
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_lineart_coco25
 ```
 
-Scribble extracts sparse strokes with HED by setting `scribble=True` for both images.
+ControlNet 1.1 Scribble and [SD 1.5 ControlNet Scribble](../../tianyi/platforms/MUXI_C500/sd_controlnet_scribble_coco25/README.md) extract sparse strokes with HED by setting `scribble=True` for both images.
 
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_scribble_coco25
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_scribble_coco25
 ```
 
 ControlNet 1.1 SoftEdge and [SD 1.5 ControlNet HED](../../tianyi/platforms/MUXI_C500/sd_controlnet_hed_coco25/README.md) use continuous HED edge intensities.
