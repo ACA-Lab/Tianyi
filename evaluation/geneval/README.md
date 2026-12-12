@@ -702,6 +702,15 @@ SakuraMix v4 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sakura_mix_v4
 ~~~
 
+[Softserve Anime](../../tianyi/platforms/MUXI_C500/softserve_anime/README.md) uses the
+first 100 prompts unchanged, with seeds 42–141 on both platforms. C500 scored
+73/80 on single objects and 11/20 on two objects, for an overall **0.73125**.
+A100 scored **0.7625**.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model softserve_anime
+~~~
+
 AnyPastel uses the same 100 prompts and CPU seeds as A100.
 [AnyPastel inference](../../tianyi/platforms/MUXI_C500/any_pastel/README.md)
 
