@@ -4528,3 +4528,19 @@ RUN --mount=type=bind,source=onlyflow-freenoise.patch,target=/tmp/onlyflow-freen
     && cp -al /opt/tianyi/hunyuan3d2/deps/diffusers "$root/diffusers" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/onlyflow-freenoise.patch \
     && printf '%s\n' 'import sys' 'sys.modules.update(deepspeed=None, peft=None)' > "$root/sitecustomize.py"
+
+ARG SEINE_REVISION=bd8d519ef4e7ce761f0b1064f906bb96f4cd3ebe
+RUN --mount=type=bind,source=seine-output-path.patch,target=/tmp/seine-output-path.patch \
+    --mount=type=bind,source=seine_MLU590.patch,target=/tmp/seine_MLU590.patch \
+    root=/opt/tianyi/seine && source="SEINE-$SEINE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Vchitect/SEINE/tar.gz/$SEINE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/models" "$source/diffusion" "$source/datasets" \
+            "$source/sample_scripts" "$source/utils.py" "$source/LICENSE" \
+    && touch "$root/datasets/__init__.py" \
+    && sed -i 's/\r$//' "$root/sample_scripts/with_mask_sample.py" "$root/models/clip.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.15.0 rotary-embedding-torch==0.3.5 natsort==8.4.0 \
+    && ln -s /opt/tianyi/fastwan-deps/av* /opt/tianyi/fastwan-deps/omegaconf* /opt/tianyi/fastwan-deps/antlr* "$root/deps/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/seine-output-path.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/seine_MLU590.patch

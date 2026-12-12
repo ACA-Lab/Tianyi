@@ -18,6 +18,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dcm:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
+    --seine)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/seine:/opt/tianyi/seine/deps:/workspace)
+        shift
+        ;;
     --causvid)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             --entrypoint /torch/venv3/pytorch/bin/python
