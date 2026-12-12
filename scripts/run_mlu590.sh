@@ -2582,7 +2582,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit-456:/opt/tianyi/flux2:/opt/tianyi/imgedit-native:/workspace)
         shift
         ;;
-    --imgedit-stock-451|--imgedit-rotary-451|--imgedit-rotary-451-original|--imgedit-rotary-451-pillow|--imgedit-rotary-451-tf32)
+    --imgedit-stock-451|--imgedit-rotary-451|--imgedit-rotary-451-original|--imgedit-rotary-451-pillow|--imgedit-rotary-451-pinned|--imgedit-rotary-451-tf32)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e TIANYI_IMGEDIT_PRECISION=1 -e TIANYI_IMGEDIT_451=1
             -e TOKENIZERS_PARALLELISM=false -e TRITON_CACHE_DIR=/triton-cache
@@ -2598,6 +2598,8 @@ case "${1:-}" in
         fi
         if [ "$1" = --imgedit-rotary-451-pillow ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/imgedit-slow:/workspace)
+        elif [ "$1" = --imgedit-rotary-451-pinned ]; then
+            runtime+=(-e OMP_NUM_THREADS=4 -e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/flux2:/workspace)
         fi
         shift
         ;;
