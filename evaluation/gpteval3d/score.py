@@ -12,13 +12,13 @@ OUTPUT = Path("/outputs")
 
 
 @torch.inference_mode()
-def score(rows):
+def score(rows, device="cuda"):
     cache = Path(torch.hub.get_dir()) / "checkpoints/clip"
-    model, preprocess = clip.load("ViT-L/14", device="cuda", download_root=str(cache))
+    model, preprocess = clip.load("ViT-L/14", device=device, download_root=str(cache))
     results = []
     for row in rows:
         directory = Path(row["output"])
-        tokens = clip.tokenize([row["prompt"]], truncate=True).to("cuda")
+        tokens = clip.tokenize([row["prompt"]], truncate=True).to(device)
         text = model.encode_text(tokens)
         text = text / text.norm(dim=-1, keepdim=True)
         scores = []
@@ -27,7 +27,7 @@ def score(rows):
             with Image.open(path) as image:
                 if image.size != (64, 64):
                     raise ValueError(f"Expected a native 64-pixel view: {path}")
-                tensor = preprocess(image.convert("RGB")).unsqueeze(0).to("cuda")
+                tensor = preprocess(image.convert("RGB")).unsqueeze(0).to(device)
             features = model.encode_image(tensor)
             features = features / features.norm(dim=-1, keepdim=True)
             similarity = ((features * text).sum(dim=-1) * 100).item()
@@ -44,9 +44,15 @@ def score(rows):
     }
 
 
-if __name__ == "__main__":
+def main(device="cuda"):
     rows = [
         json.loads(line)
         for line in (OUTPUT / "requests.jsonl").read_text().splitlines()
     ]
-    (OUTPUT / "metrics.json").write_text(json.dumps(score(rows), indent=2) + "\n")
+    (OUTPUT / "metrics.json").write_text(
+        json.dumps(score(rows, device), indent=2) + "\n"
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -3414,6 +3414,17 @@ RUN --mount=type=bind,source=qwen-image-group-offload_MLU590.patch,target=/tmp/q
     && ln -s /opt/tianyi/diffusers040/tokenizers* /opt/tianyi/qwen-edit-lightning/aenum* \
         /opt/tianyi/qwen-edit-lightning/diffusers_mlu* /opt/tianyi/qwen-edit-lightning/torch_mlu_ops* "$root/"
 
+ARG OPENAI_CLIP_REVISION=d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
+RUN --mount=type=bind,source=shap-e_MLU590.patch,target=/tmp/shap-e.patch \
+    root=/opt/tianyi/shap-e && mkdir -p "$root" \
+    && source="CLIP-$OPENAI_CLIP_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/openai/CLIP/tar.gz/$OPENAI_CLIP_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/clip" \
+    && cp -al /opt/tianyi/krea2-raw/diffusers* "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/shap-e.patch \
+    && ln -s /opt/tianyi/flux2/transformers* /opt/tianyi/flux2/tokenizers* \
+        /opt/tianyi/qwen-image-group-offload/peft* /opt/tianyi/qwen-image-group-offload/accelerate* "$root/"
+
 RUN --mount=type=bind,source=ideogram4-nf4_MLU590.patch,target=/tmp/ideogram4-nf4_MLU590.patch \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/ideogram4-nf4 && mkdir "$root" \
