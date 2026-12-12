@@ -1644,6 +1644,16 @@ two-object categories. [Inference and weights](../../tianyi/platforms/MUXI_C500/
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_qwen_image
 ```
 
+### Qwen-Image Anime IRL LoRA on C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/qwen_image_anime_irl_lora/README.md)
+uses the first 100 prompts without adding the LoRA trigger and scores them
+on the same card. Both A100 and C500 reached a category mean of 0.975.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_anime_irl_lora
+~~~
+
 ### Wuli Qwen-Image-2512 Turbo 2-step on C500
 
 The [2-step runner](../../tianyi/platforms/MUXI_C500/wuli_qwen_image_2512_turbo_2step/README.md)
