@@ -4378,3 +4378,8 @@ RUN --mount=type=bind,source=klein-erp_MLU590.patch,target=/tmp/klein-erp.patch 
         | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/comfyui_pano_suite" \
     && cp -a /opt/tianyi/diffusers037/diffusers* "$root/" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/klein-erp.patch
+
+ARG DEPTHCRAFTER_NODES_REVISION=f469414d48cd0393ed43ae47af692009ca071706
+RUN mkdir -p /opt/tianyi/depthcrafter \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/akatz-ai/ComfyUI-DepthCrafter-Nodes/tar.gz/$DEPTHCRAFTER_NODES_REVISION" \
+        | tar -xz -C /opt/tianyi/depthcrafter --strip-components=1 --wildcards '*/depthcrafter' '*/LICENSE'

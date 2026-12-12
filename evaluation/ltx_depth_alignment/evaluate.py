@@ -10,11 +10,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
+A100 = ROOT / "scripts/run_a100.sh"
+
+
+def main(
+    *,
+    model=None,
+    prepare=(
+        A100,
+        "a100-cu124-depthcrafter",
+        "python",
+        "-m",
+        "evaluation.ltx_depth_alignment._prepare",
+    ),
+    infer=ROOT / "tianyi/models/ltx2_depth_control/run.sh",
+    score=(A100, "a100-cu124-py310-cpu", "python"),
+    output_dir=Path("outputs/ltx2_depth_control"),
+):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output-dir", type=Path, default=Path("outputs/ltx2_depth_control")
-    )
+    if model is not None:
+        parser.add_argument("--model", choices=[model], default=model)
+    parser.add_argument("--output-dir", type=Path, default=output_dir)
     parser.add_argument(
         "--guides", type=Path, help="Use existing guide_000.png through guide_032.png"
     )
@@ -28,7 +44,6 @@ def main():
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output)}
-    launcher = ROOT / "scripts/run_a100.sh"
     fixture = json.loads(Path(__file__).with_name("fixture.json").read_text())
     if args.guides:
         guides = output / "guides"
@@ -38,17 +53,7 @@ def main():
                 name = f"guide_{index:03d}.png"
                 shutil.copyfile(args.guides / name, guides / name)
     else:
-        subprocess.run(
-            [
-                launcher,
-                "a100-cu124-depthcrafter",
-                "python",
-                "-m",
-                "evaluation.ltx_depth_alignment._prepare",
-            ],
-            env=env,
-            check=True,
-        )
+        subprocess.run(prepare, env=env, check=True)
 
     video = output / "generated.mp4"
     if args.prediction:
@@ -57,7 +62,7 @@ def main():
     else:
         subprocess.run(
             [
-                ROOT / "tianyi/models/ltx2_depth_control/run.sh",
+                infer,
                 "--guides",
                 "/outputs/guides",
                 "--prompt",
@@ -73,9 +78,7 @@ def main():
 
     subprocess.run(
         [
-            launcher,
-            "a100-cu124-py310-cpu",
-            "python",
+            *score,
             "-m",
             "evaluation.ltx_depth_alignment._score",
             "/outputs/generated.mp4",

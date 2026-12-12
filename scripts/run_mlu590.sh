@@ -140,7 +140,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/cosmos-h-surgical/deps:/opt/tianyi/cosmos-h-surgical:/opt/tianyi/cosmos-h-surgical/packages/cosmos-oss:/tianyi)
         shift
         ;;
-    --cosmos-h-score)
+    --cosmos-h-score|--ltx-depth-score)
         devices=()
         runtime=(-e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/bin:/usr/bin:/bin)
         shift
@@ -3530,7 +3530,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
-    --comfy-ltx-ingredients)
+    --ltx-depth-guides)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/depthcrafter:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/opt/tianyi/flux2:/workspace)
+        shift
+        ;;
+    --comfy-ltx-ingredients|--comfy-ltx-depth)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card"
             -e TIANYI_MLU_LTX_INGREDIENTS=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
