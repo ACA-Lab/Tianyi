@@ -584,6 +584,17 @@ frames per clip and computes the 16-dimension mean on CPU.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model bernini_r_mlx_bf16
 ```
 
+### Bernini-R MLX INT4 on C500
+
+The [INT4 runner](../../tianyi/platforms/MUXI_C500/bernini_r_mlx_int4/README.md)
+uses 20 UniPC steps and flow shift 3 for seeds 42–56. Both platforms score
+the same 15 prompts on CPU, checking 33 frames per clip and averaging the
+16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model bernini_r_mlx_int4
+```
+
 ### NAVA on C500
 
 NAVA generates 145 frames with audio at 1280 × 704 and 24 fps for each

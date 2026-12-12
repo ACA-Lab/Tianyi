@@ -23,6 +23,7 @@ FRAMES = {
     "bernini_r_gguf_q4_k_m": 33,
     "bernini_r_lightx2v_4step": 49,
     "bernini_r_mlx_bf16": 33,
+    "bernini_r_mlx_int4": 33,
     "boreal_hl_v1": 17,
     "calcuis_hunyuan_video_gguf": 73,
     "calcuis_mochi_fp8": 25,
@@ -227,11 +228,13 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan22_vace_fun_a14b",
     }
     wan = model == "wan21_t2v_1_3b"
-    metric = METRICS.get(model)
+    framewise_background = wan or model in METRICS
     options = {}
-    if model in {"llm_grounded_video_diffusion", "remade_fire"}:
+    if model in {"bernini_r_mlx_int4", "llm_grounded_video_diffusion", "remade_fire"}:
         config = ROOT / "tianyi/models" / model / "config.json"
         options = json.loads(config.read_text())
+    metric = options.get("vbench_metric", METRICS.get(model))
+    cpu_score = cpu_score or options.get("vbench_score_device") == "cpu"
     if not score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
         prompts = None
@@ -292,7 +295,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             "--expected-frames",
             str(FRAMES[model]),
             *(["--device", "cpu"] if cpu_score else []),
-            *(["--framewise-background"] if wan or metric else []),
+            *(["--framewise-background"] if framewise_background else []),
             *(["--exclude-color"] if model == "echoshot" else []),
             *(["--grit-device", "cpu"] if model == "nava" else []),
             *(["--metric-name", metric] if metric else []),
