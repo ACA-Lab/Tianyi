@@ -199,6 +199,19 @@ The same VBench scorer measured 0.707129 on C500 and 0.701200 on A100.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_lora_v1_5_3
 ```
 
+[AnimateDiff Motion LoRA Zoom In](../../tianyi/platforms/MUXI_C500/animatediff_lora_zoom_in/README.md)
+generates 15 clips with 16 frames each at 10 fps. VBench scores the clips on
+CPU and averages all 16 dimensions. The mean was **0.358018** on C500 and
+**0.358636** on A100. Both runs encoded background features one frame
+at a time. The C500 evaluator does this automatically. To reproduce the
+A100 score, set `vbench_background_frame_batch` to `1` in the
+[Zoom In configuration](../../tianyi/models/animatediff_lora_zoom_in/config.json)
+before running the A100 evaluator.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_lora_zoom_in
+```
+
 AnimateDiff Motion Adapter v1.4 produces eight frames at 10 fps per prompt. The
 launcher preserves the original GIF frames in a lossless MP4 for CPU VBench scoring.
 [AnimateDiff v1.4 inference](../../tianyi/platforms/MUXI_C500/animatediff_motion_v14/README.md)
