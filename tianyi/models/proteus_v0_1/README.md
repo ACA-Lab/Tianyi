@@ -1,12 +1,12 @@
 # Proteus v0.1
 
-Generate a single image on an A100.
+Proteus v0.1 is an SDXL text-to-image model. Run the following command from the repository root to generate an image on an A100.
 
 ```sh
 bash tianyi/models/proteus_v0_1/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/proteus_v0_1/bench.png
 ```
 
-The archived run generated 1024 × 1024 images in FP32 with 25 steps, guidance scale 7, a CUDA generator and the EulerAncestralDiscreteScheduler scheduler. The checkpoint loader uses the SDXL base configuration and text encoders. [Published model](https://huggingface.co/dataautogpt3/ProteusV0.1/tree/df03cdcf9710582988b9ceb2bde3059a3f5401a9) · [Inference settings](config.json)
+The first run downloads the Diffusers components from Hugging Face, including the bundled VAE. The GenEval configuration uses FP16, 1024 × 1024 pixels, 20 KDPM2 Ancestral steps, guidance 7, a fixed negative prompt and a CUDA generator. [Published model](https://huggingface.co/dataautogpt3/ProteusV0.1/tree/df03cdcf9710582988b9ceb2bde3059a3f5401a9) · [Inference settings](config.json)
 
 Run all 100 GenEval prompts and score the outputs.
 
