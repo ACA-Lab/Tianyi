@@ -72,6 +72,12 @@ NCSN++ Bedroom scores 100 generated images against the 300 LSUN bedroom validati
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ncsnpp_bedroom
 ```
 
+NCSN++ FFHQ 1024 uses the 96 [Commons portrait crops](../commons_portraits/README.md) as its reference set. Both platforms generate one 1024 × 1024 image per seed from 42 through 141. The CPU scorer uses batches of 32 and reports FID as the primary metric. KID uses 100 subsets of 96 images with seed 42.
+
+```sh
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model ncsnpp_ffhq_1024
+```
+
 SD Aurora 128 center-crops the 110 Wikimedia Commons aurora photos to 128 × 128 and compares them with 100 generated images. Both platforms use CPU scoring with batches of 8 and KID seed 0.
 
 ```sh

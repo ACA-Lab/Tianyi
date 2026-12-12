@@ -39,6 +39,7 @@ def main():
             "modern_architecture_32",
             "ncsnpp_bedroom",
             "ncsnpp_church",
+            "ncsnpp_ffhq_1024",
             "pixel_art_jrpg_background",
             "r3gan_imagenet32",
             "r3gan_imagenet64",
@@ -78,7 +79,7 @@ def main():
         "/opt/tianyi/wam",
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
     ]
-    if args.model in ("facegen_v1", "gi_fastgan", "vec2face"):
+    if args.model in ("facegen_v1", "gi_fastgan", "ncsnpp_ffhq_1024", "vec2face"):
         # Keep the Pillow 11.3 preprocessing used by the accepted C500 run.
         scorer_paths[0], scorer_paths[1] = scorer_paths[1], scorer_paths[0]
     if protocol["reference"] in (
