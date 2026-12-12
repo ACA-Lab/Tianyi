@@ -16,4 +16,5 @@ if __name__ == "__main__":
         seed_field="seed",
         save_node="11",
         encode=partial(encode_webp, fps=16),
+        server_module="tianyi.models.wan_comfy_server",
     )

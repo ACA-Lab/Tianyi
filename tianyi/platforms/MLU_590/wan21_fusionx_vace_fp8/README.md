@@ -23,7 +23,7 @@ tianyi/platforms/MLU_590/wan21_fusionx_vace_fp8/run.sh \
 
 [VBench I2V](../../../../evaluation/vbench_i2v/README.md) uses the same 15
 image and prompt pairs as A100, with seeds 42–56. The mean over 10 dimensions
-was **0.861534** on MLU590 and **0.841624** on A100.
+was **0.861534** on MLU590 and **0.880668** on A100.
 
 ```bash
 python3 evaluation/vbench_i2v/evaluate_MLU590.py --model wan21_fusionx_vace_fp8

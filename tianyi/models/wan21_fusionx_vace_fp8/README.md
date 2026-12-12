@@ -6,7 +6,7 @@ The workflow runs 20 steps at guidance 5 and produces 53 frames at 832 × 480 an
 bash tianyi/models/wan21_fusionx_vace_fp8/run.sh --image /outputs/reference.jpg --prompt 'a brown bear in the water with a fish in its mouth' --seed 42 --output /outputs/wan21_fusionx_vace_fp8/sample.mp4
 ```
 
-The 15 videos from `M001645-i2v-04` decoded successfully. The mean over the 10 VBench dimensions was **0.841624**. [Evaluation](../../../evaluation/vbench_i2v/README.md)
+With TF32 disabled in the sampler, the 15 videos scored **0.880668** across the 10 [VBench dimensions](../../../evaluation/vbench_i2v/README.md).
 
 ```sh
 python3 evaluation/vbench_i2v/evaluate.py --model wan21_fusionx_vace_fp8
