@@ -11,11 +11,11 @@ from PIL import Image
 from tianyi.models.fashion_mnist_ddpm_5000.unet import FashionDDPMUNet
 
 
-def load_model(checkpoint):
+def load_model(checkpoint, device="cuda"):
     path = hf_hub_download(**checkpoint)
     model = FashionDDPMUNet()
     model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
-    return model.eval().to(device="cuda", dtype=torch.float16)
+    return model.eval().to(device=device, dtype=torch.float16)
 
 
 @torch.inference_mode()
@@ -52,7 +52,7 @@ def sample(model, *, seed, size, steps):
     return Image.fromarray(pixels)
 
 
-def main():
+def main(device="cuda"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--output", type=Path)
@@ -68,7 +68,7 @@ def main():
         if args.requests
         else [{"seed": args.seed, "output": args.output}]
     )
-    model = load_model(config["checkpoint"])
+    model = load_model(config["checkpoint"], device)
     for request in requests:
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
