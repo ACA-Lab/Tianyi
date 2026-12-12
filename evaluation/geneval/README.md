@@ -1705,6 +1705,17 @@ on C500 and scores the 80 single-object and 20 two-object prompts.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model diroverflo_flux_klein_9b
 ```
 
+### Ponpoke FLUX.2-klein-4B on C500
+
+[Set up the Ponpoke 4B encoder](../../tianyi/platforms/MUXI_C500/ponpoke_flux2_klein_4b_text_encoder/README.md)
+before running GenEval100. The archived runs matched all 80 single-object
+prompts. A100 matched 18 of 20 two-object prompts and C500 matched 17,
+giving mean category accuracies of 0.950 and 0.925.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ponpoke_flux2_klein_4b_text_encoder
+```
+
 ### Ponpoke FLUX.2-klein-9B on C500
 
 The evaluator uses the frozen 100 prompts with four steps and guidance 1
