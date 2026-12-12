@@ -409,6 +409,7 @@ def main():
             "redshift_diffusion_768",
             "replicant_v2_0",
             "replicant_test01",
+            "rev_animated_v122",
             "rpg_v4",
             "sammod",
             "sana_1600m_512",

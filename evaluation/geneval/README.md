@@ -709,6 +709,14 @@ Nilaier Waifu Diffusers uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nilaier_waifu_diffusers
 ~~~
 
+[ReV Animated v1.2.2](../../tianyi/platforms/MUXI_C500/rev_animated_v122/README.md)
+uses the first 100 prompts and CPU seeds 42–141. Both A100 and C500 scored
+**0.825** with 80/80 single-object and 13/20 two-object prompts correct.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model rev_animated_v122
+~~~
+
 SakuraMix v4 uses the same 100 prompts and CPU seeds as A100.
 [SakuraMix v4 inference](../../tianyi/platforms/MUXI_C500/sakura_mix_v4/README.md)
 
