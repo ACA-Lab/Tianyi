@@ -26,7 +26,12 @@ def load_pipeline(config):
     torch.set_num_threads(4)
     set_precision()
     transformer_flux.get_1d_rotary_pos_embed = rotary_tables
-    return load_lora_pipeline(config, device="mlu:0")
+    pipe = load_lora_pipeline(config, device="mlu:0")
+    if "adapter_scale" in config:
+        pipe.set_adapters(
+            pipe.get_active_adapters(), adapter_weights=[config["adapter_scale"]]
+        )
+    return pipe
 
 
 def run(model, description):
