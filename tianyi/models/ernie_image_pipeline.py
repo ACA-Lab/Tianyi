@@ -13,7 +13,7 @@ def load_pipeline(config, *, device="cuda", upcast_vae=False):
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
     placement = {}
-    if "max_memory_per_gpu" in config:
+    if device == "cuda" and "max_memory_per_gpu" in config:
         placement = {
             "device_map": "balanced",
             "max_memory": dict(enumerate(config["max_memory_per_gpu"])),
@@ -21,7 +21,7 @@ def load_pipeline(config, *, device="cuda", upcast_vae=False):
     pipe = ErnieImagePipeline.from_pretrained(
         snapshot, local_files_only=True, torch_dtype=torch.bfloat16, **placement
     )
-    if upcast_vae:
+    if config.get("upcast_vae", upcast_vae):
         pipe.vae.float()
         pipe.vae.register_to_config(force_upcast=False)
         decode = pipe.vae.decode
