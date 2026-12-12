@@ -31,6 +31,7 @@ def main():
             "controlnet_sd15_softedge_coco25",
             "controlnet_sd15_shuffle_coco25",
             "flux_surface_normals_controlnet",
+            "instantx_qwen_controlnet_union",
             "sdxl_dexined_controlnet",
         ),
     )
@@ -44,9 +45,8 @@ def main():
     count = (
         len(settings["condition_indices"]) if "condition_indices" in settings else 25
     )
-    output = (
-        args.output_dir or ROOT / "outputs" / args.model / f"{dataset}{count}_muxic500"
-    )
+    subset = Path(settings.get("condition_fixtures", f"{dataset}{count}")).stem
+    output = args.output_dir or ROOT / "outputs" / args.model / f"{subset}_muxic500"
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),

@@ -1,6 +1,6 @@
 # COCO ControlNet condition evaluation
 
-The recorded COCO val2014 subset uses every fourth entry of a frozen 100-image list. It contains 25 official COCO photographs and captions, with sample indices 0, 4, …, 96. The preparation step downloads each JPEG from the public COCO bucket using its image ID. The manifest records its SHA-256, caption ID and prompt. Each model documents its own archived score. [COCO dataset](https://cocodataset.org/#download)
+The default COCO val2014 subset uses every fourth entry of a frozen 100-image list. It contains 25 official COCO photographs and captions, with sample indices 0, 4, …, 96. The preparation step downloads each JPEG from the public COCO bucket using its image ID. The manifest records its SHA-256, caption ID and prompt. Each model documents its own archived score. [COCO dataset](https://cocodataset.org/#download)
 
 For Canny evaluation, convert the original RGB photograph to grayscale, apply OpenCV Canny at thresholds 100 and 200, then resize the edge map to 512 × 512 with nearest-neighbor interpolation. Use the same Canny thresholds on the generated image. An edge matches when it falls within a radius-two elliptical dilation of the other map. Average the per-image harmonic means of precision and recall. A score of 1 indicates complete agreement within that tolerance. Training-set overlap with these validation images is unknown.
 
@@ -12,12 +12,30 @@ The command writes the 25 conditions, requests, generated images, individual sco
 
 ## MetaX C500
 
-The C500 runner prepares the same 25 COCO photographs and captions, generates one image per condition, then scores the saved images. Canny, NormalBae and Shuffle use the CPU for preparation and scoring. Each device generator uses seed 42 plus the original sample index. Use `--score-only` to reuse the requests, conditions and generated images in `outputs/<model>/coco_control25_muxic500/`.
+By default, the C500 runner prepares the same 25 COCO photographs and captions, generates one image per condition, then scores the saved images. Canny, NormalBae and Shuffle use the CPU for preparation and scoring. Each device generator uses seed 42 plus the original sample index. Use `--score-only` to reuse the requests, conditions and generated images in `outputs/<model>/coco_control25_muxic500/`.
 
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_v11p_sd15_canny
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_canny_coco25
 ```
+
+### InstantX Qwen-Image ControlNet Union
+
+[ControlNet Union on C500](../../tianyi/platforms/MUXI_C500/instantx_qwen_controlnet_union/README.md)
+uses [ten COCO val2014 photos and captions](coco_val10_canny.json) at indices
+0, 10, …, 90. Each CPU generator uses seed 42 plus the original index.
+The evaluator extracts Canny edges at thresholds 100 and 200, then resizes
+the maps to 512 × 512 with nearest-neighbor interpolation.
+
+Mean edge F1 with a two-pixel tolerance was **0.671929** on C500 and
+**0.664534** on A100. This score measures edge alignment on the ten images.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model instantx_qwen_controlnet_union
+```
+
+Add `--score-only` to rescore the images in
+`outputs/instantx_qwen_controlnet_union/coco_val10_canny_muxic500/`.
 
 ### ControlNet Shuffle
 
