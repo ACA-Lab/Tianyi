@@ -25,8 +25,8 @@ def signed_word(word):
     return (word + (1 << 31)) % (1 << 32) - (1 << 31)
 
 
-def initial_latents(seed, device, shape):
-    # The archived 512px and 1024px draws use lane 0 of each Philox subsequence.
+def initial_latents(seed, device, shape, *, dtype=torch.float16):
+    # These initial draws use lane 0 of each Philox subsequence.
     subsequence = torch.arange(prod(shape), dtype=torch.int32, device=device)
     zero = torch.zeros_like(subsequence)
     x, y, z, w = zero, zero, subsequence, zero
@@ -39,13 +39,13 @@ def initial_latents(seed, device, shape):
         key0 = (key0 + 0x9E3779B9) & WORD_MASK
         key1 = (key1 + 0xBB67AE85) & WORD_MASK
 
-    # Keep the archived FP32 Box–Muller operations before casting to FP16.
+    # Keep the archived FP32 Box–Muller operations before casting to the model dtype.
     unit = 2**-32
     turn = 1.462918119976564e-9
     uniform = unsigned_float(x) * unit + unit / 2
     angle = unsigned_float(y) * turn + turn / 2
     value = torch.sin(angle) * torch.sqrt(torch.log(uniform) * -2.0)
-    return (value * 1.0 + 0.0).to(torch.float16).reshape(shape)
+    return (value * 1.0 + 0.0).to(dtype).reshape(shape)
 
 
 @torch.inference_mode()

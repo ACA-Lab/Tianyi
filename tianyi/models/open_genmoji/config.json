@@ -8,9 +8,9 @@
   "sampling": {
     "num_inference_steps": 20,
     "max_sequence_length": 256,
-    "width": 512,
+    "width": 160,
     "guidance_scale": 3.5,
-    "height": 512,
+    "height": 160,
     "num_images_per_prompt": 1,
     "generator_device": "cuda:0"
   }

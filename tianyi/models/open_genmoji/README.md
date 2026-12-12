@@ -1,10 +1,19 @@
 # Open Genmoji
 
-The [diverse-emoji LoRA](https://huggingface.co/EvanZhouDev/open-genmoji) runs on FLUX.1-dev in BF16 with model CPU offload. The launcher downloads the base and adapter automatically.
+[Open Genmoji](https://huggingface.co/EvanZhouDev/open-genmoji/tree/88f78a02449c223e5a0adf0397dea597cc40b7b0) draws emoji with the Diverse Emoji LoRA. The launcher downloads [FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev) and the LoRA. The [LoRA author](https://huggingface.co/caspersimon/Diverse-Emoji) trained at 160 × 160. Include `emoji` in custom prompts.
 
-```bash
-bash tianyi/models/open_genmoji/run.sh --prompt "emoji of a fox holding a sunflower" --output /outputs/fox.png
-python3 -m evaluation.geneval.evaluate --model open_genmoji
+## Inference
+
+Run from the repository root. The A100 computes in BF16. Model CPU offload moves each component to the device when needed. Sampling uses 20 FlowMatch Euler steps, guidance 3.5 and 160 × 160 output.
+
+```sh
+bash tianyi/models/open_genmoji/run.sh --prompt 'emoji of a fox holding a sunflower' --seed 42 --output /outputs/open_genmoji.png
 ```
 
-The archived [GenEval100](../../../evaluation/geneval/) run used the original benchmark prompts at 512×512, 20 steps, and guidance 3.5. The detector marked 77/80 single-object images and 18/20 two-object images correct. Mean category accuracy was **0.93125**.
+## Evaluation
+
+[GenEval](../../../evaluation/geneval/) uses the first 100 prompts unchanged and device seeds 42–141. At 160 × 160 the A100 run scored 0.78750 (78/80 single objects and 12/20 object pairs).
+
+```sh
+python3 evaluation/geneval/evaluate.py --model open_genmoji
+```
