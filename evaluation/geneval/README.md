@@ -1668,6 +1668,17 @@ LoRA, eight steps, guidance 0 and the same CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_retroanime
 ```
 
+### FLUX Dev Panorama LoRA 2 on C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/flux_dev_panorama_2/README.md)
+uses the first 100 prompts as written, with CPU seeds 42–141. It scores the
+images on the same C500 card and reports the mean of the single-object and
+two-object accuracies.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev_panorama_2
+~~~
+
 ### FLUX Fusion DS v0 FP8 on C500
 
 The [C500 inference script](../../tianyi/platforms/MUXI_C500/flux_fusion_ds_v0_fp8/README.md)
