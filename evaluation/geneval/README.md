@@ -1630,3 +1630,15 @@ The category means were **0.86875** on C500 and **0.9** on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cogview4_6b
 ```
+
+### Z-Image-Turbo (mrfakename) on MetaX C500
+
+The [Z-Image-Turbo (mrfakename) runner](../../tianyi/platforms/MUXI_C500/mrfakename_z_image_turbo/README.md)
+uses the same 100 prompts and device seeds 42–141 as A100.
+C500 scored 79/80 for single objects and 18/20 for two objects.
+A100 scored 80/80 and 17/20. The category means were **0.94375**
+on C500 and **0.925** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mrfakename_z_image_turbo
+```
