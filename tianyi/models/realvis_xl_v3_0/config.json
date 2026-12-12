@@ -9,12 +9,11 @@
     "use_safetensors": true
   },
   "scheduler": {
-    "class": "EulerAncestralDiscreteScheduler",
-    "settings": {}
+    "use_karras_sigmas": true
   },
   "sampling": {
-    "generator_device": "cuda:0",
-    "negative_prompt": "",
+    "generator_device": "cpu",
+    "negative_prompt": "(worst quality, low quality, illustration, 3d, 2d, painting, cartoons, sketch), open mouth",
     "height": 1024,
     "width": 1024,
     "num_inference_steps": 25,
