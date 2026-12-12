@@ -1,17 +1,28 @@
 # 7th Test
 
-Generate a single image on an A100.
+[7th Test](https://huggingface.co/syaimu/7th_test/tree/8ad38905b6e2a7b9aea080ff04548ab96dd859dd)
+is a Stable Diffusion checkpoint for anime illustrations.
 
-```sh
-bash tianyi/models/seventh_test/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/seventh_test/bench.png
+## Inference
+
+```bash
+bash tianyi/models/seventh_test/run.sh \
+    --prompt 'a mountain railway at sunset, anime landscape, warm colors' \
+    --seed 42 --output /outputs/railway.png
 ```
 
-The archived run loaded the Diffusers components in FP16, then used its bundled VAE in FP32 for decoding. It used 50 steps, guidance scale 7.5, DDIMScheduler and a CPU random generator for 512 × 512 images. [Published model](https://huggingface.co/syaimu/7th_test/tree/8ad38905b6e2a7b9aea080ff04548ab96dd859dd) · [Inference settings](config.json)
+The first run downloads the Diffusers weights from Hugging Face. The
+[configuration](config.json) uses the author’s DPM++ 2M Karras settings
+with 25 steps, guidance 7 and a weighted negative prompt. The CPU supplies
+the initial noise for 512 × 512 images. A100 runs the text encoder and
+UNet in FP16 and decodes the image in FP32.
 
-Run all 100 GenEval prompts and score the outputs.
+## Evaluation
 
-```sh
+```bash
 python3 evaluation/geneval/evaluate.py --model seventh_test
 ```
 
-The archived results give 79/80 correct single-object prompts and 9/20 correct two-object prompts. The mean of the two category accuracies is **0.71875**. [GenEval protocol](../../../evaluation/geneval/README.md)
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+with seeds 42–141. This configuration scored **0.76875** on A100, with
+79/80 single-object and 11/20 two-object prompts correct.
