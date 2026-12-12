@@ -1653,3 +1653,14 @@ respectively. The category means were **0.775** on C500 and **0.74375** on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kandinsky_3
 ```
+
+### Boogu Image 0.1 Base on MetaX C500
+
+The [Boogu Image 0.1 Base runner](../../tianyi/platforms/MUXI_C500/boogu_image_01_base/README.md)
+uses the first 100 prompts with device seeds 42–141.
+Both platforms scored 80/80 for single objects and 19/20 for two objects,
+giving a category mean of **0.975**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model boogu_image_01_base
+```
