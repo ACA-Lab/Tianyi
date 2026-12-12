@@ -314,6 +314,7 @@ def main():
             "longcat_image_dev",
             "lumina_next_sft",
             "lykon_anylora",
+            "magical_mix_v2",
             "majicmix_realistic_v6",
             "mf_base",
             "mistoline_sdxl",
