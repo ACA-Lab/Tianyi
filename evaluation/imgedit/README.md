@@ -108,6 +108,12 @@ Run [FLUX.1 Fill Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_fill_dev/RE
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux1_fill_dev
 ```
 
+[ControlNet 1.1 InstructPix2Pix on C500](../../tianyi/platforms/MUXI_C500/controlnet_sd15_instructpix2pix/README.md) conditions on the complete 512 × 512 RGB image. ImgEdit Judge scores all 50 edits with the same slow image processor as A100, BF16 and FlashAttention 2.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model controlnet_sd15_instructpix2pix
+```
+
 [Dreamer SDXL ControlNet Inpaint on C500](../../tianyi/platforms/MUXI_C500/dreamer_sdxl_controlnet_inpaint/README.md) passes each original RGB image to ControlNet and generates a 768 × 1280 edit in 30 Euler steps. On the same 50 cases, ImgEdit Judge running on C500 scored the C500 edits **0.496** and the A100 edits **0.520**.
 
 ```sh
