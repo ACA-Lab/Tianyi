@@ -1676,3 +1676,16 @@ on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model twinflow_qwen_image
 ```
+
+### ERNIE Image on MetaX C500
+
+The [ERNIE Image runner](../../tianyi/platforms/MUXI_C500/ernie_image/README.md)
+uses the first 100 prompts with seeds 42–141 on two cards. The
+prompt enhancer samples its output, so the expanded text can differ
+between platforms. C500 scored 79/80 for single objects and 18/20 for
+two objects. A100 scored 80/80 and 19/20. The category means were
+**0.94375** on C500 and **0.975** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image
+```

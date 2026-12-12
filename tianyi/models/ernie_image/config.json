@@ -26,6 +26,7 @@
     "vae/config.json",
     "vae/diffusion_pytorch_model.safetensors"
   ],
+  "upcast_vae": true,
   "max_memory_per_gpu": [
     "35GiB",
     "35GiB"
