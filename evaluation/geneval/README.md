@@ -1663,6 +1663,18 @@ two-object categories. [Inference and weights](../../tianyi/platforms/MUXI_C500/
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_qwen_image
 ```
 
+### ResAdapter v1 SDXL on C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/resadapter_v1_sdxl/README.md)
+generates one image per prompt for the first 100 prompts with CPU seeds
+42–141. The detector runs on the same C500 card. Both A100 and
+C500 passed 79/80 single-object prompts and 13/20 two-object prompts.
+The mean of the category accuracies was **0.81875**.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model resadapter_v1_sdxl
+~~~
+
 ### Qwen-Image Anime IRL LoRA on C500
 
 The [C500 runner](../../tianyi/platforms/MUXI_C500/qwen_image_anime_irl_lora/README.md)
