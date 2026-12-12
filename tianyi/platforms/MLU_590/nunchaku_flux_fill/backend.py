@@ -79,6 +79,8 @@ def attention(parts):
 
 
 class QuantizedFluxModel:
+    image_token_counts = (4096,)
+
     def init(self, use_fp4, offload, bf16, device):
         assert not use_fp4 and not offload and bf16 and device == 0
         self.device = torch.device("mlu:0")
@@ -188,7 +190,7 @@ class QuantizedFluxModel:
             require_mlu(t)
         assert (
             img.shape[0] == txt.shape[0] == emb.shape[0] == 1
-            and img.shape[1] == 4096
+            and img.shape[1] in self.image_token_counts
             and txt.shape[1] == 512
         )
         ri, rt, rs = map(unpack_rope, (ri, rt, rs))
