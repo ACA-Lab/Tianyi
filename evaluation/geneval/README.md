@@ -691,6 +691,13 @@ SamDoesArt v3 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model samdoesart_v3
 ~~~
 
+NeverEnding Dream 1.22 uses 20 PNDM steps and the same 100 GPU seeds as A100.
+[NeverEnding Dream 1.22 inference](../../tianyi/platforms/MUXI_C500/never_ending_dream_1_22/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model never_ending_dream_1_22
+~~~
+
 DreamShaper 7 uses the same 100 prompts and CPU seeds as A100.
 [DreamShaper 7 inference](../../tianyi/platforms/MUXI_C500/dreamshaper_7/README.md)
 

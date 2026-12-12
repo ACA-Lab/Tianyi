@@ -328,6 +328,7 @@ def main():
             "mrfakename_z_image_turbo",
             "multimodalart_product_design",
             "nerijs_flux_dark_fantasy",
+            "never_ending_dream_1_22",
             "nitro_e",
             "nitrofusion_realism",
             "nsfw_uncensored",
