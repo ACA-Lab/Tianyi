@@ -26,6 +26,7 @@
     "vae/config.json",
     "vae/diffusion_pytorch_model.safetensors"
   ],
+  "upcast_vae": true,
   "sampling": {
     "width": 848,
     "height": 1264,

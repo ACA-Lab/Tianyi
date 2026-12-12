@@ -1703,6 +1703,18 @@ two objects. A100 scored 80/80 and 19/20. The category means were
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image
 ```
 
+### ERNIE Image Turbo on MetaX C500
+
+The [ERNIE Image Turbo runner](../../tianyi/platforms/MUXI_C500/ernie_image_turbo/README.md)
+uses one card for generation and detection. On the first 100 prompts with
+seeds 42–141, C500 scored 76/80 for single objects and 17/20 for two
+objects. A100 scored 75/80 and 19/20. The category means were **0.90**
+on C500 and **0.94375** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ernie_image_turbo
+```
+
 ### DrBaph Z-Image-Turbo FP8 on MetaX C500
 
 The [DrBaph Z-Image-Turbo FP8 runner](../../tianyi/platforms/MUXI_C500/drbaph_z_image_turbo_fp8/README.md)
