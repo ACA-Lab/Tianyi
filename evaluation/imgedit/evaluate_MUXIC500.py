@@ -248,7 +248,7 @@ if __name__ == "__main__":
             "fixer": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "maxim_s3_sidd": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "lcm_lora_sd15": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
-            "lcm_sdxl": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "lcm_sdxl": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "lcm_ssd_1b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "gpt_image_edit": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "ic_custom": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

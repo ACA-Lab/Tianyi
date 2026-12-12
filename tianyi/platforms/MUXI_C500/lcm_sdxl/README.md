@@ -26,4 +26,4 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_sdxl
 
 The [ImgEdit benchmark](../../../../evaluation/imgedit/README.md) compares 50
 edits with the source images and instructions. The normalized Judge score was
-**0.518** on C500 and **0.534** on A100.
+**0.548** on C500 and **0.534** on A100.

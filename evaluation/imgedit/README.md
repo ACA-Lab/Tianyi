@@ -126,7 +126,9 @@ Run [LCM-LoRA for SDXL on C500](../../tianyi/platforms/MUXI_C500/lcm_lora_sdxl/R
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model lcm_lora_sdxl
 ```
 
-Run [LCM SDXL on C500](../../tianyi/platforms/MUXI_C500/lcm_sdxl/README.md) with the distilled SDXL U-Net, four LCM steps, strength 0.5 and guidance 1.5.
+[LCM SDXL on C500](../../tianyi/platforms/MUXI_C500/lcm_sdxl/README.md)
+uses four LCM steps, strength 0.5 and guidance 1.5 for the 50 edits.
+ImgEdit Judge uses the same image processor as A100 in Transformers 4.51.3.
 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_sdxl
