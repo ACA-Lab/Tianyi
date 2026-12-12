@@ -1540,3 +1540,14 @@ and A100 scored 10/20, for category means of **0.700** and **0.725**.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v3_xiaolxl
 ```
+
+### UnfilteredAI NSFW-gen on MetaX C500
+
+The [NSFW-gen runner](../../tianyi/platforms/MUXI_C500/unfilteredai_gen/README.md)
+uses the first 100 GenEval prompts without a prefix. Both A100 and C500
+scored 77/80 for single objects and 13/20 for two objects. The mean category
+accuracy was **0.80625** on both platforms.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model unfilteredai_gen
+```
