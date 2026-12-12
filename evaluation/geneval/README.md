@@ -2155,3 +2155,16 @@ The mean of the two category accuracies was **0.8** on both platforms.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_mgpt_2
 ```
+
+### Jovie MJ5 FLUX LoRA on C500
+
+The [Jovie MJ5 runner](../../tianyi/platforms/MUXI_C500/jovie_flux_mj5/README.md)
+generates the first 100 prompts with seeds 42–141. The CPU detector
+scores 80 single-object and 20 two-object prompts. The overall score
+is the mean of the two category accuracies. On both platforms, the detector
+accepted 79 of 80 single-object images and 13 of 20 two-object images for
+an overall score of **0.81875**.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model jovie_flux_mj5
+~~~

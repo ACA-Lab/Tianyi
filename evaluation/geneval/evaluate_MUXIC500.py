@@ -310,6 +310,7 @@ def main():
             "itercomp",
             "ip_adapter_sd15_text_prior",
             "japanese_stable_diffusion",
+            "jovie_flux_mj5",
             "juggernaut_x_v10",
             "juggernaut_xl_lightning",
             "juggernaut_xl_v9",
