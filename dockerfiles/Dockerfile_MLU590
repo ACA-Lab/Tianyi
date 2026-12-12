@@ -4608,3 +4608,16 @@ RUN --mount=type=bind,source=rolling-forcing-seed.patch,target=/tmp/rolling-forc
     done
 
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/z-image-sdnq sdnq==0.2.6
+
+RUN --mount=type=bind,source=lumina-next.env,target=/tmp/lumina-next.env \
+    --mount=type=bind,source=lumina-next-vae.patch,target=/tmp/lumina-next-vae.patch \
+    --mount=type=bind,source=lumina-next_MLU590.patch,target=/tmp/lumina-next-mlu.patch \
+    . /tmp/lumina-next.env && root=/opt/tianyi/lumina-next && mkdir -p "$root" \
+    && source="Lumina-T2X-$LUMINA_NEXT_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Alpha-VLLM/Lumina-T2X/tar.gz/$LUMINA_NEXT_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" "$source/lumina_next_t2i" "$source/LICENSE" \
+    && git -C "$root" apply /tmp/lumina-next-vae.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/lumina-next-mlu.patch \
+    && ln -s /opt/tianyi/imgedit/diffusers* /opt/tianyi/svg-t2i/deps/fairscale* \
+        /opt/tianyi/svg-t2i/deps/torchdiffeq* "$root/" \
+    && PYTHONPATH="$root" "$MLU_PYTHON" -c 'import sys; sys.modules.update(apex=None, xformers=None); from lumina_next_t2i.utils.cli import inference'

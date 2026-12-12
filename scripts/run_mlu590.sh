@@ -4021,6 +4021,13 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --lumina-next)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            --device /dev/cambricon_gdr -e MLU_VISIBLE_DEVICES=0
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/lumina-next:/workspace)
+        shift
+        ;;
     --lumina-mgpt|--cosmos-predict2-14b)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
