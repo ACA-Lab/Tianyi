@@ -6,10 +6,13 @@ from pathlib import Path
 from tianyi.models.comfy_video import run_image_to_video
 from tianyi.models.ltxv_webp import encode_webp
 
-if __name__ == "__main__":
+
+def run(*, prepare_adapter=None, server_module="tianyi.models.wan_comfy_server"):
     run_image_to_video(
         Path(__file__).resolve().parent,
         __doc__,
+        prepare_adapter=prepare_adapter,
+        server_module=server_module,
         image_node="4",
         prompt_node="7",
         seed_nodes=("12",),
@@ -18,3 +21,7 @@ if __name__ == "__main__":
         encode=partial(encode_webp, fps=24),
         prompt_key="prompt",
     )
+
+
+if __name__ == "__main__":
+    run()
