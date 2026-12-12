@@ -1619,3 +1619,14 @@ on C500 and **0.55625** on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model drawatoon_v1
 ```
+
+### CogView4 6B on MetaX C500
+
+The [CogView4 runner](../../tianyi/platforms/MUXI_C500/cogview4_6b/README.md)
+uses the first 100 prompts and a CPU generator. C500 scored 79/80 for single
+objects and 15/20 for two objects. A100 scored 80/80 and 16/20, respectively.
+The category means were **0.86875** on C500 and **0.9** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cogview4_6b
+```
