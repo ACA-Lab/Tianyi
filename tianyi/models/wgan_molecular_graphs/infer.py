@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 
 import numpy as np
-import tensorflow as tf
 from huggingface_hub import snapshot_download
 
 
 def generate(latents, batch_size):
+    import tensorflow as tf
+
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     checkpoint = snapshot_download(
         **config["checkpoint"], allow_patterns=["saved_model.pb", "variables/*"]
@@ -34,7 +35,7 @@ def generate(latents, batch_size):
     return np.concatenate(atoms).astype(np.int8), np.concatenate(bonds).astype(np.int8)
 
 
-def main():
+def main(generate=generate):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--latents", type=Path, required=True, help="NumPy .npy file")
     parser.add_argument("--batch-size", type=int, default=128)

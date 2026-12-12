@@ -239,11 +239,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/fastgan:/workspace)
         shift
         ;;
-    --keras-lowlight)
+    --keras-lowlight|--wgan-graphs)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e TF_CPP_MIN_LOG_LEVEL=2
             -e PYTHONPATH=/opt/tianyi/maxim-export:/opt/tianyi/comfy-ltx:/workspace)
+        if [ "$1" = --wgan-graphs ]; then
+            runtime+=(-e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        fi
         shift
         ;;
     --nitro-e)

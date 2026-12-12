@@ -71,7 +71,7 @@ def score(atom_ids, bond_ids, output):
     }
 
 
-def main():
+def main(generate=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--graphs", type=Path, help="Score previously generated graphs")
@@ -86,7 +86,8 @@ def main():
         if len(atom_ids) != protocol["sample_count"]:
             raise ValueError(f"Expected {protocol['sample_count']} generated graphs")
     else:
-        from tianyi.models.wgan_molecular_graphs.infer import generate
+        if generate is None:
+            from tianyi.models.wgan_molecular_graphs.infer import generate
 
         rng = np.random.RandomState(protocol["seed"])
         shape = (protocol["sample_count"], protocol["latent_size"])
