@@ -10,6 +10,16 @@ FROM scratch AS dcm_hunyuan_source
 ADD --checksum=sha256:8066c930d6b77b987d5f0375129c14070a53e3d54c02dff96ae813959c4315b5 \
     https://codeload.github.com/Vchitect/DCM/tar.gz/c7039e8aaa1cc5e7959f1d7221c4323fe60c92c9 /dcm.tgz
 
+FROM scratch AS skyreels_v1_i2v_source
+ADD --checksum=sha256:81f8b89eacf83dc760204b13189c4636bef6616dd5986598eff116a762235f21 \
+    https://codeload.github.com/SkyworkAI/SkyReels-V1/tar.gz/cb0ceaa2bef25772ba3096d740922f596b660c17 /SkyReels-V1.tgz
+ADD --checksum=sha256:1279a05167edb0a2ed279bf53c1649019902f87c51cb67b8e8cbd4be915c443a \
+    https://codeload.github.com/Howe2018/ParaAttention/tar.gz/414d8b8f503232bada4bcb6b6d6534c31a550e6a /ParaAttention.tgz
+ADD --checksum=sha256:4dbe1a8e46a5173a514c7ffb5153ebf10c5e02741dd48b73b81783a255f314a2 \
+    https://codeload.github.com/huggingface/diffusers/tar.gz/464374fb87610c53b2cf81e08d3df628fada3ce4 /diffusers.tgz
+ADD --checksum=sha256:08dacdd58c4f4cdec7c7c3494503423caa26f43972cf2bf2c15e9a6b95953b6c \
+    https://files.pythonhosted.org/packages/dd/ae/8f975f99a6997c7fa885e1abe769a21edabecea6a30ebca20191b11bd711/torchao-0.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl /torchao-cp310.whl
+
 FROM scratch AS transpixar_source
 ADD --checksum=sha256:189360ede6db0ae4ce17b5ed00fc8778d3cfc856d3dcefadb477dab042a36ca0 \
     https://codeload.github.com/wileewang/TransPixeler/tar.gz/a704f8037f5ceb93770eb432f9db847ad5a49c27 /transpixar.tgz
@@ -3603,6 +3613,25 @@ RUN root=/opt/tianyi/show-1 && mkdir -p "$root" \
     && tar -xzf /tmp/show-1.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/showone' \
     && rm /tmp/show-1.tgz \
     && ln -s /opt/tianyi/hunyuan3d2/deps/huggingface_hub* "$root/"
+
+# Use the TorchAO Python sources from the A100 release and discard its CUDA extensions.
+RUN --mount=type=bind,from=skyreels_v1_i2v_source,target=/tmp/skyreels-v1 \
+    --mount=type=bind,source=skyreels-v1-checkpoints.patch,target=/tmp/skyreels-v1-checkpoints.patch \
+    --mount=type=bind,source=skyreels-v1-i2v_MLU590.patch,target=/tmp/skyreels-v1-i2v.patch \
+    root=/opt/tianyi/skyreels-v1-i2v && mkdir -p "$root" \
+    && src=/tmp/skyreels-v1 \
+    && tar -xzf "$src/SkyReels-V1.tgz" -C "$root" --strip-components=1 --wildcards '*/skyreelsinfer' '*/LICENSE.txt' '*/Notice.txt' \
+    && tar -xzf "$src/ParaAttention.tgz" -C "$root" --strip-components=2 --wildcards '*/src/para_attn' \
+    && tar -xOf "$src/ParaAttention.tgz" --wildcards '*/LICENSE.md' > "$root/LICENSE-ParaAttention.md" \
+    && tar -xzf "$src/diffusers.tgz" -C "$root" --strip-components=2 --wildcards '*/src/diffusers' \
+    && tar -xOf "$src/diffusers.tgz" --wildcards '*/LICENSE' > "$root/LICENSE-diffusers" \
+    && "$MLU_PYTHON" -m zipfile -e "$src/torchao-cp310.whl" "$root" \
+    && find "$root/torchao" -type f ! -name '*.py' -delete \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/skyreels-v1-checkpoints.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/skyreels-v1-i2v.patch \
+    && sed -i 's/torch\.cuda\./torch.mlu./g; s/"cuda"/"mlu"/g; s/"cuda:/"mlu:/g; s/\.cuda(/.to(/g' "$root/skyreelsinfer/offload.py" \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root" \
+        accelerate==1.1.1 transformers==4.46.3 tokenizers==0.20.3
 
 RUN --mount=type=bind,source=skyreels-v2-df_MLU590.patch,target=/tmp/skyreels-df.patch \
     . /tmp/video-sources.env \

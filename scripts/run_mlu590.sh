@@ -1959,6 +1959,22 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/allegro:/opt/tianyi/lightx2v-wan:/opt/tianyi/diffusers-036:/workspace)
         shift
         ;;
+    --skyreels-v1-i2v)
+        second=${MLU_CARD2:-1}
+        if [ "$card" = "$second" ]; then
+            echo "SkyReels V1 requires two different MLU cards" >&2
+            exit 2
+        fi
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            --device "/dev/cambricon_dev$second:/dev/cambricon_dev1"
+            --device "/dev/cambricon_ipcm$second:/dev/cambricon_ipcm1"
+            -e MLU_VISIBLE_DEVICES=0,1 -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PARA_ATTN_FORCE_DISPATCH_TO_CUSTOM_OPS=0 -e PARA_ATTN_ALLOW_REDUCED_PRECISION_COMPUTE=0
+            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+            -e PYTHONPATH=/opt/tianyi/skyreels-v1-i2v:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
     --skyreels-v2-df)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
@@ -4071,13 +4087,15 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32)
+    --vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32|--vbench-i2v-split-time)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB
             -e TIANYI_VBENCH_DISABLE_CUSTOM_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         if [ "$1" = --vbench-i2v-legacy-resize ]; then
             runtime+=(-e TIANYI_VBENCH_LEGACY_RESIZE=1)
+        elif [ "$1" = --vbench-i2v-split-time ]; then
+            runtime+=(-e TIANYI_VBENCH_SPLIT_TIME=1)
         fi
         shift
         ;;

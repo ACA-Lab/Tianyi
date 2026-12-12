@@ -36,6 +36,8 @@ def main():
     runtime = "--vbench"
     if settings.get("vbench_i2v_cpu"):
         runtime = "--vbench-cpu"
+    elif settings.get("vbench_i2v_split_time"):
+        runtime = "--vbench-i2v-split-time"
     elif settings.get("vbench_i2v_gather"):
         runtime = "--vbench-i2v-gather"
     elif settings.get("vbench_i2v_legacy_resize"):

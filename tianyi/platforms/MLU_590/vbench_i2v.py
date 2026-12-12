@@ -38,8 +38,36 @@ def _gather_border(input, grid):
     return result
 
 
+def _sample_frames(features, grid):
+    # CoTracker queries whole frames. Keep its original 2D interpolation.
+    batch, channels, frames, _, _ = features.shape
+    points = grid.reshape(batch, -1, 3)
+    time = (points[..., 2] + 1) * ((frames - 1) / 2)
+    indices = time.round()
+    if (
+        (time - indices).abs().max().item() > 1e-4
+        or indices.min() < 0
+        or indices.max() >= frames
+    ):
+        raise ValueError("CoTracker expected an integer frame index")
+
+    output = features.new_empty((batch, channels, points.shape[1]))
+    for b in range(batch):
+        for index in indices[b].unique().tolist():
+            mask = indices[b] == index
+            xy = points[b, mask, :2].reshape(1, 1, -1, 2)
+            plane = features[b : b + 1, :, int(index)]
+            sample = grid_sample(plane, xy.clamp(-1, 1), align_corners=True)
+            output[b, :, mask] = sample.reshape(channels, -1)
+    return output.reshape(batch, channels, *grid.shape[1:-1])
+
+
 def sample_grid(input, grid, *, align_corners, padding_mode):
     if input.device.type == "mlu" and align_corners and padding_mode == "border":
+        if os.environ.get("TIANYI_VBENCH_SPLIT_TIME") == "1":
+            if input.ndim == 5:
+                return _sample_frames(input, grid)
+            return grid_sample(input, grid.clamp(-1, 1), align_corners=True)
         if os.environ.get("TIANYI_VBENCH_GATHER") == "1":
             return _gather_border(input, grid)
         # Rescale the normalized grid so both conventions address the same pixels.

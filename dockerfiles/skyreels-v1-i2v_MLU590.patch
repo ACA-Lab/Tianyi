@@ -1,0 +1,84 @@
+--- a/skyreelsinfer/skyreels_video_infer.py
++++ b/skyreelsinfer/skyreels_video_infer.py
+@@ -47 +47 @@
+-        gpu_device: str = "cuda:0",
++        gpu_device: str = "mlu:0",
+@@ -64 +64 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -67 +67 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -75 +75 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -90,0 +91,5 @@
++        from tianyi.platforms.MLU_590.precision import set_precision
++
++        os.environ["LOCAL_RANK"] = str(local_rank)
++        torch.mlu.set_device(local_rank)
++        set_precision()
+@@ -92 +97 @@
+-            backend="nccl",
++            backend="cncl",
+@@ -98 +102,0 @@
+-        os.environ["LOCAL_RANK"] = str(local_rank)
+@@ -100 +103,0 @@
+-        torch.cuda.set_device(dist.get_rank())
+@@ -102 +105 @@
+-        gpu_device = f"cuda:{dist.get_rank()}"
++        gpu_device = f"mlu:{dist.get_rank()}"
+@@ -117 +120 @@
+-            self.pipe.device.type,
++            torch.device(gpu_device).type,
+@@ -152 +155 @@
+-            "generator": torch.Generator("cuda").manual_seed(42),
++            "generator": torch.Generator("mlu").manual_seed(42),
+@@ -167 +170 @@
+-                kwargs["generator"] = torch.Generator("cuda").manual_seed(kwargs["seed"])
++                kwargs["generator"] = torch.Generator(f"mlu:{self.gpu_rank}").manual_seed(kwargs["seed"])
+--- a/para_attn/ops/__init__.py
++++ b/para_attn/ops/__init__.py
+@@ -8 +8 @@
+-from sageattention import sageattn
++
+@@ -16,7 +16 @@
+-def get_gpu_info() -> Tuple[str, float]:
+-    gpu_info = torch.cuda.get_device_properties(0)
+-    return gpu_info.name, float(f"{gpu_info.major}.{gpu_info.minor}")
+-
+-gpu_name, compute_capability = get_gpu_info()
+-use_sageattn = (compute_capability >= 8.9)
+-print(f"Using SageAttn: {use_sageattn}, GPU: {gpu_name}, Compute Capability: {compute_capability}")
++use_sageattn = False
+@@ -320 +314 @@
+-@_torch_custom_op_wrapper("para_attn::attention_forward_sparse_kv", mutates_args=(), device_types=("cpu", "cuda"))
++@_torch_custom_op_wrapper("para_attn::attention_forward_sparse_kv", mutates_args=(), device_types=("cpu", "cuda", "mlu"))
+--- a/torchao/quantization/quant_primitives.py
++++ b/torchao/quantization/quant_primitives.py
+@@ -330 +330 @@
+-    return _quantize_affine_no_dtype_cast(
++    quant = _quantize_affine_no_dtype_cast(
+@@ -338 +338,10 @@
+-    ).to(output_dtype)
++    )
++    if (
++        quant.device.type == "mlu"
++        and quant.dtype == torch.bfloat16
++        and output_dtype == torch.float8_e4m3fn
++        and zero_point_domain is None
++    ):
++        from tianyi.platforms.MLU_590.skyreels_v1_hunyuan_i2v.fp8 import encode_bf16
++        return encode_bf16(quant)
++    return quant.to(output_dtype)
+@@ -544 +553,9 @@
+-        dequant = input.to(output_dtype)
++        if (
++            input.device.type == "mlu"
++            and input.dtype == torch.float8_e4m3fn
++            and output_dtype == torch.bfloat16
++        ):
++            from tianyi.platforms.MLU_590.skyreels_v1_hunyuan_i2v.fp8 import decode_e4m3fn
++            dequant = decode_e4m3fn(input)
++        else:
++            dequant = input.to(output_dtype)
