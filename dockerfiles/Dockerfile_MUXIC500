@@ -3287,6 +3287,16 @@ RUN root=/opt/tianyi/livetalk && mkdir -p "$root/OmniAvatar" \
         xfuser==0.4.1 yunchang==0.6.0 soxr==0.3.7 easydict==1.13
 COPY livetalk_xfuser_init.py /opt/tianyi/livetalk/deps/xfuser/__init__.py
 
+COPY omniavatar-c500.patch /tmp/
+RUN root=/opt/tianyi/omniavatar \
+    && source="OmniAvatar-$LIVETALK_OMNIAVATAR_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Omni-Avatar/OmniAvatar/tar.gz/$LIVETALK_OMNIAVATAR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" \
+            "$source/OmniAvatar" "$source/scripts/inference.py" "$source/configs/inference.yaml" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/omniavatar-c500.patch \
+    && rm /tmp/omniavatar-c500.patch
+
 ARG GEOQUERY_REVISION=8439c4ffdf87783c9dbc29329c72df77ab13e01d
 ARG GEOQUERY_PYCOLMAP_REVISION=cc7ea4b7301720ac29287dbe450952511b32125e
 COPY --from=geoquery_build /opt/tianyi/geoquery/python /opt/tianyi/geoquery/python

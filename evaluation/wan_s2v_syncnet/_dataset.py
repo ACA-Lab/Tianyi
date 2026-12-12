@@ -14,7 +14,7 @@ from evaluation.commons_portraits.data import references
 FIXTURES = Path(__file__).with_name("fixtures.json")
 
 
-def prepare(output, fixtures=FIXTURES):
+def prepare(output, fixtures=FIXTURES, *, initial_noise_dir=None):
     fixture = json.loads(fixtures.read_text())
     cache = Path(get_dir()) / "datasets" / "librispeech-test-clean.tar.gz"
     if not cache.is_file():
@@ -74,6 +74,11 @@ def prepare(output, fixtures=FIXTURES):
                 "seed": 42 + position,
                 "output": str(output / "videos" / f"{position:02d}.mp4"),
             }
+            if initial_noise_dir is not None:
+                noise = initial_noise_dir / f"{request['seed']}.pt"
+                if not noise.is_file():
+                    raise FileNotFoundError(noise)
+                request["initial_noise"] = str(noise)
             requests.write(json.dumps(request) + "\n")
 
 
@@ -82,5 +87,6 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixtures", type=Path, default=FIXTURES)
+    parser.add_argument("--initial-noise-dir", type=Path)
     args = parser.parse_args()
-    prepare(Path("/outputs"), args.fixtures)
+    prepare(Path("/outputs"), args.fixtures, initial_noise_dir=args.initial_noise_dir)
