@@ -1617,6 +1617,16 @@ two-object categories. [Inference and weights](../../tianyi/platforms/MUXI_C500/
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_qwen_image
 ```
 
+### Wuli Qwen-Image-2512 Turbo 2-step on C500
+
+The [2-step runner](../../tianyi/platforms/MUXI_C500/wuli_qwen_image_2512_turbo_2step/README.md)
+loads Wuli's BF16 V1.0 adapter. On the first 100 prompts with CPU seeds 42–141,
+the GenEval category mean was 0.91875 on C500 and 0.89375 on A100.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuli_qwen_image_2512_turbo_2step
+~~~
+
 ### Wuli Qwen-Image-2512 Turbo 4-step on C500
 
 The [Wuli 4-step runner](../../tianyi/platforms/MUXI_C500/wuli_qwen_image_2512_turbo_4step/README.md)
