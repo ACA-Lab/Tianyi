@@ -1504,6 +1504,17 @@ seeds on both platforms. The C500 evaluator scores on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
 ```
 
+### Chroma Unlocked v50 Q8_0 on C500
+
+[Chroma Unlocked inference](../../tianyi/platforms/MUXI_C500/chroma_unlocked_v50_q8_0/README.md)
+uses the same 100 prompts, CPU seeds 42–141 and empty negative prompt as
+A100. GenEval accepted 77 of 80 single-object images and 15 of 20
+two-object images on C500, for a mean category accuracy of 0.85625.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma_unlocked_v50_q8_0
+```
+
 ### SPARK Chroma Preview on C500
 
 The evaluator uses the frozen first 100 GenEval prompts and the same
