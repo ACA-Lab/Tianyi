@@ -1664,3 +1664,15 @@ giving a category mean of **0.975**.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boogu_image_01_base
 ```
+
+### TwinFlow Qwen-Image on MetaX C500
+
+The [TwinFlow Qwen-Image runner](../../tianyi/platforms/MUXI_C500/twinflow_qwen_image/README.md)
+uses CPU seeds 42–141 for the initial noise. Both platforms scored
+79/80 for single objects. C500 scored 19/20 for two objects and A100
+scored 20/20. The category means were **0.96875** on C500 and **0.99375**
+on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model twinflow_qwen_image
+```
