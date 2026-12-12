@@ -15,6 +15,7 @@ def main():
         required=True,
         choices=(
             "clearreality_v1",
+            "jasper_flux_upscaler",
             "qai_realesrgan_general_x4v3",
             "ultrasharp",
             "ultrasharp_v2",
@@ -26,6 +27,17 @@ def main():
     output = (
         args.output_dir or ROOT / "outputs" / args.model / "commons-portraits-muxic500"
     )
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    if args.model == "jasper_flux_upscaler":
+        env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
+        env["TIANYI_MUXI_PYTHONPATH"] = (
+            "/opt/tianyi/diffusers-0.35:/opt/tianyi/stream-diffvsr/deps:"
+            "/opt/tianyi/transformers-4.57:/opt/tianyi/peft-0.19:/opt/tianyi/clean-fid"
+        )
+    else:
+        env["TIANYI_MUXI_PYTHONPATH"] = (
+            "/opt/tianyi/spandrel042:/opt/tianyi/hairfastgan/deps"
+        )
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
@@ -38,11 +50,7 @@ def main():
             "--output-dir",
             "/outputs",
         ],
-        env={
-            **os.environ,
-            "TIANYI_OUTPUT_DIR": str(output.resolve()),
-            "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/spandrel042:/opt/tianyi/hairfastgan/deps",
-        },
+        env=env,
         check=True,
     )
 
