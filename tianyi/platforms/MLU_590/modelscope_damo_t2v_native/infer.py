@@ -16,10 +16,9 @@ def restore_storage(storage, location):
     return torch.serialization.default_restore_location(storage, target)
 
 
-def load_pipeline(checkpoint, checksums):
+def load_pipeline(root, checksums):
     from modelscope.pipelines import pipeline
 
-    root = Path(snapshot_download(**checkpoint))
     for file, expected in checksums.items():
         with (root / file).open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
@@ -40,6 +39,17 @@ def load_pipeline(checkpoint, checksums):
         torch.load = load
 
 
+def generate_videos(root, requests, checksums):
+    set_precision()
+    pipe = load_pipeline(root, checksums)
+    for row in requests:
+        output = Path(row["output"]).resolve()
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with torch.random.fork_rng(devices=[0], device_type="mlu"):
+            torch.manual_seed(row["seed"])
+            pipe({"text": row["prompt"]}, output_video=str(output))
+
+
 def main():
     requests = read_requests(__doc__)
     config = (
@@ -49,14 +59,8 @@ def main():
     checkpoint = json.loads(config.read_text())["checkpoint"]
     options = json.loads(Path(__file__).with_name("config.json").read_text())
     torch.set_num_threads(4)
-    set_precision()
-    pipe = load_pipeline(checkpoint, options["sha256"])
-    for row in requests:
-        output = Path(row["output"]).resolve()
-        output.parent.mkdir(parents=True, exist_ok=True)
-        with torch.random.fork_rng(devices=[0], device_type="mlu"):
-            torch.manual_seed(row["seed"])
-            pipe({"text": row["prompt"]}, output_video=str(output))
+    root = Path(snapshot_download(**checkpoint))
+    generate_videos(root, requests, options["sha256"])
 
 
 if __name__ == "__main__":

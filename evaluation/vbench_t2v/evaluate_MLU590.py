@@ -35,6 +35,7 @@ RUNTIMES = {
     "cogvideox_fun_v15_hps21": "--vbench-t2v",
     "contentv_8b": "--vbench-t2v-no-fallback",
     "dcm_hunyuan": "--vbench-cpu",
+    "drex_potat1": "--vbench-cpu",
     "fable5_ltx": "--vbench-t2v",
     "fancyvideo": "--vbench-cpu",
     "fastmochi_nf4": "--vbench-cpu",

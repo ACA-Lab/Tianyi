@@ -3258,11 +3258,16 @@ case "${1:-}" in
         esac
         shift
         ;;
-    --modelscope-damo)
+    --modelscope-damo|--drex-potat1)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TMPDIR=/outputs -e MODELSCOPE_CACHE=/outputs/.modelscope
+            -e MLU_VISIBLE_DEVICES=0 -e TMPDIR=/outputs -e MODELSCOPE_CACHE=/outputs/.modelscope
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
             -e PYTHONPATH=/opt/tianyi/modelscope142:/opt/tianyi/michelangelo/deps:/opt/tianyi/mast3r/deps:/opt/tianyi/diffbir-v1/deps:/workspace)
+        if [ "$1" = --drex-potat1 ]; then
+            runtime+=(-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        else
+            runtime+=(-e OMP_NUM_THREADS=4)
+        fi
         shift
         ;;
     --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf|--comfy-z-image-gguf-full-load|--comfy-native-gguf|--comfy-native-gguf-full-load|--comfy-krea-hd|--comfy-wan-fusionix|--comfy-wan-bernini)
