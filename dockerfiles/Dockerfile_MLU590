@@ -6,6 +6,10 @@ FROM scratch AS hunyuanimage21_source
 ADD --checksum=sha256:fe5a84a8470338cb1ae44eb21042d84d181be444c536bdc6e577f97ca79eec23 \
     https://codeload.github.com/Tencent-Hunyuan/HunyuanImage-2.1/tar.gz/307df8801d176740dafb67b2872c831cb9362cf9 /hunyuanimage21.tgz
 
+FROM scratch AS dcm_hunyuan_source
+ADD --checksum=sha256:8066c930d6b77b987d5f0375129c14070a53e3d54c02dff96ae813959c4315b5 \
+    https://codeload.github.com/Vchitect/DCM/tar.gz/c7039e8aaa1cc5e7959f1d7221c4323fe60c92c9 /dcm.tgz
+
 FROM scratch AS transpixar_source
 ADD --checksum=sha256:189360ede6db0ae4ce17b5ed00fc8778d3cfc856d3dcefadb477dab042a36ca0 \
     https://codeload.github.com/wileewang/TransPixeler/tar.gz/a704f8037f5ceb93770eb432f9db847ad5a49c27 /transpixar.tgz
@@ -4259,6 +4263,15 @@ RUN --mount=type=bind,source=wan21-diffusers-unipc_MLU590.patch,target=/tmp/wan2
         "$schedulers/scheduling_unipc_multistep.py" | sha256sum -c - \
     && cp "$schedulers/scheduling_unipc_multistep.py" "$schedulers/scheduling_unipc_multistep_wan21.py" \
     && patch --fuzz=0 -d "$schedulers" -p1 < /tmp/wan21-unipc.patch
+
+RUN --mount=type=bind,from=dcm_hunyuan_source,source=/dcm.tgz,target=/tmp/dcm.tgz \
+    --mount=type=bind,source=dcm-hunyuan_MLU590.patch,target=/tmp/dcm.patch \
+    root=/opt/tianyi/dcm \
+    && deps=/opt/tianyi/hunyuan3d2/deps \
+    && mkdir -p "$root" \
+    && tar -xzf /tmp/dcm.tgz -C "$root" --strip-components=1 --wildcards '*/fastvideo' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/dcm.patch \
+    && ln -s "$deps"/accelerate* "$deps"/safetensors* "$root/"
 
 RUN --mount=type=bind,from=transpixar_source,source=/transpixar.tgz,target=/tmp/transpixar.tgz \
     root=/opt/tianyi/transpixar \

@@ -1,0 +1,87 @@
+--- a/fastvideo/models/flash_attn_no_pad.py
++++ b/fastvideo/models/flash_attn_no_pad.py
+@@ -2 +2,2 @@
+-from flash_attn import flash_attn_varlen_qkvpacked_func
++from flash_attn import flash_attn_varlen_func
++import torch
+@@ -15,0 +17,3 @@
++    if key_padding_mask is None:
++        key_padding_mask = qkv.new_ones((batch_size, seqlen), dtype=torch.bool)
++    key_padding_mask = key_padding_mask.to(device=qkv.device, dtype=torch.bool)
+@@ -23,5 +27,11 @@
+-    output_unpad = flash_attn_varlen_qkvpacked_func(
+-        x_unpad,
+-        cu_seqlens,
+-        max_s,
+-        dropout_p,
++    query, key, value = x_unpad.unbind(dim=1)
++    output_unpad = flash_attn_varlen_func(
++        query.contiguous(),
++        key.contiguous(),
++        value.contiguous(),
++        cu_seqlens_q=cu_seqlens,
++        cu_seqlens_k=cu_seqlens,
++        max_seqlen_q=max_s,
++        max_seqlen_k=max_s,
++        dropout_p=dropout_p,
++        window_size=(-1, -1),
+--- a/fastvideo/models/hunyuan_hf/modeling_hunyuan.py
++++ b/fastvideo/models/hunyuan_hf/modeling_hunyuan.py
+@@ -26 +26 @@
+-    CombinedTimestepTextProjEmbeddings, get_1d_rotary_pos_embed)
++    CombinedTimestepTextProjEmbeddings)
+@@ -455,5 +455,9 @@
+-            freq = get_1d_rotary_pos_embed(self.rope_dim[i],
+-                                           grid[i].reshape(-1),
+-                                           self.theta,
+-                                           use_real=True)
+-            freqs.append(freq)
++            # Compute scalar powers in FP32 on CPU. The position grid stays on MLU.
++            dim = self.rope_dim[i]
++            exponent = torch.arange(0, dim, 2, dtype=torch.float32, device="cpu") / dim
++            theta = torch.as_tensor(self.theta, dtype=torch.float32, device="cpu")
++            base = 1.0 / (theta ** exponent)
++            angles = torch.outer(grid[i].reshape(-1), base.to(grid.device))
++            cos = angles.cos().repeat_interleave(2, dim=1, output_size=dim).float()
++            sin = angles.sin().repeat_interleave(2, dim=1, output_size=dim).float()
++            freqs.append((cos, sin))
+--- a/fastvideo/sample/inference_hy.py
++++ b/fastvideo/sample/inference_hy.py
+@@ -3,0 +4 @@
++import sys
+@@ -11,0 +13,4 @@
++
++# Skip unused CUDA extensions detected by Transformers in the base image.
++sys.modules["deepspeed"] = None
++sys.modules["transformer_engine"] = None
+@@ -49 +54 @@
+-from fastvideo.utils.load import load_transformer
++from tianyi.platforms.MLU_590.precision import set_precision
+@@ -468,3 +473,5 @@
+-    initialize_distributed()
+-    print(nccl_info.sp_size)
+-    device = torch.cuda.current_device()
++    device = torch.device("mlu:0")
++    torch.mlu.set_device(device)
++    set_precision()
++    torch.backends.mlu.matmul.allow_fp16_reduced_precision_reduction = True
++    torch.backends.mlu.matmul.allow_bf16_reduced_precision_reduction = True
+@@ -513 +520 @@
+-        pipe.enable_model_cpu_offload(device)
++        pipe.enable_sequential_cpu_offload(device=device)
+@@ -544,2 +551,2 @@
+-        with torch.autocast("cuda", dtype=torch.bfloat16):
+-            for prompt in prompts:
++        with torch.inference_mode(), torch.autocast("mlu", dtype=torch.bfloat16):
++            for index, prompt in enumerate(prompts):
+@@ -558 +565 @@
+-                    suffix = prompt.split(".")[0][:150]
++                    suffix = f"sample-{index}"
+--- a/fastvideo/distill/solver.py
++++ b/fastvideo/distill/solver.py
+@@ -10 +9,0 @@
+-from fastvideo.models.mochi_hf.pipeline_mochi import linear_quadratic_schedule
+@@ -41,0 +41 @@
++            from fastvideo.models.mochi_hf.pipeline_mochi import linear_quadratic_schedule
+@@ -383,0 +384 @@
++            from fastvideo.models.mochi_hf.pipeline_mochi import linear_quadratic_schedule
