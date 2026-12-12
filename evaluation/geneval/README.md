@@ -1282,6 +1282,12 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model zeta_chroma_dino_distanc
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_q4_0
 ```
 
+[Stable Diffusion 3.5 Medium Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/sd35_medium_q4_k_m/README.md) uses one card for generation and scoring. Set `MUXI_RENDER_DEVICE` and `HF_TOKEN` for the gated CLIP-G and VAE weights.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_medium_q4_k_m
+```
+
 [TwinFlow Z-Image-Turbo on C500](../../tianyi/platforms/MUXI_C500/twinflow_z_image_turbo/README.md) uses the native four-step UnifiedSampler for the 100 paired GenEval prompts.
 
 ```sh
