@@ -13,5 +13,6 @@
   "generator_device": "cpu",
   "placement": "model",
   "fps": 24,
-  "vbench_decoded_frames": 49
+  "vbench_decoded_frames": 49,
+  "vbench_background_frame_batch": 1
 }

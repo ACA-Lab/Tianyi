@@ -4075,6 +4075,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/stepvideo-t2v:/opt/tianyi/stepvideo-t2v/deps:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/workspace)
         shift
         ;;
+    --contentv)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/contentv:/opt/tianyi/comfy-ltx098/deps:/workspace)
+        shift
+        ;;
     --video-as-prompt)
         runtime=(--shm-size 16g --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -4087,10 +4094,10 @@ case "${1:-}" in
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --vbench-t2v|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread|--vbench-i2v-gather)
+    --vbench-t2v|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread|--vbench-t2v-no-fallback|--vbench-i2v-gather)
         tf32=0
         threads=8
-        if [ "$1" = --vbench-t2v-single-thread ]; then
+        if [[ "$1" == --vbench-t2v-single-thread || "$1" == --vbench-t2v-no-fallback ]]; then
             threads=1
         fi
         if [ "$1" = --vbench-t2v-clip ]; then
@@ -4098,6 +4105,10 @@ case "${1:-}" in
         fi
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE="$tf32" -e OMP_NUM_THREADS="$threads")
+        if [ "$1" = --vbench-t2v-no-fallback ]; then
+            runtime+=(-e MLU_VISIBLE_DEVICES=0 -e MKL_NUM_THREADS=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
+        fi
         # This I2V run uses the same CPU AMT warp as T2V. CoTracker stays on MLU.
         if [ "$1" = --vbench-i2v-gather ]; then
             runtime+=(-e TIANYI_VBENCH_GATHER=1 -e MKL_NUM_THREADS=8

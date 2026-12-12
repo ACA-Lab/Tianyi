@@ -6,9 +6,10 @@ import torch
 from contentv_pipeline import ContentVPipeline
 from contentv_transformer import SD3Transformer3DModel
 from diffusers import AutoencoderKLWan
+from diffusers.utils import export_to_video
 from huggingface_hub import snapshot_download
 
-from tianyi.models.video_diffusion import run_cli, write_rounded_video
+from tianyi.models.video_diffusion import run_cli
 
 
 def load_pipeline(config):
@@ -25,5 +26,14 @@ def load_pipeline(config):
     )
 
 
+def main(*, offload_device=None):
+    run_cli(
+        load_pipeline,
+        Path(__file__).with_name("config.json"),
+        save_video=export_to_video,
+        offload_device=offload_device,
+    )
+
+
 if __name__ == "__main__":
-    run_cli(load_pipeline, Path(__file__).with_name("config.json"), write_rounded_video)
+    main()

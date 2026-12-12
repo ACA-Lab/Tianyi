@@ -33,6 +33,7 @@ RUNTIMES = {
     "cogvideox_disney_3000": "--vbench-cpu",
     "cogvideox_disney_4000": "--vbench-cpu",
     "cogvideox_fun_v15_hps21": "--vbench-t2v",
+    "contentv_8b": "--vbench-t2v-no-fallback",
     "dcm_hunyuan": "--vbench-cpu",
     "fable5_ltx": "--vbench-t2v",
     "fancyvideo": "--vbench-cpu",

@@ -2327,6 +2327,14 @@ RUN --mount=type=bind,source=ltx098_MLU590.patch,target=/tmp/ltx098_MLU590.patch
         peft==0.21.0 accelerate==1.15.0
 
 RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/contentv \
+    && mkdir -p "$root" \
+    && source="https://raw.githubusercontent.com/bytedance/ContentV/$CONTENTV_REVISION" \
+    && for file in contentv_pipeline.py contentv_transformer.py LICENSE.txt Notice; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done
+
+RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/video-as-prompt \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 180 "https://codeload.github.com/bytedance/Video-As-Prompt/tar.gz/$VIDEO_AS_PROMPT_REVISION" -o /tmp/video-as-prompt.tgz \
