@@ -667,6 +667,15 @@ BK-SDM Tiny uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bk_sdm_tiny
 ~~~
 
+[Midsommar Cartoon](../../tianyi/platforms/MUXI_C500/midsommar_cartoon/README.md)
+uses the same 100 prompts and seeds 42–141 as A100. The C500 launcher enables
+A100-compatible device sampling for all 100 images. Scoring runs on the CPU.
+The GenEval mean was 0.86250 on A100 and 0.86250 on C500.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model midsommar_cartoon
+~~~
+
 [BandW Manga](../../tianyi/platforms/MUXI_C500/bandw_manga/README.md)
 uses the same 100 prompts and device generator seeds as A100. Scoring runs on the CPU.
 

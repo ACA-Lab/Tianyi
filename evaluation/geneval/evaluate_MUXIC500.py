@@ -346,6 +346,7 @@ def main():
             "midjourney_graffiti",
             "midjourney_papercut",
             "midjourney_paintart",
+            "midsommar_cartoon",
             "min_illust_background_diffusion",
             "mitsua_diffusion_cc0",
             "mitsua_diffusion_one",
