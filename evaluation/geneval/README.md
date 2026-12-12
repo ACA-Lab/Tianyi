@@ -1698,6 +1698,14 @@ PNDM steps, guidance 7.5, and CPU seeds 42–141. [Inference setup](../../tianyi
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model runway_stable_diffusion_v1_5
 ```
 
+[Simple Vector Flux v2 on C500](../../tianyi/platforms/MUXI_C500/simple_vector_flux/README.md)
+uses FlowMatch Euler and LoRA strength 1.0. Both platforms use the first
+100 unmodified prompts and device seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model simple_vector_flux
+```
+
 [Seawolf K9 FLUX.1 LoRA on C500](../../tianyi/platforms/MUXI_C500/seawolf_flux_k9/README.md)
 uses the 512 × 512 BF16 workflow from the aligned A100 run. GenEval
 uses the same 100 fixed prompts and seeds and reports the mean of the
