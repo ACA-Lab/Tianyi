@@ -1,0 +1,10 @@
+--- a/utils/wan_5b_wrapper.py
++++ b/utils/wan_5b_wrapper.py
+@@ -41 +41 @@
+-        return torch.cuda.current_device()
++        return torch.device("mlu", torch.mlu.current_device())
+--- a/wan_5b/modules/attention.py
++++ b/wan_5b/modules/attention.py
+@@ -114 +114 @@
+-    assert q.device.type == 'cuda' and q.size(-1) <= 256
++    assert q.device.type == 'mlu' and q.size(-1) <= 256

@@ -19,5 +19,6 @@
   },
   "latent_frames": 8,
   "fps": 24,
-  "vbench_decoded_frames": 29
+  "vbench_decoded_frames": 29,
+  "vbench_background_frame_batch": 1
 }

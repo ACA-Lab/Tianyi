@@ -35,29 +35,30 @@ def load_pipeline(config, checkpoint, device):
 
 
 def generate(pipe, config, prompt, seed, output, device, fps):
+    backend = getattr(torch, device.type)
     pipe.generator.to(device=device, dtype=torch.bfloat16)
     pipe.text_encoder.to(device=device)
-    torch.cuda.empty_cache()
+    backend.empty_cache()
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    backend.manual_seed_all(seed)
     noise, prompts = prepare_single_prompt_inputs(config, prompt, device)
 
     def offload_text(module, inputs, output):
         module.text_encoder.to("cpu")
-        torch.cuda.empty_cache()
+        backend.empty_cache()
 
     decode = pipe.vae.decode_to_pixel
 
     def decode_after_offload(latents):
-        # The single A100 reuses denoiser and attention-cache memory for VAE decode.
+        # Free the denoiser and attention caches before decoding on the same card.
         pipe.generator.to("cpu")
         pipe.kv_cache_pos = None
         pipe.kv_cache_neg = None
         pipe.crossattn_cache_pos = None
         pipe.crossattn_cache_neg = None
-        torch.cuda.empty_cache()
+        backend.empty_cache()
         return decode(latents)
 
     hook = pipe.text_encoder.register_forward_hook(offload_text)
@@ -72,7 +73,7 @@ def generate(pipe, config, prompt, seed, output, device, fps):
     pipe.vae.model.clear_cache()
 
 
-def main():
+def main(*, device="cuda:0"):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -96,7 +97,7 @@ def main():
     config = normalize_config(OmegaConf.load(SOURCE / "configs/inference.yaml"))
     config.num_output_frames = recipe["latent_frames"]
     config.image_or_video_shape[1] = config.num_output_frames
-    device = torch.device("cuda:0")
+    device = torch.device(device)
     original_dir = Path.cwd()
     with TemporaryDirectory(prefix="longlive-") as directory:
         work = Path(directory)

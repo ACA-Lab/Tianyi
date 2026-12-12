@@ -4308,6 +4308,19 @@ RUN --mount=type=bind,source=memflow_MLU590.patch,target=/tmp/memflow_MLU590.pat
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 peft==0.17.0 ftfy==6.3.1
 
+ARG LONGLIVE_REVISION=6b36d20ec6f7958d29d11a704dfa64611a9f2572
+RUN --mount=type=bind,source=longlive2-generator.patch,target=/tmp/longlive2-generator.patch \
+    --mount=type=bind,source=longlive2_MLU590.patch,target=/tmp/longlive2_MLU590.patch \
+    root=/opt/tianyi/longlive2 && mkdir -p "$root/deps" \
+    && source="LongLive-$LONGLIVE_REVISION" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/NVlabs/LongLive/tar.gz/$LONGLIVE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/configs/inference.yaml" "$source/pipeline" "$source/utils" "$source/wan_5b" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/longlive2-generator.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/longlive2_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        ftfy==6.3.1 wcwidth==0.6.0 PyYAML==6.0.3 tokenizers==0.22.2 peft==0.20.0
+
 ARG LONGLIVE_RAG_REVISION=973884a3cd3ad4b314c3d4ab42274c52e7a0b22a
 RUN --mount=type=bind,source=longlive-rag-inference.patch,target=/tmp/longlive-rag-inference.patch \
     --mount=type=bind,source=longlive-rag_MLU590.patch,target=/tmp/longlive-rag_MLU590.patch \
