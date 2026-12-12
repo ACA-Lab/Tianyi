@@ -1319,6 +1319,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model shirataki_mix
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_qw
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_z
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_live_3d
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_vector_journey
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_ton618_stickers
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v2_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_vision_v4_0_novae
