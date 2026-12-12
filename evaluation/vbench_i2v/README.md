@@ -217,6 +217,15 @@ FancyVideo generates 61 frames at 768 × 768 and 25 fps for each of the 15 image
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model fancyvideo_i2v
 ```
 
+[Remade Fantasy Landscapes on C500](../../tianyi/platforms/MUXI_C500/remade_fantasy_landscapes/README.md)
+uses the A100 image-to-video adaptation with the original 15 image and prompt
+pairs and seeds 42–56. The CPU evaluator checks nine frames per clip and
+averages all ten dimensions, including camera motion.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_fantasy_landscapes
+```
+
 Remade Laughing generates 33 frames at 480 × 480 and 16 fps for each of the 15 image and prompt pairs. The CPU evaluator scores all ten dimensions. [Remade Laughing inference](../../tianyi/platforms/MUXI_C500/remade_laughing/README.md)
 
 ```sh

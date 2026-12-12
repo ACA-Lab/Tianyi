@@ -420,6 +420,17 @@ RUN wrapper=/opt/ComfyUI-0.37/custom_nodes/ComfyUI-WanVideoWrapper \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/wan21-wrapper-runtime \
         accelerate==1.13.0 ftfy==6.3.1 wcwidth==0.9.6
 
+ARG WAN21_COMFY_VERSION=v0.3.18
+ARG WAN21_VHS_REVISION=565208bfe0a8050193ae3c8e61c96b6200dd9506
+RUN root=/opt/tianyi/wan21-wrapper \
+    && vhs="$root/custom_nodes/ComfyUI-VideoHelperSuite" \
+    && mkdir -p "$vhs" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/$WAN21_COMFY_VERSION" \
+        | tar -xz --strip-components=1 -C "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kosinkadink/ComfyUI-VideoHelperSuite/tar.gz/$WAN21_VHS_REVISION" \
+        | tar -xz --strip-components=1 -C "$vhs" \
+    && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-WanVideoWrapper "$root/custom_nodes/"
+
 RUN node=/opt/ComfyUI-0.37/custom_nodes/LTXVideoDecode \
     && depth=/opt/tianyi/ltx097-depth-nodes \
     && mkdir -p "$node" "$depth/LTXVideo" "$depth/VideoHelperSuite" \
