@@ -8,9 +8,9 @@ from huggingface_hub import snapshot_download
 from transformers import AutoTokenizer
 
 
-def load_pipeline(config, **tokenizer_options):
+def load_pipeline(config, *, device="cuda:0", source=None, **tokenizer_options):
     checkpoint = Path(snapshot_download(**config["checkpoint"]))
-    sys.path.insert(0, str(checkpoint))
+    sys.path.insert(0, str(source or checkpoint))
     from models.gen_pipeline import NextStepPipeline
     from models.nextstep_model import NextStep
 
@@ -29,4 +29,4 @@ def load_pipeline(config, **tokenizer_options):
         raise ValueError(f"NextStep checkpoint load was incomplete: {loading_info}")
     return NextStepPipeline(
         tokenizer=tokenizer, model=model, vae_name_or_path=str(checkpoint / "vae")
-    ).to(device="cuda:0", dtype=torch.bfloat16)
+    ).to(device=device, dtype=torch.bfloat16)

@@ -2108,6 +2108,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/mapanything:/opt/tianyi/mapanything/deps:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --nextstep)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_TORCH_COMPILE=false
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/nextstep/deps:/workspace)
+        shift
+        ;;
     --t5-span-nll)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
