@@ -37,3 +37,26 @@ C500 reads all 100 maps unchanged and uses the same COCO captions and seeds
 as A100. The mean CLIP-L/14 cosine was **0.26404** on C500 and **0.25768** on
 A100. Both runs included the same 22 all-zero maps. This score measures
 caption alignment only.
+
+## Diffusers Depth ControlNet SDXL on MetaX C500
+
+On A100, use [DPT-Hybrid MiDaS](https://huggingface.co/Intel/dpt-hybrid-midas)
+to prepare the 100 depth maps from the COCO validation images.
+
+```sh
+python3 -m evaluation.coco_person_control.evaluate_MUXIC500 \
+  --model diffusers_depth_sdxl --prepare-only
+```
+
+Make `outputs/diffusers_depth_sdxl/coco_person_control/conditions/` available
+on the [C500 host](../../tianyi/platforms/MUXI_C500/diffusers_depth_sdxl/README.md).
+Pass that directory to the evaluator to reuse the maps with the same captions
+and seeds 42–141.
+
+```sh
+python3 -m evaluation.coco_person_control.evaluate_MUXIC500 \
+  --model diffusers_depth_sdxl --conditions-dir /path/to/conditions
+```
+
+The mean CLIP-L/14 cosine between each generated image and its caption was
+**0.26153** on C500 and **0.26249** on A100.

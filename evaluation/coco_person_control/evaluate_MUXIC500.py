@@ -12,7 +12,11 @@ BENCHMARK = "evaluation.coco_person_control._benchmark"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=["diffusers_zoe_depth_sdxl"])
+    parser.add_argument(
+        "--model",
+        required=True,
+        choices=["diffusers_depth_sdxl", "diffusers_zoe_depth_sdxl"],
+    )
     parser.add_argument(
         "--conditions-dir", type=Path, help="A100 depth maps to read on C500."
     )
