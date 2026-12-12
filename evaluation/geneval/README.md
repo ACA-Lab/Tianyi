@@ -1504,6 +1504,16 @@ seeds on both platforms. The C500 evaluator scores on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
 ```
 
+### FLUX.1 Dev scaled FP8 on C500
+
+The [C500 entry point](../../tianyi/platforms/MUXI_C500/flux_dev_scaled_fp8/README.md)
+runs the A100 workflow on the first 100 prompts with seeds 42 through 141.
+The detector scores the images on C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev_scaled_fp8
+```
+
 ### Chroma Unlocked v50 Q8_0 on C500
 
 [Chroma Unlocked inference](../../tianyi/platforms/MUXI_C500/chroma_unlocked_v50_q8_0/README.md)
