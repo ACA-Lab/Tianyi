@@ -552,6 +552,15 @@ Texture Diffusion uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model texture_diffusion
 ~~~
 
+[DMD2 on C500](../../tianyi/platforms/MUXI_C500/dmd2/README.md) uses four LCM
+steps and CPU seeds 42–141. Both platforms passed 80/80 single-object prompts.
+A100 passed 16/20 two-object prompts and C500 passed 15/20, giving category
+means of **0.90** and **0.875** respectively.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model dmd2
+~~~
+
 DreamShaper XL Lightning uses 50 Euler steps and guidance 7.5 for the
 same 100 prompts and CPU seeds as A100.
 [DreamShaper XL Lightning inference](../../tianyi/platforms/MUXI_C500/dreamshaper_xl_lightning/README.md)
