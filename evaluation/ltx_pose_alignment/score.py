@@ -71,11 +71,12 @@ def summarize(records):
     }
 
 
-def score(output):
-    from tianyi.models.annotators_openpose.infer import load_detector
+def score(output, detector=None):
+    if detector is None:
+        from tianyi.models.annotators_openpose.infer import load_detector
 
+        detector = load_detector()
     video = output / "generated.mp4"
-    detector = load_detector()
     records = []
     capture = cv2.VideoCapture(str(video))
     try:

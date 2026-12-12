@@ -2313,6 +2313,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/controlnet-aux/src:/opt/tianyi/flux-layout:/opt/tianyi/flux2:/opt/tianyi/imgedit-slow:/opt/tianyi/div2k-dat:/workspace)
         shift
         ;;
+    --ltx-pose-guides)
+        devices=()
+        runtime=(-e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/davis-pose:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/tianyi/liveportrait/deps:/opt/tianyi/mapanything/deps:/opt/tianyi/void/deps:/workspace)
+        shift
+        ;;
     --dwpose-cpu|--anyline-cpu)
         devices=()
         runtime=(-e AUX_ORT_PROVIDERS=CPUExecutionProvider -e OMP_NUM_THREADS=4

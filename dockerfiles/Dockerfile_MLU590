@@ -4431,3 +4431,9 @@ RUN plugin=/opt/tianyi/bernini-r-s2v/nodes/ComfyUI-WanBerniniS2V_v2 \
     && for file in __init__.py nodes.py model_patch.py wan_audio.py audio_mask.py; do \
         curl -fsSL "$source/$file" -o "$plugin/$file" || exit 1; \
     done
+
+ARG DWPOSE_AUX_REV=0cd290477128d42cdc3e76a826a402d866e8c684
+RUN mkdir -p /opt/tianyi/davis-pose \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/Fannovel16/comfyui_controlnet_aux/tar.gz/$DWPOSE_AUX_REV" \
+        | tar -xz -C /opt/tianyi/davis-pose --strip-components=2 --wildcards \
+            '*/src/custom_controlnet_aux/__init__.py' '*/src/custom_controlnet_aux/util.py' '*/src/custom_controlnet_aux/dwpose'
