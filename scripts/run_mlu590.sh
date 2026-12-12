@@ -2259,6 +2259,21 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/anyline/src:/opt/tianyi/comfy-ltx:/opt/tianyi/liveportrait/deps:/opt/tianyi/mapanything/deps:/opt/tianyi/void/deps:/workspace)
         shift
         ;;
+    --klein-erp)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
+            --device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/klein-erp:/opt/tianyi/qwen-edit-lightning:/workspace)
+        shift
+        ;;
+    --erp-projection)
+        devices=()
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
+            -e PYTHONPATH=/opt/tianyi/klein-erp:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --flux2-klein-fp8)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8

@@ -4279,3 +4279,12 @@ RUN --mount=type=bind,source=imgedit-qwen25-456_MLU590.patch,target=/tmp/dreamom
     && cp -a /opt/tianyi/pid/deps/transformers* "$root/" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/dreamomni2.patch \
     && ln -s /opt/tianyi/pid/deps/tokenizers* /opt/tianyi/lightx2v-wan/sentencepiece* "$root/"
+
+ARG ERP_PROJECTION_REVISION=e28d873e8ad7c965a62d4177f87e36510b313162
+RUN --mount=type=bind,source=klein-erp_MLU590.patch,target=/tmp/klein-erp.patch \
+    root=/opt/tianyi/klein-erp && mkdir -p "$root" \
+    && source="ComfyUI-Panorama-Stickers-$ERP_PROJECTION_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/nomadoor/ComfyUI-Panorama-Stickers/tar.gz/$ERP_PROJECTION_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/comfyui_pano_suite" \
+    && cp -a /opt/tianyi/diffusers037/diffusers* "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/klein-erp.patch
