@@ -1498,3 +1498,15 @@ images. The mean category accuracy was **0.99375**.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_flash
 ```
+
+### UniDiffuser v1 on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/unidiffuser_v1/README.md)
+uses the same empty negative prompt and CPU seeds as A100. On the first 100
+GenEval prompts, C500 scored 73/80 for single objects and A100 scored 71/80.
+Both scored 9/20 for two objects. The mean category accuracy was **0.68125**
+on C500 and **0.66875** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model unidiffuser_v1
+```
