@@ -72,6 +72,12 @@ Run [SD-Turbo on C500](../../tianyi/platforms/MUXI_C500/sd_turbo_img2img/README.
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model sd_turbo_img2img
 ```
 
+[SDXL-Turbo image-to-image on C500](../../tianyi/platforms/MUXI_C500/sdxl_turbo_img2img/README.md) uses 512 × 512 inputs and two steps at strength 0.5.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sdxl_turbo_img2img
+```
+
 Run [FLUX.1 Fill Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_fill_dev/README.md) with a full-frame mask on the same subset.
 
 ```sh
