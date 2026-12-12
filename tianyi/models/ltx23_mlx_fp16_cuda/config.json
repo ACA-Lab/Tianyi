@@ -33,5 +33,6 @@
     "--async-offload",
     "1"
   ],
+  "vbench_background_frame_batch": 1,
   "vbench_decoded_frames": 49
 }
