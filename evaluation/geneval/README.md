@@ -793,6 +793,14 @@ Emoji Diffusion uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model emoji_diffusion
 ```
 
+[TrinArt Stable Diffusion](../../tianyi/platforms/MUXI_C500/trinart_cuda_successor/README.md)
+uses the author's TrinArt Characters 19.2M checkpoint with the A100 negative
+prompt and GPU seeds 42–141. The category mean was 0.4125 on both platforms.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_cuda_successor
+~~~
+
 Trinart Stable Diffusion v2 uses the same 100 prompts and CPU seeds as A100.
 [Trinart Stable Diffusion v2 inference](../../tianyi/platforms/MUXI_C500/trinart_stable_diffusion_v2/README.md)
 
