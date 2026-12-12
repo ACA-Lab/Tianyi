@@ -3569,3 +3569,10 @@ RUN . /tmp/model-sources.env \
         "diffusers @ https://codeload.github.com/huggingface/diffusers/tar.gz/$KONTEXT_DIFFUSERS_REV" \
         safetensors==0.6.2 \
     && rm /tmp/model-sources.env
+
+ARG WAN_MOVE_REVISION=80c58a7d2ad175fa82a4d57f79f2a1415317dcfa
+RUN root=/opt/tianyi/wan-move \
+    && source="Wan-Move-$WAN_MOVE_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ali-vilab/Wan-Move/tar.gz/$WAN_MOVE_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --exclude='*/__pycache__' "$source/wan" "$source/LICENSE.txt"
