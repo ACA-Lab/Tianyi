@@ -1,0 +1,90 @@
+--- a/batch_infer.py
++++ b/batch_infer.py
+@@ -163 +163 @@
+-def load_moe_weights(model, state_dict, device="cuda", dtype=torch.bfloat16):
++def load_moe_weights(model, state_dict, device="mlu", dtype=torch.bfloat16):
+@@ -187 +187 @@
+-        device="cuda",
++        device="mlu",
+@@ -322,2 +322 @@
+-            print(f"[{idx+1}/{total}] Error: {e}")
+-            continue
++            raise RuntimeError(f"CoInteract failed on row {idx + 1}") from e
+@@ -328,0 +328,3 @@
++    from tianyi.platforms.MLU_590.precision import set_precision
++
++    set_precision()
+--- a/diffsynth/models/lora.py
++++ b/diffsynth/models/lora.py
+@@ -26,2 +26,2 @@
+-            weight_up = state_dict[key].to(device="cuda", dtype=torch.float16)
+-            weight_down = state_dict[key.replace(".lora_up", ".lora_down")].to(device="cuda", dtype=torch.float16)
++            weight_up = state_dict[key].to(device="mlu", dtype=torch.float16)
++            weight_down = state_dict[key.replace(".lora_up", ".lora_down")].to(device="mlu", dtype=torch.float16)
+@@ -40 +40 @@
+-    def convert_state_dict_AB(self, state_dict, lora_prefix="", alpha=1.0, device="cuda", torch_dtype=torch.float16):
++    def convert_state_dict_AB(self, state_dict, lora_prefix="", alpha=1.0, device="mlu", torch_dtype=torch.float16):
+@@ -145,2 +145,2 @@
+-            if torch.cuda.is_available():
+-                computation_device = torch.device("cuda")
++            if torch.mlu.is_available():
++                computation_device = torch.device("mlu")
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -12,17 +12,4 @@
+-try:
+-    import flash_attn_interface
+-    FLASH_ATTN_3_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_3_AVAILABLE = False
+-
+-try:
+-    import flash_attn
+-    FLASH_ATTN_2_AVAILABLE = True
+-except ModuleNotFoundError:
+-    FLASH_ATTN_2_AVAILABLE = False
+-
+-try:
+-    from sageattention import sageattn
+-    SAGE_ATTN_AVAILABLE = True
+-except ModuleNotFoundError:
+-    SAGE_ATTN_AVAILABLE = False
++# Use the same SDPA path as the A100 run.
++FLASH_ATTN_3_AVAILABLE = False
++FLASH_ATTN_2_AVAILABLE = False
++SAGE_ATTN_AVAILABLE = False
+@@ -105,2 +92,4 @@
+-    sinusoid = torch.outer(position.type(torch.float64), torch.pow(
+-        10000, -torch.arange(dim//2, dtype=torch.float64, device=position.device).div(dim//2)))
++    # CNNL lacks FP64 division. Cast back to BF16 on the original device.
++    compute_position = position.cpu()
++    sinusoid = torch.outer(compute_position.type(torch.float64), torch.pow(
++        10000, -torch.arange(dim//2, dtype=torch.float64, device=compute_position.device).div(dim//2)))
+@@ -108 +97 @@
+-    return x.to(position.dtype)
++    return x.to(position.device).to(position.dtype)
+@@ -132 +121,3 @@
+-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
++    # Preserve complex128 for the rotary product.
++    product = (x_out.cpu() * freqs.cpu()).to(x_out.device)
++    x_out = torch.view_as_real(product).flatten(2)
+--- a/diffsynth/pipelines/wan_video_new.py
++++ b/diffsynth/pipelines/wan_video_new.py
+@@ -7 +6,0 @@
+-from modelscope import snapshot_download
+@@ -100 +99 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+--- a/diffsynth/utils/__init__.py
++++ b/diffsynth/utils/__init__.py
+@@ -101 +101 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -127 +127 @@
+-        return torch.cuda.mem_get_info(self.device)[1] / (1024 ** 3)
++        return torch.mlu.mem_get_info(self.device)[1] / (1024 ** 3)
+--- a/diffsynth/vram_management/layers.py
++++ b/diffsynth/vram_management/layers.py
+@@ -16 +16 @@
+-        gpu_mem_state = torch.cuda.mem_get_info(self.computation_device)
++        gpu_mem_state = torch.mlu.mem_get_info(self.computation_device)

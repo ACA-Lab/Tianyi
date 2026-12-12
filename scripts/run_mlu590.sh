@@ -2260,6 +2260,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/leffa/source:/opt/tianyi/leffa/detectron:/opt/tianyi/leffa/deps:/opt/tianyi/hunyuan3d2/deps:/workspace)
         shift
         ;;
+    --cointeract)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/cointeract/source:/opt/tianyi/cointeract/deps:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --kdtalker)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

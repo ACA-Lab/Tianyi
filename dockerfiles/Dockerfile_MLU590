@@ -4088,6 +4088,19 @@ RUN --mount=type=bind,source=voxtell_MLU590.patch,target=/tmp/voxtell_MLU590.pat
     && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/voxtell_MLU590.patch \
     && PYTHONPATH="$root/deps" "$MLU_PYTHON" -c 'from voxtell.inference.predictor import VoxTellPredictor; from rt_utils import RTStructBuilder'
 
+ARG COINTERACT_REVISION=8858e65e93d68f59c1bbb384720e4ff250b1b978
+RUN --mount=type=bind,source=cointeract-cpu-offload.patch,target=/tmp/cointeract-cpu-offload.patch \
+    --mount=type=bind,source=cointeract_MLU590.patch,target=/tmp/cointeract_MLU590.patch \
+    root=/opt/tianyi/cointeract && source="CoInteract-$COINTERACT_REVISION" \
+    && mkdir -p "$root/source" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/luoxyhappy/CoInteract/tar.gz/$COINTERACT_REVISION" \
+        | tar xz -C "$root/source" --strip-components=1 "$source/LICENSE" "$source/diffsynth" "$source/batch_infer.py" \
+    && patch --fuzz=0 -d "$root/source" -p1 < /tmp/cointeract-cpu-offload.patch \
+    && patch --fuzz=0 -d "$root/source" -p1 < /tmp/cointeract_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 librosa==0.10.2.post1 ftfy==6.3.1 \
+    && PYTHONPATH="$root/source:$root/deps:/opt/tianyi/imgedit" "$MLU_PYTHON" -c 'import batch_infer, shutil; assert shutil.which("ffmpeg")'
+
 ARG HUNYUAN3D_OMNI_REVISION=4d47c0cc2bd0c4281963a7314ab330a5af36bfa8
 RUN --mount=type=bind,source=hunyuan3d-omni-checkpoints.patch,target=/tmp/hunyuan3d-omni-checkpoints.patch \
     --mount=type=bind,source=hunyuan3d-omni_MLU590.patch,target=/tmp/hunyuan3d-omni_MLU590.patch \
