@@ -45,6 +45,18 @@ on the same 15 prompts with 24 frames per clip.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model zeroscope_v2_576w
 ```
 
+[VideoCrafter2](../../tianyi/platforms/MUXI_C500/videocrafter2/README.md)
+generates 16 frames at 10 fps for each of the 15 prompts with seeds 42–56.
+The CPU scorer averages 16 dimensions and encodes background features one
+frame at a time. To repeat the same scoring on A100, temporarily set
+`"vbench_score_device": "cpu"` and `"vbench_background_frame_batch": 1`
+in the [A100 configuration](../../tianyi/models/videocrafter2/config.json).
+With CPU scoring, the mean was 0.692617 on A100 and 0.684362 on C500.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model videocrafter2
+```
+
 [VDO Animov 512x](../../tianyi/platforms/MUXI_C500/vdo_animov_512x/README.md)
 generates eight frames at 8 fps for each of the 15 original prompts.
 C500 scores all 16 dimensions on CPU and encodes background features
