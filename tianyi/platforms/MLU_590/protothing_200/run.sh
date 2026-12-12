@@ -2,4 +2,4 @@
 set -eu
 
 root=$(cd "$(dirname "$0")/../../../.." && pwd)
-exec "$root/scripts/run_mlu590.sh" -m tianyi.platforms.MLU_590.protothing_200.infer "$@"
+exec "$root/scripts/run_mlu590.sh" --diffusers036-no-tf32 -m tianyi.platforms.MLU_590.protothing_200.infer "$@"

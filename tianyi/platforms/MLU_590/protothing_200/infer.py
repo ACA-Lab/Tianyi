@@ -1,23 +1,27 @@
-"""Generate images with the ProtoThing 200 ZestyFusion checkpoint on MLU590."""
+"""Generate images with ProtoThing 200 on MLU590."""
 
+import sys
 from pathlib import Path
 
-import torch_mlu  # noqa: F401
-
-from tianyi.models.stable_diffusion import load_sd15_single_file
 from tianyi.models.text_to_image import run_cli
 
-MODEL = Path(__file__).resolve().parents[3] / "models/protothing_200"
+CONFIG = Path(__file__).resolve().parents[3] / "models/protothing_200/config.json"
 
 
 def load_pipeline(config):
-    checkpoint = {**config["checkpoint"], "filename": "ZestyFusion_200.safetensors"}
-    return load_sd15_single_file(
-        {**config, "checkpoint": checkpoint, "scheduler": {}},
-        device="mlu:0",
-        upcast_vae=False,
+    for module in ("deepspeed", "xformers", "transformer_engine"):
+        sys.modules[module] = None
+
+    from diffusers import DDIMScheduler
+
+    from tianyi.models.stable_diffusion import load_embedded_single_file
+    from tianyi.platforms.MLU_590.precision import set_precision
+
+    set_precision()
+    return load_embedded_single_file(
+        config, scheduler_class=DDIMScheduler, upcast_vae=False, device="mlu:0"
     )
 
 
 if __name__ == "__main__":
-    run_cli(load_pipeline, MODEL / "config.json", __doc__)
+    run_cli(load_pipeline, CONFIG, __doc__)
