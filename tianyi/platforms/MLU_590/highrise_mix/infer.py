@@ -1,37 +1,32 @@
-"""Run HighRiseMixV2 on MLU590."""
+"""Generate images with HighRiseMixV2 on MLU590."""
 
+import sys
 from pathlib import Path
 
-import torch
-from diffusers import DDIMScheduler
-
-from tianyi.models.stable_diffusion import load_single_file
 from tianyi.models.text_to_image import run_cli
-from tianyi.platforms.MLU_590.stable_diffusion import generate
+
+CONFIG = Path(__file__).resolve().parents[3] / "models/highrise_mix/config.json"
 
 
-def load_pipeline(config):
-    torch.backends.mlu.matmul.allow_tf32 = False
-    scheduler = {
-        "beta_start": 0.00085,
-        "beta_end": 0.012,
-        "beta_schedule": "scaled_linear",
-        "clip_sample": False,
-        "set_alpha_to_one": False,
-        "steps_offset": 1,
-    }
-    return load_single_file(
-        {**config, "scheduler": scheduler},
-        device="mlu:0",
-        scheduler_class=DDIMScheduler,
-    )
+def load_mlu_pipeline(config):
+    for module in (
+        "apex",
+        "bitsandbytes",
+        "deepspeed",
+        "transformer_engine",
+        "xformers",
+    ):
+        sys.modules[module] = None
+
+    import torch
+
+    from tianyi.models.highrise_mix.infer import load_pipeline
+    from tianyi.platforms.MLU_590.precision import set_precision
+
+    torch.set_num_threads(4)
+    set_precision()
+    return load_pipeline(config, device="mlu:0")
 
 
 if __name__ == "__main__":
-    models = Path(__file__).resolve().parents[3] / "models"
-    run_cli(
-        load_pipeline,
-        models / "highrise_mix" / "config.json",
-        __doc__,
-        generate=generate,
-    )
+    run_cli(load_mlu_pipeline, CONFIG, __doc__)

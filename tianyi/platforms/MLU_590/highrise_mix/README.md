@@ -1,6 +1,6 @@
 # HighRiseMixV2 (M000001)
 
-HighRiseMixV2 is a Stable Diffusion checkpoint for text-to-image generation. The [pinned checkpoint and CLIP files](../../../models/highrise_mix/config.json) run in FP16 on MLU590 at 512 × 512 with 20 DDIM steps, guidance 7.5 and an MLU generator.
+HighRiseMixV2 is a Stable Diffusion checkpoint for text-to-image generation. The [pinned checkpoint and CLIP files](../../../models/highrise_mix/config.json) run in FP16 on MLU590 at 512 × 768 with DPM++ 2M Karras, 25 steps, guidance 9 and CPU seeds.
 
 ## Inference
 
@@ -12,7 +12,7 @@ bash tianyi/platforms/MLU_590/highrise_mix/run.sh --prompt 'a photo of a bench' 
 
 ## Evaluation
 
-GenEval generates 100 images on the MLU and scores them on the CPU in the same image. The archived MLU590 retest scored **0.68125**, matching the A100 reference.
+GenEval generates 100 images on the MLU and scores them on the CPU in the same image. The MLU590 and A100 retests both scored **0.75625** with these settings.
 
 ```bash
 python3 evaluation/geneval/evaluate_MLU590.py --model highrise_mix
