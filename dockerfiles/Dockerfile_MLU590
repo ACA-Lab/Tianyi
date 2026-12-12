@@ -4058,6 +4058,19 @@ RUN --mount=type=bind,source=vggsfm/MLU590.patch,target=/tmp/vggsfm_MLU590.patch
     && PYTHONPATH="$root:$root/deps:/opt/tianyi/mast3r/deps" "$MLU_PYTHON" \
         -c 'import pyarrow.parquet, pyceres, pycolmap; from vggsfm.runners.runner import VGGSfMRunner'
 
+ARG VOXTELL_REVISION=14f459ee30a92fd3c3668a667fc33ff9b7b8d981
+RUN --mount=type=bind,source=voxtell_MLU590.patch,target=/tmp/voxtell_MLU590.patch \
+    root=/opt/tianyi/voxtell \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        "https://codeload.github.com/MIC-DKFZ/VoxTell/tar.gz/$VOXTELL_REVISION" \
+        nnunetv2==2.7.0 acvl-utils==0.2.6 dynamic-network-architectures==0.4.2 \
+        batchgenerators==0.25.1 batchgeneratorsv2==0.3.2 SimpleITK==2.3.1 \
+        blosc2==3.5.1 msgpack==1.1.1 ndindex==1.10.0 numexpr==2.10.2 py-cpuinfo==9.0.0 \
+        positional-encodings==6.0.3 connected-components-3d==3.26.1 \
+        pydicom==3.0.2 rt-utils==2.5.0 nibabel==5.3.2 scipy==1.15.3 \
+    && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/voxtell_MLU590.patch \
+    && PYTHONPATH="$root/deps" "$MLU_PYTHON" -c 'from voxtell.inference.predictor import VoxTellPredictor; from rt_utils import RTStructBuilder'
+
 ARG TRELLIS_IMAGE_UTILS3D_REVISION=9a4eb15e4021b67b12c460c7057d642626897ec8
 RUN --mount=type=bind,source=trellis-image_MLU590.patch,target=/tmp/trellis-image_MLU590.patch \
     root=/opt/tianyi/trellis-image && mkdir -p "$root/deps" \

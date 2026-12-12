@@ -1,0 +1,33 @@
+--- a/voxtell/inference/predictor.py
++++ b/voxtell/inference/predictor.py
+@@ -13,3 +13,2 @@
+ from tqdm import tqdm
+-from transformers import AutoModel, AutoTokenizer
+
+@@ -23,3 +22,3 @@
+ from nnunetv2.preprocessing.normalization.default_normalization_schemes import ZScoreNormalization
+-from nnunetv2.utilities.helpers import dummy_context, empty_cache
++from nnunetv2.utilities.helpers import dummy_context, empty_cache as nnunet_empty_cache
+
+@@ -28,2 +27,9 @@
+ from voxtell.utils.text_embedding import last_token_pool, wrap_with_instruction
++
++
++def empty_cache(device):
++    if device.type == 'mlu':
++        torch.mlu.empty_cache()
++    else:
++        nnunet_empty_cache(device)
+
+@@ -284,2 +290,4 @@
+         if self.text_backbone is None:
++            from transformers import AutoModel, AutoTokenizer
++
+             self.tokenizer = AutoTokenizer.from_pretrained(
+@@ -401,4 +409,5 @@
+         empty_cache(self.device)
+-        with torch.autocast(self.device.type, enabled=True) if self.device.type == 'cuda' else dummy_context():
++        use_amp = self.device.type in ('cuda', 'mlu')
++        with torch.autocast(self.device.type, dtype=torch.float16) if use_amp else dummy_context():
+
+             # if input_image is smaller than tile_size we need to pad it to tile_size.
