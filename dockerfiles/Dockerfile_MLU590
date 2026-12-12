@@ -3781,12 +3781,18 @@ RUN --mount=type=bind,source=bernini-diffusers_MLU590.patch,target=/tmp/bernini.
 ARG YUME_REVISION=111c3fab7fb020d1e261a68be6ec78a3fecc8d5b
 RUN --mount=type=bind,source=yume-5b-i2v.patch,target=/tmp/yume-5b-i2v.patch \
     --mount=type=bind,source=yume-5b-i2v_MLU590.patch,target=/tmp/yume-5b-mlu.patch \
-    root=/opt/tianyi/yume-5b && mkdir -p "$root/deps" \
+    --mount=type=bind,source=yume-i2v-540p.patch,target=/tmp/yume-540p.patch \
+    --mount=type=bind,source=yume-i2v-540p_MLU590.patch,target=/tmp/yume-540p-mlu.patch \
+    root=/opt/tianyi/yume-5b && i2v=/opt/tianyi/yume-i2v-540p && mkdir -p "$root/deps" "$i2v" \
     && source="YUME-$YUME_REVISION" \
-    && curl -fsSL --retry 3 "https://codeload.github.com/stdstu12/YUME/tar.gz/$YUME_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fastvideo" "$source/wan23" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/stdstu12/YUME/tar.gz/$YUME_REVISION" -o /tmp/yume.tgz \
+    && tar -xzf /tmp/yume.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/fastvideo" "$source/wan23" \
+    && tar -xzf /tmp/yume.tgz -C "$i2v" --strip-components=1 "$source/LICENSE" "$source/fastvideo" "$source/wan" "$source/hyvideo" \
+    && rm /tmp/yume.tgz \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/yume-5b-i2v.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/yume-5b-mlu.patch \
+    && patch --fuzz=0 -p1 -d "$i2v" < /tmp/yume-540p.patch \
+    && patch --fuzz=0 -p1 -d "$i2v" < /tmp/yume-540p-mlu.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         decord==0.6.0 diffusers==0.39.0 easydict==1.13 ftfy==6.3.1 peft==0.20.0 wcwidth==0.8.4
 
