@@ -29,8 +29,9 @@ python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_shu
 
 ### Relative depth
 
-[ControlNet Depth on C500](../../tianyi/platforms/MUXI_C500/controlnet_sd15_depth_coco25/README.md)
-uses [Depth Anything V2 Large](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf/tree/7581137eff8d4e94f6e796d3baea0e9fa79b22d2)
+[ControlNet 1.1 Depth on C500](../../tianyi/platforms/MUXI_C500/controlnet_sd15_depth_coco25/README.md)
+and [SD 1.5 ControlNet Depth](../../tianyi/platforms/MUXI_C500/sd_controlnet_depth_coco25/README.md)
+use [Depth Anything V2 Large](https://huggingface.co/depth-anything/Depth-Anything-V2-Large-hf/tree/7581137eff8d4e94f6e796d3baea0e9fa79b22d2)
 in FP32 to estimate depth on each COCO photo and generated image.
 The 512 × 512 conditioning map clips the source depth at the 1st and 99th
 percentiles. Scoring resizes each original float map directly to 128 × 128
@@ -38,6 +39,7 @@ and averages 25 Spearman correlations. The estimator weights use CC BY-NC 4.0.
 
 ```sh
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_depth_coco25
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_depth_coco25
 ```
 
 ### Learned edge detectors
