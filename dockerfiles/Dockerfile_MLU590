@@ -4088,6 +4088,20 @@ RUN --mount=type=bind,source=voxtell_MLU590.patch,target=/tmp/voxtell_MLU590.pat
     && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/voxtell_MLU590.patch \
     && PYTHONPATH="$root/deps" "$MLU_PYTHON" -c 'from voxtell.inference.predictor import VoxTellPredictor; from rt_utils import RTStructBuilder'
 
+ARG HUNYUAN3D_OMNI_REVISION=4d47c0cc2bd0c4281963a7314ab330a5af36bfa8
+RUN --mount=type=bind,source=hunyuan3d-omni-checkpoints.patch,target=/tmp/hunyuan3d-omni-checkpoints.patch \
+    --mount=type=bind,source=hunyuan3d-omni_MLU590.patch,target=/tmp/hunyuan3d-omni_MLU590.patch \
+    root=/opt/tianyi/hunyuan3d-omni && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Tencent-Hunyuan/Hunyuan3D-Omni/tar.gz/$HUNYUAN3D_OMNI_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/hy3dshape/*' '*/License.txt' '*/Notice.txt' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d-omni-checkpoints.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d-omni_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        lightning-utilities==0.11.9 torchmetrics==1.6.0 torchdiffeq==0.2.5 path==17.1.1 timm==1.0.20 \
+    && printf '%s\n' 'import sys' 'sys.modules.update(xformers=None, deepspeed=None)' > "$root/sitecustomize.py" \
+    && PYTHONPATH="$root:$root/deps:/opt/tianyi/hunyuan3d2/deps" "$MLU_PYTHON" \
+        -c 'from hy3dshape.pipelines import Hunyuan3DOmniSiTFlowMatchingPipeline; from hy3dshape.models.denoisers.hunyuandit import HunYuanDiTPlain'
+
 ARG TRELLIS_IMAGE_UTILS3D_REVISION=9a4eb15e4021b67b12c460c7057d642626897ec8
 RUN --mount=type=bind,source=trellis-image_MLU590.patch,target=/tmp/trellis-image_MLU590.patch \
     root=/opt/tianyi/trellis-image && mkdir -p "$root/deps" \
