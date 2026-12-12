@@ -1,25 +1,3 @@
 {
-  "checkpoint": {
-    "repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
-    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
-  },
-  "component_files": [
-    "scheduler/scheduler_config.json",
-    "text_encoder/config.json",
-    "text_encoder/model.safetensors",
-    "tokenizer/merges.txt",
-    "tokenizer/special_tokens_map.json",
-    "tokenizer/tokenizer_config.json",
-    "tokenizer/vocab.json",
-    "unet/config.json",
-    "unet/diffusion_pytorch_model.safetensors",
-    "vae/config.json",
-    "vae/diffusion_pytorch_model.safetensors"
-  ],
-  "load_options": {
-    "safety_checker": null,
-    "feature_extractor": null,
-    "requires_safety_checker": false,
-    "use_safetensors": true
-  }
+  "geneval_device": "cpu"
 }
