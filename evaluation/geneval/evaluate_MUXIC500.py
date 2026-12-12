@@ -111,6 +111,7 @@ def main():
             "nitro_diffusion",
             "mo_di_diffusion",
             "ghibli_diffusion",
+            "glif_how2draw",
             "elden_ring_diffusion",
             "archer_diffusion",
             "arcane_diffusion",

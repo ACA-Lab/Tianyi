@@ -1556,6 +1556,15 @@ A100. The C500 evaluator scores the generated images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_string_sandal
 ```
 
+[How2Draw on C500](../../tianyi/platforms/MUXI_C500/glif_how2draw/README.md)
+uses the first 100 GenEval prompts without the `How2Draw` trigger, as on A100.
+The C500 generates one image per prompt with seeds 42–141. GenEval scores
+the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model glif_how2draw
+```
+
 [FLUX Icon Kit on C500](../../tianyi/platforms/MUXI_C500/strangerzone_flux_icon_kit/README.md)
 uses 28 steps and seeds 42–141. The first 100 prompts pass through unchanged,
 without the optional `Icon Kit` prefix. GenEval scores the images on CPU.
