@@ -1551,3 +1551,14 @@ accuracy was **0.80625** on both platforms.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model unfilteredai_gen
 ```
+
+### UnfilteredAI NSFW-GEN Anime on MetaX C500
+
+The [Anime runner](../../tianyi/platforms/MUXI_C500/unfilteredai_anime/README.md)
+scored 78/80 on single objects and 13/20 on two objects. A100 scored 77/80 and
+13/20 on the same prompts. Mean category accuracy was **0.8125** on C500 and
+**0.80625** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model unfilteredai_anime
+```
