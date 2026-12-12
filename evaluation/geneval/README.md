@@ -1523,6 +1523,14 @@ on both platforms. The C500 evaluator scores the generated images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_dark_fantasy
 ```
 
+[FLUX Isometric 3D on C500](../../tianyi/platforms/MUXI_C500/strangerzone_flux_isometric_3d/README.md)
+uses the first 100 GenEval prompts unchanged on both platforms, with seeds
+42 to 141. Scoring runs on CPU for C500.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_isometric_3d
+```
+
 Hanbok FLUX LoRA uses the same first 100 GenEval prompts and seeds on C500
 and A100, with scoring on CPU for C500.
 [Hanbok inference](../../tianyi/platforms/MUXI_C500/flux_hanbok_lora/README.md)
