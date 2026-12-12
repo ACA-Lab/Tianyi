@@ -1461,3 +1461,13 @@ mean accuracy across the single-object and two-object categories.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_de_turbo
 ```
+
+### Nunchaku Qwen-Image INT4 R32 on C500
+
+This run uses the first 100 GenEval prompts and seeds 42–141 with the packed
+INT4 R32 transformer. The CPU detector scores the single-object and
+two-object categories. [Inference and weights](../../tianyi/platforms/MUXI_C500/nunchaku_qwen_image/README.md)
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_qwen_image
+```

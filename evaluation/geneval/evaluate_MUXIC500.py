@@ -31,6 +31,7 @@ def main():
         required=True,
         choices=(
             "a_certain_model",
+            "nunchaku_qwen_image",
             "ideogram_4_arcane_lora",
             "a_certainty",
             "absolute_reality_v1_8_1",

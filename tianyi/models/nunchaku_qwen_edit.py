@@ -24,12 +24,18 @@ class QwenTransformerWithTextLengths(NunchakuQwenImageTransformer2DModel):
 
 
 def load_pipeline(
-    config, *, pipeline_class, transformer_class=NunchakuQwenImageTransformer2DModel
+    config,
+    *,
+    pipeline_class,
+    transformer_class=NunchakuQwenImageTransformer2DModel,
+    prepare_transformer=None,
 ):
     if "cpu_threads" in config:
         torch.set_num_threads(config["cpu_threads"])
     weight = hf_hub_download(**config["transformer"])
     transformer = transformer_class.from_pretrained(weight)
+    if prepare_transformer is not None:
+        prepare_transformer(transformer)
     base = snapshot_download(
         **config["base"],
         allow_patterns=[
