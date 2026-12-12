@@ -832,6 +832,12 @@ RUN . /tmp/wam-sources.env \
         omegaconf==2.1.1 antlr4-python3-runtime==4.8 timm==0.9.16 clean-fid==0.1.35 pillow==11.3.0 \
     && rm /tmp/wam.tgz /tmp/wam-sources.env
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /tmp/pidinet controlnet-aux==0.0.9 \
+    && mkdir -p /opt/tianyi/pidinet/tianyi_pidinet \
+    && cp -r /tmp/pidinet/controlnet_aux/pidi /tmp/pidinet/controlnet_aux/util.py /opt/tianyi/pidinet/tianyi_pidinet/ \
+    && cp /tmp/pidinet/controlnet_aux-0.0.9.dist-info/LICENSE.txt /opt/tianyi/pidinet/ \
+    && rm -rf /tmp/pidinet
+
 COPY lumina-next.env lumina-next-vae.patch /tmp/
 RUN . /tmp/lumina-next.env \
     && root=/opt/tianyi/lumina-next && mkdir -p "$root" \
