@@ -1695,6 +1695,16 @@ DDPM steps. [Kandinsky 2.2 inference](../../tianyi/platforms/MUXI_C500/kandinsky
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kandinsky_2_2_composite
 ```
 
+### Diroverflo FLUX.2 Klein 9B on C500
+
+[Diroverflo](../../tianyi/platforms/MUXI_C500/diroverflo_flux_klein_9b/README.md)
+generates one image per prompt with CPU seeds 42–141. Mask2Former runs
+on C500 and scores the 80 single-object and 20 two-object prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model diroverflo_flux_klein_9b
+```
+
 ### Ponpoke FLUX.2-klein-9B on C500
 
 The evaluator uses the frozen 100 prompts with four steps and guidance 1
