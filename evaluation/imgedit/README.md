@@ -72,6 +72,12 @@ Run [SD-Turbo on C500](../../tianyi/platforms/MUXI_C500/sd_turbo_img2img/README.
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model sd_turbo_img2img
 ```
 
+[DreamShaper 8 Inpainting on C500](../../tianyi/platforms/MUXI_C500/dreamshaper_8_inpainting/README.md) uses a full-frame mask and 25 DEIS steps at 512 × 512.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dreamshaper_8_inpainting
+```
+
 [SDXL 1.0 Inpainting on C500](../../tianyi/platforms/MUXI_C500/sdxl_inpainting_0_1/README.md) uses a full-frame mask at 1024 × 1024 and strength 0.99.
 
 ```sh
