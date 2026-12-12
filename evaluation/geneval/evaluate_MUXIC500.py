@@ -46,6 +46,7 @@ def main():
             "anything_v3",
             "anything_v3_1",
             "anything_v3_xiaolxl",
+            "anything_v4",
             "anything_v4_5",
             "anything_v5",
             "aom3_hll4_final",

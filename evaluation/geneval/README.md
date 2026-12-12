@@ -975,6 +975,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model a_certainty
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_3_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v3
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_v4_5
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bizgen
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boogu_image_01_turbo
