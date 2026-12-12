@@ -510,6 +510,14 @@ Cosmos uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cosmos
 ~~~
 
+[Cosmos Predict2 14B](../../tianyi/platforms/MUXI_C500/cosmos_predict2_14b_t2i/README.md)
+runs inference and detection on one C500. Both C500 and A100 passed 80 of 80
+single-object prompts and 20 of 20 two-object prompts.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cosmos_predict2_14b_t2i
+~~~
+
 ChilloutMix uses the same 100 prompts and CPU seeds as A100.
 [ChilloutMix inference](../../tianyi/platforms/MUXI_C500/chilloutmix/README.md)
 
