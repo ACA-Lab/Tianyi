@@ -4187,3 +4187,11 @@ RUN root=/opt/tianyi/causvid && mkdir -p "$root/deps" \
         diffusers==0.36.0 transformers==4.50.0 tokenizers==0.21.0 peft==0.21.0 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 easydict==1.13 ftfy==6.3.1 \
         imageio==2.37.4 imageio-ffmpeg==0.6.0 av==13.1.0
+
+RUN root=/opt/tianyi/flux-lora-fused && deps=/opt/tianyi/hunyuan3d2/deps \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        sentencepiece==0.2.1 protobuf==4.25.8 \
+    && ln -s /opt/tianyi/pid/deps/diffusers* /opt/tianyi/pid/deps/tokenizers* \
+        /opt/tianyi/magicquill/transformers* /opt/tianyi/magicquill/peft* \
+        /opt/tianyi/qwen-edit-dual/huggingface_hub* "$deps"/accelerate* \
+        "$deps"/safetensors* "$deps"/numpy* "$deps"/PIL "$deps"/pillow* "$root/"

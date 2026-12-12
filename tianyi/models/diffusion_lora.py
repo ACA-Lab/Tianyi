@@ -75,3 +75,11 @@ def load_offloaded_flux(config, *, device="cuda"):
     pipeline.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
     pipeline.enable_model_cpu_offload(gpu_id=0, device=device)
     return pipeline
+
+
+def load_fused_flux(config, *, device):
+    pipe, _ = _load_base(config)
+    adapter = Path(hf_hub_download(**config["lora"]))
+    pipe.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
+    pipe.fuse_lora(lora_scale=config["lora_scale"])
+    return pipe.to(device)
