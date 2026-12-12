@@ -287,6 +287,7 @@ def main():
             "hitokomoru_diffusion",
             "holodayo_xl_2_1",
             "hitokomoru_diffusion_v2",
+            "illustration_diffusion",
             "illustrious_xl_v1_0",
             "inkpunk_diffusion",
             "iso_cities",

@@ -173,6 +173,13 @@ FantasyMix uses the same 100 prompts and CPU seeds on both platforms.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fantasy_mix
 ~~~
 
+Illustration Diffusion uses the 100 GenEval prompts without a style prefix.
+[Illustration Diffusion inference](../../tianyi/platforms/MUXI_C500/illustration_diffusion/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model illustration_diffusion
+~~~
+
 China Chic Illustration uses the same 100 prompts and CPU seeds as A100.
 [China Chic Illustration inference](../../tianyi/platforms/MUXI_C500/china_chic_illustration/README.md)
 
