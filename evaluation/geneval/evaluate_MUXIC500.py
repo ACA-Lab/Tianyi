@@ -452,6 +452,7 @@ def main():
             "sdxl_yarn_art_style",
             "sdxs_1b",
             "sdxs_512_0_9",
+            "sdvn_flux_dev_v1",
             "seek_art_mega",
             "segmind_vega",
             "shakker_awportrait_qw",

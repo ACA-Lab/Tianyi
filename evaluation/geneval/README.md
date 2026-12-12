@@ -1127,6 +1127,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model redshift_diffusion_768
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_anime_v52
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxs_1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxs_512_0_9
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdvn_flux_dev_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model seek_art_mega
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model segmind_vega
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shou_xin
