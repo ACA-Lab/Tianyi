@@ -589,6 +589,16 @@ ChilloutMix uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chilloutmix
 ~~~
 
+[ChilloutMix (windwhinny)](../../tianyi/platforms/MUXI_C500/chilloutmix_windwhinny/README.md)
+uses the first 100 prompts with CPU seeds 42–141. The CPU detector accepted
+79/80 single-object prompts on each platform and 10/20 two-object prompts
+on C500 versus 11/20 on A100. Mean category accuracy was **0.74375** on
+C500 and **0.76875** on A100.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chilloutmix_windwhinny
+~~~
+
 Genshin Landscape Diffusion uses the same 100 prompts and CPU seeds as A100.
 [Genshin Landscape Diffusion inference](../../tianyi/platforms/MUXI_C500/genshin_landscape_diffusion/README.md)
 
