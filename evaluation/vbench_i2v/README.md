@@ -660,6 +660,20 @@ and averages ten VBench I2V dimensions on CPU.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_lora_daddy_transition
 ```
 
+### Singularity LTX-2.3 OmniCine V1 on C500
+
+The [OmniCine V1 workflow](../../tianyi/platforms/MUXI_C500/singularity_ltx23_omnicine/README.md)
+uses the 15 VBench I2V images and their original prompts. Each 512 × 896
+video has 33 frames. The evaluator averages the ten dimension scores on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model singularity_ltx23_omnicine
+```
+
+To score A100 outputs with the same CPU judges, copy `inputs/`, `videos/`
+and `annotations.json` to a separate directory and run the command above
+with `--score-only --output-dir /path/to/copy`.
+
 ### RuneXX LTX-2.3 on C500
 
 The evaluator checks 25 frames for each of the 15 frozen image–prompt pairs
