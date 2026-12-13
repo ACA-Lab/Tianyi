@@ -1,17 +1,15 @@
 # Protogen x5.3
 
-Generate a single image on an A100.
+[Protogen x5.3](https://huggingface.co/darkstorm2150/Protogen_x5.3_Official_Release/blob/9c70c6edf4ed07460b9d6859d42340c3b9c22a83/README.md) is a Stable Diffusion 1.5 model for text-to-image generation. The launcher downloads the published Diffusers checkpoint and uses its bundled VAE. It follows the author's 25-step DPM-Solver++ example and uses the recommended negative prompt `nude, naked`.
+
+Generate a 512 × 512 image on A100 with [guidance 7.5](config.json).
 
 ```sh
-bash tianyi/models/protogen_x5_3/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/protogen_x5_3/bench.png
+bash tianyi/models/protogen_x5_3/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/bench.png
 ```
 
-The archived run loaded the published Diffusers components, including the bundled VAE, in FP16. It used the PNDM scheduler, 25 steps, guidance scale 7.5 and a CUDA generator for 512 × 512 images. [Published model](https://huggingface.co/darkstorm2150/Protogen_x5.3_Official_Release/tree/9c70c6edf4ed07460b9d6859d42340c3b9c22a83) · [Inference settings](config.json)
-
-Run all 100 GenEval prompts and score the outputs.
+Run the first 100 [GenEval prompts](../../../evaluation/geneval/README.md) with seeds 42 through 141. The score averages the single-object and two-object accuracies.
 
 ```sh
 python3 evaluation/geneval/evaluate.py --model protogen_x5_3
 ```
-
-The archived results give 78/80 correct single-object prompts and 10/20 correct two-object prompts. The mean of the two category accuracies is **0.7375**. [GenEval protocol](../../../evaluation/geneval/README.md)
