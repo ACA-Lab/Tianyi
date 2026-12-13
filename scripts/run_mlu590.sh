@@ -3689,7 +3689,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-klein-base-9b-nvfp4:/opt/ComfyUI-0.37:/workspace)
         shift
         ;;
-    --comfy-flux2-edit|--comfy-flux2-edit-native|--comfy-blitz-head-swap)
+    --comfy-sd15|--comfy-flux2-edit|--comfy-flux2-edit-native|--comfy-blitz-head-swap)
         deps=/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx
         if [ "$1" = --comfy-blitz-head-swap ]; then
             deps=/opt/tianyi/puffin/deps
