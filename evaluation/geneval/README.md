@@ -1331,6 +1331,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model linaqruf_anything_v3_0
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model orange_mixs_aom3a1b
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fuzzyhazel
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamshaper_8_comfy
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model rouwei_08
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pony_diffusion_v6_xl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fluxteus_v1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixel_party_xl
