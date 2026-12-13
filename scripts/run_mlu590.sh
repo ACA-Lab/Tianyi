@@ -4429,6 +4429,21 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/video-as-prompt/diffusers/src:/opt/tianyi/comfy-ltx098/deps:/workspace)
         shift
         ;;
+    --candle-ltx)
+        site=/torch/venv3/pytorch/lib/python3.12/site-packages
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python --device /dev/cambricon_gdr
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e LD_LIBRARY_PATH="$site/torch/lib:$site/torch_mlu/csrc/lib:$site/torch_mlu_ops/lib:/usr/local/neuware/lib64")
+        shift
+        ;;
+    --candle-ltx-score)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
+        shift
+        ;;
     --vbench-t2v-native-amt)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)

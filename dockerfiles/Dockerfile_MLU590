@@ -376,6 +376,35 @@ root=/opt/tianyi/hotshot
 tar -xzf /tmp/hotshot.tar.gz -C "$root" --strip-components=1 --wildcards '*/hotshot_xl' '*/LICENSE'
 INSTALL
 
+FROM ${MLU_BASE_IMAGE} AS candle_video_build
+COPY video-sources.env candle-video.lock /native/
+COPY candle_video_MLU590/ /native/
+RUN <<'BUILD'
+set -eu
+. /native/video-sources.env
+for component in rustc cargo rust-std; do
+    pkg="$component-1.98.1-x86_64-unknown-linux-gnu"
+    curl -fsSL --retry 3 "https://static.rust-lang.org/dist/$pkg.tar.xz" -o /tmp/rust.tar.xz
+    tar -xJf /tmp/rust.tar.xz -C /tmp
+    "/tmp/$pkg/install.sh" --prefix=/rust --disable-ldconfig
+done
+curl -fsSL --retry 3 "https://codeload.github.com/FerrisMind/candle-video/tar.gz/$CANDLE_VIDEO_REVISION" -o /tmp/candle-video.tgz
+curl -fsSL --retry 3 https://codeload.github.com/FerrisMind/candle/tar.gz/ae6d40a1c5d320a02cc21d3853d629aa7c6b7341 -o /tmp/candle.tgz
+sha256sum -c <<'SOURCES'
+95716eaad593ce6a3e996ff289cb7094404629103466d920626b6b19e5255edf  /tmp/candle-video.tgz
+cfa9b969546fbf4125593d0654810e32c90308cfb6e5ca9c3c56ad2b44637125  /tmp/candle.tgz
+SOURCES
+bash /native/build.sh
+# Host-only cuRAND reproduces Candle's seeded VAE noise without a CUDA device.
+cd /opt/tianyi/candle-video
+/torch/venv3/pytorch/bin/python -m pip install --no-cache-dir --no-deps --target . \
+    nvidia-curand-cu12==10.3.5.147 nvidia-cuda-runtime-cu12==12.4.127
+sha256sum -c <<'LIBRARIES'
+8774224f5b11a73b15d074a3fcce7327322c5c4cfdfd924d6a826779eec968fe  nvidia/cuda_runtime/lib/libcudart.so.12
+dab8074b610b82a863a42eceda788e9b08364b545bab948509306b48c46018cf  nvidia/curand/lib/libcurand.so.10
+LIBRARIES
+BUILD
+
 FROM ${MLU_BASE_IMAGE} AS trellis_gguf_build
 ADD --checksum=sha256:84a3654d2b3bbf775e632ce22e482310ff9b050c9b87325bd78802a9d2239bd3 \
     https://codeload.github.com/pwilkin/trellis.cpp/tar.gz/c0bed38c1578f7e36e3e50c8ff1e38fa0d47583f /tmp/trellis.cpp.tgz
@@ -4881,6 +4910,7 @@ RUN root=/opt/tianyi/hunyuanworld-panorama \
     && curl -fsSL --retry 3 "$source/hy3dworld/models/pano_generator.py" -o "$root/hy3dworld/models/pano_generator.py" \
     && curl -fsSL --retry 3 "$source/hy3dworld/models/pipelines.py" -o "$root/hy3dworld/models/pipelines.py"
 
+COPY --from=candle_video_build /opt/tianyi/candle-video /opt/tianyi/candle-video
 COPY --from=trellis_gguf_build /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
 
 RUN --mount=type=bind,source=flux2-iq4_MLU590.patch,target=/tmp/flux2-iq4.patch \

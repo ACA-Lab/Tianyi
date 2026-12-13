@@ -29,6 +29,7 @@ RUNTIMES = {
     "boreal_hl_v1": "--vbench-t2v",
     "calcuis_hyvid_fast_q4_0": "--vbench-t2v",
     "calcuis_ltxv_096_dev_f16": "--vbench-t2v",
+    "candle_ltx_video_098_2b": "--candle-ltx-score",
     "causvid": "--vbench-t2v",
     "cogvideox_disney_3000": "--vbench-cpu",
     "cogvideox_disney_4000": "--vbench-cpu",
