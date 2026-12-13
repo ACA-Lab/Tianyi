@@ -44,6 +44,8 @@ def main():
         )
     elif settings.get("vbench_i2v_split_time"):
         runtime = "--vbench-i2v-split-time"
+    elif settings.get("vbench_i2v_gather_5d"):
+        runtime = "--vbench-i2v-gather-5d"
     elif settings.get("vbench_i2v_gather"):
         runtime = "--vbench-i2v-gather"
     elif settings.get("vbench_i2v_legacy_resize"):

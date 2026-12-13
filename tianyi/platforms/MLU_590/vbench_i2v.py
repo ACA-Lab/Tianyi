@@ -68,7 +68,9 @@ def sample_grid(input, grid, *, align_corners, padding_mode):
             if input.ndim == 5:
                 return _sample_frames(input, grid)
             return grid_sample(input, grid.clamp(-1, 1), align_corners=True)
-        if os.environ.get("TIANYI_VBENCH_GATHER") == "1":
+        if os.environ.get("TIANYI_VBENCH_GATHER") == "1" or (
+            input.ndim == 5 and os.environ.get("TIANYI_VBENCH_GATHER_5D") == "1"
+        ):
             return _gather_border(input, grid)
         # Rescale the normalized grid so both conventions address the same pixels.
         scale = grid.new_tensor(
