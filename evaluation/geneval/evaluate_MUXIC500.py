@@ -344,6 +344,7 @@ def main():
             "lykon_anylora",
             "magical_mix_v2",
             "majicmix_realistic_v6",
+            "mann_e_dreams",
             "mf_base",
             "mgwr_cine_aesthetic",
             "mistoline_sdxl",

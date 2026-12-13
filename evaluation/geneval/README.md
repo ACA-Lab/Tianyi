@@ -1067,6 +1067,19 @@ as A100. The launcher detects edges from each reference at inference time.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_hed_v3
 ~~~
 
+[Mann-E Dreams](../../tianyi/platforms/MUXI_C500/mann_e_dreams/README.md) uses
+8 DPM-Solver++ steps with Karras sigmas, guidance 3 and CLIP skip 1 at 768 × 768.
+The first 100 prompts use CPU seeds 42–141 and an empty negative prompt.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mann_e_dreams
+~~~
+
+For an A100 comparison, run the same [inference module](../../tianyi/platforms/MUXI_C500/mann_e_dreams/infer.py)
+and [configuration](../../tianyi/platforms/MUXI_C500/mann_e_dreams/config.json) with
+Diffusers 0.36.0 and Transformers 4.51.3. The original A100 entry uses 50 Euler
+steps at 512 × 512 and guidance 7.5. Score both sets of images with the same CPU detector.
+
 [Animagine XL](../../tianyi/platforms/MUXI_C500/animagine_xl/README.md)
 uses 50 Euler ancestral steps and guidance 12. It generates 1024 × 1024 images
 for the first 100 prompts and scores them on CPU.
