@@ -371,6 +371,7 @@ def main():
             "ponpoke_flux2_klein_4b_text_encoder",
             "ponpoke_flux2_klein_9b_text_encoder",
             "openfree_flux_van_gogh",
+            "openfree_flux_winslow_homer",
             "openjourney",
             "openjourney_lora",
             "openjourney_v4",

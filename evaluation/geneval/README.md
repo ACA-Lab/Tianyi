@@ -1585,6 +1585,15 @@ scores the images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_van_gogh
 ```
 
+[FLUX Winslow Homer LoRA on C500](../../tianyi/platforms/MUXI_C500/openfree_flux_winslow_homer/README.md)
+uses the original 100 GenEval prompts and device seeds 42 through 141.
+The BF16 pipeline runs 20 steps at 512 × 512 with guidance 3.5. GenEval
+scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_winslow_homer
+```
+
 [How2Draw on C500](../../tianyi/platforms/MUXI_C500/glif_how2draw/README.md)
 uses the first 100 GenEval prompts without the `How2Draw` trigger, as on A100.
 The C500 generates one image per prompt with seeds 42–141. GenEval scores
