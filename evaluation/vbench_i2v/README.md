@@ -941,6 +941,28 @@ mean on CPU.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_lora_tear
 ```
 
+[Wan2.1 Fun InP 14B Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/wan21_fun_inp_14b_q4_k_m/README.md)
+animates the 15 reference images at 16 fps. The CPU evaluator reports
+`vbench_i2v_macro_mean_10_proxy_49f_1of5` for this 49-frame variant,
+one of the five available quantizations.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_fun_inp_14b_q4_k_m
+```
+
+To compare A100 and C500 with the same CPU judges, put each run's
+`inputs/`, `videos/` and `annotations.json` in a fresh directory and run
+this from the A100 checkout.
+
+```sh
+for run in a100 c500; do
+    TIANYI_OUTPUT_DIR="$PWD/outputs/wan21_fun_inp_14b_q4_k_m/$run" \
+        bash scripts/run_a100.sh a100-cu117-vbench-cpu \
+        python -m evaluation.vbench_i2v._score --device cpu --expected-frames 49 \
+        --metric-name vbench_i2v_macro_mean_10_proxy_49f_1of5
+done
+```
+
 [ChronoEdit 14B Q3_K_S on C500](../../tianyi/platforms/MUXI_C500/chronoedit_14b_q3_k_s/README.md)
 uses the 15 frozen VBench-I2V image and prompt pairs. The CPU scorer
 evaluates the five-frame clips at 5 fps.
