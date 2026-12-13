@@ -397,6 +397,7 @@ def main():
             "prithiv_flux_coloring_book",
             "prithiv_flux_fashion_hut",
             "prithiv_flux_logo_design",
+            "prithiv_flux_product_ad_backdrop",
             "prithiv_flux_retro_pixel",
             "prithiv_flux_ton618_epic_realism",
             "prithiv_flux_ton618_tarot",

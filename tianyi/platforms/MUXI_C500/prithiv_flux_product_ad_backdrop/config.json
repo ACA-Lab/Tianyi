@@ -1,0 +1,18 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "prithivMLmods/Flux-Product-Ad-Backdrop",
+    "revision": "028ca04740642eb5f844323f7ee8070a428e4ee9",
+    "filename": "Prod-Ad.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 768,
+    "height": 1024,
+    "num_inference_steps": 28,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  }
+}

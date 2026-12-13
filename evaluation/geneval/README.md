@@ -1711,6 +1711,17 @@ on both cards. The original A100 configuration uses 512 × 512.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_coloring_book
 ```
 
+### FLUX Product Ad Backdrop on C500
+
+[Product Ad Backdrop](../../tianyi/platforms/MUXI_C500/prithiv_flux_product_ad_backdrop/README.md)
+uses the first 100 prompts and scores the images on CPU. For the same
+comparison on A100, use the [BF16 pipeline and 768 × 1024 settings](../../tianyi/platforms/MUXI_C500/prithiv_flux_product_ad_backdrop/config.json).
+The archived A100 runner used FP16 at 1024 × 1024 with FP32 VAE decoding.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_product_ad_backdrop
+```
+
 ### FLUX Fashion Hut Modeling on C500
 
 The [Fashion Hut runner](../../tianyi/platforms/MUXI_C500/prithiv_flux_fashion_hut/README.md)
