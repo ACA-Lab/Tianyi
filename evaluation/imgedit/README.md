@@ -184,6 +184,14 @@ image and instruction using BF16 and FlashAttention 2.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_ssd_1b
 ```
 
+[LCM-LoRA for SSD-1B on C500](../../tianyi/platforms/MUXI_C500/lcm_lora_ssd_1b/README.md)
+uses the same 50 RGB inputs and device seeds 42–91 as A100. ImgEdit Judge
+scores the edits with the slow image processor, BF16 and FlashAttention 2.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_lora_ssd_1b
+```
+
 [IP-Adapter-Instruct on C500](../../tianyi/platforms/MUXI_C500/ip_adapter_instruct/README.md)
 runs 30 DDIM steps at 1024 × 1024 using device seeds 42–91.
 ImgEdit Judge scores all 50 edits with the same slow image processor as A100,

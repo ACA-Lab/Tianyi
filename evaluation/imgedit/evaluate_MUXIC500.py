@@ -78,6 +78,7 @@ def main(
         "lcm_lora_sdxl",
         "lcm_sdxl",
         "lcm_ssd_1b",
+        "lcm_lora_ssd_1b",
         "ip_adapter_instruct",
         "gpt_image_edit",
         "ic_custom",
@@ -193,6 +194,7 @@ def main(
             "instruct_cartoonizer",
             "lcm_sdxl",
             "lcm_ssd_1b",
+            "lcm_lora_ssd_1b",
             "ip_adapter_instruct",
             "idm_vton",
             "cat_tryoff_flux",
@@ -245,7 +247,11 @@ def main(
             or args.model == "lcm_lora_sd15"
         ):
             judge.append("--fast-processor")
-        if args.model in ("klein_background_remove_lora", "klein_outpaint_lora"):
+        if args.model in (
+            "klein_background_remove_lora",
+            "klein_outpaint_lora",
+            "lcm_lora_ssd_1b",
+        ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
@@ -280,6 +286,7 @@ if __name__ == "__main__":
             "instruct_cartoonizer": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "lcm_sdxl": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "lcm_ssd_1b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "lcm_lora_ssd_1b": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "ip_adapter_instruct": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "gpt_image_edit": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "ic_custom": "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
