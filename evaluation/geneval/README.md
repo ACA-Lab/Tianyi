@@ -26,3 +26,13 @@ python3 evaluation/geneval/evaluate_MLU590.py --model highrise_mix
 ```
 
 Build the [shared MLU590 image](../../dockerfiles/README.md#mlu590-images) before the first run. Results go to `outputs/<model>/geneval100-mlu590/`. Flex Redux also downloads its [COCO val2014 references](coco_val2014.jsonl).
+
+To evaluate Stable Diffusion 3.5 Large on all 553 prompts, run
+
+```bash
+python3 evaluation/geneval/evaluate_MLU590.py --model stable_diffusion_3_5_large --full
+```
+
+This run uses seeds 42–594 and averages the six category accuracies. Results go to
+`outputs/stable_diffusion_3_5_large/geneval553-mlu590/`. Rebuild the shared image
+if it predates `--full` so the color classifier uses the same GELU activation as A100.

@@ -40,12 +40,14 @@ def evaluate(model, directory, count, *, fixed_reference=None, prompt_suffix="")
     metadata = subprocess.check_output(
         [*scorer, "-c", read_prompts], env=env, text=True
     ).splitlines()
-    indices = config.get("geneval_rows", range(count))
+    indices = range(count) if count == 553 else config.get("geneval_rows", range(count))
     prompts = [json.loads(metadata[index]) for index in indices[:count]]
     if len(prompts) != count:
         raise ValueError(f"Expected {count} GenEval prompts, found {len(prompts)}")
 
     fixture = config.get("geneval_references")
+    if fixture and count == 553:
+        raise ValueError("The COCO reference set only covers 100 GenEval prompts")
     write_requests(
         directory,
         prompts,
@@ -75,6 +77,7 @@ def evaluate(model, directory, count, *, fixed_reference=None, prompt_suffix="")
             "evaluation.geneval._detect",
             "/outputs/images",
             "/outputs/geneval_results.jsonl",
+            *(["--clip-gelu"] if count == 553 else []),
         ]
     )
 
@@ -91,14 +94,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", type=Path, help="Parent directory for the run")
-    parser.add_argument("--smoke", action="store_true", help="Score the first prompt")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--smoke", action="store_true", help="Score the first prompt")
+    group.add_argument(
+        "--full", action="store_true", help="Score all 553 GenEval prompts"
+    )
     args = parser.parse_args()
     if not (MODELS / args.model / "run.sh").is_file():
         parser.error(f"Model {args.model!r} has no MLU590 inference entry")
 
     base = args.output_dir or Path("outputs") / args.model
-    directory = base / ("geneval-smoke-mlu590" if args.smoke else "geneval100-mlu590")
-    metrics = evaluate(args.model, directory, 1 if args.smoke else 100)
+    count = 1 if args.smoke else (553 if args.full else 100)
+    directory = base / (
+        "geneval-smoke-mlu590" if args.smoke else f"geneval{count}-mlu590"
+    )
+    metrics = evaluate(args.model, directory, count)
     print(
         f"GenEval ({metrics['geneval_records']} images): {metrics['geneval_overall']:.5f} · {directory}"
     )
