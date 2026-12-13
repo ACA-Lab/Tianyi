@@ -3657,13 +3657,20 @@ case "${1:-}" in
         runtime+=(-e PYTHONPATH="$deps:/opt/tianyi/ltx-audio/deps:/opt/tianyi/ooo-anima/deps:/opt/tianyi/anima/deps:/opt/ComfyUI-0.37:/workspace")
         shift
         ;;
-    --comfy-wan-quantstack)
-        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+    --comfy-wan-quantstack|--comfy-wan-quantstack-i2v)
+        comfy=/opt/ComfyUI-0.37
+        cnnl_tf32=0
+        if [ "$1" = --comfy-wan-quantstack-i2v ]; then
+            comfy=/opt/tianyi/quantstack/comfy
+            cnnl_tf32=1
+            runtime+=(-e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        fi
+        runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=0
-            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE="$cnnl_tf32"
+            -e TIANYI_COMFY_ROOT="$comfy"
             -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
-            -e PYTHONPATH=/opt/tianyi/video-encoder:/opt/tianyi/gguf017:/opt/tianyi/comfy-klein-base-9b-nvfp4:/opt/tianyi/ltx-audio/deps:/opt/tianyi/ooo-anima/deps:/opt/tianyi/anima/deps:/opt/ComfyUI-0.37:/workspace)
+            -e PYTHONPATH=/opt/tianyi/video-encoder:/opt/tianyi/gguf017:/opt/tianyi/comfy-klein-base-9b-nvfp4:/opt/tianyi/ltx-audio/deps:/opt/tianyi/ooo-anima/deps:/opt/tianyi/anima/deps:"$comfy":/workspace)
         shift
         ;;
     --comfy-sd35-gguf)
