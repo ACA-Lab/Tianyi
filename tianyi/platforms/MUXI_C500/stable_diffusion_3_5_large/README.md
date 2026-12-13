@@ -13,7 +13,15 @@ bash tianyi/platforms/MUXI_C500/stable_diffusion_3_5_large/run.sh \
 
 ## Evaluation
 
-The first 100 GenEval prompts scored **0.92500** on C500 and **0.90000** on A100 in the archived acceptance run. The full 553-prompt GenEval run scored **0.706315** on C500 and **0.705048** on A100. The archive also reports C500 CLIPScore means of **28.2480** on 1,632 PartiPrompts and **26.7097** on 5,000 COCO captions. [GenEval](../../../../evaluation/geneval/README.md) · [PartiPrompts](../../../../evaluation/partiprompts/README.md) · [COCO captions](../../../../evaluation/coco_caption/README.md)
+[GenEval](../../../../evaluation/geneval/README.md) scores the first 100 prompts
+by default. The C500 score was **0.925** and the A100 score was **0.900**.
+
+Rebuild the shared image before running `--full`. This scores all 553 prompts
+on C500 and uses OpenCLIP ViT-L/14 with GELU for color recognition. The mean
+across six categories was **0.706315** on C500 and **0.705048** on A100.
+
+C500 CLIPScore averaged **28.2480** on 1,632 [PartiPrompts](../../../../evaluation/partiprompts/README.md)
+and **26.7097** on 5,000 [COCO captions](../../../../evaluation/coco_caption/README.md).
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_large

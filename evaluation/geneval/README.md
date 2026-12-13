@@ -1498,7 +1498,12 @@ over the 80 single-object prompts and the 20 two-object prompts.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_dev
 ```
 
-Stable Diffusion 3.5 Large was accepted on the full 553-prompt set. Its full-run outputs are written to `outputs/stable_diffusion_3_5_large/geneval553_muxic500/`.
+[Stable Diffusion 3.5 Large](../../tianyi/platforms/MUXI_C500/stable_diffusion_3_5_large/README.md)
+uses 100 prompts by default. With `--full`, C500 generates and scores all 553
+prompts. GenEval averages accuracy across six categories. The two color
+categories use OpenCLIP 3.3.0 ViT-L/14 with GELU, as on A100.
+Add `--score-only` to reuse images in
+`outputs/stable_diffusion_3_5_large/geneval553_muxic500/`.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_large --full

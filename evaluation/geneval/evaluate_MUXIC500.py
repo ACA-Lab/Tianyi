@@ -920,6 +920,13 @@ def evaluate(
         "xlabs_flux_controlnet_depth_v3",
         "xynon_experimental12b",
     )
+    if model == "stable_diffusion_3_5_large" and count == 553:
+        # The full benchmark checks colors with the original OpenCLIP GELU model.
+        env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval-sd35:/opt/tianyi/geneval"
+        score_on_gpu = True
+        options = ["--device", "cuda", "--options", "force_quick_gelu=0"]
+    else:
+        options = ["--device", "cuda:0"] if score_on_gpu else []
     subprocess.run(
         [
             runner,
@@ -928,7 +935,7 @@ def evaluate(
             "evaluation.geneval._detect_MUXIC500",
             "/outputs/images",
             f"/outputs/{results}",
-            *(("--device", "cuda:0") if score_on_gpu else ()),
+            *options,
         ],
         env=env,
         check=True,
