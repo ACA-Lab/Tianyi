@@ -1,11 +1,12 @@
 --- a/comfy_kitchen/backends/eager/quantization.py
 +++ b/comfy_kitchen/backends/eager/quantization.py
-@@ -7,6 +7,8 @@
+@@ -7,6 +7,9 @@
  #   Licensed under the BSD 3-Clause License (see NOTICE file for details)
 
++import os
  import torch
 +
-+from tianyi.platforms.MLU_590.fp8 import narrow, widen
++from tianyi.platforms.MLU_590.fp8 import narrow, widen, widening_table
 
  from comfy_kitchen.backends._activations import apply_input_act as _apply_input_act
  from comfy_kitchen.backends._activations import apply_residual as _apply_residual
@@ -43,3 +44,10 @@
 
 
  def quantize_nvfp4(
+@@ -215 +225,5 @@
+-    total_scale = per_tensor_scale.to(output_type) * block_scales_unswizzled.to(output_type)
++    if qx.device.type == "mlu" and os.environ.get("TIANYI_MLU_LTX_NVFP4") == "1":
++        indices = block_scales_unswizzled.contiguous().view(torch.uint8).long()
++        table = widening_table(qx.device, output_type).unsqueeze(1)
++        block_scales_unswizzled = torch.nn.functional.embedding(indices, table).squeeze(-1)
++    total_scale = per_tensor_scale.to(output_type) * block_scales_unswizzled.to(output_type)

@@ -3761,11 +3761,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx098/deps:/opt/tianyi/comfy-ltx098:/workspace)
         shift
         ;;
-    --comfy-ltx-colorizer)
+    --comfy-ltx-colorizer|--comfy-ltx-nvfp4)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        if [ "$1" = --comfy-ltx-nvfp4 ]; then
+            runtime+=(-e TIANYI_MLU_LTX_NVFP4=1 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
+        fi
         shift
         ;;
     --bernini-r-s2v-inputs)
