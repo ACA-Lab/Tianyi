@@ -361,6 +361,17 @@ SD 1.5 DALLE-2 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd15_dalle2
 ~~~
 
+[Redshift Diffusion on MetaX C500](../../tianyi/platforms/MUXI_C500/redshift_diffusion/README.md)
+uses the 512 × 512 checkpoint, 100 original prompts and CPU seeds 42–141.
+To compare both platforms with the same CPU detector, copy the A100
+`images` directory to `outputs/redshift_diffusion/a100/` for the second command.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model redshift_diffusion
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model redshift_diffusion \
+  --score-only --output-dir outputs/redshift_diffusion/a100
+~~~
+
 Taiyi Stable Diffusion 1B Chinese-EN v0.1 uses the same 100 prompts and CPU seeds as A100.
 [Taiyi Stable Diffusion 1B Chinese-EN v0.1 inference](../../tianyi/platforms/MUXI_C500/taiyi_sd_1b_chinese_en/README.md)
 
