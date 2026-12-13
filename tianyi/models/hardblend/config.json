@@ -23,10 +23,10 @@
     "requires_safety_checker": false
   },
   "sampling": {
-    "generator_device": "cpu",
+    "generator_device": "cuda:0",
     "width": 512,
     "height": 512,
-    "num_inference_steps": 50,
+    "num_inference_steps": 25,
     "guidance_scale": 7.5,
     "negative_prompt": "",
     "num_images_per_prompt": 1,
