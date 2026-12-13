@@ -735,6 +735,25 @@ pass `--expected-frames 8` to `evaluation.vbench_i2v.evaluate`.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model sana_wm
 ```
 
+### Self-Forcing 2.1 I2V 1.3B F16 GGUF on C500
+
+The [C500 launcher](../../tianyi/platforms/MUXI_C500/self_forcing_21_i2v_f16/README.md)
+uses the same 15 VBench I2V inputs and seeds 42–56 as A100. Each clip has
+49 frames at 16 fps. The CPU judges report the mean of ten dimensions.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model self_forcing_21_i2v_f16
+```
+
+To compare both platforms on the same CPU, copy the A100 evaluation directory
+to `outputs/self_forcing_21_i2v_f16/vbench-i2v15` and rescore its `inputs/`,
+`videos/` and `annotations.json` with the C500 evaluator.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model self_forcing_21_i2v_f16 \
+    --score-only --output-dir outputs/self_forcing_21_i2v_f16/vbench-i2v15
+```
+
 ### SkyReels V2 VACE Q3_K_S on C500
 
 The evaluation checks each 49-frame clip from the 15 frozen image–prompt pairs
