@@ -681,6 +681,25 @@ A100 score was **0.657639**.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b_q4_k_m
 ```
 
+### Wan2.1 T2V 14B with LightX2V on C500
+
+Use the [C500 inference setup](../../tianyi/platforms/MUXI_C500/wan21_lightx2v_t2v_14b/README.md)
+to generate 15 clips from the original VBench prompts with seeds 42 through 56.
+The evaluator checks that each clip decodes to 81 frames and reports the mean
+of 16 VBench dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_lightx2v_t2v_14b
+```
+
+To compare the two platforms, score the A100 videos with the same CPU
+evaluator. Copy the A100 evaluation directory to the C500 host and run
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_lightx2v_t2v_14b \
+  --score-only --output-dir outputs/wan21_lightx2v_t2v_14b/vbench-t2v15
+```
+
 ### Wan2.1 VACE 14B Q6_K on C500
 
 Run the 15 frozen A100 prompts and seeds, check 81 decoded frames per clip,
