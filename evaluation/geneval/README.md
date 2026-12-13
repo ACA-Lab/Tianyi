@@ -1605,6 +1605,15 @@ A100. The C500 evaluator scores the generated images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_string_sandal
 ```
 
+[FLUX Paul Cézanne LoRA on C500](../../tianyi/platforms/MUXI_C500/openfree_flux_paul_cezanne/README.md)
+uses the first 100 prompts without adding the style trigger. Both platforms
+use BF16, 512 × 512 images, 20 steps, guidance 3.5 and device seeds 42–141.
+The CPU detector evaluates single-object and two-object prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_paul_cezanne
+```
+
 [FLUX Van Gogh LoRA on C500](../../tianyi/platforms/MUXI_C500/openfree_flux_van_gogh/README.md)
 uses the original 100 GenEval prompts and device seeds 42 through 141.
 The BF16 pipeline runs 20 steps at 512 × 512 with guidance 3.5. GenEval
