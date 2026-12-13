@@ -356,6 +356,17 @@ edits against the original instructions.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_background_remove_lora
 ```
 
+[Klein 4B Outpaint LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_outpaint_lora/README.md)
+fits each RGB input within 512 × 512 and uses the resulting dimensions
+for generation. The evaluation uses the original ImgEdit images without
+adding a green border.
+The trigger phrase is used only for generation. The judge scores all 50
+edits against the original instructions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_outpaint_lora
+```
+
 Run [FLUX.2 Klein Virtual Tryoff on C500](../../tianyi/platforms/MUXI_C500/klein_virtual_tryoff/README.md) with the same 768 × 1024 sampling settings as A100.
 
 ```sh
