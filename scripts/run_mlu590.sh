@@ -3813,6 +3813,16 @@ case "${1:-}" in
             -e TIANYI_MLU_LTX_INGREDIENTS=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
+    --lightx2v-wan-general)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e PLATFORM=cambricon_mlu -e DTYPE=BF16 -e SENSITIVE_LAYER_DTYPE=None
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache
+            -e PYTHONPATH=/opt/tianyi/lightx2v-wan:/opt/tianyi/diffusers-036:/opt/tianyi/gguf017:/opt/tianyi/lightx2v:/workspace)
+        shift
+        ;;
     --lightx2v|--lightx2v-wan|--lightx2v-wan-i2v|--lightx2v-wan-t2v)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-lightx2v --device "/dev/cambricon_ipcm$card"
             --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache)
