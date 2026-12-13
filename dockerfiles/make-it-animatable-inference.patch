@@ -1,0 +1,112 @@
+--- a/util/dataset_mixamo.py
++++ b/util/dataset_mixamo.py
+@@ -1,2 +1,4 @@
++from __future__ import annotations
++
+ import os
+ import random
+@@ -24,6 +26,4 @@
+ if __name__ == "__main__":
+     sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+-from util import blender_utils
+-from util.blender_utils import bpy as bpy
+ from util.utils import HiddenPrints, apply_transform, decompose_transform, quat_to_matrix, sample_mesh
+
+@@ -398,4 +398,6 @@
+
+ def get_kinematic_tree(bone_path: str, bone_idx_dict: dict[str, int]):
++    from util import blender_utils
++
+     assert os.path.isfile(bone_path), f"File not found: {bone_path}"
+     with HiddenPrints():
+@@ -409,5 +411,43 @@
+
+ TEMPLATE_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "../data/Mixamo/bones.fbx"))
+-KINEMATIC_TREE = get_kinematic_tree(TEMPLATE_PATH, BONES_IDX_DICT)
++
++# Tianyi uses the named Mixamo parent graph recorded in the A100 run.
++def get_standard_mixamo_tree():
++    parents = {
++        "Spine": "Hips",
++        "Spine1": "Spine",
++        "Spine2": "Spine1",
++        "Neck": "Spine2",
++        "Head": "Neck",
++    }
++    for side in ("Left", "Right"):
++        for names in (
++            ("Spine2", f"{side}Shoulder", f"{side}Arm", f"{side}ForeArm", f"{side}Hand"),
++            ("Hips", f"{side}UpLeg", f"{side}Leg", f"{side}Foot", f"{side}ToeBase"),
++        ):
++            parents.update(zip(names[1:], names))
++        for finger in ("Thumb", "Index", "Middle", "Ring", "Pinky"):
++            fingers = [f"{side}Hand{finger}{index}" for index in (1, 2, 3)]
++            parents.update(zip(fingers, [f"{side}Hand", *fingers[:2]]))
++
++    nodes = {}
++    joint_names = tuple(BONES_IDX_DICT)
++
++    def node(short):
++        if short not in nodes:
++            parent = node(parents[short]) if short in parents else None
++            name = MIXAMO_PREFIX + short
++            joint = Joint(name, BONES_IDX_DICT[name], parent, [], joint_names)
++            nodes[short] = joint
++            if parent is not None:
++                parent.children.append(joint)
++        return nodes[short]
++
++    for name in joint_names:
++        node(name.removeprefix(MIXAMO_PREFIX))
++    return nodes["Hips"]
++
++
++KINEMATIC_TREE = get_standard_mixamo_tree()
+ assert len(KINEMATIC_TREE) == len(MIXAMO_JOINTS)
+
+@@ -735,4 +775,6 @@
+ ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict[str, int], Joint]:
+     """char_id: required for cache"""
++    from util import blender_utils
++
+     armature_list = blender_utils.get_all_armature_obj()
+     assert len(armature_list) == 1, f"Armature number is not 1: {armature_list}"
+@@ -797,4 +839,7 @@
+         If `-1` in list, use the canonical frame.
+     """
++    from util import blender_utils
++    from util.blender_utils import bpy
++
+     char_id = os.path.splitext(os.path.basename(char_path))[0]
+     with HiddenPrints(enable=not verbose):
+@@ -925,4 +970,6 @@
+         train_with_val=False,
+     ):
++        from util import blender_utils
++
+         super().__init__()
+         assert os.path.isdir(data_dir), f"Invalid {data_dir=}"
+@@ -1148,4 +1195,6 @@
+
+ def seed_worker(worker_id: int):
++    from util import blender_utils
++
+     worker_seed = torch.initial_seed() % 2**32
+     np.random.seed(worker_seed)
+--- a/util/utils.py
++++ b/util/utils.py
+@@ -13,5 +13,4 @@
+ import torch.nn.functional as F
+ import trimesh
+-from pytorch3d.transforms import Transform3d
+
+ Tensor_or_Array = TypeVar("Tensor_or_Array", torch.Tensor, np.ndarray)
+@@ -1033,6 +1032,6 @@
+
+
+-def transform_gs(gs: torch.Tensor, transform: Transform3d):
+-    from pytorch3d.transforms import quaternion_raw_multiply
++def transform_gs(gs: torch.Tensor, transform: "Transform3d"):
++    from pytorch3d.transforms import Transform3d, quaternion_raw_multiply
+
+     gs = gs.clone()

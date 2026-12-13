@@ -2629,6 +2629,13 @@ case "${1:-}" in
             -e "PYTHONPATH=/opt/tianyi/wuli-qwen:/opt/tianyi/video-encoder:/opt/tianyi/diffusers-036:$packages:/workspace")
         shift
         ;;
+    --make-it-animatable)
+        source_dir=/opt/tianyi/make-it-animatable
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+            -e "PYTHONPATH=$workspace/tianyi/platforms/MLU_590/make_it_animatable:$source_dir:$source_dir/deps:$source_dir/puppeteer:$workspace")
+        shift
+        ;;
     --reactivegwm-sf3)
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

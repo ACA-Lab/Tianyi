@@ -4658,3 +4658,18 @@ RUN --mount=type=bind,source=lumina-next.env,target=/tmp/lumina-next.env \
     && ln -s /opt/tianyi/imgedit/diffusers* /opt/tianyi/svg-t2i/deps/fairscale* \
         /opt/tianyi/svg-t2i/deps/torchdiffeq* "$root/" \
     && PYTHONPATH="$root" "$MLU_PYTHON" -c 'import sys; sys.modules.update(apex=None, xformers=None); from lumina_next_t2i.utils.cli import inference'
+
+ARG MAKE_IT_ANIMATABLE_REVISION=edbe5b8ddda1cc4b45e54b8ccf383a264591de29
+ARG PUPPETEER_REVISION=1c0f9fc6ad209667a0ec5ceac9b59964938a8b51
+RUN --mount=type=bind,source=make-it-animatable-inference.patch,target=/tmp/make-it-animatable-inference.patch \
+    root=/opt/tianyi/make-it-animatable \
+    && source="Make-It-Animatable-$MAKE_IT_ANIMATABLE_REVISION" \
+    && mkdir -p "$root/puppeteer" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jasongzy/Make-It-Animatable/tar.gz/$MAKE_IT_ANIMATABLE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/model.py" "$source/models_ae.py" "$source/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/make-it-animatable-inference.patch \
+    && puppeteer="https://raw.githubusercontent.com/Seed3D/Puppeteer/$PUPPETEER_REVISION" \
+    && curl -fsSL --retry 3 "$puppeteer/skeleton/utils/eval_utils.py" -o "$root/puppeteer/eval_utils.py" \
+    && curl -fsSL --retry 3 "$puppeteer/LICENSE" -o "$root/puppeteer/LICENSE" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        timm==1.0.31 trimesh==4.4.1 einops==0.7.0
