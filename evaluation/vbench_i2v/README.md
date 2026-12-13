@@ -824,6 +824,23 @@ prompts. The ten-dimension proxy is scored on CPU.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_fusionx_vace_q6_k
 ```
 
+[Wan2.1 I2V FusionX Q6_K on C500](../../tianyi/platforms/MUXI_C500/wan21_i2v_fusionx_q6_k/README.md)
+uses all 15 image and prompt pairs with seeds 42–56. Each video has 121
+frames at 1024 × 576 and 24 fps. The CPU evaluator averages ten VBench
+dimensions, including camera motion.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_fusionx_q6_k
+```
+
+To compare both platforms on CPU, copy the A100 `vbench-i2v15` run with
+`inputs/`, `videos/` and `annotations.json` into the model’s output directory.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_fusionx_q6_k \
+  --score-only --output-dir outputs/wan21_i2v_fusionx_q6_k/vbench-i2v15
+```
+
 [LTX-2 Squish on C500](../../tianyi/platforms/MUXI_C500/ltx2_squish/README.md)
 generates 65 frames for each of the 15 VBench reference images and
 prompts. VBench scores all ten dimensions on CPU.
