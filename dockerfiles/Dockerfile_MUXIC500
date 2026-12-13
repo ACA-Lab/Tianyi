@@ -125,6 +125,10 @@ RUN root=/opt/tianyi/lbm && mkdir -p "$root" \
         pydantic==2.14.4 pydantic-core==2.50.5 annotated-types==0.8.0 \
         typing-extensions==4.16.0 typing-inspection==0.4.4
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sdxl029 \
+    diffusers==0.29.2 transformers==4.42.3 accelerate==0.32.0 peft==0.11.1 \
+    huggingface-hub==0.23.5 tokenizers==0.19.1 sentencepiece==0.2.0
+
 RUN python3 -m pip install --no-cache-dir --no-deps \
     --target /opt/tianyi/diffusers-0.32 diffusers==0.32.2 \
     && python3 -m pip install --no-cache-dir --no-deps \

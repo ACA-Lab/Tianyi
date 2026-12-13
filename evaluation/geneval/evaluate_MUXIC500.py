@@ -542,6 +542,7 @@ def main():
             "manojb_sd21_base",
             "ooo_anima",
             "evo_sdxl_jp",
+            "evo_ukiyoe",
             "biglove_klein_1_fp8",
             "klein_ghost_mannequin",
             "kandinsky_2_2_composite",

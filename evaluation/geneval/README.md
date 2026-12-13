@@ -43,6 +43,22 @@ two-object accuracies.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tanger_candace_lora
 ~~~
 
+[Evo-Ukiyoe v1](../../tianyi/platforms/MUXI_C500/evo_ukiyoe/README.md)
+uses the first 100 prompts without a style suffix. Both platforms use CPU
+seeds 42–141. The C500 evaluator runs Mask2Former on CPU and averages
+accuracy over the 80 single-object and 20 two-object prompts by category.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model evo_ukiyoe
+~~~
+
+To score the A100 images with the same detector, pass the A100 output directory.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model evo_ukiyoe \
+    --score-only --output-dir outputs/evo_ukiyoe/geneval100
+~~~
+
 [KappaNeuro Studio Ghibli Style](../../tianyi/platforms/MUXI_C500/kappaneuro_studio_ghibli_style/README.md)
 uses the first 100 GenEval prompts and CPU seeds 42–141. The C500 evaluator
 runs the detector on CPU and averages single-object and two-object accuracy.
