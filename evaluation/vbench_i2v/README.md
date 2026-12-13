@@ -899,3 +899,25 @@ has 49 frames and averages ten VBench I2V dimensions on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model pusa_v1
 ```
+
+### StableAnimator on C500
+
+StableAnimator uses the same 16 case-1 pose maps for each of the 15 reference
+images. The model uses FPS conditioning 7 and writes 16 frames at 8 fps.
+VBench scores all ten dimensions on CPU with the original annotations.
+[Inference setup](../../tianyi/platforms/MUXI_C500/stable_animator/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_animator
+```
+
+To compare both sets of clips with one CPU environment, run the following
+from the A100 checkout with both output directories available.
+
+```bash
+for run in vbench-i2v15 vbench-i2v15-muxic500; do
+    TIANYI_OUTPUT_DIR="$PWD/outputs/stable_animator/$run" \
+        bash scripts/run_a100.sh a100-cu117-vbench-cpu \
+        python -m evaluation.vbench_i2v._score --device cpu --expected-frames 16
+done
+```

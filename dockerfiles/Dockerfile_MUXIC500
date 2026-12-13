@@ -1205,6 +1205,18 @@ RUN root=/opt/tianyi/instantid \
         onnxruntime==1.18.0 albumentations==1.3.1 qudida==0.0.4 easydict==1.13 \
         prettytable==3.10.2 cloudpickle==3.1.2 coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==25.9.23
 
+ARG STABLE_ANIMATOR_REVISION=020e7f23a768410e0183ce943397d96a609f4ec1
+COPY stable-animator-model-paths.patch stable-animator-muxic500.patch /tmp/
+RUN root=/opt/tianyi/stable-animator && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Francis-Rings/StableAnimator/tar.gz/$STABLE_ANIMATOR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/animation' '*/LICENSE' \
+    && sed -i 's/\r$//' "$root"/animation/modules/face_model.py "$root"/animation/modules/attention_processor*.py \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stable-animator-model-paths.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stable-animator-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        facexlib==0.3.0 onnx==1.17.0 onnxruntime==1.20.1 filterpy==1.4.5 \
+    && rm /tmp/stable-animator-model-paths.patch /tmp/stable-animator-muxic500.patch
+
 ARG LYNX_REVISION=f98a55056b2c3c1dbfee0d9ae95046c2d812fdd3
 COPY lynx-a100.patch /tmp/lynx-a100.patch
 RUN root=/opt/tianyi/lynx && source="lynx-$LYNX_REVISION" \
