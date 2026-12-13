@@ -238,6 +238,22 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 \
 The C500 evaluator generates 49 frames per prompt and scores all 16 VBench
 dimensions on CPU.
 
+### CogVideoX-2B on C500
+
+[CogVideoX-2B](../../tianyi/platforms/MUXI_C500/zai_cogvideox_2b/README.md)
+generates one 49-frame clip at 8 fps per prompt with seeds 42–56.
+VBench scores all 16 dimensions on CPU and encodes background features
+one frame at a time.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model zai_cogvideox_2b
+```
+
+For an A100 comparison, temporarily set `"vbench_score_device": "cpu"`,
+`"vbench_background_frame_batch": 1` and `"vbench_decoded_frames": 49`
+in the [A100 configuration](../../tianyi/models/zai_cogvideox_2b/config.json),
+then run `python3 -m evaluation.vbench_t2v.evaluate --model zai_cogvideox_2b`.
+
 ### CogVideoX-5B on C500
 
 [CogVideoX-5B](../../tianyi/platforms/MUXI_C500/zai_cogvideox_5b/README.md)
