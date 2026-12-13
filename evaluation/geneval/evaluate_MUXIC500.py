@@ -503,6 +503,7 @@ def main():
             "shakker_film_portrait",
             "shakker_flux_add_details",
             "shakker_flux_antiblur",
+            "shakker_flux_creative_template",
             "shakker_flux_dark_fantasy",
             "shakker_flux_live_3d",
             "shakker_flux_vector_journey",

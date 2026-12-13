@@ -2726,3 +2726,15 @@ used 28 steps and guidance 3.5.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tryonlabs_flux_outfit_generator
 ```
+
+### Shakker FLUX One-Click Creative Template on MetaX C500
+
+[Creative Template](../../tianyi/platforms/MUXI_C500/shakker_flux_creative_template/README.md)
+adds the author's trigger sentence when generating each image. GenEval checks
+the objects in the original 100 prompts. With BF16, 24 steps and guidance 3.5
+at 960 × 1280, both A100 and C500 scored 74/80 on single objects and 11/20
+on pairs. The mean category accuracy was 0.7375 on each platform.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_creative_template
+```
