@@ -1,0 +1,43 @@
+--- a/inference/models/dit.py
++++ b/inference/models/dit.py
+@@ -23,5 +23,5 @@
+ def _attention(q, k, v, num_heads):
+     """Multi-head scaled-dot-product attention. Uses Flash-Attn 2 if installed."""
+-    if _FLASH_ATTN_2:
++    if _FLASH_ATTN_2 and q.device.type == "cuda":
+         q = rearrange(q, "b s (n d) -> b s n d", n=num_heads)
+         k = rearrange(k, "b s (n d) -> b s n d", n=num_heads)
+@@ -41,4 +41,7 @@
+
+ def sinusoidal_embedding_1d(dim, position):
++    # Preserve the original FP64 frequencies before casting back to BF16.
++    device = position.device
++    position = position.cpu()
+     sin = torch.outer(
+         position.type(torch.float64),
+@@ -46,5 +49,5 @@
+                                        device=position.device).div(dim // 2))
+     )
+-    return torch.cat([torch.cos(sin), torch.sin(sin)], dim=1).to(position.dtype)
++    return torch.cat([torch.cos(sin), torch.sin(sin)], dim=1).to(position.dtype).to(device)
+
+
+@@ -64,8 +67,10 @@
+
+ def _rope_apply(x, freqs, num_heads):
++    device = x.device
++    x = x.cpu()
+     x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
+     x_c = torch.view_as_complex(x.to(torch.float64).reshape(*x.shape[:-1], -1, 2))
+     x_out = torch.view_as_real(x_c * freqs).flatten(2)
+-    return x_out.to(x.dtype)
++    return x_out.to(x.dtype).to(device)
+
+
+@@ -280,5 +285,5 @@
+             self.freqs[1][:h].view(1, h, 1, -1).expand(f, h, w, -1),
+             self.freqs[2][:w].view(1, 1, w, -1).expand(f, h, w, -1),
+-        ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++        ], dim=-1).reshape(f * h * w, 1, -1)
+
+         for i, block in enumerate(self.blocks):

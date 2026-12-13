@@ -2629,6 +2629,15 @@ case "${1:-}" in
             -e "PYTHONPATH=/opt/tianyi/wuli-qwen:/opt/tianyi/video-encoder:/opt/tianyi/diffusers-036:$packages:/workspace")
         shift
         ;;
+    --reactivegwm-sf3)
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TMPDIR=/outputs
+            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+            -e PYTHONPATH=/opt/tianyi/video-encoder:/opt/tianyi/parquet19:/opt/tianyi/krea2-diffsynth/deps:/opt/tianyi/fashn-vton/deps:/opt/tianyi/wan-s2v-deps:/workspace)
+        shift
+        ;;
     --diffusion-as-shader)
         runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
