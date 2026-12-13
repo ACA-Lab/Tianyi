@@ -559,6 +559,7 @@ def main():
             "superhero_diffusion",
             "supermarionation",
             "taiyi_sd_xl_3_5b",
+            "tanger_candace_lora",
             "tencent_flux_mini",
             "timeless_diffusion",
             "toonimies_2_5d",

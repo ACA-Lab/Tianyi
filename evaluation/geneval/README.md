@@ -34,6 +34,15 @@ For a submission smoke test, `--smoke` runs the same generation and scoring step
 
 ## MUXI C500
 
+[Tanger Candace v5](../../tianyi/platforms/MUXI_C500/tanger_candace_lora/README.md)
+uses the same adapter file on A100 and C500. The evaluator runs the first 100
+prompts, scores the images on CPU and averages the single-object and
+two-object accuracies.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model tanger_candace_lora
+~~~
+
 [KappaNeuro Studio Ghibli Style](../../tianyi/platforms/MUXI_C500/kappaneuro_studio_ghibli_style/README.md)
 uses the first 100 GenEval prompts and CPU seeds 42–141. The C500 evaluator
 runs the detector on CPU and averages single-object and two-object accuracy.
