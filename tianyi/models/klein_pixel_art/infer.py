@@ -16,7 +16,7 @@ class Float32KleinDecoder(AutoencoderKLFlux2):
 
 
 @torch.no_grad()
-def load_pipeline(config):
+def load_pipeline(config, device="cuda"):
     base = snapshot_download(**config["checkpoint"])
     options = {"torch_dtype": torch.float16, "local_files_only": True}
     vae = Float32KleinDecoder.from_pretrained(base, subfolder="vae", **options)
@@ -29,7 +29,7 @@ def load_pipeline(config):
             up = adapter[name + ".lora_B.weight"]
             delta = up.float() @ down.float()
             weight.copy_(weight.float() + delta.reshape_as(weight))
-    pipe.to("cuda")
+    pipe.to(device)
     vae.float()
     return pipe
 
