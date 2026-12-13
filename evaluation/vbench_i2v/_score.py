@@ -58,7 +58,7 @@ def summarize(
     return {**scores, "dimension_sample_counts": counts}
 
 
-def main(device="cuda"):
+def main(device="cuda", *, clip_device=None):
     import torch
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -117,15 +117,25 @@ def main(device="cuda"):
             def build_full_info_json(self, *args, **kwargs):
                 return self.full_info_dir
 
-        evaluator = FrozenVBenchI2V(device, str(selected), str(work))
-        evaluator.evaluate(
-            str(videos),
-            name="vbench_i2v",
-            dimension_list=dimensions,
-            local=True,
-            resolution="1-1",
-        )
-    raw = json.loads((work / "vbench_i2v_eval_results.json").read_text())
+        def evaluate(target, names, name):
+            evaluator = FrozenVBenchI2V(target, str(selected), str(work))
+            evaluator.evaluate(
+                str(videos),
+                name=name,
+                dimension_list=names,
+                local=True,
+                resolution="1-1",
+            )
+            return json.loads((work / f"{name}_eval_results.json").read_text())
+
+        if clip_device is None:
+            raw = evaluate(device, dimensions, "vbench_i2v")
+        else:
+            clip = ("background_consistency", "aesthetic_quality")
+            other = tuple(key for key in dimensions if key not in clip)
+            raw = evaluate(device, other, "vbench_i2v")
+            raw.update(evaluate(clip_device, clip, "vbench_i2v_clip"))
+            (work / "vbench_i2v_eval_results.json").write_text(json.dumps(raw))
     metrics = {
         **summarize(raw, annotations, metric_name, dimensions),
         "decodable_rate": 1.0,

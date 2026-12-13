@@ -4753,3 +4753,17 @@ RUN --mount=type=bind,source=moviigen_MLU590.patch,target=/tmp/moviigen.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         easydict==1.13 ftfy==6.3.1 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
     && rm /tmp/moviigen.tgz
+
+ARG OMNIWEAVING_REVISION=8a741ab251939eff1f0ee25f3de59fbf7b8ac3fe
+RUN --mount=type=bind,source=omniweaving_MLU590.patch,target=/tmp/omniweaving.patch \
+    root=/opt/tianyi/omniweaving && source="OmniWeaving-$OMNIWEAVING_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 180 "https://codeload.github.com/Tencent-Hunyuan/OmniWeaving/tar.gz/$OMNIWEAVING_REVISION" -o /tmp/omniweaving.tgz \
+    && echo 'a1e7b31f1de8adb63276e3e9ac624e89f21f81d50f8364237972bbb06f6bfc01  /tmp/omniweaving.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/omniweaving.tgz -C "$root" --strip-components=1 \
+        "$source/hyvideo" "$source/generate.py" "$source/License.txt" "$source/Notice.txt" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/omniweaving.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.57.1 diffusers==0.36.0 peft==0.17.0 huggingface-hub==0.34.0 loguru==0.7.3 \
+        qwen-vl-utils==0.0.8 imageio==2.37.4 imageio-ffmpeg==0.6.0 decord==0.6.0 numpy==1.26.4 \
+        pillow==12.3.0 einops==0.8.2 safetensors==0.8.0 tokenizers==0.22.1 accelerate==1.15.0 opencv-python==4.11.0.86 \
+    && rm /tmp/omniweaving.tgz

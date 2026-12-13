@@ -3819,6 +3819,14 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --omniweaving)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
+            -e RANK=0 -e LOCAL_RANK=0 -e WORLD_SIZE=1 -e MASTER_ADDR=127.0.0.1 -e MASTER_PORT=29629
+            -e GLOO_SOCKET_IFNAME=lo -e NCCL_SOCKET_IFNAME=lo -e OMP_NUM_THREADS=8
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/omniweaving/deps:/opt/tianyi/omniweaving:/workspace)
+        shift
+        ;;
     --cogvideo-sat)
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e MPLCONFIGDIR=/tmp/matplotlib
@@ -4283,12 +4291,14 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32|--vbench-i2v-split-time)
+    --vbench-i2v-clip|--vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32|--vbench-i2v-split-time)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB
             -e TIANYI_VBENCH_DISABLE_CUSTOM_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
-        if [ "$1" = --vbench-i2v-legacy-resize ]; then
+        if [ "$1" = --vbench-i2v-clip ]; then
+            runtime+=(-e TIANYI_VBENCH_I2V_CLIP=1 -e TIANYI_VBENCH_LEGACY_RESIZE=1)
+        elif [ "$1" = --vbench-i2v-legacy-resize ]; then
             runtime+=(-e TIANYI_VBENCH_LEGACY_RESIZE=1)
         elif [ "$1" = --vbench-i2v-split-time ]; then
             runtime+=(-e TIANYI_VBENCH_SPLIT_TIME=1)

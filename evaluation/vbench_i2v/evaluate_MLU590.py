@@ -34,7 +34,9 @@ def main():
     if memory := settings.get("vbench_i2v_amt_memory_mib"):
         env["TIANYI_VBENCH_AMT_MEMORY_MIB"] = str(memory)
     runtime = "--vbench"
-    if settings.get("vbench_i2v_cpu"):
+    if args.model == "hy_omniweaving":
+        runtime = "--vbench-i2v-clip"
+    elif settings.get("vbench_i2v_cpu"):
         runtime = "--vbench-cpu"
     elif settings.get("vbench_i2v_split_time"):
         runtime = "--vbench-i2v-split-time"

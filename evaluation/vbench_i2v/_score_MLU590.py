@@ -29,4 +29,7 @@ if __name__ == "__main__":
             from tianyi.platforms.MLU_590.torchvision_resize import use_archived_resize
 
             use_archived_resize()
-        main("mlu:0")
+        if os.environ.get("TIANYI_VBENCH_I2V_CLIP") == "1":
+            main("cpu", clip_device="mlu:0")
+        else:
+            main("mlu:0")

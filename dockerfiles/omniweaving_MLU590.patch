@@ -1,0 +1,26 @@
+--- a/generate.py
++++ b/generate.py
+@@ -27,0 +28,5 @@
++from torch_mlu.utils import gpu_migration
++from tianyi.platforms.MLU_590.precision import set_precision
++
++torch.backends.cuda.matmul.allow_tf32 = False
++set_precision()
+@@ -234,6 +239,2 @@
+-    if args.group_offloading is None:
+-        # Auto-detect based on offloading config
+-        offloading_config = HunyuanVideo_1_5_Pipeline.get_offloading_config()
+-        enable_group_offloading = offloading_config['enable_group_offloading']
+-    else:
+-        enable_group_offloading = args.group_offloading
++    # Keep the four-block groups used by the A100 run on larger cards.
++    enable_group_offloading = True if args.group_offloading is None else args.group_offloading
+--- a/hyvideo/models/autoencoders/hunyuanvideo_15_vae.py
++++ b/hyvideo/models/autoencoders/hunyuanvideo_15_vae.py
+@@ -728,0 +729 @@
++        decoded_tiles = decoded_tiles.contiguous()
+--- a/hyvideo/pipelines/hunyuan_video_pipeline.py
++++ b/hyvideo/pipelines/hunyuan_video_pipeline.py
+@@ -2105 +2105 @@
+-                'onload_device': torch.device('cuda'),
++                'onload_device': torch.device('mlu'),
