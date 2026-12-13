@@ -2528,6 +2528,12 @@ case "${1:-}" in
         runtime=(-e TORCH_DEVICE_BACKEND_AUTOLOAD=0 -e PYTHONPATH=/opt/tianyi/imgedit-slow:/workspace)
         shift
         ;;
+    --diroverflo-klein)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/klein-lora:/opt/tianyi/qwen-image-sequential:/workspace)
+        shift
+        ;;
     --klein-9b-native)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0

@@ -1291,6 +1291,10 @@ RUN root=/opt/tianyi/qwen-image-sequential \
         | tar -xz --strip-components=2 -C "$root" --wildcards '*/src/diffusers' \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" accelerate==1.13.0
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/klein-lora \
+        transformers==5.19.0 tokenizers==0.23.3 huggingface-hub==1.33.0 \
+        peft==0.21.2 regex==2026.9.29 accelerate==1.10.1
+
 ARG LONGCAT_VIDEO_REVISION=6b3f4b8582a8bc3f20f795735f5383716c4ba794
 RUN <<'INSTALL'
 set -e
