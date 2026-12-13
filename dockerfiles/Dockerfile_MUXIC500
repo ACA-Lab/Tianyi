@@ -3841,3 +3841,16 @@ RUN root=/opt/tianyi/musev \
         opencv-python-headless==4.10.0.84 moviepy==1.0.3 proglog==0.1.10 decorator==4.4.2 \
         imageio==2.35.1 imageio-ffmpeg==0.6.0 av==12.3.0 webp==0.3.0 cffi==1.17.1 pycparser==2.22 \
         scikit-image==0.25.2 lazy-loader==0.5 decord==0.6.0
+
+# MACA samples the VAE posterior in contiguous order.
+COPY model-sources.env sd35-canny-tokenizers.patch sd35-canny-muxic500.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/sd35-native && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Stability-AI/sd3.5/tar.gz/$SD35_NATIVE_REVISION" -o /tmp/sd35.tgz \
+    && tar xzf /tmp/sd35.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE-CODE' '*/sd3_infer.py' '*/sd3_impls.py' '*/other_impls.py' '*/mmditx.py' '*/dit_embedder.py' \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/sd35-canny-tokenizers.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/sd35-canny-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" fire==0.7.1 termcolor==2.5.0 opencv-python-headless==4.9.0.80 \
+    && PYTHONPATH="$root:/opt/tianyi/transformers-4.57" python3 -c 'from sd3_infer import SD3Inferencer' \
+    && rm /tmp/model-sources.env /tmp/sd35.tgz /tmp/sd35-canny-tokenizers.patch /tmp/sd35-canny-muxic500.patch

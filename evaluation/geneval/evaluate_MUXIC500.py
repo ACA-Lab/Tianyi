@@ -16,6 +16,7 @@ from evaluation.geneval.evaluate import (
 
 COCO_REFERENCES = {
     "mistoline_sdxl": "coco_val2014.jsonl",
+    "sd35_large_canny": "coco_val2014.jsonl",
     "xinsir_depth_sdxl": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_canny_v3": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_depth_v3": "coco_val2014.jsonl",
@@ -581,6 +582,7 @@ def main():
             "jayn7_z_image_turbo_q4_k_s",
             "unsloth_z_image_turbo_q4_k_m",
             "vantage_z_image_turbo_q4_k_m",
+            "sd35_large_canny",
             "sd35_large_q4_0",
             "sd35_linear_red_light",
             "sd35_medium_q4_k_m",
@@ -633,6 +635,20 @@ def main():
     )
     metrics = evaluate(args.model, output, count=count, score_only=args.score_only)
     print(json.dumps(metrics))
+
+
+def request_files(model, output):
+    if model != "sd35_large_canny":
+        yield "requests.jsonl"
+        return
+
+    # The Canny VAE draws from the process RNG before the sampler sets its seed.
+    # The reference run started a new process every 25 images.
+    lines = (output / "requests.jsonl").read_text().splitlines(keepends=True)
+    for start in range(0, len(lines), 25):
+        part = output / f"requests-{start:03d}.jsonl"
+        part.write_text("".join(lines[start : start + 25]))
+        yield part.name
 
 
 def evaluate(
@@ -701,9 +717,10 @@ def evaluate(
                 env=env,
                 check=True,
             )
-        subprocess.run(
-            [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
-        )
+        for name in request_files(model, output):
+            subprocess.run(
+                [launcher, "--requests", f"/outputs/{name}"], env=env, check=True
+            )
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (

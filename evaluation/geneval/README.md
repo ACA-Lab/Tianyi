@@ -2414,3 +2414,15 @@ on C500 and **0.875** on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model apple_sdxl_base_cuda
 ```
+
+### SD3.5 Large Canny ControlNet on MetaX C500
+
+[SD3.5 Canny](../../tianyi/platforms/MUXI_C500/sd35_large_canny/README.md)
+uses the [matched COCO val2014 images](coco_val2014.jsonl). The evaluator
+starts four consecutive runs of 25 prompts to match the A100 benchmark.
+Each run samples the reference latents before setting the denoising seeds.
+The CPU detector scores all 100 outputs together.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_canny
+```
