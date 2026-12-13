@@ -616,6 +616,15 @@ ChilloutMix uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chilloutmix
 ~~~
 
+[Ekmix Diffusion](../../tianyi/platforms/MUXI_C500/ekmix_diffusion/README.md)
+uses the first 100 prompts with CPU seeds 42–141 and 50 DDIM steps. The
+CPU detector scores the 80 single-object and 20 two-object prompts separately.
+GenEval reports the mean of the two accuracies.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ekmix_diffusion
+~~~
+
 [ChilloutMix (windwhinny)](../../tianyi/platforms/MUXI_C500/chilloutmix_windwhinny/README.md)
 uses the first 100 prompts with CPU seeds 42–141. The CPU detector accepted
 79/80 single-object prompts on each platform and 10/20 two-object prompts

@@ -137,6 +137,7 @@ def main():
             "duchaiten_aiart",
             "replicant_v3_0",
             "genshin_landscape_diffusion",
+            "ekmix_diffusion",
             "chilloutmix_windwhinny",
             "chilloutmix",
             "cosmos",
