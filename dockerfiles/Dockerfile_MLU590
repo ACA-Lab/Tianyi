@@ -4767,3 +4767,13 @@ RUN --mount=type=bind,source=omniweaving_MLU590.patch,target=/tmp/omniweaving.pa
         qwen-vl-utils==0.0.8 imageio==2.37.4 imageio-ffmpeg==0.6.0 decord==0.6.0 numpy==1.26.4 \
         pillow==12.3.0 einops==0.8.2 safetensors==0.8.0 tokenizers==0.22.1 accelerate==1.15.0 opencv-python==4.11.0.86 \
     && rm /tmp/omniweaving.tgz
+
+ARG FD_LOSS_REVISION=5c03b8112fec8b9432631e4ce053c0d918cc24bc
+RUN root=/opt/tianyi/fd-loss && source="FD-Loss-$FD_LOSS_REVISION" && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Jiawei-Yang/FD-Loss/tar.gz/$FD_LOSS_REVISION" -o /tmp/fd-loss.tgz \
+    && echo '61b4b2492d37278ef207c9b07d105758e1b91dc929d30492e2a1f759d2f890d0  /tmp/fd-loss.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/fd-loss.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/models/commons.py" \
+        "$source/models/denoiser_jit.py" "$source/models/jit.py" "$source/utils/sampling_util.py" \
+    && touch "$root/models/__init__.py" "$root/utils/__init__.py" \
+    && sed -i 's/"cuda"/"mlu"/g' "$root/utils/sampling_util.py" \
+    && rm /tmp/fd-loss.tgz

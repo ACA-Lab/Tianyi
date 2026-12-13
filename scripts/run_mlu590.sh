@@ -1568,6 +1568,12 @@ case "${1:-}" in
             -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 -e PYTHONPATH=/opt/tianyi/digit/deps:/opt/tianyi/digit:/workspace)
         shift
         ;;
+    --jit-b-fd-sim)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/fd-loss:/workspace -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1)
+        shift
+        ;;
     --pixnerd)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/pixnerd/deps:/opt/tianyi/pixnerd:/workspace
