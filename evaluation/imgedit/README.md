@@ -347,6 +347,15 @@ Run [FLUX.2 Klein Base 9B on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model flux2_klein_base_9b_edit
 ```
 
+[Klein 4B Background Remove LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_background_remove_lora/README.md)
+passes the full RGB image to Klein. The pipeline chooses the output size.
+The trigger phrase is used only for generation. The judge scores all 50
+edits against the original instructions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_background_remove_lora
+```
+
 Run [FLUX.2 Klein Virtual Tryoff on C500](../../tianyi/platforms/MUXI_C500/klein_virtual_tryoff/README.md) with the same 768 × 1024 sampling settings as A100.
 
 ```sh

@@ -59,6 +59,7 @@ def main(
         "flux2_klein_base_4b_nvfp4_edit",
         "flux2_klein_base_9b_edit",
         "flux2_klein_base_9b_nvfp4_edit",
+        "klein_background_remove_lora",
         "klein_virtual_tryoff",
         "klein_blueprint_wireframe",
         "klein_spritesheet_lora",
@@ -193,6 +194,7 @@ def main(
             "lcm_ssd_1b",
             "ip_adapter_instruct",
             "idm_vton",
+            "klein_background_remove_lora",
             "leon_klein_9b_matching_pose",
             "quantstack_kontext_gguf",
             "vantage_qwen_image_edit_2511_gguf",
@@ -240,6 +242,8 @@ def main(
             or args.model == "lcm_lora_sd15"
         ):
             judge.append("--fast-processor")
+        if args.model == "klein_background_remove_lora":
+            env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
             env["TIANYI_MUXI_PYTHONPATH"] = pythonpath
@@ -305,6 +309,7 @@ if __name__ == "__main__":
             "flux2_klein_base_4b_nvfp4_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_klein_base_9b_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_klein_base_9b_nvfp4_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "klein_background_remove_lora": "/opt/tianyi/imgedit-judge",
             "klein_virtual_tryoff": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "klein_blueprint_wireframe": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "klein_spritesheet_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
