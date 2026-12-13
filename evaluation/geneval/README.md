@@ -1865,6 +1865,22 @@ The original A100 loader uses FP16 with FP32 VAE decoding. For a matched
 [A100 run](#comparing-the-same-inference-entry-on-a100), set
 `model=flux_lite_8b` to use the same single-card BF16 pipeline on both hosts.
 
+### FLUX Ghibli Cartoon LoRA
+
+[FLUX Ghibli Cartoon](../../tianyi/platforms/MUXI_C500/strangerzone_flux_ghibli_cartoon/README.md)
+uses the first 100 prompts without a style prefix. The CPU detector scored
+80/80 single-object images on both cards and 17/20 two-object images on
+A100 versus 18/20 on C500. Mean category accuracy was 0.925 and 0.950.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_ghibli_cartoon
+~~~
+
+The original A100 entry uses 28 steps at 1024 × 1024 with FP16 and FP32
+VAE decoding. To repeat the [paired run](#comparing-the-same-inference-entry-on-a100),
+set `model=strangerzone_flux_ghibli_cartoon` on both hosts. This runs the
+same BF16 pipeline at 1280 × 832 with 30 steps and guidance 3.5.
+
 ### Comparing the same inference entry on A100
 
 For models that link to this section, set `model` to the directory name

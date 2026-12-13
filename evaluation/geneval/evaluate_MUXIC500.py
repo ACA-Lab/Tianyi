@@ -418,6 +418,7 @@ def main():
             "strangerzone_flux_animex_v2",
             "strangerzone_flux_cute_3d_kawaii",
             "strangerzone_flux_ghibli_art",
+            "strangerzone_flux_ghibli_cartoon",
             "strangerzone_flux_icon_kit",
             "strangerzone_flux_isometric_3d",
             "strangerzone_flux_midjourney_mix",
