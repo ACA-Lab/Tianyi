@@ -4821,3 +4821,11 @@ RUN root=/opt/tianyi/lingbot-world-v2 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         ftfy==6.3.1 imageio==2.37.4 imageio-ffmpeg==0.6.0 easydict==1.13 \
     && rm -rf "$root/.git" /tmp/lingbot-world-v2-a100.patch /tmp/lingbot-world-v2_MLU590.patch
+
+COPY ltx23-dev-fp8_MLU590.patch /tmp/
+RUN root=/opt/tianyi/ltx23-dev-fp8 \
+    && cp -a /opt/ComfyUI-0.37 "$root" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ltx23-dev-fp8_MLU590.patch \
+    && ln -s /opt/tianyi/wan22-a14b-int8/sentencepiece* /opt/tianyi/wan22-a14b-int8/tokenizers* \
+        /opt/tianyi/wan22-a14b-int8/numpy* "$root/" \
+    && ln -s /opt/ComfyUI-LTX/custom_nodes/LTXVideo "$root/custom_nodes/Lightricks-ComfyUI-LTXVideo"

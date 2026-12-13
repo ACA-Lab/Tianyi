@@ -3764,6 +3764,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/int8-fast/ComfyUI:/opt/tianyi/int8-fast:/workspace)
         shift
         ;;
+    --comfy-ltx-dev-fp8)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TIANYI_COMFY_ROOT=/opt/tianyi/ltx23-dev-fp8
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/ltx-audio/deps:/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx:/opt/tianyi/ltx23-dev-fp8:/workspace)
+        shift
+        ;;
     --comfy-ltx-control)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-comfy-ltx --device "/dev/cambricon_ipcm$card" -e TIANYI_MLU_LTX_CONTROL=1)
         shift
