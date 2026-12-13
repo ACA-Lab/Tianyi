@@ -9,7 +9,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(4)
     checkpoint = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
@@ -23,7 +23,7 @@ def load_pipeline(config):
     pipe.scheduler = FlowMatchEulerDiscreteScheduler.from_config(
         pipe.scheduler.config, shift=config["scheduler_shift"]
     )
-    return pipe.to("cuda:0")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
