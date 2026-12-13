@@ -2298,6 +2298,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/asasr:/opt/tianyi/krea2-raw:/opt/tianyi/div2k-dat:/workspace)
         shift
         ;;
+    --pixal3d)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ATTN_BACKEND=flash_attn -e SPARSE_CONV_BACKEND=flex_gemm
+            -e HOME=/hf-cache -e FLEX_GEMM_AUTOTUNE_CACHE_PATH=/tmp/pixal3d-tuning.json
+            -e PYTHONPATH=/opt/tianyi/pixal3d:/opt/tianyi/bonsai-gemlite/deps:/opt/tianyi/zero123:/workspace)
+        shift
+        ;;
     --trellis2-gguf)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             --entrypoint /torch/venv3/pytorch/bin/python
