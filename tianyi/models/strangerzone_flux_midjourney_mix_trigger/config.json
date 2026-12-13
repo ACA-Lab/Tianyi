@@ -1,0 +1,19 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "strangerzonehf/Flux-Midjourney-Mix-LoRA",
+    "revision": "7403da5790dc799ac5343faf74b26d25dafc4c88",
+    "filename": "midjourney-mix.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 768,
+    "height": 1024,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "num_images_per_prompt": 1,
+    "max_sequence_length": 512,
+    "negative_prompt": ""
+  },
+  "prompt_prefix": "midjourney mix, "
+}
