@@ -1276,7 +1276,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelcascade128
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model replicant_test01
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_3_5_medium_turbo
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_perturbed_attention_guidance
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_characters
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_derrida
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model realistic_skin_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model portrait_plus
@@ -1586,6 +1585,16 @@ the 80 single-object prompts and the 20 two-object prompts.
 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_medium
+```
+
+[TrinArt Characters 19.2M](../../tianyi/platforms/MUXI_C500/trinart_characters/README.md)
+uses all 553 prompts for the full benchmark. Both commands use seeds 42–594.
+GenEval averages the six category accuracies. The C500 scorer uses OpenCLIP
+ViT-L/14 with GELU for the two color categories, matching A100.
+
+```sh
+python3 evaluation/geneval/evaluate.py --model trinart_characters --full
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_characters --full
 ```
 
 [Stable Diffusion 3.5 Large](../../tianyi/platforms/MUXI_C500/stable_diffusion_3_5_large/README.md)

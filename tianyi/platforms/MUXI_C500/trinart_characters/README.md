@@ -12,8 +12,14 @@ node. Run these commands from the repository root.
 bash tianyi/platforms/MUXI_C500/trinart_characters/run.sh \
   --prompt 'an illustration of a musician holding a violin' --seed 42 \
   --output /outputs/trinart_characters/sample.png
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_characters
 ```
 
-The [GenEval evaluation](../../../../evaluation/geneval/README.md) generates
-100 images with seeds 42–141 and scores object presence and count.
+For the full [GenEval benchmark](../../../../evaluation/geneval/README.md),
+generate one image per prompt with seeds 42–594 and score all six categories.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model trinart_characters --full
+```
+
+Results are saved in `outputs/trinart_characters/geneval553_muxic500/`.
+Add `--score-only` to score the same images again.

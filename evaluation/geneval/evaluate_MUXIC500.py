@@ -1,4 +1,4 @@
-"""Evaluate the frozen GenEval100 prompts with MetaX C500 inference."""
+"""Evaluate GenEval prompts with MetaX C500 inference."""
 
 import argparse
 import json
@@ -934,7 +934,7 @@ def evaluate(
         "xlabs_flux_controlnet_depth_v3",
         "xynon_experimental12b",
     )
-    if model == "stable_diffusion_3_5_large" and count == 553:
+    if count == 553 and model in ("stable_diffusion_3_5_large", "trinart_characters"):
         # The full benchmark checks colors with the original OpenCLIP GELU model.
         env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval-sd35:/opt/tianyi/geneval"
         score_on_gpu = True
