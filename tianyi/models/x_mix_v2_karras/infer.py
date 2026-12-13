@@ -91,7 +91,14 @@ def generate(
 
 
 def main(device="cuda:0"):
-    load = partial(load_pipeline, scheduler_class=LMSDiscreteScheduler, device=device)
+    def load(config):
+        pipe = load_pipeline(
+            config, scheduler_class=LMSDiscreteScheduler, device=device
+        )
+        # The last VAE residual block can overflow in FP16 at 1024 × 1024.
+        pipe.vae.float()
+        return pipe
+
     run_cli(load, Path(__file__).with_name("config.json"), __doc__, generate=generate)
 
 
