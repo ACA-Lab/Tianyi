@@ -14,6 +14,17 @@ MobileWan uses the archived [50-prompt subset](fixtures50.json), with seeds 42 t
 
 ## MetaX C500
 
+[Bernini-R 1.3B](../../tianyi/platforms/MUXI_C500/bernini_r_1_3b/README.md)
+generates 33 frames at 832 × 480 and 16 fps for each of the 15 prompts.
+The CPU judges score all 16 dimensions and process background features
+one frame at a time. For the same scoring setup on A100, set
+`"vbench_score_device": "cpu"` and `"vbench_background_frame_batch": 1`
+in its [configuration](../../tianyi/models/bernini_r_1_3b/config.json).
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model bernini_r_1_3b
+```
+
 [Bernini-R GGUF Q4_K_M](../../tianyi/platforms/MUXI_C500/bernini_r_gguf_q4_k_m/README.md)
 generates 33 frames per clip. The CPU scorer uses the same 15 prompts,
 seeds and 16 dimensions as the A100 evaluation.
