@@ -125,6 +125,7 @@ FRAMES = {
     "wan22_fun_a14b_reward_loras": 81,
     "wan22_vace_fun_a14b": 81,
     "zai_cogvideox_15_5b": 81,
+    "zai_cogvideox_5b": 49,
     "zeroscope_v2_576w": 24,
 }
 
@@ -188,6 +189,7 @@ METRICS = {
     "wan22_scat_t2v": "vbench_macro_mean_16d_proxy_15x1",
     "wan22_t2v_a14b_q4_k_m": "vbench_macro_mean_16",
     "wan22_vace_fun_a14b": "vbench_macro_mean_16",
+    "zai_cogvideox_5b": "vbench_macro_mean_16",
 }
 
 
@@ -275,6 +277,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan21_t2v_1_3b_q4_0",
         "wan22_fun_a14b_reward_loras",
         "wan22_vace_fun_a14b",
+        "zai_cogvideox_5b",
     }
     wan = model == "wan21_t2v_1_3b"
     framewise_background = wan or model in METRICS
