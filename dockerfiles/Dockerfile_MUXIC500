@@ -538,6 +538,14 @@ RUN source=https://raw.githubusercontent.com/nftblackmagic/catvton-flux/59dd1653
 
 COPY diffree-c500.patch model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
+    && target=/opt/tianyi/sd35-small \
+    && url="https://raw.githubusercontent.com/kpsss34/ComfyUI-kpsss34/$SD35_SMALL_REV" \
+    && mkdir -p "$target" \
+    && curl -fsSL "$url/pipeline_stable_diffusion_3_S.py" -o "$target/pipeline_stable_diffusion_3_S.py" \
+    && curl -fsSL "$url/LICENSE.txt" -o "$target/LICENSE.txt" \
+    && PYTHONPATH="$target:/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/transformers-4.51:/opt/tianyi/diffusers-0.36" python3 -c 'from pipeline_stable_diffusion_3_S import StableDiffusion3SPipeline'
+
+RUN . /tmp/model-sources.env \
     && mkdir -p /opt/tianyi/controlnet-tile \
     && curl -fsSL "https://raw.githubusercontent.com/huggingface/diffusers/$TILE_DIFFUSERS_REV/examples/community/stable_diffusion_controlnet_img2img.py" \
         -o /opt/tianyi/controlnet-tile/stable_diffusion_controlnet_img2img.py \

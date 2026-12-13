@@ -1480,6 +1480,15 @@ them on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_linear_red_light
 ```
 
+[Stable Diffusion 3.5 Small Preview 1 on C500](../../tianyi/platforms/MUXI_C500/sd35_small_preview1/README.md)
+uses the first 100 prompts and runs the detector on CPU. For a matched
+A100 comparison, use BF16 and the [768 × 768 sampling settings](../../tianyi/platforms/MUXI_C500/sd35_small_preview1/config.json).
+The original A100 runner uses FP16 at 1024 × 1024.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_small_preview1
+```
+
 [Stable Diffusion 3.5 Medium Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/sd35_medium_q4_k_m/README.md) uses one card for generation and scoring. Set `MUXI_RENDER_DEVICE` and `HF_TOKEN` for the gated CLIP-G and VAE weights.
 
 ```sh
