@@ -55,6 +55,7 @@ def main():
             "ltx_video_098_13b_distilled",
             "ltx_10eros",
             "ltx_10eros_v1_gguf",
+            "ltx_10eros_v1_split",
             "ltxv_095_q3_k_s",
             "ltxv_096_distilled_q4_k_m",
             "ltxv_097_dev_q4_k_m",
@@ -140,6 +141,7 @@ def main():
         or {
             "livetalk": 81,
             "ltx2_squish": 65,
+            "ltx_10eros_v1_split": 33,
             "ltxv_097_distilled_q4_k_m": 97,
             "magref_wan21_i2v_q6_k": 17,
             "remade_crane_up": 49,
@@ -179,6 +181,7 @@ def main():
         "ltx2_squish",
         "ltx_10eros",
         "ltx_10eros_v1_gguf",
+        "ltx_10eros_v1_split",
         "ltxv_097_dev_q4_k_m",
         "ltxv_097_distilled_q4_k_m",
         "magref_wan21_i2v_q6_k",
