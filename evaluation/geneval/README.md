@@ -1823,6 +1823,43 @@ seeds on both platforms. The C500 evaluator scores on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
 ```
 
+### Anything F222 Elysium
+
+[Anything F222 Elysium](../../tianyi/platforms/MUXI_C500/anything_f222_elysium/README.md)
+uses 20 Euler steps, guidance 7 and a 512 × 768 canvas. The CPU detector
+scores the first 100 GenEval prompts. Both prompts use the penultimate
+CLIP layer, equivalent to WebUI's CLIP skip 2.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_f222_elysium
+~~~
+
+The original A100 entry uses 50 DDIM steps at 512 × 512. For the author's
+settings, use the comparison commands below with `model=anything_f222_elysium`.
+
+### Comparing the same inference entry on A100
+
+For models that link to this section, set `model` to the directory name
+on both hosts. Copy `requests.jsonl` and `images/*/metadata.jsonl` from
+`outputs/$model/geneval100_muxic500/` to a fresh `outputs/$model/a100/`
+directory on the A100 host. Keep the subdirectories and run the same
+inference module in the A100 image.
+
+~~~sh
+model=anything_f222_elysium
+TIANYI_OUTPUT_DIR="$PWD/outputs/$model/a100" bash scripts/run_a100.sh a100-cu124-py310 \
+  python3 -m "tianyi.platforms.MUXI_C500.$model.infer" --requests /outputs/requests.jsonl
+~~~
+
+Copy the A100 output directory back to the C500 host and score both sets
+of images with the same CPU detector.
+
+~~~sh
+model=anything_f222_elysium
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model "$model" \
+  --score-only --output-dir "outputs/$model/a100"
+~~~
+
 ### Diffusion-DPO SDXL
 
 [Diffusion-DPO SDXL](../../tianyi/platforms/MUXI_C500/dpo_sdxl_text2image_v1/README.md)
