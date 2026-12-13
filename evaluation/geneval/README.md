@@ -1540,6 +1540,15 @@ over the 80 single-object prompts and the 20 two-object prompts.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hidream_i1_dev
 ```
 
+[Stable Diffusion 3.5 Medium](../../tianyi/platforms/MUXI_C500/stable_diffusion_3_5_medium/README.md)
+uses the first 100 prompts with device seeds 42–141. Set `HF_TOKEN` for the
+gated weights. GenEval runs Mask2Former on CPU and averages accuracy over
+the 80 single-object prompts and the 20 two-object prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_medium
+```
+
 [Stable Diffusion 3.5 Large](../../tianyi/platforms/MUXI_C500/stable_diffusion_3_5_large/README.md)
 uses 100 prompts by default. With `--full`, C500 generates and scores all 553
 prompts. GenEval averages accuracy across six categories. The two color

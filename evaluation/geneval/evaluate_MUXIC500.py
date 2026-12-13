@@ -525,6 +525,7 @@ def main():
             "ssd_1b_anime_v2",
             "stable_cascade",
             "stable_diffusion_3_5_large",
+            "stable_diffusion_3_5_medium",
             "small_sd",
             "spark_chroma_preview",
             "apple_sd14_cuda",
