@@ -991,6 +991,16 @@ ChenkinNoob XL v0.2 uses the same 100 prompts and GPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chenkinnoob_xl_v0_2
 ~~~
 
+[NoobAI XL 1.1](../../tianyi/platforms/MUXI_C500/noobai_xl_1_1/README.md)
+generates illustrations with Euler a at 832 × 1216, 30 steps and guidance 6.
+GenEval scores the first 100 prompts on CPU with seeds 42–141 and an empty
+negative prompt. For comparison, use the same [sampling settings](../../tianyi/platforms/MUXI_C500/noobai_xl_1_1/config.json)
+on A100. The original A100 runner uses 512 × 512, 50 steps and guidance 7.5.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model noobai_xl_1_1
+~~~
+
 MergeStove 2.5D uses the same 100 prompts and CPU seeds as A100.
 [MergeStove 2.5D inference](../../tianyi/platforms/MUXI_C500/mergestove_2_5d/README.md)
 

@@ -69,6 +69,7 @@ def main():
             "mergestove_2_5d",
             "chenkinnoob_xl_v0_1",
             "chenkinnoob_xl_v0_2",
+            "noobai_xl_1_1",
             "semi_real_mix",
             "ambientmix",
             "photon_v1",
