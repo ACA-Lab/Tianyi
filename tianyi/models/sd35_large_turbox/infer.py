@@ -9,12 +9,12 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device=None):
     source = snapshot_download(**config["checkpoint"])
     pipe = StableDiffusion3Pipeline.from_pretrained(
         source, torch_dtype=torch.float16, local_files_only=True
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     pipe.vae.enable_tiling()
     return pipe
 
