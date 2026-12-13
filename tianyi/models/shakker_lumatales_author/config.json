@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "Shakker-Labs/Lumatales-FL",
+    "revision": "8a07771494f995f4a39dd8afde023012195217a5",
+    "filename": "Lumatales.safetensors"
+  },
+  "lora_scale": 0.9,
+  "prompt_prefix": "gushirensheng\\(style\\), ",
+  "sampling": {
+    "generator_device": "cpu",
+    "num_inference_steps": 24,
+    "guidance_scale": 3.5,
+    "width": 800,
+    "height": 1920
+  }
+}
