@@ -113,6 +113,7 @@ def main():
             "nextstep_1_large",
             "nitro_diffusion",
             "mo_di_diffusion",
+            "ghibli_characters_flux_lora",
             "ghibli_diffusion",
             "glif_how2draw",
             "elden_ring_diffusion",

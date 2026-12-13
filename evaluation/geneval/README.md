@@ -2447,6 +2447,46 @@ The mean of the two category accuracies was **0.8** on both platforms.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lumina_mgpt_2
 ```
 
+### Ghibli Characters FLUX LoRA on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/ghibli_characters_flux_lora/README.md)
+uses the author's 30 steps at 1024 × 768 with BF16 and guidance 3.5.
+GenEval keeps the first 100 prompts unchanged and uses device seeds
+42–141. The CPU detector scores 80 single-object and 20 two-object
+prompts. The overall score averages the two category accuracies.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ghibli_characters_flux_lora
+~~~
+
+The A100 model defaults to 20 steps at 512 × 512. For a matched run,
+use the A100 runtime with the same 30-step configuration and shared
+FLUX loader. Run from the repository root on the A100 host.
+
+~~~sh
+export TIANYI_OUTPUT_DIR="$PWD/outputs/ghibli-a100"
+python3 - <<'PY'
+import os
+from pathlib import Path
+from evaluation.geneval.evaluate import load_prompts, write_requests
+
+output = Path(os.environ["TIANYI_OUTPUT_DIR"])
+output.mkdir(parents=True, exist_ok=True)
+write_requests(output, load_prompts(100))
+PY
+bash scripts/run_a100.sh a100-cu124-py310 python3 -m \
+  tianyi.platforms.MUXI_C500.ghibli_characters_flux_lora.infer \
+  --requests /outputs/requests.jsonl
+~~~
+
+On the MetaX host, point the same CPU detector at the A100 output
+directory, including its image metadata.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 \
+  --model ghibli_characters_flux_lora --score-only --output-dir outputs/ghibli-a100
+~~~
+
 ### Jovie MJ5 FLUX LoRA on C500
 
 The [Jovie MJ5 runner](../../tianyi/platforms/MUXI_C500/jovie_flux_mj5/README.md)
