@@ -11,7 +11,7 @@ from tianyi.models.autoencoder import Float32Decoder
 from tianyi.models.modelscope_files import download_files
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     source = json.loads(Path(__file__).with_suffix(".json").read_text())
     base = download_files(**source)
     vae = Float32Decoder.from_pretrained(
@@ -29,4 +29,4 @@ def load_pipeline(config):
     pipe.load_lora_weights(adapter.parent, weight_name=adapter.name)
     pipe.scheduler = PNDMScheduler.from_config(config["scheduler"])
     pipe.vae.float()
-    return pipe.to("cuda:0")
+    return pipe.to(device)

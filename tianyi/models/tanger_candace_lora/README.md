@@ -7,4 +7,4 @@ bash tianyi/models/tanger_candace_lora/run.sh --prompt 'a watercolor of a castle
 python3 evaluation/geneval/evaluate.py --model tanger_candace_lora
 ```
 
-Run `M002003-t2i-13` recorded **0.6375** on GenEval100 for the collection. The separate A100 validation names the Candace file and records its checksum. The GenEval log identifies the collection without recording the selected file.
+The A100 run with Candace v5 at weight 1.0 scored **0.65625** on GenEval100. The earlier collection score of 0.6375 did not identify the adapter used.
