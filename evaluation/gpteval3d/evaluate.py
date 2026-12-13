@@ -11,14 +11,14 @@ ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = "https://raw.githubusercontent.com/3DTopia/GPTEval3D/0bd0630464be1779008d85310b810d677a4d598f/data/tournament-v0/prompts.json"
 
 
-def requests():
+def requests(seed=1457):
     with urlopen(PROMPTS, timeout=60) as response:
         prompts = json.load(response)
     indices = Path(__file__).with_name("prompt_indices.txt").read_text().splitlines()
     return [
         {
             "prompt": prompts[int(index)],
-            "seed": 1457,
+            "seed": seed,
             "output": f"/outputs/gpteval3d_tournament_v0_{int(index):03d}",
         }
         for index in indices

@@ -108,6 +108,10 @@ FROM scratch AS triposf_source
 ADD --checksum=sha256:67ebdf0628401876afce68d9cb971b0913b46d219f2bd4cd5f3a376c014ebd71 \
     https://codeload.github.com/VAST-AI-Research/TripoSF/tar.gz/b97b749aa5726fb64ceec359a4ef8e61e79279c7 /triposf.tgz
 
+FROM scratch AS threedtopia_source
+ADD --checksum=sha256:45aecdda877aa675f77bb860b87f2f1aa8a01c868a7ad7844fd010883412b4e9 \
+    https://codeload.github.com/3DTopia/3DTopia/tar.gz/be8562d3c8b548d09b1fdb78c526fcf9b9497ca9 /3dtopia.tgz
+
 FROM scratch AS triposr_source
 ADD --checksum=sha256:bcb414550dcfcb9f5ea6a7b9c12f2bbff889f5b4a564a493178393360d9034ec \
     https://codeload.github.com/VAST-AI-Research/TripoSR/tar.gz/107cefdc244c39106fa830359024f6a2f1c78871 /triposr.tgz
@@ -2431,6 +2435,8 @@ RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-
     --mount=type=bind,from=triposf_source,source=/triposf.tgz,target=/tmp/triposf.tgz \
     --mount=type=bind,source=triposf-seed.patch,target=/tmp/triposf-seed.patch \
     --mount=type=bind,source=triposf_MLU590.patch,target=/tmp/triposf_MLU590.patch \
+    --mount=type=bind,from=threedtopia_source,source=/3dtopia.tgz,target=/tmp/3dtopia.tgz \
+    --mount=type=bind,source=3dtopia-stage1_MLU590.patch,target=/tmp/3dtopia.patch \
     --mount=type=bind,from=triposr_source,source=/triposr.tgz,target=/tmp/triposr.tgz \
     --mount=type=bind,source=triposr-inference.patch,target=/tmp/triposr-inference.patch \
     --mount=type=bind,from=human3r_source,source=/human3r.tgz,target=/tmp/human3r.tgz \
@@ -2513,6 +2519,13 @@ RUN --mount=type=bind,from=nitro_e_source,source=/nitro-e.tgz,target=/tmp/nitro-
         open3d==0.19.0 trimesh==4.5.3 remotezip==0.12.3 dash==2.18.2 \
         dash-core-components==2.0.0 dash-html-components==2.0.0 dash-table==5.0.0 \
         configargparse==1.7.1 pyquaternion==0.9.9 retrying==1.4.2 plotly==5.24.1 \
+    && root=/opt/tianyi/3dtopia && mkdir -p "$root" \
+    && tar -xzf /tmp/3dtopia.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/LICENSE' '*/sample_stage1.py' '*/configs' '*/assets/sample_data/pose' \
+        '*/ldm' '*/model' '*/module' '*/utility' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/3dtopia.patch \
+    && sed -i '/^import wandb$/d; /^    def validation_step(self, batch, batch_idx):$/a\        import wandb' \
+        "$root/ldm/models/diffusion/ddpm.py" "$root/model/triplane_vae.py" \
     && root=/opt/tianyi/triposr && mkdir -p "$root" \
     && tar -xzf /tmp/triposr.tgz -C "$root" --strip-components=1 --wildcards '*/tsr' '*/LICENSE' \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/triposr-inference.patch \
