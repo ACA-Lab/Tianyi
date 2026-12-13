@@ -985,6 +985,16 @@ AmbientMix uses the same 100 prompts and GPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ambientmix
 ~~~
 
+[SD Anime Futuristic Armor](../../tianyi/platforms/MUXI_C500/sd_anime_futuristic_armor/README.md)
+uses the same 5,000-step training checkpoint as A100. It generates one image
+for each of the first 100 prompts with 20 DDIM steps and device seeds 42–141.
+Mask2Former runs on CPU. The score averages the success rates of the 80
+single-object and 20 two-object prompts.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd_anime_futuristic_armor
+~~~
+
 SemiRealMix uses the same 100 prompts and CPU seeds as A100.
 [SemiRealMix inference](../../tianyi/platforms/MUXI_C500/semi_real_mix/README.md)
 

@@ -471,6 +471,7 @@ def main():
             "sdxl_perturbed_attention_guidance",
             "segmind_vega_rt",
             "silicon29",
+            "sd_anime_futuristic_armor",
             "sd_vae_ft_ema_original",
             "sd_vae_ft_mse_original",
             "sdxl_base_0_9",
