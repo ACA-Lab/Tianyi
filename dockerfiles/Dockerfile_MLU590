@@ -4851,3 +4851,11 @@ RUN root=/opt/tianyi/game-editing \
         | tar xz -C "$root" --strip-components=2 \
             "$source/LICENSE" "$source/diffsynth" "$source/examples/wanvideo/model_inference" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/game-editing_MLU590.patch
+
+ARG HUNYUANWORLD_PANORAMA_REVISION=57fa9f3a79eae1079c279968cdb9d82c75fa7c86
+RUN root=/opt/tianyi/hunyuanworld-panorama \
+    && source="https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanWorld-1.0/$HUNYUANWORLD_PANORAMA_REVISION" \
+    && mkdir -p "$root/hy3dworld/models" \
+    && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE" \
+    && curl -fsSL --retry 3 "$source/hy3dworld/models/pano_generator.py" -o "$root/hy3dworld/models/pano_generator.py" \
+    && curl -fsSL --retry 3 "$source/hy3dworld/models/pipelines.py" -o "$root/hy3dworld/models/pipelines.py"

@@ -994,6 +994,17 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imagereward:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --hunyuanworld-panorama)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/hunyuanworld-panorama:/workspace)
+        shift
+        ;;
+    --hunyuanworld-clip)
+        devices=()
+        runtime=(-e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES= -e OMP_NUM_THREADS=4 -e PYTHONPATH=/workspace)
+        shift
+        ;;
     --clip-cpu)
         runtime=(-e CUDA_VISIBLE_DEVICES= -e MLU_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
             -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
