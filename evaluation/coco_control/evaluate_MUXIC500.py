@@ -19,6 +19,7 @@ def main():
             "sd_controlnet_canny_coco25",
             "sd_controlnet_depth_coco25",
             "sd_controlnet_hed_coco25",
+            "sd_controlnet_mlsd_coco25",
             "sd_controlnet_normal_coco25",
             "sd_controlnet_openpose_coco25",
             "sd_controlnet_scribble_coco25",
@@ -58,6 +59,13 @@ def main():
         # Match the DPT and CLIP processors used in the reference runs.
         env["TIANYI_MUXI_PYTHONPATH"] = (
             "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/sd15-controlnet:/opt/tianyi/transformers-4.51"
+        )
+    elif settings["coco_condition"] == "mlsd":
+        env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
+        env["PYTORCH_ENABLE_SAME_RAND_A100"] = "1"
+        env["TIANYI_MUXI_PYTHONPATH"] = (
+            "/opt/tianyi/qwen-edit-sdpa:/opt/tianyi/sd15-controlnet:"
+            "/opt/tianyi/transformers-4.51:/opt/tianyi/controlnet-aux010"
         )
     elif settings["coco_condition"] == "segmentation":
         env["TIANYI_MUXI_PYTHONPATH"] = (

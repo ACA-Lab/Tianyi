@@ -99,6 +99,18 @@ estimates from the same model. Flat backgrounds can dominate the score.
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_normal_coco25
 ```
 
+### SD 1.5 ControlNet MLSD
+
+[ControlNet MLSD on C500](../../tianyi/platforms/MUXI_C500/sd_controlnet_mlsd_coco25/README.md)
+uses the [MLSD detector](https://huggingface.co/lllyasviel/Annotators/tree/982e7edaec38759d914a963c48c4726685de7d96)
+in FP32 on the same 25 COCO photos and their generated images.
+Pixels above 128 count as lines. The mean line F1 with a two-pixel tolerance
+was 0.419696 on C500 and 0.418434 on A100.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_mlsd_coco25
+```
+
 ### Learned edge detectors
 
 The evaluator downloads the [annotator weights](https://huggingface.co/lllyasviel/Annotators/tree/982e7edaec38759d914a963c48c4726685de7d96) and runs the same detector on the source and output images on C500. It counts grayscale values above 128 as foreground and computes edge F1 with a two-pixel tolerance. The final score is the mean over the 25 photos.
