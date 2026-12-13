@@ -1822,6 +1822,17 @@ uses the first 100 GenEval prompts unchanged on both platforms, with seeds
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_isometric_3d
 ```
 
+[Shakker FLUX Vector Journey on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_vector_journey/README.md)
+adds the author's trigger phrase during generation. The BF16 pipeline
+fuses the adapter at strength 1.0 and generates 768 × 1024 images in 24
+steps with guidance 3.5. GenEval checks the objects in the original 100
+prompts on CPU.
+To score existing images in the default output directory, run
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_vector_journey --score-only
+```
+
 [FLUX Sketch Smudge on C500](../../tianyi/platforms/MUXI_C500/strangerzone_flux_sketch_smudge/README.md)
 uses the same 100 prompts and seeds as A100. The evaluator leaves out the
 example's trigger phrase and scores the images on CPU. The final score

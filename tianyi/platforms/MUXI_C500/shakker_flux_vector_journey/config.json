@@ -1,0 +1,16 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "Shakker-Labs/FLUX.1-dev-LoRA-Vector-Journey",
+    "revision": "69d86c16cd87008cd1c4c15ba8a6307375672539",
+    "filename": "FLUX-dev-lora-Vector-Journey.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "width": 768,
+    "height": 1024,
+    "num_inference_steps": 24,
+    "guidance_scale": 3.5
+  },
+  "lora_scale": 1.0
+}
