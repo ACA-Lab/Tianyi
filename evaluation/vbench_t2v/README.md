@@ -68,6 +68,17 @@ and `"vbench_background_frame_batch": 1` in the
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model contentv_8b
 ```
 
+[Motion Consistency Model](../../tianyi/platforms/MUXI_C500/motion_consistency_model/README.md)
+uses the same 15 prompts and CPU seeds as A100. Each clip has 16 frames
+at 7 fps. To run the same 16 VBench judges on CPU for both platforms, set
+`"vbench_score_device": "cpu"` in the
+[A100 configuration](../../tianyi/models/motion_consistency_model/config.json)
+for the comparison.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model motion_consistency_model
+```
+
 [VDO Animov 512x](../../tianyi/platforms/MUXI_C500/vdo_animov_512x/README.md)
 generates eight frames at 8 fps for each of the 15 original prompts.
 C500 scores all 16 dimensions on CPU and encodes background features
