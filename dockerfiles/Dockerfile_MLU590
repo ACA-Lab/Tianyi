@@ -4841,3 +4841,13 @@ RUN . /tmp/joyai-echo-gguf.env \
     && curl -fsSL --retry 3 "https://codeload.github.com/RealRebelAI/ComfyUI_JoyAI_Echo_GGUF_Nodes/tar.gz/$JOYAI_ECHO_GGUF_NODES_REVISION" | tar -xz -C "$plugin" --strip-components=1 \
     && curl -fsSL --retry 3 "https://codeload.github.com/jlucasmcrell/joyai-echo-multishot-patch/tar.gz/$JOYAI_ECHO_MULTISHOT_REVISION" | tar -xz -C "$plugin" --strip-components=1 \
     && patch --fuzz=0 -p1 -d "$plugin" < /tmp/joyai-echo-surgical_MLU590.patch
+
+ARG GAME_EDITING_REVISION=38351f63180a6f89bd51918859aa8a4d7580347f
+COPY game-editing_MLU590.patch /tmp/
+RUN root=/opt/tianyi/game-editing \
+    && source="AlayaRenderer-$GAME_EDITING_REVISION/game_editing" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AlayaLab/AlayaRenderer/tar.gz/$GAME_EDITING_REVISION" \
+        | tar xz -C "$root" --strip-components=2 \
+            "$source/LICENSE" "$source/diffsynth" "$source/examples/wanvideo/model_inference" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/game-editing_MLU590.patch

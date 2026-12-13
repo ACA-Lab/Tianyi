@@ -1,0 +1,56 @@
+--- a/examples/wanvideo/model_inference/inference_gbuffer_caption.py
++++ b/examples/wanvideo/model_inference/inference_gbuffer_caption.py
+@@ -130 +130,4 @@
+-    from diffsynth.utils.data import save_video, VideoData
++    from tianyi.platforms.MLU_590.game_editing.video import load_video, save_video
++    from tianyi.platforms.MLU_590.precision import set_precision
++    set_precision()
++    sys.modules["xformers"] = None
+@@ -146 +149,2 @@
+-        torch_dtype=torch.bfloat16, device="cuda",
++        torch_dtype=torch.bfloat16, device="mlu:0",
++        tokenizer_config=ModelConfig(os.path.join(args.base, "models/Wan-AI/Wan2.1-T2V-1.3B/google/umt5-xxl")),
+@@ -164 +168 @@
+-        gbuffer_videos.append(VideoData(path).raw_data())
++        gbuffer_videos.append(load_video(path))
+@@ -204 +208 @@
+-            timestep = timestep.unsqueeze(0).to(dtype=pipe.torch_dtype, device="cuda")
++            timestep = timestep.unsqueeze(0).to(dtype=pipe.torch_dtype, device="mlu:0")
+@@ -215 +219 @@
+-        video = pipe.vae.decode(inputs_shared["latents"], device="cuda", tiled=tiled, tile_size=tile_size, tile_stride=tile_stride)
++        video = pipe.vae.decode(inputs_shared["latents"], device="mlu:0", tiled=tiled, tile_size=tile_size, tile_stride=tile_stride)
+--- a/diffsynth/models/wan_video_dit.py
++++ b/diffsynth/models/wan_video_dit.py
+@@ -29 +29 @@
+-    if compatibility_mode:
++    if compatibility_mode or q.device.type == "mlu":
+@@ -68,0 +69,3 @@
++    # Keep the original double-precision embedding and rotary math on CPU.
++    device = position.device
++    position = position.cpu()
+@@ -72 +75 @@
+-    return x.to(position.dtype)
++    return x.to(device=device, dtype=position.dtype)
+@@ -92,0 +96,2 @@
++    device = x.device
++    x = x.cpu()
+@@ -98 +103 @@
+-    return x_out.to(x.dtype)
++    return x_out.to(device=device, dtype=x.dtype)
+--- a/diffsynth/pipelines/wan_video.py
++++ b/diffsynth/pipelines/wan_video.py
+@@ -1280 +1280 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1).cpu()
+--- a/diffsynth/diffusion/training_module.py
++++ b/diffsynth/diffusion/training_module.py
+@@ -4 +3,0 @@
+-from peft import LoraConfig, inject_adapter_in_model
+@@ -33,0 +33 @@
++        from peft import LoraConfig, inject_adapter_in_model
+--- a/diffsynth/core/loader/config.py
++++ b/diffsynth/core/loader/config.py
+@@ -4 +3,0 @@
+-from modelscope import snapshot_download
+@@ -65,0 +65 @@
++            from modelscope import snapshot_download
