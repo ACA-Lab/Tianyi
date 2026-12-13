@@ -79,6 +79,17 @@ for the comparison.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model motion_consistency_model
 ```
 
+[HunyuanVideo 1.5 Rapid AIO](../../tianyi/platforms/MUXI_C500/hunyuan_video15_rapid_aio/README.md)
+generates 121 frames per prompt at 16 fps. C500 scores all 15 clips on CPU,
+extracting background features one frame at a time. To compare both platforms
+with the same scorer settings, temporarily set `"vbench_score_device": "cpu"`
+and `"vbench_background_frame_batch": 1` in the
+[A100 configuration](../../tianyi/models/hunyuan_video15_rapid_aio/config.json).
+
+```bash
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video15_rapid_aio
+```
+
 [VDO Animov 512x](../../tianyi/platforms/MUXI_C500/vdo_animov_512x/README.md)
 generates eight frames at 8 fps for each of the 15 original prompts.
 C500 scores all 16 dimensions on CPU and encodes background features
