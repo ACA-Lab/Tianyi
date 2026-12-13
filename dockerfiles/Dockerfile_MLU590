@@ -2579,13 +2579,23 @@ RUN --mount=type=bind,source=requirements-meshgpt_MLU590.txt,target=/tmp/require
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/meshgpt-custom-utils.patch \
     && rm /tmp/meshgpt.tgz
 
+ARG IMAGEDREAM_REVISION=26c3972e586f0c8d2f6c6b297aa9d792d06abebb
 RUN --mount=type=bind,source=imagedream_xformers,target=/tmp/imagedream-xformers \
     --mount=type=bind,source=imagedream_optional,target=/tmp/imagedream-optional \
+    --mount=type=bind,source=imagedream_MLU590.patch,target=/tmp/imagedream.patch \
     root=/opt/tianyi/imagedream \
     && mkdir -p "$root/xformers" \
     && cp /tmp/imagedream-xformers/*.py "$root/xformers/" \
     && cp /tmp/imagedream-optional/*.py "$root/" \
-    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" kiui==0.2.3
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" kiui==0.2.3 \
+    && source="ImageDream-$IMAGEDREAM_REVISION" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/ByteDance/ImageDream/tar.gz/$IMAGEDREAM_REVISION" -o /tmp/imagedream.tgz \
+    && echo 'f18060e08d5512939a01700b79443a072f2f526cda16bf2462113fef304fb689  /tmp/imagedream.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/imagedream.tgz -C "$root" --strip-components=3 \
+        "$source/extern/ImageDream/imagedream" "$source/extern/ImageDream/scripts/demo.py" \
+    && tar -xzf /tmp/imagedream.tgz -C "$root" --strip-components=1 "$source/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/imagedream.patch \
+    && rm /tmp/imagedream.tgz
 
 ARG TRIPOSG_REVISION=fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c
 RUN --mount=type=bind,source=triposg_MLU590.patch,target=/tmp/triposg_MLU590.patch \

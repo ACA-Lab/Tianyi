@@ -1,0 +1,17 @@
+--- a/scripts/demo.py
++++ b/scripts/demo.py
+@@ -18,0 +19 @@
++@torch.inference_mode()
+--- a/imagedream/ldm/util.py
++++ b/imagedream/ldm/util.py
+@@ -219 +219 @@
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+--- a/imagedream/ldm/models/diffusion/ddim.py
++++ b/imagedream/ldm/models/diffusion/ddim.py
+@@ -24,3 +24,2 @@
+-        if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++        if isinstance(attr, torch.Tensor):
++            attr = attr.to(self.model.device)

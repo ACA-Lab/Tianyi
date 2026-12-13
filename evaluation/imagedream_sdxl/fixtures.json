@@ -1,0 +1,18 @@
+{
+  "dataset": "Peng-Wang/ImageDream",
+  "revision": "2768890ce2e055504ca68bb84c4a400ce40c9f76",
+  "cases": [
+    {
+      "member": "Tab1Results/diffuse/sd-xl/armor.png",
+      "sha256": "b15e1a252b9379a3f629d7b016357620e91dde79ef0c994c07e5622d95fcc4fd",
+      "prompt": "Dragon armor, 3D asset",
+      "seed": 42
+    },
+    {
+      "member": "Tab1Results/diffuse/sd-xl/Daenerys.png",
+      "sha256": "8cb744a4ce36569f06321a3a8f52d02e4debdc5ffe42427b0964764693426e01",
+      "prompt": "Daenerys Targaryen from game of throne, full body, blender 3d, artstation and behance, Disney Pixar, Mobile game character, clash royale, cute",
+      "seed": 43
+    }
+  ]
+}
