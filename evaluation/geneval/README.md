@@ -1788,6 +1788,16 @@ on both platforms. The C500 evaluator scores the generated images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_dark_fantasy
 ```
 
+[Shakker FLUX Live 3D on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_live_3d/README.md)
+uses the first 100 prompts unchanged, with CPU seeds 42 to 141. The BF16
+pipeline fuses the adapter at strength 1.1 and generates 1024 × 1024 images
+in 24 steps with guidance 3.5. GenEval checks the objects on CPU.
+To score existing images in the default output directory, run
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_live_3d --score-only
+```
+
 [FLUX Isometric 3D on C500](../../tianyi/platforms/MUXI_C500/strangerzone_flux_isometric_3d/README.md)
 uses the first 100 GenEval prompts unchanged on both platforms, with seeds
 42 to 141. Scoring runs on CPU for C500.
