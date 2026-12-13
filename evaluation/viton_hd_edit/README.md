@@ -33,3 +33,14 @@ physical detail. [C500 inference setup](../../tianyi/platforms/MUXI_C500/kontext
 ```sh
 python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model kontext_tryon
 ```
+
+[IDM-VTON on C500](../../tianyi/platforms/MUXI_C500/idm_vton/README.md) uses
+the same 50 unpaired examples, garment descriptions and seeds 42–91 as A100.
+The evaluator reads the person, garment, mask and DensePose images from
+[VITON-HD](https://github.com/shadow2496/VITON-HD). ImgEdit Judge uses the
+mask and DensePose as conditions and scores the generated image for prompt
+compliance, visual naturalness and physical detail.
+
+```sh
+python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model idm_vton
+```

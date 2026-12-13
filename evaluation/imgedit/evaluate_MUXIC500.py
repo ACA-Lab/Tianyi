@@ -191,6 +191,7 @@ def main(
             "lcm_sdxl",
             "lcm_ssd_1b",
             "ip_adapter_instruct",
+            "idm_vton",
             "leon_klein_9b_matching_pose",
             "quantstack_kontext_gguf",
             "vantage_qwen_image_edit_2511_gguf",

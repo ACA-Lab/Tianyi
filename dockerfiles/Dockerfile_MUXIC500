@@ -517,6 +517,15 @@ RUN printf '%s  %s\n' fc2a3268f8d02b405e06c68f4e522d4a8d1d28782017f2e0e7abd17dcc
     && rm /tmp/geneval.tar.gz /tmp/mmcv.tar.gz /tmp/geneval-cpu.patch /tmp/requirements-geneval-c500.txt
 COPY geneval_cpu_sitecustomize.py /opt/tianyi/geneval/sitecustomize.py
 
+ARG IDM_VTON_REVISION=0d5f3ec2d737487a9bb24e4100936ad254780383
+RUN root=/opt/tianyi/idm-vton && mkdir -p "$root" \
+    && source="IDM-VTON-$IDM_VTON_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/yisol/IDM-VTON/tar.gz/$IDM_VTON_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/src" "$source/ip_adapter" "$source/LICENSE.txt" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.25.1 transformers==4.36.2 tokenizers==0.15.2 \
+        peft==0.10.0 accelerate==0.29.3 huggingface-hub==0.25.2
+
 ADD https://codeload.github.com/fashn-AI/fashn-vton-1.5/tar.gz/7c0f10af3f91ad4048fe9729c470a13ef905d25a /tmp/fashn-vton.tar.gz
 COPY fashn-vton-c500.patch /tmp/
 RUN printf '%s  %s\n' b5b490bdec6d404d8db397f7bb7639d5d4d78f68677e90f9e3bc495d892032f8 /tmp/fashn-vton.tar.gz | sha256sum -c - \
