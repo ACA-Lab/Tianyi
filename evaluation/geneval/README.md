@@ -853,6 +853,22 @@ DreamShaper 7 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dreamshaper_7
 ~~~
 
+[Monetico](../../tianyi/platforms/MUXI_C500/monetico/README.md) uses the first
+100 prompts with CPU seeds 42–141. The C500 evaluator runs Mask2Former on
+the CPU and averages the single-object and two-object accuracies.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model monetico
+~~~
+
+To score the A100 images with the same CPU detector, point the evaluator
+to the directory containing the A100 `images/` tree.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model monetico \
+    --score-only --output-dir outputs/monetico/a100
+~~~
+
 MeinaMix v11 uses the same 100 prompts and CPU seeds as A100.
 [MeinaMix v11 inference](../../tianyi/platforms/MUXI_C500/meina_mix_v11/README.md)
 

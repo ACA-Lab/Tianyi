@@ -3871,3 +3871,16 @@ RUN . /tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" fire==0.7.1 termcolor==2.5.0 opencv-python-headless==4.9.0.80 \
     && PYTHONPATH="$root:/opt/tianyi/transformers-4.57" python3 -c 'from sd3_infer import SD3Inferencer' \
     && rm /tmp/model-sources.env /tmp/sd35.tgz /tmp/sd35-canny-tokenizers.patch /tmp/sd35-canny-muxic500.patch
+
+COPY meissonic.env /opt/tianyi/meissonic.env
+RUN . /opt/tianyi/meissonic.env \
+    && release="https://raw.githubusercontent.com/viiika/Meissonic/$MEISSONIC_REVISION" \
+    && package=/opt/tianyi/monetico/tianyi_meissonic \
+    && mkdir -p "$package" && touch "$package/__init__.py" \
+    && for file in pipeline.py transformer.py scheduler.py; do \
+        curl -fsSL --retry 3 "$release/src/$file" -o "$package/$file" || exit 1; \
+    done \
+    && sed -i 's/^from src\./from ./' "$package/pipeline.py" \
+    && curl -fsSL --retry 3 "$release/LICENSE" -o "$package/LICENSE" \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/torch-2.6-cpu \
+        --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
