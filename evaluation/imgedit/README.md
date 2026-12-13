@@ -184,6 +184,15 @@ image and instruction using BF16 and FlashAttention 2.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lcm_ssd_1b
 ```
 
+[IP-Adapter-Instruct on C500](../../tianyi/platforms/MUXI_C500/ip_adapter_instruct/README.md)
+runs 30 DDIM steps at 1024 × 1024 using device seeds 42–91.
+ImgEdit Judge scores all 50 edits with the same slow image processor as A100,
+BF16 and FlashAttention 2.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ip_adapter_instruct
+```
+
 Run [GPT-Image-Edit on C500](../../tianyi/platforms/MUXI_C500/gpt_image_edit/README.md) with the same 50 edits and the same judge weights as A100.
 
 ```sh
