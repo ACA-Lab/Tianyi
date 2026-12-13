@@ -4886,3 +4886,16 @@ RUN --mount=type=bind,source=flux2-iq4_MLU590.patch,target=/tmp/flux2-iq4.patch 
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" protobuf==7.34.0 \
     && ln -s /opt/tianyi/ooo-anima/deps/comfy_aimdo* /opt/tianyi/ooo-anima/deps/comfy_kitchen* \
         /opt/tianyi/ltx/numpy* "$root/deps/"
+
+ARG LUCIDFUSION_REVISION=b3fc905bbd809f4beb62f230cb013a477e6d163e
+RUN --mount=type=bind,source=lucidfusion_MLU590.patch,target=/tmp/lucidfusion.patch \
+    root=/opt/tianyi/lucidfusion && source="LucidFusion-$LUCIDFUSION_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/EnVision-Research/LucidFusion/tar.gz/$LUCIDFUSION_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/data/mv_input_data.py" \
+            "$source/models/gs_core/stable_diffusion.py" "$source/options/demo.yaml" "$source/utils/util.py" \
+    && sed -i '/^import rembg$/d' "$root/data/mv_input_data.py" \
+    && sed -i '/self.embeddings = torch.load/s/ #.*$//' "$root/models/gs_core/stable_diffusion.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lucidfusion.patch \
+    && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        numpy==1.26.4 Pillow==11.0.0 opencv-python-headless==4.11.0.86
