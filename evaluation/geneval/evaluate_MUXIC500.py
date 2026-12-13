@@ -562,6 +562,7 @@ def main():
             "trinart_cuda_successor",
             "trinart_derrida",
             "tron_legacy_diffusion",
+            "tryonlabs_flux_outfit_generator",
             "twinflow_qwen_image",
             "twinflow_z_image_turbo",
             "umeairt_flux_modern_pixel_art",

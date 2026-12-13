@@ -2426,3 +2426,14 @@ The CPU detector scores all 100 outputs together.
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_canny
 ```
+
+[TryOnLabs FLUX Outfit Generator](../../tianyi/platforms/MUXI_C500/tryonlabs_flux_outfit_generator/README.md)
+uses 100 prompts, CPU seeds 42–141 and LoRA scale 1. The A100 and C500
+comparison used [40 steps and guidance 4.5](../../tianyi/platforms/MUXI_C500/tryonlabs_flux_outfit_generator/config.json)
+on both platforms. Mean category accuracy was 0.98125 on A100 and 0.98750
+on C500. The earlier [A100 run](../../tianyi/models/tryonlabs_flux_outfit_generator/README.md)
+used 28 steps and guidance 3.5.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model tryonlabs_flux_outfit_generator
+```
