@@ -1,4 +1,4 @@
-"""Evaluate try-on models on the fixed VITON-HD pairs with MetaX C500."""
+"""Evaluate garment extraction and try-on models on the fixed VITON-HD pairs with MetaX C500."""
 
 from evaluation.imgedit.evaluate_MUXIC500 import main
 
@@ -7,6 +7,7 @@ if __name__ == "__main__":
         models=(
             "fashn_vton_15",
             "catvton_flux_beta",
+            "cat_tryoff_flux",
             "leffa",
             "kontext_tryon",
             "idm_vton",
@@ -17,6 +18,7 @@ if __name__ == "__main__":
             "idm_vton": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "fashn_vton_15": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "catvton_flux_beta": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "cat_tryoff_flux": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "leffa": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "kontext_tryon": "/opt/tianyi/imgedit-judge:/opt/tianyi/qwen-edit",
         },

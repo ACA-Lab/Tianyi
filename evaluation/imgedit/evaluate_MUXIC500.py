@@ -195,6 +195,7 @@ def main(
             "lcm_ssd_1b",
             "ip_adapter_instruct",
             "idm_vton",
+            "cat_tryoff_flux",
             "klein_background_remove_lora",
             "klein_outpaint_lora",
             "leon_klein_9b_matching_pose",

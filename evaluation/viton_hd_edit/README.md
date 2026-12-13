@@ -20,6 +20,15 @@ Run CATVTON-FLUX beta on the same person, agnostic mask and unpaired garment as 
 python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model catvton_flux_beta
 ```
 
+[CAT-Tryoff-Flux on C500](../../tianyi/platforms/MUXI_C500/cat_tryoff_flux/README.md)
+uses the 50 person and agnostic mask pairs with seeds 42–91. ImgEdit Judge
+receives the person, the mask and the extracted garment in that order.
+The supplemental crop is saved separately and excluded from scoring.
+
+```sh
+python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model cat_tryoff_flux
+```
+
 Run Leffa on two person images per pair. The first provides the pose and the second provides the appearance. [C500 inference setup](../../tianyi/platforms/MUXI_C500/leffa/README.md)
 
 ```sh
