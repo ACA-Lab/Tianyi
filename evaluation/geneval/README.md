@@ -1837,6 +1837,20 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model anything_f222_elysium
 The original A100 entry uses 50 DDIM steps at 512 × 512. For the author's
 settings, use the comparison commands below with `model=anything_f222_elysium`.
 
+### Robo Diffusion 2 Base
+
+[Robo Diffusion 2 Base](../../tianyi/platforms/MUXI_C500/robo_diffusion_2_base/README.md)
+uses the first 100 prompts with CPU seeds 42–141 and an empty negative
+prompt. Both hosts use 32 Euler steps, guidance 5 and 512 × 512 images.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model robo_diffusion_2_base
+~~~
+
+The original A100 defaults are 50 steps and guidance 7.5. For a matched
+[A100 run](#comparing-the-same-inference-entry-on-a100), set
+`model=robo_diffusion_2_base` and use the same eager CLIP encoder.
+
 ### Comparing the same inference entry on A100
 
 For models that link to this section, set `model` to the directory name

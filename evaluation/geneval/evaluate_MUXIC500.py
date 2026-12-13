@@ -107,6 +107,7 @@ def main():
             "fantassified_icons",
             "dark_victorian_artstyle",
             "robo_diffusion",
+            "robo_diffusion_2_base",
             "papercutcraft_v1",
             "anime_kawai_diffusion",
             "bandw_manga",
