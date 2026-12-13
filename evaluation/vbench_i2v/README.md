@@ -390,6 +390,25 @@ and reports the mean of the ten VBench-I2V dimensions.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cosmos_7b_video2world_fp8
 ```
 
+### Wan2.2 Attack Sprite Animation on C500
+
+[Attack Sprite Animation](../../tianyi/platforms/MUXI_C500/wan22_sprite_animation/README.md)
+uses the 15 VBench I2V images and prompts without a prompt prefix. The
+CPU evaluator checks for 25 frames per video and averages the ten
+dimension scores. This score covers the 15 examples only.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_sprite_animation
+```
+
+To compare both platforms with the same judges, point `--output-dir` at
+the A100 evaluation directory containing `inputs/`, `videos/` and `annotations.json`.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_sprite_animation \
+    --score-only --output-dir outputs/wan22_sprite_animation/vbench-i2v15
+```
+
 ### Wan2.2 TI2V 5B Turbo Q3_K_L on C500
 
 The evaluator uses the 15 frozen A100 image and prompt pairs, checks all

@@ -128,6 +128,7 @@ def main():
             "wan22_i2v_orbit_shot",
             "wan22_i2v_seko_v1",
             "wan22_scat_i2v",
+            "wan22_sprite_animation",
             "wan22_ti2v_5b_turbo_q3_k_l",
         ),
     )
@@ -164,6 +165,7 @@ def main():
             "wan21_cyberpunk_realistic": 17,
             "wan21_fusionx_vace_q6_k": 49,
             "wan21_lightx2v_720p_step_cfg_distill": 9,
+            "wan22_sprite_animation": 25,
             "remade_muscle": 33,
         }.get(args.model)
         or config["sampling"]["num_frames"]
@@ -222,6 +224,7 @@ def main():
         "wan22_i2v_a14b_q6_k",
         "wan22_i2v_orbit_shot",
         "wan22_scat_i2v",
+        "wan22_sprite_animation",
         "wan22_ti2v_5b_turbo_q3_k_l",
     }
     runner = ROOT / "scripts/run_muxic500.sh"
