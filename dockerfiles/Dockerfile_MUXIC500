@@ -222,6 +222,17 @@ RUN . /tmp/video-sources.env \
         scikit-image==0.25.2 lazy-loader==0.4 tifffile==2025.5.10 ftfy==6.3.1 wcwidth==0.2.13 \
     && rm /tmp/video-sources.env
 
+# T2V uses the same author source with the A100 25-step patch and PEFT 0.10.
+COPY fancyvideo-t2v.patch fancyvideo-t2v-muxic500.patch /tmp/
+RUN source=/opt/tianyi/fancyvideo-i2v && root=/opt/tianyi/fancyvideo-t2v \
+    && mkdir -p "$root" \
+    && cp -a "$source/fancyvideo" "$source/README.md" "$source/LICENSE" "$source/deps"/diffusers* "$root/" \
+    && patch -l -p1 -d "$root" < /tmp/fancyvideo-t2v.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/fancyvideo-t2v-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        peft==0.10.0 imageio-ffmpeg==0.6.0 positional-encodings==6.0.3 \
+    && rm /tmp/fancyvideo-t2v.patch /tmp/fancyvideo-t2v-muxic500.patch
+
 # DeciDiffusion v1 uses the author's UNet with the Diffusers 0.36 import path.
 COPY deci-v1.env /opt/tianyi/deci-v1.env
 RUN . /opt/tianyi/deci-v1.env \

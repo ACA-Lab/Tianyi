@@ -679,6 +679,18 @@ dimension scores on CPU. [Inference setup](../../tianyi/platforms/MUXI_C500/fake
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fakevace_22
 ```
 
+### FancyVideo T2V on C500
+
+[BirdL/FancyVideo](../../tianyi/platforms/MUXI_C500/fancyvideo/README.md)
+uses the 15 frozen prompts with seeds 42–56. The CV-VAE decodes 61 frames
+for `video_length=16`. This supplementary evaluation retains all 61 frames
+and averages the 16 VBench dimensions on CPU. The standard B1 contract
+requires 16 decoded frames.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fancyvideo
+```
+
 ### UltraWan 1K on C500
 
 The evaluator checks all 81 frames per clip and scores the 16 VBench
