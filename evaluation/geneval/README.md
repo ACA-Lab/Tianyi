@@ -795,6 +795,16 @@ Robo Diffusion uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model robo_diffusion
 ~~~
 
+[CharHelper V2 on MetaX C500](../../tianyi/platforms/MUXI_C500/charhelper/README.md)
+uses the first 100 prompts and CPU seeds 42–141. For the A100 comparison,
+generate 768 × 768 images with 50 PNDM steps and guidance 7.5 on both cards.
+The CPU detector scores single-object and two-object prompts separately,
+then GenEval averages the two accuracies.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model charhelper
+~~~
+
 Dark Victorian Artstyle uses the same 100 prompts and CPU seeds as A100.
 [Dark Victorian Artstyle inference](../../tianyi/platforms/MUXI_C500/dark_victorian_artstyle/README.md)
 

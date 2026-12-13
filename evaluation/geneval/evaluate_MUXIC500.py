@@ -73,6 +73,7 @@ def main():
             "realistic_vision_v51",
             "animix",
             "mergestove_2_5d",
+            "charhelper",
             "chenkinnoob_xl_v0_1",
             "chenkinnoob_xl_v0_2",
             "noobai_xl_1_1",
