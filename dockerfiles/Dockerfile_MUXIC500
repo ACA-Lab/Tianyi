@@ -2670,6 +2670,17 @@ RUN root=/opt/tianyi/mova \
         markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2 \
         yapf==0.43.0 addict==2.4.0 platformdirs==4.11.0 tomli==2.4.0
 
+ARG PUFFIN_REVISION=c6d9ae5e63bc79d5d01554235b7c1d3772c327c8
+COPY puffin-understanding.patch /tmp/
+RUN root=/opt/tianyi/puffin && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/KangLiao929/Puffin/tar.gz/$PUFFIN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "Puffin-$PUFFIN_REVISION/LICENSE" "Puffin-$PUFFIN_REVISION/Puffin/src" \
+    && mv "$root/Puffin/src" "$root/" && rmdir "$root/Puffin" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/puffin-understanding.patch \
+    && rm /tmp/puffin-understanding.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        timm==1.0.12 einops==0.8.1 six==1.17.0
+
 COPY video-sources.env tuneavideo-diffusers018.patch /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/tuneavideo \
