@@ -595,6 +595,21 @@ Each of the 15 condition images serves as memory for one independent
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model storymem
 ```
 
+### LTX-2.3 Dual Character on C500
+
+The [Dual Character workflow](../../tianyi/platforms/MUXI_C500/ltx23_dual_character/README.md)
+generates one 33-frame video at 960 × 544 for each of the 15 VBench I2V
+conditions. The ten dimensions measure video quality. The images have no
+identity labels for evaluating two-character consistency.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_dual_character
+```
+
+To score A100 outputs with the same CPU judges, copy `inputs/`, `videos/`
+and `annotations.json` to a separate directory and run the command above
+with `--score-only --output-dir /path/to/copy`.
+
 ### LTX-2.3 Bodypositivity on C500
 
 The evaluator generates 17-frame zoom-guided clips for the 15 frozen

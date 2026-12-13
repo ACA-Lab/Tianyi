@@ -39,6 +39,7 @@ def main():
             "ltx23_bodypositivity",
             "ltx23_cinemagraph_lora",
             "ltx23_distilled_diffusers_i2v",
+            "ltx23_dual_character",
             "ltx23_iced_insight",
             "ltx23_lora_daddy_transition",
             "ltx23_runexx_workflows",
@@ -141,6 +142,7 @@ def main():
         or {
             "livetalk": 81,
             "ltx2_squish": 65,
+            "ltx23_dual_character": 33,
             "ltx_10eros_v1_split": 33,
             "ltxv_097_distilled_q4_k_m": 97,
             "magref_wan21_i2v_q6_k": 17,
@@ -174,6 +176,7 @@ def main():
         "livetalk",
         "ltx097_canny_control",
         "ltx23_cinemagraph_lora",
+        "ltx23_dual_character",
         "ltx23_10eros_int8_convrot",
         "ltx23_runexx_workflows",
         "ltx23_split_distilled",
