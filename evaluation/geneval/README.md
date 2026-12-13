@@ -1649,6 +1649,17 @@ without the optional `Icon Kit` prefix. GenEval scores the images on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model strangerzone_flux_icon_kit
 ```
 
+[AWPortrait-FL on C500](../../tianyi/platforms/MUXI_C500/shakker_awportrait_fl/README.md)
+uses the full BF16 model at 768 × 1024 with 24 steps and guidance 3.5.
+Both platforms used these settings in the paired run, with the first 100
+GenEval prompts and CPU seeds 42 through 141. GenEval scores the images
+on CPU. The original A100 example uses FP16, a float32 VAE, and 28 steps
+at 1024 × 1024.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_fl
+```
+
 [Shakker FLUX Add Details on C500](../../tianyi/platforms/MUXI_C500/shakker_flux_add_details/README.md)
 uses the first 100 prompts unchanged and CPU seeds 42 through 141. The
 adapter is fused at strength 1.0. One C500 generates the 768 × 1024 images

@@ -487,6 +487,7 @@ def main():
             "sdvn_flux_dev_v1",
             "seek_art_mega",
             "segmind_vega",
+            "shakker_awportrait_fl",
             "shakker_awportrait_qw",
             "shakker_awportrait_z",
             "shakker_film_portrait",
