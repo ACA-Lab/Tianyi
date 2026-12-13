@@ -1,0 +1,56 @@
+{
+  "checkpoint": {
+    "repo_id": "Linaqruf/animagine-xl",
+    "revision": "991b729cc4ff8f9678bb60277587814eed9c9e4f"
+  },
+  "torch_dtype": "float16",
+  "load_options": {
+    "use_safetensors": true,
+    "variant": "fp16",
+    "add_watermarker": true
+  },
+  "scheduler": {
+    "class": "EulerAncestralDiscreteScheduler",
+    "settings": {}
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "negative_prompt": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry",
+    "width": 1024,
+    "height": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 12.0,
+    "original_size": [
+      4096,
+      4096
+    ],
+    "crops_coords_top_left": [
+      0,
+      0
+    ],
+    "target_size": [
+      1024,
+      1024
+    ]
+  },
+  "component_files": [
+    "model_index.json",
+    "scheduler/scheduler_config.json",
+    "tokenizer/merges.txt",
+    "tokenizer/special_tokens_map.json",
+    "tokenizer/tokenizer_config.json",
+    "tokenizer/vocab.json",
+    "tokenizer_2/merges.txt",
+    "tokenizer_2/special_tokens_map.json",
+    "tokenizer_2/tokenizer_config.json",
+    "tokenizer_2/vocab.json",
+    "unet/config.json",
+    "unet/diffusion_pytorch_model.fp16.safetensors",
+    "vae/config.json",
+    "vae/diffusion_pytorch_model.fp16.safetensors",
+    "text_encoder/config.json",
+    "text_encoder/model.fp16.safetensors",
+    "text_encoder_2/config.json",
+    "text_encoder_2/model.fp16.safetensors"
+  ]
+}
