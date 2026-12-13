@@ -270,6 +270,7 @@ def main():
             "everyjourney_sdxl_0_9",
             "evt_v2",
             "evt_v3",
+            "expression_control",
             "ffusion_xl_base",
             "ffusion_xl_dreamshaper_lora",
             "flash_sd3",

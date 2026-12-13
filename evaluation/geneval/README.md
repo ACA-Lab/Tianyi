@@ -2936,3 +2936,17 @@ on pairs. The mean category accuracy was 0.7375 on each platform.
 ```bash
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_creative_template
 ```
+
+### ExpressionControl on MetaX C500
+
+[ExpressionControl](../../tianyi/platforms/MUXI_C500/expression_control/README.md)
+uses the happy LoRA at weight 1.0 on FLUX.2 Klein 9B. After setting up
+Hugging Face access, run the first 100 GenEval prompts from the repository root.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model expression_control
+```
+
+Both platforms used BF16, 768 × 768 images, four steps, guidance 1.0 and
+device seeds 42–141. The same CPU detector scored all 80 single-object and
+20 two-object prompts correct on both platforms, giving each a score of 1.0.
