@@ -3778,3 +3778,11 @@ RUN . /tmp/model-sources.env \
     && DISABLE_CUDA=1 python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         hqq==0.2.8.post1 termcolor==3.3.0 \
     && rm /tmp/model-sources.env
+
+ARG CONTENTV_REVISION=8ad3ca206e4c9f0a29885de87476ce190a6c746d
+RUN root=/opt/tianyi/contentv \
+    && mkdir -p "$root" \
+    && source="https://raw.githubusercontent.com/bytedance/ContentV/$CONTENTV_REVISION" \
+    && for file in contentv_pipeline.py contentv_transformer.py LICENSE.txt Notice; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done

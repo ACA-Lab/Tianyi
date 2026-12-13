@@ -57,6 +57,17 @@ With CPU scoring, the mean was 0.692617 on A100 and 0.684362 on C500.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model videocrafter2
 ```
 
+[ContentV-8B](../../tianyi/platforms/MUXI_C500/contentv_8b/README.md)
+generates 49 frames per prompt at 24 fps. C500 scores the 15 clips on CPU
+across 16 VBench dimensions, encoding background features one frame at a time.
+For the same scoring on A100, temporarily set `"vbench_score_device": "cpu"`
+and `"vbench_background_frame_batch": 1` in the
+[A100 configuration](../../tianyi/models/contentv_8b/config.json).
+
+```bash
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model contentv_8b
+```
+
 [VDO Animov 512x](../../tianyi/platforms/MUXI_C500/vdo_animov_512x/README.md)
 generates eight frames at 8 fps for each of the 15 original prompts.
 C500 scores all 16 dimensions on CPU and encodes background features
