@@ -102,6 +102,15 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model benjamin_paine_sd15_inpa
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sdxl_turbo_img2img
 ```
 
+[Kolors image-to-image on C500](../../tianyi/platforms/MUXI_C500/kolors_img2img/README.md)
+uses the original RGB input, strength 0.3 and 50 requested Euler steps at guidance 5.0.
+ImgEdit Judge scores all 50 edits with the same slow image processor as A100,
+BF16 and FlashAttention 2.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kolors_img2img
+```
+
 Run [FLUX.1 Fill Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_fill_dev/README.md) with a full-frame mask on the same subset.
 
 ```sh

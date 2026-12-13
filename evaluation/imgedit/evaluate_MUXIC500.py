@@ -27,6 +27,7 @@ def main(
         "sdxl_inpainting_0_1",
         "benjamin_paine_sd15_inpainting",
         "sdxl_turbo_img2img",
+        "kolors_img2img",
         "sdxl_base_1_img2img",
         "flux1_fill_dev",
         "flux_dev_edit_v0",
@@ -169,6 +170,7 @@ def main(
         if args.model in (
             "blitz_head_swap",
             "kontext_big_head_lora",
+            "kolors_img2img",
             "realvisxl_v4_inpainting",
             "dreamshaper_8_inpainting",
             "sdxl_inpainting_0_1",
@@ -269,6 +271,7 @@ if __name__ == "__main__":
             "flux_dev_edit_v0": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux1_kontext_dev_fp8": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "sdxl_base_1_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "kolors_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "stable_diffusion_v1_5_img2img": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "diffree": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "waifu_inpaint_xl": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
