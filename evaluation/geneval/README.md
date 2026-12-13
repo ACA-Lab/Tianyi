@@ -1538,6 +1538,32 @@ The original A100 runner uses FP16 at 1024 × 1024.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_small_preview1
 ```
 
+[Stable Diffusion 3.5 Large Turbo F16 on C500](../../tianyi/platforms/MUXI_C500/sd35_large_turbo_f16/README.md)
+uses four Euler steps, CFG 1 and CPU noise with seeds 42–141. GenEval
+scores the first 100 prompts with the CPU detector.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_turbo_f16
+```
+
+The original A100 entry uses 28 steps and CFG 4.5. For the four-step
+comparison, copy `requests.jsonl` and `images/*/metadata.jsonl` from the
+C500 run into a fresh `outputs/turbo-a100/` directory, keeping the same
+layout. Run the four-step module in the A100 image.
+
+```sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/turbo-a100" \
+  bash scripts/run_a100.sh a100-cu124-ltx-gguf python3 \
+  -m tianyi.platforms.MUXI_C500.sd35_large_turbo_f16.infer --requests /outputs/requests.jsonl
+```
+
+Bring the A100 output directory back to the C500 host for CPU scoring.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_turbo_f16 \
+  --score-only --output-dir outputs/turbo-a100
+```
+
 [Stable Diffusion 3.5 Medium Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/sd35_medium_q4_k_m/README.md) uses one card for generation and scoring. Set `MUXI_RENDER_DEVICE` and `HF_TOKEN` for the gated CLIP-G and VAE weights.
 
 ```sh
