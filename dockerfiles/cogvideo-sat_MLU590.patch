@@ -1,0 +1,158 @@
+--- a/sat/arguments.py
++++ b/sat/arguments.py
+@@ -70,3 +70 @@
+-    import deepspeed
+-
+-    parser = deepspeed.add_config_arguments(parser)
++    parser.set_defaults(deepspeed=False, deepspeed_config=None)
+@@ -90 +88 @@
+-    args.cuda = torch.cuda.is_available()
++    args.cuda = torch.mlu.is_available()
+@@ -98 +96 @@
+-        if torch.cuda.device_count() == 0:
++        if torch.mlu.device_count() == 0:
+@@ -103 +101 @@
+-            args.device = args.rank % torch.cuda.device_count()
++            args.device = args.rank % torch.mlu.device_count()
+@@ -210 +208 @@
+-        torch.cuda.set_device(args.device)
++        torch.mlu.set_device(args.device)
+--- a/sat/diffusion_video.py
++++ b/sat/diffusion_video.py
+@@ -190 +190 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+@@ -242 +242 @@
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("mlu", enabled=not self.disable_first_stage_autocast):
+--- a/sat/dit_video_concat.py
++++ b/sat/dit_video_concat.py
+@@ -300,2 +300,2 @@
+-        self.freqs_sin = freqs.sin().cuda()
+-        self.freqs_cos = freqs.cos().cuda()
++        self.freqs_sin = freqs.sin().mlu()
++        self.freqs_cos = freqs.cos().mlu()
+--- a/sat/sample_video.py
++++ b/sat/sample_video.py
+@@ -1,0 +2 @@
++import sys
+@@ -13,0 +15,6 @@
++
++from tianyi.platforms.MLU_590.precision import set_precision
++
++# Keep SAT on the PyTorch inference path when the shared image includes DeepSpeed.
++set_precision()
++sys.modules["deepspeed"] = None
+@@ -48 +55 @@
+-def get_batch(keys, value_dict, N: Union[List, ListConfig], T=None, device="cuda"):
++def get_batch(keys, value_dict, N: Union[List, ListConfig], T=None, device="mlu"):
+@@ -100 +107 @@
+-                torch.tensor([value_dict["cond_aug"]]).to("cuda"),
++                torch.tensor([value_dict["cond_aug"]]).to("mlu"),
+@@ -187 +194 @@
+-                image = transform(image).unsqueeze(0).to("cuda")
++                image = transform(image).unsqueeze(0).to("mlu")
+@@ -237 +244 @@
+-                    c[k], uc[k] = map(lambda y: y[k][: math.prod(num_samples)].to("cuda"), (c, uc))
++                    c[k], uc[k] = map(lambda y: y[k][: math.prod(num_samples)].to("mlu"), (c, uc))
+@@ -250 +257 @@
+-                        ofs=torch.tensor([2.0]).to("cuda"),
++                        ofs=torch.tensor([2.0]).to("mlu"),
+@@ -258 +265 @@
+-                    ).to("cuda")
++                    ).to("mlu")
+--- a/sat/sgm/modules/autoencoding/magvit2_pytorch.py
++++ b/sat/sgm/modules/autoencoding/magvit2_pytorch.py
+@@ -8 +8 @@
+-from torch.cuda.amp import autocast
++from torch.mlu.amp import autocast
+--- a/sat/sgm/modules/autoencoding/regularizers/finite_scalar_quantization.py
++++ b/sat/sgm/modules/autoencoding/regularizers/finite_scalar_quantization.py
+@@ -12 +12 @@
+-from torch.cuda.amp import autocast
++from torch.mlu.amp import autocast
+--- a/sat/sgm/modules/autoencoding/regularizers/lookup_free_quantization.py
++++ b/sat/sgm/modules/autoencoding/regularizers/lookup_free_quantization.py
+@@ -16 +16 @@
+-from torch.cuda.amp import autocast
++from torch.mlu.amp import autocast
+--- a/sat/sgm/modules/diffusionmodules/sampling.py
++++ b/sat/sgm/modules/diffusionmodules/sampling.py
+@@ -32 +32 @@
+-        device: str = "cuda",
++        device: str = "mlu",
+--- a/sat/sgm/modules/diffusionmodules/util.py
++++ b/sat/sgm/modules/diffusionmodules/util.py
+@@ -114 +114 @@
+-        with torch.enable_grad(), torch.cuda.amp.autocast(**ctx.gpu_autocast_kwargs):
++        with torch.enable_grad(), torch.mlu.amp.autocast(**ctx.gpu_autocast_kwargs):
+@@ -176 +176 @@
+-        with torch.enable_grad(), torch.cuda.amp.autocast(**ctx.gpu_autocast_kwargs):
++        with torch.enable_grad(), torch.mlu.amp.autocast(**ctx.gpu_autocast_kwargs):
+--- a/sat/sgm/modules/encoders/modules.py
++++ b/sat/sgm/modules/encoders/modules.py
+@@ -245 +245 @@
+-        device="cuda",
++        device="mlu",
+@@ -280 +280 @@
+-        with torch.autocast("cuda", enabled=False):
++        with torch.autocast("mlu", enabled=False):
+--- a/sat/sgm/util.py
++++ b/sat/sgm/util.py
+@@ -144 +144 @@
+-        with torch.cuda.amp.autocast(
++        with torch.mlu.amp.autocast(
+--- a/sat/vae_modules/utils.py
++++ b/sat/vae_modules/utils.py
+@@ -136 +136 @@
+-        with torch.cuda.amp.autocast(
++        with torch.mlu.amp.autocast(
+@@ -391 +391 @@
+-        with torch.enable_grad(), torch.cuda.amp.autocast(**ctx.gpu_autocast_kwargs):
++        with torch.enable_grad(), torch.mlu.amp.autocast(**ctx.gpu_autocast_kwargs):
+--- a/deps/sat/arguments.py
++++ b/deps/sat/arguments.py
+@@ -188 +188 @@
+-    group.add_argument('--distributed-backend', default='nccl',
++    group.add_argument('--distributed-backend', default='cncl',
+@@ -315 +315 @@
+-        distributed_backend='nccl' if torch.distributed.is_nccl_available() and torch.cuda.is_available() else 'gloo',
++        distributed_backend='cncl' if torch.distributed.is_cncl_available() and torch.mlu.is_available() else 'gloo',
+@@ -322 +322 @@
+-    if not torch.cuda.is_available():
++    if not torch.mlu.is_available():
+@@ -366 +366 @@
+-    args.cuda = torch.cuda.is_available()
++    args.cuda = torch.mlu.is_available()
+@@ -374 +374 @@
+-        if torch.cuda.device_count() == 0:
++        if torch.mlu.device_count() == 0:
+@@ -379 +379 @@
+-            args.device = args.rank % torch.cuda.device_count()
++            args.device = args.rank % torch.mlu.device_count()
+@@ -522 +522 @@
+-        torch.cuda.set_device(args.device)
++        torch.mlu.set_device(args.device)
+@@ -571,2 +571,2 @@
+-        torch.cuda.manual_seed(seed)
+-        torch.cuda.manual_seed_all(seed)  # if you are using multi-GPU.
++        torch.mlu.manual_seed(seed)
++        torch.mlu.manual_seed_all(seed)  # if you are using multi-GPU.
+--- a/deps/sat/model/base_model.py
++++ b/deps/sat/model/base_model.py
+@@ -104 +104 @@
+-                device=torch.cuda.current_device() if hasattr(args, 'use_gpu_initialization') and args.use_gpu_initialization else torch.device('cpu'),
++                device=torch.mlu.current_device() if hasattr(args, 'use_gpu_initialization') and args.use_gpu_initialization else torch.device('cpu'),
+@@ -434 +434 @@
+-            args.device = torch.cuda.current_device() if torch.cuda.is_available() else 'cpu'
++            args.device = torch.mlu.current_device() if torch.mlu.is_available() else 'cpu'
+--- a/deps/sat/mpu/__init__.py
++++ b/deps/sat/mpu/__init__.py
+@@ -46 +46 @@
+-    assert torch.cuda.is_available() # or set get_cuda_rng_tracker to None
++    assert torch.mlu.is_available() # or set get_cuda_rng_tracker to None
+--- a/deps/sat/tokenization/__init__.py
++++ b/deps/sat/tokenization/__init__.py
+@@ -47 +47 @@
+-            device=torch.cuda.current_device()
++            device=torch.mlu.current_device()

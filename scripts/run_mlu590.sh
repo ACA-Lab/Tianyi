@@ -3800,6 +3800,12 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --cogvideo-sat)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e MPLCONFIGDIR=/tmp/matplotlib
+            -e PYTHONPATH=/opt/tianyi/cogvideo-sat/deps:/opt/tianyi/cogvideo-sat/sat:/opt/tianyi/cogvideo-sat:/workspace)
+        shift
+        ;;
     --hunyuanworld-voyager)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

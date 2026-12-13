@@ -1,0 +1,18 @@
+{
+  "checkpoint": {
+    "repo_id": "zai-org/CogVideoX1.5-5B-SAT",
+    "revision": "5b0363881e1546dcbf775739a5ef94790da383cd",
+    "allow_patterns": ["transformer_i2v/*", "t5-v1_1-xxl/*", "vae/3d-vae.pt"]
+  },
+  "sampling": {
+    "image2video": true,
+    "latent_channels": 16,
+    "mode": "inference",
+    "batch_size": 1,
+    "input_type": "txt",
+    "sampling_num_frames": 6,
+    "sampling_fps": 16,
+    "bf16": true,
+    "force_inference": true
+  }
+}
