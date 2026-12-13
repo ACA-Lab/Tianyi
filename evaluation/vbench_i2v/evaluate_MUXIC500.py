@@ -58,6 +58,7 @@ def main():
             "ltxv_095_q3_k_s",
             "ltxv_096_distilled_q4_k_m",
             "ltxv_097_dev_q4_k_m",
+            "ltxv_097_distilled_q4_k_m",
             "ltxv_098_distilled_q4_k_m",
             "ltxv_09_q4_k_m",
             "magref_wan21_i2v_q6_k",
@@ -139,6 +140,7 @@ def main():
         or {
             "livetalk": 81,
             "ltx2_squish": 65,
+            "ltxv_097_distilled_q4_k_m": 97,
             "magref_wan21_i2v_q6_k": 17,
             "remade_crane_up": 49,
             "remade_explode": 49,
@@ -178,6 +180,7 @@ def main():
         "ltx_10eros",
         "ltx_10eros_v1_gguf",
         "ltxv_097_dev_q4_k_m",
+        "ltxv_097_distilled_q4_k_m",
         "magref_wan21_i2v_q6_k",
         "matrix_game_3",
         "pusa_wan22_v1",

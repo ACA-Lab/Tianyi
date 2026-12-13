@@ -921,3 +921,37 @@ for run in vbench-i2v15 vbench-i2v15-muxic500; do
         python -m evaluation.vbench_i2v._score --device cpu --expected-frames 16
 done
 ```
+
+### LTXV 0.9.7 Distilled Q4_K_M on C500
+
+The [C500 workflow](../../tianyi/platforms/MUXI_C500/ltxv_097_distilled_q4_k_m/README.md)
+generates a 97-frame clip for each of the 15 image and prompt pairs.
+VBench averages ten I2V dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltxv_097_distilled_q4_k_m
+```
+
+For a direct comparison, generate the A100 clips with the same FFmpeg 4.4.2
+encoder as C500. Both runs use libx264 at 24 fps and CRF 18.
+
+```bash
+(
+    export TIANYI_OUTPUT_DIR="$PWD/outputs/ltxv_097_distilled_q4_k_m/vbench-i2v15"
+    mkdir -p "$TIANYI_OUTPUT_DIR"
+    bash scripts/run_a100.sh a100-cu117-vbench-cpu python -m evaluation.vbench_i2v._dataset
+    bash scripts/run_a100.sh a100-cu124-ltx-gguf-ffmpeg44 bash -c \
+        'PATH=/opt/tianyi/ffmpeg44/bin:$PATH python -m tianyi.models.ltxv_097_distilled_q4_k_m.infer --requests /outputs/requests.jsonl'
+)
+```
+
+With both output directories in the A100 checkout, score the clips in the
+same CPU environment.
+
+```bash
+for run in vbench-i2v15 vbench-i2v15-muxic500; do
+    TIANYI_OUTPUT_DIR="$PWD/outputs/ltxv_097_distilled_q4_k_m/$run" \
+        bash scripts/run_a100.sh a100-cu117-vbench-cpu \
+        python -m evaluation.vbench_i2v._score --device cpu --expected-frames 97
+done
+```
