@@ -982,6 +982,18 @@ The reported score averages the 16 dimensions on CPU.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_fire
 ```
 
+### Vantage LTX-2.3 Dev Q4_K_M on C500
+
+[Vantage LTX-2.3](../../tianyi/platforms/MUXI_C500/vantage_ltx23_dev_q4/README.md)
+generates one 33-frame clip for each of the 15 text prompts. The CPU
+evaluator extracts background features one frame at a time and averages
+the 16 visual scores. To score A100 clips with the same settings, add
+`--score-only` and `--output-dir` pointing to the A100 evaluation directory.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model vantage_ltx23_dev_q4
+```
+
 ### LTX-2.3 90s Animation on C500
 
 The workflow generates 17 frames at 576 × 320 and 24 fps for each of
