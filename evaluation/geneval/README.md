@@ -2002,6 +2002,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model "$model" \
 
 ### Diffusion-DPO SDXL
 
+[Playground v2.5](../../tianyi/platforms/MUXI_C500/playground_v2_5/README.md)
+uses the first 100 prompts with device seeds 42–141, 50 DPM++ 2M Karras
+steps and guidance 3. The CPU detector scores 80 single-object prompts
+and 20 two-object prompts. GenEval averages the two accuracies.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_5
+~~~
+
 [Diffusion-DPO SDXL](../../tianyi/platforms/MUXI_C500/dpo_sdxl_text2image_v1/README.md)
 uses CPU seeds 42–141 and the first 100 prompts with no negative prompt.
 The CPU detector scores the resized 512 × 512 images. The overall score is
