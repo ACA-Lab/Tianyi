@@ -1692,6 +1692,17 @@ on both cards. The original A100 configuration uses 512 × 512.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_coloring_book
 ```
 
+### FLUX Fashion Hut Modeling on C500
+
+The [Fashion Hut runner](../../tianyi/platforms/MUXI_C500/prithiv_flux_fashion_hut/README.md)
+uses the first 100 prompts and scores the images on CPU. For a matched A100
+comparison, use the same [BF16 pipeline and sampling settings](../../tianyi/platforms/MUXI_C500/prithiv_flux_fashion_hut/config.json)
+on both devices. The original A100 runner uses FP16 with FP32 VAE decoding.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model prithiv_flux_fashion_hut
+```
+
 ### FLUX Logo Design on C500
 
 Evaluate the frozen 100 prompts using the original 512 × 512 sampling
