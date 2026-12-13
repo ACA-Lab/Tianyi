@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "joeygambino/joyai-echo-ltx23-echoVid-ltxAud-surgical",
+    "revision": "b660e79258fe746b40abdfbb8f47cf10a9dae384",
+    "filename": "ltx23_echoVid-ltxAud_surgical_fp8.safetensors"
+  },
+  "models": [],
+  "custom_nodes": [
+    "/opt/tianyi/joyai-echo-surgical/nodes"
+  ],
+  "server_args": [
+    "--reserve-vram",
+    "3",
+    "--disable-cuda-malloc",
+    "--disable-smart-memory",
+    "--async-offload",
+    "1"
+  ],
+  "vbench_decoded_frames": 33,
+  "vbench_metric": "vbench_16d_macro_mean_b1_15prompt_proxy"
+}

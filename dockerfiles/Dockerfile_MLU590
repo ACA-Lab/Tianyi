@@ -4829,3 +4829,15 @@ RUN root=/opt/tianyi/ltx23-dev-fp8 \
     && ln -s /opt/tianyi/wan22-a14b-int8/sentencepiece* /opt/tianyi/wan22-a14b-int8/tokenizers* \
         /opt/tianyi/wan22-a14b-int8/numpy* "$root/" \
     && ln -s /opt/ComfyUI-LTX/custom_nodes/LTXVideo "$root/custom_nodes/Lightricks-ComfyUI-LTXVideo"
+
+ARG JOYAI_ECHO_MULTISHOT_REVISION=7968f3be590fd19b4748f05e0d3cf7b31ada89da
+COPY joyai-echo-gguf.env joyai-echo-surgical_MLU590.patch /tmp/
+RUN . /tmp/joyai-echo-gguf.env \
+    && root=/opt/tianyi/joyai-echo-surgical \
+    && plugin="$root/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes" \
+    && mkdir -p "$plugin" \
+    && ln -s /opt/tianyi/wan22-a14b-int8/sentencepiece* /opt/tianyi/wan22-a14b-int8/tokenizers* \
+        /opt/tianyi/wan22-a14b-int8/numpy* "$root/" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/RealRebelAI/ComfyUI_JoyAI_Echo_GGUF_Nodes/tar.gz/$JOYAI_ECHO_GGUF_NODES_REVISION" | tar -xz -C "$plugin" --strip-components=1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jlucasmcrell/joyai-echo-multishot-patch/tar.gz/$JOYAI_ECHO_MULTISHOT_REVISION" | tar -xz -C "$plugin" --strip-components=1 \
+    && patch --fuzz=0 -p1 -d "$plugin" < /tmp/joyai-echo-surgical_MLU590.patch
