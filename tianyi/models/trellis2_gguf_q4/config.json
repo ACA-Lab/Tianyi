@@ -1,0 +1,10 @@
+{
+  "checkpoint": {
+    "repo_id": "ilintar/trellis2-gguf",
+    "revision": "a57397bd3d351599d9729fc144b3f87c3f87d65b",
+    "allow_patterns": "q4/*.gguf"
+  },
+  "resolution": 512,
+  "texture_resolution": 512,
+  "steps": 12
+}

@@ -2285,6 +2285,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/asasr:/opt/tianyi/krea2-raw:/opt/tianyi/div2k-dat:/workspace)
         shift
         ;;
+    --trellis2-gguf)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            --entrypoint /torch/venv3/pytorch/bin/python
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e HOME=/hf-cache -e PYTHONPATH=/opt/tianyi/meshcoder/deps:/opt/tianyi/trellis2/deps:/workspace)
+        shift
+        ;;
     --trellis2)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

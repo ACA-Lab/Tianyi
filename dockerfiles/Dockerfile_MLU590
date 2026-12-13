@@ -376,6 +376,14 @@ root=/opt/tianyi/hotshot
 tar -xzf /tmp/hotshot.tar.gz -C "$root" --strip-components=1 --wildcards '*/hotshot_xl' '*/LICENSE'
 INSTALL
 
+FROM ${MLU_BASE_IMAGE} AS trellis_gguf_build
+ADD --checksum=sha256:84a3654d2b3bbf775e632ce22e482310ff9b050c9b87325bd78802a9d2239bd3 \
+    https://codeload.github.com/pwilkin/trellis.cpp/tar.gz/c0bed38c1578f7e36e3e50c8ff1e38fa0d47583f /tmp/trellis.cpp.tgz
+ADD --checksum=sha256:09cbe1f78182715549d23189ea29bc9b5f5bd55e0d4bc1d9fdbde26a67e1f04c \
+    https://codeload.github.com/pwilkin/ggml/tar.gz/f8697b33795db2ee6a2569b40853ca6aaa69f9b9 /tmp/ggml.tgz
+COPY trellis_gguf_MLU590/ /native/
+RUN bash /native/build.sh
+
 FROM ${MLU_BASE_IMAGE} AS comfyui
 ARG MLU_PYTHON=/torch/venv3/pytorch/bin/python
 ARG COMFYUI_REVISION=1332fabfcc507aa7c548cd5152071ed494c207e8
@@ -4863,3 +4871,5 @@ RUN root=/opt/tianyi/hunyuanworld-panorama \
     && curl -fsSL --retry 3 "$source/LICENSE" -o "$root/LICENSE" \
     && curl -fsSL --retry 3 "$source/hy3dworld/models/pano_generator.py" -o "$root/hy3dworld/models/pano_generator.py" \
     && curl -fsSL --retry 3 "$source/hy3dworld/models/pipelines.py" -o "$root/hy3dworld/models/pipelines.py"
+
+COPY --from=trellis_gguf_build /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp

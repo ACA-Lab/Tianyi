@@ -1,0 +1,80 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -461 +461,8 @@
+-target_link_libraries(trellis-cli PRIVATE trellis_core)
++find_package(Python3 3.12 EXACT REQUIRED COMPONENTS Development.Embed)
++target_compile_definitions(trellis_core PRIVATE TRELLIS_USE_MLU_GEOMETRY)
++target_sources(trellis_core PRIVATE "${MLU_DIR}/mlu_qem_bridge.cpp")
++target_link_libraries(trellis_core PUBLIC Python3::Python)
++target_sources(trellis-cli PRIVATE "${MLU_DIR}/mlu_bootstrap.cpp")
++target_include_directories(trellis-cli PRIVATE "${MLU_DIR}")
++target_compile_definitions(trellis-cli PRIVATE TRELLIS_MLU_CLI_BOOTSTRAP TRELLIS_DEFORM_SHA256="${DEFORM_SHA256}")
++target_link_libraries(trellis-cli PRIVATE trellis_core pthread ${CMAKE_DL_LIBS})
+--- a/src/trellis_cli_main.cpp
++++ b/src/trellis_cli_main.cpp
+@@ -3,0 +4,5 @@
++#include "ggml-backend.h"
++#ifdef TRELLIS_MLU_CLI_BOOTSTRAP
++#include "mlu_bootstrap.h"
++#include <exception>
++#endif
+@@ -4,0 +10,2 @@
++#include <cstdlib>
++#include <cstring>
+@@ -37,0 +45,26 @@
++    if (p.backend == "MLU") {
++        if (p.gpu != 0 || !p.require_gpu || p.sched != 0 || p.vulkan_fallback != 0) {
++            fprintf(stderr, "[trellis-mlu] use --gpu 0 --require-gpu --sched off --no-vulkan-fallback\n");
++            return 1;
++        }
++        const char* path = std::getenv("TRELLIS_MLU_BACKEND_PATH");
++        if (!path || !*path) {
++            fprintf(stderr, "[trellis-mlu] TRELLIS_MLU_BACKEND_PATH must name the MLU plugin\n");
++            return 1;
++        }
++#ifdef TRELLIS_MLU_CLI_BOOTSTRAP
++        try {
++            trellis::prepare_mlu_runtime();
++        } catch (const std::exception& error) {
++            fprintf(stderr, "[trellis-mlu-bootstrap] %s\n", error.what());
++            return 1;
++        }
++#endif
++        ggml_backend_reg_t backend = ggml_backend_load(path);
++        if (!backend || std::strcmp(ggml_backend_reg_name(backend), "MLU") != 0 ||
++            ggml_backend_reg_dev_count(backend) != 1) {
++            fprintf(stderr, "[trellis-mlu] expected an MLU plugin with one visible device\n");
++            return 1;
++        }
++    }
++
+--- a/src/birefnet.cpp
++++ b/src/birefnet.cpp
+@@ -21,0 +22,5 @@
++
++#ifdef TRELLIS_USE_MLU_GEOMETRY
++void deform_conv2d_mlu(const float*, int, int, int, const float*, const float*,
++                       const float*, const float*, int, int, float*, int);
++#endif
+@@ -337,0 +343,3 @@
++#ifdef TRELLIS_USE_MLU_GEOMETRY
++    deform_conv2d_mlu(x.d.data(), x.C, x.H, x.W, off.d.data(), mod.d.data(), wt.data(), nullptr, OC, K, o.d.data(), gpu);
++#else
+@@ -338,0 +347 @@
++#endif
+--- a/src/decimate_qem.cpp
++++ b/src/decimate_qem.cpp
+@@ -27 +27 @@
+-#ifdef TRELLIS_HAVE_GPU_DECIMATE
++#if defined(TRELLIS_HAVE_GPU_DECIMATE) || defined(TRELLIS_USE_MLU_GEOMETRY)
+@@ -353,0 +354,10 @@
++#ifdef TRELLIS_USE_MLU_GEOMETRY
++    if (preserve_topology || bounded_normals || collision_guard) {
++        throw std::runtime_error("the MLU QEM bridge does not implement optional CPU topology guards");
++    }
++    if (!decimate_qem_gpu(in_verts, V0, in_faces, F0, target_faces, ov, of)) {
++        throw std::runtime_error("MLU QEM failed");
++    }
++    return;
++#endif
++
