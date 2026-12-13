@@ -77,6 +77,7 @@ def main():
             "chenkinnoob_xl_v0_1",
             "chenkinnoob_xl_v0_2",
             "noobai_xl_1_1",
+            "noobai_xl_vpred_1_0",
             "semi_real_mix",
             "ambientmix",
             "photon_v1",
@@ -935,7 +936,11 @@ def evaluate(
         "xlabs_flux_controlnet_depth_v3",
         "xynon_experimental12b",
     )
-    if count == 553 and model in ("stable_diffusion_3_5_large", "trinart_characters"):
+    if count == 553 and model in (
+        "noobai_xl_vpred_1_0",
+        "stable_diffusion_3_5_large",
+        "trinart_characters",
+    ):
         # The full benchmark checks colors with the original OpenCLIP GELU model.
         env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval-sd35:/opt/tianyi/geneval"
         score_on_gpu = True
