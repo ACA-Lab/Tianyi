@@ -140,6 +140,31 @@ A100. The CPU scorer averages single-object and two-object accuracy.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boreal_flux_dev_v2
 ```
 
+[BPModel](../../tianyi/platforms/MUXI_C500/bp_model/README.md) uses the
+penultimate CLIP layer (`clip_skip=1`) for the first 100 prompts. The
+evaluator scores the images on CPU and averages the two category accuracies.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bp_model
+~~~
+
+For an A100 comparison, copy `requests.jsonl` and the `images/*/metadata.jsonl`
+files from `outputs/bp_model/geneval100_muxic500/` into a fresh
+`outputs/bp_model/a100/` directory, preserving the subdirectories. Run the
+same Python entry point on A100 to select the same CLIP layer.
+
+~~~sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/bp_model/a100" bash scripts/run_a100.sh a100-cu124-py310 \
+  python3 -m tianyi.platforms.MUXI_C500.bp_model.infer --requests /outputs/requests.jsonl
+~~~
+
+Bring that directory back to the C500 host to score both runs with the same detector.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bp_model \
+  --score-only --output-dir outputs/bp_model/a100
+~~~
+
 Phantasma Anime uses the model card's negative prompt with the same 100
 GenEval prompts and seeds on both platforms.
 [Phantasma Anime inference](../../tianyi/platforms/MUXI_C500/phantasma_anime/README.md)

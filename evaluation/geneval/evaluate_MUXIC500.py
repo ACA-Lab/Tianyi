@@ -60,6 +60,7 @@ def main():
             "fantasy_mix",
             "datemix",
             "china_chic_illustration",
+            "bp_model",
             "chinese_style_sd2_v0_1",
             "little_step_mix_v1",
             "bonsai_image_ternary_4b_gemlite",
