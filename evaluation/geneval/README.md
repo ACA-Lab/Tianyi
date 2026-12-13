@@ -1059,6 +1059,14 @@ as A100. The launcher detects edges from each reference at inference time.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_hed_v3
 ~~~
 
+[Animagine XL](../../tianyi/platforms/MUXI_C500/animagine_xl/README.md)
+uses 50 Euler ancestral steps and guidance 12. It generates 1024 × 1024 images
+for the first 100 prompts and scores them on CPU.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl
+~~~
+
 Build the shared image using the [C500 setup](../../tianyi/platforms/MUXI_C500/whitebox_cartoonizer/README.md), then run:
 
 ```sh

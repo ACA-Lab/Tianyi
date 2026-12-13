@@ -38,6 +38,7 @@ def main():
             "anime_detailer_xl_lora",
             "anime_pencil_diffusion",
             "anima_pencil_xl",
+            "animagine_xl",
             "animagine_xl_3_0",
             "animagine_xl_3_0_base",
             "animagine_xl_3_1",
