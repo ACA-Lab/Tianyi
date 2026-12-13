@@ -437,6 +437,7 @@ def main():
             "protogen_x5_3",
             "protogen_x5_8",
             "protothing_200",
+            "pixeldit_1300m_1024",
             "prx_1024_t2i_beta",
             "prxpixel_t2i",
             "qwen_360_diffusion",

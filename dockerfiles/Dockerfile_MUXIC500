@@ -2433,7 +2433,9 @@ RUN root=/opt/tianyi/pixeldit \
     && source="PixelDiT-$PIXELDIT_REVISION" \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/NVlabs/PixelDiT/tar.gz/$PIXELDIT_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/c2i" "$source/pixdit_core"
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/c2i" "$source/t2i" "$source/pixdit_core" \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/pixeldit-deps \
+        pyrallis==0.3.1 typing-inspect==0.9.0 mypy-extensions==1.1.0 pytz==2025.2 termcolor==3.3.0
 
 ARG IMM_REVISION=e124a9d40ffa4ace9680a0bbbae6894e2fabc250
 RUN root=/opt/tianyi/imm \

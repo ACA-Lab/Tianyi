@@ -2509,6 +2509,18 @@ on C500 and **0.94375** on A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model prx_1024_t2i_beta
 ```
 
+### PixelDiT-1300M on MetaX C500
+
+[PixelDiT](../../tianyi/platforms/MUXI_C500/pixeldit_1300m_1024/README.md)
+generates the first 100 prompts with device seeds 42–141. The CPU detector
+accepted 78/80 single-object images on both platforms and 16/20 two-object
+images on C500 versus 17/20 on A100. The category means were **0.8875**
+on C500 and **0.9125** on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixeldit_1300m_1024
+```
+
 ### PRXPixel T2I on MetaX C500
 
 The [PRXPixel T2I runner](../../tianyi/platforms/MUXI_C500/prxpixel_t2i/README.md)
