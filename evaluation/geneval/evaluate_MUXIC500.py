@@ -291,6 +291,7 @@ def main():
             "flux_tdd_adv",
             "rockerboo_flux_srpo",
             "fofr_flux_80s_cyberpunk",
+            "fofr_flux_handwriting",
             "food_crit",
             "foto_assisted_diffusion_v0",
             "future_diffusion",
