@@ -1504,6 +1504,16 @@ two objects. A100 scored 80/80 and 18/20. The category means were
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model vantage_z_image_turbo_q4_k_m
 ```
 
+[SD3.5 Large Photorealistic LoRA on C500](../../tianyi/platforms/MUXI_C500/sd35_large_photorealistic_lora/README.md)
+uses 80 single-object and 20 two-object prompts. For a matched A100 run,
+use the same LoRA mapping and BF16 settings from the C500 entry point.
+Both runs use CPU seeds 42–141, 960 × 1280 pixels, 24 steps, guidance 4
+and the negative prompt `(lowres, low quality, worst quality)`.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_photorealistic_lora
+```
+
 [Stable Diffusion 3.5 Large Q4_0 on C500](../../tianyi/platforms/MUXI_C500/sd35_large_q4_0/README.md) uses two cards for generation and the first for scoring. Set `HF_TOKEN` for the gated SD3.5 weights and set `MUXI_RENDER_DEVICES` to the two allocated render nodes, separated by a comma. GenEval scores the first 100 prompts with seeds 42–141.
 
 ```sh

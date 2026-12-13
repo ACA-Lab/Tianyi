@@ -585,6 +585,7 @@ def main():
             "unsloth_z_image_turbo_q4_k_m",
             "vantage_z_image_turbo_q4_k_m",
             "sd35_large_canny",
+            "sd35_large_photorealistic_lora",
             "sd35_large_q4_0",
             "sd35_linear_red_light",
             "sd35_medium_q4_k_m",
