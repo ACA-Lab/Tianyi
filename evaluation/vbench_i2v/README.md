@@ -1022,6 +1022,25 @@ for run in vbench-i2v15 vbench-i2v15-muxic500; do
 done
 ```
 
+### Calcuis LTX-Video 0.9.7 Distilled BF16 on C500
+
+The [C500 launcher](../../tianyi/platforms/MUXI_C500/calcuis_ltxv_097_distilled_bf16/README.md)
+uses the same 15 VBench I2V inputs and seeds 42–56 as A100. Each clip has
+49 frames at 24 fps. The CPU judges report the mean of ten dimensions.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model calcuis_ltxv_097_distilled_bf16
+```
+
+To compare both platforms on the same CPU, copy the A100 evaluation directory
+to `outputs/calcuis_ltxv_097_distilled_bf16/vbench-i2v15` and rescore its `inputs/`,
+`videos/` and `annotations.json` with the C500 evaluator.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model calcuis_ltxv_097_distilled_bf16 \
+    --score-only --output-dir outputs/calcuis_ltxv_097_distilled_bf16/vbench-i2v15
+```
+
 ### LTXV 0.9.7 Distilled Q4_K_M on C500
 
 The [C500 workflow](../../tianyi/platforms/MUXI_C500/ltxv_097_distilled_q4_k_m/README.md)

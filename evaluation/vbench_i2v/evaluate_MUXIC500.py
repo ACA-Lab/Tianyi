@@ -21,6 +21,7 @@ def main():
             "animatediff_sparsectrl_rgb",
             "ati",
             "bullerwins_wan22_i2v_a14b_q3_k_s",
+            "calcuis_ltxv_097_distilled_bf16",
             "chronoedit_14b_q3_k_s",
             "cogvideox_camera_motion",
             "cosmos_7b_video2world_fp8",
@@ -144,6 +145,7 @@ def main():
     frames = (
         config.get("vbench_i2v_expected_frames")
         or {
+            "calcuis_ltxv_097_distilled_bf16": 49,
             "livetalk": 81,
             "ltx2_squish": 65,
             "ltx_10eros_v1_2_gguf": 97,
@@ -177,6 +179,7 @@ def main():
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
         "allegro_ti2v",
         "ati",
+        "calcuis_ltxv_097_distilled_bf16",
         "diffusion_as_shader",
         "hunyuan_video15_720p_i2v_q4_k_s",
         "hunyuanworld_voyager",
