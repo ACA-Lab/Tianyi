@@ -27,6 +27,7 @@ def main():
             "controlnet_sd15_depth_coco25",
             "controlnet_sd15_lineart_anime_toonout25",
             "controlnet_sd15_lineart_coco25",
+            "controlnet_sd15_mlsd_coco25",
             "controlnet_sd15_normalbae_coco25",
             "controlnet_sd15_openpose_coco25",
             "controlnet_sd15_scribble_coco25",

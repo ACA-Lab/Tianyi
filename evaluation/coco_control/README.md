@@ -111,6 +111,22 @@ was 0.419696 on C500 and 0.418434 on A100.
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_mlsd_coco25
 ```
 
+### ControlNet 1.1 MLSD on C500
+
+The [1.1 model](../../tianyi/platforms/MUXI_C500/controlnet_sd15_mlsd_coco25/README.md)
+uses the same 25 COCO val2014 photographs and captions as the A100 benchmark.
+Both runs use 20 UniPC steps and guidance 7. The
+[model card](https://huggingface.co/lllyasviel/control_v11p_sd15_mlsd/blob/f6d481b1e7346b5067de10288329e64cb4d39537/README.md)
+uses 30 steps for its single-image example.
+
+The evaluator downloads the [MLSD detector](https://huggingface.co/lllyasviel/Annotators)
+and runs it in FP32 on each photograph and generated image. It thresholds
+the grayscale maps above 128 and averages the 25 line F1 scores.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_mlsd_coco25
+```
+
 ### Learned edge detectors
 
 The evaluator downloads the [annotator weights](https://huggingface.co/lllyasviel/Annotators/tree/982e7edaec38759d914a963c48c4726685de7d96) and runs the same detector on the source and output images on C500. It counts grayscale values above 128 as foreground and computes edge F1 with a two-pixel tolerance. The final score is the mean over the 25 photos.
