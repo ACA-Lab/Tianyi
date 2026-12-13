@@ -4701,6 +4701,25 @@ RUN --mount=type=bind,source=vista_MLU590.patch,target=/tmp/vista-mlu.patch \
         ftfy==6.3.1 wcwidth==0.2.13 \
     && ln -s /opt/tianyi/imgedit/transformers* /opt/tianyi/imgedit/tokenizers* "$root/deps/"
 
+ARG SCENEDREAMER_REVISION=e0ead8a70ea2497942e9e3481b0e3ff2f7001b68
+RUN --mount=type=bind,source=scenedreamer_MLU590.patch,target=/tmp/scenedreamer.patch \
+    root=/opt/tianyi/scenedreamer && source="SceneDreamer-$SCENEDREAMER_REVISION" \
+    && mkdir -p "$root/score" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/FrozenBurning/SceneDreamer/tar.gz/$SCENEDREAMER_REVISION" -o /tmp/scenedreamer.tgz \
+    && echo '02e51a2f83c6c9d66f98635da68cc8b6a3549cb5771ff1d66ed5250df03404dc  /tmp/scenedreamer.tgz' | sha256sum -c - \
+    && tar xzf /tmp/scenedreamer.tgz -C "$root" --strip-components=1 "$source/imaginaire" "$source/gridencoder" \
+        "$source/activation.py" "$source/encoding.py" "$source/terrain_generator.py" "$source/assets/biome_image.png" "$source/LICENSE" \
+    && patch -l --fuzz=0 -p1 -d "$root" < /tmp/scenedreamer.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        noise==1.2.2 imageio==2.37.0 imageio-ffmpeg==0.6.0 scikit-image==0.25.2 \
+        lazy-loader==0.4 networkx==3.4.2 tifffile==2025.5.10 numpy==1.26.4 scipy==1.14.1 \
+        opencv-python-headless==4.11.0.86 matplotlib==3.10.8 contourpy==1.3.2 cycler==0.12.1 \
+        fonttools==4.65.0 kiwisolver==1.5.1 pyparsing==3.3.2 python-dateutil==2.9.0.post0 \
+    && cp -r /opt/tianyi/cosmos-h-resize/torchvision "$root/score/" \
+    && vision=$("$MLU_PYTHON" -c 'import importlib.util; print(importlib.util.find_spec("torchvision").submodule_search_locations[0])') \
+    && ln -sf "$vision/_C.so" "$vision/image.so" "$root/score/torchvision/" \
+    && rm /tmp/scenedreamer.tgz
+
 ARG VOYAGER_REVISION=6218ccd36df77d0254dcf24ad1fb77312f75b04a
 RUN --mount=type=bind,source=hunyuanworld-voyager_MLU590.patch,target=/tmp/voyager.patch \
     root=/opt/tianyi/voyager && mkdir -p "$root" \

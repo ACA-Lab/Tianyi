@@ -1,0 +1,55 @@
+inference_args:
+    camera_mode: 4
+    cam_maxstep: 1
+    resolution_hw: [540, 960]
+    num_samples: 40
+    cam_ang: 72
+gen:
+    type: imaginaire.generators.scenedreamer
+    pcg_dataset_path: None
+    pcg_cache: False
+    scene_size: 2048
+    blk_feat_dim: 64
+    pe_lvl_feat: 4
+    pe_incl_orig_feat: False
+    pe_no_pe_feat_dim: 40
+    pe_lvl_raydir: 0
+    pe_incl_orig_raydir: False
+    style_dims: 128
+    interm_style_dims: 256
+    final_feat_dim: 64
+    pad: 6
+    pe_lvl_raydir_sky: 5
+    pe_incl_orig_raydir_sky: True
+    style_enc:
+        num_filters: 64
+        kernel_size: 3
+        weight_norm_type: 'none'
+    stylenet_model: StyleMLP
+    stylenet_model_kwargs:
+        normalize_input: True
+        num_layers: 5
+    mlp_model: RenderMLP
+    mlp_model_kwargs:
+        use_seg: True
+    num_blocks_early_stop: 6
+    num_samples: 24
+    sample_depth: 3
+    coarse_deterministic_sampling: False
+    sample_use_box_boundaries: False
+    raw_noise_std: 0.0
+    dists_scale: 0.25
+    clip_feat_map: True
+    keep_sky_out: True
+    keep_sky_out_avgpool: True
+    sky_global_avgpool: True
+    reduced_label_set: True
+    use_label_smooth: True
+    use_label_smooth_real: True
+    use_label_smooth_pgt: True
+    label_smooth_dia: 11
+    camera_sampler_type: 'traditional'
+    cam_res: [360, 640]
+    crop_size: [256, 256]
+    camera_min_entropy: 0.75
+    camera_rej_avg_depth: 2.0
