@@ -1,0 +1,37 @@
+--- a/voyager/diffusion/pipelines/pipeline_hunyuan_video.py
++++ b/voyager/diffusion/pipelines/pipeline_hunyuan_video.py
+@@ -1078 +1078 @@
+-                    device_type="cuda", dtype=target_dtype, enabled=autocast_enabled
++                    device_type=device.type, dtype=target_dtype, enabled=autocast_enabled
+@@ -1175 +1175 @@
+-                device_type="cuda", dtype=vae_dtype, enabled=vae_autocast_enabled
++                device_type=device.type, dtype=vae_dtype, enabled=vae_autocast_enabled
+--- a/voyager/inference.py
++++ b/voyager/inference.py
+@@ -302 +302,2 @@
+-    vae = vae.to(device)
++    if not args.use_cpu_offload:
++        vae = vae.to(device)
+@@ -339 +340 @@
+-    ).to(device)
++    ).to(device if not args.use_cpu_offload else "cpu")
+@@ -351 +352 @@
+-        ).to(device)
++        ).to(device if not args.use_cpu_offload else "cpu")
+@@ -381,0 +383,2 @@
++            else "mlu"
++            if hasattr(torch, "mlu") and torch.mlu.is_available()
+@@ -433 +436 @@
+-                device = "cuda" if torch.cuda.is_available() else "cpu"
++                device = torch.device("mlu:0")
+@@ -598 +601 @@
+-            pipeline.enable_sequential_cpu_offload()
++            pipeline.enable_sequential_cpu_offload(device=device)
+@@ -873 +876 @@
+-        with torch.autocast(device_type="cuda", dtype=torch.float16, enabled=True):
++        with torch.autocast(device_type=self.device.type, dtype=torch.float16, enabled=True):
+--- a/voyager/modules/attenion.py
++++ b/voyager/modules/attenion.py
+@@ -49 +49 @@
+-                             dtype=torch.int32, device="cuda")
++                             dtype=torch.int32, device=text_mask.device)

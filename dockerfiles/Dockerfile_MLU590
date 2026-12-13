@@ -4700,3 +4700,13 @@ RUN --mount=type=bind,source=vista_MLU590.patch,target=/tmp/vista-mlu.patch \
         pillow==12.3.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 timm==1.0.12 tqdm==4.70.1 \
         ftfy==6.3.1 wcwidth==0.2.13 \
     && ln -s /opt/tianyi/imgedit/transformers* /opt/tianyi/imgedit/tokenizers* "$root/deps/"
+
+ARG VOYAGER_REVISION=6218ccd36df77d0254dcf24ad1fb77312f75b04a
+RUN --mount=type=bind,source=hunyuanworld-voyager_MLU590.patch,target=/tmp/voyager.patch \
+    root=/opt/tianyi/voyager && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 1200 "https://codeload.github.com/Tencent-Hunyuan/HunyuanWorld-Voyager/tar.gz/$VOYAGER_REVISION" -o /tmp/voyager.tgz \
+    && echo '3f58b8c33163d6462950893fc658869ede4a66a8c4326e1d14005127957070b9  /tmp/voyager.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/voyager.tgz -C "$root" --strip-components=1 "HunyuanWorld-Voyager-$VOYAGER_REVISION/voyager" "HunyuanWorld-Voyager-$VOYAGER_REVISION/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/voyager.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" pyexr==0.5.0 openexr==3.5.2 \
+    && rm /tmp/voyager.tgz

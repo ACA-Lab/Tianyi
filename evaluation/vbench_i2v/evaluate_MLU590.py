@@ -25,7 +25,7 @@ def main():
     if not config.is_file():
         config = ROOT / "tianyi/models" / args.model / "config.json"
     settings = json.loads(config.read_text()) if config.is_file() else {}
-    frames = settings.get(
+    frames = settings.get("vbench_i2v_expected_frames") or settings.get(
         "vbench_decoded_frames", settings.get("sampling", {}).get("num_frames", 81)
     )
 
@@ -55,6 +55,8 @@ def main():
         "--expected-frames",
         str(frames),
     ]
+    if settings.get("vbench_i2v_exclude_camera_motion"):
+        score.append("--exclude-camera-motion")
     if metric := settings.get("vbench_i2v_metric"):
         score.extend(("--metric-name", metric))
     subprocess.run(score, env=env, check=True)
