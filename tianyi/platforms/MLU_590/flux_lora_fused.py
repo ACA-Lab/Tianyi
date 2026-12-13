@@ -5,7 +5,7 @@ import sys
 import torch
 
 
-def load_pipeline(config):
+def prepare_runtime():
     # Keep native T5 normalization and PyTorch attention in the vendor image.
     for backend in (
         "xformers",
@@ -19,11 +19,16 @@ def load_pipeline(config):
 
     from diffusers.models.transformers import transformer_flux
 
-    from tianyi.models.diffusion_lora import load_fused_flux
     from tianyi.platforms.MLU_590.flux_rope import rotary_tables
     from tianyi.platforms.MLU_590.precision import set_precision
 
     torch.set_num_threads(4)
     set_precision()
     transformer_flux.get_1d_rotary_pos_embed = rotary_tables
+
+
+def load_pipeline(config):
+    prepare_runtime()
+    from tianyi.models.diffusion_lora import load_fused_flux
+
     return load_fused_flux(config, device="mlu:0")
