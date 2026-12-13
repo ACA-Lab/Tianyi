@@ -1,13 +1,27 @@
 # FLUX Product Ad Backdrop LoRA
 
-Apply the Product Ad Backdrop LoRA to FLUX.1-dev on one A100. The archived settings used FP16 on the GPU with FP32 VAE decoding, 1024 × 1024 pixels, 28 steps and a 512-token T5 limit. Guidance was 3.5 with a CPU generator. [Adapter](https://huggingface.co/prithivMLmods/Flux-Product-Ad-Backdrop/tree/028ca04740642eb5f844323f7ee8070a428e4ee9) · [Sampling settings](config.json)
+[Product Ad Backdrop](https://huggingface.co/prithivMLmods/Flux-Product-Ad-Backdrop/tree/028ca04740642eb5f844323f7ee8070a428e4ee9)
+adds a product photography style to
+[FLUX.1-dev](https://modelscope.cn/models/black-forest-labs/FLUX.1-dev).
+The runner loads both in BF16. It moves each component onto the A100
+when needed. Use `Product Ad` in the prompt for product shots.
 
-```sh
-bash tianyi/models/prithiv_flux_product_ad_backdrop/run.sh --prompt 'a photo of a bench' --seed 42 --output /outputs/prithiv_flux_product_ad_backdrop/bench.png
+## Generate an image
+
+```bash
+bash tianyi/models/prithiv_flux_product_ad_backdrop/run.sh \
+    --prompt 'Product Ad, an amber glass bottle on a stone pedestal' \
+    --seed 42 --output /outputs/bottle.png
 ```
 
-GenEval accepted 80/80 single-object images and 19/20 two-object images in the archived 100-prompt run. Mean category accuracy was **0.975**. [Evaluation protocol](../../../evaluation/geneval/README.md)
+## Evaluate
 
-```sh
+[GenEval](../../../evaluation/geneval/README.md) uses the first 100 prompts
+unchanged, with CPU seeds 42–141. The [sampling settings](config.json)
+produce 768 × 1024 images in 28 FlowMatch Euler steps at guidance 3.5.
+The CPU scorer rated 78/80 single-object and 18/20 two-object images
+correct in the A100 reference run, for a mean category accuracy of **0.9375**.
+
+```bash
 python3 evaluation/geneval/evaluate.py --model prithiv_flux_product_ad_backdrop
 ```
