@@ -282,6 +282,7 @@ def main():
             "flux_ghibsky_illustration",
             "flux_dev_dedistilled_mix_fp8",
             "flux_isometric_skeumorphic",
+            "flux_lite_8b",
             "flux_lumiere_alpha",
             "flux_eric_cat",
             "flux_fusion_ds_v0_fp8",

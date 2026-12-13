@@ -1851,6 +1851,20 @@ The original A100 defaults are 50 steps and guidance 7.5. For a matched
 [A100 run](#comparing-the-same-inference-entry-on-a100), set
 `model=robo_diffusion_2_base` and use the same eager CLIP encoder.
 
+### FLUX.1 Lite 8B
+
+[FLUX.1 Lite 8B](../../tianyi/platforms/MUXI_C500/flux_lite_8b/README.md)
+uses the first 100 prompts, CPU seeds 42–141, 28 steps and guidance 3.5.
+The CPU detector scores one 1024 × 1024 image per prompt.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_lite_8b
+~~~
+
+The original A100 loader uses FP16 with FP32 VAE decoding. For a matched
+[A100 run](#comparing-the-same-inference-entry-on-a100), set
+`model=flux_lite_8b` to use the same single-card BF16 pipeline on both hosts.
+
 ### Comparing the same inference entry on A100
 
 For models that link to this section, set `model` to the directory name
