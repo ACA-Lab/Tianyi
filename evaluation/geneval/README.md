@@ -34,6 +34,22 @@ For a submission smoke test, `--smoke` runs the same generation and scoring step
 
 ## MUXI C500
 
+[KappaNeuro Studio Ghibli Style](../../tianyi/platforms/MUXI_C500/kappaneuro_studio_ghibli_style/README.md)
+uses the first 100 GenEval prompts and CPU seeds 42–141. The C500 evaluator
+runs the detector on CPU and averages single-object and two-object accuracy.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kappaneuro_studio_ghibli_style
+~~~
+
+To score an A100 run with the same detector, copy its `geneval100` directory
+under `outputs/kappaneuro_studio_ghibli_style/` and run the scorer on its own.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kappaneuro_studio_ghibli_style \
+    --score-only --output-dir outputs/kappaneuro_studio_ghibli_style/geneval100
+~~~
+
 MistoLine uses the same 100 prompts and matched [COCO val2014][coco] references on both platforms. The runner downloads the source photos and reconstructs the seven two-photo composites. Both archived runs scored 0.66875.
 
 ~~~sh

@@ -328,6 +328,7 @@ def main():
             "juggernaut_xl_v9",
             "jwst_deep_space_diffusion",
             "kandinsky_3",
+            "kappaneuro_studio_ghibli_style",
             "karlo_v1_alpha",
             "kenshi_01_clipfix",
             "klein_pixel_art",
