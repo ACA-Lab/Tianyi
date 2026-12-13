@@ -10,7 +10,7 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     base = download_files(**config["base"])
     pipeline = StableDiffusionXLPipeline.from_pretrained(
         base,
@@ -21,7 +21,7 @@ def load_pipeline(config):
     )
     adapter = Path(hf_hub_download(**config["adapter"]))
     pipeline.load_lora_weights(str(adapter.parent), weight_name=adapter.name)
-    return pipeline.to("cuda:0")
+    return pipeline.to(device)
 
 
 if __name__ == "__main__":
