@@ -1,0 +1,20 @@
+{
+  "checkpoint": {
+    "repo_id": "OpenDriveLab/Vista",
+    "revision": "a92d28c7b3da931ec959d587153dc45fffe570ef",
+    "filename": "vista.safetensors"
+  },
+  "image_encoder": {
+    "repo_id": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+    "filename": "open_clip_pytorch_model.bin"
+  },
+  "sampling": {
+    "height": 384,
+    "width": 768,
+    "n_frames": 25,
+    "n_steps": 50,
+    "cfg_scale": 2.5,
+    "cond_aug": 0.0
+  }
+}

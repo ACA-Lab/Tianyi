@@ -2352,6 +2352,12 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e PYTHONPATH=/opt/tianyi/mmlu-tr581:/opt/tianyi/mmlu:/workspace)
         shift
         ;;
+    --vista)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/vista/src:/opt/tianyi/vista/deps:/workspace)
+        shift
+        ;;
     --sv3d|--sv3d-score)
         runtime=(--entrypoint /torch/venv3/pytorch/bin/python -e HOME=/hf-cache
             -e PYTHONPATH=/opt/tianyi/sv3d:/opt/tianyi/sv3d/deps:/opt/tianyi/comfy-ltx:/workspace)

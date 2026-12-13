@@ -1,0 +1,124 @@
+--- a/sample.py
++++ b/sample.py
+@@ -172,5 +172,5 @@
+
+
+-def load_img(file_name, target_height=320, target_width=576, device="cuda"):
++def load_img(file_name, target_height=320, target_width=576, device="mlu:0"):
+     if file_name is not None:
+         image = Image.open(file_name)
+--- a/sample_utils.py
++++ b/sample_utils.py
+@@ -37,10 +37,10 @@
+         model.model.half()
+     else:
+-        model.cuda()
++        model.to("mlu:0")
+     return model
+
+
+ def load_model(model):
+-    model.cuda()
++    model.to("mlu:0")
+
+
+@@ -49,5 +49,5 @@
+     if lowvram_mode:
+         model.cpu()
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()
+
+
+@@ -230,5 +230,5 @@
+
+
+-def get_batch(keys, value_dict, N: Union[List, ListConfig], device="cuda"):
++def get_batch(keys, value_dict, N: Union[List, ListConfig], device="mlu:0"):
+     # hardcoded demo setups, might undergo some changes in the future
+     batch = dict()
+@@ -293,5 +293,5 @@
+         force_uc_zero_embeddings: Optional[List] = None,
+         initial_cond_indices: Optional[List] = None,
+-        device="cuda"
++        device="mlu:0"
+ ):
+     if initial_cond_indices is None:
+@@ -301,5 +301,5 @@
+     precision_scope = autocast
+
+-    with torch.no_grad(), precision_scope(device), model.ema_scope("Sampling"):
++    with torch.no_grad(), precision_scope("mlu", dtype=torch.float16), model.ema_scope("Sampling"):
+         c, uc = get_condition(model, value_dict, num_frames, force_uc_zero_embeddings, device)
+
+--- a/vwm/models/diffusion.py
++++ b/vwm/models/diffusion.py
+@@ -152,5 +152,5 @@
+         n_samples = default(self.en_and_decode_n_samples_a_time, z.shape[0])
+         all_out = list()
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("mlu", dtype=torch.float16, enabled=not self.disable_first_stage_autocast):
+             if overlap < n_samples:
+                 previous_z = z[:overlap]
+@@ -185,5 +185,5 @@
+         n_rounds = math.ceil(x.shape[0] / n_samples)
+         all_out = list()
+-        with torch.autocast("cuda", enabled=not self.disable_first_stage_autocast):
++        with torch.autocast("mlu", dtype=torch.float16, enabled=not self.disable_first_stage_autocast):
+             for n in range(n_rounds):
+                 out = self.first_stage_model.encode(
+--- a/vwm/modules/diffusionmodules/sampling.py
++++ b/vwm/modules/diffusionmodules/sampling.py
+@@ -20,5 +20,5 @@
+             guider_config: Union[Dict, ListConfig, OmegaConf, None] = None,
+             verbose: bool = False,
+-            device: str = "cuda"
++            device: str = "mlu:0"
+     ):
+         self.num_steps = num_steps
+--- a/vwm/modules/encoders/modules.py
++++ b/vwm/modules/encoders/modules.py
+@@ -10,5 +10,4 @@
+ from einops import rearrange, repeat
+ from omegaconf import ListConfig
+-from transformers import CLIPTextModel, CLIPTokenizer
+
+ from vwm.modules.diffusionmodules.openaimodel import Timestep
+@@ -190,5 +189,5 @@
+             # version="path_to/openai/clip-vit-large-patch14/pytorch_model.bin",
+             version="openai/clip-vit-large-patch14",
+-            device="cuda",
++            device="mlu:0",
+             max_length=77,
+             freeze=True,
+@@ -199,4 +198,5 @@
+         super().__init__()
+         assert layer in ["last", "pooled", "hidden"]
++        from transformers import CLIPTextModel, CLIPTokenizer
+         self.tokenizer = CLIPTokenizer.from_pretrained(version)
+         self.transformer = CLIPTextModel.from_pretrained(version)
+@@ -259,5 +259,5 @@
+             # version="path_to/laion/CLIP-ViT-H-14-laion2B-s32B-b79K/open_clip_pytorch_model.bin",
+             version="laion2b_s32b_b79k",
+-            device="cuda",
++            device="mlu:0",
+             max_length=77,
+             freeze=True,
+@@ -480,5 +480,5 @@
+                 vid = vid + noise * append_dims(sigmas, vid.ndim)
+
+-            with torch.autocast("cuda", enabled=not self.disable_encoder_autocast):
++            with torch.autocast("mlu", dtype=torch.float16, enabled=not self.disable_encoder_autocast):
+                 n_samples = default(self.en_and_decode_n_samples_a_time, vid.shape[0])
+                 n_rounds = math.ceil(vid.shape[0] / n_samples)
+--- a/vwm/util.py
++++ b/vwm/util.py
+@@ -47,7 +47,7 @@
+ def autocast(f, enabled=True):
+     def do_autocast(*args, **kwargs):
+-        with torch.cuda.amp.autocast(
++        with torch.autocast("mlu",
+                 enabled=enabled,
+-                dtype=torch.get_autocast_gpu_dtype(),
++                dtype=torch.float16,
+                 cache_enabled=torch.is_autocast_cache_enabled()
+         ):
