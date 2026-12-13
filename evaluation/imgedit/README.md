@@ -593,6 +593,15 @@ Run [UMO for OmniGen2 on C500](../../tianyi/platforms/MUXI_C500/umo_omnigen2/REA
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model umo_omnigen2
 ```
 
+[OmniGen v1 on C500](../../tianyi/platforms/MUXI_C500/omnigen_v1/README.md)
+appends an image reference to each of the 50 instructions for inference.
+ImgEdit Judge receives the original instructions and scores the edits with
+the slow Qwen2-VL image processor, BF16 and FlashAttention 2.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model omnigen_v1
+```
+
 Run [YOSO StableDelight on C500](../../tianyi/platforms/MUXI_C500/yoso_delight/README.md) using the original lighting removal predictor at processing resolution 2048.
 
 ```sh

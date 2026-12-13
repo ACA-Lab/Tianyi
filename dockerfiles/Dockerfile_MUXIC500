@@ -684,6 +684,16 @@ RUN root=/opt/tianyi/finegrain-placement \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         pillow==12.3.0 protobuf==5.29.5 tokenizers==0.22.1 sentencepiece==0.2.2 safetensors==0.8.0
 
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/omnigen \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.30.3 peft==0.13.2 timm==1.0.11 tokenizers==0.20.3 transformers==4.45.2 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/VectorSpaceLab/OmniGen/tar.gz/$OMNIGEN_REV" -o /tmp/omnigen.tgz \
+    && tar -xzf /tmp/omnigen.tgz -C "$root" --strip-components=1 \
+        "OmniGen-$OMNIGEN_REV/OmniGen" "OmniGen-$OMNIGEN_REV/LICENSE" \
+    && rm /tmp/omnigen.tgz /tmp/model-sources.env
+
 RUN root=/opt/tianyi/umo \
     && revision=0dc40c80d7b357c329fb73422dc7856ed625352c \
     && mkdir -p "$root" \

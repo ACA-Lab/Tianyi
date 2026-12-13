@@ -88,6 +88,7 @@ def main(
         "joyai_image_edit_plus_comfyui",
         "fibo_edit_rmbg",
         "umo_omnigen2",
+        "omnigen_v1",
         "yoso_delight",
         "qwen_image_edit_2509_fusion",
         "qwen_edit_2509_workflow",
@@ -197,6 +198,7 @@ def main(
             "vantage_qwen_image_edit_2511_gguf",
             "quantstack_klein_9b_kv_gguf",
             "unsloth_flux2_klein_base_4b_gguf",
+            "omnigen_v1",
         ):
             judge_device_map = "auto"
         judge = [
@@ -317,6 +319,7 @@ if __name__ == "__main__":
             "joyai_image_edit_plus_comfyui": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "fibo_edit_rmbg": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "umo_omnigen2": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "omnigen_v1": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "yoso_delight": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_insubject": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_thisperson": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
