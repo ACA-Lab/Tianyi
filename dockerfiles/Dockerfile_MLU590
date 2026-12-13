@@ -4873,3 +4873,16 @@ RUN root=/opt/tianyi/hunyuanworld-panorama \
     && curl -fsSL --retry 3 "$source/hy3dworld/models/pipelines.py" -o "$root/hy3dworld/models/pipelines.py"
 
 COPY --from=trellis_gguf_build /opt/tianyi/trellis-cpp /opt/tianyi/trellis-cpp
+
+RUN --mount=type=bind,source=flux2-iq4_MLU590.patch,target=/tmp/flux2-iq4.patch \
+    base=/opt/ComfyUI-0.37 && root=/opt/tianyi/flux2-iq4 \
+    && file=comfy/model_management.py \
+    && original=$(sha256sum "$base/$file") \
+    && mkdir -p "$root" && cp -al "$base" "$root/comfy" \
+    && cp "$base/$file" "$root/comfy/$file.new" && mv "$root/comfy/$file.new" "$root/comfy/$file" \
+    && test ! "$base/$file" -ef "$root/comfy/$file" \
+    && patch --fuzz=0 -p1 -d "$root/comfy" < /tmp/flux2-iq4.patch \
+    && echo "$original" | sha256sum -c - \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" protobuf==7.34.0 \
+    && ln -s /opt/tianyi/ooo-anima/deps/comfy_aimdo* /opt/tianyi/ooo-anima/deps/comfy_kitchen* \
+        /opt/tianyi/ltx/numpy* "$root/deps/"

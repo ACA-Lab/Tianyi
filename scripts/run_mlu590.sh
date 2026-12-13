@@ -3452,6 +3452,16 @@ case "${1:-}" in
         fi
         shift
         ;;
+    --flux2-iq4)
+        flux=/opt/tianyi/flux2-iq4
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES= -e TORCH_DEVICE_BACKEND_AUTOLOAD=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e TIANYI_COMFY_ROOT="$flux/comfy"
+            -e PYTHONPATH="$flux/deps:/opt/tianyi/comfy-ltx-gguf:$flux/comfy:/opt/tianyi/anima/deps:/workspace")
+        shift
+        ;;
     --comfy-anima)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e PYTHONPATH=/opt/tianyi/anima/comfy:/opt/tianyi/anima/deps:/workspace)
