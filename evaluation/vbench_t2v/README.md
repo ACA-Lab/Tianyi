@@ -230,6 +230,20 @@ CogVideoX Disney generates 49 frames per prompt and uses the CPU VBench scoring 
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model cogvideox_disney_3000
 ```
 
+### MuseV ReferenceNet on C500
+
+[MuseV](../../tianyi/platforms/MUXI_C500/musev/README.md) generates 12 frames
+per prompt, using seeds 42–56. The CPU scorer checks the frame count and
+computes the mean of the 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model musev
+```
+
+To score an A100 run the same way, set `"vbench_score_device": "cpu"` and
+`"vbench_background_frame_batch": 1` in the [A100 configuration](../../tianyi/models/musev/config.json)
+for the comparison and run `python3 -m evaluation.vbench_t2v.evaluate --model musev`.
+
 ### CogVideoX Disney 4000 on C500
 
 Capture the initial BF16 noise for the 15 frozen prompts on one A100 with

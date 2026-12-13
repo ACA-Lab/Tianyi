@@ -1,0 +1,57 @@
+--- a/musev/models/attention_processor.py
++++ b/musev/models/attention_processor.py
+@@ -32 +32 @@
+-import xformers
++import native_attention
+@@ -258 +258 @@
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = native_attention.memory_efficient_attention(
+@@ -292 +292 @@
+-            hidden_states_from_ip = xformers.ops.memory_efficient_attention(
++            hidden_states_from_ip = native_attention.memory_efficient_attention(
+@@ -328 +328 @@
+-            hidden_states_from_ip = xformers.ops.memory_efficient_attention(
++            hidden_states_from_ip = native_attention.memory_efficient_attention(
+@@ -519 +519 @@
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = native_attention.memory_efficient_attention(
+@@ -724 +724 @@
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = native_attention.memory_efficient_attention(
+--- a/musev/models/referencenet.py
++++ b/musev/models/referencenet.py
+@@ -25 +24,0 @@
+-import xformers
+--- a/musev/pipelines/pipeline_controlnet_predictor.py
++++ b/musev/pipelines/pipeline_controlnet_predictor.py
+@@ -39 +39 @@
+-from diffusers.utils.import_utils import is_xformers_available
++import native_attention
+@@ -289 +289 @@
+-            if is_xformers_available():
++            if native_attention.available():
+--- a/diffusers/src/diffusers/models/attention_processor.py
++++ b/diffusers/src/diffusers/models/attention_processor.py
+@@ -30,5 +30,2 @@
+-if is_xformers_available():
+-    import xformers
+-    import xformers.ops
+-else:
+-    xformers = None
++import native_attention
++
+@@ -246 +243 @@
+-            if not is_xformers_available():
++            if not native_attention.available():
+@@ -262 +259 @@
+-                    _ = xformers.ops.memory_efficient_attention(
++                    _ = native_attention.memory_efficient_attention(
+@@ -1058 +1055 @@
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = native_attention.memory_efficient_attention(
+@@ -1144 +1141 @@
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = native_attention.memory_efficient_attention(
+@@ -1350 +1347 @@
+-        hidden_states = xformers.ops.memory_efficient_attention(
++        hidden_states = native_attention.memory_efficient_attention(

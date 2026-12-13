@@ -3816,3 +3816,18 @@ RUN root=/opt/tianyi/contentv \
     && for file in contentv_pipeline.py contentv_transformer.py LICENSE.txt Notice; do \
         curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
     done
+
+COPY install-musev.sh musev-muxic500.patch /tmp/
+RUN root=/opt/tianyi/musev \
+    && bash /tmp/install-musev.sh \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/musev-muxic500.patch \
+    && : > "$root/MMCM/mmcm/vision/__init__.py" \
+    && : > "$root/controlnet_aux/src/controlnet_aux/__init__.py" \
+    && rm /tmp/install-musev.sh /tmp/musev-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.26.1 tokenizers==0.13.3 huggingface-hub==0.23.5 accelerate==0.25.0 peft==0.8.2 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 loguru==0.7.2 h5py==3.11.0 \
+        pandas==2.0.3 pytz==2024.1 tzdata==2024.1 python-dateutil==2.9.0.post0 six==1.16.0 \
+        opencv-python-headless==4.10.0.84 moviepy==1.0.3 proglog==0.1.10 decorator==4.4.2 \
+        imageio==2.35.1 imageio-ffmpeg==0.6.0 av==12.3.0 webp==0.3.0 cffi==1.17.1 pycparser==2.22 \
+        scikit-image==0.25.2 lazy-loader==0.5 decord==0.6.0
