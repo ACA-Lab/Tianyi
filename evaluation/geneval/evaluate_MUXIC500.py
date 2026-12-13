@@ -133,6 +133,7 @@ def main():
             "dreamshaper_8",
             "texture_diffusion",
             "diffusion_fashion",
+            "seventh_heaven_izumi_abyssdiff",
             "duchaiten_aiart",
             "replicant_v3_0",
             "genshin_landscape_diffusion",
