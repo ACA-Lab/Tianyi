@@ -1823,6 +1823,35 @@ seeds on both platforms. The C500 evaluator scores on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
 ```
 
+### Diffusion-DPO SDXL
+
+[Diffusion-DPO SDXL](../../tianyi/platforms/MUXI_C500/dpo_sdxl_text2image_v1/README.md)
+uses CPU seeds 42–141 and the first 100 prompts with no negative prompt.
+The CPU detector scores the resized 512 × 512 images. The overall score is
+the mean of single-object and two-object accuracy.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sdxl_text2image_v1
+~~~
+
+The original A100 launcher generates at 512 × 512 with guidance 7.5. For
+a comparison at 1024 × 1024 with guidance 5, copy `requests.jsonl` and
+`images/*/metadata.jsonl` from `outputs/dpo_sdxl_text2image_v1/geneval100_muxic500/`
+to a fresh `outputs/dpo_sdxl_text2image_v1/a100/` directory, keeping the
+subdirectories. Run the same pipeline on A100.
+
+~~~sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/dpo_sdxl_text2image_v1/a100" bash scripts/run_a100.sh a100-cu124-py310 \
+  python3 -m tianyi.platforms.MUXI_C500.dpo_sdxl_text2image_v1.infer --requests /outputs/requests.jsonl
+~~~
+
+Return that directory to the C500 host to score the A100 images.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model dpo_sdxl_text2image_v1 \
+  --score-only --output-dir outputs/dpo_sdxl_text2image_v1/a100
+~~~
+
 ### FLUX Handwriting
 
 [FLUX Handwriting](../../tianyi/platforms/MUXI_C500/fofr_flux_handwriting/README.md)

@@ -230,6 +230,7 @@ def main():
             "disney_pixar_cartoon",
             "dmd2",
             "dpo_sd15_text2image_v1",
+            "dpo_sdxl_text2image_v1",
             "drawatoon_v1",
             "dreambooth_avatar",
             "dreambox_mix",
