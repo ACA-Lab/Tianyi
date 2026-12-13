@@ -1,0 +1,192 @@
+{
+  "100": {
+    "class_type": "OTUNetLoaderW8A8",
+    "inputs": {
+      "unet_name": "wan2.2_i2v_high_noise_14B_fp16_learned_int8mixed_tensorwise.safetensors",
+      "weight_dtype": "fp16",
+      "model_type": "wan",
+      "on_the_fly_quantization": false,
+      "enable_convrot": false,
+      "lora_mode": "None"
+    }
+  },
+  "101": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "100",
+        0
+      ],
+      "shift": 7.0
+    }
+  },
+  "200": {
+    "class_type": "OTUNetLoaderW8A8",
+    "inputs": {
+      "unet_name": "wan2.2_i2v_low_noise_14B_fp16_learned_int8mixed_tensorwise.safetensors",
+      "weight_dtype": "fp16",
+      "model_type": "wan",
+      "on_the_fly_quantization": false,
+      "enable_convrot": false,
+      "lora_mode": "None"
+    }
+  },
+  "201": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "200",
+        0
+      ],
+      "shift": 7.0
+    }
+  },
+  "300": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp16.safetensors",
+      "type": "wan",
+      "device": "default"
+    }
+  },
+  "301": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "300",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "302": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "300",
+        0
+      ],
+      "text": "flicker, distorted anatomy, text, blur, extra limbs"
+    }
+  },
+  "303": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    }
+  },
+  "304": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.png"
+    }
+  },
+  "305": {
+    "class_type": "WanImageToVideo",
+    "inputs": {
+      "positive": [
+        "301",
+        0
+      ],
+      "negative": [
+        "302",
+        0
+      ],
+      "vae": [
+        "303",
+        0
+      ],
+      "start_image": [
+        "304",
+        0
+      ],
+      "width": 320,
+      "height": 512,
+      "length": 17,
+      "batch_size": 1
+    }
+  },
+  "400": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "model": [
+        "101",
+        0
+      ],
+      "add_noise": "enable",
+      "noise_seed": 42,
+      "steps": 20,
+      "cfg": 5.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "positive": [
+        "305",
+        0
+      ],
+      "negative": [
+        "305",
+        1
+      ],
+      "latent_image": [
+        "305",
+        2
+      ],
+      "start_at_step": 0,
+      "end_at_step": 10,
+      "return_with_leftover_noise": "enable"
+    }
+  },
+  "401": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "model": [
+        "201",
+        0
+      ],
+      "add_noise": "disable",
+      "noise_seed": 205,
+      "steps": 20,
+      "cfg": 5.0,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "positive": [
+        "305",
+        0
+      ],
+      "negative": [
+        "305",
+        1
+      ],
+      "latent_image": [
+        "400",
+        0
+      ],
+      "start_at_step": 10,
+      "end_at_step": 10000,
+      "return_with_leftover_noise": "disable"
+    }
+  },
+  "402": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "401",
+        0
+      ],
+      "vae": [
+        "303",
+        0
+      ]
+    }
+  },
+  "403": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "402",
+        0
+      ],
+      "filename_prefix": "video"
+    }
+  }
+}
