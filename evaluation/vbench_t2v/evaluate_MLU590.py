@@ -50,6 +50,7 @@ RUNTIMES = {
     "helios_mid": "--vbench-cpu",
     "hunyuan_video15_480p_t2v": "--vbench-t2v-native-warp",
     "hunyuan_video15_lightx2v_distill": "--vbench-t2v",
+    "hunyuan_video_t2v_q4_k_m": "--vbench-t2v",
     "hunyuan_video_diffusers": "--vbench-t2v",
     "hyv_reward": "--vbench-t2v-no-fallback",
     "hunyuanvideo_tuxemons": "--vbench-t2v-native-amt",
