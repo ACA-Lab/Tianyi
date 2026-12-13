@@ -1,0 +1,25 @@
+{
+  "checkpoint": {
+    "repo_id": "ZuluVision/MoviiGen1.1",
+    "revision": "5c6e6177ed7b86432cf499fb3c9cfa1ea1ecfcf2",
+    "allow_patterns": [
+      "config.json",
+      "diffusion_pytorch_model-*.safetensors",
+      "diffusion_pytorch_model.safetensors.index.json",
+      "google/umt5-xxl/*",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "Wan2.1_VAE.pth"
+    ]
+  },
+  "sampling": {
+    "size": [480, 320],
+    "frame_num": 33,
+    "sampling_steps": 12,
+    "sample_solver": "unipc",
+    "shift": 5.0,
+    "guide_scale": 5.0,
+    "offload_model": false
+  },
+  "vbench_decoded_frames": 33,
+  "vbench_metric": "vbench_macro_mean_16_proxy_33f_1of5"
+}

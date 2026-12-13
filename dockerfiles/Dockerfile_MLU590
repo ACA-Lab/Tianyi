@@ -4723,3 +4723,14 @@ RUN --mount=type=bind,source=cogvideo-sat_MLU590.patch,target=/tmp/cogvideo-sat.
         imageio-ffmpeg==0.6.0 kornia==0.7.3 kornia-rs==0.1.8 \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/cogvideo-sat.patch \
     && rm /tmp/cogvideo-sat.tgz
+
+ARG MOVIIGEN_REVISION=e9d5998a4425444836a20c282ec96251c0d837c5
+RUN --mount=type=bind,source=moviigen_MLU590.patch,target=/tmp/moviigen.patch \
+    root=/opt/tianyi/moviigen && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 180 "https://codeload.github.com/ZulutionAI/MoviiGen1.1/tar.gz/$MOVIIGEN_REVISION" -o /tmp/moviigen.tgz \
+    && echo 'e058607cf7fed62bd188cfe6963e06e0e907c55760489192f009d66b20f45d5b  /tmp/moviigen.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/moviigen.tgz -C "$root" --strip-components=1 "MoviiGen1.1-$MOVIIGEN_REVISION/wan" "MoviiGen1.1-$MOVIIGEN_REVISION/LICENSE.txt" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/moviigen.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        easydict==1.13 ftfy==6.3.1 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
+    && rm /tmp/moviigen.tgz

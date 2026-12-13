@@ -3053,6 +3053,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/turbodiffusion/src/turbodiffusion:/opt/tianyi/turbodiffusion/deps:/workspace)
         shift
         ;;
+    --moviigen)
+        runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/moviigen:/workspace)
+        shift
+        ;;
     --wan-single-t2v)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e PYTHONPATH=/opt/tianyi/wan21:/workspace -e TIANYI_MLU_WAN_T2V=1
