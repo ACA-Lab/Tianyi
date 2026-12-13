@@ -37,7 +37,11 @@ def main():
     if args.model == "hy_omniweaving":
         runtime = "--vbench-i2v-clip"
     elif settings.get("vbench_i2v_cpu"):
-        runtime = "--vbench-cpu"
+        runtime = (
+            "--vbench-cpu-legacy-resize"
+            if settings.get("vbench_i2v_legacy_resize")
+            else "--vbench-cpu"
+        )
     elif settings.get("vbench_i2v_split_time"):
         runtime = "--vbench-i2v-split-time"
     elif settings.get("vbench_i2v_gather"):

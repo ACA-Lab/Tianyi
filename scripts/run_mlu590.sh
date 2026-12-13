@@ -3309,6 +3309,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/longcat-avatar/syncnet:/opt/tianyi/wan-s2v-deps:/opt/tianyi/multitalk/deps:/workspace)
         shift
         ;;
+    --comfy-wan-gguf-native)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1
+            -e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/bin:/usr/bin:/bin
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --comfy-wan-gguf|--comfy-wan-gguf-chunked|--comfy-wan-gguf-i2v|--comfy-wan-gguf-vace|--comfy-wan-fun-inp|--comfy-wan-gguf-fused|--comfy-wan-gguf-control)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1
@@ -4311,10 +4319,13 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --vbench-cpu|--vbench-i2v-cpu)
+    --vbench-cpu|--vbench-i2v-cpu|--vbench-cpu-legacy-resize)
         devices=()
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench -e TIANYI_VBENCH_CPU=1
             -e TIANYI_VBENCH_AMT_MEMORY_MIB)
+        if [ "$1" = --vbench-cpu-legacy-resize ]; then
+            runtime+=(-e TIANYI_VBENCH_LEGACY_RESIZE=1)
+        fi
         shift
         ;;
     --flux2|--flux2-kv|--wan-vace|--qwen-edit-causal|--vbench|--ltx|--comfy-ltx|--comfy-gguf)
