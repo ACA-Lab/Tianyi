@@ -81,6 +81,7 @@ RUNTIMES = {
     "mochi_1_transformer_42": "--vbench-cpu",
     "mochi_lora_dissolve": "--vbench-cpu",
     "moviigen_1_1": "--vbench-t2v",
+    "moviigen_1_1_q4_k_m": "--vbench-t2v",
     "modelscope_damo_t2v_native": "--vbench-cpu",
     "modelscope_text_to_video": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
@@ -157,6 +158,7 @@ CLIP_ON_MLU = {
     "magictime",
     "memflow",
     "moviigen_1_1",
+    "moviigen_1_1_q4_k_m",
     "sana_video_2b_720p",
     "shotstream",
     "spectro_2b",
@@ -206,6 +208,11 @@ def main():
         batches = {
             "first_request.jsonl": requests[:1],
             "requests.jsonl": requests[1:],
+        }
+    elif args.model == "moviigen_1_1_q4_k_m":
+        # Each 720p clip started in a fresh ComfyUI process.
+        batches = {
+            f"clip-{i:03d}.jsonl": [request] for i, request in enumerate(requests)
         }
     for filename, batch in batches.items():
         (output / filename).write_text("\n".join(batch) + "\n")

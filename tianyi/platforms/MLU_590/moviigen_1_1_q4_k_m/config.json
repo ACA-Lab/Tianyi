@@ -1,0 +1,6 @@
+{
+  "vbench_metric": "vbench_macro_mean_16_proxy_81f_1of5",
+  "vbench_decoded_frames": 81,
+  "vbench_background_frame_batch": 0,
+  "vbench_cpu_dimensions": ["appearance_style"]
+}

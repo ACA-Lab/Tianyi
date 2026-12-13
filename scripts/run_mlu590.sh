@@ -3324,6 +3324,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-control:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
+    --comfy-moviigen-gguf)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_MLU_COMFY_GGUF=1 -e TIANYI_MLU_WAN_GGUF=1
+            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --comfy-wan-gguf|--comfy-wan-gguf-chunked|--comfy-wan-gguf-i2v|--comfy-wan-gguf-vace|--comfy-wan-fun-inp|--comfy-wan-gguf-fused|--comfy-wan-gguf-control)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_COMFY_GGUF=1
