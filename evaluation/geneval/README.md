@@ -1237,7 +1237,6 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sana_1600m_512
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sana_sprint_0_6b_teacher
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_xl
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model dungeons_and_diffusion
-python3 -m evaluation.geneval.evaluate_MUXIC500 --model emi
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qwen_image_2512_lightning_4step
@@ -2739,6 +2738,43 @@ an overall score of **0.81875**.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model jovie_flux_mj5
+~~~
+
+### Emi on MetaX C500
+
+The [Emi runner](../../tianyi/platforms/MUXI_C500/emi/README.md) follows the
+author's 20-step Euler ancestral example at 1024 × 1024 with guidance 5.
+GenEval uses the first 100 prompts, CPU seeds 42–141 and no negative prompt.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model emi
+~~~
+
+The standalone A100 entry uses 50 Euler steps at 512 × 512. For a matched
+comparison, run the 20-step entry on the A100 host with access to
+[Emi](https://huggingface.co/aipicasso/emi) and `HF_TOKEN` set.
+
+~~~sh
+export TIANYI_OUTPUT_DIR="$PWD/outputs/emi-a100"
+python3 - <<'PYTHON'
+import os
+from pathlib import Path
+from evaluation.geneval.evaluate import load_prompts, write_requests
+
+output = Path(os.environ["TIANYI_OUTPUT_DIR"])
+output.mkdir(parents=True, exist_ok=True)
+write_requests(output, load_prompts(100))
+PYTHON
+bash scripts/run_a100.sh a100-cu124-sdxl-watermark python -m \
+  tianyi.platforms.MUXI_C500.emi.infer --requests /outputs/requests.jsonl
+~~~
+
+Make the A100 output directory available at `outputs/emi-a100` on the MetaX
+host. Score the images and their metadata with the same CPU detector.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 \
+  --model emi --score-only --output-dir outputs/emi-a100
 ~~~
 
 ### Apple SDXL Base on MetaX C500
