@@ -412,6 +412,24 @@ To score the A100 clips with the same judges, add `--score-only` and
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_10eros_v1_split
 ```
 
+### LTX 2.3 10Eros v1.2 GGUF on C500
+
+[10Eros v1.2 GGUF](../../tianyi/platforms/MUXI_C500/ltx_10eros_v1_2_gguf/README.md)
+generates 97 frames per condition at 576 × 320 and 24 fps. The CPU
+evaluator checks all 15 clips and averages the ten VBench I2V dimensions.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_10eros_v1_2_gguf
+```
+
+To score the A100 clips on the same CPU evaluator, set `A100_OUTPUT` to
+the directory containing `inputs/`, `videos/` and `annotations.json`.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx_10eros_v1_2_gguf \
+    --score-only --output-dir "$A100_OUTPUT"
+```
+
 ### LTX 2.3 10Eros v1 GGUF on C500
 
 The evaluator uses the 15 official condition images and scores the 33-frame
