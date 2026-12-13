@@ -4256,10 +4256,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/workspace)
         shift
         ;;
-    --stepvideo-t2v)
-        IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1,2,3}"
-        if [[ "${#cards[@]}" -ne 4 ]]; then
-            echo "MLU_CARDS must contain four card indices in ascending order" >&2
+    --stepvideo-t2v|--lingbot-world-v2)
+        visible=0,1,2,3
+        if [ "$1" = --lingbot-world-v2 ]; then
+            visible=0,1,2,3,4
+        fi
+        IFS=, read -r -a logical <<< "$visible"
+        IFS=, read -r -a cards <<< "${MLU_CARDS:-$visible}"
+        if [[ "${#cards[@]}" -ne "${#logical[@]}" ]]; then
+            echo "MLU_CARDS must contain ${#logical[@]} card indices in ascending order" >&2
             exit 2
         fi
         devices=(--device /dev/cambricon_ctl --device /dev/cambricon_gdr)
@@ -4267,17 +4272,22 @@ case "${1:-}" in
         for index in "${!cards[@]}"; do
             ordinal=${cards[$index]}
             if [[ ! "$ordinal" =~ ^(0|[1-9][0-9]*)$ || "$ordinal" -le "$previous" ]]; then
-                echo "MLU_CARDS must contain four card indices in ascending order" >&2
+                echo "MLU_CARDS must contain ${#logical[@]} card indices in ascending order" >&2
                 exit 2
             fi
             devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$index"
                 --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$index")
             previous=$ordinal
         done
-        runtime=(-e MLU_VISIBLE_DEVICES=0,1,2,3 -e CUDA_VISIBLE_DEVICES=
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false
-            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
-            -e PYTHONPATH=/opt/tianyi/stepvideo-t2v:/opt/tianyi/stepvideo-t2v/deps:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/workspace)
+        runtime=(-e MLU_VISIBLE_DEVICES="$visible" -e CUDA_VISIBLE_DEVICES=
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8)
+        if [ "$1" = --lingbot-world-v2 ]; then
+            runtime+=(-e MKL_NUM_THREADS=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+                -e PYTHONPATH=/opt/tianyi/lingbot-world-v2:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        else
+            runtime+=(-e MKL_NUM_THREADS=8
+                -e PYTHONPATH=/opt/tianyi/stepvideo-t2v:/opt/tianyi/stepvideo-t2v/deps:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/workspace)
+        fi
         shift
         ;;
     --contentv)
@@ -4324,7 +4334,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --vbench-i2v-clip|--vbench-i2v-gather-5d|--vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32|--vbench-i2v-split-time)
+    --vbench-i2v-native-warp|--vbench-i2v-clip|--vbench-i2v-gather-5d|--vbench-i2v-legacy-resize|--vbench-i2v-disable-custom-tf32|--vbench-i2v-split-time)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_AMT_MEMORY_MIB
             -e TIANYI_VBENCH_DISABLE_CUSTOM_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
@@ -4332,7 +4342,9 @@ case "${1:-}" in
         if [ "$1" = --vbench-i2v-gather-5d ]; then
             runtime+=(-e TIANYI_VBENCH_GATHER_5D=1)
         fi
-        if [ "$1" = --vbench-i2v-clip ]; then
+        if [ "$1" = --vbench-i2v-native-warp ]; then
+            runtime+=(-e TIANYI_VBENCH_AMT_ALIGN_CORNERS=1)
+        elif [ "$1" = --vbench-i2v-clip ]; then
             runtime+=(-e TIANYI_VBENCH_I2V_CLIP=1 -e TIANYI_VBENCH_LEGACY_RESIZE=1)
         elif [ "$1" = --vbench-i2v-legacy-resize ]; then
             runtime+=(-e TIANYI_VBENCH_LEGACY_RESIZE=1)

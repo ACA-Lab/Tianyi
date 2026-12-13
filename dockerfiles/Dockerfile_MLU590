@@ -4790,3 +4790,19 @@ RUN root=/opt/tianyi/int8-fast && nodes="$root/nodes/ComfyUI_INT8_Fast" && mkdir
     && sed -i 's/\r$//' "$nodes/int8_quant.py" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/ltx23-convrot_MLU590.patch \
     && rm /tmp/int8-fast.tgz
+
+ARG LINGBOT_WORLD_V2_REVISION=1895d300d8ac936401689b26389f51cbd36530eb
+COPY lingbot-world-v2-a100.patch lingbot-world-v2_MLU590.patch /tmp/
+RUN root=/opt/tianyi/lingbot-world-v2 \
+    && git init -q "$root" \
+    && git -C "$root" config http.version HTTP/1.1 \
+    && git -C "$root" remote add origin https://github.com/Robbyant/lingbot-world-v2.git \
+    && git -C "$root" config extensions.partialClone origin \
+    && git -C "$root" sparse-checkout set --no-cone /wan/ /LICENSE.txt /examples/03/poses.npy /examples/03/intrinsics.npy \
+    && git -C "$root" fetch -q --depth=1 --filter=blob:none origin "$LINGBOT_WORLD_V2_REVISION" \
+    && git -C "$root" checkout -q --detach FETCH_HEAD \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lingbot-world-v2-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/lingbot-world-v2_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        ftfy==6.3.1 imageio==2.37.4 imageio-ffmpeg==0.6.0 easydict==1.13 \
+    && rm -rf "$root/.git" /tmp/lingbot-world-v2-a100.patch /tmp/lingbot-world-v2_MLU590.patch

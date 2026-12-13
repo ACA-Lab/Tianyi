@@ -34,7 +34,12 @@ def main():
     if memory := settings.get("vbench_i2v_amt_memory_mib"):
         env["TIANYI_VBENCH_AMT_MEMORY_MIB"] = str(memory)
     runtime = "--vbench"
-    if args.model == "hy_omniweaving":
+    inference_args = []
+    if args.model == "lingbot_world_v2_causal_fast":
+        runtime = "--vbench-i2v-native-warp"
+        frames = settings["frames"]
+        inference_args = settings["vbench_i2v_inference_args"]
+    elif args.model == "hy_omniweaving":
         runtime = "--vbench-i2v-clip"
     elif settings.get("vbench_i2v_cpu"):
         runtime = (
@@ -55,7 +60,9 @@ def main():
     judge = [RUN_MLU, runtime, "-m"]
     subprocess.run([*judge, "evaluation.vbench_i2v._dataset"], env=env, check=True)
     subprocess.run(
-        [runner, "--requests", "/outputs/requests.jsonl"], env=env, check=True
+        [runner, "--requests", "/outputs/requests.jsonl", *inference_args],
+        env=env,
+        check=True,
     )
     score = [
         *judge,
