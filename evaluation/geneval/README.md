@@ -2024,6 +2024,17 @@ two-object images on C500, for a mean category accuracy of 0.85625.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma_unlocked_v50_q8_0
 ```
 
+### AB4.5 on C500
+
+[AB4.5](../../tianyi/platforms/MUXI_C500/ab4_5/README.md) uses the first 100
+GenEval prompts and device seeds 42–141. The paired runs use guidance 13 and
+the author's negative prompt on both platforms. GenEval scores the images on
+CPU and averages the single-object and two-object accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ab4_5
+```
+
 ### SPARK Chroma Preview on C500
 
 The evaluator uses the frozen first 100 GenEval prompts and the same

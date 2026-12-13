@@ -35,6 +35,7 @@ def main():
             "nunchaku_qwen_image",
             "ideogram_4_arcane_lora",
             "a_certainty",
+            "ab4_5",
             "absolute_reality_v1_8_1",
             "anime_detailer_xl_lora",
             "anime_pencil_diffusion",
