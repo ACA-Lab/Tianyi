@@ -116,6 +116,14 @@ Artstation Diffusion uses the same 100 prompts and CPU seeds on C500 and A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model artstation_diffusion
 ~~~
 
+[Boreal FLUX Dev v2](../../tianyi/platforms/MUXI_C500/boreal_flux_dev_v2/README.md)
+uses the first 100 GenEval prompts with the default LoRA strength, matching
+A100. The CPU scorer averages single-object and two-object accuracy.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model boreal_flux_dev_v2
+```
+
 Phantasma Anime uses the model card's negative prompt with the same 100
 GenEval prompts and seeds on both platforms.
 [Phantasma Anime inference](../../tianyi/platforms/MUXI_C500/phantasma_anime/README.md)
