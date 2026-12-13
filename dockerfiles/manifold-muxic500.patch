@@ -1,0 +1,35 @@
+--- a/trellis/modules/sparse/spatial.py
++++ b/trellis/modules/sparse/spatial.py
+@@ -10,0 +11,23 @@
++
++
++def voxel_mean(feats, idx, num_voxels):
++    # A 2x2x2 voxel has at most eight neighbours. Keep their input order
++    # to avoid unordered FP16 atomic additions in scatter_reduce on C500.
++    groups = [[] for _ in range(num_voxels)]
++    for row, voxel in enumerate(idx.tolist()):
++        groups[voxel].append(row)
++
++    counts = [len(group) for group in groups]
++    padding = feats.shape[0]
++    slots = torch.tensor(
++        [group + [padding] * (8 - len(group)) for group in groups],
++        device=feats.device,
++    )
++    total = feats.new_zeros((num_voxels, feats.shape[1]), dtype=torch.float32)
++    rows = torch.cat((feats.float(), total[:1]))
++    for column in slots.unbind(1):
++        total = total + rows.index_select(0, column.contiguous())
++
++    # scatter_reduce includes the initial zero in the mean.
++    divisor = torch.tensor(counts, device=feats.device, dtype=torch.float32) + 1
++    return (total / divisor[:, None]).to(feats.dtype)
+@@ -36,7 +59 @@
+-        new_feats = torch.scatter_reduce(
+-            torch.zeros(code.shape[0], input.feats.shape[1], device=input.feats.device, dtype=input.feats.dtype),
+-            dim=0,
+-            index=idx.unsqueeze(1).expand(-1, input.feats.shape[1]),
+-            src=input.feats,
+-            reduce='mean'
+-        )
++        new_feats = voxel_mean(input.feats, idx, code.shape[0])

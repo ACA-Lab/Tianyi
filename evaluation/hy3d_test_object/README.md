@@ -70,3 +70,12 @@ and 0.024355 on A100.
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model trellis_image_large
 ```
+
+[ManiFold](../../tianyi/platforms/MUXI_C500/manifold/README.md) uses view
+`000.png`, seed 42 and eight steps in each stage. Chamfer-L1 on this object
+was 0.024875 on C500 and 0.024162 on A100. The evaluator saves `mesh.ply` and
+`metrics.json` in `outputs/manifold/hy3d_test_object_muxic500/`.
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model manifold
+```
