@@ -4777,3 +4777,16 @@ RUN root=/opt/tianyi/fd-loss && source="FD-Loss-$FD_LOSS_REVISION" && mkdir -p "
     && touch "$root/models/__init__.py" "$root/utils/__init__.py" \
     && sed -i 's/"cuda"/"mlu"/g' "$root/utils/sampling_util.py" \
     && rm /tmp/fd-loss.tgz
+
+ARG INT8_FAST_REVISION=48a88b2fde88e986c6444fa1f51589b6089d04f3
+COPY ltx23-convrot_MLU590.patch /tmp/
+RUN root=/opt/tianyi/int8-fast && nodes="$root/nodes/ComfyUI_INT8_Fast" && mkdir -p "$nodes" \
+    && cp -a /opt/ComfyUI-0.37 "$root/ComfyUI" \
+    && ln -s /opt/ComfyUI-LTX/custom_nodes/LTXVideo "$root/nodes/LTXVideo" \
+    && ln -s /opt/tianyi/comfy-ltx/colour /opt/tianyi/comfy-ltx/colour_science-0.4.6.dist-info "$root/" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/BobJohnson24/ComfyUI-INT8-Fast/tar.gz/$INT8_FAST_REVISION" -o /tmp/int8-fast.tgz \
+    && echo 'c8cec62c9a133b6ac0d63bdbb73592b6d8f0beab85b483e9e20aef268a62ffa1  /tmp/int8-fast.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/int8-fast.tgz --strip-components=1 -C "$nodes" --wildcards --no-wildcards-match-slash '*/LICENSE' '*/*.py' '*/js' \
+    && sed -i 's/\r$//' "$nodes/int8_quant.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/ltx23-convrot_MLU590.patch \
+    && rm /tmp/int8-fast.tgz
