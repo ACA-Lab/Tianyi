@@ -261,7 +261,7 @@ FROM scratch AS mlu_build_inputs
 COPY comfyui_MLU590.patch comfy-kitchen_MLU590.patch /tmp/
 COPY requirements-comfyui_MLU590.txt /tmp/requirements-comfyui.txt
 COPY ip-adapter.env /tmp/ip-adapter.env
-COPY deci-v1.env f-lite.env /tmp/deci-v1.env
+COPY deci-v1.env f-lite.env /tmp/
 COPY ltxv-encoder-repeat_MLU590.patch ltx-video-091-rope_MLU590.patch /tmp/
 COPY ooo-anima-comfy_MLU590.patch /tmp/
 COPY diffusers040-hub-cache.patch /tmp/
@@ -1559,7 +1559,7 @@ RUN root=/opt/tianyi/hdm-xut && mkdir -p "$root/deps" \
 RUN root=/opt/tianyi/flax-midjourney-v4 \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
         diffusers==0.22.0 huggingface-hub==0.35.3 optax==0.2.5 chex==0.1.90 \
-    && ln -s /opt/tianyi/hunyuan3d2/deps/scipy* "$root/" \
+    && ln -s /opt/tianyi/comfy-ltx/scipy* "$root/" \
     && (cd "$root/diffusers/schedulers" && printf '%s\n' \
         'ea454b1e8e5448fbb2bd30f27549657f0e2ab64d5d32513998fb5612ba5159b0  scheduling_pndm_flax.py' \
         '8fefa9f009c8b1e5661a68dc42b74f4e42ab5a96896074f75cc93db1f61f0f83  scheduling_utils_flax.py' \
