@@ -1441,6 +1441,19 @@ RUN apt-get update \
     && tar -xJf /tmp/blender.tar.xz -C /opt/tianyi/blender --strip-components=1 \
     && rm /tmp/blender.tar.xz
 
+ARG EN3D_REVISION=87702c537a0d7c0483335ddc21e32eba88da999a
+COPY en3d-animation-cpu.patch /tmp/
+RUN root=/opt/tianyi/en3d \
+    && source="En3D-$EN3D_REVISION" \
+    && mkdir -p "$root/blender" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/menyifang/En3D/tar.gz/$EN3D_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/lib/animation" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/en3d-animation-cpu.patch \
+    && curl -fsSL --retry 3 https://download.blender.org/release/Blender3.1/blender-3.1.2-linux-x64.tar.xz -o /tmp/blender.tar.xz \
+    && echo 'c1d345b25c6f83708b2681d354d70a3e6023c04bb73cc7943366c0c19e542958  /tmp/blender.tar.xz' | sha256sum -c - \
+    && tar -xJf /tmp/blender.tar.xz -C "$root/blender" --strip-components=1 \
+    && rm /tmp/blender.tar.xz /tmp/en3d-animation-cpu.patch
+
 RUN . /tmp/comfy-edit-plugins.env \
     && nodes=/opt/tianyi/flux-kv-nodes \
     && mkdir -p "$nodes" \

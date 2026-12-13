@@ -1406,6 +1406,14 @@ case "${1:-}" in
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e PYTHONPATH=/opt/tianyi/object-vggt:/opt/tianyi/parquet19:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --en3d)
+        devices=()
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python
+            -e PATH=/opt/tianyi/en3d/blender:/usr/local/bin:/usr/bin:/bin
+            -e PYTHONPATH=/opt/tianyi/en3d/lib/animation:/opt/tianyi/wan-s2v-deps:/workspace
+            -e TMPDIR=/outputs)
+        shift
+        ;;
     --meshcoder|--meshcoder-data)
         runtime=(-e PYTHONPATH=/opt/tianyi/meshcoder/deps:/opt/tianyi/meshcoder/src:/workspace)
         if [ "$1" = --meshcoder ]; then
