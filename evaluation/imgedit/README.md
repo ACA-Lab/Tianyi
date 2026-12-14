@@ -111,6 +111,15 @@ BF16 and FlashAttention 2.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kolors_img2img
 ```
 
+[SDXL InstructPix2Pix 768](../../tianyi/platforms/MUXI_C500/sdxl_instructpix2pix_768/README.md)
+edits the 50 images at 768 × 768 with device seeds 42–91.
+The Judge uses the slow image processor from Transformers 4.51.3,
+BF16 and FlashAttention 2.
+
+```bash
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sdxl_instructpix2pix_768
+```
+
 Run [FLUX.1 Fill Dev on C500](../../tianyi/platforms/MUXI_C500/flux1_fill_dev/README.md) with a full-frame mask on the same subset.
 
 ```sh
