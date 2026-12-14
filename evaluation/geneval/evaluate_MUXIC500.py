@@ -582,6 +582,7 @@ def main():
             "superhero_diffusion",
             "supermarionation",
             "taiyi_sd_xl_3_5b",
+            "tcd_sdxl_lora_h1t",
             "tanger_candace_lora",
             "tencent_flux_mini",
             "timeless_diffusion",
@@ -939,6 +940,7 @@ def evaluate(
     )
     if count == 553 and model in (
         "complex_lineart",
+        "tcd_sdxl_lora_h1t",
         "noobai_xl_vpred_1_0",
         "stable_diffusion_3_5_large",
         "trinart_characters",
