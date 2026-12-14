@@ -1,0 +1,21 @@
+{
+  "checkpoint": {
+    "repo_id": "Hemlok/RainierMix",
+    "revision": "46f8c7f9d4fc343ed31cc3411cca43c65b78f3d9",
+    "filename": "Modified-Model/V2.5/RainierMix-V2.5.safetensors"
+  },
+  "scheduler": {
+    "clip_sample": false,
+    "set_alpha_to_one": false,
+    "steps_offset": 1
+  },
+  "sampling": {
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "generator_device": "cpu",
+    "clip_skip": 1
+  }
+}

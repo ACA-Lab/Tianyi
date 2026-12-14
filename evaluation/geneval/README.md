@@ -1647,6 +1647,20 @@ in the A100 image. Both runs fuse the LoRA and use four TCD steps,
 guidance 0 and eta 0.3. The archived A100 preset uses 50 Euler steps,
 guidance 7.5 and a CPU generator.
 
+[RainierMix V2.5](../../tianyi/platforms/MUXI_C500/rainier_mix/README.md)
+uses all 553 prompts and CPU seeds 42–594. GenEval averages six category
+accuracies and uses OpenCLIP ViT-L/14 with GELU for the two color categories.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model rainier_mix --full
+```
+
+For a matched A100 run, use the [same entry point](../../tianyi/platforms/MUXI_C500/rainier_mix/infer.py)
+and [configuration](../../tianyi/platforms/MUXI_C500/rainier_mix/config.json)
+in the A100 image. Both runs use the corrected V2.5 checkpoint, 50 DDIM
+steps, guidance 7.5 and FP32 VAE decoding. The original A100 preset uses
+the Diffusers checkpoint, 20 PNDM steps and a device generator.
+
 [TrinArt Characters 19.2M](../../tianyi/platforms/MUXI_C500/trinart_characters/README.md)
 uses all 553 prompts for the full benchmark. Both commands use seeds 42–594.
 GenEval averages the six category accuracies. The C500 scorer uses OpenCLIP

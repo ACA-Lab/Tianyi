@@ -463,6 +463,7 @@ def main():
             "quantstack_qwen_image_distill_q6_k",
             "quantstack_qwen_image_q6_k",
             "raena_qwen_image",
+            "rainier_mix",
             "portrait_plus",
             "realistic_skin_style",
             "realistic_vision_v1_3",
@@ -948,6 +949,7 @@ def evaluate(
         "tcd_sdxl_lora_h1t",
         "noobai_xl_vpred_1_0",
         "stable_diffusion_3_5_large",
+        "rainier_mix",
         "trinart_characters",
     )
     if count == 553 and use_gelu:
