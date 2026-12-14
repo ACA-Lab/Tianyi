@@ -354,6 +354,7 @@ def main():
             "kolors",
             "knollingcase",
             "knollingcase_sd2_embedding",
+            "paint_journey_v2",
             "pokemon_stable_diffusion",
             "lcm_dreamshaper_v7",
             "ligne_claire_anime_diffusion",
@@ -949,6 +950,7 @@ def evaluate(
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
+        "paint_journey_v2",
         "pokemon_stable_diffusion",
         "tcd_sdxl_lora_h1t",
         "noobai_xl_vpred_1_0",

@@ -1633,6 +1633,14 @@ and [settings](../../tianyi/platforms/MUXI_C500/complex_lineart/config.json)
 in the A100 image. The archived A100 preset uses 512 × 512 and omits the
 prefix. Both comparison runs use 768 × 768 and omit the negative prompt.
 
+[Paint Journey v2](../../tianyi/platforms/MUXI_C500/paint_journey_v2/README.md)
+uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
+GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model paint_journey_v2 --full
+```
+
 [Pokémon Stable Diffusion](../../tianyi/platforms/MUXI_C500/pokemon_stable_diffusion/README.md)
 uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
 GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
