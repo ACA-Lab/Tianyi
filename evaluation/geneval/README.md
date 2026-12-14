@@ -390,6 +390,14 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model redshift_diffusion \
   --score-only --output-dir outputs/redshift_diffusion/a100
 ~~~
 
+[Taiyi Stable Diffusion 1B Anime Chinese v0.1](../../tianyi/platforms/MUXI_C500/taiyi_sd_1b_anime_chinese/README.md)
+uses the original 553 English prompts with CPU seeds 42–594 on both
+platforms. The two color categories use OpenCLIP ViT-L/14 with GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model taiyi_sd_1b_anime_chinese --full
+```
+
 Taiyi Stable Diffusion 1B Chinese-EN v0.1 uses the same 100 prompts and CPU seeds as A100.
 [Taiyi Stable Diffusion 1B Chinese-EN v0.1 inference](../../tianyi/platforms/MUXI_C500/taiyi_sd_1b_chinese_en/README.md)
 

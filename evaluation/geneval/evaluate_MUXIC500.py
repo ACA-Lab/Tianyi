@@ -174,6 +174,7 @@ def main():
             "flux_1_merged",
             "counterfeit_xl",
             "tencent_srpo",
+            "taiyi_sd_1b_anime_chinese",
             "taiyi_sd_1b_chinese",
             "taiyi_sd_1b_chinese_en",
             "sd15_dalle2",
@@ -968,6 +969,7 @@ def evaluate(
         "noobai_xl_vpred_1_0",
         "realvis_xl_v5_0",
         "stable_diffusion_3_5_large",
+        "taiyi_sd_1b_anime_chinese",
         "rainier_mix",
         "trinart_characters",
     )
