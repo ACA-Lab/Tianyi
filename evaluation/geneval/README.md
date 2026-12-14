@@ -2055,6 +2055,41 @@ seeds on both platforms. The C500 evaluator scores on CPU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha
 ```
 
+### SomethingV2.2
+
+[SomethingV2.2](../../tianyi/platforms/MUXI_C500/something_v2_2/README.md)
+uses all 553 original prompts and seeds 42–594. Both DPM++ 2M Karras passes
+start a fresh CPU generator with the same seed. Both platforms use FP16 for
+the text encoder and U-Net, then scale and decode the final latent in FP32
+with the built-in VAE. The C500 evaluator uses Mask2Former and OpenCLIP
+ViT-L/14 with GELU for color checks.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model something_v2_2 --full
+```
+
+The archived A100 launcher uses DDIM. To compare the two-pass settings,
+make the C500 output directory available on the A100 host and run the same
+inference module there. Reuse only the requests and labels for generation.
+Score both image sets with the A100 GenEval image.
+
+```bash
+base="$PWD/outputs/something_v2_2"
+c500="$base/geneval553_muxic500"
+a100="$base/a100/geneval553"
+mkdir -p "$a100" "$base/c500/geneval553"
+(cd "$c500" && cp --parents requests.jsonl images/*/metadata.jsonl "$a100")
+TIANYI_OUTPUT_DIR="$a100" bash scripts/run_a100.sh a100-cu124-py310 \
+  env PYTHONPATH=/opt/tianyi/k-diffusion python3 -m tianyi.platforms.MUXI_C500.something_v2_2.infer \
+  --requests /outputs/requests.jsonl
+
+cp -r "$c500/images" "$base/c500/geneval553/"
+for side in a100 c500; do
+  python3 -m evaluation.geneval.evaluate --model something_v2_2 --full \
+    --score-only --output-dir "$base/$side"
+done
+```
+
 ### Anything F222 Elysium
 
 [Anything F222 Elysium](../../tianyi/platforms/MUXI_C500/anything_f222_elysium/README.md)

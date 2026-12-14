@@ -1,0 +1,18 @@
+{
+  "embedding": {
+    "repo_type": "dataset",
+    "repo_id": "gsdf/EasyNegative",
+    "revision": "60067b257337df8d7879142d870944fe4c6ab20d",
+    "filename": "EasyNegative.safetensors"
+  },
+  "base_steps": 20,
+  "hires_steps": 13,
+  "denoising_strength": 0.53,
+  "sampling": {
+    "width": 440,
+    "height": 592,
+    "hires_scale": 1.65,
+    "guidance_scale": 7.0,
+    "negative_prompt": "EasyNegative"
+  }
+}
