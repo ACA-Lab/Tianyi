@@ -18,6 +18,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dcm:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
+    --omnidreams)
+        omni=/opt/tianyi/omnidreams
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TMPDIR=/outputs
+            -e PYTHONPATH="$omni/deps:$omni/flashdreams:$omni/integrations_v2:/opt/tianyi/video-encoder:/workspace")
+        shift
+        ;;
     --seine)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1

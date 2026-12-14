@@ -2176,6 +2176,21 @@ RUN --mount=type=bind,source=vace-preview_MLU590.patch,target=/tmp/vace-preview_
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/video-encoder \
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 
+ARG FLASHDREAMS_REVISION=67f91af7e7744d0b208574581e0648a4c1a0d3dd
+RUN --mount=type=bind,source=requirements-omnidreams_MLU590.txt,target=/tmp/requirements-omnidreams_MLU590.txt \
+    --mount=type=bind,source=omnidreams_MLU590.patch,target=/tmp/omnidreams_MLU590.patch \
+    root=/opt/tianyi/omnidreams \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA/flashdreams/tar.gz/$FLASHDREAMS_REVISION" -o /tmp/omnidreams.tgz \
+    && echo "d7cdc42a227bc6a069447b4164006bbe8ea6ad0d87863459ad72b947b231d149  /tmp/omnidreams.tgz" | sha256sum -c - \
+    && source="flashdreams-$FLASHDREAMS_REVISION" \
+    && tar -xzf /tmp/omnidreams.tgz -C "$root" --strip-components=1 --exclude=ludus-renderer --exclude=omnidreams_singleview \
+        "$source/LICENSE" "$source/NOTICE" \
+        "$source/flashdreams/flashdreams" "$source/integrations_v2/omnidreams/config.py" "$source/integrations_v2/omnidreams/impl" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/omnidreams_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" -r /tmp/requirements-omnidreams_MLU590.txt \
+    && rm /tmp/omnidreams.tgz
+
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/motiondirector && mkdir -p "$root/deps" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/showlab/MotionDirector/tar.gz/$MOTIONDIRECTOR_REV" \
