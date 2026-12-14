@@ -345,6 +345,7 @@ def main():
             "juggernaut_x_v10",
             "juggernaut_xl_lightning",
             "juggernaut_xl_v9",
+            "jujohotaru_comic_eye",
             "jwst_deep_space_diffusion",
             "kandinsky_3",
             "kappaneuro_studio_ghibli_style",
@@ -955,6 +956,7 @@ def evaluate(
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
+        "jujohotaru_comic_eye",
         "kohaku_xl_delta",
         "kohbanye_pixel_art_style",
         "kurzgesagt_style_finetune",

@@ -1158,6 +1158,15 @@ ChenkinNoob XL v0.2 uses the same 100 prompts and GPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chenkinnoob_xl_v0_2
 ~~~
 
+[JujoHotaru Comic 1 eye LoRA](../../tianyi/platforms/MUXI_C500/jujohotaru_comic_eye/README.md)
+uses the unfused SD 1.5 adapter at weight 1.0 with FP32 VAE decoding.
+Both platforms use the original 553 prompts and CPU seeds 42–594.
+GenEval checks colors with OpenCLIP ViT-L/14 and GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model jujohotaru_comic_eye --full
+```
+
 [NoobAI XL V-Pred 1.0](../../tianyi/platforms/MUXI_C500/noobai_xl_vpred_1_0/README.md)
 uses all 553 original prompts and CPU seeds 42–594. GenEval averages the six
 category accuracies and uses OpenCLIP ViT-L/14 with GELU for the color tests.
