@@ -1,4 +1,4 @@
-"""Generate and score the 15 frozen VBench T2V prompts on MLU590."""
+"""Generate and score the frozen VBench T2V prompts on MLU590."""
 
 import argparse
 import json
@@ -81,6 +81,7 @@ RUNTIMES = {
     "lumina_video": "--vbench-t2v-native-amt",
     "magictime": "--vbench-t2v",
     "memflow": "--vbench-t2v",
+    "mobilewan_3step": "--vbench-t2v",
     "mochi_1_preview": "--vbench-cpu",
     "mochi_1_transformer_42": "--vbench-cpu",
     "mochi_lora_dissolve": "--vbench-cpu",
@@ -190,11 +191,19 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
 
-    output = (args.output_dir or Path("outputs") / args.model) / "vbench-t2v15-mlu590"
-    output.mkdir(parents=True, exist_ok=True)
-    fixtures = json.loads(Path(__file__).with_name("fixtures.json").read_text())
-    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     model = ROOT / "tianyi/platforms/MLU_590" / args.model
+    config_path = model / "config.json"
+    if not config_path.is_file():
+        config_path = ROOT / "tianyi/models" / args.model / "config.json"
+    config = json.loads(config_path.read_text())
+    count = config.get("vbench_sample_count", 15)
+    fixture_file = "fixtures.json" if count == 15 else f"fixtures{count}.json"
+    fixtures = json.loads(Path(__file__).with_name(fixture_file).read_text())
+    output = (
+        args.output_dir or Path("outputs") / args.model
+    ) / f"vbench-t2v{count}-mlu590"
+    output.mkdir(parents=True, exist_ok=True)
+    env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     requests = [
         json.dumps(
             {
@@ -225,10 +234,6 @@ def main():
             env=env,
             check=True,
         )
-    config_path = model / "config.json"
-    if not config_path.is_file():
-        config_path = ROOT / "tianyi/models" / args.model / "config.json"
-    config = json.loads(config_path.read_text())
     if config.get("vbench_mode") == "custom_input":
         subprocess.run(
             [
@@ -262,6 +267,8 @@ def main():
         "--metric-name",
         config.get("vbench_metric", "vbench_macro_mean_16"),
     ]
+    if count != 15:
+        score.extend(["--fixtures", f"/workspace/evaluation/vbench_t2v/{fixture_file}"])
     frame_batch = config.get("vbench_background_frame_batch")
     if frame_batch is None:
         frame_batch = (

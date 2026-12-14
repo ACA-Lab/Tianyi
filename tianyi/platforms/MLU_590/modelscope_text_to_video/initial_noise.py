@@ -1,4 +1,6 @@
-"""Reproduce the archived MLU approximation of CUDA's initial ModelScope noise."""
+"""Approximate the A100 Philox normal stream for the requested tensor shape."""
+
+from math import prod
 
 import torch
 
@@ -31,13 +33,16 @@ def uniform_word(word):
     return high_half(word).float() * 65536.0 + (word & 65535).float()
 
 
-def initial_noise(seed, device):
-    indices = torch.arange(4 * 200 * 40 * 72, dtype=torch.int32, device=device)
-    group = torch.div(indices, A100_THREADS, rounding_mode="floor")
+def initial_noise(seed, device, *, shape=SHAPE, dtype=torch.float16, block_offset=0):
+    count = prod(shape)
+    threads = min(A100_THREADS, (count + 255) // 256 * 256)
+    indices = torch.arange(count, dtype=torch.int32, device=device)
+    group = torch.div(indices, threads, rounding_mode="floor")
     # CUDA interleaves four Philox outputs across all virtual threads.
     lane = group & 3
-    c2 = indices - group * A100_THREADS
-    c0 = group >> 2
+    c2 = indices - group * threads
+    # Each Philox block produces four values per thread.
+    c0 = (group >> 2) + block_offset
     c1 = c3 = torch.zeros_like(c2)
     k0 = torch.full_like(c2, signed_word(seed & WORD_MASK))
     k1 = torch.full_like(c2, signed_word((seed >> 32) & WORD_MASK))
@@ -56,4 +61,4 @@ def initial_noise(seed, device):
     angle = uniform_word(second_word) * angle_unit + angle_unit / 2
     noise = torch.where((lane & 1) == 0, torch.sin(angle), torch.cos(angle)) * radius
     # Matching the archived expression keeps the sign of zero consistent.
-    return (noise * 1.0 + 0.0).to(torch.float16).reshape(SHAPE)
+    return (noise * 1.0 + 0.0).to(dtype).reshape(shape)

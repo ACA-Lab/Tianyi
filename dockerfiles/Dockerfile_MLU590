@@ -2413,6 +2413,13 @@ RUN . /tmp/video-sources.env \
     done
 
 RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/mobilewan \
+    && mkdir -p "$root" \
+    && ln -s /opt/tianyi/hotshot/ftfy* /opt/tianyi/hotshot/wcwidth* "$root/" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Qualcomm-AI-Research/mobilewan/tar.gz/$MOBILEWAN_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/mobilewan' '*/scripts/sample.py' '*/LICENSE.txt'
+
+RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/video-as-prompt \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 180 "https://codeload.github.com/bytedance/Video-As-Prompt/tar.gz/$VIDEO_AS_PROMPT_REVISION" -o /tmp/video-as-prompt.tgz \
