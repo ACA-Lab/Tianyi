@@ -354,6 +354,7 @@ def main():
             "kolors",
             "knollingcase",
             "knollingcase_sd2_embedding",
+            "kohaku_xl_delta",
             "kurzgesagt_style_finetune",
             "paint_journey_v2",
             "pokemon_stable_diffusion",
@@ -952,6 +953,7 @@ def evaluate(
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
+        "kohaku_xl_delta",
         "kurzgesagt_style_finetune",
         "paint_journey_v2",
         "pokemon_stable_diffusion",

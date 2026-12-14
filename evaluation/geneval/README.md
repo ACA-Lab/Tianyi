@@ -1633,6 +1633,14 @@ and [settings](../../tianyi/platforms/MUXI_C500/complex_lineart/config.json)
 in the A100 image. The archived A100 preset uses 512 × 512 and omits the
 prefix. Both comparison runs use 768 × 768 and omit the negative prompt.
 
+[Kohaku XL Delta](../../tianyi/platforms/MUXI_C500/kohaku_xl_delta/README.md)
+uses all 553 prompts at 512 × 512. The two color categories use OpenCLIP
+ViT-L/14 with GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kohaku_xl_delta --full
+```
+
 [Kurzgesagt Style Finetune](../../tianyi/platforms/MUXI_C500/kurzgesagt_style_finetune/README.md)
 uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
 GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
