@@ -2112,6 +2112,37 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model "$model" \
   --score-only --output-dir "outputs/$model/a100"
 ~~~
 
+### RealVisXL v5.0
+
+[RealVisXL v5.0](../../tianyi/platforms/MUXI_C500/realvis_xl_v5_0/README.md)
+uses all 553 GenEval prompts with CPU seeds 42–594. Each 1024 × 1024 image
+uses 50 DPM++ 2M Karras steps and guidance 7. The overall score averages
+six category accuracies. The color tests use OpenCLIP ViT-L/14 with GELU.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model realvis_xl_v5_0 --full
+~~~
+
+For an A100 comparison, copy `requests.jsonl` and `images/*/metadata.jsonl`
+from `outputs/realvis_xl_v5_0/geneval553_muxic500/` to an empty
+`outputs/realvis_xl_v5_0/geneval553/` on A100, preserving the subdirectories.
+Run the same [inference module](../../tianyi/platforms/MUXI_C500/realvis_xl_v5_0/infer.py)
+on both hosts. The original A100 launcher uses 25 Euler a steps.
+
+~~~sh
+TIANYI_OUTPUT_DIR="$PWD/outputs/realvis_xl_v5_0/geneval553" bash scripts/run_a100.sh a100-cu124-py310 \
+  python3 -m tianyi.platforms.MUXI_C500.realvis_xl_v5_0.infer --requests /outputs/requests.jsonl
+python3 evaluation/geneval/evaluate.py --model realvis_xl_v5_0 --full --score-only
+~~~
+
+To score the C500 images with the same detector on A100, copy the complete
+C500 run to `outputs/realvis_xl_v5_0/c500/geneval553/` on that host.
+
+~~~sh
+python3 evaluation/geneval/evaluate.py --model realvis_xl_v5_0 --full --score-only \
+  --output-dir outputs/realvis_xl_v5_0/c500
+~~~
+
 ### Diffusion-DPO SDXL
 
 [Playground v2.5](../../tianyi/platforms/MUXI_C500/playground_v2_5/README.md)

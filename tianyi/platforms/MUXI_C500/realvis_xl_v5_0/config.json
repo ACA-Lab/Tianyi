@@ -1,0 +1,18 @@
+{
+  "scheduler": {
+    "class": "DPMSolverMultistepScheduler",
+    "settings": {
+      "algorithm_type": "dpmsolver++",
+      "solver_order": 2,
+      "use_karras_sigmas": true
+    }
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "negative_prompt": "bad hands, bad anatomy, ugly, deformed, (face asymmetry, eyes asymmetry, deformed eyes, deformed mouth, open mouth)",
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 50,
+    "guidance_scale": 7.0
+  }
+}
