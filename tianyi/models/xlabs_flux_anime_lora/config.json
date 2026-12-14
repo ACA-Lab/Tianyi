@@ -1,0 +1,17 @@
+{
+  "lora": {
+    "repo_id": "XLabs-AI/flux-lora-collection",
+    "revision": "9ddb42ad970b5d31f50ac02d223adea81413ba4c",
+    "filename": "anime_lora.safetensors"
+  },
+  "lora_weight": 0.9,
+  "sampling": {
+    "width": 1024,
+    "height": 1024,
+    "num_steps": 25,
+    "guidance": 4.0,
+    "true_gs": 3.5,
+    "timestep_to_start_cfg": 5,
+    "neg_prompt": ""
+  }
+}
