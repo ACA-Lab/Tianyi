@@ -3220,6 +3220,36 @@ used 28 steps and guidance 3.5.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model tryonlabs_flux_outfit_generator
 ```
 
+### Shakker FLUX Children Simple Sketch on MetaX C500
+
+[Children Simple Sketch](../../tianyi/platforms/MUXI_C500/shakker_flux_children_simple_sketch/README.md)
+uses all 553 GenEval prompts with CPU seeds 42–594. Generation adds
+`sketched style,` while scoring uses the original labels. The two color
+categories use OpenCLIP ViT-L/14 with GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_children_simple_sketch --full
+```
+
+For a paired run, copy the C500 output directory to
+`outputs/shakker_flux_children_simple_sketch/c500/geneval553/` on A100.
+The standalone A100 launcher defaults to 28 FP16 steps. Use the same
+[24-step configuration](../../tianyi/platforms/MUXI_C500/shakker_flux_children_simple_sketch/config.json)
+in the [BF16 FLUX build of `tianyi:a100-cu124`](https://github.com/ACA-Lab/Tianyi/blob/216217c636e8cb544e11cb3aa358ffa61dd7b976f8b6626a1f3c855f0d580cc7/dockerfiles/Dockerfile_a100_cu124#L419-L423)
+and score both sets on A100.
+
+```bash
+model=shakker_flux_children_simple_sketch
+base="$PWD/outputs/$model"
+mkdir "$base/geneval553"
+(cd "$base/c500/geneval553" && cp --parents requests.jsonl images/*/metadata.jsonl "$base/geneval553/")
+TIANYI_OUTPUT_DIR="$base/geneval553" bash scripts/run_a100.sh a100-cu124-py310 \
+  env PYTHONPATH=/opt/tianyi/flux-lora-bf16:/opt/tianyi/diffusers039 \
+  python3 -m "tianyi.platforms.MUXI_C500.$model.infer" --requests /outputs/requests.jsonl
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only --output-dir "$base/c500"
+```
+
 ### Shakker FLUX One-Click Creative Template on MetaX C500
 
 [Creative Template](../../tianyi/platforms/MUXI_C500/shakker_flux_creative_template/README.md)
