@@ -151,6 +151,7 @@ def main():
             "anireal",
             "iconsmi_app_icons",
             "flux_seamless_texture",
+            "flux_2d_game_assets",
             "flux_game_assets_v2",
             "shiba_dog",
             "biriyani_food",
@@ -962,6 +963,7 @@ def evaluate(
     )
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
+        "flux_2d_game_assets",
         "jujohotaru_comic_eye",
         "kohaku_xl_delta",
         "kohbanye_pixel_art_style",

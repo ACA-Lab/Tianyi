@@ -600,6 +600,15 @@ Shiba Dog uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shiba_dog
 ~~~
 
+[FLUX 2D Game Assets](../../tianyi/platforms/MUXI_C500/flux_2d_game_assets/README.md)
+uses the original 553 prompts and CPU seeds 42–594 on both platforms.
+The score averages the six category accuracies. The two color categories
+use OpenCLIP ViT-L/14 with GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_2d_game_assets --full
+```
+
 FLUX Game Assets v2 LoRA uses the same 100 prompts and CPU seeds as A100.
 [FLUX Game Assets v2 LoRA inference](../../tianyi/platforms/MUXI_C500/flux_game_assets_v2/README.md)
 
