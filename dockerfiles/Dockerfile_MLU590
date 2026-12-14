@@ -4953,3 +4953,16 @@ RUN --mount=type=bind,source=lucidfusion_MLU590.patch,target=/tmp/lucidfusion.pa
     && patch --fuzz=0 -p1 -d "$root" < /tmp/lucidfusion.patch \
     && "$MLU_SCORE_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         numpy==1.26.4 Pillow==11.0.0 opencv-python-headless==4.11.0.86
+
+ARG HYPERMOTION_REVISION=4b41630d3b8714d9aba03b92e7664100ed435905
+RUN --mount=type=bind,source=hypermotion_MLU590.patch,target=/tmp/hypermotion.patch \
+    root=/opt/tianyi/hypermotion && source="Hyper-Motion-$HYPERMOTION_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/vivoCameraResearch/Hyper-Motion/tar.gz/$HYPERMOTION_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/hyper" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hypermotion.patch \
+    && ln -s /opt/tianyi/diffusers-036/diffusers /opt/tianyi/diffusers-036/diffusers-0.36.0.dist-info "$root/deps/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.57.0 tokenizers==0.22.1 huggingface-hub==0.36.2 accelerate==1.10.1 peft==0.17.1 \
+        safetensors==0.7.0 sentencepiece==0.2.0 decord==0.6.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+        einops==0.8.1 imageio==2.37.4 imageio-ffmpeg==0.6.0 Pillow==11.3.0 opencv-python-headless==4.11.0.86
