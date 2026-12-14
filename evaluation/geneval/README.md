@@ -1641,6 +1641,16 @@ ViT-L/14 with GELU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kohaku_xl_delta --full
 ```
 
+[Kohbanye Pixel Art Style](../../tianyi/platforms/MUXI_C500/kohbanye_pixel_art_style/README.md)
+uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
+The single-image example adds `pixelartstyle` for the style. GenEval leaves
+that word out and scores the two color categories with OpenCLIP ViT-L/14
+and GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kohbanye_pixel_art_style --full
+```
+
 [Kurzgesagt Style Finetune](../../tianyi/platforms/MUXI_C500/kurzgesagt_style_finetune/README.md)
 uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
 GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
