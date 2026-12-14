@@ -1,0 +1,172 @@
+diff --git a/inference/infra/checkpoint/load_model_checkpoint.py b/inference/infra/checkpoint/load_model_checkpoint.py
+index d7e1b3b..9bcf40f 100644
+--- a/inference/infra/checkpoint/load_model_checkpoint.py
++++ b/inference/infra/checkpoint/load_model_checkpoint.py
+@@ -23,6 +23,8 @@ from inference.utils import print_rank_0
+ from safetensors.torch import load as load_from_bytes
+ from safetensors.torch import load_file
+ from tqdm.auto import tqdm
++import torch
++from torch.nn import Parameter
+
+
+ def _load_shard(shard_path, param_names, num_threads=None):
+@@ -92,7 +94,23 @@ def load_model_checkpoint(model, engine_config: EngineConfig):
+     print_rank_0("Loading checkpoint with safetensors format from pretrained_folder")
+     state_dict = load_sharded_safetensors_parallel_with_progress(engine_config.load)
+
+-    missing_keys, unexpected_keys = model.load_state_dict(state_dict, strict=False)
++    fp8_weights = {k: v for k, v in state_dict.items() if v.dtype == torch.float8_e4m3fn}
++    fp8_scales = {k: v for k, v in state_dict.items() if k.endswith(".__fp8_scale")}
++    regular_weights = {k: v for k, v in state_dict.items() if k not in fp8_weights and k not in fp8_scales}
++    missing_keys, unexpected_keys = model.load_state_dict(regular_weights, strict=False)
++    for key, weight in fp8_weights.items():
++        if not key.endswith(".weight"):
++            raise RuntimeError(f"Unexpected FP8 parameter: {key}")
++        module = model.get_submodule(key[:-len(".weight")])
++        scale_key = key + ".__fp8_scale"
++        if scale_key not in fp8_scales:
++            raise RuntimeError(f"Missing FP8 scale for {key}")
++        module.weight = Parameter(weight, requires_grad=False)
++        module.register_buffer("weight_scale", fp8_scales[scale_key])
++    unhandled = set(fp8_scales) - {key + ".__fp8_scale" for key in fp8_weights}
++    if unhandled:
++        raise RuntimeError(f"Unmatched FP8 scales: {sorted(unhandled)[:5]}")
++    print_rank_0(f"Installed {len(fp8_weights)} FP8 matrices with their original scales")
+     print_rank_0(f"Load Weight Missing Keys: {missing_keys}")
+     print_rank_0(f"Load Weight Unexpected Keys: {unexpected_keys}")
+     print_rank_0("Load checkpoint successfully")
+diff --git a/inference/model/dit/dit_module.py b/inference/model/dit/dit_module.py
+index eda29f4..accb04a 100644
+--- a/inference/model/dit/dit_module.py
++++ b/inference/model/dit/dit_module.py
+@@ -346,7 +346,13 @@ class BaseLinear(nn.Module):
+         modality_dispatcher: Optional[ModalityDispatcher] = None,
+     ) -> torch.Tensor:
+         output_dtype = input.dtype if output_dtype is None else output_dtype
+-        return _BF16ComputeLinear.apply(input, self.weight, self.bias, output_dtype, torch.bfloat16)
++        weight = self.weight
++        if weight.dtype == torch.float8_e4m3fn:
++            # A100 has no native FP8 tensor cores.  Keep the archived FP8
++            # parameter resident and dequantize only this linear's weight for
++            # the publisher's BF16 matmul, using its recorded static scale.
++            weight = weight.to(torch.bfloat16) * self.weight_scale.to(torch.bfloat16)
++        return _BF16ComputeLinear.apply(input, weight, self.bias, output_dtype, torch.bfloat16)
+
+
+ class NativeMoELinear(BaseLinear):
+@@ -365,9 +371,12 @@ class NativeMoELinear(BaseLinear):
+             bias_chunked = self.bias.chunk(self.num_experts, dim=0)
+
+         for i in range(self.num_experts):
++            weight = weight_chunked[i]
++            if weight.dtype == torch.float8_e4m3fn:
++                weight = weight.to(torch.bfloat16) * self.weight_scale.to(torch.bfloat16)
+             input_list[i] = _BF16ComputeLinear.apply(
+                 input_list[i],
+-                weight_chunked[i],
++                weight,
+                 bias_chunked[i] if self.bias is not None else None,
+                 output_dtype,
+                 torch.bfloat16,
+diff --git a/inference/model/t5_gemma/t5_gemma_model.py b/inference/model/t5_gemma/t5_gemma_model.py
+index 4a8ef56..828b337 100644
+--- a/inference/model/t5_gemma/t5_gemma_model.py
++++ b/inference/model/t5_gemma/t5_gemma_model.py
+@@ -18,13 +18,15 @@ class T5GemmaEncoder:
+             model_path,
+             is_encoder_decoder=False,
+             dtype=weight_dtype,
+-        ).to(device)
+-        self.model = CPUOffloadWrapper(model, is_cpu_offload=env_is_true("CPU_OFFLOAD") or get_arch_memory() <= 48)
++        )
++        # Keep the publisher BF16 encoder entirely on CPU for A100-40GB.
++        # Its embeddings are transferred to CUDA after the unchanged forward.
++        self.model = CPUOffloadWrapper(model, is_cpu_offload=True, is_running_on_gpu=False)
+
+     def encode(self, prompt: str) -> torch.Tensor:
+-        inputs = self.tokenizer([prompt], return_tensors="pt").to(self.device)
++        inputs = self.tokenizer([prompt], return_tensors="pt").to("cpu")
+         outputs = self.model(**inputs)
+-        return outputs["last_hidden_state"].half()
++        return outputs["last_hidden_state"].half().to(self.device)
+
+
+ _t5_gemma_cache: Optional[T5GemmaEncoder] = None
+diff --git a/inference/pipeline/video_generate.py b/inference/pipeline/video_generate.py
+index d9adac3..dc84534 100644
+--- a/inference/pipeline/video_generate.py
++++ b/inference/pipeline/video_generate.py
+@@ -233,6 +233,9 @@ class MagiEvaluator:
+             self.dtype,
+             config.t5_gemma_target_length,
+         )
++        # The negative prompt is encoded on CPU on A100-40GB; the packed DiT
++        # tokens must share the CUDA device of the video and audio latents.
++        self.context_null = self.context_null.to(self.device)
+         print_mem_info_rank_0("After init t5 gamma")
+
+     def forward(self, eval_input: EvalInput, use_sr_model: bool = False):
+@@ -287,6 +290,7 @@ class MagiEvaluator:
+         context, original_context_len = get_padded_t5_gemma_embedding(
+             prompt, self.txt_model_path, self.device, self.dtype, self.config.t5_gemma_target_length
+         )
++        context = context.to(self.device)
+
+         event_path_timer().synced_record("Step2: Encode Image for Basic Resolution")
+         if image is not None:
+--- /dev/null
++++ b/magi_compiler/__init__.py
+@@ -0,0 +1,11 @@
++"""A100 eager adapter for the publisher's MagiCompiler decorators.
++
++The released MagiCompiler currently requires Python 3.12 and newer PyTorch
++inductor APIs than the fixed a100-test image provides.  This adapter keeps
++the publisher's forward functions and custom attention operators intact while
++skipping graph compilation, which is a performance optimization.
++"""
++
++from .api import magi_compile, magi_register_custom_op
++
++__all__ = ["magi_compile", "magi_register_custom_op"]
+--- /dev/null
++++ b/magi_compiler/api.py
+@@ -0,0 +1,19 @@
++"""Execute the author's operators eagerly on the fixed A100 runtime."""
++
++import torch
++
++
++def magi_compile(*, config_patch=None, **_kwargs):
++    def decorate(function):
++        return function
++    return decorate
++
++
++def magi_register_custom_op(*, name, **_kwargs):
++    namespace, opname = name.split("::", 1)
++
++    def decorate(function):
++        setattr(getattr(torch.ops, namespace), opname, function)
++        return function
++
++    return decorate
+--- /dev/null
++++ b/magi_compiler/config.py
+@@ -0,0 +1,5 @@
++"""Annotation placeholder; graph compilation is disabled in this adapter."""
++
++
++class CompileConfig:
++    pass
+--- a/inference/pipeline/pipeline.py
++++ b/inference/pipeline/pipeline.py
+@@ -94,7 +94,7 @@
+             video_np = upsample_video(video_np, output_width, output_height, upsample_mode)
+
+         if torch.distributed.get_rank() == torch.distributed.get_world_size() - 1:
+-            saving_name = f"{prompt.replace(' ', '_')[:10]}"
++            saving_name = os.path.basename(save_path_prefix)
+             audio_path = saving_name + str(random.randint(0, 1000000)) + ".wav"
+             video_path = saving_name + str(random.randint(0, 1000000)) + ".mp4"
+             sf.write(audio_path, audio_np, self.evaluator.audio_vae.sample_rate)

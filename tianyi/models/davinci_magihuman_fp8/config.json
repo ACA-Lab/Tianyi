@@ -1,0 +1,63 @@
+{
+  "weights": {
+    "repo_id": "SanDiegoDude/daVinci-MagiHuman-FP8",
+    "revision": "027d23bc4c5273eed40f2789c96cecf9470990c9",
+    "allow_patterns": [
+      "distill_fp8/*"
+    ]
+  },
+  "text_encoder": [
+    {
+      "repo_id": "google/t5gemma-9b-9b-ul2",
+      "revision": "3df33de49d86eec48c703ea4083f0a538777d669",
+      "files": {
+        "model-00001-of-00009.safetensors": "31263111cf868589497869bceab00e07fe3caacb38d2fae427c34b1cf58aa335",
+        "model-00002-of-00009.safetensors": "d092d20f585b96e8db8bc756cfe7c4c46598d79b574ee68d63dd08ce367f9e68",
+        "model-00003-of-00009.safetensors": "86b975ad0d4c1567642663cb93e86ac5052a20d4cb20677f516026fae96c4a26",
+        "model-00004-of-00009.safetensors": "03d1d99a6540eedfdd181ae15e8b4cdeeee5db58d6dd554a953336289ff25f3b",
+        "model-00005-of-00009.safetensors": "26a5c589b26f6def0c5df1c78451ed783ce5d05ab3aebca43f0b34a4b8691f06",
+        "model-00006-of-00009.safetensors": "7696f65ea3d99beaa50e12e5a2ee1d6cfdcca098af992fc473990368f0e39466",
+        "model-00007-of-00009.safetensors": "8649f04b7d548bca7b21f79340c1f0c0682916e0ea932669804e941562fc87d2",
+        "model-00008-of-00009.safetensors": "2697686f6984b15a9ab60dd52ae5ea61af18b9d7d81a0d52491862465ce71725",
+        "model-00009-of-00009.safetensors": "67a6a4e1bcb76447494ab55a42d11f8dc28227972cd9f00a46580e5a9d985940",
+        "tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2"
+      }
+    },
+    {
+      "repo_id": "google/t5gemma-9b-9b-ul2",
+      "revision": "3815ab2d87ca78ef98742a08d3c4027f1f8b3e65",
+      "files": {
+        "config.json": "e618dc87d7200a20dd7ccf005d491f10cd8bcd5dba6aa3e4b8b50e0c1a355f27",
+        "generation_config.json": "1068b94599a94ceea097dd3936819f108c2e70806d7c6cc5ec425610af347625",
+        "model.safetensors.index.json": "50f536e86ccb95309dc7b2fe22cc25be950f821b6f9669ea3b38f53639ba47ea",
+        "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+        "tokenizer.json": "7794135caa3ea73918949c902a781cc61dab674a4b59c17d85931c77c1114cbd",
+        "tokenizer_config.json": "9546baec0dfefec0e29873edea9488ecde153f846e18c06ea48cb44587bf408f"
+      }
+    }
+  ],
+  "audio_encoder": {
+    "repo_id": "stabilityai/stable-audio-open-1.0",
+    "revision": "6e4ba2fe108d953897c2b570082db334d5c5fd19",
+    "files": {
+      "model.safetensors": "7b20458a071231aaf32613b6fbc7945f28f34dbba4f295bb49bad56f5f66b57e",
+      "model_config.json": "b29307b92126a9edb776e34ec99fee4aafaf22645483cd4136dd65ec51fceb9a"
+    }
+  },
+  "video_vae": {
+    "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+    "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    "allow_patterns": [
+      "Wan2.2_VAE.pth"
+    ]
+  },
+  "turbo_vae": {
+    "repo_id": "GAIR/daVinci-MagiHuman",
+    "revision": "7fe95e50c11bd92bdadf94cd51dbec18427f8e0c",
+    "allow_patterns": [
+      "turbo_vae/TurboV3-Wan22-TinyShallow_7_7.json",
+      "turbo_vae/checkpoint-340000.ckpt"
+    ]
+  },
+  "vbench_decoded_frames": 101
+}

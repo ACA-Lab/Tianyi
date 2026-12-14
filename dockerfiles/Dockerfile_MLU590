@@ -4973,3 +4973,17 @@ RUN --mount=type=bind,source=hypermotion_MLU590.patch,target=/tmp/hypermotion.pa
         transformers==4.57.0 tokenizers==0.22.1 huggingface-hub==0.36.2 accelerate==1.10.1 peft==0.17.1 \
         safetensors==0.7.0 sentencepiece==0.2.0 decord==0.6.0 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
         einops==0.8.1 imageio==2.37.4 imageio-ffmpeg==0.6.0 Pillow==11.3.0 opencv-python-headless==4.11.0.86
+
+ARG MAGIHUMAN_REVISION=209209b7086eba2020c5439265221495a8357322
+RUN --mount=type=bind,source=magihuman-fp8-a100.patch,target=/tmp/magi-fp8.patch \
+    --mount=type=bind,source=magihuman-fp8_MLU590.patch,target=/tmp/magi-mlu.patch \
+    root=/opt/tianyi/magihuman-fp8 \
+    && source="daVinci-MagiHuman-$MAGIHUMAN_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/GAIR-NLP/daVinci-MagiHuman/tar.gz/$MAGIHUMAN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/inference" "$source/README.md" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/magi-fp8.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/magi-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.56.2 tokenizers==0.22.1 pydantic-settings==2.16.3 python-dotenv==1.2.4 \
+        typing-inspection==0.4.5 openai-whisper==20250625 unfoldNd==0.2.3

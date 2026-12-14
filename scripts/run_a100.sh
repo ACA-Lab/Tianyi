@@ -2757,6 +2757,13 @@ case "$profile" in
                 required_value=1
                 runtime_env=(-e PYTHONPATH=/opt/tianyi/xflux-realism)
                 ;;
+            a100-cu124-magihuman-fp8)
+                required_label=io.github.aca-lab.tianyi.magihuman-fp8
+                required_value=1
+                magi=/opt/tianyi/magihuman-fp8
+                runtime_env=(--shm-size=16g -e CPU_OFFLOAD=1 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                             -e PYTHONPATH="/workspace:$magi:$magi/deps:/opt/tianyi/psi-05-deps:/opt/tianyi/livetalk-deps:/opt/tianyi/flash-attn")
+                ;;
             a100-cu124-xflux)
                 required_label=io.github.aca-lab.tianyi.xflux
                 required_value=2

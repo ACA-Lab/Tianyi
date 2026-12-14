@@ -34,6 +34,13 @@ case "${1:-}" in
             -e PYTHONPATH="$omni/deps:$omni/flashdreams:$omni/integrations_v2:/opt/tianyi/video-encoder:/workspace")
         shift
         ;;
+    --magihuman-fp8)
+        magi=/opt/tianyi/magihuman-fp8
+        runtime=(--entrypoint /torch/venv3/pytorch/bin/python --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e CPU_OFFLOAD=1 -e OMP_NUM_THREADS=8 -e PYTHONPATH="/workspace:$magi:$magi/deps")
+        shift
+        ;;
     --seine)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
