@@ -1900,6 +1900,31 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_turbo_f16 \
   --score-only --output-dir outputs/turbo-a100
 ```
 
+[TensorArt SD3.5 Large TurboX](../../tianyi/platforms/MUXI_C500/sd35_large_turbox/README.md)
+generates one 768 × 1024 image per prompt. Run all 553 prompts with
+`--full` or omit that flag for the first 100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_turbox --full
+```
+
+For a paired run, copy the full C500 output to
+`outputs/sd35_large_turbox/c500/geneval553/` on A100. Use the
+`a100-cu124-py310` profile to match Diffusers 0.36.0 and Transformers
+4.51.3 on C500. Both devices use their own generators with seeds 42–594.
+Score both sets on A100 and compare the mean accuracy over six categories.
+
+```bash
+model=sd35_large_turbox
+base="$PWD/outputs/$model"
+mkdir "$base/geneval553"
+(cd "$base/c500/geneval553" && cp --parents requests.jsonl images/*/metadata.jsonl "$base/geneval553/")
+TIANYI_OUTPUT_DIR="$base/geneval553" bash scripts/run_a100.sh a100-cu124-py310 \
+  python3 -m "tianyi.models.$model.infer" --requests /outputs/requests.jsonl
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only --output-dir "$base/c500"
+```
+
 [Stable Diffusion 3.5 Medium Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/sd35_medium_q4_k_m/README.md) uses one card for generation and scoring. Set `MUXI_RENDER_DEVICE` and `HF_TOKEN` for the gated CLIP-G and VAE weights.
 
 ```sh
