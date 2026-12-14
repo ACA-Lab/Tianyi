@@ -16,6 +16,7 @@ from evaluation.geneval.evaluate import (
 
 FULL_COCO = "coco_val2014_553.jsonl"
 COCO_REFERENCES = {
+    "control_lora_depth_128_sdxl": FULL_COCO,
     "jasper_flux_controlnet_depth": FULL_COCO,
     "t2i_adapter_pidinet_sdxl": FULL_COCO,
     "mistoline_sdxl": "coco_val2014.jsonl",
@@ -229,6 +230,7 @@ def main():
             "cozy_book_800",
             "cosmos_predict2_2b_t2i",
             "cosmos_predict2_14b_t2i",
+            "control_lora_depth_128_sdxl",
             "counterfeit_v2_0",
             "counterfeit_v2_5",
             "counterfeit_v3_0",

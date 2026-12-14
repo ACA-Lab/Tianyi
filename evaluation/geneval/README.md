@@ -101,6 +101,17 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model t2i_adapter_pidinet_sdxl
 
 For a [paired A100 run](#full-coco-comparison-on-a100), use `a100-cu124-pidinet`.
 
+[SDXL depth Control-LoRA, rank 128](../../tianyi/platforms/MUXI_C500/control_lora_depth_128_sdxl/README.md)
+computes depth from each [COCO val2014 reference](coco_val2014_553.jsonl)
+before sampling. Run all 553 prompts with the command below or omit
+`--full` for the first 100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model control_lora_depth_128_sdxl --full
+```
+
+For a [paired A100 run](#full-coco-comparison-on-a100), use `a100-cu124-ltx`.
+
 Xinsir Depth ControlNet uses the same COCO references. C500 estimates depth
 from each reference image before generating the 100 GenEval outputs.
 
@@ -2211,11 +2222,12 @@ model and profile, then run the same inference module on the 553 inputs.
 
 | Model | A100 profile |
 | --- | --- |
+| `control_lora_depth_128_sdxl` | `a100-cu124-ltx` |
 | `t2i_adapter_pidinet_sdxl` | `a100-cu124-pidinet` |
 
 ```bash
-model=t2i_adapter_pidinet_sdxl
-profile=a100-cu124-pidinet
+model=control_lora_depth_128_sdxl
+profile=a100-cu124-ltx
 base="$PWD/outputs/$model"
 mkdir "$base/geneval553"
 (
