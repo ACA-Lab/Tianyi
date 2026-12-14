@@ -1665,6 +1665,14 @@ GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pokemon_stable_diffusion --full
 ```
 
+[SRKay Man](../../tianyi/platforms/MUXI_C500/srkay_man/README.md)
+uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
+GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model srkay_man --full
+```
+
 [TCD-SDXL LoRA](../../tianyi/platforms/MUXI_C500/tcd_sdxl_lora_h1t/README.md)
 uses all 553 prompts and device seeds 42–594. GenEval averages six category
 accuracies and uses OpenCLIP ViT-L/14 with GELU for the two color categories.
