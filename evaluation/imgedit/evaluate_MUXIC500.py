@@ -27,6 +27,7 @@ def main(
         "sdxl_inpainting_0_1",
         "benjamin_paine_sd15_inpainting",
         "sdxl_turbo_img2img",
+        "kolors_inpainting",
         "kolors_img2img",
         "sdxl_base_1_img2img",
         "flux1_fill_dev",
@@ -178,6 +179,7 @@ def main(
         if args.model in (
             "blitz_head_swap",
             "kontext_big_head_lora",
+            "kolors_inpainting",
             "kolors_img2img",
             "realvisxl_v4_inpainting",
             "dreamshaper_8_inpainting",
@@ -253,6 +255,7 @@ def main(
             judge.append("--fast-processor")
         if args.model in (
             "klein_background_remove_lora",
+            "kolors_inpainting",
             "klein_outpaint_lora",
             "lcm_lora_ssd_1b",
             "sdxl_instructpix2pix_768",
@@ -269,6 +272,7 @@ if __name__ == "__main__":
         judge_pythonpaths={
             "realvisxl_v4_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "dreamshaper_8_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "kolors_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "sdxl_inpainting_0_1": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "controlnet_sd15_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "dreamer_sdxl_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
