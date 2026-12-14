@@ -81,12 +81,30 @@ MistoLine uses the same 100 prompts and matched [COCO val2014][coco] references 
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mistoline_sdxl
 ~~~
 
+[Jasper AI FLUX Depth ControlNet](../../tianyi/platforms/MUXI_C500/jasper_flux_controlnet_depth/README.md)
+computes depth from each [COCO val2014 reference](coco_val2014_553.jsonl)
+before sampling. Run all 553 prompts with the command below or omit
+`--full` for the first 100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model jasper_flux_controlnet_depth --full
+```
+
 Xinsir Depth ControlNet uses the same COCO references. C500 estimates depth
 from each reference image before generating the 100 GenEval outputs.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xinsir_depth_sdxl
 ~~~
+
+For the full COCO-conditioned runs, the [reference list](coco_val2014_553.jsonl)
+maps 553 prompts to 479 single photos and 74 two-photo composites. The
+first 100 match the original subset. The runner downloads 627 distinct
+[COCO val2014][coco] photos and verifies each JPEG before cropping. Image
+selection matches object classes without using counts, colors or positions.
+The score measures prompt adherence with a visual reference. It averages
+six category accuracies and uses OpenCLIP ViT-L/14 with GELU for color tests.
+See the [COCO terms](https://cocodataset.org/dataset/termsofuse.htm) for photo licenses.
 
 [coco]: https://cocodataset.org/#download
 

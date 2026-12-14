@@ -14,7 +14,9 @@ from evaluation.geneval.evaluate import (
     write_requests,
 )
 
+FULL_COCO = "coco_val2014_553.jsonl"
 COCO_REFERENCES = {
+    "jasper_flux_controlnet_depth": FULL_COCO,
     "mistoline_sdxl": "coco_val2014.jsonl",
     "sd35_large_canny": "coco_val2014.jsonl",
     "xinsir_depth_sdxl": "coco_val2014.jsonl",
@@ -338,6 +340,7 @@ def main():
             "itercomp",
             "ip_adapter_sd15_text_prior",
             "japanese_stable_diffusion",
+            "jasper_flux_controlnet_depth",
             "jovie_flux_mj5",
             "juggernaut_x_v10",
             "juggernaut_xl_lightning",
@@ -660,7 +663,7 @@ def main():
     parser.add_argument("--full", action="store_true", help="Score all 553 prompts")
     args = parser.parse_args()
     fixture = COCO_REFERENCES.get(args.model)
-    if fixture and args.full:
+    if args.full and fixture and fixture != FULL_COCO:
         parser.error(f"{args.model} uses the matched 100-prompt COCO subset")
     count = 553 if args.full else 100
     output = (
@@ -738,6 +741,8 @@ def evaluate(
             prompt_suffix=prompt_suffix,
         )
         if fixture:
+            if fixture == FULL_COCO:
+                env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/pillow-12.3"
             subprocess.run(
                 [
                     runner,
@@ -938,13 +943,14 @@ def evaluate(
         "xlabs_flux_controlnet_depth_v3",
         "xynon_experimental12b",
     )
-    if count == 553 and model in (
+    use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
         "tcd_sdxl_lora_h1t",
         "noobai_xl_vpred_1_0",
         "stable_diffusion_3_5_large",
         "trinart_characters",
-    ):
+    )
+    if count == 553 and use_gelu:
         # The full benchmark checks colors with the original OpenCLIP GELU model.
         env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval-sd35:/opt/tianyi/geneval"
         score_on_gpu = True
