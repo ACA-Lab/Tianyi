@@ -17,6 +17,7 @@ from evaluation.geneval.evaluate import (
 FULL_COCO = "coco_val2014_553.jsonl"
 COCO_REFERENCES = {
     "jasper_flux_controlnet_depth": FULL_COCO,
+    "t2i_adapter_pidinet_sdxl": FULL_COCO,
     "mistoline_sdxl": "coco_val2014.jsonl",
     "sd35_large_canny": "coco_val2014.jsonl",
     "xinsir_depth_sdxl": "coco_val2014.jsonl",
@@ -596,6 +597,7 @@ def main():
             "synthwave_punk_v2",
             "superhero_diffusion",
             "supermarionation",
+            "t2i_adapter_pidinet_sdxl",
             "taiyi_sd_xl_3_5b",
             "tcd_sdxl_lora_h1t",
             "tanger_candace_lora",

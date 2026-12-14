@@ -90,6 +90,17 @@ before sampling. Run all 553 prompts with the command below or omit
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model jasper_flux_controlnet_depth --full
 ```
 
+[SDXL PiDiNet Sketch Adapter](../../tianyi/platforms/MUXI_C500/t2i_adapter_pidinet_sdxl/README.md)
+extracts edges from each [COCO val2014 reference](coco_val2014_553.jsonl)
+before sampling. Run all 553 prompts with the command below or omit
+`--full` for the first 100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model t2i_adapter_pidinet_sdxl --full
+```
+
+For a [paired A100 run](#full-coco-comparison-on-a100), use `a100-cu124-pidinet`.
+
 Xinsir Depth ControlNet uses the same COCO references. C500 estimates depth
 from each reference image before generating the 100 GenEval outputs.
 
@@ -2190,6 +2201,38 @@ The original A100 entry uses 28 steps at 1024 × 1024 with FP16 and FP32
 VAE decoding. To repeat the [paired run](#comparing-the-same-inference-entry-on-a100),
 set `model=strangerzone_flux_ghibli_cartoon` on both hosts. This runs the
 same BF16 pipeline at 1280 × 832 with 30 steps and guidance 3.5.
+
+### Full COCO comparison on A100
+
+For the models below, the A100 preset lists only the first 100 references.
+Run the C500 command with `--full` and copy its output directory to
+`outputs/<model>/c500/geneval553/` on the A100 host. Choose the matching
+model and profile, then run the same inference module on the 553 inputs.
+
+| Model | A100 profile |
+| --- | --- |
+| `t2i_adapter_pidinet_sdxl` | `a100-cu124-pidinet` |
+
+```bash
+model=t2i_adapter_pidinet_sdxl
+profile=a100-cu124-pidinet
+base="$PWD/outputs/$model"
+mkdir "$base/geneval553"
+(
+  cd "$base/c500/geneval553" || exit 1
+  cp -R --parents requests.jsonl references images/*/metadata.jsonl "$base/geneval553/"
+)
+TIANYI_OUTPUT_DIR="$base/geneval553" bash scripts/run_a100.sh "$profile" \
+  python3 -m "tianyi.platforms.MUXI_C500.$model.infer" --requests /outputs/requests.jsonl
+```
+
+Score both runs on A100. Each `geneval_metrics.json` reports the six
+category accuracies and their mean.
+
+```bash
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only --output-dir "$base/c500"
+```
 
 ### Comparing the same inference entry on A100
 
