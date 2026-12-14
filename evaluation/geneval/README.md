@@ -2587,6 +2587,30 @@ uses the same 100 prompts and seeds as A100. Both runs scored 0.89375.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model renderartist_flux_coloring_book
 ```
 
+[Retro Comic Flux v2 on C500](../../tianyi/platforms/MUXI_C500/renderartist_flux_retro_comic/README.md)
+uses all 553 original prompts and device seeds 42–594 with `--full`.
+Use DEIS with flow prediction, flow sigmas and LoRA strength 0.8 on both
+platforms. These settings override the A100 launcher's defaults.
+
+```bash
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model renderartist_flux_retro_comic --full
+```
+
+For a paired run, copy the C500 output directory to
+`outputs/renderartist_flux_retro_comic/c500/geneval553/` on A100.
+Run the same DEIS module there, then score both sets on A100.
+
+```bash
+model=renderartist_flux_retro_comic
+base="$PWD/outputs/$model"
+mkdir "$base/geneval553"
+(cd "$base/c500/geneval553" && cp --parents requests.jsonl images/*/metadata.jsonl "$base/geneval553/")
+TIANYI_OUTPUT_DIR="$base/geneval553" bash scripts/run_a100.sh a100-cu124-py310 \
+  python3 -m "tianyi.platforms.MUXI_C500.$model.infer" --requests /outputs/requests.jsonl
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only --output-dir "$base/c500"
+```
+
 [Toy Box Flux v2 on C500](../../tianyi/platforms/MUXI_C500/renderartist_flux_toy_box/README.md)
 uses FlowMatch Euler and the first 100 prompts with device seeds 42–141.
 For the matched A100 run, set the adapter weight to 0.8 after loading
