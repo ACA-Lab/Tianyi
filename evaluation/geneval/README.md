@@ -1601,6 +1601,20 @@ the 80 single-object prompts and the 20 two-object prompts.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_3_5_medium
 ```
 
+[Complex Lineart](../../tianyi/platforms/MUXI_C500/complex_lineart/README.md)
+uses all 553 text prompts with CPU seeds 42–594. Only the generator adds
+the `ComplexLA style,` prefix. GenEval scores the original prompts and uses
+OpenCLIP ViT-L/14 with GELU for the two color categories.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model complex_lineart --full
+```
+
+For a matched A100 run, use the [same entry point](../../tianyi/platforms/MUXI_C500/complex_lineart/infer.py)
+and [settings](../../tianyi/platforms/MUXI_C500/complex_lineart/config.json)
+in the A100 image. The archived A100 preset uses 512 × 512 and omits the
+prefix. Both comparison runs use 768 × 768 and omit the negative prompt.
+
 [TrinArt Characters 19.2M](../../tianyi/platforms/MUXI_C500/trinart_characters/README.md)
 uses all 553 prompts for the full benchmark. Both commands use seeds 42–594.
 GenEval averages the six category accuracies. The C500 scorer uses OpenCLIP

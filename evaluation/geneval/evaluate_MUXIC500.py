@@ -216,6 +216,7 @@ def main():
             "clandestine_xl_1_0",
             "clarity_v3",
             "comic_diffusion",
+            "complex_lineart",
             "classic_anim_diffusion",
             "cornflower_v7",
             "common_canvas_xl_c",
@@ -937,6 +938,7 @@ def evaluate(
         "xynon_experimental12b",
     )
     if count == 553 and model in (
+        "complex_lineart",
         "noobai_xl_vpred_1_0",
         "stable_diffusion_3_5_large",
         "trinart_characters",
