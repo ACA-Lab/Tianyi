@@ -1260,3 +1260,12 @@ The CPU scorer gives equal weight to all 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_zoom_call
 ```
+
+[LongLive-RAG on C500](../../tianyi/platforms/MUXI_C500/longlive_rag/README.md)
+uses the 24-latent-frame configuration. Set `MUXI_RENDER_DEVICE` to one allocated
+render node for generation and scoring. VBench scores 15 clips of 93 frames
+each and averages the 16 dimension scores.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model longlive_rag
+```
