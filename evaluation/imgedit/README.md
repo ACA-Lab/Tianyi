@@ -805,3 +805,10 @@ uses 50 ImgEdit samples and CPU seeds 42–91. The runner passes the original RG
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_multiple_angles
 ```
+
+[Edit-R1 Qwen Image Edit 2509 on C500](../../tianyi/platforms/MUXI_C500/edit_r1_qwen_2509/README.md)
+uses each of the 50 RGB sources at its original size. Generation uses 40 steps and CPU seeds 42–91. The judge scores the resulting images against the original instructions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model edit_r1_qwen_2509
+```
