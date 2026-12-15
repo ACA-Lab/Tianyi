@@ -1342,6 +1342,17 @@ export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model pyramid_flow_sd3
 ```
 
+[LTX-2 Clay Stop Motion on C500](../../tianyi/platforms/MUXI_C500/ltx2_clay_stop_motion/README.md)
+uses the 15 original prompts and seeds 42–56. Each video has 65 frames.
+Save the shared lookup table in `outputs/a100-trig.npz` as described in the
+inference guide. The 16-dimension CPU mean was **0.682204** on C500 and
+**0.658721** on A100.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_clay_stop_motion
+```
+
 [LTX-2 Fluid Burst on C500](../../tianyi/platforms/MUXI_C500/ltx2_fluid_burst/README.md)
 generates 15 clips in separate ComfyUI processes with seeds 42–56. Place
 the shared lookup table in `outputs/a100-trig.npz` before running the command.
