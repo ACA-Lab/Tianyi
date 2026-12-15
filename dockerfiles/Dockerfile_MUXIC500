@@ -3962,3 +3962,14 @@ RUN root=/opt/tianyi/ltx23-fantasy \
     && cp -a /opt/ComfyUI-0.37 "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/ltx23-fantasy-muxic500.patch \
     && rm /tmp/ltx23-fantasy-muxic500.patch
+
+ARG CAUSVID_REVISION=adb6a5ecd07666b4d0290042915c8406e6d5ce22
+RUN root=/opt/tianyi/causvid \
+    && mkdir -p "$root" \
+    && source="CausVid-$CAUSVID_REVISION" \
+    && curl -fsSL "https://codeload.github.com/tianweiy/CausVid/tar.gz/$CAUSVID_REVISION" -o /tmp/causvid.tgz \
+    && tar -xzf /tmp/causvid.tgz -C "$root" --strip-components=1 \
+        --exclude="$source/causvid/evaluation" "$source/LICENSE.md" "$source/configs/wan_causal_dmd.yaml" "$source/causvid" \
+    && rm /tmp/causvid.tgz \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 easydict==1.13 ftfy==6.3.1 wcwidth==0.8.3

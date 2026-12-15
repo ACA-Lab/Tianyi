@@ -380,6 +380,14 @@ launcher preserves the original GIF frames in a lossless MP4 for CPU VBench scor
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animatediff_motion_v14
 ```
 
+[CausVid on C500](../../tianyi/platforms/MUXI_C500/causvid/README.md)
+generates 15 clips at 832 × 480 and 16 fps with seeds 42–56. The CPU scorer
+checks for 81 frames per clip and averages the 16 VBench dimension scores.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model causvid
+```
+
 CineScale 1.3B generates one 17-frame clip per prompt at 1920 × 1088 and 15 fps. The CPU scorer checks all frames and reports `vbench_macro_mean_16_proxy_17f_1of5`. [CineScale inference](../../tianyi/platforms/MUXI_C500/cinescale_1_3b/README.md)
 
 ```sh
