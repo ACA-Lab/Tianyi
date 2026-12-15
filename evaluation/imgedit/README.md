@@ -1286,3 +1286,11 @@ The 50 edits scored **0.790** on C500 and **0.806** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unsloth_flux2_klein_9b_gguf
 ```
+
+[Unsloth FLUX.2 Klein Base 9B GGUF on C500](../../tianyi/platforms/MUXI_C500/unsloth_flux2_klein_base_9b_gguf/README.md)
+uses the original RGB images, 50 Euler steps, CFG 4 and CPU seeds 42–91.
+The 50 edits scored **0.806** on C500 and **0.798** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unsloth_flux2_klein_base_9b_gguf
+```
