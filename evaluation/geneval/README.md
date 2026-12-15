@@ -3741,6 +3741,15 @@ on CPU and averages the two category accuracies. Both platforms scored 0.91875 a
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelwave_flux_dev_03
 ```
 
+[FLUX.1 Schnell on C500](../../tianyi/platforms/MUXI_C500/flux_1_schnell/README.md)
+uses four steps, guidance 0 and CPU seeds 42–141. The GPU detector accepted
+80/80 single-object and 17/20 two-object images. Mean category accuracy was
+0.925 on C500 and 0.900 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_schnell
+```
+
 [All-In-One Pixel Model on C500](../../tianyi/platforms/MUXI_C500/all_in_one_pixel_model/README.md)
 runs 50 PNDM steps per prompt. The CPU detector accepted 78/80 single-object
 and 6/20 two-object images. Mean category accuracy was 0.6375 on C500 and
