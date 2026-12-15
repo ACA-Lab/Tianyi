@@ -1023,3 +1023,10 @@ adds the emoji style prefix before inference and scores the original editing ins
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ios_emoji_kontext_lora
 ```
+
+[General Remover Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/general_remover_kontext_lora/README.md)
+uses automatic sizing and guidance 2.5 for all 50 edits.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model general_remover_kontext_lora
+```
