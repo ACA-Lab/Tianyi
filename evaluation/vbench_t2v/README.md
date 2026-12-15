@@ -1278,3 +1278,12 @@ and excludes audio.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_dev_gguf
 ```
+
+[SkyReels V2 DF 1.3B 540P on C500](../../tianyi/platforms/MUXI_C500/skyreels_v2_df_1_3b_540p_native/README.md)
+generates 15 clips of 129 frames each with seeds 42–56. Set
+`MUXI_RENDER_DEVICE` to one allocated render node.
+CPU evaluation averages all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_df_1_3b_540p_native
+```

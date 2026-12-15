@@ -296,7 +296,10 @@ RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/skyreels \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/SkyReels-V2/tar.gz/$SKYREELS_V2_REVISION" \
-        | tar -xz -C "$root" --strip-components=1 --wildcards '*/skyreels_v2_infer' '*/generate_video.py' '*/LICENSE.txt' \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/skyreels_v2_infer' '*/generate_video.py' '*/generate_video_df.py' '*/LICENSE.txt' \
+    && cp -a "$root" "$root-df" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root-df" \
+        tokenizers==0.21.2 moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/sdpa.patch \
     && rm /tmp/video-sources.env /tmp/sdpa.patch
 

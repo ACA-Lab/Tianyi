@@ -113,6 +113,7 @@ FRAMES = {
     "rolling_forcing": 81,
     "scaled_ltxv_fp16": 97,
     "show_1_base": 29,
+    "skyreels_v2_df_1_3b_540p_native": 129,
     "spectro_2b": 33,
     "sulphur_2_distill_mlx_q4": 49,
     "sulphur_2_q4_k_m": 241,
@@ -245,6 +246,7 @@ METRICS = {
 def evaluate_variant(model, output, score_only, variant=None):
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = model in {
+        "skyreels_v2_df_1_3b_540p_native",
         "aidealab_videojp",
         "amd_hummingbird_t2v",
         "alice_t2v_14b_moe",
