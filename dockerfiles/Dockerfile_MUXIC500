@@ -3913,3 +3913,11 @@ RUN . /opt/tianyi/meissonic.env \
     && curl -fsSL --retry 3 "$release/LICENSE" -o "$package/LICENSE" \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/torch-2.6-cpu \
         --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchvision==0.21.0+cpu
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/spectral-forcing && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/WeichenFan/Spectral_Forcing/tar.gz/$SPECTRAL_FORCING_REVISION" -o /tmp/spectral-forcing.tgz \
+    && tar -xzf /tmp/spectral-forcing.tgz -C "$root" --strip-components=1 --wildcards \
+        '*/denoiser.py' '*/model_jit.py' '*/util/model_util.py' '*/LICENSE' \
+    && rm /tmp/spectral-forcing.tgz /tmp/model-sources.env

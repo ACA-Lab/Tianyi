@@ -20,6 +20,7 @@ def main():
             "pixeldit_xl_imagenet256",
             "sit_redi_xl2",
             "sit_xl_internal_guidance",
+            "spectral_forcing_700m",
             "terdit_600m",
         ),
         required=True,

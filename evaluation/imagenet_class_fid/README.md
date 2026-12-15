@@ -49,3 +49,11 @@ TerDiT uses the 600M ternary EMA weights, 50 diffusion steps and guidance 4 on M
 ```sh
 python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model terdit_600m
 ```
+
+### Spectral Forcing JiT-700M
+
+Both platforms generate one image per class for labels 0, 10, …, 990 with seeds 42–141. Clean-FID processes 16 images per CPU batch and computes KID with seed 42.
+
+```sh
+python3 -m evaluation.imagenet_class_fid.evaluate_MUXIC500 --model spectral_forcing_700m
+```
