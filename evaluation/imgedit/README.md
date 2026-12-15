@@ -749,3 +749,10 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_360_erp_outpaint
 
 To repeat the paired comparison, generate with `--phase prepare` and
 `--phase generate`, then score on the A100 Judge as in the Hosoda example above.
+
+[Klein 4B Object Remove LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_object_remove_lora/README.md)
+uses the 50 original ImgEdit inputs without adding highlights. Generation uses a Lanczos thumbnail within 512 × 512 and the prefix `Remove the highlighted object from the scene`. The judge receives the original image and instruction.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_object_remove_lora
+```
