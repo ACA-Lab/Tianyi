@@ -13,3 +13,13 @@ ImgEdit Judge compares the source and enhanced output under its **adjust** rubri
 ```sh
 python3 -m evaluation.timir_lowlight.evaluate_MUXIC500 --model keras_zero_dce
 ```
+
+[MIRNet on C500](../../tianyi/platforms/MUXI_C500/keras_mirnet/README.md)
+enhances the same 50 TIMIR images in FP32. ImgEdit Judge runs in BF16 with
+FlashAttention 2 on the C500. The enhancement instruction goes to the Judge
+only. The normalized score is the mean of the 50 three-rating averages
+divided by five.
+
+```sh
+python3 -m evaluation.timir_lowlight.evaluate_MUXIC500 --model keras_mirnet
+```

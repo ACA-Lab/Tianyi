@@ -189,6 +189,7 @@ def main(
         cpu_judge = judge_device_map == "cpu" or args.model in (
             "firered_image_edit_1",
             "fixer",
+            "keras_zero_dce",
             "klein_refcontrol_canny",
         )
         if args.model in (
@@ -278,7 +279,7 @@ def main(
         if (
             judge_fast_processor
             or options.get("imgedit_fast_processor")
-            or args.model == "lcm_lora_sd15"
+            or args.model in ("keras_zero_dce", "lcm_lora_sd15")
         ):
             judge.append("--fast-processor")
         if args.model in (
