@@ -450,6 +450,7 @@ def main():
             "pixelcascade128",
             "pixart_xl_2_1024_ms",
             "plasmo_woolitize",
+            "playground_v2_512px_base",
             "playground_v2_1024px_aesthetic",
             "playground_v2_5",
             "poison",

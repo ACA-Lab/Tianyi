@@ -3654,3 +3654,12 @@ on C500 and 0.625 on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma2_kaleidoscope
 ```
+
+[Playground v2 512px Base on C500](../../tianyi/platforms/MUXI_C500/playground_v2_512px_base/README.md)
+uses the 100-prompt subset and the CPU detector. C500 matched 79 of 80
+single-object prompts and 12 of 20 two-object prompts. The mean category
+accuracy was 0.79375 on C500 and 0.7875 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model playground_v2_512px_base
+```

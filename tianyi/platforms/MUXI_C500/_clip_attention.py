@@ -1,6 +1,10 @@
-"""Use the causal SDPA flag for CLIP text attention on MetaX C500."""
+"""CLIP text attention on MetaX C500."""
 
 from functools import partial
+from unittest.mock import patch
+
+import torch
+from torch.nn import functional as F
 
 
 def _causal_attention(
@@ -29,3 +33,42 @@ def use_causal_sdpa(text_encoder):
     for layer in text_encoder.text_model.encoder.layers:
         attention = layer.self_attn
         attention.forward = partial(_causal_attention, attention, attention.forward)
+
+
+def _clip_sdpa(
+    query,
+    key,
+    value,
+    attn_mask=None,
+    dropout_p=0.0,
+    is_causal=False,
+    scale=None,
+    **kwargs,
+):
+    scale = query.size(-1) ** -0.5 if scale is None else scale
+    scores = (query.float() @ key.float().transpose(-1, -2)) * scale
+    if is_causal:
+        scores.masked_fill_(
+            torch.ones_like(scores, dtype=torch.bool).triu(1), -torch.inf
+        )
+    if attn_mask is not None:
+        if attn_mask.dtype == torch.bool:
+            scores.masked_fill_(~attn_mask, -torch.inf)
+        else:
+            scores += attn_mask.float()
+
+    # Round the numerator to the CLIP input dtype before multiplying by V.
+    # The softmax denominator still uses the original FP32 exponentials.
+    weights = (scores - scores.amax(-1, keepdim=True)).exp()
+    numerator = weights.to(query.dtype).float() @ value.float()
+    return (numerator / weights.sum(-1, keepdim=True)).to(query.dtype)
+
+
+def use_rounded_clip_weights(encoder):
+    forward = encoder.forward
+
+    def encode(*args, **kwargs):
+        with patch.object(F, "scaled_dot_product_attention", _clip_sdpa):
+            return forward(*args, **kwargs)
+
+    encoder.forward = encode
