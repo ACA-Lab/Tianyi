@@ -71,6 +71,7 @@ def main(
         "edit_r1_qwen_2509",
         "joyai_image_edit",
         "qwen_edit_2511_real_characters",
+        "qwen_edit_lora_collection",
         "qwen_edit_2511_object_adder",
         "qwen_edit_extract_texture",
         "qwen_edit_apply_texture",
@@ -197,7 +198,7 @@ def main(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
-        if args.model == "flux2_klein_kv_9b_edit":
+        if args.model in ("flux2_klein_kv_9b_edit", "qwen_edit_lora_collection"):
             env.pop("MUXI_SECOND_RENDER_DEVICE", None)
         cpu_judge = judge_device_map == "cpu" or args.model in (
             "firered_image_edit_1",
@@ -245,6 +246,7 @@ def main(
             "edit_r1_qwen_2509",
             "joyai_image_edit",
             "qwen_edit_2511_real_characters",
+            "qwen_edit_lora_collection",
             "qwen_edit_2511_object_adder",
             "qwen_edit_extract_texture",
             "qwen_edit_apply_texture",
@@ -316,6 +318,7 @@ def main(
             "edit_r1_qwen_2509",
             "joyai_image_edit",
             "qwen_edit_2511_real_characters",
+            "qwen_edit_lora_collection",
             "qwen_edit_2511_object_adder",
             "qwen_edit_extract_texture",
             "qwen_edit_apply_texture",
@@ -411,6 +414,7 @@ if __name__ == "__main__":
             "edit_r1_qwen_2509": "/opt/tianyi/imgedit-judge",
             "joyai_image_edit": "/opt/tianyi/imgedit-judge",
             "qwen_edit_2511_real_characters": "/opt/tianyi/imgedit-judge",
+            "qwen_edit_lora_collection": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_2511_object_adder": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_extract_texture": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_apply_texture": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

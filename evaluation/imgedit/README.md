@@ -896,3 +896,11 @@ ImgEdit Judge mean was 0.634 on C500 and 0.618 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_object_adder
 ```
+
+[Qwen Image Edit LoRA Collection on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_lora_collection/README.md)
+scores the Anime adapter on 50 images. Both platforms use 50 steps and
+true CFG 4. The normalized mean was 0.734 on C500 and 0.748 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_lora_collection
+```
