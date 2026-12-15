@@ -1193,3 +1193,12 @@ The CPU judges score 65 assignments across ten dimensions. The mean was
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model animatelcm_i2v
 ```
+
+[Wan2.1 Camera Push-In on C500](../../tianyi/platforms/MUXI_C500/wan21_motion_camera_push_in/README.md)
+uses 15 reference images and CPU seeds 42–56. The CPU judges score 65
+assignments across ten dimensions. The mean was 0.870907 on C500 and
+0.870819 on A100.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_motion_camera_push_in
+```
