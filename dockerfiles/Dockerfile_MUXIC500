@@ -15,6 +15,14 @@ FROM mx-model-adapter:3.5.3 AS llama_metax_build
 COPY build-llama-muxic500.sh llama-muxic500-sdk.txt llama-muxic500-toolkit.cmake llama-muxic500.patch llama-choice-log.patch model-sources.env /tmp/
 RUN bash /tmp/build-llama-muxic500.sh
 
+FROM llama_metax_build AS flux2_nf4_build
+
+COPY flux2-nf4-muxic500.cpp /tmp/nf4.cpp
+RUN export MACA_PATH=/opt/maca-3.5.3 PATH="/opt/maca-3.5.3/bin:/opt/maca-3.5.3/mxgpu_llvm/bin:$PATH" \
+    && cd /tmp \
+    && mxcc -x maca -offload-arch xcore1000 -O3 -shared -fPIC -I/opt/maca-3.5.3/include \
+        nf4.cpp --maca-path=/opt/maca-3.5.3 -o nf4.so
+
 FROM llama_metax_build AS torch_cluster_build
 
 ADD https://files.pythonhosted.org/packages/54/31/e7f7a28253cd907404eb652607613b35779140b326d15d0636511b7b9438/torch_cluster-1.6.3.tar.gz /tmp/torch-cluster.tar.gz
@@ -3939,3 +3947,5 @@ RUN . /tmp/3dtopia/model-sources.env \
         dataclasses-json==0.6.7 marshmallow==3.23.3 mypy-extensions==1.0.0 typing-inspect==0.9.0 \
         gdown==5.2.0 beautifulsoup4==4.12.3 soupsieve==2.7 PySocks==1.7.1 \
     && rm -rf /tmp/3dtopia
+
+COPY --from=flux2_nf4_build /tmp/nf4.so /opt/tianyi/flux2/nf4.so

@@ -826,3 +826,10 @@ requires two render nodes for generation. Set `MUXI_RENDER_DEVICE` and `MUXI_SEC
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_kv_9b_edit
 ```
+
+[FLUX.2 dev NF4 on C500](../../tianyi/platforms/MUXI_C500/flux2_dev_bnb_4bit_edit/README.md)
+uses the same prequantized checkpoint, 50 steps, guidance 4 and CPU seeds 42–91 as the A100 run. ImgEdit scores all 50 generated images against their original sources and instructions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_dev_bnb_4bit_edit
+```
