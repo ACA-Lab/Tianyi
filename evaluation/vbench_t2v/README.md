@@ -1233,3 +1233,12 @@ uses the text-to-video subset with 15 prompts and device seeds 42–56. VBench c
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_pixar
 ```
+
+[Text2Video-Zero Arcane on C500](../../tianyi/platforms/MUXI_C500/text2video_zero_arcane/README.md)
+uses the 15 text prompts without Canny inputs. The evaluator checks four
+frames per clip and scores all 16 dimensions on C500. The macro mean was
+0.707105 on C500 and 0.732785 on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model text2video_zero_arcane
+```
