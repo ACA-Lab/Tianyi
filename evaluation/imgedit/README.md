@@ -1398,3 +1398,11 @@ The 50 edits scored **0.698** on C500 and **0.698** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_photo_to_anime
 ```
+
+[Qwen White Film to Material on C500](../../tianyi/platforms/MUXI_C500/qwen_white_film_to_material/README.md)
+uses the original RGB images, 8 steps, true CFG 1 and CPU seeds 42–91.
+The 50 edits scored **0.766** on C500 and **0.754** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_white_film_to_material
+```
