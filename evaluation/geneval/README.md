@@ -75,6 +75,17 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model kappaneuro_studio_ghibli
     --score-only --output-dir outputs/kappaneuro_studio_ghibli_style/geneval100
 ~~~
 
+[SDXL IP Composition Adapter](../../tianyi/platforms/MUXI_C500/ip_composition_adapter_sdxl/README.md)
+uses CLIP-H to guide the composition of each image from the matched COCO
+photo or composite. Use `--full` for all 553 prompts or omit it for the
+first 100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ip_composition_adapter_sdxl --full
+```
+
+For a [paired A100 run](#full-coco-comparison-on-a100), use `a100-cu124-py310`.
+
 MistoLine uses the same 100 prompts and matched [COCO val2014][coco] references on both platforms. The runner downloads the source photos and reconstructs the seven two-photo composites. Both archived runs scored 0.66875.
 
 ~~~sh
@@ -2407,6 +2418,7 @@ model and profile, then run the same inference module on the 553 inputs.
 
 | Model | A100 profile |
 | --- | --- |
+| `ip_composition_adapter_sdxl` | `a100-cu124-py310` |
 | `control_lora_depth_128_sdxl` | `a100-cu124-ltx` |
 | `t2i_adapter_pidinet_sdxl` | `a100-cu124-pidinet` |
 

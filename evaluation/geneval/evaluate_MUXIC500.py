@@ -17,6 +17,7 @@ from evaluation.geneval.evaluate import (
 FULL_COCO = "coco_val2014_553.jsonl"
 COCO_REFERENCES = {
     "control_lora_depth_128_sdxl": FULL_COCO,
+    "ip_composition_adapter_sdxl": FULL_COCO,
     "jasper_flux_controlnet_depth": FULL_COCO,
     "t2i_adapter_pidinet_sdxl": FULL_COCO,
     "mistoline_sdxl": "coco_val2014.jsonl",
@@ -346,6 +347,7 @@ def main():
             "inkpunk_diffusion",
             "iso_cities",
             "itercomp",
+            "ip_composition_adapter_sdxl",
             "ip_adapter_sd15_text_prior",
             "japanese_stable_diffusion",
             "jasper_flux_controlnet_depth",
