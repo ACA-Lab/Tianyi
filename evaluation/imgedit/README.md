@@ -1452,3 +1452,11 @@ The ImgEdit Judge scored 0.788 on C500 and 0.790 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ovedrive_qwen_edit_2511_nf4
 ```
+
+[Ovedrive Qwen Image Edit NF4 on C500](../../tianyi/platforms/MUXI_C500/ovedrive_qwen_edit_nf4/README.md)
+uses the original 50 RGB images, seeds 42–91, 20 steps and true CFG 4.
+The ImgEdit Judge scored 0.792 on C500 and 0.774 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ovedrive_qwen_edit_nf4
+```
