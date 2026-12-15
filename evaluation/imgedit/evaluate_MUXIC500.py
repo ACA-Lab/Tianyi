@@ -268,6 +268,7 @@ def main(
         )
     if args.phase in {"all", "score"}:
         if args.model in (
+            "anypose",
             "flux2_klein_kv_9b_edit",
             "qwen_edit_lora_collection",
             "flux2_klein_9b_true_v2",
@@ -541,7 +542,7 @@ def main(
             "krea2_outfit_transfer",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
-        elif args.model in ("joyai_image_edit_native", "imagdressing"):
+        elif args.model in ("joyai_image_edit_native", "imagdressing", "anypose"):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
