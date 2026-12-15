@@ -1037,3 +1037,10 @@ passes the original RGB inputs to the adapter without adding a mask.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_object_remover_v2
 ```
+
+[Qwen Edit 2511 Studio DeLight on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_studio_delight/README.md)
+resizes each source to 512×512 and uses the neutral lighting prefix.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_studio_delight
+```
