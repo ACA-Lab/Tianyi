@@ -1100,3 +1100,10 @@ uses a 512×512 center crop for inference and the original image for scoring.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model relighting_kontext_lora_v3
 ```
+
+[Ghibli Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/ghibli_kontext_lora/README.md)
+uses 1024×1024 inputs and CPU seeds 42 through 91.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ghibli_kontext_lora
+```
