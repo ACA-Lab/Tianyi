@@ -1170,3 +1170,10 @@ passes each RGB source as a single-image list and samples four steps with true C
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_causal
 ```
+
+[Runware Qwen Image Edit on C500](../../tianyi/platforms/MUXI_C500/runware_qwen_image_edit/README.md)
+uses the A100-compatible random number generator on C500 with seeds 42 through 91.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model runware_qwen_image_edit
+```
