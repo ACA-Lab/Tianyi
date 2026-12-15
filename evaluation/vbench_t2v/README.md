@@ -1296,3 +1296,12 @@ CPU evaluation averages all 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_df_14b_540p_native
 ```
+
+[DAMO Text-to-Video 1.7B on C500](../../tianyi/platforms/MUXI_C500/damo_text_to_video/README.md)
+uses the 200-frame configuration for all 15 prompts. Set `MUXI_RENDER_DEVICE`
+to the allocated render node. Generation uses seeds 42–56 and the CPU scorer
+reports the mean across 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model damo_text_to_video
+```

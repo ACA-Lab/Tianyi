@@ -43,6 +43,7 @@ FRAMES = {
     "cogvideox_fun_v15_5b_inp": 53,
     "cogvideox_fun_v15_hps21": 85,
     "contentv_8b": 49,
+    "damo_text_to_video": 200,
     "davinci_magihuman_fp8": 101,
     "drex_potat1": 16,
     "echoshot": 119,
@@ -247,6 +248,7 @@ METRICS = {
 def evaluate_variant(model, output, score_only, variant=None):
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = model in {
+        "damo_text_to_video",
         "skyreels_v2_df_14b_540p_native",
         "skyreels_v2_df_1_3b_540p_native",
         "aidealab_videojp",
