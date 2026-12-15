@@ -3559,3 +3559,10 @@ generates 512 × 512 images. The C500 detector scores 80 single-object and 20 tw
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model compass_flux_1
 ```
+
+[FLUX Synthetic Anime on C500](../../tianyi/platforms/MUXI_C500/flux_synthetic_anime/README.md)
+scores 100 images at 768 × 768 with the C500 detector. The 80 single-object and 20 two-object prompts contribute equally to the final mean.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_synthetic_anime
+```

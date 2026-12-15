@@ -291,6 +291,7 @@ def main():
             "flux_anime_style_large",
             "flux_paper_cutout_style",
             "compass_flux_1",
+            "flux_synthetic_anime",
             "hunyuanimage21",
             "ntower",
             "seawolf2357_flux_lora",
@@ -813,6 +814,7 @@ def evaluate(
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
         "compass_flux_1",
+        "flux_synthetic_anime",
         "shakker_flux_add_details",
         "shakker_flux_antiblur",
         "ideogram_4_arcane_lora",
