@@ -1002,3 +1002,10 @@ fits each source to 512×512 and runs 20 steps per edit.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model light_fix_kontext_lora
 ```
+
+[Sketch to Image Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/sketch_to_image_kontext_lora/README.md)
+uses 28 steps for each 512×512 edit.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sketch_to_image_kontext_lora
+```
