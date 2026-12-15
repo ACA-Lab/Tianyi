@@ -1114,3 +1114,10 @@ uses a 512×512 center crop and 20 steps. The style prefix applies only to gener
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model wojak_kontext_lora
 ```
+
+[Qwen Edit 2511 3D Style on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_3d_style/README.md)
+keeps the original RGB inputs and uses CPU seeds 42 through 91.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_3d_style
+```
