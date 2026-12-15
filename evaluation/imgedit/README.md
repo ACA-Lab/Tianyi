@@ -1382,3 +1382,11 @@ The 50 edits scored **0.734** on C500 and **0.726** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_white_to_scene
 ```
+
+[Qwen Light Restoration V2 on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_light_restoration/README.md)
+uses the original RGB images, 20 steps, true CFG 4 and CPU seeds 42–91.
+The 50 edits scored **0.680** on C500 and **0.682** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_light_restoration
+```
