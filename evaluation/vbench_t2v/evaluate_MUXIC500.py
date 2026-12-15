@@ -88,6 +88,7 @@ FRAMES = {
     "ltxv_arcane_style": 41,
     "ltxv_wallace_gromit": 41,
     "modelscope_damo_t2v_native": 16,
+    "mobilewan": 17,
     "modelscope_text_to_video_legacy": 16,
     "mochi_1_preview": 79,
     "motion_consistency_model": 16,
@@ -196,6 +197,7 @@ METRICS = {
     "ltxv_wallace_gromit": "vbench_macro_mean_16_41f_proxy",
     "moviigen_1_1_q4_k_m": "vbench_macro_mean_16_proxy_81f_1of5",
     "openvid_stdit": "vbench_t2v_macro_mean_16_b1_15proxy",
+    "mobilewan": "vbench_macro_mean_16",
     "open_sora_plan_v13": "vbench_macro_mean_16_proxy_33f_1of5",
     "causal_forcing": "vbench_macro_mean_16",
     "phymotion_causal_forcing": "vbench_macro_mean_16",
@@ -290,6 +292,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "remade_pov_driving",
         "remade_vintage_vhs",
         "ltxv_arcane_style",
+        "mobilewan",
         "mochi_1_preview",
         "modelscope_text_to_video_legacy",
         "motion_consistency_model",
@@ -336,6 +339,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     if model in {
         "bernini_r_mlx_int4",
         "llm_grounded_video_diffusion",
+        "mobilewan",
         "remade_fire",
         "remade_pov_driving",
         "zai_cogvideox_15_5b",
@@ -395,12 +399,19 @@ def evaluate_variant(model, output, score_only, variant=None):
             check=True,
         )
         return
+    fixtures = []
+    if count := options.get("vbench_sample_count"):
+        fixtures = [
+            "--fixtures",
+            f"/workspace/evaluation/vbench_t2v/fixtures{count}.json",
+        ]
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
             *(["--cpu"] if cpu_score else []),
             "-m",
             "evaluation.vbench_t2v._score_MUXIC500",
+            *fixtures,
             "--expected-frames",
             str(FRAMES[model]),
             *(["--device", "cpu"] if cpu_score else []),
@@ -422,7 +433,10 @@ def main():
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
 
-    output = args.output_dir or ROOT / "outputs" / args.model / "vbench-t2v15-muxic500"
+    count = 50 if args.model == "mobilewan" else 15
+    output = (
+        args.output_dir or ROOT / "outputs" / args.model / f"vbench-t2v{count}-muxic500"
+    )
     if args.model not in {"cogvideox_fun_v11_reward_loras", "hyv_reward"}:
         evaluate_variant(args.model, output, args.score_only)
         return
