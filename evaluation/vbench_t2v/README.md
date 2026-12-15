@@ -1177,3 +1177,10 @@ takes the 15 text prompts without Canny inputs. VBench checks four frames per cl
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model text2video_zero_avatar
 ```
+
+[Sulphur 2 Distilled MLX Q4 on C500](../../tianyi/platforms/MUXI_C500/sulphur_2_distill_mlx_q4/README.md)
+uses the short 49-frame workflow with one clip for each of the 15 prompts. VBench scores the video track on CPU and averages the 16 visual dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sulphur_2_distill_mlx_q4
+```

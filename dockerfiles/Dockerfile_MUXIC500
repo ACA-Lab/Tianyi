@@ -3983,3 +3983,11 @@ RUN root=/opt/tianyi/text2video-zero-avatar \
     && cp -a /opt/tianyi/diffusers-0.36 "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/text2video-zero-avatar-muxic500.patch \
     && rm /tmp/text2video-zero-avatar-muxic500.patch
+
+COPY sulphur-q4-upsampler.patch /tmp/
+RUN core=/opt/tianyi/sulphur-q4/ComfyUI \
+    && mkdir -p "$core" \
+    && cp -al /opt/ComfyUI-0.37/. "$core/" \
+    && rm -rf "$core/custom_nodes" && mkdir "$core/custom_nodes" \
+    && patch --fuzz=0 -d "$core" -p1 < /tmp/sulphur-q4-upsampler.patch \
+    && rm /tmp/sulphur-q4-upsampler.patch
