@@ -3627,3 +3627,12 @@ for an overall score of 0.75625. A100 scored 0.7625.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_pony
 ```
+
+[Krea 2 Turbo Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/krea2_turbo_q4_k_m/README.md)
+uses eight ER SDE steps and CFG 1 at 1280 × 720. C500 scored 79/80 on
+single objects and 18/20 on two objects. Mean category accuracy was
+0.94375 on C500 and 0.96875 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea2_turbo_q4_k_m
+```

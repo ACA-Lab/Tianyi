@@ -178,6 +178,7 @@ def main():
             "fluently_xl_v4",
             "fluently_xl_final",
             "cyberrealistic_pony",
+            "krea2_turbo_q4_k_m",
             "flux_1_krea_dev",
             "flux_1_merged",
             "counterfeit_xl",
