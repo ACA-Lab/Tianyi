@@ -1460,3 +1460,11 @@ The ImgEdit Judge scored 0.792 on C500 and 0.774 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ovedrive_qwen_edit_nf4
 ```
+
+[FireRed Image Edit 1.1 on C500](../../tianyi/platforms/MUXI_C500/firered_image_edit_1_1/README.md)
+uses 40 steps, true CFG 4 and CPU seeds 42–91. The BF16 ImgEdit Judge uses
+FlashAttention 2 to score the 50 edits. C500 scored 0.814 and A100 scored 0.818.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model firered_image_edit_1_1
+```
