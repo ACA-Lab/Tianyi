@@ -1,0 +1,25 @@
+{
+  "checkpoint": {
+    "repo_id": "Kotajiro/yayoi_mix",
+    "revision": "c010d2719c1356172601da27356895619a7d18f9",
+    "filename": "yayoi_mix_v1.safetensors"
+  },
+  "scheduler": {
+    "num_train_timesteps": 1000,
+    "beta_start": 0.00085,
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "prediction_type": "epsilon",
+    "use_karras_sigmas": true,
+    "timestep_spacing": "linspace"
+  },
+  "sampling": {
+    "generator_device": "cpu",
+    "negative_prompt": "",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 40,
+    "guidance_scale": 7,
+    "num_images_per_prompt": 1
+  }
+}
