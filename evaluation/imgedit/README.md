@@ -1436,3 +1436,11 @@ lookup table in `outputs/a100-trig.npz`. Judge scores averaged **3.39/5
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model refcontrol_pose_kontext_lora
 ```
+
+[Ovedrive Qwen Image Edit 2509 NF4 on C500](../../tianyi/platforms/MUXI_C500/ovedrive_qwen_edit_2509_nf4/README.md)
+uses the original 50 RGB images, seeds 42–91, 20 steps and true CFG 4.
+The ImgEdit Judge scored 0.782 on C500 and 0.808 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ovedrive_qwen_edit_2509_nf4
+```
