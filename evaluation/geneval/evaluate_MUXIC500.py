@@ -178,6 +178,7 @@ def main():
             "fluently_xl_v4",
             "fluently_xl_final",
             "cyberrealistic_pony",
+            "chroma2_kaleidoscope",
             "magic_wan_image_v2",
             "krea2_turbo_q4_k_m",
             "flux_1_krea_dev",

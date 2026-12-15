@@ -3645,3 +3645,12 @@ single objects and 15/20 on two objects. Mean category accuracy was
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model magic_wan_image_v2
 ```
+
+[Chroma2 Kaleidoscope on C500](../../tianyi/platforms/MUXI_C500/chroma2_kaleidoscope/README.md)
+uses 20 Euler steps and guidance 3.5. C500 scored 63/80 on single
+objects and 9/20 on two objects. Mean category accuracy was 0.61875
+on C500 and 0.625 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma2_kaleidoscope
+```

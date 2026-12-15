@@ -4003,6 +4003,12 @@ RUN root=/opt/tianyi/imgedit-torch-rotary \
     && sed -i 's/from flash_attn.layers.rotary import apply_rotary_emb/from flash_attn.layers.rotary import apply_rotary_emb_torch as apply_rotary_emb/' \
         "$root/transformers/modeling_flash_attention_utils.py"
 
+COPY chroma2-muxic500.patch /tmp/
+RUN root=/opt/tianyi/chroma2-kaleidoscope \
+    && cp -a /opt/ComfyUI-0.37 "$root" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/chroma2-muxic500.patch \
+    && rm /tmp/chroma2-muxic500.patch
+
 COPY ltx23-fantasy-muxic500.patch /tmp/
 RUN root=/opt/tianyi/ltx23-fantasy \
     && cp -a /opt/ComfyUI-0.37 "$root" \
