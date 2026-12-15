@@ -812,3 +812,10 @@ uses each of the 50 RGB sources at its original size. Generation uses 40 steps a
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model edit_r1_qwen_2509
 ```
+
+[JoyAI Image Edit on C500](../../tianyi/platforms/MUXI_C500/joyai_image_edit/README.md)
+uses the original RGB images and instructions for all 50 edits. Generation uses device seeds 42–91, 40 steps and guidance 4. The pipeline selects each output size.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model joyai_image_edit
+```
