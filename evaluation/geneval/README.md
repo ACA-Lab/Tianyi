@@ -3594,3 +3594,10 @@ runs the first 100 prompts at 512 × 512 with guidance 3.5 and 20 steps. The ove
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_cn2
 ```
+
+[LibreFLUX on C500](../../tianyi/platforms/MUXI_C500/libreflux/README.md)
+uses 28 steps, guidance 3.5 and CPU seeds 42–141 at 1024 × 1024. The overall score averages the accuracies of the 80 single-object and 20 two-object prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model libreflux
+```
