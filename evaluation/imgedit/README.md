@@ -1219,3 +1219,10 @@ resizes each source to 512 × 512. The judge uses the original image and instruc
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_multi_angles_v2
 ```
+
+[InstructPix2Pix on C500](../../tianyi/platforms/MUXI_C500/instruct_pix2pix/README.md)
+keeps the original image sizes, including the 3840 × 2160 input. Set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model instruct_pix2pix
+```
