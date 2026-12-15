@@ -979,6 +979,7 @@ def evaluate(
         "jujohotaru_comic_eye",
         "kohaku_xl_delta",
         "kohbanye_pixel_art_style",
+        "kolors_ip_adapter_plus",
         "kurzgesagt_style_finetune",
         "mickey_1928",
         "moefussion_v3",
