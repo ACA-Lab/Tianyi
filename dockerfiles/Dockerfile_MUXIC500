@@ -827,6 +827,18 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL --retry 3 "$reid/pipeline.py" -o "$root/pipeline.py" \
     && curl -fsSL --retry 3 "$reid/PIPELINE_LICENSE" -o "$root/LICENSE"
 
+COPY model-sources.env step1x-cpu-offload.patch /tmp/
+RUN set -e; . /tmp/model-sources.env; \
+    for spec in "final:$STEP1X_FINAL_REV" "preview:$STEP1X_PREVIEW_REV"; do \
+        revision="${spec#*:}"; dest="/opt/tianyi/step1x-${spec%%:*}"; \
+        mkdir -p "$dest"; \
+        curl -fsSL --retry 3 "https://codeload.github.com/Peyton-Chen/diffusers/tar.gz/$revision" -o /tmp/step1x.tar.gz; \
+        tar -xzf /tmp/step1x.tar.gz --strip-components=1 -C "$dest" \
+            "diffusers-$revision/src/diffusers" "diffusers-$revision/LICENSE"; \
+        patch --fuzz=0 -d "$dest" -p1 < /tmp/step1x-cpu-offload.patch; \
+    done; \
+    rm /tmp/step1x.tar.gz /tmp/step1x-cpu-offload.patch
+
 COPY krea2-muxic500.patch /tmp/
 RUN root=/opt/tianyi/krea2-diffsynth \
     && mkdir -p "$root" \
