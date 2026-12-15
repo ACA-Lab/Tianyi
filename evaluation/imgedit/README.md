@@ -980,3 +980,11 @@ over 50 instructions was 0.688 on C500 and 0.714 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model nunchaku_flux_kontext
 ```
+
+[MIT HAN Lab SVDQuant FLUX.1 Fill on C500](../../tianyi/platforms/MUXI_C500/mit_svdq_int4_flux_fill/README.md)
+uses MIT HAN Lab’s two-file checkpoint with 20 steps and guidance 30.
+The normalized ImgEdit Judge mean over 50 edits was 0.442 on C500 and 0.454 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model mit_svdq_int4_flux_fill
+```

@@ -10,6 +10,7 @@ import torch
 import transformers
 from accelerate import init_empty_weights
 from safetensors import safe_open
+from safetensors.torch import load_file
 
 from tianyi.platforms.MUXI_C500.nunchaku_flux_fill import ops
 
@@ -17,6 +18,12 @@ SOURCE = Path("/opt/tianyi/nunchaku-c500")
 
 
 def read_checkpoint(path):
+    if path.is_dir():
+        config = json.loads((path / "config.json").read_text())
+        state = load_file(path / "transformer_blocks.safetensors")
+        state.update(load_file(path / "unquantized_layers.safetensors"))
+        return config, state
+
     with safe_open(path, framework="pt") as weights:
         config = json.loads(weights.metadata()["config"])
         state = {name: weights.get_tensor(name) for name in weights.keys()}
