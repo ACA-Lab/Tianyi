@@ -36,6 +36,7 @@ def main():
         required=True,
         choices=(
             "a_certain_model",
+            "mickey_1928",
             "nunchaku_qwen_image",
             "ideogram_4_arcane_lora",
             "a_certainty",
@@ -971,6 +972,7 @@ def evaluate(
         "kohaku_xl_delta",
         "kohbanye_pixel_art_style",
         "kurzgesagt_style_finetune",
+        "mickey_1928",
         "paint_journey_v2",
         "pokemon_stable_diffusion",
         "renderartist_flux_retro_comic",

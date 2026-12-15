@@ -1707,6 +1707,30 @@ GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kurzgesagt_style_finetune --full
 ```
 
+[Mickey 1928](../../tianyi/platforms/MUXI_C500/mickey_1928/README.md)
+uses all 553 prompts at 512 × 512. The two color categories use OpenCLIP
+ViT-L/14 with GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mickey_1928 --full
+```
+
+For a paired A100 run, copy the C500 output to
+`outputs/mickey_1928/c500/geneval553/` on A100. Use the same inference
+module so both runs load the Hugging Face VAE with watermarking disabled.
+Generate from the same requests, then score both sets on A100.
+
+```bash
+model=mickey_1928
+base="$PWD/outputs/$model"
+mkdir "$base/geneval553"
+(cd "$base/c500/geneval553" && cp --parents requests.jsonl images/*/metadata.jsonl "$base/geneval553/")
+TIANYI_OUTPUT_DIR="$base/geneval553" bash scripts/run_a100.sh a100-cu124-py310 \
+  python3 -m "tianyi.platforms.MUXI_C500.$model.infer" --requests /outputs/requests.jsonl
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only
+python3 -m evaluation.geneval.evaluate --model "$model" --full --score-only --output-dir "$base/c500"
+```
+
 [Paint Journey v2](../../tianyi/platforms/MUXI_C500/paint_journey_v2/README.md)
 uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
 GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
