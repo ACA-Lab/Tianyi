@@ -3673,3 +3673,13 @@ uses the first 100 prompts and the CPU evaluator. Place `a100-trig.npz` in
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_pepe
 ```
+
+[FLUX Morgenstern on C500](../../tianyi/platforms/MUXI_C500/openfree_flux_morgenstern/README.md)
+uses the first 100 prompts and the GPU evaluator. Place `a100-trig.npz` in
+`outputs/` as described in the model guide. The mean category accuracy was
+**0.23125** on C500 and **0.22500** on A100.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_morgenstern
+```
