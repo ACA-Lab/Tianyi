@@ -1121,3 +1121,10 @@ keeps the original RGB inputs and uses CPU seeds 42 through 91.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_3d_style
 ```
+
+[Qwen Edit 3D Chibi on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_chibi_style/README.md)
+uses the A100-compatible random number generator on C500 and scores the 1024×1024 outputs.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_chibi_style
+```
