@@ -71,6 +71,14 @@ The CPU evaluator scores all ten dimensions on the 25-frame clips.
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model phantom_wan14b_fusionx_q6_k
 ```
 
+[TurboWan 2.2 A14B](../../tianyi/platforms/MUXI_C500/turbowan22_a14b_i2v/README.md)
+generates 81 frames per image at 16 fps. The 15 square inputs yield
+960 × 960 videos. VBench computes the mean of ten dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model turbowan22_a14b_i2v
+```
+
 LTX 2.3 Audio-Reactive generates 241 frames at 24 fps per reference image and prompt. The 15 clips use the same beat track as the A100 run. [Audio-Reactive inference](../../tianyi/platforms/MUXI_C500/ltx_audio_reactive/README.md)
 
 ```sh
