@@ -2235,6 +2235,44 @@ for side in a100 c500; do
 done
 ```
 
+### moeFussion v3.0.0
+
+[moeFussion v3.0.0](../../tianyi/platforms/MUXI_C500/moefussion_v3/README.md)
+uses all 553 original prompts and seeds 42–594.
+The sampler uses the seed from each request.
+The C500 evaluator uses Mask2Former and OpenCLIP ViT-L/14 with GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model moefussion_v3 --full
+```
+
+Use [ComfyUI v0.37.0](https://github.com/Comfy-Org/ComfyUI/tree/73c9bad4d21e7addbe1d13bc92eee0f1431b017d)
+on both hosts. The commands below use the original A100 workflow, including
+its negative prompt, and pin the A100 server to the same revision as C500.
+Make the C500 outputs available on the A100 host. Copy only the requests
+and labels for generation, then score both sets with the A100 evaluator.
+
+```bash
+base="$PWD/outputs/moefussion_v3"
+c500="$base/geneval553_muxic500"
+a100="$base/a100/geneval553"
+mkdir -p "$a100" "$base/c500/geneval553"
+(cd "$c500" && cp --parents requests.jsonl images/*/metadata.jsonl "$a100")
+mkdir -p "$a100/ComfyUI"
+curl -fsSL https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/73c9bad4d21e7addbe1d13bc92eee0f1431b017d |
+  tar -xz --strip-components=1 -C "$a100/ComfyUI"
+TIANYI_OUTPUT_DIR="$a100" bash scripts/run_a100.sh a100-cu124-ltx \
+  env TIANYI_COMFY_ROOT=/outputs/ComfyUI PYTHONPATH=/outputs/ComfyUI \
+  python3 -m tianyi.platforms.MUXI_C500.moefussion_v3.infer \
+  --requests /outputs/requests.jsonl
+
+cp -r "$c500/images" "$base/c500/geneval553/"
+for side in a100 c500; do
+  python3 -m evaluation.geneval.evaluate --model moefussion_v3 --full \
+    --score-only --output-dir "$base/$side"
+done
+```
+
 ### Anything F222 Elysium
 
 [Anything F222 Elysium](../../tianyi/platforms/MUXI_C500/anything_f222_elysium/README.md)
