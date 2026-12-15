@@ -1226,3 +1226,10 @@ generates 15 clips with nine blocks per prompt. Each clip has 105 frames at 24 f
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model krea_realtime_video
 ```
+
+[Remade Pixar on C500](../../tianyi/platforms/MUXI_C500/remade_pixar/README.md)
+uses the text-to-video subset with 15 prompts and device seeds 42–56. VBench checks 33 frames per clip and averages 16 dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_pixar
+```
