@@ -1044,3 +1044,10 @@ resizes each source to 512×512 and uses the neutral lighting prefix.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_studio_delight
 ```
+
+[Qwen Edit 2511 Zoom Master on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_zoom_master/README.md)
+resizes the 50 RGB inputs to 512×512 without drawing extra annotations.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_zoom_master
+```
