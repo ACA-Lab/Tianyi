@@ -1326,3 +1326,11 @@ The 50 edits scored **0.762** on C500 and **0.780** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unsloth_qwen_image_edit_2509_gguf
 ```
+
+[FLUX.2 Klein 9B Consistency V2 LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_9b_consistency_lora/README.md)
+uses the original RGB images, 4 steps, guidance 1 and device seeds 42–91.
+The 50 edits scored **0.758** on C500 and **0.772** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_9b_consistency_lora
+```
