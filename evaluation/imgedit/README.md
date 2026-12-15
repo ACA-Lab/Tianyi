@@ -1358,3 +1358,11 @@ The 50 edits scored **0.750** on C500 and **0.758** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_refcontrol_depth
 ```
+
+[FireRed Image Edit 1.1 GGUF on C500](../../tianyi/platforms/MUXI_C500/firered_image_edit_1_1_gguf/README.md)
+uses the original RGB images, 40 Euler steps, CFG 4 and CPU seeds 42–91.
+The 50 edits scored **0.768** on C500 and **0.790** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model firered_image_edit_1_1_gguf
+```
