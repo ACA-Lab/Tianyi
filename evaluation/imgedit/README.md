@@ -840,3 +840,11 @@ uses 512 × 512 RGB inputs, 12 steps and true CFG 4 for the 50 edits. The judge 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_anything2real
 ```
+
+[Qwen Edit 2511 Extract Outfit on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_extract_outfit/README.md)
+uses the original 50 RGB images, 40 steps and true CFG 4. The Judge uses the
+original instructions and the slow image processor on both platforms.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_extract_outfit
+```
