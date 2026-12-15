@@ -1212,3 +1212,10 @@ uses the same prior and decoder settings for all 50 images. Set `MUXI_RENDER_DEV
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kandinsky_2_1_img2img
 ```
+
+[FLUX.2 Multi-Angles LoRA v2 on C500](../../tianyi/platforms/MUXI_C500/flux2_multi_angles_v2/README.md)
+resizes each source to 512 × 512. The judge uses the original image and instruction to assess each of the 50 edits.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_multi_angles_v2
+```
