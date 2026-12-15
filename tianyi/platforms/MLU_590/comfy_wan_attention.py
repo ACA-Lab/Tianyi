@@ -4,8 +4,16 @@ import torch
 
 
 def enable_contiguous_self_attention(shape):
+    enable_contiguous_attention(shape)
+
+
+def enable_contiguous_attention(shape, *, context_length=None):
     import comfy.ops
 
+    key_shapes = {shape}
+    if context_length is not None:
+        heads, _, channels = shape
+        key_shapes.add((heads, context_length, channels))
     original_attention = comfy.ops.scaled_dot_product_attention
 
     def attention(query, key, value, *args, **kwargs):
@@ -14,7 +22,9 @@ def enable_contiguous_self_attention(shape):
             mask is None
             and query.device.type == "mlu"
             and query.ndim == key.ndim == value.ndim == 4
-            and query.shape[1:] == key.shape[1:] == value.shape[1:] == shape
+            and query.shape[1:] == shape
+            and key.shape[1:] == value.shape[1:]
+            and key.shape[1:] in key_shapes
         ):
             with torch.backends.mlu.sdp_kernel(
                 enable_flash=True,
