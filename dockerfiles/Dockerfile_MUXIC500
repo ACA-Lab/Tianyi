@@ -4042,3 +4042,8 @@ RUN root=/opt/tianyi/hunyuanimage21 \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.3 webcolors==1.13 \
     && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanImage-2.1/tar.gz/$HUNYUANIMAGE21_REVISION" \
         | tar -xz -C "$root" --strip-components=1 "$source/hyimage" "$source/LICENSE" "$source/NOTICE"
+
+RUN root=/opt/tianyi/image-gen-aux \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/asomoza/image_gen_aux/tar.gz/e08ae3db5edfb5237ec84f560bba3ac4e7ad8613" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/image_gen_aux'
