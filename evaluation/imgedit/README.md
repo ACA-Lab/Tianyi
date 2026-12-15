@@ -1128,3 +1128,10 @@ uses the A100-compatible random number generator on C500 and scores the 1024×10
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_chibi_style
 ```
+
+[SDXL 1.0 Refiner on C500](../../tianyi/platforms/MUXI_C500/sdxl_refiner_1_img2img/README.md)
+uses the original image sizes, with aesthetic scores 6 and 2.5 for the positive and negative conditions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sdxl_refiner_1_img2img
+```
