@@ -3724,3 +3724,11 @@ The mean category accuracy was 0.05625 on both C500 and A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pattern_diffusion
 ```
+
+[Shuttle 3.1 Aesthetic on C500](../../tianyi/platforms/MUXI_C500/shuttle_31_aesthetic/README.md)
+uses 4 steps, guidance 3.5 and CPU seeds 42–141. GenEval runs the detector
+on CPU and averages the two category accuracies. C500 scored 0.78125 and A100 scored 0.7875. The detector disagreed on one image.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shuttle_31_aesthetic
+```

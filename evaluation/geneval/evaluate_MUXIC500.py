@@ -161,6 +161,7 @@ def main():
             "biriyani_food",
             "deci_diffusion_v1",
             "tempest_v0_1",
+            "shuttle_31_aesthetic",
             "pattern_diffusion",
             "proteus_v0_1",
             "proteus_v0_2",
