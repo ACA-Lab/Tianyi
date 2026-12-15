@@ -863,3 +863,10 @@ uses the same 512 × 512 RGB inputs, 12 steps and true CFG 4 as A100. The Judge 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_skin
 ```
+
+[Qwen Edit Anything2Real Alpha on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_anything_to_real/README.md)
+uses the Alpha adapter at weight 0.8 and 30 steps with true CFG 4. ImgEdit Judge scores all 50 outputs against the original images and instructions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_anything_to_real
+```
