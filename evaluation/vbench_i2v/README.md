@@ -1157,3 +1157,14 @@ uses the `wk` camera action at speed 6 for all 15 pairs. Each clip contains 33 f
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model dreamx_world_5b_cam
 ```
+
+### LTX-2 Cakeify on MetaX C500
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_cakeify
+```
+
+This runs [Cakeify](../../tianyi/platforms/MUXI_C500/ltx2_cakeify/README.md)
+on the 15 frozen image–prompt pairs with seeds 42–56. Each clip has 121 frames
+at 576 × 320 and 24 fps. The ten VBench dimensions cover 65 clip assignments.
+Their unweighted mean was **0.743102** on C500 and **0.762650** on A100.
