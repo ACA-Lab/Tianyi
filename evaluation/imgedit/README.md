@@ -1252,3 +1252,13 @@ flagged for score order (18 on C500 and 14 on A100).
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model onereward_fp8
 ```
+
+[OneReward on C500](../../tianyi/platforms/MUXI_C500/onereward/README.md)
+uses a full white mask for each of the 50 source images. Set
+`MUXI_RENDER_DEVICE` to the allocated render node and export `HF_TOKEN`
+with access to FLUX.1 Fill dev. Generation uses seeds 42–91.
+ImgEdit Judge reports the mean divided by five.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model onereward
+```
