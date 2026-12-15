@@ -833,3 +833,10 @@ uses the same prequantized checkpoint, 50 steps, guidance 4 and CPU seeds 42–9
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_dev_bnb_4bit_edit
 ```
+
+[Anything2Real on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_anything2real/README.md)
+uses 512 × 512 RGB inputs, 12 steps and true CFG 4 for the 50 edits. The judge uses FlashAttention with PyTorch rotary embeddings.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_anything2real
+```
