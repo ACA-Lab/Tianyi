@@ -1205,3 +1205,10 @@ uses one source image per instruction and the same LoRA strength of 0.3 for all 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_base_9b_distill_lora
 ```
+
+[Kandinsky 2.1 Image-to-Image on C500](../../tianyi/platforms/MUXI_C500/kandinsky_2_1_img2img/README.md)
+uses the same prior and decoder settings for all 50 images. Set `MUXI_RENDER_DEVICE` to one allocated render node for inference and scoring.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kandinsky_2_1_img2img
+```
