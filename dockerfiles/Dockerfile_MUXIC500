@@ -817,6 +817,11 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffuse
 
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
+    && nodes=/opt/tianyi/flux2-lcs \
+    && mkdir -p "$nodes/ComfyUI-MultiGPU" "$nodes/ComfyUI-LCS" \
+    && curl -fsSL "https://codeload.github.com/pollockjj/ComfyUI-MultiGPU/tar.gz/$COMFY_MULTIGPU_REVISION" | tar -xz --strip-components=1 -C "$nodes/ComfyUI-MultiGPU" \
+    && curl -fsSL "https://codeload.github.com/facok/ComfyUI-LCS/tar.gz/$COMFY_LCS_REVISION" | tar -xz --strip-components=1 -C "$nodes/ComfyUI-LCS"
+RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/qwen-edit-causal && mkdir -p "$root/qwen_edit_causal" \
     && url="https://raw.githubusercontent.com/ModelTC/Qwen-Image-Edit-Causal/$QWEN_EDIT_CAUSAL_REVISION" \
     && for module in pipeline_qwenimage_edit_plus_causal transformer_qwenimage_edit_causal; do \

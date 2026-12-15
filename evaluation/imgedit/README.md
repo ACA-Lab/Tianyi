@@ -1184,3 +1184,10 @@ uses the same two enhancement LoRAs and Lightning adapter for all 50 edits.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2509_upscale_lora
 ```
+
+[FLUX.2 Klein 9B True V2 on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_9b_true_v2/README.md)
+requires two cards for inference. Set `MUXI_RENDER_DEVICE` and `MUXI_SECOND_RENDER_DEVICE` to the allocated render nodes. The judge uses only the first card.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_true_v2
+```

@@ -71,6 +71,7 @@ def main(
         "edit_r1_qwen_2509",
         "joyai_image_edit",
         "qwen_edit_2511_real_characters",
+        "flux2_klein_9b_true_v2",
         "qwen_edit_2509_upscale_lora",
         "runware_qwen_image_edit",
         "qwen_image_edit_causal",
@@ -236,7 +237,11 @@ def main(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
-        if args.model in ("flux2_klein_kv_9b_edit", "qwen_edit_lora_collection"):
+        if args.model in (
+            "flux2_klein_kv_9b_edit",
+            "qwen_edit_lora_collection",
+            "flux2_klein_9b_true_v2",
+        ):
             env.pop("MUXI_SECOND_RENDER_DEVICE", None)
         cpu_judge = judge_device_map == "cpu" or args.model in (
             "firered_image_edit_1",
@@ -284,6 +289,7 @@ def main(
             "edit_r1_qwen_2509",
             "joyai_image_edit",
             "qwen_edit_2511_real_characters",
+            "flux2_klein_9b_true_v2",
             "qwen_edit_2509_upscale_lora",
             "runware_qwen_image_edit",
             "qwen_image_edit_causal",
@@ -394,6 +400,7 @@ def main(
             "edit_r1_qwen_2509",
             "joyai_image_edit",
             "qwen_edit_2511_real_characters",
+            "flux2_klein_9b_true_v2",
             "qwen_edit_2509_upscale_lora",
             "runware_qwen_image_edit",
             "qwen_image_edit_causal",
@@ -528,6 +535,7 @@ if __name__ == "__main__":
             "edit_r1_qwen_2509": "/opt/tianyi/imgedit-judge",
             "joyai_image_edit": "/opt/tianyi/imgedit-judge",
             "qwen_edit_2511_real_characters": "/opt/tianyi/imgedit-judge",
+            "flux2_klein_9b_true_v2": "/opt/tianyi/imgedit-judge",
             "qwen_edit_2509_upscale_lora": "/opt/tianyi/imgedit-judge",
             "runware_qwen_image_edit": "/opt/tianyi/imgedit-judge",
             "qwen_image_edit_causal": "/opt/tianyi/imgedit-judge",
