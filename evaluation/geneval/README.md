@@ -1147,6 +1147,7 @@ OpenDalle uses the same 100 prompts and CPU seeds as A100.
 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model opendalle
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model open_dalle_v1_1
 ~~~
 
 AbyssOrangeMix2 uses the same 100 prompts and CPU seeds as A100.

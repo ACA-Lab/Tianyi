@@ -92,6 +92,7 @@ def main():
             "seventh_test",
             "abyss_orange_mix_2",
             "opendalle",
+            "open_dalle_v1_1",
             "absolute_reality",
             "proteus_v0_3",
             "epic_realism",
