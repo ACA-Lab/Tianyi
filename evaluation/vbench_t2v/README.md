@@ -1191,3 +1191,10 @@ generates 15 clips with audio. VBench checks 33 frames per clip and reports the 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model joyai_echo_surgical
 ```
+
+[Causal Forcing on C500](../../tianyi/platforms/MUXI_C500/causal_forcing/README.md)
+uses the chunkwise checkpoint with 15 prompts and device seeds 42–56. VBench checks all 81 frames per clip and scores the 16 dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model causal_forcing
+```

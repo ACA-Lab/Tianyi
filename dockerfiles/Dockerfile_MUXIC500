@@ -4002,3 +4002,16 @@ RUN . /tmp/joyai-echo-gguf.env \
     && tar -xzf /tmp/joyai-echo-nodes.tar.gz -C "$plugin" --strip-components=1 \
     && tar -xzf /tmp/joyai-echo-multishot.tar.gz -C "$plugin" --strip-components=1 \
     && rm /tmp/joyai-echo-nodes.tar.gz /tmp/joyai-echo-multishot.tar.gz
+
+ARG CAUSAL_FORCING_REVISION=8202903297918bcd12810fc4230a4db7fe065e64
+COPY causal-forcing-muxic500.patch /tmp/
+RUN root=/opt/tianyi/causal-forcing \
+    && mkdir -p "$root" \
+    && source="Causal-Forcing-$CAUSAL_FORCING_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/thu-ml/Causal-Forcing/tar.gz/$CAUSAL_FORCING_REVISION" -o /tmp/causal-forcing.tgz \
+    && tar -xzf /tmp/causal-forcing.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs/default_config.yaml" \
+        "$source/configs/causal_forcing_dmd_chunkwise.yaml" "$source/demo_utils" \
+        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/causal-forcing-muxic500.patch \
+    && rm /tmp/causal-forcing.tgz /tmp/causal-forcing-muxic500.patch
