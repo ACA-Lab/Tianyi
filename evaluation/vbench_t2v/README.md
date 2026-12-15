@@ -1170,3 +1170,10 @@ uses the HPS2.1 adapter at weight 0.55 and the original 15 text prompts. VBench 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_reward_loras
 ```
+
+[Text2Video-Zero Avatar on C500](../../tianyi/platforms/MUXI_C500/text2video_zero_avatar/README.md)
+takes the 15 text prompts without Canny inputs. VBench checks four frames per clip and scores all 16 dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model text2video_zero_avatar
+```
