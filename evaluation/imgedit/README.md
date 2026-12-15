@@ -1135,3 +1135,10 @@ uses the original image sizes, with aesthetic scores 6 and 2.5 for the positive 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sdxl_refiner_1_img2img
 ```
+
+[Stable Diffusion 3 Medium Image-to-Image on C500](../../tianyi/platforms/MUXI_C500/sd3_medium_img2img/README.md)
+resizes each input to 1024×1024 and uses the A100-compatible random number generator on C500.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sd3_medium_img2img
+```
