@@ -1269,3 +1269,12 @@ each and averages the 16 dimension scores.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model longlive_rag
 ```
+
+[LTX-2.3 Dev GGUF on C500](../../tianyi/platforms/MUXI_C500/ltx23_dev_gguf/README.md)
+uses one render node selected by `MUXI_RENDER_DEVICE`. It generates 15 videos
+of 33 frames each with seeds 42–56. CPU scoring averages 16 visual dimensions
+and excludes audio.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_dev_gguf
+```
