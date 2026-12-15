@@ -2154,6 +2154,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/skyreels-v2:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/vace-preview/deps:/workspace)
         shift
         ;;
+    --skyreels-v2-diffusers)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e PYTHONPATH=/opt/tianyi/skyreels-v2-diffusers:/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/vace-preview/deps:/workspace)
+        shift
+        ;;
     --skyreels-v3-a2v)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

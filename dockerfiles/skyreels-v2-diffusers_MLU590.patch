@@ -1,0 +1,33 @@
+--- a/diffusers/hooks/group_offloading.py
++++ b/diffusers/hooks/group_offloading.py
+@@ -169,5 +169,8 @@
+-        self._torch_accelerator_module = (
+-            getattr(torch, torch.accelerator.current_accelerator().type)
+-            if hasattr(torch, "accelerator")
+-            else torch.cuda
+-        )
++        if hasattr(torch, "mlu") and torch.mlu.is_available():
++            self._torch_accelerator_module = torch.mlu
++        elif hasattr(torch, "accelerator"):
++            self._torch_accelerator_module = getattr(
++                torch, torch.accelerator.current_accelerator().type
++            )
++        else:
++            self._torch_accelerator_module = torch.cuda
+@@ -669 +672,3 @@
+-        if torch.cuda.is_available():
++        if hasattr(torch, "mlu") and torch.mlu.is_available():
++            stream = torch.mlu.Stream()
++        elif torch.cuda.is_available():
+@@ -674 +679,3 @@
+-            raise ValueError("Using streams for data transfer requires a CUDA device, or an Intel XPU device.")
++            raise ValueError(
++                "Using streams for data transfer requires an MLU, CUDA, or Intel XPU device."
++            )
+--- a/diffusers/models/transformers/transformer_skyreels_v2.py
++++ b/diffusers/models/transformers/transformer_skyreels_v2.py
+@@ -359 +359 @@
+-        timestep = self.timesteps_proj(timestep)
++        timestep = self.timesteps_proj(timestep.cpu())
+@@ -363,0 +364 @@
++        timestep = timestep.to(next(self.time_embedder.parameters()).device)

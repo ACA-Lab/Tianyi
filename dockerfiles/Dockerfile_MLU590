@@ -3774,6 +3774,12 @@ RUN --mount=type=bind,source=skyreels/sdpa.patch,target=/tmp/skyreels-sdpa.patch
     && patch --fuzz=0 -d "$root" -p1 < /tmp/skyreels-sdpa.patch \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/skyreels-i2v.patch
 
+RUN --mount=type=bind,source=skyreels-v2-diffusers_MLU590.patch,target=/tmp/skyreels-diffusers.patch \
+    root=/opt/tianyi/skyreels-v2-diffusers && mkdir -p "$root" \
+    && cp -al /opt/tianyi/krea2-raw/diffusers* "$root/" \
+    && ln -s /opt/tianyi/stereopilot/deps/tokenizers* "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/skyreels-diffusers.patch
+
 ARG SKYREELS_V3_A2V_REVISION=28c771e8456341be6a213e3d1133ed1fd19bf75d
 ARG SKYREELS_V3_TORCHAO_WHEEL=https://files.pythonhosted.org/packages/da/3a/afb970951d5512d22d0288016ef737afb4ee5af159823c5886dbb3ede1d4/torchao-0.10.0-py3-none-any.whl
 RUN --mount=type=bind,source=skyreels-v3-a2v_MLU590.patch,target=/tmp/skyreels-a2v.patch \
