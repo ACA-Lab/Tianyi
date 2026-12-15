@@ -1389,3 +1389,11 @@ clip across 16 video dimensions. Audio is excluded from the mean.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model vantage_ltx2_dev_q4
 ```
+
+[TurboWan 2.1 14B on C500](../../tianyi/platforms/MUXI_C500/turbowan21_14b_480p/README.md)
+uses 15 prompts and seeds 42–56. VBench scores the 81-frame clips
+on CPU and averages all 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model turbowan21_14b_480p
+```

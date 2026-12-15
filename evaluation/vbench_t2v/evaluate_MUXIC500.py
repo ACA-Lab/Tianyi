@@ -86,6 +86,7 @@ FRAMES = {
     "wan22_ti2v_5b": 121,
     "wan22_ti2v_5b_q6_k": 121,
     "joyai_echo_native": 121,
+    "turbowan21_14b_480p": 81,
     "joyai_echo_gguf": 25,
     "joyai_echo_surgical": 33,
     "quantstack_ltx2_dev_q8": 33,
@@ -217,6 +218,7 @@ METRICS = {
     "wan22_ti2v_5b": "vbench_macro_mean_16",
     "wan22_ti2v_5b_q6_k": "vbench_macro_mean_16",
     "joyai_echo_native": "vbench16_visual_macro_mean_15_t2av_proxy",
+    "turbowan21_14b_480p": "vbench_macro_mean_16",
     "joyai_echo_gguf": "vbench_16d_macro_mean_b1_15prompt_proxy",
     "joyai_echo_surgical": "vbench_16d_macro_mean_b1_15prompt_proxy",
     "quantstack_ltx2_dev_q8": "vbench_t2av_text_prompt_proxy_macro_mean_16",
@@ -331,6 +333,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan22_ti2v_5b",
         "wan22_ti2v_5b_q6_k",
         "joyai_echo_native",
+        "turbowan21_14b_480p",
         "joyai_echo_gguf",
         "joyai_echo_surgical",
         "quantstack_ltx2_dev_q8",
@@ -457,7 +460,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     )
     if model == "ltx23_distilled_nvfp4":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
-    elif model == "vantage_ltx2_dev_q4":
+    elif model in ("vantage_ltx2_dev_q4", "turbowan21_14b_480p"):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     if dimensions := options.get("vbench_assigned_dimensions"):
         subprocess.run(
