@@ -1287,3 +1287,12 @@ CPU evaluation averages all 16 VBench dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_df_1_3b_540p_native
 ```
+
+[SkyReels V2 DF 14B 540P on C500](../../tianyi/platforms/MUXI_C500/skyreels_v2_df_14b_540p_native/README.md)
+generates 15 clips of 97 frames each with seeds 42–56. Set
+`MUXI_RENDER_DEVICES` to four comma-separated render nodes on one host.
+CPU evaluation averages all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_df_14b_540p_native
+```

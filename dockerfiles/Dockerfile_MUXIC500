@@ -4205,3 +4205,15 @@ RUN root=/opt/tianyi/imagdressing \
         matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.53.1 \
         kiwisolver==1.4.7 pyparsing==3.2.3 python-dateutil==2.9.0.post0 \
         scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
+
+COPY skyreels/df-usp.patch skyreels/xfuser-cpu.patch /tmp/
+RUN root=/opt/tianyi/skyreels-df-usp \
+    && cp -a /opt/tianyi/skyreels "$root" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/df-usp.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==4.48.2 tokenizers==0.21.2 xfuser==0.4.2 yunchang==0.6.2 \
+        moviepy==1.0.3 decorator==4.4.2 proglog==0.1.12 \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/xfuser-cpu.patch \
+    && truncate -s 0 "$root/xfuser/__init__.py" \
+    && sed -i '/^torch_cpp_ext\._get_cuda_arch_flags()$/d' "$root/yunchang/ring/ring_flashinfer_attn.py" \
+    && rm /tmp/df-usp.patch /tmp/xfuser-cpu.patch
