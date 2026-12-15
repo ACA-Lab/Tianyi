@@ -964,3 +964,11 @@ mean over 50 edits was 0.698 on C500 and 0.726 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dreamomni2
 ```
+
+[Nunchaku FLUX.1 Fill on C500](../../tianyi/platforms/MUXI_C500/nunchaku_flux_fill/README.md)
+uses a full-white mask with 50 steps and guidance 30. The normalized
+ImgEdit Judge mean over 50 instructions was 0.476 on C500 and 0.470 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model nunchaku_flux_fill
+```
