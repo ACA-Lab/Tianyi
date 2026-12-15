@@ -1030,3 +1030,10 @@ uses automatic sizing and guidance 2.5 for all 50 edits.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model general_remover_kontext_lora
 ```
+
+[Qwen Edit 2511 Object Remover v2 on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_object_remover_v2/README.md)
+passes the original RGB inputs to the adapter without adding a mask.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_object_remover_v2
+```
