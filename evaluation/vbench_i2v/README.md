@@ -1150,3 +1150,10 @@ uses all 15 reference images at their original resolution and device seeds 42–
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model zai_cogvideox_15_5b_i2v
 ```
+
+[DreamX-World-5B-Cam on C500](../../tianyi/platforms/MUXI_C500/dreamx_world_5b_cam/README.md)
+uses the `wk` camera action at speed 6 for all 15 pairs. Each clip contains 33 frames at 640 × 352 and 16 fps. The CPU evaluator averages the ten VBench I2V dimension scores.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model dreamx_world_5b_cam
+```

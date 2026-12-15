@@ -138,6 +138,7 @@ def main():
             "wan22_scat_i2v",
             "wan22_sprite_animation",
             "wan22_ti2v_5b_turbo_q3_k_l",
+            "dreamx_world_5b_cam",
             "zai_cogvideox_15_5b_i2v",
         ),
     )
@@ -153,6 +154,7 @@ def main():
         config.get("vbench_i2v_expected_frames")
         or {
             "calcuis_ltxv_097_distilled_bf16": 49,
+            "dreamx_world_5b_cam": 33,
             "livetalk": 81,
             "ltx2_squish": 65,
             "ltx_10eros_v1_2_gguf": 97,
@@ -248,6 +250,7 @@ def main():
         "cogvideox_fun_2b_inp",
         "wan22_fun_5b_control",
         "wan22_ti2v_5b_turbo_q3_k_l",
+        "dreamx_world_5b_cam",
         "zai_cogvideox_15_5b_i2v",
     }
     runner = ROOT / "scripts/run_muxic500.sh"

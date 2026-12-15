@@ -4047,3 +4047,15 @@ RUN root=/opt/tianyi/image-gen-aux \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/asomoza/image_gen_aux/tar.gz/e08ae3db5edfb5237ec84f560bba3ac4e7ad8613" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/src/image_gen_aux'
+
+ARG DREAMX_WORLD_REVISION=a1f4c6e5e45600718e5236955f2e0702e53fc275
+COPY dreamx-world-muxic500.patch /tmp/
+RUN root=/opt/tianyi/dreamx-world \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AMAP-ML/DreamX-World/tar.gz/$DREAMX_WORLD_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards \
+            '*/configs/wan2.2' '*/pipeline' '*/utils' '*/models' '*/dist' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dreamx-world-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && rm /tmp/dreamx-world-muxic500.patch
