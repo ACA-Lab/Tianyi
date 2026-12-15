@@ -1138,3 +1138,10 @@ uses the 15 original text prompts and CPU seeds 42–56. VBench checks all 121 f
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_ti2v_5b
 ```
+
+[Wan2.1 Fun Reward LoRAs on C500](../../tianyi/platforms/MUXI_C500/wan21_fun_reward_loras/README.md)
+uses the HPS2.1 adapter at weight 0.55 and the original 15 text prompts. VBench checks 17 frames per clip and scores all 16 dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_fun_reward_loras
+```
