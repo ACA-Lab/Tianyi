@@ -1450,7 +1450,9 @@ ARG LIGHTNINGDIT_REVISION=f315f25b6aaad600b4d8e50a8167ce06f2e957f3
 RUN root=/opt/tianyi/lightningdit \
     && mkdir -p "$root" \
     && curl -fsSL "https://codeload.github.com/hustvl/LightningDiT/tar.gz/$LIGHTNINGDIT_REVISION" \
-        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/tokenizer/autoencoder.py'
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/models/*' '*/tokenizer/*' '*/transport/*' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        timm==1.0.12 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/clean-fid \
     scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10
