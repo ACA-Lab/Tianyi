@@ -1107,3 +1107,10 @@ uses 1024×1024 inputs and CPU seeds 42 through 91.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ghibli_kontext_lora
 ```
+
+[Wojak Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/wojak_kontext_lora/README.md)
+uses a 512×512 center crop and 20 steps. The style prefix applies only to generation.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model wojak_kontext_lora
+```
