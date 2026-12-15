@@ -1537,6 +1537,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_2_1_bas
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_1
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_2
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelart_redmond
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model stickers_redmond
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model stable_diffusion_v1_4
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model toonimies_2_5d
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bad_artist
