@@ -1270,3 +1270,11 @@ The 50 edits scored **0.780** on C500 and **0.766** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_base_9b_fp8_edit
 ```
+
+[FLUX.2 Klein Base 4B FP8 on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_base_4b_fp8_edit/README.md)
+uses the original RGB images, 50 steps, guidance 4 and device seeds 42–91.
+The 50 edits scored **0.706** on C500 and **0.718** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_base_4b_fp8_edit
+```
