@@ -1072,3 +1072,10 @@ keeps the original framing and uses 24 steps for each edit.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_object_remover
 ```
+
+[Qwen Edit 2511 Unblur Upscale on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_unblur_upscale/README.md)
+blurs the input before inference and scores the restoration against the original photo.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_unblur_upscale
+```
