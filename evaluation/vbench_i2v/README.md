@@ -647,6 +647,17 @@ To score A100 outputs with the same CPU judges, copy `inputs/`, `videos/`
 and `annotations.json` to a separate directory and run the command above
 with `--score-only --output-dir /path/to/copy`.
 
+### LTX-2.3 Googly Eyes on C500
+
+The [Googly Eyes launcher](../../tianyi/platforms/MUXI_C500/ltx23_googlyeyes/README.md)
+turns each of the 15 input images into a 17-frame zoom guide. Use the A100
+prompts and seeds 42–56 to generate one video per guide. The CPU scorer
+averages ten VBench I2V dimensions against the original images.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx23_googlyeyes
+```
+
 ### LTX-2.3 Bodypositivity on C500
 
 The evaluator generates 17-frame zoom-guided clips for the 15 frozen
