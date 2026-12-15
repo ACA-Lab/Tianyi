@@ -930,3 +930,11 @@ and 0.746 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model step1x_edit_v1p2_preview
 ```
+
+[NextStep-1-Large-Edit on C500](../../tianyi/platforms/MUXI_C500/nextstep_1_large_edit/README.md)
+uses 50 sampling steps with text guidance 7.5 and image guidance 2.
+The normalized mean over 50 edits was 0.658 on C500 and 0.678 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model nextstep_1_large_edit
+```
