@@ -1024,6 +1024,14 @@ the 15 frozen prompts. The CPU evaluator checks frame counts and scores the
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_90s_animation
 ```
 
+[LTX-2.3 Fantasy Realism on C500](../../tianyi/platforms/MUXI_C500/ltx23_fantasy_realism/README.md)
+uses the same 15 prompts and seeds 42–56 as A100. Generate 17 frames per clip
+at 576 × 320 and 24 fps, then score all 16 VBench dimensions on the CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_fantasy_realism
+```
+
 [LTX-2.3 Pixar Toon on C500](../../tianyi/platforms/MUXI_C500/ltx23_pixar_toon/README.md)
 uses the 15 frozen prompts and seeds 42–56. Each clip has 17 frames at
 576 × 320 and 24 fps. The launcher corrects rounded MP4 timestamps without
