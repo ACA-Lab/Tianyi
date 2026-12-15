@@ -1058,3 +1058,10 @@ uses the slow image processor from Transformers 4.51.3 for ImgEdit Judge.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_anime
 ```
+
+[Qwen Edit 2511 Hyper-Realistic Portrait on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_hyper_realistic_portrait/README.md)
+uses 512×512 inputs and a portrait prefix for all 50 edits.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_hyper_realistic_portrait
+```
