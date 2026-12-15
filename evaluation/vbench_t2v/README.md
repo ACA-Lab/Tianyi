@@ -1353,3 +1353,13 @@ was **0.685691** on C500 and **0.687646** on A100.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_eye_close_up
 ```
+
+[Scrappy-Doo LTX-2.3 Pixar Toon on C500](../../tianyi/platforms/MUXI_C500/scrappy_pixar_toon/README.md)
+uses the 17-frame proxy at 576 × 320. Set the render node and prepare the
+lookup table as described in the model guide. Each of the 15 prompts
+starts a fresh ComfyUI process. The CPU evaluator averages 16 dimensions.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model scrappy_pixar_toon
+```

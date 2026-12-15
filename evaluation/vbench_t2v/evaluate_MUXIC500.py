@@ -80,6 +80,7 @@ FRAMES = {
     "ltx2_camera_dolly_left": 121,
     "ltx2_camera_jib_down": 65,
     "ltx2_fluid_burst": 65,
+    "scrappy_pixar_toon": 17,
     "ltx2_deepzoom": 65,
     "wan22_ti2v_5b": 121,
     "wan22_ti2v_5b_q6_k": 121,
@@ -207,6 +208,7 @@ METRICS = {
     "longlive_rag": "vbench_macro_mean_16",
     "ltx2_camera_jib_down": "vbench_macro_mean_16",
     "ltx2_fluid_burst": "vbench_macro_mean_16",
+    "scrappy_pixar_toon": "vbench_macro_mean_16_proxy_17f_576x320_15fixtures",
     "ltx2_deepzoom": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "wan22_ti2v_5b": "vbench_macro_mean_16",
     "wan22_ti2v_5b_q6_k": "vbench_macro_mean_16",
@@ -317,6 +319,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "ltx2_camera_dolly_left",
         "ltx2_camera_jib_down",
         "ltx2_fluid_burst",
+        "scrappy_pixar_toon",
         "ltx2_deepzoom",
         "wan22_ti2v_5b",
         "wan22_ti2v_5b_q6_k",
@@ -412,7 +415,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         write_requests(
             output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
         )
-        if model == "ltx2_fluid_burst":
+        if model in {"ltx2_fluid_burst", "scrappy_pixar_toon"}:
             for line in (output / "requests.jsonl").read_text().splitlines():
                 request = json.loads(line)
                 subprocess.run(
