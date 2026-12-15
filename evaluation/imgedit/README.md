@@ -1079,3 +1079,10 @@ blurs the input before inference and scores the restoration against the original
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_unblur_upscale
 ```
+
+[YouTube Thumbnails Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/youtube_thumbnails_kontext_lora/README.md)
+uses a 1536×1024 input crop and scores the 768×512 output against the original photo.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model youtube_thumbnails_kontext_lora
+```
