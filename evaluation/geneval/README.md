@@ -3552,3 +3552,10 @@ uses device seeds 42–141 and no trigger phrase. The CPU evaluator averages the
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_paper_cutout_style
 ```
+
+[CoMPaSS FLUX.1 on C500](../../tianyi/platforms/MUXI_C500/compass_flux_1/README.md)
+generates 512 × 512 images. The C500 detector scores 80 single-object and 20 two-object prompts and gives the two groups equal weight. This subset contains no position tests.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model compass_flux_1
+```

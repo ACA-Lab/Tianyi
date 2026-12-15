@@ -290,6 +290,7 @@ def main():
             "flux_cinestill",
             "flux_anime_style_large",
             "flux_paper_cutout_style",
+            "compass_flux_1",
             "hunyuanimage21",
             "ntower",
             "seawolf2357_flux_lora",
@@ -811,6 +812,7 @@ def evaluate(
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "compass_flux_1",
         "shakker_flux_add_details",
         "shakker_flux_antiblur",
         "ideogram_4_arcane_lora",
