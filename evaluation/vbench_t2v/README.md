@@ -1344,3 +1344,12 @@ and **0.626552** on A100.
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx2_fluid_burst
 ```
+
+[Remade Eye Close Up on C500](../../tianyi/platforms/MUXI_C500/remade_eye_close_up/README.md)
+uses 15 text prompts, seeds 42–56 and 33 frames per clip. This evaluation
+covers the 400 text-to-video LoRA pairs. The CPU mean over 16 dimensions
+was **0.685691** on C500 and **0.687646** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_eye_close_up
+```
