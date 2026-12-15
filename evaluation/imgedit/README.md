@@ -1142,3 +1142,10 @@ resizes each input to 1024×1024 and uses the A100-compatible random number gene
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sd3_medium_img2img
 ```
+
+[LongCat-Image-Edit on C500](../../tianyi/platforms/MUXI_C500/longcat_image_edit/README.md)
+passes the full RGB image to the pipeline and runs 50 steps with guidance 4.5.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model longcat_image_edit
+```
