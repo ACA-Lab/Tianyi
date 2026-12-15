@@ -1310,3 +1310,11 @@ The 50 edits scored **0.718** on C500 and **0.748** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_kv_9b_fp8_edit
 ```
+
+[Bullerwins FLUX.1 Kontext Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/bullerwins_kontext_gguf/README.md)
+uses the original RGB images, 28 Euler steps, CFG 1 and CPU seeds 42–91.
+The 50 edits scored **0.706** on C500 and **0.678** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model bullerwins_kontext_gguf
+```
