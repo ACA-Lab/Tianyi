@@ -1219,3 +1219,10 @@ generates 15 clips using the three-stage schedule and CPU seeds 42–56. VBench 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model helios_mid
 ```
+
+[Krea Realtime Video on C500](../../tianyi/platforms/MUXI_C500/krea_realtime_video/README.md)
+generates 15 clips with nine blocks per prompt. Each clip has 105 frames at 24 fps. VBench averages 16 dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model krea_realtime_video
+```

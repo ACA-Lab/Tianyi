@@ -4020,3 +4020,11 @@ ARG MOBILEWAN_REVISION=89b12e5df0d3c53dd7cec488628f49873117b3f7
 RUN root=/opt/tianyi/mobilewan && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Qualcomm-AI-Research/mobilewan/tar.gz/$MOBILEWAN_REVISION" \
         | tar xz -C "$root" --strip-components=1 --wildcards '*/mobilewan' '*/scripts/sample.py' '*/LICENSE.txt'
+
+COPY video-sources.env /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/krea_modular \
+    && python3 -c 'import sys; from huggingface_hub import snapshot_download; snapshot_download("krea/krea-realtime-video", revision=sys.argv[1], local_dir=sys.argv[2], allow_patterns=["*.py", "modular_config.json", "modular_model_index.json", "README.md"])' "$KREA_MODULAR_REVISION" "$root" \
+    && rm -rf "$root/.cache" \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && rm /tmp/video-sources.env
