@@ -1758,6 +1758,26 @@ GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pokemon_stable_diffusion --full
 ```
 
+[SD PixelArt SpriteSheet Generator](../../tianyi/platforms/MUXI_C500/pixelart_spritesheet_generator/README.md)
+uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
+GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelart_spritesheet_generator --full
+```
+
+The [A100 example](../../tianyi/models/pixelart_spritesheet_generator/README.md) scores
+100 prompts by default. For a 553-prompt comparison, copy the C500
+`geneval553_muxic500/images` directory to
+`outputs/pixelart_spritesheet_generator/c500/geneval553/images` on the A100 host.
+Generate the A100 images and score both sets there.
+
+```sh
+python3 -m evaluation.geneval.evaluate --model pixelart_spritesheet_generator --full
+python3 -m evaluation.geneval.evaluate --model pixelart_spritesheet_generator --full \
+  --score-only --output-dir outputs/pixelart_spritesheet_generator/c500
+```
+
 [SRKay Man](../../tianyi/platforms/MUXI_C500/srkay_man/README.md)
 uses the same 553 unmodified prompts and CPU seeds 42–594 on both platforms.
 GenEval scores the two color categories with OpenCLIP ViT-L/14 and GELU.
