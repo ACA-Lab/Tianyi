@@ -319,6 +319,7 @@ def main():
             "foto_assisted_diffusion_v0",
             "future_diffusion",
             "gf_style",
+            "gf_style2",
             "gta5_artwork_diffusion",
             "guohua_diffusion",
             "half_illustration",
@@ -968,6 +969,7 @@ def evaluate(
     use_gelu = fixture == FULL_COCO or model in (
         "complex_lineart",
         "flux_2d_game_assets",
+        "gf_style2",
         "jujohotaru_comic_eye",
         "kohaku_xl_delta",
         "kohbanye_pixel_art_style",
