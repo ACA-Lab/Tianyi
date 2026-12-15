@@ -3545,3 +3545,10 @@ uses CPU seeds 42–141 and scores all 100 refined images. The CPU detector eval
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hunyuanimage21
 ```
+
+[FLUX Paper Cutout Style on C500](../../tianyi/platforms/MUXI_C500/flux_paper_cutout_style/README.md)
+uses device seeds 42–141 and no trigger phrase. The CPU evaluator averages the accuracies of the 80 single-object and 20 two-object prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_paper_cutout_style
+```

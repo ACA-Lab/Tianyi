@@ -289,6 +289,7 @@ def main():
             "flash_sd3",
             "flux_cinestill",
             "flux_anime_style_large",
+            "flux_paper_cutout_style",
             "hunyuanimage21",
             "ntower",
             "seawolf2357_flux_lora",
