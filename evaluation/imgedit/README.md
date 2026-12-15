@@ -819,3 +819,10 @@ uses the original RGB images and instructions for all 50 edits. Generation uses 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model joyai_image_edit
 ```
+
+[FLUX.2 Klein KV 9B on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_kv_9b_edit/README.md)
+requires two render nodes for generation. Set `MUXI_RENDER_DEVICE` and `MUXI_SECOND_RENDER_DEVICE` before running the 50 edits. The judge uses the first card.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_kv_9b_edit
+```

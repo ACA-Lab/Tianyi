@@ -64,6 +64,7 @@ def main(
         "klein_object_remove_lora",
         "klein_outpaint_lora",
         "qwen_edit_2511_multiple_angles",
+        "flux2_klein_kv_9b_edit",
         "qwen_edit_multiple_characters",
         "edit_r1_qwen_2509",
         "joyai_image_edit",
@@ -181,6 +182,8 @@ def main(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
+        if args.model == "flux2_klein_kv_9b_edit":
+            env.pop("MUXI_SECOND_RENDER_DEVICE", None)
         cpu_judge = judge_device_map == "cpu" or args.model in (
             "firered_image_edit_1",
             "fixer",
@@ -218,6 +221,7 @@ def main(
             "klein_object_remove_lora",
             "klein_outpaint_lora",
             "qwen_edit_2511_multiple_angles",
+            "flux2_klein_kv_9b_edit",
             "qwen_edit_multiple_characters",
             "edit_r1_qwen_2509",
             "joyai_image_edit",
@@ -279,6 +283,7 @@ def main(
             "klein_object_remove_lora",
             "klein_outpaint_lora",
             "qwen_edit_2511_multiple_angles",
+            "flux2_klein_kv_9b_edit",
             "qwen_edit_multiple_characters",
             "edit_r1_qwen_2509",
             "joyai_image_edit",
@@ -364,6 +369,7 @@ if __name__ == "__main__":
             "klein_object_remove_lora": "/opt/tianyi/imgedit-judge",
             "klein_outpaint_lora": "/opt/tianyi/imgedit-judge",
             "qwen_edit_2511_multiple_angles": "/opt/tianyi/imgedit-judge",
+            "flux2_klein_kv_9b_edit": "/opt/tianyi/imgedit-judge",
             "qwen_edit_multiple_characters": "/opt/tianyi/imgedit-judge",
             "edit_r1_qwen_2509": "/opt/tianyi/imgedit-judge",
             "joyai_image_edit": "/opt/tianyi/imgedit-judge",
