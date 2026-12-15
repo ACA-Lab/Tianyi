@@ -624,6 +624,7 @@ def main():
             "unidiffuser_v1",
             "valorant_diffusion",
             "vintedois_diffusion_v0_1",
+            "vintedois_diffusion_v0_2",
             "vishu_the_cat",
             "voxel_art_diffusion",
             "waifu_diffusion",
@@ -984,6 +985,7 @@ def evaluate(
         "taiyi_sd_1b_anime_chinese",
         "rainier_mix",
         "trinart_characters",
+        "vintedois_diffusion_v0_2",
     )
     if count == 553 and use_gelu:
         # The full benchmark checks colors with the original OpenCLIP GELU model.

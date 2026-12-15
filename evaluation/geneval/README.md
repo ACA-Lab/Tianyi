@@ -1745,6 +1745,28 @@ in the A100 image. Both runs fuse the LoRA and use four TCD steps,
 guidance 0 and eta 0.3. The archived A100 preset uses 50 Euler steps,
 guidance 7.5 and a CPU generator.
 
+[Vintedois Diffusion v0.2](../../tianyi/platforms/MUXI_C500/vintedois_diffusion_v0_2/README.md)
+uses 30 Euler Ancestral steps on both platforms, the original 553 prompts
+and device seeds 42–594. The two color tests use OpenCLIP ViT-L/14 with GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model vintedois_diffusion_v0_2 --full
+```
+
+To reproduce the same sampler on A100, copy the C500 request list into
+a separate output directory and use the same Python entry point. The
+standalone A100 entry defaults to 25 PNDM steps.
+
+```sh
+base="$PWD/outputs/vintedois_diffusion_v0_2/euler_a100"
+out="$base/geneval553"
+mkdir -p "$out"
+(cd outputs/vintedois_diffusion_v0_2/geneval553_muxic500 && cp --parents requests.jsonl images/*/metadata.jsonl "$out/")
+TIANYI_OUTPUT_DIR="$out" bash scripts/run_a100.sh a100-cu124-py310 python3 \
+  -m tianyi.platforms.MUXI_C500.vintedois_diffusion_v0_2.infer --requests /outputs/requests.jsonl
+python3 -m evaluation.geneval.evaluate --model vintedois_diffusion_v0_2 --full --score-only --output-dir "$base"
+```
+
 [RainierMix V2.5](../../tianyi/platforms/MUXI_C500/rainier_mix/README.md)
 uses all 553 prompts and CPU seeds 42–594. GenEval averages six category
 accuracies and uses OpenCLIP ViT-L/14 with GELU for the two color categories.
