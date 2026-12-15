@@ -4059,6 +4059,16 @@ RUN core=/opt/tianyi/sulphur-q4/ComfyUI \
     && patch --fuzz=0 -d "$core" -p1 < /tmp/sulphur-q4-upsampler.patch \
     && rm /tmp/sulphur-q4-upsampler.patch
 
+COPY joyai-echo-gguf.env joyai-echo-gguf-a100.patch /tmp/
+RUN . /tmp/joyai-echo-gguf.env \
+    && plugin=/opt/tianyi/joyai-echo-gguf/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes \
+    && mkdir -p "$plugin" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/RealRebelAI/ComfyUI_JoyAI_Echo_GGUF_Nodes/tar.gz/$JOYAI_ECHO_GGUF_NODES_REVISION" -o /tmp/joyai-echo-gguf.tar.gz \
+    && tar -xzf /tmp/joyai-echo-gguf.tar.gz -C "$plugin" --strip-components=1 \
+        --exclude='*/assets' --exclude='*/Screenshot_*.jpg' \
+    && patch --fuzz=0 -d "$plugin" -p1 < /tmp/joyai-echo-gguf-a100.patch \
+    && rm /tmp/joyai-echo-gguf.tar.gz /tmp/joyai-echo-gguf-a100.patch /tmp/joyai-echo-gguf.env
+
 ARG JOYAI_ECHO_MULTISHOT_REVISION=7968f3be590fd19b4748f05e0d3cf7b31ada89da
 COPY joyai-echo-gguf.env /tmp/
 RUN . /tmp/joyai-echo-gguf.env \
