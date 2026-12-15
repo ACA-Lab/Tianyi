@@ -4028,3 +4028,10 @@ RUN . /tmp/video-sources.env \
     && rm -rf "$root/.cache" \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
     && rm /tmp/video-sources.env
+
+COPY cogvideox-i2v-muxic500.patch /tmp/
+RUN root=/opt/tianyi/cogvideox-i2v \
+    && cp -a /opt/tianyi/cogvideox040 "$root" \
+    && ln -s /opt/tianyi/diffusers-0.38/peft /opt/tianyi/diffusers-0.38/peft-0.21.0.dist-info "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cogvideox-i2v-muxic500.patch \
+    && rm /tmp/cogvideox-i2v-muxic500.patch

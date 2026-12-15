@@ -138,6 +138,7 @@ def main():
             "wan22_scat_i2v",
             "wan22_sprite_animation",
             "wan22_ti2v_5b_turbo_q3_k_l",
+            "zai_cogvideox_15_5b_i2v",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -247,6 +248,7 @@ def main():
         "cogvideox_fun_2b_inp",
         "wan22_fun_5b_control",
         "wan22_ti2v_5b_turbo_q3_k_l",
+        "zai_cogvideox_15_5b_i2v",
     }
     runner = ROOT / "scripts/run_muxic500.sh"
     env = {

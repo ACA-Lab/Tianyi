@@ -1143,3 +1143,10 @@ uses the 15 reference images as first frames and device seeds 42–56. VBench sc
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cogvideox_fun_2b_inp
 ```
+
+[CogVideoX1.5-5B I2V on C500](../../tianyi/platforms/MUXI_C500/zai_cogvideox_15_5b_i2v/README.md)
+uses all 15 reference images at their original resolution and device seeds 42–56. The CPU scorer checks 81 frames per video and averages ten dimensions.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model zai_cogvideox_15_5b_i2v
+```
