@@ -763,3 +763,10 @@ uses the 50 original ImgEdit inputs without adding highlights. Generation uses a
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_zoom_lora
 ```
+
+[Qwen Image Edit Face-to-Portrait on C500](../../tianyi/platforms/MUXI_C500/qwen_face_to_portrait/README.md)
+uses 50 ImgEdit samples and CPU seeds 42–91. The runner resizes the source to 512 × 512, crops (125, 65, 385, 335) and resizes that crop to 512 × 512. It uses the same rectangle for every input.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_face_to_portrait
+```
