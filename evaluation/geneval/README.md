@@ -3750,6 +3750,15 @@ uses four steps, guidance 0 and CPU seeds 42–141. The GPU detector accepted
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_1_schnell
 ```
 
+[Japanese SDXL on C500](../../tianyi/platforms/MUXI_C500/japanese_stable_diffusion_xl/README.md)
+uses 50 PNDM steps and CPU seeds 42–141. Set `HF_TOKEN` for the gated
+checkpoint. The CPU detector accepted 41/80 single-object and 1/20 two-object
+images. Mean category accuracy was 0.28125 on C500 and 0.275 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model japanese_stable_diffusion_xl
+```
+
 [All-In-One Pixel Model on C500](../../tianyi/platforms/MUXI_C500/all_in_one_pixel_model/README.md)
 runs 50 PNDM steps per prompt. The CPU detector accepted 78/80 single-object
 and 6/20 two-object images. Mean category accuracy was 0.6375 on C500 and

@@ -164,6 +164,7 @@ def main():
             "shuttle_31_aesthetic",
             "pixelwave_flux_dev_03",
             "all_in_one_pixel_model",
+            "japanese_stable_diffusion_xl",
             "pattern_diffusion",
             "proteus_v0_1",
             "proteus_v0_2",
