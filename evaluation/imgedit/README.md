@@ -1191,3 +1191,10 @@ requires two cards for inference. Set `MUXI_RENDER_DEVICE` and `MUXI_SECOND_REND
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_true_v2
 ```
+
+[FLUX.2 Klein 9B True V1 on C500](../../tianyi/platforms/MUXI_C500/flux2_klein_9b_true_v1/README.md)
+uses the True V1 checkpoint and the same 25-step Euler sampler for all 50 images.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_true_v1
+```
