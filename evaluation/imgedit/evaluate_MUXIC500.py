@@ -71,6 +71,7 @@ def main(
         "edit_r1_qwen_2509",
         "joyai_image_edit",
         "qwen_edit_2511_real_characters",
+        "qwen_edit_apply_texture",
         "qwen_edit_anything_to_real",
         "qwen_edit_skin",
         "virtual_tryon_kontext_lora",
@@ -170,6 +171,12 @@ def main(
             prepare.append(str(settings.relative_to(ROOT)))
         elif settings:
             prepare.append(f"tianyi/models/{args.model}/{settings}")
+        elif benchmark == "imgedit":
+            instructions = (
+                ROOT / "tianyi/models" / args.model / "imgedit_instructions.json"
+            )
+            if instructions.is_file():
+                prepare.append(str(instructions.relative_to(ROOT)))
         descriptions = (
             Path("evaluation")
             / benchmark
@@ -236,6 +243,7 @@ def main(
             "edit_r1_qwen_2509",
             "joyai_image_edit",
             "qwen_edit_2511_real_characters",
+            "qwen_edit_apply_texture",
             "qwen_edit_anything_to_real",
             "qwen_edit_skin",
             "virtual_tryon_kontext_lora",
@@ -304,6 +312,7 @@ def main(
             "edit_r1_qwen_2509",
             "joyai_image_edit",
             "qwen_edit_2511_real_characters",
+            "qwen_edit_apply_texture",
             "qwen_edit_anything_to_real",
             "qwen_edit_skin",
             "virtual_tryon_kontext_lora",
@@ -396,6 +405,7 @@ if __name__ == "__main__":
             "edit_r1_qwen_2509": "/opt/tianyi/imgedit-judge",
             "joyai_image_edit": "/opt/tianyi/imgedit-judge",
             "qwen_edit_2511_real_characters": "/opt/tianyi/imgedit-judge",
+            "qwen_edit_apply_texture": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_edit_anything_to_real": "/opt/tianyi/imgedit-judge",
             "qwen_edit_skin": "/opt/tianyi/imgedit-judge",
             "virtual_tryon_kontext_lora": "/opt/tianyi/imgedit-judge",

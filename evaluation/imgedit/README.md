@@ -870,3 +870,12 @@ uses the Alpha adapter at weight 0.8 and 30 steps with true CFG 4. ImgEdit Judge
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_anything_to_real
 ```
+
+[Qwen Edit 2509 Texture Application on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_apply_texture/README.md)
+uses the [A100 task instructions](../../tianyi/models/qwen_edit_apply_texture/imgedit_instructions.json)
+for both generation and scoring. The 50 application prompts specify a crochet texture and a target object.
+The resulting score applies to this texture task only.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_apply_texture
+```
