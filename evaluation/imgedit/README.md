@@ -1198,3 +1198,10 @@ uses the True V1 checkpoint and the same 25-step Euler sampler for all 50 images
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_9b_true_v1
 ```
+
+[FLUX.2 Klein Base 9B Distill LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_base_9b_distill_lora/README.md)
+uses one source image per instruction and the same LoRA strength of 0.3 for all 50 edits.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_base_9b_distill_lora
+```
