@@ -3636,3 +3636,12 @@ single objects and 18/20 on two objects. Mean category accuracy was
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea2_turbo_q4_k_m
 ```
+
+[Magic Wan Image V2 on C500](../../tianyi/platforms/MUXI_C500/magic_wan_image_v2/README.md)
+uses 30 Euler steps, CFG 3 and model shift 4. C500 scored 77/80 on
+single objects and 15/20 on two objects. Mean category accuracy was
+0.85625 on C500 and 0.8875 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model magic_wan_image_v2
+```
