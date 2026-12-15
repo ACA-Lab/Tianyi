@@ -4373,3 +4373,11 @@ RUN deps=/opt/tianyi/memflow/deps \
     && cp -as /opt/tianyi/transformers-4.51/transformers /usr/local/lib/python3.10/dist-packages/torchvision "$deps/" \
     && sed -i 's/from flash_attn.layers.rotary import apply_rotary_emb/apply_rotary_emb = None/' "$deps/transformers/modeling_flash_attention_utils.py" \
     && sed -i 's/frame.pict_type = "NONE"/frame.pict_type = av.video.frame.PictureType.NONE/' "$deps/torchvision/io/video.py"
+
+# Cakeify merges the LoRA before moving Wan blocks to the card.
+RUN root=/opt/tianyi/wan21-cpu-lora \
+    && cp -a /opt/tianyi/wan21-wrapper "$root" \
+    && wrapper="$root/custom_nodes/ComfyUI-WanVideoWrapper" \
+    && unlink "$wrapper" \
+    && cp -as /opt/ComfyUI-0.37/custom_nodes/ComfyUI-WanVideoWrapper "$wrapper" \
+    && sed -i 's/comfy\.model_management\.load_models_gpu(\[patcher\])/patcher.patch_model(device_to=offload_device)/' "$wrapper/nodes.py"

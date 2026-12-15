@@ -247,6 +247,15 @@ FancyVideo generates 61 frames at 768 × 768 and 25 fps for each of the 15 image
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model fancyvideo_i2v
 ```
 
+[Remade Cakeify on C500](../../tianyi/platforms/MUXI_C500/remade_cakeify/README.md)
+uses the scaled FP8 Wan2.1 checkpoint and the 15 original prompts without
+an added trigger. Each clip has 33 frames. The ten-dimension CPU mean was
+**0.778901** on C500 and **0.778624** on A100.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_cakeify
+```
+
 [Remade Fantasy Landscapes on C500](../../tianyi/platforms/MUXI_C500/remade_fantasy_landscapes/README.md)
 uses the A100 image-to-video adaptation with the original 15 image and prompt
 pairs and seeds 42–56. The CPU evaluator checks nine frames per clip and

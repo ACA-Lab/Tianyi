@@ -87,6 +87,7 @@ def main():
             "remade_arc_shot",
             "remade_crash_zoom_in",
             "remade_deflate",
+            "remade_cakeify",
             "remade_inflate",
             "remade_rotate",
             "remade_explode",
@@ -176,6 +177,7 @@ def main():
             "remade_fantasy_landscapes": 9,
             "remade_kissing": 49,
             "remade_dolly_effect": 33,
+            "remade_cakeify": 33,
             "remade_inflate": 33,
             "remade_rotate": 33,
             "remade_squish": 33,
@@ -231,6 +233,7 @@ def main():
         "remade_crane_up",
         "remade_dolly_effect",
         "remade_deflate",
+        "remade_cakeify",
         "remade_inflate",
         "remade_rotate",
         "remade_kissing",
@@ -293,6 +296,8 @@ def main():
             env=env,
             check=True,
         )
+    if args.model == "remade_cakeify":
+        env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     subprocess.run(
         [
             runner,
