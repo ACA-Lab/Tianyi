@@ -856,3 +856,10 @@ uses the full RGB image, 28 steps and guidance 2.5. The Judge scores all
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model virtual_tryon_kontext_lora
 ```
+
+[Qwen Edit Skin on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_skin/README.md)
+uses the same 512 × 512 RGB inputs, 12 steps and true CFG 4 as A100. The Judge reads each of the 50 original instructions without the skin-detail trigger.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_skin
+```
