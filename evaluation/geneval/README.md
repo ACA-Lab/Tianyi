@@ -3741,6 +3741,15 @@ on CPU and averages the two category accuracies. Both platforms scored 0.91875 a
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelwave_flux_dev_03
 ```
 
+[FLUX.2-dev IQ4_NL on C500](../../tianyi/platforms/MUXI_C500/gguf_org_flux2_dev_iq4_nl/README.md)
+uses 28 Euler steps, guidance 4 and CPU seeds 42–141. The GPU detector
+accepted 79/80 single-object and 20/20 two-object images. Both platforms
+scored 0.99375.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model gguf_org_flux2_dev_iq4_nl
+```
+
 [FLUX.1 Schnell on C500](../../tianyi/platforms/MUXI_C500/flux_1_schnell/README.md)
 uses four steps, guidance 0 and CPU seeds 42–141. The GPU detector accepted
 80/80 single-object and 17/20 two-object images. Mean category accuracy was
