@@ -839,6 +839,17 @@ RUN set -e; . /tmp/model-sources.env; \
     done; \
     rm /tmp/step1x.tar.gz /tmp/step1x-cpu-offload.patch
 
+COPY step1x-i1258-muxic500.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/step1x-i1258 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/stepfun-ai/Step1X-Edit/tar.gz/$STEP1X_I1258_REVISION" -o /tmp/step1x-i1258.tar.gz \
+    && tar -xzf /tmp/step1x-i1258.tar.gz --strip-components=1 -C "$root" --wildcards \
+        '*/LICENSE' '*/inference.py' '*/sampling.py' '*/modules' '*/library' \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/step1x-i1258-muxic500.patch \
+    && rm /tmp/step1x-i1258.tar.gz /tmp/step1x-i1258-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        einops==0.8.1 qwen-vl-utils==0.0.10 safetensors==0.4.5 pillow==11.1.0
+
 COPY krea2-muxic500.patch /tmp/
 RUN root=/opt/tianyi/krea2-diffsynth \
     && mkdir -p "$root" \

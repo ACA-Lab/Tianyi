@@ -938,3 +938,11 @@ The normalized mean over 50 edits was 0.658 on C500 and 0.678 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model nextstep_1_large_edit
 ```
+
+[Step1X-Edit i1258 on C500](../../tianyi/platforms/MUXI_C500/step1x_edit_i1258/README.md)
+uses the v1.0 checkpoint at size level 1024 with 28 steps and CFG 6.
+The normalized mean over 50 edits was 0.672 on C500 and 0.690 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model step1x_edit_i1258
+```
