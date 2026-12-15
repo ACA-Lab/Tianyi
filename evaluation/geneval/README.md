@@ -2594,6 +2594,29 @@ CPU and averages the single-object and two-object accuracies.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ab4_5
 ```
 
+### SPARK Chroma V1 on C500
+
+[SPARK Chroma V1](../../tianyi/platforms/MUXI_C500/spark_chroma_v1/README.md)
+uses the same ComfyUI workflow and CPU seeds 42–594 as A100. The full
+run generates one image per prompt and averages accuracy across all six
+GenEval categories. Both color tests use OpenCLIP ViT-L/14 with GELU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model spark_chroma_v1 --full
+```
+
+The [A100 example](../../tianyi/models/spark_chroma_v1/README.md) scores
+100 prompts by default. For a 553-prompt comparison, copy the C500
+`geneval553_muxic500/images` directory to
+`outputs/spark_chroma_v1/c500/geneval553/images` on the A100 host.
+Generate the A100 images and score both sets there.
+
+```sh
+python3 -m evaluation.geneval.evaluate --model spark_chroma_v1 --full
+python3 -m evaluation.geneval.evaluate --model spark_chroma_v1 --full \
+  --score-only --output-dir outputs/spark_chroma_v1/c500
+```
+
 ### SPARK Chroma Preview on C500
 
 The evaluator uses the frozen first 100 GenEval prompts and the same
