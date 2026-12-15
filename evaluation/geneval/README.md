@@ -3587,3 +3587,10 @@ uses 20 steps and guidance 3.5 at 512 × 512. The C500 detector scores all 100 i
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_yoon
 ```
+
+[AWPortraitCN2 on C500](../../tianyi/platforms/MUXI_C500/shakker_awportrait_cn2/README.md)
+runs the first 100 prompts at 512 × 512 with guidance 3.5 and 20 steps. The overall score is the mean of the two group accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_cn2
+```

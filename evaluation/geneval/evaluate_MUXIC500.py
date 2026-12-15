@@ -295,6 +295,7 @@ def main():
             "boreal_flux_dev",
             "sd35_chinese_line_art",
             "openfree_flux_president_yoon",
+            "shakker_awportrait_cn2",
             "hunyuanimage21",
             "ntower",
             "seawolf2357_flux_lora",
