@@ -4185,3 +4185,20 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL "$raw/src/pipeline_flux_fill_with_cfg.py" -o "$root/src/pipeline_flux_fill_with_cfg.py" \
     && curl -fsSL "$raw/LICENSE" -o "$root/LICENSE" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" peft==0.21.0
+
+ARG IMAGDRESSING_REVISION=2e8a2bdc1ef46a6c07e6e30f71d70d85d10558d2
+COPY imagdressing-inpainting.patch /tmp/imagdressing-inpainting.patch
+RUN root=/opt/tianyi/imagdressing \
+    && source="IMAGDressing-$IMAGDRESSING_REVISION" \
+    && mkdir -p "$root/source" \
+    && curl -fsSL "https://codeload.github.com/muzishen/IMAGDressing/tar.gz/$IMAGDRESSING_REVISION" \
+        | tar xz -C "$root/source" --strip-components=1 "$source/LICENSE" "$source/adapter" \
+            "$source/dressing_sd" "$source/preprocess" "$source/inference_IMAGdressing_controlnetinpainting.py" \
+    && patch --fuzz=0 -p1 -d "$root/source" < /tmp/imagdressing-inpainting.patch \
+    && rm /tmp/imagdressing-inpainting.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        opencv-python-headless==4.11.0.86 onnxruntime==1.23.2 pillow==11.3.0 \
+        coloredlogs==15.0.1 humanfriendly==10.0 flatbuffers==25.12.19 \
+        matplotlib==3.10.9 contourpy==1.3.2 cycler==0.12.1 fonttools==4.53.1 \
+        kiwisolver==1.4.7 pyparsing==3.2.3 python-dateutil==2.9.0.post0 \
+        scikit-image==0.25.2 lazy-loader==0.4 imageio==2.37.0 tifffile==2025.5.10

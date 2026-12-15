@@ -284,6 +284,7 @@ def main(
             "sdxl_instructpix2pix_768",
             "ip_adapter_instruct",
             "idm_vton",
+            "imagdressing",
             "krea2_outfit_transfer",
             "cat_tryoff_flux",
             "klein_background_remove_lora",
@@ -478,7 +479,7 @@ def main(
             "krea2_outfit_transfer",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
-        elif args.model == "joyai_image_edit_native":
+        elif args.model in ("joyai_image_edit_native", "imagdressing"):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:

@@ -63,3 +63,12 @@ consistency. The normalized mean was 0.624 on C500 and 0.638 on A100.
 ```sh
 python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model krea2_outfit_transfer
 ```
+
+[IMAGDressing-v1 on C500](../../tianyi/platforms/MUXI_C500/imagdressing/README.md)
+generates upper-body masks from the person photos and uses seeds 42–91.
+The Judge scores each of the 50 outputs against the person and the unpaired
+garment. The mean was 2.94/5 on C500 and 2.91/5 on A100.
+
+```sh
+python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model imagdressing
+```
