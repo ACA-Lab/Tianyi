@@ -1131,3 +1131,10 @@ generates 15 clips with 49 frames each. VBench scores scene recognition on CPU a
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model kool_cogvideox_2b
 ```
+
+[Wan2.2 TI2V 5B on C500](../../tianyi/platforms/MUXI_C500/wan22_ti2v_5b/README.md)
+uses the 15 original text prompts and CPU seeds 42–56. VBench checks all 121 frames per clip and computes the mean of 16 dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_ti2v_5b
+```
