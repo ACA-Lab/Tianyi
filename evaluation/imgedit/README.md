@@ -1163,3 +1163,10 @@ uses one source image per edit and a CPU generator with seeds 42 through 91.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_real_characters
 ```
+
+[Qwen Image Edit Causal on C500](../../tianyi/platforms/MUXI_C500/qwen_image_edit_causal/README.md)
+passes each RGB source as a single-image list and samples four steps with true CFG 1.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_causal
+```

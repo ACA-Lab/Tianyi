@@ -817,6 +817,13 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/diffuse
 
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/qwen-edit-causal && mkdir -p "$root/qwen_edit_causal" \
+    && url="https://raw.githubusercontent.com/ModelTC/Qwen-Image-Edit-Causal/$QWEN_EDIT_CAUSAL_REVISION" \
+    && for module in pipeline_qwenimage_edit_plus_causal transformer_qwenimage_edit_causal; do \
+        curl -fsSL "$url/src/$module.py" -o "$root/qwen_edit_causal/$module.py"; done \
+    && curl -fsSL "$url/LICENSE" -o "$root/LICENSE"
+
+RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/krea2-edit/outfit \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://huggingface.co/ostris/Krea2OstrisEdit/resolve/$KREA2_OSTRIS_EDIT_REVISION/pipeline.py" -o "$root/pipeline.py" \
