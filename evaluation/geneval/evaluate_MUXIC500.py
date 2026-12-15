@@ -161,6 +161,7 @@ def main():
             "biriyani_food",
             "deci_diffusion_v1",
             "tempest_v0_1",
+            "pattern_diffusion",
             "proteus_v0_1",
             "proteus_v0_2",
             "epic_diffusion_v1_1",
@@ -828,7 +829,9 @@ def evaluate(
                 [launcher, "--requests", f"/outputs/{name}"], env=env, check=True
             )
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
-    if model == "proteus_v0_1":
+    if model == "pattern_diffusion":
+        env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
+    elif model == "proteus_v0_1":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
