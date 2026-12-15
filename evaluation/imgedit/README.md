@@ -848,3 +848,11 @@ original instructions and the slow image processor on both platforms.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_extract_outfit
 ```
+
+[Virtual Try-On Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/virtual_tryon_kontext_lora/README.md)
+uses the full RGB image, 28 steps and guidance 2.5. The Judge scores all
+50 general ImgEdit examples using the instructions without the try-on prefix.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model virtual_tryon_kontext_lora
+```
