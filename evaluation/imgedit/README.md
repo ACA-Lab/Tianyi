@@ -904,3 +904,11 @@ true CFG 4. The normalized mean was 0.734 on C500 and 0.748 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_lora_collection
 ```
+
+[Krea 2 ReID on C500](../../tianyi/platforms/MUXI_C500/krea2_reid/README.md)
+uses eight steps at 512 × 512 with the ReID adapter at weight 1.
+The normalized mean over 50 edits was 0.600 on C500 and 0.578 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model krea2_reid
+```

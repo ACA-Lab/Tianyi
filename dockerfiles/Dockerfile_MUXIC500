@@ -820,7 +820,12 @@ RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/krea2-edit/outfit \
     && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://huggingface.co/ostris/Krea2OstrisEdit/resolve/$KREA2_OSTRIS_EDIT_REVISION/pipeline.py" -o "$root/pipeline.py" \
-    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE" \
+    && root=/opt/tianyi/krea2-edit/reid \
+    && mkdir -p "$root" \
+    && reid="https://huggingface.co/yijunwang2/krea2-reid/resolve/$KREA2_REID_REVISION" \
+    && curl -fsSL --retry 3 "$reid/pipeline.py" -o "$root/pipeline.py" \
+    && curl -fsSL --retry 3 "$reid/PIPELINE_LICENSE" -o "$root/LICENSE"
 
 COPY krea2-muxic500.patch /tmp/
 RUN root=/opt/tianyi/krea2-diffsynth \
