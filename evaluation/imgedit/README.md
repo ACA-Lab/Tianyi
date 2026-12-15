@@ -988,3 +988,10 @@ The normalized ImgEdit Judge mean over 50 edits was 0.442 on C500 and 0.454 on A
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model mit_svdq_int4_flux_fill
 ```
+
+[Realism Detailer Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/realism_detailer_kontext_lora/README.md)
+applies the portrait crop before each edit and scores the result against the original photo.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model realism_detailer_kontext_lora
+```
