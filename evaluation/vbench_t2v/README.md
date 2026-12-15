@@ -1314,3 +1314,12 @@ generated clip as the C500 run. All 16 dimensions carry equal weight.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model magictime
 ```
+
+[Pyramid-Flow MiniFlux on C500](../../tianyi/platforms/MUXI_C500/pyramid_flow_miniflux/README.md)
+uses the 15 prompts in [fixtures.json](fixtures.json) with seeds 42–56.
+Each video has 121 frames at 640 × 384 and 24 fps. The CPU evaluator scored
+**0.734740** across 16 dimensions on C500, compared with **0.746644** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model pyramid_flow_miniflux
+```

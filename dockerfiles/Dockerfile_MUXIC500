@@ -4254,3 +4254,14 @@ RUN . /tmp/model-sources.env \
         "comfyui_controlnet_aux-$CONTROLNET_AUX_REV/src/custom_controlnet_aux/util.py" \
         "comfyui_controlnet_aux-$CONTROLNET_AUX_REV/src/custom_controlnet_aux/depth_anything_v2" \
     && rm /tmp/controlnet-aux.tar.gz /tmp/model-sources.env
+
+# Pyramid-Flow imports its training utilities when constructing the video model.
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && curl -fsSL --retry 3 "https://codeload.github.com/jy0205/Pyramid-Flow/tar.gz/$PYRAMID_FLOW_REVISION" -o /tmp/pyramid-flow.tar.gz \
+    && dest=/opt/tianyi/pyramid-flow && mkdir "$dest" \
+    && tar -xzf /tmp/pyramid-flow.tar.gz -C "$dest" --strip-components=1 --wildcards \
+        '*/pyramid_dit' '*/video_vae' '*/trainer_misc' '*/diffusion_schedulers' '*/utils.py' '*/LICENSE' \
+    && rm /tmp/pyramid-flow.tar.gz /tmp/model-sources.env \
+    && python3 -m pip install --no-cache-dir --target "$dest" ipython==8.32.0 \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$dest" tensorboardX==2.6.2.2 timm==1.0.12
