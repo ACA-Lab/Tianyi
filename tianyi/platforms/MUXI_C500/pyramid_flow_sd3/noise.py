@@ -1,4 +1,4 @@
-"""Reproduce the A100 Box-Muller transform for BF16 video latents."""
+"""Reproduce the A100 Box-Muller transform for C500 sampling."""
 
 from functools import lru_cache
 
@@ -46,7 +46,7 @@ def radius(uniform):
     return np.sqrt(-2 * log_u)
 
 
-def normal(seed, count):
+def normal(seed, count, *, start_offset=0):
     # Each A100 thread produces four values before advancing its Philox counter.
     lanes = min(count, 108 * 2048)
     stride = (lanes + 255) // 256 * 256
@@ -54,7 +54,7 @@ def normal(seed, count):
     turn = np.float32(2 * np.pi * scale)
     output = []
     for offset in range(0, (count + stride - 1) // stride, 4):
-        words = philox_counters(seed, offset, lanes)
+        words = philox_counters(seed, start_offset + offset, lanes)
         for x, y in (words[:2], words[2:]):
             uniform = x.astype(np.float32) * scale + np.float32(scale / 2)
             angle = fma(y.astype(np.float32), turn, turn / 2)

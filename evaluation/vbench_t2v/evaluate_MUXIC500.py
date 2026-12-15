@@ -79,6 +79,7 @@ FRAMES = {
     "ltx23_vr_outpaint": 97,
     "ltx2_camera_dolly_left": 121,
     "ltx2_camera_jib_down": 65,
+    "ltx2_fluid_burst": 65,
     "ltx2_deepzoom": 65,
     "wan22_ti2v_5b": 121,
     "wan22_ti2v_5b_q6_k": 121,
@@ -204,6 +205,7 @@ METRICS = {
     "ltx23_vr_outpaint": "vbench_macro_mean_16_proxy",
     "longlive_rag": "vbench_macro_mean_16",
     "ltx2_camera_jib_down": "vbench_macro_mean_16",
+    "ltx2_fluid_burst": "vbench_macro_mean_16",
     "ltx2_deepzoom": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "wan22_ti2v_5b": "vbench_macro_mean_16",
     "wan22_ti2v_5b_q6_k": "vbench_macro_mean_16",
@@ -312,6 +314,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "ltx23_vr_outpaint",
         "ltx2_camera_dolly_left",
         "ltx2_camera_jib_down",
+        "ltx2_fluid_burst",
         "ltx2_deepzoom",
         "wan22_ti2v_5b",
         "wan22_ti2v_5b_q6_k",
@@ -406,16 +409,33 @@ def evaluate_variant(model, output, score_only, variant=None):
         write_requests(
             output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
         )
-        subprocess.run(
-            [
-                launcher,
-                *(("--variant", variant) if variant is not None else ()),
-                "--requests",
-                "/outputs/requests.jsonl",
-            ],
-            env=env,
-            check=True,
-        )
+        if model == "ltx2_fluid_burst":
+            for line in (output / "requests.jsonl").read_text().splitlines():
+                request = json.loads(line)
+                subprocess.run(
+                    [
+                        launcher,
+                        "--prompt",
+                        request["prompt"],
+                        "--seed",
+                        str(request["seed"]),
+                        "--output",
+                        request["output"],
+                    ],
+                    env=env,
+                    check=True,
+                )
+        else:
+            subprocess.run(
+                [
+                    launcher,
+                    *(("--variant", variant) if variant is not None else ()),
+                    "--requests",
+                    "/outputs/requests.jsonl",
+                ],
+                env=env,
+                check=True,
+            )
 
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
