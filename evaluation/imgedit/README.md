@@ -1065,3 +1065,10 @@ uses 512×512 inputs and a portrait prefix for all 50 edits.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_hyper_realistic_portrait
 ```
+
+[Qwen Edit 2511 Object Remover on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_object_remover/README.md)
+keeps the original framing and uses 24 steps for each edit.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_object_remover
+```
