@@ -1,0 +1,104 @@
+--- a/inference.py
++++ b/inference.py
+@@ -10,3 +10,5 @@
+-import rembg
+-
+-from dva.ray_marcher import RayMarcher
++try:
++    import rembg
++except ImportError:
++    rembg = None
++
+@@ -15 +16,0 @@
+-from dva.visualize import visualize_primvolume, visualize_video_primvolume
+@@ -22 +22,0 @@
+-import nvdiffrast.torch as dr
+@@ -28 +27,0 @@
+-from utils.uv_unwrap import box_projection_uv_unwrap, compute_vertex_normal
+@@ -31 +29,0 @@
+-glctx = dr.RasterizeCudaContext()
+@@ -140,26 +138,10 @@
+-    if args.fast_unwrap:
+-        print(f'[INFO] running box-based fast unwrapping to unwrap UVs for mesh: v={v_np.shape} f={f_np.shape}')
+-        v_normal = compute_vertex_normal(v, f)
+-        uv, indices = box_projection_uv_unwrap(v, v_normal, f, 0.02)
+-        indv_v = v[f].reshape(-1, 3)
+-        indv_faces = torch.arange(indv_v.shape[0], device=device, dtype=f.dtype).reshape(-1, 3)
+-        uv_flat = uv[indices].reshape((-1, 2))
+-        v = indv_v.contiguous()
+-        f = indv_faces.contiguous()
+-        ft_np = f.cpu().numpy()
+-        vt_np = uv_flat.cpu().numpy()
+-    else:
+-        print(f'[INFO] running xatlas to unwrap UVs for mesh: v={v_np.shape} f={f_np.shape}')
+-        # unwrap uv in contracted space
+-        atlas = xatlas.Atlas()
+-        atlas.add_mesh(v_np, f_np)
+-        chart_options = xatlas.ChartOptions()
+-        chart_options.max_iterations = 0 # disable merge_chart for faster unwrap...
+-        pack_options = xatlas.PackOptions()
+-        atlas.generate(chart_options=chart_options, pack_options=pack_options)
+-        _, ft_np, vt_np = atlas[0] # [N], [M, 3], [N, 2]
+-    vt = torch.from_numpy(vt_np.astype(np.float32)).float().contiguous().to(device)
+-    ft = torch.from_numpy(ft_np.astype(np.int64)).int().contiguous().to(device)
+-    uv = vt * 2.0 - 1.0 # uvs to range [-1, 1]
+-    uv = torch.cat((uv, torch.zeros_like(uv[..., :1]), torch.ones_like(uv[..., :1])), dim=-1) # [N, 4]
+-
++    print(f'[INFO] running xatlas to unwrap UVs for mesh: v={v_np.shape} f={f_np.shape}')
++    # unwrap uv in contracted space
++    atlas = xatlas.Atlas()
++    atlas.add_mesh(v_np, f_np)
++    chart_options = xatlas.ChartOptions()
++    chart_options.max_iterations = 0 # disable merge_chart for faster unwrap...
++    pack_options = xatlas.PackOptions()
++    atlas.generate(chart_options=chart_options, pack_options=pack_options)
++    _, ft_np, vt_np = atlas[0] # [N], [M, 3], [N, 2]
++    ft = torch.from_numpy(ft_np.astype(np.int32))
+@@ -172,3 +154,3 @@
+-    rast, _ = dr.rasterize(glctx, uv.unsqueeze(0), ft, (h, w)) # [1, h, w, 4]
+-    xyzs, _ = dr.interpolate(v.unsqueeze(0), rast, f.int()) # [1, h, w, 3]
+-    mask, _ = dr.interpolate(torch.ones_like(v[:, :1]).unsqueeze(0), rast, f.int()) # [1, h, w, 1]
++    from raster import interpolate
++
++    xyzs, mask = interpolate(h, w, vt_np, ft_np, v_np, f_np, device)
+@@ -282,6 +263,0 @@
+-    rm = RayMarcher(
+-        config.image_height,
+-        config.image_width,
+-        **config.rm,
+-    ).to(device)
+-
+@@ -298 +274 @@
+-    rembg_session = rembg.new_session()
++    rembg_session = rembg.new_session() if rembg is not None else None
+@@ -349,2 +324,0 @@
+-                    visualize_primvolume("{}/dstep{:04d}_recon.jpg".format(current_output_dir, sampled_count), batch, recon_param, rm, device)
+-            visualize_video_primvolume(current_output_dir, batch, recon_param, 60, rm, device)
+--- a/models/attention.py
++++ b/models/attention.py
+@@ -17 +17,8 @@
+-from xformers.ops import memory_efficient_attention, unbind
++from torch import unbind
++
++def memory_efficient_attention(q, k, v, attn_bias=None):
++    output = torch.nn.functional.scaled_dot_product_attention(
++        q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2), attn_mask=attn_bias
++    )
++    return output.transpose(1, 2).contiguous()
++
+--- a/models/conditioner/image.py
++++ b/models/conditioner/image.py
+@@ -6 +5,0 @@
+-import open_clip
+@@ -246,0 +246 @@
++        import open_clip
+@@ -273,0 +274 @@
++        import open_clip
+--- a/models/primsdf.py
++++ b/models/primsdf.py
+@@ -5,2 +4,0 @@
+-from simple_knn._C import distCUDA2
+-from pytorch3d.ops import sample_farthest_points
+@@ -51,0 +50,2 @@
++        from simple_knn._C import distCUDA2
++        from pytorch3d.ops import sample_farthest_points

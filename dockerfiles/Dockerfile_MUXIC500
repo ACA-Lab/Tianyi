@@ -3923,3 +3923,19 @@ RUN . /tmp/model-sources.env \
     && tar -xzf /tmp/spectral-forcing.tgz -C "$root" --strip-components=1 --wildcards \
         '*/denoiser.py' '*/model_jit.py' '*/util/model_util.py' '*/LICENSE' \
     && rm /tmp/spectral-forcing.tgz /tmp/model-sources.env
+
+COPY model-sources.env 3dtopia-xl-muxic500/ /tmp/3dtopia/
+RUN . /tmp/3dtopia/model-sources.env \
+    && mkdir /opt/3dtopia-xl \
+    && curl -fsSL --retry 3 "https://codeload.github.com/3DTopia/3DTopia-XL/tar.gz/$THREEDTOPIA_REVISION" -o /tmp/3dtopia/source.tgz \
+    && tar -xzf /tmp/3dtopia/source.tgz --strip-components=1 -C /opt/3dtopia-xl \
+    && patch --fuzz=0 -d /opt/3dtopia-xl -p1 < /tmp/3dtopia/inference.patch \
+    && cp /tmp/3dtopia/raster.py /opt/3dtopia-xl/ \
+    && gcc -O3 -shared -fPIC /tmp/3dtopia/raster.c -o /opt/3dtopia-xl/uv_raster.so -lm \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/3dtopia-xl \
+        xatlas==0.0.11 PyMCubes==0.1.6 trimesh==4.6.8 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+        scikit-learn==1.7.2 scipy==1.15.3 numpy==1.26.4 joblib==1.6.0 threadpoolctl==3.7.0 \
+        jaxtyping==0.2.31 typeguard==2.13.3 pygltflib==1.16.5 Deprecated==1.2.18 wrapt==1.17.2 \
+        dataclasses-json==0.6.7 marshmallow==3.23.3 mypy-extensions==1.0.0 typing-inspect==0.9.0 \
+        gdown==5.2.0 beautifulsoup4==4.12.3 soupsieve==2.7 PySocks==1.7.1 \
+    && rm -rf /tmp/3dtopia

@@ -18,3 +18,11 @@ To score a mesh, normalize its vertices and the reference points by the center a
 | 0F6dJwGpWZB | 45 | 0.1615320203 |
 | 0JmsKlmzoCS | 46 | 0.0589786890 |
 | **Mean** | | **0.13387304688387253** |
+
+## MetaX C500
+
+Set `MUXI_RENDER_DEVICE` as described in the [3DTopia-XL instructions](../../tianyi/platforms/MUXI_C500/threedtopia_xl/README.md). The C500 evaluator uses the same five RGB inputs, reference clouds and sampling seeds as the A100 evaluator. It caches the dataset under `$HF_HOME/.cache/torch/gso` and writes the mean and per-object scores to `outputs/threedtopia_xl/gso5-muxic500/metrics.json`.
+
+```sh
+python3 -m evaluation.gso_geometry.evaluate_MUXIC500 --model threedtopia_xl
+```
