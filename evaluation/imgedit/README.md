@@ -770,3 +770,10 @@ uses 50 ImgEdit samples and CPU seeds 42–91. The runner resizes the source to 
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_face_to_portrait
 ```
+
+[Qwen Image Edit InScene on C500](../../tianyi/platforms/MUXI_C500/peteromallet_qwen_edit_inscene/README.md)
+uses 50 ImgEdit samples and CPU seeds 42–91. The runner resizes the RGB source to 512 × 512 and passes the original instruction to the model.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model peteromallet_qwen_edit_inscene
+```
