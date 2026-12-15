@@ -879,3 +879,12 @@ The resulting score applies to this texture task only.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_apply_texture
 ```
+
+[Qwen Edit 2509 Texture Extraction on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_extract_texture/README.md)
+uses the [A100 task instructions](../../tianyi/models/qwen_edit_extract_texture/imgedit_instructions.json)
+for both generation and scoring. Each of the 50 extraction prompts identifies a source object and describes its texture.
+The resulting score applies to this texture task only.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_extract_texture
+```
