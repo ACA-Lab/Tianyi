@@ -1342,6 +1342,15 @@ export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model pyramid_flow_sd3
 ```
 
+[MemFlow on C500](../../tianyi/platforms/MUXI_C500/memflow/README.md)
+generates 15 short clips with seeds 42–56. Each clip has 117 frames at
+832 × 480 and 16 fps. The 16-dimension GPU mean was **0.681850** on C500
+and **0.676192** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model memflow
+```
+
 [LTX-2 Clay Stop Motion on C500](../../tianyi/platforms/MUXI_C500/ltx2_clay_stop_motion/README.md)
 uses the 15 original prompts and seeds 42–56. Each video has 65 frames.
 Save the shared lookup table in `outputs/a100-trig.npz` as described in the

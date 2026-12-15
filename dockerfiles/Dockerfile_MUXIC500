@@ -4355,3 +4355,21 @@ RUN . /tmp/video-sources.env \
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/peft-0.21 peft==0.21.0 \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/tokenizers-0.21.1 tokenizers==0.21.1
+
+ARG MEMFLOW_REVISION=7ed514771f5add2af7cc60889e8310ce2b70ab1e
+COPY memflow-inference.patch /tmp/
+RUN root=/opt/tianyi/memflow \
+    && source="MemFlow-$MEMFLOW_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/KlingAIResearch/MemFlow/tar.gz/$MEMFLOW_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference.py" \
+            "$source/pipeline" "$source/utils" "$source/wan" "$source/model" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/memflow-inference.patch \
+    && rm /tmp/memflow-inference.patch
+
+# MemFlow uses Wan attention directly. The Transformers rotary import requires Triton.
+RUN deps=/opt/tianyi/memflow/deps \
+    && mkdir -p "$deps" \
+    && cp -as /opt/tianyi/transformers-4.51/transformers /usr/local/lib/python3.10/dist-packages/torchvision "$deps/" \
+    && sed -i 's/from flash_attn.layers.rotary import apply_rotary_emb/apply_rotary_emb = None/' "$deps/transformers/modeling_flash_attention_utils.py" \
+    && sed -i 's/frame.pict_type = "NONE"/frame.pict_type = av.video.frame.PictureType.NONE/' "$deps/torchvision/io/video.py"
