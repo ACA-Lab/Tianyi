@@ -3610,3 +3610,11 @@ GenEval averages the two accuracies.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ovis_image_7b
 ```
+
+[Shuttle 3 Diffusion Q8_0 on C500](../../tianyi/platforms/MUXI_C500/shuttle_3_diffusion_q8_0/README.md)
+uses four steps, guidance 3.5 and CPU seeds 42–141 for the first 100 prompts.
+Mean category accuracy was 0.875 on C500 and 0.84375 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shuttle_3_diffusion_q8_0
+```
