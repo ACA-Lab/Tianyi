@@ -1323,3 +1323,13 @@ Each video has 121 frames at 640 × 384 and 24 fps. The CPU evaluator scored
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model pyramid_flow_miniflux
 ```
+
+[Pyramid-Flow SD3 on C500](../../tianyi/platforms/MUXI_C500/pyramid_flow_sd3/README.md)
+uses 15 prompts with seeds 42–56 and 121 frames per clip. Follow the model
+guide to export the A100 trigonometric table to `outputs/a100-trig.npz`.
+The 16-dimension CPU mean was **0.673022** on C500 and **0.705534** on A100.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model pyramid_flow_sd3
+```

@@ -4265,3 +4265,6 @@ RUN . /tmp/model-sources.env \
     && rm /tmp/pyramid-flow.tar.gz /tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --target "$dest" ipython==8.32.0 \
     && python3 -m pip install --no-cache-dir --no-deps --target "$dest" tensorboardX==2.6.2.2 timm==1.0.12
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/pyramid-sd3 \
+    tokenizers==0.21.2 imageio==2.37.0 imageio-ffmpeg==0.5.1
