@@ -4352,3 +4352,6 @@ RUN . /tmp/video-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/animatelcm-safetensors.patch \
     && rmdir /tmp/animatelcm-src \
     && rm /tmp/animatelcm.tgz /tmp/animatelcm-safetensors.patch /tmp/video-sources.env
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/peft-0.21 peft==0.21.0 \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/tokenizers-0.21.1 tokenizers==0.21.1
