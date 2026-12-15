@@ -35,6 +35,7 @@ def main():
             "google_ddpm_ema_celebahq",
             "google_ddpm_ema_church",
             "huggan_stylegan_cat",
+            "jit_h_32",
             "latent_32_ga8",
             "modern_architecture_32",
             "ncsnpp_bedroom",
@@ -79,7 +80,13 @@ def main():
         "/opt/tianyi/wam",
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages",
     ]
-    if args.model in ("facegen_v1", "gi_fastgan", "ncsnpp_ffhq_1024", "vec2face"):
+    if args.model in (
+        "facegen_v1",
+        "gi_fastgan",
+        "jit_h_32",
+        "ncsnpp_ffhq_1024",
+        "vec2face",
+    ):
         # Keep the Pillow 11.3 preprocessing used by the accepted C500 run.
         scorer_paths[0], scorer_paths[1] = scorer_paths[1], scorer_paths[0]
     if protocol["reference"] in (
@@ -95,6 +102,8 @@ def main():
             "/opt/tianyi/hairfastgan/deps",
             "/opt/tianyi/michelangelo/deps",
         ]
+    if protocol["reference"] == "imagenet_golden_retriever_256":
+        scorer_paths.insert(0, "/opt/tianyi/benchmark-data")
     if protocol["reference"] == "imdb_v2":
         scorer_paths.insert(0, "/opt/tianyi/imdb2/deps")
     env["TIANYI_MUXI_PYTHONPATH"] = ":".join(scorer_paths)

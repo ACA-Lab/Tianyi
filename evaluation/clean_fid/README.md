@@ -103,3 +103,11 @@ Both platforms compare 100 generated RGB images with the lowest numbered frame f
 ```sh
 python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model gi_fastgan
 ```
+
+### JiT-H/32
+
+Both platforms generate 100 golden retriever images with seeds 42 through 141. The scorer resizes each image to 256 × 256 with Lanczos and uses all 50 class 207 JPEGs from the [ImageNet validation split](https://huggingface.co/datasets/benjamin-paine/imagenet-1k-256x256/tree/1bd0400450249a7fe90c0aece37d0d03e7ea956a). ImageNet access terms apply. CPU scoring uses batches of 8 and reports Clean-FID as the primary metric and KID with seed 0.
+
+```sh
+python3 -m evaluation.clean_fid.evaluate_MUXIC500 --model jit_h_32
+```
