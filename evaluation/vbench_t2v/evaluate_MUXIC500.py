@@ -85,6 +85,7 @@ FRAMES = {
     "quantstack_ltx2_dev_q8": 33,
     "remade_animal_documentary": 9,
     "remade_fire": 9,
+    "remade_zoom_call": 29,
     "remade_pov_driving": 29,
     "remade_pixar": 33,
     "remade_vintage_vhs": 29,
@@ -304,6 +305,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "quantstack_ltx2_dev_q8",
         "remade_animal_documentary",
         "remade_fire",
+        "remade_zoom_call",
         "remade_pov_driving",
         "remade_pixar",
         "remade_vintage_vhs",
@@ -351,7 +353,9 @@ def evaluate_variant(model, output, score_only, variant=None):
     }
     wan = model == "wan21_t2v_1_3b"
     framewise_background = (
-        wan or model in METRICS or model == "remade_animal_documentary"
+        wan
+        or model in METRICS
+        or model in {"remade_animal_documentary", "remade_zoom_call"}
     )
     options = {}
     if model in {
@@ -360,6 +364,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "mobilewan",
         "remade_animal_documentary",
         "remade_fire",
+        "remade_zoom_call",
         "remade_pov_driving",
         "zai_cogvideox_15_5b",
     }:

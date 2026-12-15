@@ -1251,3 +1251,12 @@ The CPU scorer gives equal weight to all 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_animal_documentary
 ```
+
+[Remade Zoom Call on C500](../../tianyi/platforms/MUXI_C500/remade_zoom_call/README.md)
+uses the 15 fixed VBench prompts and seeds 42–56. Set `MUXI_RENDER_DEVICE`
+to one allocated render node. Each clip has 29 frames at 480 × 320 and 16 fps.
+The CPU scorer gives equal weight to all 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_zoom_call
+```
