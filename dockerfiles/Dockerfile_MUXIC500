@@ -4035,3 +4035,10 @@ RUN root=/opt/tianyi/cogvideox-i2v \
     && ln -s /opt/tianyi/diffusers-0.38/peft /opt/tianyi/diffusers-0.38/peft-0.21.0.dist-info "$root/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/cogvideox-i2v-muxic500.patch \
     && rm /tmp/cogvideox-i2v-muxic500.patch
+
+ARG HUNYUANIMAGE21_REVISION=307df8801d176740dafb67b2872c831cb9362cf9
+RUN root=/opt/tianyi/hunyuanimage21 \
+    && source="HunyuanImage-2.1-$HUNYUANIMAGE21_REVISION" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.3 webcolors==1.13 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanImage-2.1/tar.gz/$HUNYUANIMAGE21_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/hyimage" "$source/LICENSE" "$source/NOTICE"

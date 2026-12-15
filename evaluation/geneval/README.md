@@ -3538,3 +3538,10 @@ uses 100 original prompts and device seeds 42–141. The CPU evaluator scores 80
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ntower
 ```
+
+[HunyuanImage 2.1 FP8 on C500](../../tianyi/platforms/MUXI_C500/hunyuanimage21/README.md)
+uses CPU seeds 42–141 and scores all 100 refined images. The CPU detector evaluates 80 single-object prompts and 20 two-object prompts. The final score is the mean of the two group accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hunyuanimage21
+```
