@@ -3618,3 +3618,12 @@ Mean category accuracy was 0.875 on C500 and 0.84375 on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shuttle_3_diffusion_q8_0
 ```
+
+[CyberRealistic Pony on C500](../../tianyi/platforms/MUXI_C500/cyberrealistic_pony/README.md)
+uses FP32 and 25 Euler ancestral steps at guidance 7. GenEval runs detection
+on the CPU. C500 scored 73/80 on single objects and 12/20 on two objects,
+for an overall score of 0.75625. A100 scored 0.7625.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cyberrealistic_pony
+```

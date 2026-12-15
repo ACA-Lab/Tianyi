@@ -177,6 +177,7 @@ def main():
             "bria_fibo",
             "fluently_xl_v4",
             "fluently_xl_final",
+            "cyberrealistic_pony",
             "flux_1_krea_dev",
             "flux_1_merged",
             "counterfeit_xl",
