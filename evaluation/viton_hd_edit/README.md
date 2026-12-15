@@ -53,3 +53,13 @@ compliance, visual naturalness and physical detail.
 ```sh
 python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model idm_vton
 ```
+
+[Krea 2 Outfit Transfer on C500](../../tianyi/platforms/MUXI_C500/krea2_outfit_transfer/README.md)
+uses the same 50 person and garment pairs as A100. ImgEdit Judge receives
+the original instruction followed by the person, garment and generated
+image. It scores instruction compliance, visual naturalness and physical
+consistency. The normalized mean was 0.624 on C500 and 0.638 on A100.
+
+```sh
+python3 -m evaluation.viton_hd_edit.evaluate_MUXIC500 --model krea2_outfit_transfer
+```

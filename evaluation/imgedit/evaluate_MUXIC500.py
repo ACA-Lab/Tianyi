@@ -219,6 +219,7 @@ def main(
             "sdxl_instructpix2pix_768",
             "ip_adapter_instruct",
             "idm_vton",
+            "krea2_outfit_transfer",
             "cat_tryoff_flux",
             "klein_background_remove_lora",
             "klein_object_remove_lora",
@@ -301,6 +302,7 @@ def main(
             "klein_zoom_lora",
             "lcm_lora_ssd_1b",
             "sdxl_instructpix2pix_768",
+            "krea2_outfit_transfer",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
         pythonpath = (judge_pythonpaths or {}).get(args.model)

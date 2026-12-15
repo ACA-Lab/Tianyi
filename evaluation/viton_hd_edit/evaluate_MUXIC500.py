@@ -11,11 +11,13 @@ if __name__ == "__main__":
             "leffa",
             "kontext_tryon",
             "idm_vton",
+            "krea2_outfit_transfer",
         ),
         benchmark="viton_hd_edit",
         settings="viton.json",
         judge_pythonpaths={
             "idm_vton": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "krea2_outfit_transfer": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "fashn_vton_15": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "catvton_flux_beta": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "cat_tryoff_flux": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
