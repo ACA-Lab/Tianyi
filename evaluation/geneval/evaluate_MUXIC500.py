@@ -294,6 +294,7 @@ def main():
             "flux_synthetic_anime",
             "boreal_flux_dev",
             "sd35_chinese_line_art",
+            "openfree_flux_president_yoon",
             "hunyuanimage21",
             "ntower",
             "seawolf2357_flux_lora",
@@ -817,6 +818,7 @@ def evaluate(
     score_on_gpu = model in (
         "compass_flux_1",
         "flux_synthetic_anime",
+        "openfree_flux_president_yoon",
         "shakker_flux_add_details",
         "shakker_flux_antiblur",
         "ideogram_4_arcane_lora",

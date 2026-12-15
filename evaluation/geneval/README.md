@@ -3580,3 +3580,10 @@ uses the same negative prompt for every image and device seeds 42–141. The CPU
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_chinese_line_art
 ```
+
+[FLUX President Yoon LoRA on C500](../../tianyi/platforms/MUXI_C500/openfree_flux_president_yoon/README.md)
+uses 20 steps and guidance 3.5 at 512 × 512. The C500 detector scores all 100 images. GenEval averages the single-object and two-object accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_yoon
+```
