@@ -1205,3 +1205,10 @@ generates the [50-prompt set](fixtures50.json) with CPU seeds 42–91. VBench ch
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model mobilewan
 ```
+
+[HunyuanVideo on C500](../../tianyi/platforms/MUXI_C500/hunyuan_video_diffusers/README.md)
+uses the 15 original prompts and CPU seeds 42–56. VBench checks 61 frames per video at 15 fps and computes the mean of 16 dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video_diffusers
+```
