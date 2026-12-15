@@ -1242,3 +1242,12 @@ frames per clip and scores all 16 dimensions on C500. The macro mean was
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model text2video_zero_arcane
 ```
+
+[Remade Animal Documentary on C500](../../tianyi/platforms/MUXI_C500/remade_animal_documentary/README.md)
+uses the 15 fixed VBench prompts and seeds 42–56. Set `MUXI_RENDER_DEVICE`
+to one allocated render node. Each clip has 9 frames at 480 × 320 and 8 fps.
+The CPU scorer gives equal weight to all 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_animal_documentary
+```

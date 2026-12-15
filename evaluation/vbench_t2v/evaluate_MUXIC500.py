@@ -83,6 +83,7 @@ FRAMES = {
     "joyai_echo_native": 121,
     "joyai_echo_surgical": 33,
     "quantstack_ltx2_dev_q8": 33,
+    "remade_animal_documentary": 9,
     "remade_fire": 9,
     "remade_pov_driving": 29,
     "remade_pixar": 33,
@@ -301,6 +302,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "joyai_echo_native",
         "joyai_echo_surgical",
         "quantstack_ltx2_dev_q8",
+        "remade_animal_documentary",
         "remade_fire",
         "remade_pov_driving",
         "remade_pixar",
@@ -348,12 +350,15 @@ def evaluate_variant(model, output, score_only, variant=None):
         "zai_cogvideox_5b",
     }
     wan = model == "wan21_t2v_1_3b"
-    framewise_background = wan or model in METRICS
+    framewise_background = (
+        wan or model in METRICS or model == "remade_animal_documentary"
+    )
     options = {}
     if model in {
         "bernini_r_mlx_int4",
         "llm_grounded_video_diffusion",
         "mobilewan",
+        "remade_animal_documentary",
         "remade_fire",
         "remade_pov_driving",
         "zai_cogvideox_15_5b",
