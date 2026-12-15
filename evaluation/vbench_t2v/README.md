@@ -1305,3 +1305,12 @@ reports the mean across 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model damo_text_to_video
 ```
+
+[MagicTime on C500](../../tianyi/platforms/MUXI_C500/magictime/README.md)
+uses one render node selected by `MUXI_RENDER_DEVICE`. VBench evaluates
+15 clips of 16 frames each. The scene dimension runs on CPU, using the same
+generated clip as the C500 run. All 16 dimensions carry equal weight.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model magictime
+```

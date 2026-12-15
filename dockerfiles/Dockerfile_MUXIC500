@@ -4225,3 +4225,19 @@ RUN python3 -m pip install --no-cache-dir --target /opt/tianyi/inat-flowers/prep
         --extra-index-url https://download.pytorch.org/whl/cpu \
         torch==2.11.0+cpu torchvision==0.26.0+cpu clean-fid==0.1.35 \
         numpy==2.2.6 scipy==1.15.3 pillow==12.3.0
+
+ARG MAGICTIME_REVISION=3b8f6bdad9b02a96da828cde9d242267538faa8b
+COPY magictime/text-encoder.patch /tmp/magictime.patch
+RUN root=/opt/tianyi/magictime && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/PKU-YuanGroup/MagicTime/tar.gz/$MAGICTIME_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/utils' '*/sample_configs' '*/LICENSE*' \
+    && patch -p1 --fuzz=0 -d "$root" -i /tmp/magictime.patch \
+    && rm /tmp/magictime.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        ms-swift==2.0.0 modelscope==1.13.3 diffusers==0.11.1 transformers==4.38.2 \
+        tokenizers==0.15.2 huggingface-hub==0.25.2 peft==0.9.0 accelerate==0.28.0 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 decord==0.6.0 imageio==2.37.0 \
+        imageio-ffmpeg==0.6.0 absl-py==2.1.0 click==8.1.8 gast==0.5.4 nltk==3.9.1 \
+        rouge==1.0.1 simplejson==3.19.3 sortedcontainers==2.4.0 tensorboard==2.17.1 \
+        pandas==2.2.3 pytz==2025.2 tzdata==2025.2 joblib==1.5.3 httpx==0.28.1 \
+        httpcore==1.0.9 h11==0.16.0 anyio==4.15.1 exceptiongroup==1.3.1

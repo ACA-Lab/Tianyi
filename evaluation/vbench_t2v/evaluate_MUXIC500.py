@@ -95,6 +95,7 @@ FRAMES = {
     "ltx_video_0_9_1": 161,
     "ltxv_arcane_style": 41,
     "ltxv_wallace_gromit": 41,
+    "magictime": 16,
     "modelscope_damo_t2v_native": 16,
     "mobilewan": 17,
     "modelscope_text_to_video_legacy": 16,
@@ -452,7 +453,11 @@ def evaluate_variant(model, output, score_only, variant=None):
             *(["--framewise-background"] if framewise_background else []),
             *(["--exclude-color"] if model == "echoshot" else []),
             *(["--grit-device", "cpu"] if model == "nava" else []),
-            *(["--scene-device", "cpu"] if model == "kool_cogvideox_2b" else []),
+            *(
+                ["--scene-device", "cpu"]
+                if model in {"kool_cogvideox_2b", "magictime"}
+                else []
+            ),
             *(["--metric-name", metric] if metric else []),
         ],
         env=env,
