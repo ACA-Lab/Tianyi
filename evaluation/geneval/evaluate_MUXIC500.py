@@ -292,6 +292,7 @@ def main():
             "flux_paper_cutout_style",
             "compass_flux_1",
             "flux_synthetic_anime",
+            "boreal_flux_dev",
             "hunyuanimage21",
             "ntower",
             "seawolf2357_flux_lora",

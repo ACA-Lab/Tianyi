@@ -3566,3 +3566,10 @@ scores 100 images at 768 × 768 with the C500 detector. The 80 single-object and
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_synthetic_anime
 ```
+
+[Boreal FLUX Dev v0.4 on C500](../../tianyi/platforms/MUXI_C500/boreal_flux_dev/README.md)
+uses the first 100 prompts and generates one 512 × 512 image for each. The score averages the accuracies of the 80 single-object and 20 two-object prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model boreal_flux_dev
+```
