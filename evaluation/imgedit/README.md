@@ -1243,3 +1243,12 @@ and **0.842** on A100. Both means include responses flagged for score order
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model joyai_image_edit_native
 ```
+
+[OneReward FP8 on C500](../../tianyi/platforms/MUXI_C500/onereward_fp8/README.md)
+edits each of the 50 source images with a full white mask, 50 steps and
+true CFG 4. Both platforms scored 2.45/5 (0.49). The means include responses
+flagged for score order (18 on C500 and 14 on A100).
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model onereward_fp8
+```

@@ -4176,3 +4176,12 @@ RUN . /tmp/model-sources.env \
     && sed -i -e '/image = self.vae.decode(/i\                self.transformer.cpu()' \
         -e '/image = self.vae.decode(/i\                torch.cuda.empty_cache()' "$root/src/modules/models/pipeline.py" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" loguru==0.7.3
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/onereward \
+    && raw="https://raw.githubusercontent.com/bytedance/OneReward/$ONEREWARD_REV" \
+    && mkdir -p "$root/src" \
+    && curl -fsSL "$raw/src/pipeline_flux_fill_with_cfg.py" -o "$root/src/pipeline_flux_fill_with_cfg.py" \
+    && curl -fsSL "$raw/LICENSE" -o "$root/LICENSE" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" peft==0.21.0
