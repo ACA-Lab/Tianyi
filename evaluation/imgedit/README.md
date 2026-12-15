@@ -1093,3 +1093,10 @@ uses the 50 restoration instructions and unmodified source photos for both gener
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model photo_restore_kontext
 ```
+
+[Relighting Kontext LoRA v3 on C500](../../tianyi/platforms/MUXI_C500/relighting_kontext_lora_v3/README.md)
+uses a 512×512 center crop for inference and the original image for scoring.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model relighting_kontext_lora_v3
+```
