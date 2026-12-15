@@ -162,6 +162,7 @@ def main():
             "deci_diffusion_v1",
             "tempest_v0_1",
             "shuttle_31_aesthetic",
+            "pixelwave_flux_dev_03",
             "pattern_diffusion",
             "proteus_v0_1",
             "proteus_v0_2",

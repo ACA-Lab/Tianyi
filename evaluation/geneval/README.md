@@ -3732,3 +3732,11 @@ on CPU and averages the two category accuracies. C500 scored 0.78125 and A100 sc
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shuttle_31_aesthetic
 ```
+
+[PixelWave FLUX.1-dev 03 on C500](../../tianyi/platforms/MUXI_C500/pixelwave_flux_dev_03/README.md)
+uses 30 steps, guidance 3.5 and CPU seeds 42–141. GenEval runs the detector
+on CPU and averages the two category accuracies. Both platforms scored 0.91875 and agreed on all 100 images.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixelwave_flux_dev_03
+```
