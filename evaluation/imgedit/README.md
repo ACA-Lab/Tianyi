@@ -798,3 +798,10 @@ masks the full frame in green for all 50 samples. The judge sees each original s
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_green_screen_inpainting
 ```
+
+[Qwen Image Edit Multiple Angles on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_multiple_angles/README.md)
+uses 50 ImgEdit samples and CPU seeds 42–91. The runner passes the original RGB image and instruction to the model without resizing the input.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_multiple_angles
+```
