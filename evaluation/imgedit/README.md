@@ -1226,3 +1226,10 @@ keeps the original image sizes, including the 3840 × 2160 input. Set `MUXI_REND
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model instruct_pix2pix
 ```
+
+[Qwen Image Edit 2511 Lightning (4 steps) on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_lightning_4step/README.md)
+runs the four-step BF16 adapter on 50 single-image edits. Set `MUXI_RENDER_DEVICE` to the allocated render node.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_lightning_4step
+```
