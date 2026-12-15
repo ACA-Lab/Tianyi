@@ -24,6 +24,7 @@ def main():
             "calcuis_ltxv_097_distilled_bf16",
             "chronoedit_14b_q3_k_s",
             "cogvideox_camera_motion",
+            "cogvideox_fun_2b_inp",
             "cosmos_7b_video2world_fp8",
             "diffusion_as_shader",
             "fancyvideo_i2v",
@@ -240,6 +241,7 @@ def main():
         "wan22_i2v_orbit_shot",
         "wan22_scat_i2v",
         "wan22_sprite_animation",
+        "cogvideox_fun_2b_inp",
         "wan22_fun_5b_control",
         "wan22_ti2v_5b_turbo_q3_k_l",
     }

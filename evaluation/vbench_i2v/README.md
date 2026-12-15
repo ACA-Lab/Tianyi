@@ -1125,3 +1125,10 @@ pairs the same pose clip with each of the 15 reference images. Generation uses d
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_fun_5b_control
 ```
+
+[CogVideoX-Fun 2B InP on C500](../../tianyi/platforms/MUXI_C500/cogvideox_fun_2b_inp/README.md)
+uses the 15 reference images as first frames and device seeds 42–56. VBench scores each 49-frame clip on CPU and includes camera motion in the ten-dimension mean.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model cogvideox_fun_2b_inp
+```
