@@ -4300,17 +4300,22 @@ RUN g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mavx512f -mavx512dq -ffp-contract
     /tmp/phantom-wan-muxic500.cpp -o /opt/tianyi/phantom-wan.so \
     && rm /tmp/phantom-wan-muxic500.cpp
 
-COPY video-sources.env turbowan22-muxic500.patch /tmp/
+COPY video-sources.env turbowan22-muxic500.patch turbowan13-torch26.patch turbowan13-muxic500.patch /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/turbodiffusion && mkdir -p "$root/src" \
     && curl -fsSL --retry 3 "https://codeload.github.com/thu-ml/TurboDiffusion/tar.gz/$TURBODIFFUSION_REVISION" \
         | tar -xz -C "$root/src" --strip-components=1 --wildcards --no-wildcards-match-slash '*/LICENSE' '*/turbodiffusion' \
+    && small=/opt/tianyi/turbowan13 && mkdir -p "$small/turbodiffusion" \
+    && cp -a "$root/src/turbodiffusion/rcm" "$root/src/turbodiffusion/SLA" "$small/turbodiffusion/" \
+    && patch --fuzz=0 -p1 -d "$small" < /tmp/turbowan13-torch26.patch \
+    && patch --fuzz=0 -p1 -d "$small" < /tmp/turbowan13-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$small/deps" einops==0.8.2 sentencepiece==0.2.2 \
     && patch --fuzz=0 -p1 -d "$root/src" < /tmp/turbowan22-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         boto3==1.43.98 botocore==1.43.98 jmespath==1.1.0 s3transfer==0.19.2 \
         ftfy==6.3.1 wcwidth==0.2.13 imageio==2.37.4 imageio-ffmpeg==0.6.0 \
         loguru==0.7.2 nvidia-ml-py==12.560.30 termcolor==2.5.0 \
-    && rm /tmp/video-sources.env /tmp/turbowan22-muxic500.patch
+    && rm /tmp/video-sources.env /tmp/turbowan22-muxic500.patch /tmp/turbowan13-torch26.patch /tmp/turbowan13-muxic500.patch
 
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \

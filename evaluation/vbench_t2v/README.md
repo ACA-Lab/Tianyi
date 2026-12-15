@@ -1397,3 +1397,11 @@ on CPU and averages all 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model turbowan21_14b_480p
 ```
+
+[TurboWan 2.1 1.3B on C500](../../tianyi/platforms/MUXI_C500/turbowan21_13b_480p/README.md)
+uses 15 prompts and seeds 42–56. VBench scores the 33-frame clips
+on CPU and averages all 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model turbowan21_13b_480p
+```
