@@ -777,3 +777,10 @@ uses 50 ImgEdit samples and CPU seeds 42–91. The runner resizes the RGB source
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model peteromallet_qwen_edit_inscene
 ```
+
+[Qwen Image Edit Anything to Real Characters on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_real_characters/README.md)
+uses 50 ImgEdit samples and CPU seeds 42–91. The runner resizes the image to 512 × 512 and adds the prefix `transform the image to realistic photograph` for generation only.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_real_characters
+```
