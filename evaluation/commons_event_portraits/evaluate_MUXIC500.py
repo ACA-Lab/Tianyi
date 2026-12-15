@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("ncsnpp_ffhq_256", "neon_edm_ffhq", "r3gan_ffhq64"),
+        choices=("ncsnpp_ffhq_256", "neon_edm_ffhq", "r3gan_ffhq64", "r3gan_ffhq256"),
         default="r3gan_ffhq64",
     )
     parser.add_argument("--output-dir", type=Path)
