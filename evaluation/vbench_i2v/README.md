@@ -1110,3 +1110,11 @@ for run in vbench-i2v15 vbench-i2v15-muxic500; do
         python -m evaluation.vbench_i2v._score --device cpu --expected-frames 97
 done
 ```
+
+### I2VGen-XL on MetaX C500
+
+[I2VGen-XL](../../tianyi/platforms/MUXI_C500/i2vgen_xl/README.md) resizes each of the 15 RGB inputs to 448 × 256 with bicubic interpolation. The C500 evaluation generates 16 frames per input at 8 fps and scores all ten VBench I2V dimensions on the CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model i2vgen_xl
+```

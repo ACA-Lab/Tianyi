@@ -31,6 +31,7 @@ def main():
             "hunyuan_video15_720p_i2v_q4_k_s",
             "hunyuanworld_voyager",
             "hunyuan_video_i2v_q4_1",
+            "i2vgen_xl",
             "lingbot_13b_comfy",
             "lingbot_world_v2_causal_fast_diffusers",
             "lingbot_world_v2_comfy",
@@ -183,6 +184,7 @@ def main():
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
         "allegro_ti2v",
         "ati",
+        "i2vgen_xl",
         "calcuis_ltxv_097_distilled_bf16",
         "diffusion_as_shader",
         "hunyuan_video15_720p_i2v_q4_k_s",
