@@ -69,6 +69,7 @@ FRAMES = {
     "krea_realtime_video": 105,
     "ltx_2_19b": 121,
     "ltx23_90s_animation": 17,
+    "ltx23_distilled_nvfp4": 33,
     "ltx23_dev_fp8": 121,
     "ltx23_dev_gguf": 33,
     "ltx23_fantasy_realism": 17,
@@ -201,6 +202,7 @@ METRICS = {
     "hyv_reward": "vbench_macro_mean_16",
     "krea_realtime_video": "vbench_macro_mean_16",
     "ltx_2_19b": "vbench_macro_mean_16",
+    "ltx23_distilled_nvfp4": "vbench_macro_mean_16_proxy_15prompts_1video_each",
     "ltx23_dev_fp8": "vbench_macro_mean_16dims_T2V_proxy_15prompts_121f_960x544_15step",
     "ltx23_mlx_fp16_cuda": "vbench_macro_mean_16",
     "ltx23_transition_lora": "vbench_macro_mean_16dims_T2V_proxy_15prompts_25f_576x320_8step",
@@ -308,6 +310,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "krea_realtime_video",
         "ltx_2_19b",
         "ltx23_90s_animation",
+        "ltx23_distilled_nvfp4",
         "ltx23_dev_fp8",
         "ltx23_dev_gguf",
         "ltx23_fantasy_realism",
@@ -446,6 +449,8 @@ def evaluate_variant(model, output, score_only, variant=None):
     env["TIANYI_MUXI_PYTHONPATH"] = (
         "/opt/tianyi/vbench-runtime/lib/python3.10/site-packages"
     )
+    if model == "ltx23_distilled_nvfp4":
+        env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     if dimensions := options.get("vbench_assigned_dimensions"):
         subprocess.run(
             [

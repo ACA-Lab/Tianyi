@@ -1363,3 +1363,12 @@ starts a fresh ComfyUI process. The CPU evaluator averages 16 dimensions.
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model scrappy_pixar_toon
 ```
+
+[LTX-2.3 Distilled NVFP4 on C500](../../tianyi/platforms/MUXI_C500/ltx23_distilled_nvfp4/README.md)
+generates one 33-frame clip for each of the 15 prompts. Set
+`MUXI_RENDER_DEVICE` to the assigned render node. The CPU evaluator
+averages 16 video dimensions and excludes the audio stream.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_distilled_nvfp4
+```
