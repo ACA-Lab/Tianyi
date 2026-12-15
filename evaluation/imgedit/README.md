@@ -756,3 +756,10 @@ uses the 50 original ImgEdit inputs without adding highlights. Generation uses a
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_object_remove_lora
 ```
+
+[Klein 4B Zoom LoRA on C500](../../tianyi/platforms/MUXI_C500/klein_zoom_lora/README.md)
+uses the 50 original ImgEdit inputs without adding highlights. Generation uses a Lanczos thumbnail within 512 × 512 and the prefix `Zoom into the red highlighted area`. The judge receives the original image and instruction.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_zoom_lora
+```
