@@ -1086,3 +1086,10 @@ uses a 1536×1024 input crop and scores the 768×512 output against the original
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model youtube_thumbnails_kontext_lora
 ```
+
+[Photo Restore Kontext on C500](../../tianyi/platforms/MUXI_C500/photo_restore_kontext/README.md)
+uses the 50 restoration instructions and unmodified source photos for both generation and scoring.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model photo_restore_kontext
+```
