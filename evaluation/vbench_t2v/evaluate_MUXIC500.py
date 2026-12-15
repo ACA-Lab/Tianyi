@@ -136,6 +136,7 @@ FRAMES = {
     "ultrawan_1k": 81,
     "ursa_06b_fsq320": 49,
     "ursa_17b_fsq320": 49,
+    "vantage_ltx2_dev_q4": 33,
     "vantage_ltx23_dev_q4": 33,
     "vdo_animov_512x": 8,
     "videocrafter2": 16,
@@ -237,6 +238,7 @@ METRICS = {
     "text2video_zero_avatar": "vbench_macro_mean_16",
     "text2video_zero_arcane": "vbench_macro_mean_16",
     "tuneavideo_df_bear_guitar": "vbench_macro_mean_16",
+    "vantage_ltx2_dev_q4": "vbench_t2av_macro_mean_16_15prompt_proxy",
     "vantage_ltx23_dev_q4": "vbench_t2av_macro_mean_16_15prompt_proxy",
     "vdo_animov_512x": "vbench_macro_mean_16",
     "videocrafter2": "vbench_macro_mean_16",
@@ -359,6 +361,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "ultrawan_1k",
         "ursa_06b_fsq320",
         "ursa_17b_fsq320",
+        "vantage_ltx2_dev_q4",
         "vantage_ltx23_dev_q4",
         "vdo_animov_512x",
         "videocrafter2",
@@ -451,6 +454,8 @@ def evaluate_variant(model, output, score_only, variant=None):
     )
     if model == "ltx23_distilled_nvfp4":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
+    elif model == "vantage_ltx2_dev_q4":
+        env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     if dimensions := options.get("vbench_assigned_dimensions"):
         subprocess.run(
             [

@@ -1372,3 +1372,12 @@ averages 16 video dimensions and excludes the audio stream.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_distilled_nvfp4
 ```
+
+[Vantage LTX-2 Dev Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/vantage_ltx2_dev_q4/README.md)
+uses the 15 fixed text prompts and seeds 42–56. Set `MUXI_RENDER_DEVICE`
+to the assigned render node. The CPU evaluator scores 33 frames per
+clip across 16 video dimensions. Audio is excluded from the mean.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model vantage_ltx2_dev_q4
+```
