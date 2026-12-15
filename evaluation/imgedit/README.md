@@ -995,3 +995,10 @@ applies the portrait crop before each edit and scores the result against the ori
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model realism_detailer_kontext_lora
 ```
+
+[Light Fix Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/light_fix_kontext_lora/README.md)
+fits each source to 512×512 and runs 20 steps per edit.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model light_fix_kontext_lora
+```
