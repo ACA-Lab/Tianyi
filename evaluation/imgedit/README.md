@@ -1406,3 +1406,11 @@ The 50 edits scored **0.766** on C500 and **0.754** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_white_film_to_material
 ```
+
+[QuantStack Qwen-Image-Edit GGUF on C500](../../tianyi/platforms/MUXI_C500/quantstack_qwen_image_edit_gguf/README.md)
+uses the original RGB images, 20 Euler steps, CFG 4 and CPU seeds 42–91.
+The 50 edits scored **0.746** on C500 and **0.764** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantstack_qwen_image_edit_gguf
+```
