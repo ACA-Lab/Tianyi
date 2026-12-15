@@ -163,6 +163,7 @@ def main():
             "tempest_v0_1",
             "shuttle_31_aesthetic",
             "pixelwave_flux_dev_03",
+            "all_in_one_pixel_model",
             "pattern_diffusion",
             "proteus_v0_1",
             "proteus_v0_2",
@@ -831,7 +832,7 @@ def evaluate(
                 [launcher, "--requests", f"/outputs/{name}"], env=env, check=True
             )
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
-    if model == "pattern_diffusion":
+    if model in ("all_in_one_pixel_model", "pattern_diffusion"):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     elif model == "proteus_v0_1":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
