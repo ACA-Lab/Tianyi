@@ -1177,3 +1177,10 @@ uses the A100-compatible random number generator on C500 with seeds 42 through 9
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model runware_qwen_image_edit
 ```
+
+[Qwen Edit 2509 Upscale LoRA on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2509_upscale_lora/README.md)
+uses the same two enhancement LoRAs and Lightning adapter for all 50 edits.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2509_upscale_lora
+```
