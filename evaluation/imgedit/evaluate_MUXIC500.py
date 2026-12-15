@@ -71,6 +71,7 @@ def main(
         "edit_r1_qwen_2509",
         "joyai_image_edit",
         "qwen_edit_2511_real_characters",
+        "joyai_image_edit_native",
         "qwen_edit_2511_lightning_4step",
         "instruct_pix2pix",
         "flux2_multi_angles_v2",
@@ -295,6 +296,7 @@ def main(
             "edit_r1_qwen_2509",
             "joyai_image_edit",
             "qwen_edit_2511_real_characters",
+            "joyai_image_edit_native",
             "qwen_edit_2511_lightning_4step",
             "instruct_pix2pix",
             "flux2_multi_angles_v2",
@@ -473,6 +475,8 @@ def main(
             "krea2_outfit_transfer",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
+        elif args.model == "joyai_image_edit_native":
+            env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
             env["TIANYI_MUXI_PYTHONPATH"] = pythonpath
@@ -553,6 +557,7 @@ if __name__ == "__main__":
             "edit_r1_qwen_2509": "/opt/tianyi/imgedit-judge",
             "joyai_image_edit": "/opt/tianyi/imgedit-judge",
             "qwen_edit_2511_real_characters": "/opt/tianyi/imgedit-judge",
+            "joyai_image_edit_native": "/opt/tianyi/imgedit-judge",
             "qwen_edit_2511_lightning_4step": "/opt/tianyi/imgedit-judge",
             "instruct_pix2pix": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_multi_angles_v2": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

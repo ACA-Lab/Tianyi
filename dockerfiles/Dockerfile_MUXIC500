@@ -4163,3 +4163,16 @@ RUN root=/opt/tianyi/longlive-rag \
         av==13.1.0 diffusers==0.31.0 ftfy==6.3.1 wcwidth==0.2.13 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 typing-extensions==4.12.2 \
         pydantic==2.10.6 pydantic-core==2.27.2 annotated-types==0.7.0
+
+# JoyAI uses one C500. Release the denoiser before the full-resolution VAE decode.
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/joyai-image && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/jd-opensource/JoyAI-Image/tar.gz/$JOYAI_NATIVE_SOURCE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/inference.py' '*/src' '*/LICENSE' \
+    && curl -fsSL "https://huggingface.co/jdopensource/JoyAI-Image-Edit/resolve/$JOYAI_NATIVE_CONFIG_REVISION/infer_config.py" -o "$root/infer_config.py" \
+    && sed -i '1i import os' "$root/infer_config.py" \
+    && sed -i 's/Path(__file__).resolve().parent/Path(os.environ["JOYAI_CHECKPOINT"])/' "$root/infer_config.py" \
+    && sed -i -e '/image = self.vae.decode(/i\                self.transformer.cpu()' \
+        -e '/image = self.vae.decode(/i\                torch.cuda.empty_cache()' "$root/src/modules/models/pipeline.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" loguru==0.7.3

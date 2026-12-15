@@ -1233,3 +1233,13 @@ runs the four-step BF16 adapter on 50 single-image edits. Set `MUXI_RENDER_DEVIC
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_lightning_4step
 ```
+
+[JoyAI-Image-Edit (native) on C500](../../tianyi/platforms/MUXI_C500/joyai_image_edit_native/README.md)
+uses 50 edits with the native BF16 checkpoint, a base size of 1024, 50 steps
+and guidance 4.0. The three Judge scores per image gave **0.806** on C500
+and **0.842** on A100. Both means include responses flagged for score order
+(15 on C500 and 13 on A100).
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model joyai_image_edit_native
+```
