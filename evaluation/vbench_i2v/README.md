@@ -1118,3 +1118,10 @@ done
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model i2vgen_xl
 ```
+
+[Wan2.2 Fun 5B Control on C500](../../tianyi/platforms/MUXI_C500/wan22_fun_5b_control/README.md)
+pairs the same pose clip with each of the 15 reference images. Generation uses device seeds 42–56. VBench scores the 121-frame clips on CPU across ten dimensions.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_fun_5b_control
+```

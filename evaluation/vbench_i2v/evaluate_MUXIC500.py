@@ -124,6 +124,7 @@ def main():
             "wan21_lightx2v_720p_step_cfg_distill",
             "wan21_native_vace_1_3b",
             "wan21_vace_1_3b_q4_k_m_repaired",
+            "wan22_fun_5b_control",
             "wan22_fun_a14b_control",
             "wan22_bernini_fp8",
             "wan22_fun_a14b_inp",
@@ -239,6 +240,7 @@ def main():
         "wan22_i2v_orbit_shot",
         "wan22_scat_i2v",
         "wan22_sprite_animation",
+        "wan22_fun_5b_control",
         "wan22_ti2v_5b_turbo_q3_k_l",
     }
     runner = ROOT / "scripts/run_muxic500.sh"
