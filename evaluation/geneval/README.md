@@ -1283,6 +1283,19 @@ LittleStepMix v1 uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model little_step_mix_v1
 ~~~
 
+[Shakker FLUX Union Pro Canny](../../tianyi/platforms/MUXI_C500/shakker_flux_union_canny/README.md)
+derives Canny edges from the matched COCO references and runs 24 steps.
+Requests 0, 1, 50 and 51 use sequential CPU offload. The other requests
+use model CPU offload. Each group runs in a separate process so the first
+pipeline releases its weights before the next one loads. Omit `--full` for
+the first 100 prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_union_canny --full
+```
+
+For a [paired A100 run](#full-coco-comparison-on-a100), use `a100-cu124-py310` with the same 24-step entry point.
+
 XLabs FLUX ControlNet Depth v3 uses the matched COCO references with
 DPT Hybrid MiDaS to estimate depth at inference time.
 [XLabs Depth inference](../../tianyi/platforms/MUXI_C500/xlabs_flux_controlnet_depth_v3/README.md)
@@ -2439,6 +2452,7 @@ model and profile, then run the same inference module on the 553 inputs.
 | Model | A100 profile |
 | --- | --- |
 | `ip_composition_adapter_sdxl` | `a100-cu124-py310` |
+| `shakker_flux_union_canny` | `a100-cu124-py310` |
 | `control_lora_depth_128_sdxl` | `a100-cu124-ltx` |
 | `t2i_adapter_pidinet_sdxl` | `a100-cu124-pidinet` |
 
@@ -2451,8 +2465,15 @@ mkdir "$base/geneval553"
   cd "$base/c500/geneval553" || exit 1
   cp -R --parents requests.jsonl references images/*/metadata.jsonl "$base/geneval553/"
 )
-TIANYI_OUTPUT_DIR="$base/geneval553" bash scripts/run_a100.sh "$profile" \
-  python3 -m "tianyi.platforms.MUXI_C500.$model.infer" --requests /outputs/requests.jsonl
+requests=(requests.jsonl)
+if [[ "$model" == shakker_flux_union_canny ]]; then
+  requests=(requests-model.jsonl requests-sequential.jsonl)
+  cp "$base/c500/geneval553/"requests-{model,sequential}.jsonl "$base/geneval553/"
+fi
+for file in "${requests[@]}"; do
+  TIANYI_OUTPUT_DIR="$base/geneval553" bash scripts/run_a100.sh "$profile" \
+    python3 -m "tianyi.platforms.MUXI_C500.$model.infer" --requests "/outputs/$file"
+done
 ```
 
 Score both runs on A100. Each `geneval_metrics.json` reports the six

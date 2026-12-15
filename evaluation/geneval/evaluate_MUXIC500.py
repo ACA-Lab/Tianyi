@@ -22,6 +22,7 @@ COCO_REFERENCES = {
     "t2i_adapter_pidinet_sdxl": FULL_COCO,
     "mistoline_sdxl": "coco_val2014.jsonl",
     "sd35_large_canny": "coco_val2014.jsonl",
+    "shakker_flux_union_canny": FULL_COCO,
     "xinsir_depth_sdxl": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_canny_v3": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_depth_v3": "coco_val2014.jsonl",
@@ -543,6 +544,7 @@ def main():
             "shakker_flux_creative_template",
             "shakker_flux_dark_fantasy",
             "shakker_flux_live_3d",
+            "shakker_flux_union_canny",
             "shakker_flux_vector_journey",
             "shakker_lumatales",
             "simple_vector_flux",
@@ -702,6 +704,18 @@ def main():
 
 
 def request_files(model, output):
+    if model == "shakker_flux_union_canny":
+        # Release the model before loading the pipeline with a different offload mode.
+        batches = {"model": [], "sequential": []}
+        for line in (output / "requests.jsonl").read_text().splitlines(keepends=True):
+            mode = json.loads(line).get("offload", "model")
+            batches[mode].append(line)
+        for mode, lines in batches.items():
+            part = output / f"requests-{mode}.jsonl"
+            part.write_text("".join(lines))
+            yield part.name
+        return
+
     if model != "sd35_large_canny":
         yield "requests.jsonl"
         return
@@ -751,7 +765,7 @@ def evaluate(
         )
     if not score_only:
         launcher = ROOT / "tianyi/platforms/MUXI_C500" / model / "run.sh"
-        overrides = None
+        overrides = config.get("geneval_request_overrides")
         if model == "nunchaku_z_image_turbo":
             noise = output / "a100-noise"
             if not all((noise / f"{42 + i}.pt").is_file() for i in range(count)):
