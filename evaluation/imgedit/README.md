@@ -955,3 +955,12 @@ use 20 steps and guidance 3.5. The normalized mean was 0.470 on C500 and
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model omniconsistency
 ```
+
+[DreamOmni2 on C500](../../tianyi/platforms/MUXI_C500/dreamomni2/README.md)
+rewrites each instruction before sampling with 30 steps and guidance 3.5.
+ImgEdit Judge scores the original instruction and image pair. The normalized
+mean over 50 edits was 0.698 on C500 and 0.726 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dreamomni2
+```

@@ -859,6 +859,15 @@ RUN root=/opt/tianyi/omniconsistency \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         transformers==4.49.0 tokenizers==0.21.4 peft==0.14.0 einops==0.8.1 easydict==1.13
 
+ARG DREAMOMNI2_REVISION=b0b98e03bfc95c2bf0f27a5f9ca33d9b16a525b5
+RUN root=/opt/tianyi/dreamomni2 \
+    && mkdir -p "$root" \
+    && source="DreamOmni2-$DREAMOMNI2_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/dvlab-research/DreamOmni2/tar.gz/$DREAMOMNI2_REVISION" -o /tmp/dreamomni2.tgz \
+    && tar -xzf /tmp/dreamomni2.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/dreamomni2" "$source/utils/vprocess.py" \
+    && rm /tmp/dreamomni2.tgz
+
 COPY krea2-muxic500.patch /tmp/
 RUN root=/opt/tianyi/krea2-diffsynth \
     && mkdir -p "$root" \
