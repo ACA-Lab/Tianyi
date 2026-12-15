@@ -1051,3 +1051,10 @@ resizes the 50 RGB inputs to 512×512 without drawing extra annotations.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_zoom_master
 ```
+
+[Qwen Edit 2511 Anime on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_2511_anime/README.md)
+uses the slow image processor from Transformers 4.51.3 for ImgEdit Judge.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_2511_anime
+```
