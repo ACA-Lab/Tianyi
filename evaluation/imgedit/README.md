@@ -1156,3 +1156,10 @@ passes the full RGB image to the pipeline and runs 8 steps with guidance 1.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model longcat_image_edit_turbo
 ```
+
+[FLUX.2 Klein Real Characters on C500](../../tianyi/platforms/MUXI_C500/klein_real_characters/README.md)
+uses one source image per edit and a CPU generator with seeds 42 through 91.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_real_characters
+```
