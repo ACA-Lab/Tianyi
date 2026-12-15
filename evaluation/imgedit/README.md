@@ -946,3 +946,12 @@ The normalized mean over 50 edits was 0.672 on C500 and 0.690 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model step1x_edit_i1258
 ```
+
+[OmniConsistency on C500](../../tianyi/platforms/MUXI_C500/omniconsistency/README.md)
+keeps the oil painting LoRA active for all 50 instructions. Both platforms
+use 20 steps and guidance 3.5. The normalized mean was 0.470 on C500 and
+0.468 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model omniconsistency
+```

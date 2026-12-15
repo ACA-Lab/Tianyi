@@ -850,6 +850,15 @@ RUN . /tmp/model-sources.env \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         einops==0.8.1 qwen-vl-utils==0.0.10 safetensors==0.4.5 pillow==11.1.0
 
+ARG OMNICONSISTENCY_REVISION=7ee629131893377916454ca2bfa0e0e6297cdf90
+RUN root=/opt/tianyi/omniconsistency \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/showlab/OmniConsistency/tar.gz/$OMNICONSISTENCY_REVISION" -o /tmp/omniconsistency.tgz \
+    && tar -xzf /tmp/omniconsistency.tgz -C "$root" --strip-components=1 "OmniConsistency-$OMNICONSISTENCY_REVISION/src_inference" \
+    && rm /tmp/omniconsistency.tgz \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        transformers==4.49.0 tokenizers==0.21.4 peft==0.14.0 einops==0.8.1 easydict==1.13
+
 COPY krea2-muxic500.patch /tmp/
 RUN root=/opt/tianyi/krea2-diffsynth \
     && mkdir -p "$root" \
