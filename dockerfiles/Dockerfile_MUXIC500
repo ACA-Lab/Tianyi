@@ -3973,3 +3973,7 @@ RUN root=/opt/tianyi/causvid \
     && rm /tmp/causvid.tgz \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 easydict==1.13 ftfy==6.3.1 wcwidth==0.8.3
+
+RUN root=/opt/tianyi/ltx097-pose \
+    && cp -al /opt/ComfyUI-0.37 "$root" \
+    && ln -s /opt/tianyi/ltx097-depth-nodes/LTXVideo "$root/custom_nodes/LTXVideo"
