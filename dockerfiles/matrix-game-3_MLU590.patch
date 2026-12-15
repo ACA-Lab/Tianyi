@@ -1,0 +1,226 @@
+--- a/generate.py
++++ b/generate.py
+@@ -7,0 +8,6 @@
++import torch_mlu
++
++torch.set_float32_matmul_precision("highest")
++torch.backends.mlu.matmul.allow_tf32 = False
++torch.backends.mlu.custom.allow_tf32 = False
++torch.backends.cnnl.allow_tf32 = True
+@@ -98,0 +105 @@
++    torch.mlu.set_device(local_rank)
+@@ -183 +190 @@
+-    torch.cuda.synchronize()
++    torch.mlu.synchronize()
+--- a/pipeline/inference_pipeline.py
++++ b/pipeline/inference_pipeline.py
+@@ -75 +75 @@
+-        self.device = torch.device(f"cuda:{device_id}")
++        self.device = torch.device(f"mlu:{device_id}")
+--- a/pipeline/vae_config.py
++++ b/pipeline/vae_config.py
+@@ -48 +48 @@
+-    device = torch.device(f"cuda:{device_id}")
++    device = torch.device(f"mlu:{device_id}")
+--- a/utils/misc.py
++++ b/utils/misc.py
+@@ -19 +19 @@
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed_all(seed)
+--- a/wan/configs/__init__.py
++++ b/wan/configs/__init__.py
+@@ -13,0 +14 @@
++    '512*896': 512 * 896,
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -12 +12 @@
+-from .attention import flash_attention
++from .attention import attention as flash_attention
+@@ -13,0 +14 @@
++from tianyi.platforms.MLU_590.matrix_game_3.int8 import project_int8
+@@ -74,20 +75,8 @@
+-        verify_mode = getattr(self, 'verify_mode', False)
+-
+-        if triton_kernels is None:
+-            if not hasattr(self, '_warned_no_triton'):
+-                print("CRITICAL WARNING: Triton kernels NOT found! Falling back to slow BF16 emulation.")
+-                self._warned_no_triton = True
+-            target_dtype = x.dtype if x.dtype != torch.int8 else torch.bfloat16
+-            x_bf16 = x.to(target_dtype)
+-            w_bf16 = (self.weight_int8.to(target_dtype) *
+-                      self.weight_scales.view(-1, 1).to(target_dtype))
+-            b_bf16 = self.bias.to(target_dtype) if self.bias is not None else None
+-            return torch_F.linear(x_bf16, w_bf16, b_bf16).to(orig_dtype)
+-
+-        if self.in_features < 16:
+-            target_dtype = x.dtype if x.dtype != torch.int8 else torch.bfloat16
+-            x_bf16 = x.to(target_dtype)
+-            w_bf16 = (self.weight_int8.to(target_dtype) *
+-                      self.weight_scales.view(-1, 1).to(target_dtype))
+-            b_bf16 = self.bias.to(target_dtype) if self.bias is not None else None
+-            return torch_F.linear(x_bf16, w_bf16, b_bf16).to(orig_dtype)
++        if getattr(self, 'verify_mode', False):
++            raise RuntimeError("INT8 comparison mode requires the CUDA kernel")
++
++        if triton_kernels is None or self.in_features < 16:
++            raise RuntimeError("Author INT8 Triton is required for every quantized projection")
++        if (x.device.type != "mlu" or self.weight_int8.dtype != torch.int8
++                or self.weight_scales.dtype != torch.bfloat16):
++            raise RuntimeError("Unexpected INT8 projection placement or scales")
+@@ -114,6 +103,2 @@
+-        out = triton_kernels.int8_gemm_triton(
+-            x_int8,
+-            self.weight_int8,
+-            x_scales.view(-1),
+-            self.weight_scales.view(-1),
+-            output_dtype=torch.bfloat16
++        out = project_int8(
++            x_int8, self.weight_int8, x_scales.view(-1), self.weight_scales.view(-1),
+@@ -121,39 +105,0 @@
+-
+-        if verify_mode:
+-            with torch.no_grad():
+-                x_int8_f = x_int8.float()
+-                w_int8_f = self.weight_int8.t().float()
+-                acc_int32 = torch.matmul(x_int8_f, w_int8_f)
+-                out_simulated = acc_int32 * x_scales.view(-1, 1).float() * self.weight_scales.view(1, -1).float()
+-                out_simulated = out_simulated.to(torch.bfloat16)
+-                cos_sim_kernel = torch_F.cosine_similarity(out.flatten().float(), out_simulated.flatten().float(), dim=0, eps=1e-8).item()
+-
+-                w_bf16 = self.weight_int8.to(torch.bfloat16) * self.weight_scales.view(-1, 1).to(torch.bfloat16)
+-                out_bf16 = torch_F.linear(x_flat.to(torch.bfloat16), w_bf16)
+-                cos_sim_bf16 = torch_F.cosine_similarity(out.flatten().float(), out_bf16.flatten().float(), dim=0, eps=1e-8).item()
+-
+-                if not hasattr(Int8Linear, '_global_stats'):
+-                    Int8Linear._global_stats = {
+-                        'kernel_sims': [],
+-                        'bf16_sims': [],
+-                        'max_w': 0.0,
+-                        'max_x': 0.0,
+-                        'max_out': 0.0,
+-                        'low_sim_count': 0
+-                    }
+-                Int8Linear._global_stats['kernel_sims'].append(cos_sim_kernel)
+-                Int8Linear._global_stats['bf16_sims'].append(cos_sim_bf16)
+-
+-                if cos_sim_bf16 < 0.99:
+-                    Int8Linear._global_stats['low_sim_count'] += 1
+-
+-                w_max = self.weight_int8.abs().max().item()
+-                x_max = x_flat.abs().max().item()
+-                out_max = out.abs().max().item()
+-                Int8Linear._global_stats['max_w'] = max(Int8Linear._global_stats['max_w'], w_max)
+-                Int8Linear._global_stats['max_x'] = max(Int8Linear._global_stats['max_x'], x_max)
+-                Int8Linear._global_stats['max_out'] = max(Int8Linear._global_stats['max_out'], out_max)
+-
+-                threshold = 0.96
+-                if cos_sim_kernel < 0.99 or cos_sim_bf16 < threshold:
+-                    print(f"⚠️ [Quant Warning] Low Similarity! M={M} | KernelSim: {cos_sim_kernel:.4f} | BF16Sim: {cos_sim_bf16:.4f} | OutMax: {out_max:.4f} | WMax: {w_max:.4f} | XMax: {x_max:.4f}")
+@@ -232 +178,2 @@
+-    position = position.type(torch.float64)
++    device = position.device
++    position = position.to(device="cpu", dtype=torch.float64)
+@@ -237,4 +184,4 @@
+-    return x
+-
+-
+-@torch.amp.autocast('cuda', enabled=False)
++    return x.to(device=device, dtype=torch.float32)
++
++
++@torch.amp.autocast('mlu', enabled=False)
+@@ -251 +198,8 @@
+-@torch.amp.autocast('cuda', enabled=False)
++@torch.amp.autocast('mlu', enabled=False)
++def _real_rope_product(x, freqs):
++    real, imag = x.unbind(-1)
++    cos, sin = torch.view_as_real(freqs).to(device=x.device, dtype=torch.float32).unbind(-1)
++    return torch.stack((real * cos - imag * sin, real * sin + imag * cos), dim=-1).flatten(2)
++
++
++@torch.amp.autocast('mlu', enabled=False)
+@@ -258,2 +212,2 @@
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+-            seq_len, n, -1, 2))
++        x_i = x[i, :seq_len].to(torch.float32).reshape(
++            seq_len, n, -1, 2)
+@@ -266 +220 @@
+-        x_i = torch.view_as_real(x_i * freqs_i.to(x_i.dtype)).flatten(2)
++        x_i = _real_rope_product(x_i, freqs_i)
+@@ -271 +225 @@
+-@torch.amp.autocast('cuda', enabled=False)
++@torch.amp.autocast('mlu', enabled=False)
+@@ -288,2 +242,2 @@
+-        x_i = torch.view_as_complex(x[i, :seq_len].to(torch.float32).reshape(
+-            seq_len, n, -1, 2))
++        x_i = x[i, :seq_len].to(torch.float32).reshape(
++            seq_len, n, -1, 2)
+@@ -324 +278 @@
+-        x_i = torch.view_as_real(x_i * freqs_i.to(x_i.dtype)).flatten(2)
++        x_i = _real_rope_product(x_i, freqs_i)
+@@ -581 +535 @@
+-        with torch.amp.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -586 +540 @@
+-            with torch.amp.autocast('cuda', dtype=torch.float32):
++            with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -593 +547 @@
+-            with torch.amp.autocast('cuda', dtype=torch.float32):
++            with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -598 +552 @@
+-        with torch.amp.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -672 +626 @@
+-            with torch.amp.autocast('cuda', dtype=torch.float32):
++            with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -706 +660 @@
+-        with torch.amp.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+@@ -712 +666 @@
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+@@ -715 +669 @@
+-                torch.cuda.synchronize()
++                torch.mlu.synchronize()
+@@ -927,2 +881,2 @@
+-        if self.freqs.device != device:
+-            self.freqs = self.freqs.to(device)
++        if self.freqs.device.type != "cpu":
++            raise RuntimeError("RoPE tables must stay on CPU")
+@@ -959 +913 @@
+-        with torch.amp.autocast('cuda', dtype=torch.float32):
++        with torch.amp.autocast('mlu', dtype=torch.float32):
+--- a/wan/modules/posemb_layers.py
++++ b/wan/modules/posemb_layers.py
+@@ -47 +47 @@
+-        g = torch.linspace(a, b, n + 1, dtype=torch.float32, device=torch.cuda.current_device())[:n]
++        g = torch.linspace(a, b, n + 1, dtype=torch.float32, device=torch.device("mlu", torch.mlu.current_device()))[:n]
+@@ -267 +267 @@
+-        pos = torch.arange(pos, device=torch.cuda.current_device()).float()
++        pos = torch.arange(pos, device=torch.device("mlu", torch.mlu.current_device())).float()
+@@ -275 +275 @@
+-        theta ** (torch.arange(0, dim, 2, device=torch.cuda.current_device())[: (dim // 2)].float() / dim)
++        theta ** (torch.arange(0, dim, 2, device=torch.device("mlu", torch.mlu.current_device()))[: (dim // 2)].float() / dim)
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -476 +476 @@
+-        device=torch.cuda.current_device(),
++        device=torch.device("cpu"),
+--- a/wan/modules/vae2_2.py
++++ b/wan/modules/vae2_2.py
+@@ -4 +4,2 @@
+-torch._dynamo.config.recompile_limit = 1024
++if hasattr(torch._dynamo.config, "recompile_limit"):
++    torch._dynamo.config.recompile_limit = 1024
+@@ -1278 +1279 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -1284 +1285 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -1304 +1305 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()
+@@ -1311 +1312 @@
+-            torch.cuda.synchronize()
++            torch.mlu.synchronize()

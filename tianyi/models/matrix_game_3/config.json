@@ -1,0 +1,25 @@
+{
+  "checkpoint": {
+    "repo_id": "Skywork/Matrix-Game-3.0",
+    "revision": "382aa382a03cec057360755aa72c7735025770bb",
+    "allow_patterns": [
+      "base_distilled_model/config.json",
+      "base_distilled_model/diffusion_pytorch_model.safetensors",
+      "google/umt5-xxl/*",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "Wan2.2_VAE.pth",
+      "MG-LightVAE.pth"
+    ]
+  },
+  "sampling": {
+    "size": "512*896",
+    "num_iterations": 1,
+    "num_inference_steps": 3,
+    "sample_shift": 5.0,
+    "sample_guide_scale": 5.0,
+    "fa_version": 0,
+    "vae_type": "mg_lightvae",
+    "lightvae_pruning_rate": 0.5
+  },
+  "vbench_i2v_exclude_camera_motion": true
+}

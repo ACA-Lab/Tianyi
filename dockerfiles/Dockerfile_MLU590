@@ -4987,3 +4987,19 @@ RUN --mount=type=bind,source=magihuman-fp8-a100.patch,target=/tmp/magi-fp8.patch
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.56.2 tokenizers==0.22.1 pydantic-settings==2.16.3 python-dotenv==1.2.4 \
         typing-inspection==0.4.5 openai-whisper==20250625 unfoldNd==0.2.3
+
+ARG MATRIX_GAME_3_REVISION=f670ea99f8e3fe13a80bcd1d4238a267ee595b1d
+RUN --mount=type=bind,source=matrix-game-3_MLU590.patch,target=/tmp/matrix-game-3.patch \
+    root=/opt/tianyi/matrix-game-3 && mkdir -p "$root" \
+    && git init -q "$root" \
+    && git -C "$root" remote add origin https://github.com/SkyworkAI/Matrix-Game.git \
+    && git -C "$root" config extensions.partialClone origin \
+    && git -C "$root" sparse-checkout set --no-cone /Matrix-Game-3/LICENSE.txt /Matrix-Game-3/generate.py \
+        /Matrix-Game-3/assets/images/mouse.png /Matrix-Game-3/pipeline/ /Matrix-Game-3/utils/ /Matrix-Game-3/wan/ \
+    && git -C "$root" fetch --depth=1 --filter=blob:none origin "$MATRIX_GAME_3_REVISION" \
+    && git -C "$root" checkout --detach FETCH_HEAD \
+    && rm -r "$root/.git" \
+    && sed -i 's/[[:blank:]]*$//' "$root/Matrix-Game-3/wan/modules/model.py" \
+    && patch --fuzz=0 -p1 -d "$root/Matrix-Game-3" < /tmp/matrix-game-3.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.51.3 tokenizers==0.21.1 trimesh==4.4.9

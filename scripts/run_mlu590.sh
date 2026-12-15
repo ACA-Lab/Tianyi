@@ -17,6 +17,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hypermotion/deps:/workspace)
         shift
         ;;
+    --matrix-game-3)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            --entrypoint /torch/venv3/pytorch/bin/python3
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e WAN_VAE_SEGMENT_SIZE=4
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/matrix-game-3/deps:/workspace)
+        shift
+        ;;
     --dcm-hunyuan)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0

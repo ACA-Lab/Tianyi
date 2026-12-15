@@ -39,6 +39,9 @@ def main():
         runtime = "--vbench-i2v-native-warp"
         frames = settings["frames"]
         inference_args = settings["vbench_i2v_inference_args"]
+    elif args.model == "matrix_game_3":
+        runtime = "--vbench-i2v-disable-custom-tf32"
+        frames = 57
     elif args.model == "hy_omniweaving":
         runtime = "--vbench-i2v-clip"
     elif settings.get("vbench_i2v_cpu"):
