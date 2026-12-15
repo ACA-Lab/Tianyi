@@ -1124,3 +1124,10 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model nvidia_wan22_t2v_a14b
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model modelscope_text_to_video_legacy
 ```
+
+[KoolCogVideoX-2B on C500](../../tianyi/platforms/MUXI_C500/kool_cogvideox_2b/README.md)
+generates 15 clips with 49 frames each. VBench scores scene recognition on CPU and the other 15 dimensions on C500, then averages the 16 scores.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model kool_cogvideox_2b
+```

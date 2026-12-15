@@ -96,6 +96,7 @@ def main(*, configure=None):
     parser.add_argument("--expected-frames", type=int)
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--grit-device", choices=("cuda", "cpu"))
+    parser.add_argument("--scene-device", choices=("cuda", "cpu"))
     parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--framewise-background", action="store_true")
     parser.add_argument("--omit-undefined-color", action="store_true")
@@ -152,13 +153,12 @@ def main(*, configure=None):
         info = work / (dim + "_official_info.json")
         info.write_text(json.dumps(rows, indent=2) + "\n")
         dest = work / ("out_" + dim)
-        judge = VBench(
-            torch.device(args.grit_device or args.device)
-            if dim in GRIT
-            else args.device,
-            str(info),
-            str(dest),
-        )
+        device = args.device
+        if dim in GRIT:
+            device = torch.device(args.grit_device or args.device)
+        elif dim == "scene" and args.scene_device:
+            device = args.scene_device
+        judge = VBench(device, str(info), str(dest))
         try:
             judge.evaluate(
                 str(folder),
