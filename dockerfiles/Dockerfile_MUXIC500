@@ -4281,3 +4281,11 @@ RUN . /tmp/model-sources.env \
     && for file in inference_klein.py logc3.py LICENSE; do \
         curl -fsSL --retry 3 "$url/$file" -o "/opt/tianyi/lumipic/$file" || exit 1; \
     done
+
+ARG SD35_IPA_REVISION=1f5bb12aad717097f1d0ae884ec6c9394f775045
+RUN root=/opt/tianyi/sd35-ipa && mkdir -p "$root/models" \
+    && source="https://huggingface.co/InstantX/SD3.5-Large-IP-Adapter/resolve/$SD35_IPA_REVISION" \
+    && for file in pipeline_stable_diffusion_3_ipa.py models/__init__.py models/attention.py models/resampler.py models/transformer_sd3.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"

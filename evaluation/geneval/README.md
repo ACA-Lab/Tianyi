@@ -3693,3 +3693,14 @@ uses the first 100 prompts and the CPU evaluator. Place `a100-trig.npz` in
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_voice_crown_necklace
 ```
+
+[InstantX SD3.5 IP-Adapter on C500](../../tianyi/platforms/MUXI_C500/instantx_sd35_large_ip_adapter/README.md)
+uses the author's reference image for the first 100 prompts. Set the render
+node and prepare the lookup table as described in the inference guide.
+The GPU detector marked 75 of 80 single-object images and 11 of 20
+two-object images correct. The two category accuracies average to **0.74375**.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model instantx_sd35_large_ip_adapter
+```

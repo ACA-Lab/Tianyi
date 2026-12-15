@@ -363,6 +363,7 @@ def main():
             "illustration_diffusion",
             "illustrious_xl_v1_0",
             "inkpunk_diffusion",
+            "instantx_sd35_large_ip_adapter",
             "iso_cities",
             "itercomp",
             "ip_composition_adapter_sdxl",
@@ -828,6 +829,7 @@ def evaluate(
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "instantx_sd35_large_ip_adapter",
         "compass_flux_1",
         "flux_synthetic_anime",
         "openfree_flux_president_yoon",
