@@ -1050,6 +1050,15 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_pixar_toon \
   --score-only --output-dir "$A100_OUTPUT"
 ```
 
+[LTX-2.3 Post-Apocalyptic on C500](../../tianyi/platforms/MUXI_C500/ltx23_post_apocalyptic/README.md)
+generates 15 clips with seeds 42–56. Each clip uses the A100 workflow's
+17 frames at 576 × 320 and 24 fps. Scoring runs on the CPU across all
+16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_post_apocalyptic
+```
+
 [Show-1 Base on C500](../../tianyi/platforms/MUXI_C500/show_1_base/README.md)
 uses all five stages for the same 15 prompts and seeds as A100. The CPU scorer
 checks for 29 frames per clip and averages the 16 VBench dimensions.
