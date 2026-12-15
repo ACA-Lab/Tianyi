@@ -4217,3 +4217,11 @@ RUN root=/opt/tianyi/skyreels-df-usp \
     && truncate -s 0 "$root/xfuser/__init__.py" \
     && sed -i '/^torch_cpp_ext\._get_cuda_arch_flags()$/d' "$root/yunchang/ring/ring_flashinfer_attn.py" \
     && rm /tmp/df-usp.patch /tmp/xfuser-cpu.patch
+
+# Keep the frozen iNaturalist crop and Clean-FID environments separate from MACA.
+RUN python3 -m pip install --no-cache-dir --target /opt/tianyi/inat-flowers/prepare \
+        tensorflow-cpu==2.17.1 numpy==1.26.4 \
+    && python3 -m pip install --no-cache-dir --target /opt/tianyi/inat-flowers/score \
+        --extra-index-url https://download.pytorch.org/whl/cpu \
+        torch==2.11.0+cpu torchvision==0.26.0+cpu clean-fid==0.1.35 \
+        numpy==2.2.6 scipy==1.15.3 pillow==12.3.0
