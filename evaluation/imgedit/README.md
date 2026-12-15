@@ -1009,3 +1009,10 @@ uses 28 steps for each 512×512 edit.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sketch_to_image_kontext_lora
 ```
+
+[Turnaround Sheet Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/turnaround_sheet_kontext_lora/README.md)
+keeps the original input framing and generates 1024×512 outputs.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model turnaround_sheet_kontext_lora
+```
