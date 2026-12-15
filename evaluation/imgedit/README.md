@@ -1414,3 +1414,14 @@ The 50 edits scored **0.746** on C500 and **0.764** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model quantstack_qwen_image_edit_gguf
 ```
+
+[LumiPic HDR on C500](../../tianyi/platforms/MUXI_C500/lumipic_hdr/README.md)
+uses the same HDR instruction for all 50 source photos. Place the shared
+lookup table in `outputs/a100-trig.npz` before inference. ImgEdit Judge
+scores the tonemapped PNG previews under the adjustment rubric.
+The mean was **1.55/5 (0.310)** on C500 and **1.62/5 (0.324)** on A100.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lumipic_hdr
+```

@@ -4273,3 +4273,11 @@ COPY morgenstern-t5.cpp /tmp/
 RUN g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mavx512f -mavx512dq -ffp-contract=off \
     /tmp/morgenstern-t5.cpp -o /opt/tianyi/morgenstern-t5.so \
     && rm /tmp/morgenstern-t5.cpp
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && mkdir -p /opt/tianyi/lumipic \
+    && url="https://raw.githubusercontent.com/oumad/LumiPic/$LUMIPIC_REVISION" \
+    && for file in inference_klein.py logc3.py LICENSE; do \
+        curl -fsSL --retry 3 "$url/$file" -o "/opt/tianyi/lumipic/$file" || exit 1; \
+    done
