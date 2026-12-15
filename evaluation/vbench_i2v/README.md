@@ -1184,3 +1184,12 @@ This runs [Cakeify](../../tianyi/platforms/MUXI_C500/ltx2_cakeify/README.md)
 on the 15 frozen image–prompt pairs with seeds 42–56. Each clip has 121 frames
 at 576 × 320 and 24 fps. The ten VBench dimensions cover 65 clip assignments.
 Their unweighted mean was **0.743102** on C500 and **0.762650** on A100.
+
+[AnimateLCM-I2V on C500](../../tianyi/platforms/MUXI_C500/animatelcm_i2v/README.md)
+generates all 15 clips in order with four LCM steps and guidance 1.
+The CPU judges score 65 assignments across ten dimensions. The mean was
+0.696789 on C500 and 0.696766 on A100.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model animatelcm_i2v
+```

@@ -4337,3 +4337,18 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/pixelwa
     transformers==5.8.1 tokenizers==0.22.2 huggingface-hub==1.32.0 safetensors==0.8.0 \
     regex==2025.11.3 typer==0.20.0 httpx==0.28.1 httpcore==1.0.9 h11==0.16.0 \
     anyio==4.12.0 exceptiongroup==1.3.1 sniffio==1.3.1
+
+COPY video-sources.env animatelcm-safetensors.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/animatelcm \
+    && curl -fsSL --retry 3 "https://codeload.github.com/G-U-N/AnimateLCM/tar.gz/$ANIMATELCM_REVISION" -o /tmp/animatelcm.tgz \
+    && mkdir /tmp/animatelcm-src \
+    && tar -xzf /tmp/animatelcm.tgz -C /tmp/animatelcm-src --strip-components=1 \
+        "AnimateLCM-$ANIMATELCM_REVISION/animatelcm_sd15/animatelcm" \
+        "AnimateLCM-$ANIMATELCM_REVISION/animatelcm_sd15/configs/inference-i2v.yaml" \
+        "AnimateLCM-$ANIMATELCM_REVISION/LICENSE.txt" \
+    && mv /tmp/animatelcm-src/animatelcm_sd15 "$root" \
+    && mv /tmp/animatelcm-src/LICENSE.txt "$root/" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/animatelcm-safetensors.patch \
+    && rmdir /tmp/animatelcm-src \
+    && rm /tmp/animatelcm.tgz /tmp/animatelcm-safetensors.patch /tmp/video-sources.env

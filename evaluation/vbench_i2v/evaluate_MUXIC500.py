@@ -19,6 +19,7 @@ def main():
             "allegro_ti2v",
             "alayaworld",
             "animatediff_sparsectrl_rgb",
+            "animatelcm_i2v",
             "ati",
             "bullerwins_wan22_i2v_a14b_q3_k_s",
             "calcuis_ltxv_097_distilled_bf16",
@@ -156,6 +157,7 @@ def main():
     frames = (
         config.get("vbench_i2v_expected_frames")
         or {
+            "animatelcm_i2v": 16,
             "calcuis_ltxv_097_distilled_bf16": 49,
             "dreamx_world_5b_cam": 33,
             "livetalk": 81,
@@ -196,6 +198,7 @@ def main():
     gpu_background = config.get("vbench_i2v_gpu_background", False)
     cpu_score = config.get("vbench_i2v_score_device") == "cpu" or args.model in {
         "allegro_ti2v",
+        "animatelcm_i2v",
         "ati",
         "i2vgen_xl",
         "calcuis_ltxv_097_distilled_bf16",
