@@ -293,6 +293,7 @@ def main():
             "compass_flux_1",
             "flux_synthetic_anime",
             "boreal_flux_dev",
+            "sd35_chinese_line_art",
             "hunyuanimage21",
             "ntower",
             "seawolf2357_flux_lora",

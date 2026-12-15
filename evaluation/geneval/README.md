@@ -3573,3 +3573,10 @@ uses the first 100 prompts and generates one 512 × 512 image for each. The scor
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model boreal_flux_dev
 ```
+
+[SD3.5 Chinese Line Art on C500](../../tianyi/platforms/MUXI_C500/sd35_chinese_line_art/README.md)
+uses the same negative prompt for every image and device seeds 42–141. The CPU evaluator gives the 80 single-object prompts and 20 two-object prompts equal weight as groups.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_chinese_line_art
+```
