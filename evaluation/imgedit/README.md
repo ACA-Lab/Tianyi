@@ -1318,3 +1318,11 @@ The 50 edits scored **0.706** on C500 and **0.678** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model bullerwins_kontext_gguf
 ```
+
+[Unsloth Qwen-Image-Edit-2509 GGUF on C500](../../tianyi/platforms/MUXI_C500/unsloth_qwen_image_edit_2509_gguf/README.md)
+uses the original RGB images, 40 Euler steps, CFG 4 and CPU seeds 42–91.
+The 50 edits scored **0.762** on C500 and **0.780** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unsloth_qwen_image_edit_2509_gguf
+```
