@@ -921,3 +921,12 @@ and 0.758 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model step1x_edit_v1p2
 ```
+
+[Step1X-Edit v1.2 Preview on C500](../../tianyi/platforms/MUXI_C500/step1x_edit_v1p2_preview/README.md)
+runs the preview pipeline at 28 steps and true CFG 4 with thinking and
+reflection enabled. The normalized mean over 50 edits was 0.750 on C500
+and 0.746 on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model step1x_edit_v1p2_preview
+```
