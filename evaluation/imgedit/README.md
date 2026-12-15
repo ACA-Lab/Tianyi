@@ -1016,3 +1016,10 @@ keeps the original input framing and generates 1024×512 outputs.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model turnaround_sheet_kontext_lora
 ```
+
+[iOS Emoji Kontext LoRA on C500](../../tianyi/platforms/MUXI_C500/ios_emoji_kontext_lora/README.md)
+adds the emoji style prefix before inference and scores the original editing instruction.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ios_emoji_kontext_lora
+```
