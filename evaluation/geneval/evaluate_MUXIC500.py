@@ -297,6 +297,7 @@ def main():
             "openfree_flux_president_yoon",
             "shakker_awportrait_cn2",
             "libreflux",
+            "ovis_image_7b",
             "hunyuanimage21",
             "ntower",
             "seawolf2357_flux_lora",

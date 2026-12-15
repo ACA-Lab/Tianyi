@@ -3601,3 +3601,12 @@ uses 28 steps, guidance 3.5 and CPU seeds 42–141 at 1024 × 1024. The overall 
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model libreflux
 ```
+
+[Ovis-Image-7B on C500](../../tianyi/platforms/MUXI_C500/ovis_image_7b/README.md)
+uses 20 steps, guidance 4 and CPU seeds 42–141. Both platforms classified
+79 of 80 single-object and 17 of 20 two-object images correctly.
+GenEval averages the two accuracies.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ovis_image_7b
+```
