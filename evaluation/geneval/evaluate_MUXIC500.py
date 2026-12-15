@@ -425,6 +425,7 @@ def main():
             "nsfw_uncensored",
             "open_genmoji",
             "openfree_flux_korea_palace",
+            "openfree_flux_pepe",
             "openfree_flux_paul_cezanne",
             "openfree_flux_pierre_auguste_renoir",
             "openfree_flux_president_k_dj",
