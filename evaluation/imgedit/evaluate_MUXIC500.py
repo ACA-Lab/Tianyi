@@ -53,6 +53,7 @@ def main(
         "flux2_klein_9b_fp8_edit",
         "texture2albedo_v2",
         "flux2_klein_9b_nvfp4_edit",
+        "refcontrol_pose_kontext_lora",
         "lumipic_hdr",
         "flux2_klein_base_4b_edit",
         "klein_360_erp_outpaint",
@@ -280,6 +281,7 @@ def main(
         )
         if args.model in (
             "blitz_head_swap",
+            "refcontrol_pose_kontext_lora",
             "lumipic_hdr",
             "kontext_big_head_lora",
             "kolors_inpainting",
@@ -605,6 +607,7 @@ if __name__ == "__main__":
             "flux2_klein_9b_fp8_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "texture2albedo_v2": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_klein_9b_nvfp4_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "refcontrol_pose_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "lumipic_hdr": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "flux2_klein_base_4b_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "klein_360_erp_outpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

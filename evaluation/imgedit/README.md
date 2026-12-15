@@ -1425,3 +1425,14 @@ The mean was **1.55/5 (0.310)** on C500 and **1.62/5 (0.324)** on A100.
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model lumipic_hdr
 ```
+
+[RefControl Pose on C500](../../tianyi/platforms/MUXI_C500/refcontrol_pose_kontext_lora/README.md)
+uses the same pose drawing for all 50 ImgEdit photos. Place the shared
+lookup table in `outputs/a100-trig.npz`. Judge scores averaged **3.39/5
+(0.678)** on C500 and **3.43/5 (0.686)** on A100. The means include the
+12 C500 and 14 A100 responses flagged for score ordering.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model refcontrol_pose_kontext_lora
+```
