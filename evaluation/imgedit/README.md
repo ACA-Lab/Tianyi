@@ -1342,3 +1342,11 @@ The 50 edits scored **0.760** on C500 and **0.754** on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model klein_9b_migration_lora
 ```
+
+[Kontext HiRes on C500](../../tianyi/platforms/MUXI_C500/kontext_hires/README.md)
+uses 512 × 512 center crops, 20 steps, guidance 3.5 and device seeds 42–91.
+The 50 edits scored **0.574** on C500 and **0.592** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_hires
+```
