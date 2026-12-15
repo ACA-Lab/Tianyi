@@ -1184,3 +1184,10 @@ uses the short 49-frame workflow with one clip for each of the 15 prompts. VBenc
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sulphur_2_distill_mlx_q4
 ```
+
+[JoyAI-Echo Surgical on C500](../../tianyi/platforms/MUXI_C500/joyai_echo_surgical/README.md)
+generates 15 clips with audio. VBench checks 33 frames per clip and reports the mean of 16 visual dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model joyai_echo_surgical
+```
