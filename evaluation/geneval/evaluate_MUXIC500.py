@@ -616,6 +616,7 @@ def main():
             "shakker_flux_dark_fantasy",
             "shakker_flux_live_3d",
             "shakker_flux_logo_design",
+            "shakker_flux_text_poster",
             "shakker_flux_union_canny",
             "shakker_flux_vector_journey",
             "shakker_lumatales",

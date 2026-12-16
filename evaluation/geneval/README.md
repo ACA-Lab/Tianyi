@@ -4237,3 +4237,14 @@ Generate one image per prompt with [Dreamscape](../../tianyi/platforms/MUXI_C500
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dreamscape
 ```
+
+### Shakker FLUX Text Poster on MetaX C500
+
+[Text Poster](../../tianyi/platforms/MUXI_C500/shakker_flux_text_poster/README.md)
+uses the first 100 GenEval prompts without a style prefix. Generate one image
+per prompt with CPU seeds 42 through 141, then score the images on CPU.
+The mean category accuracy was 0.825 on C500 and 0.850 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_text_poster
+```
