@@ -3478,6 +3478,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model tryonlabs_flux_outfit_ge
 
 ### Shakker FLUX Children Simple Sketch on MetaX C500
 
+[Shakker FLUX Logo Design](../../tianyi/platforms/MUXI_C500/shakker_flux_logo_design/README.md)
+uses the CPU detector for 100 C500 images. Both platforms accepted 74/80
+single-object and 14/20 two-object images. The mean of the two category
+accuracies was **0.8125**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_logo_design
+```
+
 [Children Simple Sketch](../../tianyi/platforms/MUXI_C500/shakker_flux_children_simple_sketch/README.md)
 uses all 553 GenEval prompts with CPU seeds 42–594. Generation adds
 `sketched style,` while scoring uses the original labels. The two color

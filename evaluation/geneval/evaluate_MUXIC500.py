@@ -574,6 +574,7 @@ def main():
             "shakker_flux_creative_template",
             "shakker_flux_dark_fantasy",
             "shakker_flux_live_3d",
+            "shakker_flux_logo_design",
             "shakker_flux_union_canny",
             "shakker_flux_vector_journey",
             "shakker_lumatales",
@@ -835,7 +836,11 @@ def evaluate(
                 [launcher, "--requests", f"/outputs/{name}"], env=env, check=True
             )
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
-    if model in ("all_in_one_pixel_model", "pattern_diffusion"):
+    if model in (
+        "all_in_one_pixel_model",
+        "pattern_diffusion",
+        "shakker_flux_logo_design",
+    ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     elif model == "proteus_v0_1":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
