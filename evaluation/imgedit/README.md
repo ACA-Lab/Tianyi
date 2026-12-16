@@ -1553,3 +1553,23 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model icedit_normal_lora --pha
 The A100 Judge scored the archived C500 edits **0.652** and the A100 edits
 **0.622**. The means include all 50 responses, including 18 and 17 rubric
 ordering violations respectively.
+
+### FLUX.2 Klein 4B NVFP4 on C500
+
+[FLUX.2 Klein 4B NVFP4](../../tianyi/platforms/MUXI_C500/flux2_klein_4b_nvfp4_edit/README.md)
+edits each of the 50 inputs with seeds 42–91. Use the same directory for
+all three phases. The A100 Judge needs the original images, instructions,
+rubrics and C500 edits.
+
+```sh
+# C500
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_4b_nvfp4_edit --phase prepare --output-dir outputs/klein
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_4b_nvfp4_edit --phase generate --output-dir outputs/klein
+
+# A100
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_4b_nvfp4_edit --phase score --output-dir outputs/klein
+```
+
+The normalized means were **0.778** for C500 edits and **0.760** for A100
+edits. All 50 responses counted, including 14 and 12 rubric ordering
+violations respectively.
