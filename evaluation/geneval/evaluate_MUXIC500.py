@@ -333,6 +333,7 @@ def main():
             "hunyuanimage21",
             "ntower",
             "seawolf2357_flux_lora",
+            "seaart_furry_xl",
             "seawolf_flux_k9",
             "renderartist_flux_coloring_book",
             "juggernaut_z_image",
