@@ -324,6 +324,7 @@ def main():
             "flux_synthetic_anime",
             "boreal_flux_dev",
             "frosting_lane_flux",
+            "openfree_flux_ghibli",
             "enna_sketch_style",
             "cgi_animation",
             "kipaki_egyptian_scifi",
@@ -894,6 +895,7 @@ def evaluate(
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     elif model in (
         "kipaki_egyptian_scifi",
+        "openfree_flux_ghibli",
         "proteus_v0_1",
         "sdxl_turbo_tensorrt",
         "sd35_large_tensorrt",
