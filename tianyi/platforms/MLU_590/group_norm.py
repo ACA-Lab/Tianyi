@@ -43,6 +43,11 @@ def use_fp16_group_norm(model, *, dimensions=(4,)):
 
 
 def centered_group_norm(module, eps, value):
+    # SDXL can upcast the VAE for decoding.
+    if value.dtype != torch.float16 or module.weight.dtype != torch.float16:
+        return torch.nn.functional.group_norm(
+            value, module.num_groups, module.weight, module.bias, module.eps
+        )
     batch, channels = value.shape[:2]
     groups = module.num_groups
     grouped = value.float().reshape(batch, groups, -1)
