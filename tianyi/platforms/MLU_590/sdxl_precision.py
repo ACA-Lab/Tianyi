@@ -38,13 +38,15 @@ def encode_text(forward, *args, **kwargs):
         return forward(*args, **kwargs)
 
 
-def project(layer, width, value):
+def project(layer, width, value, *, contiguous=True):
     # Round each partial product before reducing the input channels in FP32.
     inputs = value.split(width, dim=-1)
     weights = layer.weight.split(width, dim=-1)
     result = None
     for x, w in zip(inputs, weights, strict=True):
-        part = F.linear(x.contiguous(), w.contiguous()).float()
+        if contiguous:
+            x, w = x.contiguous(), w.contiguous()
+        part = F.linear(x, w).float()
         result = part if result is None else result + part
     output = result.half()
     return output if layer.bias is None else output + layer.bias
