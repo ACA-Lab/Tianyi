@@ -1479,3 +1479,14 @@ VBench mean was 0.660581 on C500 and 0.665672 on A100.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ghibli_zeroscope_motiondirector
 ```
+
+### HunyuanVideo HeyGen-6 on MetaX C500
+
+Prepare the [noise lookup table](../../tianyi/platforms/MUXI_C500/hunyuan_musubi_heygen_6/README.md#inference).
+The 33-frame proxy uses one clip for each of 15 prompts. The mean over 16
+VBench dimensions was 0.585065 on C500 and 0.594402 on A100.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_musubi_heygen_6
+```
