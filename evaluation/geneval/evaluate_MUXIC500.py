@@ -669,6 +669,7 @@ def main():
             "taiyi_sd_xl_3_5b",
             "tcd_sdxl_lora_h1t",
             "tanger_candace_lora",
+            "texture_synthesis_sdxl_lora",
             "tencent_flux_mini",
             "timeless_diffusion",
             "toonimies_2_5d",
@@ -867,6 +868,7 @@ def evaluate(
         "nunchaku_sdxl",
         "pattern_diffusion",
         "shakker_flux_logo_design",
+        "texture_synthesis_sdxl_lora",
         "z_image_turbo_aio",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
