@@ -5205,3 +5205,28 @@ RUN root=/opt/tianyi/zoedepth \
         fonttools==4.61.1 kiwisolver==1.4.9 pyparsing==3.2.5 \
         python-dateutil==2.9.0.post0 six==1.17.0
 ENV TIANYI_MIDAS_SOURCE=/opt/tianyi/zoedepth/midas
+
+ARG ONE2345_REVISION=9d5e3a07ce3a830bf4178cada6670996bf94d037
+COPY one2345-inference.patch /tmp/one2345-inference.patch
+COPY one2345-inplace-abn.py /opt/tianyi/one2345/deps/inplace_abn.py
+RUN root=/opt/tianyi/one2345 \
+    && source="One-2-3-45-$ONE2345_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/One-2-3-45/One-2-3-45/tar.gz/$ONE2345_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/run.py" "$source/configs" \
+            "$source/ldm" "$source/elevation_estimate" "$source/reconstruction" "$source/utils" \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/one2345-inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pyhocon==0.3.63 dl_ext==1.3.4 loguru==0.8.0 multipledispatch==1.0.0 \
+        tensorboardX==2.6.5 icecream==2.2.0 colorama==0.4.6 executing==2.3.0 asttokens==3.0.2 \
+        rich==15.0.0 markdown-it-py==4.3.0 mdurl==0.1.2 pygments==2.21.0 transforms3d==0.4.2 \
+        kornia==0.7.4 kornia-rs==0.1.14 yacs==0.1.8 \
+        tensorboard==2.21.0 protobuf==6.31.1 tensorboard-data-server==0.7.2 grpcio==1.84.0 werkzeug==3.1.8 absl-py==2.5.0 markdown==3.10.3 PyMCubes==0.1.6
+RUN root=/opt/tianyi/one2345/deps \
+    && curl -fsSL --retry 3 https://codeload.github.com/mit-han-lab/torchsparse/tar.gz/refs/tags/v1.4.0 \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/torchsparse/*.py' '*/LICENSE' \
+    && for op in conv voxelize devoxelize; do \
+        sed -i -e 's/from torch.cuda.amp import/from torch.amp import/' \
+            -e 's/@custom_fwd(cast_inputs=torch.half)/@custom_fwd(cast_inputs=torch.half, device_type="cuda")/' \
+            -e 's/@custom_bwd$/@custom_bwd(device_type="cuda")/' "$root/torchsparse/nn/functional/$op.py"; \
+    done
+COPY one2345-muxic500.py /opt/tianyi/one2345/deps/torchsparse/backend.py
