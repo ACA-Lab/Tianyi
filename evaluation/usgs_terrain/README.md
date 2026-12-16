@@ -18,3 +18,23 @@ python3 evaluation/usgs_terrain/evaluate.py
 ```
 
 Use `--score-only` to score heightmaps already in the output directory.
+
+## MetaX C500
+
+Build the shared image and select a card as described in the
+[Terra-4M guide](../../tianyi/platforms/MUXI_C500/terra_4m/README.md).
+Run from the repository root to generate 100 heightmaps in 200 steps each
+with seeds 42–141. The evaluator downloads the five USGS GeoTIFFs listed in
+[tiles.json](tiles.json) and the Clean-FID Inception weights.
+
+```sh
+python3 -m evaluation.usgs_terrain.evaluate_MUXIC500
+```
+
+The C500 run extracts features on CPU. Both archived runs used batches of
+eight images and two workers. The current A100 script defaults to 16 images
+per batch. With 100 subsets of 50 images and subset seed 20261109, KID was
+**0.216603** on C500 and **0.221812** on A100, a relative difference of 2.35%.
+
+Results go to `outputs/terra_4m/usgs_muxic500/metrics.json`. Use
+`--score-only` to reuse the generated heightmaps.

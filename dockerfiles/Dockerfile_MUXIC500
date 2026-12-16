@@ -5262,3 +5262,8 @@ RUN score=/opt/tianyi/cubecomposer/score \
         | tar -xz -C "$score" --strip-components=2 "pytorch-fid-$ODVISTA_FID_REVISION/src/pytorch_fid" \
     && curl -fsSL --retry 3 "https://raw.githubusercontent.com/mseitzer/pytorch-fid/$ODVISTA_FID_REVISION/LICENSE" -o "$score/pytorch_fid/LICENSE" \
     && python3 -m pip install --no-deps --no-cache-dir --target "$score" lpips==0.1.4
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/terra-orbax \
+        orbax-checkpoint==0.11.16 importlib-resources==7.1.0 \
+    && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/usgs-terrain \
+        rasterio==1.4.4 affine==2.4.0 cligj==0.7.2 click==8.2.1 click-plugins==1.1.1.2 attrs==25.3.0 pyparsing==3.2.3
