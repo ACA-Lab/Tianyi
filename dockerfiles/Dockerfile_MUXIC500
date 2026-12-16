@@ -4436,3 +4436,12 @@ RUN root=/opt/tianyi/linum-v2 \
     && tar -xzf /tmp/linum-v2.tgz -C "$root" --strip-components=1 "$source/LICENSE" "$source/linum_v2" \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/linum-v2-decode-offload.patch \
     && rm /tmp/linum-v2.tgz /tmp/linum-v2-decode-offload.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/motiondirector \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/showlab/MotionDirector/tar.gz/$MOTIONDIRECTOR_REV" -o /tmp/motiondirector.tgz \
+    && tar -xzf /tmp/motiondirector.tgz --strip-components=1 -C "$root" \
+        "MotionDirector-$MOTIONDIRECTOR_REV/models" "MotionDirector-$MOTIONDIRECTOR_REV/utils" "MotionDirector-$MOTIONDIRECTOR_REV/LICENSE" \
+    && rm /tmp/motiondirector.tgz /tmp/model-sources.env

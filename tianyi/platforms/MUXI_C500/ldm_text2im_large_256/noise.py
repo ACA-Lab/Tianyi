@@ -5,13 +5,13 @@ import numpy as np
 from tianyi.platforms.MUXI_C500._philox import philox_words
 
 
-def sine(phase):
+def sine(phase, quarter_turns=0):
     # Fold the four quadrants onto the first, truncating the phase to 23 bits.
     scaled = phase.astype(np.float64) * float(np.float32(2 / np.pi))
     value = scaled.astype(np.float32)
     value = np.where(value > scaled, np.nextafter(value, np.float32(0)), value)
     unit = 1 << 23
-    index = (value * unit).astype(np.int64)
+    index = (value * unit).astype(np.int64) + quarter_turns * unit
     fraction = np.where(index & unit, ~index, index) & (unit - 1)
     angle = fraction * np.pi / (2 * unit)
     sign = np.where(index & (2 * unit), -1.0, 1.0)

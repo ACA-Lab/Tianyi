@@ -1469,3 +1469,13 @@ CPU VBench averages 16 dimensions. C500 scored 0.587817 and A100 scored
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model linum_v2_720p
 ```
+
+### Ghibli Zeroscope MotionDirector on MetaX C500
+
+[MotionDirector](../../tianyi/platforms/MUXI_C500/ghibli_zeroscope_motiondirector/README.md)
+uses 15 prompts and renders 16 frames per clip at 16 fps. The 16-dimension
+VBench mean was 0.660581 on C500 and 0.665672 on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ghibli_zeroscope_motiondirector
+```
