@@ -2923,6 +2923,13 @@ case "${1:-}" in
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         shift
         ;;
+    --ic-custom)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/ic-custom/src:/opt/tianyi/ic-custom/deps:/opt/tianyi/imgedit:/workspace
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false)
+        shift
+        ;;
     --imgedit|--sd15-controlnet|--instruct-pix2pix)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card")
         if [ "$1" != --imgedit ]; then

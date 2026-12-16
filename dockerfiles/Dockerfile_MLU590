@@ -5239,6 +5239,18 @@ RUN --mount=type=bind,source=leejet-z-image_MLU590.patch,target=/tmp/leejet.patc
     && patch --fuzz=0 -d "$root" -p1 < /tmp/leejet.patch \
     && ln -s /opt/tianyi/ltx-gguf/custom_nodes/GGUF "$root/custom_nodes/GGUF"
 
+ARG IC_CUSTOM_REVISION=660fd76463651420633c822ac117df0c9d55a31a
+RUN --mount=type=bind,source=ic-custom-cpu-decode.patch,target=/tmp/ic-custom.patch \
+    root=/opt/tianyi/ic-custom \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/IC-Custom/tar.gz/${IC_CUSTOM_REVISION}" -o /tmp/ic-custom.tgz \
+    && echo '20e5a2e7fe450d33c49e162a42f18d8ff7017a59c271b8465000a5f13dd965e1  /tmp/ic-custom.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/ic-custom.tgz -C "$root" --strip-components=1 --wildcards '*/src/ic_custom/*' '*/src/inference/inference.py' '*/LICENSE' \
+    && rm /tmp/ic-custom.tgz \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/ic-custom.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 PyYAML==6.0.3
+
 RUN --mount=type=bind,source=nova_noise_MLU590.cpp,target=/tmp/nova_noise.cpp \
     g++ -std=c++20 -O3 -ffp-contract=off -mfma -fno-math-errno -shared -fPIC \
         /tmp/nova_noise.cpp -o /opt/tianyi/ursa/nova_noise.so
