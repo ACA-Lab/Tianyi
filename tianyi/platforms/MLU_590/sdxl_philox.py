@@ -46,7 +46,7 @@ def generate(pipe, prompt, **sampling):
         return generate_image(pipe, prompt, **sampling)
 
 
-def generate_from_first_draw(pipe, prompt, **sampling):
+def patch_first_draw(pipe):
     pipeline = import_module(type(pipe).__module__)
     randn = pipeline.randn_tensor
 
@@ -58,7 +58,11 @@ def generate_from_first_draw(pipe, prompt, **sampling):
             torch.from_numpy(noise.astype("float16")).reshape(shape).to(native.device)
         )
 
-    with patch.object(pipeline, "randn_tensor", draw):
+    return patch.object(pipeline, "randn_tensor", draw)
+
+
+def generate_from_first_draw(pipe, prompt, **sampling):
+    with patch_first_draw(pipe):
         return generate_image(pipe, prompt, **sampling)
 
 
