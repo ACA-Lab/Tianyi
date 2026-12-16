@@ -3959,3 +3959,15 @@ two-object images. Mean category accuracy was 0.59375 on both platforms.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mosaic_art
 ```
+
+### KOALA 700M on MetaX C500
+
+[KOALA 700M](../../tianyi/platforms/MUXI_C500/koala_700m/README.md)
+generates one 512 × 512 image for each of the first 100 prompts with
+50 Euler steps and guidance 7.5. The CPU detector accepted 52/80
+single-object images and 0/20 two-object images on both platforms.
+The mean category accuracy was 0.325.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model koala_700m
+```
