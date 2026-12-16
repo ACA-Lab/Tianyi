@@ -1490,3 +1490,13 @@ VBench dimensions was 0.585065 on C500 and 0.594402 on A100.
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_musubi_heygen_6
 ```
+
+### Remade Doom FPS on MetaX C500
+
+[Remade Doom FPS](../../tianyi/platforms/MUXI_C500/remade_doom_fps/README.md) uses the 15 prompts verbatim with seeds 42–56. The CPU scorer evaluates 33 frames per clip at 480 × 320 and 8 fps.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_doom_fps
+```
+
+The mean across 16 dimensions was **0.69974** on C500 and **0.67038** on A100.
