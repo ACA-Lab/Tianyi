@@ -131,6 +131,7 @@ RUNTIMES = {
     "tuneavideo_df_bear_guitar": "--vbench-cpu",
     "tuneavideo_redshift_man_skiing": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
+    "ursa_06b_fsq320": "--vbench-cpu",
     "ursa_17b_fsq320": "--vbench-cpu",
     "vdo_animov_512x": "--vbench-cpu",
     "vdo_hotshot_xl": "--vbench-cpu",
