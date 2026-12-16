@@ -2290,6 +2290,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/allegro:/opt/tianyi/lightx2v-wan:/opt/tianyi/diffusers-036:/workspace)
         shift
         ;;
+    --skyreels-v1-t2v)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTORCH_MLU_ALLOC_CONF=expandable_segments:True
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+            -e PYTHONPATH=/opt/tianyi/skyreels-v1-t2v:/opt/tianyi/skyreels-v1-i2v:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
     --skyreels-v1-i2v)
         second=${MLU_CARD2:-1}
         if [ "$card" = "$second" ]; then

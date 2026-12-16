@@ -140,6 +140,7 @@ RUNTIMES = {
     "show_1_base": "--vbench-t2v",
     "show_1_sr1": "--vbench-t2v",
     "show_1_sr2": "--vbench-t2v",
+    "skyreels_v1_hunyuan_t2v": "--vbench-cpu",
     "skyreels_v2_t2v_14b_720p": "--vbench-t2v",
     "skyreels_v2_df_14b_540p": "--vbench-t2v",
     "skyreels_v2_df_1_3b_540p_native": "--vbench-t2v",

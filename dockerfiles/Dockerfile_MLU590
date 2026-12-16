@@ -3854,6 +3854,9 @@ RUN --mount=type=bind,from=skyreels_v1_i2v_source,target=/tmp/skyreels-v1 \
     && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root" \
         accelerate==1.1.1 transformers==4.46.3 tokenizers==0.20.3
 
+RUN "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target /opt/tianyi/skyreels-v1-t2v \
+        diffusers==0.32.2 transformers==4.48.2 tokenizers==0.21.4 peft==0.21.0 ftfy==6.3.1
+
 RUN --mount=type=bind,source=skyreels-v2-df_MLU590.patch,target=/tmp/skyreels-df.patch \
     . /tmp/video-sources.env \
     && root=/opt/tianyi/skyreels-v2-df && mkdir -p "$root" \
