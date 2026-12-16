@@ -1262,3 +1262,14 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_robot_face_rev
 ```
 
 The evaluator generates 33 frames for each of the 15 fixed image and prompt pairs, using seeds 42–56. It scores all ten dimensions on C500 with TF32 disabled. Clips and metrics are saved in `outputs/remade_robot_face_reveal/vbench-i2v15-muxic500/`.
+
+### LingBot World Base Cam NF4 on MetaX C500
+
+Prepare the [shared image and noise table](../../tianyi/platforms/MUXI_C500/lingbot_world_base_cam_nf4/README.md) before running the benchmark.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_world_base_cam_nf4
+```
+
+The evaluator pairs the 15 reference images with their prompts and seeds 42–56. It checks all 81 frames per clip and scores the ten dimensions on CPU. Clips and metrics are saved in `outputs/lingbot_world_base_cam_nf4/vbench-i2v15-muxic500/`.

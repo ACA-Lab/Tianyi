@@ -35,6 +35,7 @@ def main():
             "hunyuan_video_i2v_q4_1",
             "i2vgen_xl",
             "lingbot_13b_comfy",
+            "lingbot_world_base_cam_nf4",
             "lingbot_world_v2_causal_fast_diffusers",
             "lingbot_world_v2_comfy",
             "livetalk",
@@ -167,6 +168,7 @@ def main():
             "animatelcm_i2v": 16,
             "calcuis_ltxv_097_distilled_bf16": 49,
             "dreamx_world_5b_cam": 33,
+            "lingbot_world_base_cam_nf4": 81,
             "livetalk": 81,
             "ltx2_cakeify": 121,
             "ltx2_inflate": 121,
@@ -219,6 +221,7 @@ def main():
         "diffusion_as_shader",
         "hunyuan_video15_720p_i2v_q4_k_s",
         "hunyuanworld_voyager",
+        "lingbot_world_base_cam_nf4",
         "lingbot_world_v2_causal_fast_diffusers",
         "livetalk",
         "ltx097_canny_control",
@@ -311,6 +314,7 @@ def main():
             check=True,
         )
     if args.model in (
+        "lingbot_world_base_cam_nf4",
         "remade_cakeify",
         "remade_matrix_shot",
         "remade_robot_face_reveal",

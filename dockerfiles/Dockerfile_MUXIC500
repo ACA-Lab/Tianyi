@@ -4293,6 +4293,9 @@ RUN . /tmp/model-sources.env \
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/pyramid-sd3 \
     tokenizers==0.21.2 imageio==2.37.0 imageio-ffmpeg==0.5.1
 
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lingbot-nf4 \
+    bitsandbytes==0.49.1
+
 COPY wan-fp8-muxic500.cpp /tmp/
 RUN g++ -std=c++17 -O3 -fPIC -shared /tmp/wan-fp8-muxic500.cpp -o /opt/tianyi/wan-fp8.so \
     && rm /tmp/wan-fp8-muxic500.cpp
