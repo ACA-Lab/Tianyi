@@ -4317,3 +4317,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model picasso_diffusion_1_1
 ~~~
 
 The CPU detector scores 80 single-object prompts and 20 two-object prompts. The mean of the two category accuracies was 0.23125 on C500 and 0.23750 on A100.
+
+### MeinaMix V10 on MetaX C500
+
+Use the [MeinaMix V10 setup](../../tianyi/platforms/MUXI_C500/meina_mix_v10/README.md) and run the evaluator from the repository root.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model meina_mix_v10
+~~~
+
+The CPU detector scores the first 100 prompts. The mean of the single-object and two-object accuracies was 0.68750 on C500 and 0.66875 on A100.
