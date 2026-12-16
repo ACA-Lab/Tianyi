@@ -425,6 +425,7 @@ def main():
             "srkay_man",
             "lcm_dreamshaper_v7",
             "lego_minifig_xl",
+            "leonardo_ai_style_illustration",
             "ligne_claire_anime_diffusion",
             "live_arca_mix",
             "lumina_next_t2i",

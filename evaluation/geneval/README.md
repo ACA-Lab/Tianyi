@@ -4141,3 +4141,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model goofyai_3d_render_style_
 ```
 
 C500 matched 74 of 80 single-object prompts and 11 of 20 two-object prompts. The category mean was **0.73750** on C500 and **0.72500** on A100.
+
+### Leonardo AI Style Illustration on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/leonardo_ai_style_illustration/README.md) to build the shared image and select a card. The default evaluation uses the first 100 GenEval prompts with seeds 42–141 and scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model leonardo_ai_style_illustration
+```
+
+C500 matched 64 of 80 single-object prompts and 4 of 20 two-object prompts. The category mean was **0.50000** on C500 and **0.51875** on A100.
