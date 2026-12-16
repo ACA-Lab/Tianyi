@@ -3859,3 +3859,11 @@ The mean category accuracy was 0.70625 on C500 and 0.73125 on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model open_niji
 ```
+
+[Cinematic Diffusion on C500](../../tianyi/platforms/MUXI_C500/cinematic_diffusion/README.md)
+scored 79/80 on single-object prompts and 7/20 on two-object prompts.
+The mean category accuracy was 0.66875 on C500 and 0.64375 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cinematic_diffusion
+```
