@@ -104,6 +104,7 @@ def main():
             "guofeng_3_4",
             "flux_yarn_art",
             "trinart_stable_diffusion_v2",
+            "triphaze_c",
             "emoji_diffusion",
             "any_pastel",
             "sakura_mix_v4",

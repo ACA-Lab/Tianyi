@@ -4161,3 +4161,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model octafuzz
 ```
 
 C500 matched 69 of 80 single-object prompts and 9 of 20 two-object prompts. The category mean was **0.65625** on C500 and **0.64375** on A100.
+
+### TriPhaze C on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/triphaze_c/README.md) to build the shared image and select a card. The default evaluation uses the first 100 GenEval prompts with seeds 42–141 and scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model triphaze_c
+```
+
+C500 matched 77 of 80 single-object prompts and 11 of 20 two-object prompts. The category mean was **0.75625** on C500 and **0.73125** on A100.
