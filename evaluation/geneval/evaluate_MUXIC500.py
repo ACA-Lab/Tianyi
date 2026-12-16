@@ -190,6 +190,7 @@ def main():
             "ffxiv_cinematic_style",
             "epic_diffusion",
             "picasso_diffusion_1_1",
+            "wai_illustrious_v80",
             "pixel_art_z_image_turbo",
             "double_exposure_diffusion",
             "z_image_de_turbo",
@@ -908,6 +909,7 @@ def evaluate(
         "pattern_diffusion",
         "shakker_flux_logo_design",
         "texture_synthesis_sdxl_lora",
+        "wai_illustrious_v80",
         "z_image_turbo_aio",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
