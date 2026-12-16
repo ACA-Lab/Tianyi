@@ -1,0 +1,112 @@
+"""Reconstruct contiguous FP32 A100 Philox draws on the host."""
+
+import hashlib
+import os
+import zlib
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+from tianyi.platforms.MLU_590.cuda_numpy_noise import philox_words
+
+# Hash the decoded deltas so different zlib versions can share a cache.
+DIGESTS = {
+    "sin": "ca52285581f0b398c3df70aec6add1aa03f179568d878891ceef552be3628598",
+    "cos": "3bece31ce714ff559ba3fe3cd8da19b33fa0d6f8c95e0f717ff7edce10a3e3de",
+}
+EXPONENTS = range(-32, 3)
+
+
+def cache_directory():
+    home = Path(os.environ.get("HF_HOME", "~/.cache/huggingface")).expanduser()
+    return home / "tianyi/a100-sincos"
+
+
+@lru_cache(maxsize=2)
+def load_table(name):
+    path = cache_directory() / f"{name}.raw"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Missing {path}. Run python3 -m scripts.build_mlu590_sincos on an A100 first."
+        )
+    data = path.read_bytes()
+    checksum = hashlib.sha256()
+    rows = []
+    for exponent in EXPONENTS:
+        decoder = zlib.decompressobj()
+        block = decoder.decompress(data)
+        data = decoder.unused_data
+        checksum.update(block)
+        # Each run starts at a new FP32 mantissa. Restore the exponent for lookup.
+        deltas = np.frombuffer(block, "<i4").reshape(2, -1)
+        positions, values = deltas.cumsum(axis=1, dtype=np.int32)
+        positions += (exponent + 127) << 23
+        rows.append((positions, values.view(np.float32)))
+    if data or checksum.hexdigest() != DIGESTS[name]:
+        raise ValueError(f"Invalid A100 trigonometric table at {path}")
+    return tuple(np.concatenate(parts) for parts in zip(*rows))
+
+
+def trig(name, angles):
+    positions, values = load_table(name)
+    indices = np.searchsorted(positions, angles.view(np.int32), side="right")
+    return values[indices - 1]
+
+
+def multiply_add(a, b, c):
+    return (np.asarray(a, np.float64) * np.asarray(b, np.float64) + c).astype(
+        np.float32
+    )
+
+
+def radius(uniform):
+    # Match the FP32 logarithm used in the CUDA 12.4 Box-Muller transform.
+    bits = uniform.view(np.int32)
+    exponent = (bits - 1059760811) & -8388608
+    power = (exponent >> 23).astype(np.float32)
+    x = (bits - exponent).view(np.float32) - np.float32(1)
+    coefficients = np.array(
+        [
+            0xBE055027,
+            0x3E1039F6,
+            0xBDF8CDCC,
+            0x3E0F2955,
+            0xBE2AD8B9,
+            0x3E4CED0B,
+            0xBE7FFF22,
+            0x3EAAAA78,
+            0xBF000000,
+        ],
+        dtype=np.uint32,
+    ).view(np.float32)
+    p = coefficients[0]
+    for coefficient in coefficients[1:]:
+        p = multiply_add(p, x, coefficient)
+    log = multiply_add(power, np.float32(np.log(2)), multiply_add(p * x, x, x))
+    return np.sqrt(-2 * log)
+
+
+def normal_noise(seed, count, offset=0):
+    """Return a flat draw and the next cuRAND offset for this generator."""
+    if offset % 4 or offset < 0 or count <= 0:
+        raise ValueError(
+            "Expected a positive count and a nonnegative offset divisible by four"
+        )
+    threads = min((count + 255) // 256 * 256, 108 * 2048)
+    noise = np.empty(count, dtype=np.float32)
+    scale = np.float32(2**-32)
+    turn = np.float32(2 * np.pi * 2**-32)
+    start = 0
+    while start < count:
+        x, y, z, w = philox_words(seed, offset // 4, threads)
+        offset += 4
+        for a, b in ((x, y), (z, w)):
+            r = radius(a.astype(np.float32) * scale + scale * 0.5)
+            angles = multiply_add(b.astype(np.float32), turn, turn * 0.5)
+            for name in ("sin", "cos"):
+                end = min(start + threads, count)
+                noise[start:end] = r[: end - start] * trig(name, angles[: end - start])
+                if end == count:
+                    return noise, offset
+                start = end

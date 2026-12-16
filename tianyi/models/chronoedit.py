@@ -14,7 +14,7 @@ from PIL import Image
 from transformers import CLIPVisionModel
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda", prepare=None):
     base = snapshot_download(
         **config["base"],
         allow_patterns=[
@@ -53,19 +53,21 @@ def load_pipeline(config):
     pipe.scheduler = UniPCMultistepScheduler.from_config(
         pipe.scheduler.config, flow_shift=5.0
     )
-    pipe.enable_model_cpu_offload()
+    if prepare is not None:
+        prepare(pipe)
+    pipe.enable_model_cpu_offload(device=device)
     pipe.vae.enable_tiling()
     return pipe
 
 
 @torch.inference_mode()
-def edit_frame(pipe, request, sampling, *, input_size):
+def edit_frame(pipe, request, sampling, *, input_size, device="cuda:0"):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB").resize(input_size, Image.Resampling.LANCZOS)
     frames = pipe(
         image=image,
         prompt=request["prompt"],
-        generator=torch.Generator("cuda:0").manual_seed(request["seed"]),
+        generator=torch.Generator(device).manual_seed(request["seed"]),
         **sampling,
     ).frames[0]
     pixels = (frames[-1] * 255).clip(0, 255).astype("uint8")
