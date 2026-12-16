@@ -24,7 +24,7 @@ def load_pipeline(config, *, prepare_pipeline=None):
     return load_lora_pipeline(config, device="mlu", prepare_pipeline=prepare_pipeline)
 
 
-def generate(pipe, prompt, *, seed, **sampling):
+def generate(pipe, prompt, *, seed, round_words=True, **sampling):
     import torch
 
     module = inspect.getmodule(pipe.prepare_latents)
@@ -33,7 +33,7 @@ def generate(pipe, prompt, *, seed, **sampling):
     def draw(shape, **kwargs):
         # Advance the MLU generator once, as in FluxPipeline.prepare_latents.
         native = randn(shape, **kwargs)
-        noise = normal_noise(seed, 0, native.numel(), round_words=True)
+        noise = normal_noise(seed, 0, native.numel(), round_words=round_words)
         return torch.from_numpy(noise).reshape(shape).to(native)
 
     with patch.object(module, "randn_tensor", draw):
