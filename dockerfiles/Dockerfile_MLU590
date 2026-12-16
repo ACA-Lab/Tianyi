@@ -5269,6 +5269,9 @@ RUN root=/opt/tianyi/sulphur-i2v && nodes="$root/custom_nodes" \
     && printf '%s\n' 'from .nodes.model_optimization_nodes import PathchSageAttentionKJ' 'NODE_CLASS_MAPPINGS = {"PathchSageAttentionKJ": PathchSageAttentionKJ}' > "$nodes/sage_kj/__init__.py" \
     && cd / && rm -rf /tmp/logicutils /tmp/artventure /tmp/logic.zip /tmp/art.zip
 
+RUN --mount=type=bind,source=bedroom_noise_MLU590.c,target=/tmp/bedroom_noise.c \
+    gcc -O3 -shared -fPIC -ffp-contract=off /tmp/bedroom_noise.c -lm -o /opt/tianyi/bedroom_noise.so
+
 RUN --mount=type=bind,source=nova_noise_MLU590.cpp,target=/tmp/nova_noise.cpp \
     g++ -std=c++20 -O3 -ffp-contract=off -mfma -fno-math-errno -shared -fPIC \
         /tmp/nova_noise.cpp -o /opt/tianyi/ursa/nova_noise.so

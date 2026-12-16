@@ -18,6 +18,7 @@ SHARED_CPU_MODELS = (
     "sd_class_pokemon_32",
     "google_ddpm_cifar10",
     "google_ddpm_celebahq",
+    "google_ddpm_bedroom",
     "google_ddpm_cat",
     "google_ddpm_church",
     "google_ddpm_ema_cat",
