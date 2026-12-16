@@ -128,6 +128,7 @@ RUNTIMES = {
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_t2v_1_3b": "--vbench-cpu",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
+    "wan22_unifiedreward_flex": "--vbench-cpu",
     "wan_1_3b_exp_e14": "--vbench-cpu",
     "wan_alpha_comfy": "--vbench-cpu",
     "wan_flat_color_v2": "--vbench-cpu",

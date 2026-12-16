@@ -2968,12 +2968,17 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/wan-vace:/opt/tianyi/lightx2v-wan:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
-    --ltx-video-095)
+    --ltx-video-095|--wan22-unifiedreward)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e PYTHONPATH=/opt/tianyi/lightx2v-wan-i2v:/opt/tianyi/video-encoder:/workspace)
+        if [ "$1" = --wan22-unifiedreward ]; then
+            runtime+=(-e OMP_NUM_THREADS=6 -e MKL_NUM_THREADS=6
+                -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
+        else
+            runtime+=(-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        fi
         shift
         ;;
     --genfocus)
