@@ -1103,13 +1103,15 @@ generates 15 clips with seeds 42–56. Each clip uses the A100 workflow's
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_post_apocalyptic
 ```
 
-[Show-1 Base on C500](../../tianyi/platforms/MUXI_C500/show_1_base/README.md)
+[Show-1 Base on C500](../../tianyi/platforms/MUXI_C500/show_1_base/README.md),
+[Show-1 SR1](../../tianyi/platforms/MUXI_C500/show_1_sr1/README.md),
 and [Show-1 SR2](../../tianyi/platforms/MUXI_C500/show_1_sr2/README.md)
 use all five stages for the same 15 prompts and seeds as A100. The CPU scorer
 checks for 29 frames per clip and averages the 16 VBench dimensions.
 
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model show_1_base
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model show_1_sr1
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model show_1_sr2
 ```
 
