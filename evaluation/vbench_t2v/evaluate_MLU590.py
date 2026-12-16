@@ -70,6 +70,7 @@ RUNTIMES = {
     "longlive_rag": "--vbench-cpu",
     "ltx_video_0_9_1": "--vbench-cpu",
     "ltx_video_091": "--vbench-cpu",
+    "ltx_video_095": "--vbench-cpu",
     "ltx23_90s_animation": "--vbench-cpu",
     "ltx23_dev_fp8": "--vbench-cpu",
     "ltx23_distilled_nvfp4": "--vbench-t2v",
