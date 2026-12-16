@@ -5170,3 +5170,15 @@ RUN root=/opt/tianyi/instantx-flux-ip-adapter \
     && for file in attention_processor.py infer_flux_ipa_siglip.py pipeline_flux_ipa.py transformer_flux.py; do \
         curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
     done
+
+ARG ONLYFLOW_REVISION=d7f323e37b68be078eb744ee9dd427d3c10e9af4
+COPY onlyflow-freenoise.patch /tmp/onlyflow-freenoise.patch
+RUN root=/opt/tianyi/onlyflow \
+    && source="OnlyFlow-$ONLYFLOW_REVISION" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        av==12.3.0 imageio==2.37.0 imageio-ffmpeg==0.5.1 \
+    && curl -fsSL --retry 3 "https://codeload.github.com/obvious-research/OnlyFlow/tar.gz/$ONLYFLOW_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/onlyflow" "$source/tools/optical_flow.py" "$source/LICENSE.txt" \
+    && cp -a /usr/local/lib/python3.10/dist-packages/diffusers "$root/diffusers" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/onlyflow-freenoise.patch \
+    && rm /tmp/onlyflow-freenoise.patch
