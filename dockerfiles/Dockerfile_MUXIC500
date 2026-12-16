@@ -1448,6 +1448,29 @@ RUN . /tmp/model-sources.env \
     && rm /tmp/model-sources.env /tmp/requirements-sd-image-conditioned-muxic500.txt \
         /tmp/sd-image-conditioned.tgz /tmp/sd-image-conditioned-taming.tgz
 
+ARG ZERO123_REVISION=f426883b1a7353d91ddc34a551dd91b6223e4ce8
+ARG ZERO123_CLIP_REVISION=a1d071733d7111c9c014f024669f959182114e33
+COPY zero123-inference.patch /tmp/zero123-inference.patch
+RUN root=/opt/tianyi/zero123 \
+    && source="zero123-$ZERO123_REVISION" \
+    && clip="CLIP-$ZERO123_CLIP_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/cvlab-columbia/zero123/tar.gz/$ZERO123_REVISION" \
+        | tar -xz -C "$root" --strip-components=2 "$source/zero123/ldm" "$source/zero123/configs" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/cvlab-columbia/zero123/$ZERO123_REVISION/LICENSE" -o "$root/LICENSE" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/openai/CLIP/tar.gz/$ZERO123_CLIP_REVISION" -o /tmp/zero123-clip.tgz \
+    && tar -xzf /tmp/zero123-clip.tgz -C "$root" --strip-components=1 "$clip/clip" \
+    && tar -xOzf /tmp/zero123-clip.tgz "$clip/LICENSE" > "$root/clip/LICENSE" \
+    && ln -s /opt/tianyi/sd-image-conditioned/taming "$root/taming" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/zero123-inference.patch \
+    && rm /tmp/zero123-inference.patch /tmp/zero123-clip.tgz
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/zero123 \
+    pytorch-lightning==1.9.5 lightning-utilities==0.11.9 torchmetrics==0.11.4 \
+    kornia==0.6.12 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 ftfy==6.2.3 wcwidth==0.2.13 \
+    pooch==1.8.2 platformdirs==4.3.8 gdown==5.2.0 PySocks==1.7.1 beautifulsoup4==4.12.3 soupsieve==2.7 \
+    matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 fonttools==4.53.1 kiwisolver==1.4.5 \
+    pyparsing==3.1.4 python-dateutil==2.9.0.post0
+
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \
