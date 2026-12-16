@@ -90,6 +90,12 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dreamshaper_8_inpainting
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sdxl_inpainting_0_1
 ```
 
+[Qwen Image Edit InStyle on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_instyle/README.md) crops each source at (875, 400, 2015, 1570) and resizes the crop to 512 × 512. The Judge sees the original image and instruction for all 50 edits, including the five whose crops are black.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_instyle
+```
+
 [Stable Diffusion 1.5 Inpainting on C500](../../tianyi/platforms/MUXI_C500/sd15_inpainting/README.md) edits the full image with 50 DDIM steps at 512 × 512, guidance 7.5 and strength 1.0.
 
 ```sh
