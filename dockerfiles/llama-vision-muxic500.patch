@@ -1,0 +1,78 @@
+--- a/ggml/src/ggml-cuda/common.cuh
++++ b/ggml/src/ggml-cuda/common.cuh
+@@ -281,25 +281,5 @@
+ #endif // defined(GGML_USE_HIP) && defined(RDNA4)
+
+-// The Volta instructions are in principle available on Turing or newer but they are effectively unusable:
+-#if !defined(GGML_USE_HIP) && __CUDA_ARCH__ == GGML_CUDA_CC_VOLTA
+-#define VOLTA_MMA_AVAILABLE
+-#endif // !defined(GGML_USE_HIP) && __CUDA_ARCH__ == GGML_CUDA_CC_VOLTA
+-
+-#if !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_TURING
+-#define TURING_MMA_AVAILABLE
+-#endif // !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_TURING
+-
+-#if !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_AMPERE
+-#define AMPERE_MMA_AVAILABLE
+-#endif // !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_AMPERE
+-
+-#if !defined(GGML_USE_HIP) && __CUDA_ARCH__ >= GGML_CUDA_CC_BLACKWELL && __CUDA_ARCH__ < GGML_CUDA_CC_RUBIN
+-#    define BLACKWELL_MMA_AVAILABLE
+-#endif // !defined(GGML_USE_HIP) && __CUDA_ARCH__ >= GGML_CUDA_CC_BLACKWELL
+-
+-#if !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_AMPERE
+-#define CP_ASYNC_AVAILABLE
+-#endif // !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_AMPERE
+-
++// MetaX uses the scalar and BLAS paths without NVIDIA MMA or cp.async.
+ #if !defined(GGML_CUDA_NO_FA) && !(defined(GGML_USE_MUSA) && __MUSA_ARCH__ < 220)
+ #define FLASH_ATTN_AVAILABLE
+@@ -388,5 +368,5 @@
+ }
+
+-static constexpr __device__ int ggml_cuda_get_physical_warp_size() {
++static constexpr int ggml_cuda_get_physical_warp_size() {
+ #if defined(GGML_USE_HIP) && (defined(__GFX9__) || defined(__GFX8__))
+     return 64;
+@@ -738,11 +718,7 @@
+ #else // defined(GGML_USE_HIP)
+
+-#if __CUDA_ARCH__ >= GGML_CUDA_CC_DP4A || defined(GGML_USE_MUSA)
+-    return __dp4a(a, b, c);
+-#else // __CUDA_ARCH__ >= GGML_CUDA_CC_DP4A || defined(GGML_USE_MUSA)
+     const int8_t * a8 = (const int8_t *) &a;
+     const int8_t * b8 = (const int8_t *) &b;
+     return c + a8[0]*b8[0] + a8[1]*b8[1] + a8[2]*b8[2] + a8[3]*b8[3];
+-#endif // __CUDA_ARCH__ >= GGML_CUDA_CC_DP4A || defined(GGML_USE_MUSA)
+
+ #endif // defined(GGML_USE_HIP)
+--- a/ggml/src/ggml-cuda/mmf.cu
++++ b/ggml/src/ggml-cuda/mmf.cu
+@@ -133,4 +133,7 @@
+ bool ggml_cuda_should_use_mmf(enum ggml_type type, int cc, int warp_size, const int64_t * src0_ne,
+         const size_t * src0_nb, const int src1_ncols, bool mul_mat_id) {
++#ifdef GGML_CUDA_FORCE_CUBLAS
++    return false;
++#endif
+     if (ggml_is_quantized(type)) {
+         return false;
+--- a/ggml/src/ggml-cuda/mmvf.cu
++++ b/ggml/src/ggml-cuda/mmvf.cu
+@@ -791,4 +791,7 @@
+
+ bool ggml_cuda_should_use_mmvf(enum ggml_type type, int cc, const int64_t * src0_ne, const size_t * src0_nb, int64_t ne11) {
++#ifdef GGML_CUDA_FORCE_CUBLAS
++    return false;
++#endif
+     if (src0_ne[0] % 2 != 0) {
+         return false;
+--- a/ggml/src/ggml-cuda/mmvq.cu
++++ b/ggml/src/ggml-cuda/mmvq.cu
+@@ -317,4 +317,7 @@
+
+ bool ggml_cuda_should_use_mmvq(enum ggml_type type, int cc, int64_t ne11) {
++#ifdef GGML_CUDA_FORCE_CUBLAS
++    return false;
++#endif
+     if (!ggml_is_quantized(type)) {
+         return false;

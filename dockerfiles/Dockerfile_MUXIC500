@@ -15,6 +15,11 @@ FROM mx-model-adapter:3.5.3 AS llama_metax_build
 COPY build-llama-muxic500.sh llama-muxic500-sdk.txt llama-muxic500-toolkit.cmake llama-muxic500.patch llama-choice-log.patch model-sources.env /tmp/
 RUN bash /tmp/build-llama-muxic500.sh
 
+FROM llama_metax_build AS llama_vision_build
+ARG LLAMA_VISION_REVISION=836d57176dc699a726c55418e4f96b8ca628e1bf
+COPY build-llama-vision-muxic500.sh llama-vision-muxic500.patch /tmp/
+RUN bash /tmp/build-llama-vision-muxic500.sh
+
 FROM llama_metax_build AS flux2_nf4_build
 
 COPY flux2-nf4-muxic500.cpp /tmp/nf4.cpp
@@ -5143,3 +5148,5 @@ RUN root=/opt/tianyi/flashportrait \
         onnxruntime==1.22.1 flatbuffers==26.12.11 coloredlogs==15.0.1 humanfriendly==10.1 \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/flashportrait-muxic500.patch \
     && rm /tmp/flashportrait-muxic500.patch
+
+COPY --from=llama_vision_build /opt/tianyi/llama-vision /opt/tianyi/llama-vision
