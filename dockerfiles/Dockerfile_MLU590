@@ -5119,3 +5119,16 @@ RUN root=/opt/tianyi/seg-room && mkdir -p "$root" \
     && sed -i '/^    PIL_INTERPOLATION,$/d; /^    randn_tensor,$/d; /^from diffusers.utils import (/i from diffusers.utils.torch_utils import randn_tensor' \
         "$root/stable_diffusion_controlnet_inpaint_img2img.py" \
     && sed -i 's/PIL_INTERPOLATION\["lanczos"\]/PIL.Image.Resampling.LANCZOS/g' "$root/stable_diffusion_controlnet_inpaint_img2img.py"
+
+ARG DRA_CTRL_REVISION=9120077dacc1eadd1b95d1eaa5af4f2f5243ae86
+COPY dra-ctrl-headless.patch dra-ctrl_MLU590.patch /tmp/
+RUN root=/opt/tianyi/dra-ctrl \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Kunbyte-AI/DRA-Ctrl/tar.gz/$DRA_CTRL_REVISION" -o /tmp/dra-ctrl.tgz \
+    && echo "f9dc0273e13b41ab977d4ea1c6eff99c251120aca3b5195df0e820923933344a  /tmp/dra-ctrl.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/dra-ctrl.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/gradio_app_hf.py' '*/models' '*/pipelines' '*/utils' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dra-ctrl-headless.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/dra-ctrl_MLU590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.45.0 tokenizers==0.20.3 imageio==2.37.4 \
+    && rm /tmp/dra-ctrl.tgz /tmp/dra-ctrl-headless.patch /tmp/dra-ctrl_MLU590.patch

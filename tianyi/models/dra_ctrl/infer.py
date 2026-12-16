@@ -9,20 +9,26 @@ from PIL import Image
 from tianyi.models.image_to_image import read_requests
 
 
-def main():
-    requests = read_requests(__doc__, source_description_required=True)
+def initialize(base):
+    from gradio_app_hf import init_basemodel
 
-    from gradio_app_hf import init_basemodel, process_image_and_text
-
-    config = json.loads(Path(__file__).with_name("config.json").read_text())
-    base = snapshot_download(**config["base"])
-    lora = hf_hub_download(**config["lora"])
     init_basemodel(
         "VerylowRAM_LowVRAM",
         i2v_model_root=base,
         quantizeTransformer=False,
         extraModelsToQuantize=[],
     )
+
+
+def run(load_model):
+    requests = read_requests(__doc__, source_description_required=True)
+
+    from gradio_app_hf import process_image_and_text
+
+    config = json.loads(Path(__file__).with_name("config.json").read_text())
+    base = snapshot_download(**config["base"])
+    lora = hf_hub_download(**config["lora"])
+    load_model(base)
     for request in requests:
         with Image.open(request["image"]) as source:
             image = source.convert("RGB")
@@ -47,4 +53,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run(initialize)

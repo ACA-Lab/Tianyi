@@ -1,0 +1,21 @@
+--- a/gradio_app_hf.py
++++ b/gradio_app_hf.py
+@@ -1,2 +0,0 @@
+-from utils import offload
+-from utils.offload import profile_type
+@@ -22 +19,0 @@
+-from omegaconf import OmegaConf
+@@ -26 +22,0 @@
+-from transformers import pipeline
+@@ -84 +80 @@
+-    device = "cuda" if torch.cuda.is_available() else "cpu"
++    device = "mlu:0"
+@@ -180,0 +177,2 @@
++        from utils import offload
++        from utils.offload import profile_type
+@@ -302 +300 @@
+-        generator=torch.Generator(device="cuda" if torch.cuda.is_available() else "cpu").manual_seed(random_seed),
++        generator=torch.Generator(device="mlu:0").manual_seed(random_seed),
+@@ -330 +328 @@
+-    peak_memory = torch.cuda.max_memory_allocated(device="cuda")
++    peak_memory = torch.mlu.max_memory_allocated(device="mlu:0")
