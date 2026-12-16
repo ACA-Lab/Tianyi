@@ -1293,3 +1293,14 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model hy_omniweaving
 ```
 
 The CPU scorer averaged **0.82853** across ten dimensions on C500. The A100 reference was **0.80917**.
+
+### VBVR-Wan2.2 on C500
+
+The evaluator requests 96 frames for each of the 15 official image–prompt
+pairs. It checks all 97 decoded frames per clip and averages the ten
+VBench I2V dimension scores on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/vbvr_wan22/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vbvr_wan22
+```

@@ -122,6 +122,7 @@ def main():
             "storymem",
             "thudm_cogvideox_5b_i2v",
             "vace_wan21_1_3b_preview",
+            "vbvr_wan22",
             "vdo_svd_xt_1_1",
             "vbvr_ltx23",
             "video_as_prompt_cogvideox_5b",
@@ -199,6 +200,7 @@ def main():
             "stable_animator": 16,
             "turbowan22_a14b_i2v": 81,
             "skyreels_v2_i2v_1_3b_540p_native": 97,
+            "vbvr_wan22": 97,
             "wan21_cyberpunk_realistic": 17,
             "wan21_motion_camera_push_in": 81,
             "wan21_fun_inp_14b_q4_k_m": 49,
@@ -272,6 +274,7 @@ def main():
         "skyreels_v2_i2v_1_3b_540p_native",
         "skyreels_v2_i2v_540p_q3_k_s",
         "skyreels_v2_vace_q3_k_s",
+        "vbvr_wan22",
         "wan21_cyberpunk_realistic",
         "wan21_motion_camera_push_in",
         "wan21_flf2v_q3_k_s",
@@ -327,6 +330,7 @@ def main():
         "remade_matrix_shot",
         "remade_robot_face_reveal",
         "stable_video_diffusion_xt_tensorrt",
+        "vbvr_wan22",
         "wan22_i2v_int8_w8a8",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
