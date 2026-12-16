@@ -1573,3 +1573,22 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flux2_klein_4b_nvfp4_edi
 The normalized means were **0.778** for C500 edits and **0.760** for A100
 edits. All 50 responses counted, including 14 and 12 rubric ordering
 violations respectively.
+
+### Plushie Kontext LoRA on C500
+
+[Plushie Kontext](../../tianyi/platforms/MUXI_C500/plushie_kontext_lora/README.md)
+uses CPU seeds 42–91 for the 50 edits. Run the first two commands on C500,
+then make the full output directory available at the same path on A100.
+The Judge sees the original instruction and both images.
+
+```sh
+# C500
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model plushie_kontext_lora --phase prepare --output-dir outputs/plushie
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model plushie_kontext_lora --phase generate --output-dir outputs/plushie
+
+# A100
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model plushie_kontext_lora --phase score --output-dir outputs/plushie
+```
+
+The A100 Judge scored the archived C500 edits at **0.500** and the A100
+edits at **0.496**. Both means include all 50 responses.

@@ -91,6 +91,7 @@ def main(
         "qwen_image_edit_pruning",
         "icedit_moe_lora",
         "icedit_normal_lora",
+        "plushie_kontext_lora",
         "flux2_klein_4b_nvfp4_edit",
         "glittering_portrait_kontext_lora",
         "hidream_o1_image",
@@ -280,7 +281,11 @@ def main(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
-        if args.model in ("icedit_normal_lora", "flux2_klein_4b_nvfp4_edit"):
+        if args.model in (
+            "icedit_normal_lora",
+            "plushie_kontext_lora",
+            "flux2_klein_4b_nvfp4_edit",
+        ):
             judge = [
                 ROOT / "scripts/run_a100.sh",
                 "a100-cu124-imgedit-eval",
