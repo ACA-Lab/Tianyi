@@ -4771,3 +4771,27 @@ RUN root=/opt/tianyi/nvcomposer \
     && rm "$root/app.py" /tmp/nvcomposer-muxic500.patch
 
 RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/torchao-0.15 torchao==0.15.0
+
+ARG CHARACTERGEN_REVISION=f329a835dbd5003060a5653eafd83d4d8868b043
+COPY charactergen-inference.patch charactergen-diffusers024.patch charactergen-muxic500.patch /tmp/
+COPY --chmod=755 charactergen-views-muxic500 /usr/local/bin/charactergen-views
+RUN root=/opt/tianyi/character-gen \
+    && mkdir -p "$root" \
+    && source="CharacterGen-$CHARACTERGEN_REVISION" \
+    && curl -fsSL "https://codeload.github.com/zjp-shadow/CharacterGen/tar.gz/$CHARACTERGEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/2D_Stage/tuneavideo" "$source/2D_Stage/configs/infer.yaml" \
+            "$source/2D_Stage/material/pose.json" "$source/2D_Stage/material/pose0.png" \
+            "$source/2D_Stage/material/pose1.png" "$source/2D_Stage/material/pose2.png" "$source/2D_Stage/material/pose3.png" \
+            "$source/3D_Stage/lrm" "$source/3D_Stage/configs/infer.yaml" "$source/3D_Stage/load/tets/256_tets.npz" \
+            "$source/3D_Stage/material/meta.json" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/charactergen-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/charactergen-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/diffusers" diffusers==0.24.0 \
+    && patch --fuzz=0 -p1 -d "$root/diffusers" < /tmp/charactergen-diffusers024.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        pytorch-lightning==2.2.4 lightning-utilities==0.11.8 torchmetrics==1.4.3 \
+        jaxtyping==0.2.31 typeguard==2.13.3 lpips==0.1.4 imageio==2.37.0 \
+        matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 fonttools==4.53.1 kiwisolver==1.4.5 pyparsing==3.1.4 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && rm /tmp/charactergen-inference.patch /tmp/charactergen-diffusers024.patch /tmp/charactergen-muxic500.patch

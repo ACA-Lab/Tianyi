@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+
+root=/opt/tianyi/character-gen
+export PYTHONPATH="$root/2D_Stage:$root/diffusers:$PYTHONPATH"
+export PYTORCH_ENABLE_SAME_RAND_A100=1
+exec python3 -B -m tianyi.platforms.MUXI_C500.character_gen.views "$@"
