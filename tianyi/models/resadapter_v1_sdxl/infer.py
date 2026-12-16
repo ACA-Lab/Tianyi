@@ -11,7 +11,7 @@ from tianyi.models.sdxl_base import download_base
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     adapter = config["adapter"]
     lora = Path(hf_hub_download(**adapter, filename="pytorch_lora_weights.safetensors"))
     normalization = hf_hub_download(
@@ -24,7 +24,7 @@ def load_pipeline(config):
     _, unexpected = pipe.unet.load_state_dict(load_file(normalization), strict=False)
     if unexpected:
         raise ValueError(f"ResAdapter normalization keys missing in SDXL: {unexpected}")
-    return pipe.to("cuda:0")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":
