@@ -1,6 +1,7 @@
 """Reconstruct contiguous FP32 A100 Philox draws on the host."""
 
 import hashlib
+import math
 import os
 import zlib
 from functools import lru_cache
@@ -110,3 +111,16 @@ def normal_noise(seed, count, offset=0):
                 if end == count:
                     return noise, offset
                 start = end
+
+
+def draw_fp16_latents(shape, *, generator, device, dtype):
+    """Advance the generator once per FP16 draw, including multi-frame draws."""
+    import torch
+
+    if dtype != torch.float16:
+        raise ValueError("Expected FP16 latents")
+    noise, offset = normal_noise(
+        generator.initial_seed(), math.prod(shape), generator.get_offset()
+    )
+    generator.set_offset(offset)
+    return torch.from_numpy(noise.astype("float16")).reshape(shape).to(device)

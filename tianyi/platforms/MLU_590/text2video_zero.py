@@ -1,7 +1,6 @@
 """Generate four-frame Text2Video-Zero clips on MLU590."""
 
 import json
-import math
 import sys
 import warnings
 from pathlib import Path
@@ -47,19 +46,6 @@ def install_motion_warp():
         )
 
     native.grid_sample = grid_sample
-
-
-def draw_latents(shape, *, generator, device, dtype):
-    import torch
-
-    from tianyi.platforms.MLU_590.a100_noise import normal_noise
-
-    # The first frame and the three warped frames draw from one generator.
-    noise, offset = normal_noise(
-        generator.initial_seed(), math.prod(shape), generator.get_offset()
-    )
-    generator.set_offset(offset)
-    return torch.from_numpy(noise.astype("float16")).reshape(shape).to(device)
 
 
 def generate(model, description, *, a100_noise=False, prepare=None):
@@ -109,7 +95,9 @@ def generate(model, description, *, a100_noise=False, prepare=None):
             pipeline_text_to_video_zero,
         )
 
-        pipeline_text_to_video_zero.randn_tensor = draw_latents
+        from tianyi.platforms.MLU_590.a100_noise import draw_fp16_latents
+
+        pipeline_text_to_video_zero.randn_tensor = draw_fp16_latents
     with torch.inference_mode():
         for row in requests:
             generator = torch.Generator("mlu:0").manual_seed(row["seed"])
