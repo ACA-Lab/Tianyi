@@ -4440,3 +4440,13 @@ GenEval scores 100 images at 512 × 512 with the CPU detector.
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hotshot_sdxl_512
 ~~~
+
+### SDXL T2I-Adapter MiDaS Depth on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/t2i_adapter_midas_sdxl/README.md).
+GenEval pairs the first 100 prompts with COCO val2014 references and scores
+the generated images on CPU. MiDaS estimates depth from each reference photo in FP32. SDXL uses the normalized depth map to guide generation.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model t2i_adapter_midas_sdxl
+~~~
