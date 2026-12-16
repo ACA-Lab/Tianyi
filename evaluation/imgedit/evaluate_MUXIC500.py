@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def main(
     models=(
         "whitebox_cartoonizer",
+        "nvidia_harmonizer",
         "anime_background_gan_hosoda",
         "anime_background_gan_miyazaki",
         "anime_background_gan_shinkai",
@@ -312,6 +313,7 @@ def main(
         )
         if args.model in (
             "blitz_head_swap",
+            "nvidia_harmonizer",
             "refcontrol_pose_kontext_lora",
             "lumipic_hdr",
             "kontext_big_head_lora",
@@ -452,13 +454,15 @@ def main(
             judge_device_map = "auto"
         elif args.model == "glittering_portrait_kontext_lora":
             judge_device_map = "cuda"
+        judge_module = {
+            "icedit_moe_lora": "evaluation.imgedit._icedit_MUXIC500",
+            "nvidia_harmonizer": "evaluation.imgedit._harmonizer_MUXIC500",
+        }.get(args.model, "evaluation.imgedit._judge")
         judge = [
             runner,
             *(["--cpu"] if cpu_judge else []),
             "-m",
-            "evaluation.imgedit._icedit_MUXIC500"
-            if args.model == "icedit_moe_lora"
-            else "evaluation.imgedit._judge",
+            judge_module,
             "--device-map",
             "cpu" if cpu_judge else judge_device_map,
         ]
@@ -698,6 +702,7 @@ if __name__ == "__main__":
             "kontext_chinese_ink": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "glittering_portrait_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "icedit_moe_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "nvidia_harmonizer": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_image_edit_pruning": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/tokenizers-0.21.1:/opt/tianyi/accelerate-1.13:/opt/tianyi/transformers-4.51",
             "hidream_o1_image": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/tokenizers-0.21.1:/opt/tianyi/accelerate-1.13:/opt/tianyi/transformers-4.51",
             "qwen_edit_white_to_scene": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",

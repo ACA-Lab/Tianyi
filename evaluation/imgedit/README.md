@@ -1592,3 +1592,13 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model plushie_kontext_lora --p
 
 The A100 Judge scored the archived C500 edits at **0.500** and the A100
 edits at **0.496**. Both means include all 50 responses.
+
+### NVIDIA Harmonizer on MetaX C500
+
+Build the shared image as described in the [Harmonizer setup](../../tianyi/platforms/MUXI_C500/nvidia_harmonizer/README.md).
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model nvidia_harmonizer
+```
+
+Harmonizer processes the 50 source images without prompts or seeds. ImgEdit Judge uses the corresponding instructions and the same three ratings as on A100. Its C500 vision projection accumulates RGB products on the CPU before returning BF16 patch embeddings. Results are saved in `outputs/nvidia_harmonizer/imgedit50_muxic500/`.
