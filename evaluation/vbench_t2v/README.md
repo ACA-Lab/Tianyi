@@ -1674,3 +1674,11 @@ Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/sana_video_2b_480p/READ
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sana_video_2b_480p
 ~~~
+
+### Wan2.1 T2V 1.3B F16 GGUF on MetaX C500
+
+Use the [F16 GGUF setup](../../tianyi/platforms/MUXI_C500/wan21_t2v_1_3b_f16_gguf/README.md) to build the shared image and select a card. The evaluator generates one 81-frame clip per prompt with seeds 42 through 56. It scores the 15 clips on CPU and averages the 16 VBench dimensions.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_1_3b_f16_gguf
+~~~
