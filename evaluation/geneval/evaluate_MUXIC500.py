@@ -687,6 +687,7 @@ def main():
             "sd_v1_4_original",
             "super_cereal_sdxl",
             "svenn_sdxl_emoji",
+            "svg_t2i",
             "synthwave_punk_v2",
             "superhero_diffusion",
             "supermarionation",

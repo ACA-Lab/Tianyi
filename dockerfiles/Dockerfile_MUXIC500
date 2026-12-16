@@ -1018,6 +1018,21 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /tmp/pidinet contro
     && cp /tmp/pidinet/controlnet_aux-0.0.9.dist-info/LICENSE.txt /opt/tianyi/pidinet/ \
     && rm -rf /tmp/pidinet
 
+COPY model-sources.env svg-t2i-inputs.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/svg-t2i && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/KlingTeam/SVG-T2I/tar.gz/$SVG_T2I_REVISION" -o /tmp/svg-t2i.tgz \
+    && source="SVG-T2I-$SVG_T2I_REVISION" \
+    && tar -xOzf /tmp/svg-t2i.tgz "$source/LICENSE" > "$root/LICENSE" \
+    && tar -xzf /tmp/svg-t2i.tgz -C "$root" --strip-components=2 \
+        "$source/svg_t2i/sample_svg_t2i.py" "$source/svg_t2i/dinov3" "$source/svg_t2i/ldm" \
+        "$source/svg_t2i/models" "$source/svg_t2i/transport" "$source/svg_t2i/util" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/svg-t2i-inputs.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        antlr4-python3-runtime==4.9.3 fairscale==0.4.13 lightning-utilities==0.15.3 omegaconf==2.3.0 \
+        pytorch-lightning==2.6.6 timm==0.9.16 torchdiffeq==0.2.5 torchmetrics==1.3.2 \
+    && rm /tmp/model-sources.env /tmp/svg-t2i-inputs.patch /tmp/svg-t2i.tgz
+
 COPY lumina-next.env lumina-next-vae.patch /tmp/
 RUN . /tmp/lumina-next.env \
     && root=/opt/tianyi/lumina-next && mkdir -p "$root" \

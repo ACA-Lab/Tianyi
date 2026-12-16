@@ -286,6 +286,13 @@ Fantasy Card Diffusion uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fantasy_card_diffusion
 ~~~
 
+SVG-T2I uses the A100 T274M sampler with 50 DPM steps, guidance 4 and time shift 10.
+[SVG-T2I inference](../../tianyi/platforms/MUXI_C500/svg_t2i/README.md)
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model svg_t2i
+~~~
+
 SynthwavePunk v2 uses the same 100 prompts and CPU seeds as A100.
 [SynthwavePunk v2 inference](../../tianyi/platforms/MUXI_C500/synthwave_punk_v2/README.md)
 
