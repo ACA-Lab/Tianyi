@@ -5121,3 +5121,25 @@ RUN root=/opt/tianyi/sculpt4d && mkdir -p "$root" \
         pytorch-lightning==2.2.4 torchmetrics==1.4.3 lightning-utilities==0.11.8 omegaconf==2.3.1 \
         antlr4-python3-runtime==4.9.3 numpy==1.26.4 scipy==1.15.3 scikit-learn==1.7.2 joblib==1.5.3 \
         threadpoolctl==3.6.0 pillow==11.3.0 jaxtyping==0.2.31 typeguard==2.13.3
+
+ARG FLASHPORTRAIT_REVISION=32f01e74d031f9e616a594369931d3712f7de6d9
+COPY flashportrait-a100.patch /tmp/flashportrait-a100.patch
+COPY flashportrait-muxic500.patch /tmp/flashportrait-muxic500.patch
+RUN root=/opt/tianyi/flashportrait \
+    && source="FlashPortrait-$FLASHPORTRAIT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Francis-Rings/FlashPortrait/tar.gz/$FLASHPORTRAIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            "$source/LICENSE" "$source/infer.py" "$source/wan/*.py" "$source/config/wan2.1/wan_civitai.yaml" \
+    && sed -i 's/\r$//' "$root/infer.py" "$root/wan/pipeline/pipeline_wan_long.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/flashportrait-a100.patch \
+    && rm /tmp/flashportrait-a100.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        xfuser==0.4.5 yunchang==0.6.2 distvae==0.2.0 loguru==0.8.0 easydict==1.15 \
+        diffusers==0.35.2 huggingface-hub==0.35.1 safetensors==0.6.2 sentencepiece==0.2.3 \
+        antlr4-python3-runtime==4.9.3 omegaconf==2.3.0 ftfy==6.3.1 wcwidth==0.9.6 \
+        beautifulsoup4==4.15.0 soupsieve==2.10 einops==0.8.1 opencv-python-headless==4.9.0.80 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 pillow==11.3.0 numpy==1.26.4 scipy==1.15.3 \
+        onnxruntime==1.22.1 flatbuffers==26.12.11 coloredlogs==15.0.1 humanfriendly==10.1 \
+    && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/flashportrait-muxic500.patch \
+    && rm /tmp/flashportrait-muxic500.patch

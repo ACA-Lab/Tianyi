@@ -1,0 +1,43 @@
+--- a/yunchang/kernels/attention.py
++++ b/yunchang/kernels/attention.py
+@@ -118,28 +118,12 @@
+-    if flash_attn.__version__ < '2.6.3':
+-        block_out, _, _, _, _, block_lse, _, _ = _flash_attn_forward(
+-            q,
+-            k,
+-            v,
+-            dropout_p = dropout_p,
+-            softmax_scale = softmax_scale,
+-            causal=causal,
+-            window_size=window_size,
+-            softcap=softcap,
+-            alibi_slopes=alibi_slopes,
+-            return_softmax=return_softmax,
+-        )
+-    else:
+-        block_out, block_lse, _, _ = _flash_attn_forward(
+-            q,
+-            k,
+-            v,
+-            dropout_p = dropout_p,
+-            softmax_scale = softmax_scale,
+-            causal=causal,
+-            window_size_left=window_size[0],
+-            window_size_right=window_size[1],
+-            softcap=softcap,
+-            alibi_slopes=alibi_slopes,
+-            return_softmax=return_softmax,
+-        )
+-    return block_out, block_lse
++    # MetaX FlashAttention takes a window tuple and returns the log-sum-exp at index 5.
++    result = _flash_attn_forward(
++        q, k, v,
++        dropout_p=dropout_p,
++        softmax_scale=softmax_scale,
++        causal=causal,
++        window_size=window_size,
++        softcap=softcap,
++        alibi_slopes=alibi_slopes,
++        return_softmax=return_softmax,
++    )
++    return result[0], result[5]
