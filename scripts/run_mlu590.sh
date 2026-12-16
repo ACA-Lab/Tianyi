@@ -154,11 +154,15 @@ case "${1:-}" in
             -e PYTHONPATH="$root_dir:$root_dir/scripts/evaluation:$root_dir/deps:/opt/tianyi/pyav12:/opt/tianyi/imgedit:/workspace")
         shift
         ;;
-    --wan21-t2v-diffusers|--t2v-sketch|--animov)
+    --wan21-t2v-diffusers|--wan21-t2v-gguf|--t2v-sketch|--animov)
+        deps=/opt/tianyi/video-encoder:/opt/tianyi/imgedit
+        if [ "$1" = --wan21-t2v-gguf ]; then
+            deps=/opt/tianyi/comfy-ltx-gguf:$deps
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e ENABLE_FALLBACK_TO_CPU=0
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e PYTHONPATH=/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/workspace)
+            -e "PYTHONPATH=$deps:/workspace")
         shift
         ;;
     --hunyuanimage21)
