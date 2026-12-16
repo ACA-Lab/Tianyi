@@ -20,6 +20,17 @@ ARG LLAMA_VISION_REVISION=836d57176dc699a726c55418e4f96b8ca628e1bf
 COPY build-llama-vision-muxic500.sh llama-vision-muxic500.patch /tmp/
 RUN bash /tmp/build-llama-vision-muxic500.sh
 
+FROM llama_vision_build AS llama_cpu_build
+
+RUN cd /tmp \
+    && cmake -S llama-vision -B llama-cpu -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DGGML_NATIVE=OFF -DGGML_CUDA=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=ON \
+        -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_OPENSSL=OFF \
+        -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON '-DCMAKE_INSTALL_RPATH=$ORIGIN' \
+    && cmake --build llama-cpu --target llama-server -j 5 \
+    && mkdir -p /opt/tianyi/llama-cpu \
+    && cp -a llama-cpu/bin/llama-server llama-cpu/bin/*.so* llama-vision/LICENSE /opt/tianyi/llama-cpu/
+
 FROM llama_metax_build AS flux2_nf4_build
 
 COPY flux2-nf4-muxic500.cpp /tmp/nf4.cpp
@@ -5150,3 +5161,4 @@ RUN root=/opt/tianyi/flashportrait \
     && rm /tmp/flashportrait-muxic500.patch
 
 COPY --from=llama_vision_build /opt/tianyi/llama-vision /opt/tianyi/llama-vision
+COPY --from=llama_cpu_build /opt/tianyi/llama-cpu /opt/tianyi/llama-cpu
