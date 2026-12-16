@@ -5298,3 +5298,19 @@ RUN --mount=from=aim_source,target=/src/aim \
     && tar -xzf /src/aim/mamba.tar.gz --strip-components=1 -C "$root" --wildcards '*/mamba_ssm/*.py' \
     && tar -xOf /src/aim/mamba.tar.gz mamba-2.2.3/LICENSE > "$root/LICENSE.mamba" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/aim.patch
+
+ARG COBRA_REVISION=48d6168838e05fbb707f393441219069aa33733b
+RUN --mount=type=bind,source=build-cobra-entry.py,target=/tmp/build-cobra-entry.py \
+    root=/opt/tianyi/cobra \
+    && git init -q "$root" \
+    && git -C "$root" remote add origin https://github.com/Zhuang2002/Cobra.git \
+    && git -C "$root" config extensions.partialClone origin \
+    && git -C "$root" sparse-checkout set --no-cone /LICENSE /app.py /cobra_utils/utils.py /prompt_tensor/ /diffusers/LICENSE /diffusers/src/diffusers/ \
+    && git -C "$root" fetch --depth=1 --filter=blob:none origin "$COBRA_REVISION" \
+    && git -C "$root" checkout --detach FETCH_HEAD \
+    && "$MLU_PYTHON" /tmp/build-cobra-entry.py "$root" \
+    && sed -i "1iimport torch_mlu" "$root/cobra_native.py" \
+    && sed -i "s/torch.cuda/torch.mlu/g; s/'cuda'/'mlu:0'/g" "$root/cobra_native.py" \
+    && sed -i "s|torch.load('./prompt_tensor/\([^']*\)')|torch.load('$root/prompt_tensor/\1', map_location='cpu', weights_only=True)|g" \
+        "$root/diffusers/src/diffusers/pipelines/cobra/pipeline_cobra_pixart.py" \
+    && rm -rf "$root/.git" "$root/app.py"
