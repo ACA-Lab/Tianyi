@@ -3484,6 +3484,12 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model tryonlabs_flux_outfit_ge
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model enna_sketch_style
 ```
 
+[Frosting Lane FLUX on C500](../../tianyi/platforms/MUXI_C500/frosting_lane_flux/README.md) uses the CPU detector on 100 images. C500 scored 72/80 single-object and 14/20 two-object prompts for a mean category accuracy of **0.80000**. A100 scored 74/80 and 15/20 for **0.83750**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model frosting_lane_flux
+```
+
 [Nunchaku SDXL on C500](../../tianyi/platforms/MUXI_C500/nunchaku_sdxl/README.md)
 uses the CPU detector. Both C500 and A100 scored 70/80 single-object
 and 6/20 two-object prompts for **0.5875** mean category accuracy. The

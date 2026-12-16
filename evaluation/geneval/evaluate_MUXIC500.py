@@ -308,6 +308,7 @@ def main():
             "gguf_org_flux2_dev_iq4_nl",
             "flux_synthetic_anime",
             "boreal_flux_dev",
+            "frosting_lane_flux",
             "enna_sketch_style",
             "sd35_chinese_line_art",
             "openfree_flux_president_yoon",
