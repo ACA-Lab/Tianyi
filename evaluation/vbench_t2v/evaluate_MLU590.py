@@ -125,6 +125,7 @@ RUNTIMES = {
     "skyreels_v2_df_1_3b_540p_native": "--vbench-t2v",
     "stepvideo_t2v": "--vbench-cpu",
     "text2video_zero_arcane": "--vbench-cpu",
+    "text2video_zero_avatar": "--vbench-cpu",
     "thudm_cogvideox_2b": "--vbench-cpu",
     "transpixar": "--vbench-cpu",
     "tuneavideko_disney": "--vbench-cpu",
