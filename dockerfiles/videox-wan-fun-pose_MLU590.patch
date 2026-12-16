@@ -31,3 +31,8 @@
 @@ -750 +750 @@
 -                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
 +                with torch.autocast(device_type="mlu", dtype=weight_dtype), torch.mlu.device(device):
+--- a/videox_fun/pipeline/pipeline_wan_fun_inpaint.py
++++ b/videox_fun/pipeline/pipeline_wan_fun_inpaint.py
+@@ -687 +687 @@
+-                with torch.cuda.amp.autocast(dtype=weight_dtype), torch.cuda.device(device=device):
++                with torch.autocast(device_type="mlu", dtype=weight_dtype), torch.mlu.device(device):
