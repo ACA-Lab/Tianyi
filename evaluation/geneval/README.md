@@ -4430,3 +4430,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model meina_mix_v10
 ~~~
 
 The CPU detector scores the first 100 prompts. The mean of the single-object and two-object accuracies was 0.68750 on C500 and 0.66875 on A100.
+
+### Hotshot SDXL-512 on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/hotshot_sdxl_512/README.md)
+uses the same Euler Ancestral scheduler and guidance 5.0 as the A100 rerun.
+GenEval scores 100 images at 512 × 512 with the CPU detector.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hotshot_sdxl_512
+~~~

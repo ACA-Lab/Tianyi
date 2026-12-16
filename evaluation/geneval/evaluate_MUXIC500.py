@@ -409,6 +409,7 @@ def main():
             "hypernetwork_collection_1l52ve",
             "hitokomoru_diffusion",
             "holodayo_xl_2_1",
+            "hotshot_sdxl_512",
             "hitokomoru_diffusion_v2",
             "illustration_diffusion",
             "illustrious_xl_v1_0",
