@@ -92,6 +92,12 @@ MistoLine uses the same 100 prompts and matched [COCO val2014][coco] references 
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model mistoline_sdxl
 ~~~
 
+[Shakker FLUX Depth ControlNet](../../tianyi/platforms/MUXI_C500/shakker_flux_controlnet_depth/README.md) uses DPT depth maps from the [100 matched COCO references](coco_val2014.jsonl) and 24 steps.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_controlnet_depth
+~~~
+
 [Jasper AI FLUX Depth ControlNet](../../tianyi/platforms/MUXI_C500/jasper_flux_controlnet_depth/README.md)
 computes depth from each [COCO val2014 reference](coco_val2014_553.jsonl)
 before sampling. Run all 553 prompts with the command below or omit
