@@ -390,6 +390,7 @@ def main():
             "hitokomoru_diffusion_v2",
             "illustration_diffusion",
             "illustrious_xl_v1_0",
+            "illustrious_eye_size",
             "inkpunk_diffusion",
             "instantx_sd35_large_ip_adapter",
             "iso_cities",
