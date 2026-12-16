@@ -12,7 +12,21 @@ from tianyi.models.modelscope_files import download_files
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def require_fp32_input(conv, backend):
+    forward = conv.forward
+
+    def project(x):
+        previous = backend.allow_tf32
+        backend.allow_tf32 = False
+        try:
+            return forward(x)
+        finally:
+            backend.allow_tf32 = previous
+
+    conv.forward = project
+
+
+def load_pipeline(config, device="cuda:0"):
     checkpoint = hf_hub_download(**config["checkpoint"])
     sd15 = download_files(**config["pipeline_config"])
     torch.set_num_threads(4)
@@ -30,10 +44,13 @@ def load_pipeline(config):
             torch_dtype=torch.float32,
             safety_checker=None,
             local_files_only=True,
-        ).to("cuda:0")
+        ).to(device)
     pipe.scheduler = DPMSolverMultistepScheduler.from_config(
         pipe.scheduler.config, algorithm_type="dpmsolver++", use_karras_sigmas=True
     )
+    # Keep the first UNet convolution in FP32 on both backends.
+    backend = torch.backends.cudnn if device.startswith("cuda") else torch.backends.cnnl
+    require_fp32_input(pipe.unet.conv_in, backend)
     return pipe
 
 
