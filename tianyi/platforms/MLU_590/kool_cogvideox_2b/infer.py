@@ -1,16 +1,14 @@
 """Generate 49-frame KoolCogVideoX-2B clips on MLU590."""
 
-import hashlib
 import sys
 from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
-import numpy as np
 import torch
 
 from tianyi.models.video_diffusion import run_cli
-from tianyi.platforms.MLU_590.a100_noise import cache_directory
+from tianyi.platforms.MLU_590.cogvideox_timesteps import set_time_projection
 from tianyi.platforms.MLU_590.text_to_video_sd import draw_latents, prepare
 
 CONFIG = Path(__file__).resolve().parents[3] / "models/kool_cogvideox_2b/config.json"
@@ -27,23 +25,11 @@ def project(layer, width, hidden):
     return total.reshape(*hidden.shape[:-1], -1)
 
 
-def timestep_embedding(frequencies, timesteps):
-    angles = timesteps.cpu().float().numpy()[:, None] * frequencies
-    angles = angles.astype(np.float64)
-    values = np.concatenate((np.cos(angles), np.sin(angles)), axis=1)
-    return torch.from_numpy(values.astype(np.float32)).to(timesteps.device)
-
-
 def load_pipeline(config):
     from diffusers import CogVideoXPipeline
     from huggingface_hub import snapshot_download
     from transformers import T5EncoderModel
 
-    raw = (cache_directory() / "freq1920.f32").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != FREQUENCY_SHA256:
-        raise ValueError(
-            "Rebuild freq1920.f32 with python3 -m scripts.build_mlu590_sincos"
-        )
     weights = Path(snapshot_download(**config["checkpoint"]))
     text_encoder = T5EncoderModel.from_pretrained(
         weights / "text_encoder", torch_dtype=torch.float16
@@ -56,9 +42,7 @@ def load_pipeline(config):
     )
     pipe.vae.enable_slicing()
     pipe.vae.enable_tiling()
-    pipe.transformer.time_proj.forward = partial(
-        timestep_embedding, np.frombuffer(raw, np.float32)
-    )
+    set_time_projection(pipe.transformer.time_proj, FREQUENCY_SHA256)
     for block in pipe.text_encoder.encoder.block:
         attention = block.layer[0].SelfAttention
         dense = block.layer[1].DenseReluDense

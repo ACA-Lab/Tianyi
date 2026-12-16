@@ -25,8 +25,8 @@ def build(directory):
     if "A100" not in torch.cuda.get_device_name():
         raise RuntimeError("Build these tables on an A100 with CUDA 12.4.")
     directory.mkdir(parents=True, exist_ok=True)
-    # SD 1.5 and KoolCogVideoX use different timestep embedding widths.
-    for width in (320, 1920):
+    # SD 1.5 and CogVideoX models use different timestep embedding widths.
+    for width in (320, 1920, 3072):
         half = width // 2
         index = torch.arange(half, device="cuda", dtype=torch.float32)
         frequencies = torch.exp((-math.log(10000) * index) / half)

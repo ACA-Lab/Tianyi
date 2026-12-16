@@ -23,7 +23,7 @@ class Float32DecodePipeline(CogVideoXFunInpaintPipeline):
         return super().decode_latents(latents.to(self.vae.dtype))
 
 
-def load_pipeline(config, *, device=None):
+def load_pipeline(config, *, device=None, resident=False):
     checkpoint = snapshot_download(**config["checkpoint"])
     dtype = torch.bfloat16
     transformer = CogVideoXTransformer3DModel.from_pretrained(
@@ -58,7 +58,7 @@ def load_pipeline(config, *, device=None):
     )
     offload_options = {"device": device} if device is not None else {}
     offload_after_merge = config.get("offload_after_merge", False)
-    if not offload_after_merge:
+    if not resident and not offload_after_merge:
         pipe.enable_model_cpu_offload(**offload_options)
     if "adapter" in config:
         from videox_fun.utils.lora_utils import merge_lora
@@ -67,7 +67,9 @@ def load_pipeline(config, *, device=None):
         merge_lora(
             pipe, weight, config["adapter_strength"], device="cpu", dtype=torch.float32
         )
-    if offload_after_merge:
+    if resident:
+        pipe.to(device)
+    elif offload_after_merge:
         pipe.enable_model_cpu_offload(**offload_options)
     return pipe
 
@@ -82,6 +84,10 @@ def generate(config_path, *, image_conditioned=True, device=None):
 
 def generate_requests(config, requests, *, image_conditioned, device=None):
     pipe = load_pipeline(config, device=device)
+    render(pipe, config, requests, image_conditioned=image_conditioned, device=device)
+
+
+def render(pipe, config, requests, *, image_conditioned, device):
     sampling = config["sampling"]
     with torch.inference_mode():
         for row in requests:

@@ -3049,6 +3049,7 @@ RUN --mount=type=bind,source=videox-fun/install.sh,target=/tmp/install-videox-fu
     --mount=type=bind,source=videox-wan-fun-pose_MLU590.patch,target=/tmp/videox-wan-fun-pose_MLU590.patch \
     . /tmp/video-sources.env \
     && VIDEOX_FUN_REVISION="$VIDEOX_FUN_REVISION" bash /tmp/install-videox-fun.sh \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/videox-fun/inp accelerate==1.10.1 \
     && patch --fuzz=0 -p1 -d /opt/tianyi/videox-fun < /tmp/videox-wan-fun-pose_MLU590.patch
 
 ARG FLASHHEAD_REVISION=9bc03de06bb0de82cd6bc477804512ae06144bf2
