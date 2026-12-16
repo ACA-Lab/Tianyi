@@ -5052,3 +5052,15 @@ RUN root=/opt/tianyi/ltx-video-098 && mkdir -p "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/Lightricks/LTX-Video/tar.gz/$LTX_VIDEO_098_REVISION" \
         | tar -xz -C "$root" --strip-components=1 \
             "LTX-Video-$LTX_VIDEO_098_REVISION/ltx_video" "LTX-Video-$LTX_VIDEO_098_REVISION/LICENSE"
+
+ARG RAVEN_REVISION=927255c3c7f52ff4513a456f1cfe68726f68d919
+# The source archive has no Git metadata for the training snapshot.
+RUN root=/opt/tianyi/raven && mkdir -p "$root" \
+    && source="RAVEN-$RAVEN_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/YanzuoLu/RAVEN/tar.gz/$RAVEN_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/common" "$source/engines" "$source/utils" "$source/projects/wan_t2v" \
+    && sed -i '/^    save_config_snapshot(config, /d' "$root/common/persistence.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        ftfy==6.3.1 wcwidth==0.2.13 tabulate==0.10.0 imageio==2.37.4 imageio-ffmpeg==0.6.0
+COPY raven-repeat-muxic500.py /opt/tianyi/raven/projects/wan_t2v/modeling/pnp_repeat.py

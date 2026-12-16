@@ -1690,3 +1690,11 @@ Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/candle_ltx_video_098_2b
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model candle_ltx_video_098_2b
 ~~~
+
+### RAVEN 1.3B on MetaX C500
+
+Follow the [RAVEN setup](../../tianyi/platforms/MUXI_C500/raven/README.md) to build the shared image and select a card. The evaluator runs 15 prompts with seeds 42 through 56, checks for 81 frames per clip and computes the mean of 16 VBench dimensions on CPU.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model raven
+~~~
