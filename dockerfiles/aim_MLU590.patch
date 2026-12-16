@@ -1,0 +1,95 @@
+--- a/models/stage2/generation.py
++++ b/models/stage2/generation.py
+@@ -11,0 +12,2 @@
++import torch_mlu
++from torch import multinomial as sample_token
+@@ -145 +147 @@
+-    return torch.multinomial(torch.softmax(logits, dim=-1), num_samples=1).squeeze(dim=-1)
++    return sample_token(torch.softmax(logits, dim=-1), num_samples=1).squeeze(dim=-1)
+@@ -245,2 +247,2 @@
+-    start = torch.cuda.Event(enable_timing=enable_timing)
+-    end = torch.cuda.Event(enable_timing=enable_timing)
++    start = torch_mlu.mlu.Event(enable_timing=enable_timing)
++    end = torch_mlu.mlu.Event(enable_timing=enable_timing)
+@@ -270 +272 @@
+-        torch.cuda.synchronize()
++        torch_mlu.mlu.synchronize()
+@@ -352 +354 @@
+-        cache.mempool = torch.cuda.graphs.graph_pool_handle()
++        cache.mempool = torch_mlu.mlu.graph_pool_handle()
+@@ -386,3 +388,3 @@
+-    s = torch.cuda.Stream()
+-    s.wait_stream(torch.cuda.current_stream())
+-    with torch.cuda.stream(s):
++    s = torch_mlu.mlu.Stream()
++    s.wait_stream(torch_mlu.mlu.current_stream())
++    with torch_mlu.mlu.stream(s):
+@@ -403 +405 @@
+-    torch.cuda.current_stream().wait_stream(s)
++    torch_mlu.mlu.current_stream().wait_stream(s)
+@@ -406,2 +408,2 @@
+-    graph = torch.cuda.CUDAGraph()
+-    with torch.cuda.graph(graph, pool=mempool):
++    graph = torch_mlu.mlu.MLUGraph()
++    with torch_mlu.mlu.graph(graph, pool=mempool):
+--- a/mamba_ssm/__init__.py
++++ b/mamba_ssm/__init__.py
+@@ -2,5 +1,0 @@
+-
+-from mamba_ssm.ops.selective_scan_interface import selective_scan_fn, mamba_inner_fn
+-from mamba_ssm.modules.mamba_simple import Mamba
+-from mamba_ssm.modules.mamba2 import Mamba2
+-from mamba_ssm.models.mixer_seq_simple import MambaLMHeadModel
+--- a/mamba_ssm/modules/mamba_simple.py
++++ b/mamba_ssm/modules/mamba_simple.py
+@@ -13 +13,4 @@
+-from mamba_ssm.ops.selective_scan_interface import selective_scan_fn, mamba_inner_fn
++try:
++    from mamba_ssm.ops.selective_scan_interface import selective_scan_fn, mamba_inner_fn
++except ImportError:
++    selective_scan_fn, mamba_inner_fn = None, None
+--- a/mamba_ssm/ops/triton/layer_norm.py
++++ b/mamba_ssm/ops/triton/layer_norm.py
+@@ -12,0 +13 @@
++import torch_mlu
+@@ -368 +369 @@
+-    with torch.cuda.device(x.device.index):
++    with torch_mlu.mlu.device(x.device.index):
+--- a/mamba_ssm/ops/triton/layernorm_gated.py
++++ b/mamba_ssm/ops/triton/layernorm_gated.py
+@@ -9,0 +10 @@
++import torch_mlu
+@@ -139 +140 @@
+-    with torch.cuda.device(x.device.index):
++    with torch_mlu.mlu.device(x.device.index):
+--- a/mamba_ssm/ops/triton/selective_state_update.py
++++ b/mamba_ssm/ops/triton/selective_state_update.py
+@@ -7,0 +8 @@
++import torch_mlu
+@@ -195 +196 @@
+-    with torch.cuda.device(x.device.index):
++    with torch_mlu.mlu.device(x.device.index):
+--- a/mamba_ssm/ops/triton/ssd_bmm.py
++++ b/mamba_ssm/ops/triton/ssd_bmm.py
+@@ -7,0 +8 @@
++import torch_mlu
+@@ -196 +197 @@
+-    with torch.cuda.device(a.device.index):
++    with torch_mlu.mlu.device(a.device.index):
+--- a/mamba_ssm/ops/triton/ssd_chunk_state.py
++++ b/mamba_ssm/ops/triton/ssd_chunk_state.py
+@@ -7,0 +8 @@
++import torch_mlu
+@@ -674 +675 @@
+-    with torch.cuda.device(dt.device.index):
++    with torch_mlu.mlu.device(dt.device.index):
+@@ -745 +746 @@
+-    with torch.cuda.device(x.device.index):
++    with torch_mlu.mlu.device(x.device.index):
+--- a/mamba_ssm/ops/triton/ssd_state_passing.py
++++ b/mamba_ssm/ops/triton/ssd_state_passing.py
+@@ -7,0 +8 @@
++import torch_mlu
+@@ -208 +209 @@
+-    with torch.cuda.device(states.device.index):
++    with torch_mlu.mlu.device(states.device.index):

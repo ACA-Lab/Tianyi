@@ -1101,6 +1101,14 @@ case "${1:-}" in
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         shift
         ;;
+    --aim)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
+            -e TRITON_CACHE_DIR=/tmp/aim-triton -e PYTHONPATH=/opt/tianyi/aim:/workspace)
+        shift
+        ;;
     --ddpm032)
         runtime=(--device "/dev/cambricon_ipcm$card" -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e PYTHONPATH=/opt/tianyi/skyreels-v1-t2v:/workspace)

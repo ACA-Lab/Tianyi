@@ -2,6 +2,12 @@ ARG MLU_BASE_IMAGE=cambricon-pytorch:2.9.1
 ARG MLU_QWEN_EDIT_RUNTIME_IMAGE=da85-main-m1532-reviewed-base:6f7636b
 ARG MLU_QWEN_EDIT_SDK_IMAGE=qwen_edit_sdk
 
+FROM scratch AS aim_source
+ADD --checksum=sha256:02f3aa737260a92ef80936be96aa127c5274e7d7951502ba1e3cb4eb0d331b12 \
+    https://codeload.github.com/hp-l33/AiM/tar.gz/ea0ca619b030936478d1c9474a4b5b70a590804a /aim.tar.gz
+ADD --checksum=sha256:326877c5784ceae84d2322b37bfb31cadb8cd73185de15db8815ad8c6ec5901b \
+    https://codeload.github.com/state-spaces/mamba/tar.gz/refs/tags/v2.2.3 /mamba.tar.gz
+
 FROM scratch AS hunyuanimage21_source
 ADD --checksum=sha256:fe5a84a8470338cb1ae44eb21042d84d181be444c536bdc6e577f97ca79eec23 \
     https://codeload.github.com/Tencent-Hunyuan/HunyuanImage-2.1/tar.gz/307df8801d176740dafb67b2872c831cb9362cf9 /hunyuanimage21.tgz
@@ -5237,3 +5243,11 @@ RUN --mount=type=bind,source=nova_noise_MLU590.cpp,target=/tmp/nova_noise.cpp \
         /tmp/nova_noise.cpp -o /opt/tianyi/ursa/nova_noise.so
 
 COPY --from=dreamomni_llama /build/dist/ /opt/tianyi/llama-vision/
+
+RUN --mount=from=aim_source,target=/src/aim \
+    --mount=type=bind,source=aim_MLU590.patch,target=/tmp/aim.patch \
+    root=/opt/tianyi/aim && mkdir -p "$root" \
+    && tar -xzf /src/aim/aim.tar.gz --strip-components=1 -C "$root" --wildcards '*/models' '*/util' '*/LICENSE' \
+    && tar -xzf /src/aim/mamba.tar.gz --strip-components=1 -C "$root" --wildcards '*/mamba_ssm/*.py' \
+    && tar -xOf /src/aim/mamba.tar.gz mamba-2.2.3/LICENSE > "$root/LICENSE.mamba" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/aim.patch
