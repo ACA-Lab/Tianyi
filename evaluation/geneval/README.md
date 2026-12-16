@@ -4061,3 +4061,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model nai_anime_v1_full
 ```
 
 The C500 run matched 75 of 80 single-object prompts and 10 of 20 two-object prompts. The mean of the two category scores was **0.71875** on C500 and **0.68750** on A100.
+
+### Chroma1 Flash on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/chroma1_flash/README.md) to build the shared image and select a card. The default evaluation uses the first 100 GenEval prompts with seeds 42–141 and scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma1_flash
+```
+
+The C500 run matched 48 of 80 single-object prompts and 6 of 20 two-object prompts. The category mean was **0.45000** on C500 and **0.43125** on A100.
