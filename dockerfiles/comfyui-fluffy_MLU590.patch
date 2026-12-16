@@ -1,0 +1,57 @@
+--- a/comfy/float.py
++++ b/comfy/float.py
+@@ -75,2 +75,5 @@
+         if _CK_STOCHASTIC_ROUNDING_AVAILABLE:
++            if value.device.type == "mlu":
++                from tianyi.platforms.MLU_590.fluffy_kontext_lora.rounding import round_weight
++                return round_weight(value, seed, dtype, _ck_stochastic_rounding_fp8)
+             rng = torch.randint(0, 256, value.size(), dtype=torch.uint8, layout=value.layout, device=value.device, generator=generator)
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -1559,2 +1559,11 @@
+ def cast_to(weight, dtype=None, device=None, non_blocking=False, copy=False, stream=None, r=None):
++    target = weight.device if device is None else torch.device(device)
++    if (weight.dtype == torch.float8_e4m3fn and dtype in (torch.float16, torch.bfloat16)
++            and (weight.device.type == "mlu" or target.type == "mlu")):
++        # Preserve the E4M3FN bits across the device transfer.
++        converted = weight.view(torch.uint8).cpu().view(weight.dtype).to(dtype)
++        if r is not None:
++            r.copy_(converted)
++            return r
++        return converted.to(device=target, copy=copy)
+     if device is None or weight.device == device:
+@@ -1968,2 +1977,5 @@
+
++    if is_mlu():
++        return torch.mlu.is_bf16_supported()
++
+     if is_amd():
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -429,3 +429,7 @@
+     if s.bias is not None:
+-        bias = bias.to(dtype=bias_dtype)
++        if (bias.device.type == "mlu" and bias.dtype == torch.float8_e4m3fn
++                and bias_dtype in (torch.bfloat16, torch.float16) and not isinstance(bias, QuantizedTensor)):
++            bias = comfy.model_management.cast_to(bias, dtype=bias_dtype)
++        else:
++            bias = bias.to(dtype=bias_dtype)
+         for f in s.bias_function:
+@@ -434,3 +438,16 @@
+     if weight_has_function or weight.dtype != dtype:
+-        weight = weight.to(dtype=dtype)
++        if (weight.device.type == "mlu" and weight.dtype == torch.float8_e4m3fn
++                and dtype in (torch.bfloat16, torch.float16) and not isinstance(weight, QuantizedTensor)):
++            # LoRA updates can replace weights without changing the layer.
++            cached = getattr(s, "_cached_bf16", None)
++            bits = weight.view(torch.uint8)
++            if weight_has_function or dtype != torch.bfloat16:
++                weight = comfy.model_management.cast_to(weight, dtype=dtype)
++            elif cached is not None and cached[0].device == bits.device and torch.equal(cached[0], bits):
++                weight = cached[1]
++            else:
++                weight = comfy.model_management.cast_to(weight, dtype=dtype)
++                s._cached_bf16 = (bits.clone(), weight)
++        else:
++            weight = weight.to(dtype=dtype)
+         if isinstance(weight, QuantizedTensor):

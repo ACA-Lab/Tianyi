@@ -5140,3 +5140,10 @@ RUN root=/opt/tianyi/sd35-ipa && mkdir -p "$root/models" \
         curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
     done \
     && cp /usr/share/common-licenses/Apache-2.0 "$root/LICENSE"
+
+RUN --mount=type=bind,source=comfyui-fluffy_MLU590.patch,target=/tmp/fluffy.patch \
+    --mount=type=bind,source=philox_bytes_MLU590.cpp,target=/tmp/philox.cpp \
+    root=/opt/tianyi/fluffy-kontext \
+    && cp -al /opt/ComfyUI-0.37 "$root" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/fluffy.patch \
+    && g++ -O3 -fopenmp -shared -fPIC /tmp/philox.cpp -o "$root/philox.so"

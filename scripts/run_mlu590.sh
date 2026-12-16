@@ -4120,12 +4120,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/joyai-echo-surgical:/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-gguf:/opt/ComfyUI-0.37:/workspace)
         shift
         ;;
-    --comfy-037|--comfy-ltx-transition)
+    --comfy-037|--comfy-ltx-transition|--fluffy-kontext)
+        comfy_root=/opt/ComfyUI-0.37
+        if [ "$1" = --fluffy-kontext ]; then
+            comfy_root=/opt/tianyi/fluffy-kontext
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37 -e OMP_NUM_THREADS=4
+            -e TIANYI_COMFY_ROOT="$comfy_root" -e OMP_NUM_THREADS=4
             -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=1
-            -e PYTHONPATH=/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:/opt/ComfyUI-0.37:/workspace)
+            -e PYTHONPATH="/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:$comfy_root:/workspace")
         shift
         ;;
     --comfy-ltx098)
