@@ -3,7 +3,6 @@
 #include <cstdint>
 
 namespace {
-constexpr int kLatentSize = 4 * 60 * 96;
 constexpr unsigned kFirstAngle = (127 - 32) << 23;
 constexpr unsigned kTableSize = 35 << 23;
 
@@ -23,10 +22,10 @@ float radius(uint32_t word) {
     const float log_u = std::fma(power, std::bit_cast<float>(0x3f317218u), std::fma(p * y, y, y));
     return std::sqrt(-2.0f * log_u);
 }
-}  // namespace
 
-// Each NOVA draw is smaller than the A100 grid. Only the first normal per lane is used.
-extern "C" int nova_noise(uint64_t seed, uint64_t start, int draws, const float* sine, float* output) {
+// Both latent shapes fit in the first A100 normal draw per Philox lane.
+template <int kLatentSize>
+int fill_noise(uint64_t seed, uint64_t start, int draws, const float* sine, float* output) {
     for (int i = 0; i < draws * kLatentSize; ++i) {
         const uint64_t counter = start + i / kLatentSize;
         uint32_t x = counter, y = counter >> 32, z = i % kLatentSize, w = 0;
@@ -47,4 +46,13 @@ extern "C" int nova_noise(uint64_t seed, uint64_t start, int draws, const float*
         output[i] = radius(x) * sine[index];
     }
     return 0;
+}
+}  // namespace
+
+extern "C" int nova_noise(uint64_t seed, uint64_t start, int draws, const float* sine, float* output) {
+    return fill_noise<4 * 60 * 96>(seed, start, draws, sine, output);
+}
+
+extern "C" int ddpm128_noise(uint64_t seed, uint64_t start, int draws, const float* sine, float* output) {
+    return fill_noise<3 * 128 * 128>(seed, start, draws, sine, output);
 }

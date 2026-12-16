@@ -1,5 +1,6 @@
 """Reconstruct contiguous FP32 A100 Philox draws on the host."""
 
+import ctypes
 import hashlib
 import math
 import os
@@ -47,6 +48,25 @@ def load_table(name):
     if data or checksum.hexdigest() != DIGESTS[name]:
         raise ValueError(f"Invalid A100 trigonometric table at {path}")
     return tuple(np.concatenate(parts) for parts in zip(*rows))
+
+
+@lru_cache(maxsize=1)
+def sine_table():
+    # Expand once for samplers that make billions of lookups per evaluation.
+    positions, values = load_table("sin")
+    return np.repeat(values, np.diff(positions, append=(127 + 3) << 23))
+
+
+def load_draw(name):
+    draw = getattr(ctypes.CDLL("/opt/tianyi/ursa/nova_noise.so"), name)
+    draw.argtypes = [
+        ctypes.c_uint64,
+        ctypes.c_uint64,
+        ctypes.c_int,
+        ctypes.c_void_p,
+        ctypes.c_void_p,
+    ]
+    return draw
 
 
 def trig(name, angles):
