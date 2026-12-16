@@ -8,3 +8,11 @@ bash scripts/run_a100.sh a100-cu124-nvcomposer \
 ```
 
 The archived unpaired KID was **0.11085294105194432**. The scorer compares the 14 decoded frames with the three held-out images using ImageNet Inception-v3 features. The frames are correlated and the spherical path differs from the held-out camera trajectory, so the score is a single-scene appearance diagnostic. Add `--score-only` to evaluate an existing `generated.mp4` in the output directory.
+
+### NVComposer on C500
+
+The [C500 launcher](../../tianyi/platforms/MUXI_C500/nvcomposer/README.md) uses frames 52 and 101 as context. The CPU scorer decodes the generated video with PyAV 17.1 and compares all 14 frames with frames 69, 84 and 95. It reads the RGB pixels from lossless PNG files and writes KID to `outputs/nvcomposer/re10k-muxic500/metrics.json`.
+
+```sh
+python3 -m evaluation.nvcomposer_re10k.evaluate_MUXIC500 --model nvcomposer
+```

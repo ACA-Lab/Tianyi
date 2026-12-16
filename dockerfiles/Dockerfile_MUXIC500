@@ -4669,3 +4669,23 @@ RUN root=/opt/tianyi/cogvideo-sat \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 ftfy==6.3.1 wcwidth==0.2.13 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/cogvideo-sat-muxic500.patch \
     && rm /tmp/cogvideo-sat.tar.gz /tmp/cogvideo-ds.tar.gz /tmp/cogvideo-sat-a100.patch /tmp/cogvideo-sat-muxic500.patch
+
+ARG NVCOMPOSER_REVISION=41a43ffb1c39585014ea7b0e46749862d2d9a43a
+COPY nvcomposer-muxic500.patch /tmp/nvcomposer-muxic500.patch
+RUN root=/opt/tianyi/nvcomposer \
+    && source="NVComposer-$NVCOMPOSER_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/TencentARC/NVComposer/tar.gz/$NVCOMPOSER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE" "$source/app.py" "$source/configs/dual_stream/nvcomposer.yaml" \
+            "$source/core" "$source/main/evaluation" "$source/utils" \
+    && sed -n -e '/^import PIL.Image/,/^from core.models.samplers.ddim /p' \
+        -e '/^def compose_data_item(/,/^def parse_to_np_array(/{ /^def parse_to_np_array(/d; p; }' \
+        "$root/app.py" > "$root/nvcomposer_views.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/nvcomposer-muxic500.patch \
+    && python3 -m pip install --no-deps --no-cache-dir --target "$root/deps" \
+        pytorch-lightning==1.9.5 torchmetrics==0.11.4 lightning-utilities==0.11.8 \
+        open-clip-torch==2.20.0 timm==0.9.16 ftfy==6.3.1 wcwidth==0.2.13 \
+        taming-transformers==0.0.1 kornia==0.7.3 kornia-rs==0.1.9 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && rm "$root/app.py" /tmp/nvcomposer-muxic500.patch
