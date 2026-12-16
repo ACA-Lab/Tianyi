@@ -1698,3 +1698,13 @@ Follow the [RAVEN setup](../../tianyi/platforms/MUXI_C500/raven/README.md) to bu
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model raven
 ~~~
+
+### FastMochi NF4 on MetaX C500
+
+Use the [FastMochi setup](../../tianyi/platforms/MUXI_C500/fastmochi_nf4/README.md) and run the evaluator from the repository root.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastmochi_nf4
+~~~
+
+The evaluator generates 15 clips from the [VBench prompts](fixtures.json) with seeds 42 through 56 and checks for 163 frames per clip. The CPU judges extract background features one frame at a time and write the mean of 16 dimensions to `outputs/fastmochi_nf4/vbench-t2v15-muxic500/vbench_metrics.json`.
