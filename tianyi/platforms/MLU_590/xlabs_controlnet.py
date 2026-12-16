@@ -18,16 +18,16 @@ def get_noise(num_samples, height, width, device, dtype, seed):
     return torch.from_numpy(noise).reshape(shape).to(dtype).to(device)
 
 
-def generate(pipe, request, sampling):
+def generate(pipe, request, sampling, *, noise):
     from src.flux import xflux_pipeline
 
     from tianyi.models.xlabs_controlnet.model import generate as sample
 
-    with patch.object(xflux_pipeline, "get_noise", get_noise):
+    with patch.object(xflux_pipeline, "get_noise", noise):
         sample(pipe, request, sampling)
 
 
-def run(model, description, *, annotator=None):
+def run(model, description, *, annotator=None, noise=get_noise):
     prepare_runtime()
 
     import cv2
@@ -37,4 +37,4 @@ def run(model, description, *, annotator=None):
     cv2.setNumThreads(1)
     config = Path(__file__).resolve().parents[2] / "models" / model / "config.json"
     loader = partial(load_pipeline, annotator=annotator, device="mlu:0")
-    run_cli(loader, generate, config, description)
+    run_cli(loader, partial(generate, noise=noise), config, description)
