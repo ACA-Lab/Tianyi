@@ -1433,3 +1433,15 @@ averaged **0.696929** on C500 and **0.713236** on A100 over 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model turbowan21_14b_720p
 ```
+
+### Remade Cyberpunk on C500
+
+[Remade Cyberpunk](../../tianyi/platforms/MUXI_C500/remade_cyberpunk/README.md)
+uses the 15 prompts verbatim and seeds 42–56. Each clip has 33 frames at
+480 × 320 and 8 fps. The CPU scorer averages 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_cyberpunk
+```
+
+The short-clip proxy scored **0.69966** on C500 and **0.68315** on A100.

@@ -94,6 +94,7 @@ FRAMES = {
     "joyai_echo_surgical": 33,
     "quantstack_ltx2_dev_q8": 33,
     "remade_animal_documentary": 9,
+    "remade_cyberpunk": 33,
     "remade_fire": 9,
     "remade_zoom_call": 29,
     "remade_pov_driving": 29,
@@ -349,6 +350,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "joyai_echo_surgical",
         "quantstack_ltx2_dev_q8",
         "remade_animal_documentary",
+        "remade_cyberpunk",
         "remade_fire",
         "remade_zoom_call",
         "remade_pov_driving",
@@ -404,7 +406,8 @@ def evaluate_variant(model, output, score_only, variant=None):
     framewise_background = (
         wan
         or model in METRICS
-        or model in {"remade_animal_documentary", "remade_zoom_call"}
+        or model
+        in {"remade_animal_documentary", "remade_cyberpunk", "remade_zoom_call"}
     )
     options = {}
     if model in {
@@ -412,6 +415,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "llm_grounded_video_diffusion",
         "mobilewan",
         "remade_animal_documentary",
+        "remade_cyberpunk",
         "remade_fire",
         "remade_zoom_call",
         "remade_pov_driving",
