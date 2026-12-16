@@ -177,6 +177,7 @@ FRAMES = {
     "wan22_kinestasis_lora": 49,
     "wan22_scat_t2v": 81,
     "wan22_fun_a14b_reward_loras": 81,
+    "wan22_unifiedreward_flex": 9,
     "wan22_vace_fun_a14b": 81,
     "zai_cogvideox_15_5b": 81,
     "zai_cogvideox_2b": 49,
@@ -278,6 +279,7 @@ METRICS = {
     "wan22_kinestasis_lora": "vbench_macro_mean_16",
     "wan22_scat_t2v": "vbench_macro_mean_16d_proxy_15x1",
     "wan22_t2v_a14b_q4_k_m": "vbench_macro_mean_16",
+    "wan22_unifiedreward_flex": "vbench_macro_mean_16",
     "wan22_vace_fun_a14b": "vbench_macro_mean_16",
     "zai_cogvideox_2b": "vbench_macro_mean_16",
     "zai_cogvideox_5b": "vbench_macro_mean_16",
@@ -416,6 +418,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "wan_flat_color_v2",
         "wan21_t2v_1_3b_q4_0",
         "wan22_fun_a14b_reward_loras",
+        "wan22_unifiedreward_flex",
         "wan22_vace_fun_a14b",
         "zai_cogvideox_2b",
         "zai_cogvideox_5b",
@@ -499,6 +502,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "vantage_ltx2_dev_q4",
         "turbowan21_14b_480p",
         "turbowan21_14b_720p",
+        "wan22_unifiedreward_flex",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     if dimensions := options.get("vbench_assigned_dimensions"):

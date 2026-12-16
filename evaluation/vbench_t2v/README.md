@@ -1519,3 +1519,13 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video_anime_s
 ```
 
 The 16-dimension VBench mean was **0.53471** on C500 and **0.54906** on A100.
+
+### Wan2.2 UnifiedReward Flex on MetaX C500
+
+[UnifiedReward Flex](../../tianyi/platforms/MUXI_C500/wan22_unifiedreward_flex/README.md) generates nine frames for each of the 15 prompts at 448 × 256 and 8 fps. The CPU evaluator extracts background features one frame at a time.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_unifiedreward_flex
+```
+
+The mean across 16 dimensions was **0.68244** on C500 and **0.68351** on A100.
