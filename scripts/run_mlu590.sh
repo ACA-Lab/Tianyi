@@ -10,6 +10,12 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --tryoffanyone)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/tryoffanyone:/opt/tianyi/pid/deps:/workspace)
+        shift
+        ;;
     --cobra)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

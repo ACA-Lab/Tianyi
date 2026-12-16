@@ -1,0 +1,36 @@
+--- a/config.py
++++ b/config.py
+@@ -1,7 +1,7 @@
+ import torch
+
+ TEST_DATA_PATH = 'data/zalando-hd-resized/test/'
+-device = 'cuda'
++device = 'mlu:0'
+ concat_d = -2
+-dtype = torch.bfloat16 if device == 'cuda' else torch.float32
++dtype = torch.bfloat16
+ base_ckpt = 'stable-diffusion-v1-5/stable-diffusion-inpainting'
+--- a/src/model/pipeline.py
++++ b/src/model/pipeline.py
+@@ -1,4 +1,4 @@
+-from accelerate import load_checkpoint_in_model
++from safetensors.torch import load_file
+ from diffusers import AutoencoderKL, DDIMScheduler, UNet2DConditionModel
+ from diffusers.utils.torch_utils import randn_tensor
+ from config import dtype, device, concat_d
+@@ -42,13 +42,13 @@
+         ).to(device, dtype=dtype)
+
+         unet.set_attn_processor(skip_cross_attentions(unet))
+-        load_checkpoint_in_model(fine_tuned_modules(unet), checkpoint)
++        fine_tuned_modules(unet).load_state_dict(load_file(checkpoint), strict=True)
+
+         self.unet = unet
+         self.vae = vae
+
+         torch.set_float32_matmul_precision('high')
+-        torch.backends.cuda.matmul.allow_tf32 = True
++        torch.backends.mlu.matmul.allow_tf32 = True
+
+     @torch.no_grad()
+     def __call__(self, image, mask, inference_steps, scale, height, width, generator):

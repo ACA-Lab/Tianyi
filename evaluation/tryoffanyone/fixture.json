@@ -1,0 +1,205 @@
+{
+  "instruction": "Generate a tiled garment image from the clothing worn by the person, using the provided same-stem TryOffAnyone mask.",
+  "samples": [
+    {
+      "id": "05006_00",
+      "mask_sha256": "dbf7b3f6043fafe4e60fa382eb85c232e606e52adb040d93d0ed894ee40001ef"
+    },
+    {
+      "id": "02532_00",
+      "mask_sha256": "8cc79b62799f4fb81024595c1b7b2c6e5bb8fbbc8c099eddd3ef876ea0b8843c"
+    },
+    {
+      "id": "03921_00",
+      "mask_sha256": "be63e6e6303e68f1373ce047502af89ea027c634477c31924cbb96804b87a536"
+    },
+    {
+      "id": "12419_00",
+      "mask_sha256": "fd772aca894857d47f059e470c0bc1274ace555c93ae6d267a3fc6c56dacd242"
+    },
+    {
+      "id": "12562_00",
+      "mask_sha256": "522515a892502861006092f374881ae491a3479d2960fc65d5f5e818504e7c6a"
+    },
+    {
+      "id": "08650_00",
+      "mask_sha256": "acdd63d536bcfae9fa7296847aac24cd6bd465b95ab531fd6680695e8851f24b"
+    },
+    {
+      "id": "08088_00",
+      "mask_sha256": "51037db575f8f5b5445c4db3882a90964920590daee80a413d405e1a8f185691"
+    },
+    {
+      "id": "03191_00",
+      "mask_sha256": "544bd100c719a39dd27fd61f64ebd315b6dc59687ea043abb7936e1fb593c566"
+    },
+    {
+      "id": "08839_00",
+      "mask_sha256": "07542b31b1d9e1f92de4602282cd8e51bc4c1f4c237c58d7aec51a5aa3685f93"
+    },
+    {
+      "id": "02944_00",
+      "mask_sha256": "4ed06d47ec55cebc31af2dbdf7886bd5c083ad045d650c173bc646915b7ddd10"
+    },
+    {
+      "id": "01265_00",
+      "mask_sha256": "fea1d4a8ff871a1b73e6a23a22e63f3714c686fb9a9cd4ed74eaf2ef5dfeea20"
+    },
+    {
+      "id": "05378_00",
+      "mask_sha256": "04abc23e617d23cd9b4b436b7270b5e7eabb854d781a699881d1e6c8ff876991"
+    },
+    {
+      "id": "11085_00",
+      "mask_sha256": "e9b2fb425458be1c98b255069c813c86b18c3972dab45d2965c35858741a9083"
+    },
+    {
+      "id": "02023_00",
+      "mask_sha256": "f189bc9be891cfacc9dd787e0065e6bd1ba4499635e47e5ff731afc6de9978f0"
+    },
+    {
+      "id": "14651_00",
+      "mask_sha256": "0d7abdccc093f718106896b950bb052301cde2f214d552168692783719576d43"
+    },
+    {
+      "id": "07342_00",
+      "mask_sha256": "1a2ccd0b92296d7e79dc53a4985048bc1426295686a32fe1a4006b62db3ff7d2"
+    },
+    {
+      "id": "00654_00",
+      "mask_sha256": "9ee1a8fee38fdd31951429d739b4e9c10954cf85c791c6fd56ba107b30dde691"
+    },
+    {
+      "id": "08239_00",
+      "mask_sha256": "725498bae1e809eed9b48dbe2a602c4950a4eb30189e13861be2c2443d146714"
+    },
+    {
+      "id": "01985_00",
+      "mask_sha256": "9ddd109a9e8dccec19a8b37633d8d100f058018e39010417a12887eddc2e838a"
+    },
+    {
+      "id": "12345_00",
+      "mask_sha256": "c0dbaed910f718a714cbc529cf23edc2330ef0e6a781d138584d97827600e5f2"
+    },
+    {
+      "id": "09569_00",
+      "mask_sha256": "600b665a513a2d9c88addfe691b914f8b30df7bf34207d42843fbc797070953f"
+    },
+    {
+      "id": "01026_00",
+      "mask_sha256": "cefc51c181fbb3348f2ad829d864b8f48852abd554a4192eeb4d9d1c066c1eae"
+    },
+    {
+      "id": "06110_00",
+      "mask_sha256": "69507616b7214cb4413706831d8fc1d67dae8dfac72799c2cd6159450c2d3dac"
+    },
+    {
+      "id": "12544_00",
+      "mask_sha256": "0f8076cc03e683adc8bb358966fdd09d441e918ec2b8329a59885afa7474aa6f"
+    },
+    {
+      "id": "03073_00",
+      "mask_sha256": "581f64c2e5be7291390b96575076bfbcc4bac2a2232156b63e47ef7f7b0847e6"
+    },
+    {
+      "id": "08432_00",
+      "mask_sha256": "7c8220a0c37ce81efb02d17f49f06275b7d1030c94fd6a69fd3b4db07702d69d"
+    },
+    {
+      "id": "07089_00",
+      "mask_sha256": "b518d3e7f3497c591dfe6395a945bc18e3c875e9ab6bfda5c5d23b147ae61ce9"
+    },
+    {
+      "id": "05392_00",
+      "mask_sha256": "ede9310caf07db50a0ae6f6dddfa12c9be237a0b457079e3c81a475fc66dd8e8"
+    },
+    {
+      "id": "14471_00",
+      "mask_sha256": "b7f26919333f8db12d55099761babf87b1fb7b7b774de45ec8f4491f1c59781a"
+    },
+    {
+      "id": "13565_00",
+      "mask_sha256": "8d87a773f6536af69df3d7773a4e0afd127689855c24bb4c99f05932d8cfd316"
+    },
+    {
+      "id": "01936_00",
+      "mask_sha256": "592e8608330a5e1fa97aa106cea6dba7cc7a486a73898a93d37536152758e378"
+    },
+    {
+      "id": "10310_00",
+      "mask_sha256": "2a0ec6971e8d7e81f7ac078b500e353eba57f53bccc1166c968745d496e9657f"
+    },
+    {
+      "id": "09235_00",
+      "mask_sha256": "0d3de573a728a23d0db191c3f0aa9e88c055def8f2c0ff0593e4a3a0c1779efc"
+    },
+    {
+      "id": "00094_00",
+      "mask_sha256": "0d09c8ab385a96a7216fa9ef9b25b430ece6ea26da29abb44aacb76a055ce76f"
+    },
+    {
+      "id": "06068_00",
+      "mask_sha256": "3d6c044a3dc5cd388c73cd0fbdd5fd84d25d45c1e76ee57c1293bf701a4bfea0"
+    },
+    {
+      "id": "09523_00",
+      "mask_sha256": "70cd526e1624e4e8def49c6afdd6e2d62de3dbe1b792a217101bd9078f705e8d"
+    },
+    {
+      "id": "01215_00",
+      "mask_sha256": "b26e5ad3a98cd65a4592c8bf5b65be3b34b1eb7767dbfa787d0cb78ab6f49e69"
+    },
+    {
+      "id": "11778_00",
+      "mask_sha256": "f5220dc83ab24732383bbe23748f63655934ecc93835c47b3c5e57086ffb6391"
+    },
+    {
+      "id": "07194_00",
+      "mask_sha256": "86bfe807d81951de525cc144355bb59e0f749d2d1bf8f5382057dee13b13c7b7"
+    },
+    {
+      "id": "13739_00",
+      "mask_sha256": "2d451f4a462d4fdd91fd802c7c8b2af7d22d00d37f9fe2a7791c8264d8b96d71"
+    },
+    {
+      "id": "09691_00",
+      "mask_sha256": "2363ee8154e839ecf17ea2183c96369c7a11ee4420cde4e9af65538836747d91"
+    },
+    {
+      "id": "09744_00",
+      "mask_sha256": "aa786e58616b4a4fa0ec3190dae81e4d6353df0920caac6a89e8bd76d905bc8b"
+    },
+    {
+      "id": "07005_00",
+      "mask_sha256": "3b4e0854e10ed539db5f55a84cb65954d788aaf24200185a4bc271da4d62d55a"
+    },
+    {
+      "id": "06173_00",
+      "mask_sha256": "c72c90b3814a596accdd69f59320aebdbd19ec94be89642d7f8fbc48a3f5af80"
+    },
+    {
+      "id": "05692_00",
+      "mask_sha256": "4c5a4501bdacb0b62f16dcb27bb98f166a7fe35d1542e60e906d2e9bbf764e7d"
+    },
+    {
+      "id": "12273_00",
+      "mask_sha256": "63daef00e4ae7c54d0e149faf7753ef98be6973fc4994881b5e5773d29d65c69"
+    },
+    {
+      "id": "03284_00",
+      "mask_sha256": "06d4449d365db3ee5ef80eb65b407adfbe96b50dc7617892982f5a106c6aa63c"
+    },
+    {
+      "id": "13556_00",
+      "mask_sha256": "bbfdf03d17176f5330fc0fe56207dfb9896cec1c6a5e6b162617c38dc5f9cb74"
+    },
+    {
+      "id": "01517_00",
+      "mask_sha256": "8433abb8cdf255362468e374dead3c7f487829def5a0055cf7586fbbc52eb9f0"
+    },
+    {
+      "id": "06392_00",
+      "mask_sha256": "daff03f89848a4e4df97352f7c54196fc40dd0e8998e3e9295dcab907cb41bb4"
+    }
+  ]
+}

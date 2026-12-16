@@ -5314,3 +5314,13 @@ RUN --mount=type=bind,source=build-cobra-entry.py,target=/tmp/build-cobra-entry.
     && sed -i "s|torch.load('./prompt_tensor/\([^']*\)')|torch.load('$root/prompt_tensor/\1', map_location='cpu', weights_only=True)|g" \
         "$root/diffusers/src/diffusers/pipelines/cobra/pipeline_cobra_pixart.py" \
     && rm -rf "$root/.git" "$root/app.py"
+
+ARG TRYOFFANYONE_REVISION=e3c78b529f659106d37b66237bc5acd9832206a9
+RUN --mount=type=bind,source=tryoffanyone-local-checkpoints.patch,target=/tmp/local.patch \
+    --mount=type=bind,source=tryoffanyone_MLU590.patch,target=/tmp/tryoffanyone.patch \
+    root=/opt/tianyi/tryoffanyone \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ixarchakos/try-off-anyone/tar.gz/$TRYOFFANYONE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/config.py' '*/src/model' '*/src/preprocessing.py' \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/local.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone.patch

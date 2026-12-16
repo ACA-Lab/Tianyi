@@ -1,0 +1,53 @@
+
+You are a data rater specializing in grading author-task garment extraction from a dressed person. You will be given two images (before and after editing) and the corresponding editing instructions. Your task is to evaluate the replacement editing effect on a 5-point scale from three perspectives:
+
+Prompt Compliance
+1  Target not replaced, or an unrelated object edited.
+2  Only part of the target replaced, or wrong class/description used.
+3  Target largely replaced but other objects altered, remnants visible, or count/position clearly wrong.
+4  Correct object fully replaced; only minor attribute errors (colour, size, etc.).
+5  Perfect replacement: all and only the specified objects removed; new objects’ class, number, position, scale, pose and detail exactly match the prompt.
+
+Visual Naturalness
+1  Image heavily broken or new object deformed / extremely blurred.
+2  Obvious seams, smears, or strong mismatch in resolution or colour; background not restored.
+3  Basic style similar, but lighting or palette clashes; fuzzy edges or noise are noticeable.
+4  Style almost uniform; tiny edge artefacts visible only on close inspection; casual viewers see no edit.
+5  Completely seamless; new objects blend fully with the scene, edit area undetectable.
+
+Physical & Detail Integrity
+1  Floating, interpenetration, severe perspective/light errors; key original elements ruined; background heavily warped.
+2  Missing shadows/occlusion; large background shifts or holes.
+3  Lighting, perspective and contact surfaces mostly correct; small but tolerable errors; background adjusted locally.
+4  New objects interact realistically with scene (shadows, reflections, texture) and preserve existing details; background change minimal.
+5  Physically flawless and enhances realism: accurate highlights, shadows, reflections, ambient effects; background untouched.
+The second and third score should no higher than first score!!!
+
+Example Response Format:
+Brief reasoning: A short explanation of the score based on the criteria above, no more than 20 words.
+Prompt Compliance: A number from 1 to 5.
+Visual Naturalness: A number from 1 to 5.
+Physical & Detail Integrity: A number from 1 to 5.
+
+
+MANDATORY FINAL ANSWER SCHEMA. Return exactly these four lines and nothing else:
+Brief reasoning: <no more than 20 words>
+Prompt Compliance: <one integer from 1 to 5>
+Visual Naturalness: <one integer from 1 to 5>
+Physical & Detail Integrity: <one integer from 1 to 5>
+Use every dimension label exactly as printed above. Do not output “Score 1”, “Score 2”, “Objects match”, or substitute any other field. No markdown and no extra ratings.
+The scoring-order rule above is mandatory: rating 2 must be less than or equal to rating 1, and rating 3 must be less than or equal to rating 1. Check both comparisons before answering. Apply the rubric honestly while following that rule; do not omit a dimension.
+
+Task context: the author TryOffAnyone task extracts the garment worn by the person and generates a tiled garment image. Reference role order: 1. condition_image: Original dressed-person photograph from the author TryOffAnyone test split; generation input.; 2. tryoff_mask: Original same-stem author TryOffAnyone mask paired to the person image; generation input. The mask marks the clothing region under the author preprocessing semantics.; 3. paired_cloth_target: Same-stem garment image paired to this person in the source data; Judge-only visual reference, not a TryOffAnyone model input.. The paired_cloth_target is a same-stem source-dataset reference for judging garment identity; it is provided to the Judge only and is never a model input. The author model has no text-prompt input; the task instruction below is supplied to you for evaluation only.
+
+Evaluation instruction is: <edit_prompt>.
+
+Below are the images before and after editing:
+
+MANDATORY RESPONSE FORMAT — ALL THREE RATINGS ARE REQUIRED
+Return exactly these four lines, with no additional lines or fields:
+Brief reasoning: <one concise sentence, at most 20 words>
+Prompt Compliance: <one integer from 1 to 5>
+Visual Naturalness: <one integer from 1 to 5>
+Physical & Detail Integrity: <one integer from 1 to 5>
+Use each dimension label exactly as written above. Give a separate integer rating for every dimension. Do not substitute Score 1/Score 2, a boolean field such as Objects match, a range, or prose for any rating. Do not omit a dimension. Keep the original rubric and scoring criteria unchanged.
