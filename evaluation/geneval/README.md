@@ -4029,3 +4029,14 @@ on C500 and 0.35625 on A100.
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model texture_synthesis_sdxl_lora
 ```
+
+### CompVis LDM Text-to-Image Large 256 on MetaX C500
+
+[CompVis LDM](../../tianyi/platforms/MUXI_C500/ldm_text2im_large_256/README.md)
+uses 50 DDIM steps at guidance 6. The GPU detector matched 74/80 single-object
+and 3/20 two-object prompts on C500. The overall score was 0.5375 on C500
+and 0.5625 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model ldm_text2im_large_256
+```
