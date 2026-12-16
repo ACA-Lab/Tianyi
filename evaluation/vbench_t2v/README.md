@@ -1500,3 +1500,13 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_doom_fps
 ```
 
 The mean across 16 dimensions was **0.69974** on C500 and **0.67038** on A100.
+
+### HunyuanVideo AnimeShots on MetaX C500
+
+[AnimeShots](../../tianyi/platforms/MUXI_C500/hunyuan_video_anime_shots/README.md) generates 15 clips with seeds 42–56. Each prompt has one `anime` prefix. The CPU evaluator checks 129 frames per clip at 960 × 544 and 24 fps.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video_anime_shots
+```
+
+The 16-dimension VBench mean was **0.53471** on C500 and **0.54906** on A100.
