@@ -4171,3 +4171,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model triphaze_c
 ```
 
 C500 matched 77 of 80 single-object prompts and 11 of 20 two-object prompts. The category mean was **0.75625** on C500 and **0.73125** on A100.
+
+### FlashSDXL on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/flash_sdxl/README.md) to build the shared image and select a card. The default evaluation uses the first 100 GenEval prompts with seeds 42–141 and scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flash_sdxl
+```
+
+With the four-step configuration, A100 and C500 matched 78 of 80 single-object prompts and 12 of 20 two-object prompts. Both scored **0.78750** and all 100 per-prompt labels agreed.

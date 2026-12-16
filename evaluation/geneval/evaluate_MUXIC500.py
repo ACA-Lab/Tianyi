@@ -313,6 +313,7 @@ def main():
             "ffusion_xl_base",
             "ffusion_xl_dreamshaper_lora",
             "flash_sd3",
+            "flash_sdxl",
             "flux_cinestill",
             "flux_anime_style_large",
             "flux_paper_cutout_style",
