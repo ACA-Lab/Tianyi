@@ -1445,3 +1445,15 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_cyberpunk
 ```
 
 The short-clip proxy scored **0.69966** on C500 and **0.68315** on A100.
+
+### Unsloth LTX-2 Dev Q4_K_M on MetaX C500
+
+Follow the [inference instructions](../../tianyi/platforms/MUXI_C500/unsloth_ltx2_dev_q4/README.md)
+to prepare the shared lookup table. The 15 text prompts generate 33-frame
+videos with audio. CPU VBench scores the visual stream across 16 dimensions.
+The mean was 0.625501 on C500 and 0.656782 on A100.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model unsloth_ltx2_dev_q4
+```
