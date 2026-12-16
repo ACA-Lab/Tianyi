@@ -15,7 +15,7 @@ from huggingface_hub import snapshot_download
 from transformers import CLIPTextModel
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     decoder_snapshot = snapshot_download(**config["decoder"])
     prior_snapshot = snapshot_download(**config["prior"])
     options = {"torch_dtype": torch.float16, "local_files_only": True}
@@ -52,4 +52,4 @@ def load_pipeline(config):
         prior_text_encoder=prior.text_encoder,
         prior_prior=prior.prior,
         prior_scheduler=prior.scheduler,
-    ).to("cuda:0")
+    ).to(device)
