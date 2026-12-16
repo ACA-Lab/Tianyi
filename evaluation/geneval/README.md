@@ -3478,6 +3478,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model tryonlabs_flux_outfit_ge
 
 ### Shakker FLUX Children Simple Sketch on MetaX C500
 
+[Nunchaku SDXL on C500](../../tianyi/platforms/MUXI_C500/nunchaku_sdxl/README.md)
+uses the CPU detector. Both C500 and A100 scored 70/80 single-object
+and 6/20 two-object prompts for **0.5875** mean category accuracy. The
+detectors disagreed on eight images.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_sdxl
+```
+
 [SD 3.5 Large TensorRT export on C500](../../tianyi/platforms/MUXI_C500/sd35_large_tensorrt/README.md)
 uses the CPU detector on 100 images. C500 scored 79/80 single-object and
 18/20 two-object prompts for **0.94375** mean category accuracy. A100

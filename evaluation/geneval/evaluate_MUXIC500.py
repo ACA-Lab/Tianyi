@@ -40,6 +40,7 @@ def main():
             "a_certain_model",
             "mickey_1928",
             "nunchaku_qwen_image",
+            "nunchaku_sdxl",
             "ideogram_4_arcane_lora",
             "a_certainty",
             "ab4_5",
@@ -842,6 +843,7 @@ def evaluate(
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     if model in (
         "all_in_one_pixel_model",
+        "nunchaku_sdxl",
         "pattern_diffusion",
         "shakker_flux_logo_design",
         "z_image_turbo_aio",
