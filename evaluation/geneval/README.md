@@ -4524,3 +4524,15 @@ bash scripts/run_a100.sh a100-cu124-comfy0185 \
   python3 -m tianyi.platforms.MUXI_C500.flux_schnell_dev_merged_fp8.infer \
   --requests /outputs/requests.jsonl
 ~~~
+
+### Flex.1-alpha-Redux on MetaX C500
+
+The [Flex Redux launcher](../../tianyi/platforms/MUXI_C500/flex_1_alpha_redux/README.md)
+requires access to FLUX.1-dev. The evaluator uses the same
+[COCO mapping](coco_val2014.jsonl) as A100, with 93 photos and seven
+two-object composites. It averages the single-object and two-object
+accuracies across the 100 prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha_redux
+```

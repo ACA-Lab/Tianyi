@@ -17,6 +17,7 @@ from evaluation.geneval.evaluate import (
 FULL_COCO = "coco_val2014_553.jsonl"
 COCO_REFERENCES = {
     "control_lora_depth_128_sdxl": FULL_COCO,
+    "flex_1_alpha_redux": "coco_val2014.jsonl",
     "ip_composition_adapter_sdxl": FULL_COCO,
     "jasper_flux_controlnet_depth": FULL_COCO,
     "t2i_adapter_midas_sdxl": "coco_val2014.jsonl",
@@ -368,6 +369,7 @@ def main():
             "flux_dreamscape",
             "flux_dev_panorama_2",
             "flex_1_alpha",
+            "flex_1_alpha_redux",
             "flux_dev_scaled_fp8",
             "flux_1_dev_abliterated",
             "flux_ghibsky_illustration",
