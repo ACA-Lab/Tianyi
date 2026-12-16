@@ -17,6 +17,7 @@ def main():
         required=True,
         choices=(
             "hunyuan3d_2_shape",
+            "openlrm_obj_small",
             "openlrm_obj_base",
             "openlrm_obj_large",
             "openlrm_mix_large",
@@ -43,7 +44,8 @@ def main():
             args.model,
             "--output-dir",
             "/outputs",
-            *(["--platform", "MUXI_C500"] if hunyuan else []),
+            "--platform",
+            "MUXI_C500",
         ],
         env=env,
         check=True,

@@ -13,11 +13,17 @@ The scorer samples 20,000 surface points from each mesh using seed 42. It applie
 Build the shared C500 image and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator uses the same RGBA input, mesh extraction settings and scoring as A100. It saves the reconstruction and per-run metrics under `outputs/<model>/gso_tableware`. [C500 image](../../dockerfiles/Dockerfile_MUXIC500)
 
 ```sh
+python3 -m evaluation.gso_tableware.evaluate_MUXIC500 --model openlrm_obj_small
 python3 -m evaluation.gso_tableware.evaluate_MUXIC500 --model openlrm_obj_base
 python3 -m evaluation.gso_tableware.evaluate_MUXIC500 --model openlrm_obj_large
 python3 -m evaluation.gso_tableware.evaluate_MUXIC500 --model openlrm_mix_large
 python3 -m evaluation.gso_tableware.evaluate_MUXIC500 --model hunyuan3d_2_shape
 ```
+
+[OpenLRM Small](../../tianyi/platforms/MUXI_C500/openlrm_obj_small/README.md)
+uses the single tableware object. Scoring both archived meshes with the
+same evaluator gave Chamfer distances of **0.029009** on C500 and
+**0.028946** on A100.
 
 Hunyuan3D-2 uses the 50-step FP16 shape stage on both platforms. Chamfer-L1
 was 0.017140 on C500 and 0.017186 on A100 on this fixture.
