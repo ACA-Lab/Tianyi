@@ -31,13 +31,16 @@ def load_pipeline(config, *, device="cuda:0"):
 
 
 @torch.inference_mode()
-def generate(config_path, *, device="cuda:0"):
+def generate(config_path, *, device="cuda:0", initial_noise=None):
     requests = read_requests(__doc__)
     config = json.loads(config_path.read_text())
     pipe = load_pipeline(config, device=device)
     for row in requests:
         generator = torch.Generator(device).manual_seed(row["seed"])
-        video = pipe(row["prompt"], generator=generator, **config["sampling"]).videos[0]
+        sampling = config["sampling"].copy()
+        if initial_noise is not None:
+            sampling["latents"] = initial_noise(pipe, sampling, generator)
+        video = pipe(row["prompt"], generator=generator, **sampling).videos[0]
         frames = np.asarray(video, dtype=np.float32).transpose(1, 2, 3, 0)
         output = Path(row["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
