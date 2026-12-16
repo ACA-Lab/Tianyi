@@ -5009,3 +5009,11 @@ RUN --mount=type=bind,source=matrix-game-3_MLU590.patch,target=/tmp/matrix-game-
     && patch --fuzz=0 -p1 -d "$root/Matrix-Game-3" < /tmp/matrix-game-3.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.51.3 tokenizers==0.21.1 trimesh==4.4.9
+
+RUN . /tmp/model-sources.env \
+    && target=/opt/tianyi/sd35-small \
+    && url="https://raw.githubusercontent.com/kpsss34/ComfyUI-kpsss34/$SD35_SMALL_REV" \
+    && mkdir -p "$target" \
+    && curl -fsSL --retry 3 "$url/pipeline_stable_diffusion_3_S.py" -o "$target/pipeline_stable_diffusion_3_S.py" \
+    && echo "e1965c7d9f2aa91c2d6594dd4ddc567ab2a3b2caa7069fc4fc54d4f9e423419f  $target/pipeline_stable_diffusion_3_S.py" | sha256sum -c - \
+    && curl -fsSL --retry 3 "$url/LICENSE.txt" -o "$target/LICENSE.txt"
