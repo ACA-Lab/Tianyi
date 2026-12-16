@@ -831,11 +831,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dexined/deps:/opt/tianyi/clear-cogvideox:/workspace)
         shift
         ;;
-    --sdxl-lora036|--sd15-inpaint|--diffusers036-tf32|--diffusers036-no-tf32|--eimis|--kontext-fused-036|--animatediff-lightning|--animatediff036|--animatediff-motion|--f-lite|--pixelcascade128|--hdm-xut|--apple-sd2-base|--apple-sd-base)
+    --sdxl-lora036|--sd15-inpaint|--diffusers036-tf32|--diffusers036-no-tf32|--eimis|--kontext-fused-036|--animatediff-lightning|--animatediff036|--animatediff-motion|--video-036|--f-lite|--pixelcascade128|--hdm-xut|--apple-sd2-base|--apple-sd-base)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0)
-        if [ "$1" = --animatediff-motion ]; then
+        if [ "$1" = --video-036 ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
+        elif [ "$1" = --animatediff-motion ]; then
             runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         elif [ "$1" = --hdm-xut ]; then
             runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
@@ -858,7 +860,7 @@ case "${1:-}" in
             runtime+=(-e PYTHONPATH=/opt/tianyi/flux2:/workspace)
         elif [ "$1" = --kontext-fused-036 ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/lightx2v-wan-i2v:/workspace)
-        elif [[ "$1" == --animatediff-lightning || "$1" == --animatediff036 || "$1" == --animatediff-motion ]]; then
+        elif [[ "$1" == --animatediff-lightning || "$1" == --animatediff036 || "$1" == --animatediff-motion || "$1" == --video-036 ]]; then
             runtime+=(-e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
                 -e PYTHONPATH=/opt/tianyi/lightx2v-wan-i2v:/opt/tianyi/video-encoder:/workspace)
         fi

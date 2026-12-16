@@ -37,6 +37,7 @@ RUNTIMES = {
     "cogvideox_disney_4000": "--vbench-cpu",
     "cogvideox_fun_v15_hps21": "--vbench-t2v",
     "contentv_8b": "--vbench-t2v-no-fallback",
+    "crush_smol_v0": "--vbench-cpu",
     "davinci_magihuman_fp8": "--vbench-t2v",
     "dcm_hunyuan": "--vbench-cpu",
     "drex_potat1": "--vbench-cpu",

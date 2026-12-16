@@ -9,8 +9,8 @@ from huggingface_hub import snapshot_download
 from tianyi.models.video_diffusion import run_cli
 
 
-def load_pipeline(config):
-    torch.set_num_threads(8)
+def load_pipeline(config, *, threads=8):
+    torch.set_num_threads(threads)
     transformer = CogVideoXTransformer3DModel.from_pretrained(
         snapshot_download(**config["transformer"]), torch_dtype=torch.bfloat16
     )
