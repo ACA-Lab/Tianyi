@@ -90,6 +90,12 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model dreamshaper_8_inpainting
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sdxl_inpainting_0_1
 ```
 
+[Stable Diffusion 1.5 Inpainting on C500](../../tianyi/platforms/MUXI_C500/sd15_inpainting/README.md) edits the full image with 50 DDIM steps at 512 × 512, guidance 7.5 and strength 1.0.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sd15_inpainting
+```
+
 [Benjamin Paine SD 1.5 Inpainting on C500](../../tianyi/platforms/MUXI_C500/benjamin_paine_sd15_inpainting/README.md) uses DDIM and a white mask over the entire 512 × 512 image.
 
 ```sh

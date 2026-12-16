@@ -30,6 +30,7 @@ def main(
         "ecomxl_controlnet_inpaint",
         "flex2_preview_inpaint",
         "magicquill",
+        "sd15_inpainting",
         "benjamin_paine_sd15_inpainting",
         "sdxl_turbo_img2img",
         "kolors_inpainting",
@@ -485,6 +486,7 @@ def main(
             "unsloth_flux2_klein_base_4b_gguf",
             "boogu_image_01_edit",
             "boogu_image_01_edit_turbo",
+            "sd15_inpainting",
             "omnigen_v1",
         ):
             judge_device_map = "auto"
@@ -672,6 +674,7 @@ if __name__ == "__main__":
         judge_pythonpaths={
             "realvisxl_v4_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "dreamshaper_8_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "sd15_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "kolors_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "sdxl_inpainting_0_1": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "ecomxl_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
