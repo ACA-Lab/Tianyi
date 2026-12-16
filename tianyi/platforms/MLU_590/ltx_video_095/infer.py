@@ -6,6 +6,7 @@ from pathlib import Path
 import torch
 
 from tianyi.models.video_diffusion import run_cli
+from tianyi.platforms.MLU_590.ltx_video import use_cpu_rotary_tables
 from tianyi.platforms.MLU_590.sd15_diffusers import prepare_runtime
 
 
@@ -15,27 +16,7 @@ def load_pipeline(config):
     from tianyi.models.diffusers_video_checkpoint import load_pipeline as load_video
 
     pipe = load_video(config, pipeline_class=LTXPipeline)
-    positions = pipe.transformer.rope.forward
-
-    def rotary_tables(
-        hidden_states,
-        num_frames=None,
-        height=None,
-        width=None,
-        rope_interpolation_scale=None,
-        video_coords=None,
-    ):
-        # The FP32 frequency grid only needs the batch size and coordinates.
-        batch = torch.empty(
-            hidden_states.size(0), dtype=hidden_states.dtype, device="cpu"
-        )
-        coords = video_coords.cpu() if video_coords is not None else None
-        tables = positions(
-            batch, num_frames, height, width, rope_interpolation_scale, coords
-        )
-        return tuple(table.to(hidden_states.device) for table in tables)
-
-    pipe.transformer.rope.forward = rotary_tables
+    use_cpu_rotary_tables(pipe)
     return pipe
 
 
