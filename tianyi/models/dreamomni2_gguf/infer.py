@@ -68,7 +68,7 @@ def rewrite_instruction(client, source, prompt, seed):
     return text[6:-7]
 
 
-def main():
+def main(*, device="cuda:0", server_devices=("--device", "CUDA1"), server_env=None):
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     weights = Path(
@@ -87,8 +87,7 @@ def main():
         str(weights / config["vlm"]),
         "--mmproj",
         str(weights / config["projector"]),
-        "--device",
-        "CUDA1",
+        *server_devices,
         "--n-gpu-layers",
         "999",
         "--ctx-size",
@@ -104,12 +103,12 @@ def main():
         "--no-webui",
     ]
     client = build_opener(ProxyHandler({}))
-    with subprocess.Popen(command) as server:
+    with subprocess.Popen(command, env=server_env) as server:
         try:
             wait_until_ready(server, client)
             pipe = DreamOmni2Pipeline.from_pretrained(
                 base, torch_dtype=torch.bfloat16, local_files_only=True
-            ).to("cuda:0")
+            ).to(device)
             pipe.load_lora_weights(
                 str(weights), weight_name=config["edit_lora"], adapter_name="edit"
             )
@@ -127,7 +126,7 @@ def main():
                     height=image.height,
                     width=image.width,
                     prompt=prompt,
-                    generator=torch.Generator("cuda:0").manual_seed(request["seed"]),
+                    generator=torch.Generator(device).manual_seed(request["seed"]),
                     **config["sampling"],
                 ).images[0].save(output)
         finally:

@@ -416,6 +416,12 @@ ADD --checksum=sha256:09cbe1f78182715549d23189ea29bc9b5f5bd55e0d4bc1d9fdbde26a67
 COPY trellis_gguf_MLU590/ /native/
 RUN bash /native/build.sh
 
+FROM ${MLU_BASE_IMAGE} AS dreamomni_llama
+ADD --checksum=sha256:af433e4cfa960c3f257c9cba972a95e69108306368301e35da7be3df5383fb05 \
+    https://codeload.github.com/ggml-org/llama.cpp/tar.gz/836d57176dc699a726c55418e4f96b8ca628e1bf /build/llama-source.tgz
+COPY ggml_MLU590.patch build_dreamomni2_MLU590.sh /build/
+RUN bash /build/build_dreamomni2_MLU590.sh
+
 FROM ${MLU_BASE_IMAGE} AS comfyui
 ARG MLU_PYTHON=/torch/venv3/pytorch/bin/python
 ARG COMFYUI_REVISION=1332fabfcc507aa7c548cd5152071ed494c207e8
@@ -5162,3 +5168,5 @@ RUN --mount=type=bind,source=leejet-z-image_MLU590.patch,target=/tmp/leejet.patc
 RUN --mount=type=bind,source=nova_noise_MLU590.cpp,target=/tmp/nova_noise.cpp \
     g++ -std=c++20 -O3 -ffp-contract=off -mfma -fno-math-errno -shared -fPIC \
         /tmp/nova_noise.cpp -o /opt/tianyi/ursa/nova_noise.so
+
+COPY --from=dreamomni_llama /build/dist/ /opt/tianyi/llama-vision/
