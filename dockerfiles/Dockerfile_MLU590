@@ -4596,6 +4596,11 @@ RUN --mount=type=bind,source=tuneavideo-diffusers018.patch,target=/tmp/tuneavide
     && patch --fuzz=0 -d "$root/source" -p1 < /tmp/tuneavideo-diffusers018.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" diffusers==0.18.2
 
+RUN root=/opt/tianyi/tuneavideo-018/transformers426 \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        accelerate==0.16.0 huggingface-hub==0.13.3 transformers==4.26.1 \
+    && ln -s /opt/tianyi/hotshot/tokenizers* "$root/"
+
 RUN --mount=type=bind,source=comfyui-srpo-refine_MLU590.patch,target=/tmp/comfyui-srpo-refine.patch \
     cp -a /opt/ComfyUI-0.37 /opt/ComfyUI-SRPO \
     && patch --fuzz=0 -d /opt/ComfyUI-SRPO -p1 < /tmp/comfyui-srpo-refine.patch

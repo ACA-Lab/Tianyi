@@ -88,11 +88,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/opt/ComfyUI-SRPO:/workspace)
         shift
         ;;
-    --tuneavideo-011|--tuneavideo-018)
+    --tuneavideo-011|--tuneavideo-018|--tuneavideo-018-tr426)
         if [[ "$1" == "--tuneavideo-011" ]]; then
             packages=/opt/tianyi/tuneavideo:/opt/tianyi/animatelcm-i2v/deps
         else
             packages=/opt/tianyi/tuneavideo-018/source:/opt/tianyi/tuneavideo-018/deps:/opt/tianyi/fastwan-deps:/opt/tianyi/hunyuanimage21/deps
+            if [ "$1" = --tuneavideo-018-tr426 ]; then
+                packages=/opt/tianyi/tuneavideo-018/transformers426:$packages
+            fi
         fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false

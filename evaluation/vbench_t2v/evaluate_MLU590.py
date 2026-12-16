@@ -127,6 +127,7 @@ RUNTIMES = {
     "thudm_cogvideox_2b": "--vbench-cpu",
     "transpixar": "--vbench-cpu",
     "tuneavideko_disney": "--vbench-cpu",
+    "tuneavideo_bear_guitar": "--vbench-cpu",
     "tuneavideo_df_bear_guitar": "--vbench-cpu",
     "tuneavideo_redshift_man_skiing": "--vbench-cpu",
     "turbowan21_14b_480p": "--vbench-t2v",
