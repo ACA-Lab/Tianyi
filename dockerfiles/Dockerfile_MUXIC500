@@ -1812,6 +1812,16 @@ RUN . /tmp/video-sources.env \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/fast-hunyuan-muxic500.patch \
     && rm /tmp/hunyuan-video-argv.patch /tmp/fast-hunyuan-muxic500.patch /tmp/video-sources.env
 
+COPY hunyuan-video-fp8-muxic500.patch /tmp/
+RUN root=/opt/tianyi/hunyuan-video-fp8 \
+    && mkdir -p "$root" \
+    && cp -a /opt/tianyi/hunyuan-video-native/hyvideo "$root/" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        xfuser==0.4.0 yunchang==0.5.0 loguru==0.7.2 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
+    && truncate -s 0 "$root/xfuser/__init__.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan-video-fp8-muxic500.patch \
+    && rm /tmp/hunyuan-video-fp8-muxic500.patch
+
 ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
 RUN root=/opt/tianyi/imontage \
     && source="iMontage-$IMONTAGE_REVISION" \

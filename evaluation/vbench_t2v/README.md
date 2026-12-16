@@ -1549,3 +1549,13 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model self_gradient_forcing
 ```
 
 The mean across 16 VBench dimensions was **0.70064** on C500 and **0.70300** on A100.
+
+### HunyuanVideo FP8 on MetaX C500
+
+[HunyuanVideo FP8](../../tianyi/platforms/MUXI_C500/hunyuan_video_fp8/README.md) uses two C500 cards for generation and CPU scoring. The 15-prompt proxy uses 17 frames per clip at 1280 × 720 and 24 fps. The full B1 protocol calls for 129 frames and more clips.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video_fp8
+```
+
+The mean over 16 dimensions was **0.58344** on C500 and **0.58463** on A100. On both platforms the detector missed the target in the color prompt, so the color score was zero.

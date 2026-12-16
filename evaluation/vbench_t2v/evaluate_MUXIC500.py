@@ -59,6 +59,7 @@ FRAMES = {
     "hotshot_xl": 8,
     "helios_mid": 33,
     "hunyuan_video_diffusers": 61,
+    "hunyuan_video_fp8": 17,
     "hunyuan_video15_480p_t2v": 49,
     "hunyuan_video15_lightx2v_distill": 81,
     "hunyuan_video15_rapid_aio": 121,
@@ -216,6 +217,7 @@ METRICS = {
     "hotshot_xl": "vbench_macro_mean_16",
     "helios_mid": "vbench_macro_mean_16",
     "hunyuan_video_diffusers": "vbench_macro_mean_16",
+    "hunyuan_video_fp8": "vbench_16dim_macro_mean_15fixture_proxy17f",
     "hunyuan_video15_480p_t2v": "vbench_16d_macro_mean_b1_15prompt_49frame_proxy",
     "hunyuan_video15_lightx2v_distill": "vbench_macro_mean_16_proxy_81f_1of5",
     "hunyuan_video15_rapid_aio": "vbench_macro_mean_16",
@@ -336,6 +338,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "hunyuan_musubi_heygen_6",
         "hunyuan_video_anime_shots",
         "hunyuan_video_diffusers",
+        "hunyuan_video_fp8",
         "hunyuan_video15_480p_t2v",
         "hunyuan_video15_rapid_aio",
         "hyv_reward",
@@ -504,6 +507,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     if model == "ltx23_distilled_nvfp4":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
+        "hunyuan_video_fp8",
         "self_gradient_forcing",
         "animegen_t2v",
         "tuneavideo_redshift_man_skiing",
