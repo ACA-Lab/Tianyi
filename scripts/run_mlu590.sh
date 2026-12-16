@@ -1958,11 +1958,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/kontext-tr581:/opt/tianyi/qwen-pruning:/opt/tianyi/diffusers039-transformers581:/workspace)
         shift
         ;;
-    --z-image)
+    --z-image|--z-image-art)
+        deps=/opt/tianyi/diffusers040
+        if [ "$1" = --z-image ]; then
+            deps=/opt/tianyi/z-image:/opt/tianyi/diffusers039-transformers581
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e PYTHONPATH=/opt/tianyi/z-image:/opt/tianyi/diffusers039-transformers581:/workspace)
+            -e PYTHONPATH="$deps:/workspace")
         shift
         ;;
     --ponpoke-klein|--prxpixel|--prx)
