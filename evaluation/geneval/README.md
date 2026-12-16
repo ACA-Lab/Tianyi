@@ -3982,3 +3982,15 @@ images on C500. Mean category accuracy was 0.75625 on C500 and 0.7375 on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model himawari_mix_v8
 ```
+
+### Kipaki Egyptian Sci-Fi on MetaX C500
+
+[Kipaki](../../tianyi/platforms/MUXI_C500/kipaki_egyptian_scifi/README.md)
+loads the embedding and keeps all 100 prompts unchanged. They omit the style
+token. With four DDIM steps, the CPU detector accepted 17/80 single-object
+images and 0/20 two-object images on both platforms. Mean category accuracy
+was 0.10625.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model kipaki_egyptian_scifi
+```

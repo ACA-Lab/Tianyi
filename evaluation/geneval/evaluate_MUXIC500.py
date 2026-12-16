@@ -316,6 +316,7 @@ def main():
             "frosting_lane_flux",
             "enna_sketch_style",
             "cgi_animation",
+            "kipaki_egyptian_scifi",
             "sd35_chinese_line_art",
             "openfree_flux_president_yoon",
             "shakker_awportrait_cn2",
@@ -867,6 +868,7 @@ def evaluate(
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     elif model in (
+        "kipaki_egyptian_scifi",
         "proteus_v0_1",
         "sdxl_turbo_tensorrt",
         "sd35_large_tensorrt",
