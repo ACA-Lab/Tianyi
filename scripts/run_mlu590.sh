@@ -867,7 +867,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dexined/deps:/opt/tianyi/clear-cogvideox:/workspace)
         shift
         ;;
-    --sdxl-lora036|--sd15-inpaint|--diffusers036-tf32|--diffusers036-no-tf32|--eimis|--kontext-fused-036|--animatediff-lightning|--animatediff036|--animatediff-motion|--video-036|--f-lite|--pixelcascade128|--hdm-xut|--apple-sd2-base|--apple-sd-base)
+    --sdxl-lora036|--sd15-inpaint|--sd35-ipa|--diffusers036-tf32|--diffusers036-no-tf32|--eimis|--kontext-fused-036|--animatediff-lightning|--animatediff036|--animatediff-motion|--video-036|--f-lite|--pixelcascade128|--hdm-xut|--apple-sd2-base|--apple-sd-base)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0)
@@ -877,7 +877,7 @@ case "${1:-}" in
             runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
         elif [ "$1" = --hdm-xut ]; then
             runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
-        elif [[ "$1" == --diffusers036-no-tf32 || "$1" == --sd15-inpaint || "$1" == --eimis || "$1" == --f-lite || "$1" == --pixelcascade128 || "$1" == --apple-sd2-base || "$1" == --apple-sd-base ]]; then
+        elif [[ "$1" == --diffusers036-no-tf32 || "$1" == --sd15-inpaint || "$1" == --sd35-ipa || "$1" == --eimis || "$1" == --f-lite || "$1" == --pixelcascade128 || "$1" == --apple-sd2-base || "$1" == --apple-sd-base ]]; then
             runtime+=(-e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
                 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4)
         else
@@ -885,6 +885,8 @@ case "${1:-}" in
         fi
         if [ "$1" = --sd15-inpaint ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/imgedit-slow:/opt/tianyi/flux2:/workspace)
+        elif [ "$1" = --sd35-ipa ]; then
+            runtime+=(-e PYTHONPATH=/opt/tianyi/sd35-ipa:/workspace)
         elif [ "$1" = --eimis ]; then
             runtime+=(-e PYTHONPATH=/opt/tianyi/k-diffusion:/workspace)
         elif [ "$1" = --f-lite ]; then
