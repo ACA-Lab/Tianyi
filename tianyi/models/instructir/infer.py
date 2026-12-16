@@ -12,7 +12,7 @@ from text.models import LanguageModel, LMHead
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     image_model = create_model(**config["image_model"])
     head = LMHead(**config["language_head"])
     for module, name in (
@@ -23,7 +23,7 @@ def load_pipeline(config):
         module.load_state_dict(
             torch.load(weights, map_location="cpu", weights_only=True)
         )
-        module.eval().to("cuda:0")
+        module.eval().to(device)
     encoder = LanguageModel(model=snapshot_download(**config["text_encoder"]))
     # Upstream selects normalized mean pooling from the model's repository name.
     encoder.model_name = config["text_encoder"]["repo_id"]
@@ -33,12 +33,13 @@ def load_pipeline(config):
 @torch.inference_mode()
 def edit(model, request, sampling):
     image_model, encoder, head = model
+    device = next(image_model.parameters()).device
     torch.manual_seed(request["seed"])
-    torch.cuda.manual_seed_all(request["seed"])
+    torch.get_device_module(device).manual_seed_all(request["seed"])
     with Image.open(request["image"]) as source:
         rgb = np.asarray(source.convert("RGB"), dtype=np.float32) / 255.0
-    pixels = torch.from_numpy(rgb).permute(2, 0, 1).unsqueeze(0).to("cuda:0")
-    embedding, _ = head(encoder(request["prompt"]).to("cuda:0"))
+    pixels = torch.from_numpy(rgb).permute(2, 0, 1).unsqueeze(0).to(device)
+    embedding, _ = head(encoder(request["prompt"]).to(device))
     restored = image_model(pixels, embedding)[0].clamp(0, 1).permute(1, 2, 0)
     output = Path(request["output"])
     output.parent.mkdir(parents=True, exist_ok=True)

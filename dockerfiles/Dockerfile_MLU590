@@ -2927,6 +2927,17 @@ RUN . /tmp/model-sources.env \
         accelerate==1.15.0 transformers==5.8.1 huggingface-hub==1.32.0 \
         peft==0.21.0 tokenizers==0.22.2 regex==2025.11.3
 
+RUN . /tmp/model-sources.env \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mv-lab/InstructIR/tar.gz/$INSTRUCTIR_REV" -o /tmp/instructir.tar.gz \
+    && mkdir -p /opt/tianyi/instructir \
+    && tar -xzf /tmp/instructir.tar.gz -C /opt/tianyi/instructir --strip-components=1 \
+        "InstructIR-$INSTRUCTIR_REV/LICENSE" \
+        "InstructIR-$INSTRUCTIR_REV/models/instructir.py" \
+        "InstructIR-$INSTRUCTIR_REV/models/nafnet.py" \
+        "InstructIR-$INSTRUCTIR_REV/models/nafnet_utils.py" \
+        "InstructIR-$INSTRUCTIR_REV/text/models.py" \
+    && rm /tmp/instructir.tar.gz
+
 RUN root=/opt/tianyi/kontext-tr581 && mkdir -p "$root" \
     && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/qwen-image-sequential/accelerate* \
         /opt/tianyi/phymotion/deps/regex* /opt/tianyi/comfy-gguf/PIL /opt/tianyi/comfy-gguf/pillow* "$root/"
