@@ -1361,3 +1361,11 @@ Follow the [inference setup](../../tianyi/platforms/MUXI_C500/yume_5b_720p/READM
 ~~~sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model yume_5b_720p
 ~~~
+
+### FlexiAct on MetaX C500
+
+Build the shared image and select a card using the [FlexiAct instructions](../../tianyi/platforms/MUXI_C500/flexiact/README.md). The evaluator downloads the 15 image and prompt pairs and applies the rotate action with seeds 42 through 56. It scores the 49-frame videos on CPU across all ten dimensions, including camera motion.
+
+~~~sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model flexiact
+~~~

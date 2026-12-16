@@ -29,6 +29,7 @@ def main():
             "cosmos_7b_video2world_fp8",
             "diffusion_as_shader",
             "fancyvideo_i2v",
+            "flexiact",
             "humo_1_7b",
             "hunyuan_video_i2v",
             "hy_omniweaving",
@@ -236,6 +237,7 @@ def main():
         "i2vgen_xl",
         "calcuis_ltxv_097_distilled_bf16",
         "diffusion_as_shader",
+        "flexiact",
         "hunyuan_video_i2v",
         "hy_omniweaving",
         "hunyuan_video15_720p_i2v_q4_k_s",
@@ -339,6 +341,7 @@ def main():
             check=True,
         )
     if args.model in (
+        "flexiact",
         "hy_omniweaving",
         "hunyuan_video_i2v",
         "lingbot_world_base_cam_nf4",

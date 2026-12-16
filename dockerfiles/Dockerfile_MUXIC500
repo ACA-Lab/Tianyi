@@ -5016,3 +5016,17 @@ RUN root=/opt/tianyi/yume-5b && mkdir -p "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/yume-5b-i2v.patch \
     && rm /tmp/yume-5b-i2v.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" decord==0.6.0 easydict==1.13
+
+ARG FLEXIACT_REVISION=de9fe1d536732c4d1a384577b5ae54f8fc1730d7
+RUN root=/opt/tianyi/flexiact \
+    && source="https://raw.githubusercontent.com/shiyi-zh0408/FlexiAct/$FLEXIACT_REVISION" \
+    && mkdir -p "$root/models" "$root/scripts" \
+    && for file in LICENSE models/FlexiAct_processor.py models/attention_processor.py \
+        models/autoencoder_kl_cogvideox.py models/my_CogVideoI2V.py models/my_pipeline_i2v.py scripts/utils.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && sed -i -e '/^import torch$/a from tianyi.platforms.MUXI_C500.flexiact.attention import weighted_attention' \
+        -e '/^        hidden_states = F.scaled_dot_product_attention(/,+2c\        hidden_states = weighted_attention(query, key, value, attention_mask)' \
+        "$root/models/FlexiAct_processor.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.31.0 decord==0.6.0 imageio-ffmpeg==0.6.0
