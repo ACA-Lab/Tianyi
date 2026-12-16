@@ -96,6 +96,7 @@ def main():
             "remade_squish",
             "remade_matrix_shot",
             "remade_muscle",
+            "remade_robot_face_reveal",
             "remade_electrify",
             "remade_laughing",
             "remade_kissing",
@@ -203,6 +204,7 @@ def main():
             "wan22_i2v_int8_w8a8": 17,
             "remade_matrix_shot": 33,
             "remade_muscle": 33,
+            "remade_robot_face_reveal": 33,
         }.get(args.model)
         or config["sampling"]["num_frames"]
     )
@@ -311,10 +313,15 @@ def main():
     if args.model in (
         "remade_cakeify",
         "remade_matrix_shot",
+        "remade_robot_face_reveal",
         "stable_video_diffusion_xt_tensorrt",
         "wan22_i2v_int8_w8a8",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
+    disable_tf32 = (
+        config.get("vbench_i2v_disable_tf32")
+        or args.model == "remade_robot_face_reveal"
+    )
     subprocess.run(
         [
             runner,
@@ -326,7 +333,7 @@ def main():
             *(["--metric-name", metric] if metric else []),
             *(["--device", "cpu"] if cpu_score else []),
             *(["--gpu-background"] if gpu_background else []),
-            *(["--disable-tf32"] if config.get("vbench_i2v_disable_tf32") else []),
+            *(["--disable-tf32"] if disable_tf32 else []),
             *(
                 ["--exclude-camera-motion"]
                 if config.get("vbench_i2v_exclude_camera_motion")

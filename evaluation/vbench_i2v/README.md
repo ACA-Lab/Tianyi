@@ -1252,3 +1252,13 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_int8_w8a8
 ```
 
 The evaluator downloads the VBench reference images, pairs them with the 15 fixed prompts and seeds 42–56, and checks for 17 frames per clip. It averages the ten dimension scores on CPU and saves the results in `outputs/wan22_i2v_int8_w8a8/vbench-i2v15-muxic500/`.
+
+### Remade Robot Face Reveal on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/remade_robot_face_reveal/README.md) to build the image and select a card.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_robot_face_reveal
+```
+
+The evaluator generates 33 frames for each of the 15 fixed image and prompt pairs, using seeds 42–56. It scores all ten dimensions on C500 with TF32 disabled. Clips and metrics are saved in `outputs/remade_robot_face_reveal/vbench-i2v15-muxic500/`.
