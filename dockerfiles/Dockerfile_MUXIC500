@@ -102,6 +102,17 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/build-torch \
     && PYTHONPATH=/opt/build-torch FORCE_CUDA=0 CC=/usr/bin/gcc CXX=/usr/bin/g++ MAX_JOBS=2 \
         python3 -m pip wheel --no-build-isolation --no-deps --wheel-dir /opt/wheels /tmp/detectron2
 
+FROM detectron_build AS sf3d_build
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/stable-fast-3d && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Stability-AI/stable-fast-3d/tar.gz/$SF3D_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/sf3d' '*/texture_baker' '*/uv_unwrapper' '*/load/tets/160_tets.npz' '*/LICENSE.md' \
+    && PYTHONPATH=/opt/build-torch CC=/usr/bin/gcc CXX=/usr/bin/g++ CXXFLAGS="-O3 -g0 -fopenmp" LDFLAGS="-fopenmp" \
+        USE_CUDA=0 USE_NATIVE_ARCH=0 MAX_JOBS=2 python3 -m pip wheel --no-build-isolation --no-deps \
+        --wheel-dir /opt/sf3d-wheels "$root/texture_baker" "$root/uv_unwrapper" \
+    && rm -rf "$root/texture_baker" "$root/uv_unwrapper"
+
 FROM llama_metax_build AS geoquery_build
 COPY build-geoquery-muxic500.sh /tmp/
 RUN bash /tmp/build-geoquery-muxic500.sh
@@ -1697,6 +1708,18 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/apple-s
     click==8.0.3 matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 \
     fonttools==4.53.1 kiwisolver==1.4.5 pyparsing==3.1.4
 COPY gsplat_c500.py /opt/tianyi/apple-sharp/deps/gsplat/csrc.py
+
+COPY --from=sf3d_build /opt/tianyi/stable-fast-3d /opt/tianyi/stable-fast-3d
+COPY --from=sf3d_build /opt/sf3d-wheels /tmp/sf3d-wheels
+COPY stable-fast-3d/Notice /opt/tianyi/stable-fast-3d/Notice
+COPY stable-fast-3d/inference.patch stable-fast-3d/texture-muxic500.patch /tmp/sf3d-wheels/
+RUN root=/opt/tianyi/stable-fast-3d \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/sf3d-wheels/inference.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" /tmp/sf3d-wheels/*.whl \
+        jaxtyping==0.2.31 typeguard==2.13.3 open-clip-torch==2.24.0 timm==0.9.16 ftfy==6.2.3 wcwidth==0.2.13 \
+        trimesh==4.4.9 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+    && patch -p1 --fuzz=0 -d "$root/deps" < /tmp/sf3d-wheels/texture-muxic500.patch \
+    && rm -rf /tmp/sf3d-wheels
 
 ARG TRIPOSR_REVISION=107cefdc244c39106fa830359024f6a2f1c78871
 COPY triposr-inference.patch /tmp/
