@@ -1220,3 +1220,16 @@ assignments across ten dimensions. The mean was 0.870907 on C500 and
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_motion_camera_push_in
 ```
+
+### LTX-2 Inflate It on C500
+
+[Inflate It](../../tianyi/platforms/MUXI_C500/ltx2_inflate/README.md)
+uses the same 15 image and prompt pairs as A100. The CPU scorer evaluates
+65 clip and dimension pairs and averages the 10 dimension scores.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_inflate
+```
+
+The overall mean was **0.81991** on C500 and **0.80033** on A100.
+Camera motion scored 0.6 and 0.4 respectively across five clips.
