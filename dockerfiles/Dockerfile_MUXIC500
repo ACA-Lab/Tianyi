@@ -5292,3 +5292,11 @@ RUN root=/opt/tianyi/asset-harvester \
     && cp -as /opt/tianyi/diffusers-0.36/diffusers* "$root/deps/" \
     && sed -i 's/^_CAN_USE_FLASH_ATTN = .*/_CAN_USE_FLASH_ATTN = False/' "$root/deps/diffusers/models/attention_dispatch.py" \
     && rm /tmp/asset-harvester-inference.patch /tmp/asset-harvester-muxic500.patch
+
+ARG HYPERMOTION_REVISION=4b41630d3b8714d9aba03b92e7664100ed435905
+RUN root=/opt/tianyi/hypermotion \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/vivoCameraResearch/Hyper-Motion/tar.gz/$HYPERMOTION_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "Hyper-Motion-$HYPERMOTION_REVISION/hyper" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        imageio==2.36.1 imageio-ffmpeg==0.5.1
