@@ -4071,3 +4071,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model chroma1_flash
 ```
 
 The C500 run matched 48 of 80 single-object prompts and 6 of 20 two-object prompts. The category mean was **0.45000** on C500 and **0.43125** on A100.
+
+### OpenNiji V2 on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/open_niji_v2/README.md) to build the shared image and select a card. The default evaluation uses the first 100 GenEval prompts with seeds 42–141 and scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model open_niji_v2
+```
+
+The C500 run matched 77 of 80 single-object prompts and 9 of 20 two-object prompts. The category mean was **0.70625** on C500 and **0.71250** on A100.

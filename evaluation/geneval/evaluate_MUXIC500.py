@@ -175,6 +175,7 @@ def main():
             "pattern_diffusion",
             "cinematic_diffusion",
             "open_niji",
+            "open_niji_v2",
             "proteus_v0_1",
             "proteus_v0_2",
             "epic_diffusion_v1_1",
