@@ -1602,3 +1602,13 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model nvidia_harmonizer
 ```
 
 Harmonizer processes the 50 source images without prompts or seeds. ImgEdit Judge uses the corresponding instructions and the same three ratings as on A100. Its C500 vision projection accumulates RGB products on the CPU before returning BF16 patch embeddings. Results are saved in `outputs/nvidia_harmonizer/imgedit50_muxic500/`.
+
+### Alimama FLUX.1-dev ControlNet Inpainting Beta on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/alimama_flux_controlnet_inpainting/README.md) to build the shared image and select a card.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model alimama_flux_controlnet_inpainting
+```
+
+The evaluator uses seeds 42–91 and a full white mask for each source image. ImgEdit Judge scores each edit against the original photograph and instruction. The 50 edits, raw responses and metrics are saved in `outputs/alimama_flux_controlnet_inpainting/imgedit50_muxic500/`.
