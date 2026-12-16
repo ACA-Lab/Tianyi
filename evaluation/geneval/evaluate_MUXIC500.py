@@ -492,6 +492,7 @@ def main():
             "openfree_flux_pepe",
             "openfree_flux_morgenstern",
             "openfree_flux_voice_crown_necklace",
+            "openfree_flux_claude_monet",
             "openfree_flux_paul_cezanne",
             "openfree_flux_pierre_auguste_renoir",
             "openfree_flux_president_k_dj",
