@@ -4299,7 +4299,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --spatialedit|--krea-realtime)
+    --spatialedit|--krea-realtime|--chroma-flash)
         if [[ ! ${MLU_CARDS:-0,1} =~ ^(0|[1-9][0-9]*),(0|[1-9][0-9]*)$ ]] ||
             [[ ${BASH_REMATCH[1]} -eq ${BASH_REMATCH[2]} ]]; then
             echo "MLU_CARDS must contain two distinct card indices" >&2
@@ -4314,7 +4314,9 @@ case "${1:-}" in
         done
         runtime=(-e MLU_VISIBLE_DEVICES=0,1 -e CUDA_VISIBLE_DEVICES=
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
-        if [ "$1" = --krea-realtime ]; then
+        if [ "$1" = --chroma-flash ]; then
+            runtime+=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit -e OMP_NUM_THREADS=6)
+        elif [ "$1" = --krea-realtime ]; then
             devices+=(--device /dev/cambricon_gdr)
             runtime+=(--tmpfs /krea-compile:rw,exec,nosuid,nodev,mode=1777,size=8g
                 -e CC=/usr/bin/cc -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0

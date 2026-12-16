@@ -39,24 +39,33 @@ def load_pipeline_from_path(source, config):
     )
 
 
-def load_chroma_pipeline(config):
+def load_chroma_pipeline(config, *, device="cuda"):
     pipe = TwoGPUChromaPipeline.from_pretrained(
         snapshot_download(**config["checkpoint"]),
         torch_dtype=torch.float16,
         local_files_only=True,
     )
-    return place_pipeline(pipe, ((pipe.text_encoder, "cuda:1"),), config["scheduler"])
+    if config.get("cast_all_components"):
+        # T5 can retain FP32 projections even when loaded with torch_dtype=float16.
+        pipe.to(dtype=torch.float16)
+    return place_pipeline(
+        pipe,
+        ((pipe.text_encoder, f"{device}:1"),),
+        config["scheduler"],
+        device=f"{device}:0",
+    )
 
 
-def place_pipeline(pipe, encoders, scheduler):
+def place_pipeline(pipe, encoders, scheduler, *, device="cuda:0"):
     pipe.scheduler = FlowMatchEulerDiscreteScheduler(**scheduler)
-    pipe.transformer.to("cuda:0")
-    pipe.vae.to("cuda:0")
+    pipe.transformer.to(device)
+    pipe.vae.to(device)
     pipe.vae.enable_slicing()
     pipe.vae.enable_tiling()
-    for encoder, device in encoders:
-        encoder.to(device)
+    for encoder, encoder_device in encoders:
+        encoder.to(encoder_device)
         add_hook_to_module(
-            encoder, AlignDevicesHook(execution_device=device, io_same_device=True)
+            encoder,
+            AlignDevicesHook(execution_device=encoder_device, io_same_device=True),
         )
     return pipe
