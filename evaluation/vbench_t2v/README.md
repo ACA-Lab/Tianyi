@@ -1559,3 +1559,13 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video_fp8
 ```
 
 The mean over 16 dimensions was **0.58344** on C500 and **0.58463** on A100. On both platforms the detector missed the target in the color prompt, so the color score was zero.
+
+### Wan2.2 T2V-A14B Native on MetaX C500
+
+[Wan2.2 T2V-A14B](../../tianyi/platforms/MUXI_C500/wan22_t2v_a14b_native/README.md) uses two cards for denoising and one for VAE decoding. The 15-prompt evaluation uses 17 frames per clip at 832 × 480 and 16 fps. The CPU scorer extracts background features frame by frame.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b_native
+```
+
+The mean over 16 dimensions was **0.64862** on C500 and **0.65957** on A100.
