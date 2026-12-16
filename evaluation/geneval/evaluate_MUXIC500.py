@@ -438,6 +438,7 @@ def main():
             "mitsua_diffusion_one",
             "mosaic_art",
             "koala_700m",
+            "himawari_mix_v8",
             "mrfakename_z_image_turbo",
             "multimodalart_flux_tarot",
             "multimodalart_product_design",

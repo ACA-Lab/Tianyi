@@ -3971,3 +3971,14 @@ The mean category accuracy was 0.325.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model koala_700m
 ```
+
+### HimawariMix v8 on MetaX C500
+
+[HimawariMix v8](../../tianyi/platforms/MUXI_C500/himawari_mix_v8/README.md)
+generates one image per prompt with 50 PNDM steps and a seeded CPU generator.
+The CPU detector accepted 77/80 single-object images and 11/20 two-object
+images on C500. Mean category accuracy was 0.75625 on C500 and 0.7375 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model himawari_mix_v8
+```
