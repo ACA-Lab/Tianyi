@@ -1717,3 +1717,23 @@ The Judge mean includes all 50 edits. C500 scored 0.814 and A100 scored 0.790.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model boogu_image_01_edit_turbo
 ```
+
+### SpatialEdit-16B on C500
+
+[SpatialEdit](../../tianyi/platforms/MUXI_C500/spatialedit_16b/README.md)
+edits the 50 single-turn images with device seeds 42–91. The two platforms
+share the A100 Judge. Make the entire `outputs/spatialedit_16b/imgedit50_muxic500`
+directory available on the A100 host before scoring.
+
+```sh
+# C500
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model spatialedit_16b --phase prepare
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model spatialedit_16b --phase generate
+
+# A100
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model spatialedit_16b --phase score
+```
+
+All 50 responses count toward each mean, including 15 ordering warnings
+for C500 and 10 for A100. The scores were 3.73/5 (0.746) for C500 and
+3.69/5 (0.738) for A100.

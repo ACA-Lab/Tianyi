@@ -3989,6 +3989,13 @@ RUN root=/opt/tianyi/motionpro \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/motionpro-openclip.patch \
     && rm /tmp/motionpro-inference.patch /tmp/motionpro-muxic500.patch /tmp/motionpro-openclip.patch
 
+ARG SPATIALEDIT_REVISION=8b0b3519e88a7f91213f8ad4cf079f8f27f1d91d
+RUN root=/opt/tianyi/spatialedit \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/EasonXiao-888/SpatialEdit/tar.gz/$SPATIALEDIT_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/License' '*/src' '*/configs/spatialedit_base_config.py' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" loguru==0.7.3
+
 ARG FLASHDREAMS_REVISION=67f91af7e7744d0b208574581e0648a4c1a0d3dd
 COPY omnidreams-text-encoder.patch omnidreams-muxic500.patch /tmp/
 RUN root=/opt/tianyi/flashdreams \

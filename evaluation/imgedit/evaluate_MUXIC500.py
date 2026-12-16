@@ -94,6 +94,7 @@ def main(
         "qwen_image_edit_pruning",
         "icedit_moe_lora",
         "icedit_normal_lora",
+        "spatialedit_16b",
         "plushie_kontext_lora",
         "flux2_klein_4b_nvfp4_edit",
         "glittering_portrait_kontext_lora",
@@ -296,6 +297,7 @@ def main(
     if args.phase in {"all", "score"}:
         if args.model in (
             "icedit_normal_lora",
+            "spatialedit_16b",
             "plushie_kontext_lora",
             "flux2_klein_4b_nvfp4_edit",
         ):
