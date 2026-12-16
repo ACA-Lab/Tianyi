@@ -4651,3 +4651,21 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/yahoo-b
     && mkdir /opt/tianyi/yahoo-edit \
     && curl -fsSL --retry 3 "https://huggingface.co/yahoo-inc/photo-background-generation/resolve/719f1ac136b76609d8bd371606d0eaeda731b0dd/pipeline.py" \
         -o /opt/tianyi/yahoo-edit/yahoo_pipeline.py
+
+ARG COGVIDEO_SAT_REVISION=7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2
+COPY cogvideo-sat-a100.patch cogvideo-sat-muxic500.patch /tmp/
+RUN root=/opt/tianyi/cogvideo-sat \
+    && source="CogVideo-$COGVIDEO_SAT_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/zai-org/CogVideo/tar.gz/$COGVIDEO_SAT_REVISION" -o /tmp/cogvideo-sat.tar.gz \
+    && tar -xzf /tmp/cogvideo-sat.tar.gz -C "$root" --strip-components=1 "$source/LICENSE" "$source/sat" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/cogvideo-sat-a100.patch \
+    && curl -fsSL https://files.pythonhosted.org/packages/01/e3/2848c83b2645751a7315df0388c1df2b23c321b99a2e07cb1ad320db101d/deepspeed-0.15.3.tar.gz -o /tmp/cogvideo-ds.tar.gz \
+    && tar -xzf /tmp/cogvideo-ds.tar.gz -C "$root" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        SwissArmyTransformer==0.4.12 pytorch-lightning==2.4.0 torchmetrics==1.4.3 lightning-utilities==0.11.8 \
+        py-cpuinfo==9.0.0 hjson==3.1.0 msgpack==1.2.4 pydantic==2.10.6 pydantic-core==2.27.2 annotated-types==0.7.0 \
+        kornia==0.7.3 kornia-rs==0.1.9 beartype==0.19.0 decord==0.6.0 tensorboardX==2.6.2.2 \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 ftfy==6.3.1 wcwidth==0.2.13 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/cogvideo-sat-muxic500.patch \
+    && rm /tmp/cogvideo-sat.tar.gz /tmp/cogvideo-ds.tar.gz /tmp/cogvideo-sat-a100.patch /tmp/cogvideo-sat-muxic500.patch

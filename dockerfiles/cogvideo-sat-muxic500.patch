@@ -1,0 +1,30 @@
+--- a/deps/sat/__init__.py
++++ b/deps/sat/__init__.py
+@@ -5,8 +4,0 @@
+-try:
+-    from .training.deepspeed_training import training_main
+-except ModuleNotFoundError as e:
+-    if 'deepspeed' in str(e):
+-        from sat.helpers import print_rank0
+-        print_rank0('DeepSpeed Not Installed, you cannot import training_main from sat now.', level="WARNING")
+-    else:
+-        raise e
+--- a/deps/sat/model/__init__.py
++++ b/deps/sat/model/__init__.py
+@@ -4 +3,0 @@
+-from .official import *
+--- a/deepspeed-0.15.3/deepspeed/git_version_info.py
++++ b/deepspeed-0.15.3/deepspeed/git_version_info.py
+@@ -5,0 +6,2 @@
++import os
++
+@@ -10 +11,0 @@
+-    import os
+@@ -29 +30,6 @@
+-    op_compatible = builder.is_compatible()
++    try:
++        op_compatible = builder.is_compatible()
++    except FileNotFoundError as error:
++        if not error.filename or os.path.basename(error.filename) != "nvcc":
++            raise
++        op_compatible = False
