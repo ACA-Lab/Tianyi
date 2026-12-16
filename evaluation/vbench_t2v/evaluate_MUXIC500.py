@@ -133,6 +133,7 @@ FRAMES = {
     "pyramid_flow_sd3": 121,
     "rolling_forcing": 81,
     "scaled_ltxv_fp16": 97,
+    "self_gradient_forcing": 3849,
     "show_1_base": 29,
     "skyreels_v2_df_1_3b_540p_native": 129,
     "skyreels_v2_df_14b_540p_native": 97,
@@ -259,6 +260,7 @@ METRICS = {
     "remade_eye_close_up": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "remade_pixar": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "scaled_ltxv_fp16": "VBench16D macro mean (97 frames, 1/5 sample per prompt proxy)",
+    "self_gradient_forcing": "vbench_macro_mean_16",
     "spectro_2b": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "sulphur_2_distill_mlx_q4": "vbench_macro_mean_16_proxy_49f_1of5",
     "text2video_zero_avatar": "vbench_macro_mean_16",
@@ -392,6 +394,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "longlive2_5b",
         "shotstream",
         "scaled_ltxv_fp16",
+        "self_gradient_forcing",
         "show_1_base",
         "spectro_2b",
         "sulphur_2_distill_mlx_q4",
@@ -501,6 +504,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     if model == "ltx23_distilled_nvfp4":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
+        "self_gradient_forcing",
         "animegen_t2v",
         "tuneavideo_redshift_man_skiing",
         "vantage_ltx2_dev_q4",

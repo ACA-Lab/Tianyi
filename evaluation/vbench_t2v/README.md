@@ -1539,3 +1539,13 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animegen_t2v
 ```
 
 The VBench mean was **0.68510** on C500 and **0.71284** on A100.
+
+### Self Gradient Forcing on MetaX C500
+
+[Self Gradient Forcing](../../tianyi/platforms/MUXI_C500/self_gradient_forcing/README.md) generates 963 latent frames per prompt. Each of the 15 clips decodes to 3,849 frames at 832 × 480 and 16 fps. The CPU scorer uses the full clips.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model self_gradient_forcing
+```
+
+The mean across 16 VBench dimensions was **0.70064** on C500 and **0.70300** on A100.

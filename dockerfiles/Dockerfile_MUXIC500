@@ -4416,6 +4416,21 @@ RUN deps=/opt/tianyi/memflow/deps \
     && sed -i 's/from flash_attn.layers.rotary import apply_rotary_emb/apply_rotary_emb = None/' "$deps/transformers/modeling_flash_attention_utils.py" \
     && sed -i 's/frame.pict_type = "NONE"/frame.pict_type = av.video.frame.PictureType.NONE/' "$deps/torchvision/io/video.py"
 
+# Keep the long-video VAE within C500 memory by avoiding full-size copies.
+ARG SGF_REVISION=ba16e1b70d537b2b9f542efc9c6ef4cef1819d8c
+COPY self-gradient-forcing-muxic500.patch /tmp/
+RUN root=/opt/tianyi/self-gradient-forcing \
+    && mkdir -p "$root" \
+    && source="Self_Gradient_Forcing-$SGF_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zhuang2002/Self_Gradient_Forcing/tar.gz/$SGF_REVISION" -o /tmp/sgf.tgz \
+    && tar -xzf /tmp/sgf.tgz -C "$root" --strip-components=1 \
+        "$source/LICENSE" "$source/inference.py" "$source/configs" "$source/demo_utils/memory.py" \
+        "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && sed -i "s/f'{prompt\[:100\]}.mp4'/'sample.mp4'/g" "$root/inference.py" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/self-gradient-forcing-muxic500.patch \
+    && rm /tmp/sgf.tgz /tmp/self-gradient-forcing-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" einops==0.8.1
+
 # Cakeify merges the LoRA before moving Wan blocks to the card.
 RUN root=/opt/tianyi/wan21-cpu-lora \
     && cp -a /opt/tianyi/wan21-wrapper "$root" \

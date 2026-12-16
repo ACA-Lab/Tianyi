@@ -1,0 +1,23 @@
+--- a/pipeline/causal_inference.py
++++ b/pipeline/causal_inference.py
+@@ -336 +336,4 @@
+-        video = (video * 0.5 + 0.5).clamp(0, 1)
++        if torch.is_grad_enabled():
++            video = (video * 0.5 + 0.5).clamp(0, 1)
++        else:
++            video = video.mul_(0.5).add_(0.5).clamp_(0, 1)
+--- a/utils/wan_wrapper.py
++++ b/utils/wan_wrapper.py
+@@ -108 +108 @@
+-        output = torch.stack(output, dim=0)
++        output = output[0].unsqueeze(0) if len(output) == 1 else torch.stack(output, dim=0)
+--- a/wan/modules/vae.py
++++ b/wan/modules/vae.py
+@@ -34,3 +34,4 @@
+-        x = F.pad(x, padding)
+-
+-        return super().forward(x)
++        if padding[4] or padding[5]:
++            x = F.pad(x, (0, 0, 0, 0, padding[4], padding[5]))
++        return F.conv3d(x, self.weight, self.bias, self.stride,
++                        (0, padding[2], padding[0]), self.dilation, self.groups)
