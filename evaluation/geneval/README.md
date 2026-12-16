@@ -4040,3 +4040,14 @@ and 0.5625 on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model ldm_text2im_large_256
 ```
+
+### Archfey Anime on MetaX C500
+
+[Archfey Anime](../../tianyi/platforms/MUXI_C500/archfey_anime/README.md)
+uses the named LoRA at scale 1 and generates 768 × 768 images. The CPU
+detector matched 74/80 single-object and 9/20 two-object prompts on C500.
+The overall score was 0.6875 on C500 and 0.68125 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model archfey_anime
+```

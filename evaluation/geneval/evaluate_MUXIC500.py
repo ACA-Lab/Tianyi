@@ -65,6 +65,7 @@ def main():
             "anything_v5",
             "aom3_hll4_final",
             "artiwaifu_diffusion_1_0",
+            "archfey_anime",
             "artstation_diffusion",
             "analog_diffusion",
             "fantasy_card_diffusion",
