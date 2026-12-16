@@ -411,6 +411,7 @@ def main():
             "pokemon_stable_diffusion",
             "srkay_man",
             "lcm_dreamshaper_v7",
+            "lego_minifig_xl",
             "ligne_claire_anime_diffusion",
             "live_arca_mix",
             "lumina_next_t2i",
