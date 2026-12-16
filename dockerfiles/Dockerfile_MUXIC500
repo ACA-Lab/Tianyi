@@ -5182,3 +5182,12 @@ RUN root=/opt/tianyi/onlyflow \
     && cp -a /usr/local/lib/python3.10/dist-packages/diffusers "$root/diffusers" \
     && patch -p1 --fuzz=0 -d "$root" < /tmp/onlyflow-freenoise.patch \
     && rm /tmp/onlyflow-freenoise.patch
+
+ARG ARC2FACE_REVISION=8f3acd701d17fda7fde4c9f1d170fc88fecbe9ad
+RUN root=/opt/tianyi/arc2face && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/foivospar/Arc2Face/tar.gz/$ARC2FACE_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/arc2face' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.29.2 transformers==4.36.0 tokenizers==0.15.2 peft==0.8.2 \
+        onnxruntime==1.19.2 opencv-python-headless==4.9.0.80 \
+    && ln -s /opt/tianyi/stable-animator/deps/facexlib /opt/tianyi/stable-animator/deps/filterpy "$root/deps/"
