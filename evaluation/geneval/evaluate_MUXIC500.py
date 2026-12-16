@@ -871,9 +871,12 @@ def evaluate(
             )
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     if model in (
+        "a_certain_thing",
         "all_in_one_pixel_model",
         "enna_sketch_style",
         "el_dorado",
+        "illustrious_v110",
+        "seaart_furry_xl",
         "cgi_animation",
         "chem_punk",
         "nunchaku_sdxl",
@@ -891,6 +894,8 @@ def evaluate(
         "xinsir_scribble_sdxl",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
+    elif model == "illustrious_eye_size":
+        env["TIANYI_MUXI_OMP_NUM_THREADS"] = "12"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
         "candy_punk",
