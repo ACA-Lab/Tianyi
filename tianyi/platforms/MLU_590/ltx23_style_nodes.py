@@ -51,7 +51,7 @@ def install_weight_budget(reserve=0):
     management.LoadedModel.model_load = load_model
 
 
-def install_sampler():
+def install_sampler(draw_noise=normal_noise):
     sample = sampling.sample_euler_ancestral_cfg_pp
     make_noise = sampling.default_noise_sampler
 
@@ -62,7 +62,7 @@ def install_sampler():
         def draw(sigma, sigma_next):
             nonlocal offset
             native(sigma, sigma_next)
-            noise, offset = normal_noise(seed, x.numel(), offset)
+            noise, offset = draw_noise(seed, x.numel(), offset)
             return torch.from_numpy(noise).reshape_as(x).to(x.device)
 
         return draw
@@ -97,3 +97,39 @@ def install_bf16_rms_norm():
         return original(input, normalized_shape, weight, eps)
 
     F.rms_norm = rms_norm
+
+
+def install_av_offload():
+    load = management.LoadedModel.model_load
+    load_many = management.load_models_gpu
+    denoiser = None
+    audio_bytes = 855846912
+
+    @wraps(load)
+    def load_model(self, lowvram_model_memory=0, force_patch_weights=False):
+        nonlocal denoiser, audio_bytes
+        kind = type(self.model.model).__name__
+        if isinstance(self.model.model, LTXAV):
+            # The first prompt has more room before either decoder runs.
+            limit_mib = 32940.18 if denoiser is None else 32794.05
+            denoiser = self.model
+            lowvram_model_memory = round(limit_mib * 1024**2) - denoiser.loaded_size()
+        elif denoiser is not None and kind in ("AudioVAE", "VideoVAE"):
+            # ComfyUI stops after freeing strictly more than the requested bytes.
+            size = audio_bytes if kind == "AudioVAE" else 1527267328
+            denoiser.partially_unload(denoiser.offload_device, size - 1)
+            audio_bytes = 704815104
+        return load(self, lowvram_model_memory, force_patch_weights)
+
+    @wraps(load_many)
+    def reload(models, *args, **kwargs):
+        if denoiser is not None and denoiser in models:
+            for loaded in list(management.loaded_models()):
+                if type(loaded.model).__name__ in ("AudioVAE", "VideoVAE"):
+                    management.unload_model_and_clones(
+                        loaded, unload_additional_models=False
+                    )
+        return load_many(models, *args, **kwargs)
+
+    management.LoadedModel.model_load = load_model
+    management.load_models_gpu = reload

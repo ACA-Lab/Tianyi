@@ -35,7 +35,11 @@ def prepare_server(work, config, *, setup):
 
 
 def generate(
-    model, description, *, nodes=Path(__file__).with_name("ltx23_style_init.py")
+    model,
+    description,
+    *,
+    encode=save_at_24fps,
+    nodes=Path(__file__).with_name("ltx23_style_init.py"),
 ):
     run_text_workflow(
         model,
@@ -43,5 +47,5 @@ def generate(
         description,
         prepare_adapter=partial(prepare_server, setup=nodes),
         server_module="tianyi.platforms.MLU_590.ltx23_style_server",
-        encode=save_at_24fps,
+        encode=encode,
     )
