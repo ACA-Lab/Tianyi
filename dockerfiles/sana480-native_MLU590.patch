@@ -61,7 +61,7 @@
 -    SanaUMSBlock,
 -)
 -from .sana_video2 import SanaVideo2, SanaVideo2_5B, SanaVideo2_14B
-+from .sana_multi_scale_video import SanaMSVideo, SanaMSVideo_2000M_P2_D20
++from .sana_multi_scale_video import SanaMSVideo, SanaMSVideo_2000M_P1_D20, SanaMSVideo_2000M_P2_D20
 --- a/diffusion/model/nets/sana_blocks.py
 +++ b/diffusion/model/nets/sana_blocks.py
 @@ -374 +374 @@

@@ -4601,12 +4601,17 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/sana-wm/compat:/opt/tianyi/sana-wm/deps:/opt/tianyi/sana-wm:/opt/tianyi/sana-video-native/deps:/workspace)
         shift
         ;;
-    --sana-video-native)
+    --sana-video-native|--sana-video-native-720p)
+        sana_path=/opt/tianyi/sana-video-native
+        sana_pythonpath="$sana_path/deps:$sana_path:/workspace"
+        if [ "$1" = --sana-video-native-720p ]; then
+            sana_pythonpath="$sana_path/720p:$sana_pythonpath"
+        fi
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
             -e ENABLE_FALLBACK_TO_CPU=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
-            -e PYTHONPATH=/opt/tianyi/sana-video-native/deps:/opt/tianyi/sana-video-native:/workspace)
+            -e PYTHONPATH="$sana_pythonpath")
         shift
         ;;
     --sana-video|--sana-video-480p)

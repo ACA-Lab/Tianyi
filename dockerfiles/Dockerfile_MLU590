@@ -3417,6 +3417,9 @@ RUN --mount=type=bind,source=sana480-native_MLU590.patch,target=/tmp/sana480-nat
         mypy-extensions==1.1.0 webdataset==1.0.2 braceexpand==0.1.7 \
         numpy==2.2.6 pillow==11.3.0 safetensors==0.7.0 huggingface-hub==0.36.2 qwen-vl-utils==0.0.14
 
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/sana-video-native/720p \
+        transformers==4.57.1 accelerate==1.13.0
+
 COPY sana-wm-mlu /opt/tianyi/sana-wm/compat
 RUN --mount=type=bind,source=sana-wm_MLU590.patch,target=/tmp/sana-wm_MLU590.patch \
     --mount=type=bind,source=sana-wm-diffusers_MLU590.patch,target=/tmp/sana-wm-diffusers_MLU590.patch \

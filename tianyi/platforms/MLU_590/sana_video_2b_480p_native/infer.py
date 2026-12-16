@@ -13,5 +13,5 @@ if __name__ == "__main__":
         config,
         __doc__,
         source_dir=Path("/opt/tianyi/sana-video-native"),
-        launcher=("-m", "tianyi.platforms.MLU_590.sana_video_2b_480p_native.author"),
+        launcher=("-m", "tianyi.platforms.MLU_590.sana_video_native"),
     )
