@@ -1745,3 +1745,11 @@ Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/flex2_preview_inpaint/R
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flex2_preview_inpaint
 ```
+
+### MagicQuill on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/magicquill/README.md) to build the image and select a card. The evaluation uses the same fixed elliptical mask, 512 × 512 inputs and seeds 42 through 91 as A100. ImgEdit Judge scores all 50 edits.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model magicquill
+```

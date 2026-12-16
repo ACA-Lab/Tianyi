@@ -4947,3 +4947,14 @@ RUN plugin=/opt/tianyi/flex2/flextools && mkdir -p "$plugin" \
     && source="ComfyUI-FlexTools-$FLEXTOOLS_REVISION" \
     && curl -fsSL --retry 3 "https://codeload.github.com/ostris/ComfyUI-FlexTools/tar.gz/$FLEXTOOLS_REVISION" \
         | tar -xz -C "$plugin" --strip-components=1 "$source/LICENSE" "$source/__init__.py"
+
+ARG MAGICQUILL_REVISION=8958300027238b259cfcabbc8aa38793d7c4ac47
+RUN root=/opt/tianyi/magicquill && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/magic-quill/MagicQuill/tar.gz/$MAGICQUILL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/MagicQuill' '*/LICENSE' \
+    && ln -s /workspace/tianyi/models/magicquill/progress.py "$root/gradio.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        kornia==0.7.4 kornia-rs==0.1.14 einops==0.8.1 webcolors==1.13 \
+        ftfy==6.3.1 wcwidth==0.2.13 opencv-python-headless==4.9.0.80 \
+        cython==3.3.0 av==17.1.0 \
+    && ln -s /opt/tianyi/sana-deps/triton "$root/deps/triton"
