@@ -4450,3 +4450,13 @@ the generated images on CPU. MiDaS estimates depth from each reference photo in 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model t2i_adapter_midas_sdxl
 ~~~
+
+### Xinsir Tile ControlNet for SDXL on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/xinsir_tile_sdxl/README.md).
+GenEval pairs the first 100 prompts with COCO val2014 references and scores
+the generated images on CPU. The runner downsamples each reference photo to 256 × 256 and enlarges it to 512 × 512 for Tile ControlNet.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xinsir_tile_sdxl
+~~~
