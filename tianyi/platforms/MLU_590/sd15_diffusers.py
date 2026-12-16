@@ -37,3 +37,20 @@ def load_pretrained(config):
 
     set_precision()
     return load_sd(config, device="mlu:0")
+
+
+def generate_pndm(pipe, prompt, *, seed, generator_device, **sampling):
+    import torch
+
+    from tianyi.platforms.MLU_590.cuda_numpy_noise import normal_noise
+
+    size = pipe.vae_scale_factor
+    shape = (1, 4, sampling["height"] // size, sampling["width"] // size)
+    # PNDM is deterministic after the initial Philox draw.
+    count = 4 * shape[2] * shape[3]
+    noise = normal_noise(seed % 2**64, 0, count, round_words=True)
+    latents = torch.from_numpy(noise.astype("float16").reshape(shape))
+    with torch.inference_mode():
+        return pipe(
+            prompt=prompt, latents=latents.to(generator_device), **sampling
+        ).images[0]

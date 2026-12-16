@@ -3,7 +3,7 @@
 import numpy as np
 
 
-def normal_noise(seed, counter, count):
+def normal_noise(seed, counter, count, *, round_words=False):
     # These draws use only the first pair of each CUDA Philox thread.
     threads = min(((count + 255) // 256) * 256, 108 * 2048)
     x = np.full(threads, counter, dtype=np.uint64)
@@ -18,6 +18,9 @@ def normal_noise(seed, counter, count):
         key_x = (key_x + 0x9E3779B9) & mask
         key_y = (key_y + 0xBB67AE85) & mask
 
+    if round_words:
+        # cuRAND converts each unsigned word to float before scaling.
+        x, y = x.astype(np.float32), y.astype(np.float32)
     scale = np.float32(2**-32)
     turn = np.float32(2 * np.pi * 2**-32)
     uniform = (x.astype(np.float64) * scale + scale / 2).astype(np.float32)
