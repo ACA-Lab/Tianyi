@@ -575,6 +575,15 @@ Run [Qwen Edit 2509 Book Flatten and Crop on C500](../../tianyi/platforms/MUXI_C
 python3 evaluation/imgedit/evaluate_MUXIC500.py --model qwen_edit_book_flatten
 ```
 
+[Qwen Image Edit 2509 InScene on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_inscene_2509/README.md)
+uses 50 steps and true CFG 4 with a CPU generator. ImgEdit Judge scored
+the 50 edits with the slow image processor. The normalized mean was
+**0.784** on C500 and **0.752** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_inscene_2509
+```
+
 Run [Qwen Image Edit InSubject on C500](../../tianyi/platforms/MUXI_C500/qwen_edit_insubject/README.md) with the original centered crop and instructions.
 
 ```sh
