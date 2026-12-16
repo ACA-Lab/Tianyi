@@ -108,6 +108,7 @@ def main():
             "furry_diffusion",
             "sd_naruto",
             "sd_pokemon",
+            "meissonic",
             "monetico",
             "meina_mix_v11",
             "dreamshaper_7",

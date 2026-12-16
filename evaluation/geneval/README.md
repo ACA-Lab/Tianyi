@@ -3910,3 +3910,17 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_lcm_xl_2_1024_ms
 
 Both runs scored **0.66875** with 75/80 single-object and 8/20 two-object
 prompts correct. The individual judgments differed at indices 88 and 92.
+
+### Meissonic on C500
+
+[Meissonic](../../tianyi/platforms/MUXI_C500/meissonic/README.md) generates
+one 512 × 512 image for each of the first 100 prompts. Both platforms use
+50 steps, guidance 7.5 and a CPU generator.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model meissonic
+```
+
+The CPU detector accepted 59 of 80 single-object and 5 of 20 two-object
+images on C500. The category mean was **0.49375** on C500 and **0.48125**
+on A100.

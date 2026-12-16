@@ -3992,6 +3992,9 @@ RUN . /opt/tianyi/meissonic.env \
         curl -fsSL --retry 3 "$release/src/$file" -o "$package/$file" || exit 1; \
     done \
     && sed -i 's/^from src\./from ./' "$package/pipeline.py" \
+    && checkpoint="https://huggingface.co/MeissonFlow/Meissonic/resolve/$MEISSONIC_MODEL_REVISION" \
+    && curl -fsSL --retry 3 "$checkpoint/transformer/transformer.py" -o "$package/checkpoint_transformer.py" \
+    && curl -fsSL --retry 3 "$checkpoint/scheduler/scheduler.py" -o "$package/checkpoint_scheduler.py" \
     && curl -fsSL --retry 3 "$release/LICENSE" -o "$package/LICENSE" \
     && python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/torch-2.6-cpu \
         --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchvision==0.21.0+cpu

@@ -25,7 +25,7 @@ class SchedulerTorch:
         generator.get_state().numpy().tofile(self.directory / "state")
         print(*probabilities.shape, num_samples, file=self.worker.stdin, flush=True)
         if not self.worker.stdout.readline():
-            raise RuntimeError("Monetico's CPU sampler exited during a draw")
+            raise RuntimeError("The CPU sampler exited during a draw")
         state = np.fromfile(self.directory / "state", dtype=np.uint8)
         generator.set_state(torch.from_numpy(state))
         tokens = np.fromfile(self.directory / "tokens", dtype=np.int64)
@@ -33,7 +33,7 @@ class SchedulerTorch:
 
 
 @contextmanager
-def cpu_sampler():
+def cpu_sampler(threads=8):
     env = dict(
         os.environ,
         PYTHONPATH="/opt/tianyi/torch-2.6-cpu",
@@ -42,7 +42,7 @@ def cpu_sampler():
     )
     with TemporaryDirectory(dir="/dev/shm") as directory:
         with subprocess.Popen(
-            [sys.executable, "-B", __file__, directory],
+            [sys.executable, "-B", __file__, directory, str(threads)],
             env=env,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
@@ -51,10 +51,10 @@ def cpu_sampler():
             yield SchedulerTorch(worker, Path(directory))
 
 
-def sample(directory):
+def sample(directory, threads):
     if torch.__version__ != "2.6.0+cpu":
-        raise RuntimeError("Monetico requires the PyTorch 2.6 CPU sampler")
-    torch.set_num_threads(8)
+        raise RuntimeError("The scheduler requires the PyTorch 2.6 CPU sampler")
+    torch.set_num_threads(threads)
     generator = torch.Generator(device="cpu")
     for line in sys.stdin:
         rows, columns, count = map(int, line.split())
@@ -70,4 +70,4 @@ def sample(directory):
 
 
 if __name__ == "__main__":
-    sample(Path(sys.argv[1]))
+    sample(Path(sys.argv[1]), int(sys.argv[2]))
