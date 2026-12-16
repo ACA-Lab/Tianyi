@@ -1457,3 +1457,15 @@ The mean was 0.625501 on C500 and 0.656782 on A100.
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model unsloth_ltx2_dev_q4
 ```
+
+### Linum-v2 720p on MetaX C500
+
+Prepare the lookup table in the [Linum-v2 guide](../../tianyi/platforms/MUXI_C500/linum_v2_720p/README.md).
+The evaluation generates 15 videos with 49 frames each at 1280 × 720.
+CPU VBench averages 16 dimensions. C500 scored 0.587817 and A100 scored
+0.585393.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model linum_v2_720p
+```
