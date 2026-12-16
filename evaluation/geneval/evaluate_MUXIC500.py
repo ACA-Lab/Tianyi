@@ -170,6 +170,7 @@ def main():
             "all_in_one_pixel_model",
             "japanese_stable_diffusion_xl",
             "pattern_diffusion",
+            "open_niji",
             "proteus_v0_1",
             "proteus_v0_2",
             "epic_diffusion_v1_1",

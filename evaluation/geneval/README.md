@@ -3851,3 +3851,11 @@ and 6/20 two-object images. Mean category accuracy was 0.6375 on C500 and
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model all_in_one_pixel_model
 ```
+
+[OpenNiji on C500](../../tianyi/platforms/MUXI_C500/open_niji/README.md)
+scored 77/80 on single-object prompts and 9/20 on two-object prompts.
+The mean category accuracy was 0.70625 on C500 and 0.73125 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model open_niji
+```
