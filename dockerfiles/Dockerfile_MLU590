@@ -3488,6 +3488,14 @@ RUN root=/opt/tianyi/nunchaku-qwen-036 \
     && mkdir -p "$root" && cp -a /opt/tianyi/qwen-edit-lightning/diffusers "$root/" \
     && cp /opt/tianyi/diffusers037/diffusers/pipelines/qwenimage/pipeline_qwenimage_edit.py "$root/diffusers/pipelines/qwenimage/"
 
+RUN --mount=type=bind,source=nunchaku-flux-v2_MLU590.patch,target=/tmp/nunchaku-flux-v2_MLU590.patch \
+    root=/opt/tianyi/nunchaku-flux-v2 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/nunchaku-tech/nunchaku/tar.gz/$NUNCHAKU_QWEN_MLU_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" --wildcards '*/nunchaku' \
+    && cp -a /opt/tianyi/qwen-edit-lightning/diffusers_mlu "$root/" \
+    && ln -s /opt/tianyi/qwen-edit-lightning/aenum* /opt/tianyi/qwen-edit-lightning/torch_mlu_ops* "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/nunchaku-flux-v2_MLU590.patch
+
 RUN --mount=type=bind,source=nunchaku-flux-fill_MLU590.patch,target=/tmp/nunchaku-flux-fill_MLU590.patch \
     root=/opt/tianyi/nunchaku-flux-fill && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/nunchaku-tech/nunchaku/tar.gz/$NUNCHAKU_QWEN_MLU_REVISION" \
