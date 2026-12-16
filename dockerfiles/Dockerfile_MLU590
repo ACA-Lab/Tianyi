@@ -714,6 +714,7 @@ set -e
     && mkdir -p "$package" \
     && curl -fsSL --max-time 120 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX2V_REVISION" \
         | tar -xz -C "$package" --strip-components=1 --wildcards '*/lightx2v' '*/lightx2v_platform' '*/LICENSE' \
+    && cp -a "$package" /opt/tianyi/lightx2v-native \
     && patch --fuzz=0 -d "$package" -p1 < /tmp/lightx2v_MLU590.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$package" \
         antlr4-python3-runtime==4.9.3 gguf==0.19.0 huggingface-hub==0.36.0 \

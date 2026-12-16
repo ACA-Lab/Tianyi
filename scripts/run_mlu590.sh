@@ -4276,6 +4276,16 @@ case "${1:-}" in
             -e TIANYI_MLU_LTX_INGREDIENTS=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
+    --lightx2v-wan-step)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e PLATFORM=cambricon_mlu -e SKIP_PLATFORM_CHECK=False
+            -e DTYPE=BF16 -e SENSITIVE_LAYER_DTYPE=None -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache
+            -e PYTHONPATH=/opt/tianyi/lightx2v-native:/opt/tianyi/video-encoder:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/lightx2v-wan:/opt/tianyi/lightx2v:/workspace)
+        shift
+        ;;
     --lightx2v-wan-distill)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e DTYPE=BF16 -e SENSITIVE_LAYER_DTYPE=None -e PROFILING_DEBUG_LEVEL=0
