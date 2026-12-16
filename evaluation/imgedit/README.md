@@ -921,6 +921,15 @@ The normalized mean over 50 edits was 0.600 on C500 and 0.578 on A100.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model krea2_reid
 ```
 
+[Krea 2 Depth ControlNet on C500](../../tianyi/platforms/MUXI_C500/krea2_depth_controlnet/README.md)
+estimates depth from each of the 50 source images and runs eight Turbo
+steps with CFG 0 and mu 1.15. The BF16 ImgEdit Judge scored the edits
+at **2.85/5 (0.570)** on C500 and **2.75/5 (0.550)** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model krea2_depth_controlnet
+```
+
 [Step1X-Edit v1.2 on C500](../../tianyi/platforms/MUXI_C500/step1x_edit_v1p2/README.md)
 runs the final pipeline at 50 steps and true CFG 6 with thinking and
 reflection enabled. The normalized mean over 50 edits was 0.776 on C500
