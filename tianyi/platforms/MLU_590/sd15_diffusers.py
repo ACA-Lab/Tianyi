@@ -28,7 +28,7 @@ def run(model, description, *, generator_device):
     )
 
 
-def load_pretrained(config):
+def load_pretrained(config, *, upcast_vae=False):
     for module in ("deepspeed", "xformers", "transformer_engine"):
         sys.modules[module] = None
 
@@ -36,7 +36,7 @@ def load_pretrained(config):
     from tianyi.platforms.MLU_590.precision import set_precision
 
     set_precision()
-    return load_sd(config, device="mlu:0")
+    return load_sd(config, device="mlu:0", upcast_vae=upcast_vae)
 
 
 def generate_from_noise(pipe, prompt, *, seed, generator_device, **sampling):
@@ -54,3 +54,12 @@ def generate_from_noise(pipe, prompt, *, seed, generator_device, **sampling):
         return pipe(
             prompt=prompt, latents=latents.to(generator_device), **sampling
         ).images[0]
+
+
+def load_with_centered_group_norm(config, *, upcast_vae=False):
+    from tianyi.platforms.MLU_590.group_norm import use_centered_group_norm
+
+    pipe = load_pretrained(config, upcast_vae=upcast_vae)
+    use_centered_group_norm(pipe.unet)
+    use_centered_group_norm(pipe.vae)
+    return pipe

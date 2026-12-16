@@ -40,3 +40,31 @@ def use_fp16_group_norm(model, *, dimensions=(4,)):
             module.forward = partial(
                 group_norm, module, module.forward, eps, dimensions
             )
+
+
+def centered_group_norm(module, eps, value):
+    batch, channels = value.shape[:2]
+    groups = module.num_groups
+    grouped = value.float().reshape(batch, groups, -1)
+    mean = grouped.mean(-1, keepdim=True)
+    variance = ((grouped - mean) ** 2).mean(-1, keepdim=True)
+
+    # Match the FP16 statistics used by the CUDA kernel before the FP32 affine step.
+    inv_std = torch.rsqrt(variance + eps).half().float()
+    scale = module.weight.float().view(1, groups, -1) * inv_std
+    offset = module.bias.float().view(1, groups, -1) - scale * mean.half().float()
+    scaled = value.float().reshape(batch, channels, -1) * scale.reshape(
+        batch, channels, 1
+    )
+    return (scaled + offset.reshape(batch, channels, 1)).reshape_as(value).half()
+
+
+def use_centered_group_norm(model):
+    for module in model.modules():
+        if (
+            isinstance(module, torch.nn.GroupNorm)
+            and module.affine
+            and module.weight.dtype == torch.float16
+        ):
+            eps = unpack("e", pack("e", module.eps))[0]
+            module.forward = partial(centered_group_norm, module, eps)
