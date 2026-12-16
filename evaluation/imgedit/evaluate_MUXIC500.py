@@ -234,6 +234,7 @@ def main(
         "quantstack_qwen_image_edit_2509_gguf",
         "unsloth_qwen_image_edit_2511_gguf",
         "vantage_qwen_image_edit_2511_gguf",
+        "boogu_image_01_edit",
         "calcuis_qwen_image_edit_gguf",
     ),
     benchmark="imgedit",
@@ -469,6 +470,7 @@ def main(
             "vantage_qwen_image_edit_2511_gguf",
             "quantstack_klein_9b_kv_gguf",
             "unsloth_flux2_klein_base_4b_gguf",
+            "boogu_image_01_edit",
             "omnigen_v1",
         ):
             judge_device_map = "auto"
@@ -632,7 +634,12 @@ def main(
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
         elif args.model == "icedit_moe_lora":
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "4"
-        elif args.model in ("joyai_image_edit_native", "imagdressing", "anypose"):
+        elif args.model in (
+            "boogu_image_01_edit",
+            "joyai_image_edit_native",
+            "imagdressing",
+            "anypose",
+        ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
         pythonpath = (judge_pythonpaths or {}).get(args.model)
         if pythonpath:
@@ -835,6 +842,7 @@ if __name__ == "__main__":
             "qwen_edit_2511_ultra_realistic_portrait": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "quantstack_qwen_image_edit_2509_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "unsloth_qwen_image_edit_2511_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "boogu_image_01_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "calcuis_qwen_image_edit_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
         }
     )

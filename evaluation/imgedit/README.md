@@ -1697,3 +1697,13 @@ The normalized mean was 0.488 on C500 and 0.506 on A100.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model nunchaku_qwen_image_edit
 ```
+
+### Boogu Image 0.1 Edit on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/boogu_image_01_edit/README.md).
+The benchmark uses 50 distinct source images, seeds 42 through 91 and 50 steps with text guidance 4 and image guidance 1.
+The Judge mean includes all 50 edits. Both C500 and A100 scored 0.794.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model boogu_image_01_edit
+```
