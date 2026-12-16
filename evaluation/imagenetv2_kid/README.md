@@ -19,6 +19,7 @@ render node.
 ```sh
 export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.imagenetv2_kid.evaluate_MUXIC500 --model aim_base
+python3 -m evaluation.imagenetv2_kid.evaluate_MUXIC500 --model aim_xlarge
 ```
 
 One C500 generates seeds 42–141. Clean-FID 0.1.35 extracts features on
@@ -28,3 +29,4 @@ order, subsets and seed as A100. Use `--score-only` to score existing PNGs.
 | Model | A100 KID | C500 KID |
 | --- | ---: | ---: |
 | [AiM Base](../../tianyi/platforms/MUXI_C500/aim_base/README.md) | 0.02777827 | 0.02810222 |
+| [AiM XL](../../tianyi/platforms/MUXI_C500/aim_xlarge/README.md) | 0.01215560 | 0.01199788 |
