@@ -152,6 +152,7 @@ def main():
             "chilloutmix",
             "cosmos",
             "flux_white_background",
+            "sdxl_m3lt",
             "sdxl_tensorrt",
             "sdxl_turbo_tensorrt",
             "sd35_large_tensorrt",

@@ -3490,6 +3490,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model enna_sketch_style
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model frosting_lane_flux
 ```
 
+[SDXL M3LT on C500](../../tianyi/platforms/MUXI_C500/sdxl_m3lt/README.md)
+uses the CPU detector. A100 and C500 each scored 13/80 single-object
+and 0/20 two-object prompts for **0.08125** mean category accuracy.
+The labels differed on two images.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sdxl_m3lt
+```
+
 [Nunchaku SDXL on C500](../../tianyi/platforms/MUXI_C500/nunchaku_sdxl/README.md)
 uses the CPU detector. Both C500 and A100 scored 70/80 single-object
 and 6/20 two-object prompts for **0.5875** mean category accuracy. The
