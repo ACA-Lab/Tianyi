@@ -5300,3 +5300,15 @@ RUN root=/opt/tianyi/hypermotion \
         | tar xz -C "$root" --strip-components=1 "Hyper-Motion-$HYPERMOTION_REVISION/hyper" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
         imageio==2.36.1 imageio-ffmpeg==0.5.1
+
+# Match the DWPose release used to render the skeleton transfer inputs.
+RUN root=/opt/tianyi/pose-skeleton \
+    && curl -fsSL --retry 3 https://cdn.comfy.org/fannovel16/comfyui_controlnet_aux/1.1.3/node.zip -o /tmp/dwpose.zip \
+    && python3 -m zipfile -e /tmp/dwpose.zip /tmp/dwpose \
+    && source=/tmp/dwpose/src/custom_controlnet_aux \
+    && mkdir -p "$root/custom_controlnet_aux" \
+    && cp -r "$source/__init__.py" "$source/util.py" "$source/dwpose" "$root/custom_controlnet_aux/" \
+    && cp /tmp/dwpose/LICENSE.txt "$root/" \
+    && printf '%s\n' 'import os' 'os.environ["AUX_ORT_PROVIDERS"] = "CPUExecutionProvider"' \
+        'os.environ["OPENCV_FOR_THREADS_NUM"] = "4"' > "$root/sitecustomize.py" \
+    && rm -rf /tmp/dwpose /tmp/dwpose.zip

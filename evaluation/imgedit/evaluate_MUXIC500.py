@@ -654,6 +654,7 @@ def main(
             "magicquill",
             "qwen_edit_instyle",
             "watermark_remover_kontext_lora",
+            "klein_refcontrol_pose",
             "krea2_outfit_transfer",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
