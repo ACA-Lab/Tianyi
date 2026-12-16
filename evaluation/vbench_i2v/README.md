@@ -1342,3 +1342,14 @@ Pass each of the 15 RGB images as a single reference with CPU seeds 42 through 5
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_vace_14b
 ```
+
+### Wan2.1 I2V 720p Q3_K_S on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/wan21_i2v_720p_q3_k_s/README.md)
+and run the command below from the repository root. Each of the 15 clips has
+49 frames at 16 fps. VBench scores each dimension on its designated subset.
+The ten-dimension mean was **0.832830** on C500 and **0.833193** on A100.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_720p_q3_k_s
+```
