@@ -828,7 +828,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/dexined/deps:/opt/tianyi/clear-cogvideox:/workspace)
         shift
         ;;
-    --sdxl-lora036|--diffusers036-no-tf32|--eimis|--kontext-fused-036|--animatediff-lightning|--animatediff036|--f-lite|--pixelcascade128|--hdm-xut|--apple-sd2-base|--apple-sd-base)
+    --sdxl-lora036|--diffusers036-tf32|--diffusers036-no-tf32|--eimis|--kontext-fused-036|--animatediff-lightning|--animatediff036|--f-lite|--pixelcascade128|--hdm-xut|--apple-sd2-base|--apple-sd-base)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0)
