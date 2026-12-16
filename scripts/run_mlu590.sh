@@ -3766,13 +3766,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
-    --fastwan-fullattn)
+    --fastwan-fullattn|--fastwan-qad-taehv)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e FASTVIDEO_TARGET_PLATFORM=mlu
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TRITON_CACHE_DIR=/hf-cache/triton
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
             -e PYTHONPATH=/opt/tianyi/fastwan-deps:/opt/tianyi/fastwan-fullattn:/opt/tianyi/video-encoder:/workspace)
+        if [ "$1" = --fastwan-qad-taehv ]; then
+            runtime+=(-e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
+        fi
         shift
         ;;
     --fastwan-vsa)
