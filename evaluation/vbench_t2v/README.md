@@ -1530,6 +1530,17 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_doom_fps
 
 The mean across 16 dimensions was **0.69974** on C500 and **0.67038** on A100.
 
+### HunyuanVideo Cartoon LoRA on MetaX C500
+
+[Cartoon LoRA](../../tianyi/platforms/MUXI_C500/hunyuan_cartoon_lora/README.md)
+uses seeds 42–56 for the 15 prompts. The proxy scores one 33-frame clip
+per prompt at 512 × 320 and 24 fps. The CPU mean over 16 dimensions
+was **0.534366** on C500 and **0.557997** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_cartoon_lora
+```
+
 ### HunyuanVideo AnimeShots on MetaX C500
 
 [AnimeShots](../../tianyi/platforms/MUXI_C500/hunyuan_video_anime_shots/README.md) generates 15 clips with seeds 42–56. Each prompt has one `anime` prefix. The CPU evaluator checks 129 frames per clip at 960 × 544 and 24 fps.
