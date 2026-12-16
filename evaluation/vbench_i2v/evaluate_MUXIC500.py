@@ -141,6 +141,7 @@ def main():
             "wan22_fun_a14b_inp",
             "wan22_general_i2v_lora",
             "wan22_i2v_a14b_q6_k",
+            "wan22_i2v_int8_w8a8",
             "wan22_i2pee_v4",
             "wan22_i2v_orbit_shot",
             "wan22_i2v_seko_v1",
@@ -199,6 +200,7 @@ def main():
             "wan21_lightx2v_720p_step_cfg_distill": 9,
             "stable_video_diffusion_xt_tensorrt": 25,
             "wan22_sprite_animation": 25,
+            "wan22_i2v_int8_w8a8": 17,
             "remade_matrix_shot": 33,
             "remade_muscle": 33,
         }.get(args.model)
@@ -270,6 +272,7 @@ def main():
         "wan21_lightx2v_720p_step_cfg_distill",
         "wan21_vace_1_3b_q4_k_m_repaired",
         "wan22_i2v_a14b_q6_k",
+        "wan22_i2v_int8_w8a8",
         "wan22_i2v_orbit_shot",
         "wan22_scat_i2v",
         "wan22_sprite_animation",
@@ -309,6 +312,7 @@ def main():
         "remade_cakeify",
         "remade_matrix_shot",
         "stable_video_diffusion_xt_tensorrt",
+        "wan22_i2v_int8_w8a8",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     subprocess.run(

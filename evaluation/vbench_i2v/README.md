@@ -1242,3 +1242,13 @@ and A100 scored 0.76678. Both scored 0.4 on camera motion.
 ```bash
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_matrix_shot
 ```
+
+### Wan2.2 I2V INT8 W8A8 on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/wan22_i2v_int8_w8a8/README.md) for the shared image and checkpoint access.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan22_i2v_int8_w8a8
+```
+
+The evaluator downloads the VBench reference images, pairs them with the 15 fixed prompts and seeds 42–56, and checks for 17 frames per clip. It averages the ten dimension scores on CPU and saves the results in `outputs/wan22_i2v_int8_w8a8/vbench-i2v15-muxic500/`.
