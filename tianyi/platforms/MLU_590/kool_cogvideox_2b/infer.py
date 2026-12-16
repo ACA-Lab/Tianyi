@@ -9,20 +9,11 @@ import torch
 
 from tianyi.models.video_diffusion import run_cli
 from tianyi.platforms.MLU_590.cogvideox_timesteps import set_time_projection
+from tianyi.platforms.MLU_590.t5_projection import project
 from tianyi.platforms.MLU_590.text_to_video_sd import draw_latents, prepare
 
 CONFIG = Path(__file__).resolve().parents[3] / "models/kool_cogvideox_2b/config.json"
 FREQUENCY_SHA256 = "322275f06b09282dbee2091f55fb0760489dfe1a3653e231215a10aed5eb3424"
-
-
-def project(layer, width, hidden):
-    # Match the FP16 rounding between partial products in the A100 T5 projections.
-    rows = hidden.reshape(-1, hidden.shape[-1])
-    total = None
-    for x, weight in zip(rows.split(width, 1), layer.weight.split(width, 1)):
-        a, b = x.contiguous(), weight.contiguous().t()
-        total = torch.mm(a, b) if total is None else torch.addmm(total, a, b)
-    return total.reshape(*hidden.shape[:-1], -1)
 
 
 def load_pipeline(config):

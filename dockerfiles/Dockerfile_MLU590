@@ -5324,3 +5324,13 @@ RUN --mount=type=bind,source=tryoffanyone-local-checkpoints.patch,target=/tmp/lo
         | tar -xz -C "$root" --strip-components=1 --wildcards '*/README.md' '*/config.py' '*/src/model' '*/src/preprocessing.py' \
     && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/local.patch \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/tryoffanyone.patch
+
+ARG FLEXIACT_REVISION=de9fe1d536732c4d1a384577b5ae54f8fc1730d7
+RUN root=/opt/tianyi/flexiact \
+    && source="https://raw.githubusercontent.com/shiyi-zh0408/FlexiAct/$FLEXIACT_REVISION" \
+    && mkdir -p "$root/models" "$root/scripts" \
+    && for file in LICENSE models/FlexiAct_processor.py models/attention_processor.py \
+        models/autoencoder_kl_cogvideox.py models/my_CogVideoI2V.py models/my_pipeline_i2v.py scripts/utils.py; do \
+        curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && sed -i '/^from decord import VideoReader, cpu/d; /vr = VideoReader/i\    from decord import VideoReader, cpu' "$root/scripts/utils.py"
