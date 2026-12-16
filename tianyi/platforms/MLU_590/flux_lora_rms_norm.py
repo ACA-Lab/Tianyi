@@ -18,12 +18,24 @@ def rms_norm(module, eps, x):
     return (values * scale).type_as(x) * module.weight
 
 
-def load_flux(config):
-    pipe = load_pipeline(config)
+def load_flux(config, *, prepare_pipeline=None):
+    pipe = load_pipeline(config, prepare_pipeline=prepare_pipeline)
     for module in pipe.transformer.modules():
         if isinstance(module, torch.nn.RMSNorm):
             eps = float(torch.tensor(module.eps, dtype=torch.bfloat16, device="cpu"))
             module.forward = partial(rms_norm, module, eps)
+    return pipe
+
+
+def load_with_cpu_rope(config, *, prepare_pipeline=None):
+    pipe = load_flux(config, prepare_pipeline=prepare_pipeline)
+    positions = pipe.transformer.pos_embed.forward
+
+    def cpu_positions(ids):
+        # The Diffusers FLUX embedding computes frequencies in FP64.
+        return tuple(table.to(ids.device) for table in positions(ids.cpu()))
+
+    pipe.transformer.pos_embed.forward = cpu_positions
     return pipe
 
 
