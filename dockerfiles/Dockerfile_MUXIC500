@@ -4180,6 +4180,23 @@ RUN core=/opt/tianyi/sulphur-q4/ComfyUI \
     && patch --fuzz=0 -d "$core" -p1 < /tmp/sulphur-q4-upsampler.patch \
     && rm /tmp/sulphur-q4-upsampler.patch
 
+RUN root=/opt/tianyi/sulphur-i2v && nodes="$root/custom_nodes" \
+    && mkdir -p "$nodes/logic" "$nodes/art" "$nodes/sage_kj/nodes" \
+    && curl -fsSL https://cdn.comfy.org/angelbottomless/comfyui-logicutils/1.7.2/node.zip -o /tmp/logic.zip \
+    && curl -fsSL https://cdn.comfy.org/protogaia/comfyui-art-venture/1.1.3/node.zip -o /tmp/art.zip \
+    && python3 -m zipfile -e /tmp/logic.zip /tmp/logicutils \
+    && python3 -m zipfile -e /tmp/art.zip /tmp/artventure \
+    && cd /tmp/logicutils && cp --parents io_node.py autonode.py imgio/converter.py imgio/__init__.py pyproject.toml README.md "$nodes/logic" \
+    && cd /tmp/artventure && cp --parents modules/utility_nodes.py modules/utils.py modules/logger.py LICENSE "$nodes/art" \
+    && touch "$nodes/art/modules/__init__.py" "$nodes/sage_kj/nodes/__init__.py" \
+    && printf '%s\n' 'from .io_node import ResizeImageResolution' 'NODE_CLASS_MAPPINGS = {"ResizeImageResolution": ResizeImageResolution}' > "$nodes/logic/__init__.py" \
+    && printf '%s\n' 'from .modules.utility_nodes import UtilImageScaleDownBy' 'NODE_CLASS_MAPPINGS = {"ImageScaleDownBy": UtilImageScaleDownBy}' > "$nodes/art/__init__.py" \
+    && kj=/opt/tianyi/ltx-workflow-nodes/KJControl \
+    && cp "$kj/nodes/model_optimization_nodes.py" "$nodes/sage_kj/nodes/" && cp "$kj/LICENSE" "$nodes/sage_kj/" \
+    && printf '%s\n' 'from .nodes.model_optimization_nodes import PathchSageAttentionKJ' 'NODE_CLASS_MAPPINGS = {"PathchSageAttentionKJ": PathchSageAttentionKJ}' > "$nodes/sage_kj/__init__.py" \
+    && ln -s /opt/ComfyUI-0.37/custom_nodes/ComfyUI-GGUF "$nodes/city96_ComfyUI_GGUF" \
+    && cd / && rm -rf /tmp/logicutils /tmp/artventure /tmp/logic.zip /tmp/art.zip
+
 COPY joyai-echo-gguf.env joyai-echo-gguf-a100.patch /tmp/
 RUN . /tmp/joyai-echo-gguf.env \
     && plugin=/opt/tianyi/joyai-echo-gguf/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes \

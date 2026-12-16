@@ -1315,3 +1315,12 @@ I2V dimension scores.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model zai_cogvideox_5b_i2v
 ```
+
+### Sulphur 2 Base GGUF I2V on C500
+
+Generate 15 clips with first-stage seeds 42 through 56 and refinement seed 42. Each clip has 241 frames at 24 fps. Clip 003 is 960 × 960 and the other 14 are 1024 × 1024. Score the full clips on CPU across the ten assigned VBench-I2V dimensions.
+[Inference setup](../../tianyi/platforms/MUXI_C500/sulphur_2_base_gguf_i2v/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model sulphur_2_base_gguf_i2v
+```
