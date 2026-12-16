@@ -189,6 +189,7 @@ def main():
             "pixel_art_z_image_turbo",
             "double_exposure_diffusion",
             "z_image_de_turbo",
+            "z_image_turbo_art",
             "z_image_turbo_dejpeg",
             "z_image_alexandra_chando",
             "z_image_turbo_sda",

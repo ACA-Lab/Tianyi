@@ -515,6 +515,16 @@ Qinglong Detailed Eyes uses the same 100 prompts and CPU seeds as A100.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model qinglong_detailed_eyes
 ~~~
 
+[Z-Image-Turbo-Art on C500](../../tianyi/platforms/MUXI_C500/z_image_turbo_art/README.md)
+uses the first 100 prompts and seeds 42–141. Place `a100-trig.npz` in
+`outputs/` as described in the model guide. Both platforms scored 80/80
+on single objects and 16/20 on two objects, for a mean of **0.9**.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_art
+```
+
 [Z-Image-Turbo DeJPEG Detailed on C500](../../tianyi/platforms/MUXI_C500/z_image_turbo_dejpeg/README.md)
 uses the first 100 prompts and CPU seeds 42–141. Both platforms scored
 80/80 for single objects and 18/20 for two objects, for a mean of **0.95**.

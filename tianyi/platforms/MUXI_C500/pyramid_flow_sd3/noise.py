@@ -46,7 +46,7 @@ def radius(uniform):
     return np.sqrt(-2 * log_u)
 
 
-def normal(seed, count, *, start_offset=0):
+def normal(seed, count, *, start_offset=0, positive_zero=False):
     # Each A100 thread produces four values before advancing its Philox counter.
     lanes = min(count, 108 * 2048)
     stride = (lanes + 255) // 256 * 256
@@ -59,6 +59,9 @@ def normal(seed, count, *, start_offset=0):
             uniform = x.astype(np.float32) * scale + np.float32(scale / 2)
             angle = fma(y.astype(np.float32), turn, turn / 2)
             magnitude = radius(uniform)
+            if positive_zero:
+                # A uniform rounded to 1 gives a positive zero radius on CUDA.
+                magnitude = np.abs(magnitude)
             for name in ("sin", "cos"):
                 positions, values = trig_table(name)
                 indices = np.searchsorted(positions, angle.view(np.int32), side="right")
