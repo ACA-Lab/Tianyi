@@ -22,10 +22,7 @@ def philox_pair(seed, counter, threads):
     return philox_words(seed, counter, threads)[:2]
 
 
-def normal_noise(seed, counter, count, *, round_words=False):
-    # These draws use only the first pair of each CUDA Philox thread.
-    threads = min(((count + 255) // 256) * 256, 108 * 2048)
-    x, y = philox_pair(seed, counter, threads)
+def _normal_pair(x, y, round_words, count):
     if round_words:
         # cuRAND converts each unsigned word to float before scaling.
         x, y = x.astype(np.float32), y.astype(np.float32)
@@ -35,6 +32,25 @@ def normal_noise(seed, counter, count, *, round_words=False):
     angle = (y.astype(np.float64) * turn + turn / 2).astype(np.float32)
     radius = np.sqrt(np.float32(-2) * np.log(uniform))
     noise = radius * np.sin(angle)
-    if count > threads:
+    if count > len(x):
         noise = np.concatenate((noise, radius * np.cos(angle)))
     return noise[:count]
+
+
+def normal_noise(seed, counter, count, *, round_words=False):
+    threads = min(((count + 255) // 256) * 256, 108 * 2048)
+    if count <= 2 * threads:
+        x, y = philox_pair(seed, counter, threads)
+        return _normal_pair(x, y, round_words, count)
+
+    # Large Klein latents also consume the second pair from each thread.
+    noise = np.empty(count, dtype=np.float32)
+    for start in range(0, count, 4 * threads):
+        x, y, z, w = philox_words(seed, counter, threads)
+        for offset, a, b in ((start, x, y), (start + 2 * threads, z, w)):
+            if offset >= count:
+                break
+            block = noise[offset : offset + 2 * threads]
+            block[:] = _normal_pair(a, b, round_words, len(block))
+        counter += 1
+    return noise

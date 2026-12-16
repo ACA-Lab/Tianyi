@@ -2670,11 +2670,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers0371:/opt/tianyi/imontage/deps:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
-    --klein-illustration-style|--klein-039-451|--klein-039-451-pillow)
+    --klein-illustration-style|--klein-039-451|--klein-039-451-pillow|--lumipic-hdr)
         packages=/opt/tianyi/flux-layout:/opt/tianyi/imgedit:/opt/tianyi/flux2
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
-        if [ "$1" = --klein-039-451-pillow ]; then
+        if [ "$1" = --lumipic-hdr ]; then
+            packages=/opt/tianyi/lumipic:$packages
+            runtime+=(-e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OPENBLAS_NUM_THREADS=4 -e OPENCV_IO_ENABLE_OPENEXR=1)
+        fi
+        if [ "$1" = --klein-039-451-pillow ] || [ "$1" = --lumipic-hdr ]; then
             packages=/opt/tianyi/imgedit-slow:$packages
             runtime+=(-e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4)
         fi

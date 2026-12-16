@@ -5044,3 +5044,11 @@ RUN . /tmp/model-sources.env \
     && curl -fsSL --retry 3 "$url/pipeline_stable_diffusion_3_S.py" -o "$target/pipeline_stable_diffusion_3_S.py" \
     && echo "e1965c7d9f2aa91c2d6594dd4ddc567ab2a3b2caa7069fc4fc54d4f9e423419f  $target/pipeline_stable_diffusion_3_S.py" | sha256sum -c - \
     && curl -fsSL --retry 3 "$url/LICENSE.txt" -o "$target/LICENSE.txt"
+
+RUN . /tmp/model-sources.env \
+    && target=/opt/tianyi/lumipic \
+    && url="https://raw.githubusercontent.com/oumad/LumiPic/$LUMIPIC_REVISION" \
+    && mkdir -p "$target" \
+    && ln -s /opt/tianyi/wan-s2v-deps/cv2 /opt/tianyi/wan-s2v-deps/opencv_python_headless.libs "$target/" \
+    && for file in inference_klein.py logc3.py LICENSE; do curl -fsSL --retry 3 "$url/$file" -o "$target/$file" || exit 1; done \
+    && sed -i 's/pipe.to("cuda")/pipe.to("mlu:0")/;s/Generator(device="cuda")/Generator(device="mlu:0")/' "$target/inference_klein.py"
