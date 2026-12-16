@@ -350,6 +350,7 @@ def main():
             "ultraflux_v1",
             "flux_dev2pro",
             "flux_dev2pro_single",
+            "flux_dreamscape",
             "flux_dev_panorama_2",
             "flex_1_alpha",
             "flux_dev_scaled_fp8",
