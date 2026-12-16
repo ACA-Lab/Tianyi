@@ -1708,3 +1708,13 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model fastmochi_nf4
 ~~~
 
 The evaluator generates 15 clips from the [VBench prompts](fixtures.json) with seeds 42 through 56 and checks for 163 frames per clip. The CPU judges extract background features one frame at a time and write the mean of 16 dimensions to `outputs/fastmochi_nf4/vbench-t2v15-muxic500/vbench_metrics.json`.
+
+### Motif-Video 2B Q5_K_M on MetaX C500
+
+Prepare the [initial noise table](../../tianyi/platforms/MUXI_C500/motif_video_2b_q5_k_m/README.md#inference) before running the 15 fixed prompts with seeds 42 through 56.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model motif_video_2b_q5_k_m
+~~~
+
+The evaluator checks for 121 frames per video and scores all 16 VBench dimensions on CPU. The per-dimension scores and their mean are in `outputs/motif_video_2b_q5_k_m/vbench-t2v15-muxic500/vbench_metrics.json`.
