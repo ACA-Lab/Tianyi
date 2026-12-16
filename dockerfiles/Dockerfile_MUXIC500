@@ -4992,3 +4992,17 @@ RUN root=/opt/tianyi/dcm && mkdir -p "$root" \
         diffusers==0.33.1 transformers==4.50.2 tokenizers==0.21.2 peft==0.21.0 \
         anyio==4.15.1 exceptiongroup==1.3.1 h11==0.16.0 httpcore==1.0.9 httpx==0.28.1 \
     && ln -s /opt/tianyi/hunyuan-video15/deps/imageio_ffmpeg "$root/deps/imageio_ffmpeg"
+
+ARG HIAR_REVISION=a3d8b5ada470aacca5139384798e666f37f8cab2
+RUN root=/opt/tianyi/hiar && mkdir -p "$root" \
+    && source="HiAR-$HIAR_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Jacky-hate/HiAR/tar.gz/$HIAR_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/inference.py" \
+            "$source/configs" "$source/model" "$source/pipeline" "$source/utils" "$source/wan" \
+    && printf '%s\n' 'from .causal_inference import CausalInferencePipeline' > "$root/pipeline/__init__.py" \
+    && : > "$root/wan/__init__.py" \
+    && sed -i -e 's/low_memory = get_cuda_free_memory_gb(device) < 40/low_memory = True/' \
+        -e '/sampled_noise = torch.randn/i\    set_seed(args.seed)' "$root/inference.py" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 ftfy==6.3.1 tokenizers==0.21.2 \
+    && ln -s /opt/tianyi/hunyuan-video15/deps/imageio_ffmpeg "$root/deps/imageio_ffmpeg"

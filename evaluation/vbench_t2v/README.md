@@ -1642,3 +1642,11 @@ Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/dcm_hunyuan/README.md) 
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model dcm_hunyuan
 ~~~
+
+### HiAR on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/hiar/README.md) to build the image and select a card. The timestep-first sampler generates 81 frames for each of the 15 prompts. The CPU judges extract background features one frame at a time and report the mean of 16 VBench dimensions.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hiar
+~~~
