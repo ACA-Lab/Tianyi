@@ -47,7 +47,9 @@ def score():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, choices=["aim_base", "aim_xlarge"])
+    parser.add_argument(
+        "--model", required=True, choices=["aim_base", "aim_large", "aim_xlarge"]
+    )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
