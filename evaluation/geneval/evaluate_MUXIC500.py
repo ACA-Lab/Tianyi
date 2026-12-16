@@ -468,6 +468,7 @@ def main():
             "multimodalart_product_design",
             "nerijs_flux_dark_fantasy",
             "neta_lumina_v1",
+            "netayume_v35",
             "never_ending_dream_1_22",
             "nitro_e",
             "nitrofusion_realism",
@@ -911,6 +912,7 @@ def evaluate(
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "12"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "netayume_v35",
         "candy_punk",
         "instantx_sd35_large_ip_adapter",
         "compass_flux_1",

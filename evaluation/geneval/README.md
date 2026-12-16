@@ -4248,3 +4248,14 @@ The mean category accuracy was 0.825 on C500 and 0.850 on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_flux_text_poster
 ```
+
+### NetaYume v3.5 on MetaX C500
+
+Follow the [NetaYume setup](../../tianyi/platforms/MUXI_C500/netayume_v35/README.md)
+and run the following command from the repository root. The C500 run scored
+73/80 on single-object prompts and 14/20 on two-object prompts, giving a
+mean category accuracy of 0.80625. The A100 reference scored 0.83125.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model netayume_v35
+```
