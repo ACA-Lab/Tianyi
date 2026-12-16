@@ -1822,6 +1822,20 @@ RUN root=/opt/tianyi/hunyuan-video-fp8 \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan-video-fp8-muxic500.patch \
     && rm /tmp/hunyuan-video-fp8-muxic500.patch
 
+COPY video-sources.env hunyuan-i2v-training-import.patch /tmp/
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/hunyuan-video-i2v \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/HunyuanVideo-I2V/tar.gz/$HUNYUAN_VIDEO_I2V_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards --no-wildcards-match-slash \
+            '*/hyvideo' '*/sample_image2video.py' '*/LICENSE.txt' '*/Notice' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan-i2v-training-import.patch \
+    && sed -i '/^from torch.utils.tensorboard import SummaryWriter$/d; /self.writer = SummaryWriter/i\            from torch.utils.tensorboard import SummaryWriter' "$root/hyvideo/utils/helpers.py" \
+    && rm /tmp/video-sources.env /tmp/hunyuan-i2v-training-import.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.31.0 imageio==2.37.0 imageio-ffmpeg==0.6.0 loguru==0.7.2 \
+        peft==0.13.2 tokenizers==0.19.1 transformers==4.40.1
+
 ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
 RUN root=/opt/tianyi/imontage \
     && source="iMontage-$IMONTAGE_REVISION" \

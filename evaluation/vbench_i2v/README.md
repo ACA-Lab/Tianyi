@@ -1273,3 +1273,13 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model lingbot_world_base_ca
 ```
 
 The evaluator pairs the 15 reference images with their prompts and seeds 42–56. It checks all 81 frames per clip and scores the ten dimensions on CPU. Clips and metrics are saved in `outputs/lingbot_world_base_cam_nf4/vbench-i2v15-muxic500/`.
+
+### HunyuanVideo-I2V on MetaX C500
+
+[HunyuanVideo-I2V](../../tianyi/platforms/MUXI_C500/hunyuan_video_i2v/README.md) uses the same 33-frame subset as A100. Each of the 15 square reference images produces a 960 × 960 clip at 24 fps. The evaluator scores the clips on CPU.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model hunyuan_video_i2v
+```
+
+The mean across ten dimensions was **0.75254** on C500 and **0.75318** on A100.
