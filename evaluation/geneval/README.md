@@ -4075,6 +4075,18 @@ for an overall score of 0.10625.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model candy_punk
 ```
 
+### Storyboard Sketch on MetaX C500
+
+Prepare the [noise lookup table](../../tianyi/platforms/MUXI_C500/storyboard_sketch/README.md#inference)
+before generating the first 100 images at 512 × 512. The CPU detector matched
+50 of 80 single-object prompts and 4 of 20 two-object prompts on C500.
+The mean of the two category scores was 0.4125 on C500 and 0.40625 on A100.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model storyboard_sketch
+```
+
 ### Texture Synthesis SDXL LoRA on MetaX C500
 
 Set up the [noise lookup table](../../tianyi/platforms/MUXI_C500/texture_synthesis_sdxl_lora/README.md#inference)

@@ -691,6 +691,7 @@ def main():
             "stickers_redmond",
             "stable_diffusion_v1_4",
             "runway_stable_diffusion_v1_5",
+            "storyboard_sketch",
             "strangerzone_flux_2021_art",
             "studio_ghibli_redmond_v2",
             "sdxl_sticker_sheet",
@@ -922,6 +923,7 @@ def evaluate(
         "proteus_v0_1",
         "sdxl_turbo_tensorrt",
         "sd35_large_tensorrt",
+        "storyboard_sketch",
         "xinsir_scribble_sdxl",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
