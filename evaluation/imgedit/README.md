@@ -1524,6 +1524,16 @@ The judge scores the fifth frame of each sequence. The normalized mean over
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model chronoedit_14b
 ```
 
+[ChronoEdit 14B Upscaler on C500](../../tianyi/platforms/MUXI_C500/chronoedit_14b_upscaler/README.md)
+uses the upscaling LoRA at strength 1. Each source is resized to 384 × 256.
+The Judge compares the fifth frame at 768 × 512 with the original source.
+Across all 50 edits the normalized mean was **0.662** on C500 and **0.654**
+on A100. Both scores include responses with rating-order violations.
+
+~~~sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model chronoedit_14b_upscaler
+~~~
+
 [HiDream O1 Image on C500](../../tianyi/platforms/MUXI_C500/hidream_o1_image/README.md)
 uses the full BF16 model with 50 FlowUniPC steps. The runner resizes each
 native 2048 × 2048 edit to 512 × 512 with Lanczos before scoring. The mean
