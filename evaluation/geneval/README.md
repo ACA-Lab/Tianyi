@@ -4460,3 +4460,14 @@ the generated images on CPU. The runner downsamples each reference photo to 256 
 ~~~sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xinsir_tile_sdxl
 ~~~
+
+### Evt V4 Preview on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/evt_v4_preview/README.md).
+The evaluator uses the first 100 GenEval prompts and runs Mask2Former on
+the C500. The archived run scored 65/80 for single objects and 8/20 for
+two objects, giving a mean of 0.60625 across the two groups.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v4_preview
+```
