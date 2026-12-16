@@ -16,13 +16,14 @@ from genmo.mochi_preview.pipelines import (
 )
 from huggingface_hub import snapshot_download
 
+from tianyi.models.modelscope_files import download_files
 from tianyi.models.video_diffusion import read_requests
 
 
 def main():
     requests = read_requests(__doc__)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    base = Path(snapshot_download(**config["base"]))
+    base = download_files(**config["base"])
     adapter = (
         Path(snapshot_download(**config["adapter"]))
         / "infinite-zoom-mochi-2000.lora.safetensors"

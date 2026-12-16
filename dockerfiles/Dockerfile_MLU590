@@ -5272,6 +5272,19 @@ RUN root=/opt/tianyi/sulphur-i2v && nodes="$root/custom_nodes" \
 RUN --mount=type=bind,source=bedroom_noise_MLU590.c,target=/tmp/bedroom_noise.c \
     gcc -O3 -shared -fPIC -ffp-contract=off /tmp/bedroom_noise.c -lm -o /opt/tianyi/bedroom_noise.so
 
+RUN --mount=type=bind,source=video-sources.env,target=/tmp/mochi.env \
+    --mount=type=bind,source=mochi-offload-writer.patch,target=/tmp/mochi.patch \
+    --mount=type=bind,source=mochi-native_MLU590.patch,target=/tmp/mochi-mlu.patch \
+    . /tmp/mochi.env && root=/opt/tianyi/mochi-native \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/pixillab/mochi-models/tar.gz/$MOCHI_NATIVE_REVISION" -o /tmp/mochi.tgz \
+    && echo '28158ce58327d2724beefc706b223dbcecbd04b5fe7b7a269a72ed38fbc34a24  /tmp/mochi.tgz' | sha256sum -c - \
+    && tar -xzf /tmp/mochi.tgz --strip-components=1 -C "$root" --wildcards '*/src/genmo' '*/LICENSE' \
+    && rm /tmp/mochi.tgz \
+    && patch --fuzz=0 -p1 -d "$root/src" < /tmp/mochi.patch \
+    && patch --fuzz=0 -p1 -d "$root/src" < /tmp/mochi-mlu.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" imageio-ffmpeg==0.6.0
+
 RUN --mount=type=bind,source=nova_noise_MLU590.cpp,target=/tmp/nova_noise.cpp \
     g++ -std=c++20 -O3 -ffp-contract=off -mfma -fno-math-errno -shared -fPIC \
         /tmp/nova_noise.cpp -o /opt/tianyi/ursa/nova_noise.so

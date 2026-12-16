@@ -71,6 +71,7 @@ RUNTIMES = {
     "hunyuan_video_diffusers": "--vbench-t2v",
     "hyv_reward": "--vbench-t2v-no-fallback",
     "hunyuanvideo_tuxemons": "--vbench-t2v-native-amt",
+    "infinite_zoom_mochi": "--vbench-cpu",
     "joyai_echo_surgical": "--vbench-t2v",
     "kairos_pretrained_480p": "--vbench-cpu",
     "kairos_robot_distilled_480p": "--vbench-t2v-native-warp",

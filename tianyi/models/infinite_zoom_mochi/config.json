@@ -8,11 +8,11 @@
   },
   "base": {
     "repo_id": "genmo/mochi-1-preview",
-    "revision": "14be5fcea23095ed330cb214647916a451e38b6e",
-    "allow_patterns": [
-      "decoder.safetensors",
-      "dit.safetensors"
-    ]
+    "revision": "b787c57b457105ed50e7637c74527c502be9f333",
+    "files": {
+      "decoder.safetensors": "641920faaf20e5404ddb5553ce3e295c21ed9b4bc5f6fe7c930811b84099cb14",
+      "dit.safetensors": "5c273a0d4fbb0de835e31b7cb5228089ba0ee54d4c3a087e81d354cef3d8bbf1"
+    }
   },
   "text_encoder": {
     "repo_id": "google/t5-v1_1-xxl",

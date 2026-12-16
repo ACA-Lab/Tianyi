@@ -1,0 +1,161 @@
+--- a/genmo/lib/utils.py
++++ b/genmo/lib/utils.py
+@@ -6,3 +6,3 @@
+ import numpy as np
+-from moviepy.editor import ImageSequenceClip
++from tianyi.platforms.MLU_590.infinite_zoom_mochi.runtime import save_video
+ from PIL import Image
+@@ -44,12 +44,2 @@
+
+-def save_video(final_frames, output_path, fps=30):
+-    assert final_frames.ndim == 4 and final_frames.shape[3] == 3, f"invalid shape: {final_frames} (need t h w c)"
+-    if final_frames.dtype != np.uint8:
+-        final_frames = (final_frames * 255).astype(np.uint8)
+-    from moviepy.video.io.ffmpeg_writer import ffmpeg_write_video
+-
+-    clip = ImageSequenceClip(list(final_frames), fps=fps)
+-    ffmpeg_write_video(clip, output_path, fps=fps, codec="libx264")
+-
+-
+ def create_memory_tracker():
+@@ -60,3 +50,3 @@
+     def track(label="all2all"):
+-        current = torch.cuda.memory_allocated() / 1e9
++        current = torch.mlu.memory_allocated() / 1e9
+         if previous[0] is not None:
+--- a/genmo/lib/attn_imports.py
++++ b/genmo/lib/attn_imports.py
+@@ -15,11 +15,2 @@
+
+-from torch.nn.attention import SDPBackend, sdpa_kernel
+-
+-training_backends = [SDPBackend.FLASH_ATTENTION, SDPBackend.EFFICIENT_ATTENTION]
+-eval_backends = list(training_backends)
+-if torch.cuda.get_device_properties(0).major >= 9.0:
+-    # Enable fast CuDNN attention on Hopper.
+-    # This gives NaN on the backward pass for some reason,
+-    # so only use it for evaluation.
+-    eval_backends.append(SDPBackend.CUDNN_ATTENTION)
+
+@@ -27,3 +18,3 @@
+ def sdpa_attn_ctx(training: bool = False):
+-    with sdpa_kernel(training_backends if training else eval_backends):
+-        yield
++    # Let torch_mlu select the CNNL kernel.
++    yield
+--- a/genmo/mochi_preview/pipelines.py
++++ b/genmo/mochi_preview/pipelines.py
+@@ -9,3 +9,6 @@
+ import numpy as np
+-import ray
++try:
++    import ray
++except ImportError:
++    ray = None
+ import torch
+@@ -34,2 +37,3 @@
+ from genmo.lib.utils import Timer
++from tianyi.platforms.MLU_590.infinite_zoom_mochi.runtime import initial_noise
+ from genmo.mochi_preview.vae.models import (
+@@ -89,3 +93,3 @@
+     )
+-    torch.cuda.synchronize()
++    torch.mlu.synchronize()
+     return model
+@@ -126,3 +130,3 @@
+         elif isinstance(device_id, int):
+-            model = model.to(torch.device(f"cuda:{device_id}"))  # type: ignore
++            model = model.to(torch.device(f"mlu:{device_id}"))  # type: ignore
+         return model.eval()
+@@ -245,3 +249,3 @@
+         elif isinstance(device_id, int):
+-            model = model.to(torch.device(f"cuda:{device_id}"))
++            model = model.to(torch.device(f"mlu:{device_id}"))
+         return model.eval()
+@@ -274,3 +278,3 @@
+         decoder.load_state_dict(state_dict, strict=True)
+-        device = torch.device(f"cuda:{device_id}") if isinstance(device_id, int) else "cpu"
++        device = torch.device(f"mlu:{device_id}") if isinstance(device_id, int) else "cpu"
+         decoder.eval().to(device)
+@@ -305,3 +309,3 @@
+         encoder.load_state_dict(state_dict, strict=True)
+-        device = torch.device(f"cuda:{device_id}") if isinstance(device_id, int) else "cpu"
++        device = torch.device(f"mlu:{device_id}") if isinstance(device_id, int) else "cpu"
+         encoder.eval().to(device)
+@@ -435,4 +439,5 @@
+
+-    z = torch.randn(
++    z = initial_noise(
+         (B, IN_CHANNELS, latent_t, latent_h, latent_w),
++        seed=args["seed"],
+         device=device,
+@@ -455,3 +460,3 @@
+         if cond_batched:
+-            with torch.autocast("cuda", dtype=torch.bfloat16):
++            with torch.autocast("mlu", dtype=torch.bfloat16):
+                 out = dit(z, sigma, **cond_batched)
+@@ -460,3 +465,3 @@
+             nonlocal cond_text, cond_null
+-            with torch.autocast("cuda", dtype=torch.bfloat16):
++            with torch.autocast("mlu", dtype=torch.bfloat16):
+                 out_cond = dit(z, sigma, **cond_text)
+@@ -503,4 +508,4 @@
+     model.to(og_device)
+-    if og_device.type == "cpu" and target_device.type == "cuda":
+-        torch.cuda.empty_cache()
++    if og_device.type == "cpu" and target_device.type == "mlu":
++        torch.mlu.empty_cache()
+
+@@ -524,3 +529,3 @@
+     ):
+-        self.device = torch.device("cuda:0")
++        self.device = torch.device("mlu:0")
+         self.tokenizer = t5_tokenizer(text_encoder_factory.model_dir)
+@@ -546,3 +551,3 @@
+             print_max_memory = lambda: print(
+-                f"Max memory reserved: {torch.cuda.max_memory_reserved() / 1024**3:.2f} GB"
++                f"Max memory reserved: {torch.mlu.max_memory_reserved() / 1024**3:.2f} GB"
+             )
+@@ -609,3 +614,3 @@
+         t = Timer()
+-        self.device = torch.device(f"cuda:{device_id}")
++        self.device = torch.device(f"mlu:{device_id}")
+         print(f"Initializing rank {local_rank+1}/{world_size}")
+--- a/genmo/mochi_preview/dit/joint_model/asymm_models_joint.py
++++ b/genmo/mochi_preview/dit/joint_model/asymm_models_joint.py
+@@ -8,3 +8,2 @@
+ from einops import rearrange
+-from torch.nn.attention import sdpa_kernel
+
+@@ -186,3 +185,3 @@
+
+-    @torch.autocast("cuda", enabled=False)
++    @torch.autocast("mlu", enabled=False)
+     def flash_attention(self, q, k, v, cu_seqlens, max_seqlen_in_batch, total, local_dim):
+@@ -209,3 +208,3 @@
+
+-    @torch.autocast("cuda", enabled=False)
++    @torch.autocast("mlu", enabled=False)
+     def sage_attention(self, q, k, v):
+@@ -687,6 +686,3 @@
+
+-        # Use EFFICIENT_ATTENTION backend for T5 pooling, since we have a mask.
+-        # Have to call sdpa_kernel outside of a torch.compile region.
+-        with sdpa_kernel(torch.nn.attention.SDPBackend.EFFICIENT_ATTENTION):
+-            x, c, y_feat, rope_cos, rope_sin = self.prepare(x, sigma, y_feat[0], y_mask[0])
++        x, c, y_feat, rope_cos, rope_sin = self.prepare(x, sigma, y_feat[0], y_mask[0])
+         del y_mask
+--- a/genmo/mochi_preview/dit/joint_model/rope_mixed.py
++++ b/genmo/mochi_preview/dit/joint_model/rope_mixed.py
+@@ -82,3 +82,3 @@
+     """
+-    with torch.autocast("cuda", enabled=False):
++    with torch.autocast("mlu", enabled=False):
+         assert freqs.ndim == 3
+--- a/genmo/mochi_preview/vae/models.py
++++ b/genmo/mochi_preview/vae/models.py
+@@ -1017,3 +1017,3 @@
+     z = z.tensor_split(cp_size, dim=2)[cp_rank]  # split along temporal dim
+-    with torch.autocast("cuda", dtype=torch.bfloat16):
++    with torch.autocast("mlu", dtype=torch.bfloat16):
+         samples = decoder(z)
