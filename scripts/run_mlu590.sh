@@ -2036,6 +2036,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/segmoe:/workspace)
         shift
         ;;
+    --sd35-medium)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/sd35-medium:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        ;;
     --sd35|--qwen-image|--z-image-fp8|--z-image-sda|--flux-lora|--unidiffuser|--rinna)
         runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
             -e PYTHONPATH=/opt/tianyi/diffusers039-text:/workspace)

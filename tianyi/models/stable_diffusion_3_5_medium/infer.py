@@ -9,14 +9,14 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     snapshot = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
     pipe = StableDiffusion3Pipeline.from_pretrained(
         snapshot, torch_dtype=torch.bfloat16, local_files_only=True
     )
-    return pipe.to("cuda:0")
+    return pipe.to(device)
 
 
 if __name__ == "__main__":

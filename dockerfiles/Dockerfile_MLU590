@@ -2297,6 +2297,8 @@ RUN --mount=type=bind,source=hunyuan-video15-i2v_MLU590.patch,target=/tmp/hunyua
     && ln -s "$ltx"/transformers* "$ltx"/huggingface_hub* "$ltx"/tokenizers* "$ltx"/peft* "$ltx"/safetensors* "$root/" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan-video15-i2v.patch
 
+RUN mkdir /opt/tianyi/sd35-medium && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/sd35-medium/
+
 RUN root=/opt/tianyi/diffusers039-transformers581 && mkdir -p "$root" \
     && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/wan22-a14b-int8/accelerate* \
         /opt/tianyi/ltx/transformers* /opt/tianyi/ltx/huggingface_hub* \
