@@ -3994,3 +3994,14 @@ was 0.10625.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model kipaki_egyptian_scifi
 ```
+
+### ChemPunk on MetaX C500
+
+[ChemPunk](../../tianyi/platforms/MUXI_C500/chem_punk/README.md)
+uses 100 official prompts without adding the style token. Four DDIM steps
+and guidance 7.5 produced 17/80 single-object and 0/20 two-object matches
+with the CPU detector. Both platforms scored 0.10625.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model chem_punk
+```
