@@ -4678,6 +4678,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hummingbird/t2v/acceleration/t2v-turbo:/opt/tianyi/hummingbird/t2v:/opt/tianyi/hummingbird/deps:/opt/tianyi/pid/deps:/opt/tianyi/comfy-ltx-control:/workspace)
         shift
         ;;
+    --t2v-turbo-ms)
+        runtime=(--entrypoint /bin/bash --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
+            -e T2V_TURBO_SOURCE=/opt/tianyi/t2v-turbo-vc2
+            -e PYTHONPATH=/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        shift
+        set -- /workspace/scripts/t2v_turbo_source.sh ms /usr/local/bin/tianyi-mlu-python "$@"
+        ;;
     --t2v-turbo-vc2)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
