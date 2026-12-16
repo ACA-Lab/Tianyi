@@ -423,6 +423,7 @@ def main():
             "jasper_flux_controlnet_depth",
             "jovie_flux_mj5",
             "juggernaut_x_v10",
+            "juggernaut_xi_v11",
             "juggernaut_xl_lightning",
             "juggernaut_xl_v9",
             "jujohotaru_comic_eye",
