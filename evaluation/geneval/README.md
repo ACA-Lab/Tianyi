@@ -3897,3 +3897,16 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model cgi_animation
 The CPU detector counted 17 of 80 single-object prompts and 0 of 20
 two-object prompts as correct on C500. The mean category accuracy was
 **0.10625** on both platforms.
+
+### PixArt-LCM-XL/2 1024 MS on C500
+
+[PixArt-LCM](../../tianyi/platforms/MUXI_C500/pixart_lcm_xl_2_1024_ms/README.md)
+uses four LCM steps at guidance 0. The CPU evaluator scores 100 images,
+one per prompt, with the same category averaging as A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model pixart_lcm_xl_2_1024_ms
+```
+
+Both runs scored **0.66875** with 75/80 single-object and 8/20 two-object
+prompts correct. The individual judgments differed at indices 88 and 92.
