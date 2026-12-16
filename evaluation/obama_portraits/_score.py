@@ -53,13 +53,13 @@ def kid_values(reference, generated):
     return np.asarray(values)
 
 
-def main():
+def main(device="cuda:0"):
     output = Path("/outputs")
     rows = json.loads(Path(__file__).with_name("references.json").read_text())
     reference = output / "references"
     reference_crops(rows, reference)
     prepare_inception()
-    device = torch.device("cuda:0")
+    device = torch.device(device)
     inception = (
         InceptionV3W("/tmp", download=False, resize_inside=False).to(device).eval()
     )
