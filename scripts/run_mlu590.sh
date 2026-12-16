@@ -2947,6 +2947,18 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/cogvideox-canny:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
+    --videojp|--vbench-t2v-videojp)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
+        if [ "$1" = --videojp ]; then
+            runtime+=(-e OPENBLAS_NUM_THREADS=1 -e TOKENIZERS_PARALLELISM=false
+                -e PYTHONPATH=/opt/tianyi/video-encoder:/opt/tianyi/imgedit:/opt/tianyi/hunyuan3d2/deps:/workspace)
+        else
+            runtime+=(--entrypoint /usr/local/bin/tianyi-mlu-vbench -e TIANYI_VBENCH_T2V=1 -e OPENBLAS_NUM_THREADS=8)
+        fi
+        shift
+        ;;
     --kool-cogvideox)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
