@@ -61,7 +61,7 @@ def multiply_add(a, b, c):
     )
 
 
-def radius(uniform):
+def cuda_log(uniform):
     # Match the FP32 logarithm used in the CUDA 12.4 Box-Muller transform.
     bits = uniform.view(np.int32)
     exponent = (bits - 1059760811) & -8388608
@@ -84,8 +84,11 @@ def radius(uniform):
     p = coefficients[0]
     for coefficient in coefficients[1:]:
         p = multiply_add(p, x, coefficient)
-    log = multiply_add(power, np.float32(np.log(2)), multiply_add(p * x, x, x))
-    return np.sqrt(-2 * log)
+    return multiply_add(power, np.float32(np.log(2)), multiply_add(p * x, x, x))
+
+
+def radius(uniform):
+    return np.sqrt(-2 * cuda_log(uniform))
 
 
 def normal_noise(seed, count, offset=0, *, positive_radius=False):

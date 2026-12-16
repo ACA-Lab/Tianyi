@@ -2290,6 +2290,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/allegro:/opt/tianyi/lightx2v-wan:/opt/tianyi/diffusers-036:/workspace)
         shift
         ;;
+    --psi-05)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e IMAGEIO_FFMPEG_EXE=/opt/tianyi/video-encoder/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+            -e PYTHONPATH=/opt/tianyi/video-encoder:/opt/tianyi/pid/deps:/opt/tianyi/hunyuan-video15/deps:/opt/tianyi/renderformer/deps:/workspace)
+        shift
+        ;;
     --trackdiffusion)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

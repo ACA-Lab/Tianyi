@@ -1,6 +1,7 @@
 """Roll out the author's five-step camera trajectory from an input image."""
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
@@ -30,7 +31,7 @@ def relative_import_files(module_file):
     return files
 
 
-def load_predictor(checkpoint):
+def load_predictor(checkpoint, device="cuda:0"):
     source = snapshot_download(**checkpoint)
     original_import_files = dynamic_module_utils.get_relative_import_files
     original_load = dcp.load
@@ -45,17 +46,17 @@ def load_predictor(checkpoint):
     dcp.load = load_local
     try:
         return AutoModel.from_pretrained(
-            source, trust_remote_code=True, local_files_only=True, device="cuda:0"
+            source, trust_remote_code=True, local_files_only=True, device=device
         )
     finally:
         dynamic_module_utils.get_relative_import_files = original_import_files
         dcp.load = original_load
 
 
-def main():
+def main(*, device="cuda:0", sampling_context=nullcontext):
     requests = read_requests(__doc__, image_only=True)
     config = json.loads(Path(__file__).with_name("config.json").read_text())
-    predictor = load_predictor(config["checkpoint"])
+    predictor = load_predictor(config["checkpoint"], device)
     for request in requests:
         with Image.open(request["image"]) as source:
             first = source.convert("RGB").resize(
@@ -65,11 +66,12 @@ def main():
         torch.manual_seed(seed)
         np.random.seed(seed)
         frames = [first]
-        for camera in config["trajectory"]:
-            result = predictor.generate(
-                "rgb0,c01->rgb1", rgb0=frames[-1], c01=camera, **config["sampling"]
-            )
-            frames.append(result[0] if isinstance(result, tuple) else result)
+        with sampling_context(seed):
+            for camera in config["trajectory"]:
+                result = predictor.generate(
+                    "rgb0,c01->rgb1", rgb0=frames[-1], c01=camera, **config["sampling"]
+                )
+                frames.append(result[0] if isinstance(result, tuple) else result)
         output = Path(request["output"])
         output.parent.mkdir(parents=True, exist_ok=True)
         export_to_video(frames, str(output), fps=config["fps"])
