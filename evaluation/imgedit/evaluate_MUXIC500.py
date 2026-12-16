@@ -472,6 +472,7 @@ def main(
             "icedit_moe_lora": "evaluation.imgedit._icedit_MUXIC500",
             "nvidia_harmonizer": "evaluation.imgedit._harmonizer_MUXIC500",
             "sd15_diffusers_img2img": "evaluation.imgedit._harmonizer_MUXIC500",
+            "pmrf": "evaluation.imgedit._harmonizer_MUXIC500",
         }.get(args.model, "evaluation.imgedit._judge")
         judge = [
             runner,
