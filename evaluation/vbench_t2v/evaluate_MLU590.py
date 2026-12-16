@@ -99,6 +99,7 @@ RUNTIMES = {
     "moviigen_1_1_q4_k_m": "--vbench-t2v",
     "modelscope_damo_t2v_native": "--vbench-cpu",
     "modelscope_text_to_video": "--vbench-cpu",
+    "modelscope_text_to_video_legacy": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
     "phymotion_causal_forcing": "--vbench-cpu",
     "potat1": "--vbench-cpu",
