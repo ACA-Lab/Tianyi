@@ -4813,3 +4813,29 @@ RUN root=/opt/tianyi/real3d && mkdir -p "$root" \
     && cp /opt/tianyi/triposr/LICENSE "$root/LICENSE.TripoSR" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/real3d-inference.patch \
     && rm /tmp/real3d-inference.patch
+
+ARG ACTIONMESH_REVISION=d5c01f5045df55819e337369c9617f603c667e00
+ARG ACTIONMESH_PYTORCH3D_REVISION=2b7b60bbd7b849df0e1d2639209ae3e6f8ece826
+COPY actionmesh-muxic500 /tmp/actionmesh
+ADD https://files.pythonhosted.org/packages/d4/d3/6138f73ed3ca3104a5021f1d9e65a46472d2325d0f921e03914a95b2541d/diso-0.1.4.tar.gz /tmp/diso.tar.gz
+RUN root=/opt/tianyi/actionmesh && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/actionmesh/tar.gz/$ACTIONMESH_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/actionmesh' '*/actionbench' '*/LICENSE.txt' \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/pytorch3d/tar.gz/$ACTIONMESH_PYTORCH3D_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/pytorch3d/common' '*/pytorch3d/ops' \
+            '*/pytorch3d/structures' '*/pytorch3d/loss' '*/pytorch3d/transforms' '*/LICENSE' \
+    && mv "$root/LICENSE" "$root/LICENSE.pytorch3d" \
+    && echo '2ada1c21b84f72fdcec6abc3c4e09200824a7cc9d5de9623a28052e8b1f22c95  /tmp/diso.tar.gz' | sha256sum -c - \
+    && tar xzf /tmp/diso.tar.gz -C /tmp \
+    && bash /tmp/actionmesh/build.sh "$root" /tmp/diso-0.1.4 \
+    && rm -r /tmp/diso.tar.gz /tmp/diso-0.1.4 /tmp/actionmesh
+
+# The archived mesh simplifier pairs the 0.1.12 Python API with the 0.2.0 native kernels.
+RUN root=/opt/tianyi/actionmesh/deps \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        fast-simplification==0.1.12 hydra-core==1.3.2 omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 \
+        jaxtyping==0.2.31 typeguard==2.13.3 natsort==8.4.0 trimesh==4.6.8 \
+    && python3 -m pip install --no-cache-dir --no-deps --target /tmp/simplify fast-simplification==0.2.0 \
+    && cp /tmp/simplify/fast_simplification/*.so "$root/fast_simplification/" \
+    && cp -r /tmp/simplify/fast_simplification.libs "$root/" \
+    && rm -r /tmp/simplify
