@@ -3203,6 +3203,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/nunchaku-z-image:/opt/tianyi/svdq-flux-fill:/opt/tianyi/imgedit:/workspace)
         shift
         ;;
+    --flux-lora-039)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/hunyuan-video15-i2v:/workspace)
+        shift
+        ;;
     --nunchaku-flux-v2)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
