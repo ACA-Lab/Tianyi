@@ -4405,3 +4405,8 @@ RUN root=/opt/tianyi/svd-xt-trt \
     && printf '%s\n' 'import os, sys' 'os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"' \
         'for name in ("peft", "xformers", "transformer_engine", "bitsandbytes"):' \
         '    sys.modules[name] = None' > "$root/sitecustomize.py"
+
+COPY clip-resize-muxic500.cpp /tmp/
+RUN g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mfma -ffp-contract=off \
+    /tmp/clip-resize-muxic500.cpp -o /opt/tianyi/clip-resize.so \
+    && rm /tmp/clip-resize-muxic500.cpp

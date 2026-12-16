@@ -94,6 +94,7 @@ def main():
             "remade_explode",
             "remade_fantasy_landscapes",
             "remade_squish",
+            "remade_matrix_shot",
             "remade_muscle",
             "remade_electrify",
             "remade_laughing",
@@ -198,6 +199,7 @@ def main():
             "wan21_lightx2v_720p_step_cfg_distill": 9,
             "stable_video_diffusion_xt_tensorrt": 25,
             "wan22_sprite_animation": 25,
+            "remade_matrix_shot": 33,
             "remade_muscle": 33,
         }.get(args.model)
         or config["sampling"]["num_frames"]
@@ -245,6 +247,7 @@ def main():
         "remade_explode",
         "remade_fantasy_landscapes",
         "remade_squish",
+        "remade_matrix_shot",
         "remade_muscle",
         "sana_wm",
         "self_forcing_21_i2v_f16",
@@ -302,7 +305,11 @@ def main():
             env=env,
             check=True,
         )
-    if args.model in ("remade_cakeify", "stable_video_diffusion_xt_tensorrt"):
+    if args.model in (
+        "remade_cakeify",
+        "remade_matrix_shot",
+        "stable_video_diffusion_xt_tensorrt",
+    ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     subprocess.run(
         [

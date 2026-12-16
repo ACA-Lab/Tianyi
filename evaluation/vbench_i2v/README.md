@@ -1233,3 +1233,12 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model ltx2_inflate
 
 The overall mean was **0.81991** on C500 and **0.80033** on A100.
 Camera motion scored 0.6 and 0.4 respectively across five clips.
+
+[Matrix Shot on C500](../../tianyi/platforms/MUXI_C500/remade_matrix_shot/README.md)
+uses the 15 original VBench-I2V images, prompts and seeds. The CPU scorer
+checks 33 frames per clip and averages ten dimensions. C500 scored 0.76591
+and A100 scored 0.76678. Both scored 0.4 on camera motion.
+
+```bash
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model remade_matrix_shot
+```
