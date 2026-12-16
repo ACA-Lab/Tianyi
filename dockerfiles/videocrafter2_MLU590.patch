@@ -1,0 +1,45 @@
+--- a/lvdm/models/autoencoder.py
++++ b/lvdm/models/autoencoder.py
+@@ -7 +7 @@
+-import pytorch_lightning as pl
++from tianyi.platforms.MLU_590.videocrafter2.runtime import VideoModule
+@@ -13 +13 @@
+-class AutoencoderKL(pl.LightningModule):
++class AutoencoderKL(VideoModule):
+--- a/lvdm/models/ddpm3d.py
++++ b/lvdm/models/ddpm3d.py
+@@ -19 +19 @@
+-import pytorch_lightning as pl
++from tianyi.platforms.MLU_590.videocrafter2.runtime import VideoModule
+@@ -38 +38 @@
+-class DDPM(pl.LightningModule):
++class DDPM(VideoModule):
+@@ -696 +696 @@
+-class DiffusionWrapper(pl.LightningModule):
++class DiffusionWrapper(VideoModule):
+--- a/lvdm/models/samplers/ddim.py
++++ b/lvdm/models/samplers/ddim.py
+@@ -5 +5 @@
+-from lvdm.common import noise_like
++from tianyi.platforms.MLU_590.videocrafter2.runtime import draw_noise
+@@ -17,3 +17,2 @@
+-        if type(attr) == torch.Tensor:
+-            if attr.device != torch.device("cuda"):
+-                attr = attr.to(torch.device("cuda"))
++        if isinstance(attr, torch.Tensor):
++            attr = attr.to(self.model.device)
+@@ -145 +144,2 @@
+-            img = torch.randn(shape, device=device)
++            self.offset = 0
++            img = draw_noise(self, shape, device)
+@@ -276 +276 @@
+-        noise = sigma_t * noise_like(x.shape, device, repeat_noise) * temperature
++        noise = sigma_t * draw_noise(self, x.shape, device) * temperature
+--- a/lvdm/modules/attention.py
++++ b/lvdm/modules/attention.py
+@@ -1,0 +2 @@
++from tianyi.platforms.MLU_590.videocrafter2.runtime import attention
+@@ -90,0 +92,3 @@
++
++        if not self.relative_position and not self.img_cross_attention:
++            return attention(self, q, k, v, mask)

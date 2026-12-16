@@ -143,6 +143,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/diffusers037:/opt/tianyi/qwen-controlnet-union:/opt/tianyi/flux2-klein-fp8:/opt/tianyi/pid/deps:/opt/tianyi/video-encoder:/workspace)
         shift
         ;;
+    --videocrafter2)
+        root_dir=/opt/tianyi/videocrafter2
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=6 -e MKL_NUM_THREADS=6
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH="$root_dir:$root_dir/scripts/evaluation:$root_dir/deps:/opt/tianyi/pyav12:/opt/tianyi/imgedit:/workspace")
+        shift
+        ;;
     --wan21-t2v-diffusers|--t2v-sketch|--animov)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e ENABLE_FALLBACK_TO_CPU=0

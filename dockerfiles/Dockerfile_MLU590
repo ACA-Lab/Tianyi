@@ -3960,6 +3960,19 @@ RUN --mount=type=bind,source=imontage_MLU590.patch,target=/tmp/imontage.patch \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         accelerate==1.13.0 decord==0.6.0 einops==0.8.2 imageio==2.37.4 loguru==0.7.3 peft==0.20.0
 
+ARG VIDEOCRAFTER2_REVISION=f6c7f7f28f71d3069a9ee0e002d2f4b019eb78f6
+RUN --mount=type=bind,source=videocrafter2_MLU590.patch,target=/tmp/videocrafter2.patch \
+    root=/opt/tianyi/videocrafter2 && mkdir -p "$root" \
+    && source="VideoCrafter-$VIDEOCRAFTER2_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AILab-CVC/VideoCrafter/tar.gz/$VIDEOCRAFTER2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/License" "$source/lvdm" "$source/utils" \
+            "$source/configs/inference_t2v_512_v2.0.yaml" "$source/scripts/evaluation/funcs.py" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/videocrafter2.patch \
+    && "$MLU_PYTHON" -m pip install --no-deps --no-cache-dir --target "$root/deps" \
+        open-clip-torch==2.22.0 timm==1.0.12 kornia==0.7.4 kornia-rs==0.1.9 \
+        ftfy==6.3.1 wcwidth==0.2.13 decord==0.6.0 einops==0.8.1 omegaconf==2.3.0 \
+        antlr4-python3-runtime==4.9.3 huggingface-hub==0.34.4
+
 ARG VAREDIT_REVISION=31c9868853577c8640a8a348ae3f9d5e1b27d9b7
 RUN --mount=type=bind,source=varedit_MLU590.patch,target=/tmp/varedit_MLU590.patch \
     root=/opt/tianyi/varedit && mkdir -p "$root" \

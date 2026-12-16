@@ -128,6 +128,7 @@ RUNTIMES = {
     "ursa_17b_fsq320": "--vbench-cpu",
     "vdo_animov_512x": "--vbench-cpu",
     "vdo_hotshot_xl": "--vbench-cpu",
+    "videocrafter2": "--vbench-cpu",
     "wan21_fun_v11_1_3b_control": "--vbench-t2v",
     "wan21_t2v_1_3b": "--vbench-cpu",
     "wan21_t2v_1_3b_q4_0": "--vbench-t2v",
