@@ -3720,6 +3720,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/vista4d:/opt/tianyi/vista4d/deps:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/opt/tianyi/opencv410:/workspace)
         shift
         ;;
+    --minisora)
+        runtime=(--entrypoint /torch/venv3/pytorch_infer/bin/python
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/minisora/src:/opt/tianyi/diffusers-036:/opt/tianyi/video-encoder:/workspace)
+        shift
+        ;;
     --memflow)
         runtime=(--device "/dev/cambricon_ipcm$card" -e MLU_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=
             -e PYTHONPATH=/opt/tianyi/memflow/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/pid/deps:/workspace)

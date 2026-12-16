@@ -90,6 +90,7 @@ RUNTIMES = {
     "lumina_video": "--vbench-t2v-native-amt",
     "magictime": "--vbench-t2v",
     "memflow": "--vbench-t2v",
+    "minisora_dmlab": "--vbench-t2v-no-fallback",
     "mobilewan_3step": "--vbench-t2v",
     "mochi_1_preview": "--vbench-cpu",
     "mochi_1_transformer_42": "--vbench-cpu",

@@ -4118,6 +4118,14 @@ RUN --mount=type=bind,source=cosmos-h-surgical_MLU590.patch,target=/tmp/cosmos-h
         --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
         torch==2.6.0+cpu torchvision==0.21.0+cpu numpy==1.26.4
 
+RUN . /tmp/video-sources.env \
+    && root=/opt/tianyi/minisora && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/YN35/minisora/tar.gz/$MINISORA_REVISION" -o /tmp/minisora.tgz \
+    && tar -xzf /tmp/minisora.tgz -C "$root" --strip-components=1 \
+        "minisora-$MINISORA_REVISION/src/minisora" "minisora-$MINISORA_REVISION/LICENSE" \
+    && ln -s /opt/tianyi/magicquill/peft /opt/tianyi/magicquill/peft-0.17.1.dist-info "$root/src/" \
+    && rm /tmp/minisora.tgz
+
 RUN --mount=type=bind,source=krea-realtime-fp8_MLU590.patch,target=/tmp/krea-realtime.patch \
     . /tmp/video-sources.env \
     && root=/opt/tianyi/krea-realtime \
