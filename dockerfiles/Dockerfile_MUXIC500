@@ -4909,3 +4909,18 @@ RUN root=/opt/tianyi/scail-preview && mkdir -p "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/scail-preview-muxic500.patch \
     && rm /tmp/scail-preview-inference.patch /tmp/scail-preview-muxic500.patch
 COPY scail-preview-attention.py /opt/tianyi/scail-preview/wan/modules/maca_attention.py
+
+ARG SHAPER_REVISION=d4402f55dc698104c69aaa7b5dc5e2c8e03bacd6
+COPY shaper-inference.patch shaper-muxic500.patch /tmp/
+RUN root=/opt/tianyi/shaper && mkdir -p "$root" \
+    && source="ShapeR-$SHAPER_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/facebookresearch/ShapeR/tar.gz/$SHAPER_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/NOTICE" "$source/infer_shape.py" \
+            "$source/dataset" "$source/model" "$source/preprocessing" "$source/postprocessing" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/shaper-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/shaper-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        opencv-python-headless==4.9.0.80 scikit-learn==1.7.2 joblib==1.4.2 threadpoolctl==3.6.0 \
+        sophuspy==1.2.0 torchdiffeq==0.2.5 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
+        fast-simplification==0.2.0 trimesh==4.6.8 \
+    && rm /tmp/shaper-inference.patch /tmp/shaper-muxic500.patch
