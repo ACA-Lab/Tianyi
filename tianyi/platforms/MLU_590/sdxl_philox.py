@@ -16,14 +16,15 @@ def load_pipeline(config):
     prepare_runtime()
     import peft.tuners.lora.model as lora
 
-    from tianyi.models.diffusion_lora import load_lora_pipeline
+    from tianyi.models.diffusion_lora import load_lora_pipeline, load_named_adapter
 
     torch.set_num_threads(4)
     with (
         patch.object(lora, "is_bnb_available", return_value=False),
         patch.object(lora, "is_bnb_4bit_available", return_value=False),
     ):
-        return load_lora_pipeline(config, device="mlu:0")
+        load = load_named_adapter if "adapter_name" in config else load_lora_pipeline
+        return load(config, device="mlu:0")
 
 
 def draw_noise(shape, *, generator, device, dtype, layout=None):

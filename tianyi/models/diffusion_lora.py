@@ -43,7 +43,7 @@ def load_lora_pipeline(config, *, device=None, prepare_pipeline=None):
     return pipe
 
 
-def load_named_adapter(config):
+def load_named_adapter(config, *, device="cuda:0"):
     pipe, cpu_offload = _load_base(config)
     adapter = Path(hf_hub_download(**config["lora"]))
     name = config["adapter_name"]
@@ -54,7 +54,7 @@ def load_named_adapter(config):
     if cpu_offload:
         pipe.enable_model_cpu_offload()
     else:
-        pipe.to("cuda:0")
+        pipe.to(device)
     return pipe
 
 
