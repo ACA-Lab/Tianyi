@@ -1,4 +1,4 @@
-"""Evaluate Zero-1-to-3 on GSO with calibrated relative cameras on MetaX C500."""
+"""Evaluate calibrated GSO views on MetaX C500."""
 
 import argparse
 import os
@@ -10,23 +10,30 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs/gso_zero123")
-    output = parser.parse_args().output_dir
+    parser.add_argument(
+        "--model", choices=("zero123", "stable_zero123"), default="zero123"
+    )
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    output = args.output_dir or ROOT / "outputs" / f"gso_{args.model}"
+    pythonpath = "/opt/tianyi/zero123"
+    if args.model == "stable_zero123":
+        pythonpath = f"/opt/tianyi/stable-zero123:{pythonpath}"
     env = {
         **os.environ,
         "TIANYI_OUTPUT_DIR": str(output.resolve()),
-        "TIANYI_MUXI_PYTHONPATH": "/opt/tianyi/zero123",
+        "TIANYI_MUXI_PYTHONPATH": pythonpath,
         "TIANYI_MUXI_OMP_NUM_THREADS": "6",
     }
     env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
-    # Keep the seed-428 stream continuous across all 40 views.
+    # Keep one random stream continuous across all 40 views.
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
             "-m",
             "evaluation.gso_zero123.evaluate",
             "--model",
-            "zero123",
+            args.model,
             "--calibrated",
             "--output-dir",
             "/outputs",

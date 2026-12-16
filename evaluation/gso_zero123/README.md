@@ -20,3 +20,17 @@ python3 -m evaluation.gso_zero123.evaluate_MUXIC500
 
 The mean PSNR was **15.708723 dB** and global SSIM was **0.700180**.
 The per-view scores and both means are in `outputs/gso_zero123/metrics.json`.
+
+## Stable Zero123 on MetaX C500
+
+Follow the [Stable Zero123 setup](../../tianyi/platforms/MUXI_C500/stable_zero123/README.md).
+The evaluator uses the same 40 calibrated GSO views as the A100
+`--model stable_zero123 --calibrated` run. It sets seed 1933 once
+before generating the first view.
+
+```sh
+python3 -m evaluation.gso_zero123.evaluate_MUXIC500 --model stable_zero123
+```
+
+Mean PSNR was **13.057660 dB** and global SSIM was **0.545768**.
+The evaluator writes the scores to `outputs/gso_stable_zero123/metrics.json`.

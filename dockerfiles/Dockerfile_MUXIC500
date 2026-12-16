@@ -1471,6 +1471,18 @@ RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/zero123
     matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 fonttools==4.53.1 kiwisolver==1.4.5 \
     pyparsing==3.1.4 python-dateutil==2.9.0.post0
 
+ARG STABLE_ZERO123_REVISION=28d9d80d9d00f308244adfcf3be8b17ca0cb6465
+ARG STABLE_ZERO123_MODEL_REVISION=cf432fdb51b0fdf05644d2408e898dc40b0fb21a
+RUN root=/opt/tianyi/stable-zero123 \
+    && source="threestudio-$STABLE_ZERO123_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/threestudio-project/threestudio/tar.gz/$STABLE_ZERO123_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/extern/ldm_zero123" \
+            "$source/extern/__init__.py" "$source/load/zero123/sd-objaverse-finetune-c_concat-256.yaml" "$source/LICENSE" \
+    && ln -s /opt/tianyi/zero123/clip /opt/tianyi/zero123/taming "$root/" \
+    && curl -fsSL --retry 3 "https://huggingface.co/stabilityai/stable-zero123/resolve/$STABLE_ZERO123_MODEL_REVISION/LICENSE_stable_zero123.md" -o "$root/LICENSE_MODEL.md" \
+    && printf '%s\n' 'This Stability AI Model is licensed under the Stability AI Non-Commercial Research Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.' > "$root/Notice"
+
 COPY model-sources.env /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/spandrel041 && mkdir -p "$root" \
