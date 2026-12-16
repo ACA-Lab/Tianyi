@@ -1622,3 +1622,13 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model controlnet_seg_room
 ```
 
 UperNet generates a segmentation map for each resized image. The default mask covers all labels. ImgEdit Judge scores each edit against the original photograph and instruction. The 50 edits, raw responses and metrics are saved in `outputs/controlnet_seg_room/imgedit50_muxic500/`.
+
+### VIBE Image Edit on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/vibe_image_edit/README.md) to build the shared image and select a card.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model vibe_image_edit
+```
+
+VIBE edits each RGB image using its original instruction and seeds 42–91. The editor removes padding and restores the original dimensions before scoring. ImgEdit Judge scores each edit against the original photograph and instruction. The 50 edits, raw responses and metrics are saved in `outputs/vibe_image_edit/imgedit50_muxic500/`.
