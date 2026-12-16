@@ -24,6 +24,7 @@ COCO_REFERENCES = {
     "sd35_large_canny": "coco_val2014.jsonl",
     "shakker_flux_union_canny": FULL_COCO,
     "xinsir_depth_sdxl": "coco_val2014.jsonl",
+    "xinsir_scribble_sdxl": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_canny_v3": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_depth_v3": "coco_val2014.jsonl",
     "xlabs_flux_controlnet_hed_v3": "coco_val2014.jsonl",
@@ -710,6 +711,7 @@ def main():
             "wuli_qwen_image_2512_turbo_2step",
             "wuli_qwen_image_2512_turbo_4step",
             "xinsir_depth_sdxl",
+            "xinsir_scribble_sdxl",
             "xlabs_flux_controlnet_canny_v3",
             "xlabs_flux_controlnet_depth_v3",
             "xlabs_flux_controlnet_hed_v3",
@@ -855,7 +857,12 @@ def evaluate(
         "z_image_turbo_aio",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
-    elif model in ("proteus_v0_1", "sdxl_turbo_tensorrt", "sd35_large_tensorrt"):
+    elif model in (
+        "proteus_v0_1",
+        "sdxl_turbo_tensorrt",
+        "sd35_large_tensorrt",
+        "xinsir_scribble_sdxl",
+    ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (

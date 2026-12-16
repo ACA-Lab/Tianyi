@@ -3867,3 +3867,17 @@ The mean category accuracy was 0.66875 on C500 and 0.64375 on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model cinematic_diffusion
 ```
+
+[Xinsir Scribble on C500](../../tianyi/platforms/MUXI_C500/xinsir_scribble_sdxl/README.md#inference)
+uses 93 original COCO photos and seven two-object composites from the
+[reference list](coco_val2014.jsonl). Place the A100 square-root table
+in `outputs/` before running the evaluation.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xinsir_scribble_sdxl
+```
+
+The CPU detector returned the same labels for all 100 images on both platforms.
+It accepted 51/80 single-object and 5/20 two-object images, giving a mean
+category accuracy of **0.44375**.
