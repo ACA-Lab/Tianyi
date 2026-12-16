@@ -3155,6 +3155,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/qwen-controlnet-union:/opt/tianyi/flux-layout:/opt/tianyi/flux2:/opt/tianyi/mast3r/deps:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --diffusers036-tr456)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/flux2:/opt/tianyi/imgedit:/workspace)
+        shift
+        ;;
     --qwen-light-restoration|--qwen-imgedit-036)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
