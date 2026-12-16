@@ -4307,3 +4307,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model hunyuandit_v1_2
 ~~~
 
 The CPU detector scored 79 of 80 single-object prompts and 19 of 20 two-object prompts correct. GenEval averages the two category accuracies, giving 0.96875 on C500 and 0.9625 on A100. The scores are in `outputs/hunyuandit_v1_2/geneval100_muxic500/geneval_metrics.json`.
+
+### Picasso Diffusion 1.1 on MetaX C500
+
+Follow the [Picasso Diffusion setup](../../tianyi/platforms/MUXI_C500/picasso_diffusion_1_1/README.md) and run the first 100 GenEval prompts.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model picasso_diffusion_1_1
+~~~
+
+The CPU detector scores 80 single-object prompts and 20 two-object prompts. The mean of the two category accuracies was 0.23125 on C500 and 0.23750 on A100.

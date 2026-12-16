@@ -188,6 +188,7 @@ def main():
             "epic_diffusion_v1_1",
             "ffxiv_cinematic_style",
             "epic_diffusion",
+            "picasso_diffusion_1_1",
             "pixel_art_z_image_turbo",
             "double_exposure_diffusion",
             "z_image_de_turbo",
