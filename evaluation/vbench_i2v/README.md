@@ -1333,3 +1333,12 @@ Generate 15 clips with CPU seeds 42 through 56. The aspect-ratio rule maps each 
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_14b_720p
 ```
+
+### Wan2.1 VACE 14B on C500
+
+Pass each of the 15 RGB images as a single reference with CPU seeds 42 through 56. Score all 81 frames of each 832 × 480 clip at 16 fps across the ten assigned dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/wan21_vace_14b/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_vace_14b
+```

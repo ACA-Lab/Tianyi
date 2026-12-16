@@ -4689,3 +4689,5 @@ RUN root=/opt/tianyi/nvcomposer \
         taming-transformers==0.0.1 kornia==0.7.3 kornia-rs==0.1.9 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
     && rm "$root/app.py" /tmp/nvcomposer-muxic500.patch
+
+RUN python3 -m pip install --no-cache-dir --no-deps --target /opt/tianyi/torchao-0.15 torchao==0.15.0
