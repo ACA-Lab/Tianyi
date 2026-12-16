@@ -3,7 +3,7 @@
 import numpy as np
 
 
-def philox_pair(seed, counter, threads):
+def philox_words(seed, counter, threads):
     x = np.full(threads, counter, dtype=np.uint64)
     y = w = np.zeros(threads, dtype=np.uint64)
     z = np.arange(threads, dtype=np.uint64)
@@ -15,7 +15,11 @@ def philox_pair(seed, counter, threads):
         z, w = (left >> 32) ^ w ^ key_y, left & mask
         key_x = (key_x + 0x9E3779B9) & mask
         key_y = (key_y + 0xBB67AE85) & mask
-    return x, y
+    return x, y, z, w
+
+
+def philox_pair(seed, counter, threads):
+    return philox_words(seed, counter, threads)[:2]
 
 
 def normal_noise(seed, counter, count, *, round_words=False):
