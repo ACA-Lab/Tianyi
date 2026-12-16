@@ -1836,6 +1836,21 @@ RUN . /tmp/video-sources.env \
         diffusers==0.31.0 imageio==2.37.0 imageio-ffmpeg==0.6.0 loguru==0.7.2 \
         peft==0.13.2 tokenizers==0.19.1 transformers==4.40.1
 
+ARG OMNIWEAVING_REVISION=8a741ab251939eff1f0ee25f3de59fbf7b8ac3fe
+COPY hunyuan-video15-muxic500.patch omniweaving-muxic500.patch /tmp/
+RUN root=/opt/tianyi/omniweaving \
+    && mkdir -p "$root" \
+    && source="OmniWeaving-$OMNIWEAVING_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent-Hunyuan/OmniWeaving/tar.gz/$OMNIWEAVING_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "$source/hyvideo" "$source/generate.py" "$source/License.txt" "$source/Notice.txt" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/hunyuan-video15-muxic500.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/omniweaving-muxic500.patch \
+    && rm /tmp/hunyuan-video15-muxic500.patch /tmp/omniweaving-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        decord==0.6.0 huggingface-hub==0.34.0 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
+        loguru==0.7.3 peft==0.17.0 qwen-vl-utils==0.0.8
+
 ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
 RUN root=/opt/tianyi/imontage \
     && source="iMontage-$IMONTAGE_REVISION" \

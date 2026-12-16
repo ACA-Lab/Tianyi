@@ -31,6 +31,7 @@ def main():
             "fancyvideo_i2v",
             "humo_1_7b",
             "hunyuan_video_i2v",
+            "hy_omniweaving",
             "hunyuan_video15_720p_i2v_q4_k_s",
             "hunyuanworld_voyager",
             "hunyuan_video_i2v_q4_1",
@@ -170,6 +171,7 @@ def main():
             "calcuis_ltxv_097_distilled_bf16": 49,
             "dreamx_world_5b_cam": 33,
             "hunyuan_video_i2v": 33,
+            "hy_omniweaving": 81,
             "lingbot_world_base_cam_nf4": 81,
             "livetalk": 81,
             "ltx2_cakeify": 121,
@@ -222,6 +224,7 @@ def main():
         "calcuis_ltxv_097_distilled_bf16",
         "diffusion_as_shader",
         "hunyuan_video_i2v",
+        "hy_omniweaving",
         "hunyuan_video15_720p_i2v_q4_k_s",
         "hunyuanworld_voyager",
         "lingbot_world_base_cam_nf4",
@@ -317,6 +320,7 @@ def main():
             check=True,
         )
     if args.model in (
+        "hy_omniweaving",
         "hunyuan_video_i2v",
         "lingbot_world_base_cam_nf4",
         "remade_cakeify",

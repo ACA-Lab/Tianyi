@@ -1283,3 +1283,13 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model hunyuan_video_i2v
 ```
 
 The mean across ten dimensions was **0.75254** on C500 and **0.75318** on A100.
+
+### HY-OmniWeaving on MetaX C500
+
+[HY-OmniWeaving](../../tianyi/platforms/MUXI_C500/hy_omniweaving/README.md) generates an 81-frame clip for each of the 15 reference images. The image determines the output aspect ratio, so the square inputs produce 640 × 640 frames at 16 fps.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model hy_omniweaving
+```
+
+The CPU scorer averaged **0.82853** across ten dimensions on C500. The A100 reference was **0.80917**.

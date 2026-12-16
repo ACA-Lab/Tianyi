@@ -1,0 +1,11 @@
+--- a/generate.py
++++ b/generate.py
+@@ -35,0 +36,4 @@
++# Use the author's FlashAttention 2 kernels directly on MACA.
++from diffusers.utils import import_utils
++import_utils._flash_attn_available = False
++
+@@ -236 +240,2 @@
+-        offloading_config = HunyuanVideo_1_5_Pipeline.get_offloading_config()
++        # Keep the four-block offload schedule used on the 40 GiB A100.
++        offloading_config = HunyuanVideo_1_5_Pipeline.get_offloading_config(memory_limitation=40 * 2**30)
