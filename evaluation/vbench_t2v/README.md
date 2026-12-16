@@ -183,6 +183,16 @@ The CPU scorer checks all 15 clips and reports the mean of 16 VBench dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx_2_19b
 ```
 
+[LTX-2.3 Distilled INT4 on C500](../../tianyi/platforms/MUXI_C500/ltx23_mlx_q4_cuda/README.md)
+uses the same INT4 convrot checkpoint as A100 for the MLX Q4 entry. Generate
+15 clips with seeds 42–56, 121 frames per clip at 960 × 544 and 24 fps.
+The C500 judges score video only and encode background frames one at a time.
+The 16-dimension mean was **0.613573** on C500 and **0.588605** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_mlx_q4_cuda
+```
+
 [LTX-2.3 MLX FP16 on C500](../../tianyi/platforms/MUXI_C500/ltx23_mlx_fp16_cuda/README.md)
 generates 49 frames at 1024 × 576 and 24 fps for each of the 15 prompts.
 The CPU evaluator averages all 16 VBench dimensions.
