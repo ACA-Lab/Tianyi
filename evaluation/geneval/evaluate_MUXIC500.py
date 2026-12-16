@@ -151,6 +151,7 @@ def main():
             "archer_diffusion",
             "arcane_diffusion",
             "flux_schnell_dev_merged",
+            "flux_schnell_dev_merged_fp8",
             "voxo",
             "spider_verse_diffusion",
             "lowpoly_world",

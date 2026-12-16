@@ -4502,3 +4502,25 @@ bash scripts/run_a100.sh a100-cu124-diffusers039-tr581 python \
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_raw \
   --score-only --output-dir "$TIANYI_OUTPUT_DIR"
 ```
+
+### FLUX.1 Schnell–Dev merged FP8 on MetaX C500
+
+The [four-step workflow](../../tianyi/platforms/MUXI_C500/flux_schnell_dev_merged_fp8/README.md)
+uses the same Euler sampler and simple schedule as the paired A100 run.
+GenEval scores the first 100 images on CPU at 1024 × 1024.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_schnell_dev_merged_fp8
+~~~
+
+To compare on A100, run the same four-step inference module with the
+C500 requests in a separate output directory.
+
+~~~sh
+export TIANYI_OUTPUT_DIR="$PWD/outputs/flux_fp8_a100"
+mkdir -p "$TIANYI_OUTPUT_DIR"
+cp outputs/flux_schnell_dev_merged_fp8/geneval100_muxic500/requests.jsonl "$TIANYI_OUTPUT_DIR/"
+bash scripts/run_a100.sh a100-cu124-comfy0185 \
+  python3 -m tianyi.platforms.MUXI_C500.flux_schnell_dev_merged_fp8.infer \
+  --requests /outputs/requests.jsonl
+~~~
