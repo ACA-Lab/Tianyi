@@ -657,6 +657,14 @@ using CPU for the C500 evaluation.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model open_sora_plan_v13
 ```
 
+[Open-Sora v2 on C500](../../tianyi/platforms/MUXI_C500/opensora_v2/README.md)
+generates a separate FLUX image for each of the 15 fixed prompts. VBench
+scores the 129-frame videos at 24 fps across 16 dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model opensora_v2
+```
+
 AIdeaLab-VideoJP generates 48-frame videos for the fixed 15 VBench prompts.
 The C500 evaluator scores the 16 dimensions on CPU.
 [C500 VideoJP inference](../../tianyi/platforms/MUXI_C500/aidealab_videojp/README.md)

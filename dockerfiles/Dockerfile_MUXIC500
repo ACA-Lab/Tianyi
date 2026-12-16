@@ -1861,6 +1861,20 @@ RUN root=/opt/tianyi/omniweaving \
         decord==0.6.0 huggingface-hub==0.34.0 imageio==2.37.0 imageio-ffmpeg==0.6.0 \
         loguru==0.7.3 peft==0.17.0 qwen-vl-utils==0.0.8
 
+ARG OPENSORA_V2_REVISION=7ad6a96a135feb81f755c84fb391818718f6beb2
+COPY opensora-v2-inference.patch opensora-v2-muxic500.patch /tmp/
+RUN root=/opt/tianyi/opensora-v2 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hpcaitech/Open-Sora/tar.gz/$OPENSORA_V2_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/opensora' '*/configs/diffusion/inference' '*/scripts/diffusion/inference.py' '*/LICENSE' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/opensora-v2-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/opensora-v2-muxic500.patch \
+    && rm /tmp/opensora-v2-inference.patch /tmp/opensora-v2-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        av==13.1.0 einops==0.8.2 mmengine==0.10.3 sentencepiece==0.2.2 \
+        pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4 \
+        rich==13.9.4 markdown-it-py==3.0.0 mdurl==0.1.2 termcolor==2.5.0 \
+        addict==2.4.0 yapf==0.43.0 platformdirs==4.11.11 tomli==2.4.1
+
 ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
 RUN root=/opt/tianyi/imontage \
     && source="iMontage-$IMONTAGE_REVISION" \

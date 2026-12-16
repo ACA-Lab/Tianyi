@@ -128,6 +128,7 @@ FRAMES = {
     "longlive2_5b": 29,
     "shotstream": 81,
     "open_sora_plan_v13": 33,
+    "opensora_v2": 129,
     "openvid_stdit": 16,
     "phymotion_causal_forcing": 45,
     "pyramid_flow_miniflux": 121,
@@ -256,6 +257,7 @@ METRICS = {
     "memflow": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "mobilewan": "vbench_macro_mean_16",
     "open_sora_plan_v13": "vbench_macro_mean_16_proxy_33f_1of5",
+    "opensora_v2": "vbench_macro_mean_16",
     "causal_forcing": "vbench_macro_mean_16",
     "phymotion_causal_forcing": "vbench_macro_mean_16",
     "pyramid_flow_miniflux": "vbench_macro_mean_16",
@@ -393,6 +395,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "musev",
         "nvidia_wan22_t2v_a14b_nvfp4",
         "open_sora_plan_v13",
+        "opensora_v2",
         "pyramid_flow_miniflux",
         "pyramid_flow_sd3",
         "rolling_forcing",
@@ -511,6 +514,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
         "hunyuan_video_fp8",
+        "opensora_v2",
         "self_gradient_forcing",
         "animegen_t2v",
         "tuneavideo_redshift_man_skiing",
