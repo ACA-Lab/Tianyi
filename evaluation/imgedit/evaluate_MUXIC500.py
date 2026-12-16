@@ -90,6 +90,7 @@ def main(
         "kontext_chinese_ink",
         "qwen_image_edit_pruning",
         "icedit_moe_lora",
+        "glittering_portrait_kontext_lora",
         "hidream_o1_image",
         "qwen_lighting_remap",
         "chronoedit_14b",
@@ -430,6 +431,8 @@ def main(
             "omnigen_v1",
         ):
             judge_device_map = "auto"
+        elif args.model == "glittering_portrait_kontext_lora":
+            judge_device_map = "cuda"
         judge = [
             runner,
             *(["--cpu"] if cpu_judge else []),
@@ -674,6 +677,7 @@ if __name__ == "__main__":
             "firered_image_edit_1_1_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "qwen_edit_multiple_angles": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "kontext_chinese_ink": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "glittering_portrait_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "icedit_moe_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_image_edit_pruning": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/tokenizers-0.21.1:/opt/tianyi/accelerate-1.13:/opt/tianyi/transformers-4.51",
             "hidream_o1_image": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/tokenizers-0.21.1:/opt/tianyi/accelerate-1.13:/opt/tianyi/transformers-4.51",

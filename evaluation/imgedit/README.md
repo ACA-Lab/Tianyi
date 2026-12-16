@@ -1469,6 +1469,17 @@ FlashAttention 2 to score the 50 edits. C500 scored 0.814 and A100 scored 0.818.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model firered_image_edit_1_1
 ```
 
+[Glittering Portrait on C500](../../tianyi/platforms/MUXI_C500/glittering_portrait_kontext_lora/README.md)
+uses the shared [A100 lookup table](../../tianyi/platforms/MUXI_C500/pyramid_flow_sd3/README.md#inference)
+for the initial noise. Place `a100-trig.npz` in `outputs/` before generation.
+The judge scored all 50 edits, with a normalized mean of **0.614** on C500
+and **0.604** on A100.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model glittering_portrait_kontext_lora
+```
+
 [Kontext Chinese Ink on C500](../../tianyi/platforms/MUXI_C500/kontext_chinese_ink/README.md)
 uses the Chinese Ink adapter at weight 1 for 50 edits. The FlashAttention 2
 judge scored all 50 responses, including those with dimension ordering
