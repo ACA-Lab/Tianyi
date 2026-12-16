@@ -14,30 +14,10 @@ from tianyi.platforms.MLU_590.sd15_diffusers import prepare_runtime
 
 def load_pipeline(config):
     prepare_runtime()
-    from diffusers import KDPM2AncestralDiscreteScheduler
     from transformers import CLIPTextModel
 
     from tianyi.models.cornflower_v7.infer import load_pipeline as load_cornflower
-
-    class Scheduler(KDPM2AncestralDiscreteScheduler):
-        def set_timesteps(
-            self, num_inference_steps, device=None, num_train_timesteps=None
-        ):
-            # Keep the Karras time grid on CPU until all coefficients have been computed.
-            super().set_timesteps(
-                num_inference_steps,
-                device="cpu",
-                num_train_timesteps=num_train_timesteps,
-            )
-            if device is not None:
-                for name in (
-                    "timesteps",
-                    "log_sigmas",
-                    "sigmas_up",
-                    "sigmas_down",
-                    "sigmas_interpol",
-                ):
-                    setattr(self, name, getattr(self, name).to(device))
+    from tianyi.platforms.MLU_590.kdpm2 import Scheduler
 
     resize = CLIPTextModel.resize_token_embeddings
 

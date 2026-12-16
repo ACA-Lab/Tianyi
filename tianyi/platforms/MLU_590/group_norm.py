@@ -42,7 +42,20 @@ def use_fp16_group_norm(model, *, dimensions=(4,)):
             )
 
 
-def centered_group_norm(module, eps, value):
+def compensated_affine(value, scale, offset):
+    # Split the FP32 scale to recover the product error before rounding to FP16.
+    split = 4097.0 * scale
+    high = split - (split - scale)
+    low = scale - high
+    product = value * scale
+    product_error = (value * high - product) + value * low
+    result = product + offset
+    delta = result - product
+    sum_error = (product - (result - delta)) + (offset - delta)
+    return result + (product_error + sum_error)
+
+
+def centered_group_norm(module, eps, value, *, compensate=False):
     # SDXL can upcast the VAE for decoding.
     if value.dtype != torch.float16 or module.weight.dtype != torch.float16:
         return torch.nn.functional.group_norm(
@@ -58,13 +71,15 @@ def centered_group_norm(module, eps, value):
     inv_std = torch.rsqrt(variance + eps).half().float()
     scale = module.weight.float().view(1, groups, -1) * inv_std
     offset = module.bias.float().view(1, groups, -1) - scale * mean.half().float()
-    scaled = value.float().reshape(batch, channels, -1) * scale.reshape(
-        batch, channels, 1
-    )
-    return (scaled + offset.reshape(batch, channels, 1)).reshape_as(value).half()
+    x = value.float().reshape(batch, channels, -1)
+    scale = scale.reshape(batch, channels, 1)
+    offset = offset.reshape(batch, channels, 1)
+    if compensate:
+        return compensated_affine(x, scale, offset).reshape_as(value).half()
+    return (x * scale + offset).reshape_as(value).half()
 
 
-def use_centered_group_norm(model):
+def use_centered_group_norm(model, *, compensate=False):
     for module in model.modules():
         if (
             isinstance(module, torch.nn.GroupNorm)
@@ -72,7 +87,9 @@ def use_centered_group_norm(model):
             and module.weight.dtype == torch.float16
         ):
             eps = unpack("e", pack("e", module.eps))[0]
-            module.forward = partial(centered_group_norm, module, eps)
+            module.forward = partial(
+                centered_group_norm, module, eps, compensate=compensate
+            )
 
 
 def fp32_group_norm(module, value):
