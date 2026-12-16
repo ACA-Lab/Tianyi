@@ -1369,3 +1369,11 @@ Build the shared image and select a card using the [FlexiAct instructions](../..
 ~~~sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model flexiact
 ~~~
+
+### StableAvatar on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/stable_avatar/README.md) to build the image and select a card. The evaluator downloads the 15 A100 image and prompt pairs and the author's case-1 audio. It uses the same 54,400 mono samples at 16 kHz for each pair, with generator seeds 42 through 56. Each 81-frame denoising window contributes to an 85-frame clip. The reported score averages ten visual dimensions on CPU.
+
+~~~sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_avatar
+~~~
