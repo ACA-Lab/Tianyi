@@ -510,10 +510,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/whitebox-cartoonizer:/workspace)
         shift
         ;;
-    --maxim)
+    --maxim|--maxim-sidd)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1
             -e PYTHONPATH=/opt/tianyi/maxim:/opt/tianyi/fbanime-gan:/workspace)
+        if [ "$1" = --maxim-sidd ]; then
+            runtime+=(-e OMP_NUM_THREADS=6)
+        fi
         shift
         ;;
     --klein-background-remove|--flux2-klein-lora)
@@ -2926,10 +2929,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/idm-vton:/opt/tianyi/idm-vton/deps:/workspace)
         shift
         ;;
-    --flux-dev-edit-v0)
+    --flux-dev-edit-v0|--imgedit-rotary-451-threads4)
+        threads=8
+        if [ "$1" = --imgedit-rotary-451-threads4 ]; then
+            threads=4
+        fi
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
-            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS="$threads" -e MKL_NUM_THREADS="$threads"
             -e TIANYI_IMGEDIT_451=1 -e TOKENIZERS_PARALLELISM=false
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         shift

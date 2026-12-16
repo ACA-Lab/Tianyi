@@ -23,10 +23,8 @@ from .adapt_graph import adapt
 from .resize import MLUTriangleResize, TfHalfPixelNearestResize
 
 
-def cached_graph():
-    config = files("tianyi.models.maxim_s3_gopro") / "config.json"
-    snapshot = json.loads(config.read_text())["snapshot"]
-    cache = Path(constants.HF_HOME) / "tianyi" / "maxim-s3-gopro"
+def cached_graph(snapshot, cache_name):
+    cache = Path(constants.HF_HOME) / "tianyi" / cache_name
     cache.mkdir(parents=True, exist_ok=True)
     graph = cache / f"{snapshot['revision']}-opset17-mlu.onnx"
     if not graph.is_file():
@@ -60,13 +58,19 @@ def cached_graph():
 
 
 def load_model():
-    graph = onnx.load(cached_graph())
+    config = files("tianyi.models.maxim_s3_gopro") / "config.json"
+    snapshot = json.loads(config.read_text())["snapshot"]
+    return load_maxim(snapshot, "maxim-s3-gopro", MLUTriangleResize)
+
+
+def load_maxim(snapshot, cache_name, triangle):
+    graph = onnx.load(cached_graph(snapshot, cache_name))
     output = [item.name for item in graph.graph.output].index(
         "tf.__operators__.add_395"
     )
     model = convert(graph).eval()
     counts = {"linear": 0, "nearest": 0}
-    kernels = {"linear": MLUTriangleResize, "nearest": TfHalfPixelNearestResize}
+    kernels = {"linear": triangle, "nearest": TfHalfPixelNearestResize}
     for parent in model.modules():
         for name, node in parent.named_children():
             if isinstance(node, OnnxResize):
@@ -82,7 +86,7 @@ def load_model():
 
 
 @torch.inference_mode()
-def deblur(model, image):
+def restore_image(model, image):
     network, output = model
     rgb = np.asarray(image.convert("RGB"), dtype=np.float32) / 255
     if rgb.shape != (256, 256, 3):
@@ -100,6 +104,10 @@ def deblur(model, image):
     if pixels.shape != rgb.shape or not np.isfinite(pixels).all():
         raise ValueError("Invalid MAXIM final-stage reconstruction")
     return Image.fromarray(np.rint(np.clip(pixels, 0, 1) * 255).astype(np.uint8))
+
+
+def deblur(model, image):
+    return restore_image(model, image)
 
 
 def main():
