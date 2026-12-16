@@ -124,6 +124,7 @@ def main():
             "fantassified_icons_v2",
             "kawaiinimal_icons",
             "poolsuite_diffusion",
+            "pvc_v3",
             "fantassified_icons",
             "dark_victorian_artstyle",
             "robo_diffusion",
