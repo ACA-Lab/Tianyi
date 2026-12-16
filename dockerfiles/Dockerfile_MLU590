@@ -3707,6 +3707,19 @@ RUN --mount=type=bind,source=comfyui-flux2-lcs_MLU590.patch,target=/tmp/comfyui-
     && patch --fuzz=0 -p1 -d /opt/ComfyUI-LTX < /tmp/comfyui-flux2-lcs_MLU590.patch \
     && patch --fuzz=0 -p1 -d /opt/ComfyUI-LTX < /tmp/comfyui-krea-blaze_MLU590.patch
 
+RUN --mount=type=bind,source=lightx2v-distill-runner.patch,target=/tmp/lightx2v-distill-runner.patch \
+    --mount=type=bind,source=lightx2v-wan-distill_MLU590.patch,target=/tmp/lightx2v-wan-distill_MLU590.patch \
+    . /tmp/video-sources.env \
+    && root=/opt/tianyi/lightx-distill \
+    && mkdir -p "$root" \
+    && curl -fsSL --max-time 120 "https://codeload.github.com/ModelTC/LightX2V/tar.gz/$LIGHTX_DISTILL_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "LightX2V-$LIGHTX_DISTILL_REVISION/lightx2v" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/lightx2v-distill-runner.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/lightx2v-wan-distill_MLU590.patch \
+    && ln -s /opt/tianyi/qwen-edit-lightning/torch_mlu_ops* "$root/" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root" \
+        tokenizers==0.22.2 ftfy==6.3.1 wcwidth==0.2.14
+
 RUN --mount=type=bind,source=fastvideo_MLU590.patch,target=/tmp/fastvideo_MLU590.patch \
     --mount=type=bind,source=fastwan-fullattn_MLU590.patch,target=/tmp/fastwan-fullattn_MLU590.patch \
     . /tmp/video-sources.env \

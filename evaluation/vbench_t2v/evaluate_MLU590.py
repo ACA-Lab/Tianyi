@@ -71,6 +71,7 @@ RUNTIMES = {
     "kairos_robot_distilled_480p": "--vbench-t2v-native-warp",
     "kool_cogvideox_2b": "--vbench-t2v",
     "krea_realtime_video_fp8": "--vbench-t2v-native-amt",
+    "lightx2v_wan21_cfg_distill": "--vbench-t2v",
     "long_animatediff": "--vbench-cpu",
     "longcat_video": "--vbench-t2v-clip",
     "longlive2_5b": "--vbench-t2v",

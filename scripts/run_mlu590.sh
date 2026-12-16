@@ -4247,6 +4247,15 @@ case "${1:-}" in
             -e TIANYI_MLU_LTX_INGREDIENTS=1 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
         shift
         ;;
+    --lightx2v-wan-distill)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e DTYPE=BF16 -e SENSITIVE_LAYER_DTYPE=None -e PROFILING_DEBUG_LEVEL=0
+            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+            -e PYTHONPATH=/opt/tianyi/lightx-distill:/opt/tianyi/video-encoder:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/pid/deps:/workspace)
+        shift
+        ;;
     --lightx2v-wan-general)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-python
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
