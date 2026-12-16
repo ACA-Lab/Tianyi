@@ -1662,3 +1662,13 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ecomxl_controlnet_inpain
 ```
 
 The normalized score was 0.458 on C500 and 0.466 on A100.
+
+### Stable Diffusion 1.5 image editing on MetaX C500
+
+Follow the [Diffusers setup](../../tianyi/platforms/MUXI_C500/sd15_diffusers_img2img/README.md) to build the image and select a card. The benchmark edits 50 source images with the original safety checker enabled. ImgEdit Judge uses the BF16 vision projection shared with Harmonizer.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sd15_diffusers_img2img
+```
+
+The normalized mean was 0.488 on C500 and 0.506 on A100.
