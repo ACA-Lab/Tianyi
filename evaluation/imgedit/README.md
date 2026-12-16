@@ -96,6 +96,12 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sdxl_inpainting_0_1
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_edit_instyle
 ```
 
+[Watermark Remover with FLUX.1 Kontext on C500](../../tianyi/platforms/MUXI_C500/watermark_remover_kontext_lora/README.md) uses each source image’s dimensions, 28 steps and guidance 2.5. ImgEdit Judge scores all 50 edits against the original instructions.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model watermark_remover_kontext_lora
+```
+
 [Stable Diffusion 1.5 Inpainting on C500](../../tianyi/platforms/MUXI_C500/sd15_inpainting/README.md) edits the full image with 50 DDIM steps at 512 × 512, guidance 7.5 and strength 1.0.
 
 ```sh

@@ -31,6 +31,7 @@ def main(
         "flex2_preview_inpaint",
         "magicquill",
         "qwen_edit_instyle",
+        "watermark_remover_kontext_lora",
         "sd15_inpainting",
         "benjamin_paine_sd15_inpainting",
         "sdxl_turbo_img2img",
@@ -488,6 +489,7 @@ def main(
             "boogu_image_01_edit",
             "boogu_image_01_edit_turbo",
             "qwen_edit_instyle",
+            "watermark_remover_kontext_lora",
             "sd15_inpainting",
             "omnigen_v1",
         ):
@@ -651,6 +653,7 @@ def main(
             "flex2_preview_inpaint",
             "magicquill",
             "qwen_edit_instyle",
+            "watermark_remover_kontext_lora",
             "krea2_outfit_transfer",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
@@ -678,6 +681,7 @@ if __name__ == "__main__":
             "realvisxl_v4_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "dreamshaper_8_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "qwen_edit_instyle": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "watermark_remover_kontext_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "sd15_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "kolors_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "sdxl_inpainting_0_1": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
