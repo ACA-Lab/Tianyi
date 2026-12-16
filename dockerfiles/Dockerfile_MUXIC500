@@ -4795,3 +4795,12 @@ RUN root=/opt/tianyi/character-gen \
         matplotlib==3.8.4 contourpy==1.2.1 cycler==0.12.1 fonttools==4.53.1 kiwisolver==1.4.5 pyparsing==3.1.4 \
         omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
     && rm /tmp/charactergen-inference.patch /tmp/charactergen-diffusers024.patch /tmp/charactergen-muxic500.patch
+
+COPY model-sources.env /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/align3r && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/jiah-cloud/Align3R/tar.gz/$ALIGN3R_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards \
+            '*/dust3r' '*/croco/models' '*/third_party/ml-depth-pro/src' '*/LICENSE' '*/third_party/ml-depth-pro/ACKNOWLEDGEMENTS.md' \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" timm==1.0.12 pillow-heif==1.1.1 \
+    && rm /tmp/model-sources.env

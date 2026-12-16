@@ -13,3 +13,17 @@ The evaluator fetches Chess sequence 03 and fuses the two RGB views at frames 0 
 | **Mean** | | **0.38055007060674767** |
 
 The earlier 0.4365092234269062 m score for these predictions included zero-depth pixels. The current score excludes those pixels. Global alignment and trajectory scoring lie outside this two-frame evaluation. The script writes the point maps, confidence maps and per-frame metrics under `outputs/align3r_depthpro/seven_scenes_valid_depth/`.
+
+## MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/align3r_depthpro/README.md).
+The evaluator downloads Chess sequence 03 and scores only frames 0 and 10.
+It uses the same valid-depth mask and per-frame scale as the A100 evaluation.
+
+```sh
+python3 -m evaluation.seven_scenes_valid_depth.evaluate_MUXIC500 --model align3r_depthpro
+```
+
+The two-frame mean was 0.380588 m on C500 and 0.380550 m on A100.
+Per-frame distances and scale factors are in
+`outputs/align3r_depthpro/seven_scenes_valid_depth/metrics.json`.
