@@ -20,7 +20,7 @@ from tianyi.models.image_to_image import run_cli
 from tianyi.models.modelscope_files import download_files
 
 ROOT = Path(__file__).resolve().parent
-VLM, TEXT, DIFFUSION = map(torch.device, ("cuda:0", "cuda:1", "cuda:2"))
+DEVICES = tuple(map(torch.device, ("cuda:0", "cuda:1", "cuda:2")))
 
 
 def prepare_source(url, directory):
@@ -39,7 +39,8 @@ def prepare_source(url, directory):
                 local.write_bytes(archive.extractfile(member).read())
 
 
-def load_pipeline(config, source_dir):
+def load_pipeline(config, source_dir, *, devices=DEVICES):
+    vlm, text_device, diffusion = devices
     prepare_source(config["source"], source_dir)
     sys.path.insert(0, str(source_dir))
 
@@ -49,9 +50,10 @@ def load_pipeline(config, source_dir):
     from univa.utils.flux_pipeline import FluxKontextPipeline
 
     set_seed(42)
-    torch.cuda.manual_seed_all(42)
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = False
+    if vlm.type == "cuda":
+        torch.cuda.manual_seed_all(42)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
     checkpoint = (
         Path(
             snapshot_download(
@@ -75,8 +77,8 @@ def load_pipeline(config, source_dir):
         model.lm_head,
         model.denoise_tower.denoise_projector,
     ):
-        component.to(VLM)
-    model.denoise_tower.denoiser.to(DIFFUSION)
+        component.to(vlm)
+    model.denoise_tower.denoiser.to(diffusion)
     processor = AutoProcessor.from_pretrained(
         checkpoint, min_pixels=448 * 448, max_pixels=448 * 448, local_files_only=True
     )
@@ -94,21 +96,25 @@ def load_pipeline(config, source_dir):
         torch_dtype=torch.bfloat16,
         local_files_only=True,
     )
-    pipe.vae.to(DIFFUSION)
-    text_encoders = [pipe.text_encoder.to(TEXT), pipe.text_encoder_2.to(TEXT)]
+    pipe.vae.to(diffusion)
+    text_encoders = [
+        pipe.text_encoder.to(text_device),
+        pipe.text_encoder_2.to(text_device),
+    ]
     tokenizers = [pipe.tokenizer, pipe.tokenizer_2]
     pipe.text_encoder = None
     pipe.text_encoder_2 = None
-    if pipe._execution_device != DIFFUSION:
-        raise RuntimeError("FLUX denoising must run on the third GPU")
+    if pipe._execution_device != diffusion:
+        raise RuntimeError("FLUX denoising must run on the third device")
     return model, processor, pipe, text_encoders, tokenizers
 
 
 @torch.inference_mode()
-def edit(components, request, sampling):
+def edit(components, request, sampling, *, devices=DEVICES):
     from univa.utils.anyres_util import dynamic_resize
     from univa.utils.denoiser_prompt_embedding_flux import encode_prompt
 
+    vlm, text_device, diffusion = devices
     model, processor, pipe, text_encoders, tokenizers = components
     prompt = request["prompt"]
     path = str(request["image"])
@@ -134,7 +140,7 @@ def edit(components, request, sampling):
     images, videos = process_vision_info(conversation)
     inputs = processor(
         text=[text], images=images, videos=videos, padding=True, return_tensors="pt"
-    ).to(VLM)
+    ).to(vlm)
     vlm_embeddings = model(
         inputs.input_ids,
         pixel_values=inputs.pixel_values,
@@ -143,10 +149,10 @@ def edit(components, request, sampling):
         output_type="denoise_embeds",
     )
     prompt_embeddings, pooled = encode_prompt(
-        text_encoders, tokenizers, prompt, 256, TEXT, 1
+        text_encoders, tokenizers, prompt, 256, text_device, 1
     )
     prompt_embeddings = torch.cat(
-        [vlm_embeddings.to(DIFFUSION), prompt_embeddings.to(DIFFUSION)], dim=1
+        [vlm_embeddings.to(diffusion), prompt_embeddings.to(diffusion)], dim=1
     )
 
     with Image.open(path) as source:
@@ -154,17 +160,17 @@ def edit(components, request, sampling):
         image = (
             torch.tensor(np.array(source.convert("RGB")), dtype=torch.float32) / 255.0
         )
-    image = ((image.permute(2, 0, 1) - 0.5) / 0.5).unsqueeze(0).to(DIFFUSION)
+    image = ((image.permute(2, 0, 1) - 0.5) / 0.5).unsqueeze(0).to(diffusion)
     height, width = dynamic_resize(
         height, width, "any_11ratio", anchor_pixels=1024 * 1024
     )
     result = pipe(
         image=image,
         prompt_embeds=prompt_embeddings,
-        pooled_prompt_embeds=pooled.to(DIFFUSION),
+        pooled_prompt_embeds=pooled.to(diffusion),
         height=height,
         width=width,
-        generator=torch.Generator(DIFFUSION).manual_seed(request["seed"]),
+        generator=torch.Generator(diffusion).manual_seed(request["seed"]),
         **sampling,
     ).images[0]
     target = Path(request["output"])

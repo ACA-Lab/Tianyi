@@ -4789,7 +4789,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/shotstream:/opt/tianyi/shotstream/deps:/opt/tianyi/comfy-ltx-av17:/workspace)
         shift
         ;;
-    --hidream-i1-dev)
+    --hidream-i1-dev|--gpt-image-edit)
         IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1,2}"
         message="MLU_CARDS must contain three card indices in ascending order"
         if [[ "${#cards[@]}" -ne 3 ]]; then
@@ -4798,18 +4798,32 @@ case "${1:-}" in
         fi
         devices=(--device /dev/cambricon_ctl)
         previous=-1
-        for ordinal in "${cards[@]}"; do
+        for i in "${!cards[@]}"; do
+            ordinal=${cards[i]}
             if [[ ! "$ordinal" =~ ^(0|[1-9][0-9]*)$ || "$ordinal" -le "$previous" ]]; then
                 echo "$message" >&2
                 exit 2
             fi
-            devices+=(--device "/dev/cambricon_dev$ordinal" --device "/dev/cambricon_ipcm$ordinal")
+            if [[ $1 = --gpt-image-edit ]]; then
+                devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$i"
+                    --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$i")
+            else
+                devices+=(--device "/dev/cambricon_dev$ordinal" --device "/dev/cambricon_ipcm$ordinal")
+            fi
             previous=$ordinal
         done
-        runtime=(-e MLU_VISIBLE_DEVICES=0,1,2 -e CN_VISIBLE_DEVICES=0,1,2
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8
-            -e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/workspace)
+        if [[ $1 = --gpt-image-edit ]]; then
+            devices+=(--device /dev/cambricon_gdr)
+            runtime=(-e MLU_VISIBLE_DEVICES=0,1,2 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+                -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0
+                --tmpfs /triton-cache:rw,exec,nosuid,nodev,mode=0700,size=2g -e TRITON_CACHE_DIR=/triton-cache
+                -e PYTHONPATH=/opt/tianyi/univa:/opt/tianyi/imgedit:/workspace)
+        else
+            runtime=(-e MLU_VISIBLE_DEVICES=0,1,2 -e CN_VISIBLE_DEVICES=0,1,2
+                -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+                -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=8
+                -e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/workspace)
+        fi
         shift
         ;;
     --stepvideo-t2v|--lingbot-world-v2)

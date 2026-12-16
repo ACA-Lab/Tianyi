@@ -2197,6 +2197,11 @@ RUN --mount=type=bind,source=vace-preview_MLU590.patch,target=/tmp/vace-preview_
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/video-encoder \
         imageio==2.37.4 imageio-ffmpeg==0.6.0
 
+RUN --mount=type=bind,source=univa_MLU590.patch,target=/tmp/univa.patch \
+    mkdir /opt/tianyi/univa \
+    && cp -a /opt/tianyi/mmlu-tr450/transformers* /opt/tianyi/univa/ \
+    && patch --fuzz=0 -p1 -d /opt/tianyi/univa < /tmp/univa.patch
+
 ARG FLASHDREAMS_REVISION=67f91af7e7744d0b208574581e0648a4c1a0d3dd
 RUN --mount=type=bind,source=requirements-omnidreams_MLU590.txt,target=/tmp/requirements-omnidreams_MLU590.txt \
     --mount=type=bind,source=omnidreams_MLU590.patch,target=/tmp/omnidreams_MLU590.patch \
