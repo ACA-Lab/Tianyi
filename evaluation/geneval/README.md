@@ -3478,6 +3478,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model tryonlabs_flux_outfit_ge
 
 ### Shakker FLUX Children Simple Sketch on MetaX C500
 
+[Würstchen Prior](../../tianyi/platforms/MUXI_C500/wuerstchen_prior/README.md)
+runs the prior on CPU and the decoder on C500. The CPU detector accepted
+77/80 single-object and 6/20 two-object images on both platforms, for a
+mean category accuracy of **0.63125**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model wuerstchen_prior
+```
+
 [Shakker FLUX Logo Design](../../tianyi/platforms/MUXI_C500/shakker_flux_logo_design/README.md)
 uses the CPU detector for 100 C500 images. Both platforms accepted 74/80
 single-object and 14/20 two-object images. The mean of the two category

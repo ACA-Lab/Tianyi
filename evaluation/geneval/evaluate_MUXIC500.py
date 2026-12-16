@@ -628,6 +628,7 @@ def main():
             "flux_union_pro_2_fp8",
             "qai_sd15_cuda",
             "wuerstchen",
+            "wuerstchen_prior",
             "stable_diffusion_2_1_base",
             "stable_diffusion_v1_1",
             "stable_diffusion_v1_2",
