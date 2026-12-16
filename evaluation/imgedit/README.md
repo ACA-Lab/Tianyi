@@ -1707,3 +1707,13 @@ The Judge mean includes all 50 edits. Both C500 and A100 scored 0.794.
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model boogu_image_01_edit
 ```
+
+### Boogu Image 0.1 Edit Turbo on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/boogu_image_01_edit_turbo/README.md).
+The benchmark uses 50 distinct source images, seeds 42 through 91 and four DMD steps with text and image guidance set to 1.
+The Judge mean includes all 50 edits. C500 scored 0.814 and A100 scored 0.790.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model boogu_image_01_edit_turbo
+```

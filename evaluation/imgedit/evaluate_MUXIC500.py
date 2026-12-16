@@ -235,6 +235,7 @@ def main(
         "unsloth_qwen_image_edit_2511_gguf",
         "vantage_qwen_image_edit_2511_gguf",
         "boogu_image_01_edit",
+        "boogu_image_01_edit_turbo",
         "calcuis_qwen_image_edit_gguf",
     ),
     benchmark="imgedit",
@@ -471,6 +472,7 @@ def main(
             "quantstack_klein_9b_kv_gguf",
             "unsloth_flux2_klein_base_4b_gguf",
             "boogu_image_01_edit",
+            "boogu_image_01_edit_turbo",
             "omnigen_v1",
         ):
             judge_device_map = "auto"
@@ -636,6 +638,7 @@ def main(
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "4"
         elif args.model in (
             "boogu_image_01_edit",
+            "boogu_image_01_edit_turbo",
             "joyai_image_edit_native",
             "imagdressing",
             "anypose",
@@ -843,6 +846,7 @@ if __name__ == "__main__":
             "quantstack_qwen_image_edit_2509_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "unsloth_qwen_image_edit_2511_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "boogu_image_01_edit": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
+            "boogu_image_01_edit_turbo": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "calcuis_qwen_image_edit_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
         }
     )
