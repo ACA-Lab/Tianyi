@@ -7,4 +7,11 @@ trap 'rm -rf "$source_dir"' EXIT
 curl -fsSL "https://codeload.github.com/AMAP-ML/FluxText/tar.gz/$revision" \
     | tar -xz -C "$source_dir" --strip-components=1 --wildcards '*/src'
 patch -d "$source_dir" -p1 < /workspace/tianyi/models/flux_text/vae-device.patch
-PYTHONPATH="$source_dir:$PYTHONPATH" python -m tianyi.models.flux_text.infer "$@"
+export PYTHONPATH="$source_dir:$PYTHONPATH"
+if [[ ${1:-} == --mlu590 ]]; then
+    shift
+    sed -i 's/cuda/mlu/g' "$source_dir/src/flux/generate_fill.py"
+    tianyi-mlu-python -m tianyi.platforms.MLU_590.flux_text.infer "$@"
+else
+    python -m tianyi.models.flux_text.infer "$@"
+fi

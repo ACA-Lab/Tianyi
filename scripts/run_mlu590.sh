@@ -969,11 +969,14 @@ case "${1:-}" in
             -e PYTHONPATH="$deps:/opt/tianyi/fastvideo/deps:/workspace")
         shift
         ;;
-    --omniconsistency)
+    --omniconsistency|--flux-text)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TOKENIZERS_PARALLELISM=false
             -e PYTHONPATH=/opt/tianyi/omniconsistency:/opt/tianyi/omniconsistency/deps:/workspace)
+        if [ "$1" = --flux-text ]; then
+            runtime+=(--entrypoint /bin/bash)
+        fi
         shift
         ;;
     --alimama-flux-inpainting)
@@ -4144,7 +4147,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --bernini-r-s2v-inputs)
+    --bernini-r-s2v-inputs|--vde-wordfill-inputs)
         devices=()
         runtime=(-e PATH=/opt/tianyi/ffmpeg44/bin:/usr/local/bin:/usr/bin:/bin
             -e PYTHONPATH=/opt/tianyi/comfy-ltx:/workspace)
