@@ -1425,3 +1425,11 @@ on CPU and averages all 16 dimensions.
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model turbowan21_13b_480p
 ```
+
+[TurboWan 2.1 14B 720p on C500](../../tianyi/platforms/MUXI_C500/turbowan21_14b_720p/README.md)
+generates 15 clips at 1280 × 720 with 81 frames each. The CPU evaluator
+averaged **0.696929** on C500 and **0.713236** on A100 over 16 dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model turbowan21_14b_720p
+```

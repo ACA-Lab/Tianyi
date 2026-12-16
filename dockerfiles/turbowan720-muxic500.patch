@@ -1,0 +1,23 @@
+--- a/turbodiffusion/SLA/utils.py
++++ b/turbodiffusion/SLA/utils.py
+@@ -39 +39 @@
+-    x_mean = tl.sum(x, axis=0, dtype=tl.float32) / nx
++    x_mean = tl.sum(x.to(tl.float32), axis=0) / nx
+--- a/turbodiffusion/SLA/kernel.py
++++ b/turbodiffusion/SLA/kernel.py
+@@ -253,0 +254,4 @@
++        if BLOCK_M == 128:
++            # Both 64-row tiles use the original query block's sparse key indices.
++            BLOCK_M = 64
++            lut = lut.repeat_interleave(2, dim=-2)[..., :triton.cdiv(L, 64), :].contiguous()
+@@ -266 +270 @@
+-            num_stages=3
++            num_stages=1
+--- a/turbodiffusion/ops/core.py
++++ b/turbodiffusion/ops/core.py
+@@ -9 +9 @@
+-from turbo_diffusion_ops import quant_cuda, gemm_cuda
++from turbo_diffusion_ops import quantize, gemm_cuda
+@@ -24 +24 @@
+-    x_q, x_scale = quant_cuda(x, None, None)
++    x_q, x_scale = quantize(x)

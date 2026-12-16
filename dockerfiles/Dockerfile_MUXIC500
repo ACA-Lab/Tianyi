@@ -4300,11 +4300,15 @@ RUN g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mavx512f -mavx512dq -ffp-contract
     /tmp/phantom-wan-muxic500.cpp -o /opt/tianyi/phantom-wan.so \
     && rm /tmp/phantom-wan-muxic500.cpp
 
-COPY video-sources.env turbowan22-muxic500.patch turbowan13-torch26.patch turbowan13-muxic500.patch /tmp/
+COPY video-sources.env turbowan720-muxic500.patch turbowan22-muxic500.patch turbowan13-torch26.patch turbowan13-muxic500.patch /tmp/
 RUN . /tmp/video-sources.env \
     && root=/opt/tianyi/turbodiffusion && mkdir -p "$root/src" \
     && curl -fsSL --retry 3 "https://codeload.github.com/thu-ml/TurboDiffusion/tar.gz/$TURBODIFFUSION_REVISION" \
         | tar -xz -C "$root/src" --strip-components=1 --wildcards --no-wildcards-match-slash '*/LICENSE' '*/turbodiffusion' \
+    && hd=/opt/tianyi/turbowan720 && mkdir -p "$hd/turbodiffusion" \
+    && cp -a "$root/src/turbodiffusion/ops" "$root/src/turbodiffusion/SLA" "$hd/turbodiffusion/" \
+    && patch --fuzz=0 -p1 -d "$hd" < /tmp/turbowan720-muxic500.patch \
+    && rm /tmp/turbowan720-muxic500.patch \
     && small=/opt/tianyi/turbowan13 && mkdir -p "$small/turbodiffusion" \
     && cp -a "$root/src/turbodiffusion/rcm" "$root/src/turbodiffusion/SLA" "$small/turbodiffusion/" \
     && patch --fuzz=0 -p1 -d "$small" < /tmp/turbowan13-torch26.patch \
