@@ -1634,3 +1634,11 @@ Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/motif_video_2b/README.m
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model motif_video_2b
 ```
+
+### DCM Hunyuan on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/dcm_hunyuan/README.md) to build the image and select a card. The four-step sampler produces one 29-frame clip for each of the 15 prompts. The CPU judges extract background features one frame at a time and report the mean of 16 VBench dimensions.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model dcm_hunyuan
+~~~
