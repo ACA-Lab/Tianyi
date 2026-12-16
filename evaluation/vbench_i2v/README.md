@@ -1353,3 +1353,11 @@ The ten-dimension mean was **0.832830** on C500 and **0.833193** on A100.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model wan21_i2v_720p_q3_k_s
 ```
+
+### Yume-5B-720P on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/yume_5b_720p/README.md) to build the shared image and select a card. The evaluator uses the 15 A100 image and prompt pairs with seeds 42 through 56. It checks for 29 exported frames per clip and scores all ten dimensions on CPU.
+
+~~~sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model yume_5b_720p
+~~~

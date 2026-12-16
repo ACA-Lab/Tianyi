@@ -158,6 +158,7 @@ def main():
             "wan22_sprite_animation",
             "wan22_ti2v_5b_turbo_q3_k_l",
             "dreamx_world_5b_cam",
+            "yume_5b_720p",
             "zai_cogvideox_15_5b_i2v",
             "zai_cogvideox_5b_i2v",
         ),
@@ -219,6 +220,7 @@ def main():
             "wan21_vace_14b": 81,
             "wan22_sprite_animation": 25,
             "wan22_i2v_int8_w8a8": 17,
+            "yume_5b_720p": 29,
             "remade_matrix_shot": 33,
             "remade_muscle": 33,
             "remade_robot_face_reveal": 33,
@@ -306,6 +308,7 @@ def main():
         "wan22_fun_5b_control",
         "wan22_ti2v_5b_turbo_q3_k_l",
         "dreamx_world_5b_cam",
+        "yume_5b_720p",
         "zai_cogvideox_15_5b_i2v",
         "zai_cogvideox_5b_i2v",
     }
