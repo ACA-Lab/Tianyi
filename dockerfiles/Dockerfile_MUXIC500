@@ -4447,6 +4447,11 @@ RUN g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mavx512f -mavx512dq -ffp-contract
     /tmp/morgenstern-t5.cpp -o /opt/tianyi/morgenstern-t5.so \
     && rm /tmp/morgenstern-t5.cpp
 
+COPY hunyuan-video-muxic500.cpp /tmp/
+RUN g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mavx512f -mavx512dq -ffp-contract=off \
+    /tmp/hunyuan-video-muxic500.cpp -o /opt/tianyi/hunyuan-video.so \
+    && rm /tmp/hunyuan-video-muxic500.cpp
+
 COPY phantom-wan-muxic500.cpp /tmp/
 RUN g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mavx512f -mavx512dq -ffp-contract=off \
     /tmp/phantom-wan-muxic500.cpp -o /opt/tianyi/phantom-wan.so \

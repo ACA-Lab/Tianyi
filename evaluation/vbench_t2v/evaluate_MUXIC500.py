@@ -87,6 +87,7 @@ FRAMES = {
     "ltx2_camera_dolly_left": 121,
     "ltx2_camera_jib_down": 65,
     "ltx2_clay_stop_motion": 65,
+    "hunyuan_video_t2v_q4_k_m": 49,
     "ltx2_fluid_burst": 65,
     "scrappy_pixar_toon": 17,
     "ltx2_deepzoom": 65,
@@ -239,6 +240,7 @@ METRICS = {
     "longlive_rag": "vbench_macro_mean_16",
     "ltx2_camera_jib_down": "vbench_macro_mean_16",
     "ltx2_clay_stop_motion": "vbench_macro_mean_16",
+    "hunyuan_video_t2v_q4_k_m": "vbench_macro_mean_16",
     "ltx2_fluid_burst": "vbench_macro_mean_16",
     "scrappy_pixar_toon": "vbench_macro_mean_16_proxy_17f_576x320_15fixtures",
     "ltx2_deepzoom": "vbench_t2v_macro_mean_16_15prompt_proxy",
@@ -348,6 +350,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "hunyuan_video_anime_shots",
         "hunyuan_video_diffusers",
         "hunyuan_video_fp8",
+        "hunyuan_video_t2v_q4_k_m",
         "hunyuan_video15_480p_t2v",
         "hunyuan_video15_rapid_aio",
         "hyv_reward",
@@ -487,7 +490,11 @@ def evaluate_variant(model, output, score_only, variant=None):
         write_requests(
             output, options, prompts=prompts, initial_noise_dir=initial_noise_dir
         )
-        if model in {"ltx2_fluid_burst", "scrappy_pixar_toon"}:
+        if model in {
+            "hunyuan_video_t2v_q4_k_m",
+            "ltx2_fluid_burst",
+            "scrappy_pixar_toon",
+        }:
             for line in (output / "requests.jsonl").read_text().splitlines():
                 request = json.loads(line)
                 subprocess.run(
@@ -522,6 +529,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
         "hunyuan_video_fp8",
+        "hunyuan_video_t2v_q4_k_m",
         "opensora_v2",
         "potat1",
         "self_gradient_forcing",

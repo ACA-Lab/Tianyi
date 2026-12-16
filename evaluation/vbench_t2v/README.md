@@ -1401,6 +1401,16 @@ was **0.685691** on C500 and **0.687646** on A100.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model remade_eye_close_up
 ```
 
+[HunyuanVideo T2V Q4_K_M on C500](../../tianyi/platforms/MUXI_C500/hunyuan_video_t2v_q4_k_m/README.md)
+starts a fresh ComfyUI process for each of the 15 prompts. Use a host
+with AVX-512F and AVX-512DQ for the patch projection. Each clip contains
+49 frames at 1280 × 720 and 16 fps. The CPU mean across 16 dimensions
+was **0.644959** on C500 and **0.618840** on A100.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video_t2v_q4_k_m
+```
+
 [Scrappy-Doo LTX-2.3 Pixar Toon on C500](../../tianyi/platforms/MUXI_C500/scrappy_pixar_toon/README.md)
 uses the 17-frame proxy at 576 × 320. Set the render node and prepare the
 lookup table as described in the model guide. Each of the 15 prompts
