@@ -3577,6 +3577,12 @@ RUN root=/opt/tianyi/photomaker && mkdir -p "$root" \
     && sed -i '/^        resume_download = kwargs.pop(/d; /^                resume_download=resume_download,$/d' \
         "$root/photomaker/pipeline.py"
 
+RUN --mount=type=bind,source=photomaker-v1-fuse.patch,target=/tmp/photomaker-v1-fuse.patch \
+    root=/opt/tianyi/photomaker-v1 \
+    && cp -a /opt/tianyi/photomaker "$root" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/photomaker-v1-fuse.patch \
+    && ln -s /opt/tianyi/hunyuan3d2/deps/accelerate* /opt/tianyi/hunyuan3d2/deps/huggingface_hub* "$root/"
+
 ARG EASYVOLCAP_REVISION=c8410c7d41b813a4fdc08fd38e47a4e5f4046656
 RUN --mount=type=bind,source=easyvolcap-mlu590.patch,target=/tmp/easyvolcap-mlu590.patch \
     root=/opt/tianyi/easyvolcap && mkdir -p "$root/deps" \

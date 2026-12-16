@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EVALUATION = {
+    "photomaker_v1": ("photomaker", []),
     "photomaker_v2": ("photomaker", []),
     "instantid": ("instantid", ["--bootstrap-seed", "899", "--native-normalization"]),
     "kolors_faceid_plus": ("kolors_faceid_plus", ["--bootstrap-seed", "2049"]),

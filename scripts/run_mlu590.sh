@@ -4540,6 +4540,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/instantid:/opt/tianyi/diffusers039-text:/opt/tianyi/liveportrait/deps:/workspace)
         shift
         ;;
+    --photomaker-v1)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e OMP_NUM_THREADS=4
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/photomaker-v1:/opt/tianyi/ip-composition:/opt/tianyi/imgedit:/opt/tianyi/liveportrait/deps:/workspace)
+        shift
+        ;;
     --photomaker-v2)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e OMP_NUM_THREADS=4
