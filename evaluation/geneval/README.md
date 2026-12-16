@@ -3478,6 +3478,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model tryonlabs_flux_outfit_ge
 
 ### Shakker FLUX Children Simple Sketch on MetaX C500
 
+[Z-Image Turbo FP8 AIO](../../tianyi/platforms/MUXI_C500/z_image_turbo_aio/README.md)
+uses the CPU detector on the final 1152 × 1152 images. C500 scored
+80/80 single-object and 18/20 two-object prompts for **0.95000** mean
+category accuracy. A100 scored 79/80 and 18/20 for **0.94375**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_turbo_aio
+```
+
 [Würstchen Prior](../../tianyi/platforms/MUXI_C500/wuerstchen_prior/README.md)
 runs the prior on CPU and the decoder on C500. The CPU detector accepted
 77/80 single-object and 6/20 two-object images on both platforms, for a

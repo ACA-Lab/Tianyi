@@ -717,6 +717,7 @@ def main():
             "z_image_distilled_lucis",
             "z_image_fun_distill_4step",
             "z_image_turbo",
+            "z_image_turbo_aio",
             "nunchaku_z_image_turbo",
             "z_image_turbo_sdnq_uint4",
             "zeta_chroma_dino_distance",
@@ -841,6 +842,7 @@ def evaluate(
         "all_in_one_pixel_model",
         "pattern_diffusion",
         "shakker_flux_logo_design",
+        "z_image_turbo_aio",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     elif model == "proteus_v0_1":
