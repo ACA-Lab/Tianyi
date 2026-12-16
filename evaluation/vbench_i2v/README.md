@@ -1304,3 +1304,14 @@ VBench I2V dimension scores on CPU.
 ```sh
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vbvr_wan22
 ```
+
+### Zai CogVideoX-5B I2V on C500
+
+Each of the 15 source images goes to the pipeline at its original resolution.
+The CPU scorer checks for 49 frames per video and averages the ten VBench
+I2V dimension scores.
+[Inference setup](../../tianyi/platforms/MUXI_C500/zai_cogvideox_5b_i2v/README.md)
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model zai_cogvideox_5b_i2v
+```

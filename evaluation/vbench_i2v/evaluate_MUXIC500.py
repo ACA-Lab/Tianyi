@@ -155,6 +155,7 @@ def main():
             "wan22_ti2v_5b_turbo_q3_k_l",
             "dreamx_world_5b_cam",
             "zai_cogvideox_15_5b_i2v",
+            "zai_cogvideox_5b_i2v",
         ),
     )
     parser.add_argument("--output-dir", type=Path)
@@ -295,6 +296,7 @@ def main():
         "wan22_ti2v_5b_turbo_q3_k_l",
         "dreamx_world_5b_cam",
         "zai_cogvideox_15_5b_i2v",
+        "zai_cogvideox_5b_i2v",
     }
     runner = ROOT / "scripts/run_muxic500.sh"
     env = {
@@ -332,6 +334,7 @@ def main():
         "stable_video_diffusion_xt_tensorrt",
         "vbvr_wan22",
         "wan22_i2v_int8_w8a8",
+        "zai_cogvideox_5b_i2v",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     disable_tf32 = (
