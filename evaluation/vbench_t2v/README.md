@@ -1650,3 +1650,11 @@ Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/hiar/README.md) to buil
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hiar
 ~~~
+
+### LTX 2.3 FP8 Quants on MetaX C500
+
+Follow the [inference setup](../../tianyi/platforms/MUXI_C500/ltx23_quants/README.md) to build the shared image and select a card. The evaluator uses the 15 A100 prompts and seeds 42 through 56. Each clip has 121 frames and an audio track. The CPU judges score the video across all 16 VBench dimensions.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_quants
+~~~
