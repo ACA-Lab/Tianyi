@@ -38,6 +38,18 @@ def encode_text(forward, *args, **kwargs):
         return forward(*args, **kwargs)
 
 
+def project(layer, width, value):
+    # Round each partial product before reducing the input channels in FP32.
+    inputs = value.split(width, dim=-1)
+    weights = layer.weight.split(width, dim=-1)
+    result = None
+    for x, w in zip(inputs, weights, strict=True):
+        part = F.linear(x.contiguous(), w.contiguous()).float()
+        result = part if result is None else result + part
+    output = result.half()
+    return output if layer.bias is None else output + layer.bias
+
+
 def convolve(layer, value):
     # The UNet adds the bias after storing the convolution result in FP16.
     output = F.conv2d(
@@ -52,20 +64,20 @@ def convolve(layer, value):
     return output.add_(layer.bias.view(1, -1, 1, 1))
 
 
-def apply_unet_and_vae_precision(pipe):
-    use_centered_group_norm(pipe.unet)
-    use_centered_group_norm(pipe.vae)
+def apply_unet_and_vae_precision(pipe, *, compensate=False):
+    use_centered_group_norm(pipe.unet, compensate=compensate)
+    use_centered_group_norm(pipe.vae, compensate=compensate)
     for layer in pipe.unet.modules():
         if type(layer) is torch.nn.Conv2d and layer.bias is not None:
             layer.forward = partial(convolve, layer)
 
 
-def load_pipeline(config, *, upcast_vae=False):
+def load_pipeline(config, *, upcast_vae=False, compensate=False):
     prepare_runtime()
     from tianyi.models.stable_diffusion_xl import load_pipeline as load_sdxl
 
     pipe = load_sdxl(config, device="mlu:0", upcast_vae=upcast_vae)
     for encoder in (pipe.text_encoder, pipe.text_encoder_2):
         encoder.forward = partial(encode_text, encoder.forward)
-    apply_unet_and_vae_precision(pipe)
+    apply_unet_and_vae_precision(pipe, compensate=compensate)
     return pipe
