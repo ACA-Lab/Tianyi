@@ -1632,3 +1632,13 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model vibe_image_edit
 ```
 
 VIBE edits each RGB image using its original instruction and seeds 42–91. The editor removes padding and restores the original dimensions before scoring. ImgEdit Judge scores each edit against the original photograph and instruction. The 50 edits, raw responses and metrics are saved in `outputs/vibe_image_edit/imgedit50_muxic500/`.
+
+### UniPic-2 Kontext on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/unipic2_kontext/README.md) to build the shared image and select a card.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unipic2_kontext
+```
+
+UniPic-2 resizes the longer edge to 512 pixels and rounds the shorter edge to a multiple of 32. It uses seeds 42–91 and the same negative prompt for all edits. ImgEdit Judge scores each edit against the original photograph and instruction. The 50 edits, raw responses and metrics are saved in `outputs/unipic2_kontext/imgedit50_muxic500/`.
