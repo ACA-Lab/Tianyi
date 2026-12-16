@@ -79,3 +79,11 @@ was 0.024875 on C500 and 0.024162 on A100. The evaluator saves `mesh.ply` and
 ```sh
 python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model manifold
 ```
+
+[Direct3D-S2 v1.1](../../tianyi/platforms/MUXI_C500/direct3d_s2/README.md)
+uses the front view, seed 42, 12 dense steps and eight sparse steps. On this
+single object, Chamfer-L1 was 0.024214 on C500 and 0.024665 on A100.
+
+```sh
+python3 -m evaluation.hy3d_test_object.evaluate_MUXIC500 --model direct3d_s2
+```

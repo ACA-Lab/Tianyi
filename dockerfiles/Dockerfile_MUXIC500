@@ -4839,3 +4839,15 @@ RUN root=/opt/tianyi/actionmesh/deps \
     && cp /tmp/simplify/fast_simplification/*.so "$root/fast_simplification/" \
     && cp -r /tmp/simplify/fast_simplification.libs "$root/" \
     && rm -r /tmp/simplify
+
+ARG DIRECT3D_S2_REVISION=a1cf235b2881cff04a91900060a9546b40e7ee5d
+COPY direct3d-s2-inference.patch /tmp/
+COPY direct3d-s2-muxic500 /tmp/direct3d-s2
+RUN root=/opt/tianyi/direct3d-s2 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/DreamTechAI/Direct3D-S2/tar.gz/$DIRECT3D_S2_REVISION" \
+        | tar xz -C "$root" --strip-components=1 --wildcards '*/direct3d_s2' '*/LICENSE.txt' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/direct3d-s2-inference.patch \
+    && bash /tmp/direct3d-s2/build.sh "$root" /opt/tianyi/triposf/deps \
+    && cp /opt/tianyi/triposf/torch-sparse.LICENSE "$root/" \
+    && ln -s /opt/tianyi/actionmesh/deps/omegaconf /opt/tianyi/actionmesh/deps/antlr4 "$root/" \
+    && rm -r /tmp/direct3d-s2 /tmp/direct3d-s2-inference.patch

@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PYTHONPATHS = {
+    "direct3d_s2": "/opt/tianyi/direct3d-s2:/opt/tianyi/hunyuan3d2/geometry:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/diffusers-0.36:/opt/tianyi/transformers-4.51",
     "hunyuan3d_2mini_turbo": "/opt/tianyi/hunyuan3d2:/opt/tianyi/hunyuan3d2/deps",
     "hunyuan3d_2mv": "/opt/tianyi/hunyuan3d2:/opt/tianyi/hunyuan3d2/geometry:/opt/tianyi/hunyuan3d2/deps",
     "hy3d_bench_2048": "/opt/tianyi/hy3d-bench:/opt/tianyi/hunyuan3d-omni/deps:/opt/tianyi/hunyuan3d2/geometry:/opt/tianyi/hunyuan3d2/deps",
@@ -49,7 +50,7 @@ def main():
         "TIANYI_MUXI_PYTHONPATH": PYTHONPATHS[args.model],
     }
     env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
-    if args.model == "partcrafter":
+    if args.model in {"direct3d_s2", "partcrafter"}:
         env["PYTORCH_ENABLE_SAME_RAND_A100"] = "1"
     subprocess.run(
         [
