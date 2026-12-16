@@ -91,6 +91,7 @@ FRAMES = {
     "scrappy_pixar_toon": 17,
     "ltx2_deepzoom": 65,
     "wan22_ti2v_5b": 121,
+    "wan22_ti2v_5b_native": 121,
     "wan22_ti2v_5b_q6_k": 121,
     "joyai_echo_native": 121,
     "turbowan21_14b_480p": 81,
@@ -242,6 +243,7 @@ METRICS = {
     "scrappy_pixar_toon": "vbench_macro_mean_16_proxy_17f_576x320_15fixtures",
     "ltx2_deepzoom": "vbench_t2v_macro_mean_16_15prompt_proxy",
     "wan22_ti2v_5b": "vbench_macro_mean_16",
+    "wan22_ti2v_5b_native": "vbench_macro_mean_16",
     "wan22_ti2v_5b_q6_k": "vbench_macro_mean_16",
     "joyai_echo_native": "vbench16_visual_macro_mean_15_t2av_proxy",
     "turbowan21_14b_480p": "vbench_macro_mean_16",
@@ -373,6 +375,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "scrappy_pixar_toon",
         "ltx2_deepzoom",
         "wan22_ti2v_5b",
+        "wan22_ti2v_5b_native",
         "wan22_ti2v_5b_q6_k",
         "joyai_echo_native",
         "turbowan21_14b_480p",
@@ -528,6 +531,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "turbowan21_14b_480p",
         "turbowan21_14b_720p",
         "wan22_t2v_a14b_native",
+        "wan22_ti2v_5b_native",
         "wan22_unifiedreward_flex",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"

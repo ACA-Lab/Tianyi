@@ -1588,3 +1588,11 @@ Generate one 12-frame clip for each of the 15 fixed prompts using device seeds 4
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model potat1
 ```
+
+### Native Wan2.2 TI2V-5B on C500
+
+Use the [native text-to-video pipeline](../../tianyi/platforms/MUXI_C500/wan22_ti2v_5b_native/README.md) to generate 15 clips with seeds 42 through 56. The evaluator checks for 121 frames per clip and averages the 16 VBench dimensions on CPU.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_ti2v_5b_native
+```
