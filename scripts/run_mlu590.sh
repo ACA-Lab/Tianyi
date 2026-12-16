@@ -10,6 +10,13 @@ devices=(--device /dev/cambricon_ctl --device "/dev/cambricon_dev$card:/dev/camb
 runtime=()
 workspace=/workspace
 case "${1:-}" in
+    --kandinsky-5)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+            -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/kandinsky-5:/opt/tianyi/kandinsky-5/deps:/opt/tianyi/pyav12:/workspace)
+        shift
+        ;;
     --flexiact)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

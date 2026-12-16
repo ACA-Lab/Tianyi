@@ -5334,3 +5334,21 @@ RUN root=/opt/tianyi/flexiact \
         curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
     done \
     && sed -i '/^from decord import VideoReader, cpu/d; /vr = VideoReader/i\    from decord import VideoReader, cpu' "$root/scripts/utils.py"
+
+ARG KANDINSKY_5_REVISION=3a74261b957df0446c1969c5cedf8bbb07969ac2
+RUN root=/opt/tianyi/kandinsky-5 \
+    && source="Kandinsky-5-$KANDINSKY_5_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL "https://codeload.github.com/ai-forever/Kandinsky-5/tar.gz/$KANDINSKY_5_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/kandinsky" \
+          "$source/configs/k5_lite_i2v_5s_sft_sd.yaml" \
+    && cd "$root/kandinsky" \
+    && sed -i -e 's/\r$//' -e '/@torch.compile(/d' -e '/self.model = torch.compile(/d' \
+        -e 's/torch\.cuda\./torch.mlu./g' -e 's/device="cuda"/device="mlu"/g' \
+        -e 's/device_type="cuda"/device_type="mlu"/g' \
+        generation_utils.py i2v_pipeline.py utils.py models/attention.py models/dit.py models/nn.py models/text_embedders.py models/utils.py models/vae.py \
+    && sed -i 's/torch.backends.cuda.matmul/torch.backends.mlu.matmul/; /torch.backends.mlu.matmul.allow_tf32/a torch.backends.cnnl.allow_tf32 = True' models/vae.py \
+    && sed -i -e '/^def generate_sample_i2v(/,$ { /g = torch.Generator/,/img = torch.randn/c\    from tianyi.platforms.MLU_590.kandinsky_5_i2v_lite_5s.noise import initial\n    img = initial(seed, (bs * duration, height, width, dim), device)' -e '}' generation_utils.py \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.37.1 transformers==4.57.1 tokenizers==0.22.2 peft==0.20.0 \
+        omegaconf==2.3.1 antlr4-python3-runtime==4.9.3
