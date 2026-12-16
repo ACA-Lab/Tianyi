@@ -1,0 +1,8 @@
+--- a/scripts/sr_val_ddpm_text_T_vqganfin_old.py
++++ b/scripts/sr_val_ddpm_text_T_vqganfin_old.py
+@@ -237 +237 @@
+-	img_list_ori = os.listdir(opt.init_img)
++	img_list_ori = sorted(os.listdir(opt.init_img))
+@@ -309,0 +310,2 @@
++					position = os.path.splitext(img_list[0])[0]
++					seed_everything(opt.seed + int(position) if position.isdecimal() else opt.seed)

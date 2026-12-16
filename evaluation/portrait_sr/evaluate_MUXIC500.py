@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PYTHONPATHS = {
+    "stablesr_turbo": "/opt/tianyi/stablesr-turbo/deps:/opt/tianyi/zero123",
     "aura_sr_v2": "/opt/tianyi/aura-sr",
     "deepfloyd_if_ii_l_v1": "/opt/tianyi/diffusers-0.35:/opt/tianyi/transformers-4.57",
     "deepfloyd_if_ii_m_v1": "/opt/tianyi/diffusers-0.35:/opt/tianyi/transformers-4.57",
@@ -20,19 +21,23 @@ def main():
     args = parser.parse_args()
 
     output = args.output_dir or ROOT / "outputs" / args.model / "portrait-sr-muxic500"
+    env = os.environ.copy()
+    if args.model == "stablesr_turbo":
+        env.pop("PYTORCH_ENABLE_SAME_RAND_A100", None)
+        scorer = ["evaluation.portrait_sr._stablesr_MUXIC500"]
+    else:
+        scorer = ["evaluation.portrait_sr.score", "--model", args.model]
     subprocess.run(
         [
             ROOT / "scripts/run_muxic500.sh",
             "-m",
-            "evaluation.portrait_sr.score",
-            "--model",
-            args.model,
+            *scorer,
             "--output-dir",
             "/outputs",
         ],
         check=True,
         env={
-            **os.environ,
+            **env,
             "TIANYI_OUTPUT_DIR": str(output.resolve()),
             "TIANYI_MUXI_PYTHONPATH": PYTHONPATHS[args.model],
         },

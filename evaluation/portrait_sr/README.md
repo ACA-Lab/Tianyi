@@ -22,3 +22,13 @@ DeepFloyd IF-II-M and IF-II-L use 256 × 256 reference crops and the same portra
 python3 -m evaluation.portrait_sr.evaluate_MUXIC500 --model deepfloyd_if_ii_l_v1
 python3 -m evaluation.portrait_sr.evaluate_MUXIC500 --model deepfloyd_if_ii_m_v1
 ```
+
+### StableSR Turbo
+
+[StableSR Turbo](../../tianyi/platforms/MUXI_C500/stablesr_turbo/) restores 128 × 128 inputs to 512 × 512 with four DDPM steps, a decoder weight of 0.5 and wavelet color correction. The sampler resets the seed before encoding each image. Both platforms use the same 96 Commons crops and seed order.
+
+```sh
+python3 -m evaluation.portrait_sr.evaluate_MUXIC500 --model stablesr_turbo
+```
+
+The primary metric is mean RGB PSNR over 96 pairs. The A100 run scored **25.9047 dB** and the C500 run scored **24.8505 dB**, a relative difference of **4.07%**. Auxiliary RGB SSIM with a 7 × 7 window was **0.77926** and **0.71812**, respectively, a **7.85%** difference. See `outputs/stablesr_turbo/portrait-sr-muxic500/` for the restored images, per-image scores and summary.

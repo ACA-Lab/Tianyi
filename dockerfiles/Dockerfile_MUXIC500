@@ -4924,3 +4924,20 @@ RUN root=/opt/tianyi/shaper && mkdir -p "$root" \
         sophuspy==1.2.0 torchdiffeq==0.2.5 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 \
         fast-simplification==0.2.0 trimesh==4.6.8 \
     && rm /tmp/shaper-inference.patch /tmp/shaper-muxic500.patch
+
+ARG STABLESR_REVISION=398ee9383777e255540ea027a704c8ce1f32145b
+COPY stablesr-turbo.patch stablesr-turbo-muxic500.patch /tmp/
+RUN root=/opt/tianyi/stablesr-turbo && mkdir -p "$root" \
+    && source="StableSR-$STABLESR_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/IceClear/StableSR/tar.gz/$STABLESR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE.txt" "$source/ldm" "$source/basicsr" \
+            "$source/scripts/sr_val_ddpm_text_T_vqganfin_old.py" "$source/scripts/wavelet_color_fix.py" \
+            "$source/configs/stableSRNew/v2-finetune_text_T_512.yaml" "$source/configs/autoencoder/autoencoder_kl_64x64x4_resi.yaml" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stablesr-turbo.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/stablesr-turbo-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        open-clip-torch==2.20.0 timm==1.0.12 ftfy==6.3.1 kornia==0.7.4 kornia-rs==0.1.14 \
+        torchmetrics==0.6.0 lightning-utilities==0.15.2 omegaconf==2.3.1 \
+        scikit-learn==1.7.2 joblib==1.4.2 threadpoolctl==3.6.0 \
+        scikit-image==0.25.2 imageio==2.37.0 tifffile==2025.5.10 lazy-loader==0.4 \
+    && rm /tmp/stablesr-turbo.patch /tmp/stablesr-turbo-muxic500.patch
