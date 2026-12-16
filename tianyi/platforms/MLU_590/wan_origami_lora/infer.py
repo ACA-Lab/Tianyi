@@ -5,29 +5,12 @@ from functools import partial
 from pathlib import Path
 
 import torch
-from torch.nn import functional as F
 
 from tianyi.models.video_diffusion import run_cli
-from tianyi.platforms.MLU_590.a100_noise import normal_noise
 from tianyi.platforms.MLU_590.precision import set_precision
+from tianyi.platforms.MLU_590.video_patch import initial_noise, patch_embedding
 
 CONFIG = Path(__file__).resolve().parents[3] / "models/wan_origami_lora/config.json"
-
-
-def patch_embedding(layer, x):
-    # Round the convolution to BF16 before adding the learned bias.
-    y = F.conv3d(
-        x, layer.weight, None, layer.stride, layer.padding, layer.dilation, layer.groups
-    )
-    return y + layer.bias.view(1, -1, 1, 1, 1)
-
-
-def initial_noise(shape, *, generator, device, dtype):
-    from diffusers.utils.torch_utils import randn_tensor
-
-    native = randn_tensor(shape, generator=generator, device=device, dtype=dtype)
-    noise, _ = normal_noise(generator.initial_seed(), native.numel())
-    return torch.from_numpy(noise).reshape(shape).to(device=device, dtype=dtype)
 
 
 def load_pipeline(config):
