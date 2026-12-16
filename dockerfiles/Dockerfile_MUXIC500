@@ -1875,6 +1875,20 @@ RUN root=/opt/tianyi/opensora-v2 && mkdir -p "$root" \
         rich==13.9.4 markdown-it-py==3.0.0 mdurl==0.1.2 termcolor==2.5.0 \
         addict==2.4.0 yapf==0.43.0 platformdirs==4.11.11 tomli==2.4.1
 
+ARG LONGVIE2_REVISION=8740d2ee07245556750735193e0149dcd4d989f0
+COPY longvie2-a100.patch /tmp/
+RUN root=/opt/tianyi/longvie2 \
+    && source="LongVie-$LONGVIE2_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Vchitect/LongVie/tar.gz/$LONGVIE2_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/diffsynth" "$source/utils/models/vda" "$source/README.md" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/longvie2-a100.patch \
+    && rm /tmp/longvie2-a100.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        modelscope==1.26.0 einops==0.8.2 easydict==1.13 sentencepiece==0.2.2 \
+        decord==0.6.0 imageio==2.37.4 imageio-ffmpeg==0.6.0 ftfy==6.3.1 wcwidth==0.2.13 \
+        pandas==2.3.3 python-dateutil==2.9.0.post0 pytz==2026.3.post1 tzdata==2026.4
+
 ARG IMONTAGE_REVISION=ea5cff4b1525cac9fc046e12be7d35693dca388a
 RUN root=/opt/tianyi/imontage \
     && source="iMontage-$IMONTAGE_REVISION" \
