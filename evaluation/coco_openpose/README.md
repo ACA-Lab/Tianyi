@@ -19,3 +19,11 @@ The C500 evaluator uses the same COCO annotations, pose maps and threshold. It r
 ~~~sh
 python3 -m evaluation.coco_openpose.evaluate_MUXIC500 --model thibaud_openpose_sdxl
 ~~~
+
+The [TencentARC SDXL adapter](../../tianyi/platforms/MUXI_C500/t2i_adapter_openpose_sdxl/README.md)
+uses 512 × 512 pose maps and seeds 42–141. Across all 100 images, mean OKS
+was 0.1053613 on C500 and 0.1094578 on A100.
+
+```sh
+python3 -m evaluation.coco_openpose.evaluate_MUXIC500 --model t2i_adapter_openpose_sdxl
+```

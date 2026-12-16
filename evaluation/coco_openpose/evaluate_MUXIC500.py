@@ -11,7 +11,11 @@ from evaluation.coco_openpose.evaluate import ROOT
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("thibaud_openpose_sdxl",), required=True)
+    parser.add_argument(
+        "--model",
+        choices=("thibaud_openpose_sdxl", "t2i_adapter_openpose_sdxl"),
+        required=True,
+    )
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
