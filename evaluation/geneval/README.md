@@ -4328,6 +4328,16 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model e621_rising_v3
 
 The CPU detector marked 31 of 80 single-object prompts and 0 of 20 two-object prompts correct. The mean of the two category accuracies was 0.19375 on C500 and 0.2 on A100.
 
+### Xinsir Anime Painter on MetaX C500
+
+Follow the [Anime Painter setup](../../tianyi/platforms/MUXI_C500/xinsir_anime_painter/README.md) and run the first 100 GenEval captions. Each uses the same neutral gray control map, so this evaluation measures caption alignment without a user drawing.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xinsir_anime_painter
+~~~
+
+The C500 detector marked 24 of 80 single-object prompts and 1 of 20 two-object prompts correct. GenEval averages the two category accuracies, giving 0.175 on C500 and 0.16875 on A100.
+
 ### Picasso Diffusion 1.1 on MetaX C500
 
 Follow the [Picasso Diffusion setup](../../tianyi/platforms/MUXI_C500/picasso_diffusion_1_1/README.md) and run the first 100 GenEval prompts.

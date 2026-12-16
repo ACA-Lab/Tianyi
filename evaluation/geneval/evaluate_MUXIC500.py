@@ -757,6 +757,7 @@ def main():
             "woolitize",
             "wuli_qwen_image_2512_turbo_2step",
             "wuli_qwen_image_2512_turbo_4step",
+            "xinsir_anime_painter",
             "xinsir_depth_sdxl",
             "xinsir_scribble_sdxl",
             "xlabs_flux_controlnet_canny_v3",
@@ -927,6 +928,7 @@ def evaluate(
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "12"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "xinsir_anime_painter",
         "netayume_v35",
         "candy_punk",
         "instantx_sd35_large_ip_adapter",
