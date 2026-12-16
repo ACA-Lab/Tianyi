@@ -3989,6 +3989,15 @@ RUN root=/opt/tianyi/motionpro \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/motionpro-openclip.patch \
     && rm /tmp/motionpro-inference.patch /tmp/motionpro-muxic500.patch /tmp/motionpro-openclip.patch
 
+ARG GAME_EDITING_REVISION=38351f63180a6f89bd51918859aa8a4d7580347f
+RUN root=/opt/tianyi/game-editing \
+    && source="AlayaRenderer-$GAME_EDITING_REVISION/game_editing" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/AlayaLab/AlayaRenderer/tar.gz/$GAME_EDITING_REVISION" \
+        | tar xz -C "$root" --strip-components=2 \
+            "$source/LICENSE" "$source/diffsynth" "$source/examples/wanvideo/model_inference" \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" modelscope==1.25.0
+
 ARG NUNCHAKU031_REV=7b947cd837b77d136df364bf5095da954bf14b57
 ARG NUNCHAKU031_SHA256=cfaa12a675cb856ea32692981944be077ff5bdbcb3ecbd378476212fca054230
 RUN root=/opt/tianyi/nunchaku031 \
