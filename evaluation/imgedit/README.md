@@ -1737,3 +1737,11 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model spatialedit_16b --phase 
 All 50 responses count toward each mean, including 15 ordering warnings
 for C500 and 10 for A100. The scores were 3.73/5 (0.746) for C500 and
 3.69/5 (0.738) for A100.
+
+### Flex.2 Preview Inpaint on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/flex2_preview_inpaint/README.md) to build the image and select a card. The benchmark uses the same 50 image and instruction pairs and seeds 42 through 91 as A100. RMBG-2.0 selects the background for additions and background changes and the foreground for the remaining edits.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model flex2_preview_inpaint
+```

@@ -28,6 +28,7 @@ def main(
         "dreamshaper_8_inpainting",
         "sdxl_inpainting_0_1",
         "ecomxl_controlnet_inpaint",
+        "flex2_preview_inpaint",
         "benjamin_paine_sd15_inpainting",
         "sdxl_turbo_img2img",
         "kolors_inpainting",
@@ -338,6 +339,7 @@ def main(
             "dreamshaper_8_inpainting",
             "sdxl_inpainting_0_1",
             "ecomxl_controlnet_inpaint",
+            "flex2_preview_inpaint",
             "controlnet_sd15_inpaint",
             "dreamer_sdxl_controlnet_inpaint",
             "controlnet_sd15_instructpix2pix",
@@ -633,6 +635,7 @@ def main(
             "lcm_lora_ssd_1b",
             "sdxl_instructpix2pix_768",
             "ecomxl_controlnet_inpaint",
+            "flex2_preview_inpaint",
             "krea2_outfit_transfer",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
@@ -660,6 +663,7 @@ if __name__ == "__main__":
             "kolors_inpainting": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "sdxl_inpainting_0_1": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "ecomxl_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "flex2_preview_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "controlnet_sd15_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "dreamer_sdxl_controlnet_inpaint": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "controlnet_sd15_tile": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",

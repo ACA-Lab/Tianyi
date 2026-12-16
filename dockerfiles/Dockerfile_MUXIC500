@@ -4941,3 +4941,9 @@ RUN root=/opt/tianyi/stablesr-turbo && mkdir -p "$root" \
         scikit-learn==1.7.2 joblib==1.4.2 threadpoolctl==3.6.0 \
         scikit-image==0.25.2 imageio==2.37.0 tifffile==2025.5.10 lazy-loader==0.4 \
     && rm /tmp/stablesr-turbo.patch /tmp/stablesr-turbo-muxic500.patch
+
+ARG FLEXTOOLS_REVISION=beae587bfab42a25669feeca215adb645bbc8012
+RUN plugin=/opt/tianyi/flex2/flextools && mkdir -p "$plugin" \
+    && source="ComfyUI-FlexTools-$FLEXTOOLS_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/ostris/ComfyUI-FlexTools/tar.gz/$FLEXTOOLS_REVISION" \
+        | tar -xz -C "$plugin" --strip-components=1 "$source/LICENSE" "$source/__init__.py"
