@@ -1642,3 +1642,13 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model unipic2_kontext
 ```
 
 UniPic-2 resizes the longer edge to 512 pixels and rounds the shorter edge to a multiple of 32. It uses seeds 42–91 and the same negative prompt for all edits. ImgEdit Judge scores each edit against the original photograph and instruction. The 50 edits, raw responses and metrics are saved in `outputs/unipic2_kontext/imgedit50_muxic500/`.
+
+### Yahoo Photo Background Generation on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/yahoo_photo_background/README.md) to build the shared image and select a card.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model yahoo_photo_background
+```
+
+The CPU foreground predictor builds a soft background mask for each photo. The inpainting and ControlNet inputs share this mask. Generation uses seeds 42–91. ImgEdit Judge scores each edit against the original photograph and instruction. The 50 edits, raw responses and metrics are saved in `outputs/yahoo_photo_background/imgedit50_muxic500/`.
