@@ -101,6 +101,7 @@ RUNTIMES = {
     "modelscope_text_to_video": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
     "phymotion_causal_forcing": "--vbench-cpu",
+    "potat1": "--vbench-cpu",
     "pyramid_flow_miniflux": "--vbench-cpu",
     "remade_doom_fps": "--vbench-t2v",
     "remade_pixar": "--vbench-cpu",
