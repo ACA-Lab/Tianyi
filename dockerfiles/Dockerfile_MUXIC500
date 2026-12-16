@@ -3989,6 +3989,19 @@ RUN root=/opt/tianyi/motionpro \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/motionpro-openclip.patch \
     && rm /tmp/motionpro-inference.patch /tmp/motionpro-muxic500.patch /tmp/motionpro-openclip.patch
 
+ARG NUNCHAKU031_REV=7b947cd837b77d136df364bf5095da954bf14b57
+ARG NUNCHAKU031_SHA256=cfaa12a675cb856ea32692981944be077ff5bdbcb3ecbd378476212fca054230
+RUN root=/opt/tianyi/nunchaku031 \
+    && curl -fsSL --retry 3 "https://huggingface.co/mit-han-lab/nunchaku/resolve/$NUNCHAKU031_REV/nunchaku-0.3.1%2Btorch2.6-cp310-cp310-linux_x86_64.whl" -o /tmp/nunchaku.whl \
+    && printf '%s  %s\n' "$NUNCHAKU031_SHA256" /tmp/nunchaku.whl | sha256sum -c - \
+    && python3 -c 'from zipfile import ZipFile; import sys; wheel = ZipFile("/tmp/nunchaku.whl"); wheel.extractall(sys.argv[1], [name for name in wheel.namelist() if (name.startswith("nunchaku/") and name.endswith(".py")) or "/licenses/" in name])' "$root" \
+    && cd "$root/nunchaku" \
+    && for module in models models/transformers lora lora/flux; do : > "$module/__init__.py"; done \
+    && echo 'from .models.transformers.transformer_flux import NunchakuFluxTransformer2dModel' > __init__.py \
+    && sed -i -e 's/from \.\.\._C import QuantizedFluxModel/from tianyi.platforms.MUXI_C500.nunchaku_031_flux1_dev.transformer import QuantizedFluxModel/' \
+        -e '/import utils as cutils/d' -e '/cutils.disable_memory_auto_release()/d' models/transformers/transformer_flux.py \
+    && rm /tmp/nunchaku.whl
+
 ARG NUNCHAKU_QWEN_WHEEL_SHA256=8bcb8384698696e46e8acfcb45fb05c9b6b268f523ff14935776e9e4d91bee64
 RUN root=/opt/tianyi/nunchaku-c500 \
     && mkdir -p "$root/deps" \

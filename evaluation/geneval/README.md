@@ -2977,6 +2977,18 @@ mean accuracy across the single-object and two-object categories.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_image_de_turbo
 ```
 
+### Nunchaku 0.3.1 FLUX.1-dev on C500
+
+The [INT4 runner](../../tianyi/platforms/MUXI_C500/nunchaku_031_flux1_dev/README.md)
+generates one 768 × 768 image for each of the first 100 prompts, with device
+seeds 42–141. Both platforms passed 78/80 single-object prompts. C500 passed
+16/20 two-object prompts and A100 passed 17/20. Averaging the two category
+accuracies gives 0.8875 on C500 and 0.9125 on A100.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model nunchaku_031_flux1_dev
+```
+
 ### Nunchaku Qwen-Image INT4 R32 on C500
 
 This run uses the first 100 GenEval prompts and seeds 42–141 with the packed
