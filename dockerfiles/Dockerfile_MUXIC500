@@ -5162,3 +5162,11 @@ RUN root=/opt/tianyi/flashportrait \
 
 COPY --from=llama_vision_build /opt/tianyi/llama-vision /opt/tianyi/llama-vision
 COPY --from=llama_cpu_build /opt/tianyi/llama-cpu /opt/tianyi/llama-cpu
+
+ARG INSTANTX_FLUX_IP_ADAPTER_REVISION=e44c6d889c951cac03ac806991e8d46c9ce1ddba
+RUN root=/opt/tianyi/instantx-flux-ip-adapter \
+    && source="https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter/raw/$INSTANTX_FLUX_IP_ADAPTER_REVISION" \
+    && mkdir -p "$root" \
+    && for file in attention_processor.py infer_flux_ipa_siglip.py pipeline_flux_ipa.py transformer_flux.py; do \
+        curl -fsSL "$source/$file" -o "$root/$file" || exit 1; \
+    done

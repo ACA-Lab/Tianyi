@@ -3817,6 +3817,16 @@ export TIANYI_ASSET_DIR="$PWD/outputs"
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model instantx_sd35_large_ip_adapter
 ```
 
+[InstantX FLUX IP-Adapter on C500](../../tianyi/platforms/MUXI_C500/instantx_flux_ip_adapter/README.md)
+uses the author's mosaic image for each of the first 100 prompts. Both
+platforms used 12 steps, guidance 3.5 and adapter scale 0.7 at 512 × 768.
+The GPU detector scored 15 of 80 single-object images and 1 of 20 two-object
+images correct. The two category accuracies average to **0.11875** on both platforms.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model instantx_flux_ip_adapter
+```
+
 [Proteus v0.1 on C500](../../tianyi/platforms/MUXI_C500/proteus_v0_1/README.md)
 uses the FP16 20-step KDPM2 Ancestral configuration. Set the render node
 and place both lookup tables in `outputs/` as described in the model guide.
