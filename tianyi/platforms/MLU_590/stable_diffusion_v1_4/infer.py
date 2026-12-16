@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from tianyi.models.text_to_image import run_cli
-from tianyi.platforms.MLU_590.sd15_diffusers import generate_pndm, load_pretrained
+from tianyi.platforms.MLU_590.sd15_diffusers import generate_from_noise, load_pretrained
 
 CONFIG = (
     Path(__file__).resolve().parents[3] / "models/stable_diffusion_v1_4/config.json"
@@ -15,6 +15,6 @@ if __name__ == "__main__":
         load_pretrained,
         CONFIG,
         __doc__,
-        generate=generate_pndm,
+        generate=generate_from_noise,
         sampling_overrides={"generator_device": "mlu:0"},
     )
