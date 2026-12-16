@@ -2,11 +2,12 @@
 +++ b/src/flux/math.py
 @@ -14,12 +14,16 @@
 
- def rope(pos: Tensor, dim: int, theta: int) -> Tensor:
+-def rope(pos: Tensor, dim: int, theta: int) -> Tensor:
++def rope(pos: Tensor, dim: int, theta: int, *, on_cpu=True) -> Tensor:
      assert dim % 2 == 0
 +    # CNNL lacks float64 arange, so build the position table on CPU.
 +    target_device = pos.device
-+    if pos.device.type == "mlu":
++    if on_cpu and pos.device.type == "mlu":
 +        pos = pos.cpu()
      scale = torch.arange(0, dim, 2, dtype=torch.float64, device=pos.device) / dim
      omega = 1.0 / (theta**scale)
