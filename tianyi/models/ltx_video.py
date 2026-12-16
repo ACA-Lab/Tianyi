@@ -13,10 +13,11 @@ def save_at_24fps(files, dest):
             copyfile(files[0], dest)
             return
 
-        # ComfyUI rounds the timestamps of 17-frame clips to a 16 kHz clock.
-        if video.average_rate != Fraction(8500, 353) or video.time_base != Fraction(
-            1, 16000
-        ):
+        # ComfyUI rounds frame timestamps to a 16 kHz clock.
+        rounded_rates = {17: Fraction(8500, 353), 121: Fraction(3025, 126)}
+        if video.average_rate != rounded_rates.get(
+            video.frames
+        ) or video.time_base != Fraction(1, 16000):
             raise ValueError(f"Unexpected LTX video rate {video.average_rate}")
 
         tick = Fraction(1, 24)

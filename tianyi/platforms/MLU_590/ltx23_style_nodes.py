@@ -3,11 +3,12 @@
 from functools import wraps
 
 import comfy.model_management as management
-import torch
 from comfy.model_base import LTXAV
-from torch.nn import functional as F
 
 from tianyi.platforms.MLU_590.ltx_ancestral import install_sampler as install_sampler
+from tianyi.platforms.MLU_590.ltx_rms_norm import (
+    install_bf16_rms_norm as install_bf16_rms_norm,
+)
 
 from .tiled_vae_decode import LTXVTiledVAEDecode
 
@@ -48,28 +49,6 @@ def install_weight_budget(reserve=0):
         return load(self, lowvram_model_memory, force_patch_weights)
 
     management.LoadedModel.model_load = load_model
-
-
-def install_bf16_rms_norm():
-    original = F.rms_norm
-
-    @wraps(original)
-    def rms_norm(input, normalized_shape, weight=None, eps=None):
-        if (
-            input.device.type == "mlu"
-            and input.dtype == torch.bfloat16
-            and weight is not None
-            and weight.dtype == input.dtype
-            and eps == 1e-5
-            and tuple(normalized_shape) == (input.shape[-1],)
-        ):
-            # PyTorch 2.6 rounds Q and K to BF16 before applying the weight.
-            x = input.float()
-            inv = torch.rsqrt(x.square().mean(-1, keepdim=True) + eps)
-            return (x * inv).to(input.dtype) * weight
-        return original(input, normalized_shape, weight, eps)
-
-    F.rms_norm = rms_norm
 
 
 def install_av_offload(*, audio_extra=None):
