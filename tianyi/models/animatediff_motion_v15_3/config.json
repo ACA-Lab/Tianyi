@@ -20,7 +20,7 @@
     "revision": "2e8139b1d1269fd8a21deb96ad19455e187692eb",
     "allow_patterns": [
       "config.json",
-      "diffusion_pytorch_model.safetensors"
+      "diffusion_pytorch_model.fp16.safetensors"
     ]
   },
   "vae": {
@@ -31,6 +31,7 @@
       "diffusion_pytorch_model.safetensors"
     ]
   },
+  "motion_variant": "fp16",
   "dtype": "float16",
   "scheduler_options": {
     "beta_schedule": "linear"

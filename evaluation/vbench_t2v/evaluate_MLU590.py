@@ -25,6 +25,7 @@ RUNTIMES = {
     "animatediff_motion_v14": "--vbench-cpu",
     "animatediff_motion_v15": "--vbench-cpu",
     "animatediff_motion_v15_2": "--vbench-cpu",
+    "animatediff_motion_v15_3": "--vbench-cpu",
     "bernini_r_1_3b": "--vbench-t2v",
     "bernini_r_1_3b_diffusers": "--vbench-cpu",
     "boreal_hl_v1": "--vbench-t2v",
