@@ -3617,10 +3617,14 @@ RUN --mount=type=bind,source=shap-e_MLU590.patch,target=/tmp/shap-e.patch \
         /opt/tianyi/qwen-image-group-offload/peft* /opt/tianyi/qwen-image-group-offload/accelerate* "$root/"
 
 RUN --mount=type=bind,source=ideogram4-nf4_MLU590.patch,target=/tmp/ideogram4-nf4_MLU590.patch \
+    --mount=type=bind,source=ideogram4-checkpoints.patch,target=/tmp/ideogram4-checkpoints.patch \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/ideogram4-nf4 && mkdir "$root" \
     && curl -fsSL --retry 3 "https://codeload.github.com/ideogram-oss/ideogram4/tar.gz/$IDEOGRAM4_REVISION" \
         | tar -xz --strip-components=1 -C "$root" --wildcards '*/src' '*/LICENSE.md' \
+    && fp8=/opt/tianyi/ideogram4-fp8 && cp -a "$root" "$fp8" \
+    && patch --fuzz=0 -d "$fp8" -p1 < /tmp/ideogram4-checkpoints.patch \
+    && sed -i 's/^import bitsandbytes as bnb$/bnb = None/' "$fp8/src/ideogram4/quantized_loading.py" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/ideogram4-nf4_MLU590.patch
 
 ARG COMFYUI_QWEN_EDIT_REVISION=1fee8827cb8160c85d96c375413ac590311525dc

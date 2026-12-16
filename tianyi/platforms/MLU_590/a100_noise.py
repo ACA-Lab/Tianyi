@@ -88,7 +88,7 @@ def radius(uniform):
     return np.sqrt(-2 * log)
 
 
-def normal_noise(seed, count, offset=0):
+def normal_noise(seed, count, offset=0, *, positive_radius=False):
     """Return a flat draw and the next cuRAND offset for this generator."""
     if offset % 4 or offset < 0 or count <= 0:
         raise ValueError(
@@ -104,6 +104,9 @@ def normal_noise(seed, count, offset=0):
         offset += 4
         for a, b in ((x, y), (z, w)):
             r = radius(a.astype(np.float32) * scale + scale * 0.5)
+            if positive_radius:
+                # At u=1, Ideogram starts with +0 before applying the angle.
+                np.abs(r, out=r)
             angles = multiply_add(b.astype(np.float32), turn, turn * 0.5)
             for name in ("sin", "cos"):
                 end = min(start + threads, count)
