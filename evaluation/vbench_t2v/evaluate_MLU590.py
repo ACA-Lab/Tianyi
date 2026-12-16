@@ -67,6 +67,7 @@ RUNTIMES = {
     "joyai_echo_surgical": "--vbench-t2v",
     "kairos_pretrained_480p": "--vbench-cpu",
     "kairos_robot_distilled_480p": "--vbench-t2v-native-warp",
+    "kool_cogvideox_2b": "--vbench-t2v",
     "krea_realtime_video_fp8": "--vbench-t2v-native-amt",
     "long_animatediff": "--vbench-cpu",
     "longcat_video": "--vbench-t2v-clip",

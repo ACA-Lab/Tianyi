@@ -25,12 +25,14 @@ def build(directory):
     if "A100" not in torch.cuda.get_device_name():
         raise RuntimeError("Build these tables on an A100 with CUDA 12.4.")
     directory.mkdir(parents=True, exist_ok=True)
-    # SD 1.5 uses 160 frequencies for its 320-channel timestep embedding.
-    index = torch.arange(160, device="cuda", dtype=torch.float32)
-    frequencies = torch.exp((-math.log(10000) * index) / 160)
-    path = directory / "freq320.f32"
-    path.write_bytes(frequencies.cpu().numpy().tobytes())
-    print(path)
+    # SD 1.5 and KoolCogVideoX use different timestep embedding widths.
+    for width in (320, 1920):
+        half = width // 2
+        index = torch.arange(half, device="cuda", dtype=torch.float32)
+        frequencies = torch.exp((-math.log(10000) * index) / half)
+        path = directory / f"freq{width}.f32"
+        path.write_bytes(frequencies.cpu().numpy().tobytes())
+        print(path)
 
     mantissa = torch.arange(1 << 23, device="cuda", dtype=torch.int32)
     for name, expected in DIGESTS.items():
