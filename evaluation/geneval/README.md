@@ -2106,6 +2106,15 @@ The mean category accuracy was **0.85** on A100 and C500.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model bonsai_image_binary_4b_gemlite
 ```
 
+[Bonsai Image Binary 4B with native GemLite](../../tianyi/platforms/MUXI_C500/bonsai_image_binary_4b_native_gemlite/README.md)
+runs the 1-bit transformer with MetaX Triton. With the first 100 prompts
+and CPU seeds 42–141, the CPU detector accepted 80/80 single-object and
+14/20 two-object images on both A100 and C500. Both scored **0.85**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model bonsai_image_binary_4b_native_gemlite
+```
+
 [Bonsai Image Ternary 4B](../../tianyi/platforms/MUXI_C500/bonsai_image_ternary_4b_gemlite/README.md)
 uses the first 100 prompts and CPU seeds 42–141. The detector runs on C500.
 Both platforms passed 79/80 single-object prompts and 14/20 two-object
