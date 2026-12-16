@@ -39,6 +39,15 @@ python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_video_diffusio
 python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model vdo_svd_xt_1_1
 ```
 
+[SVD-XT 1.1 TensorRT export on C500](../../tianyi/platforms/MUXI_C500/stable_video_diffusion_xt_tensorrt/README.md)
+uses only the 15 condition images. Each video has 25 frames at 10 fps.
+The CPU mean over ten dimensions was **0.773247** on C500. A100 scored
+**0.774963**.
+
+```sh
+python3 -m evaluation.vbench_i2v.evaluate_MUXIC500 --model stable_video_diffusion_xt_tensorrt
+```
+
 ABot-World 0.5B LF generates 21 frames for each of the 15 image and prompt pairs. Both platforms score the ten VBench-I2V dimensions on GPU with TF32 disabled. [ABot-World inference](../../tianyi/platforms/MUXI_C500/abot_world_0_5b_lf/README.md)
 
 ```sh

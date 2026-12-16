@@ -112,6 +112,7 @@ def main():
             "turbowan22_a14b_i2v",
             "stable_video_diffusion_img2vid",
             "stable_video_diffusion_xt",
+            "stable_video_diffusion_xt_tensorrt",
             "storymem",
             "thudm_cogvideox_5b_i2v",
             "vace_wan21_1_3b_preview",
@@ -193,6 +194,7 @@ def main():
             "wan21_fusionx_vace_q6_k": 49,
             "wan21_i2v_fusionx_q6_k": 121,
             "wan21_lightx2v_720p_step_cfg_distill": 9,
+            "stable_video_diffusion_xt_tensorrt": 25,
             "wan22_sprite_animation": 25,
             "remade_muscle": 33,
         }.get(args.model)
@@ -245,6 +247,7 @@ def main():
         "self_forcing_21_i2v_f16",
         "singularity_ltx23_omnicine",
         "stable_animator",
+        "stable_video_diffusion_xt_tensorrt",
         "turbowan22_a14b_i2v",
         "skyreels_v1_hunyuan_i2v",
         "skyreels_v2_i2v_1_3b_540p_native",
@@ -296,7 +299,7 @@ def main():
             env=env,
             check=True,
         )
-    if args.model == "remade_cakeify":
+    if args.model in ("remade_cakeify", "stable_video_diffusion_xt_tensorrt"):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     subprocess.run(
         [
