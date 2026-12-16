@@ -4471,3 +4471,34 @@ two objects, giving a mean of 0.60625 across the two groups.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model evt_v4_preview
 ```
+
+### Krea 2 Raw on C500
+
+The [Raw checkpoint](../../tianyi/platforms/MUXI_C500/krea_2_raw/README.md)
+uses BF16 throughout, including VAE decoding. The evaluator runs 52 steps
+at 1024 × 1024 with guidance 3.5, an empty negative prompt and CPU seeds
+42–141. It scores the first 100 prompts on the CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_raw
+```
+
+The original A100 entry uses a 512 × 512 FP16 preset. To compare at the
+same resolution and precision, run the Raw module in the A100 image with
+the same requests and score the images with the same CPU detector.
+
+```sh
+export TIANYI_OUTPUT_DIR="$PWD/outputs/krea_2_raw/geneval100_a100_raw"
+mkdir -p "$TIANYI_OUTPUT_DIR"
+python3 - <<'PY'
+import os
+from pathlib import Path
+from evaluation.geneval.evaluate import load_prompts, write_requests
+
+write_requests(Path(os.environ["TIANYI_OUTPUT_DIR"]), load_prompts(100))
+PY
+bash scripts/run_a100.sh a100-cu124-diffusers039-tr581 python \
+  -m tianyi.platforms.MUXI_C500.krea_2_raw.infer --requests /outputs/requests.jsonl
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model krea_2_raw \
+  --score-only --output-dir "$TIANYI_OUTPUT_DIR"
+```

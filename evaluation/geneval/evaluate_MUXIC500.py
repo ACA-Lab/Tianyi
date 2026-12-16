@@ -681,6 +681,7 @@ def main():
             "kandinsky_2_2_prior",
             "krea_2_blue_eye_samurai",
             "krea_2_m87",
+            "krea_2_raw",
             "krea_2_realism_lora",
             "krea_2_realism_v2",
             "krea_2_retroanime",
