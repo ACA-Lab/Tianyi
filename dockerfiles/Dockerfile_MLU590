@@ -5065,3 +5065,17 @@ RUN . /tmp/model-sources.env \
         accelerate==0.26.1 huggingface-hub==0.25.2 peft==0.13.2 timm==0.9.16 \
     && ln -s /opt/tianyi/dexined/deps/diffusers* /opt/tianyi/phymotion/deps/transformers* \
         /opt/tianyi/phymotion/deps/tokenizers* /opt/tianyi/ltx/numpy* "$root/"
+
+ARG SEG_ROOM_REVISION=ba749e75940f6f90a123e8b0824fbd1fd2ab1379
+RUN root=/opt/tianyi/seg-room && mkdir -p "$root" \
+    && source="https://huggingface.co/spaces/controlnet-interior-design/controlnet-seg/resolve/$SEG_ROOM_REVISION" \
+    && for file in README.md colors.py helpers.py stable_diffusion_controlnet_inpaint_img2img.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && curl -fsSL --retry 3 https://raw.githubusercontent.com/huggingface/diffusers/v0.15.0/src/diffusers/schedulers/scheduling_unipc_multistep.py \
+        -o "$root/room_unipc.py" \
+    && echo "fa447f4da6ae6a0877c1f9d52fc17f3e0ab5f2060ed13787f71ae76afdfd879b  $root/room_unipc.py" | sha256sum -c - \
+    && sed -i 's/^from \.\.configuration_utils/from diffusers.configuration_utils/;s/^from \.scheduling_utils/from diffusers.schedulers.scheduling_utils/' "$root/room_unipc.py" \
+    && sed -i '/^    PIL_INTERPOLATION,$/d; /^    randn_tensor,$/d; /^from diffusers.utils import (/i from diffusers.utils.torch_utils import randn_tensor' \
+        "$root/stable_diffusion_controlnet_inpaint_img2img.py" \
+    && sed -i 's/PIL_INTERPOLATION\["lanczos"\]/PIL.Image.Resampling.LANCZOS/g' "$root/stable_diffusion_controlnet_inpaint_img2img.py"

@@ -2948,6 +2948,14 @@ case "${1:-}" in
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0)
         shift
         ;;
+    --controlnet-seg-room)
+        runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
+            --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e TIANYI_IMGEDIT_451=1
+            -e PYTHONPATH=/opt/tianyi/seg-room:/opt/tianyi/flux2:/workspace)
+        shift
+        ;;
     --genfocus)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit
             --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr

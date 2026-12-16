@@ -17,7 +17,7 @@ from transformers import AutoImageProcessor, UperNetForSemanticSegmentation
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda", scheduler=UniPCMultistepScheduler):
     controlnet = ControlNetModel.from_pretrained(
         snapshot_download(**config["controlnet"]), torch_dtype=torch.float16
     )
@@ -27,17 +27,18 @@ def load_pipeline(config):
         safety_checker=None,
         torch_dtype=torch.float16,
     )
-    pipe.scheduler = UniPCMultistepScheduler.from_config(pipe.scheduler.config)
-    pipe.enable_xformers_memory_efficient_attention()
+    pipe.scheduler = scheduler.from_config(pipe.scheduler.config)
+    if device == "cuda":
+        pipe.enable_xformers_memory_efficient_attention()
     segmentation = snapshot_download(**config["segmentation"])
     processor = AutoImageProcessor.from_pretrained(segmentation)
     segmenter = UperNetForSemanticSegmentation.from_pretrained(segmentation)
 
-    return pipe.to("cuda"), processor, segmenter
+    return pipe.to(device), processor, segmenter
 
 
 @torch.inference_mode()
-def edit(pipeline, request, sampling):
+def edit(pipeline, request, sampling, *, generator_device="cuda"):
     pipe, processor, segmenter = pipeline
     with Image.open(request["image"]) as source:
         image = source.convert("RGB").resize((512, 512))
@@ -55,7 +56,9 @@ def edit(pipeline, request, sampling):
         image=image,
         mask_image=mask,
         controlnet_conditioning_image=control,
-        generator=[torch.Generator(device="cuda").manual_seed(request["seed"])],
+        generator=[
+            torch.Generator(device=generator_device).manual_seed(request["seed"])
+        ],
         **sampling,
     ).images[0]
     output = Path(request["output"])
