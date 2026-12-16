@@ -1574,6 +1574,10 @@ RUN mkdir -p /opt/tianyi/segmoe \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/segmind/segmoe/tar.gz/$SEGMOE_REVISION" \
         | tar -xz --strip-components=1 -C /opt/tianyi/segmoe --wildcards '*/segmoe' '*/LICENSE'
 
+# The original CompVis training checkpoint contains a Lightning callback.
+RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/lightning19 \
+        pytorch-lightning==1.9.5 torchmetrics==0.11.4 lightning-utilities==0.10.1
+
 ARG MIN_DALLE_REVISION=73621fb280b42f1b3aa05786447ddfbf09dada33
 ARG MIN_DALLE_FLAX_REVISION=296723747d872cecb2828a8e2ce7cd720101533a
 RUN root=/opt/tianyi/min-dalle && mkdir -p "$root/flax-source" \

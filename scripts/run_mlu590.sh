@@ -872,6 +872,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/cosmos-predict2:/opt/tianyi/qwen-pruning:/workspace)
         shift
         ;;
+    --sd-v1-4-original)
+        runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=4
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/lightning19:/opt/tianyi/diffusers039-text:/opt/tianyi/pid/deps:/opt/tianyi/imontage/deps:/workspace)
+        shift
+        ;;
     --sdxl-lora039|--sdxl-lora039-no-tf32|--diffusers039-no-tf32|--emi)
         runtime=(--network host --device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e OMP_NUM_THREADS=4
