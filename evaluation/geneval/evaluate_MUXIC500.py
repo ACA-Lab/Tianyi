@@ -308,6 +308,7 @@ def main():
             "gguf_org_flux2_dev_iq4_nl",
             "flux_synthetic_anime",
             "boreal_flux_dev",
+            "enna_sketch_style",
             "sd35_chinese_line_art",
             "openfree_flux_president_yoon",
             "shakker_awportrait_cn2",
@@ -843,6 +844,7 @@ def evaluate(
     env["TIANYI_MUXI_PYTHONPATH"] = "/opt/tianyi/geneval"
     if model in (
         "all_in_one_pixel_model",
+        "enna_sketch_style",
         "nunchaku_sdxl",
         "pattern_diffusion",
         "shakker_flux_logo_design",
