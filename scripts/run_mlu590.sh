@@ -4131,7 +4131,7 @@ case "${1:-}" in
             -e PYTHONPATH="/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:$comfy_root:/workspace")
         shift
         ;;
-    --comfy-037|--comfy-ltx-transition|--fluffy-kontext)
+    --comfy-037|--comfy-ltx-transition|--fluffy-kontext|--z-image-turbo-aio)
         comfy_root=/opt/ComfyUI-0.37
         if [ "$1" = --fluffy-kontext ]; then
             comfy_root=/opt/tianyi/fluffy-kontext
@@ -4141,6 +4141,9 @@ case "${1:-}" in
             -e TIANYI_COMFY_ROOT="$comfy_root" -e OMP_NUM_THREADS=4
             -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=1
             -e PYTHONPATH="/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:$comfy_root:/workspace")
+        if [ "$1" = --z-image-turbo-aio ]; then
+            runtime+=(-e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
+        fi
         shift
         ;;
     --comfy-ltx098)

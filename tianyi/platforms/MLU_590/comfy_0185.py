@@ -1,4 +1,4 @@
-"""Execute text-to-image graphs in the pinned ComfyUI 0.18.5 runtime."""
+"""Execute text-to-image graphs with the local ComfyUI executor."""
 
 import asyncio
 import json
@@ -60,11 +60,14 @@ def generate(
         )
     asyncio.run(nodes.init_extra_nodes(init_custom_nodes=False, init_api_nodes=False))
     configure()
-    executor = execution.PromptExecutor(LocalServer(), cache_args={"ram": 16.0})
+    cache_args = {"lru": 0, "ram": 16.0, "ram_inactive": 0.0}
+    executor = execution.PromptExecutor(LocalServer(), cache_args=cache_args)
+    seed_nodes = (seed_node,) if isinstance(seed_node, str) else seed_node
     for index, request in enumerate(requests):
         prefix = f"image-{index:05d}"
         graph[prompt_node]["inputs"]["text"] = request["prompt"]
-        graph[seed_node]["inputs"]["seed"] = request["seed"]
+        for node in seed_nodes:
+            graph[node]["inputs"]["seed"] = request["seed"]
         graph[save_node]["inputs"]["filename_prefix"] = prefix
         executor.execute(graph, prefix, {}, [save_node])
         torch.mlu.synchronize()
