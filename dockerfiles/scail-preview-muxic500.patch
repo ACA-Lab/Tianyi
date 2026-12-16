@@ -1,0 +1,29 @@
+--- a/wan/modules/clip.py
++++ b/wan/modules/clip.py
+@@ -12 +12 @@
+-from .attention import flash_attention
++from .maca_attention import flash_attention
+--- a/wan/modules/model_scail.py
++++ b/wan/modules/model_scail.py
+@@ -11 +11 @@
+-from .attention import flash_attention
++from .maca_attention import flash_attention
+--- a/wan/modules/t5.py
++++ b/wan/modules/t5.py
+@@ -480 +480 @@
+-        device=torch.cuda.current_device(),
++        device=torch.device("cuda"),
+--- a/wan/utils/lowmem_checkpoint.py
++++ b/wan/utils/lowmem_checkpoint.py
+@@ -9 +9,5 @@
+-        return factory()
++        from accelerate import init_empty_weights
++
++        with init_empty_weights(include_buffers=False):
++            module = factory()
++        return module.to_empty(device="cpu")
+--- a/generate.py
++++ b/generate.py
+@@ -258,0 +259,2 @@
++    torch.backends.cuda.matmul.allow_tf32 = False
++    torch.set_float32_matmul_precision("highest")

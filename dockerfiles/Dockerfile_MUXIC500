@@ -4851,3 +4851,15 @@ RUN root=/opt/tianyi/direct3d-s2 && mkdir -p "$root" \
     && cp /opt/tianyi/triposf/torch-sparse.LICENSE "$root/" \
     && ln -s /opt/tianyi/actionmesh/deps/omegaconf /opt/tianyi/actionmesh/deps/antlr4 "$root/" \
     && rm -r /tmp/direct3d-s2 /tmp/direct3d-s2-inference.patch
+
+ARG SCAIL_PREVIEW_REVISION=518074fbe8838eeda05b7a72462eac2c089feec2
+COPY scail-preview-inference.patch scail-preview-muxic500.patch /tmp/
+RUN root=/opt/tianyi/scail-preview && mkdir -p "$root" \
+    && source="SCAIL-$SCAIL_PREVIEW_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/zai-org/SCAIL/tar.gz/$SCAIL_PREVIEW_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/LICENSE.txt" "$source/generate.py" "$source/convert.py" "$source/configs" "$source/wan" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/scail-preview-inference.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/scail-preview-muxic500.patch \
+    && rm /tmp/scail-preview-inference.patch /tmp/scail-preview-muxic500.patch
+COPY scail-preview-attention.py /opt/tianyi/scail-preview/wan/modules/maca_attention.py
