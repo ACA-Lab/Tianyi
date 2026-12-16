@@ -4201,3 +4201,13 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_ghibli
 ```
 
 C500 scored 0.81875 and A100 scored 0.81250 with 20 FlowMatch Euler steps and guidance 3.5.
+
+### FLUX Film Foto on MetaX C500
+
+Follow the [model setup](../../tianyi/platforms/MUXI_C500/flux_film_foto/README.md) to build the shared image and select a card. The default evaluation uses the first 100 GenEval prompts with seeds 42–141 and scores the images on CPU.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_film_foto
+```
+
+With 20 FlowMatch Euler steps and guidance 3.5, C500 scored 0.81250 and A100 scored 0.77500.

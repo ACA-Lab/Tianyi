@@ -324,6 +324,7 @@ def main():
             "flux_synthetic_anime",
             "boreal_flux_dev",
             "frosting_lane_flux",
+            "flux_film_foto",
             "openfree_flux_ghibli",
             "enna_sketch_style",
             "cgi_animation",
