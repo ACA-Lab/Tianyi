@@ -137,6 +137,7 @@ def main():
             "ghibli_characters_flux_lora",
             "ghibli_diffusion",
             "glif_how2draw",
+            "goofyai_3d_render_style_xl",
             "elden_ring_diffusion",
             "archer_diffusion",
             "arcane_diffusion",
