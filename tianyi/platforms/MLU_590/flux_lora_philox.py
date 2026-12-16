@@ -10,7 +10,7 @@ from tianyi.platforms.MLU_590.cuda_numpy_noise import normal_noise
 from tianyi.platforms.MLU_590.sd15_diffusers import prepare_runtime
 
 
-def load_pipeline(config, *, prepare_pipeline):
+def load_pipeline(config, *, prepare_pipeline=None):
     prepare_runtime()
 
     import peft.tuners.lora.model as lora_model
