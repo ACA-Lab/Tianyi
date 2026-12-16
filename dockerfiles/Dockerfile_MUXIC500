@@ -5090,3 +5090,23 @@ RUN root=/opt/tianyi/merlin && mkdir -p "$root" \
     && rm /tmp/merlin-contrastive.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         nltk==3.9.1 joblib==1.5.3 click==8.1.8 regex==2025.9.18
+
+ARG MATRIX_GAME_REVISION=51913b2bfa78a6d54de912b8348b1d318f4d36e2
+COPY matrix-game-a100.patch matrix-game-muxic500.patch /tmp/
+RUN root=/opt/tianyi/matrix-game && mkdir -p "$root" \
+    && source="Matrix-Game-$MATRIX_GAME_REVISION/Matrix-Game-1" \
+    && idm="$source/GameWorldScore/GameWorld/third_party/IDM" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/SkyworkAI/Matrix-Game/tar.gz/$MATRIX_GAME_REVISION" \
+        | tar xz -C "$root" --strip-components=2 "$source/NOTICE" "$source/matrixgame" \
+            "$source/config.py" "$source/parallel_infer.py" "$source/tools/visualize.py" \
+            "$source/GameWorldScore/LICENSE" "$idm/__init__.py" "$idm/IDM_bench.py" "$idm/lib" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/SkyworkAI/Matrix-Game/$MATRIX_GAME_REVISION/LICENSE" -o "$root/LICENSE" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/matrix-game-a100.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/matrix-game-muxic500.patch \
+    && rm /tmp/matrix-game-a100.patch /tmp/matrix-game-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.32.2 transformers==4.47.1 tokenizers==0.21.4 peft==0.14.0 accelerate==1.13.0 \
+        loguru==0.7.2 ftfy==6.3.1 wcwidth==0.2.13 einops==0.8.1 sentencepiece==0.2.0 \
+        imageio==2.37.4 imageio-ffmpeg==0.6.0 opencv-python-headless==4.9.0.80 numpy==1.26.4 \
+        gym==0.26.2 gym3==0.3.3 gym_notices==0.0.8 attrs==26.1.0 cffi==2.1.1 pycparser==3.11 \
+        cloudpickle==3.1.2 scikit-learn==1.7.2 scipy==1.15.3 joblib==1.5.3 threadpoolctl==3.6.0

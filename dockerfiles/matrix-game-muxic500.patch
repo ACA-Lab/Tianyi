@@ -1,0 +1,19 @@
+--- a/parallel_infer.py
++++ b/parallel_infer.py
+@@ -175,3 +175,3 @@
+
+-        if 1 or args.ulysses_degree > 1 or args.ring_degree > 1:
++        if args.ulysses_degree > 1 or args.ring_degree > 1:
+             assert xfuser is not None, "Ulysses Attention and Ring Attention requires xfuser package."
+--- a/matrixgame/model_variants/matrixgame_dit_src/motion_module.py
++++ b/matrixgame/model_variants/matrixgame_dit_src/motion_module.py
+@@ -13,3 +13,2 @@
+
+-from xfuser.core.long_ctx_attention import xFuserLongContextAttention
+ import torch.distributed as dist
+@@ -167,3 +166,4 @@
+         # self.unpatchify_channels = unpatchify_channels # 16 VAE.config.latent_channels * patch_size ** 2
+-        if dist.get_world_size() > 1:
++        if dist.is_initialized() and dist.get_world_size() > 1:
++            from xfuser.core.long_ctx_attention import xFuserLongContextAttention
+             self.hybrid_seq_parallel_attn = xFuserLongContextAttention()
