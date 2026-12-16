@@ -99,15 +99,16 @@ def install_bf16_rms_norm():
     F.rms_norm = rms_norm
 
 
-def install_av_offload():
+def install_av_offload(*, audio_extra=None):
     load = management.LoadedModel.model_load
     load_many = management.load_models_gpu
     denoiser = None
-    audio_bytes = 855846912
+    audio_extra = audio_extra or {}
+    clip = 0
 
     @wraps(load)
     def load_model(self, lowvram_model_memory=0, force_patch_weights=False):
-        nonlocal denoiser, audio_bytes
+        nonlocal denoiser, clip
         kind = type(self.model.model).__name__
         if isinstance(self.model.model, LTXAV):
             # The first prompt has more room before either decoder runs.
@@ -116,9 +117,13 @@ def install_av_offload():
             lowvram_model_memory = round(limit_mib * 1024**2) - denoiser.loaded_size()
         elif denoiser is not None and kind in ("AudioVAE", "VideoVAE"):
             # ComfyUI stops after freeing strictly more than the requested bytes.
-            size = audio_bytes if kind == "AudioVAE" else 1527267328
+            extra = audio_extra.get(clip, 0)
+            if kind == "AudioVAE":
+                size = (855846912 if clip == 0 else 704815104) + extra
+            else:
+                size = 1527267328 - extra
+                clip += 1
             denoiser.partially_unload(denoiser.offload_device, size - 1)
-            audio_bytes = 704815104
         return load(self, lowvram_model_memory, force_patch_weights)
 
     @wraps(load_many)
