@@ -2,7 +2,11 @@
 +++ b/comfy/ldm/lightricks/vae/causal_video_autoencoder.py
 @@ -5,0 +6 @@
 +import os
-@@ -274 +275,5 @@
+@@ -273,2 +274,9 @@
++                elif sample.device.type == "mlu" and os.environ.get("TIANYI_MLU_SULPHUR_I2V") == "1":
++                    plane = last_channel.clone(memory_format=torch.contiguous_format)
++                    repeated_last_channel = plane.repeat(1, copies, 1, 1, 1)
+                 elif sample.device.type == "mlu" and copies > 0:
 -                    repeated_last_channel = torch.cat((last_channel,) * copies, dim=1).contiguous()
 +                    repeated_last_channel = torch.cat((last_channel,) * copies, dim=1)
 +                    if os.environ.get("TIANYI_MLU_LTX09") == "1":

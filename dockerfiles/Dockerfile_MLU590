@@ -5251,6 +5251,24 @@ RUN --mount=type=bind,source=ic-custom-cpu-decode.patch,target=/tmp/ic-custom.pa
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         omegaconf==2.3.1 antlr4-python3-runtime==4.9.3 PyYAML==6.0.3
 
+RUN root=/opt/tianyi/sulphur-i2v && nodes="$root/custom_nodes" \
+    && mkdir -p "$nodes/logic" "$nodes/art" "$nodes/sage_kj/nodes" \
+    && curl -fsSL https://cdn.comfy.org/angelbottomless/comfyui-logicutils/1.7.2/node.zip -o /tmp/logic.zip \
+    && curl -fsSL https://cdn.comfy.org/protogaia/comfyui-art-venture/1.1.3/node.zip -o /tmp/art.zip \
+    && echo '26541f5b0c49e357dfcb6b5ef63c85cb879ac70b85d1035a2e3ee884c702912a  /tmp/logic.zip' | sha256sum -c - \
+    && echo '1df0fa1bcf4dd60007bce6dbe4fce79ffed39da302451958fb0546843739d9d0  /tmp/art.zip' | sha256sum -c - \
+    && "$MLU_PYTHON" -m zipfile -e /tmp/logic.zip /tmp/logicutils \
+    && "$MLU_PYTHON" -m zipfile -e /tmp/art.zip /tmp/artventure \
+    && cd /tmp/logicutils && cp --parents io_node.py autonode.py imgio/converter.py imgio/__init__.py pyproject.toml README.md "$nodes/logic" \
+    && cd /tmp/artventure && cp --parents modules/utility_nodes.py modules/utils.py modules/logger.py LICENSE "$nodes/art" \
+    && touch "$nodes/art/modules/__init__.py" "$nodes/sage_kj/nodes/__init__.py" \
+    && printf '%s\n' 'from .io_node import ResizeImageResolution' 'NODE_CLASS_MAPPINGS = {"ResizeImageResolution": ResizeImageResolution}' > "$nodes/logic/__init__.py" \
+    && printf '%s\n' 'from .modules.utility_nodes import UtilImageScaleDownBy' 'NODE_CLASS_MAPPINGS = {"ImageScaleDownBy": UtilImageScaleDownBy}' > "$nodes/art/__init__.py" \
+    && kj=/opt/tianyi/ltx097-controls/KJNodes \
+    && cp "$kj/nodes/model_optimization_nodes.py" "$nodes/sage_kj/nodes/" && cp "$kj/LICENSE" "$nodes/sage_kj/" \
+    && printf '%s\n' 'from .nodes.model_optimization_nodes import PathchSageAttentionKJ' 'NODE_CLASS_MAPPINGS = {"PathchSageAttentionKJ": PathchSageAttentionKJ}' > "$nodes/sage_kj/__init__.py" \
+    && cd / && rm -rf /tmp/logicutils /tmp/artventure /tmp/logic.zip /tmp/art.zip
+
 RUN --mount=type=bind,source=nova_noise_MLU590.cpp,target=/tmp/nova_noise.cpp \
     g++ -std=c++20 -O3 -ffp-contract=off -mfma -fno-math-errno -shared -fPIC \
         /tmp/nova_noise.cpp -o /opt/tianyi/ursa/nova_noise.so
