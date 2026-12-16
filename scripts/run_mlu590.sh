@@ -183,7 +183,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/xverse:/opt/tianyi/xverse/deps:/workspace)
         shift
         ;;
-    --qwen-book-flatten)
+    --boreal-qwen|--qwen-book-flatten)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false
             -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
