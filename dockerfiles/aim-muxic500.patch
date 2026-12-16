@@ -1,0 +1,26 @@
+--- a/models/stage2/block.py
++++ b/models/stage2/block.py
+@@ -10 +10 @@
+-from mamba_ssm.ops.triton.layer_norm import RMSNorm, layer_norm_fn
++from tianyi.platforms.MUXI_C500.aim_base.mamba import RMSNorm, layer_norm_fn
+--- a/models/stage2/mixer_seq_simple.py
++++ b/models/stage2/mixer_seq_simple.py
+@@ -16,6 +16,2 @@
+-from mamba_ssm.models.config_mamba import MambaConfig
+-from mamba_ssm.modules.mamba_simple import Mamba
+-from mamba_ssm.modules.mamba2 import Mamba2
+-from mamba_ssm.modules.mha import MHA
+-from mamba_ssm.modules.mlp import GatedMLP
+-from mamba_ssm.utils.hf import load_config_hf, load_state_dict_hf
++from .config_mamba import MambaConfig
++from tianyi.platforms.MUXI_C500.aim_base.mamba import Mamba2, RMSNorm, layer_norm_fn
+@@ -25,6 +20,0 @@
+-
+-try:
+-    from mamba_ssm.ops.triton.layer_norm import RMSNorm, layer_norm_fn, rms_norm_fn
+-except ImportError:
+-    RMSNorm, layer_norm_fn, rms_norm_fn = None, None, None
+-
+@@ -297 +287 @@
+-            if layer_norm_fn is None or rms_norm_fn is None:
++            if layer_norm_fn is None:

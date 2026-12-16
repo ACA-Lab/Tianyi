@@ -4410,3 +4410,12 @@ COPY clip-resize-muxic500.cpp /tmp/
 RUN g++ -std=c++17 -O3 -fPIC -shared -fopenmp -mfma -ffp-contract=off \
     /tmp/clip-resize-muxic500.cpp -o /opt/tianyi/clip-resize.so \
     && rm /tmp/clip-resize-muxic500.cpp
+
+COPY model-sources.env aim-muxic500.cpp aim-muxic500.patch /tmp/
+RUN . /tmp/model-sources.env \
+    && root=/opt/tianyi/aim && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/hp-l33/AiM/tar.gz/$AIM_REVISION" -o /tmp/aim.tgz \
+    && tar -xzf /tmp/aim.tgz --strip-components=1 -C "$root" --wildcards '*/models' '*/util' '*/LICENSE' \
+    && patch -d "$root" -p1 < /tmp/aim-muxic500.patch \
+    && g++ -std=c++17 -O3 -fPIC -shared -mavx2 -ffp-contract=off -fopenmp /tmp/aim-muxic500.cpp -o /opt/tianyi/aim.so \
+    && rm /tmp/aim.tgz /tmp/aim-muxic500.cpp /tmp/aim-muxic500.patch /tmp/model-sources.env
