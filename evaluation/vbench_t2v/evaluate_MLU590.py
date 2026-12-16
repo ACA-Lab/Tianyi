@@ -126,6 +126,7 @@ RUNTIMES = {
     "stepvideo_t2v": "--vbench-cpu",
     "text2video_zero_arcane": "--vbench-cpu",
     "text2video_zero_avatar": "--vbench-cpu",
+    "text2video_zero_gta5": "--vbench-cpu",
     "thudm_cogvideox_2b": "--vbench-cpu",
     "transpixar": "--vbench-cpu",
     "tuneavideko_disney": "--vbench-cpu",

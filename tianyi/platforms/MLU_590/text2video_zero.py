@@ -62,7 +62,7 @@ def draw_latents(shape, *, generator, device, dtype):
     return torch.from_numpy(noise.astype("float16")).reshape(shape).to(device)
 
 
-def generate(model, description, *, a100_noise=False):
+def generate(model, description, *, a100_noise=False, prepare=None):
     requests = read_requests(description)
     for optional in ("deepspeed", "transformer_engine", "xformers", "flash_attn"):
         sys.modules[optional] = None
@@ -102,6 +102,8 @@ def generate(model, description, *, a100_noise=False):
         feature_extractor=None,
     ).to("mlu:0")
     install_motion_warp()
+    if prepare is not None:
+        prepare(pipe)
     if a100_noise:
         from diffusers.pipelines.text_to_video_synthesis import (
             pipeline_text_to_video_zero,
