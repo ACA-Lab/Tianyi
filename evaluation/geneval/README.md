@@ -3478,6 +3478,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model tryonlabs_flux_outfit_ge
 
 ### Shakker FLUX Children Simple Sketch on MetaX C500
 
+[SD 3.5 Large TensorRT export on C500](../../tianyi/platforms/MUXI_C500/sd35_large_tensorrt/README.md)
+uses the CPU detector on 100 images. C500 scored 79/80 single-object and
+18/20 two-object prompts for **0.94375** mean category accuracy. A100
+scored 80/80 and 17/20 for **0.92500**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model sd35_large_tensorrt
+```
+
 [SDXL Turbo TensorRT export on C500](../../tianyi/platforms/MUXI_C500/sdxl_turbo_tensorrt/README.md)
 uses the CPU detector on 100 images. C500 scored 79/80 single-object and
 16/20 two-object prompts for **0.89375** mean category accuracy. A100

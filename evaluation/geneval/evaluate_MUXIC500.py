@@ -153,6 +153,7 @@ def main():
             "flux_white_background",
             "sdxl_tensorrt",
             "sdxl_turbo_tensorrt",
+            "sd35_large_tensorrt",
             "anireal",
             "iconsmi_app_icons",
             "flux_seamless_texture",
@@ -846,7 +847,7 @@ def evaluate(
         "z_image_turbo_aio",
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
-    elif model in ("proteus_v0_1", "sdxl_turbo_tensorrt"):
+    elif model in ("proteus_v0_1", "sdxl_turbo_tensorrt", "sd35_large_tensorrt"):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (

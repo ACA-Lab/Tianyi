@@ -8,6 +8,7 @@ import torch.nn.functional as F
 from onnx import TensorProto, helper, numpy_helper
 
 DTYPES = {
+    TensorProto.BFLOAT16: torch.bfloat16,
     TensorProto.FLOAT: torch.float32,
     TensorProto.FLOAT16: torch.float16,
     TensorProto.INT64: torch.int64,
@@ -124,6 +125,8 @@ def compute(op, attrs, x, *args):
 
 
 class Graph:
+    compute = staticmethod(compute)
+
     def __init__(self, path, extra_outputs=()):
         graph = onnx.load(path, load_external_data=False).graph
         self.outputs = {out.name for out in graph.output} | set(extra_outputs)
@@ -156,7 +159,7 @@ class Graph:
         for name, dtype in self.inputs.items():
             values[name] = inputs[name].to(dtype)
         for op, attrs, names, output, drop in self.nodes:
-            values[output] = compute(op, attrs, *(values[name] for name in names))
+            values[output] = self.compute(op, attrs, *(values[name] for name in names))
             for name in drop:
                 del values[name]
         return {name: values[name] for name in self.outputs}
