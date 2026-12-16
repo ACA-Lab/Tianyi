@@ -436,6 +436,7 @@ def main():
             "min_illust_background_diffusion",
             "mitsua_diffusion_cc0",
             "mitsua_diffusion_one",
+            "mosaic_art",
             "mrfakename_z_image_turbo",
             "multimodalart_flux_tarot",
             "multimodalart_product_design",

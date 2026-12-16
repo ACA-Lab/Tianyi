@@ -3948,3 +3948,14 @@ Mean category accuracy was 0.53125 on C500 and 0.54375 on A100.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model lego_minifig_xl
 ```
+
+### MosaicArt on MetaX C500
+
+[MosaicArt](../../tianyi/platforms/MUXI_C500/mosaic_art/README.md)
+generates one 512 × 512 image per prompt with 50 DDIM steps and a CPU
+generator. The CPU detector accepted 75/80 single-object and 5/20
+two-object images. Mean category accuracy was 0.59375 on both platforms.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model mosaic_art
+```
