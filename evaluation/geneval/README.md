@@ -4117,6 +4117,16 @@ scores the first 100 GenEval prompts.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_claude_monet
 ```
 
+### AWPortraitCN on MetaX C500
+
+The [C500 launcher](../../tianyi/platforms/MUXI_C500/shakker_awportrait_cn/README.md)
+generates one 512 × 512 image per prompt with seeds 42–141. The CPU detector
+scores the first 100 GenEval prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model shakker_awportrait_cn
+```
+
 ### Storyboard Sketch on MetaX C500
 
 Prepare the [noise lookup table](../../tianyi/platforms/MUXI_C500/storyboard_sketch/README.md#inference)

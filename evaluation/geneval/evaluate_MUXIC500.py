@@ -343,6 +343,7 @@ def main():
             "chem_punk",
             "sd35_chinese_line_art",
             "openfree_flux_president_yoon",
+            "shakker_awportrait_cn",
             "shakker_awportrait_cn2",
             "libreflux",
             "ovis_image_7b",
