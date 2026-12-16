@@ -349,6 +349,7 @@ def main():
             "renderartist_flux_toy_box",
             "ultraflux_v1",
             "flux_dev2pro",
+            "flux_dev2pro_single",
             "flux_dev_panorama_2",
             "flex_1_alpha",
             "flux_dev_scaled_fp8",

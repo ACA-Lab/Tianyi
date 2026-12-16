@@ -4211,3 +4211,11 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_film_foto
 ```
 
 With 20 FlowMatch Euler steps and guidance 3.5, C500 scored 0.81250 and A100 scored 0.77500.
+
+### FLUX Dev2Pro Single on MetaX C500
+
+Run [Dev2Pro Single](../../tianyi/platforms/MUXI_C500/flux_dev2pro_single/README.md) on the first 100 prompts with CPU seeds 42 through 141. The CPU detector accepted 70 of 80 single-object images and 10 of 20 two-object images on each platform. The mean category accuracy was 0.6875.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_dev2pro_single
+```
