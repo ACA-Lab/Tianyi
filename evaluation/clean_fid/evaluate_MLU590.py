@@ -30,6 +30,7 @@ SHARED_CPU_MODELS = (
     "gi_fastgan",
     "shoe_generator",
     "modern_architecture_32",
+    "jit_h_32",
     "ncsnpp_bedroom",
     "ncsnpp_ffhq_1024",
     "ncsnpp_church",
@@ -88,7 +89,11 @@ def main():
             config = Path("tianyi/models") / args.model / "config.json"
         score_options = ["--cpu"]
         protocol = json.loads((ROOT / config).read_text())["evaluation"]
-        if protocol["reference"] in ("wikiart_paintings", "imagenet_golden_retriever"):
+        if protocol["reference"] in (
+            "wikiart_paintings",
+            "imagenet_golden_retriever",
+            "imagenet_golden_retriever_256",
+        ):
             profile = "--clean-fid-parquet"
         threads = str(protocol.get("threads", 4))
         env.setdefault("TIANYI_CLEAN_FID_THREADS", threads)

@@ -10,7 +10,7 @@ from huggingface_hub import snapshot_download
 
 
 @torch.inference_mode()
-def main():
+def main(*, device="cuda", prepare_pipeline=None):
     config = json.loads(Path(__file__).with_name("config.json").read_text())
     sampling = config["sampling"]
     parser = argparse.ArgumentParser(description=__doc__)
@@ -36,11 +36,13 @@ def main():
     pipe.scheduler = FlowMatchHeunDiscreteScheduler.from_config(
         pipe.scheduler.config, shift=config["scheduler_shift"]
     )
-    pipe.to("cuda")
+    pipe.to(device)
+    if prepare_pipeline is not None:
+        prepare_pipeline(pipe)
     sampling["class_labels"] = args.class_label
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for index in range(args.count):
-        generator = torch.Generator(device="cuda").manual_seed(args.seed + index)
+        generator = torch.Generator(device=device).manual_seed(args.seed + index)
         image = pipe(**sampling, generator=generator).images[0]
         image.convert("RGB").save(args.output_dir / f"{index:04d}.png")
 
