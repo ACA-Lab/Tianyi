@@ -13,6 +13,7 @@ SHARED_CPU_MODELS = (
     "ddpm_cifar10_demo",
     "ddpm_colage",
     "diffusion_aurora_256",
+    "sd_aurora_128",
     "sd_class_pokemon_64",
     "sd_class_pokemon_32",
     "google_ddpm_cifar10",
