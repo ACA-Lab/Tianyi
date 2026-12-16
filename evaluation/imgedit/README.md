@@ -1469,6 +1469,15 @@ FlashAttention 2 to score the 50 edits. C500 scored 0.814 and A100 scored 0.818.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model firered_image_edit_1_1
 ```
 
+[ChronoEdit 14B on C500](../../tianyi/platforms/MUXI_C500/chronoedit_14b/README.md)
+uses the base model with 768 × 512 inputs and temporal reasoning disabled.
+The judge scores the fifth frame of each sequence. The normalized mean over
+50 edits was **0.666** on C500 and **0.676** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model chronoedit_14b
+```
+
 [HiDream O1 Image on C500](../../tianyi/platforms/MUXI_C500/hidream_o1_image/README.md)
 uses the full BF16 model with 50 FlowUniPC steps. The runner resizes each
 native 2048 × 2048 edit to 512 × 512 with Lanczos before scoring. The mean
