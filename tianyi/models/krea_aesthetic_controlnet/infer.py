@@ -13,7 +13,7 @@ from PIL import Image
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda:0"):
     torch.set_num_threads(4)
     snapshot = Path(
         snapshot_download(
@@ -32,7 +32,7 @@ def load_pipeline(config):
         torch_dtype=torch.float16,
         local_files_only=True,
         use_safetensors=False,
-    ).to("cuda:0")
+    ).to(device)
     pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
     return partial(pipe, image=condition)
 
