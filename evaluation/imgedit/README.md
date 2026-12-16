@@ -1469,6 +1469,15 @@ FlashAttention 2 to score the 50 edits. C500 scored 0.814 and A100 scored 0.818.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model firered_image_edit_1_1
 ```
 
+[Kontext Chinese Ink on C500](../../tianyi/platforms/MUXI_C500/kontext_chinese_ink/README.md)
+uses the Chinese Ink adapter at weight 1 for 50 edits. The FlashAttention 2
+judge scored all 50 responses, including those with dimension ordering
+warnings. The normalized mean was **0.738** on C500 and **0.724** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model kontext_chinese_ink
+```
+
 [ICEdit MoE on C500](../../tianyi/platforms/MUXI_C500/icedit_moe_lora/README.md)
 scores the edited right half with the original image and instruction.
 The FlashAttention 2 judge projects vision patches in FP32 and rounds to
