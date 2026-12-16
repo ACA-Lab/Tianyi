@@ -4297,3 +4297,13 @@ mean category accuracy of 0.80625. The A100 reference scored 0.83125.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model netayume_v35
 ```
+
+### HunyuanDiT v1.2 on MetaX C500
+
+Follow the [HunyuanDiT setup](../../tianyi/platforms/MUXI_C500/hunyuandit_v1_2/README.md#inference) and run the first 100 GenEval prompts from the repository root.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model hunyuandit_v1_2
+~~~
+
+The CPU detector scored 79 of 80 single-object prompts and 19 of 20 two-object prompts correct. GenEval averages the two category accuracies, giving 0.96875 on C500 and 0.9625 on A100. The scores are in `outputs/hunyuandit_v1_2/geneval100_muxic500/geneval_metrics.json`.

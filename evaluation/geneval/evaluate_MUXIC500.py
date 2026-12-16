@@ -342,6 +342,7 @@ def main():
             "ovis_image_7b",
             "shuttle_3_diffusion_q8_0",
             "hunyuanimage21",
+            "hunyuandit_v1_2",
             "ntower",
             "seawolf2357_flux_lora",
             "seaart_furry_xl",
