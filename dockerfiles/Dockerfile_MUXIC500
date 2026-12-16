@@ -3989,6 +3989,23 @@ RUN root=/opt/tianyi/motionpro \
     && patch --fuzz=0 -p1 -d "$root/deps" < /tmp/motionpro-openclip.patch \
     && rm /tmp/motionpro-inference.patch /tmp/motionpro-muxic500.patch /tmp/motionpro-openclip.patch
 
+ARG FLASHDREAMS_REVISION=67f91af7e7744d0b208574581e0648a4c1a0d3dd
+COPY omnidreams-text-encoder.patch omnidreams-muxic500.patch /tmp/
+RUN root=/opt/tianyi/flashdreams \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/NVIDIA/flashdreams/tar.gz/$FLASHDREAMS_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "flashdreams-$FLASHDREAMS_REVISION/LICENSE" \
+            "flashdreams-$FLASHDREAMS_REVISION/NOTICE" \
+            "flashdreams-$FLASHDREAMS_REVISION/flashdreams/flashdreams" \
+            "flashdreams-$FLASHDREAMS_REVISION/integrations_v2/omnidreams" \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/omnidreams-text-encoder.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/omnidreams-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        loguru==0.7.3 pynvml==13.0.1 nvidia-ml-py==13.615.71 tyro==1.0.17 \
+        docstring-parser==0.18.0 typeguard==4.7.0 typing-extensions==4.16.0 ftfy==6.3.1 wcwidth==0.2.13 \
+    && rm /tmp/omnidreams-text-encoder.patch /tmp/omnidreams-muxic500.patch
+
 ARG GAME_EDITING_REVISION=38351f63180a6f89bd51918859aa8a4d7580347f
 RUN root=/opt/tianyi/game-editing \
     && source="AlayaRenderer-$GAME_EDITING_REVISION/game_editing" \

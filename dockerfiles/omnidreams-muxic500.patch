@@ -1,0 +1,122 @@
+--- a/flashdreams/flashdreams/accelerated/multi_head_attention/optimized.py
++++ b/flashdreams/flashdreams/accelerated/multi_head_attention/optimized.py
+@@ -48,9 +48,4 @@
+     compiled_flex_attention,
+ )
+-from flashdreams.accelerated.multi_head_attention.triton import (
+-    flash_attention_2,
+-    flash_attention_2_tma,
+-    is_tma_flash_attention_supported,
+-)
+ from flashdreams.accelerated.quantization.linear import (
+     QuantizedNonPersistentLinear,
+@@ -63,5 +58,5 @@
+ )
+ from flashdreams.core.attention import BlockKVCache
+-from flashdreams.core.attention.rope_kernel import apply_rotary_pos_emb
++from tianyi.platforms.MUXI_C500.omnidreams.rope import apply_rotary_pos_emb
+
+
+@@ -822,4 +817,10 @@
+         if enable_gqa:
+             raise ValueError("FA2 attention requires equal query and key/value heads")
++        from flashdreams.accelerated.multi_head_attention.triton import (
++            flash_attention_2,
++            flash_attention_2_tma,
++            is_tma_flash_attention_supported,
++        )
++
+         attention = (
+             flash_attention_2_tma
+@@ -1276,6 +1277,3 @@
+     "QuantizationOption",
+     "SDPABackend",
+-    "flash_attention_2",
+-    "flash_attention_2_tma",
+-    "is_tma_flash_attention_supported",
+ ]
+--- a/flashdreams/flashdreams/accelerated/quantization/linear.py
++++ b/flashdreams/flashdreams/accelerated/quantization/linear.py
+@@ -30,8 +30,4 @@
+     dequantize,
+     quantize,
+-)
+-from flashdreams.accelerated.quantization.quantizer_kernel import (
+-    requires_triton_rowwise_fp8_mm,
+-    rowwise_fp8_mm_triton,
+ )
+
+@@ -152,4 +148,6 @@
+     def _refresh_rowwise_fp8_mm_backend(self) -> None:
+         """Select Triton when Windows Blackwell lacks rowwise ``_scaled_mm``."""
++        from flashdreams.accelerated.quantization.quantizer_kernel import requires_triton_rowwise_fp8_mm
++
+         self._use_triton_rowwise_fp8_mm = requires_triton_rowwise_fp8_mm(self.weight)
+
+@@ -328,4 +326,6 @@
+             # dequantization scales into the resulting ``output [R, O]``.
+             if rowwise_scaling and self._use_triton_rowwise_fp8_mm:
++                from flashdreams.accelerated.quantization.quantizer_kernel import rowwise_fp8_mm_triton
++
+                 output = rowwise_fp8_mm_triton(
+                     input_2d,
+--- a/flashdreams/flashdreams/accelerated/quantization/quantizer.py
++++ b/flashdreams/flashdreams/accelerated/quantization/quantizer.py
+@@ -21,8 +21,4 @@
+ from torch import Tensor
+
+-from flashdreams.accelerated.quantization.quantizer_kernel import (
+-    dequantize_triton,
+-    quantize_triton,
+-)
+
+ DTYPE_MAX: dict[torch.dtype, float] = {
+@@ -83,4 +79,6 @@
+
+     if use_triton and original.is_cuda:
++        from flashdreams.accelerated.quantization.quantizer_kernel import quantize_triton
++
+         return quantize_triton(original, format, granularity, axis)
+
+@@ -114,4 +112,6 @@
+     """
+     if use_triton and quantized.is_cuda:
++        from flashdreams.accelerated.quantization.quantizer_kernel import dequantize_triton
++
+         return dequantize_triton(quantized, *scales, dtype=dtype)
+     if not scales:
+--- a/flashdreams/flashdreams/core/attention/cp.py
++++ b/flashdreams/flashdreams/core/attention/cp.py
+@@ -29,8 +29,4 @@
+
+ # For type checking, cast the native ops to the expected signature.
+-_sdpa_cudnn: Callable[..., tuple[Tensor, ...]] = cast(
+-    "Callable[..., tuple[Tensor, ...]]",
+-    torch.ops.aten._scaled_dot_product_cudnn_attention,
+-)
+ _sdpa_flash: Callable[..., tuple[Any, ...]] = cast(
+     "Callable[..., tuple[Any, ...]]",
+@@ -42,13 +38,7 @@
+     query: Tensor, key: Tensor, value: Tensor, return_lse: bool = False
+ ) -> tuple[Tensor, Tensor | None]:
+-    """Scaled dot-product attention via CuDNN backend."""
+-    out, lse, *_ = _sdpa_cudnn(
+-        query,
+-        key,
+-        value,
+-        None,  # attn_bias
+-        True,  # compute_log_sumexp
+-    )
+-    return out, (lse if return_lse else None)
++    if return_lse:
++        raise NotImplementedError("C500 supports single-device attention only")
++    return torch.nn.functional.scaled_dot_product_attention(query, key, value), None
+
+
+--- a/flashdreams/flashdreams/core/attention/rope.py
++++ b/flashdreams/flashdreams/core/attention/rope.py
+@@ -30,3 +30,3 @@
+
+-from flashdreams.core.attention.rope_kernel import apply_rotary_pos_emb
++from tianyi.platforms.MUXI_C500.omnidreams.rope import apply_rotary_pos_emb
+ from flashdreams.core.distributed.context_parallel import split_inputs_cp
