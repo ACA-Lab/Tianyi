@@ -314,6 +314,7 @@ def main():
             "boreal_flux_dev",
             "frosting_lane_flux",
             "enna_sketch_style",
+            "cgi_animation",
             "sd35_chinese_line_art",
             "openfree_flux_president_yoon",
             "shakker_awportrait_cn2",
@@ -851,6 +852,7 @@ def evaluate(
     if model in (
         "all_in_one_pixel_model",
         "enna_sketch_style",
+        "cgi_animation",
         "nunchaku_sdxl",
         "pattern_diffusion",
         "shakker_flux_logo_design",

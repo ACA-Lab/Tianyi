@@ -3881,3 +3881,19 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model xinsir_scribble_sdxl
 The CPU detector returned the same labels for all 100 images on both platforms.
 It accepted 51/80 single-object and 5/20 two-object images, giving a mean
 category accuracy of **0.44375**.
+
+### CGI Animation on C500
+
+Follow the [CGI Animation setup](../../tianyi/platforms/MUXI_C500/cgi_animation/README.md#inference)
+to prepare the shared lookup table. The runner loads the embedding and
+keeps the first 100 GenEval prompts unchanged, so the style token stays
+inactive. Both platforms use seeds 42–141, four DDIM steps and guidance 7.5.
+
+```sh
+export TIANYI_ASSET_DIR="$PWD/outputs"
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model cgi_animation
+```
+
+The CPU detector counted 17 of 80 single-object prompts and 0 of 20
+two-object prompts as correct on C500. The mean category accuracy was
+**0.10625** on both platforms.
