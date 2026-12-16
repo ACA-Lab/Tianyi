@@ -1579,3 +1579,12 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_t2v_a14b_native
 ```
 
 The mean over 16 dimensions was **0.64862** on C500 and **0.65957** on A100.
+
+### Potat1 on C500
+
+Generate one 12-frame clip for each of the 15 fixed prompts using device seeds 42 through 56. Keep the native 4 fps and round the RGB values before encoding. Score all 16 assigned dimensions on CPU.
+[Inference setup](../../tianyi/platforms/MUXI_C500/potat1/README.md)
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model potat1
+```
