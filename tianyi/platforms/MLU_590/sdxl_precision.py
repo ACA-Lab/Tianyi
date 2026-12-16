@@ -52,6 +52,14 @@ def convolve(layer, value):
     return output.add_(layer.bias.view(1, -1, 1, 1))
 
 
+def apply_unet_and_vae_precision(pipe):
+    use_centered_group_norm(pipe.unet)
+    use_centered_group_norm(pipe.vae)
+    for layer in pipe.unet.modules():
+        if type(layer) is torch.nn.Conv2d and layer.bias is not None:
+            layer.forward = partial(convolve, layer)
+
+
 def load_pipeline(config, *, upcast_vae=False):
     prepare_runtime()
     from tianyi.models.stable_diffusion_xl import load_pipeline as load_sdxl
@@ -59,9 +67,5 @@ def load_pipeline(config, *, upcast_vae=False):
     pipe = load_sdxl(config, device="mlu:0", upcast_vae=upcast_vae)
     for encoder in (pipe.text_encoder, pipe.text_encoder_2):
         encoder.forward = partial(encode_text, encoder.forward)
-    use_centered_group_norm(pipe.unet)
-    use_centered_group_norm(pipe.vae)
-    for layer in pipe.unet.modules():
-        if type(layer) is torch.nn.Conv2d and layer.bias is not None:
-            layer.forward = partial(convolve, layer)
+    apply_unet_and_vae_precision(pipe)
     return pipe
