@@ -9,6 +9,7 @@ from pathlib import Path
 from evaluation.vbench_t2v.evaluate import ROOT, write_requests
 
 FRAMES = {
+    "animegen_t2v": 81,
     "aidealab_videojp": 48,
     "amd_hummingbird_t2v": 26,
     "alice_t2v_14b_moe": 81,
@@ -186,6 +187,7 @@ FRAMES = {
 }
 
 METRICS = {
+    "animegen_t2v": "vbench_macro_mean_16",
     "animatediff_lora_pan_left": "vbench_macro_mean_16",
     "animatediff_lora_pan_right": "vbench_macro_mean_16",
     "animatediff_lora_tilt_down": "vbench_macro_mean_16",
@@ -289,6 +291,7 @@ METRICS = {
 def evaluate_variant(model, output, score_only, variant=None):
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
     cpu_score = model in {
+        "animegen_t2v",
         "damo_text_to_video",
         "skyreels_v2_df_14b_540p_native",
         "skyreels_v2_df_1_3b_540p_native",
@@ -498,6 +501,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     if model == "ltx23_distilled_nvfp4":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
+        "animegen_t2v",
         "tuneavideo_redshift_man_skiing",
         "vantage_ltx2_dev_q4",
         "turbowan21_14b_480p",

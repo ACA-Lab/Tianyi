@@ -1529,3 +1529,13 @@ python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_unifiedreward_f
 ```
 
 The mean across 16 dimensions was **0.68244** on C500 and **0.68351** on A100.
+
+### AnimeGen T2V on MetaX C500
+
+[AnimeGen](../../tianyi/platforms/MUXI_C500/animegen_t2v/README.md) generates 15 clips of 81 frames each at 832 × 480 and 16 fps. The CPU scorer uses all 16 dimensions and computes background features frame by frame.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animegen_t2v
+```
+
+The VBench mean was **0.68510** on C500 and **0.71284** on A100.
