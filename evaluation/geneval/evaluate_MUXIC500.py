@@ -756,6 +756,7 @@ def main():
             "xlabs_flux_controlnet_depth_v3",
             "xlabs_flux_controlnet_hed_v3",
             "xlabs_flux_ip_adapter_v2",
+            "xlabs_flux_lora_anime",
             "xlabs_flux_realism_lora",
             "yuzu_lemon_chai_latte_v9_5",
             "xverse",

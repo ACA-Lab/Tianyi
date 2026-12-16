@@ -1,0 +1,17 @@
+{
+  "base": "flux_1_dev",
+  "lora": {
+    "repo_id": "XLabs-AI/flux-lora-collection",
+    "revision": "9ddb42ad970b5d31f50ac02d223adea81413ba4c",
+    "filename": "anime_lora_comfy_converted.safetensors"
+  },
+  "sampling": {
+    "generator_device": "cuda:0",
+    "width": 512,
+    "height": 512,
+    "num_inference_steps": 20,
+    "guidance_scale": 3.5,
+    "max_sequence_length": 256,
+    "num_images_per_prompt": 1
+  }
+}

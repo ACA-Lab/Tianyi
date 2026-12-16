@@ -1686,6 +1686,7 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model sammod
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model hypernetwork_collection_1l52ve
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_controlnet_canny_v3
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_ip_adapter_v2
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_lora_anime
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xlabs_flux_realism_lora
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model xverse
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model z_anime
