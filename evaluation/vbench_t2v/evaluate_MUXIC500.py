@@ -151,6 +151,7 @@ FRAMES = {
     "skyreels_v2_df_14b_540p_native": 97,
     "spectro_2b": 33,
     "sulphur_2_distill_mlx_q4": 49,
+    "sulphur_2_distilled_fp8": 65,
     "sulphur_2_q4_k_m": 241,
     "abiray_sulphur_2_q4_k_m": 241,
     "temporal_diff": 16,
@@ -509,6 +510,7 @@ def evaluate_variant(model, output, score_only, variant=None):
             "hunyuan_video_t2v_q4_k_m",
             "ltx2_fluid_burst",
             "scrappy_pixar_toon",
+            "sulphur_2_distilled_fp8",
         }:
             for line in (output / "requests.jsonl").read_text().splitlines():
                 request = json.loads(line)

@@ -1658,3 +1658,11 @@ Follow the [inference setup](../../tianyi/platforms/MUXI_C500/ltx23_quants/READM
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model ltx23_quants
 ~~~
+
+### Sulphur 2 Distilled FP8 on MetaX C500
+
+Build the shared image and select a card using the [inference instructions](../../tianyi/platforms/MUXI_C500/sulphur_2_distilled_fp8/README.md). The evaluator generates 15 clips using the A100 prompts and seeds 42 through 56. It checks for 65 frames per clip and reports the mean of 16 visual dimensions on C500.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sulphur_2_distilled_fp8
+~~~
