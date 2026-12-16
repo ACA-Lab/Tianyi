@@ -101,6 +101,15 @@ and `"vbench_background_frame_batch": 1` in the
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model hunyuan_video15_rapid_aio
 ```
 
+[Animov 0.1.1](../../tianyi/platforms/MUXI_C500/animov_0_1_1/) generates one
+eight-frame clip per prompt at 256 × 256 and 8 fps. Both platforms use
+FP16, 15 DDIM steps, guidance 7.5 and seeds 42 through 56. The mean over
+16 dimensions was **0.644666** on A100 and **0.641141** on C500.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model animov_0_1_1
+```
+
 [VDO Animov 512x](../../tianyi/platforms/MUXI_C500/vdo_animov_512x/README.md)
 generates eight frames at 8 fps for each of the 15 original prompts.
 C500 scores all 16 dimensions on CPU and encodes background features

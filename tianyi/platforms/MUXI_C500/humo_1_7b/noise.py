@@ -1,4 +1,4 @@
-"""Match the initial HuMo draw while keeping later draws in native MACA mode."""
+"""Match the initial draw while keeping later draws in native MACA mode."""
 
 import os
 import subprocess
@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import torch
 
 
-def match_initial_noise(noise, generator):
+def match_initial_noise(noise, generator, *, dtype=torch.float32):
     with TemporaryDirectory(dir="/outputs") as folder:
         result = Path(folder) / "noise.pt"
         subprocess.run(
@@ -19,6 +19,7 @@ def match_initial_noise(noise, generator):
                 __name__,
                 str(generator.initial_seed()),
                 str(result),
+                str(dtype).removeprefix("torch."),
                 *(str(size) for size in noise.shape),
             ],
             env={**os.environ, "PYTORCH_ENABLE_SAME_RAND_A100": "1"},
@@ -30,9 +31,9 @@ def match_initial_noise(noise, generator):
 
 
 if __name__ == "__main__":
-    seed, output, *shape = sys.argv[1:]
+    seed, output, dtype, *shape = sys.argv[1:]
     rng = torch.Generator(device="cuda:0").manual_seed(int(seed))
     sample = torch.randn(
-        *map(int, shape), device="cuda:0", dtype=torch.float32, generator=rng
+        *map(int, shape), device="cuda:0", dtype=getattr(torch, dtype), generator=rng
     )
     torch.save((sample.cpu(), rng.get_state()), output)
