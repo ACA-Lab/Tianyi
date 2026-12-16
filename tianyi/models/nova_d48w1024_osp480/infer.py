@@ -32,4 +32,5 @@ def load_nova(config):
 
 
 if __name__ == "__main__":
-    run_cli(load_nova, Path(__file__).with_name("config.json"))
+    # NOVA returns one flat list of PIL frames for the prompt.
+    run_cli(load_nova, Path(__file__).with_name("config.json"), flat_frames=True)

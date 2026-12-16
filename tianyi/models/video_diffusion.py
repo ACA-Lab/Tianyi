@@ -106,6 +106,7 @@ def run_cli(
     resident_device="cuda:0",
     generator_device=None,
     inference_context=None,
+    flat_frames=False,
 ):
     requests = read_requests(
         __doc__, image_conditioned=image_conditioned, image_only=image_only
@@ -154,7 +155,9 @@ def run_cli(
                 generator=generator,
                 **inputs,
                 **config["sampling"],
-            ).frames[0]
+            ).frames
+            if not flat_frames:
+                frames = frames[0]
             output = Path(row["output"])
             output.parent.mkdir(parents=True, exist_ok=True)
             save_video(frames, str(output), fps=config["fps"])

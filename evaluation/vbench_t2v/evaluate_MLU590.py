@@ -104,6 +104,7 @@ RUNTIMES = {
     "modelscope_text_to_video": "--vbench-cpu",
     "modelscope_text_to_video_legacy": "--vbench-cpu",
     "motif_video_2b": "--vbench-t2v-native-amt",
+    "nova_d48w1024_osp480": "--vbench-t2v",
     "phymotion_causal_forcing": "--vbench-cpu",
     "potat1": "--vbench-cpu",
     "pyramid_flow_miniflux": "--vbench-cpu",

@@ -5158,3 +5158,7 @@ RUN --mount=type=bind,source=leejet-z-image_MLU590.patch,target=/tmp/leejet.patc
     && cp -al /opt/ComfyUI-0.37 "$root" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/leejet.patch \
     && ln -s /opt/tianyi/ltx-gguf/custom_nodes/GGUF "$root/custom_nodes/GGUF"
+
+RUN --mount=type=bind,source=nova_noise_MLU590.cpp,target=/tmp/nova_noise.cpp \
+    g++ -std=c++20 -O3 -ffp-contract=off -mfma -fno-math-errno -shared -fPIC \
+        /tmp/nova_noise.cpp -o /opt/tianyi/ursa/nova_noise.so
