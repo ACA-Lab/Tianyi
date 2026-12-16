@@ -4087,6 +4087,16 @@ for an overall score of 0.10625.
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model candy_punk
 ```
 
+### FLUX Aesthetic Anime LoRA on MetaX C500
+
+The [C500 launcher](../../tianyi/platforms/MUXI_C500/flux_aesthetic_anime/README.md)
+generates one 512 × 512 image per prompt with seeds 42–141. The CPU detector
+scores the first 100 GenEval prompts.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model flux_aesthetic_anime
+```
+
 ### Storyboard Sketch on MetaX C500
 
 Prepare the [noise lookup table](../../tianyi/platforms/MUXI_C500/storyboard_sketch/README.md#inference)

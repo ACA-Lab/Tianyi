@@ -324,6 +324,7 @@ def main():
             "flash_sd3",
             "flash_sdxl",
             "flux_cinestill",
+            "flux_aesthetic_anime",
             "flux_anime_style_large",
             "flux_paper_cutout_style",
             "compass_flux_1",
