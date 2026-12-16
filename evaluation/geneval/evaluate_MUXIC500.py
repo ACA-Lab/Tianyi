@@ -477,6 +477,7 @@ def main():
             "koala_700m",
             "himawari_mix_v8",
             "mrfakename_z_image_turbo",
+            "multimodalart_flux_vintage_ads",
             "multimodalart_flux_tarot",
             "multimodalart_product_design",
             "nerijs_flux_dark_fantasy",
