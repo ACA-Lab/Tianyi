@@ -2306,6 +2306,14 @@ RUN root=/opt/tianyi/diffusers039-transformers581 && mkdir -p "$root" \
         regex==2025.11.3 typer==0.27.3 rich==14.2.0 markdown-it-py==4.2.0 \
         mdurl==0.1.2 Pygments==2.21.0 shellingham==1.5.4
 
+# Z-Image uses the A100 pipeline, scheduler and transformer on Diffusers 0.39.
+RUN root=/opt/tianyi/z-image && mkdir -p "$root" \
+    && cp -al /opt/tianyi/krea2-raw/diffusers "$root/" \
+    && for file in models/transformers/transformer_z_image.py \
+        schedulers/scheduling_flow_match_euler_discrete.py pipelines/z_image/pipeline_z_image.py; do \
+        cp --remove-destination "/opt/tianyi/diffusers040/diffusers/$file" "$root/diffusers/$file" || exit 1; \
+    done
+
 RUN --mount=type=bind,source=postercraft_MLU590.patch,target=/tmp/postercraft.patch \
     . /tmp/model-sources.env \
     && root=/opt/tianyi/postercraft && mkdir -p "$root/deps" \
