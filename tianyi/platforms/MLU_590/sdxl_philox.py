@@ -1,0 +1,56 @@
+"""Run SDXL LoRAs with the FP16 noise stream used by Euler on A100."""
+
+from importlib import import_module
+from math import prod
+from pathlib import Path
+from unittest.mock import patch
+
+import torch
+
+from tianyi.models.text_to_image import generate_image, run_cli
+from tianyi.platforms.MLU_590.a100_noise import normal_noise
+from tianyi.platforms.MLU_590.sd15_diffusers import prepare_runtime
+
+
+def load_pipeline(config):
+    prepare_runtime()
+    import peft.tuners.lora.model as lora
+
+    from tianyi.models.diffusion_lora import load_lora_pipeline
+
+    torch.set_num_threads(4)
+    with (
+        patch.object(lora, "is_bnb_available", return_value=False),
+        patch.object(lora, "is_bnb_4bit_available", return_value=False),
+    ):
+        return load_lora_pipeline(config, device="mlu:0")
+
+
+def draw_noise(shape, *, generator, device, dtype, layout=None):
+    noise, offset = normal_noise(
+        generator.initial_seed(), prod(shape), generator.get_offset()
+    )
+    generator.set_offset(offset)
+    return torch.from_numpy(noise.astype("float16")).reshape(shape).to(device)
+
+
+def generate(pipe, prompt, **sampling):
+    pipeline = import_module(type(pipe).__module__)
+    scheduler = import_module(type(pipe.scheduler).__module__)
+    # Older Euler versions also draw noise at each step, even when churn is zero.
+    with (
+        patch.object(pipeline, "randn_tensor", draw_noise),
+        patch.object(scheduler, "randn_tensor", draw_noise),
+    ):
+        return generate_image(pipe, prompt, **sampling)
+
+
+def run(model, description):
+    config = Path(__file__).resolve().parents[2] / "models" / model / "config.json"
+    run_cli(
+        load_pipeline,
+        config,
+        description,
+        generate=generate,
+        sampling_overrides={"generator_device": "mlu:0"},
+    )
