@@ -3836,6 +3836,16 @@ RUN root=/opt/tianyi/show-1 && mkdir -p "$root" \
     && ln -s /opt/tianyi/hunyuan3d2/deps/huggingface_hub* "$root/"
 
 # Use the TorchAO Python sources from the A100 release and discard its CUDA extensions.
+ARG TRACKDIFFUSION_REVISION=a5258136604621ae5a41ffafd338cb29812dee7c
+RUN root=/opt/tianyi/trackdiffusion && mkdir -p "$root" \
+    && source="TrackDiffusion-$TRACKDIFFUSION_REVISION" \
+    && curl -fsSL "https://codeload.github.com/pixeli99/TrackDiffusion/tar.gz/$TRACKDIFFUSION_REVISION" \
+        | tar xz -C "$root" --strip-components=1 \
+            "$source/models" "$source/pipelines" "$source/third_party/diffusers/src" "$source/third_party/diffusers/LICENSE" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        transformers==4.40.2 tokenizers==0.19.1 huggingface-hub==0.25.2 accelerate==0.25.0 \
+    && ln -s /opt/tianyi/comfy-ltx/cv2 /opt/tianyi/comfy-ltx/opencv_python_headless* "$root/deps/"
+
 RUN --mount=type=bind,from=skyreels_v1_i2v_source,target=/tmp/skyreels-v1 \
     --mount=type=bind,source=skyreels-v1-checkpoints.patch,target=/tmp/skyreels-v1-checkpoints.patch \
     --mount=type=bind,source=skyreels-v1-i2v_MLU590.patch,target=/tmp/skyreels-v1-i2v.patch \
