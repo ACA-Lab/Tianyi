@@ -3664,7 +3664,7 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         shift
         ;;
-    --comfy-ltx-10eros|--comfy-ltx-quants|--comfy-hunyuan-rapid)
+    --comfy-ltx-10eros|--comfy-ltx-quants|--comfy-hunyuan-rapid|--comfy-sulphur)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
@@ -3673,6 +3673,8 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/imgedit:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
         if [ "$1" = --comfy-ltx-quants ]; then
             runtime+=(-e TIANYI_MLU_LTX_QUANTS=1 -e TIANYI_MLU_LTX_CNNL_TF32=1)
+        elif [ "$1" = --comfy-sulphur ]; then
+            runtime+=(-e TIANYI_MLU_SULPHUR=1 -e TIANYI_MLU_LTX_CNNL_TF32=0)
         elif [ "$1" = --comfy-hunyuan-rapid ]; then
             runtime+=(-e TIANYI_MLU_HUNYUAN_GGUF=1 -e TIANYI_MLU_LTX_CNNL_TF32=0 -e OPENBLAS_NUM_THREADS=1)
         else

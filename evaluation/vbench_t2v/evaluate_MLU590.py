@@ -144,6 +144,7 @@ RUNTIMES = {
     "skyreels_v2_df_14b_540p": "--vbench-t2v",
     "skyreels_v2_df_1_3b_540p_native": "--vbench-t2v",
     "stepvideo_t2v": "--vbench-cpu",
+    "sulphur_2_distilled_fp8": "--vbench-cpu",
     "temporal_diff": "--vbench-cpu",
     "text2video_zero_arcane": "--vbench-cpu",
     "text2video_zero_avatar": "--vbench-cpu",
