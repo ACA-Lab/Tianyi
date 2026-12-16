@@ -9,7 +9,9 @@ from tianyi.models.sdxl_t2i_adapter import load_pipeline
 
 
 def load_components(config):
-    return load_pipeline(config), MidasDepth(config["depth_estimator"])
+    return load_pipeline(config), MidasDepth(
+        config["depth_estimator"], attn_implementation="eager"
+    )
 
 
 if __name__ == "__main__":

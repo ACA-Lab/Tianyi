@@ -9,11 +9,13 @@ from tianyi.models.diffusers_img2img import sample_image
 
 
 class MidasDepth:
-    def __init__(self, source, *, device="cuda:0"):
+    def __init__(self, source, *, device="cuda:0", **model_options):
         self.device = device
         self.processor = DPTImageProcessor.from_pretrained(**source)
         self.model = (
-            DPTForDepthEstimation.from_pretrained(**source, use_safetensors=False)
+            DPTForDepthEstimation.from_pretrained(
+                **source, use_safetensors=False, **model_options
+            )
             .to(device)
             .eval()
         )
