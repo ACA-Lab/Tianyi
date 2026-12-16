@@ -3156,6 +3156,17 @@ scored 78/80 on single objects and 13/20 on two objects. A100 scored 77/80 and
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model unfilteredai_anime
 ```
 
+### UnfilteredAI NSFW-GEN Anime v2 on MetaX C500
+
+The [Anime v2 runner](../../tianyi/platforms/MUXI_C500/unfilteredai_anime_v2/README.md)
+generates the first 100 images with an empty negative prompt. Both platforms
+matched 77 of 80 single-object prompts and 13 of 20 two-object prompts for
+a mean category score of **0.80625**.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model unfilteredai_anime_v2
+```
+
 ### Karlo v1 Alpha on MetaX C500
 
 The [Karlo runner](../../tianyi/platforms/MUXI_C500/karlo_v1_alpha/README.md)
