@@ -9,7 +9,7 @@ from PIL import Image
 from tianyi.models.image_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, device="cuda"):
     torch.set_num_threads(8)
     weights = config["transformer"]
     transformer = FluxTransformer2DModel.from_pretrained(
@@ -21,7 +21,7 @@ def load_pipeline(config):
         transformer=transformer,
         torch_dtype=torch.bfloat16,
     )
-    pipe.enable_model_cpu_offload()
+    pipe.enable_model_cpu_offload(device=device)
     return pipe
 
 
