@@ -38,17 +38,23 @@ def load_pipeline(config, *, attach=None, prepare=None, load_lora_first=False):
     return pipe, config.get("prompt_prefix", "")
 
 
-def load_then_offload(config):
+def load_native_base():
     for name in ("deepspeed", "xformers", "transformer_engine"):
         sys.modules[name] = None
 
     import peft.tuners.lora.model as lora
 
-    from tianyi.models.kontext_dev.model import apply_lora, load_base
+    from tianyi.models.kontext_dev.model import load_base
 
     torch.set_num_threads(4)
     lora.is_bnb_available = lora.is_bnb_4bit_available = lambda: False
-    pipe = load_base()
+    return load_base()
+
+
+def load_then_offload(config):
+    from tianyi.models.kontext_dev.model import apply_lora
+
+    pipe = load_native_base()
     apply_lora(pipe, config["lora"])
     pipe.enable_model_cpu_offload(gpu_id=0, device="mlu")
     return pipe, config["prompt_prefix"]
