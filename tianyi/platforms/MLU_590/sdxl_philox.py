@@ -46,12 +46,28 @@ def generate(pipe, prompt, **sampling):
         return generate_image(pipe, prompt, **sampling)
 
 
-def run(model, description):
+def generate_from_first_draw(pipe, prompt, **sampling):
+    pipeline = import_module(type(pipe).__module__)
+    randn = pipeline.randn_tensor
+
+    def draw(shape, *, generator, **kwargs):
+        # Advance the native generator before replacing the initial latents.
+        native = randn(shape, generator=generator, **kwargs)
+        noise, _ = normal_noise(generator.initial_seed(), native.numel())
+        return (
+            torch.from_numpy(noise.astype("float16")).reshape(shape).to(native.device)
+        )
+
+    with patch.object(pipeline, "randn_tensor", draw):
+        return generate_image(pipe, prompt, **sampling)
+
+
+def run(model, description, *, loader=load_pipeline, generate_image_fn=generate):
     config = Path(__file__).resolve().parents[2] / "models" / model / "config.json"
     run_cli(
-        load_pipeline,
+        loader,
         config,
         description,
-        generate=generate,
+        generate=generate_image_fn,
         sampling_overrides={"generator_device": "mlu:0"},
     )
