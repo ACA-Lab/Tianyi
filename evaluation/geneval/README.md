@@ -4318,6 +4318,16 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model wai_illustrious_v80
 
 The CPU detector marked 69 of 80 single-object prompts and 6 of 20 two-object prompts correct. The mean of the two category accuracies was 0.58125 on C500 and 0.60625 on A100.
 
+### e621 Rising v3 on MetaX C500
+
+Follow the [e621 Rising v3 setup](../../tianyi/platforms/MUXI_C500/e621_rising_v3/README.md) and run the first 100 GenEval prompts.
+
+~~~sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model e621_rising_v3
+~~~
+
+The CPU detector marked 31 of 80 single-object prompts and 0 of 20 two-object prompts correct. The mean of the two category accuracies was 0.19375 on C500 and 0.2 on A100.
+
 ### Picasso Diffusion 1.1 on MetaX C500
 
 Follow the [Picasso Diffusion setup](../../tianyi/platforms/MUXI_C500/picasso_diffusion_1_1/README.md) and run the first 100 GenEval prompts.
