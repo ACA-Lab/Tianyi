@@ -1652,3 +1652,13 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model yahoo_photo_background
 ```
 
 The CPU foreground predictor builds a soft background mask for each photo. The inpainting and ControlNet inputs share this mask. Generation uses seeds 42–91. ImgEdit Judge scores each edit against the original photograph and instruction. The 50 edits, raw responses and metrics are saved in `outputs/yahoo_photo_background/imgedit50_muxic500/`.
+
+### EcomXL ControlNet Inpaint on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/ecomxl_controlnet_inpaint/README.md) to build the image and select a card. RMBG-2.0 prepares the background masks on CPU. The pipeline composites the original foreground over each generated background before ImgEdit Judge scores the 50 edits.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model ecomxl_controlnet_inpaint
+```
+
+The normalized score was 0.458 on C500 and 0.466 on A100.
