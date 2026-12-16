@@ -1,0 +1,18 @@
+--- a/nodes.py
++++ b/nodes.py
+@@ -10 +10,4 @@
+-from .modules.utils import get_schedule,get_noise,denoise_controlnet, unpack
++from .modules.utils import get_schedule, denoise_controlnet, unpack
++from tianyi.platforms.MLU_590.mistoline_flux_dev.ops import get_noise, normalize_backbone
++
++denoise_controlnet = normalize_backbone(denoise_controlnet)
+@@ -183 +186 @@
+-        dtype_model = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
++        dtype_model = torch.bfloat16
+--- a/modules/utils.py
++++ b/modules/utils.py
+@@ -7,0 +8 @@
++from tianyi.platforms.MLU_590.mistoline_flux_dev.ops import attention as mlu_attention
+@@ -13 +14 @@
+-    x = torch.nn.functional.scaled_dot_product_attention(q, k, v)
++    x = mlu_attention(q, k, v)

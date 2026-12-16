@@ -771,6 +771,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/qr-art:/opt/tianyi/controlnet-depth:/opt/tianyi/comfy-gguf:/opt/tianyi/comfy-ltx:/workspace)
         shift
         ;;
+    --mistoline-flux)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-0.37
+            -e PYTHONPATH=/opt/tianyi/pidinet:/opt/tianyi/comfy-ltx:/opt/ComfyUI-0.37:/workspace)
+        shift
+        ;;
     --controlnet-pidinet|--flux-union-canny)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-imgedit --device "/dev/cambricon_ipcm$card"
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

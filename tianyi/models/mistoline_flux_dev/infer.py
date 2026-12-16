@@ -18,7 +18,7 @@ from tianyi.models.comfy_video import (
 )
 
 
-def prepare_plugin(work, source):
+def download_plugin(source):
     revision = source["revision"]
     cache = Path(get_dir()) / "misto-controlnet-flux" / revision
     for name, digest in source["files"].items():
@@ -27,42 +27,64 @@ def prepare_plugin(work, source):
             target.parent.mkdir(parents=True, exist_ok=True)
             url = f"https://raw.githubusercontent.com/TheMistoAI/MistoControlNet-Flux-dev/{revision}/{name}"
             download_url_to_file(url, str(target), hash_prefix=digest)
+    return cache
+
+
+def prepare_plugin(work, source):
+    cache = download_plugin(source)
     nodes = work / "custom_nodes"
     nodes.mkdir()
     (nodes / "MistoControlNetFlux").symlink_to(cache, target_is_directory=True)
 
 
-def prepare_edges(requests, directory, source):
+def load_detector(source, device="cuda:0"):
     weights = Path(download_weight(source))
-    detector = PidiNetDetector.from_pretrained(
+    return PidiNetDetector.from_pretrained(
         str(weights.parent), filename=weights.name, local_files_only=True
-    ).to("cuda:0")
+    ).to(device)
+
+
+def outline(detector, image):
+    return detector(
+        image,
+        detect_resolution=1024,
+        image_resolution=1024,
+        apply_filter=True,
+        output_type="pil",
+    ).convert("RGB")
+
+
+def prepare_edges(requests, directory, source):
+    detector = load_detector(source)
     for index, request in enumerate(requests):
         with Image.open(request["image"]) as image:
-            outline = detector(
-                image.convert("RGB"),
-                detect_resolution=1024,
-                image_resolution=1024,
-                apply_filter=True,
-                output_type="pil",
+            outline(detector, image.convert("RGB")).save(
+                directory / f"edges-{index:03d}.png"
             )
-        outline.convert("RGB").save(directory / f"edges-{index:03d}.png")
+    del detector
+    torch.cuda.empty_cache()
 
 
-def main():
+def main(
+    *, plugin=prepare_plugin, edges=prepare_edges, server_module=None, server_args=None
+):
     requests = image_requests(__doc__)
     model = Path(__file__).parent
     config = json.loads((model / "config.json").read_text())
     graph = json.loads((model / "workflow.json").read_text())
 
+    if server_args is None:
+        server_args = config["server_args"]
+
     with TemporaryDirectory(prefix="mistoline-") as tmp:
         work = Path(tmp)
         prepare_workspace(work, config["models"])
-        prepare_plugin(work, config["plugin"])
-        prepare_edges(requests, work / "input", config["edge_detector"])
-        torch.cuda.empty_cache()
+        plugin(work, config["plugin"])
+        edges(requests, work / "input", config["edge_detector"])
         with comfy_server(
-            work, ["--base-directory", str(work), *config["server_args"]]
+            work,
+            ["--base-directory", str(work), *server_args],
+            server_module=server_module,
         ) as server:
             for index, request in enumerate(requests):
                 graph["4"]["inputs"]["image"] = f"edges-{index:03d}.png"
