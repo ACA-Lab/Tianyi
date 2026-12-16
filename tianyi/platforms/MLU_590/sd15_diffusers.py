@@ -28,14 +28,19 @@ def run(model, description, *, generator_device):
     )
 
 
-def load_pretrained(config, *, upcast_vae=False):
+def prepare_runtime():
     for module in ("deepspeed", "xformers", "transformer_engine"):
         sys.modules[module] = None
 
-    from tianyi.models.stable_diffusion import load_pipeline as load_sd
     from tianyi.platforms.MLU_590.precision import set_precision
 
     set_precision()
+
+
+def load_pretrained(config, *, upcast_vae=False):
+    prepare_runtime()
+    from tianyi.models.stable_diffusion import load_pipeline as load_sd
+
     return load_sd(config, device="mlu:0", upcast_vae=upcast_vae)
 
 
@@ -46,7 +51,7 @@ def generate_from_noise(pipe, prompt, *, seed, generator_device, **sampling):
 
     size = pipe.vae_scale_factor
     shape = (1, 4, sampling["height"] // size, sampling["width"] // size)
-    # PNDM and DDIM with eta=0 use no randomness after the first draw.
+    # PNDM, UniPC and DDIM with eta=0 only need the initial noise.
     count = 4 * shape[2] * shape[3]
     noise = normal_noise(seed % 2**64, 0, count, round_words=True)
     latents = torch.from_numpy(noise.astype("float16").reshape(shape))
@@ -72,3 +77,10 @@ def load_with_fp32_group_norm(config):
     use_fp32_group_norm(pipe.unet)
     use_fp32_group_norm(pipe.vae)
     return pipe
+
+
+def load_sd15_vae(config):
+    prepare_runtime()
+    from tianyi.models.sd15_vae import load_pipeline
+
+    return load_pipeline(config, device="mlu:0")
