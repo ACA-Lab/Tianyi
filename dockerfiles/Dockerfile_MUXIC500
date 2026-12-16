@@ -4457,3 +4457,14 @@ RUN . /tmp/model-sources.env \
     && tar -xzf /tmp/motiondirector.tgz --strip-components=1 -C "$root" \
         "MotionDirector-$MOTIONDIRECTOR_REV/models" "MotionDirector-$MOTIONDIRECTOR_REV/utils" "MotionDirector-$MOTIONDIRECTOR_REV/LICENSE" \
     && rm /tmp/motiondirector.tgz /tmp/model-sources.env
+
+ARG SEG_ROOM_REVISION=ba749e75940f6f90a123e8b0824fbd1fd2ab1379
+RUN root=/opt/tianyi/seg-room \
+    && mkdir -p "$root" \
+    && source="https://huggingface.co/spaces/controlnet-interior-design/controlnet-seg/resolve/$SEG_ROOM_REVISION" \
+    && for file in README.md colors.py helpers.py stable_diffusion_controlnet_inpaint_img2img.py; do \
+        curl -fsSL --retry 3 "$source/$file" -o "$root/$file" || exit 1; \
+    done \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        diffusers==0.15.0 transformers==4.28.0 tokenizers==0.13.3 \
+        accelerate==0.18.0 huggingface-hub==0.14.1
