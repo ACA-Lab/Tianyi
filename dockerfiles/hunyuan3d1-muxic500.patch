@@ -1,0 +1,23 @@
+--- a/infer/__init__.py
++++ b/infer/__init__.py
+@@ -26 +25,0 @@
+-from .text_to_image import Text2Image
+@@ -29 +27,0 @@
+-from .gif_render import GifRenderer
+--- a/svrm/predictor.py
++++ b/svrm/predictor.py
+@@ -61 +61 @@
+-        weights = load_file("./weights/svrm/svrm.safetensors")
++        weights = load_file(ckpt_path)
+--- a/svrm/ldm/models/svrm.py
++++ b/svrm/ldm/models/svrm.py
+@@ -41 +40,0 @@
+-    import xatlas
+@@ -70 +68,0 @@
+-from ..modules.rendering_neus.rasterize import NVDiffRasterizerContext
+@@ -76,0 +75,2 @@
++    import xatlas
++
+@@ -242,0 +243,2 @@
++        from ..modules.rendering_neus.rasterize import NVDiffRasterizerContext
++

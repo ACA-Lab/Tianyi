@@ -2423,6 +2423,23 @@ RUN --mount=from=triposf_build,source=/tmp/triposf-build/wheels,target=/tmp/trip
         rootpath==0.1.1 backports.cached-property==1.0.2 /tmp/triposf-wheels/*.whl \
     && rm /tmp/triposf-seed.patch /tmp/triposf-muxic500.patch
 
+ARG HUNYUAN3D1_REVISION=454284503670312d4e06f6251c9be2f9f6d0fae7
+COPY hunyuan3d1-inference.patch hunyuan3d1-muxic500.patch /tmp/
+RUN root=/opt/tianyi/hunyuan3d1 \
+    && source="Hunyuan3D-1-$HUNYUAN3D1_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Tencent/Hunyuan3D-1/tar.gz/$HUNYUAN3D1_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/infer" "$source/mvd" "$source/svrm" \
+            "$source/LICENSE.txt" "$source/Notice" \
+    && printf '\n%s\n' 'Tencent Hunyuan is licensed under the Tencent Hunyuan Non-Commercial License Agreement, Copyright © 2024 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.' >> "$root/Notice" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d1-inference.patch \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/hunyuan3d1-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        onnxruntime==1.20.2 jaxtyping==0.2.31 typeguard==2.13.3 \
+    && cp -as /opt/tianyi/triposf/deps/open3d "$root/deps/" \
+    && sed -i '/^import open3d.ml$/d' "$root/deps/open3d/__init__.py" \
+    && rm /tmp/hunyuan3d1-inference.patch /tmp/hunyuan3d1-muxic500.patch
+
 COPY model-sources.env dalle-jax-api.patch /tmp/
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/dalle-jax && mkdir -p "$root" \
