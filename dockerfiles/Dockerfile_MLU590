@@ -278,7 +278,7 @@ COPY hunyuan-video-argv.patch hunyuan-video_MLU590.patch /tmp/
 COPY hunyuan-i2v-training-import.patch hunyuan-i2v_MLU590.patch /tmp/
 COPY hunyuan-video15_MLU590.patch /tmp/
 COPY wan21-wrapper-scaled-fp8.patch wan21-wrapper_MLU590.patch wan21-wrapper-LICENSE /tmp/
-COPY turbodiffusion_MLU590.patch turbowan-int8.mlu /tmp/
+COPY turbodiffusion_MLU590.patch turbowan-int8.mlu turbowan13-torch26.patch turbowan13_MLU590.patch /tmp/
 COPY lightx2v_MLU590.patch /tmp/
 COPY ltx2-vae_MLU590.patch /tmp/
 COPY comfyui-ltx_MLU590.patch comfy-kitchen-ltx_MLU590.patch comfyui-wan-push-in_MLU590.patch \
@@ -700,12 +700,15 @@ RUN . /tmp/video-sources.env \
     && tar -xzf /tmp/turbodiffusion.tar.gz --strip-components=1 -C "$root/src" --wildcards '*/turbodiffusion' '*/LICENSE' \
     && rm /tmp/turbodiffusion.tar.gz \
     && patch --fuzz=0 -p1 -d "$root/src" < /tmp/turbodiffusion_MLU590.patch \
+    && cp -a "$root/src" "$root/wan13" \
+    && patch --no-backup-if-mismatch --fuzz=0 -p1 -d "$root/wan13" < /tmp/turbowan13-torch26.patch \
+    && patch --fuzz=0 -p1 -d "$root/wan13" < /tmp/turbowan13_MLU590.patch \
     && /usr/local/neuware/bin/cncc --bang-mlu-arch=mtp_592 -std=c++17 -shared -fPIC \
         /tmp/turbowan-int8.mlu -L/usr/local/neuware/lib64 -lcnrt -o "$root/exact_int8.so" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         antlr4-python3-runtime==4.9.3 einops==0.8.2 iopath==0.1.10 loguru==0.7.3 \
         nvidia-ml-py==12.560.30 omegaconf==2.3.1 portalocker==4.3.2 termcolor==3.3.0 \
-    && rm /tmp/turbodiffusion_MLU590.patch /tmp/turbowan-int8.mlu
+    && rm /tmp/turbodiffusion_MLU590.patch /tmp/turbowan-int8.mlu /tmp/turbowan13*.patch
 RUN <<'INSTALL'
 set -e
 (
