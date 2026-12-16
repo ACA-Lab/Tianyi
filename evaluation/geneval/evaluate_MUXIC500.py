@@ -39,6 +39,7 @@ def main():
         required=True,
         choices=(
             "a_certain_model",
+            "a_certain_thing",
             "mickey_1928",
             "nunchaku_qwen_image",
             "nunchaku_sdxl",
