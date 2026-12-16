@@ -4062,6 +4062,13 @@ case "${1:-}" in
             -e TIANYI_MLU_NETA_LUMINA=1 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
+    --flux-krea-blaze)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX
+            -e TIANYI_MLU_KREA_BLAZE=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-ltx:/opt/ComfyUI-LTX:/workspace)
+        shift
+        ;;
     --comfy-zeta-chroma|--comfy-spark-chroma|--chroma2-kaleidoscope)
         runtime=(-e TIANYI_COMFY_ROOT=/opt/ComfyUI-LTX -e TIANYI_MLU_ZETA_CHROMA=1
             -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8

@@ -1,0 +1,271 @@
+{
+  "5": {
+    "inputs": {
+      "width": 960,
+      "height": 544,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage"
+  },
+  "6": {
+    "inputs": {
+      "text": "a photo of a bench",
+      "clip": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "40",
+        1
+      ],
+      "vae": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "10": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "11": {
+    "inputs": {
+      "clip_name1": "t5xxl_fp16.safetensors",
+      "clip_name2": "clip_l.safetensors",
+      "type": "flux",
+      "device": "default"
+    },
+    "class_type": "DualCLIPLoader"
+  },
+  "13": {
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "22",
+        0
+      ],
+      "sampler": [
+        "16",
+        0
+      ],
+      "sigmas": [
+        "45",
+        0
+      ],
+      "latent_image": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced"
+  },
+  "16": {
+    "inputs": {
+      "sampler_name": "uni_pc"
+    },
+    "class_type": "KSamplerSelect"
+  },
+  "17": {
+    "inputs": {
+      "scheduler": "sgm_uniform",
+      "steps": 8,
+      "denoise": 1.0,
+      "model": [
+        "37",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler"
+  },
+  "22": {
+    "inputs": {
+      "model": [
+        "37",
+        0
+      ],
+      "conditioning": [
+        "38",
+        0
+      ]
+    },
+    "class_type": "BasicGuider"
+  },
+  "25": {
+    "inputs": {
+      "noise_seed": [
+        "81",
+        0
+      ]
+    },
+    "class_type": "RandomNoise"
+  },
+  "37": {
+    "inputs": {
+      "max_shift": 1.0000000000000002,
+      "base_shift": 0.0,
+      "width": 1024,
+      "height": 1024,
+      "model": [
+        "75",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingFlux"
+  },
+  "38": {
+    "inputs": {
+      "guidance": 2.0,
+      "conditioning": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "FluxGuidance"
+  },
+  "40": {
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "52",
+        0
+      ],
+      "sampler": [
+        "16",
+        0
+      ],
+      "sigmas": [
+        "45",
+        1
+      ],
+      "latent_image": [
+        "50",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced"
+  },
+  "45": {
+    "inputs": {
+      "step": 4,
+      "sigmas": [
+        "17",
+        0
+      ]
+    },
+    "class_type": "SplitSigmas"
+  },
+  "48": {
+    "inputs": {
+      "samples": [
+        "13",
+        1
+      ],
+      "vae": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "50": {
+    "inputs": {
+      "noise_seed": [
+        "81",
+        0
+      ],
+      "noise_strength": 0.28,
+      "latent": [
+        "55",
+        0
+      ]
+    },
+    "class_type": "InjectLatentNoise+"
+  },
+  "52": {
+    "inputs": {
+      "model": [
+        "53",
+        0
+      ],
+      "conditioning": [
+        "38",
+        0
+      ]
+    },
+    "class_type": "BasicGuider"
+  },
+  "53": {
+    "inputs": {
+      "max_shift": 2.0000000000000004,
+      "base_shift": 0.0,
+      "width": 1024,
+      "height": 1024,
+      "model": [
+        "75",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingFlux"
+  },
+  "55": {
+    "inputs": {
+      "pixels": [
+        "79",
+        0
+      ],
+      "vae": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "VAEEncode"
+  },
+  "56": {
+    "inputs": {
+      "filename_prefix": "image",
+      "images": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "SaveImage"
+  },
+  "75": {
+    "inputs": {
+      "unet_name": "FLUX-KREA-BLAZE-v1.safetensors",
+      "weight_dtype": "fp8_e5m2"
+    },
+    "class_type": "UNETLoader"
+  },
+  "79": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "scale_by": 2.0000000000000004,
+      "image": [
+        "48",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy"
+  },
+  "81": {
+    "inputs": {
+      "value": 42
+    },
+    "class_type": "PrimitiveInt"
+  }
+}

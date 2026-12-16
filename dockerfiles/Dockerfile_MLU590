@@ -3693,6 +3693,7 @@ RUN --mount=type=bind,source=imagdressing_MLU590.patch,target=/tmp/imagdressing_
     && patch --fuzz=0 -p1 -d "$root" < /tmp/imagdressing-inpainting.patch
 
 RUN --mount=type=bind,source=comfyui-flux2-lcs_MLU590.patch,target=/tmp/comfyui-flux2-lcs_MLU590.patch \
+    --mount=type=bind,source=comfyui-krea-blaze_MLU590.patch,target=/tmp/comfyui-krea-blaze_MLU590.patch \
     . /tmp/model-sources.env \
     && nodes=/opt/tianyi/flux2-lcs \
     && mkdir -p "$nodes/ComfyUI-MultiGPU" "$nodes/ComfyUI-LCS" \
@@ -3703,7 +3704,8 @@ RUN --mount=type=bind,source=comfyui-flux2-lcs_MLU590.patch,target=/tmp/comfyui-
         "https://codeload.github.com/facok/ComfyUI-LCS/tar.gz/$COMFY_LCS_REVISION" -o /tmp/flux2-lcs.tar.gz \
     && tar -xzf /tmp/flux2-lcs.tar.gz --strip-components=1 -C "$nodes/ComfyUI-LCS" \
     && rm /tmp/flux2-multigpu.tar.gz /tmp/flux2-lcs.tar.gz \
-    && patch --fuzz=0 -p1 -d /opt/ComfyUI-LTX < /tmp/comfyui-flux2-lcs_MLU590.patch
+    && patch --fuzz=0 -p1 -d /opt/ComfyUI-LTX < /tmp/comfyui-flux2-lcs_MLU590.patch \
+    && patch --fuzz=0 -p1 -d /opt/ComfyUI-LTX < /tmp/comfyui-krea-blaze_MLU590.patch
 
 RUN --mount=type=bind,source=fastvideo_MLU590.patch,target=/tmp/fastvideo_MLU590.patch \
     --mount=type=bind,source=fastwan-fullattn_MLU590.patch,target=/tmp/fastwan-fullattn_MLU590.patch \
