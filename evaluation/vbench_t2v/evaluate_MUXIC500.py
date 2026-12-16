@@ -36,6 +36,7 @@ FRAMES = {
     "calcuis_hunyuan_video_gguf": 73,
     "calcuis_ltxv_096_dev_f16": 65,
     "calcuis_mochi_fp8": 25,
+    "candle_ltx_video_098_2b": 97,
     "causal_forcing": 81,
     "causvid": 81,
     "cinescale_1_3b": 17,
@@ -219,6 +220,7 @@ METRICS = {
     "bernini_r_mlx_bf16": "vbench_macro_mean_16_proxy_15prompts_33f",
     "boreal_hl_v1": "vbench_macro_mean_16_proxy_17f_1of5",
     "calcuis_mochi_fp8": "vbench_macro_mean_16dims_T2V_proxy_15prompts_25f_512sq_30step",
+    "candle_ltx_video_098_2b": "vbench_macro_mean_16",
     "cinescale_1_3b": "vbench_macro_mean_16_proxy_17f_1of5",
     "cogvideox_fun_v15_5b_inp": "vbench_macro_mean_16",
     "cogvideox_fun_v15_hps21": "vbench_macro_mean_16",
@@ -345,6 +347,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "boreal_hl_v1",
         "calcuis_hunyuan_video_gguf",
         "calcuis_mochi_fp8",
+        "candle_ltx_video_098_2b",
         "causal_forcing",
         "causvid",
         "cinescale_1_3b",
@@ -551,6 +554,7 @@ def evaluate_variant(model, output, score_only, variant=None):
     if model == "ltx23_distilled_nvfp4":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     elif model in (
+        "candle_ltx_video_098_2b",
         "hunyuan_video_fp8",
         "hunyuan_video_t2v_q4_k_m",
         "opensora_v2",

@@ -1682,3 +1682,11 @@ Use the [F16 GGUF setup](../../tianyi/platforms/MUXI_C500/wan21_t2v_1_3b_f16_ggu
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan21_t2v_1_3b_f16_gguf
 ~~~
+
+### LTX-Video 0.9.8 2B Distilled on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/candle_ltx_video_098_2b/README.md) to build the image and select a card. The evaluator uses the 15 Candle prompts with seeds 42 through 56. It checks for 97 frames per clip and reports the mean of 16 VBench dimensions on CPU.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model candle_ltx_video_098_2b
+~~~

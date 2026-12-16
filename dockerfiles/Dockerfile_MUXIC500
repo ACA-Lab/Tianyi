@@ -5046,3 +5046,9 @@ RUN root=/opt/tianyi/stable-avatar \
         librosa==0.10.2.post1 soundfile==0.12.1 soxr==0.3.7 audioread==3.0.1 \
         pooch==1.8.2 decorator==5.1.1 msgpack==1.1.0 cffi==1.17.1 pycparser==2.22 \
         numba==0.67.0 llvmlite==0.49.0 imageio-ffmpeg==0.6.0
+
+ARG LTX_VIDEO_098_REVISION=4b2d053057623ddd4d0a1d3e9cd28890e9ef487f
+RUN root=/opt/tianyi/ltx-video-098 && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Lightricks/LTX-Video/tar.gz/$LTX_VIDEO_098_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 \
+            "LTX-Video-$LTX_VIDEO_098_REVISION/ltx_video" "LTX-Video-$LTX_VIDEO_098_REVISION/LICENSE"
