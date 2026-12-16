@@ -4005,3 +4005,15 @@ with the CPU detector. Both platforms scored 0.10625.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model chem_punk
 ```
+
+### CandyPunk on MetaX C500
+
+[CandyPunk](../../tianyi/platforms/MUXI_C500/candy_punk/README.md) uses
+four DDIM steps at guidance 7.5. The GPU detector scores all 100 images
+generated from the original prompts without the style token. Both platforms
+matched 17 of 80 single-object prompts and 0 of 20 two-object prompts,
+for an overall score of 0.10625.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model candy_punk
+```

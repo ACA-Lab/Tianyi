@@ -10,7 +10,7 @@ from tianyi.models.chem_punk import infer
 from tianyi.platforms.MUXI_C500.kipaki_egyptian_scifi.infer import spatial_layers
 
 
-def conv3x3(layer, x):
+def conv3x3(layer, x, *, memory_format):
     patches = F.unfold(x.float(), 3, padding=layer.padding, stride=layer.stride)
     output = layer.weight.float().flatten(1) @ patches
     output = output + layer.bias.float().view(1, -1, 1)
@@ -18,10 +18,10 @@ def conv3x3(layer, x):
     output = output.view(
         len(x), layer.out_channels, height // layer.stride[0], width // layer.stride[1]
     )
-    return output.half().contiguous(memory_format=torch.channels_last)
+    return output.half().contiguous(memory_format=memory_format)
 
 
-def load_pipeline(config):
+def load_pipeline(config, *, memory_format=torch.channels_last):
     pipe = infer.load_pipeline({**config, "base_weight_format": "safetensors"})
     model = pipe.text_encoder
     model.config._attn_implementation = "eager"
@@ -37,7 +37,7 @@ def load_pipeline(config):
         layer.self_attn.config._attn_implementation = "eager"
         layer.self_attn.register_forward_pre_hook(apply_mask, with_kwargs=True)
     for layer in spatial_layers(pipe.unet):
-        layer.forward = partial(conv3x3, layer)
+        layer.forward = partial(conv3x3, layer, memory_format=memory_format)
     return pipe
 
 

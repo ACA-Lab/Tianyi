@@ -317,6 +317,7 @@ def main():
             "enna_sketch_style",
             "cgi_animation",
             "kipaki_egyptian_scifi",
+            "candy_punk",
             "chem_punk",
             "sd35_chinese_line_art",
             "openfree_flux_president_yoon",
@@ -879,6 +880,7 @@ def evaluate(
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
     results = "geneval_results.jsonl"
     score_on_gpu = model in (
+        "candy_punk",
         "instantx_sd35_large_ip_adapter",
         "compass_flux_1",
         "flux_1_schnell",
