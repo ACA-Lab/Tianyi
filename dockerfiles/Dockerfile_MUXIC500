@@ -5064,3 +5064,18 @@ RUN root=/opt/tianyi/raven && mkdir -p "$root" \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         ftfy==6.3.1 wcwidth==0.2.13 tabulate==0.10.0 imageio==2.37.4 imageio-ffmpeg==0.6.0
 COPY raven-repeat-muxic500.py /opt/tianyi/raven/projects/wan_t2v/modeling/pnp_repeat.py
+
+ARG ARM_NSS_REVISION=cd738f23af990c53260e2b3aeb104bc091541e96
+COPY arm-nss-optional-imports.patch arm-nss-muxic500.patch /tmp/
+RUN root=/opt/tianyi/arm-nss && mkdir -p "$root" \
+    && source="neural-graphics-model-gym-$ARM_NSS_REVISION" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/arm/neural-graphics-model-gym/tar.gz/$ARM_NSS_REVISION" -o /tmp/arm-nss.tgz \
+    && tar -xzf /tmp/arm-nss.tgz -C "$root" --strip-components=2 "$source/src/ng_model_gym" \
+    && tar -xzf /tmp/arm-nss.tgz -C "$root" --strip-components=1 "$source/LICENSE.md" "$source/LICENSES" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/arm-nss-optional-imports.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/arm-nss-muxic500.patch \
+    && rm /tmp/arm-nss.tgz /tmp/arm-nss-optional-imports.patch /tmp/arm-nss-muxic500.patch \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" \
+        torchao==0.12.0 torcheval==0.0.7 joblib==1.6.0 cloudpickle==3.1.2 click==8.1.8 \
+        pydantic==2.12.5 pydantic-core==2.41.5 annotated-types==0.7.0 typing-extensions==4.15.0 \
+        typing-inspection==0.4.2 rich==13.9.3 markdown-it-py==3.0.0 mdurl==0.1.2 pygments==2.19.2

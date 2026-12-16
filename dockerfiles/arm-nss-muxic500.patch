@@ -1,0 +1,9 @@
+--- a/ng_model_gym/core/model/shaders/slang_utils.py
++++ b/ng_model_gym/core/model/shaders/slang_utils.py
+@@ -13 +12,0 @@
+-import slangtorch
+@@ -19 +17,0 @@
+-from .slang_function_wrapper import convert_slang_wrapped_function
+@@ -70,0 +69,2 @@
++    import slangtorch
++    from .slang_function_wrapper import convert_slang_wrapped_function
