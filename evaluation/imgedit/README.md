@@ -1680,3 +1680,11 @@ python3 -m evaluation.imgedit.evaluate_MUXIC500 --model sd15_diffusers_img2img
 ```
 
 The normalized mean was 0.488 on C500 and 0.506 on A100.
+
+### Nunchaku Qwen-Image-Edit on MetaX C500
+
+[Generate each edit](../../tianyi/platforms/MUXI_C500/nunchaku_qwen_image_edit/README.md) with the original source image and instruction, using CPU seeds 42 through 91. The Judge scored all 50 pairs, including 12 responses flagged for rating order on each platform. C500 averaged 3.85 out of 5 and A100 averaged 3.93.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model nunchaku_qwen_image_edit
+```
