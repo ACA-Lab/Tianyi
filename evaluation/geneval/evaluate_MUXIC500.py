@@ -439,6 +439,7 @@ def main():
             "multimodalart_flux_tarot",
             "multimodalart_product_design",
             "nerijs_flux_dark_fantasy",
+            "neta_lumina_v1",
             "never_ending_dream_1_22",
             "nitro_e",
             "nitrofusion_realism",

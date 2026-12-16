@@ -3924,3 +3924,15 @@ python3 -m evaluation.geneval.evaluate_MUXIC500 --model meissonic
 The CPU detector accepted 59 of 80 single-object and 5 of 20 two-object
 images on C500. The category mean was **0.49375** on C500 and **0.48125**
 on A100.
+
+### Neta Lumina v1.0 on MetaX C500
+
+[Neta Lumina](../../tianyi/platforms/MUXI_C500/neta_lumina_v1/README.md)
+uses 30 steps with the same BF16 graph and CPU seeds as A100. The CPU
+scorer evaluates 80 single-object and 20 two-object prompts. C500 scored
+0.875 and 0.60 respectively, for a mean of 0.7375. A100 scored 0.8625
+and 0.55, for a mean of 0.70625.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model neta_lumina_v1
+```

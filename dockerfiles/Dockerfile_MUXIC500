@@ -4419,3 +4419,10 @@ RUN . /tmp/model-sources.env \
     && patch -d "$root" -p1 < /tmp/aim-muxic500.patch \
     && g++ -std=c++17 -O3 -fPIC -shared -mavx2 -ffp-contract=off -fopenmp /tmp/aim-muxic500.cpp -o /opt/tianyi/aim.so \
     && rm /tmp/aim.tgz /tmp/aim-muxic500.cpp /tmp/aim-muxic500.patch /tmp/model-sources.env
+
+# Neta Lumina uses the 0.9.0 sampler and Lumina implementation.
+ADD https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/refs/tags/v0.9.0 /tmp/comfyui-0.9.tar.gz
+RUN printf '%s  %s\n' fd8d46309957d5793c811f0ee55e4ed464e70ae8e1024c57d488b8228a951990 /tmp/comfyui-0.9.tar.gz | sha256sum -c - \
+    && mkdir -p /opt/ComfyUI-0.9 \
+    && tar -xzf /tmp/comfyui-0.9.tar.gz --strip-components=1 -C /opt/ComfyUI-0.9 \
+    && rm /tmp/comfyui-0.9.tar.gz
