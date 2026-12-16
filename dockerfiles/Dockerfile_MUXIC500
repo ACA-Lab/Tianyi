@@ -5230,3 +5230,35 @@ RUN root=/opt/tianyi/one2345/deps \
             -e 's/@custom_bwd$/@custom_bwd(device_type="cuda")/' "$root/torchsparse/nn/functional/$op.py"; \
     done
 COPY one2345-muxic500.py /opt/tianyi/one2345/deps/torchsparse/backend.py
+
+ARG CUBECOMPOSER_REVISION=6ab25a8c14919bb2836e58474d2df823895f4a0c
+COPY cubecomposer-inference.patch /tmp/cubecomposer-inference.patch
+RUN root=/opt/tianyi/cubecomposer \
+    && source="CubeComposer-$CUBECOMPOSER_REVISION" \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/TencentARC/CubeComposer/tar.gz/$CUBECOMPOSER_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/run.py" \
+            "$source/dataset" "$source/diffsynth" "$source/equilib" "$source/models" \
+            "$source/assets/trajectory_rotation_fov90_2wp_20samples.json" \
+    && patch --ignore-whitespace --fuzz=0 -p1 -d "$root" < /tmp/cubecomposer-inference.patch \
+    && rm /tmp/cubecomposer-inference.patch \
+    && site=/opt/tianyi/vbench-runtime/lib/python3.10/site-packages \
+    && ln -s "$site/imageio" "$site"/imageio-*.dist-info "$site/pandas" "$site/pytz" "$site/tzdata" "$site/dateutil" "$root/deps/" \
+    && ln -s /opt/tianyi/sd15-controlnet/cv2 /opt/tianyi/sd15-controlnet/opencv_python_headless.libs "$root/deps/" \
+    && cp -as /usr/local/lib/python3.10/dist-packages/torchvision "$root/deps/torchvision" \
+    && sed -i 's/frame.pict_type = "NONE"/frame.pict_type = av.video.frame.PictureType.NONE/' "$root/deps/torchvision/io/video.py"
+
+ARG ODVISTA_VBENCH_REVISION=fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490
+ARG ODVISTA_FID_REVISION=b9c18118d082cbd263c1b8963fc4221dc1cbb659
+RUN score=/opt/tianyi/cubecomposer/score \
+    && mkdir -p "$score/vbench/third_party/ViCLIP" \
+    && upstream="https://raw.githubusercontent.com/Vchitect/VBench/$ODVISTA_VBENCH_REVISION" \
+    && for file in __init__.py utils.py distributed.py aesthetic_quality.py imaging_quality.py overall_consistency.py \
+        third_party/ViCLIP/simple_tokenizer.py third_party/ViCLIP/viclip.py third_party/ViCLIP/viclip_text.py third_party/ViCLIP/viclip_vision.py; do \
+        curl -fsSL --retry 3 "$upstream/vbench/$file" -o "$score/vbench/$file" || exit 1; \
+    done \
+    && curl -fsSL --retry 3 "$upstream/LICENSE" -o "$score/vbench/LICENSE" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/mseitzer/pytorch-fid/tar.gz/$ODVISTA_FID_REVISION" \
+        | tar -xz -C "$score" --strip-components=2 "pytorch-fid-$ODVISTA_FID_REVISION/src/pytorch_fid" \
+    && curl -fsSL --retry 3 "https://raw.githubusercontent.com/mseitzer/pytorch-fid/$ODVISTA_FID_REVISION/LICENSE" -o "$score/pytorch_fid/LICENSE" \
+    && python3 -m pip install --no-deps --no-cache-dir --target "$score" lpips==0.1.4
