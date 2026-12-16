@@ -32,3 +32,11 @@
 
 
  class XFluxSampler(XFluxPipeline):
+--- a/src/flux/annotator/hed/__init__.py
++++ b/src/flux/annotator/hed/__init__.py
+@@ -63 +63 @@
+-        self.netNetwork = ControlNetHED_Apache2().float().cuda().eval()
++        self.netNetwork = ControlNetHED_Apache2().float().to("mlu:0").eval()
+@@ -70 +70 @@
+-            image_hed = torch.from_numpy(input_image.copy()).float().cuda()
++            image_hed = torch.from_numpy(input_image.copy()).float().to("mlu:0")
