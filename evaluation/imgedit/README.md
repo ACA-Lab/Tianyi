@@ -1533,3 +1533,23 @@ uses PyTorch rotary embeddings with FlashAttention 2. The mean score over
 ```sh
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model qwen_image_edit_pruning
 ```
+
+### ICEdit Normal LoRA on C500
+
+[ICEdit Normal LoRA](../../tianyi/platforms/MUXI_C500/icedit_normal_lora/README.md)
+uses the 50 single-turn instructions with CPU seeds 42–91. Run preparation
+and generation on C500. Make the entire output directory available on the
+A100 host, where the standard ImgEdit Judge scores the source and edited pairs.
+
+```sh
+# C500
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model icedit_normal_lora --phase prepare --output-dir outputs/icedit
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model icedit_normal_lora --phase generate --output-dir outputs/icedit
+
+# A100
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model icedit_normal_lora --phase score --output-dir outputs/icedit
+```
+
+The A100 Judge scored the archived C500 edits **0.652** and the A100 edits
+**0.622**. The means include all 50 responses, including 18 and 17 rubric
+ordering violations respectively.

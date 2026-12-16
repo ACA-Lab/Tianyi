@@ -90,6 +90,7 @@ def main(
         "kontext_chinese_ink",
         "qwen_image_edit_pruning",
         "icedit_moe_lora",
+        "icedit_normal_lora",
         "glittering_portrait_kontext_lora",
         "hidream_o1_image",
         "qwen_lighting_remap",
@@ -278,6 +279,18 @@ def main(
             [launcher, "--requests", "/outputs/requests.jsonl"], env=env, check=True
         )
     if args.phase in {"all", "score"}:
+        if args.model == "icedit_normal_lora":
+            judge = [
+                ROOT / "scripts/run_a100.sh",
+                "a100-cu124-imgedit-eval",
+                "python",
+                "-m",
+                "evaluation.imgedit._judge",
+            ]
+            if args.judge_dir:
+                judge.extend(["--model-dir", args.judge_dir])
+            subprocess.run(judge, env=env, check=True)
+            return
         if args.model in (
             "anypose",
             "flux2_klein_kv_9b_edit",
