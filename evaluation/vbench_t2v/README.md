@@ -1666,3 +1666,11 @@ Build the shared image and select a card using the [inference instructions](../.
 ~~~sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sulphur_2_distilled_fp8
 ~~~
+
+### SANA-Video 2B 480p on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/sana_video_2b_480p/README.md) to build the image and select a card. The evaluator uses the same 15 prompts and seeds 42 through 56 as A100. It checks for 81 frames per clip, extracts background features one frame at a time on CPU and reports the mean of 16 VBench scores.
+
+~~~sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model sana_video_2b_480p
+~~~
