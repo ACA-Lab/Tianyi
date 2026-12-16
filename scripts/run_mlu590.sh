@@ -1902,6 +1902,12 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/ultraflux/deps:/opt/tianyi/ultraflux:/opt/tianyi/twinflow/deps:/workspace)
         shift
         ;;
+    --kontext-tr581)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e PYTHONPATH=/opt/tianyi/kontext-tr581:/opt/tianyi/qwen-pruning:/opt/tianyi/diffusers039-transformers581:/workspace)
+        shift
+        ;;
     --ponpoke-klein|--prxpixel|--prx)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TOKENIZERS_PARALLELISM=false

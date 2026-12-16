@@ -2927,6 +2927,10 @@ RUN . /tmp/model-sources.env \
         accelerate==1.15.0 transformers==5.8.1 huggingface-hub==1.32.0 \
         peft==0.21.0 tokenizers==0.22.2 regex==2025.11.3
 
+RUN root=/opt/tianyi/kontext-tr581 && mkdir -p "$root" \
+    && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/qwen-image-sequential/accelerate* \
+        /opt/tianyi/phymotion/deps/regex* /opt/tianyi/comfy-gguf/PIL /opt/tianyi/comfy-gguf/pillow* "$root/"
+
 COPY fashn-vton_MLU590.patch /tmp/fashn-vton_MLU590.patch
 RUN . /tmp/model-sources.env \
     && root=/opt/tianyi/fashn-vton && src="fashn-vton-1.5-$FASHN_VTON_REVISION" \
