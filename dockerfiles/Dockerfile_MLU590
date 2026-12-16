@@ -5147,3 +5147,9 @@ RUN --mount=type=bind,source=comfyui-fluffy_MLU590.patch,target=/tmp/fluffy.patc
     && cp -al /opt/ComfyUI-0.37 "$root" \
     && patch --fuzz=0 -d "$root" -p1 < /tmp/fluffy.patch \
     && g++ -O3 -fopenmp -shared -fPIC /tmp/philox.cpp -o "$root/philox.so"
+
+RUN --mount=type=bind,source=leejet-z-image_MLU590.patch,target=/tmp/leejet.patch \
+    root=/opt/tianyi/leejet-z-image \
+    && cp -al /opt/ComfyUI-0.37 "$root" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/leejet.patch \
+    && ln -s /opt/tianyi/ltx-gguf/custom_nodes/GGUF "$root/custom_nodes/GGUF"

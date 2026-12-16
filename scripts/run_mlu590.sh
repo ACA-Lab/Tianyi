@@ -4120,6 +4120,14 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/joyai-echo-surgical:/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:/opt/tianyi/comfy-gguf:/opt/ComfyUI-0.37:/workspace)
         shift
         ;;
+    --leejet-z-image)
+        comfy_root=/opt/tianyi/leejet-z-image
+        runtime=(--device "/dev/cambricon_ipcm$card" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TIANYI_COMFY_ROOT="$comfy_root" -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e PYTHONPATH="/opt/tianyi/comfy-ltx-gguf:/opt/tianyi/pig-encoder/deps:/opt/tianyi/comfy-ltx-av17:$comfy_root:/workspace")
+        shift
+        ;;
     --comfy-037|--comfy-ltx-transition|--fluffy-kontext)
         comfy_root=/opt/ComfyUI-0.37
         if [ "$1" = --fluffy-kontext ]; then

@@ -1,0 +1,13 @@
+--- a/comfy/model_management.py
++++ b/comfy/model_management.py
+@@ -2041,2 +2041,4 @@
+ def supports_fp64(device=None):
++    if device is not None and device.type == "mlu":
++        return False
+     if (device is not None and is_device_mps(device)) or mps_mode():
+--- a/comfy/text_encoders/llama.py
++++ b/comfy/text_encoders/llama.py
+@@ -521 +521,3 @@
++        if theta_numerator.device.type == "mlu":
++            t = torch.tensor(t, dtype=theta_numerator.dtype, device="cpu").to(theta_numerator.device)
+         inv_freq = 1.0 / (t ** (theta_numerator / head_dim))
