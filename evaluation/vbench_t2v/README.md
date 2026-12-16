@@ -1626,3 +1626,11 @@ Use the [native text-to-video pipeline](../../tianyi/platforms/MUXI_C500/wan22_t
 ```sh
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model wan22_ti2v_5b_native
 ```
+
+### Motif-Video 2B on MetaX C500
+
+Follow the [C500 setup](../../tianyi/platforms/MUXI_C500/motif_video_2b/README.md) to build the image and select a card. The BF16 pipeline generates 15 clips of 121 frames each. The CPU judges extract background features one frame at a time and report the mean of all 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model motif_video_2b
+```

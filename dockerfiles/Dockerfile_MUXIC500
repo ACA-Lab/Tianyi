@@ -4973,3 +4973,7 @@ RUN root=/opt/tianyi/magicquill && mkdir -p "$root" \
         ftfy==6.3.1 wcwidth==0.2.13 opencv-python-headless==4.9.0.80 \
         cython==3.3.0 av==17.1.0 \
     && ln -s /opt/tianyi/sana-deps/triton "$root/deps/triton"
+
+RUN root=/opt/tianyi/motif-video \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$root" regex==2026.1.15 \
+    && ln -s /opt/tianyi/hunyuan-video15/deps/imageio_ffmpeg "$root/imageio_ffmpeg"
