@@ -145,6 +145,7 @@ FRAMES = {
     "thudm_cogvideox_2b": 49,
     "tuneavideo_bear_guitar": 8,
     "tuneavideo_df_bear_guitar": 3,
+    "tuneavideo_redshift_man_skiing": 8,
     "ultrawan_1k": 81,
     "ursa_06b_fsq320": 49,
     "ursa_17b_fsq320": 49,
@@ -392,6 +393,7 @@ def evaluate_variant(model, output, score_only, variant=None):
         "temporal_diff",
         "text2video_zero_avatar",
         "tuneavideo_df_bear_guitar",
+        "tuneavideo_redshift_man_skiing",
         "ultrawan_1k",
         "ursa_06b_fsq320",
         "ursa_17b_fsq320",
@@ -492,7 +494,12 @@ def evaluate_variant(model, output, score_only, variant=None):
     )
     if model == "ltx23_distilled_nvfp4":
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
-    elif model in ("vantage_ltx2_dev_q4", "turbowan21_14b_480p", "turbowan21_14b_720p"):
+    elif model in (
+        "tuneavideo_redshift_man_skiing",
+        "vantage_ltx2_dev_q4",
+        "turbowan21_14b_480p",
+        "turbowan21_14b_720p",
+    ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     if dimensions := options.get("vbench_assigned_dimensions"):
         subprocess.run(
