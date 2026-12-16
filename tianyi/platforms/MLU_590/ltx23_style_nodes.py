@@ -6,6 +6,7 @@ import comfy.model_management as management
 import torch
 from comfy.k_diffusion import sampling
 from comfy.model_base import LTXAV
+from torch.nn import functional as F
 
 from tianyi.platforms.MLU_590.a100_noise import normal_noise
 
@@ -34,9 +35,12 @@ LOAD_DELTAS = (
 )
 
 
-def install_weight_budget():
+def install_weight_budget(reserve=0):
     load = management.LoadedModel.model_load
-    budgets = iter(LOAD_DELTAS)
+    # Claymation needs an extra 2 MiB after the initial load and eviction.
+    budgets = iter(
+        delta - reserve if i >= 2 else delta for i, delta in enumerate(LOAD_DELTAS)
+    )
 
     @wraps(load)
     def load_model(self, lowvram_model_memory=0, force_patch_weights=False):
@@ -73,5 +77,23 @@ def install_sampler():
     sampling.sample_euler_ancestral_cfg_pp = sample_euler
 
 
-install_weight_budget()
-install_sampler()
+def install_bf16_rms_norm():
+    original = F.rms_norm
+
+    @wraps(original)
+    def rms_norm(input, normalized_shape, weight=None, eps=None):
+        if (
+            input.device.type == "mlu"
+            and input.dtype == torch.bfloat16
+            and weight is not None
+            and weight.dtype == input.dtype
+            and eps == 1e-5
+            and tuple(normalized_shape) == (input.shape[-1],)
+        ):
+            # PyTorch 2.6 rounds Q and K to BF16 before applying the weight.
+            x = input.float()
+            inv = torch.rsqrt(x.square().mean(-1, keepdim=True) + eps)
+            return (x * inv).to(input.dtype) * weight
+        return original(input, normalized_shape, weight, eps)
+
+    F.rms_norm = rms_norm

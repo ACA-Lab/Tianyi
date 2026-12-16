@@ -752,6 +752,10 @@ mkdir /opt/tianyi/svdq-flux-fill \
 )
 INSTALL
 
+RUN --mount=type=bind,source=ltx23_lora_MLU590.cpp,target=/tmp/ltx23_lora.cpp \
+    g++ -O3 -mavx2 -ffp-contract=off -fopenmp -shared -fPIC \
+        /tmp/ltx23_lora.cpp -o /opt/tianyi/ltx23_lora.so
+
 ARG COMFYUI_LTX_REVISION=93810483a4739a1588236919a3128d3070244146
 ARG COMFYUI_LTX_NODES_REVISION=61ee82b23b18b6d7665c665bef47dbc270215f7d
 COPY comfyui-flex2_MLU590.patch /tmp/comfyui-flex2_MLU590.patch
