@@ -23,7 +23,7 @@ def prepare():
     from tianyi.platforms.MLU_590.ltx_ancestral import install_sampler
 
     prepare_ltx()
-    install_sampler(lcm=True)
+    install_sampler(name="sample_lcm")
     native = F.pad
 
     def pad(input, pad, mode="constant", value=None):

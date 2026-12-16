@@ -1,4 +1,4 @@
-"""Reconstruct the A100 noise sequence for ComfyUI's Euler ancestral CFG++ and LCM samplers."""
+"""Reconstruct the A100 noise sequence for ComfyUI's stochastic video samplers."""
 
 from functools import wraps
 
@@ -8,8 +8,8 @@ from comfy.k_diffusion import sampling
 from tianyi.platforms.MLU_590.a100_noise import normal_noise
 
 
-def install_sampler(draw_noise=normal_noise, *, lcm=False):
-    sample = sampling.sample_lcm if lcm else sampling.sample_euler_ancestral_cfg_pp
+def install_sampler(draw_noise=normal_noise, *, name="sample_euler_ancestral_cfg_pp"):
+    sample = getattr(sampling, name)
     make_noise = sampling.default_noise_sampler
 
     def ancestral(x, seed):
@@ -31,7 +31,4 @@ def install_sampler(draw_noise=normal_noise, *, lcm=False):
             model, x, sigmas, extra_args=extra_args, noise_sampler=noise, **kwargs
         )
 
-    if lcm:
-        sampling.sample_lcm = sample_with_noise
-    else:
-        sampling.sample_euler_ancestral_cfg_pp = sample_with_noise
+    setattr(sampling, name, sample_with_noise)
