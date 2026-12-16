@@ -1,4 +1,4 @@
-"""Run the original LTXV 0.9 and 0.9.5 workflows on MLU590."""
+"""Run the early LTXV workflows on MLU590."""
 
 import os
 from pathlib import Path
@@ -15,7 +15,7 @@ def prepare_server(work, config):
     prepare_gguf_server(work, config)
 
 
-def generate(model_name, description):
+def generate(model_name, description, *, server_module=__name__):
     models = Path(__file__).resolve().parents[2] / "models"
     run_image_workflow(
         models / model_name,
@@ -26,7 +26,7 @@ def generate(model_name, description):
         save_node="41",
         prepare_adapter=prepare_server,
         encode=encode_webp,
-        server_module="tianyi.platforms.MLU_590.comfy_ltx_legacy",
+        server_module=server_module,
     )
 
 
