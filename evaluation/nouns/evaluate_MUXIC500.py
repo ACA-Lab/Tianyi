@@ -1,4 +1,4 @@
-"""Evaluate HuggingNFT generations against CC0 Nouns on MetaX C500."""
+"""Evaluate generated avatars against CC0 Nouns on MetaX C500."""
 
 import argparse
 import json
@@ -14,6 +14,7 @@ def main():
     parser.add_argument(
         "--model",
         choices=(
+            "crypto_gan",
             "huggingnft_alpacadabraz",
             "huggingnft_azuki",
             "huggingnft_boredapeyachtclub",
@@ -51,6 +52,10 @@ def main():
         env=env,
         check=True,
     )
+    threads = 4
+    if args.model == "crypto_gan":
+        threads = 6
+        env["TIANYI_MUXI_OMP_NUM_THREADS"] = str(threads)
     command = [ROOT / "scripts/run_muxic500.sh"]
     cpu_scored = (
         "huggingnft_cryptoadz",
@@ -64,7 +69,7 @@ def main():
         [
             "--bash",
             "-c",
-            "exec env OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 "
+            f"exec env OPENBLAS_NUM_THREADS={threads} MKL_NUM_THREADS={threads} "
             'python3 -m evaluation.nouns._score "$@"',
             "nouns-score",
             str(config["feature_raster"]),
