@@ -14,7 +14,7 @@ from transformers import CLIPVisionModel
 from tianyi.models.video_diffusion import read_requests
 
 
-def load_pipeline(config, *, device="cuda"):
+def load_pipeline(config, *, device="cuda", prepare_vae=None):
     checkpoint = snapshot_download(**config["checkpoint"])
     vae = AutoencoderKLWan.from_pretrained(
         checkpoint, subfolder="vae", torch_dtype=torch.float32
@@ -39,7 +39,9 @@ def load_pipeline(config, *, device="cuda"):
             low_cpu_mem_usage=True,
         )
     else:
-        pipe.enable_model_cpu_offload()
+        pipe.enable_model_cpu_offload(device=device)
+    if prepare_vae is not None:
+        prepare_vae(vae, checkpoint)
     return pipe
 
 
@@ -53,10 +55,10 @@ def prepare_image(source, area, grid):
 
 
 @torch.inference_mode()
-def run_cli(config_path, description, *, device="cuda"):
+def run_cli(config_path, description, *, device="cuda", prepare_vae=None):
     requests = read_requests(description, image_conditioned=True)
     config = json.loads(config_path.read_text())
-    pipe = load_pipeline(config, device=device)
+    pipe = load_pipeline(config, device=device, prepare_vae=prepare_vae)
     grid = pipe.vae_scale_factor_spatial * pipe.transformer.config.patch_size[1]
     for row in requests:
         image = prepare_image(row["image"], config["max_area"], grid)
