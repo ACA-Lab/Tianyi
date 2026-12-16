@@ -920,11 +920,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/comfy-ltx-video:/opt/tianyi/wan-vace:/opt/tianyi/diffusers039-text:/opt/tianyi/fastvideo/deps:/workspace)
         shift
         ;;
-    --hotshot)
+    --hotshot|--hotshot-xl)
+        deps=/opt/tianyi/hotshot
+        if [ "$1" = --hotshot-xl ]; then
+            deps="$deps/fp16:$deps"
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0"
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1 -e TOKENIZERS_PARALLELISM=false
-            -e PYTHONPATH=/opt/tianyi/hotshot:/opt/tianyi/fastvideo/deps:/workspace)
+            -e PYTHONPATH="$deps:/opt/tianyi/fastvideo/deps:/workspace")
         shift
         ;;
     --omniconsistency)

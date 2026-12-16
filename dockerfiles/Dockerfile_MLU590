@@ -354,7 +354,7 @@ ADD --checksum=sha256:2e546dbb68b623008a5442353137fbb0123d311a6d7ba52f2667c8862a
 ADD --checksum=sha256:ecae5a41bff9f092003007475fe218261978391299ab6e0adb1de263e961e1c4 \
     https://codeload.github.com/hotshotco/Hotshot-XL/tar.gz/cc01f7f82acff985a45f6214152c4a0ba033759f /tmp/hotshot.tar.gz
 COPY hotshot/tokenizers.Cargo.lock /tmp/Cargo.lock
-RUN <<'INSTALL'
+RUN --mount=type=bind,source=hotshot/rounding_MLU590.patch,target=/tmp/hotshot.patch <<'INSTALL'
 set -eu
 for component in rustc rust-std cargo; do
     tar -xzf "/tmp/$component.tar.gz" -C /tmp
@@ -374,6 +374,9 @@ root=/opt/tianyi/hotshot
     /tmp/hotshot-wheels/tokenizers-0.13.3-*.whl diffusers==0.22.0 transformers==4.29.1 \
     huggingface-hub==0.25.2 ftfy==6.3.1 wcwidth==0.8.3
 tar -xzf /tmp/hotshot.tar.gz -C "$root" --strip-components=1 --wildcards '*/hotshot_xl' '*/LICENSE'
+mkdir "$root/fp16"
+cp -a "$root/diffusers" "$root/hotshot_xl" "$root/fp16/"
+patch --fuzz=0 -d "$root/fp16" -p1 < /tmp/hotshot.patch
 INSTALL
 
 FROM ${MLU_BASE_IMAGE} AS candle_video_build
