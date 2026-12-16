@@ -1,32 +1,36 @@
 --- a/comfy_kitchen/backends/eager/quantization.py
 +++ b/comfy_kitchen/backends/eager/quantization.py
-@@ -7,6 +7,9 @@
+@@ -7,6 +7,11 @@
  #   Licensed under the BSD 3-Clause License (see NOTICE file for details)
 
 +import os
  import torch
 +
 +from tianyi.platforms.MLU_590.fp8 import narrow, widen, widening_table
++
++ltx_quants = os.environ.get("TIANYI_MLU_LTX_QUANTS") == "1"
 
  from comfy_kitchen.backends._activations import apply_input_act as _apply_input_act
  from comfy_kitchen.backends._activations import apply_residual as _apply_residual
-@@ -56,11 +58,15 @@
+@@ -56,11 +61,17 @@
 
      temp = x * (1.0 / scale).to(x.dtype)
      temp = torch.clamp(temp, -lp_max, lp_max, out=temp)
 +    if x.device.type == "mlu" and x.dtype in (torch.float16, torch.bfloat16) and output_type == torch.float8_e4m3fn:
-+        return narrow(temp)
++        return narrow(temp) if not ltx_quants else temp.to(output_type)
      return temp.to(output_type)
 
  def dequantize_per_tensor_fp8(
      x: torch.Tensor, scale: torch.Tensor, output_type: torch.dtype = torch.bfloat16
  ) -> torch.Tensor:
 +    if x.device.type == "mlu" and x.dtype == torch.float8_e4m3fn:
++        if ltx_quants and output_type in (torch.bfloat16, torch.float16):
++            return x.float().to(output_type) * scale.to(dtype=output_type)
 +        return widen(x, output_type) * scale.to(dtype=output_type)
      dq_tensor = x.to(dtype=output_type) * scale.to(dtype=output_type)
      return dq_tensor
 
-@@ -91,6 +97,7 @@
+@@ -91,6 +102,7 @@
              "or torch.float8_e5m2"
          )
 
@@ -34,19 +38,21 @@
      x = x.half()
      sign = torch.sign(x)
      abs_x = x.abs()
-@@ -113,7 +120,9 @@
+@@ -113,7 +125,9 @@
 
      info = torch.finfo(output_type)
      torch.clamp(sign, min=info.min, max=info.max, out=sign)
 +    if narrow_on_mlu:
-+        return narrow(sign)
++        return sign.float().to(output_type) if ltx_quants else narrow(sign)
      return sign.to(output_type)
 
 
  def quantize_nvfp4(
-@@ -215 +225,5 @@
+@@ -215 +229,7 @@
 -    total_scale = per_tensor_scale.to(output_type) * block_scales_unswizzled.to(output_type)
-+    if qx.device.type == "mlu" and os.environ.get("TIANYI_MLU_LTX_NVFP4") == "1":
++    if qx.device.type == "mlu" and ltx_quants:
++        block_scales_unswizzled = block_scales_unswizzled.float()
++    elif qx.device.type == "mlu" and os.environ.get("TIANYI_MLU_LTX_NVFP4") == "1":
 +        indices = block_scales_unswizzled.contiguous().view(torch.uint8).long()
 +        table = widening_table(qx.device, output_type).unsqueeze(1)
 +        block_scales_unswizzled = torch.nn.functional.embedding(indices, table).squeeze(-1)
