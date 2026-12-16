@@ -25,6 +25,7 @@ RUNTIMES = {
     "animatediff_lora_v1_5_3": "--vbench-cpu",
     "animatediff_lora_zoom_in": "--vbench-t2v",
     "animatediff_lora_zoom_out": "--vbench-t2v",
+    "animatediff_motion_sdxl_beta": "--vbench-cpu",
     "animatediff_motion_v14": "--vbench-cpu",
     "animatediff_motion_v15": "--vbench-cpu",
     "animatediff_motion_v15_2": "--vbench-cpu",

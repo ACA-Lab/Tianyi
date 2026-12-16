@@ -6,7 +6,7 @@ Generate 16 frames at 768 × 768 and 4 fps. The A100 run used the FP16 motion ad
 bash tianyi/models/animatediff_motion_sdxl_beta/run.sh --prompt 'a person swimming in ocean' --seed 42 --output /outputs/animatediff_motion_sdxl_beta/sample.mp4
 ```
 
-The archived 15-prompt evaluation scored **0.588515** across the 16 VBench dimensions. [Evaluation protocol](../../../evaluation/vbench_t2v/README.md)
+With the motion UNet initialization seed fixed and lossless RGB video export, the 15-prompt evaluation scored **0.619908** across the 16 VBench dimensions. [Evaluation protocol](../../../evaluation/vbench_t2v/README.md)
 
 ```sh
 python3 evaluation/vbench_t2v/evaluate.py --model animatediff_motion_sdxl_beta
