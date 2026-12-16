@@ -292,6 +292,7 @@ def main():
             "dreamshaper_xl_v2_turbo",
             "dungeons_and_diffusion",
             "el_risitas",
+            "el_dorado",
             "el_zipang",
             "emi",
             "ernie_image",
@@ -872,6 +873,7 @@ def evaluate(
     if model in (
         "all_in_one_pixel_model",
         "enna_sketch_style",
+        "el_dorado",
         "cgi_animation",
         "chem_punk",
         "nunchaku_sdxl",
