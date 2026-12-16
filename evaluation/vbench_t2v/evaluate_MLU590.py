@@ -86,6 +86,7 @@ RUNTIMES = {
     "ltx23_fantasy_realism": "--vbench-cpu",
     "ltx23_pixar_toon": "--vbench-cpu",
     "ltx23_post_apocalyptic": "--vbench-t2v",
+    "ltx23_soft_enhance": "--vbench-cpu",
     "ltx23_transition_lora": "--vbench-t2v",
     "ltx23_vr_outpaint": "--vbench-t2v",
     "ltx2_camera_dolly_right": "--vbench-t2v",
