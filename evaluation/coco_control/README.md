@@ -228,3 +228,15 @@ The runner saves the similarity matrix and rankings in
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_openpose_coco25
 python3 -m evaluation.coco_control.evaluate_MUXIC500 --model sd_controlnet_openpose_coco25
 ```
+
+### ControlNet 1.1 SD 1.5 Segmentation on MetaX C500
+
+The [C500 runner](../../tianyi/platforms/MUXI_C500/controlnet_sd15_seg_coco25/README.md)
+uses the same [25 COCO validation photos](samples.json) and
+[UperNet checkpoint](https://huggingface.co/openmmlab/upernet-convnext-small)
+as A100. For each image, the evaluator averages IoU over classes present in
+either segmentation. It writes the mean of the 25 scores to `result.json`.
+
+```sh
+python3 -m evaluation.coco_control.evaluate_MUXIC500 --model controlnet_sd15_seg_coco25
+```

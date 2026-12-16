@@ -31,6 +31,7 @@ def main():
             "controlnet_sd15_normalbae_coco25",
             "controlnet_sd15_openpose_coco25",
             "controlnet_sd15_scribble_coco25",
+            "controlnet_sd15_seg_coco25",
             "controlnet_sd15_softedge_coco25",
             "controlnet_sd15_shuffle_coco25",
             "flux_surface_normals_controlnet",
