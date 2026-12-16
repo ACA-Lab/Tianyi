@@ -1469,6 +1469,15 @@ FlashAttention 2 to score the 50 edits. C500 scored 0.814 and A100 scored 0.818.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model firered_image_edit_1_1
 ```
 
+[HiDream O1 Image on C500](../../tianyi/platforms/MUXI_C500/hidream_o1_image/README.md)
+uses the full BF16 model with 50 FlowUniPC steps. The runner resizes each
+native 2048 × 2048 edit to 512 × 512 with Lanczos before scoring. The mean
+over 50 edits was **0.770** on C500 and **0.778** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model hidream_o1_image
+```
+
 [Qwen Lighting Remap on C500](../../tianyi/platforms/MUXI_C500/qwen_lighting_remap/README.md)
 adds a color block to each of the 50 model inputs. The judge uses the original
 unmarked images and instructions. The normalized mean was **0.692** on C500
