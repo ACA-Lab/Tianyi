@@ -13,6 +13,7 @@ RUNTIMES = {
     "animegen_t2v": "--vbench-cpu",
     "animov_0_1_1": "--vbench-cpu",
     "animov_512x": "--vbench-cpu",
+    "anyflow_far_wan_13b": "--vbench-cpu",
     "anyflow_wan_13b": "--vbench-cpu",
     "anyflow_wan_14b": "--vbench-t2v",
     "animate_lcm": "--vbench-cpu",
