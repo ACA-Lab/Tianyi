@@ -832,6 +832,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/cosmos-predict2:/opt/tianyi/ltx:/workspace)
         shift
         ;;
+    --sdxs-1b)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
+            -e PYTHONPATH=/opt/tianyi/diffusers-036:/opt/tianyi/diffusers040:/workspace)
+        shift
+        ;;
     --sd21-inversion030)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0

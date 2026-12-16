@@ -9,7 +9,7 @@ from huggingface_hub import snapshot_download
 from tianyi.models.text_to_image import run_cli
 
 
-def load_pipeline(config):
+def load_pipeline(config, device="cuda:0"):
     checkpoint = snapshot_download(
         **config["checkpoint"], allow_patterns=config["component_files"]
     )
@@ -18,7 +18,7 @@ def load_pipeline(config):
         torch_dtype=torch.float16,
         trust_remote_code=True,
         local_files_only=True,
-    ).to("cuda:0")
+    ).to(device)
 
 
 if __name__ == "__main__":
