@@ -68,3 +68,20 @@ def use_centered_group_norm(model):
         ):
             eps = unpack("e", pack("e", module.eps))[0]
             module.forward = partial(centered_group_norm, module, eps)
+
+
+def fp32_group_norm(module, value):
+    grouped = value.float().reshape(value.shape[0], module.num_groups, -1)
+    centered = grouped - grouped.mean(-1, keepdim=True)
+    variance = (centered * centered).mean(-1, keepdim=True)
+    normalized = centered * torch.rsqrt(variance + module.eps)
+    shape = (1, value.shape[1]) + (1,) * (value.ndim - 2)
+    weight = module.weight.float().reshape(shape)
+    bias = module.bias.float().reshape(shape)
+    return (normalized.reshape_as(value) * weight + bias).to(value.dtype)
+
+
+def use_fp32_group_norm(model):
+    for module in model.modules():
+        if isinstance(module, torch.nn.GroupNorm) and module.affine:
+            module.forward = partial(fp32_group_norm, module)

@@ -63,3 +63,12 @@ def load_with_centered_group_norm(config, *, upcast_vae=False):
     use_centered_group_norm(pipe.unet)
     use_centered_group_norm(pipe.vae)
     return pipe
+
+
+def load_with_fp32_group_norm(config):
+    from tianyi.platforms.MLU_590.group_norm import use_fp32_group_norm
+
+    pipe = load_pretrained(config)
+    use_fp32_group_norm(pipe.unet)
+    use_fp32_group_norm(pipe.vae)
+    return pipe
