@@ -88,6 +88,7 @@ def main(
         "firered_image_edit_1_1_gguf",
         "qwen_edit_multiple_angles",
         "qwen_image_edit_pruning",
+        "icedit_moe_lora",
         "hidream_o1_image",
         "qwen_lighting_remap",
         "chronoedit_14b",
@@ -346,6 +347,7 @@ def main(
             "firered_image_edit_1_1_gguf",
             "qwen_edit_multiple_angles",
             "qwen_image_edit_pruning",
+            "icedit_moe_lora",
             "hidream_o1_image",
             "qwen_lighting_remap",
             "chronoedit_14b",
@@ -430,7 +432,9 @@ def main(
             runner,
             *(["--cpu"] if cpu_judge else []),
             "-m",
-            "evaluation.imgedit._judge",
+            "evaluation.imgedit._icedit_MUXIC500"
+            if args.model == "icedit_moe_lora"
+            else "evaluation.imgedit._judge",
             "--device-map",
             "cpu" if cpu_judge else judge_device_map,
         ]
@@ -566,6 +570,8 @@ def main(
             "krea2_outfit_transfer",
         ):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "6"
+        elif args.model == "icedit_moe_lora":
+            env["TIANYI_MUXI_OMP_NUM_THREADS"] = "4"
         elif args.model in ("joyai_image_edit_native", "imagdressing", "anypose"):
             env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
         pythonpath = (judge_pythonpaths or {}).get(args.model)
@@ -664,6 +670,7 @@ if __name__ == "__main__":
             "klein_refcontrol_depth": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "firered_image_edit_1_1_gguf": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
             "qwen_edit_multiple_angles": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",
+            "icedit_moe_lora": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.51",
             "qwen_image_edit_pruning": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/tokenizers-0.21.1:/opt/tianyi/accelerate-1.13:/opt/tianyi/transformers-4.51",
             "hidream_o1_image": "/opt/tianyi/imgedit-torch-rotary:/opt/tianyi/imgedit-judge:/opt/tianyi/tokenizers-0.21.1:/opt/tianyi/accelerate-1.13:/opt/tianyi/transformers-4.51",
             "qwen_edit_white_to_scene": "/opt/tianyi/imgedit-judge:/opt/tianyi/transformers-4.57",

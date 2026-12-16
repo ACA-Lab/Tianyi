@@ -1469,6 +1469,15 @@ FlashAttention 2 to score the 50 edits. C500 scored 0.814 and A100 scored 0.818.
 python3 -m evaluation.imgedit.evaluate_MUXIC500 --model firered_image_edit_1_1
 ```
 
+[ICEdit MoE on C500](../../tianyi/platforms/MUXI_C500/icedit_moe_lora/README.md)
+scores the edited right half with the original image and instruction.
+The FlashAttention 2 judge projects vision patches in FP32 and rounds to
+BF16. The normalized mean over 50 edits was **0.654** on C500 and **0.630** on A100.
+
+```sh
+python3 -m evaluation.imgedit.evaluate_MUXIC500 --model icedit_moe_lora
+```
+
 [ChronoEdit 14B on C500](../../tianyi/platforms/MUXI_C500/chronoedit_14b/README.md)
 uses the base model with 768 × 512 inputs and temporal reasoning disabled.
 The judge scores the fifth frame of each sequence. The normalized mean over

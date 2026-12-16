@@ -4381,3 +4381,11 @@ RUN root=/opt/tianyi/wan21-cpu-lora \
     && unlink "$wrapper" \
     && cp -as /opt/ComfyUI-0.37/custom_nodes/ComfyUI-WanVideoWrapper "$wrapper" \
     && sed -i 's/comfy\.model_management\.load_models_gpu(\[patcher\])/patcher.patch_model(device_to=offload_device)/' "$wrapper/nodes.py"
+
+# ICEdit MoE needs the authors' paired Diffusers and PEFT packages.
+COPY model-sources.env /tmp/
+COPY icedit/NOTICE /opt/tianyi/icedit/NOTICE
+RUN . /tmp/model-sources.env \
+    && curl -fsSL "https://codeload.github.com/River-Zhang/ICEdit/tar.gz/$ICEDIT_MOE_REVISION" -o /tmp/icedit.tar.gz \
+    && tar -xzf /tmp/icedit.tar.gz --strip-components=1 --wildcards -C /opt/tianyi/icedit '*/icedit' '*/LICENSE' \
+    && rm /tmp/icedit.tar.gz /tmp/model-sources.env
