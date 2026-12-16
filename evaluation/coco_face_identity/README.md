@@ -32,3 +32,13 @@ reference. The AntelopeV2 evaluator runs on CPU.
 ```sh
 python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model ip_adapter_faceid
 ```
+
+## PhotoMaker V1 on MetaX C500
+
+Build the [shared C500 image](../../tianyi/platforms/MUXI_C500/photomaker_v1/README.md) and set `MUXI_RENDER_DEVICE` to the allocated render node. The evaluator downloads the [COCO val2014 captions](https://cocodataset.org/#download), the [PhotoMaker reference portrait](https://github.com/TencentARC/PhotoMaker/tree/060b4fcb10b76a4554edf565d6106b7e36c968f0/examples/lenna_woman) and the [buffalo_l face models](https://huggingface.co/vladmandic/insightface-faceanalysis).
+
+```sh
+python3 -m evaluation.coco_face_identity.evaluate_MUXIC500 --model photomaker_v1
+```
+
+Both platforms use the same 100 captions and CPU seeds 42 through 141. InsightFace compares the largest detected face in each output with the reference. A missing face contributes zero to the mean. C500 detected 83 faces and scored 0.068275. A100 detected 84 and scored 0.070222.

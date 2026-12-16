@@ -12,7 +12,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("instantid", "ip_adapter_faceid", "kolors_faceid_plus", "storymaker"),
+        choices=(
+            "instantid",
+            "ip_adapter_faceid",
+            "kolors_faceid_plus",
+            "photomaker_v1",
+            "storymaker",
+        ),
         required=True,
     )
     parser.add_argument("--output-dir", type=Path)
@@ -20,6 +26,7 @@ def main():
     output = args.output_dir or ROOT / "outputs" / args.model
     launcher = ROOT / "scripts/run_muxic500.sh"
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
+    styles = {"ip_adapter_faceid": "faceid", "photomaker_v1": "photomaker"}
     subprocess.run(
         [
             launcher,
@@ -27,7 +34,7 @@ def main():
             "-m",
             "evaluation.coco_face_identity._dataset",
             "--prompt-style",
-            "faceid" if args.model == "ip_adapter_faceid" else args.model,
+            styles.get(args.model, args.model),
         ],
         env=env,
         check=True,
@@ -46,6 +53,7 @@ def main():
         "instantid": ("antelopev2", "899"),
         "ip_adapter_faceid": ("antelopev2", "2042"),
         "kolors_faceid_plus": ("antelopev2", "2049"),
+        "photomaker_v1": ("buffalo_l", "2042"),
         "storymaker": ("buffalo_l", "1686"),
     }[args.model]
     score_options = ["--bootstrap-seed", bootstrap_seed]
