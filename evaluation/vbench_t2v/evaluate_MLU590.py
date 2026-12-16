@@ -84,6 +84,7 @@ RUNTIMES = {
     "ltx_video_097_dev": "--vbench-cpu",
     "ltx23_90s_animation": "--vbench-cpu",
     "ltx23_dev_fp8": "--vbench-cpu",
+    "ltx23_dev_gguf": "--vbench-t2v",
     "ltx23_distilled_nvfp4": "--vbench-t2v",
     "ltx23_claymation": "--vbench-cpu",
     "ltx23_crt_animation": "--vbench-cpu",
