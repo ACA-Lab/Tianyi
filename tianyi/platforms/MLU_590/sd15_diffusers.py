@@ -84,3 +84,14 @@ def load_sd15_vae(config):
     from tianyi.models.sd15_vae import load_pipeline
 
     return load_pipeline(config, device="mlu:0")
+
+
+def load_ddim_checkpoint(config):
+    prepare_runtime()
+    from diffusers import DDIMScheduler
+
+    from tianyi.models.stable_diffusion import load_embedded_single_file
+
+    return load_embedded_single_file(
+        config, scheduler_class=DDIMScheduler, upcast_vae=False, device="mlu:0"
+    )
