@@ -2947,6 +2947,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/imgedit-native:/workspace)
         shift
         ;;
+    --qwen-edit-039-456|--imgedit-stock-456-native)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4
+            -e PYTHONPATH=/opt/tianyi/qwen-edit-039-456:/workspace)
+        if [ "$1" = --imgedit-stock-456-native ]; then
+            runtime+=(-e TIANYI_IMGEDIT_STOCK=1 -e TIANYI_IMGEDIT_456=1)
+        fi
+        shift
+        ;;
     --imgedit-stock-456)
         runtime=(--device "/dev/cambricon_ipcm$card"
             -e TIANYI_IMGEDIT_STOCK=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=1

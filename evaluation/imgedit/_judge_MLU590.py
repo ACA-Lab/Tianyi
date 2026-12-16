@@ -28,6 +28,9 @@ def main():
     if os.environ.get("TIANYI_IMGEDIT_451") == "1":
         for backend in ("deepspeed", "transformer_engine"):
             sys.modules[backend] = None
+    if os.environ.get("TIANYI_IMGEDIT_456") == "1":
+        for backend in ("deepspeed", "transformer_engine", "xformers"):
+            sys.modules[backend] = None
     if os.environ.get("TIANYI_IMGEDIT_STOCK") == "1":
         if os.environ.get("TIANYI_IMGEDIT_PRECISION") == "1":
             set_precision()

@@ -2938,6 +2938,11 @@ RUN . /tmp/model-sources.env \
         "InstructIR-$INSTRUCTIR_REV/text/models.py" \
     && rm /tmp/instructir.tar.gz
 
+RUN root=/opt/tianyi/qwen-edit-039-456 && mkdir -p "$root" \
+    && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/flux2/transformers* /opt/tianyi/flux2/tokenizers* \
+        /opt/tianyi/flux2/peft* /opt/tianyi/imgedit/qwen_vl_utils* \
+        /opt/tianyi/fbanime-gan/google /opt/tianyi/fbanime-gan/protobuf* "$root/"
+
 RUN root=/opt/tianyi/kontext-tr581 && mkdir -p "$root" \
     && ln -s /opt/tianyi/krea2-raw/diffusers* /opt/tianyi/qwen-image-sequential/accelerate* \
         /opt/tianyi/phymotion/deps/regex* /opt/tianyi/comfy-gguf/PIL /opt/tianyi/comfy-gguf/pillow* "$root/"
