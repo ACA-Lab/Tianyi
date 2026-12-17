@@ -21,6 +21,7 @@ def move_rotary_buffers(model):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--slow-processor", action="store_true")
+    parser.add_argument("--host-vision", action="store_true")
     args = parser.parse_args()
     output = Path("/outputs")
     slow = os.environ.get("TIANYI_IMGEDIT_SLOW") == "1"
@@ -31,6 +32,17 @@ def main():
     if os.environ.get("TIANYI_IMGEDIT_456") == "1":
         for backend in ("deepspeed", "transformer_engine", "xformers"):
             sys.modules[backend] = None
+    if args.host_vision:
+        from ._vision_MLU590 import install
+
+        def prepare(model):
+            move_rotary_buffers(model)
+            install(model)
+
+        set_precision()
+        judge(output, prepare_model=prepare, processor_options=processor_options)
+        return
+
     if os.environ.get("TIANYI_IMGEDIT_STOCK") == "1":
         if os.environ.get("TIANYI_IMGEDIT_PRECISION") == "1":
             set_precision()

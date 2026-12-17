@@ -5782,6 +5782,8 @@ RUN --mount=type=bind,source=drbaph-ltx23_MLU590.patch,target=/tmp/drbaph-ltx23.
     && cp -a /opt/ComfyUI-0.37 "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/drbaph-ltx23.patch
 
+RUN --mount=type=bind,source=imgedit_vision_MLU590.cpp,target=/tmp/vision.cpp \
+    g++ -shared -fPIC -O3 -fopenmp -mavx2 -ffp-contract=off /tmp/vision.cpp -o /opt/tianyi/imgedit/vision.so
 RUN --mount=type=bind,source=ernie-image_MLU590,target=/tmp/ernie-ops \
     root=/opt/tianyi/ernie-image \
     && mkdir -p "$root" \
