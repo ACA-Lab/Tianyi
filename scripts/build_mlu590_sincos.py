@@ -34,6 +34,11 @@ def build(directory):
         path.write_bytes(frequencies.cpu().numpy().tobytes())
         print(path)
 
+    # LTXV divides the rotary channels evenly across time, height and width.
+    positions = torch.linspace(0, 1, 2048 // 6, device="cuda", dtype=torch.float32)
+    grid = 10000.0**positions * math.pi / 2
+    (directory / "ltxv2048.f32").write_bytes(grid.cpu().numpy().tobytes())
+
     mantissa = torch.arange(1 << 23, device="cuda", dtype=torch.int32)
     for name, expected in DIGESTS.items():
         trig = _create_jit_fn(

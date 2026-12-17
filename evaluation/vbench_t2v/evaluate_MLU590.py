@@ -137,6 +137,7 @@ RUNTIMES = {
     "sana_video_2b_480p_native": "--vbench-cpu",
     "sana_video_2b_720p": "--vbench-t2v",
     "sana_video_2b_720p_native": "--vbench-cpu",
+    "scaled_ltxv_fp16": "--vbench-t2v-two-threads",
     "shotstream": "--vbench-t2v",
     "spectro_2b": "--vbench-t2v",
     "t2v_sketch_checkpoint": "--vbench-cpu",
@@ -341,7 +342,10 @@ def main():
             if RUNTIMES[args.model] != "--vbench-cpu" or args.model == "t2v_turbo_vc2"
             else None
         )
-    if frame_batch == 1 and args.model != "kairos_robot_distilled_480p":
+    if frame_batch == 1 and args.model not in {
+        "kairos_robot_distilled_480p",
+        "scaled_ltxv_fp16",
+    }:
         score.append("--framewise-background")
     if args.model in CLIP_ON_MLU:
         score.append("--clip-on-mlu")

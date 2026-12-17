@@ -4018,7 +4018,7 @@ case "${1:-}" in
         fi
         shift
         ;;
-    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf|--comfy-z-image-gguf-full-load|--comfy-native-gguf|--comfy-native-gguf-full-load|--comfy-krea-hd|--comfy-wan-fusionix|--comfy-wan-bernini)
+    --ooo-anima|--comfy-juggernaut-z|--comfy-beyond-reality-z|--comfy-z-image-gguf|--comfy-z-image-gguf-full-load|--comfy-native-gguf|--comfy-native-gguf-full-load|--comfy-krea-hd|--comfy-scaled-ltxv|--comfy-wan-fusionix|--comfy-wan-bernini)
         deps=/opt/tianyi/ooo-anima/deps:/opt/tianyi/ooo-anima/comfy:/opt/tianyi/anima/deps:/workspace
         if [[ "$1" == --comfy-*-gguf* ]]; then
             deps=/opt/tianyi/comfy-ltx-gguf:$deps
@@ -4026,10 +4026,18 @@ case "${1:-}" in
         if [ "$1" = --comfy-wan-bernini ]; then
             deps=/opt/tianyi/video-encoder:$deps
         fi
+        threads=8
+        if [ "$1" = --comfy-scaled-ltxv ]; then
+            deps=/opt/tianyi/imgedit-slow:$deps
+            threads=2
+        fi
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
-            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS=8
+            -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0 -e OMP_NUM_THREADS="$threads"
             -e PYTHONPATH="$deps")
+        if [ "$1" = --comfy-scaled-ltxv ]; then
+            runtime+=(-e MKL_NUM_THREADS=2 -e OPENBLAS_NUM_THREADS=2)
+        fi
         if [ "$1" = --ooo-anima ]; then
             runtime+=(--network host)
         else
@@ -5153,11 +5161,13 @@ case "${1:-}" in
             -e TIANYI_VBENCH_AMT_MEMORY_MIB=40441.35 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e OMP_NUM_THREADS=8)
         shift
         ;;
-    --vbench-t2v|--vbench-t2v-four-threads|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread|--vbench-t2v-no-fallback|--vbench-i2v-gather)
+    --vbench-t2v|--vbench-t2v-two-threads|--vbench-t2v-four-threads|--vbench-t2v-clip|--vbench-t2v-native-warp|--vbench-t2v-single-thread|--vbench-t2v-no-fallback|--vbench-i2v-gather)
         tf32=0
         threads=8
         if [[ "$1" == --vbench-t2v-single-thread || "$1" == --vbench-t2v-no-fallback ]]; then
             threads=1
+        elif [ "$1" = --vbench-t2v-two-threads ]; then
+            threads=2
         elif [ "$1" = --vbench-t2v-four-threads ]; then
             threads=4
         fi
@@ -5166,7 +5176,9 @@ case "${1:-}" in
         fi
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-vbench --device "/dev/cambricon_ipcm$card"
             -e TIANYI_VBENCH_T2V=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE="$tf32" -e OMP_NUM_THREADS="$threads")
-        if [ "$1" = --vbench-t2v-four-threads ]; then
+        if [ "$1" = --vbench-t2v-two-threads ]; then
+            runtime+=(-e MKL_NUM_THREADS=2 -e OPENBLAS_NUM_THREADS=2)
+        elif [ "$1" = --vbench-t2v-four-threads ]; then
             runtime+=(-e MKL_NUM_THREADS=4)
         fi
         if [ "$1" = --vbench-t2v-no-fallback ]; then
