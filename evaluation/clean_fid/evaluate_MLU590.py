@@ -52,6 +52,7 @@ def main():
         required=True,
         choices=(
             "pokemon_ddpm_32",
+            "pokemon_ddpm_64",
             "latent_32_ga8",
             "ddpm_anime_faces_64",
             "laikadream_v1",
@@ -82,7 +83,7 @@ def main():
     scorer = "evaluation.clean_fid._score_MLU590"
     config = model / "config.json"
     score_options = []
-    if args.model == "pokemon_ddpm_32":
+    if args.model in ("pokemon_ddpm_32", "pokemon_ddpm_64"):
         profile = "--pool3-fid"
         scorer = "evaluation.pokemon_genix._score"
         config = Path("tianyi/models") / args.model / "config.json"
