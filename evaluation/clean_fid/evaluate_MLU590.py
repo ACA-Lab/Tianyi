@@ -51,6 +51,7 @@ def main():
         "--model",
         required=True,
         choices=(
+            "pokemon_ddpm_32",
             "latent_32_ga8",
             "ddpm_anime_faces_64",
             "laikadream_v1",
@@ -81,7 +82,11 @@ def main():
     scorer = "evaluation.clean_fid._score_MLU590"
     config = model / "config.json"
     score_options = []
-    if args.model == "yi_syllable_diffusion":
+    if args.model == "pokemon_ddpm_32":
+        profile = "--pool3-fid"
+        scorer = "evaluation.pokemon_genix._score"
+        config = Path("tianyi/models") / args.model / "config.json"
+    elif args.model == "yi_syllable_diffusion":
         profile = "--clean-fid-cpu"
         scorer = "evaluation.nuosu_sil._score"
         config = Path("tianyi/models") / args.model / "config.json"
