@@ -59,6 +59,7 @@ def main():
             "animagine_xl_3_0",
             "animagine_xl_3_0_base",
             "animagine_xl_3_1",
+            "animagine_xl_4_0",
             "anylora",
             "aniflatmix_v2",
             "anything_f222_elysium",
@@ -934,6 +935,7 @@ def evaluate(
     ):
         env["TIANYI_MUXI_OMP_NUM_THREADS"] = "8"
     elif model in (
+        "animagine_xl_4_0",
         "kipaki_egyptian_scifi",
         "openfree_flux_ghibli",
         "proteus_v0_1",

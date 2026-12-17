@@ -4536,3 +4536,11 @@ accuracies across the 100 prompts.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model flex_1_alpha_redux
 ```
+
+[Animagine XL 4.0 on C500](../../tianyi/platforms/MUXI_C500/animagine_xl_4_0/README.md)
+uses 20 Euler ancestral steps at 768 × 768 with guidance 7.
+GenEval scores 100 images on CPU using prompts 0–99 and seeds 42–141.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model animagine_xl_4_0
+```
