@@ -5379,3 +5379,8 @@ RUN root=/opt/tianyi/handpose \
     && curl -fsSL --retry 3 https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task \
         -o "$root/hand_landmarker.task" \
     && echo "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1  $root/hand_landmarker.task" | sha256sum -c -
+
+RUN --mount=type=bind,source=qwen-layered-fp8_MLU590.patch,target=/tmp/qwen-layered-fp8_MLU590.patch \
+    root=/opt/tianyi/qwen-layered-fp8 && mkdir "$root" \
+    && cp -al /opt/tianyi/pid/deps/diffusers /opt/tianyi/pid/deps/diffusers-0.39.0.dist-info "$root/" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/qwen-layered-fp8_MLU590.patch

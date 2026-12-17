@@ -1998,11 +1998,16 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/twinflow/deps:/opt/tianyi/twinflow:/opt/tianyi/twinflow/src:/workspace)
         shift
         ;;
-    --qwen-image-layered)
+    --qwen-image-layered|--qwen-layered-fp8)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e OMP_NUM_THREADS=8 -e TOKENIZERS_PARALLELISM=false
-            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1
-            -e PYTHONPATH=/opt/tianyi/flux-layout:/opt/tianyi/qwen-pruning:/workspace)
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_ALLOW_TF32_CNNL_OVERRIDE=1)
+        deps=/opt/tianyi/flux-layout
+        if [ "$1" = --qwen-layered-fp8 ]; then
+            runtime+=(-e TORCH_COMPILE_DISABLE=1 -e CN_VISIBLE_DEVICES=0 -e CUDA_VISIBLE_DEVICES=)
+            deps=/opt/tianyi/qwen-layered-fp8
+        fi
+        runtime+=(-e "PYTHONPATH=$deps:/opt/tianyi/qwen-pruning:/workspace")
         shift
         ;;
     --pie-layers-cpu)
