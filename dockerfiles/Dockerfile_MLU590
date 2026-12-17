@@ -4056,6 +4056,23 @@ RUN --mount=type=bind,source=stepvideo-t2v_MLU590.patch,target=/tmp/stepvideo-t2
     && patch --fuzz=0 -d "$root/deps" -p1 < /tmp/stepvideo-xfuser.patch
 
 ARG MOCHA_DEMO_REVISION=7cb2420a055f9380d03f63ef366c5c5f03171bdb
+ARG LIVE_AVATAR_REVISION=c3c47d031d8bf3247428333c1fe610579c71a551
+RUN --mount=type=bind,source=live-avatar-a100.patch,target=/tmp/live-avatar-a100.patch \
+    --mount=type=bind,source=live-avatar_MLU590.patch,target=/tmp/live-avatar-mlu.patch \
+    root=/opt/tianyi/live-avatar && source="LiveAvatar-$LIVE_AVATAR_REVISION" \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/Alibaba-Quark/LiveAvatar/tar.gz/$LIVE_AVATAR_REVISION" \
+        | tar xz -C "$root" --strip-components=1 "$source/LICENSE" "$source/liveavatar" "$source/minimal_inference" \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/live-avatar-a100.patch \
+    && find "$root/liveavatar/models/wan" "$root/minimal_inference/batch_eval.py" -name '*.py' \
+        -exec sed -i 's/cuda/mlu/g;s/nccl/cncl/g;s/import torch\.mlu\.amp/import torch_mlu.mlu.amp/g' {} + \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/live-avatar-mlu.patch \
+    && printf '%s\n' 'import sys' 'sys.modules.update(deepspeed=None, transformer_engine=None, xformers=None)' > "$root/sitecustomize.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        decord==0.6.0 easydict==1.13 imageio==2.37.0 dashscope==1.23.6 numpy==1.26.4 \
+        librosa==0.11.0 omegaconf==2.3.0 antlr4-python3-runtime==4.9.3 opencv-contrib-python-headless==4.11.0.86 \
+        scenedetect==0.6.6 python-speech-features==0.6
+
 ARG MOCHABENCH_REVISION=a4508a139a12dc6149964538c9e545563983c698
 RUN --mount=type=bind,source=mocha-audio.patch,target=/tmp/mocha-audio.patch \
     --mount=type=bind,source=mocha_MLU590.patch,target=/tmp/mocha-mlu.patch \

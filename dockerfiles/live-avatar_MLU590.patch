@@ -1,0 +1,157 @@
+--- a/liveavatar/models/wan/causal_model_s2v.py
++++ b/liveavatar/models/wan/causal_model_s2v.py
+@@ -42,2 +42,3 @@
+ from liveavatar.models.wan.causal_motioner import FramePackMotioner
++from tianyi.platforms.MLU_590.live_avatar.rotary import HostFrequencies
+ from liveavatar.models.wan.causal_s2v_utils import rollout_grid_sizes,causal_distributed_attention
+@@ -955,3 +956,3 @@
+             e = self.time_embedding(
+-            sinusoidal_embedding_1d(self.freq_dim, t.flatten()).float()) # t:[b+1,F], output:[(b+1)*F,dim]
++            sinusoidal_embedding_1d(self.freq_dim, t.flatten().cpu()).float().to(device=t.device)) # t:[b+1,F], output:[(b+1)*F,dim]
+             e0 = self.time_projection(e).unflatten(
+@@ -1010,3 +1011,3 @@
+             grid_sizes=grid_sizes,
+-            freqs=self.pre_compute_freqs,
++            freqs=HostFrequencies(self.pre_compute_freqs),
+             context=context,
+@@ -1159,3 +1160,3 @@
+             e = self.time_embedding(
+-            sinusoidal_embedding_1d(self.freq_dim, t.flatten()).float()) # t:[b+1,F], output:[(b+1)*F,dim]
++            sinusoidal_embedding_1d(self.freq_dim, t.flatten().cpu()).float().to(device=t.device)) # t:[b+1,F], output:[(b+1)*F,dim]
+             e0 = self.time_projection(e).unflatten(
+@@ -1220,3 +1221,3 @@
+             grid_sizes=grid_sizes,
+-            freqs=self.pre_compute_freqs,
++            freqs=HostFrequencies(self.pre_compute_freqs),
+             context=context,
+@@ -1241,3 +1242,3 @@
+                     "current_end": current_end,
+-                    "freqs_cond": cond_pre_compute_freqs
++                    "freqs_cond": HostFrequencies(cond_pre_compute_freqs)
+                 }
+@@ -1415,3 +1416,3 @@
+             e = self.time_embedding(
+-            sinusoidal_embedding_1d(self.freq_dim, t.flatten()).float()) # t:[b+1,F], output:[(b+1)*F,dim]
++            sinusoidal_embedding_1d(self.freq_dim, t.flatten().cpu()).float().to(device=t.device)) # t:[b+1,F], output:[(b+1)*F,dim]
+             e0 = self.time_projection(e).unflatten(
+@@ -1479,3 +1480,3 @@
+             grid_sizes=grid_sizes,
+-            freqs=self.pre_compute_freqs,
++            freqs=HostFrequencies(self.pre_compute_freqs),
+             context=context,
+--- a/liveavatar/models/wan/causal_s2v_pipeline_tpp.py
++++ b/liveavatar/models/wan/causal_s2v_pipeline_tpp.py
+@@ -25,2 +25,3 @@
+ from tqdm import tqdm
++from tianyi.platforms.MLU_590.live_avatar.infer import draw_noise
+ from peft import LoraConfig, get_peft_model
+@@ -148,3 +149,3 @@
+             module.to_empty(device=self.device, recurse=False)
+-        shard_fn = partial(shard_model, device_id=device_id,
++        shard_fn = partial(shard_model, device_id=self.device,
+                            process_group=self._dit_fsdp_group if rank < dit_group_size else None,
+@@ -205,3 +206,5 @@
+
+-        self.noise_model.freqs = self.noise_model.freqs.to(device=self.device)
++        # Keep the original CPU polar tables off the accelerator, including FramePack.
++        for table in (self.noise_model.freqs, self.noise_model.frame_packer.freqs):
++            assert table.device.type == "cpu" and table.dtype == torch.complex128
+
+@@ -283,2 +286,4 @@
+             missing_keys, unexpected_keys = model.load_state_dict(state_dict, strict=False)
++            if unexpected_keys or any('lora_' in key for key in missing_keys):
++                raise RuntimeError("Released LoRA key mismatch")
+             all_keys = [i for i, _ in model.named_parameters()]
+@@ -1015,12 +1020,3 @@
+                     frame_seq_length = HEIGHT // 8 * WIDTH // 8 // 2 // 2
+-                    clip_noise = [
+-                        torch.randn(
+-                            16,
+-                            target_shape[0],
+-                            target_shape[1],
+-                            target_shape[2],
+-                            dtype=self.param_dtype,
+-                            device=self.device,
+-                            generator=seed_g)
+-                    ]
++                    clip_noise = [draw_noise(seed + r, (16, *target_shape), self.device)]
+                     clip_output = torch.zeros_like(clip_noise[0]) #[16,f,h,w]
+--- a/liveavatar/models/wan/wan_2_2/modules/attention.py
++++ b/liveavatar/models/wan/wan_2_2/modules/attention.py
+@@ -38,3 +38,3 @@
+     v = v.transpose(1, 2)
+-    out = torch.ops.aten._scaled_dot_product_cudnn_attention(
++    out = torch.nn.functional.scaled_dot_product_attention(
+         q,
+@@ -42,4 +42,3 @@
+         v,
+-        attn_bias=attn_mask,
+-        compute_log_sumexp=True,
++        attn_mask=attn_mask,
+         dropout_p=dropout_p,
+--- a/liveavatar/models/wan/wan_2_2/modules/s2v/model_s2v.py
++++ b/liveavatar/models/wan/wan_2_2/modules/s2v/model_s2v.py
+@@ -7,2 +7,3 @@
+ import torch
++from tianyi.platforms.MLU_590.live_avatar.rotary import rotate_on_cpu
+ import torch_mlu.mlu.amp as amp
+@@ -64,2 +65,3 @@
+ @conditional_compile
++@rotate_on_cpu
+ def rope_apply(x, grid_sizes, freqs, start=None):
+@@ -82,2 +84,3 @@
+ @conditional_compile
++@rotate_on_cpu
+ def rope_apply_cond(x, grid_sizes, freqs, start=None):
+@@ -99,2 +102,3 @@
+ @amp.autocast(enabled=False)
++@rotate_on_cpu
+ def rope_apply_usp(x, grid_sizes, freqs):
+--- a/liveavatar/models/wan/wan_2_2/modules/s2v/s2v_utils.py
++++ b/liveavatar/models/wan/wan_2_2/modules/s2v/s2v_utils.py
+@@ -4,4 +4,6 @@
+ from ....inference_utils import conditional_compile
++from tianyi.platforms.MLU_590.live_avatar.rotary import precompute_on_cpu
+
+ # @conditional_compile
++@precompute_on_cpu
+ def rope_precompute(x, grid_sizes, freqs, start=None):
+--- a/liveavatar/models/wan/wan_2_2/modules/t5.py
++++ b/liveavatar/models/wan/wan_2_2/modules/t5.py
+@@ -478,3 +478,3 @@
+         dtype=torch.bfloat16,
+-        device=torch.mlu.current_device(),
++        device=None,
+         checkpoint_path=None,
+@@ -485,2 +485,4 @@
+         self.dtype = dtype
++        if device is None:
++            device = torch.device("mlu", torch.mlu.current_device())
+         self.device = device
+--- a/liveavatar/models/wan/wan_base/modules/t5.py
++++ b/liveavatar/models/wan/wan_base/modules/t5.py
+@@ -477,3 +477,3 @@
+         dtype=torch.bfloat16,
+-        device=torch.mlu.current_device(),
++        device=None,
+         checkpoint_path=None,
+@@ -484,2 +484,4 @@
+         self.dtype = dtype
++        if device is None:
++            device = torch.device("mlu", torch.mlu.current_device())
+         self.device = device
+--- a/minimal_inference/batch_eval.py
++++ b/minimal_inference/batch_eval.py
+@@ -16,2 +16,3 @@
+ import torch
++from tianyi.platforms.MLU_590.precision import set_precision
+ import torch.distributed as dist
+@@ -525,2 +526,3 @@
+     torch.mlu.set_device(local_rank)
++    set_precision()
+     dist.init_process_group(
+@@ -586,3 +588,3 @@
+         base_seed = [args.base_seed] if rank == 0 else [None]
+-        dist.broadcast_object_list(base_seed, src=0)
++        dist.broadcast_object_list(base_seed, src=0, device=torch.device("mlu", local_rank))
+         args.base_seed = base_seed[0]

@@ -2133,6 +2133,35 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/longcat-image-native:/opt/tianyi/diffusers040:/workspace)
         shift
         ;;
+    --live-avatar|--live-avatar-score)
+        runtime=(--device /dev/cambricon_gdr -e FAST=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
+            -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0)
+        if [ "$1" = --live-avatar ]; then
+            IFS=, read -r -a cards <<< "${MLU_CARDS:-0,1,2,3}"
+            if [ "${#cards[@]}" -ne 4 ]; then
+                echo "Live-Avatar requires four MLU cards" >&2
+                exit 2
+            fi
+            devices=(--device /dev/cambricon_ctl)
+            for rank in 0 1 2 3; do
+                ordinal=${cards[rank]}
+                if [[ ! $ordinal =~ ^(0|[1-9][0-9]*)$ || " ${cards[*]:0:rank} " == *" $ordinal "* ]]; then
+                    echo "MLU_CARDS must contain four distinct card indices" >&2
+                    exit 2
+                fi
+                devices+=(--device "/dev/cambricon_dev$ordinal:/dev/cambricon_dev$rank"
+                    --device "/dev/cambricon_ipcm$ordinal:/dev/cambricon_ipcm$rank")
+            done
+            runtime+=(-e MLU_VISIBLE_DEVICES=0,1,2,3 -e LIVEAVATAR_DIT_FSDP_RANKS=4
+                -e LIVEAVATAR_DEFER_LORA_FSDP=1 -e ENABLE_COMPILE=false -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8
+                -e PATH=/opt/tianyi/ffmpeg42/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+                -e PYTHONPATH=/opt/tianyi/live-avatar:/opt/tianyi/live-avatar/deps:/opt/tianyi/imgedit:/workspace)
+        else
+            runtime+=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" -e MLU_VISIBLE_DEVICES=0
+                -e PYTHONPATH=/opt/tianyi/live-avatar/deps:/opt/tianyi/mocha/syncnet:/opt/tianyi/mocha/syncnet/deps:/workspace)
+        fi
+        shift
+        ;;
     --longcat-avatar|--longcat-avatar-score|--longcat-avatar-data)
         runtime=(--entrypoint /usr/local/bin/tianyi-mlu-score
             -e PYTHONPATH=/opt/tianyi/longcat-avatar/deps:/opt/tianyi/longcat-avatar/syncnet:/opt/tianyi/longcat-avatar:/opt/tianyi/multitalk/deps:/workspace
