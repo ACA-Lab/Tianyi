@@ -40,8 +40,12 @@ def prepare_gguf_server(work, config):
 
 def prepare_ancestral_gguf_server(work, config, *, nodes="ltx_ancestral_nodes.py"):
     prepare_gguf_server(work, config)
+    if os.environ.get("TIANYI_MLU_LTX_ROPE") == "1":
+        config["server_args"].extend(
+            ("--disable-dynamic-vram", "--use-pytorch-cross-attention")
+        )
     (work / "custom_nodes" / "ltx_sampling.py").symlink_to(
-        Path(__file__).with_name(nodes)
+        Path(__file__).parent / nodes
     )
 
 

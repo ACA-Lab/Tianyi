@@ -141,6 +141,7 @@ RUNTIMES = {
     "potat1": "--vbench-cpu",
     "pyramid_flow_miniflux": "--vbench-cpu",
     "pyramid_flow_sd3": "--vbench-cpu",
+    "quantstack_ltx2_dev_q8": "--vbench-cpu",
     "remade_cyberpunk": "--vbench-t2v",
     "remade_animal_documentary": "--vbench-t2v",
     "remade_doom_fps": "--vbench-t2v",
