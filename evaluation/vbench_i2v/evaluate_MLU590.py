@@ -56,6 +56,8 @@ def main():
         runtime = "--vbench-i2v-split-time"
     elif settings.get("vbench_i2v_gather_5d"):
         runtime = "--vbench-i2v-gather-5d"
+        if settings.get("vbench_i2v_clamp_4d"):
+            env["TIANYI_VBENCH_CLAMP_4D"] = "1"
     elif settings.get("vbench_i2v_gather"):
         runtime = "--vbench-i2v-gather"
     elif settings.get("vbench_i2v_legacy_resize"):

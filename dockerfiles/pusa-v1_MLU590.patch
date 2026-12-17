@@ -1,0 +1,12 @@
+--- a/diffsynth/__init__.py
++++ b/diffsynth/__init__.py
+@@ -3,0 +4,2 @@
++from .models import ModelManager
++from .pipelines.wan_video_pusa_multi_frames import PusaMultiFramesPipeline
+--- a/diffsynth/pipelines/wan_video_pusa_multi_frames.py
++++ b/diffsynth/pipelines/wan_video_pusa_multi_frames.py
+@@ -507 +506,0 @@
+-            print("timestep", timestep[0])
+@@ -670 +669 @@
+-    ], dim=-1).reshape(f * h * w, 1, -1).to(x.device)
++    ], dim=-1).reshape(f * h * w, 1, -1)

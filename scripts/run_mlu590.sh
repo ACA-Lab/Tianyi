@@ -2569,11 +2569,15 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hunyuanportrait:/opt/tianyi/hunyuanportrait/deps:/opt/tianyi/imgedit-slow:/opt/tianyi/imgedit:/opt/tianyi/hunyuan3d2/deps:/opt/tianyi/liveportrait/deps:/opt/tianyi/mvsplat/deps:/workspace)
         shift
         ;;
-    --pusa-wan22)
+    --pusa-wan22|--pusa-v1)
         runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
             -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0 -e TORCH_MLU_IMPLICIT_DOUBLE_TO_FLOAT=0
-            -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8
             -e PYTHONPATH=/opt/tianyi/pusa-wan22:/opt/tianyi/wan22-scat-t2v:/opt/tianyi/pid/deps:/workspace)
+        if [ "$1" = --pusa-v1 ]; then
+            runtime+=(-e OMP_NUM_THREADS=2 -e ENABLE_FALLBACK_TO_CPU=0 -e ENABLE_MLU_FAIL_FALLBACK=0)
+        else
+            runtime+=(-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8)
+        fi
         shift
         ;;
     --pyramid-flow-sd3)
@@ -5391,7 +5395,7 @@ case "${1:-}" in
             -e TIANYI_VBENCH_DISABLE_CUSTOM_TF32=1 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
             -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8)
         if [ "$1" = --vbench-i2v-gather-5d ]; then
-            runtime+=(-e TIANYI_VBENCH_GATHER_5D=1)
+            runtime+=(-e TIANYI_VBENCH_GATHER_5D=1 -e TIANYI_VBENCH_CLAMP_4D)
         fi
         if [ "$1" = --vbench-i2v-native-warp ]; then
             runtime+=(-e TIANYI_VBENCH_AMT_ALIGN_CORNERS=1)

@@ -3898,12 +3898,15 @@ RUN --mount=type=bind,source=hunyuan-portrait_MLU590.patch,target=/tmp/hunyuan-p
 
 ARG PUSA_V1_REVISION=8a8c4f523a0cadb94ab7c9f1e0620a4847b92991
 RUN --mount=type=bind,source=pusa-wan22_MLU590.patch,target=/tmp/pusa-wan22_MLU590.patch \
+    --mount=type=bind,source=pusa-v1_MLU590.patch,target=/tmp/pusa-v1_MLU590.patch \
     root=/opt/tianyi/pusa-wan22 && mkdir -p "$root" \
     && curl -fsSL --retry 3 --max-time 120 "https://codeload.github.com/Yaofang-Liu/Pusa-VidGen/tar.gz/$PUSA_V1_REVISION" -o /tmp/pusa-wan22.tgz \
     && tar -xzf /tmp/pusa-wan22.tgz -C "$root" --strip-components=2 --exclude='*/__pycache__' --wildcards '*/PusaV1/diffsynth' \
     && tar -xzf /tmp/pusa-wan22.tgz -C "$root" --strip-components=1 --wildcards '*/LICENSE' \
     && rm /tmp/pusa-wan22.tgz \
-    && patch --fuzz=0 -d "$root" -p1 < /tmp/pusa-wan22_MLU590.patch
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/pusa-wan22_MLU590.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/pusa-v1_MLU590.patch \
+    && ln -s /opt/tianyi/allegro-caption/ftfy* /opt/tianyi/allegro-caption/wcwidth* "$root/"
 
 RUN --mount=type=bind,source=pyramid-flow_MLU590.patch,target=/tmp/pyramid-flow_MLU590.patch \
     . /tmp/model-sources.env \

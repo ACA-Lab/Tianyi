@@ -64,6 +64,8 @@ def _sample_frames(features, grid):
 
 def sample_grid(input, grid, *, align_corners, padding_mode):
     if input.device.type == "mlu" and align_corners and padding_mode == "border":
+        if input.ndim == 4 and os.environ.get("TIANYI_VBENCH_CLAMP_4D") == "1":
+            return grid_sample(input, grid.clamp(-1, 1), align_corners=True)
         if os.environ.get("TIANYI_VBENCH_SPLIT_TIME") == "1":
             if input.ndim == 5:
                 return _sample_frames(input, grid)
