@@ -25,7 +25,15 @@ python3 -m evaluation.portrait_sr.evaluate_MUXIC500 --model deepfloyd_if_ii_m_v1
 
 ### StableSR Turbo
 
-[StableSR Turbo](../../tianyi/platforms/MUXI_C500/stablesr_turbo/) restores 128 × 128 inputs to 512 × 512 with four DDPM steps, a decoder weight of 0.5 and wavelet color correction. The sampler resets the seed before encoding each image. Both platforms use the same 96 Commons crops and seed order.
+[StableSR Turbo](../../tianyi/platforms/MUXI_C500/stablesr_turbo/) restores 128 × 128 inputs to 512 × 512 with four DDPM steps, a decoder weight of 0.5 and wavelet color correction. Both platforms use the same 96 Commons crops and reset the seed to 42 plus the crop index before encoding each image.
+
+On A100, use the portrait reference command below. It applies the per-image seed schedule inside the container and saves results in `outputs/stablesr_turbo/portrait-sr-a100/`. The [ImgEdit evaluation](../../tianyi/models/stablesr_turbo/README.md) uses a different dataset and metric.
+
+```sh
+bash evaluation/portrait_sr/stablesr_reference.sh
+```
+
+On C500, run the same portrait benchmark with the shared image.
 
 ```sh
 python3 -m evaluation.portrait_sr.evaluate_MUXIC500 --model stablesr_turbo
