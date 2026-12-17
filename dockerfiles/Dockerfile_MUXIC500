@@ -15,6 +15,19 @@ FROM mx-model-adapter:3.5.3 AS llama_metax_build
 COPY build-llama-muxic500.sh llama-muxic500-sdk.txt llama-muxic500-toolkit.cmake llama-muxic500.patch llama-choice-log.patch model-sources.env /tmp/
 RUN bash /tmp/build-llama-muxic500.sh
 
+FROM llama_metax_build AS mofa_build
+
+ARG MOFA_HYBRID_REVISION=3ad3b546da4ce0a2cc8aa72f2f8028fbf788c8cd
+COPY mofa-muxic500/ /tmp/mofa/
+RUN root=/opt/tianyi/mofa-hybrid \
+    && mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/MyNiuuu/MOFA-Video/tar.gz/$MOFA_HYBRID_REVISION" \
+        | tar -xz -C "$root" --strip-components=2 --wildcards '*/MOFA-Video-Hybrid/*' \
+    && sed '/^with gr.Blocks()/,$d; /^import gradio as gr$/d; /^output_dir = /d; /^ensure_dirname(output_dir)$/d' "$root/run_gradio_video_driven.py" > "$root/mofa_headless.py" \
+    && sed -i 's/np.array(\[w0, h0, s, t\[0\], t\[1\], orig_left, orig_up, orig_crop_size\])/np.array([float(np.asarray(value).item()) for value in (w0, h0, s, t[0], t[1], orig_left, orig_up, orig_crop_size)], dtype=np.float32)/' \
+        "$root/sadtalker_video2pose/src/face3d/util/preprocess.py" \
+    && cd /tmp/mofa && bash build.sh
+
 FROM llama_metax_build AS llama_vision_build
 ARG LLAMA_VISION_REVISION=836d57176dc699a726c55418e4f96b8ca628e1bf
 COPY build-llama-vision-muxic500.sh llama-vision-muxic500.patch /tmp/
@@ -5381,3 +5394,12 @@ RUN root=/opt/tianyi/instantmesh \
     && rm /tmp/instantmesh-inference.patch /tmp/instantmesh-muxic500.patch \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         numpy==1.26.4 scipy==1.15.3 einops==0.8.2
+
+COPY --from=mofa_build /opt/tianyi/mofa-hybrid /opt/tianyi/mofa-hybrid
+RUN target=/opt/tianyi/mofa-hybrid/deps \
+    && python3 -m pip install --no-cache-dir --no-deps --target "$target" \
+        diffusers==0.24.0 huggingface-hub==0.25.2 transformers==4.41.1 tokenizers==0.19.1 accelerate==0.30.1 \
+        av==12.1.0 colorlog==6.8.2 pydub==0.25.1 einops==0.8.0 facexlib==0.3.0 filterpy==1.4.5 \
+        kornia==0.7.2 kornia-rs==0.2.0 imageio==2.34.1 trimesh==4.4.1 opencv-python-headless==4.9.0.80 \
+        scikit-image==0.24.0 tifffile==2024.9.20 lazy-loader==0.4 yacs==0.1.8 \
+    && find "$target/facexlib" -name '*.py' -exec sed -i -E 's/np\.float([^[:alnum:]_]|$)/float\1/g' {} +
