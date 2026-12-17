@@ -5360,3 +5360,15 @@ RUN . /tmp/model-sources.env \
     && sed -i 's/assert qkv.is_cuda$/assert qkv.device.type == "mlu"/' "$root/code/cm/unet.py" \
     && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         blobfile==3.1.0 pycryptodomex==3.23.0 lxml==6.1.3
+
+ARG WAN_ALPHA_REVISION=58044108cd4b9896c41d6149f0f2e7195feec166
+COPY wan-alpha-v2-mlu590.patch /tmp/
+RUN set -eu; root=/opt/tianyi/wan-alpha-v2; source="Wan-Alpha-$WAN_ALPHA_REVISION"; \
+    mkdir -p "$root" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/WeChatCV/Wan-Alpha/tar.gz/$WAN_ALPHA_REVISION" \
+        | tar -xz --strip-components=1 -C "$root" "$source/wan" "$source/LICENSE" \
+    && sed -i 's/[[:space:]]*$//' "$root/wan/modules/vae.py" "$root/wan/text2video_dora_lightx2v.py" \
+    && patch -p1 --fuzz=0 -d "$root" < /tmp/wan-alpha-v2-mlu590.patch \
+    && rm /tmp/wan-alpha-v2-mlu590.patch \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.31.0 numpy==1.26.4 easydict==1.13 ftfy==6.3.1 wcwidth==0.2.13
