@@ -5268,7 +5268,7 @@ RUN --mount=type=bind,source=ltx19-fp8_MLU590.patch,target=/tmp/ltx19.patch \
         'NODE_CLASS_MAPPINGS = {"LTXVTiledVAEDecode": LTXVTiledVAEDecode}' > "$root/custom_nodes/LTXVideo/__init__.py"
 
 ARG JOYAI_ECHO_MULTISHOT_REVISION=7968f3be590fd19b4748f05e0d3cf7b31ada89da
-COPY joyai-echo-gguf.env joyai-echo-surgical_MLU590.patch /tmp/
+COPY joyai-echo-gguf.env joyai-echo-gguf-a100.patch joyai-echo-gguf_MLU590.patch joyai-echo-surgical_MLU590.patch /tmp/
 RUN . /tmp/joyai-echo-gguf.env \
     && root=/opt/tianyi/joyai-echo-surgical \
     && plugin="$root/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes" \
@@ -5276,6 +5276,15 @@ RUN . /tmp/joyai-echo-gguf.env \
     && ln -s /opt/tianyi/wan22-a14b-int8/sentencepiece* /opt/tianyi/wan22-a14b-int8/tokenizers* \
         /opt/tianyi/wan22-a14b-int8/numpy* "$root/" \
     && curl -fsSL --retry 3 "https://codeload.github.com/RealRebelAI/ComfyUI_JoyAI_Echo_GGUF_Nodes/tar.gz/$JOYAI_ECHO_GGUF_NODES_REVISION" | tar -xz -C "$plugin" --strip-components=1 \
+    && gguf=/opt/tianyi/joyai-echo-gguf \
+    && mkdir -p "$gguf/nodes" \
+    && cp -a "$plugin" "$gguf/nodes/" \
+    && cp -a /opt/ComfyUI-0.37 "$gguf/comfy" \
+    && ln -s /opt/tianyi/ltx-gguf/custom_nodes/GGUF "$gguf/nodes/ComfyUI-GGUF" \
+    && staged="$gguf/nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes" \
+    && patch --fuzz=0 -p1 -d "$staged" < /tmp/joyai-echo-gguf-a100.patch \
+    && sed -i 's/\r$//' "$staged/nodes.py" \
+    && patch --fuzz=0 -p1 -d "$gguf" < /tmp/joyai-echo-gguf_MLU590.patch \
     && curl -fsSL --retry 3 "https://codeload.github.com/jlucasmcrell/joyai-echo-multishot-patch/tar.gz/$JOYAI_ECHO_MULTISHOT_REVISION" | tar -xz -C "$plugin" --strip-components=1 \
     && patch --fuzz=0 -p1 -d "$plugin" < /tmp/joyai-echo-surgical_MLU590.patch
 
