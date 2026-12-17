@@ -4623,3 +4623,13 @@ limit and 1024 × 1024 images.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model fhdr_flux
 ```
+
+### OpenFree President PJH LoRA on MetaX C500
+
+The [President PJH runner](../../tianyi/platforms/MUXI_C500/openfree_flux_president_pjh/README.md)
+shares the A100 sampling configuration. It generates one 512 × 512 image
+for each of the first 100 prompts with seeds 42–141 and 20 steps.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_president_pjh
+```
