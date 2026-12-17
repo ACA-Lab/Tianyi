@@ -4612,3 +4612,14 @@ for each of the first 100 prompts with seeds 42–141 and 20 steps.
 ```sh
 python3 -m evaluation.geneval.evaluate_MUXIC500 --model openfree_flux_boris_yeltsin
 ```
+
+### FHDR FLUX on MetaX C500
+
+The [FHDR runner](../../tianyi/platforms/MUXI_C500/fhdr_flux/README.md)
+uses the first 100 prompts and CPU seeds 42–141. Use the same BF16
+configuration on A100 and C500 with 40 steps, guidance 4.0, a 512-token
+limit and 1024 × 1024 images.
+
+```sh
+python3 -m evaluation.geneval.evaluate_MUXIC500 --model fhdr_flux
+```

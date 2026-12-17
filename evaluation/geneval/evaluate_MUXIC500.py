@@ -211,6 +211,7 @@ def main():
             "the_point_flux",
             "mklan_xxx_nsfw_pony",
             "bria_fibo",
+            "fhdr_flux",
             "infiniteyou",
             "fluently_xl_v4",
             "fluently_xl_final",
