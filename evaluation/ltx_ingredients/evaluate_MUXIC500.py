@@ -1,4 +1,4 @@
-"""Score the LTX Ingredients multishot example on MetaX C500."""
+"""Score LTX Ingredients videos on MetaX C500."""
 
 import argparse
 import os
@@ -6,12 +6,17 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MODEL = "ltx23_ingredients_multishot"
+VARIANTS = {
+    "ltx23_ingredients": "ingredients",
+    "ltx23_ingredients_multishot": "multishot",
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=(MODEL,), default=MODEL)
+    parser.add_argument(
+        "--model", choices=VARIANTS, default="ltx23_ingredients_multishot"
+    )
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     output = args.output_dir or ROOT / "outputs" / args.model / "author"
@@ -26,7 +31,7 @@ def main():
         "-m",
         "evaluation.ltx_ingredients.benchmark",
         "--variant",
-        "multishot",
+        VARIANTS[args.model],
     ]
     run = ROOT / "tianyi/platforms/MUXI_C500" / args.model / "run.sh"
     subprocess.run([*evaluator, "prepare"], env=env, check=True)
