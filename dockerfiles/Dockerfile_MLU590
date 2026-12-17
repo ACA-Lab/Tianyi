@@ -5720,3 +5720,11 @@ RUN --mount=type=bind,source=drbaph-ltx23_MLU590.patch,target=/tmp/drbaph-ltx23.
     root=/opt/tianyi/drbaph-ltx23-fp8 \
     && cp -a /opt/ComfyUI-0.37 "$root" \
     && patch --fuzz=0 -p1 -d "$root" < /tmp/drbaph-ltx23.patch
+
+RUN --mount=type=bind,source=ernie-image_MLU590,target=/tmp/ernie-ops \
+    root=/opt/tianyi/ernie-image \
+    && mkdir -p "$root" \
+    && cd /tmp/ernie-ops \
+    && for kernel in mma8 gemv kv; do \
+        /usr/local/neuware/bin/cncc -O3 -fPIC --shared --bang-mlu-arch=mtp_592 "$kernel.mlu" -o "$root/$kernel.so" -lcnrt || exit 1; \
+    done
