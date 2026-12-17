@@ -1602,6 +1602,13 @@ case "${1:-}" in
             -e PYTHONPATH=/opt/tianyi/hunyuan3d2/deps:/workspace)
         shift
         ;;
+    --infiniteyou)
+        runtime=(--device "/dev/cambricon_ipcm$card:/dev/cambricon_ipcm0" --device /dev/cambricon_gdr
+            -e MLU_VISIBLE_DEVICES=0 -e TORCH_ALLOW_TF32_CNMATMUL_OVERRIDE=0
+            -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e TOKENIZERS_PARALLELISM=false
+            -e PYTHONPATH=/opt/tianyi/infiniteyou:/opt/tianyi/infiniteyou/deps:/opt/tianyi/facexlib:/opt/tianyi/liveportrait/deps:/workspace)
+        shift
+        ;;
     --lucy-edit|--fivebench)
         deps=/opt/tianyi/wan21-longcat:/opt/tianyi/hypermotion/deps
         if [ "$1" = --fivebench ]; then

@@ -1,0 +1,82 @@
+--- a/pipelines/pipeline_flux_infusenet.py
++++ b/pipelines/pipeline_flux_infusenet.py
+@@ -309 +309 @@
+-        device = self._execution_device if not cpu_offload else 'cuda'
++        device = self._execution_device if not cpu_offload else 'mlu'
+@@ -317 +317 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -377 +377 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -519 +519 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+@@ -635 +635 @@
+-            torch.cuda.empty_cache()
++            torch.mlu.empty_cache()
+--- a/pipelines/pipeline_infu_flux.py
++++ b/pipelines/pipeline_infu_flux.py
+@@ -28 +27,0 @@
+-from optimum.quanto import freeze, qint8, quantize
+@@ -41,2 +40,2 @@
+-            CUDNN backend, i.e., set `torch.backends.cudnn.deterministic`
+-            to True and `torch.backends.cudnn.benchmark` to False.
++            CUDNN backend, i.e., set `torch.backends.cnnl.deterministic`
++            to True and `torch.backends.cnnl.benchmark` to False.
+@@ -48,2 +47,2 @@
+-    torch.cuda.manual_seed(seed)
+-    torch.cuda.manual_seed_all(seed)
++    torch.mlu.manual_seed(seed)
++    torch.mlu.manual_seed_all(seed)
+@@ -52,2 +51,2 @@
+-        torch.backends.cudnn.deterministic = True
+-        torch.backends.cudnn.benchmark = False
++        torch.backends.cnnl.deterministic = True
++        torch.backends.cnnl.benchmark = False
+@@ -91 +90 @@
+-    arc_face_image = arc_face_image.cuda().contiguous()
++    arc_face_image = arc_face_image.mlu().contiguous()
+@@ -93 +92 @@
+-        arcface_model = init_recognition_model('arcface', device='cuda')
++        arcface_model = init_recognition_model('arcface', device='mlu')
+@@ -145,0 +145,2 @@
++            from optimum.quanto import freeze, qint8, quantize
++
+@@ -167 +168 @@
+-            pipe.to('cuda')
++            pipe.to('mlu')
+@@ -187 +188 @@
+-        image_proj_model.to('cuda', torch.bfloat16)
++        image_proj_model.to('mlu', torch.bfloat16)
+@@ -194 +195 @@
+-                                root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
++                                root=insightface_root_path, providers=['MLU'])
+@@ -198 +199 @@
+-                                root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
++                                root=insightface_root_path, providers=['MLU'])
+@@ -202 +203 @@
+-                                root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
++                                root=insightface_root_path, providers=['MLU'])
+@@ -206 +207 @@
+-            'arcface', device='cuda', model_rootpath=arcface_model_root
++            'arcface', device='mlu', model_rootpath=arcface_model_root
+@@ -257 +258 @@
+-        self.arcface_model.to('cuda')
++        self.arcface_model.to('mlu')
+@@ -260,2 +261,2 @@
+-        torch.cuda.empty_cache()
+-        id_embed = id_embed.clone().unsqueeze(0).float().cuda()
++        torch.mlu.empty_cache()
++        id_embed = id_embed.clone().unsqueeze(0).float().mlu()
+@@ -263,2 +264,2 @@
+-        id_embed = id_embed.to(device='cuda', dtype=torch.bfloat16)
+-        self.image_proj_model.to('cuda', torch.bfloat16)
++        id_embed = id_embed.to(device='mlu', dtype=torch.bfloat16)
++        self.image_proj_model.to('mlu', torch.bfloat16)
+@@ -270 +271 @@
+-            id_embed = id_embed.to(device='cuda', dtype=torch.bfloat16)
++            id_embed = id_embed.to(device='mlu', dtype=torch.bfloat16)
+@@ -272 +273 @@
+-        torch.cuda.empty_cache()
++        torch.mlu.empty_cache()

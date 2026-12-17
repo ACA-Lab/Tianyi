@@ -5773,3 +5773,19 @@ RUN --mount=type=bind,source=matrix-game_MLU590.patch,target=/tmp/matrix-game.pa
 RUN "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target /opt/tianyi/fivebench \
     torchmetrics==1.7.2 lightning-utilities==0.15.2 huggingface-hub==0.36.2 \
     transformers==4.51.3 tokenizers==0.21.4 Pillow==11.0.0 numpy==1.26.4
+
+ARG INFINITEYOU_REVISION=aaa6ea5f75ba2ff58b9025fa7df45e4a139ed717
+RUN --mount=type=bind,source=infiniteyou-a100.patch,target=/tmp/infiniteyou.patch \
+    --mount=type=bind,source=infiniteyou_MLU590.patch,target=/tmp/infiniteyou-mlu.patch \
+    root=/opt/tianyi/infiniteyou \
+    && mkdir -p "$root/deps" \
+    && curl -fsSL --retry 3 "https://codeload.github.com/bytedance/InfiniteYou/tar.gz/$INFINITEYOU_REVISION" \
+        | tar -xz -C "$root" --strip-components=1 --wildcards '*/LICENSE' '*/pipelines' '*/assets/examples/man.jpg' \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/infiniteyou.patch \
+    && patch --fuzz=0 -p1 -d "$root" < /tmp/infiniteyou-mlu.patch \
+    && cp -a /opt/tianyi/facexlib/facexlib "$root/deps/" \
+    && sed -i "s/\.to('cuda')/.to(device)/;s/torch.load(model_path)/torch.load(model_path, map_location=device)/" \
+        "$root/deps/facexlib/recognition/__init__.py" \
+    && "$MLU_PYTHON" -m pip install --no-cache-dir --no-deps --target "$root/deps" \
+        diffusers==0.31.0 accelerate==1.6.0 huggingface-hub==0.28.1 peft==0.14.0 \
+        tokenizers==0.21.0 transformers==4.48.0 onnx2torch==1.5.15 numpy==1.26.4 sentencepiece==0.2.0
