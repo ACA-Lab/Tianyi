@@ -5445,3 +5445,10 @@ RUN root=/opt/tianyi/infiniteyou \
     && python3 -m pip install --no-cache-dir --no-deps --target "$root/deps" \
         transformers==4.51.3 scikit-learn==1.5.2 joblib==1.6.0 threadpoolctl==3.8.0 \
     && rm /tmp/infiniteyou.tgz /tmp/infiniteyou-a100.patch
+
+COPY skyreels/load-shards.patch skyreels/t2v-offload.patch /tmp/
+RUN root=/opt/tianyi/skyreels-t2v-offload \
+    && cp -a /opt/tianyi/skyreels "$root" \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/load-shards.patch \
+    && patch --fuzz=0 -d "$root" -p1 < /tmp/t2v-offload.patch \
+    && rm /tmp/load-shards.patch /tmp/t2v-offload.patch

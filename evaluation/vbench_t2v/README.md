@@ -1357,6 +1357,15 @@ CPU evaluation averages all 16 VBench dimensions.
 python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_df_14b_540p_native
 ```
 
+[SkyReels V2 T2V 14B 720P on C500](../../tianyi/platforms/MUXI_C500/skyreels_v2_t2v_14b_720p_native/README.md)
+uses two cards on one host. Set `MUXI_RENDER_DEVICES` to their comma-separated
+render nodes. Seeds 42–56 produce 15 clips of 121 frames at 24 fps. The
+CPU scorer averages 16 VBench dimensions.
+
+```sh
+python3 -m evaluation.vbench_t2v.evaluate_MUXIC500 --model skyreels_v2_t2v_14b_720p_native
+```
+
 [DAMO Text-to-Video 1.7B on C500](../../tianyi/platforms/MUXI_C500/damo_text_to_video/README.md)
 uses the 200-frame configuration for all 15 prompts. Set `MUXI_RENDER_DEVICE`
 to the allocated render node. Generation uses seeds 42–56 and the CPU scorer
