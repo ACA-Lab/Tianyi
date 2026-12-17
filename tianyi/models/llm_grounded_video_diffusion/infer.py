@@ -17,7 +17,7 @@ FRAMES = 8
 FPS = 8
 
 
-def load_pipeline():
+def load_pipeline(device="cuda"):
     snapshot = Path(snapshot_download(REPO, revision=REVISION))
     return DiffusionPipeline.from_pretrained(
         str(snapshot),
@@ -25,12 +25,12 @@ def load_pipeline():
         trust_remote_code=True,
         torch_dtype=torch.float16,
         local_files_only=True,
-    ).to("cuda")
+    ).to(device)
 
 
 @torch.inference_mode()
 def generate(pipe, prompt, layout, seed, output):
-    generator = torch.Generator(device="cuda").manual_seed(seed)
+    generator = torch.Generator(device=pipe.device).manual_seed(seed)
     boxes = layout.get("boxes_per_frame")
     if boxes is None:
         boxes = [layout["boxes"]] * FRAMES
@@ -53,7 +53,7 @@ def generate(pipe, prompt, layout, seed, output):
     export_to_video([Image.fromarray(frame) for frame in frames], str(output), fps=FPS)
 
 
-def main():
+def main(load=load_pipeline):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
@@ -76,7 +76,7 @@ def main():
                 "output": args.output,
             }
         ]
-    pipe = load_pipeline()
+    pipe = load()
     for request in requests:
         generate(
             pipe,

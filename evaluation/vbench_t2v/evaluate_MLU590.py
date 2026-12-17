@@ -78,6 +78,7 @@ RUNTIMES = {
     "kool_cogvideox_2b": "--vbench-t2v",
     "krea_realtime_video_fp8": "--vbench-t2v-native-amt",
     "lightx2v_wan21_cfg_distill": "--vbench-t2v",
+    "llm_grounded_video_diffusion": "--vbench-cpu",
     "long_animatediff": "--vbench-cpu",
     "longcat_video": "--vbench-t2v-clip",
     "longlive2_5b": "--vbench-t2v",
@@ -271,16 +272,22 @@ def main():
     ) / f"vbench-t2v{count}-mlu590"
     output.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TIANYI_OUTPUT_DIR": str(output.resolve())}
-    requests = [
-        json.dumps(
-            {
-                "prompt": row["prompt"],
-                "seed": row["seed"],
-                "output": f"/outputs/videos/{row['fixture_id']}.mp4",
-            }
-        )
-        for row in fixtures
-    ]
+    layout_file = config.get("vbench_layout_file")
+    layouts = (
+        json.loads(Path(__file__).with_name(layout_file).read_text())
+        if layout_file
+        else None
+    )
+    requests = []
+    for row in fixtures:
+        request = {
+            "prompt": row["prompt"],
+            "seed": row["seed"],
+            "output": f"/outputs/videos/{row['fixture_id']}.mp4",
+        }
+        if layouts is not None:
+            request["layout"] = layouts[row["fixture_id"]]
+        requests.append(json.dumps(request))
     batches = {"requests.jsonl": requests}
     if args.model == "wan21_lightx2v_t2v_14b":
         # The first archived clip used its own sampler. The remaining clips
