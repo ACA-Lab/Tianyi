@@ -494,6 +494,7 @@ def main():
             "mosaic_art",
             "koala_700m",
             "himawari_mix_v8",
+            "iris_mix_v5",
             "mrfakename_z_image_turbo",
             "multimodalart_flux_vintage_ads",
             "multimodalart_flux_tarot",
