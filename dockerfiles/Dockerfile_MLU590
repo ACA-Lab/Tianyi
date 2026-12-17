@@ -4795,6 +4795,12 @@ RUN --mount=type=bind,source=lingbot-comfy_MLU590.patch,target=/tmp/lingbot-comf
     && cp /usr/share/common-licenses/Apache-2.0 "$nodes/LICENSE-LINGBOT-VIDEO.txt" \
     && patch --fuzz=0 -d "$nodes" -p1 < /tmp/lingbot-comfy_MLU590.patch
 
+RUN --mount=type=bind,source=lingbot-gguf_MLU590.patch,target=/tmp/lingbot-gguf.patch \
+    root=/opt/tianyi/lingbot-gguf \
+    && cp -a /opt/tianyi/lingbot-comfy "$root" \
+    && ln -s /opt/tianyi/ltx-distilled-gguf/custom_nodes/GGUF "$root/ComfyUI-GGUF" \
+    && patch --fuzz=0 -d "$root/ComfyUI_Rebels_LingBot" -p1 < /tmp/lingbot-gguf.patch
+
 ARG MEMFLOW_REVISION=7ed514771f5add2af7cc60889e8310ce2b70ab1e
 RUN --mount=type=bind,source=memflow_MLU590.patch,target=/tmp/memflow_MLU590.patch \
     root=/opt/tianyi/memflow \

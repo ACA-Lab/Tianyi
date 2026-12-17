@@ -1,0 +1,91 @@
+--- a/lingbot_nodes.py
++++ b/lingbot_nodes.py
+@@ -192,4 +192,9 @@
+     def encode(self, encoder_name, prompt, negative_prompt, keep_encoder_loaded, image=None,
+                i2v_width=832, i2v_height=480):
++        if image is None:
++            from tianyi.platforms.MLU_590.lingbot_30b_a3b_gguf.encoder import encode_text
++
++            return encode_text(_resolve_encoder_file(encoder_name), prompt, negative_prompt, keep_encoder_loaded)
++
+         from lingbot_video.pipeline_lingbot_video import (
+             LingBotVideoPipeline, DEFAULT_NEGATIVE_PROMPT, DEFAULT_NEGATIVE_PROMPT_IMAGE)
+@@ -822,4 +827,5 @@
+
+     def __init__(self, per_expert, device, dtype):
++        self.cache = {}
+         self._e = per_expert  # list of (qdata_cpu, qtype, oshape2d), ordered by expert idx
+         self.device = device
+@@ -830,7 +836,12 @@
+
+     def __getitem__(self, idx):
+-        q, t, sh = self._e[int(idx)]
+-        q = q.to(self.device, non_blocking=True) if q.device != self.device else q
+-        return _dequant30(q, t, sh, self.dtype)
++        index = int(idx)
++        if index not in self.cache:
++            data, quant, shape = self._e[index]
++            expert = _dequant30(data.to(self.device, non_blocking=True), quant, shape, self.dtype)
++            if expert.untyped_storage().nbytes() > expert.numel() * expert.element_size():
++                expert = expert.clone()
++            self.cache[index] = expert.contiguous()
++        return self.cache[index]
+
+
+@@ -897,6 +908,5 @@
+             import gc
+             gc.collect()
+-            if torch.cuda.is_available():
+-                torch.cuda.empty_cache()
++            _empty_accel_cache()
+         try:
+             import comfy.model_management as _mm
+@@ -954,5 +964,5 @@
+         params.update(dict(transformer.named_buffers()))
+         modules = dict(transformer.named_modules())
+-        dev = torch.device(device if torch.cuda.is_available() or device == "cpu" else "cpu")
++        dev = torch.device(_exec_device(device))
+
+         from collections import defaultdict as _dd
+@@ -1038,5 +1048,5 @@
+         gc.collect()
+         out = {"transformer": transformer, "vae": vae, "scheduler": scheduler,
+-               "device": device, "dtype": torch.bfloat16}
++               "device": _exec_device(device), "dtype": torch.bfloat16}
+         LingBotMoELoaderGGUF._CACHE["key"] = cache_key
+         LingBotMoELoaderGGUF._CACHE["out"] = out
+--- a/lingbot_video/scheduling_flow_unipc.py
++++ b/lingbot_video/scheduling_flow_unipc.py
+@@ -601,5 +601,7 @@
+             rhos_c = torch.tensor([0.5], dtype=x.dtype, device=device)
+         else:
+-            rhos_c = torch.linalg.solve(R, b).to(device).to(x.dtype)
++            from tianyi.platforms.MLU_590.lingbot_30b_a3b_gguf.attention import solve_corrector
++
++            rhos_c = solve_corrector(R, b).to(device).to(x.dtype)
+
+         if self.predict_x0:
+--- a/lingbot_video/transformer_lingbot_video.py
++++ b/lingbot_video/transformer_lingbot_video.py
+@@ -260,5 +260,10 @@
+         k = apply_rotary_emb(self.norm_k(k), rotary_emb)
+         # dispatch_attention_fn expects (B, S, H, D) in and out (same as the diffusers Wan processor)
+-        if packed_indices is None:
++        if packed_indices is None and attention_mask is None and parallel_config is None:
++            from tianyi.platforms.MLU_590.lingbot_30b_a3b_gguf.attention import joint_attention
++
++            with torch.autocast("mlu", enabled=False):
++                out = joint_attention(q, k, v)
++        elif packed_indices is None:
+             out = dispatch_attention_fn(
+                 q,
+@@ -1140,5 +1145,8 @@
+             )
+         else:
+-            x = self.patch_embedder(patch_tokens)
++            from tianyi.platforms.MLU_590.lingbot_30b_a3b_gguf.attention import project_patches
++
++            with torch.autocast("mlu", enabled=False):
++                x = project_patches(patch_tokens, self.patch_embedder.weight, self.patch_embedder.bias)
+
+         if packed_batch:
