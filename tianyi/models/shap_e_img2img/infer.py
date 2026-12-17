@@ -21,7 +21,14 @@ def load_pipeline(config):
 def reconstruct(pipe, request, sampling):
     with Image.open(request["image"]) as source:
         image = source.convert("RGB")
-    generate(pipe, image, request["seed"], Path(request["output"]), sampling)
+    generate(
+        pipe,
+        image,
+        request["seed"],
+        Path(request["output"]),
+        sampling,
+        device=pipe.device,
+    )
 
 
 if __name__ == "__main__":
